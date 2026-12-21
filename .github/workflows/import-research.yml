@@ -22,8 +22,21 @@ jobs:
           tree=$(git -C "$upstream" rev-parse FETCH_HEAD:research/fiber-rectangle)
           test "$tree" = 01294c4a745d968e0492d79fafb19a0361c75905
           git -C "$upstream" archive FETCH_HEAD research/fiber-rectangle | tar -xf -
-          git add research/fiber-rectangle
+          git add -f research/fiber-rectangle
+          echo "Imported subtree: $(git write-tree --prefix=research/fiber-rectangle/)"
           test "$(git write-tree --prefix=research/fiber-rectangle/)" = "$tree"
+          cat > README.md <<'EOF'
+          # Arithmetic Fiber-Rectangle Theory
+          **算術繊維長方形論**
+          
+          Research manuscripts, Lean formal proofs, and reproducible computational verification.
+          
+          - [第I〜XVII部 / Research series](research/fiber-rectangle/README.md)
+          - [数学的接続 / Cross-disciplinary connections](research/fiber-rectangle/BRIDGES.md)
+          
+          A byte-preserving copy of the public research directory at [source commit 00020529](https://github.com/corcondor/gvqcc/tree/00020529f54db8d930f19a3db6a834a48ca57c25/research/fiber-rectangle), retaining its relative paths. Research drafts; independent expert peer review has not been completed. Individual Lean sources and audit records specify exactly which statements are formalized. No competition submission circuits or private competition data are included.
+          EOF
+          git add README.md
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if ! git diff --cached --quiet; then
