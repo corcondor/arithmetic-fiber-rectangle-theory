@@ -1,0 +1,32 @@
+name: Import the pinned rectangle research series
+on:
+  push:
+    paths:
+      - .github/workflows/import-research.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import-public-research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy only the pinned public research directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          upstream=$(mktemp -d)
+          git -C "$upstream" init
+          git -C "$upstream" remote add origin https://github.com/corcondor/gvqcc.git
+          git -C "$upstream" fetch --depth=1 --filter=blob:none origin 00020529f54db8d930f19a3db6a834a48ca57c25
+          tree=$(git -C "$upstream" rev-parse FETCH_HEAD:research/fiber-rectangle)
+          test "$tree" = 01294c4a745d968e0492d79fafb19a0361c75905
+          git -C "$upstream" archive FETCH_HEAD research/fiber-rectangle | tar -xf -
+          git add research/fiber-rectangle
+          test "$(git write-tree --prefix=research/fiber-rectangle/)" = "$tree"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --cached --quiet; then
+            git commit -m 'Import the verified public arithmetic fiber-rectangle research series'
+            git push origin HEAD:main
+          fi
