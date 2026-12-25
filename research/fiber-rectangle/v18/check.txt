@@ -1,0 +1,6 @@
+candidate planes 3 need 2
+bases 3 0
+full Boolean table modulo affine terms: 1 basis
+simultaneous dimensions [6, 7, 7]
+exterior ranks checked 2814
+complete enumeration checks passed
