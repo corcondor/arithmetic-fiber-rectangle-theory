@@ -5,6 +5,7 @@
 [第XVII部](../v17/README.md) は観測の核に隠れる成分を分類した。ここでは多数の出力に同一の積を配るとき、**1回の操作で何方向を観測できるか、最小回数で等号が成立する分解は何通りか、そのうち全領域に延びるものは何通りか**を扱う。
 
 - [第I〜XVII部とKalaiの記事を照合したメモ](READING.md)
+- [命題E　補助空間の全ての縮小を超平面で検査する](ERASURE.md)
 - [光学への応用　長方形の向きを変えた欠測対策](OPTICS.md)
 - [公開例の検算](check.py)・[検算結果](check.txt)・[化学への適用記録](CHEMISTRY.md)
 
@@ -120,6 +121,7 @@ Python 3.10以降の標準ライブラリで、このディレクトリから以
 
 ~~~sh
 python3 -B check.py | diff -u check.txt -
+python3 -B erasure.py | diff -u erasure.txt -
 python3 -B optics.py | diff -u optics.txt -
 ~~~
 

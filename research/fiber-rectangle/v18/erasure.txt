@@ -1,0 +1,2 @@
+successful normals [8]
+all subspaces 67 successful 2 minimum dimension 3
