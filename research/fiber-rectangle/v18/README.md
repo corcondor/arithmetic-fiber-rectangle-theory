@@ -6,6 +6,7 @@
 
 - [第I〜XVII部とKalaiの記事を照合したメモ](READING.md)
 - [命題E　補助空間の全ての縮小を超平面で検査する](ERASURE.md)
+- [命題F・G　補助方向の選び直しと全順序の幅下界、Bank 0での実現](JOINT.md)
 - [光学への応用　長方形の向きを変えた欠測対策](OPTICS.md)
 - [公開例の検算](check.py)・[検算結果](check.txt)・[化学への適用記録](CHEMISTRY.md)
 
