@@ -1,0 +1,5 @@
+affine tests 30 nonlinear words 32
+serial tuples 864000 independent 766080
+first new target at product 3
+local control pairs 1364
+fixed row test and representative independence PASS

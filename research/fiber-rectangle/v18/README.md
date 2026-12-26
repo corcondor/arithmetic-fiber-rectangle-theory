@@ -8,6 +8,7 @@
 - [命題E　補助空間の全ての縮小を超平面で検査する](ERASURE.md)
 - [命題F・G　補助方向の選び直しと全順序の幅下界、Bank 0での実現](JOINT.md)
 - [命題H　先取りする方向の選択、再分割と17方向目の幅、3,052 paidの実現](H128.md)
+- [命題I・J　直列2積の制約と短い繊維の補間、H127の部分構成](H127.md)
 - [光学への応用　長方形の向きを変えた欠測対策](OPTICS.md)
 - [公開例の検算](check.py)・[検算結果](check.txt)・[化学への適用記録](CHEMISTRY.md)
 
@@ -125,6 +126,7 @@ Python 3.10以降の標準ライブラリで、このディレクトリから以
 python3 -B check.py | diff -u check.txt -
 python3 -B erasure.py | diff -u erasure.txt -
 python3 -B optics.py | diff -u optics.txt -
+python3 -B serial.py | diff -u serial.txt -
 ~~~
 
 [外積と射影の計算](collapse.py) は各セルを最大30出力の非負整数に詰める。[平面の全列挙](classify.py) は等号が成り立ち、使える各 $L_t$ がちょうど2次元の場合の実装。一般の高次元の場合はその中の全2次元部分空間も列挙する必要がある。光学の追試は有理区間を使う。競技回路の入力表は公開例に含めていない。
