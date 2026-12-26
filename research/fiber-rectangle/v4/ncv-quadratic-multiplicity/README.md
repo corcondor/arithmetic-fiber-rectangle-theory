@@ -1,6 +1,6 @@
 # 負閉路ベクトルの多重度：二次下界
 
-[第IV部に戻る](../README.md)
+[第IV部に戻る](../README.md) · [続編：指数下界](../ncv-exponential-multiplicity/README.md)
 
 対象：[Two conjectures on negative cycle vectors of signed graphs](https://doi.org/10.5281/zenodo.25634127) の多重度定理。これはZenodo公開版とは別の追補草稿であり、Leanの型検査・査読・文献上の新規性調査は未実施。
 
