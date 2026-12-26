@@ -6,6 +6,7 @@
 
 これは有限回路に対する理論案である。従来の位相多項式や演算子 Schmidt 分解そのものを新発見とはしない。組み合わせた極値式と復元法を本稿の提案とし、先行研究に対する優先権は主張しない。実 DQI 回路の変更、誤り修復、費用改善、公式検証の報告ではない。
 
+- **[第XVIII部　射影した長方形差分の下界と最小分解の持ち上げ](v18/README.md)** ― [化学回路](v18/CHEMISTRY.md)・[欠測に耐える位相復元](v18/OPTICS.md)・[第I〜XVII部との対応](v18/READING.md)。
 - **[第XVII部：高階長方形不変量理論の基礎](v17/README.md)** ― [観測と復元](v17/core.pdf)・[高階フーリエ解析と純度](v17/cubes.pdf)・[複素楕円曲線・連分数・微分行列](v17/elliptic.pdf)・[整数診断ツール](v17/hrit.py)。
 - **[第XVI部：28次元の錐状局所最適性と7・8結果の削除法](v16/README.md)** ― [構成的な局所証明](v16/local28.pdf)・[方向微分](v16/direction.pdf)・[5方向が必要な例](v16/seven.pdf)・[新下界](v16/deletion.pdf)・[非対称な上界例](v16/bounds.pdf)。
 - **[第XV部：Hesse SIC 最難予想の反例](v15/README.md)** ― [9方向の具体例](v15/qutrit.pdf)・[Leanによる反証](v4/lean/NCV/QutritXV.lean)・[Weyl部分族の厳密解](v15/tangent.pdf)・[Airy補正](v15/edge.pdf)・[不偏疎化の等号分類](v15/walk.pdf)。
