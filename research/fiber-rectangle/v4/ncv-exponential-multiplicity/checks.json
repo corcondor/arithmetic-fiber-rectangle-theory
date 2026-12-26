@@ -1,0 +1,53 @@
+{
+  "cone_linear_forests": [
+    67239,
+    67239
+  ],
+  "cone_nonzero_coefficients": [
+    95,
+    95
+  ],
+  "cycle_lengths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "cone_cycle_inventories": [
+    [
+      11,
+      14,
+      14,
+      13,
+      10,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      11,
+      14,
+      14,
+      13,
+      10,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "matched_chain_choices": 16,
+  "chain_nonzero_coefficients": 581
+}
