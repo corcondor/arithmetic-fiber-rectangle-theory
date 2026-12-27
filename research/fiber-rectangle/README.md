@@ -6,6 +6,7 @@
 
 これは有限回路に対する理論案である。従来の位相多項式や演算子 Schmidt 分解そのものを新発見とはしない。組み合わせた極値式と復元法を本稿の提案とし、先行研究に対する優先権は主張しない。実 DQI 回路の変更、誤り修復、費用改善、公式検証の報告ではない。
 
+- **[観測と情報の消失　第I〜XVIII部の具体例と出典](observation/README.md)** ― [四列の必要性と最小検査の証明](observation/part18.md)・[検算](observation/check_examples.py)。
 - **[第XVIII部　交換対称性の算術](v18/README.md)** ― [負閉路数と整数格子上の長方形](v18/exchanges.pdf)・[TeX](v18/exchanges.tex)・[交換の検算](v18/verify_swaps.py)・[混合係数の検算](v18/verify_rectangles.py)。
 - **[第XVII部：高階長方形不変量理論の基礎](v17/README.md)** ― [観測と復元](v17/core.pdf)・[高階フーリエ解析と純度](v17/cubes.pdf)・[複素楕円曲線・連分数・微分行列](v17/elliptic.pdf)・[整数診断ツール](v17/hrit.py)。
 - **[第XVI部：28次元の錐状局所最適性と7・8結果の削除法](v16/README.md)** ― [構成的な局所証明](v16/local28.pdf)・[方向微分](v16/direction.pdf)・[5方向が必要な例](v16/seven.pdf)・[新下界](v16/deletion.pdf)・[非対称な上界例](v16/bounds.pdf)。

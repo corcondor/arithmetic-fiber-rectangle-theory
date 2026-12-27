@@ -4,6 +4,8 @@
 
 [証明を読む（PDF 13ページ）](exchanges.pdf) · [TeX 原稿](exchanges.tex) · [第V部の閉路計数](../v5/hulls.tex) · [第XVII部の観測と復元](../v17/README.md)
 
+[観測と情報の消失　全18部の読書記録](../observation/README.md) · [四列の必要性、最小検査と負6閉路の差](../observation/part18.md)
+
 ## 補論　なぜ係数が3になるのか。何が閉路数から見えなくなるのか。
 
 [補論の証明（PDF 8ページ）](characters.pdf) · [補論のTeX](characters.tex) · [独立した検算](verify_characters.py)
