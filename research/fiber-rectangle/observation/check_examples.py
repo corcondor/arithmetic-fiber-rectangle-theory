@@ -154,7 +154,19 @@ def completion(analyze, m):
             require(predicted == affine[x], (m, e, x))
         counts[t] += 1
     require(set(counts.values()) == {2**(m+1)} and len(counts) == profile[0], "orbit size")
-    return {"classes_after_each_test": profile, "patterns_per_class": 2**(m+1)}
+    # Restrict every affine function to 1, 2, 3 or 4 distinct character labels.
+    # Only the zero-sum four-sets should leave a binary ambiguity.
+    special = 0
+    for k in range(1, 5):
+        for labels in combinations(range(n), k):
+            readings = {tuple(c ^ ((u & x).bit_count() % 2) for x in labels)
+                        for c in (0, 1) for u in range(n)}
+            zero_sum = k == 4 and labels[0] ^ labels[1] ^ labels[2] ^ labels[3] == 0
+            require(len(readings) == 2**(k-int(zero_sum)), (m, labels))
+            special += int(zero_sum)
+    require(24*special == n*(n-1)*(n-2), "four-sets")
+    return {"classes_after_each_test": profile, "patterns_per_class": 2**(m+1),
+            "dependent_four_sets": special}
 
 
 def k5():
@@ -164,7 +176,7 @@ def k5():
     cols = [(1,) + tuple(sign*(-1)**(bin(lam & g).count("1")) for g in range(4))
             for lam in range(4) for sign in (1, -1)]
     table = original["kernels"](cols)
-    values, extra = set(), set()
+    values, extra, profiles, overlaps = set(), set(), set(), set()
     for e in product(range(2), repeat=4):
         copies = tuple(2*i+1+(s ^ e[i]) for i in range(4) for s in (0, 1))
         values.add(original["vector"](table, copies))
@@ -173,12 +185,61 @@ def k5():
         j = abs(sum(prod(row) for row in zip(*chosen)))
         require(j == (3 if tests(e, 2)[0] else 5), (e, j))
         extra.add(j)
+        # Label by multiplicity so row/column names play no role.
+        ordered = [cols[copies.index(k)] for k in range(1, 9)]
+        signs = {(a, b): {(x, y) for x, y in combinations(range(5), 2)
+                          if v[x]*v[y]*w[x]*w[y] < 0}
+                 for (a, v), (b, w) in combinations(enumerate(ordered, 1), 2)}
+        profiles.add(tuple(map(len, signs.values())))
+        left, right = signs[1, 3], signs[5, 7]
+        require(j*j + 4*len(left ^ right) == 25, "rectangle overlap")
+        overlaps.add((j, len(left), len(right), len(left & right), len(left ^ right)))
     require(len(values) == 1 and extra == {3, 5}, "K5,36")
-    return {"columns": 36, "common_ncv": values.pop(), "extra": sorted(extra)}
+    require(len(profiles) == 1 and overlaps == {(5, 6, 6, 6, 0), (3, 6, 6, 4, 4)}, "overlap")
+    return {"columns": 36, "common_ncv": values.pop(), "extra": sorted(extra),
+            "distinct_pair_count_profiles": len(profiles),
+            "J_left_right_both_disagree": sorted(overlaps)}
+
+
+def positive_completion():
+    # Enumerate cyclic vertex orders with the least vertex first. A zero entry
+    # means an absent edge. This counts both graphs without using the formulas.
+    def counts(cols, complete, lengths):
+        def edge(x, y):
+            i, j = sorted((x, y))
+            return cols[j-5][i] if i < 5 <= j else int(complete)
+
+        graph = [[edge(i, j) for j in range(9)] for i in range(9)]
+        out = []
+        for k in lengths:
+            total = 0
+            for vs in combinations(range(9), k):
+                if not complete and sum(x < 5 for x in vs)*2 != k:
+                    continue
+                for tail in permutations(vs[1:]):
+                    if tail[0] < tail[-1]:
+                        tour = (vs[0],) + tail
+                        total += prod(graph[tour[i-1]][tour[i]] for i in range(k)) == -1
+            out.append(total)
+        return out
+
+    examples = []
+    for bit in (0, 1):
+        cols = [[1] + [(-1)**((x & a).bit_count() + bit*(a == 1)) for x in range(4)]
+                for a in range(4)]
+        bip = counts(cols, False, [4, 6, 8])
+        full = counts(cols, True, [3, 4, 5, 6])
+        w = [prod(row) for row in zip(*cols)]
+        disagree = sum(x != y for x, y in combinations(w, 2))
+        require(bip == [36, 104, 192] and full == [30, 168, 708, 2480-48*bit], "K9")
+        require(2480-full[-1] == 6*2*disagree, "six-cycle weight")
+        examples.append({"K5_4": bip, "K9": full, "disagree": disagree})
+    return examples
 
 
 if __name__ == "__main__":
     solver = runpy.run_path(str(ROOT/"v17/hrit.py"))["analyze"]
     examples = {"I-III": phases(), "IV-VI": k8(), "VIII": rings(), "XVII": mod8(solver),
-                "XVIII": k5(), "m=2": completion(solver, 2), "m=3": completion(solver, 3)}
+                "XVIII": k5(), "m=2": completion(solver, 2), "m=3": completion(solver, 3),
+                "positive_completion": positive_completion()}
     print(json.dumps(examples, ensure_ascii=False, indent=2))

@@ -65,6 +65,23 @@
     "extra": [
       3,
       5
+    ],
+    "distinct_pair_count_profiles": 1,
+    "J_left_right_both_disagree": [
+      [
+        3,
+        6,
+        6,
+        4,
+        4
+      ],
+      [
+        5,
+        6,
+        6,
+        6,
+        0
+      ]
     ]
   },
   "m=2": {
@@ -72,7 +89,8 @@
       2,
       1
     ],
-    "patterns_per_class": 8
+    "patterns_per_class": 8,
+    "dependent_four_sets": 1
   },
   "m=3": {
     "classes_after_each_test": [
@@ -82,6 +100,37 @@
       2,
       1
     ],
-    "patterns_per_class": 16
-  }
+    "patterns_per_class": 16,
+    "dependent_four_sets": 14
+  },
+  "positive_completion": [
+    {
+      "K5_4": [
+        36,
+        104,
+        192
+      ],
+      "K9": [
+        30,
+        168,
+        708,
+        2480
+      ],
+      "disagree": 0
+    },
+    {
+      "K5_4": [
+        36,
+        104,
+        192
+      ],
+      "K9": [
+        30,
+        168,
+        708,
+        2432
+      ],
+      "disagree": 4
+    }
+  ]
 }
