@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\nc}{\operatorname{NCV}}
+\newcommand{\sgn}{\sigma}
+\title{\textbf{A marker-free exponential lower bound\\for negative cycle vector multiplicity}}
+\author{Research addendum to the negative cycle vector preprint}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $n\ge8$ we construct at least $2^{\lfloor n/8\rfloor}$ pairwise switching-nonisomorphic signings of $K_n$ with the same negative cycle vector. The construction uses four pairs of eight-vertex negative supports and chooses the quotient graph so that switching cannot permute the positions of the blocks. The proof does not enumerate the resulting signings. The small, fixed numerical identities used by the construction are included with exact recurrences.
+\end{abstract}
+
+\section{Statement and context}
+A signing assigns $\sigma(uv)\in\{-1,+1\}$ to each edge of $K_n$. Its \emph{negative support} is the ordinary graph consisting of the negative edges. Switching a vertex set negates exactly the edges across its cut. Two signings are switching-isomorphic if switching a set and relabelling the vertices transforms one into the other. The sign of a cycle is the product of its edge signs; switching preserves it. Let $\nc(\sigma)$ be the vector that counts negative unoriented simple cycles of each length $\ell=3,\ldots,n$. Let $M(n)$ be the largest number of switching-isomorphism classes with one common vector.
+\begin{theorem}\label{thm:main}
+For every $n\ge8$,
+\[
+                       M(n)\ge 2^{\lfloor n/8\rfloor}.
+\]
+\end{theorem}
+
+Schaefer and Zaslavsky asked when a negative cycle vector fails to distinguish switching-isomorphism classes, and credit Greaves with the eight-vertex example \cite[Section 5.5 and Figure 2]{sz}. The linear lower bound in \cite{shibahara} and the exponential bound $2^{\lfloor(n-1)/9\rfloor}$ for $n\ge41$ in the GitHoobar research draft \cite{git} provide two comparisons. The latter already gives the eight-vertex replacement pair used here as family 0 and uses private anchors to order its blocks. Our improvement uses additional pairs and dispenses with those anchors. For example, at $n=100$ the earlier displayed bound gives $2{,}048$, whereas Theorem~\ref{thm:main} gives $4{,}096$. The theorem concerns the largest fiber only, not the proportion of signings that have collisions.
+
+\section{Why the blocks can be exchanged}
+For an ordinary graph $H$, let $F_H(e,p)$ count selected edge sets forming a union of $p$ nonempty, vertex-disjoint paths with $e$ total edges; isolated vertices in the selected subgraph are ignored. Include $F_H(0,0)=1$. Let $Z_H(\ell)$ count its simple $\ell$-cycles.
+
+\begin{lemma}\label{lem:inv}
+If two negative supports on the same number of vertices have identical $F$ and $Z$, their complete signings have identical negative cycle vectors. Moreover, a block can be replaced by another with the same inventories if, for each exterior vertex, all signs from that vertex to the block are equal.
+\end{lemma}
+\begin{proof}
+For each $\ell$-cycle in $K_n$, expand its sign as $\prod_e(1-2\,\mathbf 1_{\{e\in E(H)\}})$. Any proper selected edge subset is a linear forest. A specified such forest with $e$ edges and $p$ nontrivial paths uses $e+p$ vertices. The number of $\ell$-cycles extending it is
+\[
+\binom{n-e-p}{\ell-e-p}\,2^p\,\frac{(\ell-e-1)!}{2}
+\quad (e<\ell,\ e+p\le\ell).
+\]
+Indeed, choose the unused vertices, contract the paths to ordered units after orienting them, arrange the units cyclically, then divide by reversal. When there is only one unit, it is a path on all $\ell$ vertices; its two orientations give one completion. When there are two units, the same argument counts oriented cycles with the chosen path orientations. The empty forest gives the usual number of cycles. A selected whole cycle contributes $(-2)^\ell Z_H(\ell)$. Thus the inventories determine the sum of signs at each length and hence the negative count.
+
+For replacement, switch exactly the exterior vertices whose constant sign toward the block is negative. There are then no negative edges between the block and its exterior. On disjoint unions the polynomial $\sum F_H(e,p)x^ey^p$ multiplies, and each $Z_H(\ell)$ adds. Replacing the block with a partner having the same inventories preserves both. Reverse the same switch to return to the original exterior and boundary signs. Each switch preserves all cycle signs.
+\end{proof}
+
+\section{The block data and the initial orders}
+The eight supports in Table~\ref{tab:edges} are connected. Their sorted degree lists for families 0 through 3, respectively, are $(1,2,2,3,3,4,4,5)$, $(1,2,3,3,3,3,4,5)$, $(2,3,4,4,4,4,5,6)$ and $(2,3,3,4,4,5,5,6)$. For each family the two types are distinct: the A graph contains a triangle with sorted vertex degrees, respectively, $(2,3,4)$, $(2,3,5)$, $(2,4,6)$ and $(3,3,6)$, whereas the B graph in the same family does not. These facts follow directly from the edge lists. Tables~\ref{tab:forests} and \ref{tab:cycles} give the equal inventories, and the Appendix gives their recurrences.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{ccl}\toprule
+Family & Type & Negative edges ($ij$ means $\{i,j\}$) \\\midrule
+0 & A & \texttt{04 05 06 15 16 17 25 27 37 46 57 67} \\
+0 & B & \texttt{04 05 06 15 17 25 36 37 46 47 57 67} \\
+1 & A & \texttt{04 05 06 07 14 16 17 25 27 36 47 57} \\
+1 & B & \texttt{04 05 07 14 16 17 25 36 37 46 47 57} \\
+2 & A & \texttt{03 04 05 06 14 15 16 17 25 27 36 37 46 47 57 67} \\
+2 & B & \texttt{03 04 05 06 07 14 15 16 17 26 27 35 37 46 47 57} \\
+3 & A & \texttt{03 04 05 06 07 14 16 17 25 26 35 36 37 47 57 67} \\
+3 & B & \texttt{03 04 05 06 07 14 17 25 26 27 35 36 37 46 47 67} \\
+\bottomrule\end{tabular}
+\caption{The four fixed pairs. Other edges of each block are positive.}\label{tab:edges}
+\end{table}
+
+\paragraph{Order eight.}
+Use two representatives of Greaves's example, with negative edges
+\[
+ \{15,25,16,36,46,27,37,57\}
+ \quad\text{and}\quad
+ \{14,25,16,26,36,17,27,37,67\}
+\]
+on vertices $0,\ldots,7$. For lengths $3,\ldots,8$ the sums of cycle signs counted with both orientations are $(0,-12,0,-32,0,48)$ in both cases, by the signed recurrence in the Appendix. The sorted counts of negative triangles through individual vertices are $(8,8,8,9,12,13,13,13)$ and $(9,9,10,10,10,10,13,13)$. Since switching preserves the sign of each triangle, these signings are not switching-isomorphic.
+
+\paragraph{Orders nine through fifteen.}
+Take family 0 and add $r=n-8$ isolated vertices to each negative support. Lemma~\ref{lem:inv} gives equal vectors. Each new vertex is in 12 negative triangles, one for each old negative edge. An old vertex of internal negative degree $d$ in $t$ internal negative triangles now has count $t+rd$. After cancelling the $r$ identical entries of value 12, type A has the entry $9+r$ from its degree-one vertex. Type B's sole degree-one vertex has $t=11$; its other vertices have $d\ge2$ and $t\ge9$. Therefore no old vertex of B has count $9+r$ when $r\ge1$. The triangle-count multisets distinguish the pair.
+
+\paragraph{Orders sixteen through thirty-nine.}
+Write $k=\lfloor n/8\rfloor$. Put one block from each of the first $k$ families in disjoint negative components and add $n-8k$ negative isolates. By Lemma~\ref{lem:inv} the resulting $2^k$ choices agree in their vector. We show that switching cannot identify distinct choices. A cut of sizes $s\le t$ with $x$ old negative crossing edges changes the total negative edge count by $st-2x$. For $k=2$ each support has 24 negative edges and maximum negative degree 5. If $s\le5$, then $t\ge11$ so $2x\le10s<st$. If $s=6$, then $t\ge10$, so $st\ge60>48\ge2x$. If $s\ge7$, then $st\ge49>48\ge2x$.
+
+For $k=3,4$, maximum degree is 6. Except at a balanced cut when $n=24$, one has $t\ge13$ and therefore $2x\le12s<st$. In that balanced case, the support has only one vertex of degree 6, so on the side of size 12 the sum of degrees is strictly less than $6s$, which also gives $2x<st$. All choices for a fixed $n$ use the same total negative edge count. Consequently a nontrivial switch never relates two choices. Ordinary isomorphism identifies each family by its component degree list, and then distinguishes the types as above.
+
+\section{Orders at least forty: recover position from the signing}
+Take $k=\lfloor n/8\rfloor\ge5$ full blocks and $r=n-8k$ negative isolates. Specify a graph $Q$ on the $k$ block positions: all signs between distinct blocks are negative exactly when their positions are adjacent in $Q$. When $k\ne6$, use $Q=C_k$. Choose adjacent positions of unique families 1 and 2; all other positions are family 0. When $k=6$, take three mutually adjacent centers of unique families 1, 2 and 3, and three mutually nonadjacent leaves of family 0. Leaf $i$ is adjacent to exactly the two centers other than center $i$. Lemma~\ref{lem:inv} shows that the $2^k$ choices again have one common vector.
+
+\begin{lemma}\label{lem:read}
+The block partition is intrinsically determined by the triangle signs.
+\end{lemma}
+\begin{proof}
+For a pair $x,y$, let $T(x,y)$ be the smaller of the counts of positive and negative triangles through that pair. Inside a block all exterior vertices see $x,y$ with the same sign, so at most six third vertices can give the other triangle sign. Thus $T(x,y)\le6$.
+
+For positions $i,j$ of distinct blocks, consider the other positions. There is a position adjacent to exactly one of $i,j$ and also one adjacent to both or neither. For cycles, adjacent positions have distinct other neighbors and there is at least one position left outside those two; distance-two positions share one neighbor and have distinct remaining neighbors; at distance at least three the neighborhoods are disjoint and their union contains four positions, leaving at least one other position since this case has $k\ge7$. The excluded case $k=6$ uses the center--leaf graph. Two centers (respectively two leaves) disagree at precisely the two leaves (respectively centers) with their indices. For a center $i$ and leaf $i$, the other centers agree and the other leaves disagree. For a center $i$ and leaf $j$ with $i\ne j$, center $j$ and the leaf with the third index disagree, and the remaining two positions agree.
+
+The eight vertices in each witnessing block give eight triangles of the corresponding sign, so $T(x,y)\ge8$. For a block vertex and an isolate, use a neighboring and a nonneighboring full block distinct from the endpoint's block; each quotient vertex has both. Thus in the graph joining precisely pairs with $T\le6$, each full block is a separate connected component of size eight, and there are at most seven vertices outside these components. This identifies the partition.
+\end{proof}
+
+\begin{lemma}\label{lem:rigid}
+A switching-isomorphism between two choices in this construction fixes all block positions and is constant on each block.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:read}, a switching-isomorphism permutes the full blocks. Comparing two vertices in a given block with one exterior vertex, the two incident signs are equal both before switching and after relabelling. Their two switching signs must therefore agree. The switching is constant on each block and may be viewed as a switch of the quotient. On the negative support inside any block it acts just by ordinary relabelling; hence the family of each position is preserved.
+
+If $r>0$, a remaining singleton has no negative edges before or after and must map to a remaining singleton. Any nontrivial quotient switch would create a negative edge from such a singleton to the opposite side. Thus no nontrivial switch is possible in that case.
+
+With no singletons and with $Q=C_k$, every position has degree two before and after the switch. For every position its old crossing degree is therefore exactly half the size of the opposite side. Both sides must be even and have size at most four. For the values of $k$ in this cycle construction the only possibility is $k=8$ with a balanced cut. Every vertex then has both neighbors across the cut, so the cut alternates along the cycle. But the two adjacent, uniquely typed positions must be fixed, and their edge could not be reversed by the switch. Hence no nontrivial switch occurs. An ordinary cycle automorphism that fixes two adjacent positions pointwise is the identity.
+
+For the six-position quotient, the three distinct center families fix their positions pointwise. Their triangle forces their switching signs to agree. Any leaf with a different switching sign would change from two negative incidences into the centers to one, which is impossible. Thus all signs agree and every leaf is fixed by its unique missing center.
+\end{proof}
+
+By Lemma~\ref{lem:rigid}, two different binary choices cannot be switching-isomorphic: at the first differing position their internal ordinary negative supports are not isomorphic. Together with the small orders this proves Theorem~\ref{thm:main}.
+
+\appendix
+\section{Exact local certificates}
+For edge weights $w_{uv}$ (take $1$ on present edges and $0$ on absent edges of an ordinary support), let $P(S,v)$ be the weighted sum of directed spanning paths in the exact set $S$ ending at $v$. Let $P(\{v\},v)=1$. Then
+\[
+ P(S,v)=\sum_{u\in S\setminus\{v\}}P(S\setminus\{v\},u)w_{uv}.
+\]
+For $|S|\ge2$ put $h(S)=\tfrac12\sum_{v\in S}P(S,v)$. To enumerate linear forests covering exactly their active vertices, put $f(\varnothing,0)=1$, set the other impossible cases to zero, and use
+\[
+ f(S,p)=\sum_{\substack{U\subseteq S,\ \min S\in U\\|U|\ge2}}
+            h(U) f(S\setminus U,p-1)
+ \quad(S\ne\varnothing,\ p\ge1),\qquad
+ F_H(e,p)=\sum_{|S|=e+p}f(S,p).
+\]
+The recurrence singles out the component containing the least active vertex. For cycles, use a second path recurrence with starting vertex fixed to $a=\min S$, whose singleton case is $P_a(\{a\},a)=1$, allowing no path ending at $a$ after that case. For each $|S|=\ell\ge3$, close the path with $w_{va}$ and sum over $v\ne a$, then divide by two for reversal. With ordinary support weights this gives $Z_H(\ell)$. With the signing's edge weights $w_{uv}=\sigma(uv)$, omitting the division by two gives the oriented signed sums used at order eight. For the padding calculation, the degree-one vertices of family 0 have internal triangle counts 9 and 11 respectively; all other vertices of type B have degree at least two and internal triangle count at least 9. These counts can also be obtained by summing the products on the $\binom72$ triangles through each vertex.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{ccrrrrrrrr}\toprule
+Family & $p\backslash e$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\\midrule
+0 & 1 & 0 & 12 & 30 & 56 & 83 & 82 & 41 & 4 \\
+0 & 2 & 0 & 0 & 36 & 116 & 182 & 143 & 33 & 0 \\
+0 & 3 & 0 & 0 & 0 & 24 & 50 & 24 & 0 & 0 \\
+0 & 4 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\
+1 & 1 & 0 & 12 & 29 & 56 & 80 & 78 & 46 & 12 \\
+1 & 2 & 0 & 0 & 37 & 112 & 182 & 167 & 67 & 0 \\
+1 & 3 & 0 & 0 & 0 & 30 & 66 & 46 & 0 & 0 \\
+1 & 4 & 0 & 0 & 0 & 0 & 3 & 0 & 0 & 0 \\
+2 & 1 & 0 & 16 & 53 & 142 & 300 & 458 & 434 & 180 \\
+2 & 2 & 0 & 0 & 67 & 290 & 680 & 905 & 521 & 0 \\
+2 & 3 & 0 & 0 & 0 & 72 & 225 & 220 & 0 & 0 \\
+2 & 4 & 0 & 0 & 0 & 0 & 9 & 0 & 0 & 0 \\
+3 & 1 & 0 & 16 & 54 & 148 & 299 & 424 & 395 & 186 \\
+3 & 2 & 0 & 0 & 66 & 280 & 650 & 866 & 534 & 0 \\
+3 & 3 & 0 & 0 & 0 & 72 & 224 & 230 & 0 & 0 \\
+3 & 4 & 0 & 0 & 0 & 0 & 10 & 0 & 0 & 0 \\
+\bottomrule\end{tabular}
+\caption{$F_H(e,p)$ for both types of each family. The omitted $p=0$ row is 1 at $e=0$ and 0 elsewhere.}\label{tab:forests}
+\end{table}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{crrrrrr}\toprule
+Family & $\ell=3$ & 4 & 5 & 6 & 7 & 8 \\\midrule
+0 & 4 & 4 & 6 & 4 & 1 & 0 \\
+1 & 4 & 5 & 5 & 3 & 1 & 0 \\
+2 & 9 & 18 & 31 & 37 & 27 & 8 \\
+3 & 10 & 20 & 29 & 31 & 24 & 9 \\
+\bottomrule\end{tabular}
+\caption{$Z_H(\ell)$ for both types of each family.}\label{tab:cycles}
+\end{table}
+
+\paragraph{Scope of verification.}
+The proof uses only the displayed local certificates, their exact recurrences, and the structural arguments above. No enumeration over the $2^k$ choices or over arbitrary signed complete graphs is required. The separate Lean development checks several switching lemmas, not the entire theorem.
+
+\begin{thebibliography}{9}
+\bibitem{sz} A. Schaefer and T. Zaslavsky, The dimension of the negative cycle vectors of signed graphs, \emph{Ars Math. Contemp.} \textbf{16} (2019), 625--639. \href{https://doi.org/10.26493/1855-3974.1605.43f}{doi:10.26493/1855-3974.1605.43f}.
+\bibitem{shibahara} Y. Shibahara, \emph{Two conjectures on negative cycle vectors of signed graphs}, preprint, 2026. \href{https://doi.org/10.5281/zenodo.25634127}{doi:10.5281/zenodo.25634127}.
+\bibitem{git} GitHoobar, \emph{Exponentially many signed complete graphs with identical cycle counts}, public research draft, 27 November 2026. \href{https://github.com/GitHoobar/conjectures-and-proofs/blob/main/results/signed-cycle-vectors/multiplicity.md}{Research note and replacement lemma}.
+\end{thebibliography}
+\end{document}
