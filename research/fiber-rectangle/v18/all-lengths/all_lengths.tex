@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,geometry,xcolor,fancyhdr,booktabs,hyperref}
+\geometry{left=22mm,right=22mm,top=23mm,bottom=24mm,headheight=17pt,headsep=7mm,footskip=11mm}
+\setmainfont{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142E49}
+\definecolor{teal}{HTML}{086866}
+\definecolor{muted}{HTML}{445E75}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={完全グラフの負閉路数を全長で保存する交換}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink} 算術繊維長方形論 \enspace / \enspace 第XVIII部からの展開}
+\rhead{\small\sffamily\color{teal}\topic}
+\lfoot{\small\sffamily\color{muted} 研究ノート \enspace 2026.12.28 \enspace ｜ \enspace 未査読・Lean未形式化}
+\rfoot{\small\sffamily\color{ink}\thepage\ / 7}
+\setlength\parindent{0pt}\setlength\parskip{4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\linespread{1.12}\raggedbottom
+\newcommand{\heading}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{27}\selectfont #1\par}\vspace{2mm}}
+\newcommand{\loc}[1]{\par\vspace{1.5mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\bp}{\boldsymbol b}
+\newcommand{\Aff}{\mathrm{Aff}}
+\newcommand{\AGL}{\mathrm{AGL}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\topic}{01 \quad 二つの長方形の相殺}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\dlog}{\log_2}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\QED}{\hfill$\square$}
+\begin{document}
+\heading{完全グラフの負閉路数を全長で保存する交換}
+$K_n$ の各辺に $\pm1$ を与える。辺符号の積が負の単純無向 $j$ 閉路の個数を $b_j$ とする。
+$\tau_{\pi u,\pi v}=d_u\sigma_{uv}d_v$ を満たす頂点置換 $\pi$ と頂点符号 $d$ があるとき切替同型と呼ぶ。同一の $\bp=(b_3,\ldots,b_n)$ を持つ切替同型類の最大数を $M_n$ とする。
+\[
+\boxed{ M_n\ge 2^{n/2}\quad(n\ge290),\qquad
+\liminf_{n\to\infty}\frac{\dlog n}{n^2}\dlog M_n\ge\frac1{11}. }
+\]
+第1–3節は具体的な交換と有限下界を与える。第4–5節は全長の一致を短い条件に帰着する。第6–7節の強い漸近下界は存在証明である。上の二つの下界は計算機列挙を仮定しない。
+
+\loc{1　二つの $K_9$ を重ねた $K_{13}$}
+普通の四点を $x\in G=\F^2$ とし、六つの列を $(\lambda,\varepsilon)\in(G\setminus\{0\})\times\{\pm1\}$ とする。さらに二つの全正頂点と一点 $z$ を加える。$\delta\in\{1,-1\}$ に対し、次の式に含まれない辺は全て正とする。
+\[
+ \sigma_\delta(x,(\lambda,\varepsilon))=\delta\varepsilon(-1)^{\lambda\cdot x},
+ \qquad \sigma_\delta(z,(\lambda,\varepsilon))=\varepsilon .
+\]
+四点、全正二点、同じ $\varepsilon$ の三列からなる九点集合を $W_\varepsilon$ と呼ぶ。二つの全正頂点を特別な行と零指標の列に当てる。四指標での反転ビットの和を法2で取ると、これが長方形の混合差分になる。非零の三指標を一斉に反転すると、一方の差分が0から1に、もう一方が1から0に変わる。従って\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/7bc638954f8cf42aa65fcfca3ab782cad4aac1a3/research/fiber-rectangle/v18/six-cycles/NCV_rectangles_and_six_cycles.pdf}{前稿の式 (3)} の寄与が相殺する。
+\[
+\begin{array}{c|rrr}
+ & b_6(W_+) & b_6(W_-) & b_6(K_{13})\\\hline
+ \delta=+1&2480&2432&50416\\
+ \delta=-1&2432&2480&50416
+\end{array}
+\]
+\textbf{全長の保存。} $\delta=-1$ の側で各列の $\varepsilon$ を付け替えると、違いは $z$ と全列との間の辺だけになる。符号が変わる閉路では $z$ の両隣のうち列は一方だけである。その指標 $\lambda$ ごとに $\lambda\cdot u=1$ を満たす $u$ を一つ固定し、
+\[
+ x\longmapsto x+u,\qquad
+ (\mu,\eta)\longmapsto(\mu,\eta(-1)^{\mu\cdot u})
+\]
+と移す。$z$ と全正頂点は固定する。$z$ を除いた部分の全辺符号が保たれ、閉路に含まれる $z$ と列の間の一辺だけが反転する。これは同じ $\lambda$ に戻る対合なので、符号が変わる集合では全ての長さで正負が対になり、両方の集合にまたがる閉路も含めて総数は等しい。
+
+\textbf{分離。} 負三角形に一度も含まれない辺の数は順に2と1である。全正頂点を基準にすれば、そのような辺の両端は相互に正で他の全点への符号が一致する。全正二点の組のほかには、$\delta=+1$ での $z$ と $x=0$ の組だけが該当する。実際、列どうしの四点への符号は全て異なり、四点および $z$ の負の隣接先は列のみに、列の負の隣接先は四点および $z$ のみにある。三つの非零指標が同時に $-1$ となる $x$ はない。\QED
+
+\loc{どの閉路を比較しているか}
+$W_+$ と $W_-$ は六点を共有する。$z$ を通らない閉路は列の付け替えで一括して対応し、$z$ を通る残りの変化分は上の対合で消える。ここでいうブロックは誘導部分グラフであり、互いに素という条件は課していない。
+\newpage
+\renewcommand{\topic}{02 \quad 行と列で閉路を分類する}
+\heading{長方形を一回反転しても全長が保たれる}
+\loc{2　盤面に一つの頂点を加える}
+$h\times h$ の盤面を $B$ とする。$q=h^2$ とし、盤面の二点は同じ行または同じ列のときに限り負辺で結ぶ。この負辺グラフを $R$ とする。さらに $r$ 個の全正頂点と一つの頂点 $z$ を置き、$n=q+r+1$ とする。$z$ とマス $v$ の辺にだけ可変符号 $s_v$ を与える。次の二整数を考える。
+\[
+ t=\#\{v:s_v=-1\},\quad
+ d=\#\{uv\in E(R):s_u\ne s_v\}.
+\]
+\textbf{主張。} $(t,d)$ が等しければ負閉路数ベクトルは全成分で一致する。$t$ を固定すると、$b_3$ の一致だけでこの条件を判定できる。
+
+\textbf{証明。} $z$ を通らない閉路は固定される。$z$ を通る $j$ 閉路から $z$ を除くと、その両隣を結ぶ長さ $j-2$ の単純路になる。異なる二点 $u,v$ に対し、そのような道の符号和を $L_j(u,v)$ とする。$s_p=1$ として全正頂点 $p$ も含めれば、$z$ を通る閉路の符号和は
+\[
+ \sum_{\{u,v\}\subseteq V\setminus\{z\}}s_us_vL_j(u,v)
+\]
+である。端点を順序なしで取り、道は一方向だけ数える。行・列の独立な置換、転置、全正頂点の置換は $z$ を除いた符号付きグラフを保つ。従って $L_j$ は次の各行で一定となる。
+\[
+\begin{array}{l|l}
+\text{二端点の種類}&\sum s_us_v\\\hline
+\text{盤面の同じ行または列}& |E(R)|-2d\\
+\text{盤面の異なる行かつ異なる列}&
+ ((q-2t)^2-q)/2-|E(R)|+2d\\
+\text{盤面と全正頂点}&r(q-2t)\\
+\text{全正頂点どうし}&\binom r2
+\end{array}
+\]
+よって任意の長さで符号和が一致する。全閉路数は共通なので負閉路数も一致する。$z$ を通る負三角形だけを数えると $|E(R)|+t(q+r-t)-2d$ となり、後半も従う。\QED
+
+\loc{局所操作}
+$s$ の各行の和を $\rho_i$、各列の和を $\kappa_j$ とすると、各線で正負の個数を掛けて
+\[
+ d=\frac{h^3}{2}-\frac14\left(\sum_i\rho_i^2+\sum_j\kappa_j^2\right).
+\]
+従って任意の二行と二列の四隅で
+\[
+ \begin{pmatrix}+&-\\-&+\end{pmatrix}\longleftrightarrow
+ \begin{pmatrix}-&+\\+&-\end{pmatrix}
+\]
+と交換できる。$t$ と $d$ は保たれる。他の長方形の混合差分は変化してよく、操作を任意回合成しても負閉路数は全て保存される。切替同型の分離は別に行う。
+
+\newpage
+\renewcommand{\topic}{03 \quad 多重度の有限下界}
+\heading{切替同型を除いても残る配置数}
+\loc{3　盤面の構成による二つの下界}
+$h\ge8$ とする。$z$ を固定する切替同型を考える。残りの $q+r$ 点で切替が非定数なら、切替の小さい側の点数 $a$ に対し、負辺数の保存には切断上に $a(q+r-a)/2$ 本の負辺が必要である。しかし最大次数は $2h-2<(q+r)/4$ なので不可能である。従って残りの点の切替符号は一定となる。
+
+盤面の最大クリークは負辺グラフの行と列に限る。同じ行の二点に隣接する第三点は同じ行にあるからである。これらのクリークの交わり方から、盤面の置換は行・列の置換と転置に限られる。全正頂点どうしの置換は盤面に作用しない。$z$ の符号も考えると $z$ 固定時の配置は高々 $4(h!)^2$ 個である。一般の場合は、出発側で $z$ に移る点を指定すれば、同じ点を指定した二つの同型を合成して目標側の $z$ を固定できる。従って各切替同型類が含む配置は高々 $4n(h!)^2$ 個である。
+
+\textbf{指定したベクトルを持つ族。} $h$ を偶数とし、各行と各列の正負を同数にする。上半分の各行を均衡させた行列を列和ベクトルごとに分け、各個数を $a_v$ とする。同じ列和を持つ二枚の片方を符号反転して下半分に置ける。従って配置数は
+\[
+ \sum_v a_v^2\ \ge\ \frac{\binom{h}{h/2}^h}{(h/2+1)^h}.
+\]
+$h$ を $\sqrt{n-1}$ 以下の最大偶数とすれば $r=O(h)$ であり、上の同型類の大きさを差し引いても、この族だけで $\dlog M_n\ge n-O(\sqrt n\log n)$ を得る。各行と各列が均衡した一例は四つの同じ大きさの正方形を市松状に塗って得られる。
+
+\textbf{全ての $n\ge290$。} 今度は $h=\floor{\sqrt{n-1}}$ とし全 $2^{h^2}$ 配置を使う。各行・列の異符号対は高々 $h^2/4$ なので、$d\le h^3/2$。第2節によると
+\[
+ M_n\ge\frac{2^{h^2}}{4n(h!)^2(h^2+1)(\lfloor h^3/2\rfloor+1)} .
+\]
+分母で $n$ を $(h+1)^2$、最後の因子を $h^3/2+1$ に増やした下界を $2^{(h+1)^2/2}$ で割って $D_h$ とする。$D_{17}>1.45$ は整数の比較で確かめられる。分母のうち $(h+1)^2,(h^2+1),(h^3/2+1)$ の増加倍率の積は $(1+1/h)^7$ 以下なので、
+\[
+ \frac{D_{h+1}}{D_h}\ge
+ \frac{2^{h-1/2}}{(h+1)^2(1+1/h)^7}>1\qquad(h\ge17).
+\]
+右辺は $h=17$ で1より大きく、以後単調増加する。ゆえに $M_n\ge2^{n/2}$ である。
+
+\newpage
+\renewcommand{\topic}{04 \quad 全長への補間}
+\heading{負辺の頂点被覆から全長を復元する}
+\loc{4　切替同型でない具体例と、一般の補間定理}
+第2節の $h=4,r=0$ で、$z$ から各マスへの負符号を1とする。次の二配置は第1・3行と第1・3列の交換で移り合う。
+\[
+ A=\begin{pmatrix}0&0&1&1\\0&0&1&1\\1&1&0&0\\1&1&0&0\end{pmatrix},
+ \qquad B=\begin{pmatrix}1&0&0&1\\0&0&1&1\\0&1&1&0\\1&1&0&0\end{pmatrix}.
+\]
+四隅の和が奇数となる長方形は0個から16個に変わる。第2節より $K_{17}$ の全15成分は等しい。分離には $h\ge8$ の議論を使わず、各辺を含む負三角形数を数える。6個となる辺はちょうど $z$ の接続辺である。従って $z$ は固定される。$zuv$ が負となる $uv$ を結んだグラフの4点クリーク数は順に8と0である。これらの小さい有限計算は添付コードで全件を調べている。
+
+\loc{補間定理}
+以下、負辺グラフ $H$ に大きさ $k$ の頂点被覆 $S$ があるとする。すなわち $S$ の外の辺は全て正である。$1\le k$、$3k\le n$ とする。このとき
+\[
+ \boxed{\quad (n-j)!\,b_j=Q(j)\quad(2k<j\le n),\qquad \deg Q\le k-1.\quad} \tag{1}
+\]
+特に $b_3,\ldots,b_{3k}$ が一致すれば全長で一致する。また $(j-2k-1)!\mid b_j$ が $j>2k$ で成立する。
+
+\textbf{証明。} $P_{e,p}$ を $H$ の辺部分集合のうち、合計 $e$ 辺、正の長さの道 $p$ 本の頂点素な和となるものの数とし、$Z_j$ は $H$ の普通の $j$ 閉路数とする。辺符号 $1-2\one_{uv\in H}$ の積を展開し、閉路の符号を1から引いて2で割ると
+\[
+ b_j=(-2)^{j-1}Z_j+
+ \sum_{e,p\ge1,\ e+p\le j}(-2)^{e-1}2^{p-1}(j-e-1)!
+ \binom{n-e-p}{j-e-p}P_{e,p}. \tag{2}
+\]
+実際、閉路全体を選ぶ場合を除くと選ばれた辺は道の森になる。追加頂点を選び、各道を向き付けて縮約し、巡回順を選び、反転の重複を2で割るとこの係数を得る。
+
+道の森または閉路の各辺は $S$ に接し、各点で次数は高々2なので $e\le2k$、$Z_j=0$（$j>2k$）。さらに各道が $S$ の点を一つ以上使うので $p\le k$。$j>2k$ で (2) に $(n-j)!$ を掛けると、階乗と二項係数は
+\[
+ (n-e-p)!\prod_{i=1}^{p-1}(j-e-i)
+\]
+になる。$e<j<e+p$ のときも積が零なので式は正しい。これで (1) が従う。$2k+1$ から $3k$ までの相異なる $k$ 点が多項式を決める。整除性は (2) の $(j-e-1)!$ から従う。\QED
+
+\loc{整数による復元}
+実際の検算では $c_j=(n-j)!b_j$ と置き、$j>3k$ に対して
+$c_j=\sum_{i=1}^k(-1)^{i+1}\binom ki c_{j-i}$ を用いた。これは $k$ 階差分が零になることから従い、補間点での丸めを必要としない。
+\newpage
+\renewcommand{\topic}{05 \quad 全長の相殺を実現する層}
+\heading{多数の長方形を同時に動かす}
+\loc{5　短いベクトルの値域と、複数ブロックの相殺}
+$w_j=(\max\{0,j-2k-1\})!$ とおく。$K_n$ の $j$ 閉路の総数は $\binom nj(j-1)!/2$ なので (1) と整除性から、頂点被覆の条件を満たす全配置のベクトルは高々
+\[
+ L(n,k)=\prod_{j=3}^{3k}\left(1+\left\lfloor
+ \frac{\binom nj(j-1)!}{2w_j}\right\rfloor\right) \tag{3}
+\]
+通りである。$k\sim c n/\dlog n$（定数 $c>0$）なら
+\[
+ \dlog L(n,k)\le \sum_{j=3}^{3k} j\dlog n-
+ \sum_{u=0}^{k-1}\dlog(u!)+O(k)
+ =(4+o(1))k^2\dlog n. \tag{4}
+\]
+ここで $\sum_{u<k}\dlog(u!)=\tfrac12 k^2\dlog k+O(k^2)$ は対数の和を積分と比較すればよい。全切替と頂点置換による一つの同型類は高々 $U_n=2^{n-1}n!$ 個のラベル付き符号付けを含む。
+
+\loc{前稿の $K_9$ を使い続ける場合}
+$k$ は4の倍数とする。$S$ を四点ずつに分けて各組を $x\in\F^2$ で添字付けする。外に全正二点と二列 $C,D$ を置き、その他の外の点を $v_j$ とする。第 $i$ 組から $C,D,v_j$ への符号を順に
+\[
+ (-1)^{x_1},\qquad (-1)^{x_2},\qquad
+ (-1)^{x_1+x_2+w_{ij}}
+\]
+とし、指定のない辺は正とする。各 $(i,j)$ で第 $i$ 組と固定四点と $v_j$ を合わせた $K_9$ が一つできる。$w_{ij}=0\to1$ による局所変化は、長さ3から9の順に
+\[
+ (0,0,0,-48,-96,96,384).
+\]
+これは指標ラベルの長方形で混合差分を一回変える操作である。
+
+$D=k(n-k-4)/4$ 個のビットの重みを $\lfloor D/2\rfloor$ に固定する。すると局所変化は全長で相殺する。異なる九点集合の共通部分には可変辺がないので、符号が変わった閉路を重複して数えることもない。ただし九点集合をまたぐ閉路は残る。そこで各語を $b_3,\ldots,b_{3k}$ で分類する。同じ部分に属する語どうしは (1) により、残る閉路も各長さで総和が一致する。
+
+従って同じベクトルを持つ類が少なくとも $\binom{D}{\lfloor D/2\rfloor}/(L(n,k)U_n)$ 個ある。$k\sim n/(32\dlog n)$ とすれば
+\[
+ \liminf_{n\to\infty}\frac{\dlog n}{n^2}\dlog M_n\ \ge\ \frac{1}{256}.
+\]
+この証明では重み一定の層をさらに分ける。任意の二ビット交換だけで全体が保存されるとは限らない。二語の差の台が大きい場合も、全ての $j$ で、各九点集合内の変化の合計と、どの九点集合にも収まらない閉路の変化の合計とがそれぞれ零になる。
+\loc{係数の計算}
+$\dlog\binom{D}{\lfloor D/2\rfloor}\ge D-\dlog(D+1)$ であり、$\dlog U_n=O(n\log n)$ だから $k\sim c n/\dlog n$ のとき残る係数は少なくとも $c/4-4c^2$ であり、$c=1/32$ で最大になる。
+\newpage
+\renewcommand{\topic}{06 \quad 自由な交差符号と指標展開}
+\heading{長い閉路を予測するための短いデータ}
+\loc{6　交差符号を自由にした下界}
+まず $S$ と外部との間だけを任意に符号付けし、両側の内部を全正とする。$2^{k(n-k)}$ 通りに対して (3) を使えば
+\[
+ M_n\ \ge\ \frac{2^{k(n-k)}}{U_n L(n,k)} .
+\]
+$k\sim n/(8\dlog n)$ とすれば、(4) から漸近係数は $1/8-4/64=1/16$ 以上になる。例として $n=2500,k=25$ の右辺は $2^{3904}$ 以上である。この段階まで確率的な仮定はない。
+
+\loc{ランダムな辺の集合を固定して閉路を数える}
+さらに改善するため、今度は $S$ の内部も含め、$S$ に接する辺の符号を全て独立一様に選ぶ。外部 $T$ の $N=n-k$ 点の間だけ正に固定する。以下 $n\ge4k$ とする。閉路の符号和 $V_j=\binom nj(j-1)!/2-2b_j$ を
+\[
+ V_j=\sum_H M_j(H)\chi_H,\qquad
+ \chi_H=\prod_{e\in H}\sigma_e
+\]
+と書く。ここで $H$ は一つの閉路で使われるランダム辺の集合で、$M_j(H)$ はこの集合をちょうど $H$ とする閉路数である。空集合の寄与は既知の定数である。
+
+$s=|H|>0$ とする。閉路全体が $H$ なら $s=j\le2k$、$M_j(H)=1$。それ以外では $H$ は両端が $T$ にある $p$ 本の道からなり、使う $S,T$ の点数を $a,b$ とすれば $a+b=s+p$、$p\le a\le\min(k,s)$ となる。使ってよい追加頂点は $T$ に限られるから、$j>s$ に対して
+\[
+ M_j(H)=2^{p-1}(j-s-1)!\binom{N-b}{j-s-p}
+ \le 2^k n^{j-s}. \tag{5}
+\]
+不可能な選択の二項係数は零とする。上界には、$j\ge s+p$ の場合に $(j-s-1)!/(j-s-p)!\le n^{p-1}$ を用いた。閉路全体の場合も同じ上界が成立する。
+
+\loc{ランダムな辺を多く含む項の二乗平均}
+$E_{j,r}=\sum_{|H|\ge r} M_j(H)\chi_H$ とおく。$r\ge1$ のとき、異なる辺集合に対応する符号積は直交する。各係数の最大値と全閉路数の積を使えば
+\[
+ \mathbb E E_{j,r}^2=\sum_{|H|\ge r}M_j(H)^2\le 2^k n^{2j-r}.
+\]
+従って少なくとも全配置の半数で、$3\le j\le3k,\ 1\le r\le2k$ に対し同時に
+\[
+ |E_{j,r}|\le 4k\,2^{k/2} n^{j-r/2}. \tag{6}
+\]
+二乗にマルコフの不等式を適用すると、各組の違反確率は高々 $1/(16k^2)$ であり、組数は $6k^2$ 以下である。次節では (6) を満たす配置だけを数える。
+
+\newpage
+\renewcommand{\topic}{07 \quad 漸近下界の改良}
+\heading{予測誤差で値域をさらに絞る}
+\loc{7　次数と階乗の効果を分ける}
+$r\ge1$ を固定し $A=\min(k,r)$ とする。既知の空集合の項を除いた符号和を $Y_\ell=V_\ell-M_\ell(\varnothing)$ と書く。$r\le\ell\le3k$、$\ell\ge3$ なら、$0<s<r$ の各項は (5) によって
+\[
+ (N-\ell+A)! M_\ell(H)
+ =2^{p-1}(N-b)!\prod_{i=1}^{p-1}(\ell-s-i)
+   \prod_{i=a+1}^{A}(N-\ell+i).
+\]
+次数は $p-1+A-a\le A-1$ である。積が空の場合は1とする。従って
+$(N-\ell+A)!(Y_\ell-E_{\ell,r})$ は $\ell$ の次数 $A-1$ 以下の一つの多項式と一致する。
+
+$j-A\ge\max\{3,r\}$ とする。$A$ 階前進差分が零になることから、直前 $A$ 個の値に基づく予測を
+\[
+ \widehat Y_j=\sum_{i=1}^A(-1)^{i+1}\binom Ai
+       \frac{(N-j+i+A)!}{(N-j+A)!}\,Y_{j-i}
+\]
+と置く。空集合は既知なので、これまでの負閉路数が決まれば予測値も決まる。$s<r$ の部分は予測誤差から厳密に消える。階乗比は $n^i$ 以下なので (6) から
+\[
+ |Y_j-\widehat Y_j|\le 4k\,2^{k/2+A} n^{j-r/2}. \tag{7}
+\]
+$j=3,4$ は総数で抑え、$j\ge5$ では次の選択で常に上の条件が成立する。
+\[
+ r_j=\begin{cases}
+ \lfloor j/2\rfloor & 5\le j\le2k,\\
+ j-k & 2k<j\le3k.
+ \end{cases}
+\]
+前の値が決まったとき、$Y_j$ の可能な値は (7) の区間内にあり、相異なる値は $2w_j$ 以上離れる。ここで $w_j$ は第5節の階乗である。$n^{j-r_j/2}\ge w_j$ だから、可能数の底2の対数は
+$(j-r_j/2)\dlog n-\dlog w_j+O(k)$ 以下となる。各段階でこの上界を加え、$k\sim c n/\dlog n$ とすると、(6) を満たす配置でのベクトル総数の底2の対数は高々
+\[
+ \left(\underbrace{\tfrac32}_{j\le2k}
+      +\underbrace{\tfrac74}_{2k<j\le3k}
+      -\underbrace{\tfrac12}_{\text{階乗}}+o(1)\right)k^2\dlog n
+ =\left(\tfrac{11}4+o(1)\right)k^2\dlog n.
+\]
+$j>3k$ は (1) から決まる。少なくとも $2^{k(n-k)+\binom k2-1}$ 個の符号付けが残るので、$U_n$ でさらに割ると、$c=2/11$ で
+\[
+ \boxed{\displaystyle \dlog M_n\ge
+ \left(\frac{1}{11}-o(1)\right)\frac{n^2}{\dlog n}.}
+\]
+{\small\color{muted}これは多重度の存在下界である。最大値の決定や、この大きさの族を効率よく列挙する方法までは含まない。}
+\end{document}
