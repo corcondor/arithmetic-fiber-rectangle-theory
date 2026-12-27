@@ -1,0 +1,136 @@
+{
+  "I-III": {
+    "purity": "3/8",
+    "T2_T3": [
+      0,
+      12
+    ],
+    "noise": "507/256",
+    "extra_loss": "1/112"
+  },
+  "IV-VI": {
+    "fiber_value": [
+      26,
+      110,
+      336,
+      840,
+      1440,
+      1264
+    ],
+    "vertices_in_seven": [
+      1,
+      2
+    ],
+    "corners": [
+      26,
+      26,
+      24,
+      26
+    ]
+  },
+  "VIII": {
+    "necklaces": 108,
+    "first_three": [
+      1860,
+      3661,
+      339
+    ]
+  },
+  "XVII": [
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      7,
+      1
+    ]
+  ],
+  "XVIII": {
+    "columns": 36,
+    "common_ncv": [
+      3076,
+      214824,
+      10600960,
+      271427584
+    ],
+    "extra": [
+      3,
+      5
+    ],
+    "distinct_pair_count_profiles": 1,
+    "J_left_right_both_disagree": [
+      [
+        3,
+        6,
+        6,
+        4,
+        4
+      ],
+      [
+        5,
+        6,
+        6,
+        6,
+        0
+      ]
+    ]
+  },
+  "m=2": {
+    "classes_after_each_test": [
+      2,
+      1
+    ],
+    "patterns_per_class": 8,
+    "dependent_four_sets": 1
+  },
+  "m=3": {
+    "classes_after_each_test": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "patterns_per_class": 16,
+    "dependent_four_sets": 14
+  },
+  "positive_completion": [
+    {
+      "K5_4": [
+        36,
+        104,
+        192
+      ],
+      "K9": [
+        30,
+        168,
+        708,
+        2480
+      ],
+      "disagree": 0
+    },
+    {
+      "K5_4": [
+        36,
+        104,
+        192
+      ],
+      "K9": [
+        30,
+        168,
+        708,
+        2432
+      ],
+      "disagree": 4
+    }
+  ]
+}

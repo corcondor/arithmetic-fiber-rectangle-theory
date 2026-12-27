@@ -1,0 +1,21 @@
+K(5,4), b4,b6,b8 for all 16 words: Counter({(36, 104, 192): 16})
+K9, f(0)=0, word 0000 b3 through b9 (30, 168, 708, 2480, 6480, 11232, 9888)
+K9, f(0)=0, word 0100 b3 through b9 (30, 168, 708, 2432, 6384, 11328, 10272)
+K9, f(0)=0, word 0010 b3 through b9 (30, 168, 708, 2432, 6384, 11328, 10272)
+K9, f(0)=0, word 0110 b3 through b9 (30, 168, 708, 2480, 6480, 11232, 9888)
+K9, f(0)=0, word 0001 b3 through b9 (30, 168, 708, 2432, 6384, 11328, 10272)
+K9, f(0)=0, word 0101 b3 through b9 (30, 168, 708, 2480, 6480, 11232, 9888)
+K9, f(0)=0, word 0011 b3 through b9 (30, 168, 708, 2480, 6480, 11232, 9888)
+K9, f(0)=0, word 0111 b3 through b9 (30, 168, 708, 2432, 6384, 11328, 10272)
+K 9 base b3,...,b6 [30, 168, 708, 2480] distribution of b6(0)-b6(f) [(0, 4), (48, 4)]
+all 8 normalized words PASS
+K 17 base b3,...,b6 [252, 3192, 35112, 363104] distribution of b6(0)-b6(f) [(0, 8), (480, 56), (576, 56), (672, 8)]
+all 128 normalized words PASS
+q = 4 plane-preserving permutations: 24
+q = 8 plane-preserving permutations: 1344
+marked example K(5,10) classes 2
+marked example K(9,18) classes 16
+marked example K(17,31) classes 2048
+marked example K(33,53) classes 67108864
+marked example K(65,92) classes 144115188075855872
+PASS

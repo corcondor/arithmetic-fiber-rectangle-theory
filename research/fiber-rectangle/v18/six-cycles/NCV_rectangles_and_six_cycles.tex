@@ -1,0 +1,154 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,geometry,xcolor,fancyhdr,booktabs,hyperref}
+\geometry{left=22mm,right=22mm,top=23mm,bottom=24mm,headheight=17pt,headsep=7mm,footskip=11mm}
+\setmainfont{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142E49}
+\definecolor{teal}{HTML}{086866}
+\definecolor{muted}{HTML}{445E75}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={長方形の混合差分と負6閉路数}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink} 算術繊維長方形論 \enspace / \enspace 第XVIII部からの展開}
+\rhead{\small\sffamily\color{teal}\topic}
+\lfoot{\small\sffamily\color{muted} 研究ノート \enspace 2026.12.28 \enspace ｜ \enspace 未査読・Lean未形式化}
+\rfoot{\small\sffamily\color{ink}\thepage\ / 3}
+\setlength\parindent{0pt}\setlength\parskip{4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\linespread{1.12}\raggedbottom
+\newcommand{\heading}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{27}\selectfont #1\par}\vspace{2mm}}
+\newcommand{\loc}[1]{\par\vspace{1.5mm}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\bp}{\boldsymbol b}
+\newcommand{\Aff}{\mathrm{Aff}}
+\newcommand{\AGL}{\mathrm{AGL}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\topic}{01 \quad 四列の積が復元する情報}
+\begin{document}
+\heading{長方形の混合差分と負6閉路数}
+同じ符号行列を完全二部グラフとして読むと、全ての負閉路数から交換パターンが消える。ところが両側の頂点どうしを正辺で結ぶと、ある正規化のもとで、負6閉路数の減少量は混合差分が非零の長方形の重み付き個数に等しい。まず二部グラフで、どれだけの配置が同じ観測値を与えるかを求める。
+
+\loc{1　指標に一行を加える}
+$m\ge2$、$G=\F^m$、$q=2^m$ とする。行は $G\cup\{*\}$、列は各 $\lambda\in G$ を $c_\lambda\ge1$ 本ずつとし、列の総数を $n=\sum_\lambda c_\lambda$ とする。各ラベルでは一方の型だけを用いる。関数 $f:G\to\F$ に対して
+\[
+  T_\lambda(*)=1,\qquad T_\lambda(x)=(-1)^{f(\lambda)+\lambda\cdot x}\quad(x\in G).
+\]
+符号付き $K_{q+1,n}$ の単純無向 $j$ 閉路のうち、辺符号の積が負となるものの個数を $b_j$ とする。切替同型とは、頂点ごとに選んだ符号を接続辺に掛け、頂点を付け替える操作で移り合うことである。
+
+\textbf{全ての $f$ が同じ負閉路数ベクトルを与える。}
+これは第XVIII部補論§5の対合から従う。$*$ を通らない閉路では各列の符号因子が二乗で消える。$*$ の両隣が同じラベルでも同様である。異なるラベル $\lambda,\mu$ なら $(\lambda+\mu)\cdot u=1$ となる $u$ をこの組ごとに決め、閉路中の普通の行を全て $x\mapsto x+u$ で移す。符号は反転し、長さと列は保存される。従って各長さで、この部分の正負は同数となる。
+
+\loc{2　列のラベルを忘れても残る量}
+相異なる四ラベルの集合 $P$ から各一本を取り、四列の積の和の絶対値を測る。
+\[
+ J_f(P)=\left|\sum_{y\in G\cup\{*\}}\prod_{\lambda\in P}T_\lambda(y)\right|
+ =\begin{cases}
+  1 & \sum_{\lambda\in P}\lambda\ne0,\\
+  q+(-1)^{\sum_{\lambda\in P} f(\lambda)} & \sum_{\lambda\in P}\lambda=0.
+ \end{cases} \tag{1}
+\]
+右辺は指標和で得られる。各行の反転は四乗になり、列の反転は絶対値で消える。四点の和が零となるのは、四点がアフィン平面 $P=\{z,z+a,z+b,z+a+b\}$ を作るときである。以後、これを長方形と呼ぶ。$a,b$ は一次独立とし、同じ四点集合は一回だけ数える。
+\[
+ R_f(P)=\sum_{\lambda\in P}f(\lambda)\pmod2\quad\in\{0,1\}.
+\]
+$q\ge4$ なので、$1,q-1,q+1$ は相異なる。式 (1) は長方形の位置とその混合差分を同時に復元する。これは行と列を二つずつ取る符号行列の4閉路とは区別する。
+\loc{最小例　同じ閉路数を持つ二配置}
+$m=2$ で各ラベルを一本ずつ使う。左は $f=0$、右は $01$ の値だけを反転した場合である。
+\[
+\begin{array}{c|rrrr}
+ &00&01&10&11\\\hline
+ *&+&+&+&+\\
+ 00&+&+&+&+\\
+ 01&+&-&+&-\\
+ 10&+&+&-&-\\
+ 11&+&-&-&+
+\end{array}
+\qquad\qquad
+\begin{array}{c|rrrr}
+ &00&01&10&11\\\hline
+ *&+&+&+&+\\
+ 00&+&-&+&+\\
+ 01&+&+&+&-\\
+ 10&+&-&-&-\\
+ 11&+&+&-&+
+\end{array}
+\]
+四列の積は左で全て正、右で特別な行だけが正である。従って (1) は $5$ と $3$ になる。
+\vfill
+{\small\color{muted}出発点　\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/73220a0ca5e25ff9d193ccc717a6f6e960e04b63/research/fiber-rectangle/v18/characters.tex}{第XVIII部補論「三つのマッチングと閉路から見えない交換」§§5–6}。以下では全ラベルを使う上の族だけを扱う。}
+\newpage
+\renewcommand{\topic}{02 \quad 切替同型類の数}
+\heading{少数の列に重複度を持たせる}
+\loc{3　任意の列置換まで含めた判定}
+$n\ne q+1$ と仮定する。二部の大きさが違うので行と列は入れ替わらない。$H$ を重複度 $c_\lambda$ を保つ $G$ 上の可逆アフィン変換の群とする。このとき
+\[
+  \boxed{\quad T(f)\sim_{\rm sw} T(g)
+  \quad\Longleftrightarrow\quad
+  \exists\phi\in H,\quad f+g\circ\phi\in\Aff(G,\F).\quad} \tag{2}
+\]
+\textbf{必要性。} 列全体の符号を除いた一致関係は切替同型で保たれる。異なるラベルは異なる型を与えるので、切替同型は本数を保つラベル置換 $\phi$ を誘導する。(1) より $\phi$ は長方形を長方形に移す。特に $\{0,x,y,x+y\}$ に適用すると
+\[
+ \phi(x+y)+\phi(0)=\bigl(\phi(x)+\phi(0)\bigr)+\bigl(\phi(y)+\phi(0)\bigr).
+\]
+$x=0$、$y=0$、$x=y$ でもこれは自明である。従って $\phi$ はアフィンである。さらに (1) より $f+g\circ\phi$ の全ての混合差分が零となる。同じ加法性の議論でこの関数もアフィンである。
+
+\textbf{十分性。} $\phi(\lambda)=A\lambda+b$、$g(\phi(\lambda))+f(\lambda)=d+u\cdot\lambda$ とする。列を $\phi$ で移し、$*$ を固定し、普通の行 $x$ を $y=A^{-\mathsf T}(x+u)$ に移す。移した先のビットは
+\[
+ g(\phi(\lambda))+\phi(\lambda)\cdot y
+ = f(\lambda)+\lambda\cdot x+d+b\cdot y .
+\]
+末尾の二項は行だけで決まるので行反転で消せる。これで (2) が従う。
+
+\loc{4　同じ負閉路数ベクトルの下に何類あるか}
+全て一本なら $n=q$ で、求める数は関数空間をアフィン関数で割った集合に対する $\AGL(m,2)$ の軌道数である。従って少なくとも $2^{q-m-1}/|\AGL(m,2)|$ 類ある。アフィン関数を足す自由度と、入力ラベルを置換する自由度の両方を数える必要がある。
+
+次に $0,e_1,\ldots,e_m$ の本数だけを順に $2,3,\ldots,m+2$ とし、他は全て一本とする。$H$ はアフィン標構の各点を固定するため恒等群になる。よって
+\[
+ \boxed{\displaystyle K_{q+1,\ q+\binom{m+2}{2}}\ \text{上で、同一ベクトルを持つこの族はちょうど}\ 2^{q-m-1}\ \text{類。}}
+\]
+例えば $m=5$ では $K_{33,53}$ 上の $67{,}108{,}864$ 類である。毎回 $f(0)=f(e_1)=\cdots=f(e_m)=0$ に一意に正規化でき、残りの $q-m-1$ ビットが自由に選べる。
+
+\textbf{復元に十分な長方形。} 重み2以上の各 $x$ で、$x_i=1$ となる添字を一つ決める。正規化後は、$\{0,e_i,x+e_i,x\}$ の混合差分が $f(x)+f(x+e_i)$ になる。重みの小さい順に読めば、ちょうど $q-m-1$ 個の二値観測で配置を復元できる。類数からこれより少ない二値観測では足りない。
+\loc{各ラベル一本でも指数的に増える}
+$n=q$ の類数を $B_m$ とする。恒等でないアフィン置換は固定点が高々 $q/2$ 個なので、長さ1も含む巡回置換の個数は高々 $3q/4$ 個である。$f\circ\phi+f=\ell$ は、アフィン関数 $\ell$ を固定するごとに各巡回置換の最初の値だけで決まる。$\ell$ の選択数はアフィン関数で割る際の因子と相殺する。固定点数の群平均を取ると
+\[
+  D_m\le B_m\le D_m+2^{3q/4},\qquad D_m=\frac{2^{q-m-1}}{|\AGL(m,2)|}.
+\]
+$|\AGL(m,2)|\le 2^{m^2+m}$ なので $B_m/D_m\to1$ である。この族の類数の底2の対数を全頂点数 $2q+1$ で割った値は $1/2$ に収束する。
+\newpage
+\renewcommand{\topic}{03 \quad 完全グラフにした場合}
+\heading{負6閉路数が混合差分を数える}
+各ラベル一本に戻し、$f(0)=0$ とする。第1節の代表で、行どうしと列どうしを全て正辺で結ぶ。こうして得る符号付き $K_{2q+1}$ を $S_f$ と書く。正辺を加える前の代表の選択は重要である。
+
+\loc{5　最初に変わる長さと変化量}
+$\mathcal P$ は $G$ の全ての長方形の集合とする。$j=3,4,5$ では $b_j(S_f)=b_j(S_0)$ であり、
+\[
+ \boxed{\displaystyle b_6(S_0)-b_6(S_f)
+       =6q\sum_{P\in\mathcal P}(1+\one_{0\in P})\,R_f(P).} \tag{3}
+\]
+従って $b_6(S_f)=b_6(S_0)$ であることと $f$ が線形であることは同値である。線形のときは普通の行の平行移動だけで $S_0$ に戻る。式 (3) は基準との比較であり、任意の二つの非線形関数の識別までは主張しない。
+
+\textbf{証明。} 頂点を普通の $q$ 行と、$*$ を含む $q+1$ 列に分け直す。各側の辺は全て正で、$*$ はラベル $0$ の列のもう一本のコピーになる。列頂点 $i$ のラベルを $\lambda_i$ とし、いったん各列に独立な変数 $s_i=\pm1$ を置き、交差辺の符号を $s_i(-1)^{\lambda_i\cdot x}$ とする。最後に $s_i=(-1)^{f(\lambda_i)}$ を代入する。
+
+長さ $j$ ごとの閉路の符号和を $s_i$ の多重線形式として見る。一つの閉路の積に残るのは普通の行にちょうど一回接する列であり、その集合を $I$ とする。交差辺数は偶数なので $|I|$ は偶数である。さらに $|I|$ 列のほかに少なくとも $|I|/2$ 行が必要である。普通の行を一斉に平行移動すると、$\sum_{i\in I}\lambda_i\ne0$ の項は符号反転で相殺される。二列で残るのはラベル0の二本だけで、代入後の積は常に1である。これで $j\le5$ が従う。
+
+$j=6$ で新しく残るのは、相異なる四ラベルの和が零となる場合だけである。四列と二行を使い、列どうしの二辺は完全マッチングを作る。選び方は3通り。二行を介して列を結ぶ組分けは、閉路を連結にするため、残る2通りから選ぶ。両組のラベル和は共通の $v\ne0$ である。行の割当ての符号和は
+\[
+ \sum_{x\ne y}(-1)^{v\cdot x+v\cdot y}
+ =\left(\sum_x(-1)^{v\cdot x}\right)^2-q=-q .
+\]
+組分けを二つ固定すれば、二組への行の割当ては各無向閉路を一度ずつ数える。従って四列積の係数は $-6q$ である。負閉路数は全閉路数から符号和を引いた半分なので、四列積が $+1$ から $-1$ に変わると負閉路数が $6q$ 減る。ラベル0を含むときだけ列の選び方が二通りある。これで (3) が従う。
+
+\loc{6　具体例と直接検算}
+$q=4$ で $f=0$ と $f=\one_{\{01\}}$ を比較する。$K_{5,4}$ では両方とも $(b_4,b_6,b_8)=(36,104,192)$ で、四列積の絶対和は $5$ と $3$ に分かれる。$K_9$ では $(b_3,b_4,b_5)=(30,168,708)$ を保ち、$b_6$ は $2480$ から $2432$ に減る。添付コードは $K_9$ の8配置と $K_{17}$ の128配置で、単純閉路の直接列挙により (3) を照合する。
+\[
+\begin{array}{c|c|r|r}
+  & (b_3,b_4,b_5) & b_6(S_0)-b_6(S_f)&\text{配置数}\\\hline
+ K_9 &(30,168,708)&0,\ 48&4,\ 4\\
+ K_{17}&(252,3192,35112)&0,\ 480,\ 576,\ 672&8,\ 56,\ 56,\ 8
+\end{array}
+\]
+{\small\color{muted}表の右二列は同じ順で対応する。配置数は $f(0)=0$ の関数を数えたもので、切替同型類の数とは異なる。}
+\end{document}
