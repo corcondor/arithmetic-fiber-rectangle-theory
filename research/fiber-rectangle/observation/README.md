@@ -1,6 +1,6 @@
 # 観測と情報の消失　算術繊維長方形論 第I〜XVIII部
 
-2026年12月28日　研究ノート ｜ [原稿の総目次](../README.md) ｜ [交換対称性の算術](../v18/README.md) ｜ [検算結果](examples.json)
+2026年12月28日　研究ノート ｜ [図解と読書案内（PDF 4ページ）](guide.pdf) ｜ [原稿の総目次](../README.md) ｜ [交換対称性の算術](../v18/README.md) ｜ [検算結果](examples.json)
 
 **負閉路を全ての長さで数えたのに、配置のどこが分からなくなるのか。** [第XVIII部の例と証明](part18.md) では、5行4列の二つの符号表でこの問いを調べる。どちらも負4閉路が36個、負6閉路が104個、負8閉路が192個ある。さらに列を二本ずつ選び、負4閉路の数を列対別に記録しても全て一致する。
 
@@ -72,6 +72,8 @@ $$
 | 整数と情報量 | [Hatcher](https://pi.math.cornell.edu/~hatcher/AT/ATch3.pdf) §3.1 定理3.2 の普遍係数定理、[Shannon](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) の条件付きエントロピー。第XVII〜XVIII部 |
 
 ## 再現と記録
+
+[案内PDFの生成コード](make_guide.py) は Python、ReportLab、PyMuPDF、fontTools、Noto Sans CJK JP を使用する。PDF の下線から原稿と各記録の固定版に移動できる。下記の数学の検算にこれらの追加パッケージは不要。
 
 リポジトリのルートから Python 3.10 以降の標準ライブラリで実行する。差分が空であれば [保存した出力](examples.json) と一致する。
 
