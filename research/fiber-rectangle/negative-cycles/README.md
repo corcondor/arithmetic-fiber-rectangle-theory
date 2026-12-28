@@ -19,6 +19,7 @@ HTML は保存してブラウザで開くと操作できます。公開した記
 | --- | --- | --- |
 | 次元、$h(t)$、量子力学、摂動論、算術の接点 | 指標直交性と基底を得る二段階、符号の演算子表示、縮退のある例、長方形の混合差分が現れる条件 | [着想の経緯](ORIGINS.md)・[頂点を基底にした模型](h_supplement/quantum.pdf)・[横磁場模型](ising/spin.pdf) |
 | Zaslavsky の問6.1・予想6.1 | 正だけ、負だけの追加例。固定した台グラフで独立等確率なら例外率は $2^{-a}$、両符号が高確率で出る必要十分条件はハミルトン閉路数の発散。三状態独立モデルでは主要指数も求めた | [日本語解説](hamilton/README.md)・[反例と頻度の証明](hamilton/frequency.pdf)・[偏った確率](hamilton/bias.pdf) |
+| 予想6.1の例外の個数 | 原文のリスト外で、全て正の最小例は5頂点、全て負は6頂点。三状態を一様に選ぶと、ハミルトン閉路が全て同符号になる条件付き確率は $2^n(2/3)^{\binom n2}$ に漸近。ネックレスに限ると $8(n-2)2^{-n}$ に漸近 | [漸近個数の証明](hamilton/enumeration.pdf)・[全符号の検算](hamilton/small_exceptions.txt)・[8頂点まで](hamilton/exceptions.txt) |
 | 確率 $c/n$ で辺を追加する場合 | ハミルトン閉路を一本置き、符号を等確率で選ぶと両符号が高確率で出る条件は固定した $c>1/2$。境目でも閉路数は有限な分布に収束し、平均は発散する。別の選び方に移す重みは量子状態の平均戻り確率 | [10頁の証明](hamilton/sparse.pdf)・[有限例と確率区間](hamilton/sparse.txt) |
 | 同じ論文の問6.2 | 平衡・反平衡を除く版で差の空間による判定、鋭い最小次数 $\lfloor3n/4\rfloor$、完全多部グラフと二つの完全グラフを結んだ場合の分類 | [証明](hamilton/hosts.pdf)・[少ない符号の本数](hamilton/minority.pdf) |
 | 正負を量子干渉で測る | 正負の本数から戻り確率を求め、全体位相を除く状態識別と区別。横磁場で例外の間の差が出る次数も計算 | [日本語16頁](hamilton/interference.pdf)・[横磁場](hamilton/field.pdf)・[状態の識別](hamilton/copies.pdf) |
@@ -29,7 +30,7 @@ HTML は保存してブラウザで開くと操作できます。公開した記
 | 大きな完全グラフでの限界 | 全長一致かつ初めて区別できる不変多項式の次数が $\lceil n/2\rceil$ の対。合流した二閉路の摂動係数の一般式 | [構成と証明](ising/tails.pdf)・[整数と有理数の検算](ising/tails.txt) |
 | Schaefer–Zaslavsky 第5.5節の比 | 完全二部グラフは一方を固定して2〜4行で1へ、5行以上で0へ。完全グラフでの全長の比は未解決 | [比とグラフの選び方](atlas/README.md)・[原論文第5.5節](https://dlib.si/stream/URN%3ANBN%3ASI%3ADOC-FLBNZGZF/1722aafb-6ba1-4807-8df6-8c905b4c01c4/PDF#page=14) |
 
-[Zaslavsky の原文第6節](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)は「ほとんど」の確率測度を指定していません。例外の列挙を網羅的とする解釈に対する反例と、確率モデルを指定して得た肯定的な結果を分けています。
+[Zaslavsky の原文第6節](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)は「ほとんど」の確率測度を指定していません。リストにない例外があることと、リストに挙がる非平衡ネックレスにも両符号の例があることを[日本語解説の第7節](hamilton/README.md)で分けて説明しました。
 
 ## 長方形を使うと何が測れるか
 

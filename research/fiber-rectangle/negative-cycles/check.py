@@ -60,7 +60,7 @@ def basics():
 
 def cpp(tmp, group, flags):
     checks = {"counts": [(HAM, "bip_min"), (HAM, "all_lengths"), (HAM, "extremal")],
-              "tours": [(HAM, "reconnect")],
+              "tours": [(HAM, "reconnect"), (HAM, "exceptions")],
               "hosts": [(HAM, "dense"), (HAM, "multipartite"), (HAM, "two_cliques")],
               "trees": [(TREES, "check_short"), (TREES, "response")],
               "invariants": [(ISING, "separation"), (ISING, "shortlist"), (ISING, "scalar")]}
@@ -100,6 +100,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hashes", action="store_true", help="check both manifests")
     parser.add_argument("--python", action="store_true", help="run standard-library checks")
+    parser.add_argument("--exceptions", action="store_true", help="direct labelled census through order six")
     parser.add_argument("--sparse", action="store_true", help="polynomial bounds for sparse hosts")
     parser.add_argument("--spin", action="store_true", help="spin, tails and invariant checks")
     parser.add_argument("--page", action="store_true", help="test the HTML logic with Node.js")
@@ -109,12 +110,14 @@ def main():
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
     opt = parser.parse_args()
-    defaults = not any([opt.hashes, opt.python, opt.sparse, opt.spin, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
+    defaults = not any([opt.hashes, opt.python, opt.exceptions, opt.sparse, opt.spin, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
     if opt.hashes or defaults or opt.all:
         hashes(ROOT)
         hashes(ATLAS)
     if opt.python or defaults or opt.all:
         basics()
+    if opt.exceptions or opt.all:
+        compare(HAM, "small_exceptions", PY + ["small_exceptions.py"])
     if opt.sparse or opt.all:
         compare(HAM, "sparse", PY + ["sparse.py"])
     if opt.spin or opt.all:
