@@ -1,0 +1,12 @@
+K5 n m 5 10 independent checks 5 square rank 5 max size 4 distance to bipartite 4 sectors by order {4: 31}
+K6 n m 6 15 independent checks 9 square rank 9 max size 4 distance to bipartite 6 sectors by order {5: 62, 6: 1}
+K6 rows in lexicographic edge order [102, 170, 306, 549, 1065, 2097, 4169, 8273, 16529] [102, 204, 340, 549, 1065, 2097, 4169, 8273, 16649]
+K6 one edge, leading coefficients for two bases and all squares 13421/5400 341/120 5/486
+K7 n m 7 21 independent checks 14 square rank 14 max size 4 distance to bipartite 9 sectors by order {6: 126, 9: 1}
+split n m 7 14 independent checks 7 square rank 6 max size 6 distance to bipartite 2 sectors by order {2: 64, 4: 63}
+double_star n m 7 15 independent checks 8 square rank 8 max size 4 distance to bipartite 3 sectors by order {3: 64, 4: 63}
+double star 7 {3: 64, 4: 63}
+double star 11 {5: 1024, 6: 1022, 7: 1}
+double star 15 {7: 16384, 8: 16382, 10: 1}
+double star 19 {9: 262144, 10: 262142, 13: 1}
+Complete graphs through 14, local orders, sector ranks and biased probabilities OK

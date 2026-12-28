@@ -111,6 +111,7 @@ def main():
     parser.add_argument("--python", action="store_true", help="run standard-library checks")
     parser.add_argument("--exceptions", action="store_true", help="direct labelled census, local factors and path ranks")
     parser.add_argument("--sparse", action="store_true", help="polynomial bounds for sparse hosts")
+    parser.add_argument("--locality", action="store_true", help="cycle checks, biased probabilities and orders of energy gaps")
     parser.add_argument("--higher", action="store_true", help="exact first differences at orders 15, 19 and 20")
     parser.add_argument("--readout", action="store_true", help="local spectra and exact cycle differences (NumPy)")
     parser.add_argument("--spin", action="store_true", help="spin, tails and invariant checks")
@@ -121,7 +122,7 @@ def main():
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
     opt = parser.parse_args()
-    defaults = not any([opt.hashes, opt.python, opt.exceptions, opt.sparse, opt.spin, opt.readout, opt.higher, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
+    defaults = not any([opt.hashes, opt.python, opt.exceptions, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
     if opt.hashes or defaults or opt.all:
         hashes(ROOT)
         hashes(ATLAS)
@@ -135,6 +136,8 @@ def main():
     if opt.readout or opt.all:
         for name in ("readout", "holes"):
             compare(ISING, name, PY + [name + ".py"])
+    if opt.locality or opt.all:
+        compare(HAM, "locality", PY + ["locality.py"])
     if opt.higher or opt.all:
         for name in ("nineteen", "mass", "weights", "twenty", "separate20"):
             compare(ISING, name, PY + [name + ".py"])

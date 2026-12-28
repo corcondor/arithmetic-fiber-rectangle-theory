@@ -18,6 +18,7 @@ python -B check.py --python
 | `python -B check.py --python` | 木、直交性、頂点の摂動、長方形、ハミルトン閉路の位相、二辺交換、偏り、横磁場の計8本。HTML 内の入力と JSON の一致も調べます。 |
 | `python -B check.py --page` | Node.js の標準機能で [14例の HTML](hamilton/interference.html) の計算を簡略化した DOM 上で実行します。ブラウザの描画の比較は含みません。 |
 | `python -B check.py --numeric` | NumPy を使用。識別確率の CSV 145行と225行を一時フォルダで再生成。識別列は厳密一致、数値は絶対・相対許容誤差を各 $2\times10^{-8}$ として照合します。 |
+| `python -B check.py --locality` | [4辺・6辺の検査と最低二準位の差](hamilton/locality.md)。標準ライブラリで348指標の有理数、二つの基底と全四角形、完全グラフ14頂点・二重星19頂点までの次数分布を確認します。 |
 | `python -B check.py --higher` | [初差15・19・20次の検算](ising/higher.md)は標準ライブラリで実行できます。二元行列の分類、巡回と有理数の積分、三次元部分空間、24種類の和の独立な検査、512頂点の構成の計5本。環境により数分から十数分程度かかります。 |
 | `python -B check.py --readout` | 局所度数からの復元、長方形の相殺と7次のエネルギー、131頂点の8閉路までを2本の計算で照合します。閉路計算には NumPy が必要です。 |
 | `python -B check.py --spin` | [横磁場イジング模型](ising/README.md)の5本。辺と頂点の係数、木と道の交換、連結偶グラフの生成、各頂点数の最難例をオイラー巡回から別計算します。標準ライブラリだけで動きます。 |

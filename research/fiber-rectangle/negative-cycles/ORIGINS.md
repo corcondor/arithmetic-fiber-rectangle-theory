@@ -69,6 +69,8 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 予想6.1に関する検討から、[長さ5以上の最小次数](hamilton/dirac.md)をさらに調べました。密な台グラフでどの長さでも同じ例外空間が現れるという定理、長さ4の境界、奇数頂点の既存定理を使う別証明は、上の問題提起の後に AI が提案し、検算・文章化したものです。Kühn・Lo・Osthus・Staden の系6.9(ii)と Hou・Yin の系1.6を使う箇所を原稿に記しました。
 
+[検査の基底と横磁場の摂動](hamilton/locality.md)では、指標の直交性を射影・測定・摂動に使うという問いを具体化しました。$K_6$ で独立な9個の四角形を二通り選ぶと、同じ指標の差は両方とも5次から現れます。失敗した検査の数をエネルギーにすると、先頭係数は $13421/5400$ と $341/120$ です。固定した演算子を別の基底で表示する操作とは区別します。具体例とその導出はAIとともに検討しました。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.
