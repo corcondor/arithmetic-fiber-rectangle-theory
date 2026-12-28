@@ -1,0 +1,11 @@
+Grid nodes 69 worst at 7/1000
+Upper bound F at nodes < -0.0016, whole interval < -0.001
+Closing density > 843/10000 exponential margin > 1/40000
+Thinning, all ternary edge outcomes 59049 conditional ratios OK
+Unequal biases: hosts, signings, bases 218 33408 1884
+E f(G), M, E f(B) 1265/8829 216373/282528 2195051/2542752
+n 3 red hosts, unions, completions 1 8 1
+n 4 red hosts, unions, completions 4 64 6
+n 5 red hosts, unions, completions 32 1024 132
+n 6 red hosts, unions, completions 512 32768 9055
+Protected start paths and prescribed-end outcomes 3072 10592

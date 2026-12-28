@@ -71,6 +71,8 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 [検査の基底と横磁場の摂動](hamilton/locality.md)では、指標の直交性を射影・測定・摂動に使うという問いを具体化しました。$K_6$ で独立な9個の四角形を二通り選ぶと、同じ指標の差は両方とも5次から現れます。失敗した検査の数をエネルギーにすると、先頭係数は $13421/5400$ と $341/120$ です。固定した演算子を別の基底で表示する操作とは区別します。具体例とその導出はAIとともに検討しました。
 
+[存在で条件付けた場合の追補](hamilton/conditioned.md)では、赤い全頂点道に青い辺を一本加える操作で、青い辺に制限すると標準基底になる閉路の差を作りました。直交性と標準基底を予想6.1に使うという柴原の提案から進めた結果です。この具体的構成、条件付けの補正、定数の評価と検算はAIとともに検討しました。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

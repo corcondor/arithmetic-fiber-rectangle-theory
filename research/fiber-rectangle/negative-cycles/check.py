@@ -110,6 +110,7 @@ def main():
     parser.add_argument("--hashes", action="store_true", help="check both manifests")
     parser.add_argument("--python", action="store_true", help="run standard-library checks")
     parser.add_argument("--exceptions", action="store_true", help="direct labelled census, local factors and path ranks")
+    parser.add_argument("--conditioned", action="store_true", help="conditional tour rank, rotation and unequal sign checks")
     parser.add_argument("--sparse", action="store_true", help="polynomial bounds for sparse hosts")
     parser.add_argument("--locality", action="store_true", help="cycle checks, biased probabilities and orders of energy gaps")
     parser.add_argument("--higher", action="store_true", help="exact first differences at orders 15, 19 and 20")
@@ -122,7 +123,7 @@ def main():
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
     opt = parser.parse_args()
-    defaults = not any([opt.hashes, opt.python, opt.exceptions, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
+    defaults = not any([opt.hashes, opt.python, opt.exceptions, opt.conditioned, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
     if opt.hashes or defaults or opt.all:
         hashes(ROOT)
         hashes(ATLAS)
@@ -131,6 +132,8 @@ def main():
     if opt.exceptions or opt.all:
         compare(HAM, "small_exceptions", PY + ["small_exceptions.py"])
         compare(HAM, "twins", PY + ["twins.py"])
+    if opt.conditioned or opt.all:
+        compare(HAM, "conditioned", PY + ["conditioned.py"])
     if opt.sparse or opt.all:
         compare(HAM, "sparse", PY + ["sparse.py"])
     if opt.readout or opt.all:
