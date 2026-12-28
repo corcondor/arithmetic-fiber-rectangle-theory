@@ -1,0 +1,439 @@
+% !TeX program = xelatex
+% Compile twice from reports. Windows: Yu Mincho / Yu Gothic.
+% On other systems use a CJK serif/sans pair such as Noto CJK.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,xeCJK}
+\usepackage{amsmath,amssymb,geometry,booktabs,xcolor,fancyhdr,hyperref}
+\geometry{left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=17pt,headsep=7mm,footskip=11mm}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\IfFontExistsTF{Yu Mincho}{
+\setCJKmonofont{Yu Gothic}
+\setCJKmainfont[BoldFont=Yu Gothic Bold]{Yu Mincho}
+\setCJKsansfont[BoldFont=Yu Gothic Bold]{Yu Gothic}
+}{
+\setCJKmainfont{Noto Serif CJK JP}
+\setCJKsansfont{Noto Sans CJK JP}
+\setCJKmonofont{Noto Sans CJK JP}
+}
+\definecolor{ink}{HTML}{142C42}
+\definecolor{green}{HTML}{006864}
+\definecolor{blue}{HTML}{245683}
+\definecolor{tint}{HTML}{E8F4F2}
+\definecolor{graytxt}{HTML}{425D71}
+\hypersetup{colorlinks=true,linkcolor=green,urlcolor=blue,
+pdftitle={閉路の直交性から局所的な摂動へ},pdfsubject={負三角形、量子干渉、固有値の局所摂動}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\chapternamejp}{概要}
+\fancyhead[L]{\sffamily\small\color{ink}閉路の直交性から局所的な摂動へ}
+\fancyhead[R]{\sffamily\small\color{green}\chapternamejp}
+\fancyfoot[L]{\sffamily\small\color{graytxt}研究ノート\quad 2026.12.29\qquad 未査読・Lean 未形式化}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength\parindent{0pt}
+\setlength\parskip{4.5pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{4pt}
+\setlength\belowdisplayshortskip{5pt}
+\renewcommand{\arraystretch}{1.14}
+\linespread{1.10}
+\raggedbottom
+\emergencystretch=1.8em
+\newcommand{\head}[1]{{\par\sffamily\bfseries\color{ink}\fontsize{19}{25}\selectfont #1\par}\vspace{2mm}}
+\newcommand{\pg}[3]{\clearpage\renewcommand{\chapternamejp}{#1}\pdfbookmark[1]{#2}{#3}\head{#2}}
+\newcommand{\subh}[1]{\par\vspace{1.4mm}{\sffamily\bfseries\color{green}\large #1\par}\nopagebreak}
+\newcommand{\quiet}[1]{{\small\color{graytxt}#1\par}}
+\providecommand{\strong}{}
+\renewcommand{\strong}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength\fboxsep{8pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\bb}{\boldsymbol b}
+\newcommand{\sg}{\sigma}
+\newcommand{\cy}{\Gamma}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\nc}{\mathrm{NCV}}
+\newcommand{\pa}{\operatorname{conv}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\sep}{\quad\vert\quad}
+\newcommand{\degr}{\operatorname{deg}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\br}[1]{\left(#1\right)}
+\newcommand{\um}{\underline}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bvec}{\boldsymbol b}
+\newcommand{\sect}[2]{\hyperref[#1]{#2}}
+
+\newcommand{\cX}[1]{|#1\rangle_X}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\wts}[1]{\widehat{g}(#1)}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\di}{\operatorname{diag}}
+\begin{document}
+\renewcommand{\chapternamejp}{概要}
+\pdfbookmark[1]{出発点}{start}
+{\sffamily\color{green}\bfseries 符号付きグラフと量子力学\quad 研究ノート\par}
+{\sffamily\bfseries\color{ink}\fontsize{23}{32}\selectfont 閉路の直交性から局所的な摂動へ\par}
+{\large\color{graytxt}負閉路数が一致する二つのグラフを、どの測り方で区別できるか\par}
+\vspace{2mm}\hrule\medskip
+\panel{\strong{先に答えを述べる。}\quad 円周の三角関数と符号付きグラフの閉路積は、群の指標という同じ原理で直交する。辺の符号を量子ビットにすると、原稿の平均は厳密に一つの行列要素になる。さらに頂点を基底とする別の系では、負三角形の度数表 $h(t)$ が実際に摂動の3次係数の分布になる。}
+\subh{二つの空間を使い分ける}
+$G$ はループと多重辺のない有限グラフとする。長さ $j$ の無向単純閉路の集合を $\cc_j$、その個数を $N_j$、負閉路数を $b_j$ と書く。一つの閉路に始点や向きの違いを数えない。
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule
+考える空間&基底で区別するもの&取り出せる量\\\midrule
+辺の符号全体 & 符号付け、またはその周波数 & 負閉路数の各座標\\
+一つのグラフ上の頂点 & エネルギーを変える頂点 & 頂点・辺を通る負三角形数\\
+同じ頂点系の多変数展開 & 一度ずつ訪れる頂点の組 & 指定頂点上の閉路の符号和\\\bottomrule
+\end{tabular}\end{center}
+\subh{今回の主な帰結}
+\strong{1．} 頂点を一つ選ぶと3次、二つ選ぶと縮退を解いた後の2次に負三角形の数が現れる。複数の頂点については変数を分け、混合係数で全長を取り出せる。
+
+\strong{2．} 同じ強さの摂動を一頂点ずつ加え、係数を全頂点で合計すると、6次までは負閉路数だけで決まる。7次には辺を共有する三つの三角形が残る。10頂点で全長と $h$ が等しくても、7次の合計が $-2688$ と $2688$ に分かれる。
+
+\strong{3．} 12頂点の木の組では、頂点別なら3次で識別できる。合計は8次まで等しく、9次で初めて差が出る。別の負辺グラフを共通に直和しても、木を一つ取り替えるごとの差は $-64512$ のままである。
+\subh{由来と範囲}
+閉路符号の直交性を使い標準基底を取り出す二つの着想、$h(t)$ の利用、算術との対応を量子力学・摂動論から探る提案は柴原勇太による。木の証明は T.~Zaslavsky の助言で短くなった。量子模型の具体化、検算と文章化には ChatGPT を用いた。実機実験や計算の高速化は主張しない。
+\pg{1　直交性}{三角関数の周波数を閉路に置き換える}{chars}
+\subh{円周での積分と有限集合での平均}
+円周では $\theta$ の平行移動に対して定数倍で変わる関数 $e^{ik\theta}$ を使う。異なる周波数は積分で消える。実部と虚部が余弦と正弦である。
+\[
+ \frac{1}{2\pi}\int_0^{2\pi}\overline{e^{ik\theta}}\,e^{il\theta}\,d\theta
+ =\delta_{kl}.
+\]
+符号付きグラフで $m=|E(G)|$ とおき、辺 $e$ の符号を $(-1)^{x_e}$ とする。符号付け全体は $x\in\F^m$ になる。辺集合 $D$ をその指示ベクトルと同一視して
+\[
+  \chi_D(x)=(-1)^{D\cdot x}=\exp(i\pi D\cdot x)
+\]
+とおく。和に対して積に変わる $\chi_D(x+y)=\chi_D(x)\chi_D(y)$ が指標の性質である。各辺の角度を $0$ と $\pi$ に限定すると周波数は偶奇だけでよくなる。
+\panel{\[
+ 2^{-m}\sum_x\chi_C(x)\chi_D(x)=
+ \prod_{e\in E(G)}\frac{1+(-1)^{C_e+D_e}}2
+ =\delta_{CD}.
+\]
+$C,D$ が異なれば対称差に属する辺が一本ある。その符号だけを反転すると、和の各項が反対符号の項と一対になる。}
+これは $\F^m$ 上のウォルシュ・アダマール変換である。$2^m$ 個の周波数のうち単純閉路に対応するものだけを用いる。例えば二つの離れた閉路の和も別の周波数になる。
+\subh{原稿の式で標準基底が得られる理由}
+$\bb=(b_j)_{j:\,N_j>0}$ とする。長さ $\ell$ の閉路 $C$ を一つ固定する。
+\[
+ b_j(x)=\frac{N_j-\sum_{D\in\cc_j}\chi_D(x)}{2},
+ \qquad -2\E_x[\chi_C(x)b_j(x)]=\delta_{\ell j}.
+\]
+従って $-2\E_x[\chi_C(x)\bb(x)]=e_\ell$ である。前者の $\delta_{CD}$ は辺集合の一致、後者は長さの一致を調べる。全ての実現長で座標が取れるので、線形包は全空間になる。全正で $\bb=0$ だからアフィン次元も同じである。
+\quiet{一様独立な符号を平均した。一般の偏った分布でこの直交性を仮定してはいけない。}
+
+
+\pg{2　辺を量子ビットにする}{グラフの平均を一つの行列要素にする}{qubits}
+\subh{アダマール変換}
+符号付け $x$ を区別する正規直交基底を $\ket{x}$ とする。各辺にアダマール行列を作用させると、指標を成分とする正規直交基底になる。
+\[
+ H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+ \qquad \cX{D}=H^{\otimes m}\ket{D}=2^{-m/2}\sum_x\chi_D(x)\ket{x}.
+\]
+$\cX{0}$ は全ての符号付けの一様重ね合わせである。$Z_e$ は $\ket{x}$ に $(-1)^{x_e}$ を掛ける行列、$X_e$ はビット $x_e$ を反転する行列とする。$Z_D=\prod_{e\in D} Z_e$ とおくと $Z_D\cX{0}=\cX{D}$。
+\[
+ \widehat B_j=\frac{N_j I-\sum_{D\in\cc_j}Z_D}{2},
+ \qquad \widehat B_j\ket{x}=b_j(x)\ket{x}.
+\]
+\panel{\[
+  \widehat B_j\cX{0}=\frac{N_j}{2}\cX{0}
+    -\frac12\sum_{D\in\cc_j}\cX{D},\qquad
+  {}_X\!\bra C\widehat B_j\cX{0}=-\tfrac12\delta_{|C|,j}.
+\]
+この行列要素が原稿の係数そのものである。確率にして絶対値を二乗する前の符号にも意味がある。}
+\subh{切替を除いた空間}
+頂点 $v$ の切替は $A_v=\prod_{e\ni v}X_e$ である。閉路はどの頂点にも偶数本の辺を持つため $A_vZ_D=Z_DA_v$ となる。一般の辺集合では
+\[
+ A_v\cX{D}=(-1)^{\deg_D(v)}\cX{D}.
+\]
+全ての $A_v$ の固有値が $+1$ の部分空間には、各頂点の次数が偶数の辺集合だけが残る。これは二元閉路空間を添字とする。連結成分数を $c$ とすれば、閉路空間の次元は $m-|V|+c$、対応する量子状態空間の次元は $2^{m-|V|+c}$ である。切替と頂点の置換は別の操作である。
+\subh{直交性から計算量について何が言えるか}
+上の式は行列要素としての同値を示す。$\widehat B_j$ の実装、状態の準備、必要な精度は別に評価する必要がある。特に $\widehat B_j$ はそのままでは量子ゲートに要求されるユニタリ行列ではない。
+\pg{3　摂動論}{基底を選ぶ段階と、摂動を加える段階}{rs}
+\subh{全ての閉路を同時に結びつける}
+各 $j$ に実数 $a_j$ を与える。定数成分を取り除き、次の自己共役行列を考える。
+\[
+ H_0=-\sum_{e\in E}X_e,\qquad
+ V=\sum_j a_j\bigl(\widehat B_j-\tfrac12N_jI\bigr),\qquad
+ H(g)=H_0+gV .
+\]
+$H_0\cX{D}=(-m+2|D|)\cX{D}$ より、基底状態は $\cX{0}$ だけで、長さ $j$ の閉路までのエネルギー差は $2j$ である。異なる辺集合が同じ固有値を持つ場合も、この基底状態は非縮退である。
+\subh{1次の状態補正}
+規格化を $ {}_X\langle 0|\psi(g)\rangle=1$ とする。$H(g)\ket{\psi(g)}=E(g)\ket{\psi(g)}$ の $g$ の1次の項に $\cX{C}$ を左から内積すると
+\[
+ 2j\,{}_X\!\langle C|\psi^{(1)}\rangle=-{}_X\!\bra C V\cX{0}
+ =a_j/2 \qquad (C\in\cc_j)
+\]
+となる。単純閉路でない非空の辺集合に対する右辺は零である。従って
+\[
+  \ket{\psi(g)}=\cX{0}+g\sum_j\frac{a_j}{4j}\sum_{C\in\cc_j}\cX{C}
+  +O(g^2).
+\]
+\subh{2次のエネルギー補正}
+基底状態との内積を取れば $E^{(1)}=0$ で、$E^{(2)}={}_X\!\bra0 V|\psi^{(1)}\rangle$ である。従って
+\panel{\[
+ E(g)=-m-g^2\sum_j\frac{N_j a_j^2}{8j}+O(g^3).
+\]
+閉路の数だけが残るのは、異なる閉路の状態が直交するためである。}
+原稿の次元証明は $g$ を含まない厳密な等式である。この頁で初めて小さい実数 $g$ を導入し、固有値や固有ベクトルを展開した。両者をつなぐのは同じ行列要素である。
+\subh{符号に偏りがあるとき}
+各辺を負にする確率を $p$ とすると、独立な場合の内積は $(1-2p)^{|C\triangle D|}$ となる。これは一様分布からのずれの厳密式で、エネルギーの摂動とは別の扱い方である。
+\pg{4　頂点を一つ選ぶ}{負三角形の度数表が3次に現れる}{one}
+ここからは符号付けを一つ固定した $K_n$ を考える。状態空間は $n$ 次元であり、基底を頂点で添字付ける。符号付き隣接行列を $S$、すなわち $S_{vv}=0$、$S_{uv}=S_{vu}=\sigma(uv)$ とする。
+\subh{一つの頂点のエネルギーだけを1にする}
+$P_v=\ket v\bra v$ とおく。$H_v(g)=P_v+gS$ の固有値のうち $g=0$ で1になるものを $E_v(g)=1+\sum_{k\ge1}e_k(v)g^k$ とする。1は単純固有値なので、原点付近でこの枝は一意で解析的である。実際 $|g|\|S\|<1/2$ なら、1の近くの固有値は他の固有値から離れる。
+ 
+$v$ と残りに分けて $S=\left(\begin{smallmatrix}0&s^\top\\s&R\end{smallmatrix}\right)$ と書く。固有ベクトルの $v$ 成分を1として他の成分を消去すると
+\[
+ E_v=1+g^2 s^\top(E_v I-gR)^{-1}s
+ =1+g^2s^\top s+g^3s^\top R s+O(g^4).
+\]
+$s^\top s=n-1$ である。$s^\top R s$ は $v$ から3歩で戻る項の総和であり、各三角形の二つの向きは同じ符号を持つ。$t_v$ を $v$ を通る負三角形数とすると
+\panel{\[
+ e_3(v)=(S^3)_{vv}=(n-1)(n-2)-4t_v,\qquad
+ h(t)=\#\{v:e_3(v)=(n-1)(n-2)-4t\}.
+\]}
+切替は対角成分が $\pm1$ の行列 $D$ による $S\mapsto DSD$ である。$DP_vD=P_v$ なので $E_v$ の全係数は切替に対して不変である。
+\subh{合計すると区別できなくなる例}
+木 $A,B$ の負辺を持つ $K_{12}$ では負三角形数がともに82で、$\sum_v e_3(v)=12\cdot110-12\cdot82=336$ である。ところが $t_v=30$ に対応する係数は $110-4\cdot30=-10$ で、$A$ には一つもなく、$B$ の頂点7だけにある。全体の合計と頂点別の分布の違いである。
+\quiet{一般グラフでも $e_2(v)=\deg_G(v)$、$e_3(v)=2\sum_{C\in\cc_3:\,v\in C}\sigma(C)$ である。}
+
+
+\pg{5　頂点を二つ選ぶ}{縮退を解くと、辺を通る三角形が見える}{two}
+\subh{どの基底を選ぶかが効く場合}
+頂点 $u,v$ を選び、$P=P_u+P_v$、$H_{uv}(g)=P+gS$ とする。$g=0$ で固有値1は二重に縮退する。一次の分裂は、この二次元部分空間に制限した行列
+\[
+ PSP\big|_{\mathrm{im}\,P}=
+ \begin{pmatrix}0&S_{uv}\\ S_{uv}&0\end{pmatrix}
+\]
+の固有値 $+1,-1$ である。従って摂動に合う基底は
+\[
+   \ket{\phi_\pm}=\frac{\ket u\pm S_{uv}\ket v}{\sqrt2}.
+\]
+\subh{2次の係数を計算する}
+$Q=I-P$ として $Q$ 成分を消去すると、$P$ 上の有効行列は $I+gPSP+g^2PSQSP+O(g^3)$ となる。1を引いて $g$ で割ると先頭の行列 $PSP$ の固有値は相異なる。従って2次の係数は $PSQSP$ の対応する対角要素である。
+\[
+ c_\pm(u,v)=\tfrac12\sum_{w\notin\{u,v\}}
+                 (S_{wu}\pm S_{uv}S_{wv})^2
+ =\sum_{w\notin\{u,v\}}(1\pm S_{uv}S_{vw}S_{wu}).
+\]
+辺 $uv$ を通る負三角形数を $t_{uv}$ とする。すると
+\panel{\[
+ \begin{aligned}
+ E_+(g)&=1+g+2(n-2-t_{uv})g^2+O(g^3),\\
+ E_-(g)&=1-g+2t_{uv}g^2+O(g^3).
+ \end{aligned}
+\]
+一次で差が出る二つの状態のうち、下の枝で負三角形だけが2次に残る。}
+\subh{頂点と辺の間にある関係}
+辺の度数表を $h_E(t)=\#\{uv:t_{uv}=t\}$ とする。頂点名を残せば $\sum_{u\ne v}t_{uv}=2t_v$ となる。頂点名を落とした二つの度数表には一般に優劣がない。二つの木では $h_E$ が一致し、$h$ は異なる。後に示す10頂点の例では逆になる。
+\pg{6　多変数の摂動}{一度ずつ通る項を選ぶと、全長を取り出せる}{mixed}
+各頂点ごとに変数 $x_i$ を用意し、$D=\di(x_i)$ とする。$x_i\ge0$ のとき対称行列
+\[
+                  P_v+\sqrt D S\sqrt D
+\]
+を考え、原点で1の固有値を $E_v(\boldsymbol x)$ とする。全て $x_i>0$ なら $P_v+SD$ に相似であり、特性多項式の一致は連続性で境界にも及ぶ。後者は成分が多項式なので単純固有値の枝は原点でべき級数展開できる。$x_i=g$ とすれば前頁までの一頂点の設定に戻る。
+\subh{係数の定理}
+$W\ni v$、$|W|=j\ge3$ とする。$x_W=\prod_{i\in W}x_i$ と書く。
+\panel{\[
+ [x_W]E_v(\boldsymbol x)
+       =2\sum_{\substack{C\in\cc_j\\V(C)=W}}\sigma(C).
+\]
+したがって $\sum_{|W|=j}\sum_{v\in W}[x_W]E_v=2j(N_j-2b_j)$ である。}
+\subh{証明}
+$v$ 以外に制限した対角行列を $D'$ とする。4節と同じ消去によって
+\[
+ E_v=1+x_v s^\top D'(E_v I-RD')^{-1}s .
+\]
+$E_v-1$ は $x_v$ で割り切れる。$x_W$ は $x_v$ をちょうど一つ含むから、右辺の逆行列の中では $E_v=1$ としてよい。あとは $D'\sum_{a\ge0}(RD')^a$ の展開で、$W\setminus\{v\}$ の全頂点を一度ずつ通る順序だけを残す。閉路ごとに二つの向きがあるので式を得る。
+\subh{微小な差の測定を使わない検算}
+$e_j(v,U)$ を頂点集合 $U$ に制限した一変数の $g^j$ の係数とする。
+\[
+ [x_W]E_v=\sum_{T\subseteq W\setminus\{v\}}
+       (-1)^{j-1-|T|}e_j(v,T\cup\{v\}).
+\]
+包除で残るのは全ての指定変数を含む項で、総次数が $j$ なので指数は全て1になる。混合差分がちょうど単純閉路を抜き出す。項数は $2^{j-1}$ である。
+\pg{7　合計を調べる}{戻る回数が決める重み}{walks}
+一変数に戻り、$P_j(S)=\sum_v e_j(v)$ と書く。射影行列 $P_v$ と区別するため合計には引数 $S$ を付ける。単純閉路のほかに、重複した頂点を持つ閉歩道も現れる。
+\subh{形式的な逆関数}
+$M_v(z)=[(I-zS)^{-1}]_{vv}$ とし、$R_v(z)$ を頂点 $v$ を出て初めて $v$ に戻る歩道の符号付き母関数とする。初回帰で分割すれば $M_v=1/(1-R_v)$ である。固有ベクトル方程式から $1=[(E_v I-gS)^{-1}]_{vv}$、すなわち $E_v=M_v(g/E_v)$ を得る。$w=g/M_v(w)$ にラグランジュの反転公式を適用すると $j\ge2$ で
+\[
+ \begin{aligned}
+ e_j(v)&=\tfrac1j[z^{j-1}]M_v'(z)M_v(z)^{-j}
+       =-\tfrac1{j-1}[z^j]M_v(z)^{1-j}\\
+       &=\sum_{a\ge1}\frac{(-1)^{a-1}}{a}\binom{j-2}{a-1}[z^j]R_v(z)^a .
+ \end{aligned}
+\]
+\subh{始点を動かして合計する}
+$w=(w_0,\ldots,w_{j-1},w_0)$ を始点と向き付きの長さ $j$ の閉歩道とし、$a_v$ を先頭の $j$ 項のうち $v$ が現れる回数とする。各歩道を $j$ 回巡回させて平均すると、始点が $v$ になる回数は $a_v$ である。周期が短くても重複を込めた平均は同じである。
+\panel{\[
+ P_j(S)=\frac1j\sum_w\sigma(w)
+  \sum_{v:a_v>0}(-1)^{a_v-1}\binom{j-2}{a_v-1}.
+\]}
+\strong{すぐ分かる相殺。}\quad 単純閉路では内側の和は $j$ になる。ちょうど一つの頂点が二回、他の各頂点が一回現れるときは $(j-2)-(j-2)=0$ である。従って単純閉路以外で寄与する歩道は高々 $j-2$ 頂点しか使わない。
+\quiet{この相殺は頂点を合計した結果である。個別の $e_j(v)$ では同じ項が残ることがある。}
+
+
+\pg{8　低次の厳密式}{負閉路数だけで合計を決められる範囲}{coeff}
+全正の行列を $S_+$ とし、$D_j=P_j(S_+)-P_j(S)$ とする。辺 $uv$ と他の相異なる三頂点を選び、$uv$ を共有する三つの三角形の符号積が負になる選び方の数を $B$ とおく。
+\panel{\[
+\begin{gathered}
+ D_3=12b_3,\qquad D_4=16b_4,\\
+ D_5=20b_5-60b_3,\qquad D_6=24b_6-240b_4,\\
+ D_7=28b_7-560b_5+(1512-420n)b_3-168B .
+\end{gathered}
+\]}
+\subh{閉歩道から求める証明}
+各辺の通過回数を2で割った余りが1の辺集合を $F$ とする。$F$ は全頂点の次数が偶数であり、歩道の符号は $\chi_F$ となる。単純 $j$ 閉路一つは $P_j$ に $2j\chi_F$ を与える。残りは前頁より高々 $j-2$ 頂点に乗り、$|F|\equiv j\bmod2$ である。空集合は差で消える。
+
+$j\le7$ ではこの条件を満たす非空の $F$ は三角形、四角形、五角形、または上の三角形三つの対称差 $L$ だけである。実際、5頂点以下の単純オイラー部分グラフで7辺なら、次数は $4,4,2,2,2$ しかなく $L$ に限る。6辺の場合に寄与を許すのは偶数長だけで、$j=6$ の非単純項は4頂点以下である。
+\begin{center}\small
+\begin{tabular}{@{}ccclr@{}}\toprule
+$j$ & $F$ & 訪問点数 & 訪問回数の分割と始点付き歩道数 & $P_j$ の係数\\\midrule
+5 & $C_3$ & 3 & $221\ (30)$ & $-30$\\
+6 & $C_4$ & 4 & $2211\ (120)$ & $-120$\\
+7 & $C_3$ & 3 & $322\ (84),\ 331\ (42)$ & $126$\\
+7 & $C_3$ & 4 & $2221\ (210),\ 3211\ (210)$ & $-210$\\
+7 & $C_3$ & 5 & $22111\ (168),\ 31111\ (84)$ & $0$\\
+7 & $C_5$ & 5 & $22111\ (280)$ & $-280$\\
+7 & $L$ & 5 & $22111\ (84)$ & $-84$\\\bottomrule
+\end{tabular}\end{center}
+表は $F$ と訪問集合を固定し、集合を全て使う長さ $j$ の語で隣り合う文字が巡回的に異なり、奇数回通る辺が $F$ のものを数えた。最大 $5^7$ 語であり \file{walks.py} が再現する。7次の三角形の係数は $126-210(n-3)$ である。負のときだけ差が係数の2倍になる。
+
+\pg{9　10頂点の例}{全長と頂点の度数表が等しくても、7次で分かれる}{ten}
+\subh{一本の辺の周りで数える}
+$t=t_{uv}$ と略記すると
+\[
+ B=\sum_{uv}\left[t\binom{n-2-t}{2}+\binom t3\right]
+   =4\sum_{uv}\binom t3+2(n-4)b_4-3\binom{n-3}{2}b_3 .
+\]
+最初の等号は三つのうち負が一つ又は三つの場合である。次の等号には $\sum_{uv}t=3b_3$ と $\sum_{uv}t(n-2-t)=2b_4$ を使った。後者では負四角形をどちらの対角線で分けても、二つの三角形の符号が逆になる。
+\subh{負辺集合を一つ指定する}
+頂点は $0,\ldots,9$ とする。$ij$ は無向辺 $\{i,j\}$ を表す。$S$ の負辺を
+\[
+       12,\ 13,\ 14,\ 16,\ 17,\ 23,\ 24,\ 27,\ 29,\ 34,\ 38,\ 56,\ 67,\ 68,\ 78
+\]
+とする。$S$ と $-S$ を比べる。奇数長では負閉路がちょうど半分であり、偶数長の符号は反転で変わらない。従って両者の全長ベクトルは一致する。
+\[
+ \bb=(60,316,1512,6328,21600,56704,100800,90752).
+\]
+$t_v$ を昇順に並べた列も、両者で $14,15,16,16,17,19,20,20,21,22$ と一致する。実際、反転は $t_v$ を $36-t_v$ に変える。
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrl@{}}\toprule
+$t$ &0&1&2&3&4&5&6&7&8& $B$\\\midrule
+$h_E(t)$、$S$&0&2&5&9&11&12&5&1&0&1244\\
+$h_E(t)$、$-S$&0&1&5&12&11&9&5&2&0&1276\\\bottomrule
+\end{tabular}\end{center}
+\panel{\[
+ P_7(S)-P_7(-S)=168(1244-1276)=-5376.
+\]
+$E_v(-g,S)=E_v(g,-S)$ なので $P_7(S)=-2688$、$P_7(-S)=2688$ である。}
+\quiet{\file{bridge.py} では閉路を最小頂点から伸ばす計算と、固有ベクトルの係数の漸化式とを別に実行した。辺の度数表の反転は $t\mapsto8-t$ である。}
+\pg{10　木を取り替える}{頂点別の3次と、合計した9次の違い}{treenine}
+\subh{共通の負辺グラフを置いても変わらない差}
+別紙の木を $A,B$ とする。負辺グラフを $F\sqcup A$ から $F\sqcup B$ に替え、他の辺は全て正とする。$F$ は孤立点や三角形を含んでよい。$\Delta$ は取り替え後から前を引く。全長ベクトルは同じである。実際、道の森の母関数は直和で積となり、負辺だけの閉路は直和の各成分の個数の和である。
+\panel{\[
+  \Delta P_j=0\quad(1\le j\le8),\qquad \Delta P_9=-64512 .
+\]
+$A$ を $B$ に $r$ 回替えれば $\Delta P_9=-64512r$ となる。}
+\subh{直和を利用した有限証明}
+負辺の普通の隣接行列を $T$ と書く。$S=J-I-2T$ とし、
+\[
+ U=(I+z(I+2T))^{-1},\quad y=U\mathbf1,\quad
+ L=\mathbf1^\top y,\quad u=\frac z{1-zL}
+\]
+とおく。階数1の逆行列公式により $M_v(z)=U_{vv}+u y_v^2$ である。$U$ は直和に分かれ、$L$ は各成分の寄与の和になる。二つの木では $\Delta L=1024z^8+O(z^9)$ なので $\Delta u=O(z^{10})$ である。よって9次までは同一の $u$ を使ってよく、共通部分が消える。
+\subh{整数の計算で確認できる小さな証明書}
+$u=z+z^2w$ とおき、まず $w$ は独立な変数とする。木の12頂点だけで
+\[
+  \Delta\sum_v\bigl(U_{vv}+(z+z^2w)y_v^2\bigr)^{1-j}
+  \equiv
+  \begin{cases}
+   0 & (2\le j\le8),\\
+   516096z^9 & (j=9)
+  \end{cases}
+  \pmod{z^{j+1}} .
+\]
+実際、$[z^i]U=(-I-2T)^i$ だから加減乗算だけでよい。$w$ の次数は高々 $\lfloor j/2\rfloor$ であり、$0,\ldots,\lfloor j/2\rfloor$ で各係数を点検すれば十分である。従って形式級数 $w=(u-z)/z^2$ も代入できる。7節より $516096/(-8)=-64512$ となる。
+\quiet{再現用の \file{replace.py} と \file{replace.txt} に検査した多項式の係数を収録した。}
+
+
+\pg{11　算術繊維長方形}{混合差分と六閉路を干渉で読む}{rect}
+$G=\F^m$、$q=2^m$、$f(0)=0$、$s(x)=(-1)^{f(x)}$ とする。実数の振幅を $a_\xi=q^{-1}\sum_xs(x)(-1)^{\xi\cdot x}$ とする。$U_f\ket x=s(x)\ket x$ とおけば
+\[
+ H^{\otimes m} U_f H^{\otimes m}\ket 0=\sum_\xi a_\xi\ket\xi ,
+ \qquad \sum_\xi a_\xi^2=1 .
+\]
+\subh{一様な長方形と原点付きの長方形}
+$R(P)$ を四点の $f$ の和を2で割った余りとする。$\mathcal P$ は相異なる四点からなるアフィン平面の集合である。$A=\sum_P R(P)$、$B_0=\sum_{P\ni0}R(P)$ と書くと
+\[
+   A=\frac{q^3}{48}\left(1-\sum_\xi a_\xi^4\right),\qquad
+   B_0=\frac{q^2}{12}\left(1-\sum_\xi a_\xi^3\right).
+\]
+実際、$s(x)s(x+a)s(x+b)s(x+a+b)$ を $x,a,b$ で平均し、直交性で展開を整理すると $\sum_\xi a_\xi^4$ が残る。$x=0$ に固定すると $\sum_\xi a_\xi^3$ が残る。退化した四点では積は正である。一つの平面に対し始点と順序は24通り、始点0なら6通りなので両式を得る。
+\subh{第XVIII部の符号行列を完全グラフにする}
+行を $G$、列を $G$ と0の複製一本とし、交差辺は $s(\lambda)(-1)^{x\cdot\lambda}$、同側の辺は全て正とする。符号行列を $S_f$ とする。既存の長方形公式は $b_6(S_0)-b_6(S_f)=6q(A+B_0)$、また $b_4$ は一定である。8節から
+\panel{\[
+ \begin{aligned}
+ P_6(S_f)-P_6(S_0)&=144q(A+B_0)\\
+ &=3q^4\Big(1-\sum_\xi a_\xi^4\Big)
+   +12q^3\Big(1-\sum_\xi a_\xi^3\Big).
+ \end{aligned}
+\]}
+同じ状態を二回独立に測り、同じラベルを得る確率が四乗和である。三乗和は振幅の符号も使うのでこの確率だけでは求まらない。$a_\xi^2$ に従ってラベルを選び、固定した位相規約で実振幅 $a_\xi$ を干渉させて平均すればよい。
+\quiet{$q=4$ の一対交換では $A=B_0=1$、負六閉路数の差は48、上の係数差は1152。}
+\pg{12　独立検算}{何を追加しても同じままの組はあるか}{verified}
+\subh{全ての次数を有限回で調べる}
+一時的に $v$ ごとの全係数の列をひとまとまりにした度数表を $\mathcal D$ と書く。7節の $E_v=M_v(g/E_v)$ は逆にも解ける。すなわち $g/E_v(g)=g+O(g^2)$ は合成逆元を持つから、$M_v$ と $E_v$ は互いに復元できる。
+
+$\mathcal D$ を比べるには、各頂点で $k=1,\ldots,n$ の $(S^k)_{vv}$ を並べ、その行をまとめてソートすれば十分である。各列を全頂点で足せば $\tr S^k$、従ってニュートンの公式で $\det(I-zS)$ が分かる。$M_v$ の分母にこの多項式を取ると分子は主余因子で次数が高々 $n-1$ だから、列の残りも一意である。
+\subh{全長ベクトルが一致する相異なる切替同型類の組}
+各欄はその情報を加えても区別できなかった無順序対の数である。$\mathcal R$ は各頂点でその端から出る辺の $t_{uv}$ を昇順にし、さらに全行をソートしたもの。組数なので、あるベクトルに $k$ 類があれば $\binom k2$ と数えた。
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$n$ & 全長のみ & $+h$ & $+h_E$ & $+h,B$ & $+\mathcal D$ & $+\mathcal D,\mathcal R$\\\midrule
+8 &11&0&0&0&0&0\\
+9 &22&0&13&0&0&0\\
+10&599&27&169&26&0&0\\
+11&2608&866&1124&806&10&0\\
+12&39068&5140&6344&4972&105&79\\
+13&463808&167138&164664&164078&9104&6658\\\bottomrule
+\end{tabular}\end{center}
+$+\mathcal D$ の欄は1頂点に対する摂動を任意の次数まで知ったときの限界を示す。異なる頂点での応答を別々の次数ごとに並べ替えるより多くの情報を残している。6節の多変数測定とは区別している。
+\subh{同じ探索をやり直さないために}
+既存の全列挙の一致表だけを再利用した。12、13頂点で負三角形の個数が半分未満の行には全符号反転の分も加えた。反転で $h$ と $h_E$ は添字を反転し、$B$ は補数に、対角モーメントは $(-1)^k$ 倍になるため等否の判定は変わらない。区別できる組の多さだけでは、全てのグラフでの一意性や極限は帰結しない。
+\pg{13　手順と参照先}{検算をたどる}{how}
+\subh{二種類の計算による照合}
+\strong{固有値の漸化式。}\quad 固有ベクトルを $\sum_{i\ge0}g^i u_i$、$u_0=\ket v$、$u_i(v)=0$ $(i>0)$ とすれば
+\[
+ e_i(v)=(Su_{i-1})_v,\quad
+ u_i=(I-P_v)\left(Su_{i-1}-\sum_{t=1}^{i-1}e_t(v)u_{i-t}\right).
+\]
+\file{bridge.py} はこの整数式と、単純閉路を最小頂点から伸ばす独立の計算を使う。$K_3,K_4,K_5$ の全符号付けでは全周波数も照合した。6節の包除は3〜7頂点の標本で、11節の式は $q=4,8$ のそれぞれ8、128配置で試した。
+ 
+\strong{対角モーメント。}\quad \file{response.cpp} は $M_v$ を用いて3〜7次を計算し、8〜13頂点の一致表を読み、全ての行で8節の式を検査する。表は公開資料の \file{atlas/results} 内にある。\file{walks.py} は8節の数え上げ、\file{replace.py} は10節の有限恒等式である。
+\subh{理論の参照先}
+\href{https://www.cs.umd.edu/~amchilds/teaching/w13/l02.pdf}{A.~Childs, The abelian QFT, Lecture 2, 2013, p.~1.}\quad 有限可換群の指標を基底とするユニタリ変換。
+
+\href{https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm}{IBM Quantum Learning, The Deutsch--Jozsa algorithm.}\quad アダマール行列のテンソル積と位相を使う計算。予想6.1への応用は別紙にまとめた。
+
+\href{https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/a0889c5ca8a479c3e56c544d646fb770_MIT8_06S18ch1.pdf}{MIT 8.06, Quantum Physics III, Chapter 1, 2018.}\quad 非縮退及び縮退のある摂動論。ここで使う低次の式は本文中で直接導いた。
+
+\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/1a1e5fa797bb63265453f35a9423ba1b64f45dcc/research/fiber-rectangle/v3/SIGNED_GRAPHS.md}{算術繊維長方形論 第III部}、
+\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/1a1e5fa797bb63265453f35a9423ba1b64f45dcc/research/fiber-rectangle/v4/paper/vectors.tex}{第IV部}、
+\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/pull/3}{第XVIII部の補論}。
+直交性を使う次元の議論、頂点別の不変量、負六閉路の重み付き長方形公式の順に参照できる。
+
+\quiet{本資料の係数と検算は研究段階にある。既存の一般理論と、ここで導いたグラフ固有の恒等式を区別した。網羅的な文献調査による新規性の確定は行っていない。}
+\end{document}

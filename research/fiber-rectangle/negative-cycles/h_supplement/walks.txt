@@ -1,0 +1,8 @@
+vertices 3 length 5 mask 7 rooted [((2, 2, 1), 30)] weight/j -30
+vertices 4 length 6 mask 45 rooted [((2, 2, 1, 1), 120)] weight/j -120
+vertices 3 length 7 mask 7 rooted [((3, 2, 2), 84), ((3, 3, 1), 42)] weight/j 126
+vertices 4 length 7 mask 7 rooted [((2, 2, 2, 1), 210), ((3, 2, 1, 1), 210)] weight/j -210
+vertices 5 length 7 mask 7 rooted [((2, 2, 1, 1, 1), 168), ((3, 1, 1, 1, 1), 84)] weight/j 0
+vertices 5 length 7 mask 613 rooted [((2, 2, 1, 1, 1), 280)] weight/j -280
+vertices 5 length 7 mask 223 rooted [((2, 2, 1, 1, 1), 84)] weight/j -84
+PASS
