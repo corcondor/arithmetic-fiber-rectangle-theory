@@ -19,13 +19,15 @@ python -B check.py --python
 | `python -B check.py --page` | Node.js の標準機能で [14例の HTML](hamilton/interference.html) の計算を簡略化した DOM 上で実行します。ブラウザの描画の比較は含みません。 |
 | `python -B check.py --numeric` | NumPy を使用。識別確率の CSV 145行と225行を一時フォルダで再生成。識別列は厳密一致、数値は絶対・相対許容誤差を各 $2\times10^{-8}$ として照合します。 |
 | `python -B check.py --spin` | [横磁場イジング模型](ising/README.md)の5本。辺と頂点の係数、木と道の交換、連結偶グラフの生成、各頂点数の最難例をオイラー巡回から別計算します。標準ライブラリだけで動きます。 |
+| `python -B check.py --sparse` | 6か所を切る場合までの全マッチングを独立検算し、[分布表](hamilton/reconnect.txt)の9か所までの結果を使って確率を有理数で囲みます。6頂点までの全台グラフと5頂点までの全符号配置も検査します。 |
+| `python -B check.py --cpp tours` | [9か所までの全マッチング](hamilton/reconnect.cpp)を再生成し、成功した組合せの階数と閉路数の分布を比較します。 |
 | `python -B check.py --cpp counts` | 完全二部グラフ、各長さの少数側の本数、等号の検査。 |
 | `python -B check.py --cpp hosts` | 最小次数、完全多部グラフ、二つの完全グラフ間の辺の条件。 |
 | `python -B check.py --cpp trees` | 道の森による短い証明と、保存済みの重複対に対する摂動係数の照合。 |
 | `python -B check.py --cpp invariants` | [全506,116対の初めて分かれる次数](ising/separation.txt)、[62候補からの選択](ising/shortlist.txt)、[行列からの追加の整数](ising/scalar.txt)を一から計算します。 |
 | `python -B check.py --atlas` | [総覧の検査](atlas/src/recheck.py)で保存済みの表と34例の証拠を再確認します。大きなファイルを読む時間がかかります。 |
 
-`--cpp` のみで全4組を検査します。C++17 でコンパイルできる GNU C++ 互換コンパイラが必要です。既定は `g++` です。別の実行ファイルは環境変数 `CXX` に指定できます。追加オプションは一つずつ `--cxxflag=-march=native` のように渡します。実行ファイルと再生成する CSV は一時フォルダに作ります。保存済みの出力を上書きしません。
+`--cpp` のみで全5組を検査します。C++17 でコンパイルできる GNU C++ 互換コンパイラが必要です。既定は `g++` です。別の実行ファイルは環境変数 `CXX` に指定できます。追加オプションは一つずつ `--cxxflag=-march=native` のように渡します。実行ファイルと再生成する CSV は一時フォルダに作ります。保存済みの出力を上書きしません。
 
 すべての依存関係が使える場合は以下で同じ検査を通せます。複数の検査には数分から数十分かかるものがあります。
 
