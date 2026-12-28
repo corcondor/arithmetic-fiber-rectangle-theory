@@ -1,0 +1,60 @@
+rooted paths (edges,components,root degree) [((0, 0, 0), 1), ((1, 1, 0), 3), ((1, 1, 1), 4), ((2, 1, 0), 3), ((2, 1, 1), 6), ((2, 1, 2), 6), ((2, 2, 1), 6), ((3, 1, 1), 6), ((3, 1, 2), 12), ((3, 2, 1), 3), ((3, 2, 2), 3), ((4, 1, 2), 6)]
+n 11 tails 0 1 degree 6 trace difference -2304
+  common b [95, 372, 3000, 13176, 60480, 206496, 555840, 1000512, 891648]
+  energy difference 504
+n 12 tails 0 2 degree 6 trace difference -2304
+  common b [118, 606, 4832, 26960, 142368, 622752, 2216832, 5998464, 10858752, 9950976]
+  energy difference 504
+n 13 tails 1 2 degree 7 trace difference 5376
+  common b [137, 862, 7490, 49568, 305840, 1612992, 7195680, 25953024, 70791552, 129563136, 119298816]
+  energy difference -2064
+n 14 tails 1 3 degree 7 trace difference 5376
+  common b [164, 1208, 11224, 86000, 604128, 3742144, 20070720, 90633984, 330077952, 907789824, 1674432000, 1554149376]
+  energy difference -2064
+n 15 tails 2 3 degree 8 trace difference -12288
+  energy difference 8160
+n 16 tails 2 4 degree 8 trace difference -12288
+n 17 tails 3 4 degree 9 trace difference 27648
+n 18 tails 3 5 degree 9 trace difference 27648
+n 19 tails 4 5 degree 10 trace difference -61440
+n 20 tails 4 6 degree 10 trace difference -61440
+n 21 tails 5 6 degree 11 trace difference 135168
+n 22 tails 5 7 degree 11 trace difference 135168
+n 23 tails 6 7 degree 12 trace difference -294912
+n 24 tails 6 8 degree 12 trace difference -294912
+n 25 tails 7 8 degree 13 trace difference 638976
+  common extra scalar 231737008721376
+n 26 tails 7 9 degree 13 trace difference 638976
+n 27 tails 8 9 degree 14 trace difference -1376256
+n 28 tails 8 10 degree 14 trace difference -1376256
+n 29 tails 9 10 degree 15 trace difference 2949120
+n 30 tails 9 11 degree 15 trace difference 2949120
+n 31 tails 10 11 degree 16 trace difference -6291456
+n 32 tails 10 12 degree 16 trace difference -6291456
+n 33 tails 11 12 degree 17 trace difference 13369344
+n 34 tails 11 13 degree 17 trace difference 13369344
+n 35 tails 12 13 degree 18 trace difference -28311552
+n 36 tails 12 14 degree 18 trace difference -28311552
+n 37 tails 13 14 degree 19 trace difference 59768832
+n 38 tails 13 15 degree 19 trace difference 59768832
+n 39 tails 14 15 degree 20 trace difference -125829120
+n 40 tails 14 16 degree 20 trace difference -125829120
+four slots, one isolate, order 34 trace difference at 8 -24576
+bouquet 3 3 -21/4
+bouquet 3 4 -43/4
+bouquet 3 5 -85/4
+bouquet 4 4 -179/8
+bouquet 3 6 -2655/64
+bouquet 4 5 -2865/64
+bouquet 3 7 -5159/64
+bouquet 4 6 -5645/64
+bouquet 5 5 -5785/64
+bouquet 3 8 -5005/32
+bouquet 4 7 -22099/128
+bouquet 5 6 -22963/128
+bouquet 3 9 -9711/32
+bouquet 4 8 -21567/64
+bouquet 5 7 -45213/128
+bouquet 6 6 -45843/128
+labelled coupling calculations 16
+PASS

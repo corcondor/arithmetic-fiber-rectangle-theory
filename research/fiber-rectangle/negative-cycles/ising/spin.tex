@@ -1,0 +1,265 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Local spins and negative cycles}
+\newcommand{\longtitle}{Reading negative cycles from a transverse-field Ising model}
+\hypersetup{pdftitle={Reading negative cycles from a transverse-field Ising model},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\begin{document}
+\intro{The input here is a signed graph. Put a spin on each vertex and couple just adjacent spins. A local cubic coefficient recovers the histogram of negative triangle incidences. A sixth-order coefficient separates signings with identical negative cycle counts. Independent dilution of the sites then isolates the simple cycles of every length, including Hamilton cycles, without putting a list of cycles into the Hamiltonian.}
+
+\hd{1. A model on the vertices}
+Let $G$ be a finite simple graph of order $n$. Write $\sigma_{uv}=\pm1$ for an edge sign, $Z_v,X_v$ for Pauli matrices and $N_v=(I-Z_v)/2$. We choose units so a single reversed spin costs one at $g=0$. Consider a transverse-field Ising model in the following axes:
+\[
+ H_\sigma(g)=\sum_v N_v-g\sum_{uv\in E(G)}\sigma_{uv} X_uX_v,
+ \qquad E_\sigma(g)=\sum_{j\ge1}e_j(\sigma)g^j.                 \tag{1}
+\]
+The all-up state $\ket{\varnothing}$ is the unique zero-energy state at zero coupling. $E_\sigma$ is the analytic ground energy near zero. This is a finite-volume calculation. It does not require a measurement device or an assumption on convergence in the thermodynamic limit.
+
+Write $\chi_C=\prod_{e\in C}\sigma_e$. Count each simple cycle once, ignoring starting vertex and orientation. Let $N_j$ be the number of $j$-cycles, $b_j$ the number of negative ones and $S_j=\sum_C\chi_C=N_j-2b_j$ at that length. In subscripts on $N$, a site denotes an operator and a length denotes a cycle count.
+
+\begin{theorem}[Local histogram]\label{local}
+For a vertex $v$, let $m_v$ be the number of triangles through it and $t_v$ the number of those with negative sign. In the normalized ground state of (1),
+\[
+ \boxed{\langle N_v\rangle_g=\frac{\deg(v)}4 g^2+
+                     (m_v-2t_v)g^3+O(g^4).}                 \tag{2}
+\]
+In particular the multiset of cubic coefficients on $K_n$ and the function $h(t)=\#\{v:t_v=t\}$ determine one another.
+\end{theorem}
+\begin{proof}
+First give the ground vector vacuum amplitude one. At order one its only other amplitudes are $\sigma_{uv}/2$ on the two-spin states $\{u,v\}$ of edges. At order two the amplitude at $\{u,v\}$ is $\frac12\sum_w \sigma_{uw}\sigma_{wv}$, treating a missing edge as zero. Indeed either incident edge can be used first, and both energy denominators are two. The term of degree three in $\langle N_v\rangle_g$ comes from twice the product of these amplitudes summed over $u$. Each triangle through $v$ occurs twice, giving (2). The squared norm is $1+O(g^2)$, so division by it leaves these two coefficients unchanged.
+\end{proof}
+
+For a tree negative inside $K_{12}$, the value $t_v=30$ gives $55-60=-5$. It appears once for tree B of the companion note and never for A. The related rank-one model on the vertex space gives $-10$ in its energy series. The present observable is a spin probability, with a different normalization and Hilbert space.
+
+\hd{2. Couplings as arithmetic variables}
+Replace $g\sigma_e$ by a separate variable $x_e$ in (1). For an edge multiset $F$, let $w(F)$ denote the coefficient of its monomial in the energy. Write $\partial F$ for the set of odd-degree vertices counting multiplicities.
+
+\begin{lemma}\label{linked}
+A nonzero coefficient requires $\partial F=\varnothing$ and connected support on the vertices used. It is unchanged by adding unused vertices.
+\end{lemma}
+\begin{proof}
+Conjugating by $Z_v$ flips the sign of each incident coupling and preserves the energy branch. Every surviving monomial has even degree at each vertex. Set the other variables to zero. On disjoint components the Hamiltonian is a sum on separate tensor factors and the ground energy is additive near zero. A mixed coefficient across components is therefore zero, and unused sites contribute zero.
+\end{proof}
+
+Here is a finite recurrence for the coefficients. Mark every occurrence of a repeated edge separately, replacing $x_e$ by a sum of variables for those occurrences. For a subset $A$ of these labels, let $u(A)$ be its squarefree coefficient in the vacuum-normalized eigenvector at state $\partial A$ and $w_*(A)$ the energy coefficient. No other vector state can occur for that monomial, by the eigenvector equation or the same conjugations. Put $u(\varnothing)=1$ and $w_*(\varnothing)=0$. For nonempty $A$ put $L(A)=\sum_{e\in A}u(A-e)$. Then
+\[
+\begin{array}{ll}
+ \partial A=\varnothing: & u(A)=0,\qquad w_*(A)=-L(A),\\[2pt]
+ \partial A\ne\varnothing: & w_*(A)=0,\quad
+ u(A)=\ds\frac{L(A)+\sum_{\varnothing\ne B\subsetneq A}w_*(B)u(A-B)}
+                      {|\partial A|}.
+\end{array}                                                     \tag{3}
+\]
+The second line comes from moving the negative interaction to the other side of the eigenvalue equation. For multiplicities $r_e$, divide the final labelled coefficient by $\prod_e r_e!$ to obtain $w(F)$.
+
+\begin{prop}[One cycle]\label{cycle}
+If $F$ consists of the $j$ distinct edges of a simple cycle then
+\[
+          w(F)=-\kappa_j,\qquad
+          \kappa_j=2^{1-j}\binom{2j-2}{j-1}.
+\]
+\end{prop}
+\begin{proof}
+A proper nonempty subset is a disjoint union of paths. No nonempty subset of that forest has empty boundary. For path lengths $a_1,\ldots,a_r$, recurrence (3) gives $u=\prod_i f_{a_i}$ with
+\[
+ f_0=1,\qquad f_a=\frac12\sum_{i=0}^{a-1}f_i f_{a-1-i}
+                  =2^{-a}\frac1{a+1}\binom{2a}a .
+\]
+Indeed summing the deletions in each one path gives twice its factor, and the boundary has size $2r$. The closed formula follows from the Catalan recurrence. The final deletion from the cycle has $j$ choices and leaves one path of length $j-1$. Thus $w(F)=-j f_{j-1}$.
+\end{proof}
+
+In particular a squarefree derivative on a cycle in signed variables $x_e=g_e\sigma_e$ has sign and magnitude $-\kappa_j\chi_C$. Equivalently, if the signs are independent and fair then
+\[
+                \mathbb E_\sigma[\chi_C\,e_j(\sigma)]
+                     =-\kappa_j,\qquad |C|=j.
+\]
+Only the monomial on $C$ itself can have that parity set at order $j$. This is the same Kronecker delta used to recover the standard basis of the negative cycle vectors.
+
+\hd{3. A site-retention coefficient selects the length}
+Keep each vertex independently with probability $p$ and take the induced subgraph on the retained set $A$. The signs are inherited. Write
+\[
+ D_j^\sigma(p)=\sum_{A\subseteq V}p^{|A|}(1-p)^{n-|A|}\,
+                   e_j(G[A],\sigma).
+\]
+\begin{theorem}[Simple cycles]\label{site}
+For $3\le j\le n$,
+\[
+ \boxed{[p^j]D_j^\sigma(p)=-\kappa_j S_j,\qquad
+ b_j=\frac{[p^j](D_j^\sigma-D_j^+)}{2\kappa_j}.}            \tag{4}
+\]
+The superscript $+$ denotes the all-positive signing of the same graph. For the Hamilton length, $[p^n]D_n^\sigma=\sum_A(-1)^{n-|A|}e_n(G[A],\sigma)$.
+\end{theorem}
+\begin{proof}
+Every monomial of order $j$ with $s$ vertices survives with probability $p^s$. Lemma~\ref{linked} bounds $s$ by $j$, since each degree is at least two. For equality the support is a connected 2-regular multigraph. With $j\ge3$ and no loops this is a simple cycle. Apply Proposition~\ref{cycle} and compare with the positive signing.
+\end{proof}
+
+An equivalent finite formula uses only subsets of size at most $j$. The coefficient of a set of size $r\le j$ in (4) is $(-1)^{j-r}\binom{n-r}{j-r}$ before division by $2\kappa_j$. This does not imply efficient evaluation. At Hamilton length the induced-subgraph sum can use all $2^n$ subsets.
+
+\smh{Application to Zaslavsky's Question 6.1.}
+For $N_n>0$ the ratio $[p^n]D_n^\sigma/[p^n]D_n^+$ is the signed imbalance $\mu=S_n/N_n$. Both signs occur exactly when its absolute value is strictly below one. The difference of the squares of the denominator and numerator is $4\kappa_n^2 b_n(N_n-b_n)$. For the prism with one negative face the ratio is $1$, after the specified positive link is added it is $3/5$, and for the pair of cliques of orders four and three it is $-1$. The corresponding interference test has detection probability $1-\mu^2$.
+
+At vertex-specific retention probabilities, the monomial on a $j$-set recovers the signed Hamilton count of its induced subgraph. In particular the site version of (4) distinguishes where a cycle lies, whereas uniform retention aggregates the result over its length.
+
+\begin{cor}[A vertex or an edge marked]\label{root}
+On a retained graph take ground-state expectations, assigning value zero to a missing site or bond. Write $S_{j,v}$ and $S_{j,e}$ for the signed sums over simple $j$-cycles through the indicated vertex or edge. For $e=uv$ and $3\le j\le n$,
+\[
+\begin{aligned}
+ {}[p^jg^j]\,\E_A\langle N_v\rangle
+       &=\frac{j-1}{j}\kappa_j\,S_{j,v},\\
+ {}[p^jg^{j-1}]\,\E_A\,\sigma_e\langle X_uX_v\rangle
+       &=\kappa_j\,S_{j,e}.
+\end{aligned}                                                  \tag{5}
+\]
+\end{cor}
+\begin{proof}
+Replace the site terms by $\sum_v h_v N_v$ for $h_v$ near one. The derivative of the energy with respect to $h_v$ is $\langle N_v\rangle$, by differentiating the eigenvalue equation against a normalized eigenvector. Every surviving cycle coefficient depends only on the fields on that cycle. At equal fields its derivatives on the cycle are identical by symmetry. Scaling all fields by $t$ multiplies the coefficient of order $j$ by $t^{1-j}$, since $H(t,g)=tH(1,g/t)$. The sum of those $j$ derivatives is $(j-1)\kappa_j\chi_C$. For a bond instead replace $g$ by $g_e$ on that edge and differentiate before setting the couplings equal. This marks the edge once on a simple cycle and the derivative of the energy is $-\sigma_e\langle X_uX_v\rangle$. The same site filter as in Theorem~\ref{site} applies in both cases.
+\end{proof}
+
+Taking the all-positive reference minus the signed observation and dividing by twice the stated constant counts the negative cycles through the marked site or bond. At $j=3$, $(2/3)\kappa_3=1$. There is no other connected contribution at this order, so dilution is unnecessary in (2). At $j=n$ each vertex belongs to every Hamilton cycle, but the bond version retains information about which routes are used.
+
+\hd{4. The undiluted energy retains extra information}
+Now take the complete graph and keep all sites. Let $B_{33}$ be the sum of products of signs over unordered pairs of triangles meeting in exactly one vertex. Put $T=\sum_v t_v^2$. Then
+\[
+ 2B_{33}=\sum_v(m_v-2t_v)^2-3\binom n3-8S_4.                  \tag{6}
+\]
+To see this, the diagonal terms count each triangle three times. Each pair sharing an edge is counted four times, and each square has two choices of shared diagonal. All other terms from distinct triangles meeting at a vertex are counted twice.
+
+\begin{theorem}[Sixth order]\label{six}
+On $K_n$ the sixth coefficient of (1) is
+\[
+ \begin{aligned}
+ e_6&=K(n)+(43-9n)S_4-\frac{63}{8}S_6-\frac{21}{4}B_{33},\\
+ K(n)&=-\frac1{16}\binom n2+\frac{15}{4}\binom n3-6\binom n4 .
+ \end{aligned}                                                  \tag{7}
+\]
+For two signings on the same complete graph with $b_3,b_4$ fixed,
+\[
+              \boxed{\Delta e_6=\frac{63}{4}\Delta b_6
+                                     -\frac{21}{2}\Delta T.}     \tag{8}
+\]
+\end{theorem}
+\begin{proof}
+The edges of odd multiplicity form a simple even-degree graph. Among six occurrences they have size zero, four or six. For size four there is a square and a repeated pair of edges on one bond. For size six connectedness leaves one cycle or the two triangles of (6). For size zero divide all multiplicities by two and list the connected possibilities with three edges. The coefficients below are obtained by (3), taking at most $2^6$ subsets in each row. The recurrence and the explicit edge lists in \file{spin.py} give a finite certificate.
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}\toprule
+Shape & Multiplicity of placements & Weight per placement\\\midrule
+One edge six times & $\binom n2$ & $-1/16$\\
+Adjacent edges four and two times & $6\binom n3$ & $3/16$\\
+Doubled triangle & $\binom n3$ & $21/8$\\
+Doubled three-edge star & $4\binom n4$ & $-3/16$\\
+Doubled three-edge path & $12\binom n4$ & $-7/16$\\
+Square and two more uses of a side & 4 per square & $7/8$\\
+Square and doubled diagonal & 2 per square & $7/4$\\
+Square and doubled pendant edge & $4(n-4)$ per square & $-9/4$\\
+Six-cycle & 1 per six-cycle & $-63/8$\\
+Triangles sharing one vertex & 1 per pair & $-21/4$\\\bottomrule
+\end{tabular}
+\end{center}
+Summing with the corresponding signs gives (7). Since $m_v=\binom{n-1}2$ and $\sum_v t_v=3b_3$, (6) gives $\Delta B_{33}=2\Delta T$ under the two stated equalities. This proves (8).
+\end{proof}
+
+\smh{An eight-vertex example.}
+Use the negative edges $04,14,05,25,16,26$ and one more edge, $36$ in A or $46$ in B. The full common negative cycle vector is $(26,110,336,840,1440,1264)$. The respective values of $T$ are $782,790$. Formula (8) predicts a change of $-84$. Direct evaluation of (1) gives $e_6=145/4,-191/4$ respectively. These are the first differing coefficients. On the 463,808 unordered pairs of distinct switching-isomorphism classes with the same full vector at $n=13$, the old table for $T$ therefore gives 140,188 pairs distinguished by $e_6$. See the triangle supplement and the separate invariant-degree audit.
+
+\hd{5. The arithmetic rectangle construction}
+Let $G=\F^m$, $q=2^m$, $m\ge2$ and $f(0)=0$. In $K_{2q+1}$ use one part of rows $x\in G$, another of columns $\lambda\in G$ with an extra copy of zero, put positive signs within either part, and use $(-1)^{f(\lambda)+x\cdot\lambda}$ across them. This fixes the representative before adding the positive edges. Write $A$ for the number of affine two-planes on which the four values of $f$ have odd sum, and $B$ for the number of those through zero. Set $D=A+B$. Use the convention $\Delta=\text{value at }f-\text{value at }0$.
+
+\begin{cor}\label{rect}
+For the signed completion above,
+\[
+ \boxed{\Delta b_6=-6qD,\qquad \Delta T=-3qD,\qquad
+                                  \Delta e_6=-63qD.}          \tag{9}
+\]
+In particular the sixth energy coefficient attains its value at the reference if and only if $f$ is linear.
+\end{cor}
+\begin{proof}
+The first equality is the rectangle identity of the earlier supplement, reproduced in Section 29 of the atlas. The shorter counts $b_3,b_4$ do not depend on $f$. For instance translating all row labels simultaneously kills a term unless the labels of columns incident with exactly one crossing edge sum to zero. Fewer than six vertices allow at most two such columns, so any surviving sign factors cancel.
+
+Write $w_x=\sum_{\lambda\in G}(-1)^{f(\lambda)+x\cdot\lambda}$. For a fixed row, triangles through another row give $q(q-1)/2$ negative incidences, by orthogonality. The other possibly negative triangles use two columns of opposite signs on this row. The extra copy shifts its row sum by one. Therefore
+\[
+       t_x=\frac{q(q-1)}2+\frac{(q+1)^2-(w_x+1)^2}{4}.
+\]
+At a column the count is independent of $f$. The column is constant positive or has equally many signs, and distinct column labels disagree on half the rows. The two copies of zero agree everywhere.
+
+The first two power sums of the $w_x$ are fixed. In the third and fourth powers only zero-sum tuples survive the sum over $x$. Each exceptional plane contributes 24 ordered quadruples and each exceptional plane through zero gives six ordered triples of its nonzero points. Repeated indices give no change. Thus
+\[
+ \Delta\sum_x w_x^3=-12qB,\qquad
+ \Delta\sum_x w_x^4=-48qA,\qquad
+ \Delta T=\frac1{16}\Delta\sum_x(w_x+1)^4=-3qD .
+\]
+Now apply (8). Finally $D=0$ forces $f(a+b)=f(a)+f(b)$ using planes through zero, and the converse is immediate.
+\end{proof}
+
+At $q=4$ and one changed nonzero label, $D=2$. The changes in $(b_6,T,e_6)$ are $(-48,-24,-504)$. In the companion rank-one model the sum over all vertices of the sixth energy coefficients changes by $+1152$. The two Hamiltonians probe the same arithmetic rectangle sum with different constants.
+
+\hd{6. Exact checks and scope}
+With $J$ the maximum order and $L$ the least common multiple of the positive even integers up to $n$, the code stores the coefficients of order $k$ of the vacuum-normalized amplitudes multiplied by $L^k$ and the energies by $L^{k-1}$. At every nonvacuum state $s$ the only division in the unscaled recurrence is by $|s|$, an even number, so the rescaled recurrence is integral. A state at step $k$ with more than $2(J-k)$ reversed spins cannot contribute to a vacuum return through order $J$. For a diagonal insertion between orders $k$ and $j-k$, a contributing state must also be reachable from the other side. A bond insertion consumes one step and can reverse at most two spins. The bound is therefore valid also in the two tests of (5).
+
+\begin{itemize}
+\item The program \file{spin.py} evaluates (3) separately from the full spin-basis recurrence. It checks (2) and (7) for the 1,099 vertex-labelled switching classes of complete graphs on two through six vertices, using a positive root star.
+\item It recovers the cycle sums by the induced-subgraph calculation on the 14 graphs in the Hamilton notes. Direct simple-cycle enumeration checks all 49 present and 15 absent graph-length pairs. Normalized products of spin amplitudes test (5) directly for 880 site coefficients and 1,622 bond coefficients, including the all-positive references. The 8 and 128 rectangle signings at $q=4$ and $8$ are checked through sixth order, including the local coefficients.
+\item The two twelve-vertex trees agree through order seven and differ by $-288$ at order eight. The companion proof on invariant degree gives the same difference with any vertex-disjoint negative background and proves that no invariant of Fourier degree at most seven can separate the trees.
+\end{itemize}
+
+\smh{Context.}
+Transverse-field expansions for signed couplings and linked-cluster methods are established tools. The questions here concern the graph invariants read from particular coefficients. Identifiability with exact input, efficient computation and inference from noisy measurements are separate matters.
+
+\reference{https://arxiv.org/abs/1709.03609}{R. R. P. Singh and A. P. Young, Efficient generation of series expansions for $\pm J$ Ising spin-glasses in a classical or a quantum (transverse) field, Section III.}
+\reference{https://arxiv.org/abs/1605.05848}{Linked-cluster expansions for quantum magnets on the hypercubic lattice.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/18e4d3054753b46b3ded08ec02aa552105022a9d/research/fiber-rectangle/v18/six-cycles/NCV_rectangles_and_six_cycles.tex}{Earlier supplement on rectangles and six-cycles, fixed revision.}
+{\small Yuta Shibahara proposed the use of $h(t)$, the two-step orthogonality and basis argument, and the exploration of quantum perturbation theory in connection with arithmetic rectangles and Conjecture 6.1. The present model, calculations, proofs and computer checks were developed with AI assistance. This is an unrefereed research note.}
+
+\end{document}

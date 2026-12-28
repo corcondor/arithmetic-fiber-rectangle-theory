@@ -1,0 +1,17 @@
+degree 3 Euler words 1 types 1
+degree 4 Euler words 1 types 1
+degree 5 Euler words 1 types 1
+degree 6 Euler words 4 types 2
+degree 7 Euler words 15 types 3
+degree 8 Euler words 39 types 5
+degree 9 Euler words 142 types 9
+degree 10 Euler words 638 types 19
+degree 11 Euler words 2773 types 37
+degree 12 Euler words 12630 types 86
+n 8 b [28, 108, 336, 824, 1440, 1296] tested 8 first 7 distinguishing types there 2 scalar difference -2251776
+n 9 b [39, 190, 758, 2536, 6472, 11312, 10064] tested 8 first 7 distinguishing types there 2 scalar difference 453376
+n 10 b [46, 298, 1540, 6492, 22000, 57040, 101024, 90784] tested 22 first 9 distinguishing types there 6 scalar difference 3758080
+n 11 b [73, 508, 2852, 13944, 59128, 207328, 554656, 999488, 908352] tested 78 first 11 distinguishing types there 14 scalar difference 120832
+n 12 b [92, 732, 4840, 28040, 142800, 622832, 2216128, 5987136, 10889856, 9982080] tested 78 first 11 distinguishing types there 9 scalar difference 1081344
+n 13 b [143, 1082, 7786, 51424, 308560, 1621760, 7207648, 25944832, 70765184, 129734144, 119748864] tested 164 first 12 distinguishing types there 21 scalar difference -245760
+PASS
