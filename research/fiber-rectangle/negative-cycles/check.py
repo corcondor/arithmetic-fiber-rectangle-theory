@@ -1,0 +1,133 @@
+"""Reproduce the finite checks. Run with Python 3.10+ and assertions enabled."""
+import argparse
+import csv
+import hashlib
+import itertools
+import json
+import math
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parent
+ATLAS = ROOT / "atlas"
+TREES = ROOT / "h_supplement"
+HAM = ROOT / "hamilton"
+ISING = ROOT / "ising"
+PY = [sys.executable, "-B", "-X", "utf8"]
+
+
+def hashes(folder):
+    seen = set()
+    for row in (folder / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+        expected, name = row.split("  ", 1)
+        path = (folder / name).resolve()
+        assert path.is_relative_to(folder) and path not in seen, name
+        seen.add(path)
+        h = hashlib.sha256()
+        with path.open("rb") as f:
+            for b in iter(lambda: f.read(1024 * 1024), b""):
+                h.update(b)
+        assert h.hexdigest() == expected, name
+    print("SHA-256", folder.name, len(seen), "OK")
+
+
+def compare(d, name, command, cwd=None):
+    print("Checking", name, flush=True)
+    got = subprocess.run(command, cwd=cwd or d, text=True, encoding="utf-8",
+                         stdout=subprocess.PIPE, check=True).stdout
+    want = (d / (name + ".txt")).read_text(encoding="utf-8")
+    if got.splitlines() != want.splitlines():
+        for i, (x, y) in enumerate(itertools.zip_longest(
+                got.splitlines(), want.splitlines()), start=1):
+            if x != y:
+                raise AssertionError((name, "line", i, "observed", x, "expected", y))
+    print(name, "OK", flush=True)
+
+
+def basics():
+    raw = (HAM / "interference.html").read_text(encoding="utf-8")
+    data = raw.split('<script id="data" type="application/json">')[1].split("</script>")[0]
+    assert json.loads(data) == json.loads((HAM / "examples.json").read_text(encoding="utf-8"))
+    for d, name in [(TREES, "check_forest_h"), (TREES, "bridge"),
+                    (TREES, "walks"), (TREES, "replace"),
+                    (HAM, "phases"), (HAM, "tour_checks"),
+                    (HAM, "bias"), (HAM, "field")]:
+        compare(d, name, PY + [name + ".py"])
+
+
+def cpp(tmp, group, flags):
+    checks = {"counts": [(HAM, "bip_min"), (HAM, "all_lengths"), (HAM, "extremal")],
+              "hosts": [(HAM, "dense"), (HAM, "multipartite"), (HAM, "two_cliques")],
+              "trees": [(TREES, "check_short"), (TREES, "response")],
+              "invariants": [(ISING, "separation"), (ISING, "shortlist"), (ISING, "scalar")]}
+    for k, cases in checks.items():
+        if group not in (k, "all"):
+            continue
+        for d, stem in cases:
+            exe = tmp / (stem + (".exe" if os.name == "nt" else ""))
+            command = [os.getenv("CXX", "g++"), "-std=c++17", "-O3", *flags,
+                       "-UNDEBUG", stem + ".cpp", "-o", str(exe)]
+            print("Compiling", stem, flush=True)
+            subprocess.run(command, cwd=d, check=True)
+            args = [str(ATLAS / "results")] if stem in ("response", "separation", "shortlist", "scalar") else []
+            compare(d, stem, [str(exe), *args])
+
+
+def numeric(tmp):
+    for stem, count, fixed in (("profile", 145, 3), ("finite_states", 225, 7)):
+        print("Recomputing", stem, flush=True)
+        subprocess.run(PY + [str(HAM / (stem + ".py"))], cwd=tmp, check=True)
+        def rows(folder):
+            with (folder / (stem + ".csv")).open(encoding="utf-8", newline="") as f:
+                return list(csv.reader(f))
+        x, y = rows(tmp), rows(HAM)
+        assert x[0] == y[0] and len(x) == len(y) == count + 1
+        for i, (u, v) in enumerate(zip(x[1:], y[1:]), start=2):
+            assert len(u) == len(v) == len(x[0]) and u[:fixed] == v[:fixed], (stem, i)
+            for a, b in zip(u[fixed:], v[fixed:]):
+                assert math.isfinite(float(a)) and math.isclose(
+                    float(a), float(b), rel_tol=2e-8, abs_tol=2e-8), (stem, i, a, b)
+        print(stem, count, "rows OK")
+
+
+def main():
+    if not __debug__:
+        raise SystemExit("Run without -O or PYTHONOPTIMIZE")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--hashes", action="store_true", help="check both manifests")
+    parser.add_argument("--python", action="store_true", help="run standard-library checks")
+    parser.add_argument("--spin", action="store_true", help="spin, tails and invariant checks")
+    parser.add_argument("--page", action="store_true", help="test the HTML logic with Node.js")
+    parser.add_argument("--numeric", action="store_true", help="regenerate the numeric CSVs (NumPy)")
+    parser.add_argument("--cpp", nargs="?", const="all", choices=("counts", "hosts", "trees", "invariants", "all"))
+    parser.add_argument("--cxxflag", action="append", default=[], help="repeat for each compiler option")
+    parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
+    parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
+    opt = parser.parse_args()
+    defaults = not any([opt.hashes, opt.python, opt.spin, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
+    if opt.hashes or defaults or opt.all:
+        hashes(ROOT)
+        hashes(ATLAS)
+    if opt.python or defaults or opt.all:
+        basics()
+    if opt.spin or opt.all:
+        for name in ("spin", "degree", "patterns", "tails", "euler"):
+            compare(ISING, name, PY + [name + ".py"])
+    if opt.page or opt.all:
+        compare(HAM, "test_page", ["node", "test_page.cjs"])
+    if opt.cpp or opt.numeric or opt.all:
+        with tempfile.TemporaryDirectory(prefix="ncv-") as td:
+            if opt.cpp or opt.all:
+                cpp(Path(td), "all" if opt.all else opt.cpp, opt.cxxflag)
+            if opt.numeric or opt.all:
+                numeric(Path(td))
+    if opt.atlas or opt.all:
+        subprocess.run(PY + ["src/recheck.py", "--witnesses"], cwd=ATLAS, check=True)
+    print("Requested checks passed.")
+
+
+if __name__ == "__main__":
+    main()

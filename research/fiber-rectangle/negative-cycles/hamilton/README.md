@@ -1,6 +1,6 @@
 # ハミルトン閉路に正と負が現れる条件
 
-[全体の索引](../README.md) ｜ [着想と帰属](../ORIGINS.md) ｜ [日本語の説明 16頁](interference.pdf)（[TeX](interference.tex)） ｜ [符号を変えて試す HTML](interference.html) ｜ [検算手順](../REPRODUCE.md)
+[全体の索引](../README.md) ｜ [着想と帰属](../ORIGINS.md) ｜ [日本語の説明 16頁](interference.pdf)（[TeX](interference.tex)） ｜ [符号を変えて試す HTML](interference.html) ｜ [検算手順](../REPRODUCE.md) ｜ [頂点のスピンから閉路数を読む方法](../ising/README.md)
 
 2026年12月29日。有限単純グラフを扱います。閉路は向きと始点を忘れて1個と数え、通る辺の符号積をその符号とします。以下は未査読の研究稿で、Lean による形式検証は行っていません。
 

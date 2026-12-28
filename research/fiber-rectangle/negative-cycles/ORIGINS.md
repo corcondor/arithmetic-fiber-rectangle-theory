@@ -59,6 +59,10 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 算術繊維長方形論との接点は、選んだ四点の混合差分が符号積として現れ、特定の完全グラフ化では負6閉路数の差を決めることです。[別冊](atlas/output/pdf/afrt.pdf)と[追加検算](h_supplement/bridge.py)を参照してください。
 
+## さらに進めた計算
+
+[頂点ごとに一つスピンを置く模型](ising/README.md)では、反転確率の3次係数から $h(t)$ を、頂点を残す確率と結合の混合係数から各長さの閉路数を読み取れます。12頂点の木で全ての7次以下の不変多項式が一致する証明、全長が同じ506,116対に対する一つの追加の整数、長い道を交換して必要な次数を増やす構成、二閉路が合流したときの係数の導出は、上記の着想を受けて AI と進めた追加の研究です。[有限の比較](ising/degree.pdf)と[任意の大きさの構成](ising/tails.pdf)を分けて記録しました。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

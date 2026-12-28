@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% Compile twice from reports. Windows: Yu Mincho / Yu Gothic.
+% Compile twice from this directory. Windows: Yu Mincho / Yu Gothic.
 % On other systems use a CJK serif/sans pair such as Noto CJK.
 \documentclass[11pt,a4paper]{article}
 \usepackage{fontspec,xeCJK}
@@ -193,7 +193,7 @@ $H_0\cX{D}=(-m+2|D|)\cX{D}$ より、基底状態は $\cX{0}$ だけで、長さ
 ここからは符号付けを一つ固定した $K_n$ を考える。状態空間は $n$ 次元であり、基底を頂点で添字付ける。符号付き隣接行列を $S$、すなわち $S_{vv}=0$、$S_{uv}=S_{vu}=\sigma(uv)$ とする。
 \subh{一つの頂点のエネルギーだけを1にする}
 $P_v=\ket v\bra v$ とおく。$H_v(g)=P_v+gS$ の固有値のうち $g=0$ で1になるものを $E_v(g)=1+\sum_{k\ge1}e_k(v)g^k$ とする。1は単純固有値なので、原点付近でこの枝は一意で解析的である。実際 $|g|\|S\|<1/2$ なら、1の近くの固有値は他の固有値から離れる。
- 
+
 $v$ と残りに分けて $S=\left(\begin{smallmatrix}0&s^\top\\s&R\end{smallmatrix}\right)$ と書く。固有ベクトルの $v$ 成分を1として他の成分を消去すると
 \[
  E_v=1+g^2 s^\top(E_v I-gR)^{-1}s
@@ -421,7 +421,7 @@ $+\mathcal D$ の欄は1頂点に対する摂動を任意の次数まで知っ�
  u_i=(I-P_v)\left(Su_{i-1}-\sum_{t=1}^{i-1}e_t(v)u_{i-t}\right).
 \]
 \file{bridge.py} はこの整数式と、単純閉路を最小頂点から伸ばす独立の計算を使う。$K_3,K_4,K_5$ の全符号付けでは全周波数も照合した。6節の包除は3〜7頂点の標本で、11節の式は $q=4,8$ のそれぞれ8、128配置で試した。
- 
+
 \strong{対角モーメント。}\quad \file{response.cpp} は $M_v$ を用いて3〜7次を計算し、8〜13頂点の一致表を読み、全ての行で8節の式を検査する。表は公開資料の \file{atlas/results} 内にある。\file{walks.py} は8節の数え上げ、\file{replace.py} は10節の有限恒等式である。
 \subh{理論の参照先}
 \href{https://www.cs.umd.edu/~amchilds/teaching/w13/l02.pdf}{A.~Childs, The abelian QFT, Lecture 2, 2013, p.~1.}\quad 有限可換群の指標を基底とするユニタリ変換。

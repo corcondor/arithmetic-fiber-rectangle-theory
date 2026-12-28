@@ -1,0 +1,52 @@
+# 検算と配布ファイルの照合
+
+[研究の索引](README.md) ｜ [発想と出典](ORIGINS.md) ｜ [検査プログラム](check.py)
+
+このフォルダを下位フォルダごと取り出して、ここを作業ディレクトリにします。Python 3.10 以降を使い、`-O` や `PYTHONOPTIMIZE` によるアサーションの無効化は避けてください。最初の二行は標準ライブラリで実行できます。
+
+```sh
+python -B check.py --hashes
+python -B check.py --python
+```
+
+引数なしでも上の二つを順に実行します。`--hashes` はこのディレクトリの [SHA256SUMS](SHA256SUMS) と、そこに固定した [atlas/SHA256SUMS](atlas/SHA256SUMS) の全行を検査します。ハッシュは配布時のバイト列を対象にしています。Git での改行変換を防ぐ設定はこの研究フォルダだけに適用しています。
+
+## テーマを選んで実行する
+
+| コマンド | 照合内容 |
+| --- | --- |
+| `python -B check.py --python` | 木、直交性、頂点の摂動、長方形、ハミルトン閉路の位相、二辺交換、偏り、横磁場の計8本。HTML 内の入力と JSON の一致も調べます。 |
+| `python -B check.py --page` | Node.js の標準機能で [14例の HTML](hamilton/interference.html) の計算を簡略化した DOM 上で実行します。ブラウザの描画の比較は含みません。 |
+| `python -B check.py --numeric` | NumPy を使用。識別確率の CSV 145行と225行を一時フォルダで再生成。識別列は厳密一致、数値は絶対・相対許容誤差を各 $2\times10^{-8}$ として照合します。 |
+| `python -B check.py --spin` | [横磁場イジング模型](ising/README.md)の5本。辺と頂点の係数、木と道の交換、連結偶グラフの生成、各頂点数の最難例をオイラー巡回から別計算します。標準ライブラリだけで動きます。 |
+| `python -B check.py --cpp counts` | 完全二部グラフ、各長さの少数側の本数、等号の検査。 |
+| `python -B check.py --cpp hosts` | 最小次数、完全多部グラフ、二つの完全グラフ間の辺の条件。 |
+| `python -B check.py --cpp trees` | 道の森による短い証明と、保存済みの重複対に対する摂動係数の照合。 |
+| `python -B check.py --cpp invariants` | [全506,116対の初めて分かれる次数](ising/separation.txt)、[62候補からの選択](ising/shortlist.txt)、[行列からの追加の整数](ising/scalar.txt)を一から計算します。 |
+| `python -B check.py --atlas` | [総覧の検査](atlas/src/recheck.py)で保存済みの表と34例の証拠を再確認します。大きなファイルを読む時間がかかります。 |
+
+`--cpp` のみで全4組を検査します。C++17 でコンパイルできる GNU C++ 互換コンパイラが必要です。既定は `g++` です。別の実行ファイルは環境変数 `CXX` に指定できます。追加オプションは一つずつ `--cxxflag=-march=native` のように渡します。実行ファイルと再生成する CSV は一時フォルダに作ります。保存済みの出力を上書きしません。
+
+すべての依存関係が使える場合は以下で同じ検査を通せます。複数の検査には数分から数十分かかるものがあります。
+
+```sh
+python -B check.py --all
+```
+
+## どこまでやり直すか
+
+- **全長の重複を持つ対**　[8頂点](atlas/results/collisions_8.txt)、[9頂点](atlas/results/collisions_9.txt)、[10頂点](atlas/results/collisions_10.txt)、[11頂点](atlas/results/collisions_11.txt)、[12頂点](atlas/results/collisions_12_0_110.txt)、[13頂点](atlas/results/collisions_13_0_143.txt)の保存表を読みます。同じ行の代表が $k$ 個なら全 $\binom{k}2$ 対を調べます。12・13頂点で $2b_3<\binom n3$ の行だけは全符号反転分も加えます。次数の異なる項を足した $J$ は奇数次項の符号を反転した値も別に調べます。
+- **下限の独立確認**　[euler.py](ising/euler.py) は全数表や C++ の検査対象を読みません。6対の符号を数値から復元して全長を数え直し、全ての連結偶グラフを別の方法で生成して最小次数を確認します。これだけで検証できるのは具体例が与える下界です。
+- **元の全数列挙**　上記の `--all` は、全切替同型類の生成を最初からやり直す処理を含みません。元の列挙、入力表の完全性の確認、その他の研究ごとの環境は[総覧の索引](atlas/README.md)と[総覧第38〜42節](atlas/output/pdf/ncv.pdf)を参照してください。`--atlas` は保存表と証拠の再検査です。
+- **証明の範囲**　任意のグラフに関する証明や漸近的な主張について、有限例の一致だけから一般の場合を結論することはできません。一般の場合の論証は各原稿にあります。コードの正常終了は査読や形式証明を意味しません。
+
+## 原稿と図
+
+`h_supplement`、`hamilton`、`ising` の独立原稿は同名の TeX と PDF を配布しています。XeLaTeX を各ディレクトリで2回実行します。`forest_short.tex` は旧稿に挿入する断片です。日本語の原稿では游明朝・游ゴシックまたは Noto CJK、英語は Latin Modern、図入りの原稿では TikZ を使います。例えば `ising` では次のように実行できます。
+
+```sh
+xelatex -no-shell-escape tails.tex
+xelatex -no-shell-escape tails.tex
+```
+
+既存のハッシュと照合するときは、組版は別コピーで行ってください。TeX のバージョンや PDF の作成日時でバイト列が変わります。HTML は単体でダウンロードして開けます。

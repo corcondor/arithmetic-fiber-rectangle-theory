@@ -1,6 +1,6 @@
 # 負三角形の度数表から摂動係数へ
 
-[発想と出典](../ORIGINS.md) ｜ [研究全体の索引](../README.md) ｜ [ハミルトン閉路の検討](../hamilton/README.md)
+[発想と出典](../ORIGINS.md) ｜ [研究全体の索引](../README.md) ｜ [ハミルトン閉路の検討](../hamilton/README.md) ｜ [横磁場模型と分離次数](../ising/README.md)
 
 ## まず同じ負閉路数を持つ二つの木を比べる
 
