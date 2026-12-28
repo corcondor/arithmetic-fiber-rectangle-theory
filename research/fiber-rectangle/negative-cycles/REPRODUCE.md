@@ -27,6 +27,7 @@ python -B check.py --python
 | `python -B check.py --exceptions` | [6頂点までの全符号](hamilton/small_exceptions.py)を調べ、全閉路の符号積から例外数、平衡化頂点、隠れた辺の有無を計算し、切替を使った列挙と比較します。続けて[交互に通る道の検査](hamilton/twins.py)で最小次数3〜7の階数と3〜8の境目を照合します。 |
 | `python -B check.py --cpp tours` | [9か所までの全マッチング](hamilton/reconnect.cpp)を再生成し、成功した組合せの階数と閉路数の分布を比較します。続いて[8頂点までの例外数](hamilton/exceptions.cpp)をハミルトン閉路の一本を固定し再計算します。[低次数の頂点の検査](hamilton/low.cpp)では延べ12,300,602通りの道の森を列挙します。 |
 | `python -B check.py --cpp counts` | 完全二部グラフ、各長さの少数側の本数、等号の検査。 |
+| `python -B check.py --cpp pentagons` | [五角形による最短分解](hamilton/pentagons.md)。5〜10頂点の全単純グラフを同型を除いて生成し、条件を満たす各グラフの二元階数と実際の分解を照合します。続いて小例の摂動係数を分数で比較し、奇数31頂点までのハミルトン閉路3本の構成を検査します。 |
 | `python -B check.py --cpp dirac` | [長さ5以上の次数条件](hamilton/dirac.md)。4〜11頂点の873,106個の台グラフで、長さごとの二元階数とバーンサイドの補題による独立な総数を照合します。 |
 | `python -B check.py --cpp hosts` | 最小次数、完全多部グラフ、二つの完全グラフ間の辺の条件。 |
 | `python -B check.py --cpp trees` | 道の森による短い証明と、保存済みの重複対に対する摂動係数の照合。 |

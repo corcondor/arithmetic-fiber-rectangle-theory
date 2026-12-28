@@ -73,6 +73,10 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 [存在で条件付けた場合の追補](hamilton/conditioned.md)では、赤い全頂点道に青い辺を一本加える操作で、青い辺に制限すると標準基底になる閉路の差を作りました。直交性と標準基底を予想6.1に使うという柴原の提案から進めた結果です。この具体的構成、条件付けの補正、定数の評価と検算はAIとともに検討しました。
 
+## 五角形の符号を何個使うと三角形の符号が分かるか
+
+柴原が提案した「直交性を量子力学の具体的な問題に移す」という方向から、[五角形の符号を使う計算](hamilton/pentagons.md)に進みました。辺のスピンに対する閉路の反転を摂動に選びました。三角形や四角形を作る最小の五角形の個数が、その状態の振幅が初めて出る次数になります。最短の組を数えるトレースと、挿入順ごとにエネルギーの分母が入る基底状態の係数は異なります。最小次数条件の証明、完全グラフでの係数、ハミルトン閉路3本の構成を含むこの段階の具体化には AI が参加しました。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

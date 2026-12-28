@@ -1,0 +1,47 @@
+triangle K 5 marked 12 12 0 sets 8 amplitude 2/3
+triangle K 6 marked 144 216 72 sets 144 amplitude 54/5
+triangle K 7 marked 648 1008 432 sets 696 amplitude 256/5
+triangle K 8 marked 1920 3000 1440 sets 2120 amplitude 464/3
+square K 4 pairs by length 1
+square K 5 pairs by length 3 2
+square K 6 pairs by length 5 8 6
+square K 7 pairs by length 7 18 30 24
+square K 8 pairs by length 9 32 84 144 120
+square K 9 pairs by length 11 50 180 480 840 720
+odd Hamilton triples verified through order 31
+wheel n 5 m 8 rank 4 / 4 counts 4 5 4
+ E2 -4/5 E4 -32/375
+ d 2 targets 4 minimal sets 1 amplitude 1/10
+ d 3 targets 4 minimal sets 1 amplitude 4/45
+ d 4 targets 1 minimal sets 1 amplitude 4/45
+ beyond order 4 0 unreachable 0
+K5 n 5 m 10 rank 6 / 6 counts 10 15 12
+ E2 -12/5 E4 -428/125
+ d 2 targets 15 minimal sets 2 amplitude 1/5
+ d 3 targets 10 minimal sets 8 amplitude 2/3
+ beyond order 4 0 unreachable 0
+K6 n 6 m 15 rank 10 / 10 counts 20 45 72
+ E2 -72/5 E4 -51768/125
+ d 2 targets 45 minimal sets 8 amplitude 4/5
+ d 3 targets 20 minimal sets 144 amplitude 54/5
+ beyond order 4 0 unreachable 0
+K33 n 6 m 9 rank 0 / 4 counts 0 9 0
+ E2 0 E4 0
+ beyond order 4 9 unreachable 9
+two-common n 6 m 10 rank 3 / 5 counts 6 8 4
+ E2 -4/5 E4 -34/125
+ all C5 positive, negative edges 01
+ triangle parity 0 02,03,23
+ triangle parity 1 01,02,12
+ d 2 targets 2 minimal sets 2 amplitude 1/5
+ beyond order 4 12 unreachable 12
+nine n 9 m 18 rank 8 / 10 counts 10 11 16
+ E2 -16/5 E4 -68/25
+ all C5 positive, negative edges 34
+ triangle parity 0 05,06,56
+ triangle parity 1 13,14,34
+ d 2 targets 6 minimal sets 2 amplitude 1/5
+ d 3 targets 4 minimal sets 6 amplitude 19/45
+ d 4 targets 1 minimal sets 24 amplitude 1406/1575
+ beyond order 4 10 unreachable 10
+All exact comparisons passed.

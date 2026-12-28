@@ -1,0 +1,398 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Pentagons and perturbation theory}
+\newcommand{\longtitle}{Short cycles from pentagons and Hamilton tours}
+\hypersetup{pdftitle={Short cycles from pentagons and Hamilton tours},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\sig}{\sigma}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\hyp}{\mathsf{H}}
+\newcommand{\good}{\mathrm{good}}
+\newcommand{\Cfive}{\mathcal C_5}
+\newcommand{\cost}{d_5}
+\newcommand{\lab}{L}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ff}[2]{(#1)_{\underline{#2}}}
+\begin{document}
+\intro{A triangle costs three pentagons. A square costs two or four. Two different density hypotheses give these exact local bounds. They determine which signs can be recovered and at which order a spin amplitude first appears. The second part counts decompositions on complete graphs, including the Hamiltonian case.}
+
+\hd{1. Statement and scope}
+Work with finite simple undirected graphs. Cycles are simple and unoriented, and may have chords. Add edge sets by symmetric difference, denoted by $+$. Write $\cC_j$ for the $j$-cycles and $\Z$ for the binary cycle space. For any edge set $F$, put
+\[
+ d_j(F)=\min\{\abs{S}:S\subseteq\cC_j,\ \textstyle\sum_{P\in S}P=F\},
+ \qquad \min\varnothing=\infty .
+\]
+A square is a four-cycle. The open neighborhood of $v$ is $N(v)$.
+
+\begin{theorem}\label{thm:main}
+Let $G$ have $n$ vertices and $m$ edges. Assume either
+\begin{itemize}\setlength\itemsep{1pt}
+\item[(A)] $n\ge5$ and any two nonadjacent vertices have at least three common neighbors, or
+\item[(B)] $n\ge10$ and the minimum degree is at least $\lfloor n/2\rfloor$.
+\end{itemize}
+Then $G$ is complete bipartite, or all of the following hold.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item Every triangle $T$ has $\cost(T)=3$. Every square $Q$ has $\cost(Q)=2$ or $4$, decided by the two tests on page 2.
+\item The pentagons span $\Z$. They determine all cycle signs and there is at least one pentagon.
+\item For independent fair edge signs, the probability that all pentagons have a common sign is $2^{n-m}$. Precisely the balanced and antibalanced signings have this property.
+\end{enumerate}
+\end{theorem}
+
+Both hypotheses give diameter at most two. For (B) use $2\lfloor n/2\rfloor-(n-2)\ge1$ for a nonedge. A bipartite graph of diameter at most two is complete bipartite. If $\delta(G)>n/2$ and $n\ge5$, (A) holds and bipartiteness is impossible. Thus length five has no large-order proviso in this range. Under (B), explicit exclusion of bipartite graphs lets us lower the degree by one.
+
+\smh{Relation to Zaslavsky.}
+Theorem 1 addresses length five in the noncanonical version of Question 6.2 in [1]. On pages 9--10 we turn to Question 6.1 using Hamilton cycles themselves. A statement about pentagons alone does not assert that a Hamilton cycle exists.
+
+\newpage
+\hd{2. When do two pentagons suffice?}
+Write $abcd$ for a square in cyclic order. The following test works in any simple graph. A path called external has its internal vertices outside the specified cycle.
+
+\begin{lemma}\label{lem:two}
+$\cost(abcd)=2$ exactly when at least one of the following occurs, allowing rotation of the square.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item[(I)] An external path $a x y c$ exists.
+\item[(II)] The chord $bd$ is present and $a,c$ have an external common neighbor $w$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In (I) close the path through $b$ and through $d$. In (II) use the pentagons $a b d c w$ and $a d b c w$.
+
+Conversely, two such pentagons have three common edges. Each has two exclusive edges on the square. If one exclusive pair is adjacent, the other is adjacent too. The two middle vertices are saturated in their respective pentagons. The shared edges form an external path of length three joining the two other vertices.
+
+If the exclusive pairs are matchings, each rim vertex has shared degree one. The common part consists of two disjoint paths, since no proper subset of a simple cycle contains a cycle. Their pairing must differ from both exclusive matchings in order to close each pentagon. It joins opposite vertices. The lengths are one and two, as in (II).
+\end{proof}
+
+\hd{3. Three constructions for a triangle}
+There is no representation of a triangle by fewer than three pentagons. One would have the wrong size and two would have even size. Here are three ways to attain the bound for $T=abc$.
+
+\smh{A path and a square.}
+If $a x y b$ is external to $T$, then $T=(a x y b c)+(a x y b)$. Either test for the square gives the required three pentagons. If $c$ sees all four rim vertices, another construction works. For each rim edge $e$ replace it by the two spokes through $c$ to form a pentagon $H_e$. All four $H_e$ sum to the rim. The three with $e\ne ab$ sum to $T$.
+
+\smh{Two common neighbors.}
+If $x,y$ outside $T$ both see $a,b,c$, take
+\[
+ (a x c y b)+(b x a y c)+(c x b y a)=T.
+\]
+\smh{Three arms from one point.}
+Suppose $w$ outside $T$ has distinct neighbors $x,y,z$ outside $T$ with $a x,b y,c z$ edges. Then
+\[
+ (a x w y b)+(b y w z c)+(c z w x a)=T.
+\]
+Each arm occurs twice. These constructions need no assumptions on extra edges.
+
+\newpage
+\hd{4. Three common neighbors on nonedges}
+Assume (A). The rigid case of the two tests is particularly useful.
+
+\begin{lemma}
+If $Q=abcd$ fails both tests in every rotation, then it is chordless and
+\[
+ N(a)=N(c),\qquad N(b)=N(d).
+\]
+\end{lemma}
+\begin{proof}
+Let $x$ be an exterior neighbor of $a$ missing $c$. All common neighbors of $x,c$ lie on the square by failure of (I). There must be three of them, precisely $a,b,d$. But now $ac$ is a chord and $x$ sees $b,d$, giving (II). Rotations show that opposite vertices have identical external neighborhoods.
+
+If $ac$ is present, $b,d$ can have no external neighbor by (II). Every vertex has degree at least three, so $bd$ is present. Now $a,c$ also have no external neighbor. This contradicts connectedness and $n\ge5$. Rotating proves the lemma.
+\end{proof}
+
+\smh{Squares.}
+Suppose $Q$ fails both tests. If every neighbor of $a$ has neighborhood $N(b)$ and every neighbor of $b$ has neighborhood $N(a)$, the two sets $N(a),N(b)$ form a complete bipartite component. Indeed an element of their intersection would be its own neighbor. Connectedness gives the exceptional graph.
+
+Otherwise, after rotation take $y\in N(a)$ with $N(y)\ne N(b)=N(d)$. This $y$ lies outside $Q$ and sees $c$. Split
+\[
+ Q=(a b c y)+(a y c d).
+\]
+Both new squares have opposite vertices with different neighborhoods. By the lemma they pass a test. Thus four pentagons suffice. No cancellation is possible, since two did not suffice and $Q\ne0$. Even parity proves minimality.
+
+\smh{Triangles.}
+For an external path $a x y b$ on a triangle $abc$, use the first construction on page 2. If the square fails both tests, the lemma makes $c$ adjacent to the whole rim, as required.
+
+If no such path exists for any pair, every external neighbor of one vertex of the triangle sees all three. Otherwise for an exterior $x$ seeing $a$ and missing $b$, the three common neighbors of $x,b$ cannot all lie in $\{a,c\}$. An exterior one gives the forbidden path. There is at least one exterior neighbor by the degree bound. If there is just one, say $x$, take $z$ outside the triangle and $x$. Then $z,a$ are nonadjacent with at most one common neighbor, $x$. Thus there are two and the second construction applies.
+
+\smh{Where the hypotheses differ.}
+For large $r$ the graph $K_{3,r}$ with a single edge added inside the part of size three satisfies (A) and misses (B). Two $k$-cliques joined by a perfect matching satisfy (B) for $k\ge5$ and miss (A).
+
+\newpage
+\hd{5. The degree condition. Restrictions around a triangle}
+Assume (B). Set $k=\lfloor n/2\rfloor\ge5$. Fix $T=abc$ and let $U=V(G)\setminus T$, using $T$ also for its vertices. Suppose none of the constructions on page 2 produces a three-pentagon representation of $T$.
+
+Give each $x\in U$ the label $\lab(x)=N(x)\cap T$. Call vertices with labels of size zero, one, or at least two \emph{empty}, \emph{single}, or \emph{multiple}, respectively. Let $z,s,h$ count these groups, and let $t$ count labels of size three, included in $h$. By the second construction $t\le1$. Counting incidences from $T$ gives
+\[
+ z+s+h\le 2k-2,\qquad s+2h+t\ge 3(k-2),\qquad
+ h\ge k-4+z-t. \tag{1}
+\]
+Here are the local restrictions we will use.
+
+\smh{Rule for an edge.}
+If $xy$ is an edge in $U$ with $a\in\lab(x),b\in\lab(y)$, the square $a x y b$ fails both tests. Neither $x$ nor $y$ can have a further neighbor in $U$ seeing $c$, by (I) using $c$ on the path. If $y$ sees $a$, no further neighbor of $x$ in $U$ sees $b$, by (II) with chord $ay$. This includes the symmetric rules and all renamings of $a,b,c$.
+
+\begin{enumerate}\setlength\itemsep{4pt}
+\item Two adjacent multiple vertices both have labels of size two. Otherwise choose $x$ seeing all three and $y$ seeing $a,b$. Then $c$ is a common neighbor of $x,b$ and $ay$ is a chord, giving (II).
+
+Moreover all their other neighbors in $U$ are empty. For equal labels $\{a,b\}$ the rule excludes $c$ by (I) and both $a,b$ by (II) in the two orders. For different labels, say $\{a,b\},\{a,c\}$, the choices $(a,c),(b,a),(b,c)$ exclude all three by (I).
+\item If a single vertex labelled $\{a\}$ has a multiple neighbor $x$, its other neighbors in $U$ are empty or labelled $\{a\}$. For $x$ seeing $b,c$ use both choices in (I). For $x$ seeing $a,b$ use (I) to exclude $c$ and (II) to exclude $b$. Exchange $b,c$ as needed.
+\item Every multiple vertex needs at least $k-3$ single or empty neighbors. An empty vertex with at least three multiple neighbors sees only one repeated two-element label among those multiple neighbors. Indeed, three such labels whose union is $T$ admit distinct representatives, giving three arms. Applying this to every triple gives the assertion. Hence an empty vertex has at most
+\[
+ \max(2,k-z)
+\]
+multiple neighbors. For one repeated label the omitted triangle vertex needs at least $k-2$ neighbors among the remaining $|U|-z$ nonempty vertices.
+\end{enumerate}
+
+\newpage
+\hd{6. The degree condition. Counting the neighbors}
+The preceding restrictions suffice even for $k=5$. We include the end cases.
+
+\smh{Case 1. No single vertex sees a multiple vertex.}
+Equation (1) and $3(k-2)>2k-2$ give $h\ge1$, so $z\ge k-3$. Each empty vertex sees at most three multiple vertices. For $k\ge6$ we get
+\[
+ 3(z+1)\le3h\le h(k-3)\le3z,
+\]
+a contradiction. Take $k=5$. If $z=2$, every double label needs a multiple neighbor, hence the double labels occur in disjoint adjacent pairs. All multiple vertices must see both empty vertices. If $t=0$, then $h\ge3$ and even, too many. If $t=1$, then $h\ge2$ and at least one pair is required. That pair and the triple label at one empty vertex give three arms.
+
+For $z\ge3$ an empty vertex has at most two multiple neighbors. Thus $2z\le2h\le2z$, forcing $h=z$, $t=1$, and equality in all the counts. The $h-1$ double labels must again be paired. As $2z\le8$, we have $z=h=3$. An empty neighbor of the triple label sees one other multiple vertex. It cannot see a single vertex, since a triple, a double and a singleton admit distinct representatives. This leaves degree at most $2+(z-1)=4$.
+
+\smh{Case 2. Some single vertex labelled $\{a\}$ sees a multiple vertex.}
+Let $s_a$ count this singleton label. Its possible neighbors show that
+\[
+ k-1\le s_a+z\le k .
+\]
+The upper bound leaves $k-2$ places for neighbors of $b$. At most one empty vertex misses every such singleton, and none does if $s_a+z=k-1$. Let $D$ be the vertices seeing both $b,c$, of size $d$. A single vertex sees at most one member of $D$. So does an empty vertex adjacent to an $a$-singleton, by the three arms.
+
+If $s_a+z=k$, the remaining $k-2$ places are all in $D$. Counting their required single or empty neighbors gives $(k-2)(k-3)\le k+d-1=2k-3$, impossible for $k\ge6$. At $k=5$ we have $d=3$ and $s_a\ge3-t$ by the degree of $a$. An empty vertex missing all singles has degree at most $z-1+3$ if $t=0$, or $z-1+2$ if $t=1$ by the three arms. Both bounds are at most four. Thus the $k=5$ available vertices can supply only five incidences, below the six required.
+
+If $s_a+z=k-1$, at most $k-1$ places remain, so $d\ge k-3$. Now $d(k-3)\le s+z\le2k-2-d$. This forces $k=5,d=2$. We finish this case on the next page.
+
+\newpage
+\hd{7. Finishing the triangles and treating the squares}
+In the last case, four places outside the empty vertices and $a$-singletons are needed. In addition to the two members of $D$, one must see $b$ alone among $b,c$, the other $c$ alone. Thus any two multiple vertices admit distinct representatives in $\{b,c\}$. Each empty vertex sees an $a$-singleton, so it sees at most one multiple vertex. Hence $2h\le8-h$, giving $h=2$. The two remaining labels are singletons $b$ and $c$.
+
+Since $s_a\ge3-t$, we have $z\le2$. Here $s_b=s_c=1$, so $s_b+z$ and $s_c+z$ are below four. Neither of these singletons can see a multiple vertex. Thus the two multiples must get their four required incidences from the $s_a+z=4$ available vertices. Each gets exactly two, so a double label needs a multiple neighbor. At least one label is double. The pair must be adjacent doubles, with all remaining neighbors empty. But $t=0$ now gives $z\le1$. This contradiction proves the triangle assertion.
+
+\hd{Squares under (B)}
+Assume the graph is nonbipartite. Suppose $Q=abcd$ fails the two tests. If a rim edge lies on a triangle through a vertex outside $Q$, replace the edge by the other two edges of that triangle to make a pentagon. Adding the three pentagons representing the triangle gives $Q$. Hence suppose no such triangle exists.
+
+Let $A,B,C,D$ be the exterior neighborhoods of $a,b,c,d$. The unions $A\cup C$ and $B\cup D$ are disjoint. If only $ac$ is a chord, $B,D$ are disjoint by (II), using at least $2(k-2)+(k-3)>2k-3$ exterior vertices in total. Two chords would require at least $4(k-3)>2k-3$. Thus there are no chords.
+
+The two disjoint sets $N(a)\cup N(c)$ and $N(b)\cup N(d)$ each have size at least $k$. After rotation one has size $k$, so $Y=N(a)=N(c)$ has size $k$. It is independent. An edge within $Y$ cannot meet $b,d$ and would give (I). Put $X=V\setminus Y$ and $R=N(b)\cap N(d)\subset X$. Every vertex of $Y$ misses at most one member of $X$. In particular $|X\setminus R|\le2$. There is an edge $uv$ inside $X$ by nonbipartiteness. Neither endpoint is $a,c$.
+
+If $u\in R$, then $v\notin R$ by (I). Vertex $v$ sees at least $k-(|X|-3)\ge2$ vertices of $Y$, so it sees some $w\in Y\setminus\{b,d\}$. Split $Q$ into $b a d u$ and $b c d u$. Both pass (I), via $a w v u$ and $c w v u$.
+
+Otherwise both endpoints are outside $R$, after exchanging them if needed. Then $b,d$ miss different endpoints, say $b$ misses $u$ and $d$ misses $v$. We may assume $R$ meets no internal edge of $X$. Then $uv$ is the only internal edge, and both endpoints see all of $Y\setminus\{b,d\}$ by degree. Split at any such $w$ into $a b c w$ and $a d c w$. Use (I) via $b v u w$ and $d u v w$. This proves the bound four.
+
+\newpage
+\hd{8. Spanning, probability and sharp examples}
+Take a breadth-first tree rooted at any vertex. Its depth is at most two. The fundamental cycle of each nontree edge has length three, four or five. These $m-n+1$ cycles form a basis of $\Z$, as each contains its own nontree edge and no other. Substituting our formulas produces a spanning list of at most $4(m-n+1)$ pentagons. Ordinary binary elimination extracts a basis. The list size bound concerns the number retained before elimination, independently of the time spent finding them. The degree bound guarantees $\Z\ne0$.
+
+If all pentagons are positive, all cycles are positive by linearity. If all are negative, negate all edges to reduce to that case. Thus the signing is balanced or antibalanced. Conversely these two types work. Given one pentagon $P_0$, set
+\[
+ W_5=\operatorname{span}_{\F}\{P+P_0:P\in\Cfive\}.
+\]
+Every generator is even in size. Any even member of $\Z$ is a sum of an even number of pentagons, so it belongs to $W_5$. Thus $\dim W_5=m-n$. The common-sign event is exactly orthogonality of the binary negative edge set to $W_5$. This proves the probability and completes Theorem 1. If individual signs are wanted, $m-n+1$ independent pentagon signs are necessary and sufficient. To test equality using fixed binary parity checks one needs $m-n$ independent checks.
+
+\smh{The value three in (A).}
+Join a pair of adjacent vertices $u,v$ to every vertex of a set of size $n-2$ carrying just one edge $xy$. All nonedges have two common neighbors. For $z$ outside $u,v,x,y$ there is a pentagon $u x y v z$. None can use $uv$, since the other three vertices would have to form a two-edge path. With only $uv$ negative, triangles $uvz$ and $uxy$ have opposite signs.
+
+\smh{The order ten in (B).}
+On vertices $0,\ldots,8$ take the following neighbor lists in order.
+\[
+\begin{array}{c|ccccccccc}
+i&0&1&2&3&4&5&6&7&8\\\hline
+N(i)&5678&3478&3456&1248&1238&0267&0257&0156&0134
+\end{array}
+\]
+This graph is 4-regular and $0,5,2,3,8$ is a pentagon. Edge $34$ is on none. A pentagon using it would require two distinct vertices in $\{1,2,8\}$ with a common neighbor outside $\{3,4\}$, and no pair has one. With only $34$ negative, triangles $134$ and $056$ have opposite signs. The pentagon rank is eight in a cycle space of dimension ten.
+
+\smh{The value four.}
+In the wheel on a square with one hub the rim fails both tests. Such examples persist for $n\ge12$. Let $k=\lfloor n/2\rfloor$. Join an independent set of size $k-1$ to the disjoint union of a square and a clique of size $n-k-3$. The three degrees are $n-k+1,k+1,n-5$, all above $n/2$. The designated square still fails both tests. We claim no sharp degree threshold below (B) when existence of a pentagon is required.
+
+\newpage
+\hd{9. What the first perturbative order measures}
+One qubit is attached to each edge. For edge sets $F$ use Pauli products $Z_F,X_F$ and computational basis states $\ket F$. With $m$ edges the elementary orthogonality relation is
+\[
+  2^{-m}\tr(Z_F Z_D)=\delta_{F,D},\qquad X_D\ket F=\ket{F+D}.
+\]
+The first identity is the Walsh character average. For example, let $B_j=\sum_{P\in\cC_j}(I-Z_P)/2$. Taking a trace against a fixed nonempty cycle $C$ extracts $-\tfrac12$ in its length coordinate and zero elsewhere. This is the standard-basis step of the dimension proof.
+
+\smh{Counting with an insertion.}
+For a family of distinct nonempty edge sets $\mathcal P$, put $L=|\mathcal P|$, $M=\sum_{P\in\mathcal P} Z_P$ and write $d$ for minimum representation size of $F$ using that family. Commutativity and $Z_P^2=I$ give
+\[
+  2^{-m}\tr(Z_F e^{tM})
+   =\sum_{\substack{S\subseteq\mathcal P\\\sum_{P\in S}P=F}}
+       (\sinh t)^{|S|}(\cosh t)^{L-|S|}.
+\]
+The first coefficient is the number of shortest unordered representations, at degree $d$. With $t$ replaced by $it$ the coefficient gains $i^d$. This is an exact trace identity.
+
+\smh{Ground-state amplitudes.}
+Use a different Hamiltonian with unit flip cost,
+\[
+ H(g)=\sum_{e}\frac{I-Z_e}{2}-g\sum_{P\in\mathcal P}X_P .
+\]
+At zero the unique ground state is $\ket{\varnothing}$. Use intermediate normalization $a_{\varnothing}(g)=1$ and put $a_F(g)=\ip{F}{\psi(g)}$ with this convention. The finite-dimensional simple ground branch is analytic near zero, or the equations may be read as formal series. For $F\ne\varnothing$,
+\[
+ (|F|-E(g))a_F(g)=g\sum_P a_{F+P}(g),\qquad
+ E(g)=-g\sum_P a_P(g).
+\]
+Induction in the order shows that $a_F$ vanishes below $d$. The energy has zero constant term, and each insertion changes the distance by at most one. At the first possible order, the energy correction drops out and only steps decreasing distance survive. Thus
+\[
+ [g^d]a_F(g)=
+ \sum_{\substack{(P_1,\ldots,P_d)\in\mathcal P^d\\P_1+\cdots+P_d=F}}
+ \ \prod_{r=1}^{d}\frac{1}{|P_1+\cdots+P_r|}.
+\]
+A shortest word has neither repetitions nor an empty noninitial prefix. Every summand is positive. Unreachable sets have identically zero amplitude on this branch. The probability in a normalized measurement begins at order $2d$ for a reachable nonempty target. These orders depend on the specified perturbation.
+
+\newpage
+\hd{10. From pentagons to Hamilton cycles in complete graphs}
+Let $4\le j\le n$. For a square $Q$ in $K_n$ define $A_j(Q)$ as the number of unordered pairs of $j$-cycles summing to $Q$. Write $\ff{x}{r}=x(x-1)\cdots(x-r+1)$ with $\ff{x}{0}=1$ and zero if $r>x\ge0$.
+\begin{prop}
+For a fixed square in $K_n$,
+\[
+ A_j(Q)=2\ff{n-4}{j-3}+(j-3)\ff{n-4}{j-4}
+       =(2n-j-3)\ff{n-4}{j-4}.
+\]
+In particular $A_5(Q)=2(n-4)^2$ and $A_n(Q)=(n-3)!$. For the model on page 8 with $\mathcal P=\cC_j$, $[g^2]a_Q=A_j(Q)/(2j)$.
+\end{prop}
+\begin{proof}
+Use the two exclusive-edge patterns of Lemma 2. In the adjacent case choose one of two opposite endpoint pairs. Orient the common path once by fixing the starting endpoint. Its $j-3$ internal vertices are ordered and outside the rim. In the matching case the common part consists of two paths joining the two opposite pairs. Fix their order and orientations. Distribute an ordered list of $j-4$ exterior vertices between the paths by choosing one of $j-3$ cuts. This counts each unordered pair once. Each pair gives two orders with denominators $j$ and $4$.
+\end{proof}
+
+\smh{A literal difference of Hamilton tours.}
+For $j=n$ the first pattern is absent. To realize a square, pair opposite vertices as the endpoints of two disjoint paths covering the vertex set, and reconnect them with the two different rim matchings. The diagonals need not themselves be edges of the tours. Every negative square therefore gives $(n-3)!$ disjoint pairs of opposite-sign Hamilton tours, disjoint as pairs of tours for that fixed square. The partner of $P$ is forced to be $P+Q$.
+
+\smh{What is determined by tour differences?}
+The triangles through a fixed root give a basis of $\Z(K_n)$. Two of them indexed by incident edges off the root sum to a square. These indices form the vertices of the connected line graph of $K_{n-1}$. Pair along a spanning tree of that line graph. The resulting squares are independent and span the even part of $\Z$, since even sums of basis triangles are precisely that part. Hence the span of the differences of $j$-cycles is exactly that space for every $4\le j\le n$.
+
+In particular either a signing is balanced or antibalanced, or there are Hamilton tours of both signs. This recovers the complete-graph phenomenon discussed in [1]. A single fixed square gives a count of witnesses and a perturbative coefficient. A sharper bound on the minority over all tours is treated in the separate note \file{minority.tex}.
+
+\newpage
+\hd{11. Odd tours, triangles and an arithmetic coefficient}
+\begin{prop}
+In $K_n$, for $5\le j\le n$, a triangle has distance three from zero using $j$-cycles if $j$ is odd. If $j$ is even, the triangle is unreachable.
+\end{prop}
+\begin{proof}
+Parity proves the even assertion and the lower bound in the odd case. For $j=5$ use two common neighbors. For the induction take three Hamilton tours on a $j$-vertex set summing to the target triangle. A vertex $x$ outside the triangle has six incident edge occurrences. Each incident edge occurs either zero or twice, so $x$ has three distinct used neighbors. Each pair of these neighbors is used at $x$ in exactly one tour.
+
+Replace $x$ by three vertices, one marked for each neighbor. In each tour replace its passage through $x$ by the path from the first neighbor to its mark, through the unused mark, to the other mark and out to the second neighbor. Each new attachment and each internal edge appears twice. All three tours visit the expanded vertex set exactly once and their sum is unchanged. This gives $j+2$. Work inside any $K_j$ containing the triangle.
+\end{proof}
+
+\smh{A closed formula at length five.}
+Put $u=n-3$ and $B_i=\binom{u}{i}$. For a fixed triangle $T$ the number of shortest pentagon triples and its first ground-state coefficient respectively are
+\[
+ 8B_2+120B_3+168B_4,\qquad
+ [g^3]a_T=\frac23B_2+\frac{44}5B_3+12B_4 .
+\]
+To see why the degree stops at four, every exterior vertex used occurs in at least two pentagons. If each triangle vertex occurs at least twice, at most $\lfloor(15-6)/2\rfloor=4$ exterior vertices occur. Otherwise the unique pentagon through a singly occurring vertex uses both incident triangle edges. Adding $T$ leaves a square, whose two-pentagon decomposition adds at most two more exterior vertices by Lemma 2. Again at most four occur.
+
+Let $N_\ell$ count triples with one distinguished pentagon $P$ and $|T+P|=\ell$. Only $4,6,8$ occur. Distinguish the last insertion. Each triple is counted three times in total and each marked triple gives two orders with reciprocal denominator $1/(15\ell)$ per order. Hence the answers are
+\[
+ \tfrac13\sum_\ell N_\ell,\qquad \tfrac{2}{15}\sum_\ell N_\ell/\ell .
+\]
+The finite calculation on page 11 proves the coefficients by counting supports. In particular for $K_5$ the two answers are $8$ and $2/3$. Using all $n$ vertices with odd $j=n$ gives the same first order three. Its coefficient need not agree with the length-five formula.
+
+\newpage
+\hd{12. Exact finite counts and provenance}
+For $T=012$ list the pentagons $V$ in $K_n$. The following full prescription for the small coefficient table uses edge sets, not a spectral approximation.
+\begin{quote}\small
+For each five-element vertex set start at its least vertex, permute the other four and keep the orders in which the second vertex is smaller than the last. For each unordered pair $P,Q$ in that list, set $D=P+Q$. If $T+D\in V$, increment $N_{|D|}$.
+\end{quote}
+This marks $T+D$, which cannot equal $P$ or $Q$. The three columns at right remove supports already counted on smaller sets, using $D_\ell(u)=N_\ell(u)-\sum_{i<u}\binom ui D_\ell(i)$ for the count on a fixed full support of $u=n-3$ exterior vertices.
+\[
+\begin{array}{c|rrr|rrr}
+ &\multicolumn{3}{c|}{\text{all supports}}&\multicolumn{3}{c}{\text{exact support}}\\
+ n&N_4&N_6&N_8&4&6&8\\\hline
+ 5&12&12&0&12&12&0\\
+ 6&144&216&72&108&180&72\\
+ 7&648&1008&432&144&216&144\\
+ 8&1920&3000&1440&0&0&0
+\end{array}
+\]
+The proof of the support bound only requires the first three rows. The last row checks it. For the wheel, the four rim-replacement pentagons form a basis. The four nonrim squares have first ground coefficient $1/10$ at order two, the four triangles $4/45$ at order three, and the rim $4/45$ at order four. The amplitude and its order carry different information.
+
+\smh{Exhaustive checks.}
+The code \file{pentagons.cpp} generates simple graphs up to isomorphism by adding a maximum-degree vertex, which every graph permits in reverse. Exact canonical labeling is in \file{small_graphs.hpp}. For (A) or (B) it checks actual pentagon lists for every triangle and square in every qualifying nonbipartite graph. It also eliminates pentagon vectors independently, stopping at full rank. The following last two columns include all hosts of minimum degree exactly $\lfloor n/2\rfloor$ containing a pentagon, independently of (A) and (B).
+\[
+\begin{array}{r|r|r|rr}
+ n&\text{all graphs}&\text{(A) or (B), nonbipartite}&\text{at boundary}&\text{rank loss}\\\hline
+ 5&34&3&5&4\\
+ 6&156&10&14&2\\
+ 7&1044&44&119&4\\
+ 8&12346&258&377&0\\
+ 9&274668&3118&14305&1\\
+ 10&12005168&137008&104828&0
+\end{array}
+\]
+\file{pentagon_spin.py} checks the tables for the amplitudes with exact fractions, including a separate eigenvector recursion on small hosts. The two output files have the corresponding stems. The graph theorems use the proofs above. The small coefficient table is a finite enumeration.
+
+\newpage
+\hd{13. How to use the two conclusions}
+\smh{The graph calculation.}
+If one observes the sign of each pentagon, the sign of a chosen triangle is the product for any of its three-pentagon representations. A square needs two or four signs. These are minimum numbers for linear reconstruction from fixed signs. Indeed a product of fewer signs would be a different Walsh character, orthogonal to the one requested. More generally a collection of observations determines a given character on every input exactly when its edge set is in their binary span. If the inclusion fails, an orthogonal vector distinguishes two inputs with identical observations. In particular, the path on all-positive answers in an adaptive, always-correct query procedure needs at least the indicated number of queries. These statements assume access to individual signs. For example, in $K_5$ make only $01$ negative or only $34$ negative. The total number of negative pentagons is six in both cases, but $012$ changes sign.
+
+\smh{The quantum calculation.}
+The perturbation is a sum of products of $X$ on edge qubits. At order one, two, three and four the products of the insertions read off symmetric differences. An amplitude is obtained by weighting the ordered products by the reciprocal unperturbed energies. Counting all subsets in a trace gives a different weighting. The trace selection rule and the sign products have the same Kronecker delta. This calculation concerns a finite Hamiltonian defined here. No speedup or implementation on hardware is assumed.
+
+\smh{The boundary of the inference.}
+A pentagon is a Hamilton cycle on five vertices. At larger orders the two families usually differ. For $K_n$, the exact counts and the odd-tour construction use the Hamilton family itself. They give no classification for general Hamiltonian graphs. The phrase about most signed graphs in Conjecture 6.1 needs a distribution. The fair-sign calculation here is for one fixed host. Other distributions and counterexamples to a proposed list of exceptions are discussed in the accompanying notes.
+
+\hd{Sources and research record}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{[1] T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/petersen.pdf\#page=28}{[2] T. Zaslavsky, Petersen Signed Graphs, partial draft of 8 June 2009, Section 11, in particular Lemma 11.2.}
+{\small
+[2] discusses recovery by binary cycle spans and gives an instructive failure. The Petersen graph has pentagon rank five in cycle dimension six. Its nonadjacent pairs have only one common neighbor. The linear algebra of sign recovery and character orthogonality is established background.
+
+Yuta Shibahara proposed using the Kronecker delta and then extracting length-coordinate basis vectors in the dimension proof. He proposed investigating quantum perturbation theory, arithmetic differences and Conjecture 6.1. The specific arguments, model, extensions and code here were developed with AI assistance. The account of the ideas is in \file{../ORIGINS.md}. The present note is a research draft, without independent peer review or formal verification.
+}
+\end{document}
