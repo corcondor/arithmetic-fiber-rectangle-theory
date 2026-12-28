@@ -1,0 +1,2 @@
+hosts 14 occupied lengths 49 vertex switches 324 negations 49 levels 294 detection tests 147
+PASS

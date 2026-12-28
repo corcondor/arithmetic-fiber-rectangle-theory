@@ -1,0 +1,10 @@
+through 3 partitions 2 length checks 1 mismatches 0
+through 4 partitions 6 length checks 6 mismatches 0
+through 5 partitions 12 length checks 18 mismatches 0
+through 6 partitions 22 length checks 47 mismatches 0
+through 7 partitions 36 length checks 100 mismatches 0
+through 8 partitions 57 length checks 200 mismatches 0
+through 9 partitions 86 length checks 366 mismatches 0
+through 10 partitions 127 length checks 642 mismatches 0
+through 11 partitions 182 length checks 1067 mismatches 0
+PASS

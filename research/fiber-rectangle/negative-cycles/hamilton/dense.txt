@@ -1,0 +1,9 @@
+n=4 hosts=1 cumulative length tests=2
+n=5 hosts=3 cumulative length tests=11
+n=6 hosts=4 cumulative length tests=27
+n=7 hosts=4 cumulative length tests=47
+n=8 hosts=5 cumulative length tests=77
+n=9 hosts=70 cumulative length tests=567
+n=10 hosts=106 cumulative length tests=1415
+n=11 hosts=156 cumulative length tests=2819
+PASS

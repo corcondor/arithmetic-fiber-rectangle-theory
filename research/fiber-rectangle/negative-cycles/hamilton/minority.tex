@@ -1,0 +1,188 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Minority signs at each length}
+\newcommand{\longtitle}{Sharp minority counts for signed cycles}
+\hypersetup{pdftitle={Sharp minority counts for signed cycles},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\begin{document}
+\intro{A mixed sign distribution can still be very uneven. Here we bound the number of cycles of the less frequent sign at every length. In a complete graph of order at least seven, or an unbalanced complete bipartite graph with larger side at least six, the minimum is precisely the number of cycles containing one specified edge. We characterize equality and record the finite exceptions.}
+
+\hd{1. Statement}
+All graphs are simple, and cycles are unrooted and unoriented. Put $N_j=\#\{j\text{-cycles}\}$ and $D_j=\min(b_j,N_j-b_j)$ where $b_j$ counts negative cycles of length $j$. A switch reverses all edge signs at one vertex. The two trivial types of signings, balanced and antibalanced, are those switchable to all positive or all negative respectively. On bipartite graphs they coincide.
+
+\begin{theorem}\label{gap}
+Suppose the signing is of neither trivial type. For every occurring length the following inequalities hold.
+\[
+\begin{array}{lll}
+K_n,\ n\ge7 &: & D_j\ge\ds\frac{2j}{n(n-1)}N_j
+                              =\frac{(n-2)!}{(n-j)!},\qquad 3\le j\le n,\\[6pt]
+K_{r,s},\ 2\le r\le s,\ s\ge6 &: & D_{2k}\ge\ds\frac{2k}{rs}N_{2k},
+                                             \qquad 2\le k\le r.
+\end{array}
+\]
+In either line equality at any one length holds precisely for a signing with one negative edge, up to switches and global negation. Such a signing attains equality at every length.
+\end{theorem}
+
+The number on the right is the number of cycles using one given edge, by symmetry. Here $N_j=(n)_j/(2j)$ on the clique and $N_{2k}=(r)_k(s)_k/(2k)$ on the biclique, with $(n)_j$ the falling factorial. The theorem includes finite computations for the small cases explicitly isolated below. No proof assistant is used.
+
+For Hamilton cycles of $K_n$ both signs occur at least $(n-2)!$ times. The squared overlap of the uniform cycle state with its signed version is $(1-2b_n/N_n)^2$, so the probability of leaving that state is at least $8(n-3)/(n-1)^2$, sharply. On $K_{s,s}$ the corresponding sharp probability is $8(s-2)/s^2$ for $s\ge6$.
+
+\hd{2. A transposition bound}
+Let $u,v$ be two vertices in the clique or two distinct rows in the biclique. Form the list of products $\sigma_{ux}\sigma_{vx}$ over their $M$ common neighbors. Write $d$ for the less frequent multiplicity and $z=d(M-d)$. Let $p_i$ be the probability of a negative product when $i$ distinct entries are selected uniformly. Direct hypergeometric sampling gives
+\[
+ p_2=\frac{2z}{M(M-1)},\qquad
+ p_4=\frac{4z(M^2-3M+4-2z)}{(M)_4}.
+\]
+We use $p_4$ only when $M\ge4$. The transposition of $u,v$ pairs each cycle whose sign changes with one of the opposite sign. If the probability of a sign change for a uniform cycle is $q$, then
+\[
+ D_j/N_j\ge q/2 .                                             \tag{1}
+\]
+This bound requires no independence among the different cycles.
+
+\begin{lemma}\label{swap}
+On $K_n$, $M=n-2$ and $q=jA_j/(n(n-1))$, where
+\[
+ A_j=\begin{cases}
+   2(n-3)p_2 & 3\le j\le5,\\
+   2(n-j+2)p_2+(j-5)p_4 & 6\le j\le n .
+ \end{cases}
+\]
+On $K_{r,s}$, $M=s$ and $q=kB_k/(r(r-1))$, where
+\[
+ B_k=\begin{cases}
+  2(r-2)p_2 & k=2,3,\\
+  2(r-k+1)p_2+(k-3)p_4 & 4\le k\le r.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+If exactly one of $u,v$ appears, two entries contribute. This has probability $2j(n-j)/(n(n-1))$ on the clique. For both to appear at any prescribed directed offset costs $j/(n(n-1))$. For $j\ge5$, the two offsets of distance one and the two of distance two contribute two entries each, since a shared neighbor cancels. Other offsets contribute four. For triangles there is no change when both appear, and in a square only adjacent occurrences can change the sign. These counts give the first formula. In a biclique count positions in the cyclic row order. Exactly one row costs $2k(r-k)/(r(r-1))$. If both appear, adjacent row positions share one column, while nonadjacent ones have disjoint column pairs. For two rows on the cycle the two columns are both shared. The contributing entries in each case are uniform distinct neighbors by symmetry.
+\end{proof}
+
+\hd{3. Cliques}
+Suppose $n\ge9$, so $M\ge7$. If $d\ge2$ for one pair, then $A_j>4$ for every $j$. Indeed $A_5=4z/M>4$, and the second line of the formula extends affinely from $5$ to $n$. At $j=n$ the inequality is equivalent to
+\[
+ z\{M(M-1)-2z\}>M(M-1)(M-2).
+\]
+The left side is concave in $z$. At the endpoints $2(M-2)$ and $M^2/4$ it suffices respectively that $M^2-9M+16>0$ and $M^2-8M+8>0$. Both hold for $M\ge7$. Equation (1) is then strict relative to the proposed lower bound.
+
+Suppose all pairs have $d\le1$. Write $\rho_{uv}$ for the majority product for each pair. For any three vertices, at least one vertex outside them gives the majority product for all three pairs, because at most three positions are exceptional. Thus $\rho_{uv}\rho_{vw}\rho_{wu}=1$ and we can switch to make every majority positive. After switching, any two rows disagree in at most one of their common positions.
+
+If no rows disagree anywhere, the signing is constant. Otherwise take $u,v$ differing only at $w$. For $x$ outside this triple put $c_x=\sigma_{ux}=\sigma_{vx}$. All $c_x$ are equal to some $c$, since two different values would cause two disagreements at $u,v$. Label the pair so that $\sigma_{uw}=-c,\sigma_{vw}=c$. If $\sigma_{uv}=-c$, comparing $u$ and $x$ gives a disagreement at $v$, and comparing $v$ and $x$ gives one at $u$. Agreement at $w$ in both comparisons would be impossible. Therefore $\sigma_{uv}=c$. Rows $w,v$ disagree at $u$ and hence $\sigma_{wx}=c$ for all $x$ outside the triple. Rows $u,x$ disagree at $w$, so every remaining edge has sign $c$. Only $uw$ is exceptional.
+
+For $n=7,8$, the program \file{all_lengths.cpp} fixes a root star positive and enumerates all $2^{\binom{n-1}2}$ switching classes by a Walsh transform. For each length it finds exactly two zero-minority classes. The next value is the stated bound, attained by $n(n-1)$ classes. These are accounted for by the single-edge patterns and their global negations. They are distinct because a nonempty cut has size at least $n-1$, and the complement of a cut has size at least $\binom n2-\lfloor n^2/4\rfloor>2$. The proof uses the exact counts recorded in \file{all_lengths.txt}. At $n=6$ signing a pentagon negatively gives Hamilton minority $20$, below the single-edge value $24$.
+
+\hd{4. Bicliques with at least four rows}
+First assume $r\ge4$ and $s\ge10$, or $r\ge5$ and $s=9$. If some row pair has $d\ge2$, we claim $B_k>4(r-1)/s$. At $k=3$ this follows from $(r-3)(s-3)>2$, using $z\ge2(s-2)$. At $k=r$ it is enough to check the endpoints $2(s-2),s^2/4$ by concavity of $2p_2+(r-3)p_4$ in $z$. At the first endpoint substitution gives $(r-3)(s-7)>2$. At the second,
+\[
+ p_2=\frac{s}{2(s-1)},\qquad p_4=\frac{s(s-4)}{2(s-1)(s-3)}
+\]
+are both strictly above $4/s$ for $s\ge9$. For $p_4$ use $s^3-12s^2+32s-24>0$, positive at 9 and increasing thereafter. For $3\le k\le r$ use affinity in $k$. This proves strict inequality in the required cycle bound.
+
+The same endpoint test holds for $(r,s)=(6,8)$ and all $d=2,3,4$, and for $r=7,8$ with $s=8$ and $d=2,3$. For transparency, when $s=8$ the pairs $(p_2,p_4)$ are respectively $(3/7,4/7)$, $(15/28,1/2)$ and $(4/7,16/35)$. For $r=7,8$ we retain $d=4$ in the finite enumeration.
+
+If every row pair has $d\le1$, switch the first row positive and each other row to have weight at most one. Two singleton rows supported in different columns would have distance two even modulo complement, so all negative entries are in one column. If their number is $t$, $1\le t\le r-1$, the negative proportion is
+\[
+ \frac{k}{s}\frac{2t(r-t)}{r(r-1)}\ge\frac{2k}{rs}.
+\]
+Equality holds precisely when $t=1$ or $r-1$. The proportion is at most $r/(2(r-1))$, so the opposite proportion is strictly larger than $2k/(rs)$ throughout these ranges.
+
+\hd{5. Two or three rows}
+For $r=2$ a normalized column has one binary coordinate. If $t$ columns are of the less frequent type, the number of negative squares is $t(s-t)$ and the number of positive ones is at least $s(s-2)/4>s-1$ for $s\ge6$. The negative count is at least $s-1$ with equality precisely for $t=1$.
+
+For $r=3$ and $s\ge10$, if any pair has $d\ge3$, Lemma~\ref{swap} is strict relative to our bound since $z\ge3(s-3)>2(s-1)$. Otherwise switch the first row positive and each other row to weight at most two. These two supports have symmetric difference at most two, hence union size at most three. There are four column types modulo column negation. One occurs $s-m$ times with $1\le m\le3$ and the others occur a total of $m$ times. Let $e_i$ denote elementary symmetric functions of the four counts. Then
+\[
+ b_4=2e_2,\qquad b_6=2(s-2)e_2-4e_3.
+\]
+Distinct column types give two negative squares per pair. On three columns the negative hexagon counts for multiplicity patterns $3$, $2+1$ and $1+1+1$ are respectively $0,4,2$. This follows by omitting each of the six perfect matchings from $K_{3,3}$ in turn. Summing gives the second formula.
+
+The smaller bounds $e_2\ge m(s-m)$ and $e_3\le(s-m)\binom m2+\binom m3$ show that for $m=2,3$ the negative counts strictly exceed $2(s-1)$ and $2(s-1)(s-2)$, respectively. Indeed the lower bounds for the excess in the second case are $2(s-2)(s-5)$ for $m=2$ and $4s^2-36s+64$ for $m=3$. For $m=1$ there is a single changed cell up to switching. The positive counts cannot give equality or improve the bound. At least one third of the hexagons are positive and $e_2\le3s^2/8$ gives at least $3s(s-2)/4$ positive squares.
+
+\hd{6. Finite certificate and small exceptions}
+The remaining bicliques are treated by \file{bip_min.cpp} with exact integer arithmetic. The program covers $3\le s\le7$ with $2\le r\le s$, the pairs $(r,8)$ with $r=2,3,4,5,7,8$, and $(r,9)$ with $r=2,3,4$. For $(7,8),(8,8)$ a row distance of two or three was excluded analytically in Section 4. The program skips these cases, which cannot attain the minimum. The other reductions are as follows.
+
+\smh{Representatives.} Flip columns to make the first row zero and flip each other row to weight at most $s/2$. Order rows by nondecreasing weight and within each weight by the binary word. Also require the columns to be in lexicographic order. There is at least one such representative, obtained by minimizing the row-major word over column permutations and row permutations within sorted weight classes. A descent of two columns would permit an improving swap. During recursion the column ordering is imposed only within groups that have tied so far. Neither uniqueness nor orbit sizes are required. A single changed cell is recognized by whether some row has sum of distances to all rows equal to one, distances being taken modulo complement.
+
+\smh{Signed sums.} Start a path at the least row of its chosen vertices. Its state is the used vertex set and current endpoint. Sum products of signs over paths in the state, extending to every unused adjacent vertex with row indices larger than the starting index whenever a row is added. Close at the starting row on each visit to a column after at least two rows have been used. This counts a cycle twice. If the resulting signed sum is $T$, then $D_{2k}=(2N_{2k}-|T|)/4$. A state uses at most $8$ rows and $9$ columns. Even the crude bound $9!8!$ for a signed path sum fits in signed 64-bit arithmetic. Counts and representative examples are in \file{bip_min.txt}. Across 29 size pairs the recursion visits 291,782 sorted patterns, including trivial ones.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Host & $D_{2k}$ minima in increasing length & Lengths with an extra minimizer\\
+\midrule
+$K_{2,2}$& $0$ & ---\\
+$K_{2,3}$& $1$ & ---\\
+$K_{3,3}$& $3,2$ & $4,6$\\
+$K_{2,4}$& $2$ & $4$\\
+$K_{3,4}$& $6,8$ & $4,6$\\
+$K_{4,4}$& $9,32,24$ & $6,8$\\
+$K_{2,5}$& $4$ & $4$\\
+$K_{3,5}$& $8,24$ & $6$\\
+$K_{4,5}$& $12,72,144$ & $8$\\
+$K_{5,5}$& $16,144,576,576$ & $10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here an extra minimizer means a minimum attained by some arrangement other than a single changed cell up to switches, whether or not one changed cell is also optimal. The row $K_{2,2}$ follows directly because there is one cycle. For all tested sizes with $s\ge6$ the edge bound is the minimum at every length and the enumeration finds no other minimizer. Together with Sections 2--5 this finishes Theorem~\ref{gap}.
+
+\hd{7. Scope and reproducibility}
+For the clique enumeration in Section 3 place a one at the mask of each cycle restricted to the edges off the root star, adding multiplicities. Its Walsh transform is the signed sum for each normalized signing. The program verifies a second moment of $2^{\binom{n-1}2}N_j$ as well as the first two minority levels. The full transform runs through $n=8$, including $32{,}768$ classes at $n=7$ and $2{,}097{,}152$ at $n=8$. The additional file \file{extremal.cpp} isolates spanning cycles. To rerun the programs use GNU C++17 with optimization and assertions enabled. All inputs are generated internally.
+
+This refines a qualitative existence question by asking for the less frequent sign, and minimizes over all nontrivial signings. A different optimization fixes the frustration index and counts negative cycles, as in the results discussed by Zaslavsky in Section 7. We rely only on the elementary estimates and finite tests above. No claim of priority or peer review is made.
+
+\reference{https://doi.org/10.1016/j.akcej.2018.01.011}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Sections 6 and 7.}
+{\small The questions arose from the researcher's proposal to apply the orthogonality argument to Conjecture 6.1. The transposition bounds, enumeration and exposition were developed with AI assistance.}
+
+\end{document}

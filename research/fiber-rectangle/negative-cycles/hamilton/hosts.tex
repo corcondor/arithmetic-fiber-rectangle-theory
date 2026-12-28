@@ -1,0 +1,230 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Both signs at every length}
+\newcommand{\longtitle}{Which hosts force both cycle signs at every length?}
+\hypersetup{pdftitle={Which hosts force both cycle signs at every length?},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\begin{document}
+\intro{We study a version of Zaslavsky's Question 6.2 that excludes balanced and antibalanced signings. Differences of equal-length cycles give an exact binary rank criterion. This yields a sharp minimum-degree threshold, a classification of complete multipartite graphs, and a classification of graphs consisting of two cliques with an arbitrary set of links between them.}
+
+\hd{1. The quantifier and the criterion}
+In \href{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{Section 6 of Zaslavsky's problem collection}, the literal quantifier in Question 6.2 allows an all-positive signing. Thus the literal condition holds only on forests. Guided by the preceding sentence about complete graphs we consider the following explicit formulation for finite simple graphs.
+
+\smh{Property P.} Every signing that is neither balanced nor antibalanced has cycles of both signs at each length occurring in the graph.
+
+A signing is balanced if all cycles are positive, and antibalanced if each cycle of length $j$ has sign $(-1)^j$. These properties are equivalent to obtaining a constant signing by vertex switches. Indeed one may switch a spanning forest positive and test fundamental cycles, or first negate all signs. Let $\Z$ be the binary cycle space, $r=m-n+c$ its dimension for $m$ edges, $n$ vertices and $c$ components, and $E=\Z\cap\ind^\perp$. Write $\eta=1$ for a nonbipartite graph and $0$ otherwise, so $\dim E=r-\eta$. For each occurring length $j$ choose one $j$-cycle $C_j$ and set
+\[
+ W_j=\operatorname{span}_{\F}\{C+C_j:C\text{ is a }j\text{-cycle}\}.
+\]
+Signs multiply under binary addition of edge sets.
+
+\begin{prop}\label{rank}
+Property P holds exactly when $W_j=E$ at every occurring length. At a fixed length, the number of monochromatic switching classes, without vertex relabelling, is $2^{r-\dim W_j}$.
+\end{prop}
+\begin{proof}
+Always $W_j\subseteq E$. Monochromatic signings are the words in $W_j^\perp$. The union of the balanced and antibalanced signings is $\Z^\perp+\langle\ind\rangle=E^\perp$, since $\Z^\perp$ is the cut space. Taking orthogonal complements proves the criterion. Quotienting $W_j^\perp$ by the cut space proves the count.
+\end{proof}
+An elementary operation will be used repeatedly. If two disjoint paths connect opposite pairs of vertices of a square, their union can be completed using either matching of the square. Each result is a single cycle on the same vertices, and the two cycles differ by the square. If all cycles of their length have one sign, that square is positive.
+
+\hd{2. A sharp degree guarantee}
+\begin{theorem}\label{dense}
+For $n\ge4$, every $n$-vertex graph of minimum degree at least $\lfloor3n/4\rfloor$ has property P. For every such $n$ the bound cannot be lowered by one.
+\end{theorem}
+\begin{proof}
+For sharpness replace four cyclically arranged vertices by cliques whose sizes differ by at most one. Join consecutive cliques completely and leave opposite cliques nonadjacent. The minimum degree is $n-1-\lceil n/4\rceil$. Sign all edges between one consecutive pair negatively and all other edges positively. All triangles are positive but a cycle taking one vertex in each clique is negative. At $n=4$ the unique square itself witnesses failure. This proves sharpness.
+
+For $4\le n\le8$ the complement has maximum degree at most one. These hosts are complete multipartite with parts of size at most two and $2n_1<n$ (at $n=4$ the host is complete). They are covered by Theorem~\ref{multi} below, proved independently. Assume $n\ge9$, and write $D=\lceil n/4\rceil$. A vertex has at most $D$ nonneighbors including itself. If all triangles have the same sign, negate the signing if needed to make them positive. Every induced square has a common neighbor of its four vertices, since the nonneighbor sets of either opposite pair overlap in both endpoints and $4D-4<n$. The square is then a sum of four triangles. For an induced cycle $v_0v_1\cdots v_{q-1}v_0$ of length $q\ge5$, choose a common neighbor of $v_0,v_1,v_3$, possible since $3D-2<n$. This neighbor, say $x$, lies outside the induced cycle. The cycle splits modulo two into $v_0xv_1v_0$, $xv_1v_2v_3x$ and $v_0xv_3\cdots v_{q-1}v_0$. Chorded cycles split at a chord. By induction all cycles are positive.
+
+For a nontrivial signing there must therefore be two differently signed triangles. In fact two such triangles share an edge. To see this, in the neighborhood of each vertex $v$ the minimum degree is at least $\deg(v)-D$, which is greater than $\deg(v)/2-1$. Hence each neighborhood is connected and all edges at a vertex are linked through triangles. The original graph is connected, so the triangles are connected by consecutive edge overlaps.
+
+Let the two triangles share $uw$ with other vertices $s,t$. The square on opposite pairs $u,w$ and $s,t$ is negative. A positive square also exists. Any two vertices have at least $n-2D\ge3$ common neighbors, and two of the resulting paths of length two have equal signs. For $5\le j\le n$ use the edge $uw$ itself as one path and an $s$--$t$ path of length $j-3$ in $G-\{u,w\}$ as the other. For $n\ge10$ the latter graph has order $n-2$ and minimum degree at least $\lfloor3n/4\rfloor-2\ge n/2$. Williamson's panconnectivity theorem gives all lengths from the distance to $n-3$, and the distance is at most two. The two completions using the negative square give opposite signs.
+
+At $n=9$ put $F=G-\{u,w\}$. It has seven vertices and minimum degree at least four. The endpoints $s,t$ have a common neighbor and admit a spanning path. For the latter assertion add a vertex adjacent only to $s,t$ and apply the following elementary closure operation to nonadjacent vertices of $F$ until $F$ becomes complete. In a graph of order $N$, adding a missing edge between vertices of degree sum at least $N$ preserves Hamiltonicity in both directions. Indeed a spanning path $y_1,\ldots,y_N$ between them in the original graph has some $i$ with both $y_1y_{i+1}$ and $y_i y_N$ present, so can be closed after reversing a segment. In our enlarged graph the degree sums in question are at least eight.
+
+Label a spanning path in $F$ as $0,1,\ldots,6$ from $s$ to $t$. If any pair at distance two on the path is adjacent, shortcut to length five. Otherwise vertices $2,3,4$ have exhausted their two missing neighbors and $0,1,4,3,2,6$ works. If any pair at distance three is adjacent, shortcut to length four. Otherwise $3$ misses $0,6$, so $0,1,3,5,6$ works.
+
+A path of length three can fail only if $N_F(s)\setminus\{t\}$ and $N_F(t)\setminus\{s\}$ are the same independent triple. Indeed each set has size at least three and there is no edge between them. Each vertex misses at most two others, forcing coincidence and size three. In that case the triple is adjacent to all four remaining vertices. In $G$, both $u,w$ are adjacent to all of $F$, since the two other vertices of $F$ outside the triple and $\{s,t\}$ miss both $s,t$, and the triple and $s,t$ also each miss two neighbors in $F$. Take a vertex $z$ in the triple. The negative square with opposite pairs $u,w$ and $s,t$ is the sum of the two squares with pairs $s,z$ and $z,t$ in place of $s,t$. One is negative. The corresponding pair in $F$ admits a path of length three, since its two reduced neighborhoods cannot be the same triple. Apply the two-completion construction to this negative square instead.
+\end{proof}
+
+\hd{3. Complete multipartite graphs}
+\begin{theorem}\label{multi}
+For parts $n_1\ge\cdots\ge n_b\ge1$ of total size $n$, the complete multipartite graph has property P precisely as follows.
+\begin{itemize}
+\item For one part it always holds. For two parts it holds except for $K_{2,2}$.
+\item For $b\ge3$ it holds if and only if $2n_1<n$ or the graph is $K_{u,1,1}$ with $u\ge3$.
+\end{itemize}
+\end{theorem}
+
+We call the parts colors. For at least three colors, constant triangle sign implies a trivial signing. Indeed, after negation make all triangles positive. An induced square alternates two colors and has a common neighbor of a third color, and every longer cycle has a chord. Conversely, if all squares are positive, triangles have a common sign. One can change one vertex of a triangle at a time, preserving the triangle condition, and each change has square difference. The graph of color triples under one-color replacement is connected, and vertices of a single color can also be replaced. These arguments include graphs without squares.
+
+\smh{Two colors and the short lengths.}
+On a complete bipartite graph, all squares positive imply balance by normalizing one row and column. In the presence of a square and at least one more vertex, there is a $K_{2,3}$, whose three squares sum to zero. Thus monochromatic squares must be positive. A square is the difference of two $2k$-cycles for every occurring $2k\ge6$. Choose a $K_{k,k}$ containing it and connect the opposite row vertices through one additional column. Use the remaining $k-2$ rows and $k-1$ columns for a path between the opposite column vertices, then complete in two ways. This proves the two-color case, including the failure for the lone square. With three or more colors, a $K_4$ or $K_{2,3}$ likewise forces a monochromatic square sign to be positive. Such a subgraph is present whenever squares occur, except possibly in $K_{2,1,1}$, which has a unique square. In $K_{u,1,1}$ only lengths three and four can occur. These facts settle the short lengths and the exceptional family.
+
+\smh{An obstruction.}
+Suppose $2n_1\ge n$ and $k=n-n_1\ge3$ with at least three colors. The longest cycles have length $2k$ and must alternate between the largest part and its complement. Negate one edge inside the complement, with all other edges positive. Every longest cycle is positive, and there are triangles of both signs, by using this edge or another edge of the complement and a vertex of the largest part. For $k=2$ the preceding paragraph applies.
+
+It remains to prove sufficiency for $2n_1<n$ at the longer lengths. We first treat spanning cycles.
+
+\begin{lemma}[Paths with fixed endpoint colors]\label{paths}
+Take a multiset of $M\ge2$ colored vertices with multiplicities $m_i$. Prescribe two distinct endpoints, with $e_i$ prescribed endpoints of color $i$. They admit a spanning path with consecutive colors distinct if and only if
+\[
+                2m_i\le M-1+e_i\quad\hbox{for every }i .       \tag{1}
+\]
+\end{lemma}
+\begin{proof}
+An ordered path on colors gives degrees $d_i=2m_i-e_i$ and $M-1$ edges, proving necessity. Conversely sort the $2(M-1)$ stubs by color and pair opposite halves. Since no color exceeds one half, this gives a loopless multigraph with the required degrees. Each used color has positive degree. If disconnected, a component has a nonbridge edge since there are at least as many edges as occupied colors minus one. Switch the two ends of that edge against an edge of a different component, joining the two components while keeping all degrees. Repetition gives a connected multigraph. Its Euler trail, or its Euler circuit started at the prescribed color for equal endpoint colors, gives the desired color order. Label the occurrences with the appropriate vertices.
+\end{proof}
+
+\begin{lemma}[Strict part sizes]\label{strict}
+Let the order be $j\ge5$ and every color multiplicity $c_i<j/2$. If the Hamilton cycles of a complete multipartite graph all have the same sign, then every square is positive.
+\end{lemma}
+\begin{proof}
+We first treat squares with opposite vertices $u,u'$ of the same color $A$. Call the other two vertices $v,w$. At $j=5$, the only possible part lists here are $(2,2,1)$ and $(2,1,1,1)$. In the first case switch the edges from the singleton positive. Deleting any one of the four cross edges of the two pairs from their square and inserting the singleton there gives a Hamilton cycle. Equal signs imply the four cross entries are identical, which proves the assertion for all squares. In the second case connect $u,u'$ through the unused singleton and use $vw$ directly.
+
+Suppose $j\ge6$. For odd $j=2k+1$ we may assume that $v,w$ meet every color other than $A$ of size $k$. There is at most one such outside color, since $A$ contains at least two vertices. If it is missing, use a vertex $z$ from it and write the original square as the sum of the two squares with other pairs $v,z$ and $z,w$.
+
+Try the path $u,d,u'$ through one additional vertex of color different from $A$, followed by a disjoint spanning path on the remaining vertices from $v$ to $w$. For the latter path (1) gives the bound $j-4+e_i$, where $e_i$ counts $v,w$. Color $A$ already satisfies the bound after removing $u,u'$. An outside color with $2c_i>j-4+e_i$ must supply $d$. For even $j=2k$ this is a color of size $k-1$ having at most one endpoint. For odd $j=2k+1$ it is a color of size $k$ having at least one endpoint, or of size $k-1$ having none. In all cases removing one available vertex suffices if only one color violates the bound. When no color violates it, any spare vertex outside $A$ works.
+
+Two violations leave just the following options by counting the vertices. In even order the sizes are $2,k-1,k-1$, with one endpoint in each outside color $C,D$. In odd order the sizes are $2,k,k-1$, with both endpoints in the size-$k$ color $C$ and none in $D$. Indeed two outside colors of size $k-1$ with no endpoint would leave room for at most one other outside vertex. In either case use $u,C,D,u'$ with fresh interior vertices. The remaining outside vertices alternate from $v$ to $w$. This proves positivity for all squares with a repeated color.
+
+For a square of four different colors it suffices to consider those meeting a fixed largest color. Otherwise replace one vertex by a vertex of the largest color and take the binary sum with the square recording this change, which also meets that color. In a square meeting the chosen color, connect the diagonal containing its vertex directly and find a path between the other two on the remaining $j-2$ vertices. The bound in (1) is now $j-3+e_i$. Each removed color satisfies it. In even order a failure would require an untouched color of size $k-1$ with no endpoint. Together with a largest color that leaves at most two vertices for the three other colors of the square. In odd order a failure needs an untouched size-$k$ color, again impossible alongside the chosen largest color and three other square colors. Thus the required path exists. This last argument also treats five distinct colors at $j=5$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{multi}]
+Assume $2n_1<n$. For $j\ge5$ put $h=\lfloor(j-1)/2\rfloor$. If $\sum_i\min(n_i,h)\ge j$, every square can be extended to an induced $j$-vertex subgraph with all parts of size at most $h$, since it already uses at most two vertices of any color. Lemma~\ref{strict} makes it positive if $j$-cycles are monochromatic. Thus the signing is trivial.
+
+For odd $j=2k+1$ the capacity is always sufficient. With two parts at least $k$ there is a third color. With just one, the outside has at least $n_1+1$ vertices, and otherwise no reduction is needed. For even $j=2k\ge6$ three parts of size at least $k$ suffice, as $3(k-1)\ge2k$. If just one has size at least $k$, its complement has at least $k+1$ vertices. With two such parts, failure requires that all remaining parts together have size one. Strictness then makes the two large parts equal, say of size $a\ge k$.
+
+In $K_{a,a,1}$ write the parts as $A,B,\{z\}$. Any square in the bipartite graph between $A$ and $B\cup\{z\}$ lies in a $K_{k,k}$ with those sides, and similarly with $A,B$ reversed. These squares are positive by the two-color argument. Normalize $A$--$B$ to be positive. Then the signs from $z$ to $A$ are constant and so are those to $B$. All triangles therefore have the same sign. This finishes the classification.
+\end{proof}
+
+\hd{4. A pair of cliques}
+Let $G$ consist of cliques $A,B$ of orders $a,b\ge3$, with an arbitrary bipartite graph $J$ of links between them. Put $n=a+b$, let $\nu$ be its matching number, and let $q$ be the number of connected components of $J$ after isolated vertices are deleted.
+
+\begin{theorem}\label{links}
+The host is Hamiltonian exactly when $\nu\ge2$. Among those hosts the Hamilton cycles always have both signs for every nontrivial signing if and only if $\nu\ge3$ and $|J|\ge4$, where $|J|$ counts links. Property P holds exactly when
+\[
+ (\nu\ge3\ \text{and }q=1)\quad\text{or}\quad
+ (a=b=3\ \text{and }|J|\le1).
+\]
+For $\nu\ge3$, writing $R_j=r-\dim W_j$, the complete list of deficiencies is
+\[
+ R_j=
+ \begin{cases}
+ q & j=3,\\
+ 2 & |J|=3\text{ and }[j=n\text{ or }(j=4\text{ and }n=6)],\\
+ 1 & \text{otherwise}.
+ \end{cases}
+\]
+In the second line the alternatives are $j=n$, or $j=4$ and $n=6$.
+\end{theorem}
+
+\begin{proof}
+A Hamilton cycle must cross at least twice. If all links share a common endpoint there is a cut vertex, or no links at all. A bipartite graph of matching number at most one is of this form. Conversely two independent links can be completed by spanning paths in the cliques.
+
+\smh{Small matchings.}
+When $\nu=2$ every Hamilton cycle uses only two links. To see this, six or more selected links in a cycle already contain a matching of size at least three, since their components are paths or an even cycle. Four selected links with matching number at most two can be a square, a path of four edges, or two paths of two edges. A square cannot span, and the four-edge path has both ends on one side and uses only two vertices of the other side. A remaining vertex there cannot be included with no further links. For the two paths, their endpoints are either all on the same side, again stranding vertices on the other side, or on opposite sides by path, making it impossible to join the paths with internal edges. Thus making clique $A$ entirely negative and all other edges positive gives constant Hamilton sign and opposite triangle signs.
+
+For $\nu\le1$ the same signing makes every square positive. A square exists if either clique has size at least four or if two links share a vertex. In the only remaining case there are just two triangles and at most a bridge between them. To be nontrivial their signs must differ, giving P.
+
+Fix now a matching of size three with terminals $A_1,A_2,A_3$ and $B_1,B_2,B_3$. Every length $4\le j\le n$ occurs by using two of these links and paths of suitable orders on both sides.
+
+\smh{Triangles.}
+If all triangles have sign $\gamma$, switches within each clique make all its entries $\gamma$ by the fundamental triangles at a fixed vertex. Two incident links must then have equal signs. Conversely a choice of $\gamma$ and a constant sign on each component of $J$ suffices. The only remaining switch freedom on these constants is simultaneous negation of all links. Hence there are $2^q$ switching classes. This proves $R_3=q$.
+
+\smh{Squares.}
+If either clique has order at least four, a $K_4$ forces a common square sign to be positive because its three squares sum to zero. Positive internal squares make each clique switchable to its own constant sign, say $\alpha,\beta$. A clique of order three is always switchable to a constant. Denote the common square sign by $\xi$, initially unrestricted if $a=b=3$. Two disjoint links of signs $y,z$ give $\alpha\beta yz=\xi$. Three independent links now force their signs to agree and $\xi=\alpha\beta$. Any other link is disjoint from at least one of the three, hence has the same sign as well. If two links share a vertex, they form a positive square with a path of length two on the other side. Thus $\alpha=\beta$ except possibly at the bare triangular prism. At that prism either choice of each of $\alpha,\beta$ works, since a square uses exactly two links, giving four classes.
+
+\smh{Longer cycles force constant clique signs after switching.}
+Suppose all $j$-cycles have the same sign with $5\le j\le n$. Put $p=\min(a,j-2)$. For each pair of distinct $A$ terminals, all $p$-vertex paths between them in $A$ have equal sign for those endpoints. Indeed complete each using the same two matched links and a fixed path on $j-p$ vertices in $B$. Apply the same reasoning with the parts reversed.
+
+Here are details that the path condition forces constant entries after switching. Normalize the triangle of the three terminals to sign $\alpha$ on each edge. If $p\ge4$, consider any $p$-set containing the terminals. Every square in it is the difference of two spanning paths of this set with the same two terminal endpoints. Choose opposite square vertices $u,v$ and assign distinct terminals as path ends, each either that vertex itself or outside the square. This is possible because three terminals on the square include an opposite pair, and with at most two terminals on the square we can use the available outside terminals. If needed attach these ends to $u,v$ by a common prefix and suffix. Between $u,v$ go through the other two square vertices in either order, inserting all unused vertices between them in a fixed order or its reverse. Only the four square edges differ. All these squares are therefore positive.
+
+It follows that each outsider can be switched to have sign $\alpha$ to all three terminals, by considering the three terminals together with that outsider. When $p\ge5$, each pair of outsiders occurs with the three terminals in such a set, giving the same sign on its edge. When $p=4$, compare the paths $A_1,x,y,A_2$ and $A_1,A_3,y,A_2$ to recover the edge $xy$. For $p=3$ the clique either has order three, or $j=5$. In order four compare the paths of order three through the outsider and through the third terminal. In order at least five each square lies in a $K_5$ whose Hamilton cycles have the same sign, hence each square is positive. This proves the claim for $A$ and likewise for $B$.
+
+\smh{The links at length $j\ge5$.}
+After normalization, use fixed path orders in the two cliques. The product of the signs on any two independent links is constant, so the three matched links, then all others, have equal sign as in the square argument. We can make this sign positive. If $j<n$, the order on $A$ can be increased by one while decreasing that on $B$ by one for some feasible pair of orders, since
+$\max(2,j-b)<\min(a,j-2)$.
+Comparing the signs forces $\alpha=\beta$.
+
+For $j=n$ and just the matched links, every spanning cycle crosses twice. The two independent choices of $\alpha,\beta$ give four distinct switching classes, distinguished by their internal triangle signs. If there is one further link, the three matched links together with it are either four independent edges, a two-edge path and two single edges, or a three-edge path and a single edge. In all three cases they extend to a Hamilton cycle using just these four links. For four edges join successive pairs alternately on the two sides. In the second case join the two ends of the path separately to the two single edges on their common side, and join the remaining ends on the other side. In the third case pair the two path ends to the single edge on their respective sides. In each construction unused vertices on either side can be inserted in an internal join there. A spanning cycle using four links takes one fewer internal edge on each side than a two-link cycle. Equality of signs therefore forces $\alpha\beta=1$. With $\alpha=\beta$ and all links equal the signing is trivial.
+
+This proves all stated deficiencies by Proposition~\ref{rank}. If $q=1$ and $\nu\ge3$, the link graph cannot consist of exactly three disjoint edges. The all-length conclusion follows as well.
+\end{proof}
+
+\hd{5. Finite checks}
+The program \file{dense.cpp} exhausts the complements with maximum degree at most $n-1-\lfloor3n/4\rfloor$ for $4\le n\le11$. This degree bound is at most two, so an exhaustive list up to isomorphism consists of multisets of paths (including singletons) and simple cycles, with the lower degree bounds imposed. For every host the program checks every length from 3 to $n$ by adding the binary differences to a row echelon basis. The target dimension is $m-n$ since the degree bound ensures connectedness and a triangle. Theorem~\ref{dense} has a separate proof for all orders, including order nine.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Complement enumeration & Hosts & Length checks\\\midrule
+$n=4,5,6,7,8$ &17&77\\
+$n=9$ &70&490\\
+$n=10,11$ &262&2252\\\midrule
+Total &349&2819\\\bottomrule
+\end{tabular}
+\end{center}
+
+The independent checks \file{multipartite.cpp} and \file{two_cliques.cpp} use the same binary rank criterion to test the classifications. The former covers the 182 nontrivial part lists on 3--11 vertices, including acyclic cases. The latter checks 22,338 link matrices sorted up to permutation of the rows for $3+3$, $3+4$, $3+5$, $3+6$, $4+4$, and $4+5$. Their outputs are included. All three tests are independent of the proofs. The term nontrivial signing in this note always excludes both balanced and antibalanced signings.
+
+\hd{Sources and scope}
+\reference{https://doi.org/10.1016/j.akcej.2018.01.011}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://www.math.emory.edu/~rg/P145Y12.pdf\#page=3}{J. E. Williamson's panconnectivity theorem, as stated in Theorem 3 of the linked article.}
+\reference{https://arxiv.org/abs/1112.5101}{P. C. Heinig, On prisms, M\"obius ladders and the cycle space of dense graphs.}
+\reference{https://arxiv.org/abs/2606.05835}{D. Hefetz and M. Krivelevich, On graphs whose cycle space is spanned by their Hamilton cycles.}
+{\small The subject is the span of differences, at every occurring length. The names of the problems refer to the cited paper. The classifications and finite checks in this discussion draft were developed with AI assistance after the researcher suggested applying the cycle-sign argument to the Hamiltonian question. Priority has not been established.}
+
+\end{document}

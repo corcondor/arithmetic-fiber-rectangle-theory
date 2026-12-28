@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>閉路の符号は干渉で読めるか ｜ 符号付きグラフ実験</title>
+<style>
+:root{--paper:#f5f5f0;--card:#fff;--ink:#132d43;--dim:#536777;--line:#dae2e3;--pos:#026a63;--neg:#b34523;--blue:#2c5595;--plus:#e7f4ee;--minus:#fdf0e9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 system-ui,"Yu Gothic UI","Hiragino Sans",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1160px;padding:30px 27px;margin:auto}header{border-top:4px solid var(--ink);padding-top:14px}.tag{font:700 11px/1.4 system-ui;letter-spacing:.18em;color:var(--pos)}h1{font-size:clamp(23px,3.4vw,37px);line-height:1.4;letter-spacing:.006em;margin:7px 0}h2{font-size:18px;margin:0;line-height:1.65}p{margin:5px 0 9px}label,.m,.note,footer{font-size:13px;color:var(--dim)}button,select,input{font:inherit;accent-color:var(--pos)}button,select{padding:7px 10px;border:1px solid #c8d6d8;border-radius:6px;background:white;color:var(--ink);cursor:pointer;line-height:1.5;max-width:100%}button:focus-visible,select:focus-visible,g:focus-visible,input:focus-visible{outline:3px solid #e59534;outline-offset:2px}button:hover,select:hover{background:#eef5f4}button:disabled{opacity:.42;cursor:default}.choose{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:20px 0}.choose label{display:grid;gap:4px}.choose label:first-child{min-width:0;flex:1 1 265px}.choose select{font-weight:600;font-size:15px;height:41px}.choose button{min-height:41px}.choose .imp{background:var(--pos);color:#fff;border-color:var(--pos)}
+.layout{display:grid;grid-template-columns:1.06fr 1fr;gap:16px}.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 21px;min-width:0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.sgn{display:inline-block;padding:2px 9px;border-radius:5px;font-weight:600;background:#eaf0f5;color:var(--blue);font-size:13px}.graph{width:100%;height:auto;display:block;max-height:346px}.link,.vert{cursor:pointer}.link:hover .edge,.link:focus-visible .edge{stroke-width:6px;opacity:1}.vert:hover circle,.vert:focus-visible circle{fill:#f2f4d6;stroke-width:3px}.pos{color:var(--pos)}.neg{color:var(--neg)}.tall{font:600 26px/1.4 Georgia,serif}.a{font-weight:700}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{padding:9px 12px;border-radius:7px}.tile b{display:block;font:600 31px/1.24 Georgia,serif}.tile:first-child{background:var(--plus);color:var(--pos)}.tile:last-child{background:var(--minus);color:var(--neg)}.bar{margin:13px 0 9px;height:9px;background:var(--neg);overflow:hidden;border-radius:6px}.bar div{height:100%;background:var(--pos);transition:width .13s ease-out}.measure{padding:13px 0}.measure+.measure{border-top:1px solid var(--line)}.math{font:italic 16px/1.6 Georgia,"Yu Mincho",serif}.pick{border-top:1px solid var(--line);padding-top:12px}.pick select{width:100%;margin-top:6px;font-size:14px}.set{display:flex;gap:6px;flex-wrap:wrap}.set button{padding:4px 8px;font-size:13px;min-width:39px}.set button.plus{background:var(--plus);border-color:#c0d8d2;color:var(--pos)}.set button.minus{background:var(--minus);border-color:#ecd6ca;color:var(--neg)}.scale{display:flex;align-items:center;gap:9px}.scale input{flex:1;min-width:30px}output{min-width:50px;text-align:right;font-weight:600}.duo{padding-top:13px;display:grid;grid-template-columns:1fr 1fr;gap:13px;border-top:1px solid var(--line)}.duo div{min-width:0}.duo b{display:block;font-size:20px}.fine{font-size:12px;color:var(--dim)}details{margin-top:16px}summary{cursor:pointer;font-weight:700}footer{margin-top:17px}.call{display:block;background:#eef4f6;color:#24435b;padding:9px 12px;border-radius:7px;line-height:1.6;font-size:14px}#noCycle{margin-top:45px}#labelling{font-size:13px}.numbers{word-break:break-all}
+@media(max-width:770px){main{padding:17px 13px}.layout{grid-template-columns:1fr}.box{padding:16px}.choose{gap:7px}.choose label:first-child{flex-basis:100%}.choose .imp{margin-left:auto}.graph{max-height:305px}.tall{font-size:23px}.choose select{font-size:14px}.choose button{font-size:14px}.duo b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<header><div class="tag">SIGNED GRAPHS &nbsp; / &nbsp; 06.1</div><h1>閉路の符号は干渉で読めるか</h1>
+<p>三角柱の上面だけを負にすると、ハミルトン閉路は3本とも正です。隣の例で正辺を1本足すと、何が変わるでしょう。</p></header>
+<div class="choose"><label>グラフと最初の符号<select id="host"></select></label><label>調べる長さ<select id="len"></select></label><button id="flipAll">全辺反転</button><button id="reset">初期配置</button><button id="next" class="imp">次の例へ →</button></div>
+<div class="layout">
+<section class="box"><div class="row"><h2 id="exTitle">符号と閉路</h2><span id="status" class="sgn"></span></div>
+<div id="viewer"></div>
+<div class="row m"><span><b class="pos">━ 正辺</b>　<b class="neg">┅ 負辺</b>　太線が選択中の閉路</span></div>
+<p class="m">辺を押すとその符号だけを反転。頂点を押すと接続する辺を一斉に切り替えます。切替では全ての閉路の符号が保たれます。</p>
+<div class="pick"><label>強調する閉路<select id="tour"></select></label></div>
+<p id="labelling" aria-live="polite"></p>
+<details><summary>辺と頂点を番号で操作</summary><p class="m">1辺だけ反転</p><div class="set" id="edgeList"></div><p class="m">頂点で切替</p><div class="set" id="vertexList"></div></details>
+</section>
+<section class="box" aria-live="polite">
+<div class="row"><h2 id="obTitle">符号の内訳</h2><span class="sgn" id="obs"></span></div>
+<div id="noCycle" hidden><h2>この長さの閉路はありません</h2><p>分母が0なので干渉の確率は定義しません。長さを変えると存在する閉路の符号を調べられます。</p></div>
+<div id="yesCycle">
+<div class="split" style="margin-top:13px"><div class="tile">＋ 正の閉路 <b id="p"></b></div><div class="tile">− 負の閉路 <b id="b"></b></div></div>
+<div class="bar"><div id="part"></div></div>
+<p class="call" id="message"></p>
+<div class="measure">
+<div class="row"><b>両符号を検出する確率</b><span class="tall" id="leak"></span></div>
+<div class="row"><span class="math">1 − μ<sup>2t</sup></span><span class="m" id="mu"></span></div>
+<label class="scale">測定回数 t <input id="copies" type="range" min="1" max="30" value="1"><output for="copies" id="copiesLabel"></output></label>
+<p class="m">一様状態に閉路の符号を位相として付け、元の方向から外れたら両符号が存在します。毎回、新しい状態を使います。</p>
+</div>
+<div class="measure">
+<div class="row"><b>基底エネルギー</b><span id="energy" class="tall"></span></div>
+<label class="scale">摂動 g <input id="g" type="range" min="-0.45" max="0.45" value="0.10" step="0.01"><output for="g" id="gLabel"></output></label>
+<div class="row m"><span>2次までの近似 <b id="approx"></b></span><span>2次係数 <b id="quadratic"></b></span></div>
+<p class="m">2次係数の絶対値は、1回で両符号を検出する確率と一致します。</p>
+</div>
+<div class="duo"><div><span class="m">全て同符号になる確率</span><b id="exception" class="numbers"></b></div><div><span class="m">1コピーでの最適識別率</span><b id="pgm"></b></div></div>
+<p class="m" id="dim"></p>
+</div>
+</section></div>
+<details class="box"><summary>三つの実験の違いと計算式</summary>
+<p><b>現在の符号での検出。</b> 選んだ長さの閉路の本数を h、正負の本数を p, b とし、μ = (p − b)/h とします。一様状態 Ω に対して、閉路をその符号倍する対角演算子 U の期待値は μ です。元の方向に戻る確率は μ² です。検出できなかった1回からは、同符号と断定できません。</p>
+<p><b>摂動。</b> H(g) = I − |Ω⟩⟨Ω| + gU の、g = 0 で0になる固有値は (1 − √(1 − 4gμ + 4g²))/2 です。2次までの展開は gμ − (1 − μ²)g² です。表示範囲では同符号のときもこの式が使えます。</p>
+<p><b>台を固定してランダムに選ぶ。</b> 一つの閉路 C₀ と各閉路との差 C △ C₀ が二元体上で張る空間の次元を a とします。各辺の符号が独立かつ公平なら、同符号の確率は 2<sup>−a</sup> です。切替同型による頂点の付け替えは行いません。</p>
+<p><b>位相状態の識別。</b> 全体位相を無視した 2<sup>a</sup> 種類の状態を一様に選びます。状態を1コピー与えられたときの最適な識別成功率は h/2<sup>a</sup> です。上の「測定回数」は両符号の検出を繰り返す回数で、この識別率には影響しません。</p>
+</details>
+<footer>算術繊維長方形論　／　負閉路数と量子力学　・　計算はこのページ内で完結します。数式からの計算例であり、実機での測定値は含みません。</footer>
+</main>
+<script id="data" type="application/json">[{"name":"三角柱・上面だけ負","n":6,"h":3,"b":0,"a":2,"rank":4,"edges":["01","02","12","34","35","45","03","14","25"],"neg":["01","02","12"]},{"name":"三角柱に辺を1本追加","n":6,"h":5,"b":1,"a":4,"rank":5,"edges":["01","02","12","34","35","45","03","14","25","04"],"neg":["01","02","12"]},{"name":"2つのクリーク・4＋3","n":7,"h":6,"b":6,"a":4,"rank":6,"edges":["01","02","12","03","13","23","45","46","56","04","15","26"],"neg":["01","02","12","03","13","23"]},{"name":"立方体・上面だけ負","n":8,"h":6,"b":4,"a":4,"rank":5,"edges":["01","12","23","03","45","56","67","47","04","15","26","37"],"neg":["01","12","23","03"]},{"name":"完全グラフ K₄","n":4,"h":3,"b":2,"a":2,"rank":3,"edges":["01","02","12","03","13","23"],"neg":["01"]},{"name":"完全グラフ K₅","n":5,"h":12,"b":6,"a":5,"rank":6,"edges":["01","02","12","03","13","23","04","14","24","34"],"neg":["01"]},{"name":"完全グラフ K₆・負の五角形","n":6,"h":60,"b":20,"a":9,"rank":10,"edges":["01","02","12","03","13","23","04","14","24","34","05","15","25","35","45"],"neg":["01","12","23","34","04"]},{"name":"完全グラフ K₇","n":7,"h":360,"b":120,"a":14,"rank":15,"edges":["01","02","12","03","13","23","04","14","24","34","05","15","25","35","45","06","16","26","36","46","56"],"neg":["01"]},{"name":"完全二部グラフ K₃,₃","n":6,"h":6,"b":4,"a":4,"rank":4,"edges":["03","04","05","13","14","15","23","24","25"],"neg":["03"]},{"name":"完全二部グラフ K₄,₄","n":8,"h":72,"b":36,"a":9,"rank":9,"edges":["04","05","06","07","14","15","16","17","24","25","26","27","34","35","36","37"],"neg":["04"]},{"name":"閉路 C₈","n":8,"h":1,"b":1,"a":0,"rank":1,"edges":["01","12","23","34","45","56","67","07"],"neg":["01"]},{"name":"車輪・外周6頂点","n":7,"h":6,"b":2,"a":5,"rank":6,"edges":["01","12","23","34","45","05","06","16","26","36","46","56"],"neg":["06"]},{"name":"完全三部グラフ K₂,₂,₂","n":6,"h":16,"b":8,"a":6,"rank":7,"edges":["01","02","12","13","23","04","24","34","05","15","35","45"],"neg":["01"]},{"name":"K₅,₃ と小さい側の全3辺","n":8,"h":0,"b":0,"a":0,"rank":11,"edges":["05","06","07","15","16","17","25","26","27","35","36","37","45","46","47","56","57","67"],"neg":["56"]}]</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("data").textContent);
+const fixed=(x,n=4)=>Math.abs(x)<0.5/10**n?(0).toFixed(n):x.toFixed(n).replace('-','−');
+const pc=x=>fixed(100*x,2)+"%";
+function frac(a,b){if(!a)return "0";let x=Math.abs(a),y=b;while(y)[x,y]=[y,x%y];return (a/x)+(b===x?"":"/"+b/x)}
+const bit=(g,u,v)=>1<<g.edges.indexOf([Math.min(u,v),Math.max(u,v)].join(""));
+const parity=z=>{let p=0;while(z){z&=z-1;p=1-p}return p};
+const mask=g=>g.neg.reduce((m,e)=>m|(1<<g.edges.indexOf(e)),0);
+function enumerate(g){
+ const nbr=Array.from({length:g.n},()=>[]), out=Array.from({length:g.n+1},()=>[]);
+ for(let e of g.edges){let [u,v]=[...e].map(Number);nbr[u].push(v);nbr[v].push(u)}
+ function path(V,m){
+  let a=V[0],u=V.at(-1);
+  for(const v of nbr[u]){
+   if(v===a && V.length>=3 && V[1]<u)out[V.length].push({bits:m|bit(g,u,v),seq:V.concat(a)});
+   if(v>a&&!V.includes(v))path(V.concat(v),m|bit(g,u,v));
+  }
+ }
+ for(let a=0;a<g.n;a++)path([a],0);
+ return out;
+}
+function rank(C){
+ let B=[];
+ for(let c of C){let z=c.bits^C[0].bits;for(let b of B)z=Math.min(z,z^b);if(z){B.push(z);B.sort((a,b)=>b-a)}}
+ return B.length
+}
+function observe(C,x){
+ let h=C.length,b=C.reduce((s,c)=>s+parity(c.bits&x),0);
+ if(!h)return {h,b:0,a:0};
+ return {h,b,p:h-b,a:rank(C),mu:1-2*b/h}
+}
+function sw(g,v){return g.edges.reduce((m,e,i)=>e.includes(String(v))?m|(1<<i):m,0)}
+function layout(i,n){
+ let ring=(k,r,dx=218,dy=152,spread=1,angle=0)=>Array.from({length:k},(_,j)=>[dx+r*spread*Math.sin(2*Math.PI*j/k+angle),dy-r*Math.cos(2*Math.PI*j/k+angle)]);
+ if(i===0||i===1)return [[64,65],[225,28],[370,76],[63,220],[225,270],[371,211]];
+ if(i===2)return [[103,37],[65,236],[186,249],[151,136],[341,37],[280,190],[386,251]];
+ if(i===3)return [[47,38],[280,38],[280,217],[47,217],[151,94],[384,94],[384,273],[151,273]];
+ if([8,9,13].includes(i)){let r=i===13?5:n/2;return Array.from({length:n},(_,k)=>[k<r?82:354,27+246*(k<r?k/(r-1):(k-r)/(n-r-1))]).map(([x,y],k)=>[x+((i===13&&k===6)?44:0),y])}
+ if(i===11)return ring(6,125,218,152,1.42).concat([[218,152]]);
+ if(i===6)return ring(5,125,218,152,1.3).concat([[218,152]]);
+ return ring(n,125,218,152,1.36,.16);
+}
+const edgeLabel=e=>e[0]+"–"+e[1];
+let i=0,G,x,sets,j,C,z=-1;
+function text(id,value){$(id).textContent=value}
+function options(id,items,choice){
+ $(id).replaceChildren(...items.map(([a,b])=>new Option(b,a)));
+ $(id).value=choice;
+}
+function draw(){
+ let xy=layout(i,G.n),focus=C[z]?.bits||0,layers=["",""],nodes="";
+ G.edges.forEach((e,k)=>{
+  let [a,b]=e.split("").map(Number),[ax,ay]=xy[a],[bx,by]=xy[b],bad=!!(x&(1<<k)),on=!!(focus&(1<<k));
+  let col=bad?'#b34523':'#00685e',l=' x1="'+ax+'" y1="'+ay+'" x2="'+bx+'" y2="'+by+'"',desc=edgeLabel(e)+(bad?' 負辺':' 正辺')+'を反転';
+  layers[+on]+='<g class="link" role="button" tabindex="0" data-k="'+k+'" aria-label="'+desc+'"><title>'+desc+'</title><line'+l+' stroke="transparent" stroke-width="16"/><line class="edge"'+l+' stroke="'+col+'" stroke-width="'+(on?5.1:2.65)+'" opacity="'+(focus&&!on ? .28 : .94)+'" stroke-dasharray="'+(bad?'8 5':'none')+'"/></g>';
+ });
+ xy.forEach(([a,b],v)=>{nodes+='<g class="vert" role="button" tabindex="0" data-v="'+v+'" aria-label="頂点'+v+'で切替"><title>頂点'+v+'で切替</title><circle cx="'+a+'" cy="'+b+'" r="16" fill="#fff" stroke="#233f53" stroke-width="1.8"/><text x="'+a+'" y="'+(b+5.5)+'" fill="#183047" text-anchor="middle" font-size="16" font-weight="600">'+v+'</text></g>'});
+ $("viewer").innerHTML='<svg class="graph" viewBox="0 0 436 303" aria-label="閉路の辺と頂点">'+layers.join("")+nodes+'</svg>';
+ $("edgeList").innerHTML=G.edges.map((e,k)=>'<button data-k="'+k+'" class="'+(x&(1<<k)?"minus":"plus")+'">'+(x&(1<<k)?'− ':'＋ ')+edgeLabel(e)+'</button>').join("");
+ $("vertexList").innerHTML=xy.map((_,v)=>'<button data-v="'+v+'">'+v+'</button>').join("");
+}
+function calculate(){
+ let {h,b,p,a,mu}=observe(C,x),t=+$("copies").value,g=+$("g").value;
+ text("copiesLabel",t+" 回");text("gLabel",fixed(g,2));
+ $("noCycle").hidden=!!h;$("yesCycle").hidden=!h;
+ text("obs",h?h+" 本":"0 本");if(!h)return;
+ text("p",p);text("b",b);$("part").style.width=pc(p/h);
+ text("mu","μ = "+frac(p-b,h));
+ let q=4*p*b/h**2, detected=1-(1-q)**t;
+ text("leak",pc(detected));
+ text("message",p===0?"全て負です。共通のマイナス符号は全体位相となり、元の方向に戻ります。":b===0?"全て正です。符号を付けても状態はそのままです。":p===b?"正負が半々です。元の方向の振幅が消え、1回で両符号を検出できます。":"正負が混在します。1回の検出確率は "+frac(4*p*b,h*h)+" です。");
+ text("energy",fixed((1-Math.sqrt(1-4*g*mu+4*g*g))/2,6));
+ text("approx",fixed(g*mu-g*g*q,6));text("quadratic",frac(-4*p*b,h*h));
+ text("exception",frac(1,2**a));text("pgm",frac(h,2**a)+"  ("+pc(h/2**a)+")");
+ text("dim","差の空間の次元 a = "+a+"。この台の "+(2**G.rank).toLocaleString("ja")+" 切替類のうち "+(2**(G.rank-a)).toLocaleString("ja")+" 類で、選んだ長さが全て同符号になります。");
+}
+function render(){
+ let flat=sets.flat(),ok=flat.every(c=>!parity(c.bits&x)),anti=flat.every(c=>parity(c.bits&x)===(c.seq.length-1)%2);
+ text("status",ok&&anti?"平衡かつ反平衡":ok?"平衡":anti?"反平衡":"平衡・反平衡の外");
+ text("obTitle",j===G.n?"ハミルトン閉路の符号":j+" 閉路の符号");
+ text("exTitle","例 "+(i+1)+" / "+data.length+"　"+G.n+" 頂点・"+G.edges.length+" 辺");
+ options("tour",[[-1,"全体を見る"],...C.map((c,k)=>[k,(parity(c.bits&x)?"− ":"＋ ")+c.seq.join(" → ")])],z);
+ $("tour").disabled=!C.length;
+ text("labelling",z<0?"現在の負辺は "+(G.edges.filter((_,k)=>x&(1<<k)).map(edgeLabel).join("、")||"なし"):"この閉路の符号は "+(parity(C[z].bits&x)?"負":"正")+"。通る負辺は "+G.edges.filter((_,k)=>x&C[z].bits&(1<<k)).length+" 本です。");
+ draw();calculate();
+}
+function lengthChange(){j=+$("len").value;C=sets[j];z=-1;render()}
+function change(n){
+ i=n;G=data[i];x=mask(G);sets=enumerate(G);
+ $("host").value=i;
+ options("len",Array.from({length:G.n-2},(_,k)=>G.n-k).map(v=>[v,v+(v===G.n?'（全頂点）':'')+"・"+sets[v].length+"本"]),G.n);
+ lengthChange();
+}
+function act(e){
+ let a=e.target.closest("[data-k],[data-v]");if(!a)return;
+ let focus=a===document.activeElement && (e.type==="keydown"||e.detail===0);
+ let group=a.closest("#viewer")?"viewer":a.closest("#edgeList")?"edgeList":"vertexList",tag=a.hasAttribute("data-k")?"data-k":"data-v",value=a.getAttribute(tag);
+ x^=tag==="data-k"?1<<Number(value):sw(G,Number(value));render();
+ if(focus)$(group).querySelector("["+tag+'="'+value+'"]').focus({preventScroll:true});
+}
+for(let id of ["viewer","edgeList","vertexList"])$(id).onclick=act;
+$("viewer").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act(e)}};
+$("host").onchange=()=>change(+$("host").value);
+$("next").onclick=()=>change((i+1)%data.length);
+$("reset").onclick=()=>{x=mask(G);z=-1;render()};
+$("flipAll").onclick=()=>{x^=(1<<G.edges.length)-1;render()};
+$("len").onchange=lengthChange;
+$("tour").onchange=()=>{z=+$("tour").value;render()};
+$("copies").oninput=calculate;$("g").oninput=calculate;
+options("host",data.map((g,k)=>[k,(k+1)+"　"+g.name]),0);
+change(0);
+</script></body></html>

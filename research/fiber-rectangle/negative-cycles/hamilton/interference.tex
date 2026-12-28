@@ -1,0 +1,410 @@
+% !TeX program = xelatex
+% Compile twice from this directory. Windows: Yu Mincho / Yu Gothic.
+% On other systems use a CJK serif/sans pair such as Noto CJK.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,xeCJK}
+\usepackage{amsmath,amssymb,geometry,booktabs,xcolor,fancyhdr,hyperref}
+\geometry{left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=17pt,headsep=7mm,footskip=11mm}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\IfFontExistsTF{Yu Mincho}{
+\setCJKmonofont{Yu Gothic}
+\setCJKmainfont[BoldFont=Yu Gothic Bold]{Yu Mincho}
+\setCJKsansfont[BoldFont=Yu Gothic Bold]{Yu Gothic}
+}{
+\setCJKmainfont{Noto Serif CJK JP}
+\setCJKsansfont{Noto Sans CJK JP}
+\setCJKmonofont{Noto Sans CJK JP}
+}
+\definecolor{ink}{HTML}{142C42}
+\definecolor{green}{HTML}{006864}
+\definecolor{blue}{HTML}{245683}
+\definecolor{tint}{HTML}{E8F4F2}
+\definecolor{graytxt}{HTML}{425D71}
+\hypersetup{colorlinks=true,linkcolor=green,urlcolor=blue,
+pdftitle={ハミルトン閉路と量子干渉},pdfsubject={予想6.1、全長の条件、摂動論と状態識別}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\chapternamejp}{概要}
+\fancyhead[L]{\sffamily\small\color{ink}ハミルトン閉路と量子干渉}
+\fancyhead[R]{\sffamily\small\color{green}\chapternamejp}
+\fancyfoot[L]{\sffamily\small\color{graytxt}研究ノート\quad 2026.12.29\qquad 未査読・Lean 未形式化}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength\parindent{0pt}
+\setlength\parskip{4.5pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{4pt}
+\setlength\belowdisplayshortskip{5pt}
+\renewcommand{\arraystretch}{1.14}
+\linespread{1.10}
+\raggedbottom
+\emergencystretch=1.8em
+\newcommand{\head}[1]{{\par\sffamily\bfseries\color{ink}\fontsize{19}{25}\selectfont #1\par}\vspace{2mm}}
+\newcommand{\pg}[3]{\clearpage\renewcommand{\chapternamejp}{#1}\pdfbookmark[1]{#2}{#3}\head{#2}}
+\newcommand{\subh}[1]{\par\vspace{1.4mm}{\sffamily\bfseries\color{green}\large #1\par}\nopagebreak}
+\newcommand{\quiet}[1]{{\small\color{graytxt}#1\par}}
+\providecommand{\strong}{}
+\renewcommand{\strong}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength\fboxsep{8pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\bb}{\boldsymbol b}
+\newcommand{\sg}{\sigma}
+\newcommand{\cy}{\Gamma}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\nc}{\mathrm{NCV}}
+\newcommand{\pa}{\operatorname{conv}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\sep}{\quad\vert\quad}
+\newcommand{\degr}{\operatorname{deg}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\br}[1]{\left(#1\right)}
+\newcommand{\um}{\underline}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bvec}{\boldsymbol b}
+\newcommand{\sect}[2]{\hyperref[#1]{#2}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+\pg{概要}{正と負の閉路を量子干渉で見分ける}{ihome}
+\quiet{Zaslavsky の予想 6.1 と問題 6.2　／　有限フーリエ解析からの検討}
+\panel{\strong{答えが分かれる三つの問い}\par
+ハミルトン閉路の符号が混じるかは、等振幅の状態に位相を付けて元に戻す実験で調べられる。符号を無作為に選んだときの例外率は二元行列の階数で厳密に決まる。一方、例外の構造を知るには、閉路をどのように組み替えられるかが効く。}
+\subh{三角柱の一辺が変えるもの}
+外側の三角形をすべて負辺、内側の三角形と対応する頂点を結ぶ3本を正辺とする。どのハミルトン閉路も外側でちょうど2本を通るので、3本とも正になる。三角形は正負両方がある。この配置に、対応していない外と内の頂点を結ぶ正辺を1本だけ加えると、正が4本、負が1本になる。
+\[
+ \Prb(\text{元の状態から外れる})=\frac{4pq}{(p+q)^2}
+ \quad\Longrightarrow\quad 0\ \longrightarrow\ \frac{16}{25}.
+\]
+$p,q$ は順に正、負のハミルトン閉路数。同じ三角柱で、未知の相対位相を推定する問題も解ける。正解率の最大値は1コピーで $3/4$、2コピーで $(7+2\sqrt6)/12$ になる。
+\subh{読む順序}
+\begin{tabular}{@{}l l@{}}
+\toprule
+関心 & 内容\\\midrule
+予想の意味 & 1--4節　原文、例外、階数、極限の条件\\
+量子力学 & 5--9節　干渉、エネルギー、最適測定、反復\\
+グラフ理論 & 10--14節　全長条件、最小本数、ランダムな台\\
+再現と典拠 & 15節　独立検算、文献、発想の経緯\\
+\bottomrule
+\end{tabular}
+\smallskip
+\quiet{無向単純グラフを扱う。閉路の始点と向きを区別しない。理論計算と古典計算による検算であり、量子実機での測定値は含まない。詳細なグラフ論の証明は同梱の英文稿を参照。}
+
+\pg{1　問いを分ける}{「ほとんど」と「例外はこれだけ」}{iq}
+T. Zaslavsky の論文第6節は、ハミルトン閉路を持つ非平衡な符号付きグラフに、負のハミルトン閉路、正のハミルトン閉路があるかを問う。直後の予想 6.1 は
+\begin{quote}
+“Most $\Sigma$ with a Hamiltonian circle have both signs.”
+\end{quote}
+と述べ、続いて同じ符号しか現れない場合を挙げる。「ほとんど」の確率空間はそこで指定されていない。ハミルトン閉路は全頂点を一度ずつ通る閉路である。
+\subh{二つの読み方}
+\strong{頻度の問題。} 台グラフを固定し各辺を独立に正負半々にする。各頂点数でこの操作を繰り返すとき、例外率が0に収束するための必要十分条件を4節で与える。台自身も無作為に選ぶ場合は14節で扱う。
+\par
+\strong{分類の問題。} 全閉路が正なら平衡、各閉路の符号が長さ $j$ に応じて $(-1)^j$ なら反平衡という。原文のリストにはこのほか、平衡なブロックを環状につないだ非平衡なネックレスが挙がる。リストを網羅的と解釈すると、三角柱だけで漏れが分かる。
+\panel{三角柱は平衡でも反平衡でもない。両面の三角形が異符号だからである。しかもハミルトン閉路がすべて正なので、原文で「すべて負」の側に挙げられたネックレスの例にも当たらない。}
+\subh{符号の変換}
+頂点での切替は、その頂点に接続する辺の符号をすべて反転する操作である。閉路上では反転が0回か2回なので符号が変わらない。辺の符号を一斉に反転すると、奇数長の閉路だけが反転する。二部グラフでは平衡と反平衡は一致する。
+\quiet{出典　\href{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{Zaslavsky, 第6節の著者版}。例外の追加は頻度に関する主張の反例には直結しない。}
+
+\pg{2　具体例}{同じ干渉確率でも、閉路の構造は違う}{iex}
+二つの完全グラフ $K_u,K_v$ の間を、端点が重ならない3本の辺だけで結ぶ。$u,v\ge3$ とし、最初のクリークの内部をすべて負、ほかをすべて正にする。
+\[
+ h=3(u-2)!(v-2)!,\qquad
+ \text{全ハミルトン閉路に共通の符号}=(-1)^{u-1}.
+\]
+境界を通る回数は正の偶数で、最大3だから必ず2である。使う2本を選び、各側の両端を固定して中間頂点を順列で並べれば重複なく数えられる。両側に正負の三角形があり、最小の2例は一方が全正、もう一方が全負になる。
+\par
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+台と負辺の置き方 & 正 $p$ & 負 $q$ & $a$ & 同符号率 & 外れる確率\\ \midrule
+三角柱、片面 &3&0&2&$1/4$&0\\
+三角柱に正辺を1本追加 &4&1&4&$1/16$&$16/25$\\
+$K_4$ と $K_3$、$K_4$ 内部 &0&6&4&$1/16$&0\\
+立方体、片面 &2&4&4&$1/16$&$8/9$\\
+$K_4$、1辺 &1&2&2&$1/4$&$8/9$\\
+$K_5$、1辺 &6&6&5&$1/32$&1\\
+$K_6$、五角形 &40&20&9&$1/512$&$8/9$\\
+$K_7$、1辺 &240&120&14&$1/16384$&$8/9$\\
+$K_{3,3}$、1辺 &2&4&4&$1/16$&$8/9$\\
+$K_{4,4}$、1辺 &36&36&9&$1/512$&1\\
+$C_8$、1辺 &0&1&0&1&0\\
+外周6点の車輪、スポーク1本 &4&2&5&$1/32$&$8/9$\\
+$K_{2,2,2}$、1辺 &8&8&6&$1/64$&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\quiet{右端は指定した一つの符号配置での測定確率。「同符号率」は台を固定してすべての配置で平均した割合。階数 $a$ は次節で定義する。14番目の例は $K_{5,3}$ の小さい側を正負混合の三角形で埋めたグラフで、独立集合が過半数のため $h=0$。測定確率は未定義である。}
+
+\pg{3　正負の分類}{例外の数を一つの行列で求める}{irank}
+辺数 $m$、頂点数 $n$、連結成分数 $c$ のグラフ $G$ と、相異なる閉路の空でない族 $\mathcal A$ を固定する。$h=|\mathcal A|$ と書く。$x\in\F^m$ は負辺の指示ベクトルで、閉路 $C$ も辺の指示ベクトルで表す。
+\[
+ \chi_C(x)=(-1)^{C\cdot x},\quad
+ W=\langle C+C_0:C\in\mathcal A\rangle_{\F},
+ \qquad a=\dim W .
+\]
+基準 $C_0$ は族の任意の1本。足し算は対称差であり、基準を取り替えても $W$ は変わらない。各列を辺、各行を $C+C_0$ とする行列の二元体上の階数が $a$ である。
+\panel{\strong{同符号の判定}\quad $\chi_C(x)$ が全て等しいことは $x\in W^\perp$ と同値。従って全 $2^m$ 通りのうち、同符号となる配置は $2^{m-a}$ 通り、割合は $2^{-a}$ である。}
+\subh{切替と全体位相}
+二元閉路空間 $Z$ は全頂点の次数が偶数の辺集合からなる。全域森の外の辺を1本ずつ加えた基本閉路が基底なので $r=\dim Z=m-n+c$。その直交補は頂点切替で得るカット空間である。よって切替類は $2^r$ 個で、例外は $2^{r-a}$ 個になる。ここで頂点の名前の付け替えは行わない。
+\par
+$C_0\in W$ なら同符号配置はすべて正。$C_0\notin W$ なら $W^\perp$ 上の線形汎関数 $C_0\cdot x$ が非零なので、全正と全負が半数ずつである。これに対し、後で使う戻り確率だけから全正と全負を区別することはできない。
+\subh{三角柱の計算}
+3本のつなぎ辺を $e_1,e_2,e_3$ とする。$e_i$ を使わない閉路が $C_i$ である。$C_1+C_3,C_2+C_3$ をつなぎ辺へ制限すると $(1,0,1),(0,1,1)$ だから $a=2$。一方で $r=9-6+1=4$ なので例外は16切替類のうち4類となる。
+
+\pg{4　直交性と極限}{何が増えれば「ほとんど」になるか}{ilim}
+辺符号を独立に半々にする。異なる閉路に対しては、片方だけに含まれる辺の符号を反転すると積が打ち消し合う。これが負閉路数ベクトルの次元証明に使った直交性である。
+\[
+ \E_x\chi_C(x)\chi_D(x)=\delta_{CD},\qquad
+ \E_x\left(\frac{1}{h}\sum_{C\in\mathcal A}\chi_C(x)\right)^2=\frac1h .
+\]
+同符号なら二乗は1である。負の本数を $q$ とすると、次が従う。
+\[
+ 2^{-a}\le\frac1h,\qquad
+ \Prb\left(\left|q/h-\tfrac12\right|\ge\varepsilon\right)
+ \le\frac{1}{4h\varepsilon^2}\qquad(\varepsilon>0).
+\]
+\panel{\strong{固定された台の列に対する結論}\par
+$a\le h-1$ なので $2^{1-h}\le2^{-a}\le1/h$。各台がハミルトン閉路を持つとき、両符号がある確率が1に収束することと、ハミルトン閉路数 $h$ が無限大に発散することは同値である。}
+\subh{条件を加えるとき}
+平衡な切替類は1個。ハミルトン閉路だけを見る場合、反平衡を含めた個数は $2^\eta$ 個である。$\eta$ は非二部なら1、二部なら0。条件付きの同符号率はそれぞれ
+\[
+ \frac{2^{r-a}-1}{2^r-1},\qquad
+ \frac{2^{r-a}-2^\eta}{2^r-2^\eta}.
+\]
+条件を満たす配置がある場合に限る。$C_n$ では $h=1$、$K_n$ では $h=(n-1)!/2$。頂点数だけで答えは決まらない。台自体を無作為に選び、その後に公平な符号を置く場合も、$h\to\infty$ が確率収束の意味で成り立つことが必要十分である。実際、$h\le k$ の確率に $2^{1-k}$ を掛けたものを下界に、$h>k$ のときの $1/k$ を上界に使えばよい。
+\quiet{ここでの $h$ は閉路の本数。頂点別の負三角形数のヒストグラム $h(t)$ とは別の記号である。}
+
+\pg{5　位相と測定}{位相反転のあとに準備を逆にたどる}{iphase}
+各辺を1量子ビットで表し、閉路ごとにその辺集合の計算基底 $\ket C$ を用意する。閉路族に一様な状態を作るユニタリを $A$ と置く。
+\[
+ \ket\Omega=A\ket{0^m}=h^{-1/2}\sum_{C\in\mathcal A}\ket C,\qquad
+ U_x=\prod_{e:x_e=1} Z_e,\qquad U_x\ket C=\chi_C(x)\ket C.
+\]
+$Z_e$ は辺 $e$ のビットが1の成分にだけ $-1$ を掛けるパウリ演算子。$A$、$U_x$、$A^\dagger$ を順に作用させて計算基底で測る。全ビットが0に戻る振幅は
+\[
+ \mu=\bra\Omega U_x\ket\Omega=\frac{p-q}{h}.
+\]
+\panel{\strong{戻る確率と外れる確率}\qquad
+$P=\mu^2,\qquad L=1-P=4pq/h^2.$\par
+$L>0$ と両符号の存在は同値である。全ビット0以外を1回でも見れば両符号があると断定できる。全ビット0が続く場合は、一般には有限回の観測だけで同符号とは断定できない。}
+\subh{Deutsch--Jozsa 型の具体例}
+$K_5$ の1辺だけを負にすると、12本のハミルトン閉路のうち6本が負になる。戻り振幅は0なので、1回で必ず差が見える。正4本と負1本の場合には同じ手順で0に戻る確率が $9/25$ ある。独立に $t$ 回試してすべて見逃す確率は $(9/25)^t$ となる。
+\par
+この原理が定数関数とちょうど半々の関数を区別する量子アルゴリズムと共通する。ここでは $h$ は2の冪でなくてもよいが、一般の台での一様状態の準備に要する計算量は別の問題である。
+\subh{符号そのものを見るには}
+$U_x$ を制御できれば、補助ビットの二経路の片方にだけ $U_x$ をかけ、最後にアダマール変換を施す。0の確率は $(1+\mu)/2=p/h$。これなら全正と全負も識別できる。同じ入力状態に付く全体位相を、制御しない測定だけで識別することはできない。
+
+\pg{6　二準位の摂動論}{エネルギーの曲がり方が混在を測る}{ipt}
+閉路族の張る空間で、等振幅状態だけをエネルギー0、直交するすべての状態を1とする。エネルギー差を単位にとった模型である。
+\[
+ H_0=I-\ket\Omega\bra\Omega,\qquad H(g)=H_0+g U_x .
+\]
+$L>0$ の場合に、摂動で実際に結合する方向を1本だけ選ぶ。
+\[
+ \ket v=\frac{(U_x-\mu I)\ket\Omega}{\sqrt L},\qquad
+ \ip{\Omega}{v}=0,\qquad \ip vv=1 .
+\]
+$U_x^2=I$ から $U_x\ket v=\sqrt L\ket\Omega-\mu\ket v$。従ってこの二次元部分空間は厳密に不変で、残りの次元を近似で落とす必要がない。
+\[
+ H(g)\big|_{\Omega,v}=
+ \begin{pmatrix}g\mu&g\sqrt L\\g\sqrt L&1-g\mu\end{pmatrix},
+ \qquad E_-(g)=\frac{1-\sqrt{1-4g\mu+4g^2}}{2}.
+\]
+残りの固有値は $1\pm g$ のいずれかなので、少なくとも $|g|<1/2$ でこれが基底エネルギー。$L=0$ の場合は $\ket\Omega$ が既に $U_x$ の固有ベクトルで、同じ範囲では $E_-(g)=g\mu$。
+\panel{\strong{二次の摂動係数は干渉で外れる確率の負値}\par
+$\displaystyle E_-(g)=\mu g-Lg^2+O(g^3),\qquad
+ -\tfrac12 E_-''(0)=L=\frac{4pq}{(p+q)^2}.$}
+\subh{例と解釈}
+三角柱の初期配置では $E_-=g$。正辺を加えると $E_-=(3/5)g-(16/25)g^2+O(g^3)$。$K_5$ の例では $E_-=-g^2+O(g^4)$ になる。
+\par
+ここでの基底の選択は摂動で結合する方向を抜き出す操作である。もとの次元証明で長さ座標の標準基底を得る操作は厳密なフーリエ係数の抽出である。両者を結ぶ量は同じ符号関数とその分散である。
+
+\pg{7　可換なスピン系}{例外配置を基底状態として数える}{istab}
+前節は閉路を状態として符号配置を固定した。今度は負辺集合 $x$ を状態とし、同符号という制約に違反するたびにエネルギーが増える模型を作る。
+\par
+基準閉路 $C_0$ との差 $C_i+C_0$ の中から、$W$ の基底 $D_1,\ldots,D_a$ を選ぶ。$Z_D=\prod_{e\in D}Z_e$ とおく。
+\[
+  H_{\rm test}=\sum_{i=1}^a\frac{I-Z_{D_i}}{2},\qquad
+  H_{\rm test}\ket x=\left(\sum_i [D_i\cdot x=1]\right)\ket x.
+\]
+各項は対角で互いに可換。固有値は、基準閉路と符号の異なる検査対象の本数である。零固有空間の計算基底が同符号配置の全体になる。
+\panel{\strong{エネルギー分布}\qquad
+$\displaystyle \dim\ker(H_{\rm test}-k I)=2^{m-a}\binom ak.$\par
+$\displaystyle \tr(e^{-\beta H_{\rm test}})=2^{m-a}(1+e^{-\beta})^a.$}
+\subh{理由}
+$x\mapsto(D_i\cdot x)_i$ は階数 $a$ なので全射で、各出力の逆像は $2^{m-a}$ 個。重みが $k$ の出力は $\binom ak$ 個ある。切替類ごとに1個ずつ数えるときは $m$ を $r$ に置き換える。
+\subh{三角柱での実験}
+$m=9,a=2$ なのでエネルギー $0,1,2$ の縮退度はそれぞれ $128,256,128$。切替類では $4,8,4$ である。符号を比較するには $(\ket{C_0}+\ket{C_i})/\sqrt2$ に $U_x$ を作用させ、対称と反対称の基底で測ればよい。相対位相は必ず1回で決まる。
+\par
+「2本の符号が一致するか」という二値照会だけを許す決定的な手続では、同符号と確定するために最悪 $a$ 回が必要十分である。一致ばかり返る経路を考えれば、$a$ 本未満の線形条件では $W^\perp$ より大きな解空間が残る。任意の量子照会への下界は主張しない。
+
+\pg{8　量子状態識別}{未知の相対位相を何回で読めるか}{ipgm}
+$\ket{\psi_x}=U_x\ket\Omega$ が同じ物理状態を表す条件は、$x+y\in W^\perp$ である。実際、基準閉路の位相を取り除くと各振幅の符号は $(-1)^{(C+C_0)\cdot x}$ となる。異なる物理状態の数を $M=2^a$ とし、これらを等確率で受け取る。
+\subh{1コピーの最適成功率}
+異なる $C,D$ には異なる文字が対応する。4節の直交性から、各状態を1回ずつ取ると
+\[
+ \frac1M\sum_x\ket{\psi_x}\bra{\psi_x}=I_h/h .
+\]
+識別用の正作用素 $B_x$ を $\sum_x B_x=I_h$ と選ぶ。平均成功率は
+\[
+ \frac{1}{M}\sum_x\bra{\psi_x}B_x\ket{\psi_x}
+ \le\frac1M\sum_x\tr B_x=\frac hM .
+\]
+$B_x=(h/M)\ket{\psi_x}\bra{\psi_x}$ とすれば右辺に達する。
+\subh{同じ状態を複数もらう場合}
+独立に一様な閉路 $C_1,\ldots,C_t$ を取り、$Y_t=\sum_i(C_i+C_0)$ の $W$ 上の分布を $p_t$ とする。$t$ コピーの基底を $Y_t=y$ ごとにまとめ、各群の規格化した等振幅状態を $\ket y$ と書く。全体位相を除いて
+\[
+ \ket{\psi_x}^{\otimes t}=\sum_y \sqrt{p_t(y)}(-1)^{y\cdot x}\ket y.
+\]
+\panel{\strong{合同測定の最適成功率}\qquad
+$\displaystyle P_{\rm opt}(t)=\frac1M\left(\sum_{y\in W}\sqrt{p_t(y)}\right)^2.$}
+\quiet{証明　上式の振幅で $B_x^{1/2}$ の像のノルムを展開する。三角不等式で $\sum_y\sqrt{p_t(y)}\|B_x^{1/2}\ket y\|$ 以下。$x$ に関する二乗和の平方根を取り、もう一度三角不等式と $\sum B_x=I$ を使う。等号は $p_t(y)>0$ の範囲で $M^{-1/2}\sum_y(-1)^{y\cdot x}\ket y$ の外積を用いると達する。直交性により外積の和はその部分空間の恒等作用素となる。}
+
+\pg{9　コピーと反復}{三角柱は三次元で四つの状態を持つ}{irep}
+相対位相を $(s,t)\in\{1,-1\}^2$ と書けば、三角柱の4状態は
+\[
+ \frac{1}{\sqrt3}(1,s,t).
+\]
+全体位相を無視しているので、何の負辺を使ったかまでは分からない。4状態を互いに区別する成功率の上限は1コピーで $3/4$。2コピーでは $W$ の4点への出現回数が $3,2,2,2$ なので
+\[
+ P_{\rm opt}(2)=\frac{(\sqrt3+3\sqrt2)^2}{36}
+             =\frac{7+2\sqrt6}{12}\simeq 0.991582.
+\]
+\subh{同じ測定を繰り返したとき}
+別の課題として、未知の配置 $x$ を固定したまま、5節の戻り測定を $k$ 回繰り返す。すべて戻る確率は $P(x)^k$。公平な $x$ について平均すれば
+\[
+ \E_x P(x)^k
+ =\Prb(C_1+\cdots+C_{2k}=0)
+ =\sum_{y\in W}p_k(y)^2 .
+\]
+最初の等号は積を展開して対称差が空の項だけが残ることによる。次は前半と後半の対称差が等しい確率である。全体位相をそろえるための $C_0$ は $2k$ 回現れて消える。
+\panel{$h>1$ のとき
+$\displaystyle
+ 0\le\E_xP(x)^k-2^{-a}
+ \le (1-2^{-a})\left(1-\frac{4(h-1)}{h^2}\right)^k.$\par
+混在時には少ない側にも1本ある。したがって $\E P^k$ は同符号率そのものへ収束する。}
+\subh{測定の違い}
+三角柱で戻り確率の平均は $1/3$、二度とも戻る確率の平均は $7/27$、極限は $1/4$。この極限は同符号配置の割合である。一方、未知の相対位相を識別する最適成功率は1に近づく。実際、上の二乗和が $1/M$ に近づくことは $p_k$ が一様分布に近づくことと同値である。
+
+\pg{10　問題6.2}{全ての長さについて両符号を強制する}{iall}
+問題6.2は全ての符号配置で、存在するどの長さにも正と負の閉路があるグラフを問う。字義通りだと全辺正の配置があるため、閉路をもつグラフは一つも該当しない。直前の Popescu の結果に合わせ、以下では平衡・反平衡の両方を除く解釈を明示して扱う。
+\par
+二元閉路空間 $Z$ のうち、総辺数の偶数なベクトルの部分空間を $E$ とする。$\dim E=r-\eta$。長さ $j$ の全閉路を族として3節の $W$ を作り、$W_j$ と書く。二つの等長閉路の対称差は常に偶数辺なので $W_j\subseteq E$ である。
+\panel{\strong{全長の必要十分条件}\par
+平衡でも反平衡でもない任意の配置で、存在する全ての長さに両符号が現れるための必要十分条件は、各長さ $j$ で $W_j=E$ となることである。}
+\subh{証明}
+$E=Z\cap\ind^\perp$ だから $E^\perp=Z^\perp+\langle\ind\rangle$。右辺が平衡または反平衡な配置全体である。長さ $j$ で同符号になる配置全体は $W_j^\perp$。両者が等しいことは、さらに直交補を取れば $W_j=E$ と同値となる。
+\subh{計算で判定できること}
+同符号になる配置の数にとどまらず、$W_j$ が足りない場合には、基底を $E$ まで延長し、追加したベクトルの一つとだけ内積1を持つ配置 $x$ を連立一次方程式で作れる。これが反例になる。閉路の列挙自体は高価になり得る。
+\par
+奇数 $j$ なら1本の $j$ 閉路を加えると偶数部分空間から出るため、上の条件は $j$ 閉路が $Z$ を生成することと同値である。偶数 $j$ では、単なる線形包と差の張る空間を区別する必要がある。
+\quiet{量子側では、7節のハミルトニアンの零エネルギー切替類が $2^\eta$ 個かどうかを各長さで問うことになる。}
+
+\pg{11　台の構造}{どのグラフで階数が十分になるか}{ihost}
+以下は10節で定義した条件に対する結論である。証明の詳細は英文稿にまとめた。
+\subh{完全多部グラフ}
+部の大きさを $n_1\ge n_2\ge\cdots$、総数を $n$ とする。
+\begin{itemize}
+ \item 二部では $K_{2,2}$ だけが失敗する。閉路のない場合は空虚に成立する。
+ \item 三部以上では $2n_1<n$、または $K_{u,1,1}$ で $u\ge3$ の場合に限り成立する。
+\end{itemize}
+最大部が半数以上で、外側に少なくとも3頂点があるとする。最長閉路は最大部と外側を交互に通る。外側で異なる部を結ぶ1辺だけを負にすれば、どの最長閉路も正である一方、正と負の三角形がある。
+\subh{二つのクリークをつなぐ}
+両側のサイズは3以上とし、間の二部グラフを $B$ と書く。その最大マッチング数を $\nu$ とする。
+\begin{itemize}
+ \item ハミルトン閉路があるのは $\nu\ge2$ のときである。その場合、平衡・反平衡を除いて常にハミルトン閉路の正負が混じるのは、$\nu\ge3$ かつつなぎ辺が4本以上のときに限る。
+ \item 全長の条件は、$\nu\ge3$ で $B$ の孤立点を除いた部分が連結のとき、または両側が三角形でつなぎ辺が高々1本のときに限る。
+\end{itemize}
+\subh{最小次数による鋭い保証}
+$n\ge4$ で最小次数が $\lfloor 3n/4\rfloor$ 以上なら全長の条件が成立する。1だけ下げると、四角形の各頂点をほぼ同じ大きさのクリークで置き換え、隣接するクリーク同士を完全に結んだグラフが反例になる。境界の一か所だけをすべて負にすれば、三角形はすべて正で、四つの部を回る負の四角形がある。$n=4$ ではその四角形自体が唯一の閉路である。
+
+\pg{12　完全グラフ}{片方の符号がどこまで少なくなれるか}{ikn}
+完全グラフ $K_n$ で、長さ $j$ の閉路本数は $N_j=(n)_j/(2j)$。$(n)_j=n(n-1)\cdots(n-j+1)$ とする。$b_j$ は負の本数で、$d_j=\min(b_j,N_j-b_j)$ とおく。
+\panel{\strong{全長で成り立つ下界}\quad $n\ge7$、平衡でも反平衡でもないなら、全ての $3\le j\le n$ に対し
+\[
+ d_j\ \ge\ \frac{2j}{n(n-1)}N_j
+       =\frac{(n-2)!}{(n-j)!}.
+\]
+一つの長さで等号になるのは、切替と必要に応じた全辺反転の後に負辺が1本だけの配置に限られる。その場合は全長で等号になる。}
+\subh{一つの辺を目印にする}
+各閉路は $j$ 辺、全ての辺は対称なので、固定した1辺を通る割合は $j/\binom n2$。これが等号例を与える。下界の証明では、2頂点を入れ替えて符号が反転する閉路の割合を計算する。入れ替えは対合なので、反転した組の片方は必ず少数側である。
+\par
+頂点の2行の符号が、全体反転を許しても2か所以上食い違えば、この方法で $n\ge9$ のとき等号より強い下界が出る。すべての組で食い違いが1か所以下の場合は、切替後の符号パターンが自動的に限定される。7、8頂点では全切替類を二元フーリエ変換で調べた。
+\subh{ハミルトン閉路の場合}
+少数側の割合は $2/(n-1)$ 以上。従って5節の測定で元から外れる確率は
+\[
+ L\ge\frac{8(n-3)}{(n-1)^2}.
+\]
+$K_7$ では正240本、負120本で下限 $8/9$ に達する。$K_6$ では五角形だけを負にすると正40本、負20本であり、1辺を負にしたときの少数側24本を下回る。
+
+\pg{13　完全二部グラフ}{四角形から最長閉路までを同じ式で測る}{ikb}
+$K_{r,s}$ で $2\le r\le s$ とする。この節の $r$ は小さい側の頂点数。長さ $2k$ の閉路数は $N_{2k}=(r)_k(s)_k/(2k)$ で、$2\le k\le r$ である。
+\panel{\strong{全長で成り立つ下界}\quad $s\ge6$ のとき、非平衡な配置では
+\[
+  \min\{b_{2k},N_{2k}-b_{2k}\}\ge\frac{2k}{rs}N_{2k}.
+\]
+一つの長さで等号になるのは、切替後の負辺が1本の配置に限る。そのとき全長で等号になる。}
+\subh{2行の場合に手で確かめる}
+$K_{2,s}$ の列ごとに上下の符号を掛け、結果が負の列を $t$ 本とする。負の四角形を作るには積が異なる2列を選べばよい。よって負が $t(s-t)$ 本、正が $\binom s2-t(s-t)$ 本。非平衡なら $1\le t\le s-1$ だから、負は少なくとも $s-1$ 本である。正は $s(s-2)/4$ 本以上で、$s\ge6$ なら $s-1$ を上回る。
+\subh{小さい例外と境界}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+台 & 長さ & 総数 & 1負辺での少数側 & 最小値\\\midrule
+$K_{3,3}$ &4&9&4&3\\
+$K_{3,4}$ &6&24&12&8\\
+$K_{4,4}$ &6&96&36&32\\
+$K_{4,4}$ &8&72&36&24\\
+$K_{5,5}$ &10&1440&576&576\\
+$K_{6,6}$ &12&43200&14400&14400\\
+\bottomrule
+\end{tabular}
+\end{center}
+$K_{4,4}$ では同じ行の2辺を負にすると、その行で選ばれる2列が異符号となる割合は $4/6$。全72本中48本が負、24本が正になる。$K_{5,5}$ では1辺と同じ行の2辺のどちらでも少数側が576本となる。$s=5$ では等号例が一意にならない。
+
+\pg{14　台も無作為に選ぶとき}{ほとんど全てに両符号がある確率模型}{irand}
+$n$ 個の頂点を区別し、各ペアを独立に、辺なし、正辺、負辺のいずれかにする。確率 $p_0,p_+,p_-$ は全て正で、$n$ に依存しないとする。$N=\binom n2$、$\lambda=1-\min(p_+,p_-)$ とおく。
+\panel{\strong{例外率の主要指数}\par
+ハミルトン閉路を少なくとも1本持つという条件の下で、全ハミルトン閉路が同符号になる確率は
+\[
+  \lambda^{N+o(N)}.
+\]
+さらに非平衡を条件に加えても、平衡・反平衡の両方を除いても、主要指数は同じになる。}
+\subh{自然な二つの一様分布}
+3状態を同じ確率で選べば $\lambda=2/3$。まず台の各辺を確率 $1/2$ で選んで存在する辺に公平な符号を置けば $\lambda=3/4$。標本空間が違えば主要指数が変わる。3状態一様の場合、各切替同型類の大きさは $2^n n!$ 以下なので、切替同型類を等重みで数えても主要指数は同じである。
+\subh{収束だけなら短い証明がある}
+順序を一つ固定し、それがハミルトン閉路であることとその辺符号を条件とする。隣り合わない2辺を取り除き、別の2辺でつなぎ直して一周にする。各試行で反対符号の閉路ができる確率は少なくとも $2p_+p_-$。候補は $n(n-3)/2$ 個あり、各追加辺は高々2候補に使われる。従って少なくとも3分の1の候補を、追加辺が互いに重ならないように選べる。
+\par
+条件付きでこれらは独立である。反対符号が1本もない確率は $\exp(-\Omega(n^2))$ 以下。順序について $n!$ 倍し、固定した一周が存在する確率 $(p_++p_-)^n$ で割っても0に収束する。主要指数を鋭くするための4辺の組替えと下界は英文稿に示す。
+\quiet{これは固定された台に公平な符号を置く場合の4節とは、異なる実験である。特定の疎グラフ列や全ての偏った分布について一律に主張するものではない。}
+
+\pg{15　検算と典拠}{結果を再現するときの注意}{irefs}
+\subh{再現用のファイル}
+\file{interference.html} は14種類の台と初期配置を収録。符号を変え、閉路を選び、頂点切替を行える。\file{examples.json} と \file{phases.py} は同じ例を別の実装で調べる。全域木の辺を正に固定し、残りの全配置の長さ別符号和、例外数、二乗和、エネルギー分布を照合した。
+\par
+\file{all_lengths.cpp} は完全グラフの小さい次数、\file{bip_min.cpp} は完全二部グラフの有限部分を扱う。\file{dense.cpp} は高い最小次数を持つ4--11頂点の349個の台で2,819個の長さを、\file{multipartite.cpp} は11頂点までの182個の部サイズ列で1,067個の長さを検査する。\file{two_cliques.cpp} は二つのクリーク間のつなぎ方を片側の順列で整理し22,338件を調べた。
+\subh{参考文献}
+\href{https://doi.org/10.1016/j.akcej.2018.01.011}{T. Zaslavsky, Negative (and positive) circles in signed graphs}. 第6節の問題と予想、ならびに第7節の極値に関する記述を参照。問題6.2にどの除外条件を置くかは本稿で明記した。
+\par
+\href{https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm}{IBM Quantum Learning, The Deutsch--Jozsa algorithm}. 定数と半々の約束の下での位相干渉。%
+\href{https://www.cs.umd.edu/~amchilds/teaching/w13/l02.pdf}{A. Childs, Lecture 2}. 有限アーベル群のフーリエ変換。
+\par
+\href{https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/a0889c5ca8a479c3e56c544d646fb770_MIT8_06S18ch1.pdf}{MIT 8.06, Chapter 1}. 定常摂動論。%
+\href{https://arxiv.org/abs/quant-ph/0005132}{Y. C. Eldar and G. D. Forney, Jr., On Quantum Detection and the Square-Root Measurement}. 対称な状態集合の最適測定。8節では必要な特殊例を直接証明した。
+\subh{経緯と範囲}
+負閉路数ベクトルの次元証明で、閉路符号の直交性を使い、固定閉路を掛けた平均から標準基底を取り出す二つの着想は研究者本人による。AI はその検算と文章化を補助した。本稿は、その着想を量子力学と予想6.1に応用したいという本人の提案から、AI とともに数式、例、証明を展開した研究ノートである。文献上の初出は確定していない。
+\end{document}
