@@ -61,6 +61,7 @@ def basics():
 def cpp(tmp, group, flags):
     checks = {"counts": [(HAM, "bip_min"), (HAM, "all_lengths"), (HAM, "extremal")],
               "tours": [(HAM, "reconnect"), (HAM, "exceptions"), (HAM, "low")],
+              "dirac": [(HAM, "dirac")],
               "hosts": [(HAM, "dense"), (HAM, "multipartite"), (HAM, "two_cliques")],
               "trees": [(TREES, "check_short"), (TREES, "response")],
               "invariants": [(ISING, "separation"), (ISING, "shortlist"), (ISING, "scalar")]}
@@ -75,6 +76,14 @@ def cpp(tmp, group, flags):
             subprocess.run(command, cwd=d, check=True)
             args = [str(ATLAS / "results")] if stem in ("response", "separation", "shortlist", "scalar") else []
             compare(d, stem, [str(exe), *args])
+            if stem == "dirac":
+                compare(HAM, "burnside", PY + ["burnside.py"])
+                by_rank = {int(f[1]): int(f[3]) for line in (HAM / "dirac.txt").read_text(encoding="utf-8").splitlines()
+                           if (f := line.split())[0] == "n"}
+                by_orbits = {int(f[0]): int(f[6]) for line in (HAM / "burnside.txt").read_text(encoding="utf-8").splitlines()
+                             if (f := line.split())[0].isdigit()}
+                assert by_rank == by_orbits and set(by_rank) == set(range(4, 12))
+                print("Independent host totals agree:", sum(by_rank.values()), flush=True)
 
 
 def numeric(tmp):
@@ -107,7 +116,7 @@ def main():
     parser.add_argument("--spin", action="store_true", help="spin, tails and invariant checks")
     parser.add_argument("--page", action="store_true", help="test the HTML logic with Node.js")
     parser.add_argument("--numeric", action="store_true", help="regenerate the numeric CSVs (NumPy)")
-    parser.add_argument("--cpp", nargs="?", const="all", choices=("counts", "hosts", "trees", "invariants", "tours", "all"))
+    parser.add_argument("--cpp", nargs="?", const="all", choices=("counts", "hosts", "trees", "invariants", "tours", "dirac", "all"))
     parser.add_argument("--cxxflag", action="append", default=[], help="repeat for each compiler option")
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
