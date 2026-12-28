@@ -1,0 +1,64 @@
+# クロネッカーのデルタから標準基底へ
+
+柴原勇太（Yuta Shibahara、GitHub [corcondor](https://github.com/corcondor)）の研究記録。2026年12月29日。以下は本人が説明した発想の順序と、照合できる公開稿の所在を分けて残したものです。数学上の優先権や独立査読についての認定は行っていません。
+
+## 誰がどの発想を出したか
+
+- **次元の証明**　閉路の符号積の直交性をクロネッカーのデルタとして使うことも、次に固定した一つの閉路を掛けて平均し、各長さの標準基底を取り出すことも、柴原勇太が提案しました。この二段階の検算と文章化を AI が補助しました。[公開済みの v3 の証明](https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/1a1e5fa797bb63265453f35a9423ba1b64f45dcc/research/fiber-rectangle/v3/SIGNED_GRAPHS.md#L35-L41)には、平均の式が明記されています。
+- **頂点の度数表**　負三角形が各頂点を何回通るかを集計する $h(t)$ を、同じ負閉路数ベクトルを持つ例の区別に使うのも柴原の案です。[v4 の小さい例の表の前](https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/1a1e5fa797bb63265453f35a9423ba1b64f45dcc/research/fiber-rectangle/v4/paper/vectors.tex#L61-L69)に定義と使い方があります。
+- **木の証明を短くした経緯**　Thomas Zaslavsky 先生から、道の森の個数の役割と $h(t)$ の有用性について助言を受けました。これを機に、旧稿の12頂点の木にこの度数表を使い直しました。隣接頂点の次数和から一つの係数を直接読む式とその証明は、その後の検討で ChatGPT が提案しました。[1頁の証明と謝辞](h_supplement/trees.pdf)に明記しています。
+- **量子力学・摂動論・算術**　証明の後に、三角関数の直交性との関係、量子力学の計算への読み替え、摂動論での基底の選び方と算術的な混合差分の対応を調べようと提案したのは柴原です。どの演算子で、何次の係数が、どの整数を測るかを具体化した過程には AI が参加しました。
+- **予想6.1への応用**　この直交性を Zaslavsky の予想6.1に使い、身近な量子力学の問題に落とし込めないかと提案したのも柴原です。その問いから先の反例、確率モデル、測定法、追加の証明、プログラムと原稿は AI とともに検討しました。各結論の条件を[ハミルトン閉路の記録](hamilton/README.md)に記します。
+
+この記録は閉路数の問題にこれらの道具を使った経緯を述べています。指標直交性、フーリエ解析、摂動論そのものは従来の数学です。旧稿の式の存在は公開ファイルで確認できます。個々の発想の出所は本人の説明に基づきます。
+
+## 二段階が見える計算
+
+単純グラフの閉路は向きと始点を忘れ、辺集合で区別します。各辺の符号を独立に等確率で選び、閉路 $C$ の符号を $\chi_C=\prod_{e\in C}\sigma_e$ とします。長さ $j$ の閉路を集めた集合を $\mathcal C_j$、その個数を $N_j$ と書くと、負閉路数は
+
+$$
+ b_j(\sigma)=\frac12\left(N_j-\sum_{C\in\mathcal C_j}\chi_C(\sigma)\right).
+$$
+
+**第一段階。** 異なる辺集合なら、対称差の中の一つの辺を反転するだけで積が打ち消し合います。同じ長さの別の閉路もここで消えます。
+
+$$
+ \mathbb E[\chi_D\chi_C]=\mathbb E[\chi_{D\triangle C}]=\delta_{D,C}.
+$$
+
+**第二段階。** 固定した閉路 $D$ の符号をベクトル全体に掛けて平均します。$\mathbb E\chi_D=0$ なので、長さの添字のデルタだけが残ります。
+
+$$
+ -2\mathbb E[\chi_D b_j]=\delta_{j,|D|},
+ \qquad
+ -2\mathbb E[\chi_D b]=e_{|D|}.
+$$
+
+言い換えると、$D$ が負のときと正のときで平均を取り分け、その差を取ると一つの座標だけがちょうど1変わります。
+
+$$
+ \mathbb E[b\mid\chi_D=-1]-\mathbb E[b\mid\chi_D=+1]=e_{|D|}.
+$$
+
+各長さにつき一つ閉路を選べば十分です。したがって負閉路数ベクトルの実線形包の次元は、出現する異なる閉路長の数です。全辺正で零ベクトルが出るため、アフィン次元も同じです。閉路がなければどちらも0です。[4頂点の全64配置で試す](h_supplement/delta-and-h.html)と、この平均と $h(t)$ の役割を見比べられます。
+
+## 何がフーリエ解析で、どこからが摂動論か
+
+円周上では $\exp(ik\theta)$、二元の辺集合上では $(-1)^{x\cdot C}$ が指標です。前者では周波数差、後者では辺集合の対称差がゼロのときにだけ、内積が1になります。後者は Walsh–Hadamard 変換です。基底を一つ取り出す段階には、小さいパラメータも近似もありません。
+
+辺ごとに量子ビットを一つ置き、$Z_C$ を $C$ 上の Pauli $Z$ の積、$|+\rangle$ を全辺の一様重ね合わせと書きます。すると $\langle +| Z_D Z_C |+\rangle=\delta_{D,C}$ です。負閉路数を対角演算子 $\widehat b_j$ として読むと、$-2\langle +|Z_D\widehat b_j|+\rangle=\delta_{j,|D|}$ となります。
+
+一方、頂点を基底にした模型 $H_v(g)=|v\rangle\langle v|+gS$ では、$S$ が符号付き隣接行列です。完全グラフ上で1から出る固有値の3次係数は
+
+$$
+ [g^3]E_v(g)=(S^3)_{vv}=(n-1)(n-2)-4t_v,\qquad
+ h(t)=\#\{v:t_v=t\}.
+$$
+
+$K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方の木で出現数は0、他方で1です。2頂点を選ぶと縮退があり、その部分空間上で摂動を対角化する必要が出ます。多変数に移ると、各変数を一度ずつ使う混合係数から単純閉路の符号和を取り出せます。[量子力学との対応を導く14頁](h_supplement/quantum.pdf)に計算を示しました。
+
+算術繊維長方形論との接点は、選んだ四点の混合差分が符号積として現れ、特定の完全グラフ化では負6閉路数の差を決めることです。[別冊](atlas/output/pdf/afrt.pdf)と[追加検算](h_supplement/bridge.py)を参照してください。
+
+## Provenance in English
+
+Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.
