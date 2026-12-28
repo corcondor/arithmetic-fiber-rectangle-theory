@@ -1,0 +1,7 @@
+low high minimum supports feasible path_forests independent clique alternating errors
+2 5 3 29 29 766 1 1 0 0
+3 5 4 224 224 33497 1 1 0 0
+4 5 5 2037 2037 1986902 1 1 0 0
+3 5 3 571 569 45318 0 0 0 0
+4 5 4 9660 9658 4331067 0 0 0 0
+4 5 3 24896 24846 5903052 0 0 4 0

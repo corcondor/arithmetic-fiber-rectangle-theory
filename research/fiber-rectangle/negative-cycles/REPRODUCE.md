@@ -21,8 +21,8 @@ python -B check.py --python
 | `python -B check.py --readout` | 局所度数からの復元、長方形の相殺と7次のエネルギー、131頂点の8閉路までを2本の計算で照合します。閉路計算には NumPy が必要です。 |
 | `python -B check.py --spin` | [横磁場イジング模型](ising/README.md)の5本。辺と頂点の係数、木と道の交換、連結偶グラフの生成、各頂点数の最難例をオイラー巡回から別計算します。標準ライブラリだけで動きます。 |
 | `python -B check.py --sparse` | 6か所を切る場合までの全マッチングを独立検算し、[分布表](hamilton/reconnect.txt)の9か所までの結果を使って確率を有理数で囲みます。6頂点までの全台グラフと5頂点までの全符号配置も検査します。 |
-| `python -B check.py --exceptions` | [6頂点までの全符号](hamilton/small_exceptions.py)を調べ、全閉路の符号積から例外数、平衡化頂点、隠れた辺の有無を計算し、切替を使った列挙と比較します。 |
-| `python -B check.py --cpp tours` | [9か所までの全マッチング](hamilton/reconnect.cpp)を再生成し、成功した組合せの階数と閉路数の分布を比較します。続いて[8頂点までの例外数](hamilton/exceptions.cpp)をハミルトン閉路の一本を固定し再計算します。 |
+| `python -B check.py --exceptions` | [6頂点までの全符号](hamilton/small_exceptions.py)を調べ、全閉路の符号積から例外数、平衡化頂点、隠れた辺の有無を計算し、切替を使った列挙と比較します。続けて[交互に通る道の検査](hamilton/twins.py)で最小次数3〜7の階数と3〜8の境目を照合します。 |
+| `python -B check.py --cpp tours` | [9か所までの全マッチング](hamilton/reconnect.cpp)を再生成し、成功した組合せの階数と閉路数の分布を比較します。続いて[8頂点までの例外数](hamilton/exceptions.cpp)をハミルトン閉路の一本を固定し再計算します。[低次数の頂点の検査](hamilton/low.cpp)では延べ12,300,602通りの道の森を列挙します。 |
 | `python -B check.py --cpp counts` | 完全二部グラフ、各長さの少数側の本数、等号の検査。 |
 | `python -B check.py --cpp hosts` | 最小次数、完全多部グラフ、二つの完全グラフ間の辺の条件。 |
 | `python -B check.py --cpp trees` | 道の森による短い証明と、保存済みの重複対に対する摂動係数の照合。 |

@@ -156,20 +156,20 @@ $$
 
 **欠けた正辺で相殺を調節する。** 零列を合計 $z\ge1$ 本にし、その間の $L$ 本を削除します。$A$ を混合差分が1の長方形の個数、$B$ をそのうち原点を通る個数、$D=\Delta A+(z-1)\Delta B$ とします。記号 $\Delta$ は同じグラフ上の第一の配置から第二の配置を引いた値です。
 
-$
+$$
 \begin{aligned}
 \Delta b_6&=-6qD,\\
 \Delta b_7&=2(q+z-7)\Delta b_6-6q(qz-2L)\Delta B,\\
 \Delta e_6&=\tfrac{21}{2}\Delta b_6,\qquad
 8\Delta e_7=145\Delta b_7+351\Delta b_6 .
 \end{aligned}
-$
+$$
 
 $D=0,\ 2L=qz$ とすると長さ7まで相殺できます。欠けた辺からなるグラフの次数を $d_i$ とすると、なお
 
-$
+$$
 \Delta b_8=-6q\left(qz(z+4)+\sum_i d_i(d_i-1)\right)\Delta B
-$
+$$
 
 が残ります。従って長さ8まで一致すれば $A,B$ がともに一致します。
 

@@ -60,7 +60,7 @@ def basics():
 
 def cpp(tmp, group, flags):
     checks = {"counts": [(HAM, "bip_min"), (HAM, "all_lengths"), (HAM, "extremal")],
-              "tours": [(HAM, "reconnect"), (HAM, "exceptions")],
+              "tours": [(HAM, "reconnect"), (HAM, "exceptions"), (HAM, "low")],
               "hosts": [(HAM, "dense"), (HAM, "multipartite"), (HAM, "two_cliques")],
               "trees": [(TREES, "check_short"), (TREES, "response")],
               "invariants": [(ISING, "separation"), (ISING, "shortlist"), (ISING, "scalar")]}
@@ -100,7 +100,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hashes", action="store_true", help="check both manifests")
     parser.add_argument("--python", action="store_true", help="run standard-library checks")
-    parser.add_argument("--exceptions", action="store_true", help="direct labelled census through order six")
+    parser.add_argument("--exceptions", action="store_true", help="direct labelled census, local factors and path ranks")
     parser.add_argument("--sparse", action="store_true", help="polynomial bounds for sparse hosts")
     parser.add_argument("--readout", action="store_true", help="local spectra and exact cycle differences (NumPy)")
     parser.add_argument("--spin", action="store_true", help="spin, tails and invariant checks")
@@ -119,6 +119,7 @@ def main():
         basics()
     if opt.exceptions or opt.all:
         compare(HAM, "small_exceptions", PY + ["small_exceptions.py"])
+        compare(HAM, "twins", PY + ["twins.py"])
     if opt.sparse or opt.all:
         compare(HAM, "sparse", PY + ["sparse.py"])
     if opt.readout or opt.all:
