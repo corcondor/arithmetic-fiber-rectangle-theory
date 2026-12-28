@@ -1,0 +1,76 @@
+% !TeX program = xelatex
+% Compile twice from reports. Windows: Yu Mincho / Yu Gothic.
+% On other systems use a CJK serif/sans pair such as Noto CJK.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,xeCJK}
+\usepackage{amsmath,amssymb,geometry,booktabs,xcolor,fancyhdr,hyperref}
+\geometry{left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=17pt,headsep=7mm,footskip=11mm}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\IfFontExistsTF{Yu Mincho}{
+\setCJKmonofont{Yu Gothic}
+\setCJKmainfont[BoldFont=Yu Gothic Bold]{Yu Mincho}
+\setCJKsansfont[BoldFont=Yu Gothic Bold]{Yu Gothic}
+}{
+\setCJKmainfont{Noto Serif CJK JP}
+\setCJKsansfont{Noto Sans CJK JP}
+\setCJKmonofont{Noto Sans CJK JP}
+}
+\definecolor{ink}{HTML}{142C42}
+\definecolor{green}{HTML}{006864}
+\definecolor{blue}{HTML}{245683}
+\definecolor{tint}{HTML}{E8F4F2}
+\definecolor{graytxt}{HTML}{425D71}
+\hypersetup{colorlinks=true,linkcolor=green,urlcolor=blue,
+pdftitle={負閉路数でどこまで見分けられるか},pdfsubject={符号付き完全グラフと完全二部グラフの研究ノート}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\chapternamejp}{概要}
+\fancyhead[L]{\sffamily\small\color{ink}負閉路数ベクトルの凸包と多重度}
+\fancyhead[R]{\sffamily\small\color{green}\chapternamejp}
+\fancyfoot[L]{\sffamily\small\color{graytxt}研究ノート\quad 2026.12.29\qquad 未査読・Lean 未形式化}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength\parindent{0pt}
+\setlength\parskip{4.5pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{4pt}
+\setlength\belowdisplayshortskip{5pt}
+\renewcommand{\arraystretch}{1.14}
+\linespread{1.10}
+\raggedbottom
+\emergencystretch=1.8em
+\newcommand{\head}[1]{{\par\sffamily\bfseries\color{ink}\fontsize{19}{25}\selectfont #1\par}\vspace{2mm}}
+\newcommand{\pg}[3]{\clearpage\renewcommand{\chapternamejp}{#1}\pdfbookmark[1]{#2}{#3}\head{#2}}
+\newcommand{\subh}[1]{\par\vspace{1.4mm}{\sffamily\bfseries\color{green}\large #1\par}\nopagebreak}
+\newcommand{\quiet}[1]{{\small\color{graytxt}#1\par}}
+\providecommand{\strong}{}
+\renewcommand{\strong}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength\fboxsep{8pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\bb}{\boldsymbol b}
+\newcommand{\sg}{\sigma}
+\newcommand{\cy}{\Gamma}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\nc}{\mathrm{NCV}}
+\newcommand{\pa}{\operatorname{conv}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\sep}{\quad\vert\quad}
+\newcommand{\degr}{\operatorname{deg}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\br}[1]{\left(#1\right)}
+\newcommand{\um}{\underline}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bvec}{\boldsymbol b}
+\newcommand{\sect}[2]{\hyperref[#1]{#2}}
+\input{brief}

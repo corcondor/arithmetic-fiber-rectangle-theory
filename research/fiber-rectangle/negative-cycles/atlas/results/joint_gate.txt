@@ -1,0 +1,20 @@
+two-arm group ((3, 3, 2), (9, 1)) extra 0 special 1
+vertices edges rank degree_counts 33 47 15 [(2, 27), (3, 1), (4, 2), (6, 1), (10, 1), (13, 1)]
+lengths totals [4, 14] (43, 189)
+normalized signings I V single M 32768 120 87 56 4
+hist [(1, 56), (2, 30), (4, 1)]
+two-arm group ((9, 2), (3, 3, 1)) extra 0 special 1
+vertices edges rank degree_counts 33 47 15 [(2, 27), (3, 1), (4, 2), (6, 1), (10, 1), (13, 1)]
+lengths totals [4, 14] (43, 189)
+normalized signings I V single M 32768 120 85 50 2
+hist [(1, 50), (2, 35)]
+two-arm group ((3, 3, 2), (9, 1)) extra 1 special 1
+vertices edges rank degree_counts 49 65 17 [(2, 41), (3, 1), (4, 4), (6, 1), (10, 1), (13, 1)]
+lengths totals [4, 6, 22] (43, 3, 243)
+normalized signings I V single M 131072 240 174 112 4
+hist [(1, 112), (2, 60), (4, 2)]
+two-arm group ((9, 2), (3, 3, 1)) extra 1 special 1
+vertices edges rank degree_counts 49 65 17 [(2, 41), (3, 1), (4, 4), (6, 1), (10, 1), (13, 1)]
+lengths totals [4, 6, 22] (43, 3, 243)
+normalized signings I V single M 131072 240 170 110 4
+hist [(1, 110), (2, 55), (4, 5)]

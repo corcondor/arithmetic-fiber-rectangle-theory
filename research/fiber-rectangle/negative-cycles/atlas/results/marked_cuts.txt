@@ -1,0 +1,27 @@
+graph 1 (72, [12, 18, 18, 18, 20, 20, 20, 22, 22, 22, 24]) original (72, 480, 2728, 13792, 59088, 206848, 552512, 996352, 905856)
+graph 397 (72, [14, 16, 18, 18, 20, 20, 20, 20, 22, 24, 24]) original (72, 488, 2768, 13888, 59424, 207808, 554048, 998016, 907136)
+rank over Q 8 10
+separation I inclique 17 Walsh at 63 length 10 192 64
+11 vertices 512 settings, checked 136 pairs of coefficients
+11 vertices 512 settings, checked 136 pairs of coefficients
+connectivity 1 1 1
+connectivity 2 3 2
+connectivity 3 15 8
+connectivity 4 105 48
+connectivity 5 945 384
+triangular diagonals 100
+projection 2 1 scale 1
+projection 6 15 scale 5/3
+projection 10 210 scale 7/3
+projection 14 3003 scale 3
+duplicate compressed data 256 b3 values 14 largest bucket 40
+direct 4 3 56 pairs of coefficients 13 matchings 9 nonzero at top 0
+direct 5 3 176 pairs of coefficients 45 matchings 25 nonzero at top 15
+direct 6 4 512 pairs of coefficients 136 matchings 75 nonzero at top 15
+alternating 6 orders 72 active masks 3 rank 3 averages -1 2/3 -1 exact {3: -1, 20: 1, 40: -1}
+direct 6 4 512 pairs of coefficients 136 matchings 75 nonzero at top 15
+alternating 6 orders 72 active masks 3 rank 3 averages -1/2 2 -1/2 exact {3: 0, 5: 2, 6: 0}
+alternating 6 orders 48 active masks 2 rank 2 averages 5/4 -5/4 exact {24: 1, 10: -1}
+higher order 5 nonzero 1
+higher order 7 nonzero 1
+PASS

@@ -1,0 +1,7 @@
+conditional power checks 2099503
+K 4 faces 4 [('covers', 49), ('diagrams', 11), ('sparse bound required', 18), ('with a repeated edge', 10)]
+K 5 faces 4 [('covers', 4300), ('diagrams', 482), ('interior marks', 60), ('sparse bound required', 540), ('with a repeated edge', 322)]
+K 5 faces 6 [('covers', 150482), ('diagrams', 9756), ('interior marks', 60), ('sparse bound required', 55070), ('with a repeated edge', 9734)]
+K 6 faces 4 [('covers', 151545), ('diagrams', 10727), ('interior marks', 2520), ('sparse bound required', 7620), ('with a repeated edge', 5132)]
+larger families [('covers', 61), ('diagrams', 61), ('with a repeated edge', 31)]
+All checks passed.

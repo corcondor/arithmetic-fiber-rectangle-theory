@@ -1,0 +1,11 @@
+Coordinate order 123 781/925 -12/25
+Coordinate order 132 417/370 -57/100
+Coordinate order 213 -441/370 -99/100
+Coordinate order 231 -1886/925 -81/100
+Coordinate order 312 -1886/925 -91/100
+Coordinate order 321 264/185 -16/25
+Parametrization and all six factors: exact interpolation on 15 x 15 grid.
+Branch locus: two transverse triple points and 14 ordinary double points.
+Projective cover: degree 16 ramified values 6 genus 9
+Final exponent between 1.80720400721968 and 1.80720400721972
+PASS

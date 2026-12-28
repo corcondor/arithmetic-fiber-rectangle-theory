@@ -1,0 +1,6 @@
+extracted responses, contaminated before extraction, second correction needed 334 61 6
+single-path derivatives 51
+row products through degree 6
+seven-point templates 300468 signed tests 600936 unresolved 0
+constants and factorial bounds through support size 206 checked
+PASS

@@ -1,0 +1,12 @@
+matching pairs tested through r = 7 : 585307
+ordinary exterior cycle coefficients, independent checks 4528
+sizes (2, 2, 2) signings 32768 orbits 5120 values 5120
+sizes (2, 2, 1, 1) signings 32768 orbits 9344 values 9344
+sizes (2, 1, 1, 1, 1) signings 32768 orbits 17408 values 17408
+sizes (3, 2, 1) signings 32768 orbits 3568 values 3568
+sizes (3, 3) signings 32768 orbits 1408 values 1408
+sizes (3, 1, 1, 1) signings 32768 orbits 6528 values 6528
+nonvanishing contractions through 6 pairs: {'path': 56, 'cyc': 4}
+averaged cycle expansions 3880
+colour removals and block shifts 60
+PASS

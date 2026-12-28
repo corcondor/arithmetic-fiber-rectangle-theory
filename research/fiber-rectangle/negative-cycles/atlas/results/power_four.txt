@@ -1,0 +1,6 @@
+Quadratic, cubic and discriminant identities: exact interpolation passed.
+Six zeroes, checked directions: 91 even subsets: [0, 63]
+All nine zero-coordinate choices: distinct coefficients, rank and norm passed.
+Nonzero integer interpolation determinants (finite examples): 48
+Bound for the exponent (strict): 1.9518010018 1.9518010019
+PASS

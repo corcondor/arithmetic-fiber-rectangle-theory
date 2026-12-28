@@ -1,0 +1,11 @@
+n 14 input rows 244102 pairs 244714 weighted 463808
+examined 4096 through5 110762
+examined 36864 through5 938565
+examined 69632 through5 1774279
+examined 102400 through5 2595023
+examined 135168 through5 3427994
+examined 167936 through5 4260444
+examined 200704 through5 5074917
+examined 233472 through5 5903866
+row extensions 2004697088 filter 172151005 through4 20236680 through5 6197064
+PASS

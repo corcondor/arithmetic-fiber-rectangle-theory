@@ -1,0 +1,14 @@
+loss exponents 111/16 111/16 2209/320 887/128 111/16 109/16 grid 9801
+moving centre 2424 interpolations ((0, 'ratio'), 1) ((0, 'ratio2'), 1) ((0, 's'), 1) ((0, 't'), 1) ((1, 'ratio'), 3) ((2, 'ratio'), 6) ((3, 'ratio'), 3)
+largest first 1 26 9 13 67344 961
+largest first 2 124 34 103 4949216 20966
+largest first 3 342 83 347 62440688 153791
+largest first 4 728 164 897 379152032 708234
+largest first 5 1330 285 2085 1440267120 2271879
+largest first 6 2196 454 3901 4622170720 6455126
+largest first 8 4912 968 11709 27991835488 33703350
+largest first 10 9260 1770 28305 104330455456 115302706
+blocks 5 9 ('distinct', 984) ('first', 2712) ('fixed', 865) ('pole', 838) ('q0', 1207) ('second', 89)
+blocks 6 14 ('distinct', 3460) ('first', 6341) ('fixed', 1313) ('pole', 1322) ('q0', 3658) ('second', 352)
+four common neighbours ('dependent', 115) ('independent', 865) ('projected', 7936) ('small', 1720)
+PASS

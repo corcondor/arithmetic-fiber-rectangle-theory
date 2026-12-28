@@ -1,0 +1,13 @@
+Direct row cycle DP 37 tests, including two-color signs
+8 rows 3 axes 840 bases 7 profiles
+standard [(-64, 8), (960, 2)]
+8 rows 4 axes 840 bases 7 profiles
+standard [(-832, 5)]
+Exact orders at 2 4416
+s 3 A, B, C 48 -16 0
+s 5 A, B, C -26880 13440 15360
+s 7 A, B, C 191600640 -75479040 -55738368
+s 9 A, B, C -5977939968000 1893014323200 1024789708800
+s 11 A, B, C 540644890705920000 -142274971238400000 -60703987728384000
+Two-color expansion through 79 axes
+PASS

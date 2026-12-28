@@ -1,0 +1,15 @@
+Windows 12 3 phases 5832 frame ratio 1.357922
+Windows 24 5 phases 5832 frame ratio 1.358555
+Windows 48 9 phases 5832 frame ratio 1.365684
+Windows 96 17 phases 5832 frame ratio 1.386988
+Deformed contour identity 4
+Distinct labels, partition expansion and cut paths (15, 24) (52, -8) (203, 0) (203, 0) (203, 0)
+Odd cycles 4 4 ('dependencies', 12) ('diagrams', 5) ('forests', 133) ('long', 0) ('markings', 19) ('residual', 16)
+Odd cycles 5 4 ('dependencies', 90) ('diagrams', 272) ('forests', 171727) ('long', 255) ('markings', 2770) ('residual', 250)
+Odd cycles 5 6 ('dependencies', 10810) ('diagrams', 3326) ('forests', 122710) ('long', 1690) ('markings', 61012) ('residual', 42702)
+Odd cycles 6 4 ('dependencies', 420) ('diagrams', 7217) ('forests', 240152) ('long', 51390) ('markings', 113115) ('residual', 2280)
+Fixed interior 5 2 1 ('diagrams', 69) ('forests', 2909) ('leading', 9) ('repeated', 58) ('two', 0)
+Fixed interior 5 3 2 ('diagrams', 58) ('forests', 1820) ('leading', 4) ('repeated', 22) ('two', 8)
+Fixed interior 6 3 3 ('diagrams', 867) ('forests', 55848) ('leading', 27) ('repeated', 153) ('two', 18)
+Fixed interior 6 4 2 ('diagrams', 1142) ('forests', 46916) ('leading', 4) ('repeated', 148) ('two', 52)
+PASS

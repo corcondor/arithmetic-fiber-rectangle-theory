@@ -1,0 +1,25 @@
+Forest coefficient gcds: complete through 44, bipartite terms 187601
+complete 3 2 1
+complete 4 8 2 2
+complete 5 64 1 2 2
+complete 6 1024 2 2 4 4
+complete 7 32768 1 4 4 8 8
+bipartite 2 2 2 1
+bipartite 2 3 4 2
+bipartite 2 4 8 1
+bipartite 2 5 16 2
+bipartite 2 6 32 1
+bipartite 2 7 64 2
+bipartite 2 8 128 1
+bipartite 3 3 16 2 2
+bipartite 3 4 64 2 4
+bipartite 3 5 256 2 2
+bipartite 3 6 1024 2 8
+bipartite 3 7 4096 2 2
+bipartite 3 8 16384 2 4
+bipartite 4 4 512 1 4 4
+bipartite 4 5 4096 2 4 8
+bipartite 4 6 32768 1 8 8
+bipartite 5 5 65536 2 2 8 8
+Total normalized signings: 158872
+PASS

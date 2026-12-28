@@ -1,0 +1,93 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>同じ閉路を選び出す計算</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#193043);font:14px/1.6 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+:root{--a:var(--chart-1,#00796e);--b:var(--chart-2,#4164be);--t:var(--foreground,#193043);--s:var(--secondary,#e9f0f3);--l:var(--border,#cad7dd);--r:var(--radius,10px)}
+nav,.picks{display:flex;gap:5px;flex-wrap:wrap}
+button{border:1px solid var(--l);border-radius:var(--r);font:inherit;cursor:pointer;color:inherit;padding:6px 13px;background:transparent;line-height:1.46}
+button[aria-pressed=true]{background:var(--s);color:inherit;border-color:var(--a);font-weight:600}
+button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+nav{margin-bottom:12px;border-bottom:1px solid var(--l);gap:18px}nav button{border:none;border-bottom:3px solid transparent;border-radius:0;padding:5px 0}
+nav button[aria-pressed=true]{background:transparent;border-bottom-color:var(--a)}
+p{margin:8px 0}.formula{font-size:18px;font-weight:580;line-height:1.5}.math{font-family:Cambria,Georgia,serif}
+.columns{display:grid;grid-template-columns:30% 30% 40%;align-items:center;gap:0;text-align:center;margin:8px 0}
+.small{font-size:12px;opacity:.8}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+svg{display:block;width:100%;height:124px}svg text{font-family:var(--font-sans,system-ui,sans-serif)}
+.result{border-radius:var(--r);padding:16px;background:var(--s)}
+.output{font-family:var(--font-mono,monospace);font-size:30px;font-weight:700;line-height:1.42}
+.gauge{height:14px;overflow:hidden;display:flex;border-radius:4px;background:var(--s);margin:5px 0}
+.plus{background:var(--a)}.minus{background:var(--b)}
+.spread{display:flex;justify-content:space-between;gap:5px;font-size:13px}
+.dot{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:5px}
+.hint{padding-top:8px;border-top:1px solid var(--l);margin-top:11px;min-height:53px}
+.hrow{display:grid;grid-template-columns:86px 1fr 43px;gap:8px;align-items:center;margin:5px 0;padding:2px 0}
+.hrow span:nth-child(2){border-radius:3px;background:var(--s)}
+.hrow b{display:block;height:14px;border-radius:3px;background:var(--a);min-width:1.5px}
+.hrow strong{text-align:right}.tags{margin:10px 0;font-weight:550}#lc button{padding:5px 9px}
+@media(max-width:465px){body{font-size:13px}nav{gap:12px}.output{font-size:24px}svg{height:100px}.formula{font-size:16px}button{padding:6px 10px}.columns{grid-template-columns:30% 30% 40%}.small{font-size:11px}#lc button{padding:5px 8px}.result{padding:16px 4px}.pair{gap:9px}.hint{min-height:64px}}
+</style>
+<nav><button id="d0" aria-pressed="true">クロネッカーデルタ</button><button id="d1" aria-pressed="false">65頂点での識別</button></nav>
+<section id="v0">
+<div>χ は閉路上の辺の符号を掛けた値です。4頂点の完全グラフの6辺に正負を割り当て、全64通りを平均します。</div>
+<p class="formula math">E[χ<sub>C</sub> χ<sub>D</sub>] = δ<sub>C,D</sub></p>
+<div id="which" class="picks"><button>同じ三角形</button><button>別の三角形</button><button>四角形</button></div>
+<div class="columns">
+<div><div class="small">固定した C</div><svg id="left" viewBox="0 0 132 127" role="img" aria-label="閉路C"></svg></div>
+<div><div class="small">選んだ D</div><svg id="right" viewBox="0 0 132 127" role="img" aria-label="閉路D"></svg></div>
+<div class="result" aria-live="polite"><div class="small">符号の積の平均</div><div class="output" id="mean"></div><div id="fraction" class="small"></div></div></div>
+<div class="spread"><span><i class="dot plus"></i>積が +1 になる <strong id="pn"></strong> 通り</span><span><i class="dot minus"></i>積が −1 になる <strong id="mn"></strong> 通り</span></div>
+<div class="gauge"><div class="plus" id="pos"></div><div class="minus" id="neg"></div></div>
+<p id="why" class="hint"></p>
+<p class="small" id="take"></p>
+</section>
+<section hidden id="v1">
+<div>指標行列の両側を正辺で埋めた族で、切替同型を除いた176類を比べます。</div>
+<div class="tags">長さ3から上限までの負閉路数で分かれる数</div>
+<div id="bars"></div>
+<div class="spread" style="align-items:center;flex-wrap:wrap"><span>上限を選択</span><div id="lc" class="picks"></div></div>
+<div class="pair" aria-live="polite">
+<div class="result" style="text-align:center"><div class="small">区別できる種類</div><div class="output" id="howmany"></div></div>
+<div class="result" style="text-align:center"><div class="small">同じ値になる二類の組</div><div class="output" id="pairs"></div></div>
+</div>
+<p class="hint" id="reason"></p>
+<p class="small">m = 5、q = 32 のこの族だけを数えています。全ての K₆₅ の符号付けを数えた結果ではありません。</p>
+</section>
+<script>
+const get=id=>document.getElementById(id),next=(id,s)=>{get(id).textContent=s};
+const sides=[[0,1],[1,2],[2,3],[3,0],[0,2],[1,3]],nm="ABCD",xy=[[25,22],[107,22],[107,104],[25,104]];
+const tri=[19,41,28,38],quad=[15,53,58],chars=[tri,quad],cc=tri[0],ds=[cc,tri[1],quad[0]];
+function sign(x,t){let s=1;for(let u=x&t;u;u&=u-1)s=-s;return s}
+function pick(el,i){Array.from(get(el).children).forEach((a,j)=>a.setAttribute("aria-pressed",String(j===i)))}
+function display(id,m,col){
+ let h="";
+ for(let on of [false,true])sides.forEach(([a,b],i)=>{if(Boolean(m&(1<<i))!==on)return;
+ h+='<line x1="'+xy[a][0]+'" y1="'+xy[a][1]+'" x2="'+xy[b][0]+'" y2="'+xy[b][1]+'" stroke="'+(on?col:'var(--l)')+'" stroke-width="'+(on?4.5:1.3)+'" stroke-linecap="round"/>'});
+ xy.forEach(([x,y],i)=>{h+='<circle cx="'+x+'" cy="'+y+'" r="4.6" fill="var(--t)"/><text x="'+(x<60?10:122)+'" y="'+(y+4)+'" text-anchor="middle" font-size="13" fill="var(--t)">'+nm[i]+'</text>'});get(id).innerHTML=h;
+}
+function choose(i){
+ let D=ds[i],p=0,t=[0,0];for(let x=0;x<64;x++){
+  const w=sign(cc,x);if(w*sign(D,x)>0)p++;
+  chars.forEach((list,h)=>{t[h]-=2*w*list.filter(c=>sign(c,x)<0).length})
+ }
+ let m=64-p;
+ pick('which',i);display('left',cc,'var(--a)');display('right',D,'var(--b)');
+ next('pn',p);next('mn',m);get('pos').style.width=p/64*100+'%';get('neg').style.width=m/64*100+'%';
+ next('mean',(p-m)/64);next('fraction','('+p+' − '+m+') ÷ 64');
+ let e=sides.find((s,j)=>(cc^D)&(1<<j));
+ next('why',e?'辺 '+nm[e[0]]+nm[e[1]]+' は片方の閉路だけに入ります。この辺の符号を反転すると、積が +1 の配置と −1 の配置が一対一で対応します。':'二つの閉路が同じなので、どの辺の符号も二乗されます。64通り全てで積は +1 です。');
+ next('take','C を長さ3の三角形に固定したので、−2 E[χC (b₃, b₄)] = ('+t[0]/64+', '+t[1]/64+')。長さ3の座標だけが残ります。');
+}
+const series=[[5,1,15400],[6,78,208],[7,134,62],[9,156,30],[15,174,2],[17,176,0]];
+get('bars').innerHTML=series.map(([j,t])=>'<div class="hrow"><span>長さ '+j+' まで</span><span><b style="width:'+100*t/176+'%"></b></span><strong>'+t+'</strong></div>').join('');
+get('lc').innerHTML=series.map(([j])=>'<button aria-label="長さ'+j+'まで">'+j+'</button>').join('');
+function setj(i){
+ pick('lc',i);let [j,t,u]=series[i];
+ Array.from(get('bars').children).forEach((a,h)=>a.style.opacity=i===h?1:.57);
+ next('howmany',t+' / 176');next('pairs',u.toLocaleString('ja-JP'));
+ next('reason',['長さ5までは全てが同じ値です。','長さ6で初めて長方形の違いが現れます。','長さ8を加えても、種類数は変わりません。','長さ10から14までは区別できる種類数が増えません。','最後の二組は長さ16でも同じです。ウォルシュ変換の値も個数も一致します。','長さ17だけで全176類を区別できます。最後の二組は、四点の位置関係を使った和で分かれます。'][i]);
+}
+function tab(i){for(let j of [0,1]){get('v'+j).hidden=i!==j;get('d'+j).setAttribute('aria-pressed',String(i===j))}}
+Array.from(get('which').children).forEach((b,i)=>b.onclick=()=>choose(i));
+Array.from(get('lc').children).forEach((b,i)=>b.onclick=()=>setj(i));
+get('d0').onclick=()=>tab(0);get('d1').onclick=()=>tab(1);
+choose(1);setj(4);
+</script></html>

@@ -1,0 +1,8 @@
+length 4 paths, forced-edge paths 2 1 80 parity sums OK
+length 5 paths, forced-edge paths 2 1 80 parity sums OK
+length 6 paths, forced-edge paths 8 2 80 parity sums OK
+length 7 paths, forced-edge paths 8 2 80 parity sums OK
+length 8 paths, forced-edge paths 48 8 80 parity sums OK
+length 9 paths, forced-edge paths 48 8 80 parity sums OK
+length 10 paths, forced-edge paths 384 48 80 parity sums OK
+joint sine moment identity and offset comparison OK

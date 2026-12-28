@@ -1,0 +1,4 @@
+n 13 input rows 23334 pairs 23829 weighted 39068
+examined 4096 through5 38844
+row extensions 97603584 filter 18257848 through4 417913 through5 199328
+PASS

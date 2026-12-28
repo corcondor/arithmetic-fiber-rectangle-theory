@@ -1,0 +1,8 @@
+pairs 62500 distinct (A,B,N) 5878
+[('coincident', 633), ('different split', 2568), ('intersection', 175008), ('parallel', 1320), ('skew tests', 56348)]
+n, exceptional radicands, all 12 54 432
+n, exceptional radicands, all 24 110 1728
+n, exceptional radicands, all 48 231 6912
+n, exceptional radicands, all 96 444 27648
+all-coordinate obstruction 2016
+PASS

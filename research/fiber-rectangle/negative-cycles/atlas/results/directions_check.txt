@@ -1,0 +1,17 @@
+Reciprocal gradient, reflection, determinant, line identities checked.
+Simple cycles: (9, 0, 4, 2) (1, 3, 5, 6) [1231, 48656, 987432]
+Simple cycles: (11, 7, 3, 2) (0, 1, 2, 4) [1231, 48656, 987432]
+Scaled pairs with padding: 300
+Full direct action on column types: 5 2 0 0 0 0 0 0 0 0
+Full direct action on column types: 8 2 0 0 0 0 0 0 0 0
+Full direct action on column types: 10 4 2 0 0 0 0 0 0 0
+Full direct action on column types: 13 48 0 3 0 2 0 0 0 0
+Full direct action on column types: 15 6 10 4 2 0 0 0 0 0
+Full direct action on column types: 16 55 41 2 4 0 0 0 0 0
+Full direct action on column types: 19 44 29 20 4 0 0 0 0 0
+Full direct action on column types: 24 413 433 26 44 0 0 0 0 0
+n=30 residual (1231, 48656, 987432) ((9, 0, 4, 2), (1, 3, 5, 6)) v (-240, 216, 24) min_H 7 min_gap 144
+n=30 residual (1231, 48656, 987432) ((11, 7, 3, 2), (0, 1, 2, 4)) v (264, -120, -144) min_H 7 min_gap 144
+Full direct action on column types: 30 1366 1736 99 112 15 2 2 0 0
+Full direct action on column types: 34 2825 3606 194 250 28 14 4 0 2
+PASS

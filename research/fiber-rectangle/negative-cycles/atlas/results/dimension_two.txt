@@ -1,0 +1,50 @@
+Arms m b vertices edges lengths counts I V maximum
+4 0 22 28 [4, 10] (4, 24) 9 9 1
+4 1 22 28 [4, 10] (4, 24) 16 9 3
+5 0 27 35 [4, 10] (5, 40) 12 12 1
+5 1 27 35 [4, 10] (5, 40) 24 12 3
+5 2 27 35 [4, 10] (5, 40) 32 12 5
+6 0 32 42 [4, 10] (6, 60) 16 16 1
+6 1 32 42 [4, 10] (6, 60) 33 16 3
+6 2 32 42 [4, 10] (6, 60) 48 16 5
+7 0 37 49 [4, 10] (7, 84) 20 20 1
+7 1 37 49 [4, 10] (7, 84) 44 20 3
+7 2 37 49 [4, 10] (7, 84) 66 20 6
+7 3 37 49 [4, 10] (7, 84) 78 20 8
+formula 6 same V 16 mixed I 48 V/I 0.3333333333333333
+formula 9 same V 30 mixed I 144 V/I 0.20833333333333334
+formula 12 same V 49 mixed I 345 V/I 0.14202898550724638
+formula 18 same V 100 mixed I 1288 V/I 0.07763975155279502
+formula 24 same V 169 mixed I 3465 V/I 0.048773448773448774
+formula 30 same V 256 mixed I 7656 V/I 0.03343782654127482
+formula 60 same V 961 mixed I 99561 V/I 0.009652373921515453
+formula 120 same V 3721 mixed I 1430121 V/I 0.002601877743211938
+formula 300 same V 22801 mixed I 52287801 V/I 0.0004360672960792518
+formula 3000 same V 2253001 mixed I 502253753001 V/I 4.485782309317088e-06
+Rings r p q d lengths counts I V upper
+4 7 5 0 [4, 8] (31, 35) 24 18 18
+5 7 5 1 [4, 10] (34, 105) 48 28 36
+6 7 5 2 [4, 12] (37, 315) 96 38 54
+6 9 5 0 [4, 12] (46, 45) 30 24 24
+Common parameters, fixed r and L=2, vertices 3r and edges 4r
+formula 32 23 11 0 144 114 114 cross-level loss 0
+formula 32 21 11 1 264 182 204 cross-level loss 22
+formula 32 19 11 2 480 230 270 cross-level loss 40
+formula 32 17 9 4 1440 278 350 cross-level loss 72
+formula 32 15 7 6 4096 268 364 cross-level loss 96
+formula 64 43 23 0 528 396 396 cross-level loss 0
+formula 64 43 21 1 968 704 748 cross-level loss 44
+formula 64 41 21 2 1848 972 1056 cross-level loss 84
+formula 64 39 19 4 6400 1390 1550 cross-level loss 160
+formula 64 35 19 6 23040 1674 1890 cross-level loss 216
+formula 128 87 43 0 1936 1474 1474 cross-level loss 0
+formula 128 85 43 1 3784 2772 2860 cross-level loss 88
+formula 128 83 43 2 7392 3986 4158 cross-level loss 172
+formula 128 81 41 4 27552 6174 6510 cross-level loss 336
+formula 128 79 39 6 102400 8048 8540 cross-level loss 492
+formula 256 171 87 0 7568 5676 5676 cross-level loss 0
+formula 256 171 85 1 14792 11004 11180 cross-level loss 176
+formula 256 169 85 2 29240 16164 16512 cross-level loss 348
+formula 256 167 83 4 112896 25982 26670 cross-level loss 688
+formula 256 163 83 6 440832 35154 36162 cross-level loss 1008
+PASS

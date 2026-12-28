@@ -1,0 +1,23 @@
+six normal signs and endpoint incidence OK, root brackets certified
+all contacts in the generating set and four nonexposed endpoints verified
+strict derivatives, quadratic terms and rounding inequalities OK
+projection, normal directions, parity threshold and kappa in (0.112412951668, 0.112412951669) OK
+flat (8, -48, 0) leaves 4 max depth 0
+flat (1, -6, 0) leaves 22 max depth 4
+flat (-1, 26, -1) leaves 14 max depth 3
+J S d 38 1000 leaves 1248 max depth 12
+J S f 38 1000 leaves 1248 max depth 10
+J R d 374 10000 leaves 1242 max depth 10
+J R e 374 10000 leaves 1228 max depth 10
+J V e 38 1000 leaves 1277 max depth 12
+J V f 38 1000 leaves 1285 max depth 12
+H V a 1 4 leaves 165 max depth 7
+H V b 1 4 leaves 166 max depth 10
+H Q a 1 4 leaves 112 max depth 2
+H Q c 1 4 leaves 90 max depth 1
+H P c 31 100 leaves 98 max depth 2
+H P b 31 100 leaves 133 max depth 7
+exposed H 20 30 100 2048 (0, -1, 8) leaves 263 max depth 5
+exposed H 30 32 100 2048 (240, -77, 40) leaves 234 max depth 2
+exposed J 375 385 10000 8192 (0, 1, 8) leaves 2903 max depth 12
+All supporting inequalities and the listed equality checks passed.

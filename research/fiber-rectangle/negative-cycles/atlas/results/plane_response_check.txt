@@ -1,0 +1,10 @@
+1111 orbits 64 path partitions checked
+2111 orbits 576 path partitions checked
+3111 orbits 6528 path partitions checked
+2211 orbits 9344 path partitions checked
+4111 orbits 105536 path partitions checked
+3211 orbits 199040 path partitions checked
+2221 orbits 290304 path partitions checked
+all signings 6358080
+density bounds 5.320352940041573 5.99993896484375
+PASS

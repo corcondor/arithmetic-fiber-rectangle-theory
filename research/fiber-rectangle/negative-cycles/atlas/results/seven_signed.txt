@@ -1,0 +1,3 @@
+7 order 7 permutations 5040 core-orbits 522 subgroup-lists 123 anchor-tests 159876
+7 singletons 2 configurations 293492 signed-tests 586984 direct 5632 forests 0 unresolved 0
+7 singletons 3 configurations 6976 signed-tests 13952 direct 0 forests 0 unresolved 0

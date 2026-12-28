@@ -1,0 +1,52 @@
+K 12 target [110, 786, 4752, 27504, 142560, 624768, 2217600, 5983488, 10886400, 9983488]
+1 OK  uncovered 0 triangle degrees 23 26 26 27 27 27 27 28 28 30 30 31
+2 OK  uncovered 0 triangle degrees 23 26 26 27 27 27 28 28 28 29 29 32
+3 OK  uncovered 0 triangle degrees 24 25 25 27 27 27 28 28 28 30 30 31
+4 OK  uncovered 0 triangle degrees 24 25 25 27 27 28 28 28 28 29 29 32
+5 OK  uncovered 0 triangle degrees 24 25 25 25 25 27 28 30 30 30 30 31
+distinct switching classes >= 5
+K 13 target [140, 1104, 7768, 51408, 308480, 1621856, 7208192, 25944704, 70757120, 129732864, 119757824]
+1 OK  uncovered 0 triangle degrees 26 30 30 30 30 32 32 32 34 34 34 38 38
+2 OK  uncovered 0 triangle degrees 26 28 30 30 32 32 32 32 32 34 34 38 40
+3 OK  uncovered 0 triangle degrees 26 30 30 30 30 30 32 32 34 34 34 38 40
+4 OK  uncovered 0 triangle degrees 26 28 30 32 32 32 32 32 32 34 34 38 38
+distinct switching classes >= 4
+K 14 target [172, 1544, 12112, 90008, 616832, 3781568, 20182272, 90823424, 330220032, 908059136, 1676474368, 1556799488]
+1 OK  uncovered 1 triangle degrees 33 33 33 34 34 34 35 38 39 39 40 40 41 43
+2 OK  uncovered 1 triangle degrees 33 33 33 34 34 35 36 37 38 38 39 40 43 43
+3 OK  uncovered 0 triangle degrees 33 33 34 34 34 35 35 36 37 39 40 41 42 43
+4 OK  uncovered 1 triangle degrees 33 33 34 34 35 35 35 36 36 39 40 40 43 43
+5 OK  uncovered 0 triangle degrees 33 33 34 34 35 35 36 36 37 37 38 42 43 43
+distinct switching classes >= 5
+K 15 target [160, 1752, 16904, 146880, 1153008, 8117632, 50559104, 272866048, 1239378688, 4542243840, 12575720448, 23352281088, 21794605056]
+1 OK  uncovered 6 triangle degrees 22 22 22 22 30 32 34 34 34 36 36 36 38 38 44
+2 OK  uncovered 6 triangle degrees 22 22 22 22 32 32 32 32 36 36 36 36 38 38 44
+3 OK  uncovered 6 triangle degrees 22 22 22 22 32 32 32 34 34 34 36 38 38 38 44
+4 OK  uncovered 6 triangle degrees 22 22 22 22 32 32 32 34 34 36 36 36 36 40 44
+distinct switching classes >= 4
+K 16 target [182, 2182, 23376, 226848, 2005152, 16041888, 114943104, 726392832, 3965592320, 18175057920, 67090969600, 186856919040, 348750858240, 326929367040]
+1 OK  uncovered 10 triangle degrees 22 22 22 22 22 33 37 37 37 37 40 40 42 42 42 49
+2 OK  uncovered 10 triangle degrees 22 22 22 22 22 35 35 35 37 39 40 40 42 42 42 49
+3 OK  uncovered 10 triangle degrees 22 22 22 22 22 35 35 37 37 37 38 42 42 42 42 49
+4 OK  uncovered 10 triangle degrees 22 22 22 22 22 35 35 37 37 37 40 40 40 42 44 49
+distinct switching classes >= 4
+K 13 target [121, 862, 6962, 48864, 300080, 1598784, 7153824, 25863936, 70768512, 130033152, 119953152]
+1 OK  uncovered 3 triangle degrees 15 15 21 21 21 29 31 31 33 33 33 39 41
+2 OK  uncovered 4 triangle degrees 15 15 21 21 21 29 31 31 33 33 33 39 41
+3 OK  uncovered 1 triangle degrees 15 15 19 19 21 33 33 33 33 33 33 35 41
+distinct switching classes >= 3
+K 13 target [117, 862, 6962, 48864, 300080, 1598784, 7153824, 25863936, 70768512, 130033152, 119953152]
+1 OK  uncovered 4 triangle degrees 15 19 19 21 21 21 21 33 33 33 35 39 41
+2 OK  uncovered 6 triangle degrees 15 21 21 21 21 21 21 29 31 31 39 39 41
+3 OK  uncovered 4 triangle degrees 15 19 19 21 21 21 21 33 33 33 35 39 41
+distinct switching classes >= 3
+K 13 target [165, 862, 8482, 48864, 317680, 1598784, 7260576, 25863936, 70754688, 130033152, 119547648]
+1 OK  uncovered 6 triangle degrees 25 31 33 33 33 33 33 33 45 47 47 51 51
+2 OK  uncovered 4 triangle degrees 25 27 33 33 33 35 35 37 45 45 45 51 51
+3 OK  uncovered 4 triangle degrees 25 27 33 33 33 35 35 37 45 45 45 51 51
+distinct switching classes >= 3
+K 13 target [169, 862, 8482, 48864, 317680, 1598784, 7260576, 25863936, 70754688, 130033152, 119547648]
+1 OK  uncovered 3 triangle degrees 25 27 31 33 33 33 45 45 45 45 47 47 51
+2 OK  uncovered 3 triangle degrees 25 27 31 33 33 33 45 45 45 45 47 47 51
+3 OK  uncovered 1 triangle degrees 25 27 27 35 35 37 45 45 45 45 45 45 51
+distinct switching classes >= 3

@@ -1,0 +1,8 @@
+n 10 configurations 64 H-zero 0 same 0 classes 80 pairs 40 fixed 0 overlap 0
+  abs-H 1,40 degrees 1,80
+n 11 configurations 1024 H-zero 512 same 256 classes 496 pairs 248 fixed 160 overlap 0
+  abs-H 0,64 2,184 degrees 1,496
+n 12 configurations 32768 H-zero 0 same 0 classes 7004 pairs 3568 fixed 0 overlap 0
+  abs-H 1,2496 3,1072 degrees 1,6872 2,132
+n 13 configurations 2097152 H-zero 786432 same 49152 classes 109280 pairs 54656 fixed 2720 overlap 8
+  abs-H 0,18480 2,27328 4,8848 degrees 1,109248 2,32

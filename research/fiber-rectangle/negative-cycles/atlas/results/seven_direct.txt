@@ -1,0 +1,6 @@
+graphs 522 sides 63
+singles 2 tested 293492 first 290676 later 2816 unresolved 0
+singles 3 tested 6976 first 6976 later 0 unresolved 0
+singles 4 tested 0 first 0 later 0 unresolved 0
+singles 5 tested 0 first 0 later 0 unresolved 0
+singles 6 tested 0 first 0 later 0 unresolved 0

@@ -1,0 +1,22 @@
+columns 5 classes 18 distinct N 0 no same split 0 ordered pairs 0 same N pairs 2 swaps 0 delta0 0
+columns 10 classes 224 distinct N 6 no same split 2 ordered pairs 6 same N pairs 0 swaps 4 delta0 0
+columns 12 classes 495 distinct N 34 no same split 7 ordered pairs 42 same N pairs 4 swaps 12 delta0 0
+columns 14 classes 1012 distinct N 41 no same split 25 ordered pairs 44 same N pairs 6 swaps 34 delta0 0
+columns 16 classes 1955 distinct N 78 no same split 41 ordered pairs 86 same N pairs 28 swaps 44 delta0 0
+columns 20 classes 6271 distinct N 302 no same split 149 ordered pairs 372 same N pairs 94 swaps 196 delta0 4
+columns 23 classes 13478 distinct N 197 no same split 68 ordered pairs 208 same N pairs 84 swaps 130 delta0 0
+columns 24 classes 17201 distinct N 680 no same split 433 ordered pairs 758 same N pairs 274 swaps 486 delta0 14
+columns 28 classes 41791 distinct N 1773 no same split 983 ordered pairs 2168 same N pairs 714 swaps 1374 delta0 32
+columns 30 classes 62750 distinct N 2606 no same split 1736 ordered pairs 2970 same N pairs 926 swaps 2164 delta0 26
+columns 32 classes 92222 distinct N 3480 no same split 2207 ordered pairs 3958 same N pairs 1510 swaps 2698 delta0 38
+columns 36 classes 188250 distinct N 6899 no same split 4115 ordered pairs 8314 same N pairs 2972 swaps 5508 delta0 118
+cube 1 1 energy 69921 close distinct 16408 diagonal 729
+cube 2 1 energy 5137665 close distinct 191408 diagonal 15625
+cube 2 2 energy 5137665 close distinct 1248224 diagonal 15625
+cube 4 2 energy 442411521 close distinct 14870928 diagonal 531441
+cube 5 3 energy 1874485089 close distinct 97229160 diagonal 1771561
+restricted rank 1 (0, 24) (2, 172) (4, 404) (5, 128)
+restricted rank 2 (0, 48) (1, 48) (2, 728) (3, 1152) (4, 5872) (5, 7776)
+restricted rank 3 (0, 72) (1, 144) (2, 1764) (3, 5184) (4, 31668) (5, 78816)
+common neighbours ('projected', 823292) ('triples', 177337)
+PASS

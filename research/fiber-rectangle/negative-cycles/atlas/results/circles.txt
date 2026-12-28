@@ -1,0 +1,37 @@
+columns norm classes splits vector 25 7 2 2 (880, 27784, 454944)
+columns norm classes splits vector 26 7 2 2 (952, 31440, 537744)
+columns norm classes splits vector 27 7 2 2 (1024, 35384, 631456)
+columns norm classes splits vector 28 7 2 2 (1096, 39616, 736944)
+n=89 (11, 0, 16, 17) (12, 22, 6, 5) (-2640, 2277)
+n=89 (11, 1, 12, 20) (12, 21, 10, 2) (-720, 357)
+n=89 (11, 2, 10, 21) (12, 20, 12, 1) (-1083, 720)
+n=89 (11, 5, 6, 22) (12, 17, 16, 0) (-3003, 2640)
+columns norm classes splits vector 89 91 4 4 (11152, 1366056, 87890592)
+columns norm classes splits vector 90 91 4 4 (11416, 1413776, 91978896)
+columns norm classes splits vector 91 91 4 4 (11680, 1462552, 96209632)
+columns norm classes splits vector 92 91 4 4 (11944, 1512384, 100585968)
+columns norm classes splits vector 385 1729 8 8 (208504, 113313064, 32444656032)
+columns norm classes splits vector 386 1729 8 8 (209656, 114213936, 32784392352)
+columns norm classes splits vector 387 1729 8 8 (210808, 115119416, 33126817456)
+columns norm classes splits vector 388 1729 8 8 (211960, 116029504, 33471945168)
+columns norm classes splits vector 2137 53599 16 16 (6421360, 19493114056, 31195306187040)
+columns norm classes splits vector 2138 53599 16 16 (6427768, 19520930640, 31253779122960)
+columns norm classes splits vector 2139 53599 16 16 (6434176, 19548772856, 31312335079840)
+columns norm classes splits vector 2140 53599 16 16 (6440584, 19576640704, 31370974134576)
+columns norm classes splits vector 13009 1983163 32 32 (237985816, 4402196241496, 42940449764412960)
+columns norm classes splits vector 13010 1983163 32 32 (238024840, 4403227433232, 42953656115313984)
+columns norm classes splits vector 13011 1983163 32 32 (238063864, 4404258781064, 42966865543924912)
+columns norm classes splits vector 13012 1983163 32 32 (238102888, 4405290284992, 42980078050714032)
+columns norm classes splits vector 85305 85276009 64 64 (10233206464, 1241478998877464, 79425262958904560352)
+columns norm classes splits vector 85306 85276009 64 64 (10233462376, 1241523342231856, 79428987385669095312)
+columns norm classes splits vector 85307 85276009 64 64 (10233718288, 1241567686609896, 79432711944781485376)
+columns norm classes splits vector 85308 85276009 64 64 (10233974200, 1241612032011584, 79436436636244801488)
+Sum congruence and Eisenstein representation counts 100000
+Equal circles and distinct product splits 51200 triples 64860
+Even three-row examples checked up to 64 classes
+sphere box norm multiplicity 20 425 9
+sphere box norm multiplicity 50 2609 21
+sphere box norm multiplicity 100 10709 44
+sphere box norm multiplicity 200 40169 96
+Spheres mod all odd primes below 50 checked
+PASS

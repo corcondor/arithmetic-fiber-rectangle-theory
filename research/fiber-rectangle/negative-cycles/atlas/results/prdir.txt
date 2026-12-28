@@ -1,0 +1,16 @@
+exponents saving 9/64 plane margin 1/1024 line margin 1/1024
+scale checks 6300
+pencil [('directions', 52764), ('gcd above one', 18767), ('normals', 30042), ('translations', 315), ('two equal c', 856)]
+lines [('evaluations', 5250), ('negative product', 3179), ('zero Q', 137)]
+short n 1 nonzero 11584 including axes 69921
+short n 2 nonzero 1396096 including axes 4969953
+short n 3 nonzero 23844288 including axes 62689153
+short n 4 nonzero 167291200 including axes 379688793
+short n 5 nonzero 642408000 including axes 1441245809
+short n 6 nonzero 2236350912 including axes 4624141777
+short n 7 nonzero 5639990528 including axes 11454866473
+short n 8 nonzero 14355970432 including axes 27996747297
+short n 9 nonzero 28610462464 including axes 55355799329
+short n 10 nonzero 55125122560 including axes 104341891065
+short n 11 nonzero 97868823168 including axes 184119479825
+PASS

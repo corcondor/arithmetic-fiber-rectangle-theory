@@ -1,0 +1,5 @@
+groups 462618 pairs 463808 central 25620
+split 77796 separated pairs 77814 remaining 385994
+refined sizes among original collisions [(1, 155574), (2, 384368), (3, 402), (4, 70)]
+new V 12885807682 new M 4
+PASS

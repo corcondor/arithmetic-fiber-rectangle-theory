@@ -1,0 +1,24 @@
+check 12 3 stored rows
+12 8830 2 first-separation 5 5 5
+12 11634 2 first-separation 6 4 4
+12 17452 2 first-separation 5 5 5
+frequencies 12 [((0, 5), 4), ((5, 6), 2)]
+check 13 16 stored rows
+13 1655 2 first-separation 6 6 5
+13 5472 2 first-separation 6 6 5
+13 5545 2 first-separation 6 6 5
+13 18471 2 first-separation 6 6 5
+13 33224 2 first-separation 6 6 5
+13 39841 2 first-separation 6 6 5
+13 56194 2 first-separation 6 6 5
+13 58278 2 first-separation 6 6 5
+13 94009 2 first-separation 6 6 5
+13 100884 2 first-separation 6 6 5
+13 113985 2 first-separation 6 6 5
+13 130022 2 first-separation 6 6 5
+13 175400 2 first-separation 6 6 5
+13 179715 2 first-separation 6 6 5
+13 215703 2 first-separation 6 6 5
+13 222861 2 first-separation 6 6 5
+frequencies 13 [((0, 6), 32), ((5, 6), 32), ((8, 6), 32)]
+PASS

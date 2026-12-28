@@ -1,0 +1,9 @@
+n 12 divisor 1 residue 0 roots 1182004
+parents 1182004 active 443989 tried 598801408 max 76346102 kept 76346102 tied 30536600 checked 30536600 noniso 5721025 dp 159
+first 0 number 24815575
+first 4 number 5694096
+first 5 number 21247
+first 6 number 5523
+first 7 number 130
+first 8 number 29
+PASS
