@@ -1,0 +1,35 @@
+rings 3..10 OK
+edges 4 quartic 0 split coefficient -5/2
+edges 6 quartic 1 split coefficient 21/2
+edges 7 quartic 1 split coefficient 145/8
+edges 8 quartic 2 split coefficient -1101/32
+edges 9 quartic 3 split coefficient 19821/256
+edge count 15 subdivided False
+direct gap-count audit for first matching OK 126411/512
+matchings 105 orbits 105 distinct masses 7
+minimum 37214870713/254803968 maximum 126411/512
+sum of integrals 765909398413/42467328
+undiluted multiplier 765909398413/127401984
+ratio to b15 multiplier 765909398413/4968677376
+delta e15 at q=32, delta I=1006632960 -490182014984320/81
+edge count 19 subdivided False
+direct gap-count audit for first matching OK 45396536041280363/169075682574336
+matchings 105 orbits 57 distinct masses 34
+minimum 1877415635507767/7925422620672 maximum 5377981942405/16307453952
+sum of integrals 3626367090544425667/126806761930752
+undiluted multiplier 25384569633810979669/41278242816
+ratio to b19 multiplier 3626367090544425667/46981905295343616
+delta e19 at q=64, delta nu=512 -103975197220089772724224/19683
+edge count 20 subdivided False
+direct gap-count audit for first matching OK 935313693053692919/3522410053632000
+matchings 105 orbits 12 distinct masses 12
+minimum 43827103434624661/195689447424000 maximum 2610363712740721/9393093476352
+sum of integrals 545091399285433627/19813556551680
+edge count 20 subdivided True
+direct gap-count audit for first matching OK 1399345971191097323/3043362286338048
+matchings 105 orbits 57 distinct masses 57
+minimum 2514694059935169889/6086724572676096 maximum 125258181334535/220150628352
+sum of integrals 50832223943984907049/1014454095446016
+undiluted multipliers for affine, linear 3815639794998035389/4837294080 355825567607894349343/330225942528
+determinant sign test, C-2L -3383775939079421120977/2476694568960
+delta e20 at q=64, linear 512, affine 4096 -158891429735912790764847104/295245

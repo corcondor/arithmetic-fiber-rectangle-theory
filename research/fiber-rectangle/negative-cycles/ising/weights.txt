@@ -1,0 +1,26 @@
+linear 3-flats on 128 points 11811
+inputs 0x14126eba27d15d79c59fbf37f65c8cf4 0xbd7d4e717712e27872aa423f934b0684
+equal star records on K257, (nu,T) (5632, 43008) (5888, 39424)
+extra columns 1 vertices 257
+b19 differences at c-1,c,c+1 -547504014074314752 0 547504014074314752
+inputs 0xc4c4f19740b975eacfb2fae14bcf7e9c 0xbd7d4e717712e27872aa423f934b0684
+equal star records on K257, (nu,T) (5760, 43008) (5888, 39424)
+extra columns 2 vertices 258
+b19 differences at c-1,c,c+1 -273752007037157376 0 273752007037157376
+inputs 0xb53d5126022f16c4177e9fcaf56c4e14 0x355671b8421206fce67320d325b08a86
+equal star records on K257, (nu,T) (5856, 40448) (5792, 44032)
+extra columns 4 vertices 260
+b19 differences at c-1,c,c+1 136876003518578688 0 -136876003518578688
+inputs 0x885621f01195b73cc56a00397872b22e 0x270abdc596eecfe279df075ea2c7dc46
+equal star records on K257, (nu,T) (5920, 39936) (5888, 43520)
+extra columns 8 vertices 264
+b19 differences at c-1,c,c+1 68438001759289344 0 -68438001759289344
+same star record 0xe09e237c592e9acc7a52b9b0c3e20000 5888 38912
+same star record 0xc57e069c7ccebf2c5fb29c50e60225e0 5888 47104
+same star record 0xe878c6e4127e3ce2d49afa062e9c0000 6080 43008
+same star record 0xb68c8f9273a24abcfc30c52e391e0000 5760 43008
+sign change, c 1 delta Lambda -1408
+sign change, c 2 delta Lambda 1280
+common factor on 64 labels 0xd424a50325c4f464 25600 179200
+direct sum 0xc6aada1c17cc0b7acdd0d1661cb60000 0xa7c272967b48ae1c09dedc8ad5540000 vertices 16388 c 4 raw 5504 40960 6016 36864
+direct sum 0xe09e237c592e9acc7a52b9b0c3e20000 0xb68c8f9273a24abcfc30c52e391e0000 vertices 16400 c 16 raw 5888 38912 5760 43008

@@ -65,6 +65,8 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 さらに、柴原の $h(t)$ と摂動論を算術に戻すという問いから、符号付き指標和を復元する合同式、各頂点で辺の度数表を取る方法、欠けた正辺による長さ7までの相殺と長さ8の障害を AI の提案を含めて導きました。[計算と証明](ising/readout.pdf)では、総覧の既存例と今回の追加分が分かるようにしています。
 
+柴原が提示した「複数の構成で長方形の寄与を相殺する」という方向と、直交性を量子力学に移す提案を受けて、[三階差分の補論](ising/higher.md)を作成しました。三次元部分空間の重み、257頂点での19次の相殺、512頂点で負20閉路数とエネルギーが別々の情報を持つ例、その無限族、時刻順序を使う証明は、その後に AI の提案と検算を含めて進めた部分です。最初の次元の証明について本人が述べた発想の経緯と、ここで追加した導出を区別します。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

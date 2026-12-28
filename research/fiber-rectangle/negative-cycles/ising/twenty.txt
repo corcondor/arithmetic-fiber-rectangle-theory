@@ -1,0 +1,18 @@
+matrix count 24
+literal four-row sums for q=8 OK
+all 24 sums by direct convolutions and Walsh inversion OK
+c 1 different matrix (((1, 1), (1, 1), (1, 1), (1, 1)), 0) raw difference 2401333395062784
+odd affine counts 91136 94208 X -3328 Y -65536
+delta b20 125925923237092392960 delta e20 5388600863388878661135368192/295245
+all 24 sums by direct convolutions and Walsh inversion OK
+c 2 different matrix (((1, 1), (1, 1), (1, 1), (1, 1)), 0) raw difference 1662461581197312
+odd affine counts 92160 94208 X -2304 Y -49152
+delta b20 95265698448930766848 delta e20 450383734720299841746632704/32805
+all 24 sums by direct convolutions and Walsh inversion OK
+c 4 different matrix (((1, 1), (1, 1), (1, 1), (1, 1)), 0) raw difference -461794883665920
+odd affine counts 94592 94208 X 640 Y 40960
+delta b20 -84863122181518786560 delta e20 -691579555335169202444173312/59049
+all 24 sums by direct convolutions and Walsh inversion OK
+c 8 different matrix (((1, 1), (1, 1), (1, 1), (1, 1)), 0) raw difference 277076930199552
+odd affine counts 93568 94208 X -384 Y 36864
+delta b20 -80483090068924268544 delta e20 -1057374274571153103446540288/98415

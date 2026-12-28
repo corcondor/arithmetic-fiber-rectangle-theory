@@ -1,0 +1,31 @@
+reduced dual spaces for o=1..6 [0, 0, 1, 1, 1, 11]
+15 candidates [(15, (1, 1, 1, 2, 2, 4, 4, 7)), (15, (1, 1, 2, 2, 4, 4, 7))]
+18 and 19 candidates [(18, 3), (19, 20)]
+surviving 19 types [(19, (1, 1, 2, 4, 7, 8, 11, 14)), (19, (1, 2, 4, 7, 8, 11, 13))]
+flat reduced 20 candidate [(20, (1, 2, 4, 7, 8, 11, 13, 14))]
+edge histograms recover d and K, q 4 tests 8
+edge histograms recover d and K, q 8 tests 128
+edge histograms recover d and K, q 16 tests 11
+edge histograms recover d and K, q 32 tests 11
+edge histograms recover d and K, q 64 tests 11
+degree 15
+closed circuits before rejoining [(0, 78), (1, 3)]
+tours per matching, frequency [(16, 3), (24, 18), (32, 36), (44, 48)]
+total by both methods 3744
+degree 19
+closed circuits before rejoining [(0, 1976), (1, 210), (2, 1)]
+tours per matching, frequency [(624, 3), (640, 1), (656, 6), (704, 3), (744, 2), (800, 2), (832, 4), (848, 4), (864, 4), (880, 8), (896, 12), (928, 2), (944, 12), (968, 10), (984, 14), (1008, 8), (1052, 8), (1056, 2)]
+total by both methods 94848
+degree 20
+closed circuits before rejoining [(0, 5928), (1, 630), (2, 3)]
+tours per matching, frequency [(2368, 3), (2384, 6), (2544, 8), (2592, 6), (2624, 24), (2640, 12), (2720, 6), (2848, 24), (2904, 3), (2932, 6), (3072, 6), (3168, 1)]
+total by both methods 284544
+subdivided tours 94848
+K129 tables 0x963c5af066ccaa00 0x16bcda70e64c2a80
+128 flat tables by nu [(0, 64), (512, 64)]
+kernel sum 262144 nu 0
+kernel sum 90112 nu 512
+delta b19, cubic minus quadratic -68438001759289344
+all affine 3-flats 11160 odd 0
+all affine 3-flats 11160 odd 4096
+delta b20 without extra column, including subdivided term -3285024084445888512

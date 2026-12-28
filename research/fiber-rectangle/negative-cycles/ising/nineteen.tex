@@ -1,0 +1,652 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Third differences and signed cycles}
+\newcommand{\longtitle}{When cycle counts and ground energies first disagree}
+\hypersetup{pdftitle={When cycle counts and ground energies first disagree},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\begin{document}
+\intro{How much can a collection of local measurements determine? In a family of complete signed graphs the vertex record suffices through degree 14. Keeping the edge counts at each vertex extends this to degree 18. At the next order the negative cycle count and the undiluted ground energy both detect the same weighted count of three-dimensional subspaces.}
+
+\hd{1. Three sharp thresholds}
+Let $G=\F^m$, $q=2^m\ge4$, $f:G\to\F$, $f(0)=0$ and $\phi(a)=(-1)^{f(a)}$. Construct $S_f(c)$ on $2q+c$ vertices. There is one row and one ordinary column for each element of $G$, as well as $c\ge0$ extra copies of the zero column. Edges within either part are positive. On the crossing edges put
+\[
+    M_{xa}=\phi(a)(-1)^{x\cdot a},\qquad
+    w_x=\sum_{a\in G}M_{xa}.
+\]
+An extra column has only positive entries. Use $b_j$ for the number of negative simple $j$-cycles, ignoring start and direction. Write $e_j$ for the coefficient of $g^j$ in the analytic ground energy at $g=0$ of the transverse-field model
+\[
+ H(g)=\sum_v (I-Z_v)/2-g\sum_{uv}\sigma_{uv}X_uX_v.
+\]
+Here $X,Z$ are Pauli matrices and $\sigma$ denotes the signs of $S_f(c)$. Every vertex is retained.
+
+\begin{theorem}\label{main}
+Compare two normalized functions on the same $G$. The records in the first two lines are always taken on $S_f(1)$. The conclusions hold on $S_f(c)$ at any common $c$ indicated.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Hypothesis & Extra copies & Agreement through & Next $j$\\
+\midrule
+Equal vertex histograms $h$ & $c\ge0$ & 14 & 15\\
+Equal star records $\mathcal R$ & $c\ge0$ & 18 & 19\\
+Flat Walsh magnitudes & $c=0$ & 19 & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+Agreement covers every real polynomial in the edge signs invariant under vertex permutations and switching, up to the indicated total degree. In the first two lines agreement of \emph{all} such polynomials at degree $j$ is equivalent to equality of $b_j$ and, separately, to equality of $e_j$. In the last line we give two arithmetic tests. All three thresholds are attained.
+\end{theorem}
+
+Set $b_j=0$ beyond the available lengths. The comparison is within this construction. The theorem gives no bound on the number of measurements needed to distinguish arbitrary graphs. The ideas and the roles of the contributors are recorded in \file{../ORIGINS.md}.
+
+\newpage
+\hd{2. What the next coefficient counts}
+Let $\Delta$ mean the value for the first function minus that for the second. With $\mathcal U$ the set of three-dimensional linear subspaces of $G$, define
+\[
+\begin{aligned}
+ D(a)&=\phi(a)\sum_{b\in G}\phi(b)\phi(b+a),\\
+ \epsilon(U)&=\sum_{a\in U} f(a)\pmod 2\quad\text{as an integer in }\{0,1\},\\
+ \nu&=\sum_{U\in\mathcal U}\epsilon(U),\qquad
+ T=\sum_{U\in\mathcal U}\epsilon(U)\sum_{a\in U\setminus\{0\}}D(a),\\
+ \Lambda_c&=14c\,\nu+T,\qquad
+ \nu_{\rm aff}=\sum_{L\text{ affine 3-flat}}\epsilon(L).
+\end{aligned}
+\]
+Use the same parity definition for $\epsilon(L)$. Each translate is counted once. If $a\ne0$, put $d(a)$ equal to the number of odd rectangles $\{0,a,b,a+b\}$ containing $a$, each counted once. Then $D(a)=q-4d(a)$. Indeed each odd rectangle changes two summands in $D(a)$ from $+1$ to $-1$. Also $D(0)=q$.
+
+For $U=\langle x,y,z\rangle$ of dimension three, $\epsilon(U)=\Delta_x\Delta_y\Delta_z f(0)$, where a difference in direction $x$ adds the values at the two ends in $\F$. Thus $T$ couples the second and third differences of the function. Define also
+\[
+ I_c=\sum_{x,y,z}w_x^2 w_y^2 w_z^2(w_x+3c)w_{x+y+z}.
+\]
+Under the respective hypotheses of Theorem~\ref{main},
+\[
+\boxed{\begin{aligned}
+ \Delta b_{15}&=-39\,\Delta I_c,\\
+ \Delta b_{19}&=-569\,088\,q^4\,\Delta\Lambda_c,\\
+ \Delta b_{20}&=7\,967\,232\,q^4(2\Delta\nu_{\rm aff}-q\Delta\nu).
+\end{aligned}}\tag{1}
+\]
+The hypotheses are different in each line. For $j=15,19$ the corresponding $\Delta e_j$ is a strictly positive rational multiple of $\Delta b_j$ depending only on $j$. At $j=20$ the two linear combinations are independent. Sections~11 and 12 derive the energy constants by finite positive integrals.
+
+For flat magnitudes $|w_x|=\sqrt q$, $D(a)=0$ for every nonzero $a$ by Fourier inversion. In this case all star records agree at $c=1$, and
+\[
+ \Delta b_{19}=-7\,967\,232\,c\,q^4\Delta\nu.
+\]
+The known $c=1$ cycle identity at length 15 is from the companion atlas. The extension to all invariant polynomials, the energy comparison and the two higher thresholds are derived below.
+
+\newpage
+\hd{3. The local data and their arithmetic content}
+In this section $c=1$. Let $t_v$ and $c_{uv}$ be the counts of negative triangles through a vertex and an edge. Define
+\[
+ h(t)=\#\{v:t_v=t\},\qquad
+ \mathcal R=\{\!\{\ \{\!\{c_{uv}:u\ne v\}\!\}:v\in V\ \}\!\}.
+\]
+Both levels in $\mathcal R$ are multisets. In particular we forget which two entries refer to the same edge. Still $2t_v=\sum_{u\ne v}c_{uv}$. These records are obtained from the cubic coefficient of the local flip probability and the quadratic coefficient of a signed bond correlation, respectively, as detailed in \file{readout.pdf}.
+
+\begin{lemma}\label{records}
+The record $h$ determines the multiset of signed $w_x$. The record $\mathcal R$ determines, as an unordered collection indexed by ordinary columns, all the sequences
+\[
+       U_j(a)=\sum_x M_{xa}w_x^j\qquad(j=0,1,\ldots).
+\]
+Flat magnitudes give the same $\mathcal R$ for all normalized functions at fixed $q$.
+\end{lemma}
+\begin{proof}
+Here is the decoding argument for reference. The two zero columns contribute $t=q(q-1)/2$ and the other $q-1$ columns contribute $t=3q^2/4$. Remove these entries with multiplicity. The row entries are
+\[
+     t_x=q(q-1)/2+\big((q+1)^2-(w_x+1)^2\big)/4 .
+\]
+Both statements follow by counting disagreeing signs at two rows, or at two distinct column labels, and counting opposite signs in a row or column. We know $|w_x+1|$. The $w_x$ are congruent modulo four since two rows differ at $q/2$ entries. The shifted numbers are odd, so their common residue determines every sign up to simultaneous reversal. The positive sum $2q$ decides the reversal.
+
+If a Walsh value equals $q$, the function is linear and row translation reduces to $f=0$. Otherwise the zero columns are identified by a zero in the star. A nonzero column has exactly $q$ entries $k>q/2$, all from rows, with
+\[
+          2q+1-2k=M_{xa}(w_x+1).
+\]
+In fact two distinct rows and two distinct column labels give $q/2$, and the two zero columns give identical counts at a row. Thus rows have $q-1$ or $q+1$ large entries. The common residue recovers $M_{xa}$ and $w_x$ for each large entry. At $a=0$ use the ordinary power sums.
+
+For flat magnitudes the two multiplicities of $\pm\sqrt q$ are fixed by $\sum w_x=q$. On a nonzero column, $\sum_x M_{xa}=0$ and $\sum_x M_{xa}w_x=q$ fix the two sign counts in each level. A row star depends only on its $w_x$ and a zero star on the multiset of $w_x$. This proves the last assertion.
+\end{proof}
+
+\newpage
+\hd{4. From invariant polynomials to binary matrices}
+Averaging a monomial over all switchings kills it unless its multigraph has even degrees. Averaging over all vertex permutations then gives a constant times
+\[
+  \sum_{\psi:V(F)\hookrightarrow V(S)}\ \prod_{ij\in E(F)}
+           \sigma_{\psi(i)\psi(j)}.                         \tag{2}
+\]
+Here repeated edge occurrences are retained, and isolated vertices can be dropped at a fixed multiplicative cost. In particular disconnected supports are allowed. For a permutation and switching invariant polynomial the average is the polynomial itself. This argument also works when invariance is required only on sign assignments.
+
+Replace injective assignments by a sum over partitions of $V(F)$. Identify the vertices of each block, allow unrestricted assignments of the resulting blocks, and multiply by
+\[
+       \mu(\pi)=\prod_{A\in\pi}(-1)^{|A|-1}(|A|-1)! .
+\]
+Indeed summing the weights over partitions within a coincidence class adds the signs of all permutations of that class. Only singleton classes survive. For this identity set the diagonal of the sign matrix temporarily to $+1$. The injective sum on a loopless graph is unaffected.
+
+Color every quotient vertex as a row, an ordinary column, or an extra zero. Each extra vertex contributes $c$ independently. The quotient remains even. Delete the within-part factors and all factors at extra zeros from the product, since they are positive. Keep the crossing multiplicities modulo two in a binary matrix $B$ of size $k\times s$. Its unrestricted sum is
+\[
+ Z_f(B)=
+ \sum_{x\in G^k,\,a\in G^s}\prod_{ij:B_{ij}=1} M_{x_i a_j}
+ =q^k\sum_{Ba=0}\prod_{j\in O}\phi(a_j),                       \tag{3}
+\]
+where $O$ indexes the columns of odd weight, and $Ba=0$ is componentwise over $\F$. The last equality is precisely the character orthogonality that gives a Kronecker delta. Rows and columns of weight zero each give a factor $q$ and may be dropped.
+
+\begin{lemma}\label{cost}
+Write $e$ for the number of ones and $a,o$ for the numbers of odd rows and odd columns of $B$. If $F$ has $j$ edges, then
+\[
+      j\ \ge\ J(B):=e+\lceil a/2\rceil+\lceil o/2\rceil .
+\]
+\end{lemma}
+\begin{proof}
+Even crossing multiplicities beyond $B$ do not change any parity. The within-row edges and edges to extra zeros must cover the $a$ odd rows. Each such edge covers at most two. The same argument applies separately to ordinary columns.
+\end{proof}
+
+\newpage
+\hd{5. Reductions and a four-factor identity}
+The following reductions preserve (3) up to a factor independent of the signing, and strictly decrease $J$ for the nonzero operations.
+\begin{itemize}
+\item A row of weight one forces the neighboring column label to be zero. Delete this column, using $\phi(0)=1$. If its weight is $d$, the loss of $d$ ones dominates the increase in the row correction. In fact one odd row disappears and at most $d-1$ new ones appear.
+\item A row of weight two identifies its two neighboring labels. Sum out the row and merge the columns by binary addition. Their parities combine, the remaining row parities stay unchanged, and at least two ones disappear.
+\item A column of weight two similarly identifies two row labels. Its two factors $\phi$ cancel. Merge the rows by binary addition.
+\end{itemize}
+After each step remove the zero rows and columns, accounting for the corresponding factors. In a reduced matrix every row has weight at least three, so
+\[
+             J(B)\ \ge\ \lceil 7k/2\rceil+\lceil o/2\rceil.       \tag{4}
+\]
+Indeed each odd row costs at least $3+1/2$, each even row at least four.
+
+Let $C$ be the projection of $\ker B$ onto its $o$ odd coordinates, and $D_0=C^\perp$. The projected sum in (3) has constant fiber size. The all-one word belongs to $D_0$ by summing the rows of $B$. A word of weight one forces a zero, and a word of weight two identifies two arguments of $\phi$, whose product is one. Delete such coordinates by projection as long as possible. The projected code remains even.
+
+If $o\le6$ the result depends only on the Walsh multiset. After these deletions the only possible dual word besides zero and the all-one word is a triple on six points, together with its complement. A further distinct complementary pair would give a word of weight two by addition, possibly followed by complementation. Thus we have independent even parity constraints on blocks. A block of size $r$ contributes $q^{-1}\sum_x w_x^r$ by orthogonality. An empty list contributes one.
+
+\smh{Using $\mathcal R$.}
+When $\dim D_0\le3$, expand the constraints by characters. In a basis starting with the all-one word, there are at most four possible argument forms for the resulting Walsh factors. With three independent forms the fourth is their sum. Lower dimensions use only independent forms. For any nonnegative $d_i$ we have
+\[
+ \sum_{x+y+z+t=0}w_x^{d_1}w_y^{d_2}w_z^{d_3}w_t^{d_4}
+        =q^{-1}\sum_{a\in G}\prod_{i=1}^4 U_{d_i}(a).
+\]
+The four signs $\phi(a)$ on the right cancel. Lemma~\ref{records} therefore determines the sum. In particular $U_2(a)=qD(a)$, so this also recovers the multiset of $d(a)$ in Sect.~2.
+
+\newpage
+\hd{6. The first possible matrices}
+\smh{At equal $h$.}
+We need $o\ge7$ and at least three rows, since one or two rows give only separate powers of $w$ after the reductions. By (4) we need $j\ge15$. At $J\le15$ we have three rows. If $e=9$ all row weights are three and $o=7$. If $e=10$ the weights are $4,3,3$ and $o=8$. Larger $e$ is impossible. Thus each case contains one triple column on all rows and the remaining columns are leaves, meaning columns of weight one. There are two leaves per row in the first case and one additional leaf at the distinguished row in the second.
+
+\smh{At equal $\mathcal R$.}
+Now $\dim D_0\ge4$ is needed. A dual word extends by zeros to a row combination of $B$. Thus $k\ge4$. By (4) at $J\le19$ we must have $k=4$ and $7\le o\le10$. If $o=9,10$, the row cost is at most 14. All four row weights are three and $o=10$ by parity. There is just one triple column. The fourth row is separate and Sect.~5 applies to the other three.
+
+This leaves $o=7,8$. A dual word of weight one on eight points would also give a complementary word of weight seven. Deleting the forced zero in this particular case requires care. We handle it directly below. Full dimension four implies $\rank B=4$ and there are no even columns, since the entire row space must vanish outside $O$. Write $s_i$ for row weights, $t_i$ for the number of triples omitting $i$, and $t=\sum t_i=(e-o)/2$. The intersection of rows $i,j$ has size $t-t_i-t_j$. The only possibilities are
+\[
+\begin{array}{c|c|c|c}
+ e&o& (s_i)\text{ up to order}&t\\ \hline
+ 12&8&(3,3,3,3)&2\\
+ 13&7&(4,3,3,3)&3\\
+ 14&8&(4,4,3,3)&3
+\end{array}
+\]
+For $o=7$ a word of weight one or two gives at most six remaining points. For $o=8$ a word of weight two also suffices. Deleting a forced zero projects the primal code, thereby shortening the dual at that coordinate. A dual word of weight one thus lowers its dimension by one. Hence Sect.~5 also covers that case.
+
+\newpage
+\hd{7. Two core types at degree 19}
+We may now suppose all nontrivial row differences have weights between $3$ and $o-3$ inclusive. In the first line of the table, every pair of rows must intersect in one column. This forces $t_i+t_j=1$ for all pairs, an impossibility. In the second line, any two rows of size three meet once. Their three omission counts are all one, and the fourth omission count is zero. In the third line, the two rows of size three again meet once, while the rows of size four meet twice. Thus the two omission counts for the smaller rows sum to two, those for the larger rows to one. For a mixed pair the sum must be one or two. This forces $(1,1)$ on the smaller rows and $(1,0)$ on the larger.
+
+Label the rows $0,1,2,3$. In both surviving cases there is a leaf at every row and three triples, omitting $0,1,2$ respectively. Call this seven-column matrix $A$. In the second case there is one more leaf at row $0$, up to permutation. Call this eight-column matrix $B_*$. Both have $J=19$. The test in \file{nineteen.py} lists 23 reduced matrices with $o\ge7$ at $J\le19$ on four rows and checks their dual spaces.
+
+\smh{The two unrestricted sums.}
+Assign arbitrary labels $x,y,z$ to the three triples of $A$. The leaves must be $y+z,x+z,x+y,x+y+z$, by (3). They realize the seven nonzero vectors of $\F^3$ under a linear map. Put
+\[
+ P(x,y,z)=\phi(x)\phi(y)\phi(z)\phi(x+y)\phi(x+z)\phi(y+z)\phi(x+y+z).
+\]
+Then
+\[
+   Z_f(A)=q^4\sum_{x,y,z}P(x,y,z),\qquad
+   Z_f(B_*)=q^4\sum_{x,y,z}P(x,y,z)D(y+z).
+\]
+Indeed the duplicated leaf convolves two copies of $\phi$ at $y+z$. A rank-deficient map has product one because every value has even multiplicity when the origin is included. A fixed three-space is covered by $7\cdot6\cdot4=168$ bases. Each nonzero point occurs as $y+z$ in $24$ of them. Subtracting from the value with every product one gives
+\[
+ Z_f(A)=q^4(q^3-336\nu),\qquad
+ Z_f(B_*)=q^4\Big(q^2\sum_t D(t)-48T\Big).
+\]
+The baseline $\sum_tD(t)$ is known from the star record. This is where the arithmetic weight in Sect.~2 enters.
+
+\newpage
+\hd{8. Keeping all copies in the column sum}
+We now group all zero copies with the ordinary columns. Each column label $b$ has weight $1+c\ind_{b=0}$, independently in the unrestricted sum. Write $Z_{f,c}(B)$ for the result. Equivalently, in the row sum a column on a set of rows with label sum $y$ contributes
+\[
+        w_y+c\quad\text{if odd},\qquad q\ind_{y=0}+c\quad\text{if even}.
+\]
+With just two colors, the numbers $e,a,o$ in Lemma~\ref{cost} are all even, since the quotient is even. For any submatrix obtained by deleting columns, $J$ does not increase. Deleting a column of weight $r$ loses $r$ ones, adds at most $\lceil r/2\rceil$ to the row correction and cannot increase the column correction. It strictly decreases $J$ for $r\ge2$. For a leaf it can preserve $J$ only if the current $o$ is even and the leaf lies at an even row. Thus at most one positive-weight deletion can preserve $J$ in a sequence beginning at even $o$. Zero rows and columns left over after reductions only give fixed factors.
+
+Consider the first possible degree, 15 or 19, under the appropriate hypothesis. Expand the grouped sum by choosing a subset of columns to contribute the constant $c$. For a difference to survive, the remaining ordinary matrix must be one of the minimal matrices of Sects.~6 and 7. Its $J$ must equal the entire degree. With even $e$ the only possibilities are the even-size types already found, or a leaf added to the odd-size type at one of the odd rows. These give the same even-size types. A new row having just one leaf would raise $J$. The degree bound is tight, so no positive-degree quotient vertex can be absent from this binary matrix. No spare edge can be a loop or a repeated crossing.
+
+\smh{At 15.}
+Write $A_{15}$ for the three-row type with two leaves per row, and $B_{15}$ for that with an extra leaf at row zero. Summing first over its column labels gives
+\[
+   \Delta Z_{f,c}(B_{15})=\Delta\{Z_f(B_{15})+3c Z_f(A_{15})\}=\Delta I_c.
+\]
+There are three choices of leaf at the distinguished row. Deleting a leaf elsewhere lowers $J$.
+
+\smh{At 19.}
+The two leaves at row zero of $B_*$ give
+\[
+       \Delta Z_{f,c}(B_*)=\Delta\{Z_f(B_*)+2cZ_f(A)\}
+                   =-48q^4\Delta\Lambda_c.                    \tag{5}
+\]
+Removing the lone leaf at row three also preserves $J$, but leaves the wrong omission counts for the seven-column type in Sect.~7. Equations (2)--(5) show that the difference of every invariant polynomial at either threshold factors through the indicated scalar. We next prove the analogous two-term statement at degree 20.
+
+\newpage
+\hd{9. The two degree-20 diagrams}
+Assume equal $\mathcal R$ and equal $\Lambda_c$. By Sect.~8 every grouped matrix of even crossing size and $J\le19$ has zero difference. This assertion concerns matrices individually, before summing over row and column colorings.
+
+\smh{Short rows and columns at $J=20$.}
+A row of weight one forces its column to be zero, with weight $1+c$. Removing its column of weight $r$ loses at least two units of $J$ if $r\ge2$. Indeed one odd row is lost, at most $r-1$ appear, and $a$ was even. The only possible survivor has $r=1$. The removed edge is isolated in the crossing matrix. What remains has odd $o$ and $J=19$. Every further deletion of a nonzero column strictly lowers $J$. By Sect.~7 the remaining matrix must be $A$. Call the resulting five-row matrix $L$. Its difference is
+\[
+        \Delta Z_{f,c}(L)=q(1+c)\Delta Z_f(A)=-336q^4 Y,\qquad
+        Y=q(1+c)\Delta\nu.                                  \tag{6}
+\]
+This case matters even for $c=0$.
+
+A row of weight two merges two columns at cost at least two. The merged label has weight $(1+c\ind_{b=0})^2$, still a combination of the ordinary sum and the zero restriction. All resulting terms have $J\le18$. A column of weight two gives $q$ times the equality of two row labels plus $c$. Merging rows costs at least two, and deleting that column alone leaves even $e$ and $J\le19$.
+
+\smh{Reduced matrices.}
+By (4) and Sect.~5 a remaining difference needs four rows and at least eight odd columns. In the flat case at $c=0$, any two equal odd columns contribute $w_y^2=q$ upon summation. Deleting both preserves even crossing size and strictly lowers $J$. There are only eight distinct odd columns on four rows. Using all eight costs $e=16$, $o=8$ and $a=0$, hence the full budget. This matrix, called $Q$, consists of every leaf and every triple once.
+
+For a general pair we give a finite test for the other reduced matrices in Sect.~13. Whenever these vanish too, only $L$ and $Q$ remain. To evaluate $Q$, assign labels $b_1,\ldots,b_4$ to the four triples. The corresponding leaves have labels $s+b_i$, where $s=\sum b_i$. These eight labels are the images of the eight odd vectors of $\F^4$ under a linear map, equivalently all values of an affine map $\F^3\to G$. The four unit vectors form an affine basis. If the map is injective its weight is $1+c$ exactly when its image contains zero. Otherwise its product of signs is one. Consequently
+\[
+      \Delta Z_{f,c}(Q)=-2688 q^4 X,\qquad
+      X=\Delta\nu_{\rm aff}+c\Delta\nu,                       \tag{7}
+\]
+using $2\cdot8\cdot168=2688$.
+
+\newpage
+\hd{10. Turning the quotients back into cycles}
+Every surviving grouped diagram has $J=j$. Its $e$ crossings are single edges, its odd rows must be paired within the rows, and its odd columns paired within the columns. There is no room for loops, parallel edges or other vertices. All four diagrams are connected. In each, the odd rows admit just one pairing once the role of the distinguished row is fixed. For $L$ pair the new row to one of the three odd old rows and pair the others together. The eight odd columns have 105 matchings.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Type & Edges & Quartic vertices $r$ & Factor $p$ & Good choices & $E$\\
+\midrule
+$B_{15}$ &15&4& $1/48$ &78&3\,744\\
+$B_*$ &19&7& $1/4$ &1\,976&94\,848\\
+$Q$ &20&8& $1/24$ &5\,928&284\,544\\
+$L$ &20&7& $1/2$ &1\,976&94\,848\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $p$ is the reciprocal of the order of the group acting on the 105 matchings, retaining the prescribed crossings, the colors and the row pairing. At 15 this order is $2\cdot3!\,2!\,2!$, from the interchangeable two rows and equal leaves. At 19 one may swap the two small rows or the two equal leaves. For $Q$ every row permutation extends uniquely. For $L$ the new row and its partner are fixed, leaving the other two small rows interchangeable. Orbit-stabilizer therefore gives weight $1/|\operatorname{Aut}|$ on each final colored graph, even when a matching breaks a symmetry.
+
+Let $E$ count the unoriented Euler tours summed over the 105 labelled matchings for the displayed fixed row choice. To compute it, leave the eight matching ends free. At each quartic vertex pair the four half-edges in any of three ways. Bivalent vertices are forced. A choice is good exactly when no closed circuit has formed. The remaining four open paths can be joined into one circuit in $2^3\cdot3!=48$ ways. The good counts in the table follow from the following finite rule, also checked by a second enumeration in \file{nineteen.py}.
+\[
+\begin{array}{l}
+ \text{For each of the }3^r\text{ choices, start with one class per edge or free stub.}\\
+ \text{For each local pair, join its classes. Reject if the classes were equal.}\\
+ \text{Count each unrejected choice once.}
+\end{array}
+\]
+In $Q$ first choose the pairing at one triple. Its three choices turn the remaining computation into that for $B_*$, up to bivalent subdivisions. Subdividing the edge to the distinguished leaf of $B_*$ gives $L$. These give independent checks of the last two counts.
+
+Each tour gives $2j$ rooted directed sequences, cancelling the normalization of the simple cycle sum. A quartic vertex is visited twice, of partition weight $-1$. Hence
+\[
+       \Delta b_j=-\tfrac12\sum_{\rm types}p(-1)^r E\,\Delta Z_{f,c}.
+\]
+This proves (1) and more generally gives $\Delta b_{20}=7\,967\,232\,q^4(2X-Y)$ whenever only $Q,L$ contribute.
+
+\newpage
+\hd{11. The energy on the full set of spins}
+The energy coefficients are homogeneous polynomials by the analytic perturbation expansion at the nondegenerate vacuum. Switching acts by conjugation by local $Z_v$ operators, and permutations just relabel spins. We give the coefficient at the first surviving degree without any random deletion of vertices.
+
+First replace the signed couplings by independent variables $z_e$. For a simple edge set $F$, let $w(F)$ be the coefficient of $\prod_{e\in F} z_e$ in the ground energy, with the interaction written $-\sum z_e X_uX_v$. Only square-free terms can give one of our surviving simple quotients. Writing the polynomial as a sum of injective subgraph sums divided by automorphism orders, then applying Sect.~4, gives the following weight for each surviving labelled quotient $H$:
+\[
+      W(H)=\sum_{\text{splittings }s}(-1)^{|s|} w(H_s).         \tag{8}
+\]
+At a quartic vertex either keep it or split it according to one of the three pairings into two bivalent vertices. The integer $|s|$ counts split vertices. There are no other refinements into positive even degrees. For the normalization, one may label the edge occurrences first, counting each square-free monomial in all $j!$ orders and dividing by $j!$. Partitions of the incident half-edges recover precisely the splittings in (8). Removing the labels leaves the same $1/|\operatorname{Aut}|$ as in Sect.~10. Disconnected refinements are included.
+
+\smh{A time-ordered product.}
+Write $|0\rangle$ for the vacuum and take the coefficient of the indicated monomial in
+\[
+      -\lim_{T_0\to\infty}T_0^{-1}\log\langle 0|e^{-T_0 H}|0\rangle.
+\]
+The finite matrix at zero coupling has a simple eigenvalue separated by a gap of one. In a small complex neighborhood its isolated eigenvalue and spectral projection are analytic. Factoring out the ground exponential gives a nonzero analytic amplitude near one and an exponentially small remainder, uniformly on a smaller neighborhood by the spectral contour formula. This justifies coefficient extraction before the limit.
+
+For the amplitude, expand the exponential by ordered insertions of the interactions. A term using each edge once integrates over one time $t_e\in[0,T_0]$ per edge. Ordering these times gives the usual simplices, covering the cube once. At a site with an odd number of flips the vacuum amplitude is zero. With times $s_1<\cdots<s_{2d}$ the factor is
+\[
+         M_{2d}=\exp\big(-\textstyle\sum_{i=1}^d(s_{2i}-s_{2i-1})\big).
+\]
+Indeed the spin has unit excitation energy exactly between successive odd and even flips. The total amplitude is the product of these site factors.
+
+\newpage
+\hd{12. Why the sign survives and how to compute the mass}
+The logarithm expands over partitions of the edges, with weight $(-1)^{b-1}(b-1)!$ for $b$ blocks. Each block uses its own vacuum amplitude. A partition with more than one block and nonzero contribution before splitting has a quartic vertex meeting two blocks in two edges each, by connectivity. Keeping that vertex and splitting it along those blocks give identical factors with opposite signs in (8). The other two splittings give zero. A partition having an odd incidence at a site cannot be rescued by splitting it. Only the one-block partition survives.
+
+At a quartic vertex the effective factor for ordered times is
+\[
+ M_4-\sum_{\rm three\ pairings}M_2M_2
+    =-2e^{-[(s_4-s_1)+(s_3-s_2)]}.
+\]
+The adjacent pairing cancels $M_4$. The two other pairings give identical terms. For an edge order $\pi$ write $S_i$ for its first $i$ edges. Set
+\[
+ l(S)=\sum_v\min\big(d_S(v),d_H(v)-d_S(v)\big),\qquad
+ R(H)=\sum_{\pi}\prod_{i=1}^{j-1}l(S_i)^{-1}.
+\]
+Each gap in the ordered times therefore has exponential rate $l(S_i)>0$ by connectivity. The integral over the initial time gives the available translation interval. Dividing by $T_0$ and passing to the limit, dominated convergence gives the product of reciprocal rates. Including the sign before the logarithm gives $W(H)=-(-2)^r R(H)$.
+
+Write $R_D$ for the sum of $R(H)$ over the 105 matchings of diagram $D$. The same factors $p$ as in Sect.~10 give
+\[
+\begin{aligned}
+  \Delta e_{15}&=-(R_{B_{15}}/3)\,\Delta I_c,\\
+  \Delta e_{19}&=-1536 R_{B_*}\,q^4\,\Delta\Lambda_c,\\
+  \Delta e_{20}&=q^4(CX-L_0Y),\qquad
+       C=28672R_Q,\quad L_0=21504R_L .
+\end{aligned}                                                      \tag{9}
+\]
+The last line assumes only the two surviving diagrams of Sect.~9. In particular it applies to the third line of Theorem~\ref{main}. This proves the assertions at 15 and 19, since $b_j$ and $e_j$ are themselves invariants of degree at most $j$.
+
+For reproducibility, use $F(\emptyset)=1$ and $F(S)=\sum_{e\in S}F(S\setminus\{e\})/l(S)$ on nonempty proper prefixes. Then $R(H)=\sum_{e}F(E\setminus\{e\})$. The implementation in \file{mass.py} joins two half orders, cancelling one central denominator for even size. It gives
+\[
+ C=\frac{3815639794998035389}{4837294080},\qquad
+ L_0=\frac{355825567607894349343}{330225942528}.
+\]
+Thus $0<C<L_0$. Sections~19 and 20 also prove the sufficient bound $C<2L_0$ analytically. The two tests at 20 are independent linear forms in $X,Y$. Simultaneous equality of the two coefficients forces $X=Y=0$ and then all the invariant polynomials agree through 20.
+
+\newpage
+\hd{13. A finite test beyond flat magnitudes}
+Suppose the records $\mathcal R$ and the scalars $\Lambda_c$ agree. This section gives a sufficient test for using the two-term formulas at 20 without a flatness assumption. Use the grouped sums of Sect.~8 and remove the short rows and columns as in Sect.~9. For four rows, even $e,o$, $o\ge8$, and $J=20$, the only possibilities are
+\[
+    (e,o)=(12,12),(14,10),(14,8),(16,8).
+\]
+Indeed the row weights are at least three. For $e=14$ they are $4,4,3,3$ or $5,3,3,3$, and for $e=16$ they must all be four.
+
+Let $d$ be the number of full columns of weight four, $t=(e-o)/2-2d$ the number of triples, and $l_i,t_i$ the numbers of leaves at $i$ and triples omitting $i$. Enumerate unordered lists of four pairs $(l_i,t_i)$ subject to
+\[
+ \sum_i t_i=t,\qquad \sum_i(l_i+t_i)=o,\qquad
+ s_i=l_i+t-t_i+d\ge3,\qquad
+ e+\tfrac12\big(o+\#\{i:s_i\text{ odd}\}\big)=20 .
+\]
+This gives 24 matrices including $Q$. Put $F_x=w_x+c$. For $z=x_1+x_2+x_3+x_4$ their exact grouped sums are
+\[
+        \sum_{z\in G}(q\ind_{z=0}+c)^d
+         \sum_{\sum x_i=z}\prod_{i=1}^4 F_{x_i}^{l_i} F_{x_i+z}^{t_i}. \tag{10}
+\]
+If all 23 sums other than $Q$ agree, Sects.~9--12 apply unchanged. The other 23 conditions have not been asserted to follow from $\mathcal R$ and $\Lambda_c$ alone.
+
+\smh{Two evaluations.}
+For the inner sum take $g_i(x)=F_x^{l_i}F_{x+z}^{t_i}$. The first method takes the unnormalized Walsh transform of each $g_i$ and sums the product with the factor $(-1)^{u\cdot z}/q$ over frequencies $u$. The second method uses
+\[
+ \sum_v\left(\sum_x g_1(x)g_2(x+v)\right)
+       \left(\sum_y g_3(y)g_4(y+v+z)\right).
+\]
+The program \file{twenty.py} compares both methods for all 24 matrices on each of the eight input tables in Sect.~15. It also checks direct summation over $8^4$ assignments on a small example. A check with that example caught an omitted phase in an earlier implementation. It is included as a regression test.
+
+\newpage
+\hd{14. Examples and a quadraticity test}
+\smh{First separation at 15.}
+The 65-vertex example of the atlas uses masks \file{0x33acff94} and \file{0x655bcbba} with $q=32$, $c=1$. Bit $a$ is $f(a)$ in increasing binary order. Their signed Walsh multisets agree. The difference in $I_1$ is $1\,006\,632\,960$, giving
+\[
+ \Delta b_{15}=-39\,258\,685\,440,\qquad
+ \Delta e_{15}=-490182014984320/81 .
+\]
+Sections~4--8 give agreement of all invariant polynomials through 14. This recovers the known cycle multiplier 39 from a separate diagram count.
+
+\smh{First separation at 19 and 20.}
+Write $G=\F^3\times\F^3$ and compare
+\[
+ f(u,v)=u\cdot v+v_1v_2v_3,\qquad f_0(u,v)=u\cdot v.
+\]
+Summing first over $u$ gives $|w_x|=8$. The triple product has odd parity on a linear three-space exactly when projection onto the $v$-coordinates is an isomorphism. There are $2^9=512$ such graphs of linear maps, each with eight translates. Thus $\Delta\nu=512$ and $\Delta\nu_{\rm aff}=4096$. For cubic minus quadratic,
+\[
+\begin{array}{c|c|r}
+ \text{order of graph} & j & \Delta b_j\\ \hline
+ 129 &19&-68\,438\,001\,759\,289\,344\\
+ 128 &20&-3\,285\,024\,084\,445\,888\,512
+\end{array}
+\]
+The energy differences at these orders are, respectively,
+\[
+ -\frac{103975197220089772724224}{19683},\qquad
+ -\frac{158891429735912790764847104}{295245}.
+\]
+In the second line keeping only the affine term would even give the wrong sign.
+
+\smh{Detecting a quadratic reference.}
+For normalized $f$, $\nu=0$ is equivalent to algebraic degree at most two. Indeed the vanishing third difference at zero holds also for dependent triples. It says $f(x+y)+f(x)+f(y)$ is additive in one variable and hence bilinear by symmetry. Subtract the quadratic determined by its off-diagonal coefficients to leave a linear function. The converse is immediate.
+
+Every odd affine three-flat off the origin spans a four-space $W$. Its indicator is the binary sum of the indicators of two distinct linear hyperplanes of $W$ in seven unordered ways. At least seven linear hyperplanes are then odd, as the pairs are disjoint. Counting incidences and using the $q/8-1$ four-spaces through a fixed three-space gives
+\[
+ \nu_{\rm aff}\le \nu+\tfrac87(q/8-1)\nu=(q-1)\nu/7
+ \qquad (m\ge3).
+\]
+For $m=2$ both counts vanish. Hence among flat functions equality to a quadratic reference at either next coefficient alone detects quadraticity, at 19 when $c>0$ and at 20 when $c=0$.
+
+\newpage
+\hd{15. Cancellation at 257 vertices}
+This example uses $q=128$. The masks for the first pair, in the same bit convention as Sect.~14, are
+\[
+\begin{array}{ll}
+ f&\file{0x14126eba27d15d79c59fbf37f65c8cf4}\\
+ g&\file{0xbd7d4e717712e27872aa423f934b0684}.
+\end{array}
+\]
+Direct triangle counting gives equal $\mathcal R$ at $c=1$. Enumerating the $11\,811$ linear three-spaces and all their translates gives
+\[
+\begin{array}{c|rrr}
+ &\nu&T&\nu_{\rm aff}\\ \hline
+ f&5632&43008&91136\\
+ g&5888&39424&94208
+\end{array}
+\qquad
+ \Delta\Lambda_c=3584(1-c).
+\]
+At $c=1$ the two nonzero contributions cancel. At $c=0,2$ the differences in $b_{19}$ are respectively $-547\,504\,014\,074\,314\,752$ and its opposite. At $c=1$ all invariant polynomials through 19 agree. The two methods of Sect.~13 give equality in all 23 supplementary tests, so $X=-3328$, $Y=-65536$ yield
+\[
+ \begin{aligned}
+ \Delta b_{20}&=125\,925\,923\,237\,092\,392\,960,\\
+ \Delta e_{20}&=5388600863388878661135368192/295245 .
+ \end{aligned}
+\]
+These nonzero differences certify switching inequivalence. Alternatively, in either graph the unique edge contained in no negative triangle joins the two zero columns. Deleting either endpoint recovers the $c=0$ graph, already separated at 19.
+
+\smh{Changing the cancellation point.}
+Three more pairs in \file{weights.py} give the following differences. Each pair has equal $\mathcal R$ on its one-extra-column completion, satisfies the 23 tests at the indicated $c$ and first separates at 20 there.
+\[
+\begin{array}{rrrrrr}
+ c&\text{vertices}&\Delta\nu&\Delta T&X&Y\\\hline
+ 2&258&-128&3584&-2304&-49152\\
+ 4&260&64&-3584&640&40960\\
+ 8&264&32&-3584&-384&36864
+\end{array}
+\]
+The supplied masks are the reproducible witnesses. Checks use no random search. They compare the two sums of Sect.~7 using ordered triples and independently using reduced echelon bases. The calculation concerns a prescribed family of signed graphs. It does not establish equality of the entire negative cycle vector for these pairs.
+
+\newpage
+\hd{16. Energy separates equal cycle counts at the same order}
+\begin{theorem}\label{energy-separation}
+For every $n=512\cdot 4^k$, $k\ge0$, there are two signings of $K_n$ for which all switching and permutation invariant polynomials through degree 19 agree. The negative cycle counts through length 20 still agree, whereas the undiluted ground energies first differ at order 20.
+\end{theorem}
+\begin{proof}
+For the base pair take $G=\F^4\times\F^4$, $q=256$, $c=0$. Use $f(u,v)=u\cdot P(v)$ and $g(u,v)=u\cdot R(v)$. Identify the four bits with integers $0$ to $15$ in binary, and list the images in increasing input order:
+\[
+\begin{aligned}
+ P&=(0,8,2,12,4,5,6,1,7,9,3,10,11,13,14,15),\\
+ R&=(0,11,7,1,4,8,6,5,3,9,10,14,12,2,13,15).
+\end{aligned}
+\]
+Both lists are permutations, so summing first over $u$ gives flat magnitude 16. The finite counts verified in Sect.~17 are
+\[
+\begin{array}{c|rrr}
+ &\nu&\nu_{\rm aff}&2\nu_{\rm aff}-256\nu\\\hline
+ P&46\,080&1\,458\,176&-8\,880\,128\\
+ R&46\,592&1\,523\,712&-8\,880\,128
+\end{array}
+\]
+By Theorem~\ref{main} all invariant polynomials through degree 19 agree. At 20 we have $X=-2^{16}$ and $Y=-2^{17}$. Thus
+\[
+ \boxed{\Delta b_{20}=0,\qquad
+ \Delta e_{20}=2^{48}(2L_0-C)
+       =\frac{113540679651076578603186520064}{295245}>0.}
+\]
+
+Now add the same quadratic function $a\cdot b$ on $\F^k\times\F^k$ to both functions in disjoint variables. Walsh transforms multiply and remain flat. Put $r=4^k$. A three-space projecting to dimension less than three has even function parity since all fibers of the projection have even size and the quadratic summand always has even parity. Every odd linear three-space in the old group lifts to $r^3$ graphs of linear maps, and every odd affine one to $r^4$ graphs of affine maps. Consequently $X,Y$ both scale by $r^4$ and the energy difference by $r^8$.
+\end{proof}
+
+This example tests the information carried by the observables at one and the same order. It gives no assertion about the negative cycle counts beyond 20. In particular, it gives no new lower bound for the multiplicity of a \emph{full} vector.
+
+\newpage
+\hd{17. Checking the 512-vertex example in two ways}
+The first verification in \file{separate20.py} enumerates the $97\,155$ three-dimensional linear spaces of $\F^8$ using reduced echelon bases. Marking covered points avoids repetitions among the $32$ cosets per space. This checks $3\,108\,960$ affine flats directly.
+
+\smh{A shorter calculation on 16 points.}
+Consider $f(u,v)=u\cdot P(v)+h(v)$ with $h(0)=0$. For a permutation $P$ fixing zero, call a four-point affine plane admissible if its four $P$-values add to zero. Count the admissible linear and affine planes as $a,b$ respectively. For a linear three-space $V$ in $\F^4$, require that all seven planes in $V$ missing zero be admissible. Let $l$ be the sum of $\prod_{v\in V}(-1)^{h(v)}$ over the qualifying $V$. For an affine three-flat require admissibility of all fourteen constituent planes and denote the corresponding signed sum by $s$.
+
+Summing signs over maps from $\F^3$, first in the $u$-coordinate, gives
+\[
+ \begin{aligned}
+  256^3-336\nu &=16^3(106+42a+168l),\\
+  256^4-2688\nu_{\rm aff} &=16^4(16\cdot106+168b+1344s).
+ \end{aligned}
+\]
+Indeed for linear maps the $u$-sum enforces vanishing of the sum of $P(v)$ on each input plane where a nonzero linear functional is one. For affine maps the independent translation variable also enforces vanishing of the total, so both halves of each cut are tested. Projection onto the $v$-coordinate of rank at most one passes automatically, because the tested sums have even multiplicities. There are $1+7\cdot15=106$ such linear maps and sixteen times as many affine ones. At rank two the condition is admissibility of the image plane, with $7\cdot6$ onto linear maps and four times that many onto affine maps per plane. At rank three we get the stated plane tests and 168 or 1344 choices. Lower ranks have even $h$-multiplicity. This proves both formulas.
+
+For the two permutations in Sect.~16 the tuples $(a,b,l,s)$ are $(5,24,0,0)$ and $(4,8,0,0)$. One may check these using just the 35 linear planes, 140 affine planes, 15 linear three-spaces and 30 affine three-flats of $\F^4$.
+
+The code also gives a second 512-vertex pair with an offset $h$, and an 8192-vertex example using the identity permutation and two different offsets on six bits. These provide checks of both the projection and lifting calculations.
+
+\newpage
+\hd{18. Further examples and replication}
+At $q=128$ the two terms of $\Lambda_c$ vary separately. With $v$ given by the low four bits and $u$ by the high three, set $f(u,v)=u\cdot p(v)+h(v)$,
+\[
+        p=(0,1,4,4,2,3,5,7,3,5,0,6,6,2,1,7).
+\]
+Use $h=0$ or the 16-bit table $9696$ in decimal. The star records agree, and both have $\nu=5888$, yet $T=38912$ and $47104$. The additional examples in \file{weights.txt} include a pair whose $\Delta\Lambda_c$ changes sign between $c=1$ and $c=2$.
+
+\smh{Products.}
+The two ordered triple sums $A_0=q^3-336\nu$ and $B_0=q^2\sum_tD(t)-48T$ of Sect.~7 multiply separately when functions on disjoint variables are added. This follows by separating the variables in the products defining $P$ and $D$. Equality of star records persists under taking a common direct summand. Indeed the Walsh values and each $U_j$ multiply coordinatewise. Conversely the multiset of Walsh values and the collection of the $U_j$ sequences determine the stars. For each nonzero column, the signed counts on the distinct Walsh levels follow by the Vandermonde equations, and the unsigned counts are known. The zero label is recognized by $U_0(0)=q$. Section~3 then gives the stars. For nonlinear functions the direct sums stay nonlinear.
+
+One common 64-label summand with table \file{0xd424a50325c4f464} has $A_0=25600$, $B_0=179200$. Thus the value of $c$ solving $2c\Delta A_0+\Delta B_0=0$ is multiplied by seven. The script gives examples on 16\,388 and 16\,400 vertices. The checks for these larger examples concern agreement through degree 19 only.
+
+\smh{Guide to the files.}
+The companion atlas, especially its all-positive completion and Theorem S.24, records the earlier cycle identities. See \file{spin.pdf} for the Hamiltonian, \file{readout.pdf} for local data, and \file{../ORIGINS.md} for the author's idea of connecting arithmetic mixed differences to quantum perturbation theory. The subsequent derivations and computations were developed with AI assistance. They are discussion drafts.
+
+Run \file{python -B check.py --higher} from the parent directory for five exact checks. The small diagrams in \file{mass.py} compare (8) directly with the spin-basis eigenvalue recursion in \file{spin.py}. The largest examples use the proven reductions to smaller sums. They do not enumerate all signings, diagonalize exponentially large matrices or enumerate the cycles of a 512-vertex graph.
+
+\newpage
+\hd{19. An analytic check of the energy separation}
+Here we prove $C<2L_0$ directly. This makes the strict separation in Sect.~16 independent of the large rational evaluation in Sect.~12. It suffices to show
+\[
+                             2R_Q<3R_L.                       \tag{11}
+\]
+Let $K(t)=e^{-|t|}$ and let $K_i$ denote its $i$-fold convolution on the real line. Direct integration on the intervals separated by $0,t$ gives, with $d=|t|$,
+\[
+ K_2(t)=e^{-d}p(d),\qquad K_3(t)=\tfrac12e^{-d}q_0(d),
+ \qquad p(d)=1+d,\quad q_0(d)=d^2+3d+3.
+\]
+
+In $Q$ distinguish the triple column missing row 3. Fix a column matching and anchor its edge at this triple at time $z_0=0$. The mass $R(H)$ is the integral of the positive site factors in Sect.~12 over the other edge times on $\R$, omitting the constants $-2$. Indeed fixing one time in each ordered region leaves the successive gaps with Jacobian one.
+
+Keep all other times fixed except the three times $t_i$ on the crossings to rows $i=0,1,2$. The row factor as a function of $t_i$ is a constant times $K(t_i-m_i)$, where $m_i$ is the median of the other three times at this row. This follows by writing its exponent as the sum of the two largest times minus the two smallest. The constants are common in the following comparison.
+
+At the distinguished column the positive quartic factor is the minimum over the three pairings of the products of $K$ on the two time differences. In particular the integral over the three free times is at most
+\[
+       \min_i A_i,\qquad
+       A_i=K_2(u_i)K_3(v_i),\quad
+       u_i=|z_0-m_i|,\quad v_i=|m_j-m_k|,
+       \quad \{i,j,k\}=\{0,1,2\}.
+\]
+Pair the stub to row $i$ to see the bound. For the diagram $L$ with its extra row attached to $i$, rows $j,k$ now share a single edge time. The chain from row $i$ to the anchored edge has two intermediate bivalent vertices. The integral over these same three degrees of freedom is exactly
+\[
+                         B_i=K_3(u_i)K_2(v_i).
+\]
+We prove $\sum_i B_i>2\min_i A_i$ below. Integration against the remaining factors and summation over all column matchings gives (11). Each choice of $i$ gives the same total $R_L$ by a row permutation. All integrals converge by the gap formula of Sect.~12.
+
+\newpage
+\hd{20. A four-time inequality}
+Let $r(t)=q_0(t)/p(t)=t+2+1/(t+1)$ for $t\ge0$. This function is increasing, is 1-Lipschitz, and satisfies $r(0)=3$. Since $B_i/A_i=r(u_i)/r(v_i)$, it suffices in particular to show $\sum r(u_i)/r(v_i)>2$ whenever we use the ratio argument.
+
+Order the four times $z_0,m_0,m_1,m_2$ and call the successive gaps $x,y,z$. Reflection lets us place $z_0$ first or second, allowing ties. In the first case the distance pairs are
+\[
+     (x,z),\quad (x+y,y+z),\quad(x+y+z,y).
+\]
+The last two ratios sum to at least $r(y)/r(y+z)+r(y+z)/r(y)\ge2$. The first is positive.
+
+In the second case label the pairs $1,2,3$ in this order:
+\[
+     (x,z),\quad (y,x+y+z),\quad (y+z,x+y).
+\]
+Suppose first that $x\ge z$ and put $d=x-z$. Then
+\[
+ \frac{r(x)}{r(z)}+\frac{r(y+z)}{r(x+y)}
+ \ \ge\ 1+\frac{d(1-1/((x+1)(z+1)))}{r(x)}
+             +1-\frac{d}{r(x)}
+ \ >\ 2-\frac1{r(x)}.
+\]
+The remaining ratio is at least $3/(3+x+z)\ge1/r(x)$.
+
+For $z=x+d$ with $d\ge0$, compare directly to $2A_3$. Multiply $\sum B_i-2A_3$ by $2e^{x+2y+z}$. This gives
+\[
+ \begin{aligned}
+   e^{2y}q_0(x)p(z)&+q_0(y)p(x+y+z)+q_0(y+z)p(x+y)\\
+                   &-2p(y+z)q_0(x+y).
+ \end{aligned}
+\]
+Replacing the exponential by $1+2y+2y^2$ gives the lower bound
+\[
+\begin{aligned}
+    &3+6x+(3+2x+x^2)d+(1+x)d^2\\
+ {}+{}&y\{6+10x+5x^2+2x^3+(8+6x+2x^2)d+d^2\}\\
+ {}+{}&y^2\{6+11x+8x^2+2x^3+(7+6x+2x^2)d\}>0 .
+\end{aligned}
+\]
+This proves the four-time inequality in every case. Together with Sect.~19 it yields $0<C<2L_0$ without evaluating any of the individual masses.
+
+\smh{Scope of the calculation.}
+The plane counts for the two explicit permutations in Sect.~16 require only finite sums on sixteen points. The large rational coefficients and the full subspace enumerations provide separate checks of the values and signs.
+
+\end{document}
