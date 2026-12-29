@@ -121,6 +121,12 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 [十分条件を9にした証明](hamilton/nine.md)では、閉路がどの頂点でも2辺を使うことに着目し、辺の両端の次数に応じて削除確率を変えた。各次数での二つの項の差をそろえる重みは、望遠和から導く。残った道を新しい辺で閉じて標準基底を作る部分は前稿と共通である。この改良の導出と検査、執筆にも AI を使用した。
 
+## 三つの直交性とイジング鎖
+
+柴原が提案した二段階の考え方を、[横磁場イジング鎖と閉路の符号](hamilton/chain.md)で三通りに使った。まず閉路の差に指標を掛けて平均し、符号がそろう場合を残す。次に反周期境界条件の周波数で平均し、環の長さの倍数を残す。最後に円分体の自己同型を指標で重み付けし、長い環から順に個数を取り出す。最後の操作で短い環からの寄与が消える理由と、目的の係数が零にならない理由を[証明の第16〜17節](hamilton/chain.pdf#page=16)に分けて記した。
+
+予想6.1を身近な量子力学の具体例で考える提案と、摂動論と算術的差分をつなぐ発想は柴原による。辺スピンからイジング鎖への帰着、確率の対数比とエネルギー差の積分式、復元定理、大小が逆転するグラフの構成、証明と検算には AI が参加した。有限イジング鎖の解や数論で用いる既知の定理は[出典一覧](hamilton/chain.pdf#page=20)に記した。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

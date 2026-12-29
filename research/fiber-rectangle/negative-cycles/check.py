@@ -163,6 +163,7 @@ def main():
         compare(HAM, "ten", PY + ["ten.py"])
         compare(HAM, "nine", PY + ["nine.py"])
         compare(HAM, "fixed", PY + ["fixed.py"])
+        compare(HAM, "chain", PY + ["chain.py"])
     if opt.sparse or opt.all:
         compare(HAM, "sparse", PY + ["sparse.py"])
     if opt.readout or opt.all:
@@ -178,6 +179,7 @@ def main():
             compare(ISING, name, PY + [name + ".py"])
     if opt.page or opt.all:
         compare(HAM, "test_page", ["node", "test_page.cjs"])
+        compare(HAM, "test_chain", ["node", "test_chain.cjs"])
     if opt.cpp or opt.numeric or opt.all:
         with tempfile.TemporaryDirectory(prefix="ncv-") as td:
             if opt.cpp or opt.all:
