@@ -81,6 +81,12 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 予想6.1への応用で、指標を平均して取り出す対象を一本の閉路から二本の閉路の差が張る空間に替えました。独立公平な符号のもとでは、その次元が1増えるたびに全ハミルトン閉路が同符号になる確率は半分になります。ランダムに辺を加える過程で次数2の各頂点に対応する損失を分離し、条件付き法則での次数分布と、偏った符号で頂点切替が生む補正を計算したのが[差の空間の補論](hamilton/affine.md)です。三つ目のマッチングで二本のハミルトン閉路に同じ道を使わせる証明、確率評価、例と検算は、柴原からの応用の提案に続いて AI の助けを得て展開したものです。奇数位数の線形包についての先行研究は[同稿第19節](hamilton/affine.pdf#page=19)に挙げました。
 
+## 符号を循環する位相に広げる
+
+[ハミルトン閉路の符号に残る合同式](hamilton/tour_groups.md)は、柴原の「直交性を量子力学と摂動論の算術に結び付け、予想6.1にも使えないか」という着想に続く研究です。まず二本の閉路の差を整数で残して、どの素数で次元が落ちるかを調べました。7頂点で2、9頂点で3の例が出たことから、具体的な辺を並べ直して整数 $q$ を指定できる族を構成しました。その後、閉路に対応する演算子の位相を一つだけ変えて比較しました。辺の準位数を $r$ とすると $g=\gcd(q,r)$ が同じ位相になる確率と、摂動展開に差が出る次数の両方に現れます。
+
+閉路の差の格子、具体的なグラフ族、接合の証明、この多体ハミルトニアンの選択、整数計算と原稿は今回の AI 支援による展開です。最初の直交性と標準基底の発想の帰属と、後から行った具体化を区別して記録します。全ての議論が完成当初から分かっていたという趣旨ではありません。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

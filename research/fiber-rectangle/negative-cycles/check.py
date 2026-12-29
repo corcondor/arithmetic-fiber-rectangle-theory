@@ -63,6 +63,7 @@ def cpp(tmp, group, flags):
               "tours": [(HAM, "reconnect"), (HAM, "exceptions"), (HAM, "low")],
               "dirac": [(HAM, "dirac")],
               "pentagons": [(HAM, "pentagons")],
+              "lattice": [(HAM, "tour_lattice")],
               "hosts": [(HAM, "dense"), (HAM, "multipartite"), (HAM, "two_cliques")],
               "trees": [(TREES, "check_short"), (TREES, "response")],
               "invariants": [(ISING, "separation"), (ISING, "shortlist"), (ISING, "scalar")]}
@@ -77,6 +78,9 @@ def cpp(tmp, group, flags):
             subprocess.run(command, cwd=d, check=True)
             args = [str(ATLAS / "results")] if stem in ("response", "separation", "shortlist", "scalar") else []
             compare(d, stem, [str(exe), *args])
+            if stem == "tour_lattice":
+                compare(HAM, "tour_groups", PY + ["tour_groups.py"])
+                compare(HAM, "tour_energy", PY + ["tour_energy.py"])
             if stem == "pentagons":
                 compare(HAM, "pentagon_spin", PY + ["pentagon_spin.py"])
             if stem == "dirac":
@@ -121,7 +125,7 @@ def main():
     parser.add_argument("--spin", action="store_true", help="spin, tails and invariant checks")
     parser.add_argument("--page", action="store_true", help="test the HTML logic with Node.js")
     parser.add_argument("--numeric", action="store_true", help="regenerate the numeric CSVs (NumPy)")
-    parser.add_argument("--cpp", nargs="?", const="all", choices=("counts", "hosts", "trees", "invariants", "tours", "dirac", "pentagons", "all"))
+    parser.add_argument("--cpp", nargs="?", const="all", choices=("counts", "hosts", "trees", "invariants", "tours", "dirac", "pentagons", "lattice", "all"))
     parser.add_argument("--cxxflag", action="append", default=[], help="repeat for each compiler option")
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")

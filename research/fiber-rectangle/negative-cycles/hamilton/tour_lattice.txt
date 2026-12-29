@@ -1,0 +1,11 @@
+n 3 total 4 Hamiltonian 1 tours 1
+n 4 total 11 Hamiltonian 3 tours 5
+n 5 total 34 Hamiltonian 8 tours 29
+n 6 total 156 Hamiltonian 48 tours 308
+n 7 total 1044 Hamiltonian 383 tours 4966
+  nonunit 2 count 1 variable 1 example 1693112 rational rank m-n 1 first 1693112
+n 8 total 12346 Hamiltonian 6196 tours 166693
+  nonunit 2 count 15 variable 5 example 15054720 rational rank m-n 5 first 15054720 33150624 49657728 108701104 117290880
+n 9 total 274668 Hamiltonian 177083 tours 12576966
+  nonunit 2 count 228 variable 66 example 6382996256 rational rank m-n 67 first 4059785984 4067092512 6382996256 7409966592 8268369992
+  nonunit 3 count 1 variable 1 example 10626984704 rational rank m-n 1 first 10626984704
