@@ -145,6 +145,12 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 向き付け、完全マッチングと回転には Glebov–Krivelevich の研究、エントロピーには Radhakrishnan の研究を参照した。存在を条件とする場合の切断位置の選び方、閉路本数から辺の使用率を得る計算、負辺数の分布と二つの判定条件の導出、執筆と検査には AI が参加した。[典拠と範囲](hamilton/growth.pdf#page=20)を参照。
 
+## 元の $h(t)$ による長い閉路の復元
+
+[長い負閉路の割合を復元する稿](hamilton/longcycles.md)で使う $h(t)$ は、柴原が旧稿で同じ負閉路数ベクトルを持つ例を区別するために提案した度数表そのものである。柴原はクロネッカーのデルタと基底の取り出し方の両方を提案し、量子力学の具体例、摂動と算術の関係、予想6.1に応用できるかを問うた。先生の助言で短くなった木の証明には、[その稿](h_supplement/trees.pdf)で謝辞を記した。
+
+ここでの役割は逆向きである。頂点ごとの負三角形数を与えて長い閉路をどこまで予測できるかを調べた。円周の二点の交換で二つの長方形の積を得る計算、単純閉路と量子トレースを結ぶ補正、最大誤差、極限曲線の混合差分、同じ度数表で固定長の割合に差が残る反例の導出、検算と執筆には AI が参加した。有限の整数ベクトルの復元や第5.5節の比の決着は主張しない。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

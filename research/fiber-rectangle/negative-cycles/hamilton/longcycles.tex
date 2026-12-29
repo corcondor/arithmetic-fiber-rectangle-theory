@@ -1,0 +1,620 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Long simple cycles from local triangle counts}
+\newcommand{\longtitle}{What local triangle counts determine}
+\hypersetup{pdftitle={Long simple cycles from local triangle counts},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ext}{\partial}
+\newcommand{\indep}{\alpha_{\rm ind}}
+\newcommand{\ok}{\mathcal P}
+\newcommand{\event}{\mathcal H}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\dd}{\bar d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widehat u}
+\newcommand{\af}{\alpha}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cyc}{\mathcal C}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+\intro{In a signed complete graph let $h(t)$ count the vertices lying on exactly $t$ negative triangles. From this histogram alone we recover, up to vanishing absolute error, the fraction of negative simple cycles of every growing length, including Hamilton cycles. A correction for sampling distinct vertices relates the answer to a quantum trace.}
+
+\hd{1. The reconstruction formula}
+
+For a signing of $K_n$ write $b_k$ for the number of negative simple $k$-cycles. Count a cycle once, regardless of starting point and orientation. Set
+\[
+    N_k=\binom nk (k-1)!/2,\quad
+    \mu_k=1-2b_k/N_k,\quad B=\binom{n-1}2,\quad
+    h(t)=\#\{i:t_i=t\}
+\]
+where $t_i$ is the number of negative triangles containing $i$. Thus $\mu_k$ is the mean cycle sign and $3b_3=\sum_t t h(t)$. Use $\sigma=\sgn(\mu_3)$, taking $+1$ at a tie. Define
+\[
+ w_t=\min\{1,1-\sigma(1-2t/B)\},\quad
+ f(x)=(1-x)\ee^x,\quad
+ \Phi_h(s)=\prod_{t:\,h(t)>0} f(sw_t)^{h(t)},\quad 0\le s\le1.
+\]
+\begin{theorem}\label{hist}
+Uniformly over all signings as $k\to\infty$, $k\le n$,
+\[
+  \boxed{\quad\mu_k=\sigma^k
+         \exp\left(-\frac{k(1-|\mu_3|)}3\right)\Phi_h(k/n)+o(1).\quad}
+\]
+In particular if two signings on $K_n$ have the same $h$, the difference of their negative fractions tends to zero uniformly on $L_n\le k\le n$ for every $L_n\to\infty$. For each fixed $k\ge4$ this conclusion can fail.
+\end{theorem}
+
+Only $h$ and $k$ are needed. Even $n$ is the sum of the entries of $h$. The error concerns a fraction. It can exceed the spacing $1/N_k$ between possible fractions. The conclusion does not give exact integer recovery or settle the counting ratio for switching classes.
+
+\pg{2. A trace, a rectangle and a sharp error}{trace}
+
+Let $S$ be the signed adjacency matrix with zero diagonal and put $A=S/(n-1)$. The trace below is the ordinary trace, without a factor $1/n$. Write $D=1-\mu_4=2b_4/N_4$ for $n\ge4$.
+\begin{theorem}\label{trace}
+Uniformly for $3\le k\le n$ as $n\to\infty$,
+\[
+             \mu_k=\Tr(A^k)\,\Phi_h(k/n)+o(1).
+\]
+If $k\to\infty$, then
+\[
+            \mu_k=\sigma^k\exp(-kD/4)\,\Phi_h(k/n)+o(1).
+\]
+In particular if $k\to\infty$ and $k=o(n)$, the factor $\Phi_h$ may be omitted in this last formula.
+\end{theorem}
+
+One should omit this factor in the sublinear range only in the sense of the displayed additive approximation. It need not itself tend to one when the leading term tends to zero.
+
+\begin{theorem}\label{error}
+For $3\le k\le n$ with $k/n\to s\in[0,1]$,
+\[
+ \lim_{n\to\infty}\ \sup_{S}
+      |\mu_k-\Tr(A^k)|
+       =\max_{j=0,1,2,\ldots}\{\ee^{-js}-(1-s)^j\}=:\mathcal E(s),
+\]
+where the term at $j=0$ is zero. In particular $\mathcal E(0)=0$ and $\mathcal E(1)=1/\ee$. The largest error over all lengths and all signings tends to $1/\ee$. For negative fractions the corresponding largest error tends to $1/(2\ee)$.
+\end{theorem}
+
+\smh{Quantum measurement.} With $\hbar=1$ use the finite Hamiltonian $A$ and $U(z)=\exp(-\mathrm i z A)$. Its trace satisfies $\mathrm i^k(\Tr U)^{(k)}(0)=\Tr A^k$. Local third derivatives determine $h$ by
+\[
+    \mathrm i^3 U_{ii}^{(3)}(0)=(A^3)_{ii}
+        =\frac{2(B-2t_i)}{(n-1)^3}.
+\]
+Each triangle through $i$ appears in two directions. This is an identity for amplitudes. Taking absolute squares first would change the observable.
+
+\pg{3. A formulation with edge means}{means}
+
+We prove the formulas also for symmetric real edge means $W_{ij}\in[-1,1]$, with zero diagonal. Put $A=W/(n-1)$ and let $\mu_k$ be the average of the product of these entries around a uniform simple cycle, using the entries of $W$ before normalization. Equivalently give edges independent signs of the indicated means and average over those signs too.
+
+Define $m_i$ as the mean of the triangle products through $i$. In a deterministic signing $m_i=1-2t_i/B$. We have $n^{-1}\sum_i m_i=\mu_3$. Use
+\[
+      w_i=\min(1,1-\sigma m_i),\qquad
+      \Phi(s)=\prod_i f(sw_i).
+\]
+In the deterministic case this is exactly $\Phi_h$. The distinction between $w_i$ indexed by vertices here and $w_t$ indexed by histogram bins on page 1 is only one of indexing.
+
+\smh{An auxiliary switch.} Over $\delta\in\{-1,1\}$ and $x_i\in\{-1,1\}$ choose a minimizer of
+\[
+     R=\sum_{i<j} r_{ij},\qquad
+     r_{ij}=\frac{1-\delta x_i x_j W_{ij}}2 .
+\]
+Write $W'_{ij}=1-2r_{ij}$ off the diagonal, with diagonal zero for $W'$ and $r$. Put
+\[
+ N=\binom n2,\quad \Lambda=2R/(n-1),\quad
+ u_i=\frac2{n-1}\sum_{j\ne i}r_{ij},\quad v_i=2u_i-u_i^2 .
+\]
+Then $R/N=\Lambda/n$, $\sum_i u_i=2\Lambda$, and $0\le u_i\le1$ since flipping one $x_i$ cannot help. Thus $0\le v_i\le1$. A simple cycle product changes by $\delta^k$ under this transformation. The same is true of the trace of the $k$th power.
+
+This minimization is a device in the proof. Evaluating Theorem \ref{hist} needs no minimizing switch. Sections 4--6 control the case of many negative rectangles. Sections 7--14 give the correction when $k\Lambda/n$ is bounded. Throughout, a uniformly small error can be proved by taking arbitrary convergent subsequences of the bounded parameters.
+
+\pg{4. Four distinct vertices suffice}{rectangle}
+
+For distinct $a,b,j,l$ consider the product
+\[
+                 W_{aj} W_{bj} W_{al} W_{bl}.
+\]
+It is the product on a four-cycle. When $S_{ij}=(-1)^{g(i,j)}$ it is $(-1)^{g(a,j)+g(b,j)+g(a,l)+g(b,l)}$. This is a mixed difference modulo two in the two label coordinates. Its mean over ordered distinct labels is $\mu_4$. No repeated indices are used.
+
+\begin{lemma}\label{defect}
+For every $n\ge4$ we have $R/N\le D\le8R/N$.
+\end{lemma}
+\begin{proof}
+For the upper bound switch to $W'$. Use $1-\prod_{i=1}^4 a_i\le\sum_i(1-a_i)$ for $a_i\in[-1,1]$. Each of the four edges is uniform.
+
+For the other direction choose an anchor $o$ uniformly. On the other vertices choose independent signs $x_i$ with means $W_{oi}$. Put $t_{ij}=x_i x_j W_{ij}$ on the edges avoiding $o$, let $\bar t$ be their average and choose $\delta=\sgn(\bar t)$ and $x_o=\delta$. The mean cost per edge avoiding $o$ in this trial is $(1-|\bar t|)/2\le(1-\bar t^2)/2$.
+
+Let $e,f$ be independent uniform edges on the remaining vertices. Choose an edge $g$ adjacent to both, distinct from both, by a rule symmetric in the vertex names. Such an edge exists also when $e=f$. The ordered pairs $e,g$ and $g,f$ are each uniform distinct adjacent pairs. As $1-ab\le(1-ac)+(1-cb)$ for $a,b,c\in[-1,1]$,
+\[
+        1-\bar t^2\le 2\,\E_{\rm adj}(1-t_{ij}t_{il}).
+\]
+On averaging over the chosen signs the product becomes $W_{oj}W_{ol}W_{ij}W_{il}$. Averaging over anchors gives exactly $\mu_4$. Thus the expected average cost off the anchor is at most $D$.
+
+At the anchor the expected cost on $oi$ is $(1-W_{oi}^2)/2\le1-|W_{oi}|$. This is at most one minus the product on any rectangle containing that edge. Average over a uniform incident edge and rectangle to get at most $D$. The minimum is at most the expected cost of this trial.
+\end{proof}
+
+Also $D\le2(1-|\mu_3|)$. Indeed a rectangle sign is the product of the signs of two triangles meeting along a diagonal. Use actual independent signs of the means $W$, multiply both triangle signs by $\sigma$ and take expectations.
+
+\pg{5. Exchanging two positions on a circle}{exchange}
+
+Consider any simple graph $F$ on the $n$ positions with maximum degree at most a fixed $d_0$. Randomly label its vertices without replacement and take the product of $W$ on its edges. Write $P(F)$ for this average. Isolated positions are harmless.
+
+\begin{lemma}\label{cancel}
+If $F$ has $m>0$ edges, there are constants $a,b>0$ depending only on $d_0$ such that, for $m$ and $n$ sufficiently large,
+\[
+    |P(F)|\le 2\exp(-a m D),\qquad
+    1-|P(F)|\ge b\min\{mD,1\}.
+\]
+\end{lemma}
+
+Choose nonisolated positions at pairwise distance at least three by successively discarding balls of radius two. There are $\Omega_{d_0}(m)$ choices since each ball has bounded size. Retain a common degree $d\ge1$ that occurs most often, and pair these positions. The closed neighborhoods of all centers are disjoint. A block is one pair of centers with its $2d$ neighbors.
+
+After uniform labelling independently swap the two center labels of each block with probability $1/2$. This preserves the uniform labelling. In one block write $A_0,A_1$ for the products of its $2d$ incident edges before and after the swap. All other edges are unchanged. Thus
+\[
+     |P(F)|\le \E\prod_{i=1}^q(1-X_i),\qquad
+     X_i=1-|A_0+A_1|/2\in[0,1],
+\]
+using any $q$ chosen blocks. With center labels $a,b$,
+\[
+    X_i\ge (1-A_0A_1)/2,\qquad
+    A_0A_1=\prod_{j\ {\rm neighbor}} W_{aj}W_{bj}.
+\]
+The first inequality uses $|x+y|\le1+xy$ on $[-1,1]$.
+
+For a cycle the two centers have two neighbors each. The last product is exactly the product of two rectangles with common first coordinate pair $a,b$. This identifies the two mixed differences in a single exchange. For a pair of tours we will also need centers of degree four. The next argument covers both.
+
+\pg{6. A bound for disjoint blocks of labels}{blocks}
+
+\begin{proof}[Proof of Lemma \ref{cancel}]
+Given $a,b$, assign independent auxiliary signs $Y_j$ with means $W_{aj}W_{bj}$ for $j\notin\{a,b\}$. Take a uniform list of $2d+1$ distinct such labels. Multiply the signs on the first $2d$ and separately on the last $2d$, calling the results $U,V$. Their product is just the product on the first and last labels. From $1-UV\le(1-U)+(1-V)$, after averaging also over $a,b$, we obtain
+\[
+                \mu:=\E X_i\ \ge\ \tfrac14 D .
+\]
+
+The blocks have size $r=2d+2$. For a fresh uniform ordered injective block, let $z_j=\E[X_i\ind_{\{j\text{ used}\}}]$. Then $\sum z_j=r\mu$ and $z_j\le r/n$. Keep $q=\Omega_{d_0}(m)$ blocks, reducing the constant so $rq\le n/(8r)$. Expose blocks in order. If the labels already used have total $z$-weight at most $\mu/2$, the conditional mean of the next $X_i$ is at least $\mu/2$. Indeed restricting a fresh block to avoid these labels loses at most their total weight before division by the avoidance probability.
+
+The $rq$ used labels form a uniform set. For $b_j=nz_j/r\in[0,1]$, $\sum b_j=n\mu$. For its sum $B'$ on the used set,
+\[
+ \E\ee^{B'}\le\left(n^{-1}\sum_j \ee^{b_j}\right)^{rq}
+       \le\exp((\ee-1)rq\mu).
+\]
+The first bound follows by averaging products without replacement, at most the power of the mean by the elementary symmetric mean inequality. Thus $\Pr(B'>n\mu/(2r))\le\exp(-\Omega_{d_0}(n\mu))$. Up to the first excessive prefix, conditional multiplication costs at most $1-\mu/2$ at each step. On the event of no crossing we get at most $(1-\mu/2)^q$ by successive conditioning. This proves the first bound.
+
+For the second let $Z=\sum_i X_i$. A pair of blocks has the law of independent blocks conditioned on disjoint labels, an event of probability $1-O_{d_0}(1/n)$. Thus $\E Z^2\le q\mu+2(q\mu)^2$. Since $1-\prod(1-X_i)\ge Z/(1+Z)$, Cauchy--Schwarz gives at least $(\E Z)^2/\E(Z+Z^2)$ in expectation for $\mu>0$. This proves the claim.
+\end{proof}
+
+\pg{7. Eliminating the high-defect case}{dense}
+
+Write $s=k/n$. Suppose first that $k\to\infty$ and $s\Lambda\to\infty$. By Lemma \ref{defect} we have $kD\to\infty$, so Lemma \ref{cancel} for a single cycle implies $\mu_k\to0$. The two exponential approximations in Theorems \ref{hist} and \ref{trace} tend to zero as well, since $D\le2(1-|\mu_3|)$ and $0\le f\le1$ on $[0,1]$.
+
+To bound the trace, let the eigenvalues of $A$ be $\lambda_i$. All lie in $[-1,1]$ by the absolute row sums. Products contributing to $\Tr A^4$ on four distinct vertices have mean $\mu_4$. Bound every other product by the all-positive value. The all-positive matrix has eigenvalues $1$ and $-1/(n-1)$, so
+\[
+   \Tr A^4\le1+(n-1)^{-3}-\frac{(n)_4}{(n-1)^4}D,
+\]
+where $(n)_j$ denotes the falling factorial. Equality holds for deterministic signs since all repeated walks of length four have product one. For $k\ge4$,
+\[
+       |\Tr A^k|\le\sum_i|\lambda_i|^k\le(\Tr A^4)^{k/4}.
+\]
+The last bound tends to zero since $k\le n$ and $kD\to\infty$.
+
+\smh{Fixed lengths.} For bounded $k\ge3$ the sum over ordered distinct labels in the trace gives $((n)_k/(n-1)^k)\mu_k$. At most $O_k(n^{k-1})$ lists have a collision, so $\Tr A^k=\mu_k+O_k(1/n)$. Also $0\le1-f(x)\le\ee x^2/2$ by integration of $-f'(x)=x\ee^x$. Thus $1-\Phi(k/n)\le\ee k^2/(2n)$ here. This proves the first formula of Theorem \ref{trace} for bounded $k$.
+
+\smh{Remaining regime.} Henceforth take $k\to\infty$ with $s\Lambda=O(1)$. In particular $\Lambda/n\to0$. We need three calculations. They concern the main eigenvalue, the distribution of rare negative incidences, and the use of the observed local triangle counts in place of a minimizing switch.
+
+\pg{8. The first two perturbation terms}{perturb}
+
+Write $A'=W'/(n-1)=A_0+E$, where $A_0=(\boldsymbol1\boldsymbol1^\top-I)/(n-1)$ and $E=-2r/(n-1)$ as a matrix. Put $z=n^{-1/2}\boldsymbol1$ and $Q=I-zz^\top$. Then
+\[
+ \|E\|^2\le\|E\|_{\rm F}^2\le4\Lambda/(n-1),\qquad
+ z^\top E z=-2\Lambda/n,\qquad \|Ez\|^2=\frac1n\sum_i u_i^2.
+\]
+The first term in the eigenvalue perturbation is the signed average at the uniform vector. The second is the squared length outside that vector divided by the original spectral gap $g=n/(n-1)$.
+
+For clarity let $\lambda$ be the largest eigenvalue of $A'$. Since $\|E\|=o(1)$ the eigenvalue near 1 is simple and $|\lambda-1|\le\|E\|$. Projecting its eigenvector onto $z$ and $z^\perp$ and eliminating the second component gives
+\[
+  \lambda=1+z^\top E z+
+     (QEz)^\top[(\lambda+1/(n-1))I-QEQ]^{-1}_{z^\perp}(QEz).
+\]
+On $z^\perp$ the inverse is $g^{-1}I+O(\|E\|)$ in operator norm, by a geometric series. Therefore
+\begin{align*}
+ \lambda
+ &=1-\frac{2\Lambda}n+
+    \frac{n-1}{n}\left(\frac{\sum_i u_i^2}n-\frac{4\Lambda^2}{n^2}\right)
+        +O((\Lambda/n)^{3/2})\\
+ &=1-\frac{B_*}n+O((\Lambda/n)^{3/2}+\Lambda/n^2),\qquad
+     B_*=2\Lambda-\sum_i u_i^2 .
+\end{align*}
+Here $0\le B_*\le2\Lambda$. The nonnegative term from $z^\perp$ can have the same order as the first correction. A single vertex with many incident negative edges is an example.
+
+For an expansion in a scalar parameter, replace $E$ by $g' E$ and read the two terms linear and quadratic in $g'$. The calculation uses the projector onto the entire orthogonal complement of a simple eigenvector. It is independent of the basis chosen in that complement. The projection that extracts a standard basis vector in the dimension argument is a different operation.
+
+\pg{9. Matching the trace to the triangle and rectangle rates}{rates}
+
+The sum of squares of all other eigenvalues of $A'$ is at most $n/(n-1)-\lambda^2=O((1+\Lambda)/n)$. For any power $j\ge3$ their total contribution in absolute value is therefore $O(((1+\Lambda)/n)^{3/2})$, uniformly in $j$. With $s\Lambda=O(1)$ and $k\to\infty$, Section 8 gives
+\[
+    \Tr A^k=\delta^k\ee^{-s B_*}+o(1).
+\]
+Indeed multiplication of the error in $\lambda$ by $k$ gives $o(1)$, and $k(B_*/n)^2=o(1)$. For the cube we have exactly
+\[
+   \Tr (A')^3=\frac{(n)_3}{(n-1)^3}\,\delta\mu_3
+                     =(1-(n-1)^{-2})\,\delta\mu_3 .
+\]
+It follows that $\delta=\sigma$ for large $n$ in this regime and
+\[
+         \frac{1-|\mu_3|}{3}
+             =B_*/n+O(((1+\Lambda)/n)^{3/2}).
+\]
+
+For the fourth power, replacing each repeated walk product by one changes the trace by $O(\Lambda/n^2)$. Indeed any nonzero repeated walk uses at most two undirected edges. Its deficit is bounded by the sum over four steps of $2r_{ij}$. Each step is uniform by symmetry among lists of the respective collision type, and the proportion of repeated lists is $O(1/n)$. Lists with adjacent equality give zero for both matrices and are omitted. Consequently
+\[
+             D/4=B_*/n+O(((1+\Lambda)/n)^{3/2}).
+\]
+Here we used the fourth-power comparison from Section 7 and $(n)_4/(n-1)^4=1+O(1/n)$. Both error terms are $o(1/k)$ in the present regime.
+
+Thus all three candidate leading factors agree to $o(1)$. They describe a trace over walks. The next step controls the restriction to distinct vertices in a simple cycle. A collision bound of order $k^2/n$ alone would stop well before linear lengths.
+
+\pg{10. Sublinear lengths and neighbors along the cycle}{short}
+
+First suppose $s=k/n\to0$, $k\to\infty$ and $s\Lambda=O(1)$. Sample the $k$ positions around the circle without replacement and independently mark each of its edges with probability $r_{ij}$ given its labels. If $Y$ is the number of marked edges then $\delta^k\mu_k=\E(-1)^Y$. Define
+\[
+          a=k\Lambda/n,\qquad b=\frac{k}{4n}\sum_i u_i^2.
+\]
+Pass to a subsequence with limits $a_0,b_0$, both finite. We claim
+\[
+          Y\ \Longrightarrow\ Y_1+2Y_2,\qquad
+          Y_1\sim\Poi(a_0-2b_0),\quad Y_2\sim\Poi(b_0)
+\]
+with independent summands. A pair of neighboring marks is the extra term specific to traversing edges in order. Its parity contribution cancels.
+
+Use a list of independent uniform labels for estimates on any fixed number of positions, setting $r_{ii}=0$. Let $R_i=\sum_j r_{ij}$, $W_0=\sum_i R_i=(n-1)\Lambda$. For one edge and for two adjacent edges respectively the mean products are
+\[
+       \frac{W_0}{n^2}=\frac ak(1-1/n),\qquad
+       \frac{\sum_i R_i^2}{n^3}=\frac bk(1-1/n)^2 .
+\]
+For a run of at least three edges, retain just the first three factors to obtain the upper bound
+\[
+       \frac1{n^4}\sum_{i,j} R_i r_{ij} R_j
+          \le W_0^2/n^4=O(k^{-2}).
+\]
+In particular, in the sample without replacement the expected number of consecutive triples of marks is $O(1/k)$. The expected number of adjacent marked pairs is $b+o(1)$, by the distinct-label estimate on the next page. On a circular binary string the number of marks minus twice the number of adjacent marked pairs is at least minus the number of consecutive marked triples, by counting marked neighbors of each mark. Hence $a_0-2b_0\ge0$.
+
+\pg{11. Factorial moments with distinct labels}{runs}
+
+Fix an integer $l\ge1$. For large $k$ a selection of $l$ positions for marked edges splits into $j$ disjoint runs, meaning maximal sequences of consecutive selected edges. The runs use disjoint vertex positions. For independent labels the run products factor. A selection with some run of three or more edges contributes $O_l(k^{-j-1})$ also for injective labels, since conditioning a fixed number of labels to be distinct costs $1+O_l(1/n)$ in an upper bound. There are $O_l(k^j)$ selections with $j$ runs.
+
+For runs of one and two edges we need a two-sided estimate. The independent-label product averaged on a collision of two specified vertex positions, with the collision indicator included, is $O_l(n^{-1} k^{-(j-1)})$. To see this, condition on the equality, which costs $1/n$ in probability. If within one run, bound that run by 1. If between two runs, discard one of these two runs. In either case the remaining $j-1$ run labels still have their independent uniform law. A union bound on collisions, then division by the distinct-label probability, gives an aggregate error $O_l(k/n+1/n)=o(1)$ over all such selections.
+
+For $a'$ single runs and $b'$ double runs, with $j=a'+b'$ and $a'+2b'=l$, the number of selections is
+\[
+              k^j/(a'!b'!)+O_l(k^{j-1}).
+\]
+Choose their initial positions and exclude overlaps or touching runs, each of which costs one free position. The preceding estimates now yield
+\[
+   \lim \E\binom Yl
+       =\sum_{a'+2b'=l}\frac{a_0^{a'}b_0^{b'}}{a'!b'!}
+       =[z^l]\exp(a_0 z+b_0 z^2).
+\]
+This is the series of $\E(1+z)^{Y_1+2Y_2}$ from Section 10. All moments converge and the proposed limit has finite exponential moments, hence is moment determinate. This proves the claim, including zero parameters. Taking the parity mean on the integers,
+\[
+         \delta^k\mu_k=\exp(-2a+4b)+o(1)=\exp(-s B_*)+o(1).
+\]
+This proof works for every such subsequence. No summation of an error depending arbitrarily on $l$ is needed.
+
+\pg{12. A bounded-degree sampling lemma}{poisson}
+
+We prepare for $s$ bounded away from zero. Consider a simple graph $F$ on $n$ positions with maximum degree bounded by a constant. Give its vertices distinct uniform labels and mark edges independently with probabilities $r_{ij}\in[0,1]$ given the labels. In this lemma the symmetric array need not come from an optimal switch. As before its diagonal is zero. Assume
+\[
+       W_0=\sum_{i,j}r_{ij}=O(n),\qquad
+       \rho=n^{-1}\max_i \sum_j r_{ij}=o(1).
+\]
+\begin{lemma}\label{light}
+If $F$ has $m$ edges, its mark count approaches $\Poi(mW_0/(n)_2)$ in total variation, uniformly for the indicated bounds.
+\end{lemma}
+\begin{proof}
+Consider the $l$th falling factorial moment for fixed $l$. There are $m^l+O_l(n^{l-1})$ ordered lists of $l$ disjoint edges. For a given such list, the weighted sum over its $2l$ labels before excluding equalities is $W_0^l$. Coincidences within one edge have zero weight. For $l\ge2$ each equality across edges costs at most
+\[
+            \sum_i R_i^2\,W_0^{l-2}\le n\rho W_0^{l-1}.
+\]
+Divide by $(n)_{2l}$. Thus the disjoint contribution is $(m W_0/(n)_2)^l+O_l(\rho+1/n)$.
+
+A list of distinct edges with an intersection has $h$ components on $v>2h$ nonisolated positions. There are $O_l(n^h)$ lists of each type since the degree is bounded. For its label sum retain a spanning tree in each component and discard the other factors. Start each tree with an edge and add its other labels one at a time. Dropping distinctness gives the bound $W_0^h(n\rho)^{v-2h}$. Divide by $(n)_v$ and sum over the lists. The result is $O_l(\rho)$.
+
+The means are bounded. Along any subsequence with convergent means, all moments converge to the Poisson moments. Convergence in distribution on the nonnegative integers to the Poisson law implies convergence in total variation by truncation. This proves the uniform assertion by subsequences. The constants in the estimates depend only on $l$, the degree bound and a bound on $W_0/n$.
+\end{proof}
+
+\pg{13. Concentration at a few labels}{centers}
+
+Keep $\Lambda=O(1)$ and assume $u_i\le1$. Sort in nonincreasing order of $u_i$. Let $F$ have degree $d\ge1$ on $sn+o(n)$ positions, degree zero on $(1-s)n+o(n)$ positions and at most a bounded degree on $o(n)$ others. Here $0\le s\le1$ may vary. Denote the mean product for $W'$ over a random injection by $P'(F)$. We will show
+\[
+ \boxed{\
+ P'(F)=
+   \exp\big\{-d s(\Lambda-\textstyle\sum_{i\le K}u_i)_+\big\}
+   \prod_{i\le K}\big[1-s+s(1-u_i)^d\big]+o(1).\
+ }\tag{1}
+\]
+Here $K\to\infty$ may grow sufficiently slowly. Choose $K^2/n\to0$ and $K$ times the proportions of exceptional degrees and the discrepancy of the degree-$d$ proportion from $s$ both tending to zero. Then $u_{K+1}\le2\Lambda/(K+1)=o(1)$.
+
+Assign the first $K$ labels to their uniform distinct positions. Except with probability $o(1)$, they avoid exceptional degrees and their closed neighborhoods are disjoint, by the bounded maximum degree and $K^2/n\to0$. Their types have the law of independent degree-$d$ indicators of probability $s$ up to $o(1)$ in total variation. Indeed compare the positions with independent uniform draws, then use the two discrepancy bounds.
+
+Expose the remaining labels in these neighborhoods. Up to $O_d(K^2/n)$ in total variation they can be replaced, for computing the center contributions, by independent uniform labels on $[n]$. This uses the probability of a repeat or of hitting one of the first $K$. For center $i$ the mean mark probability on a neighbor is then $R_i/n=(1-1/n)u_i/2$. Hence the number of marks touching the centers is approximated by a sum of independent terms. Term $i$ is zero if inactive and $\Bin(d,u_i/2)$ if active. The change to $u_i/2$ from $R_i/n$ costs $O_d(K/n)$.
+
+Only $O_d(K)$ additional edges touch the exposed neighbors. These edges, other than edges to centers, have expected total marks $O_d(K/n)$ conditional on the good center positions before drawing the noncenter labels. Their two labels are uniform distinct outside the centers. We may ignore them at a probability cost $o(1)$.
+
+\pg{14. The remaining labels and the product correction}{product}
+
+Remove the exposed positions and labels. There are $n'=n-O_d(K)$ positions left and $m'=dsn/2+o(n)$ remaining edges. Their labels are conditionally uniform. When the first $K$ labels are removed, the decrease in $W_0$ equals
+\[
+          (n-1)\sum_{i\le K}u_i+O(K^2),
+\]
+where the error corrects double counting within the first $K$. The other exposed labels are a uniform subset of the noncenters of size $O_d(K)$. The expected sum of their full row weights is $O_d(K)$, so their extra cost divided by $n$ is $o(1)$ in probability. Thus for the remaining array
+\[
+     W_0'/n'=(\Lambda-\textstyle\sum_{i\le K}u_i)_++o_{\Pr}(1).
+\]
+The positive part accounts for a possible overcount of at most $O(K^2/n)$ after scaling. The largest remaining row weight divided by $n'$ is $o(1)$. By Lemma \ref{light} the conditional law of the remaining count is within $o_{\Pr}(1)$ in total variation of
+\[
+             \Poi\big((ds/2)(\Lambda-\textstyle\sum_{i\le K}u_i)_+\big).
+\]
+The comparison law is deterministic, so this Poisson term can be taken independent of the center contributions with $o(1)$ error in total variation after averaging. Taking parity means proves (1). The full distributional conclusion will also be useful.
+
+\smh{The single cycle.} Take $d=2$ and $s=k/n$. The center factor is then $1-sv_i$. We have the identity
+\[
+ \ee^{-sB_*}\prod_{i=1}^n f(sv_i)
+ =\exp\left\{-2s\Big(\Lambda-\sum_{i\le K}u_i\Big)
+                     +s\sum_{i>K}u_i^2\right\}
+         \prod_{i\le K}(1-sv_i)\prod_{i>K} f(sv_i).
+\]
+Since $\sum_{i>K}u_i^2\le2\Lambda u_{K+1}=o(1)$, the final product is $1+o(1)$ by $1-f(x)\le\ee x^2/2$. Formula (1) therefore gives
+\[
+                  \delta^k\mu_k=\ee^{-sB_*}\prod_i f(sv_i)+o(1).
+\]
+This argument never divides by a factor that might be zero at a saturated center.
+
+\pg{15. Reading the correction from the histogram}{local}
+
+Return to a minimizing switch with $k\to\infty$ and $s\Lambda=O(1)$. By Section 9 we have $\sigma=\delta$. For vertex $i$, the transformed mean on its triangles is
+\[
+ \sigma m_i=\frac1{(n-1)(n-2)}
+           \sum_{j,l\ne i,\ j\ne l} W'_{ij} W'_{il} W'_{jl}.
+\]
+Removing the last factor changes the average by at most $4R/((n-1)(n-2))$. Replacing two distinct labels by two independent draws from the other vertices costs at most $2/(n-1)$. Thus
+\[
+      \sigma m_i=(1-u_i)^2+O((1+\Lambda)/n),
+       \qquad |w_i-v_i|=O((1+\Lambda)/n)
+\]
+uniformly. Clipping at 1 cannot increase the error. Also
+\[
+  \sum_i w_i\le n(1-|\mu_3|)\le 6\Lambda,\qquad
+  \sum_i v_i\le4\Lambda.
+\]
+For the triangle bound sum the three individual edge deficits on each triangle after switching. Since $|f'(x)|\le\ee x$ on $[0,1]$ and every factor is in $[0,1]$,
+\[
+ \left|\Phi(s)-\prod_i f(sv_i)\right|
+    \le \ee s^2\sum_i(w_i+v_i)|w_i-v_i|
+    =O\left(\frac{s^2\Lambda(1+\Lambda)}n\right)=o(1).
+\]
+If $s\to0$, both products tend to one in this regime since $s^2\Lambda=o(1)$. Section 11 then supplies the mean cycle sign. If $s$ stays bounded below, $\Lambda=O(1)$ and Section 14 applies.
+
+\begin{proof}[Conclusion of Theorems \ref{hist} and \ref{trace}, except the fixed-length example]
+These cases exhaust subsequences with bounded $s\Lambda$. Apply Section 9 to replace the leading exponential by the trace, the triangle rate or the rectangle rate, respectively. Section 7 treated bounded $k$ for the trace and divergent $s\Lambda$ for all three approximations. From an arbitrary sequence one can pass to a subsequence in one of these cases. This proves uniform additive errors. Section 19 supplies the fixed-length example.
+\end{proof}
+
+\pg{16. Limiting curves of negative fractions}{curves}
+
+Suppose $\Lambda=O(1)$. In nonincreasing order of $u_i$, pass to a subsequence on which $\Lambda\to L$ and $u_i\to a_i$ for every fixed $i$. Then
+\[
+  \sum_i a_i\le L,\qquad
+  \ell=L-\sum_i a_i\ge0,\qquad v_i^\circ=2a_i-a_i^2 .
+\]
+Indeed the contribution of edges internal to the first $K$ labels is at most $K^2$ before normalization. This gives the first inequality by taking $n\to\infty$ and then $K\to\infty$. The sum of squares past $K$ is uniformly $O(1/K)$.
+
+For any $k/n\to s\in(0,1]$ the limiting sign after removal of the global factor is
+\[
+ \begin{split}
+      \delta^k \mu_k&\longrightarrow
+             \Psi(s)=\ee^{-2\ell s}\prod_i(1-sv_i^\circ),\\
+      \delta^k \Tr A^k&\longrightarrow
+             \exp\left(-2\ell s-s\sum_i v_i^\circ\right).
+ \end{split}\tag{2}
+\]
+For the trace use $B_*\to2L-\sum a_i^2=2\ell+\sum v_i^\circ$. For the cycle use the corrected product and truncate it at $K$, bounding its omitted error by $O(1/K)$. The resulting infinite products converge, with zero permitted. If $\Lambda\to\infty$, both quantities instead tend to zero at every such $s$ by Section 7.
+
+\smh{Realization.} Conversely, any $\ell\ge0$ and summable list $0<a_i\le1$ are possible in (2). Take $K\to\infty$ slowly, $K^2/n\to0$, or use the whole list if finite. Join center $i$ negatively to $\lfloor a_i(n-K)/2\rfloor$ ordinary vertices and make all other center edges positive. The choices of targets can overlap. On the ordinary vertices add $\lfloor\ell n/2\rfloor$ negative edges of bounded degree, for instance using consecutive distance classes in a circular order, stopping in the last class. Use positive signs elsewhere.
+
+These raw row weights satisfy the bounded-mass hypotheses of Sections 8 and 13--14 directly, with global factor $+1$. No proof that the displayed switch is a minimizer is required. An overall negation supplies the odd-length reversal.
+
+\pg{17. The largest possible error}{envelope}
+
+\begin{proof}[Proof of Theorem \ref{error}]
+For $s=0$, Sections 7, 11 and 15 show that the trace itself has vanishing additive error. For $s>0$ use subsequences as in Section 16. The nonzero candidate limiting gaps are of the form
+\[
+       \ee^{-2\ell s}
+       \left(\exp(-s\textstyle\sum_i v_i^\circ)
+                         -\prod_i(1-sv_i^\circ)\right).
+\]
+They are nonnegative by $1-x\le\ee^{-x}$. For a finite list the bracket is convex in each individual $v_i^\circ\in[0,1]$ when the others are held fixed. Its maximum is therefore attained at a vertex of the cube. With $j$ entries equal to one the value is
+\[
+                        \ee^{-js}-(1-s)^j .
+\]
+Truncating an infinite list and taking limits preserves this upper bound. For fixed positive $s$ the values tend to zero as $j\to\infty$, so the maximum exists. It is attained in the limit by the construction of Section 16 with $\ell=0$ and $j$ centers having $a_i=1$. This works for every sufficiently large order. It also proves sharpness for deterministic signings among all edge means.
+
+Finally put $z=s\sum_i v_i^\circ$. The product is at least $\max(0,1-z)$ by induction. The gap is at most $\ee^{-z}-\max(0,1-z)$, whose unique maximum on $z\ge0$ is $\ee^{-1}$ at $z=1$. A single saturated center at $s=1$ attains the bound. Taking a convergent subsequence of the length ratios proves the assertion about the maximum over all lengths.
+\end{proof}
+
+\smh{Stability at the largest gap.} For a gap tending to $1/\ee$, every limiting description with a nonzero gap has $s=1$, $\ell=0$, a single $v_i^\circ=1$ and all other entries zero. Indeed $z=1$ and the product must vanish. In a summable list this requires a factor exactly zero. Hence for minimizing switches $\Lambda\to1$ and the largest $u_i$ tends to 1. In deterministic signs there are $n/2+o(n)$ residual negatives, all but $o(n)$ incident with one vertex. Conversely these mass conditions and $k/n\to1$ suffice.
+
+Finite graphs can have a gap exceeding $1/\ee$. This theorem concerns the limit of the maxima.
+
+\pg{18. Exact calculation at one center}{star}
+
+Let all negative edges be the $a$ edges from one vertex to a set of $a$ other vertices. On a uniform simple $k$-cycle that vertex occurs with probability $k/n$. Given its presence its two neighbors are a uniform unordered pair. The sign reverses precisely when just one of them is in the selected set. Thus
+\[
+        \mu_k=1-\frac{k}{n}\frac{4a(n-1-a)}{(n-1)(n-2)} .
+\]
+For $n$ odd and $a=(n-1)/2$ this gives $\mu_n=-1/(n-2)$. The signed adjacency on the other vertices has uniform eigenvector of eigenvalue $n-2$, orthogonal to the vector of signs leading to the center. On the span of the center and that latter vector normalized, the remaining block is
+\[
+             \begin{pmatrix}0&\sqrt{n-1}\\\sqrt{n-1}&-1\end{pmatrix}.
+\]
+The last $n-3$ eigenvalues are $-1$. With $r_\pm=(-1\pm\sqrt{4n-3})/2$,
+\[
+        \Tr(A^k)=\frac{(n-2)^k+r_+^k+r_-^k+(n-3)(-1)^k}{(n-1)^k}.
+\]
+For $k/n\to s>0$ the limits are $1-s$ for the cycle mean and $\ee^{-s}$ for the trace. Here are values from \file{longcycles.py} at $k=n$.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$n$&$\mu_n$&$\Tr A^n$&absolute gap\\
+\midrule
+9&$-0.14285714$&0.30025524&0.44311238\\
+101&$-0.01010101$&0.36237202&0.37247303\\
+1001&$-0.00100100$&0.36732773&0.36832873\\
+10001&$-0.00010001$&0.36782426&0.36792427\\
+100001&$-0.00001000$&0.36787392&0.36788392\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the Hamilton case the center is never missed. In the trace an unrestricted walk can revisit a vertex or miss the center. The difference survives normalization.
+
+\pg{19. The same histogram at every order in a family}{fixed}
+
+For a counterexample at every fixed length $k\ge4$, take $n=8m$ vertices in eight groups indexed by $\mathbb Z/8\mathbb Z$, each of size $m$. Use positive signs inside a group. Between groups take negative signs at the following circular distances, with all unlisted distances positive.
+\[
+     \text{First family}\quad \{1,4\},\qquad
+     \text{second family}\quad \{1,3,4\}.
+\]
+Let $C$ be the corresponding eight by eight matrix with diagonal $+1$, so the signed adjacency on all vertices is $S=C\otimes\boldsymbol J_m-I$, with $\boldsymbol J_m$ all ones. For both matrices $(C^3)_{ii}=28$ and $(C^2)_{ii}=8$. For example the eigenvalues from the eight circular characters are as follows, where square brackets give multiplicities.
+\begin{align*}
+  C_1:\quad &2\ [2],\quad -2\ [2],\quad
+       2+2\sqrt2\ [2],\quad 2-2\sqrt2\ [2],\\
+  C_2:\quad &6\ [1],\quad 2\ [4],\quad -2\ [3].
+\end{align*}
+Expand the cube. Every vertex of either family has
+\[
+       (S^3)_{ii}=28m^2-24m+2,\qquad
+       t_i=\frac{(n-1)(n-2)-(S^3)_{ii}}4=9m^2.
+\]
+Thus their entire histograms agree. But $b_4^{(1)}-b_4^{(2)}=16m^4$, by the fourth trace of Section 7. At $n=8$ the two counts are 112 and 96, and in the limit the difference in negative fractions is $1/32$.
+
+More generally at each fixed $k\ge4$ the limiting means are $\Tr(C_i^k)/8^k$, by the bounded-length trace comparison. The second is strictly larger. Indeed $2(2+2\sqrt2)^k<2\cdot5^k<6^k$ for $k\ge4$. For odd $k$ the other irrational term is negative. For even $k$ the remaining $2^k$ terms on the second side also cover $2|2-2\sqrt2|^k$. This completes the counterexample in Theorem \ref{hist}.
+
+\pg{20. Reading the concentration back from the curve}{inverse}
+
+Consider a limiting curve from (2), observed for example using even lengths so the global sign drops out. Its positive entries $v_i^\circ$ are summable. For $0\le s<1$ the product is positive and
+\[
+       -\log\Psi(s)=2\ell s+
+            \sum_{q\ge1}\frac{s^q}{q}\sum_i(v_i^\circ)^q .
+\]
+This follows by the absolutely convergent logarithm series. In particular
+\[
+  -(\log\Psi)'(0)=2\ell+\sum_i v_i^\circ,\qquad
+  -\frac{(\log\Psi)^{(q)}(0)}{(q-1)!}=\sum_i(v_i^\circ)^q\quad(q\ge2).
+\]
+The coefficients with $q\ge2$ determine the finite measure $\sum_i (v_i^\circ)^2\delta_{v_i^\circ}$ on $[0,1]$. Indeed its integrals against every polynomial are known and polynomials uniformly approximate continuous functions there. Dividing each positive atom by the square of its location gives its multiplicity. Recover $a_i=1-\sqrt{1-v_i^\circ}$ and then $\ell$ from the first coefficient. This determines the limiting concentrations, with no vertex identities attached.
+
+\smh{A mixed difference.} For $F(s)=\log\Psi(s)$, $u,v>0$ and $0\le s<s+u+v<1$, the linear term disappears. Direct multiplication gives
+\[
+\begin{split}
+  &F(s+u)+F(s+v)-F(s)-F(s+u+v)\\
+  &\qquad=\sum_i\log\!\left(1+
+   \frac{uv(v_i^\circ)^2}
+   {(1-s v_i^\circ)(1-(s+u+v)v_i^\circ)}\right).
+\end{split}
+\]
+The sum is nonnegative and vanishes exactly when all concentrations vanish. Thus an arithmetic rectangle on the length axis distinguishes a purely exponential curve from any curve carrying a positive center. This is a second use of rectangles, distinct from the exchange of labels in Section 5.
+
+Only the limiting curve in the bounded-mass regime is being inverted. The inference uses exact limiting data. It is not a finite noisy reconstruction of an entire signing.
+
+\pg{21. Two consequences for cycle vectors}{consequences}
+
+\begin{cor}
+Let $B_n(k)=b_k/N_k$ for a sequence of signed complete graphs. For every sequence $k\to\infty$ with $k=o(n)$,
+\[
+     B_n(k)=\frac{1-\sigma^k\exp(-k b_4/(2N_4))}{2}+o(1).
+\]
+For even $k$ the triangle sign is immaterial. At all growing lengths including $k=n$ the formula uses the additional factor $\Phi_h(k/n)$ multiplying the exponential.
+\end{cor}
+\begin{proof}
+Use Theorem \ref{trace} and $D=2b_4/N_4$.
+\end{proof}
+
+\begin{cor}
+If two sequences of signings have the same $h$ at each order, the mean absolute difference between corresponding normalized coordinates tends to zero. In fact
+\[
+   \frac1{n-2}\sum_{k=3}^n
+       \left|\frac{b_k^{(1)}}{N_k}-\frac{b_k^{(2)}}{N_k}\right|\to0.
+\]
+\end{cor}
+\begin{proof}
+For instance, discard the fewer than $\sqrt n$ initial coordinates, each bounded by one, and apply uniformity in Theorem \ref{hist} to the rest.
+\end{proof}
+
+\smh{What is lost.} Two different integer vectors may approach one another after normalization even when their exact entries are very far apart. The examples of Section 19 also show why a uniform conclusion for every length starting from four would be false. These results do not determine the proportion of switching-isomorphism classes separated by exact negative cycle vectors.
+
+\smh{A choice of observable.} Using the local quantity $(A^3)_{ii}$ retains incidence information absent from its sum. On a graph with many negative rectangles the long mean vanishes already by Section 6. The local correction matters most for long cycles in graphs that can be switched close to a constant signing. The analytic use of the constant vector in Section 8 does not identify it as the ground state of every signed Hamiltonian.
+
+\pg{22. Verification, sources and attribution}{references}
+
+\smh{Checks.} Run \file{python -B profiles.py} and \file{python -B longcycles.py} together in this directory with Python 3.10 or newer. Output is recorded in the corresponding text files. The programs use only the standard library.
+\begin{itemize}
+\item Check Lemma \ref{defect} for all signings up to order seven by switching the last star positive, and for all 59,778 arrays with entries in $\{-1,0,1\}$ on four or five vertices. Check the exchange identity on circles of orders six through twelve. Verify the replacement of one label in Section 6 by 7,470 hypergeometric comparisons.
+\item Compare the third diagonal and fourth trace to direct triangle and rectangle counts at all 33,864 normalized signings on four through seven vertices. Check the first two factorial moments of the marked count at 4,306 signing and length choices on three through six vertices.
+\item For the star, compare matrix powers with the exact eigenvalue expression. The one-center limit table uses decimal arithmetic with 40 significant digits. In Section 19 the circulant traces through order 32 are checked using integer recurrences, and the lifted formulas are checked at $n=8,16,24,40,80$.
+\end{itemize}
+Finite comparisons are checks of the identities, not proofs of the uniform limits.
+
+\smh{Background and dependencies.} The calculations above are self-contained apart from standard inequalities and basic convergence results. In particular none of the random-host estimates in the companion notes is used.
+\reference{https://arxiv.org/abs/1706.09041}{A. Schaefer and T. Zaslavsky, The Dimension of the Negative Cycle Vectors of Signed Graphs.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+
+\smh{Credit.} Yuta Shibahara proposed the histogram $h(t)$, the Kronecker delta and standard basis arguments in the dimension problem, studying the arithmetic of quantum perturbations, and applying these ideas to Conjecture 6.1. Thomas Zaslavsky's comments on path forests and the usefulness of $h(t)$ helped shorten a separate tree argument. The present extensions, derivations, writing and checks were developed with AI assistance. See \file{../ORIGINS.md}. This is a discussion draft without peer review or formal verification.
+\end{document}
