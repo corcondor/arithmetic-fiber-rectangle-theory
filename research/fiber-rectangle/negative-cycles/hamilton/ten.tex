@@ -1,0 +1,345 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Reachable ends and Hamilton cycle signs}
+\newcommand{\longtitle}{A sufficient condition of ten for both signs}
+\hypersetup{pdftitle={Reachable ends and Hamilton cycle signs},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\Res}{\mathbb Z_{(2)}}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\ga}{\mathcal G}
+\newcommand{\Gg}{\widetilde{\mathcal G}}
+\newcommand{\proj}{\mathop{\rm proj}}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pmax}{p_{\rm max}}
+\newcommand{\shortt}{\log(h+2)}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\M}{M_K}
+\newcommand{\ts}{t_K}
+\newcommand{\ys}{y_K}
+\newcommand{\As}{A_K}
+\newcommand{\ext}{\partial}
+\newcommand{\indep}{\alpha_{\rm ind}}
+\newcommand{\dd}{\operatorname{def}_4}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ok}{\mathcal D}
+\newcommand{\event}{\mathcal H}
+\newcommand{\adv}{\widehat G}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+\intro{For $np\ge10$, condition $G(n,p)$ on Hamiltonicity. With exponentially high probability the binary differences of Hamilton cycles have dimension at least $10^{-9}pn^2$. Thus the probability of just one sign on all Hamilton cycles is exponentially small for independent fair edge signs. A stronger bound on the exterior of a union of reachable endpoint sets is the main step.}
+
+\hd{1. What is counted}
+
+Write $\BB_p$ for the independent-edge law on $[n]$, $\event$ for the event of containing a Hamilton cycle, and $\PP_p=\BB_p(\cdot\mid\event)$. A tour means an undirected Hamilton cycle counted once, and $H$ counts tours. For any tour $C$, put
+\[
+  W=\operatorname{span}_{\F}\{T\triangle C:T\text{ a tour}\},\qquad a=\dim W.
+\]
+This space is independent of $C$. The sign of a tour is the product of its edge signs.
+
+\begin{theorem}\label{ten}
+There are absolute constants $b>0,n_0$ such that whenever $n\ge n_0$ and $10\le c=np\le n$,
+\[
+      \PP_p(a<10^{-9}cn)\le \exp(-bn).
+\]
+With independent fair signs, the probability of a common tour sign is $\exp(-\Omega(n))$ or smaller. The fraction of positive tours tends to $1/2$ in probability.
+\end{theorem}
+
+The preceding note \file{conditioned.pdf} gave 12 in place of 10, with a larger coefficient in its rank bound. The improvement concerns the range of $p$. It uses a stronger deterministic constraint (Section 2), maximal independent sets and a weighted count under the unconditioned law (Sections 3--6). We give the transfer to the conditional law in Sections 7--8. Section 9 treats unequal independent reversal probabilities.
+
+\smh{Relation to Conjecture 6.1.} T. Zaslavsky's question asks about both signs on Hamilton cycles. The probability law matters. For the specific conditioning here the companion notes \file{sparse.pdf} and \file{clipped.pdf} give a nontrivial limiting probability at fixed $0<c\le1/2$ and a positive lower limit at all fixed $c>1/2$. Convergence to one for every $1/2<c<10$ is not established in this note. The number 10 is a sufficient condition.
+
+\pg{2. Isolated vertices in the original circular order}{structure}
+
+In a graph $R$ with a tour $C$, open $C$ at any edge and fix one end of the resulting spanning path. If a path $(v_0,\ldots,v_m)$ has moving end $v_m$ adjacent to $v_j$ with $0\le j\le m-2$, rotate to
+\[
+           (v_0,\ldots,v_j,v_m,v_{m-1},\ldots,v_{j+1}).
+\]
+The pivot $v_0$ is allowed. For each such start, collect all moving ends attainable by any number of rotations, including zero. Let $U$ be any union of these sets, all from the same $C$, allowing either direction. Write $\ext_R U$ for the set of neighbors outside $U$, and $\indep(R[U])$ for the independence number of the induced graph.
+
+\begin{lemma}\label{struct}
+Let $I_0$ be the vertices of $U$ with neither circular neighbor in $U$. Then
+\[
+ \ext_R U\subseteq\ext_C U,\qquad I_0\text{ is independent in }R,\qquad
+ |\ext_R U|\le |U|+\indep(R[U]).
+\]
+\end{lemma}
+
+\begin{proof}
+On a rotation sequence, the first removal of an original path edge at a vertex $y$ either makes $y$ the next end or makes its original neighbor the next end. In particular if $y$ has no circular neighbor in $U$ and has never been a moving end, it has retained all its original path neighbors. Its path neighborhood is unchanged, since it has never been a moving end and the fixed end stays fixed.
+
+Suppose $y\notin U$ is adjacent to an attainable end $x$. If $y$ has no circular neighbor in $U$, apply the observation to a sequence reaching $x$. Predecessor $y$ is impossible, and rotating at $y$ would make one of its circular neighbors attainable. This proves the inclusion.
+
+Now suppose $x,y\in I_0$ are adjacent. Among all chosen starts and all sequences first reaching either of them, take one of minimum length, ending at $x$ after interchanging names if needed. Vertex $y$ has never been a moving end along this sequence. Again it cannot precede $x$ and a rotation at $y$ gives the same contradiction. This also covers a sequence of length zero.
+
+Finally $|\ext_C U|\le2|U|-2|E(C[U])|$ and every member of $U\setminus I_0$ uses an incidence of an internal circular edge. Thus $|\ext_C U|\le |U|+|I_0|$.
+\end{proof}
+
+\pg{3. An increasing property with two typical statistics}{property}
+
+For the rest of the proof use
+\[
+ d=9.99,\quad q=d/n,\quad \beta=0.015,\quad \alpha=0.2035,\quad
+ \rho=0.1002.
+\]
+Let $\ok$ require
+\[
+       |\ext_R U|>|U|+\indep(R[U])
+       \qquad\text{for every }\beta n\le |U|\le\alpha n .
+\]
+This is increasing since adding edges cannot decrease the exterior or increase the independence number. It makes sense even without a tour.
+
+\smh{A strict gain.} In a 9-cycle numbered from 0 around the circle, put $U=\{0,3\}$ and add the chord $03$. Then $|\ext_R U|=4=2|U|$, but $\indep(R[U])=1$. Lemma \ref{struct} rules out $U$ as a union for that order. The old exterior bound alone permits it.
+
+\begin{prop}\label{expansion}
+For $R\sim\BB_q$, $\Pr(R\notin\ok)\le\exp(-\Omega(n))$.
+\end{prop}
+
+We prove this over four sections. Let $m=|E(R)|$ and
+\[
+ \dd(R)=\sum_v(4-\deg_R v)_+ .
+\]
+Except on an event of probability $\exp(-\Omega(n))$ we have
+\[
+   2m\ge d_0 n,\qquad \dd(R)\le D n,\qquad d_0=9.989,\quad D=0.014.
+\]
+The first claim is a binomial lower tail. For the second, the limiting mean per vertex is $\ee^{-d}(4+3d+d^2+d^3/6)<0.0138$. Expose the edges one at a time. A Doob martingale increment for $\dd$ has the form $(X-q)h$ with $X$ the next bit and $|h|\le2$ determined by the past. For $0\le s\le1/2$ its conditional exponential moment at $s$ is at most $\exp(4qs^2)$ by $\ee^u\le1+u+u^2$ on $[-1,1]$. Iteration gives an upper bound $\exp(20ns^2)$ for the centered statistic. Use any sufficiently small fixed $s>0$.
+
+Consequently every $U$ of size $xn$ satisfies
+\[
+        \operatorname{vol}(U)=\sum_{v\in U}\deg_R v\ge(4x-D)n .
+\]
+We use this information only inside the ordinary independent-edge estimate. The transfer to the conditioned law uses the increasing property $\ok$ itself.
+
+\pg{4. A weighted count for an obstructing set}{count}
+
+If $\ok$ fails, choose $U$ of size $xn$ and a maximum independent set $I$ of $R[U]$ of size $in$. Then every vertex of $U\setminus I$ has a neighbor in $I$. Write $yn=|\ext_R U|$. We need only
+\[
+       0<i\le x,\qquad 0\le y\le x+i .
+\]
+We count all maximal independent sets, a relaxation of maximum cardinality. Write $h(v)=-v\log v$ with $h(0)=0$. The logarithm per vertex of the number of choices of $I,U\setminus I,\ext_R U$ is bounded by $h(i)+h(x-i)+h(y)+h(1-x-y)$.
+
+\smh{Changing density.} Take $t\ge d$ bounded, and use the product law with edge probability $p'=t/n$. On $2m\ge d_0 n$ the log likelihood ratio of $\BB_q$ to this law, divided by $n$, is at most
+\[
+        (t-d+d_0\log(d/t))/2+o(1).
+\]
+This follows by using the smallest allowed $m$ since the ratio is decreasing. For $u\ge1$ bounded we can further bound the indicator of the volume requirement by $u^{\operatorname{vol}(U)-(4x-D)n}$.
+
+\smh{Factoring the moment.} Put $k=xn$, $j=in$, $l=yn$ and $B=1-p'+p'u^2$. For the specified partition the weighted expectation of the independent-set and exact exterior conditions, with weight $u^{\operatorname{vol}(U)}$, is
+\begin{align*}
+ &(1-p')^{\binom j2}\,B^{\binom{k-j}2}
+       \big[B^j-(1-p')^j\big]^{k-j}\\
+ &\hspace{10mm}{}\cdot
+ \big[(1-p'+p'u)^k-(1-p')^k\big]^l
+       (1-p')^{k(n-k-l)}.
+\end{align*}
+The first line forbids edges in $I$, permits arbitrary edges within $U\setminus I$ and enforces a neighbor in $I$ at each remaining vertex of $U$. An edge internal to $U$ has weight $u^2$. The second line specifies exactly the outside vertices with a neighbor in $U$, each crossing edge having weight $u$.
+
+The factor requiring an $I$-neighbor is important. Merely allowing every independent subset would overcount the same obstruction too many times for the constants used here.
+
+\pg{5. Reducing the estimate to two variables}{rate}
+
+For fixed $x,i$ the dependence of the exponential rate on $y$ is through
+\[
+        h(y)+h(1-x-y)+y\log(\ee^{tux}-1).
+\]
+It is increasing up to $2x$ whenever $tu(1-3x)>2$, since $(1-3x)(\ee^{tux}-1)>2x$. All the choices in Section 6 satisfy this inequality. We may use $s=x+i$ in place of $y$ and put $z=1-x-s$. With $A=tu^2$ we get the following upper rate:
+\begin{align*}
+ F(x,i)={}&h(i)+h(x-i)+h(s)+h(z)\\
+ &+s\log(\ee^{tux}-1)-tx(1-x)\\
+ &+\tfrac t2\big[(u^2-1)x^2-u^2i^2\big]
+       +(x-i)\log(1-\ee^{-Ai})\\
+ &+(t-d+d_0\log(d/t))/2-(4x-D)\log u .
+\end{align*}
+More precisely, the union bound at each triple of sizes, restricted to the two typical statistics, is at most $\exp(n(F(x,i)+o(1)))$.
+
+\smh{Uniformity for small $i$.} Factoring $B^j$ from the bracket in the first line of Section 4 gives $1-\exp(-A_n i)$ with
+\[
+       A_n=n\log\big(B/(1-p')\big)=A+O(1/n).
+\]
+The derivative of $\log(1-\exp(-Ai))$ in $A$ is $i/(\ee^{Ai}-1)\le1/A$. This controls the error even at $j=1$. All other exponential approximations in the count are uniform since $x\ge\beta$, $t,u$ have finitely many values and the entropy bound on the multinomial coefficient is exact as an upper bound.
+
+\smh{A tangent at fixed $x$.} The function is concave in $i$ on $(0,x]$. For the product $(x-i)g(i)$ with $g(i)=\log(1-\ee^{-Ai})$, use $g'>0,g''<0$. For $0<i<x$ the derivative is
+\[
+ F_i=\log\frac{(x-i)z}{is}+\log(\ee^{tux}-1)-Ai
+      -g(i)+(x-i)\frac A{\ee^{Ai}-1}.
+\]
+A tangent at any interior rational $i$ bounds the supremum by $F+\max\{0,-iF_i,(x-i)F_i\}$. No exact solution of a saddle point equation is required.
+
+\pg{6. A rational certificate on the whole interval}{certificate}
+
+Choose the following values independently on three closed intervals. The last column is an upper bound on the greatest tangent bound at the nodes of that interval. Terminating decimals in this proof are rational numbers.
+\begin{center}
+\begin{tabular}{ccrrr}
+\toprule
+range of $x$ & $t$ & $u$ & nodes & upper bound\\
+\midrule
+$[0.015,0.05]$ & 10.3 & 2.8 & 19 & $-0.002901$\\
+$[0.05,0.15]$ & 11 & 1 & 51 & $-0.020156$\\
+$[0.15,0.2035]$ & 12.3 & 1 & 28 & $-0.000999$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each fixed $0<r\le1$ put $i=rx$. The second derivative of $F(x,rx)$ in $x$ is bounded below by
+\[
+  -\frac{2+r}{x}-\frac{(2+r)^2}{1-(2+r)x}
+        -\frac{1+r}{x}-\frac{1-r}{x}
+ \ \ge\ -\frac5x-\frac9{1-3x}>-360 .
+\]
+The first two terms come from entropy. For either $g(x)=\log(\ee^{bx}-1)$ or $g(x)=\log(1-\ee^{-bx})$ with $b>0$, $g'\ge0$ and $g''=-b^2/(4\sinh^2(bx/2))\ge-1/x^2$. Use $(xg)''\ge-1/x$. The polynomial part has nonnegative second derivative. This argument includes $r=1$ by ignoring the zero term.
+
+Use nodes starting at the left endpoint with step $1/500$, truncating the final step at the right endpoint. For each fixed ratio $r$, the excess over linear interpolation is at most $360/(8\cdot500^2)=0.00018$ by convexity after adding $180x^2$. Thus $F<-0.0006$ throughout, uniformly in $r$. The polynomial number of triples of sizes cannot offset this bound. Together with Section 3 this proves Proposition \ref{expansion}.
+
+\smh{How to check the numbers.} The file \file{ten.py} uses a floating estimate only to select a rational point of tangency. It evaluates the tangent using rational intervals. For $0\le w\le16$ sum $\exp(w)$ through degree 92 and bound the rest by the next term times $(1-w/94)^{-1}$. For logarithms reduce to $1\le w\le2$ by powers of 2, put $v=(w-1)/(w+1)$ and sum $2\sum_{j=0}^{17}v^{2j+1}/(2j+1)$ with remainder at most $2v^{37}/(37(1-v^2))$. Round outwards.
+
+\pg{7. Carrying a tour through a thinning}{transfer}
+
+Draw $G$ from $\BB_p$ and retain each present edge independently with probability $q/p$, obtaining $R$. Equivalently, draw $R$ from $\BB_q$ and then include each missing edge independently with probability $(p-q)/(1-q)$. We use the following comparison from Section 3 of \file{conditioned.pdf}. We give the details because unconditioned high probability cannot simply be divided by the probability of Hamiltonicity.
+
+\begin{lemma}\label{thin}
+For every event $F$ of the final graph,
+\[
+ \PP_p(F)\le
+ \BB_q(\ok^c)+(p/q)^n
+ \Pr\big(F(G),\ok(R)\mid\event(R)\big).
+\]
+\end{lemma}
+
+\begin{proof}
+For every Hamiltonian $G$ select one tour deterministically. Requiring that it survive has probability $(q/p)^n$ and can only increase the probability of $\ok(R)$ for this fixed $G$. Hence
+\[
+ (q/p)^n\Pr(\event(G),F(G),\ok(R))
+ \le\Pr(\event(R),F(G),\ok(R)).
+\]
+Divide by $\BB_p(\event)$ and use $\BB_q(\event)\le\BB_p(\event)$. For the omitted event, $\Pr(\ok(R)^c\mid\event(G))\le\BB_q(\ok^c)$ by the product correlation inequality on original edges and retention bits. Both $\ok(R)$ and $\event(G)$ are increasing in these bits. The inequality follows by conditioning on one bit at a time and using nonnegative covariance of two increasing functions on one bit.
+\end{proof}
+
+\smh{Many spanning paths.} Let $R$ be Hamiltonian and satisfy $\ok$. Orient a tour $C$ once. For each $v$ remove its edge to its successor and start the path at $v$. Call its attainable set $T_v$. By Lemma \ref{struct} no such set, nor any union of them, has size in $[\beta n,\alpha n]$.
+
+In particular every $T_v$ of size at most $\alpha n$ has size strictly less than $\beta n$. If at least $\beta n$ such sets were indexed, their union would contain at least $\beta n$ distinct successors. Stop adding them upon first reaching $\beta n$. This union has size below $2\beta n\le\alpha n$, a contradiction. Thus there are at least $\alpha(1-\beta)n^2/2$ unordered pairs joined by a spanning path. The factor $1/2$ accounts for the two possible fixed ends.
+
+\pg{8. Producing the standard coordinate vectors}{rank}
+
+If $R$ has at most $n^{3/2}$ edges, at least $\rho n^2$ of the pairs in Section 7 are absent for sufficiently large $n$ since
+\[
+        \alpha(1-\beta)/2=0.10022375>0.1002=\rho .
+\]
+For each absent pair $e$ fix a spanning path of $R$ joining it. If $e$ is added at the second stage, close its path to obtain a tour $C_e$. On the added edges the binary difference $C_e\triangle C$ is the standard coordinate vector at $e$. The vectors are independent even modulo the old difference space.
+
+Let $X$ count the successfully added closing edges among those pairs. Given such $R$, $X$ is a sum of independent bits of mean in total at least $\rho(c-d)n$. For $\varepsilon=10^{-9}$,
+\[
+ \Pr(a(G)<\varepsilon cn\mid R)
+ \le \Pr(X<\varepsilon cn\mid R)
+ \le \exp\{16\varepsilon cn-(1-\ee^{-16})\rho(c-d)n\}.
+\]
+This uses the exponential moment of $-16X$. Since $\log(c/d)\le(c-d)/d$ and $c/(c-d)\le1000$ for $c\ge10$, the multiplier $(p/q)^n$ in Lemma \ref{thin} leaves an upper bound of $\exp(-0.00008(c-d)n)$. The exact numerical check is
+\[
+     (1-\ee^{-16})\rho-1/d-16000\varepsilon>0.00008 .
+\]
+
+The exceptional edge count under $\BB_q$ has probability $\exp(-\Omega(n^{3/2}\log n))$ by a binomial upper tail. Even paying for the fixed-tour probability $q^n$ to condition on $\event(R)$ and the multiplier $(p/q)^n\le n^n$ gives a negligible contribution. Proposition \ref{expansion} and Lemma \ref{thin} prove the rank bound of Theorem \ref{ten}.
+
+\smh{Returning to signs.} The common-sign condition is that the negative edge vector lie in $W^\perp$. Its conditional probability for fair signs is $2^{-a}$. For the positive fraction, let $\chi_T$ be the sign product on $T$. Orthogonality gives $\E_\sigma[\chi_T\chi_{T'}]=\delta_{T,T'}$. Thus the second moment of $H^{-1}\sum_T\chi_T$ at a fixed graph is $1/H\le1/(1+a)$, proving the remaining assertions.
+
+\pg{9. Reversals of unequal probabilities}{profiles}
+
+Choose initial signs with the same product on all tours, for instance all positive. Prescribe $0\le r_e\le1/2$ in advance for each possible edge and independently reverse each present sign with its prescribed probability. Put
+\[
+  \theta=p\sum_e r_e,\qquad M=\Pr(\text{all tours have one sign}).
+\]
+\begin{cor}
+For every sequence with $np\ge10$,
+\[
+         M\to 1\ \Longleftrightarrow\ \theta\to0,\qquad
+         M\to 0\ \Longleftrightarrow\ \theta\to\infty .
+\]
+\end{cor}
+
+\begin{proof}
+For $c\ge12$ this is Theorem 2 of \file{conditioned.pdf}. It suffices to prove the bounded range $10\le c\le12$, using subsequences. Let $N=\binom n2$ and $\bar r=\theta/(pN)$. Choose a uniform basis $B$ of columns of a matrix whose rows are a basis of $W$. The law of this edge set is invariant under vertex permutations. With $Y=\sum_{e\in B}r_e$ we have
+\[
+   \E_{\PP_p}\prod_{e\in G}(1-r_e)\le M\le \E\exp(-Y).
+\]
+The lower bound requires no reversals. After all bits outside the columns are fixed there is at most one successful choice inside them, giving the upper bound.
+
+Here is a moment argument to allow concentrated profiles. By Lemma 2 of \file{clipped.pdf}, marking a uniform tour leaves the chords stochastically dominated by independent edges of probability $p$. Hence $\E m^2=O(n^2)$, $\E\sum_v\deg(v)^2=O(n)$ and the mean sum of reversal probabilities on $G$ is $\bar r\E m=O(\theta)$. The lower bound therefore gives $M\to1$ for $\theta\to0$ and $M\ge\exp(-O(\theta))$ by Jensen.
+
+Apply an extra uniform relabeling to $B$. Given $B$, the new weighted sum has mean $a\bar r$. In its second moment a diagonal or intersecting pair contributes at most $\bar r$. A disjoint pair contributes at most $(1+O(1/n))\bar r^2$ by counting ordered disjoint pairs. Thus $\E(Y-a\bar r)^2=O(\theta+\theta^2/n)$. Theorem \ref{ten} gives $a\bar r\ge\Omega(\theta)$ with high probability. For $\theta\to\infty$ we get $Y\to\infty$ in probability. On any compact positive range of $\theta$, $\E Y$ is bounded below and $\E Y^2$ bounded above, so $\Pr(Y\ge\E Y/2)\ge(\E Y)^2/(4\E Y^2)$ bounds $M$ away from one. This proves both equivalences.
+\end{proof}
+
+\pg{10. Verification and provenance}{checks}
+
+\smh{Reproduction.} Run \file{python -B ten.py} with Python 3.10 or later, assertions enabled and no added packages. The output is in \file{ten.txt}. The interval calculation in Section 6 is part of the proof. The following finite tests are independent consistency checks.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+order & chord sets & unions tested & weighted identities\\
+\midrule
+3 & 1 & 4 & 30\\
+4 & 4 & 16 & 60\\
+5 & 32 & 212 & 105\\
+6 & 512 & 3,592 & \textemdash\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each fixed circular order the script tries every chord set, each of the $2n$ starting paths obtained by opening the circle, and every path reachable by repeated rotations. It takes all unions of the resulting endpoint sets, removing duplicates within a graph. It checks the exterior inclusion, independence and the bound with $|I_0|$ directly for every nonempty union.
+
+Separately, on every simple graph of orders 3 through 5, the code checks the exact product of Section 4 summed over exterior labels. It compares the direct weighted sum to that product times $\binom{n-k}{l}$ for every $1\le j\le k\le n$, every possible $l$, and three pairs of probabilities and degree weights. By symmetry fixed nested labels suffice. These tests do not estimate the large-$n$ probabilities.
+
+\smh{Sources and related arguments.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://www.math.cmu.edu/~af1p/Texfiles/Posa.pdf}{A. Frieze and B. Pittel, On a sparse random graph with minimum degree three, for related structural constraints on Pósa sets.}
+Sections 3--6 and 10--12 of the companion \file{conditioned.pdf} contain the previous argument, the rotation technique and the treatment of independent signs. The key extra observation here compares the first time either of two vertices becomes an end across all starts. The independent-set count is then made on the ordinary random graph, so that the condition passed through thinning is increasing.
+
+\smh{Credit.} Yuta Shibahara proposed the orthogonality argument and extraction of coordinate vectors, and suggested applying this approach to Conjecture 6.1. The endpoint refinement, estimates, exposition and checks in this continuation were developed with AI assistance. See \file{../ORIGINS.md} for the project history. The draft has not undergone peer review or formal verification.
+\end{document}

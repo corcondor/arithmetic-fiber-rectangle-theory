@@ -113,6 +113,12 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 [予想6.1で辺を1本だけ負にする実験](hamilton/clipped.md)は、上記の応用の提案を受けて AI を使って展開した。閉路の差の空間で辺を表す列が零かどうかが摂動の一次係数に、等しい非零列の組が二次係数に現れる。閉路を植え込む場合の復元不能性は [Gaudio・Sandon・Xu・Yang の定理2.3と付録C](https://arxiv.org/pdf/2503.08984#page=34) を使用した。閉路の存在だけを条件にした場合への移行に用いた切り詰めと辺削除の計算は[今回の原稿の4〜5節](hamilton/clipped.pdf#page=4)にある。
 
+## 長方形、負辺数、摂動の次数をつなぐ
+
+柴原が提案した直交性による判定と標準基底の抽出、量子力学・摂動論と算術的な差分の関係を調べる着想、予想6.1への応用を出発点に、[負辺数を固定した計算](hamilton/fixed.md)を AI の補助を受けて展開した。符号の重みを集計する等式は古典的な MacWilliams 恒等式である。ここでは二つのグラフで初めて差が出る配置数とエネルギー係数の間の係数を求め、整数の四隅 $(r,r+h,r+k,r+h+k)$ に置いた長さで、その次数を任意に指定した。さらに高階差分を用いて、反転確率が0と $1/2$ の近くで最初の違いが出る次数を別々に選んだ。これらは今回選んだ演算子とグラフ構成についての結果である。
+
+[ハミルトン閉路の存在だけを条件とした十分条件10](hamilton/ten.md)の証明では、道の端が動ける範囲を独立数で制限し、後から加える辺の座標に標準基底を作った。道の回転は Pósa の手法である。上記の着想から先の構成、評価、執筆、検算には AI を使用した。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

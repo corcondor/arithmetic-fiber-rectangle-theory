@@ -1,0 +1,36 @@
+n 3 hosts 1 signings 8
+n 4 hosts 10 signings 304
+n 5 hosts 218 signings 33408
+four path masks [185, 213, 122, 206] local coefficients [1, 0, 2, 8, 10, 8, 2, 0, 1]
+plain (1,) n 6 m 8 H 1 rank 0
+plain (2,) n 12 m 16 H 2 rank 1
+plain (1, 3) n 24 m 32 H 4 rank 2
+plain (2, 2) n 24 m 32 H 4 rank 2
+plain (2, 4) n 36 m 48 H 16 rank 4
+plain (3, 3) n 36 m 48 H 16 rank 4
+plain (3, 5) n 48 m 64 H 64 rank 6
+plain (4, 4) n 48 m 64 H 64 rank 6
+plain (1, 2, 3) n 36 m 48 H 8 rank 3
+cubic (1,) n 16 m 24 H 16 rank 6
+cubic (2,) n 32 m 48 H 512 rank 13
+cubic (3,) n 48 m 72 H 16384 rank 20
+cubic (1, 1) n 32 m 48 H 256 rank 12
+order 1 delta count 4 delta coefficient 4
+order 2 delta count 16 delta coefficient -32
+order 3 delta count 64 delta coefficient 384
+order 4 delta count 256 delta coefficient -6144
+order 5 delta count 1024 delta coefficient 122880
+order 6 delta count 4096 delta coefficient -2949120
+order 7 delta count 16384 delta coefficient 82575360
+order 8 delta count 65536 delta coefficient -2642411520
+general rectangles 36
+sphere and moment identities 19300
+two tours m 12 same 26/55 scaled remainder -117/110
+two tours m 32 same 2303/4495 scaled remainder -3488/4495
+two tours m 64 same 20735/39711 scaled remainder -28288/39711
+two tours m 256 same 1444863/2731135 scaled remainder -1828864/2731135
+two tours m 1024 same 94416895/177910271 scaled remainder -117342208/177910271
+prescribed orders at both probabilities 20
+first change in full histogram 1 H 4 nonzero entries [(0, 2), (2, -4), (4, 2)]
+first change in full histogram 2 H 16 nonzero entries [(0, 8), (8, -16), (16, 8)]
+first change in full histogram 3 H 64 nonzero entries [(0, 32), (32, -64), (64, 32)]

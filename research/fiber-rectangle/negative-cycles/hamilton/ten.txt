@@ -1,0 +1,12 @@
+degree deficit per vertex < 0.0138
+x 3/200 1/20 t 103/10 u 14/5 nodes 19 upper millionths -2901
+x 1/20 3/20 t 11 u 1 nodes 51 upper millionths -20156
+x 3/20 407/2000 t 123/10 u 1 nodes 28 upper millionths -999
+sprinkling margin per (c-d)n > 0.00008
+n 3 weighted identities 30
+n 4 weighted identities 60
+n 5 weighted identities 105
+n 3 chord sets 1 distinct nonempty unions per graph, total 4
+n 4 chord sets 4 distinct nonempty unions per graph, total 16
+n 5 chord sets 32 distinct nonempty unions per graph, total 212
+n 6 chord sets 512 distinct nonempty unions per graph, total 3592

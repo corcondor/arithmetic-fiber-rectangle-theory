@@ -160,6 +160,8 @@ def main():
         compare(HAM, "conditioned", PY + ["conditioned.py"])
         compare(HAM, "affine", PY + ["affine.py"])
         compare(HAM, "clipped", PY + ["clipped.py"])
+        compare(HAM, "ten", PY + ["ten.py"])
+        compare(HAM, "fixed", PY + ["fixed.py"])
     if opt.sparse or opt.all:
         compare(HAM, "sparse", PY + ["sparse.py"])
     if opt.readout or opt.all:
