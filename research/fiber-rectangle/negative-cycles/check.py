@@ -174,7 +174,7 @@ def main():
         compare(HAM, "fixed", PY + ["fixed.py"])
         compare(HAM, "chain", PY + ["chain.py"])
     if opt.matching or opt.all:
-        for name in ("even_tours", "rect_orders", "exchange_pairs", "packing_spectrum", "bip_tours", "eight_max"):
+        for name in ("even_tours", "rect_orders", "exchange_pairs", "packing_spectrum", "bip_tours", "eight_max", "rank_two", "count_bands"):
             compare(HAM, name, PY + [name + ".py"])
     if opt.odd_total or opt.all:
         for name in ("odd_small", "odd_identity"):

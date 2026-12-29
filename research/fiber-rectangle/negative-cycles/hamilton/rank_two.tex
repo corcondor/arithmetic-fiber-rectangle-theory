@@ -1,0 +1,542 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Rank-two signings and cycle counts}
+\newcommand{\longtitle}{When two stars have the same cycle counts}
+\hypersetup{pdftitle={Rank-two signings and cycle counts},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ext}{\partial}
+\newcommand{\indep}{\alpha_{\rm ind}}
+\newcommand{\ok}{\mathcal P}
+\newcommand{\event}{\mathcal H}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\dd}{\bar d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widehat u}
+\newcommand{\af}{\alpha}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cyc}{\mathcal C}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+
+
+\newcommand{\bip}{K_{r,s}}
+\newcommand{\bR}{\mathcal R}
+\newcommand{\mix}{\mathcal M}
+\newcommand{\sg}{\sigma}
+\newcommand{\Qrow}{Q_i}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\intro{On $K_{15,16}$ six negative edges in one row and seven in one column give identical counts at every length. We classify every fibre containing a sign matrix of real rank at most two. A central exchange cannot split the two stars even at infinite precision. A row-dependent exchange splits them at second order after averaging.}
+
+\hd{1. The inverse problem}
+
+Write $\bip$ with $2\le r\le s$. Count simple circles without start or orientation. The product of the edge signs is the circle sign. The full negative circle vector is $(b_4,b_6,\ldots,b_{2r})$. Its fibre consists of all switching isomorphism classes giving this vector. We allow row and column switches and permutations, and transposition for $r=s$.
+
+Use the normalization
+\[
+ P_k=(r-1)_{k-1}(s-1)_{k-1},\qquad
+ M_k=\frac{b_{2k}}{P_k},\qquad
+ p_k=\frac{2k}{rs}\,M_k,                                      \tag{1}
+\]
+where $2\le k\le r$ and $(v)_j=v(v-1)\cdots(v-j+1)$. There are $(r)_k(s)_k/(2k)$ circles of length $2k$, so $p_k$ is the negative fraction and $P_k$ counts circles through one specified edge. Put $f_d(a)=a(d-a)/(d-1)$.
+
+\begin{theorem}\label{main}
+A fibre containing a sign matrix of real rank at most two contains only such matrices. It is determined by lengths $4,6,8,12$ among those available. Each such fibre has one class, except for the following pairs. With $r<s$, take
+\[
+ \begin{array}{c|c}
+  a\text{ negatives in a row} & b\text{ negatives in a column}\\
+  2\le a\le s/2 & 2\le b\le r/2
+ \end{array}
+ \qquad f_s(a)=f_r(b).
+\]
+These give exactly two classes and $a<b$. They have different minimum numbers of negative edges under switching. Every $M_k$ equals their common value.
+\end{theorem}
+
+The test for the hypothesis uses just $M_2=M_3$ when $r\ge3$. For $r=2$ the rank constraint is automatic. The length 12 in this statement can be necessary. Pages 2--5 prove the theorem. Pages 6--7 give sharp arithmetic examples. Pages 8--9 treat all ranks in a comparison between lengths. Pages 10--12 ask which exchange measurements can separate the classes. Pages 13--15 quantify the number of double fibres on a single host.
+
+\pg{2. A rank test and a single rectangle of minus signs}{rank}
+
+\smh{Recovering a rank bound.} Let $S$ be the sign matrix, $G=SS^{\mathsf T}$, and $e_j(G)$ the elementary symmetric polynomial of its eigenvalues. For $r\ge3$,
+\[
+ e_2(G)=4b_4,\qquad
+ e_3(G)=4\{(r-2)(s-2)b_4-b_6\}
+       =4P_3(M_2-M_3).                                         \tag{2}
+\]
+For a direct proof, sum the squares of all order-$j$ minors, by Cauchy--Binet. An order-two minor has square four on a negative square and zero otherwise. On a three-by-three submatrix let the six matching products be $h_\pi$. Expand the squared determinant. The equal terms give six. For a transposition the products make a square sign with negative coefficient, each square occurring twice. For a three-cycle they make a six-circle sign with positive coefficient, each occurring twice. The constant part cancels since $6-2\cdot9+2\cdot6=0$. Sum over submatrices to get (2).
+
+Thus $M_2=M_3$ exactly when the rank is at most two. A zero vector is precisely the balanced class since all rectangles are then positive and the first row and column can both be switched to all plus.
+
+\smh{The form of the matrix.} Normalize the first row and column to plus. In real rank two the rows belong to an affine line in the hyperplane of first coordinate one. Two distinct sign vectors on this line differ somewhere and a third sign vector must agree at that position with one of them. Hence it equals that vector. There are exactly two row types, so all the negative entries form $A\times B$ for subsets of the rows and columns.
+
+Let $u=|A|$, $v=|B|$. Switching all columns of $B$ replaces $A$ by its complement. The analogous operation complements $B$. We take
+\[
+                     1\le u\le r/2,\qquad 1\le v\le s/2.
+\]
+These parameters specify the class, up to transposition for $r=s$. Indeed the multiplicities of row types modulo their individual signs, and those of column types, are switching invariants.
+
+\smh{Frustration index.} After any column switches, let the distances of the two row types to a constant row, allowing either sign, be $d_0,d_1$. Then $d_0+d_1\ge v$ by the triangle inequality modulo complementation. Even after optimal row switches the number of minuses is $(r-u)d_0+ud_1\ge uv$. The displayed rectangle attains $uv$.
+
+\pg{3. A formula for every length}{words}
+
+For a rectangle $A\times B$ as on page 2 put
+\[
+ w_j(d,a)=\frac{(a)_j(d-a)_j}{(d)_{2j}},\qquad
+ L(k,j)=\frac{k}{k-j}\binom{k-j}j .
+\]
+For $j=0$ both factors are one. Write $Z_j=w_j(r,u)w_j(s,v)$.
+
+\begin{prop}\label{word}
+For $2\le k\le r$ the mean sign on a uniform circle of length $2k$ is
+\[
+    1-2p_k=\sum_{j=0}^{\lfloor k/2\rfloor}(-4)^j L(k,j) Z_j.   \tag{3}
+\]
+Hence the vector of all counts and the list $Z_1,\ldots,Z_{\lfloor r/2\rfloor}$ determine each other.
+\end{prop}
+
+\begin{proof}
+Take a uniform list of $k$ distinct rows and independently a uniform list of $k$ distinct columns. Insert column $i$ between row $i$ and row $i+1$ in circular order. This represents every circle equally often.
+
+Mark rows in $A$ by one, all others by zero. If there are $h$ transitions from one to zero then there are $2h$ changes of bit. Only the columns in these $2h$ positions can influence the sign. Pair the positions arbitrarily. A pair contributes $-1$ just when one of its columns lies in $B$ and the other lies outside. For any $j$ prescribed pairs, this event holds on all $j$ with probability $2^jw_j(s,v)$. Expanding their products of $1-2\ind$ gives conditional mean
+\[
+                         \sum_j(-4)^j\binom hj w_j(s,v).
+\]
+For $\E\binom hj$ choose $j$ directed positions for one-to-zero transitions. They cannot touch. There are $L(k,j)$ choices. For $j>0$ distinguish a first position in $k$ ways, then divide the remaining $k-j$ places into $j$ positive gaps and divide by $j$. This gives $k\binom{k-j-1}{j-1}/j$. It applies also at $k=2,j=1$. Each choice succeeds with probability $w_j(r,u)$. This proves (3).
+
+At $k=2j$ the last coefficient is $2(-4)^j\ne0$. Reading these equations in order gives the inverse.
+\end{proof}
+
+The probability calculations sample without replacement on both sides. In particular the denominators do depend on the two side sizes separately.
+
+\pg{4. Why lengths 4, 6, 8 and 12 suffice}{reconstruct}
+
+Set
+\[
+ X=u(r-u),\quad Y=v(s-v),\qquad
+ x=X/(r-1),\quad y=Y/(s-1).
+\]
+The first diagonal coefficient gives $rs Z_1=xy=M_2=M_3$, omitting $M_3$ if necessary. For $r=2$ or 3 we have $u=1$ and $f_s(v)$ is strictly increasing up to $\lfloor s/2\rfloor$, so the result follows.
+
+For $r\ge4$, length eight also gives
+\[
+ \frac{Z_2}{Z_1}=
+ \frac{(r-1)(s-1)(x-1)(y-1)}
+      {(r-2)(r-3)(s-2)(s-3)}.                                    \tag{4}
+\]
+Hence both $xy$ and $x+y$ are known. If either factor equals one, the signing is a star. All $Z_j$ for $j\ge2$ vanish, so no further count can distinguish the two choices of side. Strict monotonicity gives at most one on each side. If $r=s$ they agree up to transposition. If $xy=1$ they are the same one-edge class. Otherwise for $r<s$, $f_s(b)>f_r(b)$ at $2\le b\le r/2$. This forces $a<b$ in Theorem \ref{main}.
+
+Now $x,y>1$. For $r=4,5$ the only available value of $u$ is two. Suppose $r\ge6$. We can use $Z_3/Z_2$, a positive dimensional factor times
+\[
+  (x-\lambda_r)(y-\lambda_s),\qquad
+                 \lambda_d=\frac{2(d-2)}{d-1}.                   \tag{5}
+\]
+Indeed
+\[
+ (a)_j(d-a)_j=\prod_{i=0}^{j-1}\{a(d-a)-i(d-i)\}.
+\]
+The denominators on taking the ratio are $(r-4)(r-5)(s-4)(s-5)$. Its numerator includes the factor $(r-1)(s-1)$. The expression (5) changes on interchanging $x,y$ whenever $r<s$ and $x\ne y$. This works even if one of the two values is zero after subtraction. In every other case the interchange is immaterial.
+
+Thus lengths $4,6,8,12$ recover all the information at every length, with precisely the two-class ambiguity stated on page 1. The equality in (2) rules out any additional class of higher rank. This finishes Theorem \ref{main}.
+
+\pg{5. Two small computations and their different outcomes}{examples}
+
+\smh{A first difference at length twelve.} On $K_{19,31}$ use the two negative rectangles
+\[
+            (u,v)=(6,6),\quad (9,5).
+\]
+Their respective pairs $(x,y)$ are $(13/3,5)$ and $(5,13/3)$. In both cases $M_2=65/3$. Directly from (3) the counts are
+\[
+\begin{array}{crr}
+\toprule
+ \text{length}&(6,6)&(9,5)\\\midrule
+ 4&11\,700&11\,700\\
+ 6&5\,768\,100&5\,768\,100\\
+ 8&2\,415\,628\,800&2\,415\,628\,800\\
+ 10&910\,095\,264\,000&910\,095\,264\,000\\
+ 12&308\,256\,039\,936\,000&308\,248\,851\,456\,000\\\bottomrule
+\end{array}
+\]
+The difference at length 12 is $7\,188\,480\,000$. Since $k=5$ in (3) still uses only $Z_1,Z_2$, length ten cannot resolve the ordering. For a check independent of (3), use binary row and column words of length $k$ in the construction on page 3. With $i$ row ones and $j$ column ones the multiplicity before division by $2k$ is
+\[
+           (u)_i(r-u)_{k-i}(v)_j(s-v)_{k-j}.
+\]
+The script counts the words with negative sign using the individual changes of row bit.
+
+\smh{No difference at any length.} On $K_{6,11}$ put either two negative edges in a row or three in a column. Since $f_{11}(2)=f_6(3)=9/5$, the entire vector is
+\[
+              (90,\ 3240,\ 77\,760,\ 1\,088\,640,\ 6\,531\,840).
+\]
+Both classes have rank two. On $K_{15,16}$ take $(u,v)=(1,6)$ and $(7,1)$. All the $M_k$ equal four. This gives $b_4=840$, $b_6=152\,880$ and $b_{30}=4\cdot14!\cdot15!$. These examples also agree in the spectrum of the signed adjacency matrix. Indeed $e_1(G)=rs$, $e_2(G)=4b_4$ and the higher elementary symmetric functions vanish.
+
+\smh{Counting the classes.} For $r<s$ there are $\lfloor r/2\rfloor\lfloor s/2\rfloor$ rank-two classes. The number of their distinct vectors is this product minus the number of common values greater than one of $f_r,f_s$ on the allowed integers. For $r=s$ the classes are unordered pairs and each has its own vector.
+
+\pg{6. A sharp bound even when the sides differ by one}{adjacent}
+
+Let $s=r+1$ and suppose the two stars are as in Theorem \ref{main}. Set $j=b-a>0$. Their common normalized value is an integer since its denominator divides both $r$ and $r-1$. In particular $(r-1)$ divides $b(b-1)$.
+
+\begin{theorem}\label{adjacent}
+For each integer $j\ge1$ the smallest possible $r$ is
+\[
+       \boxed{r=(2j+1)(2j+3),\qquad s=r+1=4(j+1)^2.}
+\]
+At that size $b=(r-1)/2$ and $a=b-j$. The common normalized value is $(j+1)^2$. For each fixed $j$ infinitely many larger $r$ are also possible.
+\end{theorem}
+
+\begin{proof}
+The equality of the star values is equivalent to
+\[
+                b(b-1)=j(r-1)(r+1-2b+j).                        \tag{6}
+\]
+If $2b=r$ then $4b(b-1)=(r-1)^2-1$, impossible by divisibility. Consequently $2b\le r-1$ and
+\[
+            j(j+2)\le \frac{b(b-1)}{r-1}\le\frac{r-3}4.
+\]
+Equality gives the displayed size, and direct substitution verifies the two values and all constraints.
+
+For the infinite family put $D=j(j+1)$, $V=2r-1$ and $U=2b+2j(r-1)-1$. Completing the square in (6) gives
+\[
+                   U^2-DV^2=1-D.
+\]
+Start with $U=V=1$ and repeatedly apply
+\[
+      (U,V)\longmapsto ((2j+1)U+2DV,\ 2U+(2j+1)V).
+\]
+Both coordinates stay odd and the norm stays fixed. The second step gives the least size just proved. All sufficiently large steps give admissible sizes since $b/r\to\sqrt{j(j+1)}-j\in(0,1/2)$ and $a=b-j$. This construction need not be an enumeration of all orbits.
+\end{proof}
+
+For $j=1$ the equation is $U^2-2V^2=-1$. The first admissible outputs of this recurrence are $(r,a,b)=(15,6,7),(85,35,36),(493,204,205)$. The number of negative edges in a minimum representative can therefore differ by an unbounded amount within one fibre, even with adjacent side sizes.
+
+\pg{7. A sharp first ambiguity for arbitrary aspect ratio}{first}
+
+Here we drop the rank assumption. Write $m$ for the minimum negative edge count under switching. The following comparison uses just the first coordinate.
+
+\begin{theorem}\label{first}
+Let $4\le r\le s$. Suppose two signings have the same number of negative squares but different minimum counts $a<b$ of negative edges. Then
+\[
+                         r\le b(b-1).
+\]
+For every $b\ge3$ this bound is attained by a pair having the same vector at \emph{every} length.
+\end{theorem}
+
+\smh{Counting pairs of edges.} Each negative edge belongs to $P_2=(r-1)(s-1)$ squares. For a square containing $h$ negative edges, use
+\[
+             h-2\binom h2\le\ind_{\{h\text{ odd}\}}\le h.
+\]
+Two distinct edges belong together to at most $s-1$ squares, with equality for a pair in one column. Disjoint edges belong to exactly one. Thus
+\[
+               m-\frac{m(m-1)}{r-1}\le M_2\le m.                \tag{7}
+\]
+The last inequality is strict when $m\ge2$, since any two edges share at least one square. For $b=2$ the lower bound exceeds one. For $b\ge3$ and $b(b-1)\le r-1$ the lower bound at $b$ is at least $b-1\ge2$, whereas the other signing gives strictly less than $b-1$. The balanced case is immediate. This proves the necessity.
+
+\smh{The sharp example.} Choose
+\[
+             r=b(b-1),\quad s=1+(b-1)(b-2)(r-1),\quad a=b-1.   \tag{8}
+\]
+These parameters have $r<s$, $b\le r/2$, $a\le s/2$. The common value of $f_r(b)$ and $f_s(a)$ is $b-1-1/(r-1)$. Page 2 gives the minimum counts, and page 4 gives equality at every length.
+
+In particular $K_{6,11}$ on page 5 reaches the first possible smaller side for two stars with larger minimum count three. If $m\le B$ with $B(B-1)<r-1$, then $m=\lceil M_2\rceil$. At $B(B-1)=r-1$ a value $M_2=B-1$ still forces $m=B$ when $B\ge3$ and $m\le B$, because the upper bound at $B-1$ is strict.
+
+\pg{8. A comparison valid for every rank}{compare}
+
+\begin{theorem}\label{upper}
+For every signing of $\bip$,
+\[
+              M_k\le M_2\quad(2\le k\le r).
+\]
+At $k=3$ equality means rank at most two. At any one $k\ge4$ equality means a star up to switching, including the balanced case. These then give equality at all lengths.
+\end{theorem}
+
+In particular, on $K_{n,n}$ for $n\ge4$, the fraction of negative Hamilton circles is at most $n/2$ times the fraction of negative squares. Stars attain this comparison. For the absolute maximum among all signings see \file{bip_tours.pdf}. The two questions have different equality conditions.
+
+\smh{Operators on a square submatrix.} Fix $k$ rows and $k$ columns and work on the uniform probability space of permutations of $k$ letters. Put $h(\pi)=\prod_i S_{i,\pi(i)}$ in local coordinates. Let $C_j$ average right translations by permutations with a single nontrivial $j$-cycle. Then $\ip{h}{C_j h}$ is the mean sign of a $2j$-circle in the submatrix. In fact the two assignments agree off those $j$ rows and alternate along a single circle on them. Symmetry gives uniformity.
+
+Let $U_{ab}$ translate by a transposition and put
+\[
+ L_k=\sum_{a<b}(I-U_{ab})=\binom k2(I-C_2).
+\]
+We show, in the order of self-adjoint operators, that for $k\ge3$
+\[
+        I-C_k\ \le\ \frac{L_k}{k-1},                            \tag{9}
+\]
+with equality space the span $V_k$ of the single-entry indicators $\ind_{\pi(i)=a}$. This includes the constants. On its centered part $L_k$ acts by $k$, since the image at a given position is exchanged once with every other image. A uniform $k$-cycle sends that position to any other, so $C_k$ acts there by $-1/(k-1)$.
+
+\smh{An induction for the other eigenvalues.} On centered functions $L_k\ge kI$, starting from the immediate two-letter calculation. Indeed, on $V_k^\perp$ every restriction to $\pi(i)=a$ has mean zero. Apply the bound $k-1$ to the transpositions avoiding $i$ on each such slice. Sum over $i$. Each transposition occurs $k-2$ times, giving
+\[
+               L_k\big|_{V_k^\perp}\ge\frac{k(k-1)}{k-2}I.       \tag{10}
+\]
+This completes the induction and gives the strict improvement we need off $V_k$.
+
+\pg{9. Orthogonality separates the remaining modes}{modes}
+
+The character calculation on pages 3--4 of \file{bip_tours.pdf} gives
+\[
+      C_k=\sum_{j=0}^{k-1}\frac{(-1)^j}{\binom{k-1}{j}}\,P_j ,
+\]
+where $P_j$ projects onto the coefficient space of exterior power $j$ of the sum-zero representation. Here is a short derivation. If $R_\pi$ is the permutation matrix and $W$ its sum-zero subspace, write $\det(I+xR_\pi|_W)=\sum_j\chi_j(\pi)x^j$. A cycle of size $a$ contributes $1-(-x)^a$ before removing one factor $1+x$. On averaging the product of two such full determinants, the generating series for all sizes is
+\[
+ \exp\left(\sum_{a\ge1}\frac{z^a}a(1-(-x)^a)(1-(-y)^a)\right)
+ =\frac{(1+xz)(1+yz)}{(1-z)(1-xyz)}.
+\]
+This uses $1/(a^c c!)$ for the $c$ cycles of each size $a$. The coefficient of $z^k$ for $k\ge1$, divided by $(1+x)(1+y)$, is $\sum_{j=0}^{k-1}(xy)^j$. Thus $\E\chi_i\chi_j=\delta_{ij}$. Character orthogonality gives the inequivalent irreducibles and the projection kernels $\binom{k-1}{j}\chi_j$. The identity $\det(I-R_\pi|_W)=k\ind_{\pi\text{ a }k\text{-cycle}}$ now gives the claimed formula.
+
+Off permutation parity the eigenvalues are at least $-1/(k-1)$. On $V_k^\perp$ orthogonal to parity, (10) yields the strictly positive lower bound
+\[
+        \frac{L_k}{k-1}-(I-C_k)
+           \ \ge\ \left(\frac{k}{k-2}-\frac{k}{k-1}\right)I.
+\]
+On parity the first operator $L_k/(k-1)$ is $kI$ and $I-C_k\le2I$. These invariant spaces prove (9) and its equality statement.
+
+\smh{Return to the whole matrix.} Average (9) on $h$ over all $k$ by $k$ submatrices. The resulting inequality $2p_k\le k p_2$ is Theorem \ref{upper}. If equality holds, every local $h$ lies in $V_k$. On its centered part $C_j$ acts by $1-j/(k-1)$ for $2\le j\le k$, by conditioning on movement of the position. Thus all comparisons through $k$ are equalities after averaging. At $k\ge4$, (2) gives rank at most two and (3) at $k=4$ forces $Z_2=0$ for a nontrivial rectangle. It is a star. The converse follows from (3).
+
+\pg{10. Why uniform exchanges cannot separate the two stars}{central}
+
+Take injections $J$ from the $r$ rows to the $s$ columns as basis labels. Use ordinary counting measure. The unit vector and permutation operators are
+\[
+       \psi_S(J)=\frac{\prod_i S_{i,J(i)}}{\sqrt{(s)_r}},
+       \qquad (U_\pi h)(J)=h(J\pi).
+\]
+A switch multiplies $\psi_S$ by a phase constant on each set of assigned columns. The corresponding diagonal operator commutes with every $U_\pi$. Relabelling columns permutes the basis and relabelling rows conjugates the row permutations.
+
+An exchange is central here if it is a linear combination of the $U_\pi$ with coefficients constant on conjugacy classes. For a self-adjoint exchange $C$ consider
+\[
+                  H_S(g)=I-|\psi_S\rangle\langle\psi_S|+gC.
+\]
+
+\begin{theorem}\label{central}
+For any two stars with the same negative circle vector, there is a single unitary intertwining the two Hamiltonians for every central $C$ and every real $g$. This includes central perturbations using several parameters.
+\end{theorem}
+
+\begin{proof}
+On each fixed set of assigned columns one sees a permutation of $r$ letters. For a row star the sign depends on which column occurs at one row. For a column star it is constant when the special column is absent, and otherwise depends only on the row holding it. Thus the state is in the sum of the constant and standard isotypic spaces across these blocks. Equivalently it belongs on each block to $V_r$ on page 8.
+
+A central operator acts by a scalar on each of these two spaces. In particular a uniform single $k$-cycle has eigenvalues $1,1-k/(r-1)$ there. With $M=M_2$, the squared mass off the block constants is consequently
+\[
+         W=\frac{4(r-1)M}{rs},\qquad
+         \ip{\psi_S}{C_k^j\psi_S}
+             =1-W+W\{1-k/(r-1)\}^j .                            \tag{11}
+\]
+Use $\ip{\psi_S}{C_k\psi_S}=1-2p_k$ and $M_k=M$. For two stars with equal counts the two component norms agree. Inside each space take a unitary mapping one component to the other. Extend by the identity elsewhere. It commutes with every central exchange and transports the rank-one projector.
+\end{proof}
+
+The conclusion concerns the specified algebra of observables. It explains exactly why increasing the order of a central perturbation cannot help with this pair.
+
+\pg{11. Exchanging a specified row and then averaging}{local}
+
+Instead, for each row $i$ take
+\[
+   Q_i=\frac1{2(r-1)}\sum_{j\ne i}(I-U_{(ij)}),\qquad
+   H_{S,i}(g)=I-|\psi_S\rangle\langle\psi_S|+g Q_i.
+\]
+With $p_i^{\rm loc}=\ip{\psi_S}{Q_i\psi_S}$, the lowest eigenvalue has expansion
+\[
+ E_i(g)=g p_i^{\rm loc}
+        +g^2\{(p_i^{\rm loc})^2-\ip{\psi_S}{Q_i^2\psi_S}\}
+        +O(g^3).                                                \tag{12}
+\]
+The gap at zero equals one. For example, expand the scalar equation $1=\ip{\psi_S}{(I+gQ_i-E_i)^{-1}\psi_S}$ to second order. The first measurement is exactly the fraction of negative squares conditional on the square containing row $i$.
+
+\begin{theorem}\label{local}
+Let $r\ge3$, and suppose the rank test on page 2 passes with $M=M_2>0$. Put $L=4M/(rs)$ and $\bar E(g)=r^{-1}\sum_i E_i(g)$. Then
+\[
+   \boxed{\displaystyle [g]\bar E=L,\qquad
+      [g^2]\bar E=\frac{4M^2}{s^2 u(r-u)}
+                          -\frac{r+2}{4(r-1)}L .}                \tag{13}
+\]
+Hence $b_4,b_6$ and the averaged second coefficient determine the switching class, using the chosen side for the measurement.
+\end{theorem}
+
+\begin{proof}
+For a row in $A$ there are $(r-u)v(s-v)$ negative squares containing it, and for a row outside $A$ there are $uv(s-v)$. Divide by $(r-1)\binom s2$ to get $Lr/(2u)$ and $Lr/(2(r-u))$ respectively. Their mean is $L$ and the mean of their squares is $L^2r^2/(4u(r-u))$.
+
+Write $\mu_j=1-2p_j$. Two transpositions at the same row agree with probability $1/(r-1)$ and otherwise multiply to a three-cycle. Averaging over $i$ gives
+\[
+ \frac1r\sum_i\ip{\psi_S}{Q_i^2\psi_S}
+   =\frac14\left(1-2\mu_2+\frac1{r-1}+\frac{r-2}{r-1}\mu_3\right).
+\]
+Use $\mu_2=1-2L$ and $\mu_3=1-3L$. This proves (13). It gives $u(r-u)$, hence $u$ on the reduced range. Now $v$ follows from $xy=M$.
+\end{proof}
+
+\pg{12. How a second coefficient reads a row histogram}{hist}
+
+Set $t_i$ equal to the number of negative squares containing row $i$ and put
+\[
+    h_R(t)=|\{i:t_i=t\}|,\qquad B_R=(r-1)\binom s2.
+\]
+For arbitrary rank, summing (12) and using the transposition identity on page 11 gives
+\[
+ [g^2]\bar E=\frac{\sum_t t^2 h_R(t)}{rB_R^2}
+           -\frac14\left(1-2\mu_2+\frac1{r-1}+
+                                    \frac{r-2}{r-1}\mu_3\right).
+\]
+In particular, once $b_4,b_6$ are fixed, the new term is a second moment of a local count. With the rows labelled uniformly this is a switching invariant. In the square case, to remove the choice of side one can keep the unordered pair of results for the two sides.
+
+\smh{Order of operations.} Put $\bar Q=r^{-1}\sum_iQ_i$. If the averaging is performed on the Hamiltonians first, the exchange $\bar Q$ is central. Theorem \ref{central} then applies. Taking the ground energy in each row experiment and subsequently averaging gives (13). In the comparison between the two stars of page 1 the difference, taking the row star first, is
+\[
+ [g^2](\bar E_{\rm row}-\bar E_{\rm col})
+    =\frac{4M^2}{s^2}
+             \left(\frac1{r-1}-\frac1{b(r-b)}\right)>0 .         \tag{14}
+\]
+The linear difference is zero. Thus for small positive strength the column star has the lower row-averaged energy.
+
+\smh{A numerical example with exact entries.} For $K_{15,16}$ the common value is $M=4$ and $L=1/15$. The row distributions of $p_i^{\rm loc}$ are
+\[
+\begin{array}{l|cc}
+ \toprule
+ \text{negative set}&\text{value and multiplicity}&\text{value and multiplicity}\\\midrule
+ 1\text{ row of size }6    &1/2\ \ (1)&1/28\ \ (14)\\
+ 1\text{ column of size }7 &1/14\ \ (7)&1/16\ \ (8)\\\bottomrule
+\end{array}
+\]
+The difference in (14) is exactly $3/224$. Even the unordered histogram of first derivatives distinguishes them. A single scalar after averaging first derivatives does not. This is the distinction between a statistic of the local counts and their total.
+
+
+\pg{13. How many different pairs can one host have?}{many}
+
+Let $B(r,s)$ count the double fibres in Theorem \ref{main} on a single host. All asymptotics here have $s\to\infty$. The rank-two classes exclude the balanced class. Let $\rho$ be their number of distinct vectors divided by their number of classes.
+
+\begin{theorem}\label{many}
+Uniformly in $r\le s$ we have $B(r,s)\le\exp(O(\log s/\log\log s))$. For infinitely many $r<s$ with $s=4r-3$,
+\[
+       B(r,s)\ge
+       \exp\left((\log 2-o(1))\frac{\log s}{\log\log s}\right).
+\]
+Thus the order of the exponent is sharp. For $r<s$,
+\[
+ 1-\rho=\frac{B(r,s)}{\lfloor r/2\rfloor\lfloor s/2\rfloor}
+              \le\frac{s^{o(1)}}{rs},
+\]
+and $\rho=1$ if $r=s$. For fixed $r$ the ratio equals one for all sufficiently large $s$.
+\end{theorem}
+
+\smh{Proof of the upper bound.} Write $R=r-1$, $S=s-1$, $X=r-2b$, $Y=s-2a$. For $r<s$, equality of the two star values gives
+\[
+         S X^2-RY^2=(s-r)(1-RS).
+\]
+Write $RS=d w^2$ with $d$ squarefree. Set $U=SX$, $V=wY$, $N=S(s-r)(1-RS)$. Then $U^2-dV^2=N\ne0$ and $0\le U,V\sqrt d\le s^2$. If $d=1$, factor the left side to get a divisor bound immediately.
+
+Otherwise divide $U,V$ by $h=\gcd(U,V)$, with $h^2\mid N$, and put $n_0=N/h^2$. The primitive pair $u,v$ has $\gcd(v,n_0)=1$, hence $u\equiv zv$ modulo $|n_0|$ with $z^2\equiv d$. For modulus one there is just one residue. There are at most $4\cdot2^{\omega(|n_0|)}$ such residues, where $\omega$ counts distinct prime factors. At odd primes away from $d$, each of at most two roots lifts uniquely by expanding the square one digit at a time. At primes dividing $d$ no square modulus is possible. At powers of two with odd $d$, two odd roots have sum and difference with one divisible by exactly two, so there are at most four possibilities.
+
+\pg{14. A uniform bound and a construction with many levels}{normcount}
+
+For fixed $h$ and residue, the ratio of two positive numbers $u+v\sqrt d$ from the list belongs to $\mathbb Z[\sqrt d]$ and has norm one. Indeed both coefficients after multiplying by the conjugate of the denominator are divisible by $n_0$, by the residue equation. If the ratio exceeds one then its rational part, the mean of the ratio and its reciprocal, is an integer at least two. Thus the ratio is at least $2+\sqrt3$. Only $O(\log s)$ numbers can occur in this list.
+
+There are at most $\tau(|N|)$ choices of $h$ and $2^{\omega(|n_0|)}\le\tau(|N|)$, where $\tau$ counts positive divisors. The bound $\tau(m)\le\exp(O(\log m/\log\log m))$ follows by splitting at $\sqrt{\log m}$. Smaller primes contribute $O(\sqrt{\log m}\log\log m)$ to the logarithm. Larger ones have total multiplicity at most $2\log m/\log\log m$. Use $|N|\le s^4$.
+
+For fixed $r$, the equality rearranges to
+\[
+       S\{b(b-1)-(b-a)R\}=a(a-1)R.
+\]
+The factor in braces is a positive integer. With $a<b\le r/2$, this bounds $S$ in terms of $r$ alone.
+
+\smh{Constructing many double fibres at once.} Set $s=4R+1$ and $r=R+1$. The equation for $X,Y$ becomes
+\[
+                  (Y-2X)(Y+2X)=3(2R-1)(2R+1).
+\]
+Let $A/B$ run over distinct fractions with positive odd terms satisfying
+\[
+    \frac54<\frac AB<\frac32,\qquad A\equiv B\pmod8,
+       \qquad A\mid 2R+1,\quad B\mid 2R-1.
+\]
+Then put
+\[
+   H=(2R-1)A/B,\quad K=3(2R+1)B/A,\qquad
+   X=(K-H)/4,\quad Y=(K+H)/2.
+\]
+Modulo eight, $H,K$ agree with their values for $A/B=1$. Thus $X,Y$ are integers of the required parities. Uniformly on the displayed range, for large $R$ one has $0<X<r-3$ and $0<Y<s-3$, since $X/R=(3B/A-A/B)/2+O(1/R)$ and $Y/R=3B/A+A/B+O(1/R)$. Each fraction gives a double fibre. Increasing the fraction strictly decreases $X$, so the levels are distinct.
+
+\pg{15. Making all divisibility conditions simultaneous}{crt}
+
+Choose two disjoint lists of $m$ primes each between $m$ and $m(\log m)^2$, for sufficiently large $m$. To see that there are enough, the integer $\binom{2n}n$ is at least $4^n/(2n+1)$, and the power of any prime in it is at most $2n$ by the factorial valuation formula. Hence $\pi(x)\gg x/\log x$. Removing the primes below $m$ leaves enough choices.
+
+Take products $P,Q$ of $\lfloor m/2\rfloor$ distinct primes from the first and second list respectively. For every such pair do the following.
+\begin{enumerate}\setlength\itemsep{3pt}
+\item Multiply $P$ by one of $1,5,7,11$ to match $Q$ modulo eight. Set $A$ to this adjusted product and $B=Q$.
+\item Multiply $A$ by 89 until the quotient is at least one. Multiply $B$ by 9 until the quotient is at most $5/4$. Its value is now in $(5/36,5/4]$.
+\item Multiply $A$ and $B$ by 89 and 81 respectively until the quotient exceeds $5/4$. This takes at most 25 steps and gives a quotient less than $3/2$.
+\end{enumerate}
+The multiplier in each of the last two steps preserves both residues. The original primes in $P,Q$ can be recovered from the quotient, so no fractions coincide. Since $|\log(P/Q)|=O(m\log\log m)$, the additional prime exponents are $O(m\log\log m)$ uniformly.
+
+Let $T$ be the least common multiple of all numerators and $Z$ that of all denominators. They are odd and coprime by construction. Choose $TZ\le R<2TZ$ solving $2R\equiv-1\bmod T$ and $2R\equiv1\bmod Z$. This is possible by the Chinese remainder theorem. All inputs on page 14 are now simultaneously valid. Each list prime occurs in the relevant least common multiple, and
+\[
+ \log s=(2+o(1))m\log m,\qquad
+ B(r,s)\ge\binom m{\lfloor m/2\rfloor}^{\!2}=\exp((2\log2+o(1))m).
+\]
+This proves Theorem \ref{many}, using the class count on page 5. Many levels can each lose one class, even though every level loses at most one and $\rho\to1$. For comparison, the global ratio problem over \emph{all} ranks has different answers depending on the side sizes. Nothing here decides the complete-graph ratio.
+\pg{16. Checks, sources and scope}{reproduction}
+
+\smh{Reproduction.} Run \file{python -B rank_two.py} with assertions enabled on Python 3.10 or later. The script uses the standard library. Its output is \file{rank_two.txt}. The general proofs do not require enumeration.
+
+\begin{itemize}\setlength\itemsep{4pt}
+\item \file{examples} checks (3) by binary circular words in 2,946 small cases and verifies the three examples on page 5, including the difference at length 12.
+\item \file{all_tables} works on all signings modulo switches for sides $(3,4),(4,4),(4,5),(4,6),(5,5)$. It enumerates simple circles by their individual edges and applies a Walsh transform to their incidence masks. It checks the rank and star equalities, including higher-rank matrices.
+\item \file{fibres} groups the 1,277,601 nontrivial rectangle classes with $4\le r\le s\le80$. It finds 211 double fibres. It also finds the first two distinct common levels above one when ordered by $s$ and then $r$.
+\item \file{arithmetic} checks the first eight steps of the construction for 150 offsets, the examples in (8) and the consecutive sides through $r=1399$.
+\item \file{energies} uses direct injections for 47 local perturbations and checks the first five moments of central exchanges on four signings by ordered words.
+\item \file{many} constructs and verifies 36, 4,900 and 63,504 distinct double fibres on three hosts by integer arithmetic.
+\end{itemize}
+
+\smh{Context.} The full vector problem is Question 7.2 of the collection below. The comparison between Hamilton circles and squares on $K_{n,n}$ gives a quantitative equality case relevant to Section 6. The pairs on unequal sides have no Hamilton circle. For all ranks on general hosts the frequency problem has separate hypotheses.
+
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Sections 6 and 7.}
+\reference{https://doi.org/10.26493/1855-3974.1605.43F}{A. Schaefer and T. Zaslavsky, The dimension of the negative cycle vectors of signed graphs.}
+
+The companion \file{exchange_pairs.pdf}, pages 2--3, gives the general minor identities. The exterior-power computation on page 9 also appears in \file{bip_tours.pdf}. The finite model here uses standard nondegenerate perturbation theory. No claim about experimental realization or measurement cost is made.
+
+\smh{Credit.} Yuta Shibahara proposed the Kronecker-delta and standard-basis steps in the dimension argument, the use of $h(t)$ for triangle incidences, and exploring arithmetic, quantum perturbations and Conjecture 6.1. The square histogram and the subsequent proofs, models and checks here were developed with AI assistance. See \file{../ORIGINS.md}. No priority, peer review or formal verification is claimed.
+\end{document}

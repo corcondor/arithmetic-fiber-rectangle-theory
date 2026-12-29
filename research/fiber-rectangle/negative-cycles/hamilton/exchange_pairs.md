@@ -67,4 +67,6 @@ $$
 
 [13頁](exchange_pairs.pdf#page=13)で二つの比を証明します。同じ四行でも、どの配置を対象にするか、どの観測量を加えるかで極限が変わります。これらは指定した部分族の結果です。完全グラフ全体での Schaefer–Zaslavsky 第5.5節の比は未解決です。
 
+[ランク2の全長の分類](rank_two.md)では、どの一様な交換を使っても全次数で一致する二つの星を、行を指定した交換で区別しています。
+
 親ディレクトリから `python -B check.py --matching` で再現できます。一般の特性多項式の検査は [packing_spectrum.py](packing_spectrum.py) にあります。

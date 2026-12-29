@@ -1,0 +1,662 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{One cycle count and the number of negative edges}
+\newcommand{\longtitle}{Reading the edge count from one length}
+\hypersetup{pdftitle={One cycle count and the number of negative edges},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ext}{\partial}
+\newcommand{\indep}{\alpha_{\rm ind}}
+\newcommand{\ok}{\mathcal P}
+\newcommand{\event}{\mathcal H}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\dd}{\bar d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widehat u}
+\newcommand{\af}{\alpha}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cyc}{\mathcal C}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+
+
+\newcommand{\Sset}{\mathcal A}
+\newcommand{\K}{\mathrm K}
+\newcommand{\B}{\mathrm B}
+\newcommand{\R}{\mathrm R}
+\newcommand{\C}{\mathrm C}
+\newcommand{\sg}{\sigma}
+\newcommand{\W}{\mathcal W}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\intro{On a complete or complete bipartite graph, a count near an end of the range forces a short description by negative edges. We determine when the intervals for successive minimum edge counts first meet. At Hamilton length the threshold is of order $\sqrt r$. Near half length it can rise to order $r^{2/3}$. We give exact coincidences and arithmetic obstructions as well.}
+
+\hd{1. The observable and the inverse question}
+
+Fix a signing. A circle is simple, with no preferred starting point or direction. Its sign is the product of its edge signs. The following notation distinguishes the two graph families, with $r$ always the size of the smaller side in the second case.
+\[
+\begin{array}{cclcc}
+ \toprule
+ &\text{host}&\text{length}&\text{total }N&\text{through a given edge }P\\
+ \midrule
+ \K& K_r& k,\ 3\le k\le r &(r)_k/(2k)&(r-2)_{k-2}\\
+ \B& K_{r,s}& 2k,\ 2\le k\le r\le s &(r)_k(s)_k/(2k)&(r-1)_{k-1}(s-1)_{k-1}\\
+ \bottomrule
+\end{array}
+\]
+Here $(a)_j$ is the falling factorial. Write $b$ for the number of negative circles and use
+\[
+             p=\frac{\min(b,N-b)}N,\qquad M=\frac{\min(b,N-b)}P .
+\]
+Let $m$ be the minimum number of negative edges after switching, allowing also a global sign reversal. Switching flips the signs on a cut. Global reversal is itself a switch in case $\B$. On a clique, $m$ measures distance to the closer of the balanced and antibalanced families. Both $m$ and $M$ are invariant under these operations. At odd length reversing every edge interchanges $b$ and $N-b$.
+
+\begin{theorem}\label{inverse}
+Uniformly in either family and in the length, $M=o(r)$ if and only if $m=o(r)$, as $r\to\infty$. In that regime $M=m+O(m^2/r)$. More explicitly, for $r\ge32$,
+\[
+    M\le r/512\qquad\Longrightarrow\qquad
+    M\le m\le 5M/4,\qquad 0\le m-M\le\frac{4M^2}{r-2}.          \tag{1}
+\]
+In particular $m=\lceil M\rceil$ if the last upper bound is less than one under these hypotheses.
+\end{theorem}
+
+We prove this on pages 2--4. A second threshold, for the first overlap of the ranges from consecutive $m$, is stated on pages 5--6. Pages 14--19 count the rounding exceptions at bounded offsets.
+
+\pg{2. Swapping labels and detecting a negative rectangle}{swap}
+
+Let $\eta$ be the fraction of negative four-circles in the host. We relate it to a \emph{single} measured length. In case $\K$ assume $k\ge4$, and in case $\B$ assume $k\ge3$ for the moment.
+
+\smh{The two operations.} For $\K$ draw a uniform ordered list of $k$ distinct vertices and close it into a circle. Use $t=\lfloor k/4\rfloor$ disjoint blocks of four successive positions. On a block with labels $a,u,v,b$ interchange $u,v$. The ratio of the two signs is
+\[
+                   \sg_{au}\sg_{vb}\sg_{av}\sg_{ub}.
+\]
+For $\B$ draw independent ordered lists of $k$ distinct rows and $k$ distinct columns. Column $i$ goes between rows $i$ and $i+1$ in circular order. Use $t=\lfloor k/3\rfloor$ disjoint triples of successive row positions. In each triple interchange the columns in the two gaps. The middle row contributes twice and cancels in the sign ratio. What remains is the square on the two endpoint rows and the two columns.
+
+Call a block active when its ratio is negative. Let $Z$ count active blocks. Each block has probability $\eta$ of being active. All these statuses are invariant under the interchanges, which commute with one another. On the event $Z>0$, interchanging the first active block pairs each list with a list of the opposite sign. All circles occur with the same multiplicity. Therefore
+\[
+               p\ge\tfrac12\Pr(Z>0),\qquad \E Z=t\eta.            \tag{2}
+\]
+
+\smh{A second moment.} Assume $r\ge32$. For two distinct blocks the relevant four labels of the second are a uniform sample avoiding those of the first. In the bipartite case we expose just the two endpoint rows and two columns of the first block. The chance that a fresh sample avoids the exposed labels is at least
+\[
+        (1-4/(r-3))^4\quad\text{or}\quad
+        (1-2/(r-1))^2(1-2/(s-1))^2 ,
+\]
+respectively. Both exceed $1/2$. Conditioning on avoidance makes the chance of an active second block at most $2\eta$. Consequently $\E Z^2\le t\eta+2(t\eta)^2$. By Cauchy--Schwarz,
+\[
+           p\ \ge\ \frac{t\eta}{2(1+2t\eta)},\qquad
+           p\le1/12\quad\Longrightarrow\quad t\eta\le3p .        \tag{3}
+\]
+For $\eta=0$ the first bound is immediate.
+
+\pg{3. Switching down to a sparse representative}{anchor}
+
+\smh{Complete bipartite host.} Choose a row and column uniformly and switch both to plus throughout. At each of the remaining places the new sign is the square product completed by the chosen row and column. Taking expectations gives
+\[
+                      m\le (r-1)(s-1)\eta.                      \tag{4}
+\]
+When the observed length is four, $\eta$ is the negative fraction itself. For any two rows their sign products across columns split into two groups. The number of negative squares on them is at most $\lfloor s^2/4\rfloor$. For $s\ge3$ this gives $\eta\le2/3$, so $p\le1/12$ implies $\eta=p$ here.
+
+\smh{Clique.} Choose a vertex $o$ uniformly, and switch the incident edges to plus. The remaining signs are the original triangle products through $o$. Reversing all signs and switching at $o$ again complements these remaining signs. We may keep the minority as the negative set.
+
+For fixed $o$, the minority fraction is at most the probability that two independent uniform edges away from $o$ disagree. When they share a vertex, their sign product after switching equals a four-circle product through $o$. When disjoint, join one independently uniform endpoint of each to get an intermediate edge. Disagreement forces at least one disagreement along this two-step path. Equal edges do not disagree. On averaging over $o$, every comparison that is made uses a uniform four-circle by permutation symmetry, conditional on the intersection pattern. Thus
+\[
+                      m\le 2\binom{r-1}2\eta.                   \tag{5}
+\]
+At observed length three choose the global sign making negative triangles a minority before choosing $o$. Directly $m\le\binom{r-1}2p$.
+
+\smh{Quantitative reduction.} We have $p=2kM/(r(r-1))$ in $\K$, and $p=2kM/(rs)$ in $\B$. For $M\le r/512$, $r\ge32$ gives $p\le1/12$. In (3)--(5), $k/t\le7$ for $\K$ and $k/t\le5$ for $\B$. Together with the two short cases this proves
+\[
+                              m\le42M .                          \tag{6}
+\]
+This estimate excludes dense representatives from contributing additional small counts unless they can be reduced by switching and, in the clique, possibly reversing all signs.
+
+\pg{4. Two edges, and an exact small-count test}{pairs}
+
+Take a minimum representative. For two distinct edges, condition on the first belonging to a uniform circle. Write $w$ for the probability of the second if the edges are disjoint, and $u$ for incident edges. In $\B$ distinguish a common row or a common column. The probabilities are
+\[
+\begin{array}{c|ccc}
+ \toprule
+ &u_{\R}&u_{\C}&w\\ \midrule
+ \K &1/(r-2)&1/(r-2)&2(k-3)/((r-2)(r-3))\\
+ \B &1/(s-1)&1/(r-1)&(2k-3)/((r-1)(s-1))\\\bottomrule
+\end{array}                                                       \tag{7}
+\]
+Here $r\ge4$. The given edge has one further edge of the circle through each of its endpoints. All other edges on the circle are disjoint from it. Counting the available edges proves the table.
+
+All entries are at most $2/(r-2)$. If $H$ is the number of negative edges met, then
+$H-2\binom H2\le\ind_{\{H\ {\rm odd}\}}\le H$. Thus for the negative count $b_0$ of this representative
+\[
+             m-\frac{2m(m-1)}{r-2}\ \le\ b_0/P\ \le\ m.           \tag{8}
+\]
+Always $M\le m$. When $m\le42r/512$ the upper bound makes $b_0<N/2$ for $r\ge32$. The lower bound is then at least $4m/5$. Substitution of $m\le5M/4$ in (8) proves (1). This completes Theorem \ref{inverse}.
+
+\smh{Testing membership near the ends.} For $r\ge32$ and a candidate $b$ with $M\le r/512$, try the integers between $M$ and $\min(5M/4,M+4M^2/(r-2))$. For each, enumerate simple negative graphs with that many edges and no isolated vertices, respecting the parts in $\B$. Pad with isolated vertices and count circles with odd intersection. Test against $b$ for even length, and against either $b$ or $N-b$ for odd length. In particular the upper end is empty at even length in this small range.
+
+The finite lists are exhaustive by (1), including the empty graph. They use at most $2m$ nonisolated vertices. The tests can use the incidence expansion on page 7, so the host itself need not be constructed. They say nothing about the cost of enumerating all graphs for large $m$.
+
+\pg{5. The first meeting of consecutive intervals}{bands}
+
+Let $\Sset_m$ be the set of actual values of $M$ at fixed minimum $m$, and $I_m$ its closed interval hull. Use the levels $0\le m<r/2$. Every set of $m$ edges is already minimum for $r\ge 6$ in this range. Indeed a nonzero cut has size at least $r-1$ in $\K$ and at least $r$ in $\B$. For the latter, a partial row side of size $i$ and a column side of size $j$ give $i(s-j)+(r-i)j$, minimized for fixed $i$ at an endpoint in $j$. In $\K$ the complement of a cut has at least $\binom r2-\lfloor r^2/4\rfloor\ge r-1$ edges. Toggling a set of size at least $2m$ cannot reduce the count.
+
+Define
+\[
+  G_m=\min I_{m+1}-\max I_m,\qquad
+  J=\min\{m:\ m+1<r/2,\ G_m\le0\},
+\]
+with $J=\infty$ if the set is empty. We use $G_m$ where both levels are defined. In the ranges below, $\max I_{m+1}>\min I_m$, as witnessed by matchings. Thus $J$ is the first interval overlap. Actual equality between two attained counts is a separate question.
+
+Use (7) to define
+\[
+       d_+=w-u_{\R},\qquad d_-=w-u_{\C},\qquad
+       D=(d_+)_++(-d_-)_+,\qquad z_+=\max(z,0).
+\]
+In particular $d_+\ge d_-$. In the clique both equal $(2k-r-3)/((r-2)(r-3))$. In the bipartite case they are $(2k-r-2)$ and $(2k-s-2)$ divided by $(r-1)(s-1)$.
+
+\begin{theorem}\label{far}
+If $D r^{4/3}\to\infty$, then for each fixed $C>0$ and uniformly for $0\le m\le C/\sqrt D$,
+\[
+                 G_m=1-Dm^2+o(1),\qquad J\sim D^{-1/2}.          \tag{9}
+\]
+\end{theorem}
+At Hamilton length this gives $J\sim\sqrt r$ on either $K_r$ or $K_{r,r}$. For $k/r\to\theta\ne 1/2$ in these two cases, $J\sim\sqrt{r/|2\theta-1|}$.
+
+\smh{Discrete sets.} For $m=o(r)$, consecutive distinct elements of $\Sset_m$ differ by at most $4(m-1)/(r-2)$ for $m\ge1$. Indeed one can transform any $m$-edge set into any other by single replacements. Adding an edge to the shared $m-1$ edges changes $b_0/P$ by one minus twice the conditional probability of an odd intersection with them. Use (7) and the union bound. This also bounds the step size along a path from minimum to maximum.
+
+\pg{6. The transition at half length}{window}
+
+Suppose along the sequence in question that
+\[
+               r^{4/3}d_+\longrightarrow\nu_+,\qquad
+               r^{4/3}d_-\longrightarrow\nu_-                   \tag{10}
+\]
+with both limits finite. Necessarily $k/r\to1/2$ and, in $\B$, $s/r\to1$. Indeed $d_+-d_-=(s-r)/((r-1)(s-1))$ there. For $a\ge0$ put
+\[
+\begin{split}
+  L(a)&=\min\{0,\ \nu_- a^2-2a^3/3\},\\
+  U(a)&=\max\left\{0,\ \sup_{j\ge1,\ j\in\mathbb Z}
+                     \left(\frac{\nu_+a^2}j-\frac{2a^3}{3j^2}\right)\right\},\\
+  W(a)&=U(a)-L(a),\qquad
+  C_m=m-wm(m-1)+4\binom m3/r^2 .
+\end{split}                                                       \tag{11}
+\]
+
+\begin{theorem}\label{critical}
+If (10) holds and $m/r^{2/3}\to a<\infty$, then
+\[
+      \Sset_m-C_m\longrightarrow[L(a),U(a)],\qquad
+      G_m=1-W(a)+o(1).                                           \tag{12}
+\]
+The set convergence is in Hausdorff distance on the real line. There is a unique $a_*>0$ with $W(a_*)=1$ and $J\sim a_* r^{2/3}$.
+\end{theorem}
+
+In particular, for $k-r/2=o(r^{2/3})$ in $\K$, and also in $\B$ if $s-r=o(r^{2/3})$,
+\[
+                    J\sim (3/2)^{1/3}r^{2/3}.                    \tag{13}
+\]
+The typical drift $m-C_m$ in this range can tend to infinity. Rounding $M$ alone then fails even when the intervals are disjoint. The location of the interval as well as its width matters.
+
+\smh{What is recovered.} In either theorem, for fixed $0<\eps<1$ and sufficiently large $r$, a value $M\le(1-\eps)J$ determines $m$ uniquely, even among levels outside the definition of $J$. Indeed any realization has $m\le(1-\eps/2)J$ by (1) since $J=o(r)$. All those intervals are ordered and disjoint. The statement includes zero. It does not assert ambiguity for every value above the threshold.
+
+\pg{7. Incidence expansion and the range away from half length}{expansion}
+
+For a set $F$ of specified edges write $T(F)$ for the number of circles through all of them divided by $P$. With $E$ the negative set of a sparse representative we have
+\[
+      \frac{b_0}{P}=\sum_{\emptyset\ne F\subseteq E}
+                              (-2)^{|F|-1}T(F).                  \tag{14}
+\]
+This is the expansion of $(1-(-1)^H)/2$ for the number $H$ of negative edges met. Truncating after $q$ terms costs at most a constant depending on $q$ times $\sum_{|F|=q+1}T(F)$. For $H\le q$ it is exact. For $H\ge q+1$ the polynomial of degree $q$ and the indicator differ by $O_q(\binom H{q+1})$. Sum over circles.
+
+For fixed $t=|F|$, a proper subset of the edges of a circle must form a forest of paths. With $z$ nonempty components the vertex count is $t+z$. For each component choose a starting position and a direction in a uniformly labelled cyclic list. There are at most $(2k)^z$ placements in either family. In $\B$ the part of the starting vertex fixes the parity of the position. Divide by $(r)_{t+z}$ in $\K$ or by $(r)_i(s)_j$ in $\B$ for $i$ row and $j$ column vertices, and multiply by $N/P$. This proves
+\[
+                       T(F)=O_t(r^{1-t})                        \tag{15}
+\]
+for these forests, including $s\gg r$, since $i,j\ge1$, $i+j=t+z$ and $k\le r$. For exact counts use just the placements with disjoint vertex positions. A full circle contributes $1/P$ and other cyclic sets contribute zero.
+
+Write $A_{\R},A_{\C}$ for the numbers of incident unordered pairs of negative edges at rows and columns. In $\K$ put all incident pairs in $A_{\R}$ and set $A_{\C}=0$. For $m=o(r^{2/3})$,
+\[
+    M=m-wm(m-1)+2d_+A_{\R}+2d_-A_{\C}+o(1).                     \tag{16}
+\]
+Indeed (15) gives an error $O(m^3/r^2)$ for path triples. Full triangles at $k=3$ in $\K$ add $O(m^{3/2}/r)=o(1)$. The triangle count is at most $(2m)^{3/2}/6$ by taking the trace of the cube of the negative adjacency matrix and using the sum of squared eigenvalues $2m$.
+
+For (9), $m=O(D^{-1/2})=o(r^{2/3})$. The two pair counts sum to at most $\binom m2$. Their contribution in (16) has extrema $m(m-1)\min(0,d_-)$ and $m(m-1)\max(0,d_+)$, attained by stars or a matching. The center changes by $1-2wm=1+o(1)$ at the next level, and changing $m$ to $m+1$ in the correction costs $O(m/r)$. This proves (9) by taking levels on either side of $D^{-1/2}$.
+
+\pg{8. The third term and large vertex degrees}{triple}
+
+Assume (10) and $m=O(r^{2/3})$. The observed length tends to infinity. Now (15) gives an error $O(m^4/r^3)=o(1)$ after the third term of (14). For every three-edge path forest we have, uniformly,
+\[
+                       T(F)=(1+o(1))r^{-2}.                     \tag{17}
+\]
+Indeed only $O(1/k)$ of the placements on page 7 have a conflict, by a union bound over pairs of components. Thus $(2k)^z(1+O(1/k))$ placements are valid. Since $2k/r\to1$ and $s/r\to1$ in the bipartite case, division by the label counts and multiplication by $N/P$ give (17).
+
+A triple fails to be a path forest precisely if it has a common vertex or forms a triangle. The triangle contribution removed from the third sum has size $O(m^{3/2}/r^2)=o(1)$. Writing $D_v$ for the negative degree of a vertex gives
+\[
+  M-C_m=
+  2d_+A_{\R}+2d_-A_{\C}
+    -\frac4{r^2}\sum_v\binom{D_v}3+o(1).                         \tag{18}
+\]
+In particular the third term is sensitive to concentration on a few vertices even when the two-edge comparison is exactly zero.
+
+Set $x_v=D_v/r^{2/3}$, with $\nu_v$ equal to $\nu_+$ on rows and $\nu_-$ on columns. Both are the same in $\K$. Replacing the falling factorials by powers in (18) costs $o(1)$, since $\sum_vD_v=2m$ and $\sum_vD_v^2\le 2m^2$. Hence
+\[
+           M-C_m=\sum_v f_{\nu_v}(x_v)+o(1),
+           \qquad f_\nu(x)=\nu x^2-\tfrac23 x^3.                \tag{19}
+\]
+
+\smh{Why the effective mass is $a$.} Order the degrees decreasingly, breaking ties arbitrarily. Pass to a subsequence on which each rescaled degree and its type converge. For the first $h$ vertices the degree sum is at most $m+\binom h2$, by simplicity. First send $r$ and then $h$ to infinity. The limiting masses have sum at most $a$ when $m/r^{2/3}\to a$. The tail in (19) is $O(1/h)$ uniformly since $x_{h+1}=O(1/h)$ and $\sum x_v=O(1)$.
+
+Every finite list of nonnegative masses with sum at most $a$ is realizable in the limit. Use disjoint stars centered on the prescribed sides, rounding their sizes down and trimming $o(r^{2/3})$ edges if necessary. Use a matching for the rest. This fits since $m=o(r)$. All the leaves and matching endpoints together contribute $o(1)$.
+
+\pg{9. Optimizing the degree distribution}{optimize}
+
+For the lower endpoint of (19) take the smaller coefficient $\nu_-$. Discard all nonnegative terms to get a lower bound. Any remaining terms merge with a decrease of the sum, by
+\[
+       f_\nu(x)+f_\nu(y)-f_\nu(x+y)=2xy(x+y-\nu).                \tag{20}
+\]
+Indeed $f_\nu(x)<0$ for $x>0$ requires $x>3\nu/2$. In the negative range $f_\nu$ is decreasing. This gives $L$ in (11), attained in the limit by one star or a matching.
+
+For the upper endpoint take $\nu=\nu_+$. For $\nu\le0$ a matching is optimal. For $\nu>0$ it suffices to consider finite lists of sum exactly $a$. A countable list can be truncated with arbitrarily small error, and any remaining mass split into many small parts giving nonnegative total tending to zero. On the compact simplex with a fixed finite number of slots, choose a maximizer with the fewest positive coordinates. No two positive coordinates have sum at most $\nu$, since (20) would allow merging. At larger pair sum the right side of (20) is maximized for equal parts. Thus every positive coordinate is the same. This proves the expression for $U$ in (11). For $a>0,\nu>0$ the sequence in $j$ is eventually positive and tends to zero, so a finite $j$ attains the maximum.
+
+The extrema really are limits by the construction on page 8. The step bound on page 5 then implies convergence of the entire set in Hausdorff distance. Since $C_{m+1}-C_m=1+o(1)$, (12) follows. In both (9) and (12), using matchings at both levels gives the opposite ordering $\max I_{m+1}>\min I_m$ for large $r$.
+
+\smh{Uniqueness of the crossing.} The function $-L$ is nondecreasing, eventually strictly increasing and unbounded. If $\nu_+\le0$ it is strictly increasing for all $a>0$. If $\nu=\nu_+>0$ the successive curves for $U$ change from $j$ parts to $j+1$ parts at
+\[
+                  a=\frac{3\nu j(j+1)}{2(2j+1)}\le j\nu.
+\]
+These crossings increase with $j$, and each active curve is strictly increasing up to the crossing, by differentiation. Hence $W$ is continuous, strictly increasing from zero to infinity. Taking a level just above $a_*r^{2/3}$ gives overlap. A subsequence of earlier overlaps at or below $(a_*-\eps)r^{2/3}$ would yield $W(a)\ge1$ for some $a<a_*$ by (12). This proves Theorem \ref{critical}.
+
+\pg{10. The exact first overlap for negative squares}{square}
+
+\begin{theorem}\label{square}
+For $\B$, $k=2$, $s\ge r\ge10$ and $0\le m<r/2$,
+\[
+ I_m=\left[m-\frac{m(m-1)}{r-1},\
+              m-\frac{m(m-1)}{(r-1)(s-1)}\right],\qquad
+ J=\left\lceil\frac{\sqrt{1+4r}-1}{2}\right\rceil .              \tag{21}
+\]
+The overlap at $J$ is strict. If both $r,s$ are even, no \emph{actual} normalized count is shared by adjacent levels in this range.
+\end{theorem}
+
+\begin{proof}
+Here $P=(r-1)(s-1)$ and $4m/(rs)<1/2$, so $M=b_0/P$. By (7) the largest two-edge incidence is $1/(r-1)$. The lower bound follows from the pair inequality on page 4, with equality for all negative edges in a column.
+
+For the upper bound let $A=A_{\R}+A_{\C}$, let $T$ count three-edge paths among the negative edges and let $F$ count all-negative squares. Formula (14) reads
+\[
+ b_0=mP-2\left\{\binom m2+(r-2)A_{\R}+(s-2)A_{\C}\right\}
+                        +4T-8F .
+\]
+An incident pair can occur in at most $m-2$ of these paths for $m\ge2$. Each path has two such pairs, so $2T\le(m-2)A$. The difference below $mP-2\binom m2$ is at least $2(r-m)A$. A matching attains the stated maximum. The cases $m\le1$ are immediate.
+
+The gap has numerator
+\[
+         (r-1)G_m=r-1-m(m+1)+\frac{m(m-1)}{s-1}.                \tag{22}
+\]
+This is positive before the first $m$ with $m(m+1)\ge r$. At that $m$ one has $m(m-1)<r$, so the fraction is at most one. If $m(m+1)=r$ it is strictly less than one, and otherwise the integer part is at most $-2$. Hence the gap is negative. The specified level and its successor are below $r/2$ for $r\ge10$. The matching values increase there.
+
+Finally $b_0\equiv mP\bmod 2$. For two even sides $P$ is odd, which proves the last assertion.
+\end{proof}
+
+\smh{Example.} On $K_{16,16}$ the first overlap is at $m=4$. In raw counts the intervals are $[720,888]$ and $[825,1105]$. One set of counts consists entirely of even numbers and the other entirely of odd numbers.
+
+\pg{11. Exact intersections in the sparse range}{actual}
+
+There are also infinite sequences with actual coincidences at the scale of the first overlap.
+
+\smh{Triangles on the clique.} When $k=3$, a matching gives $m(r-2)$ negative triangles. A star gives $m(r-1-m)$. These are the two endpoints before dividing by $P=r-2$, by the upper union bound and the lower pair bound, for $m<r/2$ and $r\ge10$. At $r=m(m-1)+2$ a star of size $m$ and a matching of size $m-1$ coincide. This is the familiar triangle gap of Kittipassorn and M\'esz\'aros. Their work gives a more detailed analysis of attainable triangle counts.
+
+\smh{Squares on the bipartite host.} Put $r=m(m-1)$ and $s=1+(m-1)(m-2)(r-1)$, with $m\ge4$. Then $J=m-1$ for squares. A column star of size $m$ and a row star of size $m-1$ coincide at this first overlap. In fact they coincide at all lengths.
+
+For later use, the raw normalized count $b_0/P$ for a column star of size $z$ is
+\[
+                  f_r(z)=z-\frac{z(z-1)}{r-1}.                  \tag{23}
+\]
+For a row star use $f_s$. This follows from (7), since a circle uses at most two edges of a star. Alternatively see \file{rank_two.pdf} for the classification of all vector coincidences containing a rank-two signing. In the sparse cases on this and the next page $b_0/P=M$.
+
+\smh{A first example near half length.} For an integer $j\ge2$ set
+\[
+ m=j(j+1)+1,\qquad r=1+mj,\qquad s=1+(m-2)(j+1).
+\]
+Then $s-r=j^2-j-1$, and $f_r(m)=f_s(m-1)=j^2$. The case $j=2$ gives the two stars on $K_{15,16}$. For $k=\lfloor(s+2)/2\rfloor$, the limits in (10) are $\nu_+=1,\nu_-=0$. We have $m/r^{2/3}\to1$ and
+\[
+                 L(1)=-2/3,\qquad U(1)=1/3,\qquad W(1)=1.
+\]
+So the actual equality occurs at $m-1\sim J$ for these lengths. The use of asymptotic equivalence here is intentional. We have not proved that the first equality occurs at exactly $J$ on every one of these hosts.
+
+\pg{12. Which near-square shapes can make the bound sharp?}{many}
+
+The previous example extends to a range of aspect ratios approaching one. Write $\delta=\nu_+-\nu_-$ for case $\B$ under (10). Equivalently $(s-r)/r^{2/3}\to\delta$.
+
+\begin{prop}\label{twostars}
+For each real $t\ge1/3$ put
+\[
+       a=t^{-1/3},\qquad \delta=t^{2/3},\qquad
+       a\le\nu_+\le\delta+2a/3,\qquad \nu_-=\nu_+-\delta .
+\]
+There are sequences of hosts, lengths and two stars of sizes $m-1,m$ having identical counts at every length, for which (10) holds with these parameters and $m\sim J\sim a r^{2/3}$. Within the transition (10), these are precisely the finite parameter pairs allowing this asymptotic equality for adjacent stars.
+\end{prop}
+
+\begin{proof}
+First suppose $t=p_0/q_0$ in lowest positive terms. Choose arbitrarily large $h$ with $p_0 h\equiv1\bmod q_0$, and set $l=q_0h$, $d=p_0h$. Put
+\[
+     m=1+(l-1)d,\qquad r=1+\frac{m(m-1)}l,\qquad
+     s=1+\frac{(m-1)(m-2)}{l-1}.                               \tag{24}
+\]
+These are integers since $l\mid d(d-1)$ and $m\equiv1-d\bmod l$. Now $f_r(m)=f_s(m-1)=m-l$, while
+\[
+       m\sim t l^2,\quad r\sim t^2 l^3,\quad
+       s-r=d(m/l-2)\sim t^2 l^2 .
+\]
+Thus the sizes are allowed and have the desired limits. For real $t$, approximate by positive rationals with $l\to\infty$ in (24). Choose $k$ to be a nearest integer to $(r+2+\nu_+r^{2/3})/2$. Then (10) holds. At mass $a$, one row star attains $U$ since $a\le\nu_+$. One column star attains $L$ since $\nu_-\le2a/3$. Their difference is $\delta a^2=1$, so $a=a_*$.
+
+Conversely suppose adjacent stars achieve equality with $m\sim J$. For large sizes their centers must be on opposite sides with the larger star on a column, by strict increase of (23) and $s\ge r$. Their equal values force
+$1=m(m-1)/(r-1)-(m-1)(m-2)/(s-1)$, hence $\delta a_*^2=1$. The two residuals in (19) differ by one, so both must be extremal. A single row star is maximal only if $a_*\le\nu_+$, by comparison with two equal parts. A column star is minimal only if $\nu_-\le 2a_*/3$, by comparison with zero. This forces $\delta\ge a_*/3$. Setting $t=a_*^{-3}$ gives precisely the stated range.
+\end{proof}
+
+\pg{13. A quantum realization of the two moment test}{quantum}
+
+We give a finite operator version of the rectangle argument. Use as orthonormal basis all ordered label lists $c$ from page 2. Let their number be $D_0$. Give the circle sign to each amplitude,
+\[
+       \psi(c)=\sg(c)/\sqrt{D_0},\qquad
+       P_i=(I-U_i)/2,\qquad Q=\sum_{i=1}^tP_i .
+\]
+Here $U_i$ permutes the lists by the interchange in block $i$. The $P_i$ are commuting orthogonal projections onto the respective antisymmetric spaces. They need not have mutually orthogonal images.
+
+If $A_i(c)$ indicates that the rectangle in block $i$ is negative, then
+\[
+      (P_i\psi)(c)=A_i(c)\psi(c),\qquad
+      \left(\prod_{i\in B}P_i\ \psi\right)(c)
+          =\left(\prod_{i\in B}A_i(c)\right)\psi(c).
+\]
+The first equality uses the quotient of the signs. The second follows because the other swaps preserve each $A_i$. It follows that the spectral distribution of $Q$ in $\psi$ is exactly the distribution of $Z$ on page 2. For instance
+\[
+       \ip{\psi}{z^Q\psi}=\E z^Z
+          =\sum_{j=0}^t\binom tj(z-1)^j\eta_j ,
+\]
+where $\eta_j$ is the probability that $j$ uniform ordered vertex-disjoint rectangles are all negative, and $\eta_0=1$. Each list of such labelled rectangles has the same number of completions in the unused positions. This is a polynomial identity including $z=0$, with $0^0=1$.
+
+\smh{The first two coefficients.} Let the lowest eigenvalue of $I-|\psi\rangle\langle\psi|+gQ$ be $\alpha g+\beta g^2+O(g^3)$ near zero. The eigenvalue is simple at zero, separated by one. Expanding $1=\ip{\psi}{(I+gQ-E)^{-1}\psi}$ gives
+\[
+    \alpha=\E Z,\qquad \beta=-\Var Z,\qquad
+    p\ge\frac{\alpha^2}{2(\alpha^2-\beta)}\quad(\alpha>0).       \tag{25}
+\]
+The bound is exactly (2) with the second moment inequality. It does not assume independence of the rectangles.
+
+For example on $K_8$ at Hamilton length with one negative edge, $t=2$, $\eta=1/7$ and at most one block is active. We get $\alpha=2/7$, $\beta=-10/49$, the lower bound $1/7$ and actual $p=2/7$. These are exact finite-dimensional calculations. They make no claim about physical preparation or computational speed.
+
+\pg{14. A sharper threshold at bounded offsets}{rounding}
+
+A more precise calculation is possible for a bounded displacement from half length. We keep the adjacent interval convention of page 5 throughout.
+
+\begin{theorem}\label{fine}
+In $\K$ assume $\xi=2k-r-3=O(1)$. In $\B$ assume $s-r=O(1)$ and $\xi=2k-s-2=O(1)$. Put $A=(3/2)^{1/3}$. Then
+\[
+ \boxed{\displaystyle J=\left\lceil
+       A r^{2/3}-\frac{3}{4A}r^{1/3}
+       +\frac{21}{40}+\frac{\xi}{2}+O(r^{-1/3})\right\rceil .}   \tag{26}
+\]
+The error is inside the ceiling. This does not settle rounding when the displayed center is extremely close to an integer.
+\end{theorem}
+
+\smh{Proof.} We work uniformly for $c r^{2/3}\le m\le C r^{2/3}$ with $0<c<A<C$ fixed. The limit (13) already puts the first overlap inside this range. Here $d_\pm=O(r^{-2})$. For any path forest with a fixed number $j\le6$ of edges we have
+\[
+               T(F)=r^{1-j}(1+O(1/r))                          \tag{27}
+\]
+by the placement argument of page 8. All observed lengths eventually exceed six. Formula (14) through order five now has error $O(m^6/r^5)=O(r^{-1})$.
+
+\smh{The minimum.} For a star with largest incidence $u_{\C}$ the value is $m-u_{\C}m(m-1)$ exactly. For any other set let $B$ be the number of disjoint edge pairs and $Y$ the number of triples forming path forests. Compared with this star the two-edge part can lose at most $2(d_-)_+ B$. But
+\[
+                     3Y\ge(m-2)B,
+\]
+since a disjoint pair together with any third edge forms a path forest. The number of four-edge path forests is at most $mY$, by deleting an edge. The fifth term is nonnegative. Thus (27) bounds the difference from the star below by
+\[
+    -2(d_-)_+ B+\frac{4Y}{r^2}(1-O(1/r)-O(m/r))-O(r^{-1})
+                         \ \ge\ -O(r^{-1}).
+\]
+This proves $\min I_m=m-u_{\C}m(m-1)+O(r^{-1})$. Even the error can be dropped here by using the lower truncation through order four. Indeed $H-2\binom H2+4\binom H3-8\binom H4$ equals the parity indicator for $H\le4$ and is nonpositive for $H\ge5$.
+
+\pg{15. The fifth term and the rounding calculation}{fifth}
+
+\smh{The maximum.} Write $X=\binom m3-Y$, the number of triples which are triangles or have a common vertex. A four-edge set failing to be a path forest either contains a bad triple or is a four-cycle. The latter count is $O(m^2)$ by specifying opposite edges. Thus at most $mX+O(m^2)$ four-edge sets fail.
+
+The total number of incident pairs satisfies, for each fixed $\eps>0$,
+\[
+                 A_{\R}+A_{\C}\le\eps X+O_\eps(m).
+\]
+This follows by summing $\binom d2\le\eps\binom d3+C_\eps d$ over negative degrees. Bound the fifth term from above by using all five-edge sets in (27). Using (14), the gain above the expression
+\[
+        m-wm(m-1)+\frac4{r^2}\binom m3
+                  -\frac8{r^3}\binom m4+\frac{16}{r^4}\binom m5       \tag{28}
+\]
+is at most
+\[
+     O\!\left(\frac{A_{\R}+A_{\C}}{r^2}\right)
+       -\frac{4X}{r^2}+O\!\left(\frac{mX}{r^3}\right)+O(r^{-1}).
+\]
+Here (27) contributes at most $O(m^3/r^3)=O(r^{-1})$ in the terms of order at least three. Choosing $\eps$ small absorbs the incident-pair cost. A matching attains (28) up to $O(r^{-1})$, since all its subsets are path forests.
+
+\smh{Solving for the first overlap.} Now $w=1/r+O(r^{-2})$ and $d_-=\xi/r^2+O(r^{-3})$. Subtracting (28) from the minimum at $m+1$ gives $G_m=g(m)+O(r^{-1})$ with
+\[
+ g(z)=1-\frac{2z}r+\frac{\xi z^2}{r^2}
+       -\frac{4}{r^2}\binom z3+\frac8{r^3}\binom z4
+                                      -\frac{16}{r^4}\binom z5 .
+\]
+Regard the binomial coefficients as polynomials. Put $T=r^{1/3}$ and substitute $z=AT^2+bT+c_0$. The constant term is $1-2A^3/3$. The coefficient of $T^{-1}$ is $-2A-2A^2b+A^4/3$, which vanishes at $b=-3/(4A)$. The coefficient of $T^{-2}$ then reduces to $2A^2(21/40+\xi/2-c_0)$. With these cancellations the value is $O(r^{-1})$.
+
+Uniformly on our interval $g'(z)=-2z^2/r^2+O(1/r)$ is negative with magnitude at least a positive constant times $r^{-2/3}$. Thus the sign of $G_m$ agrees with the predicted ordering except within $O(r^{-1/3})$ of the center in (26). This proves the ceiling statement, including the possibility of equality at an integer. \hfill$\square$
+
+
+\pg{16. One more term distinguishes the two graph families}{sixth}
+
+Let $x=(2r/3)^{1/3}$ below. Keep the bounded offsets of Theorem \ref{fine}. The center in (26) without its error, and two constants that depend on the host, are
+\[
+  z(r)=\frac32 x^2-\frac34 x+\frac{21}{40}+\frac{\xi}{2},\qquad
+ \begin{array}{c|cc}
+       &h&c\\\midrule
+  \K&2+2\xi&(341+160\xi)/240\\
+  \B&1+2\xi&(261+160\xi)/240 .
+ \end{array}
+\]
+
+\begin{theorem}\label{one}
+Uniformly at bounded offsets, with the ceiling understood as in (26),
+\[
+                   J=\left\lceil z(r)-c/x+O(x^{-2})\right\rceil . \tag{30}
+\]
+\end{theorem}
+
+\smh{Refining the upper endpoint.} We retain the notation on page 15. All constants are uniform for $m$ between two fixed positive multiples of $r^{2/3}$. By counting placements of three disjoint edges one has
+\[
+ T_3=
+ \begin{cases}
+ \dfrac{4(k-4)(k-5)}{(r-2)_4} &\K,\\[3pt]
+ \dfrac{(2k-4)(2k-5)}{(r-1)_2(s-1)_2} &\B
+ \end{cases}
+ \ =\ r^{-2}\left(1+\frac{h}{r}+O(r^{-2})\right).                \tag{31}
+\]
+Indeed this is the $j=3$ case of the placement formula on page 20. Only triples having incident edges may differ from $T_3$ among path forests. There are at most $m(A_{\R}+A_{\C})$ such triples and the per-triple error is $O(r^{-3})$ by (27).
+
+In the fourth and fifth terms (27) already has total error $O(r^{-4/3})$. Retain the previous bound on missing four-edge sets. For the sixth term, the number of sets failing to be path forests is $O(m^3X+m^4)$. They contain a bad triple or a circle of length $i=4,5,6$. For the latter there are $O(m^{i/2})$ such circles by the trace of the $i$th power of the negative adjacency matrix. Bound the other choices by $m^{6-i}$. The whole sixth term has negative sign, so these missing sets must be included in an upper bound. Truncating after order six has error $O(m^7/r^6)=O(r^{-4/3})$.
+
+\pg{17. The arithmetic of the rounding error}{round}
+
+Let $F(m)$ be the expression in (28). We obtain
+\[
+     \max I_m= F(m)+\frac{4h}{r^3}\binom m3
+                           -\frac{32}{r^5}\binom m6+O(r^{-4/3}). \tag{32}
+\]
+Indeed the excess above the right side without the error term is bounded above by
+\[
+  O\left(\left(\frac1{r^2}+\frac m{r^3}\right)(A_{\R}+A_{\C})\right)
+    -\frac{4X}{r^2}
+    +O\left(\left(\frac{m+1}{r^3}+\frac{m^3}{r^5}\right)X\right)
+    +O(r^{-4/3}).
+\]
+Use the degree estimate on page 15 with small fixed $\eps$, now keeping $m/r^2=O(r^{-4/3})$. The negative triple term absorbs all the $X$ costs. For the lower bound a matching again attains the estimate.
+
+The minimum at level $m+1$ is given exactly by a star for sufficiently large $r$ by page 14. The two-edge contribution to $G_m$ together with the linear term is
+\[
+       1-2wm+d_-m(m+1)=1-2m/r+\xi m^2/r^2+O(r^{-4/3}).
+\]
+Consequently if $g$ is the polynomial on page 15, then
+\[
+  G_m=g_1(m)+O(r^{-4/3}),\qquad
+  g_1(y)=g(y)-\frac{4h}{r^3}\binom y3+\frac{32}{r^5}\binom y6.
+\]
+Putting $r=3x^3/2$ and $y=z(r)+v/x$, direct expansion gives
+\[
+         g_1(y)=(-2v-2c)x^{-3}+O(x^{-4})
+\]
+for bounded $v$. In detail, the coefficient from $g(y)$ is $-2v-63/40$, the correction of order three contributes $-2h/3$ and the term of order six contributes $1/15$. These give the table on page 16. The derivative bound of page 15 also applies to $g_1$. This proves (30).
+
+\smh{A difference in sign.} For the offset $\xi=-2$ the constants $c$ are $21/240$ and $-59/240$. Thus the first correction moves the crossing to smaller sizes of the negative set in the clique and to larger sizes in the bipartite host. Both have the same leading order and the same expression $z(r)$.
+
+\pg{18. Counting the exceptions by Fourier orthogonality}{fourier}
+
+Fix the family, an integer $\xi$ and, in $\B$, a fixed integer $s-r\ge0$. Use the parity of $r$ making $k$ integral. Count only $r$ for which the length is available.
+
+\begin{theorem}\label{exception}
+As $R\to\infty$ the number of these $r\le R$ for which $J\ne\lceil z(r)\rceil$ satisfies
+\[
+         \#\{\text{exceptions}\}\sim
+             \frac{3|c|}{4}\,(3/2)^{1/3}R^{2/3}.                \tag{33}
+\]
+For all sufficiently large exceptions the difference is $-\sgn(c)$. In particular there are infinitely many in both families for every fixed offset.
+\end{theorem}
+
+\smh{Crossing a lattice point.} Let $r_j$ be the large real solution of $z(r_j)=j$ for integers $j$ sufficiently large. Since $z'(r)=2/(3x)+O(x^{-2})$, the discrepancy in (30) occurs, up to an endpoint uncertainty $O(1/x)$ in the $r$ variable, on the interval from $r_j$ to $r_j+3c/2$. For negative $c$ reverse its direction. This follows by the mean value theorem, first localizing to $|r-r_j|=O(1)$ and then expanding there. Consecutive such intervals become disjoint. The eligible $r$ have spacing two. Uniform distribution of $r_j/2$ modulo one therefore gives mean count $3|c|/4$ per crossing. To control endpoints enclose them in intervals of any fixed positive width and then let the width decrease to zero. There are $(3/2)^{1/3}R^{2/3}(1+o(1))$ crossings. No $c$ in the table vanishes for an integer $\xi$.
+
+\smh{Uniform distribution.} Write $b=21/40+\xi/2$. For each nonzero integer $\ell$ use
+\[
+ F(u)=\frac{3\ell}{4}\left(\frac14+\sqrt{\frac23(u-b)+\frac1{16}}\right)^3,
+        \qquad F(j)=\ell r_j/2 .
+\]
+For fixed positive integer $d$, the phase $H(u)=F(u+d)-F(u)$ has eventually monotone derivative of constant sign and magnitude comparable with $u^{-1/2}$ by differentiation. Thus $\sum_{M\le j<2M}\exp(2\pi iH(j))=O_{\ell,d}(\sqrt M)$. Indeed telescope successive exponential differences using the multiplier $1/(\exp(2\pi i(H(j+1)-H(j)))-1)$. Its supremum and total variation are $O_{\ell,d}(\sqrt M)$ since the increments are monotone and comparable in absolute value with $M^{-1/2}$.
+
+Average the exponential sequence for $F$ over $D$ consecutive shifts. By Cauchy--Schwarz the squared modulus of its limiting mean in the limsup sense is at most $1/D$. The diagonal terms contribute $1/D$ and the other correlations vanish by summing the dyadic bound. Let $D\to\infty$. This proves the Fourier criterion, since continuous periodic functions can be uniformly approximated by trigonometric polynomials and interval indicators squeezed between continuous bounds. This proves (33).
+
+\pg{19. An integer certificate for four rounding exceptions}{cert}
+
+At $\xi=0$ in $\K$, for odd $r$ and $k=(r+3)/2$, here are exact values.
+\[
+\begin{array}{r|rrrr}
+\toprule
+ r&10\,009&100\,043&1\,000\,113&10\,000\,199\\\midrule
+ \lceil z(r)\rceil&519&2438&11384&52994\\
+ J&518&2437&11383&52993\\\bottomrule
+\end{array}
+\]
+We supply a finite proof independent of the asymptotic error constant. For a path forest with $j$ edges and $a$ components, $3\le j\le6$, write
+\[
+       T_{j,a}=\frac{2^{a-1}(k-j-1)_{a-1}}{(r-2)_{j+a-2}} .
+\]
+Fix the first vertex of a distinguished oriented path in $k$ positions. Order the other paths, orient all of them, and distribute the $k-j-a$ unused positions between successive paths. Divide by the label counts as on page 7. The formula decreases with $a$ since the ratio is $2(k-j-a)/(r-j-a)<1$.
+
+Put $D_3=T_{3,1}-T_{3,3}$ and let $q$ be a proposed $J$. For $m\le q$, the excess $H_m$ of the maximum above the star value satisfies
+\[
+ \begin{split}
+ H_m&\le U_m=4\binom m3 T_{3,3}+4m^2 D_3
+           -8\left(\binom m4-\binom m2\right)T_{4,4}
+                   +16\binom m5 T_{5,1},\\
+ H_m&\ge V_m=\sum_{j=3}^6 (-2)^{j-1}\binom mj T_{j,j}.
+ \end{split}
+\]
+Here we check $4k(q+1)<r(r-1)$, so $M=b_0/P$ at all relevant levels. The minimum is exactly the star since all pairs have the same incidence and (8) uses the pointwise pair bound. For the upper bound truncate after order five. We have $A_{\R}\le m+3X$ by counting degrees two and above, and at most $m A_{\R}$ triples have incident edges. At most $mX+\binom m2$ four-edge sets fail to be forests, using opposite edge pairs for four-circles. Thus $3q D_3+2qT_{4,4}<T_{3,3}$ suffices to absorb the cost of $X$. It also guarantees that $U_m$ increases, by first differences. The lower bound uses a matching through order six. The alternating bounds follow by induction from Pascal's identity for the truncation error in $(1-2)^H$.
+
+In each column \file{middle_test} verifies the stated conditions and, exactly,
+\[
+       1-2(q-1)/(r-2)>U_{q-1},\qquad 1-2q/(r-2)\le V_q .
+\]
+This proves the claims for $J$. Integer bounds on a cube root certify the first row of results.
+
+\pg{20. Independent finite tests and exact comparison values}{checks}
+
+For a matching of $m$ negative edges the value of $b_0/P$ is
+\[
+       \sum_{j=1}^m(-2)^{j-1}\binom mj T_j,\qquad
+ T_j=
+ \begin{cases}
+  2^{j-1}(k-j-1)_{j-1}/(r-2)_{2j-2} &\K,\quad 2j\le k,\\
+  (2k-j-1)_{j-1}/((r-1)_{j-1}(s-1)_{j-1}) &\B,\quad j\le k,\\
+  0 &\text{otherwise}.
+ \end{cases}                                                     \tag{34}
+\]
+To place $j$ labelled disjoint edges in $d$ cyclic positions, the number of choices of positions is $d(d-j-1)_{j-1}$ when $2j\le d$. Indeed fix the starting position and label of one distinguished edge, then arrange the other $j-1$ labels with a positive gap after each edge. In $\K$ orient each placed edge in two ways. In $\B$ the orientation is fixed by the parity of the slot. Divide by the label counts and multiply by $N/P$ as in (15).
+
+For an integer calculation near (26) one can bound the matching value by truncating (34) at even and odd orders. The matching and a star always give a sufficient test for overlap if the matching at level $m$ reaches the star at level $m+1$ in the sparse regime. Conversely two candidate signings alone need not certify separation. The upper estimate on page 15 controls all other signings.
+
+\smh{What the code tests.} The accompanying \file{count_bands.py} uses only the standard library. Run \file{python -B count_bands.py} with assertions enabled. The recorded output is \file{count_bands.txt}.
+\begin{itemize}\setlength\itemsep{3pt}
+\item It enumerates small hosts using the signs on the chords of a tree. Shortest distances by single-edge changes give $m$. A Walsh transform of circle masks gives every count. It checks the switching bounds, the incidence probabilities and the exact matching values.
+\item For squares it evaluates all small negative graphs by placing nonisolated rows and columns first. Bit sets of actual circles give the count. This tests support sets, endpoints and the parity obstruction, independently of the formula for their extrema.
+\item It checks the two-block exchange by signed lists, the integer construction (24), the optimization in (20), and the coefficients of (26) by exact polynomial arithmetic. It also checks (30) term by term and verifies the four finite certificates on page 19.
+\end{itemize}
+All asymptotic statements above have separate proofs. Finite experiments do not supply a starting size for the asymptotic equivalences.
+
+\pg{21. Scope, earlier work and credit}{scope}
+
+\smh{Question 7.1.} The original question concerns the entire set of possible numbers of negative circles of a prescribed length on a fixed graph. Here the membership test on page 4 works at the sparse ends for two families. The thresholds on pages 5--6 and 14 concern the first overlap of interval hulls. The parity obstruction on page 10 illustrates why one should specify which of these problems one is answering. Even very small spacing in normalized units does not imply equality of two integer counts.
+
+\smh{Question 7.2.} Two signings can agree at every length. A companion note, \file{rank_two.pdf}, classifies the fibres containing a complete bipartite sign matrix of rank at most two. The construction on pages 11--12 uses exactly that type of ambiguity. Its relevance to the present question is that equality at one length can already occur on the scale predicted by the interval calculation.
+
+\smh{Conjecture 6.1.} The intervention on page 2 pairs opposite signs among ordered lists. At Hamilton length this provides a quantitative test for both signs on a given host in the two families. It does not select a probability measure on all signed graphs. The odd clique case uses the distance to the closer of the two constant-sign switching classes. At even length either constant signing gives only positive circles.
+
+\smh{Earlier work.} The triangle calculation on page 11 belongs to the literature on frustrated triangles. Our interest is in allowing the measured length to vary with the size and in what happens when the two-edge comparison loses its leading term. For fixed negative edge counts the companion \file{lengths.pdf} examines the extremizing signings in the clique. The rectangle argument is related to \file{longcycles.pdf} and the projector computation to \file{rect_orders.pdf}.
+
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Sections 6--7.}
+\reference{https://arxiv.org/abs/1411.1749}{T. Kittipassorn and G. M\'esz\'aros, Frustrated triangles.}
+\reference{https://doi.org/10.26493/1855-3974.1605.43F}{A. Schaefer and T. Zaslavsky, The dimension of the negative cycle vectors of signed graphs.}
+
+\smh{Origin.} Yuta Shibahara proposed the Kronecker-delta and standard-basis steps in the dimension proof and the investigation of arithmetic rectangles, quantum perturbations and Conjecture 6.1. These later interval arguments, exchange models and checks were developed with AI assistance. See \file{../ORIGINS.md} for the distinctions. No claim of priority, peer review or formal verification is made.
+\end{document}

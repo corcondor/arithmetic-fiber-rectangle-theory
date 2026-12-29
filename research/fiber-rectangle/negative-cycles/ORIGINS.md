@@ -193,6 +193,16 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 4行を巡回させる交換では、固有値上でクロネッカーのデルタを作ると基底エネルギーの計算が五つの重みに帰着します。一次で同点になる場合と、一次の差が僅かで二次以降が順位を動かす場合を区別しました。交換の強さを $T/n^2$ としたとき、列数を増やして無限に多くの逆転が起きる境界を調べると再びペル方程式が現れます。最適な表の分類、有限の証明書、交換の模型、境界の計算と実装には AI が参加しました。これは問7.1で特定の長さを最大化する問題に属し、予想6.1を扱う箇所と区別しました。
 
+## 全長の情報と一つの長さの情報
+
+柴原の提案した直交性、基底の取り出し、量子力学と算術的な長方形との対応を調べる方向、予想6.1への応用から、二つの問いに進みました。
+
+[ランク2の分類](hamilton/rank_two.md)では、全ての長さで一致する二つの星を、行を指定した交換で区別できます。演算子を平均するのが先なら全次数で一致し、最低エネルギーを取るのが先なら二次係数が変わります。ここで用いた負4閉路の行別の度数表は、柴原が考案した負三角形の $h(t)$ を二部グラフ用に拡張したものです。二つの度数表の定義は異なります。
+
+[一つの長さの逆判定](hamilton/count_bands.md)では、負閉路の数から、切替などで減らせる限り減らした負辺の数を推定します。交換で符号が変わる場所の個数が、反対称部分への射影の和を測定した値と同じ分布を持ちます。最初の区間の重なりを整数で判定する問題では、端数の一様分布をフーリエ解析で示しました。次元の証明に使う有限群上の厳密な直交性と、極限で周波数ごとの平均が消える議論を区別しました。
+
+この二稿の分類、二次係数の導出、構成、漸近展開、有限の証明と検算には AI が参加しました。問7.1と問7.2への部分的な回答であり、一般の台グラフで実現する全ての本数や、完全グラフでの第5.5節の比は残っています。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.
