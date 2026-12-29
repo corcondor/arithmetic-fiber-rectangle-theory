@@ -161,6 +161,7 @@ def main():
         compare(HAM, "affine", PY + ["affine.py"])
         compare(HAM, "clipped", PY + ["clipped.py"])
         compare(HAM, "ten", PY + ["ten.py"])
+        compare(HAM, "nine", PY + ["nine.py"])
         compare(HAM, "fixed", PY + ["fixed.py"])
     if opt.sparse or opt.all:
         compare(HAM, "sparse", PY + ["sparse.py"])

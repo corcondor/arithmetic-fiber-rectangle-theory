@@ -119,6 +119,8 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 [ハミルトン閉路の存在だけを条件とした十分条件10](hamilton/ten.md)の証明では、道の端が動ける範囲を独立数で制限し、後から加える辺の座標に標準基底を作った。道の回転は Pósa の手法である。上記の着想から先の構成、評価、執筆、検算には AI を使用した。
 
+[十分条件を9にした証明](hamilton/nine.md)では、閉路がどの頂点でも2辺を使うことに着目し、辺の両端の次数に応じて削除確率を変えた。各次数での二つの項の差をそろえる重みは、望遠和から導く。残った道を新しい辺で閉じて標準基底を作る部分は前稿と共通である。この改良の導出と検査、執筆にも AI を使用した。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

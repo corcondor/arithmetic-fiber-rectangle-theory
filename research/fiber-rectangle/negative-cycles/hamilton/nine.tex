@@ -1,0 +1,444 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Degree-dependent thinning and Hamilton cycle signs}
+\newcommand{\longtitle}{A sufficient condition of nine for both signs}
+\hypersetup{pdftitle={Degree-dependent thinning and Hamilton cycle signs},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ext}{\partial}
+\newcommand{\indep}{\alpha_{\rm ind}}
+\newcommand{\ok}{\mathcal P}
+\newcommand{\event}{\mathcal H}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\pr}{\operatorname{pr}}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+\intro{In $G(n,p)$ conditioned on having a Hamilton cycle, $np\ge9$ suffices for independent fair signs to give both signs on Hamilton cycles with exponentially high probability. The proof deletes edges at a rate depending on the two degrees. Every Hamilton cycle pays for just two incidences at each vertex, regardless of the degree.}
+
+\hd{1. Statement and method}
+
+Write $\BB_p$ for the independent-edge law on $[n]$, $\event$ for the event that the graph has a Hamilton cycle, and $\PP_p=\BB_p(\cdot\mid\event)$. We count undirected Hamilton cycles, called tours, without start or orientation. For any tour $C$ of $G$ let
+\[
+    W(G)=\operatorname{span}_{\F}\{T\triangle C:T\text{ a tour of }G\},
+             \qquad a(G)=\dim W(G).
+\]
+This span does not depend on $C$. Give each present edge a sign and multiply the signs along a tour to get its sign.
+
+\begin{theorem}\label{nine}
+There exist absolute constants $b>0,n_0$ such that for $n\ge n_0$ and $9\le c=np\le n$,
+\[
+            \PP_p(a(G)<10^{-14}cn)\le\exp(-bn).
+\]
+Consequently, with independent fair edge signs the probability that all tours have the same sign is exponentially small. The fraction of tours of positive sign tends in probability to $1/2$.
+\end{theorem}
+
+For $c\ge10$, Theorem 1 of \file{ten.pdf} gives the stronger rank bound $10^{-9}cn$. We prove $a\ge10^{-13}n$ with exponentially high probability throughout $9\le c\le10$. The number 9 is a sufficient condition. We do not establish a threshold at 9.
+
+The first task is to find many pairs joined by spanning paths in a thinned graph. A count of minimal obstructions gives at least $0.16n$ possible partners for all but $0.004n$ vertices. Uniform thinning with these constants would only provide $9\cdot0.16/2=0.72$ units of gain per unit cost before losses. We obtain a strict gain by changing the rate at each degree. The final step realizes standard basis vectors at the newly inserted edges.
+
+\pg{2. A stronger bound for unions of endpoints}{ends}
+
+For any $U\subseteq V(R)$ put
+\[
+ \Def_R(U)=|U|+\indep(R[U])-|\ext_R U|,
+\]
+where $\indep$ denotes independence number and $\ext_R U$ consists of vertices outside $U$ with a neighbor in $U$. For fixed $U$, $\Def_R(U)$ cannot increase when an edge is added.
+
+Let $R$ have a tour $C$. Open it at one edge, fix either end of the resulting path, and allow any number of rotations
+\[
+      (v_0,\ldots,v_m)\longmapsto
+       (v_0,\ldots,v_j,v_m,v_{m-1},\ldots,v_{j+1})
+\]
+when $0\le j\le m-2$ and $v_jv_m$ is present. In particular $v_0$ is an allowed pivot. Include the original moving end. Take any union $U$ of the resulting sets of moving ends, always starting from the same circle. Put
+\[
+      D_C(U)=\{v:\text{both neighbors of }v\text{ on }C\text{ belong to }U\}.
+\]
+It matters that $D_C(U)$ can meet $U$.
+
+\begin{lemma}\label{ends}
+Every such union satisfies $\Def_R(U)\ge |D_C(U)|$.
+\end{lemma}
+\begin{proof}
+The first removal of an original path edge makes one of its endpoints a moving end. Thus a vertex with neither circular neighbor in $U$ which has never been a moving end retains its original path neighbors. If it is adjacent to a current end, it cannot precede that end, and rotating there would expose an original neighbor, a contradiction. This proves $\ext_R U\subseteq\ext_C U$. It also shows that the members of $U$ with neither circular neighbor in $U$ form an independent set $I_0$. Indeed, for two adjacent such vertices use a shortest sequence, over all the starts, reaching either one. Apply the argument to the other.
+
+Let $d_1=|D_C(U)\cap U|$, $d_2=|D_C(U)\setminus U|$. The number of circle incidences within $U$ is $|U|-|I_0|+d_1$, and the external neighbors counted twice account for $d_2$. Therefore
+\[
+      |\ext_C U|=|U|+|I_0|-d_1-d_2.
+\]
+The claim follows. The inclusion and independence arguments also appear in Section 2 of \file{ten.pdf}.
+\end{proof}
+
+\pg{3. What is needed from the ordinary random graph}{needed}
+
+Throughout the proof use the rational constants
+\[
+      d=8.999,\qquad b_0=0.004,\qquad x_0=0.05,\qquad \alpha=0.16 .
+\]
+Write $\ok^{+}$ for the following two requirements, with no assumption of Hamiltonicity:
+\begin{align*}
+ \Def_R(U)&< b_0 n && (|U|\le x_0 n),\\
+ \Def_R(U)&<0 && (x_0 n\le|U|\le\alpha n).
+\end{align*}
+For integer roundings we will actually use the second inequality from $\lceil x_0 n\rceil$ and the first through $\lfloor x_0 n\rfloor$. The property is increasing.
+
+\begin{prop}\label{ordinary}
+Under $\BB_{d/n}$ the probability of violating $\ok^{+}$ is $\exp(-\Omega(n))$.
+\end{prop}
+
+Sections 4--9 establish this proposition. We first explain the specific purpose of its two cutoffs.
+
+\begin{cor}\label{most}
+In any graph satisfying $\ok^{+}$ and containing a tour, fewer than $b_0 n$ vertices have at most $\alpha n$ distinct possible partners as endpoints of spanning paths.
+\end{cor}
+
+\begin{proof}
+Use the same tour $C$ at every vertex $v$. For each $v$ fix $v$ and use the two openings of $C$ at $v$, taking the union $U_v$ of their reachable ends. This union contains both circular neighbors of $v$. If $|U_v|\le\alpha n$, then $|U_v|<x_0 n$ by Lemma \ref{ends}. Take the union of all these small $U_v$. If its size reaches $x_0 n$, then at the first such crossing it has size below $2x_0 n<\alpha n$, a contradiction to the same lemma. The whole union $U$ therefore has size below $x_0 n$, so
+\[
+       \#\{v:|U_v|\le\alpha n\}\le|D_C(U)|\le\Def_R(U)<b_0 n .
+\]
+\end{proof}
+
+A count based only on the size of each small set would lose as much as $0.05n$ vertices. Counting both of the neighbors of every exceptional vertex is the reason for introducing the first bound of Proposition \ref{ordinary}.
+
+\pg{4. Choosing an obstruction and an independent set}{witness}
+
+Suppose $\ok^{+}$ fails. In the relevant size range choose a violating set $U$ of smallest size. In the first range a violation requires $|U|\ge b_0 n/2$. In the second range we treat $|U|=\lceil x_0 n\rceil$ separately. Otherwise removal of any one vertex strictly decreases $\Def_R(U)$. This also holds in the first range since the empty set has value zero.
+
+Choose a maximum independent set $I$ of $R[U]$. Use a uniform random ordering to break ties by preferring the earliest vertex on the symmetric difference. Write
+\[
+   J=U\setminus I,\qquad Y=\ext_R U,\qquad Z=V\setminus(U\cup Y).
+\]
+Denote the sizes of $U,I,J,Y,Z$ divided by $n$ by $x,i,j,y,z$. Thus $j=x-i$ and $z=1-x-y$. A violation implies
+\[
+     y\le x+i-b,\qquad b=b_0\text{ in the first range and }0\text{ in the second}.
+\]
+Every member of $J$ has a neighbor in $I$.
+
+\smh{Private neighbors in $Y$.} Call $y'\in Y$ private to $v\in U$ if its sole neighbor in $U$ is $v$. On removal of $v$ each such neighbor leaves the exterior, while at most $v$ enters it. Independence number drops by at most one and does not drop when $v\in J$. Thus strict decrease of $\Def_R$ allows at most one private neighbor at vertices of $J$ and at most two at vertices of $I$. A vertex in $I$ with two private neighbors must have a neighbor in $J$, since otherwise it would not enter the exterior. At the separate lower boundary in the second range we omit all these restrictions.
+
+\smh{Private neighbors in $J$.} A member of $J$ with exactly one neighbor $v$ in $I$ could replace $v$ in a maximum independent set. To retain $I$, the random order must put $v$ before this member of $J$. If several have the same $v$ they form a clique, since two nonadjacent ones could together replace $v$. These restrictions are useful even though we will not require that our count detect all the ways $I$ could be replaced.
+
+\pg{5. Paying for the choice of labels}{count}
+
+Let $s_J$ count the members of $J$ with a unique neighbor in $I$. In the order test in Section 4, retain one comparison for each distinct such neighbor in $I$. The retained comparisons involve disjoint pairs, hence are independent and fair.
+
+A group of $k\ge2$ members of $J$ sharing the same sole neighbor forms a clique of size $k+1$ with it. It contains $\lfloor(k+1)/3\rfloor$ disjoint triangles, at least $(k-1)/3$. The cliques from different groups are disjoint. In $\BB_{d/n}$ the probability of $\epsilon n$ disjoint triangles is $\exp(-\Omega_\epsilon(n\log n))$ for fixed $\epsilon>0$. Indeed for $h=\lceil\epsilon n\rceil$ the expected count of such collections is at most $(d^3/6)^h/h!$. Off that exceptional event the order test thus costs at most
+\[
+                     2^{-s_J+3\epsilon n}.
+\]
+The order is an auxiliary random choice. For each violating graph and every order some witness exists. We can use a union bound on witnesses in the joint probability space.
+
+\smh{Typical statistics.} For $k=2,3,4$ put
+\[
+     D_k(d)=\ee^{-d}\sum_{\ell<k}(k-\ell)d^\ell/\ell! .
+\]
+For arbitrarily small fixed $\epsilon>0$, except on an event of exponentially small probability, the total edge count $m$ satisfies $d-\epsilon\le2m/n\le d+\epsilon$, and
+\[
+        \sum_v(k-\deg_R v)_+\le n(D_k(d)+\epsilon).
+\]
+For the second bound the mean divided by $n$ tends to $D_k(d)$. Changing one edge changes the statistic by at most 2. Exposing independent bits of probability $d/n$, a martingale increment has the form $(X-d/n)h$ with predictable $|h|\le2$. For $|s|\le1/2$ its conditional exponential moment at $s$ is at most $\exp(4ds^2/n)$ by $\ee^u\le1+u+u^2$ on $[-1,1]$. Multiply and use a sufficiently small fixed $s$. This argument also works for the number of vertices above a fixed degree threshold.
+
+\smh{Changing the edge density.} For $t\ge d$, use the law $\BB_{t/n}$ for the count. On the typical edge range the log likelihood ratio per vertex is bounded above by $(t-d+d\log(d/t))/2+O(\epsilon)+o(1)$. This follows by writing the ratio at the lower permitted edge count.
+
+\pg{6. Counting with edge multiplicities}{slots}
+
+For the upper bound at density $t/n$, give each unordered pair an independent Poisson multiplicity of mean $t/n$. Restricted to simple graphs with $O(n)$ edges the change in log probability is $O(1)$ uniformly, by comparing the probability of each zero and each one. We may then allow additional multiplicities in a nonnegative upper bound. A degree counts incidences with multiplicity.
+
+Fix $U,I,J,Y,Z$. Give every edge touching $I$ an extra weight $u>1$. On each vertex of $I$ of degree $a$ put the factor
+\[
+                g(a)=u^{-a}v^{-(k-a)_+},\qquad v>1 .
+\]
+The $u$ powers cancel since there are no edges inside $I$. Multiplication by $v^{(D_k(d)+\epsilon)n}$ gives an upper bound for the unweighted typical count.
+
+Use ordered lists of targets for the edges from a given vertex, dividing the length-$l$ term by $l!$. This is precisely the expansion of a product of Poisson weights. The required absences and the exponential prefactors for the pairs between $U$ and its complement and those inside $I$ or between $I$ and $J$ give the factor
+\[
+      \exp\{-nt[x(1-x)+i^2/2+ij]+O(1)\}.
+\]
+Unmentioned pairs are unrestricted. The sum over lists from one vertex in $J$ to $I$, before the $g$ factors, is
+\[
+        A(tui),\qquad A(w)=\ee^w-1-w/2.
+\]
+The list is nonempty and pays the factor $1/2$ at length one by Section 5. The global loss $2^{3\epsilon n}$ is kept separately.
+
+Let $M=t(ui+j)$. For a vertex of $Y$, lists of length at least two have weight $\ee^M-1-M$. The length-one lists are counted by their target to enforce Section 4. We call their incidences private. All other incidences at $I$, including all lists from $J$, are called ordinary. In the separate boundary case use $\ee^M-1$ and treat every incidence as ordinary.
+
+Conditional on the numbers of ordinary slots directed into $I$, their targets are uniform independent members of $I$. This holds with replacement in the enlarged sum. It follows by first deciding the length of each list and the target class of each slot.
+
+\pg{7. Combining the targets and the private incidences}{boxes}
+
+Use a parameter $q>0$ for the number of labels in $Y$. With the local restrictions, divide the labelled sum by $(yn)!$, extract the coefficient of $w^{yn}$, and finally restore $(yn)!$. Bound this coefficient of a nonnegative series by evaluation at $w=nq$ divided by $(nq)^{yn}$. The evaluation of the nonprivate lists gives $\exp\{nq(\ee^M-1-M)\}$. Each vertex of $J$ has factor $1+tq$ for at most one private incidence.
+
+More explicitly, if $h$ members of $Y$ have private incidences with multiplicities $s_a$ at targets $a$, their allocation has factor $(yn)!/((yn-h)!\prod_a s_a!)$. The remaining $yn-h$ labels use ordinary lists. This is exactly the coefficient rule just described. In particular the private factor for $s$ hits at a target of $I$ is $(tuq)^s/s!$ before degree weights.
+
+Let $r=tuq$. At a member of $I$ receiving $\ell$ ordinary slots, its combined weight after summing over private incidences is bounded by
+\[
+     a_\ell=g(\ell)+r g(\ell+1)+\ind_{\ell>0}\,\frac{r^2}2g(\ell+2).
+\]
+Two private neighbors require at least one ordinary incidence because a neighbor in $J$ is required. We have relaxed this necessary condition by allowing the ordinary incidence to come from anywhere. Put
+\[
+        K=\sup_{\lambda\ge0}\ee^{-\lambda}
+                      \sum_{\ell\ge0}a_\ell\lambda^\ell/\ell! .
+\]
+For $N=in$ labels in $I$ and $P$ ordinary slots, the averaged product of their factors is
+\[
+ \frac{P!}{N^P}[z^P]\left(\sum_{\ell\ge0}a_\ell z^\ell/\ell!\right)^N
+          \le O(\sqrt{P+1})K^N .
+\]
+For $P>0$ evaluate at $P/N$ and apply Stirling's bound. For $P=0$ use $K\ge a_0$. The original edge cutoff ensures $P=O(n)$. After taking this polynomial loss the nonnegative list sums may be extended without a cutoff.
+
+At the separate boundary all $Y$ lists are ordinary, the factor for $J$ is 1, and $r=0$ in the formula for $a_\ell$. We continue to use $q$ for extracting the number of $Y$ labels.
+
+\pg{8. Reducing the bound to one variable at a time}{rate}
+
+Let $\eta=1$ with local restrictions and 0 at the separate boundary. Use $r=\eta tuq$ in Section 7. Define $h(x)=-x\log x$ with $h(0)=0$. The choice of labels contributes $h(i)+h(j)+h(y)+h(z)$ per vertex. Restoring $(yn)!/(nq)^{yn}$ contributes $-h(y)-y(1+\log q)+o(1)$. By Sections 5--7 the upper exponent per vertex is at most $F+O(\epsilon)+o(1)$, where
+\begin{align*}
+ F={}&h(i)+h(j)+h(z)-t[x(1-x)+i^2/2+ij]\\
+     &+(t-d+d\log(d/t))/2+D_k(d)\log v\\
+     &-y(1+\log q)+q(\ee^M-1-\eta M)\\
+     &+j\log(1+\eta tq)+i\log K+j\log A(tui).
+\end{align*}
+All errors are uniform for the finite parameter list below. The coefficient bound also covers $in=1$. The derivative in $y$ is $\log(z/q)>0$ on the permitted range because $q<1-3x$. Set $y=x+i-b$ and $z=1-2x-i+b$. The resulting expression extends smoothly to negative $y$ if needed for a tangent bound.
+
+\smh{At fixed $x$.} The function is strictly concave in $i$ on $0<i<x$. In fact $(\log A)'\ge1$ and $(\log A)''\le0$ since
+\[
+   A'-A=(1+w)/2,\qquad A''A-(A')^2=-w\ee^w/2-1/4 .
+\]
+Consequently $F_{ii}\le-4/x-t+q[t(u-1)]^2\exp(tux)<0$. The last test is made at the right endpoint of each interval in the next section. A tangent at any interior point bounds the maximum, including $i=x$ by continuity.
+
+\smh{For interpolation.} At fixed $0<\rho\le1$ substitute $i=\rho x$. The second derivative of the resulting function of $x$ is at least $-1/x-9/(1-3x)$. Only the three entropy terms require this allowance. The quadratic has nonnegative second derivative. For $a>0$ the function $x\log A(ax)$ is convex. In fact, with probabilities proportional to the positive terms of $A(ax)$ indexed by degree $J'$, its second derivative is $(\E J'+\operatorname{Var}J')/x$. These bounds include $\rho=1$ by continuity.
+
+\pg{9. A rational certificate for the expansion bound}{table}
+
+Here is the full parameter list. All terminating decimals are exact. The third row uses $\eta=0$, evaluates the limiting size $x_0$ and has $b=0$. The first two rows use $b=b_0$, the last two use $b=0$, and all four use $\eta=1$.
+\begin{center}\small
+\begin{tabular}{cccccccc}
+\toprule
+$x$ interval & mesh & $t$ & $u$ & $v$ & $k$ & $q$ & nodes\\
+\midrule
+$[.002,.018]$ & .001 & 9.13 & 3.75 & 15 & 2 & .088 & 17\\
+$[.018,.05]$ & .002 & 9.34 & 2.55 & 5.5 & 3 & .085 & 17\\
+$\{.05\}$ & --- & 9.57 & 2.02 & 6.94 & 3 & .063 & 1\\
+$[.05,.105]$ & .003 & 9.95 & 1.61 & 2.93 & 4 & .072 & 20\\
+$[.105,.16]$ & .003 & 10.625 & 1.192 & 2.122 & 4 & .04925 & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use the left endpoint, successive mesh steps, and the right endpoint if not already used. In units of $10^{-6}$, the following integer upper bounds are verified by \file{nine.py}. The interpolation allowance on $[l,h]$ with mesh $s$ is $(1/l+9/(1-3h))s^2/8$. This follows by adding the corresponding quadratic to obtain a convex function at each fixed $\rho$.
+\begin{center}\small
+\begin{tabular}{crrr}
+\toprule
+row & $10^6 K$ & maximum of tangent bounds $\times 10^6$ & allowance $\times 10^6$\\
+\midrule
+1 & 169445 & $-1746$ &64\\
+2 & 140982 & $-6073$ &34\\
+3 & 51075 & $-13356$ &0\\
+4 & 221263 & $-13214$ &38\\
+5 & 593243 & $-1810$ &31\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To bound $K$, the sequence $a_\ell$ has a geometric tail from $k$ onward. In each row the program checks that $a_{\ell+1}-a_\ell$ is nonpositive throughout or changes sign once from positive to negative. The derivative of the Poisson average has these differences as coefficients in its exponential series after multiplication by $\exp(\lambda)$. In the second case division by the power at the sign change gives a strictly decreasing function on $\lambda>0$. The program brackets the maximum and bounds the series and its exponential prefactor separately. It uses rational bounds from \file{ten.py} for exponentials and logarithms.
+
+Thus $F<-0.0005$ throughout. In row 3 a tangent varies continuously when $x$ is changed by $O(1/n)$. There are polynomially many size triples. Choose $\epsilon$ sufficiently small in Section 5. This proves Proposition \ref{ordinary}.
+
+\pg{10. Choosing the deletion rates}{weight}
+
+For $9\le c\le10$ choose a closed interval $[c_0,c_0+0.01]$ containing $c$, with $100c_0$ an integer from 900 to 999. Define
+\[
+   z_*=\alpha c_0/2,\qquad
+   h_*=\frac{(1-z_*)z_*^9}{1-z_*^9},\qquad
+   f(k)=
+   \begin{cases}
+       0&k<10,\\
+       (h_*+f(k-1))/z_*&10\le k\le18,\\
+       1&k>18 .
+   \end{cases}
+\]
+Here $f(18)=1$ and $f$ is nondecreasing. For a graph $R$ write $d_v=\deg_R v$,
+\[
+     L_R=\sum_v f(d_v-1),\qquad S_R=\sum_v f(d_v),
+     \qquad N_j(R)=\#\{v:d_v\ge j\}.
+\]
+The index shift is essential. A retained tour has exactly two incidences at every vertex, whereas each absent edge would raise both endpoint degrees by one. The choice of weights gives
+\[
+    z_*(S_R-b_0n)-L_R
+        = h_*N_{10}(R)-(h_*+1-z_*)N_{19}(R)-z_* b_0 n.
+\]
+
+Write $T_j(x)=\Pr(\Poi(x)\ge j)$. Call $R$ good if it has $\ok^{+}$, at most $8n$ edges and
+\begin{align*}
+ N_{10}(R)/n&\ge T_{10}(d)-10^{-5},\\
+ N_{19}(R)/n&\le T_{17}(c_0+0.01)+10^{-5}.
+\end{align*}
+The shift from 19 to 17 allows the two edges of a marked tour. In all 100 intervals the program \file{nine.py} checks
+\[
+  h_* T_{10}(d)-(h_*+1-z_*) T_{17}(c_0+0.01)-z_* b_0\ge0.000142 .
+\]
+Since $2h_*+1-z_*<1$, for every good graph
+\[
+                \boxed{\ z_*(S_R-b_0n)\ge L_R+0.00013n.\ }
+\]
+\smh{How to find the weights.} Keep the cutoffs $f(9)=0$ and $f(18)=1$. For any such schedule, set $g_j=z_*f(j)-f(j-1)$ for $10\le j\le18$. Then
+\[
+     \sum_{j=10}^{18}z_*^{\,j-10}g_j=z_*^9.
+\]
+Thus $\min g_j\le h_*$. Equality holds precisely for the schedule above, which makes all nine gains equal. This maximizes the guaranteed gain per vertex in the intermediate degree range when its distribution is unknown. It makes no claim of optimality over the cutoffs or over other methods.
+
+\pg{11. Thinning a graph with a surviving tour}{thinning}
+
+Start with $G\sim\BB_p$, $p=c/n$, and let $\delta=10^{-8}$. Given $G$, delete present edges independently. For $e=uv$ use deletion probability
+\[
+      \delta\, w_G(e),\quad
+      w_G(e)=f(\deg_G u-1)+f(\deg_G v-1).
+\]
+Call the retained graph $R$. It is generally not an independent-edge graph. On $\event(G)$ choose one tour $C=C(G)$ by a deterministic rule. Conditional on $G$, its probability of survival is at least
+\[
+   \prod_{e\in C}(1-\delta w_G(e))\ge
+       \exp\{-2\delta(1+3\delta)L_G\},
+\]
+since $w\le2$, $\sum_{e\in C}w_G(e)=2L_G$, and $-\log(1-x)\le x/(1-x)$.
+
+\begin{lemma}\label{force}
+Draw $G\sim\PP_p$ and perform the same thinning but force the chosen $C$ to survive. Except with exponentially small probability, $R$ is good and $|E(G)\setminus E(R)|\le20\delta n$.
+\end{lemma}
+\begin{proof}
+With independent uniforms for deletion, even forced thinning contains the graph obtained by keeping each edge independently with probability $1-2\delta$. The latter, under $\BB_p$, has parameter $p(1-2\delta)>d/n$. The lower bound on $N_{10}$ and $\ok^{+}$ are increasing. Under conditioning on $\event(G)$ their probabilities can only increase for this independent retention, by the product correlation inequality on graph and retention bits. Use Proposition \ref{ordinary} and Section 5.
+
+For the upper bounds mark a uniform tour under $\PP_p$. Conditional on this mark the other edges have density proportional to $1/H$ relative to independent chords of probability $p$, where $H$ counts tours. The density is decreasing, so the chord law is stochastically dominated by the independent one by the same correlation inequality. Thus $m(G)\le8n$ and $N_{19}(G)/n\le T_{17}(c_0+0.01)+10^{-5}$ except with exponentially small probability, by binomial tails and the degree concentration in Section 5. These bounds hold after any deletions. The auxiliary mark is only for these estimates. Finally the number of deletions is dominated on this edge range by a binomial with mean at most $16\delta n$. Its probability of exceeding $20\delta n$ is exponentially small.
+\end{proof}
+
+\pg{12. Conditional probability of adding an edge back}{reverse}
+
+The following calculation is under the original product law on $G$ with ordinary, unforced thinning. It is needed because the probabilities of deleting neighboring edges depend on some of the same degrees.
+
+\begin{lemma}\label{reverse}
+Conditional on $R$, the extra edges of $G$ stochastically dominate independent bits on the absent pairs $e=uv$ of $R$ with probabilities
+\[
+              p\delta(1-2\delta)^{36}\big[f(d_u)+f(d_v)\big].
+\]
+\end{lemma}
+\begin{proof}
+Fix an absent $e$ and the status in $G$ of every other absent pair. Let $G_0$ and $G_1$ be the two completions without and with $e$. If the former has zero conditional mass there is nothing to prove. Otherwise, the odds for $G_1$ against $G_0$ have the factor $p/(1-p)$ from the prior and the factor $\delta w_{G_1}(e)$ from deleting $e$. The latter is at least $\delta(f(d_u)+f(d_v))$.
+
+Each other deleted edge has a weakly larger deletion probability in $G_1$ by monotonicity. Retained edges contribute ratios
+\[
+       \frac{1-\delta w_{G_1}(g)}{1-\delta w_{G_0}(g)}\ge 1-2\delta .
+\]
+Only those incident with $u$ or $v$ can change. At either endpoint, if the old degree is at least 19 the weight is already constant. Otherwise at most 18 retained factors can change there. This gives the lower bound on the odds $p\,b_e/(1-p)$ with
+\[
+       b_e=\delta(1-2\delta)^{36}(f(d_u)+f(d_v))\le1.
+\]
+Conversion from odds to probability gives at least $p\,b_e$. The same bound holds under a partial exposure by averaging. Expose the pairs sequentially with fresh uniform variables, using the lower thresholds for independent bits.
+\end{proof}
+
+\smh{Why this comparison works.} Adding one absent edge may raise several probabilities of deletion. For observations in which those other edges were actually deleted these changes help the lower bound. The loss from the retained edges is bounded uniformly because the weight is constant beyond a fixed degree. No independence of the actual extra edges given $R$ has been assumed.
+
+\pg{13. A coordinate for each newly closed path}{transfer}
+
+Take a good $R$ containing a tour $C'$. For every absent pair joined by a spanning path in $R$, choose one such path. If $e$ is one of these pairs and is present in $G$, closing that path gives a tour $T_e$. The vector $T_e\triangle C'$ restricted to the added edges equals the standard coordinate vector at $e$. Thus $a(G)$ dominates the number of successes on these pairs.
+
+By Corollary \ref{most} and Lemma \ref{reverse}, the mean $\mu$ of the independent lower comparison satisfies
+\begin{align*}
+ \mu&\ge p\delta(1-2\delta)^{36}
+                \big[\alpha n(S_R-b_0 n)-16n\big]\\
+    &\ge 2\delta\big[L_R+0.00012n\big]
+            \qquad\text{for all sufficiently large }n .
+\end{align*}
+At most $2m(R)$ incidences are lost to already present pairs. For the second bound use $S_R>b_0n$, Section 10, $(1-2\delta)^{36}\ge1-72\delta$ and $L_R\le n$. For $F=\{a(G)<10^{-13}n\}$ on $\event(G)$, the exponential moment at $-16$ gives
+\[
+    \Pr(F\mid R)\le \exp\big(16\cdot10^{-13}n-(1-\ee^{-16})\mu\big).
+\]
+
+\smh{Restoring the conditioning.} Under the forced experiment of Lemma \ref{force} restrict to the good outcomes there, losing exponentially little. For each $G$ the forced law of $R$ is the ordinary thinning law conditional on survival of the chosen tour. Divide by the survival probability of Section 11. Since $L_G\le L_R+40\delta n$ on these outcomes, the remaining probability of $F$ is at most
+\[
+ \frac{\E\!\left[\ind_{\{\event(R),\,R\ {\rm good}\}}
+           \exp\{2\delta(1+3\delta)(L_R+40\delta n)\}
+           \Pr(F\mid R)\right]}{\BB_p(\event(G))},
+\]
+using the ordinary unconditioned joint law in numerator and denominator. Indeed, after bounding the inverse survival probability we drop the requirements of survival of that particular tour and of few deletions, retaining $\event(R)$. The exponential factors have product at most $\exp(-5\cdot10^{-13}n)$ by $\ee^{-16}<2\cdot10^{-7}$. Finally $\Pr(\event(R))\le\BB_p(\event(G))$ since $R\subseteq G$. This proves the rank estimate.
+
+\pg{14. Consequences for signs and perturbations}{signs}
+
+At a fixed Hamiltonian graph, writing $x$ for the indicator vector of negative edges, the tour signs agree if and only if $x\in W^\perp$. The character sum for this event is
+\[
+   \ind_{\{x\in W^\perp\}}=2^{-a}\sum_{w\in W}(-1)^{x\cdot w}.
+\]
+For independent fair signs its expectation is $2^{-a}$. Similarly distinct tour products are orthogonal, so the expected square of the mean tour sign is $1/H$. Since $H\ge1+a$, the rank bound proves both sign conclusions of Theorem \ref{nine}.
+
+\begin{cor}\label{extra}
+The following statements hold under $\PP_p$.
+\begin{enumerate}
+\item For $np\ge9$, fix independent reversal probabilities $0\le r_e\le1/2$ in advance on all possible pairs. Start with any signing constant in product on tours. Write $\theta=p\sum_e r_e$. The probability of both signs tends to zero exactly when $\theta\to0$ and tends to one exactly when $\theta\to\infty$.
+\item For fixed $c=np\ge9$, choose exactly $s_n\le n/2$ uniformly selected present edges to be negative. The probability of both tour signs tends to one if and only if $s_n\to\infty$.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+For part 1 use Section 9 in \file{ten.pdf}. The only inputs there on a bounded interval of $c$ are a linear lower bound on $a$ with high probability, permutation symmetry, and the marked-tour domination of Section 11. They all hold on $[9,10]$. For part 2, a uniform $w\in W$ has $a$ independent fair pivot bits, so $|w|=\Omega(n)$ with high probability. The criterion of Sections 14--15 in \file{fixed.pdf} applies, using $m=O(n)$ with high probability.
+\end{proof}
+
+In the model of \file{fixed.pdf}, the state is the uniform superposition of $W$ and the perturbation is the sum of the edge Pauli $Z$ operators. The first energy coefficient is $m-V$, where $V$ is the number of variable edges. Since $V\ge a$, the gap between $m$ and this coefficient has a linear lower bound in our entire new interval. This is a statement for the specified operator. It does not require implementing a quantum algorithm.
+
+\pg{15. Checks, sources and limitations}{checks}
+
+\smh{Reproduction.} Run \file{python -B nine.py} beside \file{ten.py}, using Python 3.10 or newer. Compare with \file{nine.txt}. The program uses the standard library. Only the search for a convenient interior point of a tangent and for a convenient interval around the maximum in Section 9 uses floating arithmetic. The interval tests, all inequalities at the nodes, the interpolation errors and the 100 comparisons in Section 10 use rational bounds.
+
+\begin{itemize}
+\item For the exponential bounds of \file{ten.py}, use the sum through degree 92 at $0\le x\le16$, with the remaining tail at most the degree-93 term divided by $1-x/94$. The logarithm bounds reduce by powers of two to $1\le w\le2$ and use the odd series in $(w-1)/(w+1)$ with a geometric remainder.
+\item For three through six vertices fix the circle, take every subset of chords and both orientations at every starting vertex. Check the strengthened two-neighbor inequality on all 3,824 nonempty unions counted separately in each graph.
+\item On all labelled graphs of orders two through five the program checks the private-neighbor constraints for every subset where each deletion strictly decreases the score, and for every maximum independent set in it.
+\item For a separate finite list calculation cap ordinary list lengths at two. Compare enumeration with the labelled coefficient rule of Sections 6--7 at fixed numbers of private and ordinary slots. There are 47 comparisons. The proof itself uses the full exponential series.
+\item On four vertices test the conditional odds argument with a shorter weight schedule and three edge probabilities. All 4,374 comparisons use exact fractions. These tests are separate from the bounds proving the large-$n$ theorem.
+\end{itemize}
+
+\smh{Sources and scope.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://arxiv.org/abs/1107.4944}{A. Frieze and B. Pittel, On a sparse random graph with minimum degree three, for related constraints on sets from Pósa rotations.}
+The law here conditions on the existence of a tour. It differs from planting a uniform tour and adding independent chords. For $1/2<c<9$ we do not obtain convergence to one throughout the interval. See \file{clipped.pdf} for positive lower limits.
+
+\smh{Credit.} Yuta Shibahara proposed the orthogonality and standard-basis arguments and their application to Conjecture 6.1, as well as investigating links with arithmetic and quantum perturbations. The arguments for the sufficient condition here, the writing and the checks were developed with AI assistance. See \file{../ORIGINS.md}. This discussion draft has not been peer reviewed or formally verified.
+\end{document}
