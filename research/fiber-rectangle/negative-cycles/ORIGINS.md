@@ -99,6 +99,12 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 ここでの固定点の利用、2因子数の上界、閉路に沿って階数を一つずつ調べる証明、群を一般化した結果、環状のグラフの計算と執筆には AI が参加しました。最初の次元の証明とその二段階を提案したのは柴原です。量子系と予想6.1に関する研究の方向を提案したのも柴原です。
 
+## 閉路の組を摂動の高次から読む
+
+柴原が提案した「直交性で標準基底を取り出す」という手順には、閉路の長さ以外にも応用先があります。[道への置き換えを扱う補論](hamilton/turn_relations.md)では、どの成分を奇数回通ったかを座標に使いました。まず辺の符号を平均して全ての辺を偶数回通る組だけを残し、次に制御の符号を掛けて平均します。指定した座標だけが残るため、摂動で初めて差が現れる次数とその係数から、条件を満たす最小の組の大きさと個数が分かります。
+
+量子系や摂動論と算術の対応を調べること、予想6.1で応用を探すことは柴原の提案です。この補論での制御の具体化、逆変換、3頂点連結の例の一般構成、11頂点での分類、証明の展開、検算と文章化には AI が参加しました。一般構成の一部では、[Gordon Royle が公開したグラフ](https://mathoverflow.net/questions/255784/what-is-the-smallest-uniquely-hamiltonian-graph-with-minimum-degree-at-least-3)を使いました。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

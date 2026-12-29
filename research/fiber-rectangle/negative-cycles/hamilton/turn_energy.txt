@@ -1,0 +1,11 @@
+All minimal positive cases: (tours, energy difference at order six), count [((6, '35/54'), 26), ((8, '945/8192'), 1)]
+Two odd components without global correction: no difference.
+g 3 r 2 first 6 supports 1 coefficient 35/54
+g 3 r 3 first 6 supports 3 coefficient 1120/6561
+g 3 r 4 first 6 supports 6 coefficient 35/576
+g 3 r 5 first 6 supports 10 coefficient 448/16875
+g 5 r 2 first 10 supports 1 coefficient 1378377/781250
+g 5 r 3 first 10 supports 3 coefficient 8712704/94921875
+g 7 r 2 first 14 supports 1 coefficient 161343950625/27682574402
+g 9 r 2 first 18 supports 1 coefficient 321732452916875/15251194969974
+Exact response spaces, parity supports, energy coefficients and inverse formulas agree.

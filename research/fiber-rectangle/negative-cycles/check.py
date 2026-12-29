@@ -65,6 +65,7 @@ def cpp(tmp, group, flags):
               "pentagons": [(HAM, "pentagons")],
               "lattice": [(HAM, "tour_lattice")],
               "paths": [(HAM, "transitions")],
+              "turns": [(HAM, "paths_by_pairs")],
               "hosts": [(HAM, "dense"), (HAM, "multipartite"), (HAM, "two_cliques")],
               "trees": [(TREES, "check_short"), (TREES, "response")],
               "invariants": [(ISING, "separation"), (ISING, "shortlist"), (ISING, "scalar")]}
@@ -81,6 +82,9 @@ def cpp(tmp, group, flags):
             compare(d, stem, [str(exe), *args])
             if stem == "transitions":
                 for test in ("path_lifts", "rectangle_energy", "field_sweep", "symmetric_fields"):
+                    compare(HAM, test, PY + [test + ".py"])
+            if stem == "paths_by_pairs":
+                for test in ("marked_paths", "odd_turns", "turn_energy"):
                     compare(HAM, test, PY + [test + ".py"])
             if stem == "tour_lattice":
                 compare(HAM, "tour_groups", PY + ["tour_groups.py"])
@@ -130,7 +134,7 @@ def main():
     parser.add_argument("--spin", action="store_true", help="spin, tails and invariant checks")
     parser.add_argument("--page", action="store_true", help="test the HTML logic with Node.js")
     parser.add_argument("--numeric", action="store_true", help="regenerate the numeric CSVs (NumPy)")
-    parser.add_argument("--cpp", nargs="?", const="all", choices=("counts", "hosts", "trees", "invariants", "tours", "dirac", "pentagons", "lattice", "paths", "all"))
+    parser.add_argument("--cpp", nargs="?", const="all", choices=("counts", "hosts", "trees", "invariants", "tours", "dirac", "pentagons", "lattice", "paths", "turns", "all"))
     parser.add_argument("--cxxflag", action="append", default=[], help="repeat for each compiler option")
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")

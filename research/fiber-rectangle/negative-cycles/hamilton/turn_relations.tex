@@ -1,0 +1,553 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Detecting a change of tour rank}
+\newcommand{\longtitle}{When a path changes the rank of tour signs}
+\hypersetup{pdftitle={Detecting a change of tour rank},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\tour}{\mathcal T}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\LC}{\mathcal C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\lift}{\widehat G}
+\newcommand{\im}{\operatorname{im}}
+\begin{document}
+
+\intro{Replace a vertex by a path whose direction a Hamilton cycle may choose. An extra binary dimension can first occur on eleven vertices. There are exactly 27 such graphs of that order, up to isomorphism. A parity test on six tours detects all 27. In a family of 3-connected graphs the first detecting order can be made arbitrarily large, independently of the rank correction.}
+
+\hd{1. From a question about signs to a parity test}
+A tour is an unoriented Hamilton cycle. The product of edge signs on a tour is its sign. Zaslavsky's Conjecture 6.1 [1] motivates studying when the tour signs are all the same. With independent fair edge signs on a fixed simple graph $G$ having $h\ge1$ tours, this has probability $2^{-a}$, where $a$ is the affine dimension of their incidence vectors over $\F$. The companion papers [2,3] give the dimension change on replacing vertices by paths and a quantum model for the sign imbalance. Here we connect them.
+
+\smh{A test in the original graph.}
+Mark a vertex $v$. Join two neighbors in an auxiliary graph if some tour passes between them via $v$. Select an even number of distinct tours using every edge an even number of times. Can an odd number of the selected tours use a specified connected component of the auxiliary graph? A positive answer is equivalent to an extra binary dimension. At least six tours must be selected. The test works for several marked vertices at once.
+
+\smh{Main conclusions.}
+\begin{itemize}\setlength\itemsep{2pt}
+\item The smallest number $d$ of tours witnessing the change is exactly the first differing order in two averaged ground energies. The coefficient counts all shortest witnesses. An exact transform distinguishes their component parities.
+\item For any odd $g\ge3$ and integer $r\ge2$, a 3-connected example with $h=rg$ tours has correction $r-1$ at one vertex and $d=2g$. It attains the sharp lower bound on $h$ for that correction and local odd girth.
+\item The classification on eleven vertices uses two finite counts and an explicit list. After removing edges in no tour, the 27 graphs reduce to three marked graphs. Of the 27, exactly 21 are 3-connected and exactly one has every edge used by some but not all tours.
+\end{itemize}
+
+General proofs occupy Sections 2--12. Sections 13--16 give a computer-assisted classification. Section 17 describes reproducibility and provenance. We do not assume a probability law on unlabelled graphs in this note.
+
+\newpage
+\hd{2. The component indicators and the rank}
+Write $\tour$ for the set of tours and $H_e(T)=\ind_{\{e\in T\}}$ for the column recording use of edge $e$. For any field $F$ let
+\[
+       \LC_F=\langle\mathbf1,H_e:e\in E(G)\rangle_F\subseteq F^\tour,
+             \qquad a_F=\dim\LC_F-1 .
+\]
+Subtracting one row of the augmented matrix from all the others gives the affine dimension formula. In the binary case a signing is a vector of edge bits. All signs agree exactly when it vanishes on every difference of tours. This proves the probability $2^{-a_{\F}}$.
+
+Let $S$ be the marked set. At $v\in S$ form $L_v$ on neighbors occurring on tours at $v$. A pair is an edge of $L_v$ if some tour uses that pair at $v$. Parallel occurrences are counted only once in $L_v$. For a component $D$ put
+\[
+   q_{v,D}(T)=\ind_{\{\text{the pair at }v\text{ is in }D\}},\qquad
+            2q_{v,D}=\sum_{u\in D}H_{vu}.                           \tag{1}
+\]
+Write $\LC_F^+=\LC_F+\langle q_{v,D}\rangle_F$ and $\rho_F=\dim\LC_F^+-\dim\LC_F$. By (1) this difference vanishes in characteristic other than two. Use $a,\LC,\LC^+,\rho$ without subscripts over $\F$.
+
+\smh{The operation.}
+Replace each vertex of $S$ by a path of length at least two and all other vertices by singletons. Join all available ends across each original edge, taking a singleton as its only end. The resulting graph $\lift$ has $2^{|S|}h$ tours. Degree two at internal vertices forces the paths, and either direction of each path works independently over each base tour. By [2, Sections 1--3],
+\[
+  a_F(\lift)=a_F(G)+p+\rho_F,\quad
+  p=m_S+\sum_{v\in S}(|V(L_v)|-c(L_v)),                              \tag{2}
+\]
+where $m_S$ counts used edges with both ends marked and $c$ counts components.
+
+To recall the decomposition, mixed differences in two directions recover one coefficient per used edge within $S$. After their removal, reversing a single path gives the difference of two endpoint coefficients along an edge of $L_v$. A spanning tree recovers all such coefficients modulo one constant per component. What remains is a function of the base tour generated by $\mathbf1,H_e,q_{v,D}$. All coefficient recoveries use integer differences. The direct-sum proof in [2] also shows that the torsion left after the replacement equals that of the augmented column lattice with the $q_{v,D}$ added.
+
+\newpage
+\hd{3. The smallest witnesses}
+Use the usual binary dot product on the coordinates indexed by $\tour$. A vector is identified with its support, a set of distinct tours. Put
+\[
+ \K=\LC^\perp,\qquad
+ \eta(R)=(q_{v,D}\cdot R)_{v,D},\qquad
+ \K_0=(\LC^+)^\perp=\ker(\eta|_{\K}).
+\]
+Thus $\K$ consists of the even sets of tours using each edge an even number of times. The rank formula immediately gives
+\[
+   \rho=\dim\eta(\K),\qquad 2^\rho=|\K|/|\K_0|.                    \tag{3}
+\]
+Call $R\in\K\setminus\K_0$ a witness and let $d$ be the least size of one, taking $d=\infty$ if there is none. Let $N_j(z)$ count $R\in\K$ with $|R|=j$ and $\eta(R)=z$, and put $N_j^*=\sum_{z\ne0}N_j(z)$.
+
+\begin{lemma}\label{wit}
+Every witness has at least six members. More precisely, a nonzero component parity at $v$ requires at least two such components there, and each requires at least its odd girth in selected tours. For a single mark with $o$ nonbipartite components in $L_v$,
+\[
+               \rho\le\max(o-1,0).
+\]
+\end{lemma}
+\begin{proof}
+Keep the pairs at $v$ of the tours of $R$, with multiplicity. Each neighbor has even degree in this multigraph by the test on its edge to $v$. Each component therefore contributes a union of circuits. Alternatively, reduce all multiplicities modulo two to get a simple even subgraph with the same edge parity in every component. If its edge count in a component is odd, an odd cycle occurs there. The sum of all component parities at any vertex is zero because $|R|$ is even. This proves the length bound and shows that the image lies in the even subspace on the $o$ permitted components.
+\end{proof}
+
+In particular, no collection of marks gives a correction with fewer than six tours. With several marks their individual images may be dependent. Nevertheless $\rho>0$ holds exactly when at least one individual mark gives a positive correction, by (3).
+
+A general size bound follows by taking a linear complement of $\K_0$ in $\K$. Its $2^\rho-1$ nonzero words have weight at least $d$. Each active coordinate equals one on half the words. Hence for $\rho>0$,
+\[
+                        d(2^\rho-1)\le h\,2^{\rho-1}.               \tag{4}
+\]
+No additional bound on the order of the graph enters this argument.
+
+\newpage
+\hd{4. A character measurement at each component}
+Use independent fair bits $x_e$ on the edges and one independent fair bit $b$ for global polarity. Let $y=(y_{v,D})$ be a separate set of control bits, one for every component at a mark. Define the amplitude
+\[
+    M_y=\frac1h\sum_{T\in\tour}
+       (-1)^{b+\sum_e x_e H_e(T)+\sum_{v,D} y_{v,D}q_{v,D}(T)} .
+\]
+The polarity simply averages a response and its reflection. It can be imposed by averaging the results at opposite fields. With $y=0$ the exponents are uniform in $\LC$. With independent fair $y$ they are uniform in $\LC^+$, because linear maps have fibers of equal size on their images.
+
+\smh{A realization on the replaced graph.}
+Give all copies of $e$ its base sign. Give the internal path edges positive signs. At the end labelled 1 of the path at $v$, multiply the signs going to neighbors in $D$ by $(-1)^{y_{v,D}}$. Apply both multipliers if both ends request a change. The selected pair at $v$ belongs to one component and exactly one edge uses end 1. Thus every lifted tour over $T$ gets the same multiplier. The normalized amplitude is exactly $M_y$ including the optional external polarity.
+
+Equivalently one can choose fair signs on the lifted graph and condition on constant sign within each fiber, using the same polarity convention. The resulting words are uniform on $\LC^+$ by the direct sum in (2). Independent, unrestricted signs on the whole lifted graph generally give another distribution.
+
+\smh{An exact generating function.}
+Let $\E_0$ average over $b,x$ at fixed $y$, and $\E_y$ over fair controls. Expansion of a product of elementary exponentials yields
+\[
+ \E_0 \exp(thM_y)
+  =(\cosh t)^h\sum_{R\in\K}(\tanh t)^{|R|}(-1)^{y\cdot\eta(R)}.      \tag{5}
+\]
+Indeed each factor contributes either $\cosh t$ or the signed $\sinh t$. The mean over $b,x$ retains exactly the supports in $\K$. The subsequent Walsh average against $(-1)^{y\cdot z}$ is the Kronecker delta for $\eta(R)=z$.
+
+Let $m_i(z)=\E_y(-1)^{y\cdot z}\E_0 M_y^i$. It is the probability that $i$ independent uniform tours, after repeated occurrences are reduced modulo two, have support in $\K$ with image $z$. In particular it is nonnegative, and is zero for odd $i$. At the first nonzero size $j$ for a fixed $z\ne0$, $m_j(z)=j!N_j(z)/h^j$ since there can then be no repetitions.
+
+\newpage
+\hd{5. A ground energy with a prescribed first difference}
+On the $h$ tour states let $\ket{s}=h^{-1/2}\sum_T\ket T$. Let $D_y$ be diagonal with entries equal to the signs in $M_y$, including the dependence on the random $b,x$. Use the Hamiltonian
+\[
+          K_y(\lambda)=I-\ket s\bra s+\lambda D_y.
+\]
+As in [3, Section 14], its ground energy for $|\lambda|<1/2$ is
+\[
+   E(M_y,\lambda)=\frac{1-\sqrt{1-4\lambda M_y+4\lambda^2}}2 .
+\]
+This follows by restricting to the span of $\ket s,D_y\ket s$. If the span has dimension one, the expression reduces to the correct linear function on this interval. Other eigenvalues are at least $1-|\lambda|$. We average the energy in each sector after taking its ground state.
+
+Write $A_y(\lambda)=\E_0 E(M_y,\lambda)$ and
+\[
+   \Delta(\lambda)=A_0(\lambda)-\E_y A_y(\lambda),\quad
+   \widehat A_z(\lambda)=\E_y(-1)^{y\cdot z} A_y(\lambda).
+\]
+The subscript $0$ on $A_0$ means all controls are off. In particular $\Delta=\sum_{z\ne0}\widehat A_z$.
+
+\begin{theorem}\label{energy}
+If $\rho=0$ then $\Delta$ is identically zero. Otherwise its Taylor expansion starts at order $d$, and
+\[
+       [\lambda^d]\Delta(\lambda)
+            =\Cat_{d-1}\,\frac{d!}{h^d}\,N_d^*,\qquad
+        \Cat_j=\frac1{j+1}\binom{2j}{j}.                           \tag{6}
+\]
+For every real $0<|\lambda|<1/2$ one has $\Delta(\lambda)>0$ in this second case.
+\end{theorem}
+\begin{proof}
+For the Taylor expansion put $u=\lambda M-\lambda^2$. The coefficient identity
+\[
+        (1-\sqrt{1-4u})/2=\sum_{j\ge1}\Cat_{j-1}u^j
+\]
+follows from the binomial theorem. At order $i$ the largest power of $M$ is $M^i$, with coefficient $\Cat_{i-1}$. All smaller moments cancel up to and including the first differing order by Section 4. Summing the first nonzero moments gives (6). If $\rho=0$ the two word distributions coincide.
+
+For the strict inequality at a fixed real field strength, factor $1+4\lambda^2$ out of the square root and expand in $4\lambda M/(1+4\lambda^2)$, of absolute value below one. Every even power $M^{2j}$ for $j\ge1$ has a positive coefficient, and all odd powers average to zero. Each moment difference is nonnegative by Section 4, with one strictly positive.
+\end{proof}
+
+\newpage
+\hd{6. Recovering the number and size of the relations}
+There is a stronger fixed-field statement behind Theorem~\ref{energy}.
+For $0<|\lambda|<1/2$ and $z\ne0$,
+\[
+ \widehat A_z(\lambda)>0\quad\Longleftrightarrow\quad z\in\eta(\K).
+                                                                    \tag{7}
+\]
+Indeed the same convergent expansion has positive weights on the even moments $m_{2j}(z)$. These vanish together exactly when there is no preimage. The constant term in that expansion contributes zero to a nontrivial transform. Thus the number of positive nontrivial transforms is $2^\rho-1$. With exact data, a single choice of field strength and all control settings suffice to determine the entire image, hence $\rho$.
+
+Another test uses no transform. For a fixed $y$, each nonzero term of $A_0-A_y$ in the moment expansion in $M$ gets the weight $1-(-1)^{y\cdot z}$. Therefore
+\[
+          A_0=A_y\quad\Longleftrightarrow\quad y\in\eta(\K)^\perp.
+\]
+The fraction of control settings giving equality is exactly $2^{-\rho}$. One comparison with the control average detects a correction. Keeping just the first positive term in the expansion in $M$ gives
+\[
+   \Delta(\lambda)\ge \frac{\Cat_{d-1}d! N_d^*}{h^d}
+        \frac{|\lambda|^d}{(1+4\lambda^2)^{d-1/2}}\quad(\rho>0).
+\]
+
+\smh{Recovering cardinalities by derivatives.}
+For even $i\ge2$ the coefficients are triangular in the moments,
+\[
+ [\lambda^i]\widehat A_z=
+   \sum_{j=i/2}^{i}(-1)^{i-j}\Cat_{j-1}\binom{j}{i-j}m_{2j-i}(z).
+                                                                    \tag{8}
+\]
+The initial value $m_0(z)=\ind_{\{z=0\}}$ is known. The leading coefficient in (8) is nonzero. Next let $B(i,k)$ count ordered $i$-tuples having a \emph{specified} parity support of size $k$ among the $h$ tours. By considering the last tour,
+\[
+ B(i,k)=kB(i-1,k-1)+(h-k)B(i-1,k+1),\qquad B(0,k)=\ind_{\{k=0\}},
+\]
+with zero outside the valid range. Then
+\[
+            h^i m_i(z)=\sum_{k=0}^i N_k(z)B(i,k),\qquad B(i,i)=i!.
+\]
+This second triangular system determines all $N_i(z)$ through the largest even integer at most $h$. The coefficients of $\Delta$ alone similarly give all $N_i^*$.
+
+These are statements about exact sector averages and series coefficients. They imply no finite-shot resolution, numerical stability or efficient preparation of a uniform tour state. In particular the number of controls can grow with the graph.
+
+\newpage
+\hd{7. The sharp size bound at one mark}
+Suppose $S=\{v\}$, $\rho>0$. Let $g$ be the minimum length of an odd cycle in $L_v$. By Lemma~\ref{wit} there are at least $\rho+1$ nonbipartite components and each requires at least $g$ different pairs, hence at least $g$ tours. Consequently
+\[
+                h\ge g(\rho+1),\qquad d\ge 2g.                    \tag{9}
+\]
+The same argument gives $\deg_G(v)\ge g(\rho+1)$. These inequalities have simultaneous equality for all possible $g$ and $\rho$, even under 3-connectivity.
+
+\begin{theorem}[Equality and realization]\label{sharp}
+Equality in the bound on $h$ holds if and only if the following conditions hold with $r=\rho+1$.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item $L_v$ is a disjoint union of $r$ cycles of length $g$, with each pair used by exactly one tour.
+\item The binary sums of the $g$ tour incidence vectors in each component are the same for all $r$ components.
+\end{enumerate}
+Conversely, prescribing any odd $g\ge3$ and any $r\ge2$, there exists a simple 3-connected marked graph satisfying these two conditions with $\deg_G(v)=h=rg$ and $\rho=r-1$.
+\end{theorem}
+\begin{proof}[Proof of the characterization]
+Equality leaves room only for exactly $\rho+1$ nonbipartite components with exactly $g$ pairs apiece. Each must be a $g$-cycle. Since every edge of $L_v$ is used, no other components or extra visits are possible.
+
+The parity test at $v$ now forces any $R\in\K$ to consist of entire blocks of $g$ tours, because the only even subgraphs of a single cycle are itself and the empty graph. There must be an even number of blocks, by oddness of $g$. On these unions $\eta$ records the block choice injectively. If $\rho=r-1$ every even block choice occurs by dimension. In particular the union of any two blocks uses every edge evenly, giving condition 2.
+
+Conversely, if conditions 1 and 2 hold for some $r$, every even union of blocks belongs to $\K$. This gives $\rho=r-1$, proving equality. The construction occupies Sections 8--10.
+\end{proof}
+
+In the equality case $\K_0=0$, $d=2g$ and $N_{2g}^*=\binom r2$. More generally the ordinary generating function for the detected supports is
+\[
+      \sum_j N_j^* t^j=\frac{(1+t^g)^r+(1-t^g)^r}{2}-1.
+\]
+
+\newpage
+\hd{8. Making two copies of a turn graph}
+Start with a 3-connected simple graph $G$ and a marked vertex $v$ of degree $k\ge3$. List its neighbors as $z_i$, for $i$ modulo $k$. Delete $v$, keeping $D=G-v$. Add a disjoint outer cycle of length $3k$ in cyclic order
+\[
+  \ell_0,u_0,r_0,\ell_1,u_1,r_1,\ldots,\ell_{k-1},u_{k-1},r_{k-1}.
+\]
+Add all $z_i u_i$. Add a new mark $w$ adjacent to every $\ell_i,r_i$. No other edge is added. Call these $2k$ neighbors the outer neighbors.
+
+\begin{lemma}\label{double}
+Each old tour gives exactly two new tours. If it uses $z_i,v,z_j$, keep the old spanning path in $D$ and connect its ends to $u_i,u_j$. Delete from the outer cycle either both edges to the left, $u_i\ell_i,u_j\ell_j$, or both to the right, $u_i r_i,u_j r_j$. Join the two released neighbors to $w$. These are all the possibilities.
+\end{lemma}
+\begin{proof}
+A new tour uses at least two links between $D$ and the outside. If it uses $l$ links, the $u_i$ have $2k-l$ available incidences with the outer neighbors. Those neighbors need $4k$ incidences in total. At most $2k$ come from the $k$ edges $r_i\ell_{i+1}$ and exactly two from $w$. Thus $4k\le2k+(2k-l)+2$. We must have $l=2$ and every $r_i\ell_{i+1}$ is forced.
+
+The part inside $D$ is therefore a spanning path, giving an old tour. There is exactly one omitted outer edge at each of $u_i,u_j$, with $w$ joined to the two released neighbors. Cutting two edges of the outer cycle leaves two paths. The resulting graph is connected exactly when $u_i,u_j$ lie in distinct paths. This occurs exactly when the two omissions are on the same side in the cyclic order. The construction and its inverse follow.
+\end{proof}
+
+In particular $L_w$ consists of disjoint left and right copies of $L_v$, with the same multiplicities. Suppose the old pairs occur once, in odd cycles of equal length $g$, and the tour sums agree as in Section 7. Each new block has that same sum on $D$. Every edge $z_i u_i$ occurs zero or two times in the block, and the same holds for edges of $w$. Each outer edge is present an odd number of times, since an omission at a particular side occurs zero or two times. The sums therefore agree again.
+
+This operation increases the order by $3k$ and doubles the number of tours and the number of components. Iterating will give every power of two as the number of blocks.
+
+\newpage
+\hd{9. A drawing and the connectivity argument}
+Start with a cycle of odd length $g$ and a center $v$ adjacent to the whole cycle. The $g$ tours omit one rim edge and replace it by the two spokes at its ends. Thus $L_v$ is a single $g$-cycle with each pair occurring once. The sum condition holds for one block.
+
+\begin{center}
+\begin{tikzpicture}[scale=.91,line cap=round,line join=round]
+\foreach \shift/\side/\tit in {0/-1/left,8/1/right}{
+\begin{scope}[xshift=\shift cm]
+\foreach \i in {0,1,2}{
+  \coordinate (a\i) at ({90-120*\i}:1.06);
+  \coordinate (u\i) at ({90-120*\i}:2.92);
+  \coordinate (l\i) at ({130-120*\i}:2.92);
+  \coordinate (r\i) at ({50-120*\i}:2.92);
+}
+\coordinate (w) at (0,0);
+\foreach \i in {0,1,2}{
+  \pgfmathtruncatemacro{\j}{mod(\i+1,3)}
+  \draw[dimc!45,thin] (w)--(l\i) (w)--(r\i) (u\i)--(a\i) (a\i)--(a\j)
+              (l\i)--(u\i)--(r\i);
+  \draw[jade,line width=1.5pt] (r\i)--(l\j);
+}
+\draw[jade,line width=1.5pt] (u0)--(a0)--(a2)--(a1)--(u1) (l2)--(u2)--(r2);
+\foreach \i in {0,1}{
+ \ifnum\side=-1
+  \draw[jade,line width=1.5pt] (l\i)--(w) (u\i)--(r\i);
+ \else
+  \draw[jade,line width=1.5pt] (r\i)--(w) (u\i)--(l\i);
+ \fi
+}
+\foreach \i in {0,1,2}{
+ \foreach \x in {a,u,l,r}{\fill[ink] (\x\i) circle (2pt);}
+ \node[font=\footnotesize] at ({90-120*\i}:3.22) {$u_{\i}$};
+}
+\fill[ink] (w) circle (2.7pt) node[left=2pt,inner sep=.4pt] {$w$};
+\node[font=\sffamily\small\bfseries,text=jade] at (0,-3.28) {\tit};
+\end{scope}}
+\end{tikzpicture}
+
+{\small The two tours over one path through the old triangle. The new mark $w$ is drawn at the center. Dark dots are vertices. Other crossings are not vertices.}
+\end{center}
+
+\begin{lemma}\label{conn}
+The construction of Section 8 preserves 3-connectivity.
+\end{lemma}
+\begin{proof}
+Delete at most two vertices. If two are in $D$, each surviving component of $D$ has a surviving neighbor of $v$ by the old 3-connectivity. All such neighbors have links to the intact outer cycle. If at most one vertex is lost in $D$ and at most one from the outer cycle, both those pieces remain connected and some link survives since $k\ge3$. The new mark if present reaches the outer cycle.
+
+If both losses are on the outer cycle, every remaining segment can reach $w$ via an outer neighbor or $D$ via a vertex $u_i$. At least one of the $k$ disjoint edges $u_i\ell_i$ survives, connecting those two destinations. These cases cover deletion of the new mark as well.
+\end{proof}
+
+Thus for $s$ a power of two we obtain a 3-connected graph of order $1+(3s-2)g$ with $s$ blocks of size $g$. The drawing shows $s=2$ and $g=3$. Its order is 13. Section 15 gives smaller examples for that pair of parameters.
+
+\newpage
+\hd{10. Any number of blocks with three-vertex connectivity}
+Take the least power of two $s\ge r$ in Section 9. Keep all left blocks of the last doubling and enough right blocks to reach $r$. This is possible since $r>s/2$. In each discarded right block replace every edge $w r_i$ by $z_i r_i$. The new mark has degree $rg$. The proof of Lemma~\ref{conn} still applies. With two outer deletions every surviving $r_i$ reaches either $w$ or $D$ directly and some $u_j\ell_j$ survives. In all other cases the retained left neighbors suffice. We must now forbid tours from using the redirected links.
+
+Take the nine two-element subsets of $\{0,1,2,3,4\}$ other than $\{0,1\}$ in lexicographic order, numbered $0,\ldots,8$. Join disjoint subsets. Take an identical copy with indices increased by nine. Add
+\[
+                    (6,17),\quad(7,9),\quad(8,16),\quad(0,15)
+\]
+as four edges. This graph $P$ comes from Royle's two copies of a vertex-deleted Petersen graph [4].
+
+\smh{Finite check on $P$.}
+The vertex 1 has neighbors $3,5,7$. After deleting 1, the numbers of spanning paths between the port pairs $(3,5),(3,7),(5,7)$ are $1,0,0$. This tiny check is reproducible by starting from the first endpoint and recursing on unused neighbors, returning one at the second endpoint if and only if there are no unused vertices. A traversal after each of the 153 double deletions checks 3-connectivity. Both checks and an enumeration of tours in $P$ are in \file{odd_turns.py}.
+
+At each redirected $r_i$ insert $P-1$ in place of the vertex, joining its former outer-cycle neighbors to 3 and 5 respectively and $z_i$ to 7 in fresh names. Any tour uses exactly two of these three external links, since it must enter the piece and its cut has even intersection with a cycle. Thus it uses the outer-cycle connections, has a unique internal path, and avoids the link to $z_i$.
+
+This operation preserves 3-connectivity. Indeed, on joining two 3-connected graphs by deleting one degree-three vertex from each and matching their ports, a loss of at most one vertex on each side leaves the sides connected and at least one link intact. If both losses are on one side, each surviving component there reaches a surviving port by 3-connectivity in the original graph, and the opposite side is intact.
+
+After contraction the tours are exactly the old tours avoiding the discarded spokes, each extending uniquely. The added edges are used by all these tours or by none. The surviving turn graph at $w$ consists of just the retained cycles and the block sums still agree. This proves the realization in Theorem~\ref{sharp}, with order $1+(3s-2)g+16(s-r)g$.
+
+\newpage
+\hd{11. Integer arithmetic and the distribution of signs}
+Consider any equality case of Theorem~\ref{sharp}. Its $h$ tours are partitioned into $r$ blocks of length $g$. The integer columns $H_{vu}$ for active neighbors of $v$ generate, on each block, the vectors having even coordinate sum. Indeed, they are the successive adjacent pair sums along an odd cycle. Taking alternating sums around that cycle gives twice a unit vector. Modulo two, connectivity makes the pair vectors span the even subspace. These two observations give the integer assertion.
+
+Adding $\mathbf1$ gives exactly the vectors whose sums have the same parity on all blocks, since $g$ is odd. By the equal-sum condition every other edge column belongs to this lattice already. Thus
+\[
+ \ZZ^\tour/\langle\mathbf1,H_e\rangle_{\ZZ}
+       \ \cong\ (\ZZ/2)^{r-1},\qquad
+ \ZZ^\tour/\langle\mathbf1,H_e,q_{v,D}\rangle_{\ZZ}=0.
+\]
+The second equality uses the individual block indicators. Removing the constant column by subtracting one reference row leaves the same nonunit factors in the matrix of tour differences. In particular the only nonunit Smith factors are $r-1$ copies of two, and the path replacement at $v$ removes them all by (2) and the integer statement in [2].
+
+The ranks and the one-vertex increment in (2) are
+\[
+\begin{array}{c|cc}
+     &G & \lift \\ \midrule
+ \text{number of tours}&h&2h\\
+ \text{affine dimension over }\QQ &h-1&2h-r-1\\
+ \text{affine dimension over }\F &h-r&2h-r-1
+\end{array}
+       \qquad p=h-r,\qquad \rho=r-1 .
+\]
+For independent uniform $l$-th roots on the edges the probabilities of a common tour product are
+\[
+           l^{1-h}\gcd(l,2)^{r-1}\quad\text{and}\quad
+                           l^{1+r-2h},
+\]
+respectively, by applying the Smith diagonal to the difference equations modulo $l$. These are the unrestricted edge laws on the respective graphs.
+
+\smh{A sign count.}
+With the independent global polarity of Section 4, the original words are uniform on those having a common block parity. Statistics invariant under global negation have the same law with or without that polarity. The smallest minority among nonconstant words is two. Indeed two negatives in a single block suffice. In the odd-parity case at least one negative occurs in every block, and the same conclusion for the opposite sign follows by negation.
+
+\newpage
+\hd{12. Reading the arithmetic in the energy}
+In this family the controls may flip the signs of individual blocks. If $z$ is the indicator of $j>0$ chosen blocks, there is exactly one relation with this image when $j$ is even and none when $j$ is odd. Thus the first coefficient of $\widehat A_z$ for even $j>0$ occurs at order $gj$ with value $\Cat_{gj-1}(gj)!/h^{gj}$. In particular
+\[
+    \boxed{[\lambda^{2g}]\Delta=
+                  \Cat_{2g-1}\frac{(2g)!}{(rg)^{2g}}\binom r2.}       \tag{10}
+\]
+One can also use a single nonconstant control $y$. If $u$ blocks have been flipped, the number of crossing pairs is $u(r-u)$. Each contributes twice the corresponding transform coefficient to $A_0-A_y$. The only choices giving equality at a fixed nonzero field in (7) are flipping none or flipping all. Their fraction is $2^{1-r}$.
+
+\[
+\begin{array}{rr|rrrr}
+ g&r& h&\rho&d&[\lambda^d]\Delta\\\midrule
+ 3&2&6 &1& 6 &35/54\\
+ 3&3&9 &2& 6 &1120/6561\\
+ 3&4&12&3& 6 &35/576\\
+ 5&2&10&1&10&1378377/781250\\
+ 5&3&15&2&10&8712704/94921875\\
+ 7&2&14&1&14&161343950625/27682574402
+\end{array}
+\]
+The first three rows hold the first differing order fixed as the correction increases. The rows with $r=2$ keep one binary dimension while the first differing order becomes arbitrarily large as $g$ grows through odd integers. These examples give orders $6,10,14,18,\ldots$. This argument makes no classification claim about the other even orders.
+
+\smh{A direct check via the signs.}
+Let $t$ be a variable. For a block the words with an even or an odd number of negative signs have generating polynomials
+\[
+       B_\pm(t)=\big((1+t)^g\pm(1-t)^g\big)/2.
+\]
+Consequently the count of original words by number of negatives is $B_+(t)^r+B_-(t)^r$, of total size $2^{h-r+1}$. With the control average the polynomial is $(1+t)^h$. These give the energy averages by substituting $M=1-2j/h$ for the words of weight $j$, with the corresponding normalizations. One needs only $h+1$ possible imbalance values even though the number of words is exponential.
+
+\newpage
+\hd{13. How the first possible order was determined}
+We return to general simple Hamiltonian graphs and use one marked vertex $v$. Put $J=G-v$. Construct $L(J)$ by joining two vertices if a spanning path of $J$ has those endpoints. If $v$ is joined to the set $A$ in $J$, the graph $L_v$ is $L(J)[A]$ with its isolated vertices removed. In particular, one deleted graph handles every choice of neighbors of the mark.
+
+\begin{prop}[A finite reduction]\label{finite}
+There is a choice of neighbors giving at least two nonbipartite components if and only if $L(J)$ contains two vertex-disjoint odd cycles with no edge between their vertex sets.
+\end{prop}
+\begin{proof}
+Choose one odd cycle in each of two components. Conversely take the union of the vertices of such cycles as the neighborhood of $v$. The two sets remain disconnected after inducing, and each still contains an odd cycle.
+\end{proof}
+
+For the first count we generated all unlabelled simple $J$ through ten vertices. The test first enumerates the endpoints by depth-first search. A leaf of $J$ must be an endpoint, so cannot pass the test. If an induced graph passes, a smaller nonbipartite component occupies a set $A$ with $3\le |A|\le |J|/2$. Its closed neighborhood in $L(J)$ must miss a nonbipartite graph. Conversely any such $A$ with both induced pieces nonbipartite suffices. The implementation in \file{transitions.cpp} produced
+\[
+\begin{array}{r|rrr}
+ |V(J)| & \text{all types} & \text{passing types}& |V(G)|\\\midrule
+ 6&156&0&7\\
+ 7&1\,044&0&8\\
+ 8&12\,346&0&9\\
+ 9&274\,668&0&10\\
+ 10&12\,005\,168&63&11
+\end{array}
+\]
+Smaller orders are excluded by Lemma~\ref{wit}, since at least six distinct neighbors are necessary. The zeros suffice for the order bound from [2]. The positive count in the last row concerns $J$ and only a necessary condition for an extra dimension.
+
+\smh{Generating the types.}
+Delete a maximum-degree vertex, canonicalize the smaller graph, and try every neighborhood on reinsertion that makes the new vertex have maximum degree. This covers every graph inductively. The code refines an ordered partition by degrees into each cell, and branches on a vertex of a nonsingleton cell until all cells are singletons. Equal labels identify actual isomorphic graphs. All choices are included apart from vertices interchanged by a transposition fixing every other vertex. The counts above also serve as checks on the generation.
+
+\newpage
+\hd{14. A second count from two disjoint paths}
+The separate calculation in \file{paths_by_pairs.cpp} starts with all 274,668 possibilities for $B$ on nine vertices. Insert a tenth vertex $w$ of maximum degree, with neighbor set $S$ in $B$, obtaining $J$. This $w$ is distinct from the mark $v$ that will be added later. Graphs having isolated vertices or leaves after insertion cannot pass Proposition~\ref{finite}.
+
+For each nonempty $U\subseteq V(B)$ and $i\in U$, compute the set $P(U,i)$ of possible last vertices of a path using exactly $U$ and starting at $i$. The recurrence is
+\[
+ P(\{i\},i)=\{i\},\qquad
+ P(U,i)=\bigcup_{j\in N_B(i)\cap(U\setminus\{i\})}
+                          P(U\setminus\{i\},j) .
+\]
+Each subsequent path calculation uses just a set of vertices. There are two ways a spanning path can use $w$.
+\begin{enumerate}\setlength\itemsep{2pt}
+\item As an endpoint, $w$ can be paired with every member of $P(V(B),i)$ for $i\in S$.
+\item Internally, $w$ joins paths on complementary nonempty sets $U,V(B)\setminus U$ through $i,j\in S$ respectively. Add all pairs in
+\[
+            P(U,i)\times P(V(B)\setminus U,j).
+\]
+One may require that $U$ contain vertex zero because the two sides are interchangeable.
+\end{enumerate}
+Accumulate endpoint edges according to the singleton or pair of required neighbors. Taking the union over all subsets of each $S$ gives $L(J)$ for every neighborhood at once.
+
+\smh{Pruning.}
+At least nine of the 45 pairs in $L(J)$ are absent if the two cycles exist. Every vertex of their union has at least two neighbors and at least three nonneighbors other than itself in that union. Repeatedly remove vertices violating either condition. One cycle then has length three or five. Try each surviving subset of these sizes and test it and the vertices outside its closed neighborhood for odd cycles.
+
+Canonicalization only of successes gives the 63 distinct deleted graphs in \file{paths_by_pairs.txt}. The first computation records the count and three sample labels. Those labels agree. A third calculation in Python rebuilds every endpoint graph on the list by spanning paths and checks the 63 graphs pairwise up to isomorphism. The two larger calculations share the routine generating types up to order nine. Their endpoint searches and their order-ten generation strategies differ.
+
+\newpage
+\hd{15. Exactly 27 graphs on eleven vertices}
+\begin{theorem}[Computer-assisted classification]\label{small}
+The smallest order with a positive correction in (2) is eleven. At that order exactly 27 unlabelled graphs admit one. Each has one qualifying vertex, with correction one. For any set of marks on such a graph the correction is one if it includes this vertex and zero otherwise.
+\end{theorem}
+\begin{proof}
+For each of the 63 deleted graphs from Sections 13--14 try every neighbor set of size at least six. Sizes below six cannot pass. The numbers of successful neighbor sets and the corresponding numbers of deleted graphs are
+\[
+ \begin{array}{r|rrrrrr}
+     \text{sets}&1&2&4&6&8&9\\ \midrule
+     \text{deleted graphs}&11&1&20&16&6&9 .
+ \end{array}
+\]
+These are 318 choices with at least two nonbipartite components. Canonicalization with the mark distinguished leaves 251 types. Forgetting the mark leaves the same count. A test of all vertices finds exactly one satisfying the component condition in each of the 251 graphs.
+
+The program \file{marked_paths.py} enumerates all tours, computes the dimensions before and after appending the component columns, and enumerates tours again after replacing the mark by a two-edge path. Across the 251 representatives there are 2,734 original and 5,468 lifted tours. In 224 cases the correction is zero, and in 27 it is one. These last graphs come from eleven different deleted graph types. All computed increments agree with (2). The uniqueness of the candidate vertex and (3) now give the assertion for arbitrary sets of marks.
+\end{proof}
+
+\[
+\begin{array}{c|rrrrrrr|r}
+   &\multicolumn{7}{c|}{\text{number of edges}}&\\
+   h&18&19&20&21&22&23&24&\text{total}\\ \midrule
+   6&2&4&6&7&4&2&1&26\\
+   8&0&1&0&0&0&0&0&1
+\end{array}
+\]
+All 27 have $L_v$ equal to two triangles. Their nonunit Smith list is $(2)$ before the operation and empty afterwards. The original affine ranks over $\QQ,\F$ are $h-1,h-2$ respectively. Both lifted ranks are $h+3$. Each original relation space is one-dimensional, and its nonzero word uses six tours, one per distinct pair at the mark. Thus $d=6$ throughout. By (6) the first coefficient is $30240/h^6$, giving $35/54$ for 26 types and $945/8192$ for the other.
+
+\newpage
+\hd{16. Three small graphs generate the list}
+Remove every edge in no tour. This cannot change the tours, the active pairs or any of the ranks. The positive list of Section 15 then has three marked types $A,B,C$. The following explicit data allow verification of examples without regenerating the search. Use vertices $0,\ldots,9$ and a mark $v$ in place of 10. Two digits below designate one edge. The last column lists neighbors of $v$.
+\[
+\begin{array}{c|l|l}
+  &\text{edges away from }v&N(v)\\\midrule
+ A&35,\ 45,\ 26,\ 46,\ 56,\ 17,\ 37,\ 08,\ 28,\ 78,\ 09,\ 19,\ 49
+       &0,1,2,3,5,6\\
+ B&14,\ 34,\ 05,\ 25,\ 37,\ 67,\ 28,\ 68,\ 78,\ 09,\ 19,\ 69
+       &0,1,2,3,7,8\\
+ C&23,\ 14,\ 05,\ 47,\ 57,\ 67,\ 18,\ 38,\ 68,\ 09,\ 29,\ 69
+       &0,1,2,3,4,5
+\end{array}
+\]
+For $A$ there is no optional edge. For $B$ add any subset of $01,02,13$. For $C$ add any subset of the six edges on $\{7,8,9,v\}$. The program tests each missing edge individually for new tours and then every subset on these three lists. All subsets preserve the original tours. Any larger extension with these same tours would have to use only individually permitted edges, by monotonicity.
+
+\[
+\begin{array}{c|rrrr}
+ &\text{tours}&\text{subsets}&\text{types}&\text{3-connected types}\\\midrule
+ A&8&1&1&1\\
+ B&6&8&6&0\\
+ C&6&64&20&20
+\end{array}
+\]
+Canonical keys of these extensions are compared as a set with the positive keys from the search. Only $A$ has every edge used by some and not all tours. The six-tour examples attain equality in (9) for $g=3$ and $\rho=1$.
+
+\smh{A by-hand witness for $A$.}
+Delete $v$ from the following six tours and read each resulting path as a string of vertices.
+\[
+\begin{array}{lll}
+  \texttt{0826549173} & \texttt{3719082645} & \texttt{0826491735}\\
+  \texttt{1735649082} & \texttt{2809173546} & \texttt{1735490826}
+\end{array}
+\]
+Rejoin the first and last digits to $v$. Every edge occurs an even number of times. The six endpoint pairs use each edge of the two triangles on $\{0,3,5\}$ and $\{1,2,6\}$ exactly once. The indicator of either component therefore pairs oddly with the six tours, proving the correction directly.
+
+\newpage
+\hd{17. Verification and provenance}
+\smh{Scope of the checks.}
+The general formulas use binary orthogonality, integer elimination, parity at a vertex and the exact two-dimensional energy calculation. The 3-connected realization for arbitrary $r$ uses the small finite check on $P$. The minimality and exhaustive count use computation. The following files are included with this text.
+
+\begin{itemize}\setlength\itemsep{3pt}
+\item \file{transitions.cpp} gives the first count of deleted hosts. Its default stops at order nine, sufficient for the lower bound on the order. With argument 10 it gives the additional log \file{transitions10.txt}.
+\item \file{paths_by_pairs.cpp} computes the order-ten successes by complementary paths and prints all 63 labels. Both programs use \file{small_graphs.hpp}. A label uses bit $b(b-1)/2+a$ for edge $ab$ with $0\le a<b$.
+\item \file{marked_paths.py} reads those labels, checks the counts on adding vertex 10, records all 251 rooted cases, and tests the three generating lists. A neighbor mask uses bit $i$ for neighbor $i$. The six indices in a positive record start at zero in lexicographic order of incidence vectors, with edges ordered by the above bit positions.
+\item \file{odd_turns.py} checks the 18-vertex graph and the family. The field labelled \file{direct} equals 1 for a complete search of the constructed graph. The remaining rows check the explicitly generated tours, 3-connectivity and ranks using the construction theorem for completeness.
+\item \file{turn_energy.py} checks the integer parity counts against rational perturbation coefficients computed from $E^2-E+\lambda M-\lambda^2=0$. It also checks both triangular inversions, separate control characters and, in all 27 minimal cases, the words surviving the fiber condition of Section 4.
+\end{itemize}
+From the parent folder run \file{python -B check.py --cpp turns} with a C++17 compiler. The optional slower first count in order ten is separate.
+
+\smh{References and credit.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{[1] T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/hamilton/path_lifts.pdf}{[2] Companion note, Rectangles of Hamilton cycle signs, Sections 1--5.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/hamilton/orbit_signs.pdf}{[3] Companion note, Hamiltonian signs under symmetry, Section 14.}
+\reference{https://mathoverflow.net/questions/255784/what-is-the-smallest-uniquely-hamiltonian-graph-with-minimum-degree-at-least-3}{[4] G. Royle, 18-vertex example and the two deleted Petersen graphs, MathOverflow.}
+
+{\small Yuta Shibahara proposed using orthogonality as a Kronecker delta and extracting the standard basis in the original dimension problem. He proposed the connections with arithmetic, perturbation theory and Conjecture 6.1. This construction, energy comparison, proofs and computations were developed with AI assistance. This is an unrefereed draft without formal verification.}
+\end{document}

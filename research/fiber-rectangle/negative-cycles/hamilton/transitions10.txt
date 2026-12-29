@@ -1,0 +1,8 @@
+deleted order 6 graphs 156 two odd components possible 0
+deleted order 7 graphs 1044 two odd components possible 0
+deleted order 8 graphs 12346 two odd components possible 0
+deleted order 9 graphs 274668 two odd components possible 0
+ witness 906537549856 sets 652 368
+ witness 1341394673664 sets 70 41
+ witness 2549478674944 sets 584 388
+deleted order 10 graphs 12005168 two odd components possible 63
