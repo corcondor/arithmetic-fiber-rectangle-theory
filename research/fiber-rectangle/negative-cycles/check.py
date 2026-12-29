@@ -135,7 +135,7 @@ def main():
     parser.add_argument("--orbits", action="store_true", help="signing orbits, 2-factors, finite phase distributions and rings")
     parser.add_argument("--exceptions", action="store_true", help="direct labelled census, local factors and path ranks")
     parser.add_argument("--conditioned", action="store_true", help="conditional tour rank, rotation and unequal sign checks")
-    parser.add_argument("--matching", action="store_true", help="even Hamiltonian maxima and disjoint rectangular differences")
+    parser.add_argument("--matching", action="store_true", help="tour maxima, mixed differences, exchange models and disjoint circles")
     parser.add_argument("--odd-total", action="store_true", help="odd-order total, finite proof cases and matching identities")
     parser.add_argument("--long-cycles", action="store_true", help="rectangles, triangle histograms and simple cycle means")
     parser.add_argument("--response", action="store_true", help="critical derivatives, signs and recovery by rounding")
@@ -174,7 +174,7 @@ def main():
         compare(HAM, "fixed", PY + ["fixed.py"])
         compare(HAM, "chain", PY + ["chain.py"])
     if opt.matching or opt.all:
-        for name in ("even_tours", "rect_orders", "exchange_pairs", "packing_spectrum"):
+        for name in ("even_tours", "rect_orders", "exchange_pairs", "packing_spectrum", "bip_tours"):
             compare(HAM, name, PY + [name + ".py"])
     if opt.odd_total or opt.all:
         for name in ("odd_small", "odd_identity"):

@@ -183,6 +183,10 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 [四行の二次応答](hamilton/exchange_pairs.md)では、このプロジェクトで既に得ていた八列型の公式と補足定理 E.16 の球面構成を使いました。二つの長方形を同時に数えること、同一の負閉路数の下で行列式まで一致する点の衝突評価、二つの部分族で比の極限を比較する部分は、今回 AI の補助を受けて進めた導出・検算です。Sachs の公式や完全マッチングの関係代数などは従来の数学です。
 
+## 完全二部グラフの最大値と混合差分
+
+[完全二部グラフでの最大化](hamilton/bip_tours.md)も、この提案から AI の補助を受けて進めた後続の導出です。既知の巡回置換のスペクトルを使う部分は[3〜4頁](hamilton/bip_tours.pdf#page=3)で指標の直交性から書き直しました。奇数で小さいサイズに使う完全1因子分解は文献の結果です。大きい奇数では、最初の直交成分の係数表に対する算術的な長方形の差分を二乗して重みとし、ランダムな二分割のもとで二つの特異値の積を評価しました。符号を変える長方形と、射影後の実数表に取る混合差分を区別しています。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

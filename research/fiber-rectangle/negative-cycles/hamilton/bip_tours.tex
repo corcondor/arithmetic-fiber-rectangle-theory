@@ -1,0 +1,533 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Maximum negative tours in a complete bipartite graph}
+\newcommand{\longtitle}{How many bipartite tours can be negative?}
+\hypersetup{pdftitle={Maximum negative tours in a complete bipartite graph},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ext}{\partial}
+\newcommand{\indep}{\alpha_{\rm ind}}
+\newcommand{\ok}{\mathcal P}
+\newcommand{\event}{\mathcal H}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\dd}{\bar d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widehat u}
+\newcommand{\af}{\alpha}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cyc}{\mathcal C}
+\newcommand{\cy}{\mathsf A}
+\newcommand{\sign}{\operatorname{sgn}}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+
+\intro{In a signed $K_{m,m}$ we determine the largest fraction of negative Hamiltonian circles and classify all maximizers. The proof uses a Kronecker delta on exterior powers, mixed differences on rectangles, and a quantitative bound from splitting a permutation into two smaller bijections. We also determine when a larger complete bipartite host can attain this fraction at length $2m$.}
+
+\hd{1. Statement}
+
+Put signs $s_{ij}\in\{1,-1\}$ on the edges of the complete bipartite graph with $m$ rows and $m$ columns. A tour is an undirected Hamiltonian circle with no distinguished start. Its sign is its edge product. Write $p(S)$ for the fraction of negative tours. There are $m!(m-1)!/2$ tours.
+
+\begin{theorem}
+For every $m\ge2$,
+\[
+ \boxed{\displaystyle
+ \max_S p(S)=p_m^*=\frac{\lfloor m^2/4\rfloor}{\binom m2}
+       =\begin{cases}
+           m/(2(m-1)) & m\text{ even},\\[2pt]
+           (m+1)/(2m) & m\text{ odd}.
+         \end{cases}}                                            \tag{1}
+\]
+Up to switching, permutations and transposition, the maximizer has exactly $\lfloor m/2\rfloor$ negative entries in a single row and no others. When $m=4$ the Hadamard matrix of order four gives one more class.
+\end{theorem}
+
+A switch negates a row or column. Multiplying an entire row of a tour by $-1$ changes two incident signs and preserves the product, as does a column switch. We call a matrix a \emph{star} if all its negative entries can be put in a single row or column by these operations, allowing the empty set. For $d$ negatives in a row the two columns used there are a uniform unordered pair. Thus
+\[
+                  p(S)=d(m-d)/\binom m2 .
+\]
+This proves attainability and characterizes the optimal stars. The problem is to exclude better non-stars and any further ties.
+
+The proof for odd sizes up to 61 invokes known perfect one-factorizations of the complete graphs through order 62. For larger sizes it requires no factorization existence conjecture. Finite checks at $3,4,5,6$ are fully specified on page 7.
+
+\pg{2. The tour operator and a sign state}{operator}
+
+Use the uniform probability inner product on functions of $\pi\in S_m$. A permutation is a perfect matching. Its sign product is
+\[
+                     f(\pi)=\prod_{i=1}^m s_{i,\pi(i)} .
+\]
+Distinguish this from the permutation parity $\sign(\pi)$. Every pair of matchings whose union is a tour has relative permutation an $m$-cycle, and vice versa. The unordered pair is uniquely determined by the alternating edges of the tour. Define the self-adjoint average
+\[
+ (\cy h)(\pi)=\frac1{(m-1)!}\sum_{\rho\ {\rm an}\ m{\rm -cycle}}h(\pi\rho).
+\]
+Each tour is sampled twice by the ordered pair. In particular
+\[
+              \alpha=\langle f,\cy f\rangle=1-2p(S).              \tag{2}
+\]
+The aim is a lower bound $-1/(m-1)$ for even $m$ and $-1/m$ for odd $m$.
+
+\smh{Why the two cases differ.} The linear functions of matching entries, after centering, have eigenvalue $-1/(m-1)$. For even $m$ the parity vector has eigenvalue $-1$. A general function on permutations can use it to beat (1). The edge-product form of $f$ severely limits its parity component. For odd $m$ the least eigenvalue is $-1/(m-1)$, slightly below the needed bound. There we use the integrality of signs on a clique of matchings at small sizes and a stability estimate for products at larger sizes.
+
+\smh{A quantum interpretation.} In the usual orthonormal matching basis take $\psi(\pi)=f(\pi)/\sqrt{m!}$. For
+\[
+                   I-|\psi\rangle\langle\psi|+g\cy
+\]
+the derivative of the simple eigenvalue originating at zero is (2). Theorem 1 thus gives the smallest possible first derivative over these sign states. The Hamiltonian is a specified mathematical model, with no assumption of efficient state preparation or implementation. Page 16 also describes second order. The basic spectral calculation used here is given in full on the next two pages.
+
+\pg{3. A Kronecker delta from exterior powers}{characters}
+
+Let $V\subset\mathbb C^m$ be the sum-zero subspace of the natural permutation representation. Write $R_\pi$ for the permutation matrix and $\chi_j$ for the character on $\bigwedge^j V$, of dimension $d_j=\binom{m-1}{j}$. In particular
+\[
+ \det(I+xR_\pi)=(1+x)\sum_{j=0}^{m-1}x^j\chi_j(\pi).
+\]
+An elementary average gives
+\[
+       \frac1{m!}\sum_{\pi\in S_m}\chi_i(\pi)\chi_j(\pi)=\delta_{ij}. \tag{3}
+\]
+Indeed a cycle of size $a$ contributes $1-(-x)^a$ to the determinant. Grouping permutations by cycle multiplicities gives the formal series
+\[
+ \begin{aligned}
+ &\sum_{m\ge0} z^m\E_\pi\det(I+xR_\pi)\det(I+yR_\pi)\\
+ &=\exp\left(\sum_{a\ge1}
+        \frac{z^a}{a}(1-(-x)^a)(1-(-y)^a)\right)
+   =\frac{(1+xz)(1+yz)}{(1-z)(1-xyz)} .
+ \end{aligned}
+\]
+The exponential follows by summing each cycle multiplicity $c$ with weight $1/(a^c c!)$. For $m\ge1$ the coefficient is $(1+x)(1+y)\sum_{j=0}^{m-1}(xy)^j$, proving (3).
+
+For clarity, the inner product of two such real characters is the dimension of the space of intertwining maps. Average $X\mapsto U(\pi)XW(\pi)^{-1}$ over the group. It projects onto these maps and its trace gives the character average. Thus (3) implies irreducibility and inequivalence. An invariant proper subspace would give a nontrivial commuting orthogonal projection in addition to the identity.
+
+\smh{Selecting one conjugacy class.} A permutation with at least two cycles has a fixed vector in $V$. An $m$-cycle has all nontrivial $m$th roots of unity as eigenvalues on $V$. Consequently
+\[
+    \sum_{j=0}^{m-1}(-1)^j\chi_j(\pi)
+      =\det(I-R_\pi|_V)=m\,\ind_{\pi\text{ is an }m\text{-cycle}}. \tag{4}
+\]
+This is the desired kernel for the normalized tour average.
+
+\pg{4. Projectors, conditional means and signs}{projections}
+
+Let $P_j$ be the orthogonal projection onto the matrix coefficients of $\bigwedge^j V$. For an irreducible unitary representation of dimension $d$, averaging conjugates of a matrix gives $\Tr(X)I/d$. For two inequivalent spaces the corresponding rectangular average vanishes by (3). Applying this to matrix units proves the orthogonality of their coefficients with squared norm $1/d$. Summing the resulting rank-one projectors gives
+\[
+ P_j h(\pi)=d_j\,\E_\sigma\chi_j(\pi^{-1}\sigma)h(\sigma),
+ \qquad
+ \cy=\sum_{j=0}^{m-1}\frac{(-1)^j}{d_j}P_j.                      \tag{5}
+\]
+Any orthogonal complement has eigenvalue zero. Here $P_0$ projects onto constants, $P_{m-1}$ onto permutation parity. The space for $P_{m-2}$ is parity times the space for $P_1$, by exterior duality or by the coefficient reversal in the determinant polynomial.
+
+Write $c=\E f$ and $L=P_0 f+P_1 f$. This is exactly the orthogonal projection onto affine combinations of the indicators $\ind_{\pi(i)=x}$, the matrix entries of the natural representation. Put
+\[
+ h_{ix}=\E[f\mid\pi(i)=x],\qquad
+ A_{ix}=\frac{m-1}{m}(h_{ix}-c),\qquad
+ L(\pi)=c+\sum_i A_{i,\pi(i)}.                                    \tag{6}
+\]
+Both row and column sums of $A$ vanish. The right side has the required conditional means, since the conditional mean of the sum is $mA_{ix}/(m-1)$. This verifies the projection and gives
+\[
+ H=\sum_{i,x}A_{ix}^2,\quad v=\|P_1 f\|^2=H/(m-1),\quad
+ \varepsilon=\|f-L\|^2=1-c^2-v.                                  \tag{7}
+\]
+The same norm formula holds for every real doubly centred coefficient table.
+
+\smh{A determinant bound.} Put $b_j=j^{j/2}/j!$, with $b_0=1$. Hadamard's inequality gives
+\[
+ \beta=\E[f\sign]=\det(S)/m!,\qquad |\beta|\le b_m.
+\]
+The conditional means of $f\sign$ are signed normalized minors bounded by $b_{m-1}$. Applying (6)--(7) to $f\sign$ gives $\|P_{m-2}f\|^2\le(m-1)b_{m-1}^2$.
+
+\pg{5. Two disjoint contrasts and the star condition}{contrasts}
+
+For two row slots $i,j$ let $U_{ij}$ interchange them and put $B_{ij}=(I-U_{ij})/2$. It is an orthogonal projection. For disjoint pairs $i,j$ and $k,l$ put $R=B_{ij}B_{kl}$. This projection kills every affine function of the matching indicators. For the edge product $f$,
+\[
+       R f(\pi)=f(\pi)\ind_{\text{both indicated rectangles negative}}.
+\]
+Each rectangle uses the two rows and their current assigned columns. The sign change from each exchange is independent of the other exchange. Thus $P=\|R f\|^2$ is a probability and $P\le\varepsilon$.
+
+\begin{lemma}
+For $m\ge4$, either $S$ is a star or there exist two disjoint pairs of rows for which $P\ge4/(m(m-1))$.
+\end{lemma}
+Regard rows as classes modulo a global sign on that row. If one class has size at least $m-1$, we have a star. Otherwise we can choose two disjoint pairs of unequal rows. For instance, use two rows of a largest class if available and two outside, or four distinct classes.
+
+For such a pair, its negative rectangles use precisely the edges across a nontrivial cut on the columns given by the two row products. Consider the two cuts. Unless both cut off the same singleton there exist disjoint crossing edges. In fact for $m\ge5$ there are at least $(m-2)(m-3)$ ordered choices. If one cut is a singleton, take a crossing edge of the other away from it, in at least $m-2$ ways, then choose the remaining partner. If both smaller sides have size at least two, deleting the ends of a crossing edge of the first cut can destroy the second cut for at most one edge. The remaining cut has at least $m-3$ crossing edges. At $m=4$ a two-two cut can be destroyed by two deletions of this kind, but then the first such cut has four choices, so at least two survive. Each ordered choice yields four assignments of the columns.
+
+Suppose no two disjoint pairs work. Fix two disjoint unequal pairs $i,j$ and $k,l$. Both contrasts then equal the same singleton class $\delta$. For any row outside $k,l$, comparison with $i$ forces its class to be $[i]$ or $[i]+\delta$, writing sign products additively. If $[k]$ lies outside these two classes, comparing $i,k$ with $j,l$, and $i,l$ with $j,k$, would make both $[i]+[k]$ and $[i]+[k]+\delta$ singleton classes. The sum of two distinct singletons cannot be a singleton for $m\ge4$. Hence there is a column star, as claimed.
+
+\pg{6. Even side size and the parity obstruction}{even}
+
+Take $m\ge6$ even and put $\mu=1/(m-1)$, $\nu=1/\binom{m-1}{2}$. Outside constants, the affine level and parity, every eigenvalue in (5) is at least $-\nu$. Thus
+\[
+ \alpha\ \ge\ -\mu+(1+\mu)c^2+(\mu-\nu)\varepsilon
+                                      -(1-\nu)\beta^2.           \tag{8}
+\]
+For $\det S=0$ this proves the result. Equality then implies $\varepsilon=0$, so Lemma 2 forces a star.
+
+For $m\ge8$ we can do better than bounding the determinant alone. Use any two disjoint exchanges and their $R$ from page 5. Parity changes under either exchange, so $R\sign=\sign$. Taking the inner product with $Rf$ and conditioning on the four assigned columns gives
+\[
+             |\beta|\le P b_{m-4},\qquad
+             \beta^2\le P b_{m-4} b_m .                           \tag{9}
+\]
+Indeed the event in the contrast depends on just those four assignments. On that event the conditional average with parity is, up to a sign, a normalized determinant on the remaining $m-4$ rows and columns.
+
+For even $m\ge8$,
+\[
+ b_{m-4}b_m<\frac34\frac{\mu-\nu}{1-\nu}
+           =\frac34\frac{m-4}{m(m-3)} .
+\]
+At eight the left side is $(16/24)(4096/40320)$ and the right side is $3/40$. When $m$ increases by two the left side has ratio less than $9/((m-3)(m+1))$ since $b_{r+2}/b_r=(1+2/r)^{r/2}/(r+1)$. The right side has ratio greater than $m/(m+2)$. This proves the inequality by induction.
+
+Use (9), $P\le\varepsilon$ and Lemma 2 in (8). Every non-star at even $m\ge8$ satisfies the quantitative bound
+\[
+              p_m^*-p(S)\ge\frac{\mu-\nu}{2m(m-1)}.               \tag{10}
+\]
+The special case of invertible matrices at six and the exceptional tie at four are treated next.
+
+\pg{7. Small cases by normalized row multisets}{finite}
+
+For $m=2$ there is just one circle. A negative product is equivalent to one negative entry up to switching. For $m=3,4,5$ normalize the first row and first column to be positive. Store the other $m-1$ rows as a sorted multiset of $(m-1)$-bit masks, so that column 1 is implicit. For $m=6$ it suffices by page 6 to check invertible matrices. Their non-first rows have distinct nonzero masks. We check the whole larger list satisfying just that necessary condition.
+
+Permute the $m$ columns and renormalize each row by its new first entry. Sort the remaining rows. Each such orbit need be tested only once. This is an orbit under these particular operations and can split a switching isomorphism class. The code checks the coverage of all initial multisets.
+\[
+\begin{array}{crrrrl}
+\toprule
+m&\text{listed}&\text{orbits}&\#\text{ tours}&\max\#\text{ negative}&\text{scope}\\
+\midrule
+3&10&4&6&4&\text{all}\\
+4&120&19&72&48&\text{all}\\
+5&3876&101&1440&864&\text{all}\\
+6&169911&480&43200&22272&\text{distinct nonzero}\\
+\bottomrule
+\end{array}
+\]
+For each representative list all $m!$ permutations and their signs $f$. For each positive one count the negative permutations obtained by an $m$-cycle. Every negative tour has precisely one positive matching and is counted once. At $m=6$ the result is at most $116/225<3/5$ on the restricted list. The singular case is covered by (8), including equality.
+
+At three and five all maximizing representatives are stars. At four the maximizing sorted masks, with the first column omitted and the next column using the least significant bit, are
+\[
+                   (0,0,3),\ (0,1,1),\ (3,3,3),\ (3,5,6).
+\]
+The first three are optimal stars. The last is a normalized Hadamard matrix, with pairwise orthogonal rows. Every normalized order-four Hadamard matrix has the same three non-first row masks in some order, since they must be distinct and each has two ones. This proves the asserted exception.
+
+The small program \file{bip_tours.py} implements the enumeration. Its exact row masks, determinants, coverage counts and tests for stars can be checked independently of all estimates used in larger orders.
+
+\pg{8. Odd sizes through 61}{clique}
+
+For odd $7\le m\le61$ use a perfect one-factorization of $K_{m+1}$. This is a partition of the edges into perfect matchings any two of which form a Hamiltonian circle. The finite existence range is documented on page 18.
+
+Distinguish the vertex $\infty$. A factor yields an involution on the other $m$ vertices by fixing the partner of $\infty$ and interchanging the ends of each remaining pair. These $m$ involutions represent disjoint perfect matchings in $K_{m,m}$. Each diagonal position occurs once, and the two directions of each off-diagonal edge occur together once. Any two involutions have relative permutation an $m$-cycle. Indeed removing $\infty$ from the alternating circle leaves a spanning path with alternating edge colours. The two involutions are alternating swaps along this path, fixing opposite ends. Their product walks by twos down the odd positions and returns along the even positions, visiting every position.
+
+Apply independent uniform row and column permutations to this family. Every pair of matchings now gives a uniform tour by transitivity. In each family the number of negative tours from its pairs is at most $\lfloor m^2/4\rfloor$, since a pair must have opposite signs. Averaging proves (1).
+
+\smh{An extra consequence at equality.} Equality forces the signs to split as evenly as possible in every relabelled family. The sum of its $m$ signs is then $1$ or $-1$. But their product is the product of all $m^2$ entries of $S$, which is the same for every family. The two possible numbers of negative signs are consecutive, so only one of the two sums is possible. Every matching position in a random family is uniform. This proves
+\[
+                        |c|=1/m.                                 \tag{11}
+\]
+For odd $m\ge7$ the least eigenvalue of (5) is $-\mu=-1/(m-1)$, attained exactly on levels 1 and $m-2$. Thus
+\[
+ \alpha\ge-\mu+(1+\mu)c^2.
+\]
+At equality in (1), (11) gives equality here too. Consequently
+\[
+        f=L+\sign\cdot B,\qquad
+        B\text{ affine in the permutation indicators}.            \tag{12}
+\]
+The remaining parity-twisted summand requires care. It is removed in the next step.
+
+\pg{9. Rigidity of an equality case at odd size}{oddsmall}
+
+Assume $m\ge7$ is odd and (12) holds. If $S$ is a non-star, use Lemma 2 to choose four distinct rows and fix an assignment of four columns giving two disjoint negative rectangles. With $R$ the projection on page 5 we have $Rf=f$ at every completion of these four assignments. Since $RL=0$ and permutation parity reverses under each swap,
+\[
+ R(\sign\cdot B)=\sign\cdot \frac{I+U_{ij}}2\frac{I+U_{kl}}2 B .
+\]
+The function multiplying parity is still affine in permutation entries. Restrict to the selected four assignments. On the $h=m-4$ remaining slots the fixed signs and permutation reorderings contribute only a common factor. We conclude that
+\[
+          \tau\longmapsto \sign(\tau)\prod_{u=1}^{h} s'_{u,\tau(u)}
+                                                                    \tag{13}
+\]
+is affine for an $h$ by $h$ sign submatrix $S'$.
+
+\smh{When $h\ge5$.} On any two rows, two of the column products agree since there are at least three columns. Thus a positive rectangle exists. Delete its two rows and columns. At least three remain on each side, so there is a second disjoint positive rectangle. On an assignment realizing these two rectangles the function (13) reverses sign under either swap, by the parity factor. Its double contrast is then nonzero, impossible for an affine function.
+
+\smh{When $h=3$.} An affine function on $S_3$ is orthogonal to parity. Taking the inner product of (13) with parity would give $\operatorname{per}(S')/6=0$. In the six signed products contributing to this permanent, each entry occurs twice. Thus an even number of the six products is negative. Their sum cannot be zero.
+
+We have proved that (12) forces a star for all odd $m\ge7$. With page 8 this finishes the odd cases through 61. The argument does not assume that lying in the least eigenspace by itself gives a star.
+
+\smh{The remaining step.} For larger odd sizes we will show that a non-star cannot even approach the desired bound within $1/(20000m(m-1))$ in negative fraction. No clique construction is used there.
+
+\pg{10. A nearly optimal product would be nearly affine}{near}
+
+Take $m\ge63$ odd. Suppose that $S$ is a non-star with
+\[
+      p(S)\ge p_m^*-\frac{1}{20000m(m-1)},\qquad
+      \alpha\le-\frac1m+\frac{\eta}{m(m-1)},\qquad \eta=10^{-4}.  \tag{14}
+\]
+The two inequalities are equivalent. Put $\mu=1/(m-1)$, $\nu=1/\binom{m-1}{3}$ and $w=\|P_{m-2}f\|^2$. All eigenvalues other than on the constant and two least levels are at least $-\nu$. Hence
+\[
+ -\mu+(1+\mu)c^2+(\mu-\nu)(\varepsilon-w)\le\alpha .
+\]
+Using (14) and the normalized minor bound on page 4 gives
+\[
+ \begin{split}
+ c^2&\le(1+\eta)/m^2,\\
+ \varepsilon&\le
+ \frac{1+\eta}{m(1-6/((m-2)(m-3)))}+(m-1)b_{m-1}^2
+                         <\frac{1.002}{m},\\
+ v&=1-c^2-\varepsilon>0.983.
+ \end{split} \tag{15}
+\]
+For the decimal bounds, $b_j\le(\mathrm e/\sqrt j)^j<2^{-j}$ for $j\ge62$, using $\log(j!)\ge\int_1^j\log x\,dx$. After multiplication by $m$ the displayed bound on $\varepsilon$ with $b_{m-1}^2$ replaced by $4^{-(m-1)}$ is decreasing and is below $1.002$ at 63. All finite decimals here are rational constants.
+
+Write the normalized squared entry masses and their marginals as
+\[
+          a_{ix}=A_{ix}^2/H,\qquad q_i=\sum_x a_{ix},\qquad
+          t_x=\sum_i a_{ix},\qquad H=(m-1)v.
+\]
+By (6), $|A_{ix}|\le(1-1/m)(1+\sqrt{1+\eta}/m)<1.001$, so
+\[
+                   \max_{i,x}a_{ix}<0.017.                        \tag{16}
+\]
+The next step is to bound the mass in any whole row or column. A single entry bound does not imply that conclusion.
+
+\pg{11. A large row contrast leaves a second fluctuation}{influence}
+
+For rows $i,j$ let $p_{ij}=\|B_{ij}f\|^2$ be the probability of a negative rectangle in their assigned columns. A cut of size $d$ on one side gives $p_{ij}=2d(m-d)/(m(m-1))\le m/(2(m-1))$.
+
+Call the pair admissible if after removing these rows at least two remaining rows are inequivalent up to sign. For a fixed $i$ at most one $j$ fails this test. Otherwise the two sets left over agree on a nonempty intersection, so all rows except possibly $i$ are proportional, contradicting the non-star assumption.
+
+Fix an admissible pair. Among the remaining rows select two with a nonconstant product on the full columns. Deleting a uniform pair of columns makes their product constant with probability at most $2/m$. A singleton side of the cut must be deleted, a side of size two must be deleted in full, and larger sides cannot be lost. Thus with probability at least $p_{ij}-2/m$ the first rectangle is negative and the remaining square is unbalanced, meaning some rectangle there is negative.
+
+For an unbalanced $h$ by $h$ table the sign product on a uniform permutation has variance at least $4(h-1)/h^2$. Take two rows with nonconstant product. Swapping their columns reverses the sign with probability at least $2/h$, and the two directions are equally frequent. Each sign therefore has probability at least $1/h$, proving the claim.
+
+Condition on the ordered assignments at $i,j$. The contrast $B_{ij}L$ is then constant, whereas $B_{ij}f$ equals the product $f$ on an active rectangle and is zero otherwise. Using the conditional variance of the remaining $m-2$ slots,
+\[
+ \varepsilon\ge\|B_{ij}(f-L)\|^2
+           \ge (p_{ij}-2/m)\frac{4(m-3)}{(m-2)^2}.
+\]
+Consequently for every admissible pair,
+\[
+ p_{ij}\le\frac2m+\frac{1.002(m-2)^2}{4m(m-3)}
+           \le0.2505+\frac{1.754}{m}=u .                          \tag{17}
+\]
+For the last inequality use $(m-2)^2=m(m-3)-(m-4)$ and $(m-4)/(m-3)\ge59/60$. The identical argument applies after transposition.
+
+\pg{12. Spreading the mass over disjoint rectangles}{mass}
+
+The affine projection commutes with row swaps. A direct sum over the two assigned columns gives
+\[
+ p_{ij}\ge\|B_{ij}L\|^2=\frac{\|A_i-A_j\|_2^2}{2(m-1)},\qquad
+ \sum_{j\ne i}p_{ij}\ge\frac v2(m q_i+1),
+\]
+where $A_i$ is row $i$ of $A$. In the second inequality use $\sum_jA_j=0$. Inserting (17) for at least $m-2$ pairs yields
+\[
+ q_i\le\frac{2(m-2)u}{mv}+\frac1{(m-1)v}-\frac1m<0.552=\lambda .
+\]
+Indeed the first numerator after division by $m$ is at most $0.501+2.506/m$. Bound $v$ below by $0.983$ and $m$ below by 63 in the resulting positive terms. By symmetry $t_x<\lambda$ as well.
+
+Give each rectangle with rows $i<j$ and columns $x<y$ the weight
+\[
+             w_{ij,xy}=(A_{ix}-A_{iy}-A_{jx}+A_{jy})^2 .
+\]
+These are real mixed differences of the projected table $A$. They need not be the sign defects of $S$. Their sum is $W=m^2 H$ by two applications of the sum-of-squared-differences identity. In the probability law proportional to $w$, the chance of using row $i$ is
+\[
+              \frac{m\sum_j\|A_i-A_j\|_2^2}{W}=q_i+1/m .
+\]
+The corresponding chance for column $x$ is $t_x+1/m$. For two independent samples the probability $\Delta$ of disjoint vertex sets therefore satisfies
+\[
+ \begin{aligned}
+ \Delta&\ge 1-\sum_i q_i^2-\sum_x t_x^2-6/m\\
+       &\ge 1-\lambda-0.017/\lambda-6/m>0.321 .
+ \end{aligned} \tag{18}
+\]
+For the second step write the two sums as $\sum a_{ix}(q_i+t_x)$. Since both marginals are at most $\lambda$, one has $q_i+t_x\le\lambda+q_it_x/\lambda$. Now use (16) and $\sum q_i t_x=1$.
+
+Thus the affine approximation itself carries a definite weight of disjoint arithmetic rectangles. The final step will show why this is incompatible with approximation of a product of signs at the precision in (15).
+
+\pg{13. A random split of rows and columns}{split}
+
+Set $a=(m-1)/2$, $b=(m+1)/2$. Choose independent uniform $a$-subsets $I,J$ of the rows and columns. Then choose a uniform bijection $I\to J$ and an independent uniform bijection $I^c\to J^c$. The resulting permutation is uniform, since each permutation is compatible with exactly one $J$ at each $I$.
+
+On a fixed split the table of $f$ as a function of the two bijections has rank one, by its product definition. The table of $L$ is a constant plus one function of each bijection. Write $X,Y$ for the conditional variances of its two summands. With the probability inner products, choose the constant and the normalized centred summand on each side as basis vectors. All nonzero singular values of $L$ are those of
+\[
+                  \begin{pmatrix}
+                    c_{IJ}&\sqrt Y\\
+                    \sqrt X&0
+                  \end{pmatrix},\qquad c_{IJ}=\E[L\mid I,J].
+\]
+When a summand is constant, take the corresponding square root to be zero. If the singular values are $\sigma_1\ge\sigma_2$, their product is $\sqrt{XY}$. The squared error in approximating $L$ by $f$ on the split is at least $\sigma_2^2$. Indeed a rank-one matrix has a kernel vector in the span of two right singular directions, and on such a unit vector $L$ has norm at least $\sigma_2$. The squared Hilbert--Schmidt norm is the conditional mean squared error with the probability normalization.
+
+Averaging over splits and using $\E\sigma_1^2\le\|L\|^2\le1$ gives
+\[
+                    \E\sqrt{XY}\le\sqrt{\varepsilon}.            \tag{19}
+\]
+The other side of this inequality comes from rectangles. Centre the $I$ by $J$ block of $A$ in its own rows and columns. Its additive row and column parts sum to a constant on a bijection. Applying (7) at size $a$, and summing the squared mixed differences inside that block, gives
+\[
+     X=\frac{\sum_{C\subseteq I\times J} w_C}{a^2(a-1)},
+ \qquad
+     Y=\frac{\sum_{C\subseteq I^c\times J^c} w_C}{b^2(b-1)}.        \tag{20}
+\]
+Here $C$ ranges over all rectangles contained in the indicated block. Double centring preserves their mixed differences.
+
+\pg{14. Converting rectangle weights into an error bound}{moment}
+
+Only disjoint rectangles can contribute to $XY$. Each ordered disjoint pair goes in the specified blocks with probability $((a)_2(b)_2/(m)_4)^2$, using falling factorials and independence of $I,J$. Consequently by (18) and (20),
+\[
+ \begin{aligned}
+ \E XY&=\frac{(a-1)(b-1)W^2\Delta}{(m)_4^2}\\
+      &=\frac{(a-1)(b-1)m^2 v^2\Delta}{(m-2)^2(m-3)^2}
+        \ \ge\ \frac{v^2\Delta}{4}.
+ \end{aligned} \tag{21}
+\]
+To control the additional factor $X+Y$, double centring is an orthogonal projection. It can only decrease the sum of squares. Hence
+\[
+ X+Y\le\frac{H}{a-1}\left(\sum_{I\times J} a_{ix}
+                               +\sum_{I^c\times J^c} a_{ix}\right).
+\]
+
+Fix a contributing ordered disjoint pair of rectangles and condition on its placement. Four rows and four columns have fixed sides. Of the sixteen cells with both indices fixed, eight have the right sides for inclusion and eight do not. Their total included mass is at most $8\cdot0.017$ by (16). For any cell with at least one unfixed index the probability of inclusion is at most
+\[
+             \rho=\frac{b-2}{m-4}=\frac12+\frac{1}{2(m-4)}.
+\]
+This holds by exposing the other index first and using independence between the row and column choices. Starting with $\rho$ on every cell and raising it to one on the eight included fixed cells costs at most $(1-\rho)8\cdot0.017\le4\cdot0.017$. Therefore for every such pair the conditional expectation of $X+Y$ is at most $0.577 H/(a-1)$.
+
+Expanding $XY$ in (20) as a nonnegative weighted sum of these placement indicators proves
+\[
+       \E[XY(X+Y)]\le\frac{0.577 H}{a-1}\,\E[XY].                 \tag{22}
+\]
+It matters here that this estimate holds conditional on each pair. Multiplying two unconditional averages would require an independence that is absent.
+
+\pg{15. Closing the odd case and a stability bound}{close}
+
+By the harmonic--geometric mean inequality and Cauchy--Schwarz,
+\[
+ \E\sqrt{XY}\ge \E\frac{2XY}{X+Y}
+       \ge\frac{2(\E XY)^2}{\E[XY(X+Y)]}.
+\]
+The ratio is taken to be zero when $X+Y=0$. The denominator on the right is positive by (21). Combining (19), (21) and (22) gives
+\[
+ \sqrt{\varepsilon}
+ \ge \frac{2(a-1)}{0.577 H}\,\E XY
+ \ge \frac{m-3}{m-1}\,\frac{v^2\Delta}{4\cdot0.577}.
+\]
+In the last inequality use $H=(m-1)v\le m-1$. Inserting $m\ge63$, $v>0.983$ and $\Delta>0.321$ gives
+\[
+ \varepsilon>
+ \left(\frac{60}{62}\frac{0.983^2\cdot0.321}{4\cdot0.577}\right)^2
+       >\frac{1.002}{63}\ge\frac{1.002}{m}.
+\]
+This contradicts (15). The comparison of the two fixed rational numbers is included in the program. The entire argument applies uniformly to every odd $m$ from 63 onwards.
+
+\begin{cor}
+At odd $m\ge63$ a signing outside the optimal star class satisfies
+\[
+                p_m^*-p(S)>\frac{1}{20000m(m-1)} .
+\]
+At even $m\ge8$ it satisfies (10).
+\end{cor}
+
+For non-stars this is the negation of (14) or the conclusion on page 6. For suboptimal stars it follows directly from $d(m-d)$ being integral and at least one less than the maximum. Together with the small and even cases this completes the proof of Theorem 1.
+
+\smh{Why the arithmetic step enters.} The sign product is multiplicative across the two independently sampled bijections, but its affine approximation is additive across them. The second singular value tests this incompatibility. Equations (18) and (20) make it quantitative through the squared mixed differences of a real table obtained by projecting onto the first spectral level. They are taken after projection and are distinct from the signed four-circle counts before projection.
+
+\pg{16. A face of the count polytope and a second derivative}{consequences}
+
+Let $N_{2j}$ denote the number of length-$2j$ circles in $K_{m,m}$. For an optimal star a uniform $2j$-circle uses the special row with probability $j/m$. Conditional on doing so it uses a uniform unordered pair of columns there. Thus every maximizing star has
+\[
+       b_{2j}=\frac jm p_m^* N_{2j},\qquad
+       N_{2j}=\binom mj^2\frac{j!(j-1)!}{2},\qquad 2\le j\le m.
+\]
+On the convex hull of negative-cycle vectors the maximum of the last coordinate therefore exposes a single vertex except at $m=4$. At four the exposed face is the segment with endpoints
+\[
+           (12,48,48)\qquad\text{and}\qquad (24,32,48).
+\]
+The second is obtained from the Hadamard matrix on page 7. Its row correlations vanish, giving the first two entries by the four-row formulas in \file{exchange_pairs.pdf}. Its final entry is certified on page 7.
+
+\smh{An energy at a maximizing star.} Put $\mu=1/(m-1)$. At any star we have $f=c+(f-c)$ where $f-c$ lies in level one. After a common sign choice $c=(m-2d)/m$. Hence
+\[
+ \langle f,\cy f\rangle=c^2-\mu(1-c^2),\qquad
+ [g^2]E=-(1+\mu)^2c^2(1-c^2).
+\]
+The second formula is minus the variance of the two possible eigenvalues $1,-\mu$ with weights $c^2,1-c^2$ of the state in (2). At the optimal star it is zero for even $m$ and equals $-(m+1)/(m^2(m-1))$ for odd $m$. The whole branch is linear near zero in the even star case. For an optimal odd star the component on the constant vector is small but nonzero. The difference is dictated by parity.
+
+\smh{Relation to Conjecture 6.1.} For $m\ge3$, (1) forces a positive tour in every signing of this host. If all tours are positive, swapping two consecutive columns in a tour forces all rectangle signs positive, as in \file{packing_spectrum.pdf}, page 11. This forces balance. Thus every unbalanced signing has both signs, and (1) gives the sharp lower count of positive tours. This is a result on a specified family of graphs.
+
+\pg{17. Which larger hosts attain the same bound?}{larger}
+
+In $K_{r,s}$ with $m\le r\le s$, the negative fraction at length $2m$ is the average of $p$ on all $m$ by $m$ submatrices. Hence it is at most $p_m^*$. Equality requires every such submatrix to maximize.
+
+\begin{theorem}
+Besides the square $r=s=m$, the bound is attained exactly when $m\ge3$ is odd and $(r,s)=(m,m+1)$, or when $(m,r,s)=(3,4,4)$. In the former case the maximizer is a row star with $(m+1)/2$ negatives. In the latter it is a negative two by two block, up to switching and relabelling.
+\end{theorem}
+
+For $m=2$, every rectangle cannot be negative on two rows and three columns, since the product of their three rectangle signs is positive. For $m=3$ each maximizing three by three matrix has precisely two column classes modulo sign, and conversely. Thus every column triple on three fixed rows must contain exactly two types. There can be only two types and neither occurs more than twice. At four columns each occurs twice, giving a row star after switching. At four rows and columns every three-row set has two row classes with multiplicities two and one, differing on a balanced cut of the columns. Hence the four rows split into two classes of size two with that same balanced cut. This gives the stated block and verifies it.
+
+Suppose $m\ge4$ and consider $m$ rows and $m+1$ columns. At $m=4$ no square can be Hadamard. If one were, any three of its columns would be mutually orthogonal. A square containing them cannot be a star, which has at most two column classes. The extra column would have to be orthogonal to all four old columns, impossible.
+
+Every square must therefore be an optimal star. If a square is a column star, deleting its exceptional column leaves $m-1$ columns in a single class. The extra column must differ from them to avoid a balanced square. Keeping both exceptional columns and $m-2$ ordinary columns produces a square that cannot be a column star, nor a row star since the original exceptional and an ordinary column differ on at least two rows up to sign.
+
+Thus every square is a row star. Two share $m-1$ columns, on which their exceptional row is still identifiable, since each side of the column cut initially had at least two elements. Consequently there is one common exceptional row, and deleting any column must leave an optimal split. This forces odd $m$ and equal halves on $m+1$ columns. With $m+2$ columns all deletions would have to leave equal halves, impossible. With $m+1$ rows every row deletion would have to leave class sizes $m-1,1$, also impossible for $m\ge4$. The indicated stars attain the bound.
+
+\pg{18. Verification, dependencies and credit}{references}
+
+\smh{Finite inputs.} For odd $m\le61$ page 8 uses the existence of perfect one-factorizations of $K_{m+1}$. Write $m+1=2r$. The classical families for $r$ prime or $2r-1$ prime leave exactly
+\[
+                     16,\ 28,\ 36,\ 40,\ 50,\ 52,\ 56
+\]
+as even orders in the interval $[4,62]$. The first five appear in Pike's list on page 2. The next is Wolfe's result and the last is Pike's Theorem 1. The proof here supplies the conversion to a bipartite family. The calculation of the exceptional list in the program does not itself prove existence.
+\reference{https://arxiv.org/pdf/1810.08734\#page=2}{D. A. Pike, A Perfect One-Factorisation of $K_{56}$, pp. 1--2 and Theorem 1.}
+\reference{https://doi.org/10.1002/jcd.20194}{A. Wolfe, A perfect one-factorization of $K_{52}$ (2009).}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+
+\smh{Reproduction.} Run \file{python -B bip_tours.py} with Python 3.10 or later and assertions enabled. Compare \file{bip_tours.txt}. The table on page 7 is the computational part of the proof. At $m=6$ the 480 orbits are for the restricted list of 169,911 distinct nonzero choices. The value 22,272 is the maximum on this list. The actual maximum among all signings is $3\cdot43200/5=25920$.
+
+The other checks verify rational constants, character inner products through $m=17$, several first-level and contrast formulas through $m=7$, the split calculation on three centred integer tables, and small rectangular boundary cases. These serve as independent checks on the calculations and do not replace the general proof. The spectrum in (5) is a standard instance of character theory. We included the determinant calculation to exhibit the Kronecker delta and fix all normalizations.
+
+\smh{Credit and limitations.} Yuta Shibahara proposed orthogonality and extraction of the standard basis in the dimension problem, and the connections to arithmetic, perturbation theory and Conjecture 6.1. The arguments in this note, including the split calculation, were subsequently developed and checked with AI assistance. See \file{../ORIGINS.md}. No independent review, formal verification in Lean, or priority determination has been performed. The sharp value in (1) concerns the Hamiltonian length. Theorem 4 specifies equality for the same bound at a shorter length. When equality fails it need not give the true maximum for that larger host.
+\end{document}
