@@ -23,7 +23,7 @@ python -B check.py --python
 | `python -B check.py --readout` | 局所度数からの復元、長方形の相殺と7次のエネルギー、131頂点の8閉路までを2本の計算で照合します。閉路計算には NumPy が必要です。 |
 | `python -B check.py --spin` | [横磁場イジング模型](ising/README.md)の5本。辺と頂点の係数、木と道の交換、連結偶グラフの生成、各頂点数の最難例をオイラー巡回から別計算します。標準ライブラリだけで動きます。 |
 | `python -B check.py --orbits` | [同型類の平均と有限位相](hamilton/orbit_signs.md)の4本。7頂点までの443種類のハミルトングラフと連結な台の2因子、6種類の群、3〜7ブロックの環で軌道数と二乗平均などを検査。標準ライブラリで動きます。 |
-| `python -B check.py --matching` | [偶数の最大値](hamilton/even_tours.md)と[長方形の同時交換](hamilton/rect_orders.md)を検査します。小さい全例、完全マッチングの射影、有理数でのエネルギー差、整数表のローラン係数を照合します。Python 3.10以上の標準ライブラリを使います。 |
+| `python -B check.py --matching` | [偶数の最大値](hamilton/even_tours.md)、[長方形の同時交換](hamilton/rect_orders.md)、[四行の二次応答](hamilton/exchange_pairs.md)、[閉路の組の復元](hamilton/packing_spectrum.md)を検査します。小さい全例、完全マッチングの射影、有理数でのエネルギー差、整数表のローラン係数、12,705個の列型表と、固有値からの復元を照合します。Python 3.10以上の標準ライブラリを使います。 |
 | `python -B check.py --odd-total` | [奇数頂点の総数](hamilton/odd_total.md)の証明で用いた3・5・7・9頂点の全検査と、マッチングの固有値、分散、四点の不等式に関する補助検査を行います。Python 3.10以上の標準ライブラリを使います。11頂点以上の証明は列挙に依存しません。 |
 | `python -B check.py --long-cycles` | [長い閉路と頂点の度数表](hamilton/longcycles.md)。長方形、トレース、固定長の反例、[短い閉路の本数を一致させる構成](hamilton/starcuts.md)、[条件付きグラフの辺ごとの符号確率](hamilton/biaslaw.md)、[負閉路総数に関する道と端点の恒等式](hamilton/total_paths.py)、[8辺までの閉路長別の極値と極限区間](hamilton/lengths.md)を照合します。Python 3.10 以上の標準ライブラリを使います。 |
 | `python -B check.py --response` | [臨界値の微分](hamilton/response.md)。円分体の計算、スピン行列、総長30までの486,676区間を検査します。差の下限の証明に使う低い階数の比較、6〜511階の17,742件と512階以上を扱う8区間の判定、微分値670件とテイラー係数68件の復元も再計算します。Python の標準ライブラリで動作します。 |

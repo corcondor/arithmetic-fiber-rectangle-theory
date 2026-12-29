@@ -177,6 +177,12 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 [長方形の同時交換](hamilton/rect_orders.md)では、柴原の「算術と摂動論が対応するのでは」という提案に対し、マッチングの組み替えの差への射影を使う模型を構成しました。二次係数は本論の切断純度の差と定数倍で一致します。さらに位相を変えると、離散フーリエ直交性から混合差分の絶対値ごとの度数を取り出せます。元の長方形公式、今回設計したハミルトニアン、実装や測定の費用が未評価であることを[16頁](hamilton/rect_orders.pdf#page=16)で区別しました。
 
+## 閉路の組の基底と四行の例への展開
+
+柴原の提案した「直交性からクロネッカーのデルタを得る」「基底ベクトルを取り出す」の二段階を出発点に、[完全マッチング上の一つの摂動](hamilton/packing_spectrum.md)を検討しました。後続の導出では、固有空間を選ぶ補間と、辺集合の符号積の直交性を別々に使っています。第6.1節の問題には、完全マッチングの積に由来する符号という制約を課し、補助グラフの二部性だけで足りない例を整理しました。
+
+[四行の二次応答](hamilton/exchange_pairs.md)では、このプロジェクトで既に得ていた八列型の公式と補足定理 E.16 の球面構成を使いました。二つの長方形を同時に数えること、同一の負閉路数の下で行列式まで一致する点の衝突評価、二つの部分族で比の極限を比較する部分は、今回 AI の補助を受けて進めた導出・検算です。Sachs の公式や完全マッチングの関係代数などは従来の数学です。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.
