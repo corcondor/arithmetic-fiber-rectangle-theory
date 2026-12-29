@@ -23,13 +23,14 @@ python -B check.py --python
 | `python -B check.py --readout` | 局所度数からの復元、長方形の相殺と7次のエネルギー、131頂点の8閉路までを2本の計算で照合します。閉路計算には NumPy が必要です。 |
 | `python -B check.py --spin` | [横磁場イジング模型](ising/README.md)の5本。辺と頂点の係数、木と道の交換、連結偶グラフの生成、各頂点数の最難例をオイラー巡回から別計算します。標準ライブラリだけで動きます。 |
 | `python -B check.py --orbits` | [同型類の平均と有限位相](hamilton/orbit_signs.md)の4本。7頂点までの443種類のハミルトングラフと連結な台の2因子、6種類の群、3〜7ブロックの環で軌道数と二乗平均などを検査。標準ライブラリで動きます。 |
-| `python -B check.py --long-cycles` | [長い閉路と頂点の度数表](hamilton/longcycles.md)。長方形、トレース、固定長の反例、[短い閉路の本数を一致させる構成](hamilton/starcuts.md)、[条件付きグラフの辺ごとの符号確率](hamilton/biaslaw.md)を照合します。Python 3.10 以上の標準ライブラリを使います。 |
+| `python -B check.py --long-cycles` | [長い閉路と頂点の度数表](hamilton/longcycles.md)。長方形、トレース、固定長の反例、[短い閉路の本数を一致させる構成](hamilton/starcuts.md)、[条件付きグラフの辺ごとの符号確率](hamilton/biaslaw.md)、[負閉路総数に関する道と端点の恒等式](hamilton/total_paths.py)を照合します。Python 3.10 以上の標準ライブラリを使います。 |
 | `python -B check.py --response` | [臨界値の微分](hamilton/response.md)。円分体の計算、スピン行列、総長30までの486,676区間を検査します。差の下限の証明に使う低い階数の比較、6〜511階の17,742件と512階以上を扱う8区間の判定、微分値670件とテイラー係数68件の復元も再計算します。Python の標準ライブラリで動作します。 |
 | `python -B check.py --conditioned` | [存在だけに条件付けた場合](hamilton/conditioned.md)。定数12の区間評価、赤青の59,049通り、非一様な符号、端点の和集合、固定辺を保つ回転と次元の検査。[差の空間](hamilton/affine.md)の第三のマッチング、辺の細分、4〜6頂点の全ハミルトングラフの検査と、[辺1本の反転](hamilton/clipped.md)のエントロピー不等式、独立な反転の654件、下極限の有理数評価も含みます。[閉路本数と辺ごとの割合](hamilton/growth.md)では9頂点までの完全グラフの閉路、向き付け、回転と正負の割合を調べます。[定数17/2と閉路本数](hamilton/half.md)では、70点と区間の補間誤差、5区間の次数評価、56件の割当て、266件の相関、全10,307グラフで44,962個の係数を検査します。[定数9の証明](hamilton/nine.md)では75点と100区間での有理数評価、端点集合、重み、辺を戻す場合の確率を検査します。[定数10の証明](hamilton/ten.md)では有理数評価98件と端点集合の検査を、[負辺数と摂動の次数](hamilton/fixed.md)ではグラフの生成、閉路の列挙、固有値の係数の復元、非復元抽出の検査を行います。[イジング鎖](hamilton/chain.md)では、45件ずつの閉路とスピンの直接計算、逆転点の有理数評価、総長30までの28,628分割の分離、積分の数値比較を行います。標準ライブラリで動作します。 |
 | `python -B check.py --sparse` | 6か所を切る場合までの全マッチングを独立検算し、[分布表](hamilton/reconnect.txt)の9か所までの結果を使って確率を有理数で囲みます。6頂点までの全台グラフと5頂点までの全符号配置も検査します。 |
 | `python -B check.py --exceptions` | [6頂点までの全符号](hamilton/small_exceptions.py)を調べ、全閉路の符号積から例外数、平衡化頂点、隠れた辺の有無を計算し、切替を使った列挙と比較します。続けて[交互に通る道の検査](hamilton/twins.py)で最小次数3〜7の階数と3〜8の境目を照合します。 |
 | `python -B check.py --cpp tours` | [9か所までの全マッチング](hamilton/reconnect.cpp)を再生成し、成功した組合せの階数と閉路数の分布を比較します。続いて[8頂点までの例外数](hamilton/exceptions.cpp)をハミルトン閉路の一本を固定し再計算します。[低次数の頂点の検査](hamilton/low.cpp)では延べ12,300,602通りの道の森を列挙します。 |
 | `python -B check.py --cpp counts` | 完全二部グラフ、各長さの少数側の本数、等号の検査。 |
+| `python -B check.py --cpp totals` | [負閉路の総数の最大値](hamilton/totals.md)を13頂点、偶数でのハミルトン閉路数の最大値を12頂点まで検査します。時間のかかる検査です。OpenMP を使える環境で `--cxxflag=-fopenmp` を追加すると、12・13頂点を4スレッドで検査します。 |
 | `python -B check.py --cpp turns` | [11頂点の分類と高次の係数](hamilton/turn_relations.md)。一頂点を削除した10頂点のグラフ12,005,168個を生成して63個の候補を抜き出し、11頂点の全27例、3頂点連結の構成、エネルギーの差と復元式を検査します。手元では一連の照合で約70秒です。 |
 | `python -B check.py --cpp bits` | [全長の合同式と情報量](residues/README.md)。C++ で56段まで、Python で16段まで増分を計算します。7頂点での全列挙、7辺までの木47種類、二標本の射影、補間に使う178,544件の係数と精度68での反例を照合します。 |
 | `python -B check.py --cpp paths` | [道の置換と混合差分](hamilton/path_lifts.md)。一頂点を削除したグラフを9頂点まで同型を除いて列挙し、次元、少数側の本数、純度、3次の摂動係数と復元を4本の Python コードで検算します。 |
@@ -41,7 +42,7 @@ python -B check.py --python
 | `python -B check.py --cpp invariants` | [全506,116対の初めて分かれる次数](ising/separation.txt)、[62候補からの選択](ising/shortlist.txt)、[行列からの追加の整数](ising/scalar.txt)を一から計算します。 |
 | `python -B check.py --atlas` | [総覧の検査](atlas/src/recheck.py)で保存済みの表と34例の証拠を再確認します。大きなファイルを読む時間がかかります。 |
 
-`--cpp` のみで全11組を検査します。C++17 でコンパイルできる GNU C++ 互換コンパイラが必要です。既定は `g++` です。別の実行ファイルは環境変数 `CXX` に指定できます。追加オプションは一つずつ `--cxxflag=-march=native` のように渡します。実行ファイルと再生成する CSV は一時フォルダに作ります。保存済みの出力を上書きしません。
+`--cpp` のみで全12組を検査します。C++17 でコンパイルできる GNU C++ 互換コンパイラが必要です。既定は `g++` です。別の実行ファイルは環境変数 `CXX` に指定できます。追加オプションは一つずつ `--cxxflag=-march=native` のように渡します。実行ファイルと再生成する CSV は一時フォルダに作ります。保存済みの出力を上書きしません。
 
 すべての依存関係が使える場合は以下で同じ検査を通せます。複数の検査には数分から数十分かかるものがあります。
 

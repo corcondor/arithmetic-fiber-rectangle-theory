@@ -66,6 +66,7 @@ def cpp(tmp, group, flags):
               "pentagons": [(HAM, "pentagons")],
               "lattice": [(HAM, "tour_lattice")],
               "bits": [(RESIDUES, "block_excess")],
+              "totals": [(HAM, "totals"), (HAM, "total_ext")],
               "paths": [(HAM, "transitions")],
               "turns": [(HAM, "paths_by_pairs")],
               "hosts": [(HAM, "dense"), (HAM, "multipartite"), (HAM, "two_cliques")],
@@ -81,6 +82,8 @@ def cpp(tmp, group, flags):
             print("Compiling", stem, flush=True)
             subprocess.run(command, cwd=d, check=True)
             args = [str(ATLAS / "results")] if stem in ("response", "separation", "shortlist", "scalar") else []
+            if stem == "total_ext":
+                args = ["0", "4"]
             compare(d, stem, [str(exe), *args])
             if stem == "block_excess":
                 for test in ("block_relations", "cycle_checks"):
@@ -141,7 +144,7 @@ def main():
     parser.add_argument("--spin", action="store_true", help="spin, tails and invariant checks")
     parser.add_argument("--page", action="store_true", help="test the HTML logic with Node.js and the embedded intervals with Python")
     parser.add_argument("--numeric", action="store_true", help="regenerate the numeric CSVs (NumPy)")
-    parser.add_argument("--cpp", nargs="?", const="all", choices=("counts", "hosts", "trees", "invariants", "tours", "dirac", "pentagons", "lattice", "paths", "turns", "bits", "all"))
+    parser.add_argument("--cpp", nargs="?", const="all", choices=("counts", "hosts", "trees", "invariants", "tours", "dirac", "pentagons", "lattice", "paths", "turns", "bits", "totals", "all"))
     parser.add_argument("--cxxflag", action="append", default=[], help="repeat for each compiler option")
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
@@ -173,6 +176,7 @@ def main():
         compare(HAM, "longcycles", PY + ["longcycles.py"])
         compare(HAM, "starcuts", PY + ["starcuts.py"])
         compare(HAM, "biaslaw", PY + ["biaslaw.py"])
+        compare(HAM, "total_paths", PY + ["total_paths.py"])
     if opt.response or opt.all:
         for name in ("response", "boundary", "recover"):
             compare(HAM, name, PY + [name + ".py"])

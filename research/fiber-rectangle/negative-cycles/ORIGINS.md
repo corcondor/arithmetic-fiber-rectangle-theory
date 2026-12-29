@@ -157,6 +157,10 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 [辺ごとの符号確率が違う場合](hamilton/biaslaw.md)では、柴原が提案したクロネッカーのデルタの計算を、閉路の対称差上の積に拡張した。これを長方形の交換と組み合わせると、正負両方が出る確率と、負の閉路の割合を別々に評価できる。いずれも柴原の算術・直交性・予想6.1への応用という問題提起を受けた展開で、具体的な構成、極限の導出、検算と執筆には AI が参加した。
 
+## 総数とハミルトン閉路の最大化
+
+[負閉路の総数](hamilton/totals.md)では、Tomescu に帰される奇数の予想を Zaslavsky の[注釈付き文献目録の Popescu 1991a](https://people.math.binghamton.edu/zaslav/Bsg/bsg.pdf#page=466)で確認した。予想の出典はこの二次資料である。長方形の交換で得た極限と、頂点を一つ固定した道の符号を使い、十分大きい場合と有限計算を区別した。偶数・次点・二つの有力候補の比較は元の予想から派生した問題である。これらの導出、原稿と検算には AI が参加した。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.
