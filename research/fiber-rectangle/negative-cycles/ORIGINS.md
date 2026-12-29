@@ -171,6 +171,12 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 マッチングを二つ重ねる作用素の固有値には [Lindzey の補題4.7](https://arxiv.org/pdf/1409.2057#page=8)にある Diaconis–Lander の公式を使った。偶奇の閉路長を一つの内積で扱う計算、1辺を固定する分散の比較、四点上の二次形式とそれを使う補正、検算と文章化には AI が参加した。全奇数という主張は、予想6.1や先生の助言で短くなった木の証明とは別の成果である。
 
+## マッチング、量子摂動、算術への展開
+
+[偶数のハミルトン閉路の極値](hamilton/even_tours.md)では、完全マッチングの相手を平均する作用素を摂動項に採用しました。一次・二次のエネルギー係数で星と三角形の族を見分け、エネルギーから各固有空間の重みを取り出せます。この計算と一覧の証明は、柴原の直交性と基底の提案を受けて AI と進めた後続の導出です。
+
+[長方形の同時交換](hamilton/rect_orders.md)では、柴原の「算術と摂動論が対応するのでは」という提案に対し、マッチングの組み替えの差への射影を使う模型を構成しました。二次係数は本論の切断純度の差と定数倍で一致します。さらに位相を変えると、離散フーリエ直交性から混合差分の絶対値ごとの度数を取り出せます。元の長方形公式、今回設計したハミルトニアン、実装や測定の費用が未評価であることを[16頁](hamilton/rect_orders.pdf#page=16)で区別しました。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

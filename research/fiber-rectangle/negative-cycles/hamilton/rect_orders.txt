@@ -1,0 +1,32 @@
+arithmetic table i*j, absolute mixed differences [(1, 9), (2, 12), (3, 6), (4, 4), (6, 4), (9, 1)]
+j 1 squared-defect products 400 energy at pi and pi/2 -8/3 -4
+j 2 squared-defect products 1352 energy at pi and pi/2 -8/3 -10/3
+K 6 three profile 258 4680 720 sixth order prediction -128/77
+K 3 degree-two alternating witness 4
+B 4 negative diagonal edges 2 alternating sum 0
+B 4 negative diagonal edges 3 alternating sum -8
+K 2 r 1 ranks 1 2 sum 3
+K 3 r 1 ranks 1 14 sum 15
+K 3 anchored counts (degree mod 1009, packing) [((0, 0), 2), ((1, 1), 170), ((2, 1), 852)]
+K 4 r 1 ranks 1 104 sum 105
+K 4 r 2 ranks 21 84 sum 105
+K 4 empty profile 0 0 energy differences 0 0 through order 8
+K 4 single profile 30 0 energy differences -12/7 0 through order 8
+K 4 two profile 56 24 energy differences -16/5 -64/35 through order 8
+K 4 star profile 60 0 energy differences -24/7 0 through order 8
+K 4 random profile 112 84 energy differences -32/5 -32/5 through order 8
+K 4 triangle profile 60 0 energy differences -24/7 0 through order 8
+B 2 r 1 ranks 1 1 sum 2
+B 3 r 1 ranks 1 5 sum 6
+B 4 r 1 ranks 1 23 sum 24
+B 4 r 2 ranks 10 14 sum 24
+B 4 anchored counts (degree mod 1009, packing) [((0, 0), 1), ((1, 1), 40), ((2, 2), 297), ((3, 2), 174)]
+B 4 empty profile 0 0 energy differences 0 0 through order 8
+B 4 single profile 9 0 energy differences -3/2 0 through order 8
+B 4 two profile 16 4 energy differences -8/3 -4/3 through order 8
+B 4 star profile 9 0 energy differences -3/2 0 through order 8
+B 4 random profile 17 4 energy differences -17/6 -4/3 through order 8
+B 5 r 1 ranks 1 119 sum 120
+B 5 r 2 ranks 17 103 sum 120
+B 6 three profile 69 378 36 energy differences -23/5 -42/5 -6/5 through order 6
+B 6 two profile 48 144 0 energy differences -16/5 -16/5 0 through order 6

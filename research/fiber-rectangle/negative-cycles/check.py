@@ -135,6 +135,7 @@ def main():
     parser.add_argument("--orbits", action="store_true", help="signing orbits, 2-factors, finite phase distributions and rings")
     parser.add_argument("--exceptions", action="store_true", help="direct labelled census, local factors and path ranks")
     parser.add_argument("--conditioned", action="store_true", help="conditional tour rank, rotation and unequal sign checks")
+    parser.add_argument("--matching", action="store_true", help="even Hamiltonian maxima and disjoint rectangular differences")
     parser.add_argument("--odd-total", action="store_true", help="odd-order total, finite proof cases and matching identities")
     parser.add_argument("--long-cycles", action="store_true", help="rectangles, triangle histograms and simple cycle means")
     parser.add_argument("--response", action="store_true", help="critical derivatives, signs and recovery by rounding")
@@ -150,7 +151,7 @@ def main():
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
     opt = parser.parse_args()
-    defaults = not any([opt.hashes, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
+    defaults = not any([opt.hashes, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
     if opt.hashes or defaults or opt.all:
         hashes(ROOT)
         hashes(ATLAS)
@@ -172,6 +173,9 @@ def main():
         compare(HAM, "growth", PY + ["growth.py"])
         compare(HAM, "fixed", PY + ["fixed.py"])
         compare(HAM, "chain", PY + ["chain.py"])
+    if opt.matching or opt.all:
+        for name in ("even_tours", "rect_orders"):
+            compare(HAM, name, PY + [name + ".py"])
     if opt.odd_total or opt.all:
         for name in ("odd_small", "odd_identity"):
             compare(HAM, name, PY + [name + ".py"])

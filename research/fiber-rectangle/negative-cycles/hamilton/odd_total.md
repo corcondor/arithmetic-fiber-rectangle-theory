@@ -1,6 +1,6 @@
 # 奇数頂点で負閉路の総数を最大にする配置
 
-[負閉路数の索引](../README.md) ｜ [予想6.1との区別](README.md) ｜ [証明12頁](odd_total.pdf)（[TeX](odd_total.tex)） ｜ [偶数と次点](totals.md) ｜ [検算の実行方法](../REPRODUCE.md)
+[負閉路数の索引](../README.md) ｜ [予想6.1との区別](README.md) ｜ [証明12頁](odd_total.pdf)（[TeX](odd_total.tex)） ｜ [偶数のハミルトン閉路](even_tours.md) ｜ [総数と次点](totals.md) ｜ [検算の実行方法](../REPRODUCE.md)
 
 2026年12月29日。未査読、Lean 未形式化の研究稿です。[Zaslavsky の注釈付き文献目録、456〜457頁、Popescu 1991a、第5章5.3節の予想1](https://people.math.binghamton.edu/zaslav/Bsg/bsg.pdf#page=466)で Tomescu に帰されている命題を、そこに記された形で扱います。帰属は二次資料によります。新規性と優先権は確定していません。
 

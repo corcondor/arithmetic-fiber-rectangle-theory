@@ -1,0 +1,431 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Maximum negative Hamiltonian fraction at even order}
+\newcommand{\longtitle}{Negative Hamiltonian circles at even order}
+\hypersetup{pdftitle={Maximum negative Hamiltonian fraction at even order},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ext}{\partial}
+\newcommand{\indep}{\alpha_{\rm ind}}
+\newcommand{\ok}{\mathcal P}
+\newcommand{\event}{\mathcal H}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\dd}{\bar d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widehat u}
+\newcommand{\af}{\alpha}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cyc}{\mathcal C}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\D}{\mathcal D}
+\newcommand{\mm}{\mathcal M}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\intro{For every even order we give the maximum negative fraction and classify equality. Below 64 we use known perfect one-factorizations. From 64 onward we use a variance estimate for a random split that does not assume such a factorization. A two-term perturbation test detects a larger class containing all extremizers.}
+
+\hd{1. The maximum and its equality cases}
+Write $s_{ij}=\pm1$ on the edges of $K_n$, and count each simple cycle without direction or a chosen start. A negative circle has edge product $-1$. Write $p_k$ for the negative fraction at length $k$ and $\mu_k=1-2p_k$ for the mean sign. Switching multiplies $s_{ij}$ by $u_i u_j$ for vertex signs $u_i$. The separate operation of negating all edges also preserves even-length signs.
+
+\begin{theorem}\label{main}
+For every even $n\ge4$,
+\[
+        p_n\le\frac{n}{2(n-1)},\qquad
+        b_n\le\frac{n(n-2)!}{4}.
+\]
+Up to vertex permutations, switching and possible global negation, the complete list of maximizers is
+\begin{itemize}
+ \item a star of $n/2-1$ negative edges, all other edges positive,
+ \item also a triangle of negative edges when $n=6,8$.
+\end{itemize}
+At $n\ge64$ every other signing has $p_n$ at least $1/(80n^2)$ below the maximum.
+\end{theorem}
+
+A star of $a$ negative edges gives $2a(n-1-a)/((n-1)(n-2))$ by choosing the two neighbors of the center. Its maximum is the asserted value. This solves the first-place Hamiltonian question treated asymptotically in \file{totals.pdf}. The sum over all lengths and the second-largest value are separate problems.
+
+Page \pageref{length} gives strictness at shorter even lengths $k\ge6$. Pages \pageref{pert}--\pageref{precision} give a ground-state interpretation and its precision scale. The input results and checks are listed on the last page.
+
+\pg{2. A sign vector on perfect matchings}{sign}
+On the perfect matchings $\mm$ of $K_n$, use uniform probability inner products. Define
+\[
+ f(M)=\prod_{e\in M}s_e,\qquad g=\E f,\qquad
+ (Pf)(M)=\E[f(N)\mid M\cup N\text{ is a single circle}].
+\]
+The two matchings in the last expression are selected uniformly subject to this condition. Before conditioning they are independent. Each even Hamiltonian circle has two ordered alternating decompositions, so
+\[
+                  \mu_n=\ip f{P f}.
+\]
+Let $U$ be the squared norm of the projection of $f$ onto the centered span of the edge indicators $\ind_{\{e\in M\}}$. Let $W$ be the remaining squared norm after removing both that span and the constants. Then
+\[
+                     g^2+U+W=1.
+\]
+For later use, a function of degree at most one here means a linear combination of a constant and edge indicators.
+
+\begin{lemma}\label{spec}
+For $\rho=1/(n-2)$ the eigenvalues of $P$ on constants and the centered edge space are $1$ and $-\rho$. All remaining eigenvalues are strictly greater than $-\rho$. On this remaining space their absolute values are at most $\rho/2$ for $n\ge10$, and at most $2\rho/(n-4)$ for $n\ge14$.
+\end{lemma}
+
+To see the edge eigenvalue directly, a neighbor matching of $M$ cannot contain an edge of $M$. Every other partner of an endpoint is equally likely. Thus $P\ind_e=(1-\ind_e)/(n-2)$. The dimension of the centered edge space is $n(n-3)/2$ by the incidence calculation on page 5 of \file{odd_total.pdf}. This equals the dimension of the matching module indexed by $(n-2,2)$. The spectral formula and the remaining bounds are detailed next.
+
+\pg{3. Bounding the remaining spectrum}{products}
+Write $n=2m$. The normalized eigenvalue at a partition $\lambda$ of $m$ is the full-cycle spherical function
+\[
+   \theta_\lambda=
+   \frac{\displaystyle\prod_{(i,j)\in\lambda,\ (i,j)\ne(1,1)}
+                      (2(j-1)-(i-1))}
+        {2^{m-1}(m-1)!}.
+\]
+This is the Diaconis--Lander product in Lindzey, Lemma 4.7, with row and column numbers starting at 1. The modules are indexed by $2\lambda$. The partitions $(m)$ and $(m-1,1)$ give the two spaces of page 2.
+
+\begin{proof}[Proof of Lemma \ref{spec}]
+If a diagram has a two-by-two square, fill it first. The first three nontrivial factors have product of absolute value 2. At step $t\ge5$ both coordinates of the new cell are at most $t-2$. Hence each further absolute factor is at most $2(t-3)$. This bounds the absolute eigenvalue by
+\[
+                         \frac1{(n-2)(n-4)}.
+\]
+The remaining diagrams are hooks $(m-j,1^j)$, giving
+\[
+                 \theta_\lambda=\frac{(-1)^j}{2^j\binom{m-1}j}.
+\]
+For $2\le j\le m-1$ the largest absolute value occurs at an endpoint, by the ratio of consecutive terms. The values there are $2/((n-2)(n-4))$ and $2^{1-m}$. For $m\ge7$ the latter is no larger than the former, by induction from $m=7$. The values for $m=5,6$ give the $\rho/2$ bound. For $m=3,4$ the only negative hook value after the first two spaces is $-1/8$ at $m=4$. The $m=2$ case has no remaining space.
+\end{proof}
+
+Consequently for $n\ge14$,
+\[
+ \mu_n\ge-\rho+(1+\rho)g^2+
+                   \rho\left(1-\frac{2}{n-4}\right)W .              \tag{1}
+\]
+At all even orders one has $\mu_n\ge-\rho+(1+\rho)g^2$, with equality precisely when $W=0$.
+
+\pg{4. The small orders and a parity constraint}{factor}
+A perfect one-factorization partitions the edges into $n-1$ perfect matchings with every pair forming a Hamiltonian circle. Fix such a factorization and permute its vertices uniformly. If $a$ of the factors have negative sign, a uniform unordered pair has negative product with probability
+\[
+      \frac{a(n-1-a)}{\binom{n-1}2}\ \le\ \frac{n}{2(n-1)} .
+\]
+The resulting circle is uniform by permutation symmetry. This proves the bound whenever such a factorization exists.
+
+\smh{Equality.} If the bound is attained, every relabeling has $a=(n-2)/2$ or $a=n/2$. These two numbers have opposite parity. For every relabeling the product of all factor signs equals the fixed product of all edge signs, so the parity is fixed. Hence the sum of the factor signs is always the same $+1$ or the same $-1$. Averaging gives $|g|=1/(n-1)$. Thus
+\[
+              -\rho+(1+\rho)g^2=-\frac1{n-1}=\mu_n
+\]
+and Lemma \ref{spec} forces $W=0$.
+
+\smh{Existing input.} All even $4\le n<64$ admit a perfect one-factorization. We use this established finite range as recorded in D. A. Pike's paper on $K_{56}$, pp. 1--2 and 4. The constructions when $n/2$ or $n-1$ is prime leave just
+\[
+                         16,\ 28,\ 36,\ 40,\ 50,\ 52,\ 56.
+\]
+The first five appear in Pike's list, the next is due to A. Wolfe, and the last is Pike's Theorem 1. We make no assumption about any order from 64 onward.
+
+\smh{What this proves beyond edge signs.} The fraction bound from the first paragraph holds even for arbitrary signs on matchings. In the equality argument the fixed parity uses that the signs arise as products of edge signs. This distinction also matters at large orders, where we work throughout with such products.
+
+\pg{5. Recognizing the two types}{types}
+By Theorem 1.3 of Dafni, Filmus, Lifshitz, Lindzey and Vinyals, a Boolean function of degree at most one on perfect matchings is constant, depends only on the partner of one vertex, or depends only on whether a matching has an edge in a specified triangle. Apply this to $(1-f)/2$ when $W=0$. A constant cannot give $|g|=1/(n-1)$.
+
+A function of the partner of a fixed vertex is realized by putting the corresponding negative signs at that vertex. In the triangle case the matching contains at most one triangle edge. The sign function, up to an overall factor, is therefore realized by a negative triangle. Its mean in absolute value is
+\[
+                            \left|1-\frac6{n-1}\right|.
+\]
+This equals $1/(n-1)$ precisely at $n=6,8$. Conversely in the star and triangle cases $W=0$, so this test of the mean suffices. A star of size $n/2$ switches at its center to a star of size $n/2-1$.
+
+\smh{Returning to edge signs.} Call a complete signing \emph{coherent} here if all triangle signs agree. Such a signing switches to all positive or all negative by making the edges at an anchor have the desired common sign. Equivalently all four-circles are positive. Indeed two triangles sharing an edge have product equal to the corresponding four-circle sign. The graph on triples related by a shared pair is connected.
+
+If two signings have proportional matching sign functions, their pointwise product is constant on matchings. Changing two pairs on four vertices and keeping the rest fixed shows that every four-circle of this product is positive. The signings therefore agree up to switching and possible global negation. This also shows that a nonconstant sign product on matchings is equivalent to the presence of a negative four-circle.
+
+This proves the complete classification below 64. We now prove the large-order estimate without perfect one-factorizations. A direct recognition argument for $W=0$ when $n\ge10$ will also follow on page \pageref{disjoint}.
+
+\pg{6. Splitting vertices and splitting variance}{split}
+For an even set $A$ let $V(A)$ be the variance of the matching sign product on it, and let $V_s$ denote its mean for uniform $|A|=s$. In particular $V_n=1-g^2$. By conditioning on a uniform edge of a uniform matching, page 5 of \file{odd_total.pdf} gives
+\[
+          V_{q-2}\ge\frac{(q-4)(q-1)}{q(q-3)}\,V_q.
+\]
+For clarity, the conditional expectation map has squared singular value $2(q-2)/(q(q-3))$ on the centered edge space and vanishes on the remaining nonconstant space. The variance left after conditioning equals the mean variance on the remaining vertices. Iterating and canceling factors gives
+\[
+          V_s\ge\frac{s(s-2)(n-1)}{(s-1)n(n-2)}\,V_n
+                       \qquad (4\le s\le n).                       \tag{2}
+\]
+
+\begin{lemma}\label{splitL}
+If $A,B$ partition the vertices uniformly into two fixed even sizes, then
+\[
+                         W\ge\E[V(A)V(B)].                        \tag{3}
+\]
+\end{lemma}
+\begin{proof}
+After choosing the partition, take independent uniform matchings on the two parts. Their union is uniform on the original graph by symmetry. On the restricted space $f=f_A f_B$. Any constant plus linear combination of edge indicators restricts to a sum of functions on the two parts. The component
+\[
+                       (f_A-\E f_A)(f_B-\E f_B)
+\]
+is orthogonal to all such sums and has squared norm $V(A)V(B)$. Apply this to the best global approximation and average.
+\end{proof}
+
+The estimate (3) comes from an orthogonal projection on a product space. It allows the matching restrictions on the two parts to be chosen independently conditional on the partition. It does not posit independence of the two induced sign patterns.
+
+\pg{7. A lower bound on a nonzero variance}{nonzero}
+\begin{lemma}\label{minv}
+For a noncoherent complete signing on even $s\ge4$ vertices,
+\[
+             \min(\Pr(f=1),\Pr(f=-1))\ge\frac1{s-1},\qquad
+             V\ge\frac{4(s-2)}{(s-1)^2}.
+\]
+\end{lemma}
+\begin{proof}
+At $s=4$ the three pairing signs split two to one. For $s\ge6$, choose $v$ outside a negative four-circle. Its deletion leaves a noncoherent graph $G$ of order at least five.
+
+In any such $G$, at most two different vertex deletions can give coherent graphs. Otherwise take three of them. The coherent triangle signs agree on the overlaps, which have at least three vertices. This covers all triples except possibly the triple of deleted vertices. The product of the triangle signs on four vertices is positive, so that last triple agrees as well, a contradiction.
+
+Now expose the partner $w$ of $v$. At least $s-3$ of the $s-1$ choices leave a noncoherent graph on $s-2$ vertices. Conditional on each of those choices either sign has probability at least $1/(s-3)$ by induction. The fixed edge sign may exchange the two probabilities. Averaging proves the first inequality. The second follows by computing the variance of a sign.
+\end{proof}
+
+For $n\ge64$ use the even sizes $a=2\lfloor n/4\rfloor$ and $b=n-a$. Each lies in $[n/2-1,n/2+1]$. Every nonzero variance in (3) is at least
+\[
+                v=\frac{31}{4n},
+\]
+since $4(s-2)/(s-1)^2$ decreases for $s\ge4$ and its value at $n/2+1$ is $8(n-2)/n^2$. Also $v\le1/8$.
+
+It remains to ensure that in enough splits both variances are nonzero. This requires the sign-product hypothesis and will use a vertex with all incident signs normalized to positive.
+
+\pg{8. A bound for a coherent half}{anchor}
+\begin{lemma}\label{anchorL}
+Suppose $n\ge64$, $|g|\le2/(n-1)$ and the signing is not a star up to switching and global negation. For either of the sizes $s=a,b$ on page 7, a uniform $s$-set is coherent with probability less than $41/100$.
+\end{lemma}
+
+Choose a uniform anchor in the sampled set, equivalently first choose it in the whole graph and then sample $s-1$ other vertices. Switch at vertices so that all edges at the anchor are positive. On the remaining $n-1$ labels let $G$ consist of the negative edges. The sample is coherent exactly when those $s-1$ labels are independent in $G$ or in $\overline G$. Each of these two graphs has at least $(n-2)/2$ edges. Indeed a negative matching product needs a negative edge. The probability is at least $(1-|g|)/2$, and each edge occurs with probability $1/(n-1)$. This gives $(n-3)/2$ edges before rounding up. For $\overline G$, negate all edges and restore the anchor by switching there. Both operations preserve $|g|$. Neither graph has a one-vertex cover, by the star exclusion.
+
+\smh{Avoiding a matching.} If a graph on $N$ vertices contains a matching of size $r$, a uniform $l$-set is independent with probability at most
+\[
+              \left(1-\frac{l(l-1)}{N(N-1)}\right)^r .            \tag{4}
+\]
+Indeed, conditional on selecting both ends of one pair, the selected set on the other $N-2$ vertices is a uniform $(l-2)$-set. This makes avoidance of previously tested disjoint pairs at least as likely as in the unconditional law, where the set there is of size at least $l-2$. Couple uniform sets by taking prefixes of a random order. Bayes' rule now gives (4) successively, with a zero avoidance probability allowed.
+
+Let $r\le R$ be the matching numbers of $G$ and $\overline G$ in either order. Then $r+R\ge(n-2)/2\ge31$ because the uncovered vertices of a maximum matching form a clique in the other graph. The base in (4) is at most $39/50$ here. If $r\ge4$, the required bound follows from
+\[
+                         (39/50)^4+(39/50)^{16}<41/100 .
+\]
+
+\pg{9. Small matching numbers in the anchor graph}{cover}
+\begin{proof}[Completion of Lemma \ref{anchorL}]
+The smaller matching number cannot be zero. If it is one, all edges meet pairwise. Such a family is contained in a star or a triangle, by taking two incident edges and considering any edge missing their common endpoint. Both cases are excluded by the cover condition and the lower bound on the number of edges.
+
+Let $r=2$ or $3$. The $2r$ ends of a maximum matching cover all edges. Hence some vertex $v$ has degree at least
+\[
+         \left\lceil\frac{n-2}{4r}\right\rceil
+                  \ \ge\ d_r,\qquad d_2=8,\quad d_3=6 .
+\]
+If $v$ is outside the sample of $s-1$ labels, its deletion leaves a matching of size at least $r-1$. If it is inside, the sample must avoid its whole neighborhood. In the latter case each successive prescribed neighbor is absent, given the previous absences, with probability at most $(n-s)/(n-2)$. Including the opposite graph gives the bound
+\[
+ \frac{33}{63}\left(\frac{77}{100}\right)^{r-1}
+ +\frac{32}{63}\left(\frac{33}{62}\right)^{d_r}
+ +\left(\frac{39}{50}\right)^{31-r}.
+\]
+It is below $408/1000$ for $r=2$ and $324/1000$ for $r=3$.
+The constants use
+\begin{align*}
+ \frac{n-s}{n-1}&\le\frac{33}{63},&
+ \frac{s-1}{n-1}&\le\frac{32}{63},&
+ \frac{n-s}{n-2}&\le\frac{33}{62},\\
+ \frac{(s-1)(s-2)}{(n-1)(n-2)}&\ge\frac{22}{100},&
+ \frac{(s-1)(s-2)}{(n-2)(n-3)}&\ge\frac{23}{100}.
+\end{align*}
+For the lower bounds take $s=n/2-1$. The ratios increase thereafter as functions of $n$, as is seen by grouping the two factors in each ratio. For the upper bounds take the appropriate endpoint $n/2\pm1$. The estimates hold for every choice of anchor.
+\end{proof}
+
+\pg{10. Completing the large-order proof}{large}
+Suppose first that $|g|>2/(n-1)$. The bound on page 3 already gives $\mu_n+1/(n-1)>3/((n-1)(n-2))$. Now suppose $|g|\le2/(n-1)$ and exclude the stars up to switching and negation. For the random split let $X=V(A)$ and $Y=V(B)$. By (2),
+\begin{align*}
+ \E[X+Y]&\ge
+ \frac{n-1}{n}\left(1-\frac{1/(a-1)+1/(b-1)}{n-2}\right)(1-g^2)\\
+ &\ge \frac{63}{64}\left(1-\frac{2}{30\cdot62}\right)
+                  \left(1-\frac4{63^2}\right)
+   =\frac{736697}{749952}>\frac{982}{1000}.
+\end{align*}
+By Lemma \ref{anchorL} and the union bound, $\Pr(XY>0)\ge18/100$. Whenever both variables are nonzero they are at least $v=31/(4n)$, and $(X-v)(Y-v)\ge0$. Otherwise $X+Y\le1$. Both cases give the pointwise bound
+\[
+            XY\ge v\left[X+Y-1+(1-v)\ind_{\{XY>0\}}\right].
+\]
+Taking expectations and using (3) yields
+\[
+      nW\ge \frac{31}{4}\left(-\frac{18}{1000}
+                   +\frac78\cdot\frac{18}{100}\right)=\frac{8649}{8000}.
+\]
+Thus (1) implies
+\[
+ n(n-2)\left(\mu_n+\frac1{n-1}\right)
+ \ \ge\ \frac{29}{30}\frac{8649}{8000}-\frac{64}{63}
+   =\frac{147241}{5040000}>\frac1{40}.
+\]
+For a nonmaximizing star the direct probability on page 1 loses at least $4/((n-1)(n-2))$ from the maximum. This completes the proof of Theorem \ref{main}, including the gap of at least $1/(80n^2)$ in negative fraction.
+
+\pg{11. What changes if there are unused vertices}{extension}
+\label{length}
+\begin{cor}\label{ext}
+For even $k\ge4$ in $K_n$, $p_k\le k/(2(k-1))$. For $n>k$ and $k\ge6$ the inequality is strict. For $k=4$, equality can occur precisely at $n=4,5,6$.
+\end{cor}
+\begin{proof}
+Average Theorem \ref{main} over the $k$-sets. Equality requires equality on each of them, so for the strictness assertion it suffices to take $n=k+1$.
+
+For even $k\ge6$, write $S_x$ for the $k$-set omitting $x$. An optimal star has just one deletion leaving a coherent signing, namely its center. An optimal triangle has none. Both assertions follow by inspecting the remaining triangles, and are unchanged by switching and negation.
+
+Suppose $S_x$ is a star centered at $y$. Then $S_y$ is a star centered at $x$ because the intersection is coherent. In each star the larger part of the two incident sign classes on the common $k-1$ vertices has size $k/2$. Choose $z$ in both larger parts. The intersections of $S_z$ with $S_x,S_y$ are stars with both parts of size $k/2-1\ge2$, so each has just one coherent deletion. These two deletions are $y$ and $x$ respectively. No one-vertex deletion of an optimal triangle has exactly one coherent deletion. It leaves either a single negative edge, with two such deletions, or a negative triangle, with two on five vertices and none on seven. Thus $S_z$ is a star, whose center must survive in each noncoherent intersection and equal both $y$ and $x$, impossible.
+
+If all $S_x$ are triangles, $k=6$ or $8$. At $k=6$ each contains ten negative triangles even after negation. On seven vertices this would count each negative triangle four times, yet $4\nmid70$. At $k=8$, join $x$ to $y$ when $S_x\cap S_y$ has two coherent deletions. As above this occurs exactly when $y$ is in the special triangle of $S_x$. Hence this undirected graph would be 3-regular on nine vertices, impossible.
+
+For $k=4$ each four-set must be noncoherent. Make the edges at an anchor positive. Any six others contain a monochromatic triangle by $R(3,3)=6$, ruling out $n\ge7$. At $n=5,6$ use a negative five-cycle and all other edges positive. Four of the five induce a negative three-edge path, and no three of them are monochromatic.
+\end{proof}
+
+\pg{12. The first two energy coefficients}{qm}
+\label{pert}
+Use orthonormal basis vectors $\ket M$ indexed by matchings, with the ordinary Euclidean inner product, and normalize
+\[
+ \ket\psi=|\mm|^{-1/2}\sum_M f(M)\ket M,\qquad
+ H(t)=I-\ket\psi\bra\psi+tP .
+\]
+This is a finite Hermitian model. Its ground eigenvalue $E(t)$ is simple near zero since the unperturbed gap is one. Write $E(t)=e_1t+e_2t^2+O(t^3)$, so that $e_2$ is half the second derivative. Normalize the eigenvector by taking its inner product with $\psi$ to be one. The linear correction to the vector is $-(I-\ket\psi\bra\psi)P\ket\psi$. Taking the inner product in the eigenvalue equation gives
+\[
+           e_1=\mu_n,\qquad e_2=\mu_n^2-\bra\psi P^2\ket\psi .
+\]
+Thus $p_n=(1-e_1)/2$. For $n\ge4$ define the scalar
+\[
+ \Delta=\rho+(1-\rho)e_1-e_1^2+e_2
+       =\bra\psi (I-P)(P+\rho I)\ket\psi,\qquad\rho=\frac1{n-2}.
+\]
+Every spectral contribution is nonnegative by Lemma \ref{spec}, and $\Delta=0$ exactly when $W=0$. By page 5 this means that the signing is, up to switching and global negation, a star of any size, including the empty one, or a triangle. At a maximizing signing
+\[
+                  e_1=-\frac1{n-1},\qquad
+                  e_2=-\frac{n}{(n-2)(n-1)^2}.
+\]
+For instance on ten vertices a negative four-edge star gives $(-1/9,-5/324)$, a negative triangle gives $(0,-1/8)$ and two disjoint negative edges give $(1/3,-211/756)$. Their $\Delta$ values are $0,0,5/189$ respectively.
+
+The two-term test detects the span of constants and edge indicators. An arbitrary star passing this test need not maximize the negative fraction. The first coefficient still matters.
+
+\pg{13. Finding two disjoint four-circles}{rectangles}
+\label{disjoint}
+\begin{lemma}\label{two}
+For $n\ge10$ a signing outside the star and triangle families of page 12 has two vertex-disjoint negative four-circles.
+\end{lemma}
+\begin{proof}
+Assume no such pair exists. If there is no negative four-circle at all, the signing is coherent. Otherwise fix one on $D$ and write $B=V\setminus D$. Then $|B|\ge6$ and $B$ is coherent. By switching and possible negation make every edge of $B$ positive.
+
+Call a vertex of $D$ mixed if both signs occur toward $B$. A mixed vertex gives a noncoherent four-set with any triple in $B$ containing a pair on which the signs differ. For two mixed vertices there can be no disjoint pair of such differing pairs, since two more labels would give disjoint triples.
+
+For a nonconstant sign row the differing pairs form a complete bipartite graph. If its two parts each have at least two vertices, a two-vertex cover is possible only by taking the entire smaller part of size two, uniquely since $|B|\ge6$. All differing pairs of the other row would have to be that same pair, which is impossible. Hence if at least two rows are mixed, they all have a single exceptional vertex in $B$ and it is the same vertex. Indeed two stars with different centers on $B$ admit disjoint edges.
+
+In this case set aside that exceptional vertex with $D$. If no row is mixed just keep $D$. Flip the rows to make all edges to the remaining positive block positive. All negative edges now lie on at most five labels. Two disjoint negative edges would each give a negative four-circle with two fresh labels in the positive block. Thus the negative edges meet pairwise and lie in a star or a triangle.
+
+Finally suppose only one vertex $u$ is mixed. Make each other row positive toward $B$. Any negative edge on $D-u$ would give a negative four-circle with two vertices of $B$ disjoint from a mixed triple for $u$. Thus every negative edge meets $u$.
+\end{proof}
+
+Conversely any negative four-circle of a star contains the center. In the triangle case it uses at least two of the three special vertices. Two disjoint ones are impossible in both cases.
+
+\pg{14. Precision needed in the energy test}{precisionp}
+\label{precision}
+\begin{prop}\label{precisionL}
+At even $n\ge10$, either $\Delta=0$ or $\Delta\ge1/(8n^3)$. The exponent is sharp up to absolute constants.
+\end{prop}
+\begin{proof}
+If $\Delta>0$, choose two disjoint negative four-circles by Lemma \ref{two}. For a uniform split into the two sizes on page 7, the probability that the first circle is entirely on one side and the second on the other, in either order, is
+\[
+                  \frac{2\binom{n-8}{a-4}}{\binom na}\ge\frac1{128}.
+\]
+Indeed expose four prescribed pairs, with one label of each circle per pair. For a specified orientation, if the two remaining capacities are $u,w$, the next success probability is $uw/((u+w)(u+w-1))\ge1/4$ since $(u-w)^2\le4\le u+w$. There are two orientations. Each part then has variance at least $6/n$ by Lemma \ref{minv}. Thus $W\ge9/(32n^2)$ by Lemma \ref{splitL}.
+
+On the remaining spectral space of Lemma \ref{spec} the multiplier defining $\Delta$ is at least $(1-\rho/2)\rho/2$. This gives the stated lower bound. Conversely, take exactly two disjoint negative edges $e,h$. There are two disjoint negative four-circles, so $\Delta>0$. Expanding
+\[
+          f=(1-2\ind_e)(1-2\ind_h)
+\]
+shows $W\le16/((n-1)(n-3))$ by retaining the linear and constant terms. The same multiplier is at most $(1+\rho/2)3\rho/2$, so $\Delta\le27/((n-1)(n-2)(n-3))$.
+\end{proof}
+
+If the two coefficients are both known with absolute error at most $\epsilon\le1$, the error in $\Delta$ is at most $5\epsilon$, using $|e_1|\le1$. Thus errors strictly below $1/(80n^3)$ suffice for a test with threshold $1/(16n^3)$. This estimate is for coefficient errors. It does not bound state preparation cost or the number of samples required to estimate derivatives from energies.
+
+\pg{15. Extracting a coordinate from energy data}{projectors}
+Write $\Pi_\theta$ for the spectral projector of $P$ at a distinct eigenvalue $\theta$. Put $a_\theta=\norm{\Pi_\theta\psi}^2$. The rank-one equation on page 12 yields
+\[
+         1=\bra\psi (I+tP-E(t)I)^{-1}\ket\psi
+            =\sum_{\theta}\frac{a_\theta}{1+t\theta-E(t)} .
+\]
+This identity holds near zero by invertibility at zero and the nonzero overlap of the continued ground state with $\psi$. In the coefficient of $t^j$ for $j\ge1$, the only moment of degree $j$ enters as $(-1)^j m_j$, with $m_j=\sum_\theta a_\theta\theta^j$. All other terms involve lower moments and coefficients of $E$ through degree $j$. With $m_0=1$ this determines the moments in order.
+
+If there are $L$ distinct eigenvalues, form
+\[
+         q_\theta(x)=\prod_{\eta\ne\theta}\frac{x-\eta}{\theta-\eta}.
+\]
+Then $q_\theta(\eta)=\delta_{\theta\eta}$, so $\Pi_\theta=q_\theta(P)$ and
+\[
+             a_\theta=\sum_{j=0}^{L-1} [x^j]q_\theta(x)\,m_j.
+\]
+Thus the first $L-1$ energy coefficients suffice to recover the squared mass in every distinct eigenspace. Conversely these masses determine the energy branch by the scalar equation. Degenerate eigenvalues yield only their combined mass. This is a coordinate selection by the Kronecker delta on the spectral support.
+
+\smh{What is being measured.} In the dimension proof the coordinates are the lengths of simple cycles and the averaging is over edge signatures. Here they are spectral masses of a fixed signature and the inner product is on perfect matchings. Only the projection principle transfers directly. The two problems have different input data and different orthogonal bases. The related note \file{rect_orders.pdf} uses local pairing exchanges to isolate integer counts instead.
+
+\pg{16. Reproduction and sources}{sources}
+\smh{Reproduction.} Run \file{python -B even_tours.py} in the directory containing \file{odd_identity.py} and \file{odd_small.py}. The text file \file{even_tours.txt} records the output. All inequalities in this note have proofs independent of the program. The perfect one-factorizations and the degree-one classification are inputs from the literature.
+
+The checks use rational arithmetic for (1)--(4), the precision estimates, and the small examples. There are 4, 34 and 1,044 ordinary graphs up to isomorphism on the non-anchor vertices for orders 4, 6 and 8. Among these, 2, 8 and 10 attain the maximum, respectively. These are counts of anchored representatives and can include repeats after forgetting the anchor. The program independently tests all 320 last rows for the two types at orders 6 and 8 after fixing one incident sign. It also checks the four-circle exception and compares tour and matching calculations on selected inputs through order ten.
+
+\smh{Sources used.} For the matching spectrum we use the product formula in Lindzey. For the small orders we use the stated existence results. For the degree-one step the theorem numbers refer to the linked full version.
+\reference{https://arxiv.org/pdf/1409.2057\#page=8}{N. Lindzey, Erd\H os--Ko--Rado for Perfect Matchings, especially Lemma 4.7.}
+\reference{https://doi.org/10.5802/alco.104}{M. K. Srinivasan, The perfect matching association scheme (2020).}
+\reference{https://arxiv.org/pdf/1810.08734\#page=2}{D. A. Pike, A perfect 1-factorisation of $K_{56}$, pp. 1--2 and Theorem 1.}
+\reference{https://doi.org/10.1002/jcd.20194}{A. Wolfe, perfect one-factorization of $K_{52}$.}
+\reference{https://www.cs.toronto.edu/~yuvalf/measures.pdf\#page=2}{N. Dafni, Y. Filmus, N. Lifshitz, N. Lindzey and M. Vinyals, Theorems 1.3 and 6.2.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Sections 6--7.}
+
+\smh{Credit and scope.} Yuta Shibahara proposed the orthogonality and basis arguments in the dimension problem and the investigation of quantum and perturbative counterparts. The matching results are subsequent work developed with AI assistance in derivation, checking and writing. See \file{../ORIGINS.md}. This draft is not peer reviewed or formalized in Lean. Priority has not been established.
+\end{document}
