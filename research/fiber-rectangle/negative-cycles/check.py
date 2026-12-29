@@ -171,6 +171,8 @@ def main():
     if opt.long_cycles or opt.all:
         compare(HAM, "profiles", PY + ["profiles.py"])
         compare(HAM, "longcycles", PY + ["longcycles.py"])
+        compare(HAM, "starcuts", PY + ["starcuts.py"])
+        compare(HAM, "biaslaw", PY + ["biaslaw.py"])
     if opt.response or opt.all:
         for name in ("response", "boundary", "recover"):
             compare(HAM, name, PY + [name + ".py"])

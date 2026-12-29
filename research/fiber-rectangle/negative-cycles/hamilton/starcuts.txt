@@ -1,0 +1,37 @@
+cycle counts 3 patterns 3 entries 3
+cycle counts 4 patterns 5 entries 10
+cycle counts 5 patterns 7 entries 21
+cycle counts 6 patterns 11 entries 44
+cycle counts 7 patterns 15 entries 75
+cycle counts 8 patterns 22 entries 132
+cycle counts 9 patterns 30 entries 210
+short formulas 4 signings 64
+short formulas 5 signings 1024
+short formulas 6 signings 32768
+equal b3 and b4 500 equal b4 alone 496
+same b3,b4 12 40 336 hamilton 0.533333333 0.404040404
+same b3,b4 20 126 2058 hamilton 0.517371861 0.397096814
+same b3,b4 28 260 6320 hamilton 0.511882406 0.394410423
+same b3,b4 68 1650 106050 hamilton 0.504623667 0.390772485
+same b3,b4 132 6370 817026 hamilton 0.502339869 0.389618480
+sharp 6 756 paths of sizes 4 3 2 1 18 165 counts 153776 115710588
+sharp 14 12360 paths of sizes 4 3 2 101 162 2554 counts 39310070 485734305690
+sharp 22 51100 paths of sizes 4 3 2 490 560 10416 counts 664577508 33957578648336
+sharp 30 133360 paths of sizes 4 3 2 1360 1340 27015 counts 4504158330 600658761001790
+sharp family 500
+even orders, rectangles alone 499
+construction 1048576 centers 1 cliques,used-vertices,residual 3 653139 651275 236602
+construction 1048576 centers 2 cliques,used-vertices,residual 5 647709 650000 902540
+construction 1048576 centers 10 cliques,used-vertices,residual 4 583295 649157 724213
+original schedule failures {'clique budget': 42, 'adjacent budget': 1}
+general envelope 1440
+partition pairs 125596
+order 3 first length 5 gap 24
+order 4 first length 6 gap 48
+order 5 first length 8 gap -3840
+order 6 first length 9 gap -7680
+order 7 first length 11 gap 1935360
+order 8 first length 12 gap 3870720
+order 9 first length 14 gap -2229534720
+order 10 first length 15 gap -4459069440
+two against three stars 20

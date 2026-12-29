@@ -1,0 +1,13 @@
+host 4 tours 3 labelled conditional graphs 10
+weighted cases,strict inclusion,strict upper,mean zero 2916 2396 2139 1700
+host 5 tours 12 labelled conditional graphs 218
+weighted cases,strict inclusion,strict upper,mean zero 36 25 21 20
+anchor 4 denominator 4 cases,misses,small,maxRatio 15625 0 1344 1
+anchor 5 denominator 2 cases,misses,small,maxRatio 59049 1872 2112 5/3
+anchor 6 denominator 1 cases,misses,small,maxRatio 32768 960 1024 4/3
+complete 4 one reversal 2/3 diffuse mean 0.062500000 fair star mean 0
+complete 5 one reversal 1/2 diffuse mean 0.077760000 fair star mean 0
+complete 6 one reversal 2/5 diffuse mean 0.087791495 fair star mean 0
+complete 12 one reversal 2/11 diffuse mean 0.112156655 fair star mean 0
+complete 50 one reversal 2/49 diffuse mean 0.129885794 fair star mean 0
+complete 100 one reversal 2/99 diffuse mean 0.132619556 fair star mean 0
