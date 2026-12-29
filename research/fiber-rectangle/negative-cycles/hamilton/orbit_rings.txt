@@ -1,0 +1,6 @@
+blocks 3 tours 8 aut 48 raw and switching [(86640, 19216, '1201/5415'), (100, 40, '2/5')]
+blocks 4 tours 16 aut 128 raw and switching [(5134260, 671148, '55929/427855'), (402, 110, '55/201')]
+blocks 5 tours 32 aut 320 raw and switching [(327782432, 25517280, '797415/10243201'), (1704, 272, '34/213')]
+blocks 6 tours 64 aut 768 raw and switching [(21846452280, 1019575688, '127446961/2730806535'), (8222, 860, '430/4111')]
+blocks 7 tours 128 aut 1792 raw and switching [(1497973906320, 41935222512, '873650469/31207789715'), (40860, 2600, '130/2043')]
+Block colors, dihedral formulas, second moments and prefix counts agree.

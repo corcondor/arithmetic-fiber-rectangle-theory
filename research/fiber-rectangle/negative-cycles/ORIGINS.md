@@ -93,6 +93,12 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 グラフ状態の純度と切断階数の等式は[既知の結果](https://arxiv.org/abs/quant-ph/0307130)です。今回の具体的な構成、整数での分解、少ない側の閉路数と純度の関係、摂動係数からの復元の証明、検算と執筆は、柴原の提案に続く AI 支援による展開です。摂動3次で観測する符号と、初めの次元の証明で直交性から取り出した標準基底は別の計算です。
 
+## 同型類で等確率にしたときの直交性
+
+柴原の提案したクロネッカーのデルタによる抽出を、[同型類の上で一様に平均する場合](hamilton/orbit_signs.md)に適用しました。対称変換 $g$ の固定点に制限すると、二本の閉路が $(g-I)\mathcal L$ を法として一致するかを調べるデルタが現れます。対称な状態への射影と、位相を掛けて戻ってくる確率を使うと、このデルタの平均が基底エネルギーの摂動2次係数と結びつきます。
+
+ここでの固定点の利用、2因子数の上界、閉路に沿って階数を一つずつ調べる証明、群を一般化した結果、環状のグラフの計算と執筆には AI が参加しました。最初の次元の証明とその二段階を提案したのは柴原です。量子系と予想6.1に関する研究の方向を提案したのも柴原です。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.
