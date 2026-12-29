@@ -111,6 +111,8 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 クロネッカーのデルタから標準基底を取り出した経緯と、算術と量子摂動論の対応を問う着想は柴原のものです。出発点は柴原の道の森による負閉路数の展開です。二標本の模型、二進表示の1の個数を使う格子の計算、木に対する係数公式、67桁までの合同条件とその先で補正が必要な例、証明の展開と検算、執筆には AI が参加しました。
 
+[予想6.1で辺を1本だけ負にする実験](hamilton/clipped.md)は、上記の応用の提案を受けて AI を使って展開した。閉路の差の空間で辺を表す列が零かどうかが摂動の一次係数に、等しい非零列の組が二次係数に現れる。閉路を植え込む場合の復元不能性は [Gaudio・Sandon・Xu・Yang の定理2.3と付録C](https://arxiv.org/pdf/2503.08984#page=34) を使用した。閉路の存在だけを条件にした場合への移行に用いた切り詰めと辺削除の計算は[今回の原稿の4〜5節](hamilton/clipped.pdf#page=4)にある。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.
