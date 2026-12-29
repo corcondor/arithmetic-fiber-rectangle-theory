@@ -1,0 +1,645 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Negative 8-cycles, rounding and a quantum exchange}
+\newcommand{\longtitle}{Four rows and a sharp change of optimizer}
+\hypersetup{pdftitle={Negative 8-cycles, rounding and a quantum exchange},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ext}{\partial}
+\newcommand{\indep}{\alpha_{\rm ind}}
+\newcommand{\ok}{\mathcal P}
+\newcommand{\event}{\mathcal H}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\dd}{\bar d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widehat u}
+\newcommand{\af}{\alpha}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cyc}{\mathcal C}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+
+\newcommand{\al}{\alpha}
+\newcommand{\rt}{\sqrt{13}}
+\newcommand{\NP}{\mathcal S}
+\newcommand{\CX}{\mathcal C}
+\newcommand{\Jg}{\mathcal J}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\sat}{\mathcal T}
+\newcommand{\starc}{\mathcal A}
+\newcommand{\PhiG}{\mathcal H}
+\intro{In a signed $K_{4,n}$, a single star maximizes the number of negative 8-cycles up to 36 columns. There is a tie at 35. From 37 on, two disjoint stars win and a quadratic integer test determines their sizes. A four-cycle exchange on quantum states detects the tie at second order. At coupling $t/n^2$ the sharp asymptotic threshold for a change of optimizer is $t=\rt-1$.}
+
+\hd{1. Which columns to use}
+
+A sign matrix has four rows and $n\ge4$ columns. Count simple cycles without starting point or orientation. Write $b_j$ for the number whose edge product is negative, and $(n)_j=n(n-1)\cdots(n-j+1)$. Row and column sign changes are called switching. We allow these, permutations of rows or columns, and transposition when $n=4$.
+
+Write $S(Y,a,b)$ for $Y$ all-positive columns, $a$ columns with a single minus in row one, and $b$ columns with a single minus in row two. Thus $Y+a+b=n$. Define
+\[
+ \starc_n=S(\cl{n/2},\fl{n/2},0),\qquad
+ \sat_n(Y)=S\big(Y,\cl{(n-Y)/2},\fl{(n-Y)/2}\big).
+\]
+\begin{theorem}
+All maximizers of $b_8$, modulo the operations just listed, are
+\[
+\begin{array}{c|l}
+ n & \text{maximizers}\\\hline
+ 4 & \starc_4\text{ and a Hadamard matrix of order four}\\
+ 5\le n\le34,\ \ n=36 & \starc_n\\
+ 35 & \starc_{35}\text{ and }\sat_{35}(11)\\
+ n\ge37 & \sat_n(Y_n)\text{ with }Y_n\text{ given on page 2}.
+\end{array}
+\]
+For any entry $S(Y,a,b)$ in this table put $X=a+b$ and $p=ab$. The value is
+\[
+ b_8=6(n-2)(n-3)XY+
+        8p\{n^2-4n+5-(2n-5)Y-p\}.                         \tag{1}
+\]
+The Hadamard value is 48.
+\end{theorem}
+
+The finite part of the proof uses exact computation. Pages 6--8 give a small certificate for the unbounded range and the finite enumeration. Page 5 gives a separate analytic argument for the limiting proportions.
+
+\pg{2. A two-candidate rule with no ties}{rule}
+
+Let $\al=(\rt-3)/2=0.3027756377\ldots$. For each $n\ge37$ set
+\[
+ k=\fl{\al n}=\left\lfloor\frac{\lfloor\sqrt{13n^2}\rfloor-3n}{2}\right\rfloor,
+ \qquad e=(n-k)\bmod 2 .
+\]
+Evaluate one of two integers
+\[
+ q_e(n,k)=k^2+(3n-12)k-n^2+
+     \begin{cases}
+         6n-12 & e=0,\\
+         5n-2  & e=1 .
+     \end{cases}
+\]
+The exact answer is
+\[
+ \boxed{Y_n=k+\ind_{\{q_e(n,k)<0\}}.}                         \tag{2}
+\]
+In particular, $q_e=0$ selects $k$ strictly. A true tie between the two sizes would require a different equation. The maximum fraction satisfies
+\[
+ \lim_{n\to\infty}\frac{\max b_8}{3(n)_4}
+          =\frac{53-13\rt}{12}=0.5106527849\ldots .           \tag{3}
+\]
+For comparison the fraction for the one-star choice tends to $1/2$.
+
+\begin{center}\small
+\begin{tabular}{rcrrrr}
+\toprule
+ $n$ & $(Y,a,b)$ & $b_4$ & $b_6$ & $b_8$ & $D$\\
+\midrule
+35 & $(17,18,0)$ & 918 & 60\,588 & 1\,938\,816 & 0\\
+35 & $(11,12,12)$ & 1\,368 & 77\,616 & 1\,938\,816 & 136\,224\\
+37 & $(11,13,13)$ & 1\,534 & 92\,508 & 2\,444\,936 & 175\,084\\
+173 & $(52,61,60)$ & 33\,516 & 9\,939\,912 & 1\,327\,298\,640 & 90\,621\,600\\
+173 & $(53,60,60)$ & 33\,480 & 9\,923\,760 & 1\,327\,298\,400 & 89\,935\,200\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $D$ counts unordered pairs of vertex-disjoint negative squares. At 35 the exposed face of the negative-cycle polytope in this direction is the segment between the first two vectors. The last row is a losing candidate. Its loss is just 240 cycles. Page 10 explains why 173 is the first failure of the limiting rounding rule.
+
+\smh{Scope.} This is one direction of the four-row polytope. For $n>4$ an 8-cycle uses all rows and only four columns. The graph itself has no Hamiltonian cycle in that range. The Hamiltonian question on balanced complete bipartite hosts is treated separately in \file{bip_tours.pdf}.
+
+\pg{3. Three moments of the column counts}{mom}
+
+Normalize the first row to $+1$ by column switches and put
+\[
+ (v_1,v_2,v_3,v_4)=((1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)).
+\]
+Use multiplicities $x_i$ for $(1,v_i)$ and $y_i$ for $(1,-v_i)$. In these coordinates the two groups can be interchanged. Put
+\[
+\begin{gathered}
+ X=\sum x_i,\quad Y=\sum y_i,\quad n=X+Y,\quad h=X-Y,\qquad
+ t=\sum x_iv_i,\quad u=\sum y_iv_i,\\
+ A=\|t\|^2+\|u\|^2,\qquad B=t_1t_2t_3+u_1u_2u_3,\qquad
+ z_i=t_i^2-u_i^2,\qquad e_2(z)=\sum_{i<j}z_i z_j .
+\end{gathered}
+\]
+The signed sum $F$ of 8-cycles and the counts are
+\[
+\begin{aligned}
+ F&=e_2(z-h{\bf1})-12B+10A-18n,\\
+ b_8&=\{3(n)_4-F\}/2,\qquad b_4=(3n^2-A)/2,\\
+ b_6&=2(n^3-3n^2-B+A).
+\end{aligned}                                                     \tag{4}
+\]
+
+\smh{Derivation from the project atlas.} Opposite edges in the four-row complete graph have row inner products $t_i-u_i,t_i+u_i$. The sum of their six squares is $2A$, the sum of the four triangle products is $4B$ and the sum of the four-row column products is $h$. For each of three cyclic row orders assign a distinct column to each edge. Inclusion-exclusion over partitions of the four positions gives the following totals.
+\[
+\begin{array}{ll}
+\toprule
+ \text{block sizes} & \text{contribution over all orders}\\\midrule
+ 1+1+1+1 & e_2(z)\\
+ 2+1+1 & -12B \text{ from adjacent positions and }-2h\sum z_i
+                         \text{ from opposites}\\
+ 2+2 & 2A+3h^2\\
+ 3+1 & 8A\\
+ 4   & -18n\\\bottomrule
+\end{array}
+\]
+Indeed a block of size $j$ contributes the multiplier $(-1)^{j-1}(j-1)!$. Adjacent row products cancel their shared row. Three merged positions give the remaining row product. The same calculation on two and three rows gives signed sums $A-3n$ and $4B-4A+8n$ out of $3(n)_2$ and $4(n)_3$ cycles.
+
+\pg{4. Two stars and the order of the coordinates}{stars}
+
+If one group uses one type and the other at most two, switch rows to make the single type all positive. Each other column has odd parity and, up to column reversal, has one minus. Distinct types give distinct minus positions. This proves the form $S(Y,a,b)$ when the singleton group has size $Y$. A single star can use either complementary size. Row permutations remove the remaining choices. In particular different sign conventions for the tetrahedron give the same class here.
+
+Writing $r=a-b$ gives, up to coordinate order,
+\[
+ t_i^2=(X^2,r^2,r^2)_i,\qquad u_i^2=Y^2,\qquad
+ B=Xr^2+Y^3,\qquad r^2=X^2-4p.
+\]
+These expressions refer to the group sizes in (4), after interchanging the groups if needed. Substitution gives (1) and
+\[
+ b_4=3XY+4p,\quad b_6=6(n-2)XY+8p(X-2),\quad
+ D=2p\{(n-2)Y-n+1+p\}.                                       \tag{5}
+\]
+For $D$, split the two remaining rows between the two special rows in either order. Choose a column from each negative set in $p$ ways, and then two distinct partner columns in $(n-a-1)(n-b-1)-Y$ ways. This also proves the last formula without a determinant.
+
+\smh{Why one order suffices.} For general counts sort each group separately. Its four entries, with successive gaps $a,b,c$ and minimum $d$, are
+\[
+ (a+b+c+d,b+c+d,c+d,d).
+\]
+The corresponding transform is $(a+2b+c,a+c,a-c)$ with squares in decreasing order. A permutation of the four entries permutes those squares and preserves the triple product. This follows from the three pair partitions of four indices, or by checking adjacent transpositions. All six permutations of the squares occur.
+
+In (4) the only interaction affected by relative order is $+\sum_i t_i^2u_i^2$. Opposite orders minimize it. Thus a global minimizer must give the minimum for its two sorted profiles, and that minimum is attained by reversing the second triple. This is an optimization over feasible signings. Independent permutations of the groups need not themselves be switching symmetries.
+
+\pg{5. A direct proof of the limiting optimum}{continuous}
+
+Divide the counts by $n$. Write $x=X/n$, $y=Y/n$, $T=t/n$, $U=u/n$, $Z_i=T_i^2-U_i^2$. The leading objective to maximize is $G=-e_2(Z)$, since $-F/n^4=G+O(1/n)$ uniformly on the simplex.
+
+If the three signs agree, $G\le0$. Otherwise interchange groups and coordinates so that $Z=(a,-b,-c)$ with $a,b,c\ge0$. Then $G=a(b+c)-bc$. Increase $a$ to $A'=x^2-U_1^2$ and allow $0\le b\le U_2^2$, $0\le c\le U_3^2$. This function is affine in each variable separately. Three of its four corner values are at most $x^2y^2\le1/16$. At the fourth set $d=U_2^2+U_3^2-y^2$. Again the bound $1/16$ holds if $d\le0$.
+
+For $0<d\le y^2$, $(y^2-U_2^2)(y^2-U_3^2)\ge0$ gives $U_2^2U_3^2\ge y^2d$. The sign triples have product one. The union bound for the two less frequent signs in coordinates 2 and 3 gives
+\[
+ |U_1|\ge |U_2|+|U_3|-y,\qquad
+ (|U_2|+|U_3|-y)^2-d=2(y-|U_2|)(y-|U_3|)\ge0.
+\]
+Consequently the fourth value is bounded by
+\[
+ x^2y^2+(x^2-2y^2)d-d^2 .
+\]
+When $x\le\sqrt2\,y$ this is at most $1/16$. For $\sqrt2\,y\le x\le2y$ the bound $x^4/4+y^4$ is convex on the segment $x+y=1$. Its endpoint values are at most $1/16$. For $x\ge2y$ the maximum is at $d=y^2$, giving
+\[
+ L(y)=2y^2-4y^3-y^4,\qquad L'(y)=4y(1-3y-y^2).
+\]
+The unique maximum is $L(\al)=(47-13\rt)/2$. In particular $L(\al)\ge L(3/10)>1/16$.
+
+Thus equality forces the fourth corner, $|T_1|=x$, $T_2=T_3=0$ and $|U_i|=y$ for all three coordinates. The singleton group has proportion $\al$, the other two types have equal masses. These proportions are feasible and can be rounded. This proves (3). Compactness also forces every asymptotically optimal sequence to approach this finite set of profiles.
+
+\pg{6. A necessary test before a signing can win}{test}
+
+We now give a finite proof covering every $n\ge62$. Put $X\ge Y$ by interchanging groups. For $S(Y,a,b)$ with $r=a-b$ the signed sum is
+\[
+\begin{aligned}
+ F(Y,r)&=F(Y,0)+I_0r^2+r^4,\quad
+ I_0=2X^2-4Y^2-4h-12X+20,\\
+ F(Y,0)&=(Y^2+h)^2-2(X^2-Y^2-h)(Y^2+h)\\
+       &\hspace{12mm}-12Y^3+10(X^2+3Y^2)-18n .
+\end{aligned}                                                    \tag{6}
+\]
+The notation $F(Y,0)$ means polynomial evaluation, even for odd $X$.
+
+\begin{lemma}
+Every global minimizer passes the test
+\[
+ M=10000 F+639 n^4+4920n^3-100000n^2\le0.                     \tag{7}
+\]
+\end{lemma}
+
+Choose a feasible $\sat_n(Y)$ with $Y=3n/10+t$ and $|t|\le1/2$. In (6), $r^2$ is either zero or one. The coefficients of $n^4,n^3$ are respectively $-639/10000$ and $-1/2-3t/250\le-494/1000$. The other coefficients are
+\[
+\begin{array}{c|ll}
+ & r^2=0 & r^2=1\\\hline
+ n^2& 107t^2/50+t/5+202/25 &107t^2/50+t/5+87/10\\
+ n & 26t^3/5-22t^2-4t/5-18 &26t^3/5-22t^2-6t-28\\
+ 1 & t^4-20t^3+52t^2 & t^4-20t^3+50t^2+20t+21 .
+\end{array}
+\]
+They are bounded above by $9.34,0,47$, respectively. This proves (7).
+
+\smh{The moves.} Work in the sorted, reversed order of page 4. Let $F_x$ be the result of moving one column from the third $x$ type to the second, and $F_y$ that of moving one from the second $y$ type to the first. These change the triples by $(2,-2,0)$ and $(2,2,0)$ respectively, with the second change in reversed coordinates. For an absent source type this is only a polynomial evaluation.
+
+The certificate on the next page proves that $X\ge Y$ and (7) imply
+\[
+            F_x<F,\qquad F_y<F,\qquad I_0>0,\qquad 4Y>n.
+\]
+At a minimum, the two source types must therefore be absent. Sorted order eliminates every still smaller type. Equation (6) now forces $|r|\le1$. Hence a minimizer has form $\sat_n(Y)$ with $Y>n/4$.
+
+\pg{7. An integer certificate for the two moves}{certificate}
+
+Use nonnegative gap variables $(a,b,c,d,e,f,r,s)$. Write
+\[
+ x=a+2b+3c+4d,\quad y=e+2f+3r+4s,\quad L=x+y,\quad n=62+v.
+\]
+Set $X=nx$, $Y=ny$, $h=X-Y$. Actual counts are obtained by dividing by $L>0$. The two triples before division are
+\[
+ t=n(a+2b+c,a+c,a-c),\qquad u=n(e-r,e+r,e+2f+r).
+\]
+Use $\bar F=e_2(z-hL{\bf1})-12BL+10AL^2-18nL^4$ with $A,B,z$ evaluated on these triples. This is $L^4$ times the original score. Form $\bar F_x,\bar F_y$ by multiplying the moves on page 6 by $L$. Define
+\[
+\begin{aligned}
+ M'&=10000\bar F+(639n^4+4920n^3-100000n^2)L^4,\\
+ D_x&=n(\bar F-\bar F_x),\qquad D_y=n(\bar F-\bar F_y),\\
+ I&=n^2L^2\{2X^2-4Y^2-(4h+12X)L+20L^2\},\\
+ J&=n^3(4Y-nL)L^3,\qquad H=n^3hL^3.
+\end{aligned}
+\]
+The following preorder word starts with the eight coordinate rays numbered 0 through 7.
+\begin{center}\small
+\texttt{04142447mmm1545mm011414041404llmmmm04011414lmmlm051545uu01mm06m03mm}
+\end{center}
+At two digits $ij$ take two children. Replace ray $i$ in the first and ray $j$ in the second by their midpoint. The two nonnegative cones cover the parent by comparing the two old coefficients. A letter checks strict positivity of the indicated polynomials.
+\[
+\begin{array}{ccl}
+ \text{letter}&\text{leaves}&\text{polynomials}\\\hline
+ \mathtt m&17&M'\\
+ \mathtt u&2&20M'-10000H\\
+ \mathtt l&4&10000R+wM'\ \text{for }(R,w)=(D_x,1),(D_y,100),(I,370),(J,20)
+\end{array}
+\]
+On the first two kinds of leaf this excludes $M'\le0$, $H\ge0$ together. On the last kind it proves the four strict inequalities. Each test expands in the eight ray coefficients and $v$. All $\binom{11}{4}\cdot5=1650$ coefficients per polynomial are positive, including those at $v=0$. The 35 tests use 57,750 integer signs. The function \file{certificate()} in \file{eight_max.py} uses direct multiplication. All rays are doubled after each cut to keep integers. Homogeneity preserves every sign.
+
+\pg{8. The final choice and the finite calculation}{choice}
+
+Use $F_\epsilon(Y)=F(Y,r)$ from (6) with $r^2=\epsilon\in\{0,1\}$. The two adjacent differences are
+\[
+\begin{aligned}
+ 4H_\epsilon(Y)&=F_{1-\epsilon}(Y+1)-F_\epsilon(Y),\\
+ H_0(Y)&=(Y-2)(q_0(n,Y)+4)-(n-2),\\
+ H_1(Y)&=(Y-1)(q_1(n,Y)-3)+(n-2).
+\end{aligned}                                                     \tag{8}
+\]
+Both are strictly increasing for $Y\ge n/4$, $n\ge62$. The derivatives are $3Y^2+(6n-28)Y-n^2+16$ and $3Y^2+(6n-26)Y-n^2+2n+7$.
+
+At the real point $z=\al n$, both one-step comparisons go strictly upwards. Here are the coefficients of $F_{1-\epsilon}(z+j)-F_\epsilon(z)$.
+\[
+\begin{array}{cc|rrr}
+ \epsilon &j& n^2 & n&1\\\hline
+ 0& 1&-300+84\rt&-148+32\rt&72\\
+ 0&-1&320-88\rt&228-72\rt&72\\
+ 1& 1&-294+82\rt&-58+14\rt&12\\
+ 1&-1&326-90\rt&322-94\rt&52
+\end{array}
+\]
+Each leading coefficient exceeds $1.49$ and each linear coefficient is greater than $-33$. Thus $H_\epsilon(z)>0>H_\epsilon(z-1)$. Any integer strictly below $k$ can improve by adding one, and any integer above $k+1$ can improve by subtracting one. At $k$, $3<(n-2)/(k-2)<4$ and $3<(n-2)/(k-1)<4$ by $\al n-1<k<\al n$. Equation (8) now gives the strict rule (2), including $q_e=0$.
+
+\smh{The remaining 58 sizes.} For $4\le n\le61$, loop over $0\le Y\le n/2$ and every pair of decreasing four-part partitions of $n-Y,Y$ with zeros allowed. Compute (4) in opposite order. The function \file{finite()} compares the entire list of winning profiles with pages 1--2. It checks 14,539,720 pairs. For each winning profile the order has no effect, since one triple has constant squares. The only extra profiles at four columns are $(3,1,0,0)$ with the other group empty, a transposed star, and $(1,1,1,1)$ with the other group empty, a Hadamard matrix. The profiles at 35 have different $b_4$. This proves Theorem 1.
+
+\pg{9. Which way does the integer round?}{density}
+
+Set $s=1/n$, $y=Y/n$. Expanding (6) gives the identity
+\[
+\begin{aligned}
+ n^{-4}F_\epsilon(Y)&=P(y)+sQ(y)+s^2 R_\epsilon(y)
+                       +s^3 S_\epsilon(y)+21s^4\epsilon,\\
+ P(y)&=y^4+4y^3-2y^2,\qquad Q(y)=-20y^3-4y^2+8y-2,\\
+ R_\epsilon(y)&=52y^2-32y+13+\epsilon(2-4y-2y^2),\\
+ S_\epsilon(y)&=-18+\epsilon(20y-16).
+\end{aligned}                                                     \tag{9}
+\]
+The quadratic approximation near $z=\al n$ has constants
+\[
+ A_*=\tfrac12P''(\al)=13-3\rt,\quad
+ \delta=2-4\al-2\al^2=\rt-3,\quad
+ \kappa=-\frac{Q'(\al)}{2A_*}=\frac{13}2-\frac{47\rt}{26}.
+\]
+For bounded $Y-z$, subtract from $F_\epsilon$ the common term
+\[
+ n^4P(\al)+n^3Q(\al)+n^2\{R_0(\al)-A_*\kappa^2\}
+\]
+and divide by $n^2$. The result is
+\[
+             A_*(Y-z-\kappa)^2+\delta\epsilon+O(1/n).           \tag{10}
+\]
+Thus the normalized residual generally has no limit. The minimum of the two nearby quadratic costs is a nonconstant periodic function of $z+\kappa-n$ with period 2. Its values recur arbitrarily closely.
+
+\smh{Frequency of an unequal split.} Integers of the same parity as $n$ have no penalty. Each has a cell of radius $(1+\delta/A_*)/2$ in (10). The intervening integers have radius $(1-\delta/A_*)/2$. Hence the natural density of $n$ having two stars of unequal sizes is
+\[
+                         \frac12-\frac{\rt}{26}.                \tag{11}
+\]
+Indeed $(\al-1)n+\kappa$ is uniformly distributed modulo 2. Every nonconstant Fourier mode has Cesàro mean zero by the geometric sum formula. Approximation by trigonometric polynomials gives the result for continuous functions, then for intervals by squeezing. The $O(1/n)$ uncertainty can affect decisions only near cell boundaries, a set of density zero.
+
+\pg{10. Exactly when the limiting rule fails}{pell}
+
+Let $\tau_e=(24-e)/\rt-6$. Comparing $k$ and $k+1$ in (10) without the remainder selects $k$ when $\{\al n\}<\tau_e$, and $k+1$ otherwise. Put
+\[
+ c_0=48,\quad c_1=46,\quad U=13n-c_e,\quad V=2k+3n-12.
+\]
+Then $V-U/\rt=2(k-\al n+\tau_e)$, and
+\[
+ U^2-13V^2=D_e(q)=
+ \begin{cases}-192-52q&e=0,\\140-52q&e=1,\end{cases}
+ \qquad q=q_e(n,k).                                             \tag{12}
+\]
+Consequently the limiting and exact tests disagree only for $e=0$ with $q=-3,-2,-1$, or $e=1$ with $q=0,1,2$. Norms $\pm88$ and $\pm140$ are impossible. Modulo 11 and 5 respectively, 13 is a nonsquare. Both coordinates would be divisible by that prime, but its square does not divide the norm. This leaves exactly $(e,q)=(0,-3),(1,2)$.
+
+\smh{All six sequences.} Let $B(U,V)=(18U+65V,5U+18V)$, multiplication by $\beta=18+5\rt$ with norm $-1$. Start from the following rows. Obtain $U,V$ by the displayed transformation of $n,k$, then repeatedly apply $B^4$ and recover $n=(U+c_e)/13$, $k=(V-3n+12)/2$.
+\[
+\begin{array}{cc|rrr}
+ e&q&\multicolumn{3}{c}{(n,k)\ \text{at the first allowed size}}\\\hline
+ 1&2&(173,52)&(3271,990)&(63005,19076)\\
+ 0&-3&(6109,1849)&(117723,35643)&(2269805,687241)
+\end{array}
+\]
+To verify completeness reduce $U+V\rt$ by powers of $\beta$ into $[6,6\beta)$. The inverse map is integral. The reduced nonnegative pairs of norm $\pm36$ are
+\[
+ (6,0),(7,1),(4,2),(9,3),(17,5),(19,5),(33,9),(58,16),(61,17).
+\]
+It suffices to check $0\le V\le31$ by conjugation. Try powers 0 through 3, retaining the required norm, integrality and parity. $B^4$ preserves $U$ modulo 13 and both coordinates modulo 4. Skip $n<37$. The floor condition follows since $|k-\al n+\tau_e|=18/(\rt(U+V\rt))<0.02$. The six sequences are disjoint and contain $6\log N/\log(\beta^4)+O(1)$ sizes through $N$.
+
+\pg{11. The exchange observable and its second moment}{operator}
+
+Let $\Omega$ consist of injections $J$ from four rows into $n$ columns. On the space with orthonormal basis $|J\rangle$ set
+\[
+ \psi(J)=\frac{\prod_i s_{i,J(i)}}{\sqrt{(n)_4}},\qquad
+ (\CX f)(J)=\frac16\sum_{\rho\ {\rm a\ 4\text{-}cycle}} f(J\rho),\qquad
+ \PhiG_S(g)=I-|\psi\rangle\langle\psi|+g\CX .
+\]
+The exchange preserves the chosen set of columns. It is self-adjoint with norm one. A switch changes $\psi$ by a phase constant on each such set, so it does not change the spectrum. Denote the lowest eigenvalue by $E_S(g)$. Its eigenvalue at $g=0$ is simple and separated by a unit gap.
+
+Write $m_j=\langle\psi,\CX^j\psi\rangle$. Counting the two orders of the alternating matchings of an 8-cycle gives
+\[
+ m_1=1-\frac{2b_8}{3(n)_4}=\frac{F}{3(n)_4}.
+\]
+The 36 products of two 4-cycles give the identity 6 times, each of eight 3-cycles 3 times and each of three double transpositions twice. A 3-cycle contributes mean $1-b_6/(2(n)_3)$. Each square in the last type is uniform, and the probability that both are negative is $4D/(3(n)_4)$ by the four alternating choices. Expanding the product of two signs therefore gives
+\[
+              m_2=1-\frac{b_6}{3(n)_3}
+                    -\frac{2b_4}{9(n)_2}+\frac{8D}{9(n)_4}.     \tag{13}
+\]
+
+\smh{What perturbation measures.} Solving the rank-one eigenvalue equation gives
+\[
+ 1=\langle\psi,(I+g\CX-E)^{-1}\psi\rangle,\qquad
+ E_S(g)=g m_1+g^2(m_1^2-m_2)+O(g^3).                          \tag{14}
+\]
+The scalar equation follows by multiplying the eigenvector equation by the inverse and taking the inner product with $\psi$. At the origin its right side has $E$-derivative one. A geometric series gives the expansion. Thus the first coefficient is the normalized signed count and the second is minus the variance of the exchange observable.
+
+\pg{12. The two ties and an exact finite comparison}{examples}
+
+The maximization of $b_8$ selects the smallest possible first coefficient in (14). For $g>0$ the next coefficient resolves both exceptional ties.
+\[
+\begin{array}{clrrr}
+\toprule
+ n&\text{configuration}&m_1&m_2&[g^2]E_S\\\midrule
+ 4&\text{one star}&-1/3&1/9&0\\
+ 4&\text{Hadamard}&-1/3&5/9&-4/9\\
+ 35&\text{one star}&-1/35&11/35&-384/1225\\
+ 35&\text{two stars}&-1/35&65/357&-11324/62475\\\bottomrule
+\end{array}
+\]
+The Hadamard counts are $(24,32,48)$ with $D=12$, from four distinct even column types. The other entries follow from (5). Since there are finitely many signings at a fixed size, the unique minimizer up to symmetry for all sufficiently small positive $g$ is the Hadamard signing at 4 and the one-star signing at 35.
+
+\smh{A calculation away from zero.} For $n=88$ we have $k=26$, $q_0=0$. The advantage of $\sat_{88}(26)$ over $\sat_{88}(27)$ is only 20 negative 8-cycles by (8). For the actual eigenvalue the order changes.
+\[
+\begin{array}{c|cccc}
+ 88^2g &1&2&3&10\\\hline
+ \text{smaller energy among these two, given by }Y&26&27&27&27
+\end{array}
+\]
+These are pairwise comparisons at finite $n$. The global result below is asymptotic.
+
+Apply the following polynomial to the identity delta function on $S_4$.
+\[
+       \prod_{j\in\{-3,-1,0,1,3\}}(3\CX-jI)=0 .
+\]
+The verification there suffices because all delta functions are translates. At $\lambda=j/3$ evaluate the spectral weight using the Lagrange polynomial that is one at $\lambda$ and zero at the other four eigenvalues. This is the Kronecker delta in a spectral basis.
+
+Moments of orders zero through four suffice. The code sums ordered words of four column types with their falling-factorial multiplicities. The scalar function in (14) is then a sum of five fractions. It increases strictly on $[-g,g]$ for $0<g<1/2$, an interval containing the ground energy by the norm bound. Rational bisection for 90 steps gives disjoint intervals in all four comparisons.
+
+\pg{13. Why optimization of the full energy is possible}{stability}
+
+For $g>0$ minimize the rescaled energy
+\[
+ \Jg=\frac{3(n)_4}{n^4}\frac{E_S(g)}g,\qquad
+ \Jg\big|_{g=0}=F/n^4.
+\]
+All statements below about the optimizer compare signings of the same size. In particular, limits as $g$ decreases allow $n$ to change.
+
+\begin{lemma}
+If $n\to\infty$, $g\to0^+$, every global minimizer eventually has the form $\sat_n(Y)$ with $Y/n\to\al$. For bounded $ng$ we have $Y=\al n+O(1)$.
+\end{lemma}
+
+\smh{Smooth dependence.} Put $s=1/n$. Every fixed moment is a sum over four-letter words in the eight types. A type of proportion $u$ occurring $j$ times contributes $\prod_{i=0}^{j-1}(u-is)$ and the common denominator is $\prod_{i=0}^3(1-is)$. The spectral weights on page 12 therefore extend analytically near the simplex for small $s$. They sum to one by the falling-factorial identity. Equation (14) and compactness give a common analytic neighborhood at $g=s=0$ and uniform bounds for each fixed derivative. The quotient at $g=0$ has a removable singularity. This justifies differentiating the expansions, even near a missing type.
+
+\smh{Excluding extra types.} The leading objective is $e_2(Z)=-G$ from page 5. Near a limiting maximum of $G$ assume $T=(\pm x,0,0)$ at that maximum. Transferring mass from an unused first-group type to an active one increases $G$ at rate $8xy^2$. In the second group a move to the singleton changes two coordinates of $U$. Since $\partial G/\partial U_i=2U_i(Z_j+Z_k)$, the least such rate is $4y(x^2-4y^2)>0$ at $y=\al$. This uses $x>2y$. The strict signs persist on a neighborhood for the negative rescaled energy. One column is a step of size $1/n$, so any extra type would allow improvement. Page 5 and uniform convergence put every minimizer in these neighborhoods.
+
+With the support fixed, the difference of the two star sizes divided by $n$ is a symmetric coordinate up to sign. At zero its quadratic coefficient is $\delta>0$ by (9). Local strict convexity makes the nearest feasible split optimal. As a function of $y$ the second derivative tends locally to $P''(y)>0$ near $\al$. The first derivative at $\al$ is $O(s+g)$ on either parity lattice. Comparison with its nearest lattice point gives the claimed localization.
+
+\pg{14. The difference between the two largest counts}{gap}
+
+For large $n$ let $\Delta_n$ be the largest $b_8$ minus the next distinct attainable value. There are two useful scales.
+
+\begin{theorem}
+Over uniformly sampled integers $n$ up to $N$ as $N\to\infty$, $\Delta_n/n^2$ converges in distribution to the following mixture, with $U$ uniform on $[0,1]$. The lower scale is
+\[
+\begin{array}{c|c}
+ \text{weight}&\text{value}\\\hline
+ (1+\delta/A_*)/2 &\min\{(A_*+\delta)U/2,2\delta\}\\
+ (1-\delta/A_*)/2 &(A_*-\delta)U/2
+\end{array}
+ \qquad
+ \liminf_{n\to\infty}\frac{\Delta_n}{n}=2(4\al-1).
+\]
+\end{theorem}
+
+\smh{Why a third shape does not intervene.} Adjacent balanced splits give an alternative within $O(n^2)$ cycles by (9). Any competitor that close must converge to the same set of limiting profiles. The transfer bounds on page 13 improve a spare type by at least a constant times $n^3$ in the unscaled count. Thus there are no spare types. Equation (6) shows that an unbalanced split loses at least $(2\delta+o(1))n^2$ cycles relative to the balanced split at its $Y$. For either split, strict convexity confines a rival within $O(1)$ columns of $z=\al n$.
+
+Inside a winning cell in (10), let $u$ be the distance from the center $z+\kappa$ to the winning integer. For sign $+$ on the even split and $-$ on the odd split, the nearest opposite-parity rival costs
+\[
+ \frac12(A_*\pm\delta-2A_*u)n^2+O(n).
+\]
+A same-parity shift of two costs more. For an even split the nearest unbalanced split costs $(2\delta+o(1))n^2$, while for an odd split its cost is $(4\delta+o(1))n^2$.
+
+Consequently the even-split law has a point mass $(A_*-3\delta)/(2A_*)$ in the mixture at $2\delta$. The odd-split interval is unaffected. The distances are uniform in each half-cell by the argument on page 9. This proves the distributional claim, including the loss from changing only the split. The smaller scale is proved on the next page.
+
+\pg{15. The small gap and the displacement at order 1/n}{scaleone}
+
+\smh{Proof of the lower scale.} If $\Delta_n=O(n)$ along a subsequence, (10) forces the two closest decisions to approach a cell boundary. Each boundary has fractional part $\tau_0$ or $\tau_1$ in the coordinate $\al n$, strictly between zero and one. The two rivals are therefore $k,k+1$. Their exact difference in negative counts is $2|H_e(k)|$. Formula (8) forces $q=q_e(n,k)$ to be bounded. Take constant $e,q$ along a further subsequence. Then
+\[
+ \frac{H_e(k)}n\longrightarrow
+ \lambda_e(q)=
+ \begin{cases}
+   (q+4)\al-1 & e=0,\\
+   (q-3)\al+1 & e=1.
+ \end{cases}                                                    \tag{15}
+\]
+Excluding the four impossible pairs on page 10 gives $|\lambda_e(q)|\ge4\al-1$. Equality is attained with $e=0,q=0$ infinitely often. Start at $(n,k)=(88,26)$ and use $B^4$ in (12). The floor condition follows for large $n$ since $k-\al n\to-\tau_0$. This proves the lower scale.
+
+\smh{The derivative that moves the optimum.} On the balanced family define $m(y)=P(y)/3$ and $w(y)=\lim m_2$ as $s\to0$. From (5) and (13),
+\[
+ w(y)=\frac{2-2y+2y^2+6y^3+y^4}{9},\qquad
+ c(y)=m(y)^2-w(y),\qquad d=-c'(\al)=\frac{19-5\rt}{9}>0.
+\]
+The leading minimizer at a small fixed $g>0$ moves to $y(g)=\al+\theta g+O(g^2)$, where
+\[
+ \theta=\frac{3d}{2A_*}=\frac16-\frac{\rt}{39}.
+\]
+Indeed at $s=0$ the rescaled objective is $P(y)+3g c(y)+O(g^2)$. Its nearby stationary point is unique by the implicit function theorem. The strict transfer and convexity arguments persist for sufficiently small $g$. Compactness outside the limiting neighborhoods keeps this minimizer global there.
+
+\smh{A coupling of size $T/n$.} For any fixed $T>0$, comparing the full energies at $g=T/n$ gives the same quadratic costs as (10) with center $z+\kappa+\theta T$. The error remains $O_T(1/n)$ after removal of common terms. The coefficient at order $s$ is now $Q+3Tc$. Terms involving the split enter first via $\delta\epsilon$ at order $s^2$, since the exchange measurements are even in the signed size difference.
+
+\pg{16. How often the answer changes}{frequency}
+
+Call a size changed if the signing maximizing $b_8$ no longer minimizes $E_S(g)$, counting $n\ge37$. Ties at the perturbed optimum do not count as changes while the old optimum remains a minimizer. Put $a_+=\max(a,0)$.
+
+\begin{theorem}
+At $g=T/n$ with fixed $T>0$, the natural density of changed sizes is
+\[
+ 1-\tfrac12\left\{(1+\delta/A_*-\theta T)_+
+                   +(1-\delta/A_*-\theta T)_+\right\}.         \tag{16}
+\]
+The density of unequal splits is still (11), regardless of how ties are resolved.
+\end{theorem}
+
+Indeed, in each period there is one cell of each of the two lengths in (16). Its intersection with itself after translation has length equal to the positive part of its length minus the displacement. The comparison is with the same integer, so translation by a full period counts as a change. The uniform distribution argument on page 9 applies equally to the translated centers. The two boundary sets have measure zero.
+
+\begin{theorem}
+At $g=T/n^2$ with fixed $T>0$, the changed sizes have density zero. More precisely, put $T_*=\rt-1$.
+\begin{itemize}\setlength\itemsep{2pt}
+ \item If $T<T_*$, the old maximizer is the unique minimizing class for all sufficiently large $n$.
+ \item If $T\ge T_*$, infinitely many sizes change. The number through $N$ is $c(T)\log N+O_T(1)$, with $c(T_*)=6/\log(\beta^4)$.
+\end{itemize}
+Here $\beta=18+5\rt$. At each changed size, apart from finitely many, the new choice is $\sat_n(k+1)$ in place of $\sat_n(k)$.
+\end{theorem}
+
+\smh{Localization.} Under this smaller perturbation the displacement is $O(1/n)$ in column units. By the lemma on page 13 and the strict quadratic costs, any change or tie must involve two neighboring integers at distance $O_T(1/n)$ from a decision boundary in phase. Those integers are $k,k+1$. Equations (8)--(10) give $H_e(k)=O_T(n)$, so $q$ stays bounded. These observations reduce the proof to finitely many fixed pairs $e,q$.
+
+\pg{17. The exact threshold, including its endpoint}{scaletwo}
+
+Write $\Delta$ for the value at $k+1$ minus that at $k$. Along any of these bounded pairs, (12) gives $k=\al n-\tau_e+O_T(n^{-1})$. In (8) write
+\[
+ H_e(k)=n\lambda_e(q)+h_e(q)+O_T(n^{-1}),\quad
+ h_0(q)=2-(q+4)(\tau_0+2),\quad h_1(q)=-2-(q-3)(\tau_1+1).
+\]
+For $g=T/n^2$ the difference of the rescaled energies is
+\[
+ \boxed{\displaystyle
+ \Delta\Jg=\frac{4\lambda_e(q)-3dT}{n^3}
+        +\frac{4h_e(q)+TB_e}{n^4}+O_T(n^{-5}),}                \tag{17}
+\]
+where
+\[
+ B_0=203/3-721\rt/39,\qquad B_1=211/3-737\rt/39.
+\]
+
+\smh{Keeping the parity correction.} Put $D_s=(1-s)(1-2s)(1-3s)$. The difference of $3D_s m_1^2$ is $O_T(s^3)$ by (8). The remaining linear coefficient of $g$ in $\Jg$ is $-3D_s m_2$. By (5) and (13) it expands as
+\[
+ L_0(y)+sL_1(y)+s^2\{L_2(y)+\epsilon R(y)\}+O(s^3),
+\]
+with $L_0=-3w$, $L_1=(26y^3+32y^2-22y+18)/3$ and $R(y)=2y^2/3+2y-2$. Thus
+\[
+ B_e=(1/2-\tau_e)L_0''(\al)+L_1'(\al)+(1-2e)R(\al).
+\]
+Here $L_0'(\al)=-3d$, $L_0''(\al)=-16/3$, $R(\al)=-4/3$. Higher powers of $g$ contribute $O_T(s^5)$ to the difference by the smooth dependence and symmetry on page 13. This proves (17).
+
+A negative $\lambda_e(q)$ stays on the same side. Among positive possibilities the smallest is $4\al-1$ at $e=q=0$. For $e=1$ the first possible nonnegative $q$ is 2. Consequently
+\[
+       T_*=\frac{4(4\al-1)}{3d}=\rt-1.
+\]
+At equality the second numerator for $(0,0)$ is $-236+736\rt/13<0$. The change therefore occurs even at the endpoint.
+
+\pg{18. Counting every exceptional sequence}{count}
+
+For $T>0$ keep the pairs with $e=0,q\ge0$ or $e=1,q\ge2$ that satisfy
+\[
+ \begin{array}{ll}
+ T\ge4\lambda_0(q)/(3d)&(e=0),\\
+ T>4\lambda_1(q)/(3d)&(e=1).
+ \end{array}                                                     \tag{18}
+\]
+There are finitely many. To check the endpoint conventions in (18), substitute $T=4\lambda_e(q)/(3d)$ in the second numerator of (17). For $e=0$ it is negative at zero and has negative slope. For $e=1$ it is positive at two and has positive slope. These four strict signs follow already from $3.60555<\rt<3.60556$.
+
+Let $m_e(q)$ count the sequences for (12) with this pair. To compute it put $D=D_e(q)$ and take all integers $u,v\ge0$ satisfying
+\[
+ |u^2-13v^2|=|D|,\qquad
+ \sqrt{|D|}\le u+v\rt<\beta\sqrt{|D|}.
+\]
+Try powers $B^j$ with $j=0,1,2,3$, retaining the prescribed norm $D$, integrality of $n,k$ and parity $e$. Each passing triple $(u,v,j)$ gives one orbit under $B^4$. The floor condition is automatic eventually by (12). Conversely inverse steps reduce any large solution uniquely to the displayed interval. It suffices to try $v<6(\lfloor\sqrt{|D|}\rfloor+1)$ by conjugation. For nonnegative coordinates the upper bound on $u+v\rt$ is equivalent to at least one inverse coordinate being negative.
+
+Each orbit contributes $\log N/\log(\beta^4)+O_{e,q}(1)$ sizes. Two retained sequences cannot overlap at a sufficiently large size, since $n$ determines $k,e,q$ and hence $U,V$. Thus
+\[
+                    c(T)=\frac{\sum_{(18)}m_e(q)}{\log(\beta^4)}.
+\]
+At $T=T_*$ only $(0,0)$ occurs. For $D=-192$ the six reduced triples are
+\[
+ (4,4,0),(20,4,3),(32,8,1),(56,16,0),(100,28,2),(188,52,1).
+\]
+The corresponding first sizes at least 37 are $1193764,61916,88,7367048,10036,524$. The theorem is asymptotic. It does not assert that the first size in each orbit already obeys (18). This proves the statement on page 16.
+
+\pg{19. Reproduction, context and attribution}{verification}
+
+\smh{What depends on computation.} Run \file{python -B eight_max.py} in the directory containing \file{exchange_pairs.py}, using Python 3.10 or later with assertions enabled. The expected transcript is \file{eight_max.txt}. No external package is needed.
+\begin{itemize}\setlength\itemsep{3pt}
+\item \file{certificate} expands the 35 quartics in the 23 cones on page 7. The keys use base 8 for individual exponents. No exponent in a retained monomial can exceed four. Each integer sign is checked directly.
+\item \file{finite} retains all optimum sorted profiles through 61. This calculation and the preceding certificate establish the size-uniform claims of Theorem 1. The analytic limiting proof does not use them.
+\item \file{small} independently counts simple cycles and disjoint pairs for all 1,122 multiplicity profiles with four or five columns. It also tests (5) on all two-star parameters through 17 columns.
+\item \file{rounding} checks choices through one million. \file{norm_checks} enumerates the reduced triples and checks the first five permitted iterations of each orbit in the two tables. The proof for all iterates is on pages 10 and 18.
+\item \file{quantum} computes the moments as finite sums over words and verifies the ties and the rational eigenvalue comparisons. The asymptotic threshold follows from (17), without numerical eigenvalue extrapolation.
+\end{itemize}
+
+\smh{Relation to earlier work.} The column coordinates, rearrangement and limiting curve were already in the project atlas. This note selects the exact maximizing integer, proves the classification of all attaining signings, and studies an associated exchange observable. The four-row problem gives an extremum in Question 7.1 of Zaslavsky's collection. For more than four columns it lies outside the Hamiltonian hypothesis of Conjecture 6.1.
+\reference{https://doi.org/10.1016/j.akcej.2018.01.011}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Sections 6 and 7.}
+\reference{https://doi.org/10.26493/1855-3974.1605.43F}{A. Schaefer and T. Zaslavsky, The dimension of the negative cycle vectors of signed graphs.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/58a7c275ce3f6ef3f32ad6cd24b96baf9774eeb5/research/fiber-rectangle/negative-cycles/atlas/reports/limit.tex}{Project atlas, Sections 6.1--6.21. See also k4.tex, Sections 1--2, and packing\_spectrum.pdf.}
+
+\smh{Credit.} Yuta Shibahara proposed the Kronecker-delta and standard-basis steps of the dimension argument and asked to pursue the four-row case and the search for relations among arithmetic, quantum perturbation theory and signed cycles. These subsequent derivations and checks were developed with AI assistance. See \file{../ORIGINS.md}. The model is a finite mathematical construction. No experimental implementation, priority, peer review or Lean verification is claimed.
+\end{document}

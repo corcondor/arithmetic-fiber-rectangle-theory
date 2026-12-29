@@ -187,6 +187,12 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 [完全二部グラフでの最大化](hamilton/bip_tours.md)も、この提案から AI の補助を受けて進めた後続の導出です。既知の巡回置換のスペクトルを使う部分は[3〜4頁](hamilton/bip_tours.pdf#page=3)で指標の直交性から書き直しました。奇数で小さいサイズに使う完全1因子分解は文献の結果です。大きい奇数では、最初の直交成分の係数表に対する算術的な長方形の差分を二乗して重みとし、ランダムな二分割のもとで二つの特異値の積を評価しました。符号を変える長方形と、射影後の実数表に取る混合差分を区別しています。
 
+## 4行の最大値と算術的な境界
+
+柴原が提案した「算術との対応を量子力学の摂動論で調べる」という方向を、[4行の負8閉路](hamilton/eight_max.md)で追いました。符号表の型と極限曲線は[先行稿](atlas/reports/limit.tex)にありました。今回、整数の選び方を厳密に決める過程で、極限に基づく近似が外れる列数がペル方程式の六つの解列になることが分かりました。
+
+4行を巡回させる交換では、固有値上でクロネッカーのデルタを作ると基底エネルギーの計算が五つの重みに帰着します。一次で同点になる場合と、一次の差が僅かで二次以降が順位を動かす場合を区別しました。交換の強さを $T/n^2$ としたとき、列数を増やして無限に多くの逆転が起きる境界を調べると再びペル方程式が現れます。最適な表の分類、有限の証明書、交換の模型、境界の計算と実装には AI が参加しました。これは問7.1で特定の長さを最大化する問題に属し、予想6.1を扱う箇所と区別しました。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

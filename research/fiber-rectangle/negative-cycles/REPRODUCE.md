@@ -16,14 +16,14 @@ python -B check.py --python
 | コマンド | 照合内容 |
 | --- | --- |
 | `python -B check.py --python` | 木、直交性、頂点の摂動、長方形、ハミルトン閉路の位相、二辺交換、偏り、横磁場の計8本。HTML 内の入力と JSON の一致も調べます。 |
-| `python -B check.py --page` | Node.js の標準機能で [14例の HTML](hamilton/interference.html) の計算を簡略化した DOM 上で実行します。さらに[確率と横磁場を比較する HTML](hamilton/20261229-tour-ising.html) の確率1,002点、横磁場800点と操作ボタンを検査します。[微分階数を選ぶ HTML](hamilton/20261229-critical-orders.html) の全176マスとボタンを調べ、Python で528個の表示値の有効数字8桁を再計算します。ブラウザの描画の比較は含みません。 |
+| `python -B check.py --page` | Node.js の標準機能で [14例の HTML](hamilton/interference.html) の計算を簡略化した DOM 上で実行します。さらに[確率と横磁場を比較する HTML](hamilton/20261229-tour-ising.html) の確率1,002点、横磁場800点と操作ボタンを検査します。[微分階数を選ぶ HTML](hamilton/20261229-critical-orders.html) の全176マスとボタンを調べ、Python で528個の表示値の有効数字8桁を再計算します。[負8閉路のHTML](hamilton/20261229-eight-cycle.html)は6例の操作、948配置の一次・二次係数、丸めの例外と順位の逆転を検査します。ブラウザの描画の比較は含みません。 |
 | `python -B check.py --numeric` | NumPy を使用。識別確率の CSV 145行と225行を一時フォルダで再生成。識別列は厳密一致、数値は絶対・相対許容誤差を各 $2\times10^{-8}$ として照合します。 |
 | `python -B check.py --locality` | [4辺・6辺の検査と最低二準位の差](hamilton/locality.md)。標準ライブラリで348指標の有理数、二つの基底と全四角形、完全グラフ14頂点・二重星19頂点までの次数分布を確認します。 |
 | `python -B check.py --higher` | [初差15・19・20次の検算](ising/higher.md)は標準ライブラリで実行できます。二元行列の分類、巡回と有理数の積分、三次元部分空間、24種類の和の独立な検査、512頂点の構成の計5本。環境により数分から十数分程度かかります。 |
 | `python -B check.py --readout` | 局所度数からの復元、長方形の相殺と7次のエネルギー、131頂点の8閉路までを2本の計算で照合します。閉路計算には NumPy が必要です。 |
 | `python -B check.py --spin` | [横磁場イジング模型](ising/README.md)の5本。辺と頂点の係数、木と道の交換、連結偶グラフの生成、各頂点数の最難例をオイラー巡回から別計算します。標準ライブラリだけで動きます。 |
 | `python -B check.py --orbits` | [同型類の平均と有限位相](hamilton/orbit_signs.md)の4本。7頂点までの443種類のハミルトングラフと連結な台の2因子、6種類の群、3〜7ブロックの環で軌道数と二乗平均などを検査。標準ライブラリで動きます。 |
-| `python -B check.py --matching` | [偶数の最大値](hamilton/even_tours.md)、[長方形の同時交換](hamilton/rect_orders.md)、[四行の二次応答](hamilton/exchange_pairs.md)、[閉路の組の復元](hamilton/packing_spectrum.md)、[完全二部グラフの最大値](hamilton/bip_tours.md)を検査します。小さい全例、完全マッチングの射影、有理数でのエネルギー差、整数表のローラン係数、12,705個の列型表と、固有値からの復元、二部グラフの有限部分と外積指標の直交性を照合します。Python 3.10以上の標準ライブラリを使います。 |
+| `python -B check.py --matching` | [偶数の最大値](hamilton/even_tours.md)、[長方形の同時交換](hamilton/rect_orders.md)、[四行の二次応答](hamilton/exchange_pairs.md)、[閉路の組の復元](hamilton/packing_spectrum.md)、[完全二部グラフの最大値](hamilton/bip_tours.md)、[4行の負8閉路の最大値](hamilton/eight_max.md)を検査します。小さい全例、完全マッチングの射影、有理数でのエネルギー差、整数表のローラン係数、12,705個の列型表と、固有値からの復元、二部グラフの有限部分と外積指標の直交性を照合します。4行の最大値では分割の組14,539,720件と係数57,750個を検査し、100万列まで丸めの例外を確認します。Python 3.10以上の標準ライブラリを使います。 |
 | `python -B check.py --odd-total` | [奇数頂点の総数](hamilton/odd_total.md)の証明で用いた3・5・7・9頂点の全検査と、マッチングの固有値、分散、四点の不等式に関する補助検査を行います。Python 3.10以上の標準ライブラリを使います。11頂点以上の証明は列挙に依存しません。 |
 | `python -B check.py --long-cycles` | [長い閉路と頂点の度数表](hamilton/longcycles.md)。長方形、トレース、固定長の反例、[短い閉路の本数を一致させる構成](hamilton/starcuts.md)、[条件付きグラフの辺ごとの符号確率](hamilton/biaslaw.md)、[負閉路総数に関する道と端点の恒等式](hamilton/total_paths.py)、[8辺までの閉路長別の極値と極限区間](hamilton/lengths.md)を照合します。Python 3.10 以上の標準ライブラリを使います。 |
 | `python -B check.py --response` | [臨界値の微分](hamilton/response.md)。円分体の計算、スピン行列、総長30までの486,676区間を検査します。差の下限の証明に使う低い階数の比較、6〜511階の17,742件と512階以上を扱う8区間の判定、微分値670件とテイラー係数68件の復元も再計算します。Python の標準ライブラリで動作します。 |

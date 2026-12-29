@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>負8閉路を最大にする配置は、摂動でどう変わるか</title>
+<style>
+:root{--paper:#faf9f6;--ink:#191918;--dim:#50504e;--line:#d7d6d2;--red:#d63a2f;--blue:#2990da;--mono:"Ubuntu Mono",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 "Ubuntu Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:25px 30px 35px}header{border-top:3px solid;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:18px;flex-wrap:wrap}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.45;margin:4px 0;letter-spacing:.01em}h2{font-size:19px;line-height:1.45;margin:0 0 10px}p{margin:6px 0 10px}
+.eyebrow{letter-spacing:.11em;font-size:12px;font-weight:700}nav,.note,.eyebrow,figcaption,aside,footer{color:var(--dim);font-size:13px}
+nav,.choices,.inputs{display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px}
+a{color:inherit;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:4px}
+.mb-lede{max-width:61em;margin:10px 0 17px}.box,figure,details{padding:18px 20px;background:white;border:1px solid var(--ink);border-radius:14px;margin:0}
+aside{margin:6px 0 17px;display:flex;gap:8px 20px;flex-wrap:wrap}
+button,input{font:inherit;color:inherit}button,input[type=number]{border-radius:8px;border:1px solid #777;background:white;padding:6px 12px;min-height:40px}
+button{cursor:pointer;font-weight:600}button[aria-pressed=true],button:hover{background:var(--ink);color:white;border-color:var(--ink)}:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+input[type=number]{max-width:148px;margin:0 6px;font-family:var(--mono);font-size:18px}.inputs{margin:14px 0 4px;gap:12px 24px}input[type=range]{width:100%;min-width:120px;accent-color:var(--ink);margin:6px 0}
+.drag{flex:1;min-width:215px}.drag label{display:flex;justify-content:space-between;align-items:baseline}.drag output{font:700 21px var(--mono)}
+#message{font-weight:700;margin:10px 0 2px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}
+article{min-width:0}.headline{font-size:clamp(17px,2vw,21px);font-weight:700;line-height:1.35;margin-bottom:5px}.num{font:700 clamp(16px,2.1vw,23px)/1.35 var(--mono);overflow-wrap:anywhere}
+dl{margin:6px 0 0;display:grid;grid-template-columns:auto minmax(85px,1fr);gap:4px 8px;font-size:14px}dd{margin:0;text-align:right;font-family:var(--mono);overflow-wrap:anywhere}
+.gridline{border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:8px}svg{display:block;width:100%;height:auto}
+#energy{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(224px,1fr);align-items:center;gap:20px;margin:14px 0}.call{border-left:3px solid var(--ink);padding:7px 0 7px 16px}#gap{font:700 18px var(--mono)}
+summary{font-weight:700;cursor:pointer}details p{max-width:62em}footer{margin-top:15px}.warning{border:2px solid #333;padding:3px 10px}
+@media(max-width:760px){main{padding:16px 14px}.box,figure,details{padding:14px}.columns,#energy{grid-template-columns:minmax(0,1fr);gap:12px}.choices{gap:7px}button{font-size:13px;padding:6px 10px}.drag{flex-basis:100%}.num{font-size:17px}#gap{font-size:16px}header{padding-top:12px}}
+@media print{.choices,nav,input[type=range]{display:none}.box,figure,article,details{break-inside:avoid}body{font-size:12px}.columns{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body><main class="mb-page">
+<header><div><div class="eyebrow">符号付きグラフの実験　03　完全二部グラフ</div>
+<h1>負8閉路が多い方が、エネルギーも低いか</h1></div>
+<nav class="mb-toc"><a href="#choose">列の選択</a><a href="#energy">順位の変化</a><a href="#method">計算の仕組み</a><a href="eight_max.pdf">証明19頁</a></nav></header>
+<p class="mb-lede">4行の符号表で、負8閉路の本数が最も多い配置を求めます。次に二つの配置について、4行の割り当てを入れ替える強さを変え、基底エネルギーを計算します。最初の88列の例では、強さを1から2に変えると順位が逆転します。</p>
+<div class="mb-wrap">
+<aside class="mb-glossary"><span><b>負8閉路</b>　行と列を交互に4個ずつ通り、負辺を奇数本使う単純閉路。</span><span><b>基底エネルギー</b>　その符号配置で作る行列の最小固有値。</span></aside>
+<section class="box" id="choose">
+<h2>列数と摂動の強さを選ぶ</h2>
+<div class="choices">
+<button data-n="35">35列の同点</button><button data-n="37">37列の切替</button>
+<button data-n="88">88列の逆転</button><button data-n="173">173列の丸め</button>
+<button data-n="6109">6,109列</button><button data-n="10036">10,036列</button>
+</div>
+<div class="inputs">
+<label>列数 <i>n</i><input type="number" id="size" inputmode="numeric" value="88" min="35" max="3000000" step="1" required>列</label>
+<div class="drag"><label for="scale">摂動の強さ　<i>T</i> = <i>n</i>²<i>g</i> <output id="level" for="scale">1.0</output></label>
+<input type="range" id="scale" min="0" max="120" step="1" value="10" aria-label="摂動の強さ T"></div>
+<button id="one">1にする</button><button id="two">2にする</button>
+</div>
+<p class="note">35〜3,000,000列。摂動係数 <i>g</i> は、ここで選んだ強さ <i>T</i> を列数の2乗で割ったものです。</p>
+<p id="err" class="warning" role="alert" hidden></p>
+<div id="message" aria-live="polite"></div><p id="phase" class="note"></p>
+</section>
+<div id="values">
+<div class="columns"><article class="box" id="first"></article><article class="box" id="second"></article></div>
+<p class="note">白は正、黒は負。左から全て正の列、第1行だけ負の列、第2行だけ負の列をまとめて描いています。薄い縦線は列型の境目です。各帯の幅は列数に比例します。</p>
+<figure class="mb-figure" id="energy">
+<div class="mb-figure-frame"><div id="curve"></div><figcaption>横軸は強さ <i>T</i>、縦軸は差 <i>n</i>³(<i>E</i>ᴮ − <i>E</i>ᴬ) / <i>g</i>。正ならA、負ならBの方が低くなります。赤い点は選択値です。</figcaption></div>
+<div class="call" aria-live="polite"><h2 id="result"></h2><div id="gap"></div><p id="meaning"></p>
+<p class="note">比較は表示した2配置に限ります。全符号配置での最大が確定しているのは負8閉路の本数です。強さ0の表示には、エネルギーを <i>g</i> で割った右極限を使います。</p></div></figure>
+</div>
+<details id="method">
+<summary>候補の選び方と計算の仕組み</summary>
+<p>35列は二つの最大配置、36列は最大の星と全て正の列が11本の例を比べます。37列以上では、(√13 − 3)<i>n</i> / 2 の切り下げを <i>k</i> として、全て正の列が <i>k</i> 本か、1本多いかを選びます。残りを二つの行へできるだけ均等に分けます。切り下げと本数の判定は整数演算です。</p>
+<p>交換の前の状態では、各行に異なる列を割り当てます。四つの交点の符号積を振幅の符号とし、全ての割り当てを等しい大きさで重ね合わせます。この状態への射影を単位行列から引いたものに、6通りの巡回交換の平均を <i>g</i> 倍して足します。</p>
+<p>一次係数は閉路の符号の平均、二次係数は交換演算子の分散に負号を付けた値です。このページでは五つの固有値に対する重みも求め、固有値方程式を有理数の区間で解きます。一次と二次で打ち切らずに順位を決めます。曲線は31点を結んだ表示用の近似です。現在の判定は選んだ強さで個別に計算します。</p>
+<p>無限に続く例外が初めて現れる境界は <i>T</i> = √13 − 1 です。この値は十分大きい列数での結果です。有限の88列で逆転が起きる値は異なります。<a href="eight_max.pdf#page=16">証明の16〜18頁</a>と<a href="eight_max.py">独立の検算</a>を参照してください。</p>
+</details>
+<footer>2026年12月29日　柴原勇太の問題提起に基づく研究稿。導出・検算・実装にAIを使用。未査読。外部通信は行いません。</footer>
+</div></main>
+<script>
+"use strict";
+// The eigenvalues below are those of six times the exchange average.
+const EV = [-6,-2,0,2,6];
+const PREC = 1n<<112n;
+const fmt = v => v.toLocaleString("ja-JP");
+function isqrt(v){
+  if (v<2n) return v;
+  let x=v, y=(x+1n)/2n;
+  while (y<x){x=y;y=(x+v/x)/2n}
+  return x;
+}
+function permutations(a){
+  return a.length ? a.flatMap((u,i)=>permutations(a.filter((_,k)=>k!==i)).map(b=>[u,...b])) : [[]];
+}
+function spectralTable(){
+  const cycles=permutations([1,2,3]).map(a=>{
+    const p=[0,...a]; return [0,1,2,3].map(i=>p[(p.indexOf(i)+1)%4]);
+  });
+  const words=Array.from({length:81},(_,i)=>[0,1,2,3].map(j=>Math.floor(i/3**j)%3));
+  const f=words.map(w=>(w[0]===1?-1:1)*(w[1]===2?-1:1));
+  const neighbors=words.map(w=>cycles.map(c=>c.reduce((a,x,j)=>a+w[x]*3**j,0)));
+  // The common denominator 2304 clears each of the five Lagrange polynomials.
+  const proj=EV.map(lambda=>{
+    let h=f.slice(), den=1;
+    for (const mu of EV) if (mu!==lambda){
+      den*=lambda-mu;
+      h=h.map((v,k)=>neighbors[k].reduce((s,i)=>s+h[i],0)-mu*v);
+    }
+    return h.map((v,i)=>BigInt(f[i]*v*(2304/den)));
+  });
+  return words.map((w,i)=>({w,co:proj.map(a=>a[i])}));
+}
+const spectral=spectralTable();
+function signing(n,y,a){
+  const x=n-y,b=x-a,p=a*b;
+  const b8=6n*(n-2n)*(n-3n)*x*y+8n*p*(n*n-4n*n+5n-(2n*n-5n)*y-p);
+  const all=3n*n*(n-1n)*(n-2n)*(n-3n);
+  const w=EV.map(()=>0n);
+  for (const row of spectral){
+    const m=[y,a,b];let f=1n;
+    for (const j of row.w){f*=m[j];m[j]--}
+    row.co.forEach((v,i)=>{w[i]+=f*v});
+  }
+  const sum=w.reduce((a,b)=>a+b,0n);
+  const num=w.reduce((a,b,i)=>a+b*BigInt(EV[i]),0n);
+  const mm=w.reduce((a,b,i)=>a+b*BigInt(EV[i]**2),0n);
+  if (sum!==768n*all || w.some(v=>v<0n) || num*all!==6n*sum*(all-2n*b8))
+    throw Error("spectral identity");
+  return {n,x,y,a,b,b8,all,w,sum,m1:Number(num)/Number(6n*sum),
+          m2:Number(num*num-mm*sum)/Number(36n*sum*sum)};
+}
+function pair(n){
+  if (n<=36n) return {A:signing(n,n/2n,(n+1n)/2n),B:signing(n,11n,(n-10n)/2n)};
+  const k=(isqrt(13n*n*n)-3n*n)/2n, e=(n-k)%2n;
+  const q=k*k+(3n*n-12n)*k-n*n+(e?5n*n-2n:6n*n-12n);
+  const phase=13n*q+(e?-35n:48n)>0n ? k:k+1n;
+  const A=signing(n,k,(n-k+1n)/2n),B=signing(n,k+1n,(n-k)/2n);
+  if((q>=0n)!==(A.b8>B.b8) || A.b8===B.b8)throw Error("integer rule");
+  return {A,B,k,e,q,phase};
+}
+// Bound E/g by a dyadic interval of width 2^-112. T is slider/10.
+function ground(S,slider){
+  const t=BigInt(slider),base=60n*S.n*S.n*PREC;
+  let lo=-PREC, hi=PREC;
+  while(hi-lo>1n){
+    const mid=(lo+hi)>>1n;
+    // Clear the positive denominators in sum w_j*(6*mid/PREC-EV_j)/d_j.
+    let w=0n,den=1n;
+    for(let j=0;j<5;j++){
+      const r=6n*mid-BigInt(EV[j])*PREC, div=base-t*r;
+      w=w*div+S.w[j]*r*den;
+      den*=div;
+    }
+    if(w<0n) lo=mid; else hi=mid;
+  }
+  return lo;
+}
+function compare(p,t){
+  const d=ground(p.B,t)-ground(p.A,t), n=p.A.n;
+  const exactTie=t===0 && p.A.b8===p.B.b8;
+  const sign=exactTie?0:d>1n?1:d< -1n?-1:null;
+  return {sign,scaled:exactTie?0:Number(d*n*n*n)/Number(PREC)};
+}
+function samples(p){
+  return Array.from({length:31},(_,i)=>compare(p,4*i).scaled);
+}
+const el=id=>document.getElementById(id);
+function board(S,label){
+  const counts=[S.y,S.a,S.b], y=384*Number(S.y)/Number(S.n), x=384*Number(S.a+S.y)/Number(S.n);
+  const group=counts.map(v=>fmt(v)).join("、");
+  let st='<svg role="img" viewBox="0 0 388 62" aria-label="列型ごとの本数は'+group+'"><g transform="translate(2,3)">';
+  st+='<rect x="'+y+'" width="'+(x-y)+'" height="14" fill="#191918"/><rect x="'+x+'" y="14" width="'+(384-x)+'" height="14" fill="#191918"/>';
+  st+='<path d="M0 14H384M0 28H384M0 42H384M'+y+' 0V56M'+x+' 0V56" fill="none" stroke="#bbb"/>';
+  st+='<rect width="384" height="56" stroke="#191918" fill="none"/></g></svg>';
+  return '<div class="headline">'+label+'　全て正が'+fmt(S.y)+'列</div>'+st+
+    '<div class="note">各列型の本数　'+group+'</div>'+
+    '<div class="gridline"><div class="note">負8閉路の本数</div><div class="num">'+fmt(S.b8)+'</div></div>'+
+    '<dl><dt>負の割合</dt><dd>'+(Number(S.b8)*100/Number(S.all)).toFixed(7)+'%</dd>'+
+    '<dt>一次係数</dt><dd>'+S.m1.toFixed(10)+'</dd><dt>二次係数</dt><dd>'+S.m2.toFixed(10)+'</dd></dl>';
+}
+function approx(x,pr=5){return x===0?"0":Math.abs(x)<.0001||Math.abs(x)>100000?x.toExponential(pr):String(+x.toPrecision(pr))}
+function chart(c,t,d){
+  const x=z=>80+405*z/120;
+  const top=Math.max(0,...c,d), bottom=Math.min(0,...c,d);
+  const pad=.1*(top-bottom||1);
+  const y=v=>10+(top+pad-v)*190/(top-bottom+2*pad);
+  let s='<svg viewBox="0 0 510 235" role="img" aria-label="規格化したエネルギー差。強さ0で'+approx(c[0])+'、強さ12で'+approx(c[30])+'">';
+  s+='<g font-family="Consolas,monospace" font-size="13" fill="#454544">';
+  for(let i=0;i<=120;i+=20){
+    s+='<path d="M'+x(i)+' 10V200" stroke="#e5e5df"/><text x="'+x(i)+'" y="221" text-anchor="middle">'+i/10+'</text>';
+  }
+  const ticks=[0];if(y(0)-y(top)>22)ticks.push(top);if(y(bottom)-y(0)>22)ticks.push(bottom);
+  for (const r of ticks){
+    s+='<path d="M80 '+y(r)+'H485" stroke="'+(r===0?'#555':'#ddd')+'" stroke-dasharray="4 3"/><text x="72" y="'+(y(r)+4)+'" text-anchor="end">'+approx(r,3)+'</text>';
+  }
+  s+='<path d="M80 10V200H485" stroke="#555" fill="none"/><text x="498" y="221">T</text></g>';
+  s+='<polyline points="'+c.map((v,i)=>x(i*4)+','+y(v)).join(' ')+'" stroke="#191918" stroke-width="2.3" fill="none"/>';
+  return s+'<path d="M'+x(t)+' 200V'+y(d)+'" stroke="#d63a2f" stroke-dasharray="3 3"/><circle cx="'+x(t)+'" cy="'+y(d)+'" r="5" fill="#d63a2f" stroke="#fff" stroke-width="1.5"/></svg>';
+}
+let current,sample;
+function drawEnergy(){
+  const t=Number(el("scale").value);
+  el("level").textContent=(t/10).toFixed(1);
+  if(!current)return;
+  const cmp=compare(current,t), sign=cmp.sign;
+  const diff=current.A.b8-current.B.b8;
+  el("result").textContent=!t?"摂動なしでは両方とも0":sign===1?"Aのエネルギーが低い":sign===-1?"Bのエネルギーが低い":"現在の精度では未確定";
+  el("gap").textContent="差の換算値　"+approx(cmp.scaled,9);
+  el("meaning").textContent=!t?(diff===0n?"一次係数まで等しい例です。強さを少し上げると、二次係数の違いが現れます。":"右極限の順位は負8閉路の本数で決まります。"):sign===null?"二つの区間が重なっています。":diff===0n?"本数は同じです。二つの負の長方形を同時に選ぶ方法の数が、二次係数に効いています。":(sign===1)===(diff>0n)?"負8閉路が多い配置と一致します。":"負8閉路が少ない配置が、摂動を受けて有利になりました。";
+  el("curve").innerHTML=chart(sample,t,cmp.scaled);
+}
+const presets=Array.from(document.querySelectorAll("[data-n]"));
+function refresh(){
+  const raw=el("size").value;
+  const valid=/^[0-9]{1,7}$/.test(raw)&&Number(raw)>=35&&Number(raw)<=3000000;
+  el("values").hidden= !valid;
+  el("err").hidden=valid;
+  presets.forEach(p=>p.setAttribute("aria-pressed",valid&&p.dataset.n===raw?"true":"false"));
+  if(!valid){
+    current=null;el("err").textContent="列数には35から3000000までの整数を指定してください。";
+    el("message").textContent=el("phase").textContent="";return;
+  }
+  const n=BigInt(raw);current=pair(n);sample=samples(current);
+  const {A,B,phase,q,k}=current, diff=A.b8-B.b8, winner=diff>0n?A:B;
+  el("first").innerHTML=board(A,"A");
+  el("second").innerHTML=board(B,"B");
+  el("message").textContent=diff===0n?"AとBは同数で、どちらも負8閉路が最多です。":(diff>0n?"A":"B")+"が全配置の中で最多。もう一方より"+fmt(diff>0n?diff:-diff)+"本多くなります。";
+  el("phase").textContent=n===35n?"35列では1行に負辺を集めた星と、2行に分けた星が並びます。":n===36n?"36列では1行の星が最大。比較相手に2行に分けた一例を使っています。":
+      "整数判定は k = "+fmt(k)+"、q = "+fmt(q)+"。"+(q===0n?"q が0でも本数には差があります。":"")+
+      "極限だけを使う近似では全て正が"+fmt(phase)+"列。"+(phase===winner.y?"今回は整数判定と一致します。":"正解は"+fmt(winner.y)+"列で、丸めを誤る例です。");
+  drawEnergy();
+}
+presets.forEach(b=>b.addEventListener("click",()=>{el("size").value=b.dataset.n;el("scale").value="10";refresh()}));
+el("size").addEventListener("input",refresh);el("scale").addEventListener("input",drawEnergy);
+el("one").addEventListener("click",()=>{el("scale").value="10";drawEnergy()});
+el("two").addEventListener("click",()=>{el("scale").value="20";drawEnergy()});
+refresh();
+</script></body></html>

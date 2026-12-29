@@ -174,7 +174,7 @@ def main():
         compare(HAM, "fixed", PY + ["fixed.py"])
         compare(HAM, "chain", PY + ["chain.py"])
     if opt.matching or opt.all:
-        for name in ("even_tours", "rect_orders", "exchange_pairs", "packing_spectrum", "bip_tours"):
+        for name in ("even_tours", "rect_orders", "exchange_pairs", "packing_spectrum", "bip_tours", "eight_max"):
             compare(HAM, name, PY + [name + ".py"])
     if opt.odd_total or opt.all:
         for name in ("odd_small", "odd_identity"):
@@ -205,6 +205,7 @@ def main():
             compare(ISING, name, PY + [name + ".py"])
     if opt.page or opt.all:
         compare(HAM, "test_page", ["node", "test_page.cjs"])
+        compare(HAM, "test_eight", ["node", "test_eight.cjs"])
         compare(HAM, "test_chain", ["node", "test_chain.cjs"])
         compare(HAM, "test_response", ["node", "test_response.cjs"])
         compare(HAM, "response_page", PY + ["response_page.py"])
