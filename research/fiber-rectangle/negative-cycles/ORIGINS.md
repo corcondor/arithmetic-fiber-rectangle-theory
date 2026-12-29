@@ -165,6 +165,12 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 [長さごとに最適な形](hamilton/lengths.md)について、問題集の定理7.2の全長という記述と Schaefer–Zaslavsky の2019年掲載版638頁の限定を区別した。Popescu–Tomescu の固定した長さ・負辺数の場合と次数有界の場合は既存の成果である。今回の計算では、道の森の計数と指標による別の検算を組み合わせた。負辺7本での同点は、既存の星と三角形の置換を拡張したものと分かった。長さの境目、二つの係数による判定、極限区間と検算は、柴原の問題提起から進めた AI との共同作業である。
 
+## 奇数頂点の総数を全ての次数で比較する
+
+[Tomescu に帰される予想の続稿](hamilton/odd_total.md)では、符号を固定して完全マッチング上の関数を直交分解する。次元の問題で柴原が提案した、辺の符号を変えて平均しクロネッカーのデルタを得る方法とは、平均を取る集合が異なる。小さい場合の独立計算では柴原の提案の背景にあるウォルシュ指標を使い、最後の頂点への符号を一括で調べた。
+
+マッチングを二つ重ねる作用素の固有値には [Lindzey の補題4.7](https://arxiv.org/pdf/1409.2057#page=8)にある Diaconis–Lander の公式を使った。偶奇の閉路長を一つの内積で扱う計算、1辺を固定する分散の比較、四点上の二次形式とそれを使う補正、検算と文章化には AI が参加した。全奇数という主張は、予想6.1や先生の助言で短くなった木の証明とは別の成果である。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.
