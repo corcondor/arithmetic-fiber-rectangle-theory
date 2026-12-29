@@ -1,0 +1,20 @@
+row 1 nodes 15 upper millionths 204301 0 -3690 33
+row 2 nodes 20 upper millionths 131696 0 -1607 34
+row 3 nodes 1 upper millionths 37685 -21495 -3686 0
+row 4 nodes 20 upper millionths 260936 -17440 -7699 16
+row 5 nodes 14 upper millionths 302234 -36281 -2731 13
+expansion nodes 70
+degree interval 85 mu upper billionths 249997 gain lower billionths 1102
+degree interval 86 mu upper billionths 298061 gain lower billionths 1479
+degree interval 87 mu upper billionths 354007 gain lower billionths 1953
+degree interval 88 mu upper billionths 419115 gain lower billionths 2554
+degree interval 89 mu upper billionths 494649 gain lower billionths 3308
+final exponent margin after scaling by 2 delta 755 billionths
+exterior occupancy identities 56
+marked 4 states 9 tests 15 strict 15
+marked 5 states 243 tests 62 strict 62
+marked 6 states 19683 tests 189 strict 189
+deletion flow 3 hosts 1 coefficients 1
+deletion flow 4 hosts 10 coefficients 18
+deletion flow 5 hosts 218 coefficients 638
+deletion flow 6 hosts 10078 coefficients 44305

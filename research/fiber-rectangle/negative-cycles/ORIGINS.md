@@ -133,6 +133,12 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 出発点は柴原のクロネッカーのデルタと標準基底の二段階、量子力学の具体例、摂動論と算術との対応、予想6.1への応用の提案です。続稿での任意階の復元定理、差に正の下限がある階数の分類、高次での丸めによる復元、各証明と計算には AI が参加しました。[証明の第25節](hamilton/response.pdf#page=25)に出典と適用範囲を記しています。
 
+## 端点での重みと閉路の本数
+
+柴原が提案した標準基底の取り出し方と、符号積からクロネッカーのデルタを得る操作は、[予想6.1の十分条件を17/2にした稿](hamilton/half.md)で別々の役割を果たす。前者を使うと、道を閉じる辺を戻すたびに独立な座標が一つ得られる。後者を使うと、正負の偏りの二乗平均は閉路本数の逆数になる。
+
+今回の証明では、端点が少ない頂点の重みの和、端点の集合から離れた頂点の次数、独立な寿命で辺を消すときの閉路の生存確率を導入した。次数と端点集合を独立とみなさずに見積もる部分、次元から本数の指数下界を得る部分、それらの検算と文章化には AI が参加した。予想6.1への応用は柴原の提案である。8.5を境目と断定する根拠はない。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

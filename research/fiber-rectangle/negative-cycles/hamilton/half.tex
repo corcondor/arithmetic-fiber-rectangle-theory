@@ -1,0 +1,488 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Hamilton cycles under existence conditioning}
+\newcommand{\longtitle}{Counting and signing Hamilton cycles}
+\hypersetup{pdftitle={Hamilton cycles under existence conditioning},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ext}{\partial}
+\newcommand{\indep}{\alpha_{\rm ind}}
+\newcommand{\ok}{\mathcal P}
+\newcommand{\event}{\mathcal H}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+\intro{Condition the binomial random graph only on the existence of a Hamilton cycle. If $np\ge17/2$, exponentially many Hamilton cycles occur with exponentially high probability. With fair independent signs their positive fraction is exponentially close to one half. We give a sufficient condition, leaving the location of a possible threshold open.}
+
+\hd{1. Statement and scope}
+
+Write $\BB_p$ for the product law of $G(n,p)$ on $[n]$, $H$ for the number of undirected Hamilton cycles (tours), $\event=\{H>0\}$, and $\PP_p=\BB_p(\cdot\mid\event)$. Always count a tour once, irrespective of its initial vertex and direction. Given a tour $C$, put
+\[
+ W=\operatorname{span}_{\F}\{T\triangle C:T\text{ a tour}\},\qquad a=\dim W.
+\]
+This space of edge sets does not depend on $C$. A tour sign is the product of the edge signs along it. Let $M$ be the mean of the $H$ tour signs.
+
+\begin{theorem}\label{half}
+There exist absolute constants $\gamma>0$ and $n_0$ such that, uniformly for $n\ge n_0$ and $17/2\le c=np\le n$,
+\[
+  \PP_p(a<10^{-19}cn)\le\ee^{-\gamma n},\qquad
+  \E_{\PP_p}(1/H)\le\ee^{-\gamma n}.
+\]
+Thus $\PP_p(H<\ee^{\gamma n/2})\le\ee^{-\gamma n/2}$. With fair independent signs the probability of a common sign is at most $\ee^{-\gamma n}$, and
+\[
+  \Pr\left(\left|\frac{\#\text{ positive tours}}{H}-\frac12\right|
+                      >\tfrac12\ee^{-\gamma n/4}\right)\le\ee^{-\gamma n/2}.
+\]
+\end{theorem}
+
+Sections 2--11 improve the rank estimate of \file{nine.pdf} to cover a larger interval of $p$. The new terms come from vertices far from a set of ends and the total weight of ends with few partners. Sections 12--14 turn ranks into counts using short independent edge lifetimes. A large affine dimension alone would imply only $H\ge1+a$.
+
+\pg{2. Ends of paths on a common circle}{ends}
+
+All decimal constants are exact. Use
+\[
+   d=8.499,\qquad b_0=.008,\qquad x_0=.056,\qquad \alpha=.12 .
+\]
+For a set $U$ let $\ext_R U$ be its external neighborhood and $\indep(R[U])$ the independence number inside $U$. Put
+\[
+       \Def_R(U)=|U|+\indep(R[U])-|\ext_R U|.
+\]
+Write $\ok$ for the increasing property
+\begin{align*}
+ \Def_R(U)&<b_0 n&&(|U|\le x_0 n),\\
+ \Def_R(U)&<0&&(x_0 n\le |U|\le\alpha n).
+\end{align*}
+\begin{prop}\label{expansion}
+Under $\BB_{d/n}$, failure of $\ok$ has probability $\exp(-\Omega(n))$.
+\end{prop}
+Sections 3--6 prove this estimate. Let $B(R)$ be the set of vertices $v$ with at most $\alpha n$ other vertices $w$ such that some spanning path has ends $v,w$. Membership in $B(R)$ decreases with the edge set.
+\begin{lemma}\label{end}
+If $R$ satisfies $\ok$ and has a tour, then $|B(R)|<b_0n$.
+\end{lemma}
+\begin{proof}
+Use a tour $C$ in $R$. For each $v$, open it at either incident edge. Fix $v$, rotate the moving end as in Pósa's construction, and let $U_v$ contain exactly the ends so reachable, including both starting ends. By Section 2 of \file{nine.pdf}, for any union $U$ of these sets,
+\[
+  \Def_R(U)\ge\#\{v:\text{both neighbors of }v\text{ on }C\text{ are in }U\}.
+\]
+Indeed a first break of a path edge exposes one of its ends. This bounds the exterior by the circular exterior, and the members of $U$ isolated on the circle form an independent set in $R[U]$. Counting the two kinds of double incidences on the circle gives the displayed bound.
+
+For $v\in B(R)$ we have $|U_v|\le\alpha n$, hence $|U_v|<x_0n$. Their union cannot first reach $x_0n$, as then its size would still be below $2x_0n<\alpha n$. Apply the displayed bound to the whole union and count both circular neighbors of every $v\in B(R)$.
+\end{proof}
+
+\pg{3. The count before using the distant vertices}{startcount}
+
+We specify exactly what is used from Sections 4--8 of \file{nine.pdf}. Choose a smallest violating $U$ in the relevant range. Let $I$ be a maximum independent set in $U$, preferring the earliest member of a symmetric difference in a random vertex order. Set $J=U\setminus I$, $Y=\ext_R U$ and $Z=[n]\setminus(U\cup Y)$. Use lower case $x,i,j,y,z$ for the sizes of $U,I,J,Y,Z$ divided by $n$. We have
+\[
+  j=x-i,\quad y\le x+i-b,\quad z=1-x-y,
+\]
+where $b=b_0$ in the smaller range and $0$ in the larger. Put $\eta=0$ at the separate lower boundary $|U|=\lceil x_0n\rceil$ of the larger range and $\eta=1$ otherwise.
+
+Fix $t\ge d$, $u,v>1$, $q>0$, and an integer $k\ge2$. Use
+\[
+  D_k(d)=\E(k-\Poi(d))_+,\quad r=\eta tuq,\quad
+  g(j')=u^{-j'}v^{-(k-j')_+},
+\]
+\[
+ a_l=g(l)+r g(l+1)+\ind_{l>0}\tfrac{r^2}2 g(l+2),\qquad
+ K=\sup_{\lambda\ge0}\E a_{\Poi(\lambda)} .
+\]
+For fixed arbitrarily small $\epsilon>0$ the total degree deficit $\sum_w(k-\deg w)_+$ is at most $n(D_k(d)+\epsilon)$, and $|2m/n-d|\le\epsilon$ for the edge count $m$, off an event of exponentially small probability. The proof of Section 5 there uses the bound 2 on the change in a degree statistic when one edge is altered. It also applies at $k=5$.
+
+In that count one changes the edge probability to $t/n$, pays the likelihood ratio on the typical edge range and uses independent Poisson multiplicities of mean $t/n$. Simple graphs in this range cost a bounded factor. The $u$ powers cancel. The total deficit allowance pays for the factors $v^{-(k-\deg w)_+}$ at vertices $w\in I$. At most two private neighbors in $Y$ are allowed at a vertex of $I$ when $\eta=1$. This gives the three terms in $a_l$. The order test for a single neighbor of $J$ in $I$ gives the term $-w/2$ in $A(w)=\ee^w-1-w/2$.
+
+\smh{Unused allowance.} No edge joins $U$ to $Z$. We can spend the very same total deficit allowance on $I\cup Z$ by also retaining the deficit factors at vertices of $Z$. The contribution from edges inside $Y\cup Z$ was previously bounded by 1. We next improve that factor.
+
+\pg{4. A degree penalty away from the end set}{penalty}
+
+Put $L=Y\cup Z$ and $l=1-x$. Insert independent loops of mean $t/(2n)$ at vertices of $L$ in the auxiliary Poisson count. Restricting them to zero costs a factor at most $\ee^{t/2}$. Write $N$ for the edge count inside $L$ including loops. Then
+\[
+       N\sim\Poi(tnl^2/2).
+\]
+Given $N$, the $2N$ ends are independent uniform labels of $L$. Indeed independent unordered multiplicities arise by pairing successive labels and Poissonizing the number of pairs. Loops count twice. All degrees of vertices of $Z$ arise here, independently of the lists from $Y$ to $U$ and from $J$ to $I$ before imposing the edge cutoff.
+
+Write $b_j=v^{-(k-j)_+}$ and
+\[
+        Q_k(w)=\ee^{-w}\sum_{j\ge0}b_j w^j/j!.
+\]
+For $P=2N$ slots the mean product of the extra weights is
+\[
+ \frac{P!}{(nl)^P}[s^P]\,
+        \left(\sum_{j\ge0}b_j s^j/j!\right)^{nz}\ee^{ny s}
+        \ \le\ O(\sqrt{P+1})\, Q_k(P/(nl))^{nz}.
+\]
+Evaluate at $P/(nl)$ and use Stirling's bound, taking the constant term if $P=0$. Initially $P=O(n)$ by the total edge cutoff. As in the count for $I$, take a common polynomial factor before extending the sums without the cutoff. All weights are nonnegative.
+
+\begin{lemma}\label{concave}
+$\log Q_k$ is increasing and concave on $[0,\infty)$.
+\end{lemma}
+\begin{proof}
+Its derivative is $Q_{k-1}/Q_k-1$. Under the probability law proportional to $b_j w^j/j!$ this is the mean of $b_{j+1}/b_j-1$. The ratios equal $v$ for $j<k$ and $1$ afterwards. For $w>0$ the derivative of this mean is its covariance with $j$, divided by $w$, and is nonpositive. Extend to zero by continuity.
+\end{proof}
+
+This calculation depends on excluding the edges from $U$ to $Z$. Substituting total degrees at $Y$ in the same calculation would also require tracking the contributions from $U$.
+
+\pg{5. The new exponent and the tangent test}{rate}
+
+On a row with left endpoint $x_-$, take $w>0$, $s=Q_{k-1}(w)/Q_k(w)-1$. The tangent bound of Lemma \ref{concave} and the exponential moment of $N$ give an extra exponent per vertex of at most
+\[
+ z(\log Q_k(w)-sw)+\tfrac12 tl^2(\ee^{2sz/l}-1)
+ \ \le\ zP_*,
+\quad P_*=\log Q_k(w)-sw+\tfrac12 t(1-x_-)(\ee^{2s}-1).
+\]
+Indeed $0\le z/l\le1$ and $l\le1-x_-$. In rows marked by a dash omit the extra factors and set $P_*=0$. We use only $P_*\le0$.
+
+With $h(i)=-i\log i$, $h(0)=0$ and $M_0=t(ui+j)$, the upper exponent of Section 8 of \file{nine.pdf} becomes, up to $O(\epsilon)+o(1)$,
+\begin{align*}
+ F_*={}&h(i)+h(j)+h(z)-t[x(1-x)+i^2/2+ij]\\
+     &+(t-d+d\log(d/t))/2+D_k(d)\log v\\
+     &-y(1+\log q)+q(\ee^{M_0}-1-\eta M_0)\\
+     &+j\log(1+\eta tq)+i\log K+j\log A(tui)+zP_* .
+\end{align*}
+We replace $K,P_*$ by certified upper bounds. Since $q<1-3x$, the derivative in $y$ is $\log(z/q)-P_*>0$. Substitute $y=x+i-b$, so $z=1-2x-i+b$. The added term is affine in $x,i$ and the expression extends to negative $y$ for the tangent calculation.
+
+\smh{Checking the maximum.} For fixed $x$, the second derivative in $i$ is bounded above by
+\[
+       -4/x-t+q[t(u-1)]^2\exp(tux)<0 .
+\]
+For fixed $0<\rho\le1$ take $i=\rho x$. The second derivative in $x$ is bounded below by $-1/x-9/(1-3x)$. Both estimates are unchanged from Section 8 there. Thus a tangent in $i$ gives an upper bound at a mesh point, and interpolation between mesh points costs at most
+\[
+    (1/x_-+9/(1-3x_+))\,(\text{mesh size})^2/8
+\]
+on a row $[x_-,x_+]$. This step controls the full continuum of possible sizes.
+
+\pg{6. Rational bounds for the five rows}{cert}
+
+The first two rows take $b=b_0$, the last three $b=0$. Only the singleton row takes $\eta=0$. Since $\Def_R(U)\le2|U|$, there is no violation of the first bound below $b_0n/2$.
+\begin{center}\small
+\begin{tabular}{ccccccccc}
+\toprule
+$x$ range&mesh&$t$&$u$&$v$&$k$&$q$&$w$&nodes\\
+\midrule
+$[.004,.018]$&.001&8.71&3.5&8&2&.09&---&15\\
+$[.018,.056]$&.002&8.85&2.5&5&3&.08&---&20\\
+$\{.056\}$&---&8.93&1.95&2.94&4&.072&8.67&1\\
+$[.056,.094]$&.002&9.16&1.6&2.6&4&.086&8.66&20\\
+$[.094,.12]$&.002&9.39&1.39&1.75&5&.07&8.67&14\\
+\bottomrule
+\end{tabular}
+\end{center}
+The next table lists upper bounds in millionths. The last two columns give the largest tangent bound on that row and the interpolation error, respectively.
+\begin{center}\small
+\begin{tabular}{crrrr}
+\toprule
+row& $K$ & $P_*$ & tangent & error\\
+\midrule
+1&204301&0&$-3690$&33\\
+2&131696&0&$-1607$&34\\
+3&37685&$-21495$&$-3686$&0\\
+4&260936&$-17440$&$-7699$&16\\
+5&302234&$-36281$&$-2731$&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Program \file{half.py} uses \file{nine.py} to bound the Poisson maximum. The signs of the successive differences of $a_l$ are checked, using its geometric tail for $l\ge k$. If needed the unique interior maximum is bracketed using opposite derivative signs. The tangent in $i$ can be taken anywhere in $(0,x)$, with both endpoints of the derivative enclosure used in maximizing the tangent. Neither the proposed bracket nor the proposed tangent is trusted without the rational tests.
+
+All five sums of the final two columns are below $-500$. At the rounded boundary use continuity of the singleton tangent under an $O(1/n)$ change in $x$. Choose the fixed $\epsilon$ of Section 3 sufficiently small, then sum over the polynomially many size choices. This proves Proposition \ref{expansion}.
+
+\pg{7. A mark and independent retention bits}{mark}
+
+Work first on $8.4991\le c=np\le9$. The small extension below $8.5$ will allow the deletion argument of Section 13. Set $\delta=10^{-10}$. Let $f$ be any fixed nondecreasing degree weight in $[0,1]$ with $f(26)=1$, extended constantly above 26. Draw $G\sim\PP_p$ and mark a uniform tour $C$ among those present. Independently draw a uniform $[0,1]$ variable for each possible edge. Off the mark, remove a present edge $uv$ when its variable is below
+\[
+    \delta\,w_G(uv),\qquad
+    w_G(uv)=f(\deg_G u-1)+f(\deg_G v-1).
+\]
+Preserve $C$. Write $R$ for the result. Use the same variables to define $R_0$ by removing every unmarked edge whose variable is below $2\delta$. Then $C\subseteq R_0\subseteq R$.
+
+\smh{First comparison.} If even the marked edges are subject to the cutoff $2\delta$, the result is a subgraph of $R_0$. Without conditioning on $\event(G)$ its law is $\BB_{p(1-2\delta)}$, with parameter above $d/n$. The property $\ok$ is increasing in the graph and retention bits. By Harris's inequality, conditioning on $\event(G)$ only raises its probability. Proposition \ref{expansion} and Lemma \ref{end} now give
+\[
+                \Pr(|B(R_0)|>b_0 n)\le\ee^{-\gamma_0 n}
+\]
+for some $\gamma_0>0$ and all large $n$. The graph subjected to the cutoff on all edges need not contain a tour. Lemma \ref{end} was applied to $R_0$, where $C$ is present. By symmetry the probability bound holds given any fixed mark.
+
+\smh{Second comparison.} Given $C$, let $\QQ_C$ use independent chords of probability $p$ together with the independent retention variables. Under the marked experiment the conditional density relative to $\QQ_C$ is proportional to $1/H(G)$, since $C$ is selected with that probability. The density is decreasing. This is the distinction between existence conditioning and planting a tour. It permits the next estimate even though $B(R_0)$ is chosen using the same graph as the degrees.
+
+\pg{8. Controlling the weight of the exceptional vertices}{weighted}
+
+For a fixed upper endpoint $c_+\ge c$ let $\mu=\E f(2+\Poi(c_+))>0$. Write $d_v=\deg_R v$. For any fixed $\xi>0$, except with exponentially small probability,
+\[
+       \boxed{\quad\sum_{v\in B(R)} f(d_v)\le (b_0\mu+\xi)n.\quad}
+\]
+To prove this, condition on $C$. For fixed $U$ of size $k$, $\ind_{\{U\subseteq B(R_0)\}}/H(G)$ is decreasing in the independent coordinates and $\prod_{v\in U} f(\deg_G v)$ is increasing. Harris's inequality gives, for $X_v=\ind_{\{v\in B(R_0)\}}f(\deg_G v)$,
+\[
+  \E\prod_{v\in U}X_v
+   \le \Pr(U\subseteq B(R_0))\ \E_{\QQ_C}\prod_{v\in U} f(\deg_G v).
+\]
+The first probability on the right is still under the marked experiment.
+
+Fix $\mu_*>\mu$ sufficiently close to $\mu$ and at most 1, taking 1 if $\mu=1$. After exposing chords internal to $U$, the chord counts to the outside at the unhit vertices are independent and dominated by $\Bin(n,c_+/n)$. For all large $n$ their mean weights are at most $\mu_*$ by Poisson convergence. Each internal edge costs at most a factor $\mu_*^{-2}$, so the last expectation is at most
+\[
+ \mu_*^k(1+p(\mu_*^{-2}-1))^{\binom k2}
+           \le(\mu_*\ee^{A k/n})^k,\qquad A=c_+(\mu_*^{-2}-1)/2 .
+\]
+
+Sum over ordered distinct $k$-tuples. By Section 7 the expected sum of products is at most
+\[
+    (\mu_*\ee^{A k/n})^k\big[(b_0n)^k+n^k\ee^{-\gamma_0 n}\big].
+\]
+If $\sum_v X_v\ge(b_0\mu+\xi)n$, the sum is at least $((b_0\mu+\xi)n-k)^k$ by choosing vertices successively, losing at most one unit per choice. Take $k=\lfloor\tau n\rfloor$ with $\tau>0$ so small that
+\[
+   b_0\mu_*\ee^{A\tau}<b_0\mu+\xi-\tau,\qquad
+   \tau\log(1/b_0)<\gamma_0 .
+\]
+Markov's inequality proves exponential decay. Finally $B(R)\subseteq B(R_0)$ and $d_v\le\deg_G v$, as required. No independence of the chosen vertices and their degrees is assumed.
+
+\pg{9. Degree weights on five intervals}{weights}
+
+Take $c_0=j/10$ for $85\le j\le89$, $c_+=c_0+.1$ and $c_-=c_0$ except that $c_-=8.4991$ for the first row. Use a row containing $c\in[c_-,c_+]$. Define
+\[
+ z_*=\alpha c_-/2,\qquad h_*=\frac{(1-z_*)z_*^{11}}{1-z_*^{11}},\qquad
+ f(i)=\begin{cases}
+ 0&i<16,\\
+ (h_*+f(i-1))/z_*&16\le i\le26,\\
+ 1&i>26 .
+ \end{cases}
+\]
+Then $f$ increases to $f(26)=1$. This choice equalizes the eleven intermediate gains $z_*f(i)-f(i-1)$, as in Section 10 of \file{nine.pdf}. Put
+\[
+ N_i=N_i(R)=\#\{v:d_v\ge i\},\qquad
+ S_R=\sum_v f(d_v),\qquad L_R=\sum_v f(d_v-1).
+\]
+We have $z_*S_R-L_R=h_*N_{16}-(h_*+1-z_*)N_{27}$. For $T_i(u)=\Pr(\Poi(u)\ge i)$ the mean in Section 8 and the margin before errors are
+\begin{align*}
+ \mu&=\sum_{i=16}^{26}[f(i)-f(i-1)]\,T_{i-2}(c_+),\\
+ g_*&=h_* T_{16}(c_0-.001)-(h_*+1-z_*)T_{25}(c_+)-z_*b_0\mu .
+\end{align*}
+The script gives these outward bounds in billionths.
+\begin{center}\small
+\begin{tabular}{crr}
+\toprule
+interval & upper bound on $10^9\mu$ & lower bound on $10^9g_*$\\
+\midrule
+$[8.4991,8.6]$&249997&1102\\
+$[8.6,8.7]$&298061&1479\\
+$[8.7,8.8]$&354007&1953\\
+$[8.8,8.9]$&419115&2554\\
+$[8.9,9]$&494649&3308\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smh{Why count the weight?} In the first interval, replacing $\mu$ by 1 would subtract more than $.004$ from a margin of order $10^{-6}$. Thus keeping only the bound on the number of exceptional vertices fails for these parameters. This is a limitation of that estimate.
+
+\pg{10. Surviving and restoring edges}{thinning}
+
+Call a graph $R$ good if $m(R)\le8n$ and
+\[
+     z_*\left(S_R-\sum_{v\in B(R)}f(d_v)\right)\ge L_R+9\cdot10^{-7}n.
+\]
+In the forced experiment of Section 7, $R$ is good and at most $20\delta n$ edges are removed, except with exponentially small probability. To see this, put $\xi=10^{-8}$. With the same error bound,
+\[
+   N_{16}/n\ge T_{16}(c_0-.001)-\xi,\qquad
+   N_{27}/n\le T_{25}(c_+)+\xi .
+\]
+The first estimate uses the first comparison of Section 7 and $(1-2\delta)c_->c_0-.001$. The second uses the second comparison, two edges of the mark per vertex, and the increasing degree statistic in $G$. Both counts concentrate by the independent-bit argument of Section 3. The upper comparison with independent chords also gives $m(G)\le8n$. On this range the deletion count is dominated by $\Bin(8n,2\delta)$. Now use Section 8 and subtract $(2h_*+1)\xi$ from $g_*$ in Section 9.
+
+\smh{Reverse comparison.} Return to the ordinary product law $\BB_p$ on $G$ with unforced thinning at the rates of Section 7. Given $R$, its absent pairs that were edges of $G$ dominate independent bits of probabilities
+\[
+             p\delta(1-2\delta)^{52}(f(d_u)+f(d_v)),\quad uv\notin R.
+\]
+For completeness fix all other absent pairs in $G$. If the completion without $uv$ has positive mass, the odds in favor of its presence start with $p/(1-p)$ and its deletion factor is at least $\delta(f(d_u)+f(d_v))$. All other deleted edges help by monotonicity. Each retained edge gives a ratio at least $1-2\delta$, and at most 26 retained factors at each endpoint can change, since the weight is constant from 26. Convert odds to probability using $\delta(1-2\delta)^{52}(f(d_u)+f(d_v))\le1$. If the completion without the edge is impossible the claimed bound is immediate. Average over unexposed pairs and use successive independent uniforms.
+
+This is a conditional probability calculation under ordinary thinning. Directly asserting independent additions after the degree-dependent deletions would not give a valid comparison.
+
+\pg{11. Standard coordinates and the conditioning cost}{transfer}
+
+Let $R$ be good and Hamiltonian. Fix a tour $C'$ in $R$. For each absent pair joined by a spanning path of $R$, fix one such path. If the pair $e$ is restored, the resulting tour $T_e$ gives a vector $T_e\triangle C'$ whose restriction to the extra edges is precisely the standard basis vector at $e$. Therefore $a(G)$ is at least the number of successful independent trials from Section 10 on these pairs. Their mean $\nu$ satisfies
+\begin{align*}
+ \nu&\ge p\delta(1-2\delta)^{52}
+  \left[\alpha n\left(S_R-\sum_{v\in B(R)} f(d_v)\right)-16n\right]\\
+ &\ge2\delta(1-2\delta)^{52}\left[L_R+(9\cdot10^{-7}-10^{-8})n\right]
+\end{align*}
+for all large $n$. Already present pairs account for at most $2m(R)$ lost incidences. Use $c\ge c_-$ in the positive term. With $F=\{a(G)<\kappa n\}$ and $\kappa=10^{-18}$, the exponential moment under ordinary thinning gives
+\[
+           \Pr(F\mid R)\le\exp\{24\kappa n-(1-\ee^{-24})\nu\}.
+\]
+
+\smh{Removing the mark.} Given $G,C$, the probability that $C$ survives unforced thinning is at least $\exp\{-2\delta(1+3\delta)L_G\}$, because its weight is $2L_G$ and $-\log(1-x)\le x/(1-x)$. Forced thinning is the ordinary law divided by that probability on survival of $C$. Restrict the forced experiment to Section 10's good outcomes. There $L_G\le L_R+40\delta n$. Average over $C$ given $G$. The fraction of marks surviving is at most $\ind_{\event(R)}$. The contribution to $\PP_p(F)$ is therefore at most
+\[
+ \frac{\E\big[\ind_{\{\event(R),\,R\ {\rm good}\}}
+   \exp\{2\delta(1+3\delta)(L_R+40\delta n)\}\Pr(F\mid R)\big]}
+      {\BB_p(\event(G))}
+\]
+under the ordinary joint law. The product of exponential bounds is at most $\exp(-10^{-16}n)$ by $L_R\le n$ and the last margin test in \file{half.py}. Also $\Pr(\event(R))\le\BB_p(\event(G))$. Adding the exponentially small discarded probability proves the rank bound up to 9. Above 9 invoke Theorem 1 of \file{nine.pdf}. We have proved the first assertion of Theorem \ref{half} even for $c\ge8.4991$.
+
+\pg{12. From affine dimension to variable edges per tour}{variable}
+
+Write $J(G)$ for the set of edges in every tour and $\Delta(G)=n-|J(G)|$. A variable edge occurs on some tour and is missing from some other tour. Every tour has exactly $\Delta(G)$ variable edges. The union of these variable edges over all tours has size $V(G)$, the size of the support of $W$. Thus $V(G)\ge a(G)$.
+
+\begin{lemma}\label{delta}
+For some absolute $\lambda,\beta>0$ and all large $n$,
+\[
+      \PP_p(\Delta<\lambda n)\le\ee^{-\beta n}
+              \qquad(8.4991\le np\le n).
+\]
+\end{lemma}
+\begin{proof}
+A variable edge can only touch vertices at which the degree in $J(G)$ is less than 2. The sum of these deficits is $2\Delta$. Hence the set of such vertices has size at most $2\Delta$.
+
+Put $\sigma=10^{-19}$. Choose $\lambda>0$ small enough that
+\[
+    4\lambda\le \sigma\cdot8.4991/2,\qquad
+    \log 2+(\sigma\cdot8.4991/2)\log(4\ee\lambda/\sigma)<-1.
+\]
+Given the uniform mark, the number of edges touching a fixed set of at most $2\lambda n$ vertices is dominated by the mark's at most $4\lambda n$ incident edges plus a binomial with mean at most $2\lambda cn$. This uses the second comparison of Section 7, valid for all $p$, also at $p=1$ by the trivial product law. The chance of at least $\sigma cn$ incident edges in total is at most
+\[
+                  (4\ee\lambda/\sigma)^{\sigma cn/2}.
+\]
+A union bound over at most $2^n$ sets gives at most $\ee^{-n}$. On $\{\Delta<\lambda n,\ a\ge\sigma cn\}$ one such set would contain the endpoints of at least $\sigma cn$ variable edges. Apply Section 11.
+\end{proof}
+
+The distinction between $V$ and $\Delta$ matters. The former counts a union and the latter counts how many choices in a particular tour could be lost by changing tours. The next argument uses $\Delta$ to control the instantaneous loss of the last remaining tour.
+
+\pg{13. A short interval of independent edge deaths}{flow}
+
+Here is a general step for a family of witnesses of size $n$ under the product law. In our application the witnesses are tours. Start from $G\sim\PP_p$, assign each present edge an independent exponential lifetime of mean 1, and let $G_t$ consist of surviving edges. Weight each trajectory by the inverse count in its initial graph. Put
+\[
+        y(t)=\E\left[\frac{\ind_{\event(G_t)}}{H(G)}\right].
+\]
+For fixed $G$, the union bound over its tours gives
+\[
+           \Pr(\event(G_t)\mid G)\le H(G)\ee^{-nt},
+           \qquad y(t)\le\ee^{-nt}.
+\]
+The only single deaths that destroy existence are those of edges common to all surviving tours. The finite-state generator thus gives the exact identity
+\[
+       y'(t)=-\E\left[\frac{\ind_{\event(G_t)}\,|J(G_t)|}{H(G)}\right].
+\]
+The product in the numerator is defined as zero after extinction. Equivalently, over an interval of length $h$ each edge dies with probability $h+O(h^2)$ and two or more deaths have probability $O_G(h^2)$.
+
+For $0\le t\le10^{-4}$, $np\ge8.5$ implies $np\ee^{-t}\ge8.4991$. With $D(q)=\BB_q(\event)$, the probability under this experiment that $G_t$ is Hamiltonian and has $\Delta(G_t)<\lambda n$ is
+\[
+  \frac{D(p\ee^{-t})}{D(p)}\ \PP_{p\ee^{-t}}(\Delta<\lambda n)
+       \le \ee^{-\beta n}.
+\]
+Indeed under the initial unconditioned product law $G_t$ has parameter $p\ee^{-t}$, and existence at time $t$ implies initial existence. By Lemma \ref{delta} and $1/H(G)\le1$,
+\[
+             y'(t)\ge -(1-\lambda)n y(t)-n\ee^{-\beta n}.
+\]
+Taking $0<T\le\min(10^{-4},\beta/2)$, multiply by $\ee^{(1-\lambda)nt}$, integrate, and use the upper bound on $y(T)$. We obtain
+\[
+      \boxed{\quad \E_{\PP_p}(1/H)=y(0)
+                 \le\ee^{-\lambda nT}+nT\ee^{-\beta n/2}.\quad}
+\]
+This proves the second assertion of Theorem \ref{half}. It requires control of the lower tail of $\Delta$ throughout a short interval of parameters.
+
+\pg{14. What the count tells us about signs}{signs}
+
+For independent fair edge signs $s_e$, let $\chi_T=\prod_{e\in T}s_e$. At a fixed Hamiltonian graph,
+\[
+  \E_s(\chi_T\chi_U)=\ind_{\{T=U\}},\qquad
+  \E_s M^2=\frac1{H^2}\sum_{T,U}\ind_{\{T=U\}}=\frac1H .
+\]
+The first identity is the Kronecker delta. Every distinct pair has an edge occurring in just one tour. This gives the last assertions of Theorem \ref{half} by taking expectations and applying Markov's inequality to $M^2$. A common sign requires $M^2=1$. More precisely, writing $x$ for the indicator vector of negative edges,
+\[
+ \ind_{\{\text{common sign}\}}=\ind_{\{x\in W^\perp\}}
+             =2^{-a}\sum_{w\in W}(-1)^{x\cdot w}.
+\]
+The conditional probability of a common sign is exactly $2^{-a}$.
+
+\begin{cor}\label{more}
+The following hold for $np\ge17/2$.
+\begin{enumerate}
+\item Starting from a signing with constant tour product, independently reverse present edges with probabilities $0\le r_e\le1/2$ fixed in advance on all pairs. Both signs occur with probability tending to zero exactly when $p\sum_e r_e\to0$, and to one exactly when $p\sum_e r_e\to\infty$.
+\item For fixed $c=np$, make a uniform set of $s_n\le n/2$ present edges negative and all others positive. Both signs occur with probability tending to one exactly when $s_n\to\infty$.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+Above 9 use Section 14 of \file{nine.pdf}. For the additional interval the same proof applies. For part 1, Section 9 of \file{ten.pdf} requires a linear rank bound, permutation symmetry and domination by independent chords, all available here. For part 2 apply Sections 14--15 of \file{fixed.pdf}. A uniform vector of $W$ has $a$ independent fair pivot bits, so has weight $\Omega(n)$ with high probability. Also $m=O(n)$ with high probability.
+\end{proof}
+
+For the uniform superposition on $W$ with the Pauli perturbation specified in Section 3 of \file{fixed.pdf}, the first energy coefficient is $m-V$. Its difference from $m$ is thus at least $a$. This observation uses that particular perturbation.
+
+\pg{15. Stability, checks and attribution}{checks}
+
+\smh{Arbitrary deletions on a bounded interval.} Fix $C_1\ge17/2$. Uniformly for $17/2\le np\le C_1$, there exists $\zeta>0$ such that except with exponentially small probability, every spanning subgraph obtained by deleting at most $\zeta n$ edges that still has a tour retains both $a\ge10^{-19}cn$ and $\Delta\ge\lambda n$. Indeed each exceptional remaining graph $R$ has supersets of total product mass relative to its own of at most
+\[
+ \sum_{i\le\zeta n}\binom{\binom n2}i\left(\frac p{1-p}\right)^i
+      \le (n+1)\exp\{\zeta n\log(\ee C_1/\zeta)\}
+\]
+for small $\zeta$ and large $n$. Every such superset is Hamiltonian, so division by $D(p)$ is common. Choose $\zeta$ so the exponent is smaller than both failure rates in Sections 11 and 12. The surviving graph is tested against the original $c$. Section 13 avoids this boundedness restriction for counting.
+
+\smh{Reproduction.} Run \file{python -B half.py} with Python 3.10 or newer beside \file{nine.py} and \file{ten.py}. Compare \file{half.txt}. The script uses rational certificate checks at all 70 mesh nodes, on all five degree intervals and in the survival comparison. See Section 15 of \file{nine.pdf} for the series remainders. Additional finite checks are independent of the asymptotic proof.
+
+\begin{itemize}
+\item There are 56 comparisons of the exterior occupancy identity with direct allocation of up to six slots.
+\item On four through six vertices take a fixed tour with chord probabilities $4/6,1/6,1/6$ for absent, deleted and retained. Test Section 8 on every nonempty vertex subset at all nontrivial integral cutoffs from $2$ to $n-2$, with weight $(\deg_G-2)/(n-3)$. All 266 comparisons are strict.
+\item On all 10,307 labelled Hamiltonian graphs of orders three through six, compare the two forms of the deletion derivative coefficient by coefficient. The program also checks the union bound at each retained size. There are 44,962 coefficient tests.
+\end{itemize}
+
+\smh{Credit.} Yuta Shibahara proposed the character orthogonality and standard basis arguments, applying them to Conjecture 6.1, and studying arithmetic and quantum perturbations. The specific refinements, proofs, writing and checks here were developed with AI assistance. See \file{../ORIGINS.md}.
+
+\pg{16. Scope and dependencies}{sources}
+
+The question motivating this calculation is Conjecture 6.1 in Thomas Zaslavsky's problem collection. It asks about Hamilton circles of both signs and suggests exceptions. It does not prescribe a probability space. The present result concerns a particular frequency question with labelled hosts. It does not classify the exceptions.
+
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://arxiv.org/abs/1107.4944}{A. Frieze and B. Pittel, On a sparse random graph with minimum degree three.}
+The latter paper gives related restrictions on sets arising from rotations. Our statements use the following companion proofs in this directory.
+\begin{itemize}
+\item \file{nine.pdf}, Sections 2 and 4--9, supplies the deterministic union bound for ends, the count at $I$ and the calculus for interpolation. Theorem 1 there covers the range $np\ge9$ for rank. Its Section 15 specifies the arithmetic used by the two imported scripts.
+\item \file{ten.pdf} and \file{conditioned.pdf} give earlier rank bounds with larger coefficients in their respective ranges. Section 9 of the former supplies the proof for unequal reversal profiles on bounded parameter intervals.
+\item \file{clipped.pdf}, Sections 2--5, introduces $\Delta$ and the density change for a marked tour. It also gives positive lower limits for both signs at fixed $c>1/2$. Its entropy estimate alone does not exclude a nonvanishing lower tail of $H$.
+\item \file{sparse.pdf} treats planting and the transfer for $c\le1/2$. For fixed $0<c\le1/2$, after conditioning on existence, the tour count is tight and the probability of both signs with independent fair signs does not tend to one.
+\item \file{fixed.pdf} specifies the perturbation model and the criterion for a fixed number of negative edges. \file{orbit_signs.pdf} treats sampling on orbits instead of named signings.
+\end{itemize}
+
+\smh{Remaining interval.} The small overlap $[8.4991,8.5]$ in Section 11 is a technical margin. This proof does not decide convergence to one throughout $1/2<c<17/2$. Whether a particular numerical cutoff is sharp cannot be inferred from a failed inequality for a chosen schedule.
+
+This discussion draft has not been peer reviewed or formally verified.
+\end{document}
