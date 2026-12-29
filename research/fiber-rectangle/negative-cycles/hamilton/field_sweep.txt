@@ -1,0 +1,11 @@
+cycle 3 offset tests 13 polynomials 3 two-field tests 78
+cycle 4 offset tests 41 polynomials 5 two-field tests 410
+cycle 5 offset tests 121 polynomials 6 two-field tests 0
+cycle 6 offset tests 365 polynomials 9 two-field tests 0
+cycle 7 offset tests 1093 polynomials 11 two-field tests 0
+cycle 8 offset tests 3281 polynomials 15 two-field tests 0
+four free sites -103/192 -59/576
+four free sites -103/192 -9/64
+alternating cycle 6 four-site limit -5/64 -1/64
+alternating cycle 8 four-site limit -5/256 -1/512
+Full-field and compressed perturbation coefficients agree.

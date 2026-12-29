@@ -87,6 +87,12 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 閉路の差の格子、具体的なグラフ族、接合の証明、この多体ハミルトニアンの選択、整数計算と原稿は今回の AI 支援による展開です。最初の直交性と標準基底の発想の帰属と、後から行った具体化を区別して記録します。全ての議論が完成当初から分かっていたという趣旨ではありません。
 
+## 算術的な長方形をハミルトン閉路の中で作る
+
+柴原が提案した「直交性と標準基底の抽出を、量子力学、摂動論の算術、予想6.1に応用できないか」という問いに対して、[道の向きを変える構成](hamilton/path_lifts.md)を調べました。一本の閉路を固定して二つの道を反転すると、四つの組合せが長方形になります。そこで残る一つの係数を差から取り出し、次に、数多くの長方形の平均から取り出せる情報を考えました。
+
+グラフ状態の純度と切断階数の等式は[既知の結果](https://arxiv.org/abs/quant-ph/0307130)です。今回の具体的な構成、整数での分解、少ない側の閉路数と純度の関係、摂動係数からの復元の証明、検算と執筆は、柴原の提案に続く AI 支援による展開です。摂動3次で観測する符号と、初めの次元の証明で直交性から取り出した標準基底は別の計算です。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

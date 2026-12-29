@@ -27,6 +27,7 @@ python -B check.py --python
 | `python -B check.py --exceptions` | [6頂点までの全符号](hamilton/small_exceptions.py)を調べ、全閉路の符号積から例外数、平衡化頂点、隠れた辺の有無を計算し、切替を使った列挙と比較します。続けて[交互に通る道の検査](hamilton/twins.py)で最小次数3〜7の階数と3〜8の境目を照合します。 |
 | `python -B check.py --cpp tours` | [9か所までの全マッチング](hamilton/reconnect.cpp)を再生成し、成功した組合せの階数と閉路数の分布を比較します。続いて[8頂点までの例外数](hamilton/exceptions.cpp)をハミルトン閉路の一本を固定し再計算します。[低次数の頂点の検査](hamilton/low.cpp)では延べ12,300,602通りの道の森を列挙します。 |
 | `python -B check.py --cpp counts` | 完全二部グラフ、各長さの少数側の本数、等号の検査。 |
+| `python -B check.py --cpp paths` | [道の置換と混合差分](hamilton/path_lifts.md)。一頂点を削除したグラフを9頂点まで同型を除いて列挙し、次元、少数側の本数、純度、3次の摂動係数と復元を4本の Python コードで検算します。 |
 | `python -B check.py --cpp lattice` | [閉路和の合同式と摂動の次数](hamilton/tour_groups.md)。9頂点までの全グラフでの整数格子、7〜29頂点の構成、三辺接合と位相の像を検査します。基底エネルギーは漸化式と最短経路の和で分数まで比較します。 |
 | `python -B check.py --cpp pentagons` | [五角形による最短分解](hamilton/pentagons.md)。5〜10頂点の全単純グラフを同型を除いて生成し、条件を満たす各グラフの二元階数と実際の分解を照合します。続いて小例の摂動係数を分数で比較し、奇数31頂点までのハミルトン閉路3本の構成を検査します。 |
 | `python -B check.py --cpp dirac` | [長さ5以上の次数条件](hamilton/dirac.md)。4〜11頂点の873,106個の台グラフで、長さごとの二元階数とバーンサイドの補題による独立な総数を照合します。 |
@@ -35,7 +36,7 @@ python -B check.py --python
 | `python -B check.py --cpp invariants` | [全506,116対の初めて分かれる次数](ising/separation.txt)、[62候補からの選択](ising/shortlist.txt)、[行列からの追加の整数](ising/scalar.txt)を一から計算します。 |
 | `python -B check.py --atlas` | [総覧の検査](atlas/src/recheck.py)で保存済みの表と34例の証拠を再確認します。大きなファイルを読む時間がかかります。 |
 
-`--cpp` のみで全6組を検査します。C++17 でコンパイルできる GNU C++ 互換コンパイラが必要です。既定は `g++` です。別の実行ファイルは環境変数 `CXX` に指定できます。追加オプションは一つずつ `--cxxflag=-march=native` のように渡します。実行ファイルと再生成する CSV は一時フォルダに作ります。保存済みの出力を上書きしません。
+`--cpp` のみで全9組を検査します。C++17 でコンパイルできる GNU C++ 互換コンパイラが必要です。既定は `g++` です。別の実行ファイルは環境変数 `CXX` に指定できます。追加オプションは一つずつ `--cxxflag=-march=native` のように渡します。実行ファイルと再生成する CSV は一時フォルダに作ります。保存済みの出力を上書きしません。
 
 すべての依存関係が使える場合は以下で同じ検査を通せます。複数の検査には数分から数十分かかるものがあります。
 

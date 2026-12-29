@@ -1,0 +1,4 @@
+deleted order 6 graphs 156 two odd components possible 0
+deleted order 7 graphs 1044 two odd components possible 0
+deleted order 8 graphs 12346 two odd components possible 0
+deleted order 9 graphs 274668 two odd components possible 0

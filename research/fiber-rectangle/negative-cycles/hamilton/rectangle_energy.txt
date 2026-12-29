@@ -1,0 +1,14 @@
+rank one 1 edges 1/2 -5/8
+rank one 2 edges 1/2 -11/24
+rank one 4 edges 1/2 -5/16
+two free qubits 1/4 -5/32 1/16
+two free qubits 1/4 -5/32 -1/16
+unknown order 6 all coefficients of support at most three agree
+unknown order 8 all coefficients of support at most three agree
+cycle 3 cuts with chosen crossing subsets 13 bit recursions 78
+cycle 4 cuts with chosen crossing subsets 41 bit recursions 410
+cycle 5 cuts with chosen crossing subsets 121 bit recursions 1815
+cycle 6 cuts with chosen crossing subsets 365 bit recursions 0
+cycle 7 cuts with chosen crossing subsets 1093 bit recursions 0
+cycle 8 cuts with chosen crossing subsets 3281 bit recursions 0
+Reconstruction and direct recursions agree.

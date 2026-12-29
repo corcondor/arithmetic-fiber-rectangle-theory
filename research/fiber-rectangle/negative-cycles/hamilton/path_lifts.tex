@@ -1,0 +1,599 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Rectangles and Hamilton cycles}
+\newcommand{\longtitle}{Rectangles of Hamilton cycle signs}
+\hypersetup{pdftitle={Rectangles of Hamilton cycle signs},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\sig}{\sigma}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\hyp}{\mathsf{H}}
+\newcommand{\good}{\mathrm{good}}
+\newcommand{\Span}{\operatorname{span}_{\F}}
+\newcommand{\ev}{\mathcal E}
+\newcommand{\Ham}{\mathsf A}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\PP}{\mathbb P_{\!*}}
+\newcommand{\EE}{\mathbb E_{\!*}}
+\newcommand{\WH}{W(G)}
+\newcommand{\lo}{\mathcal L}
+\newcommand{\hi}{\mathcal U}
+\newcommand{\exc}{\mathcal D}
+\newcommand{\loss}{\Delta}
+\newcommand{\ext}{\partial}
+\newcommand{\cut}{\mathcal B}
+\newcommand{\whp}{with high probability}
+\newcommand{\two}{V_2}
+\newcommand{\smallo}{\mathfrak b}
+\newcommand{\dmin}{\delta}
+\newcommand{\bb}{\beta}
+\newcommand{\g}{\gamma}
+\newcommand{\thr}{\vartheta}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Star}{V_*}
+\newcommand{\cl}{\mathrm{cl}}
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\tors}{\operatorname{tors}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\LLL}{\mathcal L}
+\newcommand{\To}{\mathcal T}
+\newcommand{\ddagq}{\dagger}
+\newcommand{\Cyc}{\mathbb Z/r}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\GGq}{G_q}
+\newcommand{\TTT}{\mathcal H}
+\newcommand{\vvv}{\mathsf V}
+\newcommand{\uuu}{\mathsf U}
+\newcommand{\lift}{\widehat G}
+\newcommand{\LC}{\mathcal C}
+\newcommand{\LK}{\mathcal K}
+\newcommand{\LM}{\mathcal M}
+\newcommand{\LT}{\mathcal H}
+\newcommand{\ovP}{\overline P}
+\newcommand{\dimf}{\operatorname{rank}}
+\begin{document}
+\intro{Replace selected vertices by paths whose two directions can be chosen independently. Each original Hamilton cycle acquires a cube of lifts. The four ways of orienting two paths give an exact mixed difference. It controls the dimension of the sign data, a purity measurement, and the minimum possible number of tours of the less frequent sign.}
+
+\hd{1. A graph with independently reversible paths}
+Let $G$ be a finite simple graph of order $n\ge3$ with a nonempty set $\LT$ of $h$ unoriented Hamilton cycles, called tours. Choose $S\subseteq V(G)$ with $|S|=t$. For each $v\in S$ replace $v$ by a disjoint path of length at least two, giving its two ends labels $0,1$. Leave unchosen vertices as singletons. Replace every edge by all possible edges between ends of its two blocks, with a single choice at a singleton. Keep the paths and add no other edges. Denote the resulting graph by $\lift$.
+
+Every tour of $\lift$ uses all path edges, by degree two of the interior vertices. Contracting the paths gives a tour $C$ of $G$. Conversely, for each $C$, assign its two incident edges at each $v\in S$ bijectively to the ends of that path. Every choice works and is recovered from the lifted edge set, so each fiber has exactly $2^t$ lifts. We use the simple graph assumption and $n\ge3$ here.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.98cm]
+\foreach \u/\i in {0/0,1/1}{
+\foreach \v/\j in {0/0,1/1}{
+\draw[jade,thick] (0,1.5*\u)--(3.5,1.5*\v);
+}}
+\foreach \a/\b/\c in {0/-1.5/u,3.5/5/v}{
+\draw[ink,very thick] (\a,0)--(\b,.75)--(\a,1.5);
+\fill[ink] (\b,.75) circle[radius=2pt];
+\foreach \i in {0,1}{
+\fill[ink] (\a,1.5*\i) circle[radius=2pt];
+\node at (\a,2.13*\i-.31) {$\c_{\i}$};
+}}
+\node[align=left,anchor=west,text=ink] at (5.8,.75) {$\Delta_u\Delta_v b$\\[3pt]$=b_{11}-b_{10}$\\[2pt]$\phantom{=}\;{}-b_{01}+b_{00}$};
+\end{tikzpicture}
+
+{\small The four possible connecting edges of a single old edge $uv$.\\
+The two middle vertices of the paths force their edges. Crossings are not vertices.}
+\end{center}
+
+For a labeling of the four edges by an abelian group, every entry of this rectangle is
+\[
+             b_{ij}=b_{00}+i(b_{10}-b_{00})+j(b_{01}-b_{00})
+                                  +ij(b_{11}-b_{10}-b_{01}+b_{00}).
+\]
+This change of coordinates is integral and invertible. For signs the last coefficient is the negative-edge parity on the four corners. Reversing one path alone cannot isolate it. Taking the two differences can.
+
+\newpage
+\hd{2. Turning through a vertex}
+Call an edge active if some tour of $G$ uses it. For $v\in S$ let $L_v$ be the graph on its $d_v$ active neighbors with edge $uw$ when some tour passes through $u,v,w$. Give $uw$ weight equal to the number of such tours. Write $c_v$ for the number of components of $L_v$. For a component $D$ let $q_{v,D}(C)$ be one when the turn of $C$ at $v$ is in $D$ and zero otherwise. Write $H_e(C)=[e\in C]$ on the base tours. Then
+\[
+    2q_{v,D}=\sum_{u\in D}H_{vu},\qquad \sum_D q_{v,D}=\mathbf1.   \tag{1}
+\]
+The factor two can matter over the integers and in characteristic two.
+
+On a lift of $C$ let $f_{v,u}$ indicate that edge $vu$ is used and takes end $1$ at $v$. For each active edge $e=uv$ with both endpoints in $S$, let $g_e=f_{v,u}f_{u,v}$, the indicator of choosing the corner $11$. The identity in Section 1 turns the four physical coordinates into $H_e,f_{v,u},f_{u,v},g_e$. For one split endpoint omit the second linear term and the mixed term. Path edges contribute the same value on every tour. Moreover
+\[
+                      \sum_{u\in D}f_{v,u}=q_{v,D}.                \tag{2}
+\]
+Let $\LC$ be the lattice in $\ZZ^{\LT}$ generated by $\mathbf1$ and all $H_e$, and set $\LC^+=\LC+\sum_{v,D}\ZZ q_{v,D}$. Denote by $\pi^*$ the repetition of a base function on all its lifts, and by $\widehat{\LC}$ the analogous augmented output lattice on $\lift$. Put
+\[
+  p=|\{uv\in E(G):u,v\in S,\ uv\text{ active}\}|
+                                          +\sum_{v\in S}(d_v-c_v).
+\]
+
+\begin{theorem}[Separation over the integers]\label{direct}
+In each $D$ omit one arbitrary representative $u_D$. Then
+\[
+ \widehat{\LC}=\pi^*\LC^+\ \oplus
+    \bigoplus_{v,D,\ u\in D\setminus\{u_D\}}\ZZ f_{v,u}\
+       \oplus\bigoplus_e\ZZ g_e .                                  \tag{3}
+\]
+The last $p$ generators are independent and primitive even modulo \emph{all} functions of the base tour. In particular
+\[
+ \sat\widehat{\LC}/\widehat{\LC}\cong
+       (\sat\LC/\LC)/(\LC^+/\LC).
+\]
+The subgroup divided out is killed by two. The torsion groups of the augmented output lattices are isomorphic to those of the respective integer tour differences.
+\end{theorem}
+
+\newpage
+\hd{3. Recovering all coefficients by differences}
+\begin{proof}[Proof of Theorem~\ref{direct}]
+The edge expansion and (2) prove generation. To recover the coefficient at $g_{uv}$ choose a base tour using $uv$. Keep all orientations but the two at $u,v$ fixed. Take the mixed difference of the four outputs, indexing by the ends used at $uv$. This gives one on the selected $g_{uv}$ and zero on every other generator, since $G$ has at most one edge joining the two vertices. Subtract the recovered mixed terms.
+
+For each turn $a,v,b$ occurring on some base tour, reverse the path at $v$. Subtract the output using end $1$ for $b$ from the output using end $1$ for $a$. This gives the difference of the two coefficients at $f_{v,a}, f_{v,b}$. Starting from the omitted coefficient, set to zero, a spanning tree in $D$ recovers all coefficients by integer additions and subtractions. This procedure is linear over the integers, annihilates every function of $C$ alone and is a left inverse on the last $p$ coordinates. Hence these coordinates split off integrally.
+
+For clarity, the remaining lattice of all functions constant on each fiber is itself primitive in the ambient integer lattice, since evaluation at one lift per tour is a left inverse to repetition. After subtracting the last $p$ components, saturation thus reduces exactly to saturation on the base. Equation (1) gives $\sat\LC^+=\sat\LC$ and $2\LC^+\subseteq\LC$. Finally the matrix with columns $\mathbf1,H_e$ reduces by row and column operations to one unit and the matrix of tour differences, as in [2, Section 5]. Transposition preserves Smith factors.
+\end{proof}
+
+\smh{Two dimensions and a sign count.}
+Let $a_F(G)$ be the affine dimension of the tours over a field $F$. Reducing (3) and the coefficient recovery over $F$ gives
+\[
+ a_F(\lift)=a_F(G)+p+\rho_F,\quad
+ \rho_F=\dim_F\langle\mathbf1,H_e,q_{v,D}\rangle-
+                         \dim_F\langle\mathbf1,H_e\rangle .       \tag{4}
+\]
+Here dimensions mean the dimensions of the indicated columns over $F$. By (1) the correction is zero in every characteristic other than two. In characteristic two it is a rank on base tours, with contributions from different vertices allowed to be dependent. With independent fair edge signs the common-sign probability is exactly $2^{-a_{\mathbb F_2}(\lift)}$. Indeed a signing has this property precisely when it annihilates every pair difference.
+
+If all turn graphs are connected, all $q_{v,D}$ are constant. Thus any of the graphs $G_q$ in [2] retains its entire torsion group under any number of these simultaneous path replacements, by [2, Section 6]. This includes even $q$. A factor of two in the group alone does not guarantee a change.
+
+\newpage
+\hd{4. When a binary correction can first occur}
+If $D$ is bipartite, $q_{v,D}$ is the sum of $H_{vu}$ over either side of $D$. If at most one component is nonbipartite, subtracting the other indicators from $\mathbf1$ gives the last one. Thus at least two components with odd cycles at a single vertex are necessary for $\LC^+\ne\LC$. They need not suffice.
+
+\smh{The exact local calculation.}
+Let $o_v$ be the number of nonbipartite components. Project all differences to the star of $v$, retaining the active coordinates. The torsion of the projected lattice in its saturation is
+\[
+               (\ZZ/2)^{\max(o_v-1,0)}.
+\]
+Indeed, in the quotient take a generator $a_u$ at each active neighbor, and introduce one symbol $z$ for the common pair sum. The presentation is $a_u+a_w=z$ for edges of $L_v$. Along paths the values alternate. Each bipartite component has one freely chosen value. Each nonbipartite component has a generator $a_D$ with $2a_D=z$. If any such component exists eliminate $z$ with the first one. Each further component of this kind contributes a difference killed by two, with no further relations. This proves the assertion, including independence. Globally other edge columns can already supply a missing function.
+
+\smh{A minimal example.}
+Take $G-10$ to have vertices $0,\ldots,9$ and edges
+\[
+ \begin{array}{lllllll}
+  (0,8)&(0,9)&(1,7)&(1,9)&(2,6)&(2,8)&(3,5)\\
+  (3,7)&(4,5)&(4,6)&(4,9)&(5,6)&(7,8).
+ \end{array}
+\]
+Join vertex $10$ to $0,1,2,3,5,6$. This is 3-connected. All 19 edges occur in some but not all of its eight tours. Removing 10 from those tours gives the following paths. Read each string as a list of vertices.
+\[
+\begin{array}{llll}
+0826491735 & 0826549173 & 0917826453 & 1735490826\\
+1735649082 & 1908735462 & 2809173546 & 3719082645
+\end{array}
+\]
+The turn graph at 10 consists of two triangles, on $\{0,3,5\}$ and $\{1,2,6\}$. The difference lattice has rank seven and nonunit factor two. Replacing just vertex 10 by a two-edge path gives $p=6-2=4$. The binary rank goes from six to eleven, with $\rho_{\mathbb F_2}=1$, and the rational rank from seven to eleven. The group becomes trivial. The probability that all tours have the same sign drops from $1/64$ to $1/2048$.
+
+These finite assertions can be checked from the given edges by \file{path_lifts.py}. The test enumerates paths by a separate vertex search and checks every two-vertex deletion. The next section explains the minimality computation.
+
+\newpage
+\hd{5. Testing minimality and separating local and global effects}
+For any vertex $v$, first delete it. Let $J$ be the remaining graph. Define $L(J)$ on its vertices by joining two if a spanning path of $J$ has those ends. Then $L_v$ is the induced subgraph of $L(J)$ on the neighbors of $v$, with isolated vertices removed. Thus one computation on $J$ handles all possible choices of neighbors of $v$.
+
+Some induced subgraph has at least two nonbipartite components precisely if there is a set $A$ of at most $|J|/2$ vertices such that
+\[
+   L(J)[A]\quad\text{and}\quad L(J)[V(J)\setminus N_{L(J)}[A]]
+                       \quad\text{are both nonbipartite}.
+\]
+Here $N[A]$ is the closed neighborhood. In one direction take the smaller of two nonbipartite components. In the other, take the two sets together as the neighbor set. The two odd cycles cannot meet or be joined across these sets.
+
+The program \file{transitions.cpp} generates simple graphs $J$ up to isomorphism by the same maximum-degree extension as [2]. It searches for all possible endpoints, then uses this criterion. Isolated vertices prevent spanning paths, and a leaf forces every endpoint pair to contain it, which precludes an odd cycle. Fewer than six vertices are insufficient.
+\[
+\begin{array}{r|rrrr}
+ |V(J)|&6&7&8&9\\ \midrule
+ \text{graphs tested}&156&1,044&12,346&274,668\\
+ \text{graphs admitting a choice}&0&0&0&0
+\end{array}
+\]
+Consequently no graph on at most ten vertices has a nonzero correction in (4), even with simultaneous path replacements. Section 4 attains the first possible order, eleven. This is a computational minimality result. The general identities do not depend on it.
+
+\smh{Why two odd components are insufficient.}
+For comparison, take $J$ with edges
+\[
+ \begin{array}{lllllll}
+ (0,8)&(0,9)&(1,6)&(1,7)&(2,3)&(2,7)&(2,9)\\
+ (3,7)&(3,9)&(4,5)&(4,6)&(4,8)&(5,6)&(5,8).
+ \end{array}
+\]
+Join 10 to all vertices except 0 and 1. There are 24 tours and $L_{10}$ consists of two copies of $K_4$ minus an edge. But $\sat\LC/\LC$ is trivial. Splitting vertex 10 increases both ranks from nine to fifteen. All six new dimensions are explained by orientations. Here $\rho_{\mathbb F_2}=0$.
+
+These examples also distinguish the first binary defect of a full graph, already possible on seven vertices [2], from the first one recoverable by a path replacement. Both samples are included in the independent check.
+
+\newpage
+\hd{6. Measuring the sign rectangle on one fiber}
+Write the sign on a lifted tour as $(-1)^{b_C(x)}$, $x\in\F^t$. Fix one reference assignment of ends on $C$, and use $x_v$ to reverse the assignment at $v$. By Section 1,
+\[
+ b_C(x)=c_C+\ell_C\cdot x+\sum_{uv\in M_C}x_u x_v,\qquad
+ M_C=\{uv\in C:u,v\in S,\ \Delta_u\Delta_v b=1\}.               \tag{5}
+\]
+The mixed bit on an edge is independent of the base tour containing it. A change of reference changes at most constant and linear terms. Let $A_C$ be the binary adjacency matrix of $M_C$ on $S$.
+
+For a fixed bipartition $S=X\sqcup Y$ prepare the state
+\[
+    \ket{\psi_C}=2^{-t/2}\sum_x (-1)^{b_C(x)}\ket{x}.
+\]
+Let $P_C$ denote the trace of the square of its reduced density matrix on $X$. This is also the normalized operator purity of the diagonal phase gate across $X|Y$ with each site's input and output on the same side. Indeed vectorizing the gate replaces $\ket{x_i}$ by $\ket{x_i,x_i}$ at each site, a local isometry.
+
+\begin{prop}[Two character sums]\label{char}
+With $r_C=\rank_{\F} A_C[X,Y]$ and $R_C=\rank_{\F} A_C$ one has
+\[
+ P_C=2^{-r_C},\qquad
+ \left|2^{-t}\sum_x(-1)^{b_C(x)}\right|\in\{0,2^{-R_C/2}\}.
+\]
+\end{prop}
+\begin{proof}
+Squaring the reduced density matrix takes the four corners of a rectangle. Writing $u,u'$ on $X$ and $v,v'$ on $Y$, the resulting average is
+\[
+ \E_{u,u',v,v'}(-1)^{(u+u')^\top A_C[X,Y](v+v')}.
+\]
+Averaging over $v,v'$ gives the Kronecker delta of $A_C[X,Y]^\top(u+u')$ at zero. The remaining probability is $2^{-r_C}$. This is the familiar cut-rank computation for graph states [3].
+
+For the second claim square the average and set the second input to $x+z$. Averaging over $x$ gives zero unless $A_Cz=0$, and the remaining sign on the kernel is $(-1)^{b_C(z)+b_C(0)}$. This is a character there since its polar form vanishes. It averages to zero or one. Multiplying by $2^{-R_C}$ and taking the square root proves the assertion.
+\end{proof}
+
+The first equality is a fiber rectangle calculation [4]. Here there is no classical transfer of bits across the cut, and the component count for the diagonal gate is one. We average purities of individual fibers below, without coherently superposing the different base tours.
+
+\newpage
+\hd{7. A sharp lower bound from the observed purity}
+Let $D$ be the smaller of the positive and negative tour counts on $\lift$. Write $\theta=D/(h2^t)$ for this proportion and $\ovP=h^{-1}\sum_C P_C$ for the average over the base tours.
+
+\begin{theorem}[Sharp coefficients]\label{gap}
+For $n$ the number of vertices \emph{before} the replacement,
+\[
+ \boxed{\quad\theta\ \ge\ c_n(1-\ovP),\qquad
+ c_n=\begin{cases}
+ 1/2 & n\text{ odd},\\[2pt]
+ (2^{n/2-1}-1)/(2^{n/2}-1) & n\text{ even}.
+ \end{cases}\quad}                                               \tag{6}
+\]
+If $S$ omits any vertex, or no base tour has all its mixed bits one, the coefficient $1/2$ suffices for either parity. The universal constants for each $n$ in (6) cannot be increased.
+\end{theorem}
+
+\begin{proof}
+The smaller sign proportion in a fiber is $(1-|\E_x(-1)^{b_C(x)}|)/2$. The global proportion is at least the average of these minima. Each $M_C$ is a subgraph of a single cycle. Unless it is the full cycle, it is a disjoint union of paths with isolated vertices allowed. A path on $a$ vertices has binary adjacency rank $2\lfloor a/2\rfloor$. The kernel equations set the second coordinate to zero, alternate with period two and impose the far endpoint condition. The cut rank of a path is at most $\lfloor a/2\rfloor$ by its two matrix dimensions. Ranks add on components. Thus $R_C\ge2r_C$, giving at least $(1-P_C)/2$ by Proposition~\ref{char}.
+
+For a full cycle of odd order the kernel consists of constants, again giving $R_C\ge2r_C$. At even order $n=2a$ the kernel is two-dimensional by the same period-two equations. Only $r_C=a$ can violate the preceding comparison. In that case the ratio of the two lower-bound quantities is exactly
+\[
+             \frac{1-2^{-(a-1)}}{2(1-2^{-a})}
+                         =\frac{2^{a-1}-1}{2^a-1}.
+\]
+This proves (6).
+
+For sharpness take $G=C_n$. On its only fiber a single crossing monomial $x_i x_j$ gives proportion $1/4$ and purity $1/2$. At even order use every monomial around the cycle, with no linear or constant term. The parity bipartition of the cycle gives a bilinear sum of bias $2^{-(a-1)}$, since the two off-diagonal blocks of $A_C$ have equal rank. For the \emph{measured} cut put the ends of one perfect matching on opposite sides, choosing the orientations of the pairs so that at least one other edge does not cross. The crossing graph has a perfect matching and is a forest. Its perfect matching is unique, giving rank $a$ by the determinant. The required sign polynomial is realized by choosing the appropriate single negative corner on each selected edge using the fixed reference assignment.
+\end{proof}
+
+\newpage
+\hd{8. How small a signal can an individual edge give?}
+Write $h_e$ for the number of base tours using an active edge $e$. Suppose at least one mixed bit across the measured cut is one. For every such $e$, each of the $h_e$ fibers has cut rank at least one. Also the full adjacency rank is at least two, since the two endpoints give a nonsingular principal minor. Hence
+\[
+          1-\ovP\ge\frac{h_e}{2h},\qquad
+          D\ge 2^{t-2}h_e.                                       \tag{7}
+\]
+Both equalities hold simultaneously if there is just one negative edge, chosen at one corner of that rectangle. Thus the smallest positive purity loss is obtained by minimizing $h_e$ over active edges across the cut, when there is any. The second bound remains true for a mixed edge lying entirely within one side.
+
+\smh{When all mixed bits vanish.}
+For $v\in S$, let $\lambda_v$ be the minimum positive cut weight in $L_v$, allowing a set to cut a single component. The coefficient attached to $f_{v,u}$ is now a binary function on the neighbors. If it takes both values in a component, the turns where its values differ have total weight at least $\lambda_v$. In each corresponding fiber, reversing the path at $v$ reverses the sign for every assignment of the other ends. Therefore $D\ge2^{t-1}\lambda_v$.
+
+If every such coefficient is constant on each component, the sign is constant \emph{within} each fiber by (2). Let $d^+$ be the minimum positive minority count among the binary functions in the reduction of $\LC^+$ on the base tours. Use infinity when no such function exists. Every function here can be realized up to an overall constant by using (2) and copying base labels. For mixed signs in $\lift$ we have proved
+\[
+ \boxed{\quad D\ \ge\ 2^t\min\left\{d^+,\ %
+              \tfrac12\min_{v\in S}\lambda_v,\
+              \tfrac14\min_{\substack{e\text{ active}\\e\subseteq S}} h_e
+              \right\}.\quad}                                    \tag{8}
+\]
+Empty minima are infinite. The first and third candidates are attained by the corresponding constructions when finite and smallest. The second is attained if the minimizing cut isolates a single neighbor. Choose the label at one end of the split vertex for that one neighboring edge, independent of the other endpoint. Exactly half the lifts using the edge change sign.
+
+\smh{An application to every $G_q$ in [2].}
+No edge has $h_e=1$, since its incidence column would violate the integer congruence there. Each internal edge $e_j$ has $h_e=2$. Thus as soon as $S$ contains both ends of one $e_j$, the exact minimum positive minority is $2^{t-1}$, by integrality of the other terms of (8). For a cut separating these ends the least positive purity loss is $1/h$. This works for both odd and even $q$.
+
+\newpage
+\hd{9. Complete graphs and complete bipartite graphs}
+Let $G=K_n$ with $n\ge7$ or $G=K_{a,a}$ with $a\ge6$. Write $\tau$ for the common number of tours per edge. Thus $\tau=(n-2)!$ or $\tau=((a-1)!)^2$, respectively. The minimum positive minority on $G$ itself is $\tau$ by [5]. We apply that earlier bound only on the unexpanded graph.
+
+\begin{cor}[Minimum after replacement]
+Let $s$ be the maximum number of endpoints in $S$ of any one edge. The minimum positive minority count for an arbitrary signing of $\lift$ is
+\[
+                         2^{t-s}\tau.
+\]
+Equality occurs exactly for changing one physical connecting edge over a base edge with $s$ split endpoints, up to multiplication by any signing having common tour sign.
+\end{cor}
+
+\begin{proof}
+For each vertex the turn graph is complete with uniform weights, by symmetry. Its weighted vertex degree is $\tau$. The minimum cut has weight $\tau$ and isolates one vertex. Also $\LC^+=\LC$. Thus (8) gives the result on numbers. One negative connecting edge gives equality since it occurs in exactly $2^{t-s}\tau$ tours.
+
+Here are details of uniqueness. Distinct edges have distinct sets of containing tours. For adjacent edges $e,f$ the fraction of tours through $e$ using $f$ is $1/(\deg v-1)$ at their common vertex. For disjoint edges it is $2/(n-2)$ in a clique, by contracting the edges, and $(2a-3)/(a-1)^2$ in the biclique, by counting the remaining edges disjoint from $e$ on each tour. Each is strictly less than one.
+
+For $s=0$ use [5]. For $s=1$, equality forces some nonconstant linear coefficient. At a vertex exhibiting it the exceptional turns are exactly those using a single incident edge $e$. On the corresponding fibers half the signs occur on each side. All others have the same majority sign, since the lower bound is exact. A nonconstant coefficient at a second vertex would isolate the same edge, impossible because only one endpoint is split. Thus, up to a common constant, the sign bit is $f_{v,u}$ plus a base function in $\LC\bmod2$ supported on tours containing $e=vu$. That base function is zero or the full edge indicator by the minimum bound $\tau$. This gives one physical edge in either case.
+
+For $s=2$ equality forces a mixed edge $e=uv$, and only one since the sets of containing tours differ. Off its fibers all signs are the same. The linear coefficients at any vertex must be constant on the turn graph formed without $e$. That graph is connected on the remaining active neighbors, as justified on the next page. After absorbing constants, the two remaining slopes are at the ends of $e$. On each fiber using $e$ the response is $xy+ax+by+c_C$, where $x,y$ indicate the ends at $e$ and $a,b$ are fixed. The unique minority corner is determined by $(x+b)(y+a)$, independently of $C$. Its overall sign is fixed by the global majority. Hence one physical edge realizes the entire pattern up to a common sign.
+\end{proof}
+
+\newpage
+\hd{10. Completing the equality proof and setting up a measurement}
+Here is the turn-graph assertion used in Section 9. Fix a turn $u,v,w$ which does not use the forbidden edge $e$. It extends to a tour avoiding $e$. In a clique, choose uniformly a tour through the directed segment $u,v,w$. In its remaining path from $w$ back to $u$ the other vertices are uniformly ordered. An edge at $v$ is already decided, $uw$ cannot occur, and a specified remaining edge has probability at most $2/(n-3)<1$.
+
+In a complete balanced biclique fix the same segment. Complete by uniformly ordering the remaining vertices independently within each side of the alternating path. If $e$ is incident to $v$ it is already decided. Otherwise its endpoint on the side of $v$ has $a-1$ equally likely positions. Conditional on the opposite-side positions, at most two positions make $e$ occur. Thus the conditional probability is at most $2/(a-1)<1$. This proves the assertion for every allowed turn.
+
+\smh{A second use for the four corners.}
+We now return to a single fiber with a fixed cut. Put $B=A_C[X,Y]$ and $r=\rank_{\F} B$. Write $x,y$ for the two binary vectors giving the changes at the two sides of a rectangle on that fiber. Multiplication of the four signs cancels the constant, the linear terms and all interactions internal to either side. The resulting observable is
+\[
+             f(x,y)=(-1)^{x^\top B y},\qquad
+             p=\E_{x,y}f(x,y)=2^{-r}=P_C.
+\]
+We ask whether an energy calculation can recover the individual entries of $B$ even when the purities agree. The variables here represent changes of path orientations.
+
+For $J\subseteq X\cup Y$ let $f_J$ be $f$ averaged uniformly over all variables outside $J$ at fixed values inside. Use the operator of multiplication by $f_J$ in the computational basis and take
+\[
+    K_J(\lambda)=\sum_{i\in J}\frac{I-X_i}{2}
+                           +\lambda\,\operatorname{diag}(f_J),     \tag{9}
+\]
+where $X_i$ is a bit flip. These probes require a separate choice of $J$ and the specified average. Equivalently compress the original diagonal perturbation by putting the omitted qubits in $\ket{+}$ on both sides. This is an exact compression. Section 14 replaces this compression by finite changes of field. We make no efficiency claim for computing the average.
+
+The unperturbed ground state is the product of the $\ket{+}$ states. The eigenbasis is the Walsh basis, indexed by binary vectors supported on $J$, and energy is Hamming weight. In particular the gap is one for nonempty $J$. Write $E_i(J)$ for the coefficient of $\lambda^i$ in the ground energy at zero.
+
+\newpage
+\hd{11. The third coefficient recovers a bilinear pairing}
+Let $U=\im B\subseteq\F^X$, $V=\im B^\top\subseteq\F^Y$. For $a\in U$, $b\in V$, put
+$\beta(a,b)=b^\top y_a$ with $B y_a=a$. This is well-defined as $V=(\ker B)^\perp$. It is nondegenerate on $U\times V$. Define the real Walsh coefficients by
+\[
+   c_{(a,b)}=\E_{x,y}f(x,y)(-1)^{a\cdot x+b\cdot y}
+    =\begin{cases}
+        p(-1)^{\beta(a,b)} & (a,b)\in U\times V,\\
+        0 & \text{otherwise}.
+      \end{cases}                                               \tag{10}
+\]
+The first average over $x$ enforces $By=a$. The average over this fiber of $y$ then enforces $b\in V$. For $f_J$ the same coefficients remain at all indices supported on $J$. In the Walsh basis an entry of the perturbation at $u,v$ is $c_{u+v}$.
+
+\smh{Energy coefficients.}
+In sums below $u,v$ are supported on $J$ and $|u|$ denotes weight. The formulas are
+\[
+ E_1(J)=p,\qquad E_2(J)=-\sum_{u\ne0}\frac{c_u^2}{|u|},\qquad
+ E_3(J)=\sum_{\substack{u,v\ne0\\u\ne v}}
+              \frac{c_u c_{u+v}c_v}{|u|\,|v|}.                    \tag{11}
+\]
+Indeed normalize the ground eigenvector to have Walsh coordinate zero equal to one. At the remaining coordinates its first coefficient is $-c_u/|u|$. The second is $\sum_{v\ne0}c_{u+v}c_v/(|u|\,|v|)-p c_u/|u|^2$. The term $v=u$ cancels. Substitution in the equation at zero gives (11). Simplicity at zero gives the expansion, as in standard perturbation theory [6].
+
+\smh{A measurement of one entry of $\beta$.}
+A minimal support is the support of a nonzero vector containing no smaller nonempty support from the same subspace. For $J$ on just one side, $E_2(J)<0$ exactly when it contains a nonempty support on that side. Thus inclusion-minimal negative tests identify the minimal vectors, which span by successively subtracting a smaller support.
+
+For minimal vectors $a$ on $X$ and $b$ on $Y$, take $J$ to be the union of their supports. Only $0,(a,0),(0,b),(a,b)$ survive in (10). The six ordered off-diagonal terms give
+\[
+       \boxed{\quad E_3(J)=\frac{4p^3}{|a|\,|b|}
+                                    (-1)^{\beta(a,b)} .\quad}    \tag{12}
+\]
+Thus the sign of this coefficient gives the missing pairing. Once $\beta$ is known, column $j$ of $B$ is the unique $a\in U$ with $\beta(a,b)=b_j$ for all $b\in V$. Indeed $a=B\mathbf e_j$ has that property.
+
+\newpage
+\hd{12. How many sites must remain free?}
+\begin{theorem}[Reconstruction and sharpness]\label{rec}
+For a mixed graph contained in a tour, the labeled crossing matrix $B$ is determined by (11) for sets of at most four free sites, even when the cyclic order is unknown. If the cyclic order is known, two free sites suffice. These two size bounds are optimal in the respective settings, even with the entire compressed operators available. Order three is necessary in general for the energy tests, even allowing every $J$ in (9).
+\end{theorem}
+
+\begin{proof}
+The bipartite graph of $B$ is a disjoint union of paths and isolated vertices, or a single alternating cycle. A path on $2l$ vertices has a unique perfect matching, so its square block is invertible. Both images are full. On a path on $2l+1$ vertices the larger side has $l+1$ vertices and the smaller side $l$. The columns on the larger side are consecutive pair vectors. They span the even-weight subspace, and the smaller side has full image. For an alternating cycle on $2l$ vertices both images are even-weight subspaces by the same description with wraparound. An isolated vertex has zero image there.
+
+Therefore minimal vectors of the two images have weight one or two. The tests leading to (12) recover the pairing on spanning sets with at most four free sites. This proves reconstruction without the order.
+
+\smh{Using the order.}
+First test singletons, calling a coordinate a unit if its singleton gives a negative second coefficient. For two nonunits on the same side test the pair. A negative test identifies two members of one even-weight component. If there are no units at all, the presence of any such pair forces the full alternating cycle. Without such a pair and without units, the graph has no edges.
+
+In the remaining case, every detected even-weight class is the larger side of an odd path. Every internal vertex of its smaller side is a unit with the two cyclic neighbors in the same detected class. Conversely suppose a unit has both cyclic neighbors in one such class. The path between the neighbors must pass through that unit. Otherwise it uses the opposite arc. If the unit is outside the component, it is isolated. If inside, it must be an endpoint since a path cannot close the cycle. Both are impossible, since every endpoint belongs to the larger side and is a nonunit. Thus testing consecutive triples in the known order, using only the already available singleton and pair results, recovers all odd paths with edges.
+
+Discard those vertices and the isolated vertices. The remaining components have even order, and the two image spaces there have unit bases. Test each cross pair of remaining units with (12). They give the inverse pairing on the residual square block, from which its entries follow by linear algebra. If some original vertices were not split, treat them as absent, with zero rows or columns in the cycle description. No measurement on an absent site is needed.
+\hfill\emph{Sharpness follows in Section 13.}\end{proof}
+
+\newpage
+\hd{13. Counterexamples with fewer sites or lower orders}
+We finish the sharpness part of Theorem~\ref{rec}.
+
+\smh{Known order.}
+Use the cyclic order $x_1,y_1,x_2,y_2$ with the indicated cut. Compare the two crossing matrices
+\[
+          B_0=\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad
+          B_1=\begin{pmatrix}1&0\\1&1\end{pmatrix}.
+\]
+Each can be realized by one negative corner at each indicated edge. Both images are full and $p=1/4$. Every Walsh coefficient has absolute value $1/4$, so the first two terms in (11) agree for every $J$, even if the one-site positive costs are allowed to differ. Indeed the same expression uses the corresponding weighted Hamming costs. The singleton compressions themselves coincide. But on the pair $J=\{x_1,y_2\}$ the coefficients are
+\[
+\begin{array}{c|rrr}
+    & E_1 & E_2 & E_3\\\midrule
+ B_0 & 1/4&-5/32&1/16\\
+ B_1 & 1/4&-5/32&-1/16.
+\end{array}
+\]
+This proves both the order and site lower bounds in this case.
+
+\smh{Unknown order.}
+Take two different labeled alternating six-cycles with the same three vertices on each side, for instance interchanging two labels on the right. Their images are exactly the same even-weight subspaces. Each nonzero index in (10) meeting both sides has weight at least four. Thus all labeled compressed operators with at most three free sites agree. The graphs have different edge sets. This proves the remaining lower bound. Here the order is not supplied as side information. \hfill$\square$
+
+\smh{Three ways to have purity one half.}
+At rank one the crossing graph, after removing isolated vertices, is complete bipartite with maximum degree two. Hence it is a single edge, a path of two edges, or a four-cycle. If its side sizes are $a,b$, the two image spaces have just one nonzero vector each and their weights are $a,b$. With all sites free one gets
+\[
+       E_1=1/2,\qquad E_2=-\tfrac14
+                    \left(\tfrac1a+\tfrac1b+\tfrac1{a+b}\right).
+\]
+The second coefficients are $-5/8,-11/24,-5/16$, respectively. They separate the three shapes without probing individual sites.
+
+\smh{What is recovered.}
+With the base tour known, use at most two bipartitions to cover all its edges. Color a cycle properly with three colors and encode colors by two bits. The bit cuts separate every adjacent pair at least once. The measurements recover the mixed bits of all edges between split vertices on this tour. Neither the linear terms nor the constant of (5) can be recovered from the rectangle observable alone.
+
+\newpage
+\hd{14. Replacing a compression by finitely many fields}
+For the same two four-site examples, leaving all sites free with unit costs gives
+\[
+\begin{array}{c|rrr}
+         & E_1 & E_2 & E_3\\\midrule
+ B_0 & 1/4&-103/192&-59/576\\
+ B_1 & 1/4&-103/192&-9/64.
+\end{array}
+\]
+These values follow by (10)--(11). Even one choice of field separates these examples. A general procedure for the labeled problem uses fields of two magnitudes.
+
+Write $N=\sum_{i=1}^t (I-X_i)/2$, the number of excitations in the Walsh basis. Use the full perturbation $\operatorname{diag}(f)$ throughout. For the set $J$ replace $N$ by
+\[
+   N_J+gN_{\overline J},\qquad N_A=\sum_{i\in A}(I-X_i)/2,\qquad g>0 .
+\]
+The new cost of $u$ is $a+gb$ where $a,b$ count its ones inside and outside $J$. Formula (11) still holds with the new costs. In the limit $g\to\infty$ the terms meeting the outside disappear. Thus the limits of the two coefficients are exactly $E_2(J),E_3(J)$, respectively.
+
+No infinite field is needed to evaluate those limits from exact data. If $k=|J|$, multiply either coefficient by
+\[
+        Q(g)=\prod_{a=0}^k\prod_{b=1}^{t-k}(a+gb)^2.
+\]
+The result is a polynomial of degree at most $d=2(k+1)(t-k)$. Divide its degree-$d$ coefficient by that of $Q$. This gives the desired limit and takes only $d+1$ distinct positive values of $g$. The leading coefficient can equivalently be evaluated by a forward difference divided by $d!$ at consecutive integers.
+
+\smh{A single shift and a weight enumerator.}
+For comparison let $N$ acquire the same extra cost $\eta\ge0$ on its entire excited space, by adding $\eta(I-\ket{+}^{\otimes t}\bra{+}^{\otimes t})$. Define
+\[
+ W(z)=\sum_{u\in U\times V}z^{|u|}=\sum_{j=0}^t W_jz^j .
+\]
+Then $-E_2/p^2=\sum_{j=1}^t W_j/(\eta+j)$. At $t$ distinct shifts these data determine all coefficients, since clearing denominators gives degree at most $t-1$, and $W_0=1$. A single scalar shift does not by this argument give the adjacency information. The next two sections determine exactly what can be read without addressing sites individually.
+
+Both calculations concern derivatives at coupling zero. Interpolation is over exact data. We do not claim stability at fixed noise, access to derivatives by finitely many nonzero couplings, or a low-body realization of the phase perturbation itself.
+
+\newpage
+\hd{15. Reconstructing without site labels}
+Here the adjustable part of the Hamiltonian is invariant under every permutation of the qubits. Neither the order nor the cut has to be supplied to the decoder. The objective is the underlying graph of $B$, forgetting the names of vertices and their sides.
+
+\begin{theorem}[Symmetric fields]
+For a crossing graph on $t\ge2$ sites contained in a cycle, the graph up to isomorphism is determined by the first three ground energy coefficients for at most $t(t+1)/2$ settings of
+\[
+       N+\alpha N^2+\gamma N^3+\lambda\operatorname{diag}(f),
+                       \qquad \alpha,\gamma\ge0 .                 \tag{13}
+\]
+The first two coefficients at \emph{all} such settings are insufficient in general.
+\end{theorem}
+
+\smh{Proof, first step.}
+The cost at weight $i>0$ is $iL_i$, where $L_i=1+i\alpha+i^2\gamma$. The adjustable terms involve at most three sites each after expansion. Define $\epsilon_u=c_u/p$ on $U\times V$. For $1\le i,j\le t$ let
+\[
+ S_{ij}=\sum_{\substack{u,v\in U\times V\\|u|=i,\ |v|=j}}
+                \epsilon_u\epsilon_v\epsilon_{u+v},\qquad D_i=S_{ii}-W_i .
+\]
+Removing the terms $u=v$ in (11) gives, with no unknown scaling since $p=E_1$,
+\[
+ -E_2/p^2=\sum_i\frac{W_i}{iL_i},\qquad
+ E_3/p^3=\sum_i\frac{D_i}{i^2L_i^2}
+                         +2\sum_{i<j}\frac{S_{ij}}{ijL_iL_j}.        \tag{14}
+\]
+Use $\gamma=0$ and $\alpha=0,1,\ldots,2t-2$. Multiplication by $\prod_i L_i$ in the first formula and its square in the second gives degrees at most $t-1$ and $2t-2$. Evaluation of these interpolated polynomials at $\alpha=-1/i$ leaves only the term with $W_i$ or $D_i$. All its other factors are known and nonzero.
+
+Subtract the diagonal terms of the second formula and multiply by $\prod_i L_i$. This polynomial has total degree at most $t-2$. Take the nonnegative integer grid $\alpha+\gamma\le t-2$. This determines the polynomial by the binomial basis $\binom{\alpha}{a}\binom{\gamma}{b}$, $a+b\le t-2$, triangular with unit diagonal on that grid. Evaluate at
+\[
+       (\alpha,\gamma)=\left(-\frac1i-\frac1j,\frac1{ij}\right).
+\]
+Only $L_i,L_j$ vanish, leaving precisely the term of $S_{ij}$. No negative field is applied. The two grids overlap in $t-1$ points, giving $t(t+1)/2$ distinct settings.
+
+\newpage
+\hd{16. From the energy data to path lengths}
+\smh{Proof, second step.}
+The image spaces are direct sums over connected components. Their weights add, so $W$ multiplies. Put $F_a(z)=((1+z)^a+(1-z)^a)/2$. Section 12 gives
+\[
+\begin{array}{c|c}
+ \text{component}&\text{factor of } W\\\midrule
+ \text{path on }2l\text{ vertices}&(1+z)^{2l}\\
+ \text{path on }2l+1\text{ vertices }(l\ge0)&(1+z)^l F_{l+1}(z)\\
+ \text{whole alternating cycle on }2l\text{ vertices}& F_l(z)^2 .
+\end{array}
+\]
+If $W_1=0$, we have the empty edge set when $W=1$, and otherwise the full cycle. Every nontrivial path gives at least one unit. Henceforth assume $W_1>0$.
+
+Put $w=(1-z)/(1+z)$. Normalize $(1+w)^t W((1-w)/(1+w))$ to have constant term one. The result is one factor $1+w^{l+1}$ for each odd path, including isolated vertices, and no other factors. Repeatedly take the lowest positive exponent with nonzero coefficient and divide out its factor. This recovers all odd sizes with multiplicity. All even paths contribute to $W$ only through their total size.
+
+Set $S_{10}=W_1$ and $R(z)=\sum_{j=0}^t S_{1j}z^j$. In $R/W$ each component contributes additively. Indeed the unit $u$ belongs to one component, while all other components of $v$ give only their unsigned enumerator. For that unit the sign $\epsilon_u\epsilon_v\epsilon_{u+v}$ is a linear character on the opposite image by (10).
+
+On an even path order the two sides from one endpoint. Its matrix is bidiagonal with ones on the diagonal and the first subdiagonal. Its inverse is triangular with all ones on and below the diagonal. The row and column weights of the inverse each run from $1$ to $l$. Each character of weight $a$ on a full space contributes the ratio $w^a$ by the binomial formula. Thus the component contributes $2\sum_{a=1}^l w^a$.
+
+On an odd path only the shorter side has units. Unit $a$ pairs with a prefix of length $a$ on the longer side, since a prefix has odd intersection with just pair $a$ among the consecutive pairs. Restricting to even weight averages that prefix character with its complement before normalization. Its contribution is
+\[
+          \frac{w^a+w^{l+1-a}}{1+w^{l+1}}\qquad(1\le a\le l).
+\]
+These are proper fractions. In the polynomial part of $R/W$ in $w$, the coefficient of $w^a$, $a\ge1$, is therefore twice the number of even paths with at least $2a$ vertices. Consecutive differences give the exact counts. This proves reconstruction. The matching and four-vertex path of Section 13 have the same $W$, proving necessity of the third order. \hfill$\square$
+
+\newpage
+\hd{17. Reproduction, context and limits}
+\small
+\smh{Finite tests.}
+All inputs are supplied.
+\begin{itemize}\setlength\itemsep{2pt}
+\item \file{path_lifts.py} tests (4) on all 7,144 choices of a labeled Hamiltonian host of order three through five and a subset of vertices. It enumerates lifted tours directly in 1,476 cases and checks the integral decomposition by Smith factors in 1,258 cases. The eleven-vertex examples and several cases of $G_q$ are additional.
+\item For cycles of orders three through eight it varies every nonempty quadratic edge mask and uses a Walsh transform for every linear correction. It checks the minimum ratio in (6) and directly computes selected Gram purities. The resulting minima in increasing order are
+\[
+           1/2,\quad 1/3,\quad 1/2,\quad 3/7,\quad 1/2,\quad 7/15.
+\]
+\item \file{rectangle_energy.py} tests 4,914 choices of a cycle, cut up to side exchange and crossing-edge subset, for orders three through eight. At each order the count is $(3^n+(-1)^n)/2$, by counting two-colorings with a factor two at every change of color. It reconstructs the edge set from (11) with at most two free sites. For orders through five it also solves 2,303 perturbation recurrences in the bit basis and compares the exact fractions. No estimation from noisy energy samples is involved.
+\item \file{field_sweep.py} checks (11) with finite field strengths against 488 singleton or pair compressions and two four-site compressions. For all 4,914 configurations it recovers $W$ from the shifted costs. Independently \file{symmetric_fields.py} recovers the entire array (14) and reconstructs the component sizes from (13), checking respectively 3, 6, 7, 12, 15 and 23 different graph types.
+\item \file{transitions.cpp} with \file{small_graphs.hpp} performs the search in Section 5. It uses vertex deletion and endpoint sets, independently of the integral computations. See the text files of the same names for output and \file{../REPRODUCE.md} for commands.
+\end{itemize}
+
+\smh{Scope.}
+The construction of Section 1 fixes the way the paths and their ends are connected. Arbitrary additional edges could allow a tour to skip a path edge, and removing an end choice could destroy the cube of independent assignments. Statements about purity concern a chosen cut of the orientation variables. Section 3 uses independent fair signs as one specified law for the question in [1]. The two observables do not identify every signing.
+
+\smh{Sources and accompanying notes.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{[1] T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+{\small [2] Hamilton cycles, signs and cyclic phases, \file{tour_groups.pdf}, especially Sections 4--6.}
+\reference{https://arxiv.org/abs/quant-ph/0307130}{[3] M. Hein, J. Eisert and H. J. Briegel, Multi-party entanglement in graph states.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/tree/cd35642f838515761145bfc0a9c32bf971036fbc/research/fiber-rectangle}{[4] Y. Shibahara, Arithmetic fiber rectangle theory, overview and normalization.}
+{\small [5] The earlier minority bound in \file{minority.pdf}, Theorem 1, in this directory.}
+
+\reference{https://doi.org/10.1007/s00023-021-01150-0}{[6] Explicit Diagrammatic Solution of Normalised, Nondegenerate Rayleigh--Schrödinger Perturbation Theory.}
+
+{\small Yuta Shibahara proposed using character orthogonality, extracting a basis, and exploring quantum perturbations and Conjecture 6.1. The particular path construction, proofs, code and exposition here were developed with AI assistance. See \file{../ORIGINS.md}. This is a discussion draft without independent peer review, formal verification or a priority claim.}
+\end{document}
