@@ -127,6 +127,12 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 予想6.1を身近な量子力学の具体例で考える提案と、摂動論と算術的差分をつなぐ発想は柴原による。辺スピンからイジング鎖への帰着、確率の対数比とエネルギー差の積分式、復元定理、大小が逆転するグラフの構成、証明と検算には AI が参加した。有限イジング鎖の解や数論で用いる既知の定理は[出典一覧](hamilton/chain.pdf#page=20)に記した。
 
+## 臨界点での微分と算術的な対
+
+[イジング鎖の続稿](hamilton/response.md)では、重みを付けて一つずつ取り出す操作を、任意の一つの微分階数で行いました。短い環の寄与を消したときに目的の項も消えるかどうかを、有限フーリエ和の項が二つずつ対になることと、係数の分母が奇数であることから判定します。算術的な長方形の二階差分は、値を丸めたときにも違いが残るかを調べるのに使いました。
+
+出発点は柴原のクロネッカーのデルタと標準基底の二段階、量子力学の具体例、摂動論と算術との対応、予想6.1への応用の提案です。続稿での任意階の復元定理、差に正の下限がある階数の分類、高次での丸めによる復元、各証明と計算には AI が参加しました。[証明の第25節](hamilton/response.pdf#page=25)に出典と適用範囲を記しています。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

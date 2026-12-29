@@ -132,19 +132,20 @@ def main():
     parser.add_argument("--orbits", action="store_true", help="signing orbits, 2-factors, finite phase distributions and rings")
     parser.add_argument("--exceptions", action="store_true", help="direct labelled census, local factors and path ranks")
     parser.add_argument("--conditioned", action="store_true", help="conditional tour rank, rotation and unequal sign checks")
+    parser.add_argument("--response", action="store_true", help="critical derivatives, signs and recovery by rounding")
     parser.add_argument("--sparse", action="store_true", help="polynomial bounds for sparse hosts")
     parser.add_argument("--locality", action="store_true", help="cycle checks, biased probabilities and orders of energy gaps")
     parser.add_argument("--higher", action="store_true", help="exact first differences at orders 15, 19 and 20")
     parser.add_argument("--readout", action="store_true", help="local spectra and exact cycle differences (NumPy)")
     parser.add_argument("--spin", action="store_true", help="spin, tails and invariant checks")
-    parser.add_argument("--page", action="store_true", help="test the HTML logic with Node.js")
+    parser.add_argument("--page", action="store_true", help="test the HTML logic with Node.js and the embedded intervals with Python")
     parser.add_argument("--numeric", action="store_true", help="regenerate the numeric CSVs (NumPy)")
     parser.add_argument("--cpp", nargs="?", const="all", choices=("counts", "hosts", "trees", "invariants", "tours", "dirac", "pentagons", "lattice", "paths", "turns", "bits", "all"))
     parser.add_argument("--cxxflag", action="append", default=[], help="repeat for each compiler option")
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
     opt = parser.parse_args()
-    defaults = not any([opt.hashes, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
+    defaults = not any([opt.hashes, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
     if opt.hashes or defaults or opt.all:
         hashes(ROOT)
         hashes(ATLAS)
@@ -164,6 +165,9 @@ def main():
         compare(HAM, "nine", PY + ["nine.py"])
         compare(HAM, "fixed", PY + ["fixed.py"])
         compare(HAM, "chain", PY + ["chain.py"])
+    if opt.response or opt.all:
+        for name in ("response", "boundary", "recover"):
+            compare(HAM, name, PY + [name + ".py"])
     if opt.sparse or opt.all:
         compare(HAM, "sparse", PY + ["sparse.py"])
     if opt.readout or opt.all:
@@ -180,6 +184,8 @@ def main():
     if opt.page or opt.all:
         compare(HAM, "test_page", ["node", "test_page.cjs"])
         compare(HAM, "test_chain", ["node", "test_chain.cjs"])
+        compare(HAM, "test_response", ["node", "test_response.cjs"])
+        compare(HAM, "response_page", PY + ["response_page.py"])
     if opt.cpp or opt.numeric or opt.all:
         with tempfile.TemporaryDirectory(prefix="ncv-") as td:
             if opt.cpp or opt.all:

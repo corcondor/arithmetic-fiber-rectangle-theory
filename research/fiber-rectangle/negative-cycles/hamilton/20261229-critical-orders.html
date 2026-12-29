@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>何階の微分なら差が残るか｜横磁場イジング鎖</title>
+<style>
+:root{--bg:#faf9f6;--ink:#191918;--dim:#525252;--line:#d7d6d2;--accent:#d63a2f;--blue:#2990da;--mono:"Ubuntu Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Ubuntu Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:30px 32px 36px}
+header{display:flex;align-items:center;justify-content:space-between;border-top:3px solid var(--ink);padding-top:19px;gap:14px;flex-wrap:wrap}
+h1{font-size:clamp(22px,3.1vw,36px);line-height:1.3;margin:7px 0 0;letter-spacing:.015em}
+h2{font-size:20px;line-height:1.4;margin:0 0 8px}
+p{margin:5px 0 11px}
+nav,.eyebrow,.muted,figcaption,footer{font-size:13px;color:var(--dim)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.11em}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--blue);text-decoration-thickness:2px}
+.mb-lede{max-width:58em;margin:12px 0 19px}
+button{background:white;color:var(--ink);border:1px solid var(--ink);border-radius:7px;font:inherit;line-height:1.5;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+svg{width:100%;height:auto;display:block;overflow:visible;font-family:var(--mono)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{min-width:0;padding:20px 22px 15px;background:white;border:1px solid var(--ink);border-radius:10px}
+.panel p{max-width:41em}
+label{display:flex;align-items:baseline;gap:6px;font-size:14px}
+output{font:600 17px/1.5 var(--mono);letter-spacing:-.02em}
+output{margin-left:auto}
+input{width:100%;margin:6px 0 7px;cursor:pointer;accent-color:var(--ink);height:20px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions button{padding:5px 10px;font-size:13px;border-color:var(--line)}
+.actions button:enabled:hover{border-color:black;background:#f3f3f3}
+figure{margin:10px 0}
+figcaption{line-height:1.6}
+#xray{padding:16px 19px;margin:17px 0;border-left:4px solid var(--accent);background:white}
+#xray p:last-child{margin:0}
+details{padding:12px 0;border-top:1px solid var(--line)}
+summary{font-weight:700;cursor:pointer}
+details p{max-width:72em;margin:10px 0}
+footer{margin-top:18px}
+@media(max-width:760px){
+ main{padding:16px 14px 30px}.grid{grid-template-columns:1fr}button{padding:7px 10px;font-size:14px}
+}
+@media print{body{background:white;font-size:11pt}main{padding:0}button,input,nav{display:none}header,.panel,figure{break-inside:avoid}.grid{grid-template-columns:1fr 1fr;gap:6mm}.panel{padding:4mm}.panel h2{font-size:14pt}}
+:root{--good:#006962;--ink-muted:#444}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:32px;border-top:1px solid var(--ink);margin:18px 0 8px;padding:15px 0 0}
+#mOut,#nOut{font-size:21px}
+input{accent-color:var(--good)}
+#board{overflow-x:auto;padding:7px 0 12px}
+table{border-spacing:4px;width:100%;text-align:center;min-width:745px;font:14px/1.25 var(--mono)}
+th{font-weight:500;padding:3px 0}
+th:first-child{width:64px;position:sticky;left:0;background:var(--bg);z-index:1}
+td{padding:0;min-width:26px}
+td button{width:100%;height:32px;display:grid;place-items:center;border:0;border-radius:5px;padding:0;background:#eeede8;color:var(--ink-muted);font-size:13px;line-height:1}
+td button.yes{background:#d5ebe7;color:var(--good);font-size:17px}
+td button[aria-pressed=true]{background:var(--ink);color:white;outline:2px solid var(--ink);outline-offset:0}
+td button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+td button:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+th.hit{background:var(--ink);color:white;border-radius:5px}
+#decision{padding:4px 0;margin:8px 0 12px}
+#decision h2{font-size:clamp(19px,2.5vw,26px);margin-bottom:4px}
+#why{max-width:65em}
+.ok{color:var(--good);font-weight:bold}
+.viz{display:grid;grid-template-columns:1fr auto 1fr;gap:5px;align-items:center;margin-bottom:12px}
+.svgcopy{display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line)}
+.big{font:600 clamp(18px,2.6vw,28px)/1.4 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#rankList{font-family:var(--mono);font-weight:700;color:var(--good)}
+#subtitle{margin:2px 0 5px}
+#cards{margin-bottom:16px}
+.hint{font-size:12px;color:var(--dim)}
+@media(max-width:760px){.controls{gap:12px}table{border-spacing:3px}.svgcopy{gap:6px}.panel{padding:13px}label{font-size:13px;flex-wrap:wrap}#mOut,#nOut{font-size:18px}#board{padding-bottom:5px}}
+</style></head><body>
+<main>
+<header><div><div class="eyebrow">符号付きグラフとイジング鎖　02</div><h1>何階の微分なら差が残るか</h1></div><nav>
+<a href="response.pdf#page=11">証明の一覧表</a><a href="20261229-tour-ising.html">符号と横磁場</a></nav></header>
+<p class="mb-lede">長さが2段以上違うとき、長い環から短い環へ1段ずつ移して、長さを均します。臨界点 <i>g</i> = 1 で基底エネルギーを微分したとき、総長がどれだけ大きくなっても、移す前後の差の絶対値に共通の正の下限が残るかを調べます。</p>
+<div class="actions"><button id="case1">短い環も許す</button><button id="case3">3段からの6階微分</button><button id="case8">8階で逆転する例</button><button id="case0">エネルギー自体</button></div>
+<div class="controls">
+<div><label for="min">環の最小段数 <i>m</i><output id="mOut" for="min"></output></label><input id="min" type="range" min="1" max="8" value="3"></div>
+<div><label for="ord">微分の階数 <i>n</i><output id="nOut" for="ord"></output></label><input id="ord" type="range" min="0" max="21" value="6"></div>
+</div>
+<div id="subtitle">この最小段数で正の下限が残るのは <span id="rankList"></span> です。</div>
+<figure>
+<div id="board"><table aria-label="最小段数と微分階数による下限の有無" id="map"></table></div>
+<figcaption>縦が最小段数、横が微分の階数です。<span class="ok">●</span> は正の下限が残り、・は差をいくらでも小さくできます。各マスを選べます。0階はエネルギーそのものです。</figcaption>
+</figure>
+<section id="decision" aria-live="polite"><h2 id="answer"></h2><p id="why"></p></section>
+<div class="grid" id="cards"></div>
+<p class="hint">差は移す前から後を引いた値です。左右の図の点は1段を表します。表示は有理数の上下界で確認した有効数字8桁の近似値です。テイラー係数に直すには <i>n</i>! で割ります。</p>
+<div id="xray"><strong>厳密値なら、どの階数でも区別できます。</strong><p>同じ総長をもつ環の組についての結果です。「正の下限がない」とは、異なる組の差がゼロにいくらでも近づくという意味です。長さを均す操作で結べない組まで含めると、どの固定階数でも共通の正の下限はありません。</p></div>
+<details><summary>判定の式と、図の読み方</summary>
+<p>最小段数が1なら、下限が残るのは4階と5階だけです。2以上なら、偶数階は4以上 <i>m</i> + 3 以下、奇数階は5以上 2<i>m</i> + 5 以下です。これは表示範囲外でも成り立ちます。</p>
+<p>図では長さ <i>L</i> と <i>L</i> + 2 の二つの環を、ともに <i>L</i> + 1 にします。長さ1では自己結合のエネルギーは0、長さ2では同じ2点の結合を2回数えます。これらは元のグラフでの辺の検査から決まる約束です。</p>
+<p>鎖のエネルギーは各環について Σ(1 − Z<sub>j</sub>Z<sub>j+1</sub>) − <i>g</i>ΣX<sub>j</sub> の最小固有値です。グラフ上で全ハミルトン閉路の符号が一致するかを調べる模型から得られます。<a href="response.pdf#page=2">辺の模型からの帰着</a></p>
+</details>
+<footer>柴原勇太の研究記録　2026年12月29日　未査読　<a href="../ORIGINS.md">発想の経緯と AI の関与</a>　<a href="response.md">日本語解説</a></footer>
+</main>
+<script>
+"use strict";
+const table=[["-0.34314575","-0.054678984","-0.019632236","-0.0093865598","-0.0052411492","-0.0032315715","-0.0021357992","-0.0014863014","-0.0010764470","-0.00080486075","-0.00061768562","-0.00048444961","-0.00038700661","-0.00031408150","-0.00025841242","-0.00021517626","-0.00018108312","-0.00015383594","-0.00013179746","-0.00011377911","-0.000098903747","-0.000086514378","-0.000076112277","-0.000067314196"],["-0.17157288","-0.027339492","-0.0098161180","-0.0046932799","-0.0026205746","-0.0016157858","-0.0010678996","-0.00074315070","-0.00053822348","-0.00040243038","-0.00030884281","-0.00024222480","-0.00019350330","-0.00015704075","-0.00012920621","-0.00010758813","-0.000090541561","-0.000076917970","-0.000065898731","-0.000056889557","-0.000049451873","-0.000043257189","-0.000038056139","-0.000033657098"],["-0.085786438","-0.096061946","-0.076191636","-0.062092628","-0.052190515","-0.044947542","-0.039443991","-0.035129020","-0.031658682","-0.028808763","-0.026427403","-0.024408304","-0.022674926","-0.021170802","-0.019853381","-0.018690005","-0.017655197","-0.016728794","-0.015894634","-0.015139612","-0.014452988","-0.013825880","-0.013250879","-0.012721756"],["0.12867966","0.14409292","0.11428745","0.093138942","0.078285773","0.067421314","0.059165986","0.052693531","0.047488023","0.043213144","0.039641104","0.036612455","0.034012389","0.031756203","0.029780072","0.028035007","0.026482795","0.025093191","0.023841951","0.022709418","0.021679482","0.020738820","0.019876319","0.019082634"],["2.0569805","3.2625203","4.5688103","5.8490584","7.1114579","8.3627037","9.6066960","10.845748","12.081295","13.314271","14.545307","15.774845","17.003201","18.230609","19.457246","20.683246","21.908715","23.133736","24.358377","25.582690","26.806722","28.030507","29.254078","30.477459"],["-16.714150","-25.909831","-35.408952","-44.799328","-54.118792","-63.394491","-72.641880","-81.870042","-91.084591","-100.28916","-109.48622","-118.67746","-127.86413","-137.04713","-146.22714","-155.40470","-164.58019","-173.75396","-182.92625","-192.09727","-201.26721","-210.43619","-219.60435","-228.77177"],["68.223823","18.454619","-136.52227","-433.87275","-908.83738","-1596.7290","-2532.9215","-3752.8211","-5291.8515","-7185.4461","-9469.0443","-12178.089","-15348.026","-19014.302","-23212.365","-27977.664","-33345.649","-39351.770","-46031.476","-53420.218","-61553.447","-70466.614","-80195.170","-90774.565"],["-5.9112217","1510.9054","4883.7666","10741.766","19703.930","32389.811","49419.341","71412.649","98989.971","132771.60","173377.86","221429.11","277545.71","342348.03","416456.46","500491.38","595073.18","700822.26","818359.00","948303.80","1091277.1","1247899.2","1418790.6","1604571.6"],["-2558.2283","-14770.743","-25633.332","-10215.166","77512.478","309868.74","790723.55","1660757.9","3102723.4","5346701.5","8675362.7","13429226","20011915","28895423","40625366","55826243","75206698","99564774","1.2979318e+8","1.6688453e+8","2.1193664e+8","2.6615774e+8","3.3087177e+8","4.0752363e+8"],["21809.207","-8332.0787","-549334.01","-2544138.1","-7598753.5","-18147433","-37618343","-70599230","-1.2300308e+8","-2.0223380e+8","-3.1735181e+8","-4.7923980e+8","-7.0076830e+8","-9.9696136e+8","-1.3851622e+9","-1.8851990e+9","-2.5195503e+9","-3.3135108e+9","-4.2953571e+9","-5.4965132e+9","-6.9517162e+9","-8.6991820e+9","-1.0780771e+10","-1.3242154e+10"],["-37584.632","1863794.1","10901736","30294019","49488022","22593677","-1.6525923e+8","-7.4605948e+8","-2.1339646e+9","-5.0096784e+9","-1.0426573e+10","-1.9940967e+10","-3.5768987e+10","-6.0972408e+10","-9.9675916e+10","-1.5731818e+11","-2.4093917e+11","-3.5950613e+11","-5.2428064e+11","-7.4922910e+11","-1.0514792e+12","-1.4518247e+12","-1.9752809e+12","-2.6516931e+12"],["-1353854.1","-18975001","9163090.9","5.6688127e+8","3.2571121e+9","1.1978643e+10","3.4700768e+10","8.5955478e+10","1.9016677e+11","3.8593671e+11","7.3140770e+11","1.3108208e+12","2.2423893e+12","3.6876078e+12","5.8621153e+12","9.0482330e+12","1.3609296e+13","2.0005899e+13","2.8814171e+13","4.0746211e+13","5.6672788e+13","7.7648434e+13","1.0493905e+14","1.4005216e+14"],["18242565","-1.0999892e+8","-3.2493242e+9","-1.9989498e+10","-7.0451713e+10","-1.6946641e+11","-2.7095870e+11","-1.3406180e+11","9.4251530e+11","4.5899989e+12","1.4136398e+13","3.5788136e+13","8.0370572e+13","1.6580084e+14","3.2049840e+14","5.8797342e+14","1.0328703e+15","1.7487837e+15","2.8682073e+15","4.5750204e+15","7.1199653e+15","1.0839621e+16","1.6179427e+16","2.3721377e+16"],["-52882848","5.3727000e+9","3.8952532e+10","-2.0477444e+10","-1.3380177e+12","-8.8964732e+12","-3.8041818e+13","-1.2765119e+14","-3.6391778e+14","-9.2008118e+14","-2.1189564e+15","-4.5268300e+15","-9.0891982e+15","-1.7320917e+16","-3.1565625e+16","-5.5341769e+16","-9.3795244e+16","-1.5428150e+17","-2.4710306e+17","-3.8643151e+17","-5.9144670e+17","-8.8772923e+17","-1.3089462e+18","-1.8988745e+18"],["-1.9000281e+9","-4.3916466e+10","7.5304253e+11","1.1990651e+13","7.6477537e+13","3.1192393e+14","9.2994568e+14","2.0967299e+15","3.3185454e+15","1.7325400e+15","-1.1783226e+16","-6.0444994e+16","-1.9605287e+17","-5.2411489e+17","-1.2452493e+18","-2.7206382e+18","-5.5719758e+18","-1.0829658e+19","-2.0146972e+19","-3.6102886e+19","-6.2621773e+19","-1.0554520e+20","-1.7339879e+20","-2.7840641e+20"],["3.4357980e+10","-9.3572599e+11","-2.8925198e+13","-1.6578626e+14","9.0256683e+13","6.2749121e+15","4.6384049e+16","2.2237766e+17","8.3764923e+17","2.6755076e+18","7.5533643e+18","1.9348148e+19","4.5785775e+19","1.0141714e+20","2.1237160e+20","4.2369310e+20","8.1033215e+20","1.4931961e+21","2.6620602e+21","4.6076231e+21","7.7655571e+21","1.2776079e+22","2.0563342e+22","3.2439870e+22"],["-1.2976446e+11","2.8707962e+13","5.1320239e+13","-6.6276666e+15","-8.3151176e+16","-5.4389668e+17","-2.4495047e+18","-8.4205589e+18","-2.3050493e+19","-5.0091607e+19","-7.8837547e+19","-4.2774165e+19","2.8322086e+20","1.5090270e+21","5.0855436e+21","1.4166323e+22","3.5150817e+22","8.0330077e+22","1.7225771e+23","3.5074486e+23","6.8374827e+23","1.2839085e+24","2.3331298e+24","4.1184078e+24"],["-5.6328015e+12","-9.7960367e+13","1.6533827e+16","2.5624794e+17","1.3035645e+18","-7.2019344e+17","-5.2920266e+19","-4.2394743e+20","-2.2234926e+21","-9.1944871e+21","-3.2255506e+22","-9.9904793e+22","-2.8020635e+23","-7.2429381e+23","-1.7478562e+24","-3.9768288e+24","-8.5976708e+24","-1.7772621e+25","-3.5307988e+25","-6.7701014e+25","-1.2574076e+26","-2.2690394e+26","-3.9887118e+26","-6.8459740e+26"],["1.2543731e+14","-1.0834738e+16","-3.2034081e+17","2.0324129e+18","8.9938029e+19","9.9274736e+20","6.6133621e+21","3.1995632e+22","1.2192124e+23","3.8100180e+23","9.9005984e+23","2.1009894e+24","3.2954057e+24","1.8404112e+24","-1.1924092e+25","-6.5398192e+25","-2.2698744e+26","-6.5296700e+26","-1.6769825e+27","-3.9735467e+27","-8.8455981e+27","-1.8713891e+28","-3.7926156e+28","-7.4061053e+28"],["-5.7000352e+14","2.4006865e+17","-6.8057475e+18","-3.2152683e+20","-3.6771969e+21","-1.7407222e+22","9.6692982e+21","7.4497147e+23","6.3570093e+24","3.5843188e+25","1.6006009e+26","6.0747973e+26","2.0360608e+27","6.1752647e+27","1.7239282e+28","4.4858859e+28","1.0986258e+29","2.5518633e+29","5.6568166e+29","1.2028777e+30","2.4641635e+30","4.8808451e+30","9.3766784e+30","1.7518545e+31"],["-2.9928993e+16","1.4757253e+18","4.0308835e+20","3.7372053e+21","-8.0067782e+22","-1.8742649e+24","-1.9101719e+25","-1.2900837e+26","-6.5883873e+26","-2.7153911e+27","-9.3653277e+27","-2.7529599e+28","-6.9068578e+28","-1.4415791e+29","-2.2560945e+29","-1.2886668e+29","8.2018107e+29","4.6021414e+30","1.6351142e+31","4.8267921e+31","1.2748361e+32","3.1117763e+32","7.1455604e+32","1.5609380e+33"],["7.8747118e+17","-1.7602484e+20","-1.6028995e+21","3.6435737e+23","8.5565740e+24","8.2117247e+25","3.7049325e+26","-2.0597146e+26","-1.6521633e+28","-1.4834189e+29","-8.8773122e+29","-4.2279794e+30","-1.7157482e+31","-6.1552673e+31","-1.9984999e+32","-5.9697695e+32","-1.6607568e+33","-4.3435986e+33","-1.0761080e+34","-2.5408967e+34","-5.7471294e+34","-1.2505612e+35","-2.6274216e+35","-5.3466835e+35"]];
+const $=id=>document.getElementById(id);
+const choose=(m,n)=>{$("min").value=m;$("ord").value=n;redraw()};
+const stable=(m,n)=>m===1?(n===4||n===5):(n>=4&&n<=(n%2?2*m+5:m+3));
+const last=n=>n%2?Math.max(1,(n-7)/2):n-4;
+const seq=(a,b)=>Array.from({length:b-a+1},(_,j)=>a+j);
+function pair(L,R){
+  let s='<svg viewBox="0 0 184 100" role="img" aria-label="'+L+'段と'+R+'段">';
+  [L,R].forEach((n,k)=>{
+    let x=47+90*k;
+    if(n===2)s+='<path d="M'+x+' 11c35 0 35 61 0 61s-35-61 0-61" stroke="#666" fill="none" stroke-width="1.5"/>';
+    if(n>2)s+='<circle r="31" cx="'+x+'" cy="42" fill="none" stroke="#a9aaa4" stroke-width="1.5"/>';
+    for(let j=0;j<n;j++){
+      const a=2*Math.PI*j/n;
+      s+='<circle cx="'+(x+31*Math.sin(a))+'" cy="'+(42-31*Math.cos(a))+'" r="'+(n>19?2.8:4)+'" fill="#006962"/>';
+    }
+    s+='<text x="'+x+'" y="48" font-size="18" text-anchor="middle" font-weight="bold" fill="#191918">'+n+'</text>';
+  });
+  return s+'</svg>'
+}
+function card(L,n){
+  const value=table[n][L-1];
+  const valueText=(+value>0?"+":"")+value.replaceAll("-","−");
+  return '<section class="panel"><div class="eyebrow">（'+L+'，'+(L+2)+'）から（'+(L+1)+'，'+(L+1)+'）へ</div><div class="viz">'+pair(L,L+2)+'<span aria-hidden="true">→</span>'+pair(L+1,L+1)+'</div><div class="svgcopy"><span>'+(n===0?"エネルギー":n+"階微分")+'の差</span><span class="big">'+valueText+'</span></div></section>'
+}
+function redraw(){
+  const m=+$("min").value,n=+$("ord").value;
+  $("mOut").textContent=m+" 段";$("nOut").textContent=n+" 階";
+  $("rankList").textContent=seq(0,21).filter(k=>stable(m,k)).join("、")+"階";
+  const ok=stable(m,n),near=n<4;
+  $("answer").textContent=m+"段以上・"+n+"階では、"+(ok?"差に正の下限が残ります":"差をいくらでも小さくできます");
+  $("why").textContent=near?"同じ操作でも、環を長くすると差の絶対値はゼロに近づきます。短い例と、24段と26段から始める例を比べてください。":ok?
+    "許される長さでは、どの操作でも差が同じ向きになります。長さを均す操作を何度重ねても、差を打ち消すことはできません。":
+    "二つの例で差の符号が逆です。これらの組をそれぞれ適切な回数だけ繰り返すと、差をいくらでもゼロに近づけられます。";
+  const l=ok||near?m:last(n);
+  $("cards").innerHTML=card(l,n)+card(near?24:l+1,n);
+  const head='<thead><tr><th scope="col">m ＼ n</th>'+seq(0,21).map(q=>'<th scope="col" class="'+(q===n?"hit":"")+'">'+q+'</th>').join('')+'</tr></thead>';
+  $("map").innerHTML=head+'<tbody>'+seq(1,8).map(k=>'<tr><th scope="row" class="'+(k===m?"hit":"")+'">'+k+'</th>'+seq(0,21).map(q=>{
+    let good=stable(k,q),act=k===m&&n===q;
+    return '<td><button aria-label="'+k+'段以上、'+q+'階、正の下限'+(good?'あり':'なし')+'" type="button" class="'+(good?'yes':'')+'" data-m="'+k+'" data-n="'+q+'" aria-pressed="'+act+'">'+(good?'●':'・')+'</button></td>'
+  }).join('')+'</tr>').join('')+'</tbody>';
+  const selected=$("map").querySelector('[aria-pressed="true"]');
+  if(selected){
+    let frame=$("board"),x=selected.getBoundingClientRect(),box=frame.getBoundingClientRect();
+    if(x.right>box.right-10||x.left<box.left+74)frame.scrollLeft+=x.left-(box.left+box.width*.5);
+  }
+}
+$("map").onclick=e=>{
+  let b=e.target.closest("button");
+  if(b){choose(+b.dataset.m,+b.dataset.n);$("map").querySelector('[aria-pressed="true"]').focus({preventScroll:true})}
+};
+$("min").oninput=$("ord").oninput=redraw;
+$("case1").onclick=()=>choose(1,4);
+$("case3").onclick=()=>choose(3,6);
+$("case8").onclick=()=>choose(4,8);
+$("case0").onclick=()=>choose(3,0);
+redraw();
+</script>
+</body></html>

@@ -1,0 +1,730 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,tikz,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{One critical derivative of a finite Ising chain}
+\newcommand{\longtitle}{One critical derivative of a finite Ising chain}
+\hypersetup{pdftitle={One critical derivative of a finite Ising chain},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}CYCLE SIGNS  /  II}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Qq}{\mathcal Q}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\Dlt}{\Delta}
+\newcommand{\cosec}{\operatorname{csc}}
+\newcommand{\energy}{\mathcal E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ci}{\chi_4}
+\newcommand{\ddf}{\mathop{}\!\mathrm d}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\rbin}[2]{\binom{#1}{#2}}
+\newcommand{\RF}{\mathbb Q}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Om}{\Omega}
+\newcommand{\curv}{\Delta^2}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\ww}{\mathrm w}
+\newcommand{\uu}{\mathrm u}
+\newcommand{\NN}{\mathbb N}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+\intro{Fix the total number of sites of a collection of periodic transverse-field Ising chains. Any one derivative of the total ground energy at the critical field determines the multiset of ring lengths, if known exactly. For two lists related by balancing steps, precisely orders four and five give a uniform positive separation in absolute units.}
+
+\hd{1. Three questions about the same observation}
+
+For length $L\ge1$, in units of the bond coupling, let $E_L(g)$ be the lowest eigenvalue of
+\[
+ H_L(g)=\sum_{j=1}^L (I-Z_j Z_{j+1})-g\sum_{j=1}^L X_j,
+           \qquad Z_{L+1}=Z_1.
+\]
+Here $X,Z$ are Pauli matrices. The bond is repeated at length two and the diagonal term vanishes at length one. For a list $\Pp$ of positive lengths write
+\[
+ T=\sum_{L\in\Pp}L,\qquad D_n(L)=E_L^{(n)}(1),\qquad
+ D_n(\Pp)=\sum_{L\in\Pp}D_n(L),\qquad n=0,1,\ldots .
+\]
+We use ordinary derivatives, including the value at order zero. The Taylor coefficient of $(g-1)^n$ is $D_n/n!$. The finite ground energy is analytic near one. The critical field refers to the infinite chain.
+
+\begin{theorem}\label{identify}
+Fix any one order $n\ge0$. At known $T$, the exact number $D_n(\Pp)$ determines every multiplicity. For $n\ge2$ the numbers $D_n(L)$ for $L\ge2$ are linearly independent over $\RF$, and $D_n(1)=0$.
+\end{theorem}
+
+\smh{How large is the separation?} A balancing step replaces $x,y$ by $x+1,y-1$ with $1\le x\le y-2$. Over distinct lists related by such steps, the infimum of $|D_n(\Pp)-D_n(\Qq)|$ is positive exactly for $n=4,5$. We give the sharp constants. Over arbitrary pairs of equal total it is zero at every fixed order.
+
+\smh{Can an approximate value suffice?} For $n\ge16T$ a descending rounding procedure recovers the lengths given $D_n(\Pp)$ to absolute error one. For lengths at least three this also works on the Taylor coefficient itself. The input may require many integer digits. No efficiency or experimental cost bound is assumed.
+
+\pg{2. The graph and a first comparison}{graphs}
+
+The connection to Zaslavsky's Conjecture 6.1 uses the two families in \file{chain.pdf}, Sections 2--4. A tour means an undirected Hamilton cycle. At each stage of a ring put two parallel tracks, each a two-edge path. Between consecutive stages add all four possible edges from the two exits to the two entries. These form one gap. A tour uses either the straight or the crossed matching in each gap, with an odd number of crossings in each ring. To connect several rings, cut one forced track link per ring and cyclically permute its far end among the rings. Each ring now has just two external edges, so the choices remain independent.
+
+With a qubit on each edge, take $Z_B$ to be the product of $Z$ on a gap $B$. The diagonal check $I-Z_{B_j}Z_{B_{j+1}}$ compares consecutive parities. All checks vanish exactly when the sign products on all tours agree. Indeed two choices differ at an even number of gaps in each ring. Add $-(g/4)\sum_e X_e$ to the sum of checks. Positivity and uniqueness at $g>0$ make the ground vector invariant under even flips within a gap. In the two uniform parity states each of its four flips acts as the same $X$. The ground energy is therefore
+\[
+                    \sum_{L\in\Pp}E_L(g)-Tg .
+\]
+The last term comes from $4T$ free edges. In the cubic bipartite family of the companion paper the additional internal terms depend only on $T$ at fixed field. Differences at equal $T$ are again exactly the differences here. Derivatives are in $g$, so a change to a coefficient $-\lambda$ on each flip multiplies the order $n$ derivative by $4^n$.
+
+\smh{A pair with 48 vertices.} Both $(3,5)$ and $(4,4)$ in the first family have 64 edges and 64 tours. With independent fair signs the probability of agreement is $1/64$ in both. The differences of derivatives at $g=1$, first minus second, are as follows. Entries are rounded.
+\begin{center}
+\begin{tabular}{cr@{\hspace{13mm}}cr}
+\toprule
+$n$ & Difference & $n$ & Difference\\
+\midrule
+0 & $-0.019632236$ & 3 & $+0.114287454$\\
+1 & $-0.009816118$ & 4 & $+4.568810342$\\
+2 & $-0.076191636$ & 5 & $-35.408952105$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The question here concerns a fixed expansion point $g=1$. At $g=0$ this pair first separates in order three. The weak-field order can be arbitrarily high, as shown in \file{chain.pdf}, Section 8.
+
+\pg{3. Taylor coefficients and the two rational lengths}{series}
+
+The finite periodic chain in its positive parity sector has ground energy
+\[
+ E_L(g)=L-\sum_{j=0}^{L-1}
+       \sqrt{1+g^2-2g\cos((2j+1)\pi/L)},\qquad g>0.
+\]
+See \file{chain.pdf}, Section 5, for a derivation including lengths one and two. Put
+\[
+ s_j=\sin\frac{(2j+1)\pi}{2L},\quad
+ A_{L,d}=\sum_{j=0}^{L-1}s_j^{-d},\quad
+ \beta_L=A_{L,-1}=\cosec\frac{\pi}{2L}.
+\]
+The last equality is the geometric sum of sines. At $g=1+w$ the radical is
+$2s_j(1+w)^{1/2}(1+w^2/(4s_j^2(1+w)))^{1/2}$. Consequently
+\[
+ D_n(L)=\ind_{\{n=0\}}L-2n!\binom{1/2}{n} Q_n(L),\qquad
+ Q_n(L)=\beta_L+\sum_{k=1}^{\lfloor n/2\rfloor} b_{nk} A_{L,2k-1}.
+\]
+Here
+\begin{align*}
+ b_{nk}
+ &=\frac{\binom{1/2}{k}\binom{1/2-k}{n-2k}}{4^k\binom{1/2}{n}}
+  =\binom n{2k}\frac{1\cdot3\cdots(2k-1)}
+                         {\prod_{j=0}^{k-1}(3-2n+2j)} .
+\end{align*}
+The cancellation uses $(2k)!/k!=2^k(2k-1)!!$. Every denominator left is odd. This fact will keep the leading character component from cancelling.
+
+\smh{Short rings.} We have $E_1(1+w)=-1-w$ and
+\[
+           E_3(1+w)=1-w-2\sqrt{1+w+w^2}.
+\]
+Thus $D_0(1)=D_0(3)=-1$ and $D_1(3)=2D_1(1)=-2$. For $n\ge2$, $D_n(1)=0$ while
+\[
+        Q_n(3)=1+\sum_{k=1}^{\lfloor n/2\rfloor}4^k b_{nk}\ne0 .
+\]
+Indeed the normalized coefficient of the square root has this form by the same expansion, and its numerator after a common odd denominator is taken is odd. The ambiguity at orders zero and one is resolved by knowing $T$. We must still separate all the other lengths.
+
+\pg{4. A character that extracts one length}{projection}
+
+Let $L\ge2$, $L\ne3$, put $M=4L$, and write $\zeta_m=\exp(2\pi\ii/m)$. Work in $\RF(\zeta_N)$ for $N$ a common multiple of the indices $4j$ involved. For units $a$ let $\sigma_a(\zeta_N)=\zeta_N^a$. Choose a primitive even Dirichlet character $\chi$ of conductor $f=4L$ for $L$ even and $f=L$ for $L$ odd. Put
+\[
+   \Acal_\chi(x)=\sum_{a\in(\Z/N\Z)^\times}\chi(a)\sigma_a(x).
+\]
+For $j<L$, $f\nmid4j$. Primitivity makes $\chi$ nontrivial on the kernel of reduction to units modulo $4j$. Summing over a fiber of that reduction therefore kills $\RF(\zeta_{4j})$. Rationals are killed as well.
+
+\smh{Existence.} On an odd prime power choose a character taking a generator to a primitive root of the group order or to its square. Both are primitive and the parities differ, except at modulus three where only the odd choice is primitive. On $2^a$ for $a\ge3$ use full order on 5 and either parity on $-1$. Combine the local choices, excluding $L=1,3$ as above.
+
+\smh{The component of $\beta_L$ is nonzero.} This is the extraction in Sections 16--17 of \file{chain.pdf}. On odd integers put $\chi_4(a)=(-1)^{(a-1)/2}$ and on units modulo $M$ let $\omega=\chi\chi_4$. The automorphism acts on $\ii$ by the extra factor $\chi_4(a)$. Dividing $\Acal_\chi(\beta_L)$ by the fiber size $\varphi(N)/\varphi(M)$ gives
+\[
+ \sum_{a\in(\Z/M\Z)^\times}\omega(a)\cosec(2\pi a/M)
+    =\sum_{a\in(\Z/M\Z)^\times}\omega(a)\cot(\pi a/M)
+    =\frac{2M}{\pi}L(1,\omega)\ne0 .
+\]
+Indeed $\omega$ is odd and changes sign under $a\mapsto a+M/2$. For odd $L$ this comes from $\chi_4$, and for even $L$ from primitivity on the last factor of two. Apply $\cosec(2x)=\cot x-\cot(2x)$ and pair the second cotangents. The remaining equality uses the symmetric partial fractions of cotangent and oddness. The last inequality is Dirichlet nonvanishing for a nonprincipal character.
+
+The operation is $\RF$-linear. In using it below we divide by the same nonzero number for every term of length $L$.
+
+\pg{5. Why no order can erase the selected component}{pairing}
+
+\begin{lemma}\label{even}
+For $L,\chi$ as on page 4 and every positive odd $d$,
+\[
+             \frac{\Acal_\chi(A_{L,d})}{\Acal_\chi(\beta_L)}
+                   \quad\text{is twice an algebraic integer.}
+\]
+\end{lemma}
+\begin{proof}
+Write $I_L=\{1,3,\ldots,2L-1\}$ and $\zeta=\zeta_{4L}$. For odd $a$ the geometric sum gives $\sum_{b\in I_L}\zeta^{ab}=\ii\cosec(\pi a/(2L))$. Raise it to the power $d$ and sum over $a\in I_L$. Applying the same identity again yields
+\[
+        A_{L,d}=\ii^{1-d}\sum_{(b_1,\ldots,b_d)\in I_L^d}
+                      \cosec\frac{\pi(b_1+\cdots+b_d)}{2L}.
+\]
+The prefactor is a rational sign. Put $u=\sum b_j$. If $h=(u,4L)>1$ then $h$ is odd and the summand is in $\RF(\zeta_{4L/h})$, killed by the projection. Otherwise it is $\chi_4(u)\sigma_u(\beta_L)$, using a lift to a unit modulo $N$. Its projection divided by $\Acal_\chi(\beta_L)$ is the root of unity $\chi_4(u)\overline{\chi(u)}$.
+
+Pair the tuple with $(2L-b_1,\ldots,2L-b_d)$. Since $d$ is odd the new sum is $2L-u$ modulo $4L$, with the very same cosecant. A fixed tuple could only have all entries $L$, giving a nonunit sum. Every surviving term thus occurs in an equal pair. This proves the lemma.
+\end{proof}
+
+\smh{Proof of Theorem \ref{identify}.} Multiply $Q_n(L)$ by a common odd denominator $b$. Its projected ratio to $\beta_L$ is $b+2\alpha$ with $\alpha$ an algebraic integer. It cannot vanish since the rational number $-b/2$ is not an algebraic integer. In a finite rational relation choose the largest length other than $1,3$ with nonzero coefficient. Its projection survives and the others vanish, a contradiction. At $n\ge2$ use $D_n(3)\ne0$ to finish. At orders zero and one the remaining relations from page 3 are independent of the total-length equation $m_1+3m_3=T'$ for the two residual counts. \hfill$\square$
+
+\pg{6. Exact extraction and its limitations}{exact}
+
+The proof gives an algorithm on exact algebraic inputs. Let $N=4\operatorname{lcm}(1,\ldots,T)$. For $L$ descending from $T$ to 2, skipping 3, subtract the already recovered longer contributions from the observation to get $Y$. Then
+\[
+                m_L=\frac{\Acal_\chi(Y)}{\Acal_\chi(D_n(L))}.
+\]
+Use the appropriate character for $L$ in this formula. Contributions from length 3 are rational and can be deferred. Page 3 and the known total finish the calculation. The size of the ambient field may be large. Section 21 will avoid that field by taking a sufficiently high order.
+
+\smh{Two consequences of the proof.} First, if all lengths are at least two, a single fixed derivative of any order $n\ge2$ determines even an unknown total. With one-site rings allowed, any number of them is invisible at these orders. With no total specified, the full rational relation space for the list of responses has the following generators, one per row.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Order & Relation\\
+\midrule
+$0$ & $D_0(3)-D_0(1)=0$\\
+$1$ & $D_1(3)-2D_1(1)=0$\\
+$n\ge2$ & $D_n(1)=0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Second, the leading projection need not use the same order at every length. One can independently assign an order $n_L\ge2$ to each length $L\ge2$. The numbers $D_{n_L}(L)$ remain rationally independent. More generally, at each length use a finite sum $\sum_{n\ge2}a_n Q_n(L)$ with rational coefficients of odd denominator whose sum has odd numerator. The same independence holds. Indeed after clearing denominators the leading projected coefficient is odd modulo twice the algebraic integers. At length three the same calculation is rational by page 3.
+
+\smh{Role of orthogonality.} For signs, the average of two cycle characters selects equality of the two edge sets. Here a character acting on conjugates selects a length after longer lengths have been removed. The pairing argument ensures that adding the higher Taylor terms does not destroy that selection.
+
+\pg{7. Uniform separation along balancing steps}{statement}
+
+Call a pair comparable if the second list is obtained from the first by one or more balancing steps, up to reordering. The first list is the more uneven one. For any function $f$ of a positive integer, use the forward difference $\Delta f(L)=f(L+1)-f(L)$. On a step,
+\[
+ f(x)+f(y)-f(x+1)-f(y-1)=\sum_{j=x}^{y-2}\curv f(j).
+\]
+In particular $f(L)+f(L+2)-2f(L+1)=\curv f(L)$ comes from just one step. For each total $T\ge4$ let $d_n(T)$ be the minimum absolute difference in $D_n$ for comparable pairs, allowing any common number of rings.
+
+\begin{theorem}\label{uniform}
+With derivatives taken in $g$ and $T\ge4$, one has
+\begin{align*}
+ d_4(T)&=\frac{18\sqrt2-9}{8},&
+ d_5(T)&=\frac{225+30\sqrt2}{16}.
+\end{align*}
+The pair $(1,3)$ versus $(2,2)$, with the same extra lengths on both sides to reach $T$, attains these bounds. More generally
+\[
+ \begin{array}{c|c|l}
+ n & \text{sign on comparable pairs}& d_n(T)\ \text{as }T\to\infty\\ \hline
+ 0,1 & - & \Theta(T^{-3})\\
+ 2 & - & \Theta(T^{-1})\\
+ 3 & + & \Theta(T^{-1})\\
+ 4 & + & \text{positive constant}\\
+ 5 & - & \text{positive constant}\\
+ n\ge6 & \text{both signs possible} & 0<d_n(T)=O_n(1/T)
+ \end{array}
+\]
+In the last row the sign statement applies for all sufficiently large totals at each fixed order.
+\end{theorem}
+
+For orders zero and one use $D_0(L)=L-2\beta_L$ and $D_1(L)=-\beta_L$. The sine product gives $\beta_L=2L/\pi+\pi/(12L)+\cdots$ with positive coefficients of the successive inverse odd powers, converging for $L\ge1$. Each such power has strictly positive, decreasing second differences, by integrating its second derivative over a unit square. Thus the minimum is attained by the unit step at $r=\lfloor(T-2)/2\rfloor$, padding if needed. A longer step has $x\le r$ and already its first summand suffices. This proves the first row.
+
+\pg{8. Two estimates for midpoint sums}{midpoint}
+
+Write $H_L^*=\sum_{j=0}^{L-1}(j+1/2)^{-1}$ and $F(L)=LH_L^*$. Direct subtraction gives
+\[
+         \curv F(L)=\frac12\left(\frac1{L+1/2}+
+                                      \frac1{L+3/2}\right).
+\]
+In particular $\curv F(L)\ge1/(L+1)$ and $-\Delta^3 F(L)\ge1/((L+1)(L+2))$. The second inequality follows by averaging the two translates of $1/(x(x+1))$, a convex function for $x>0$.
+
+Put $x_j=(j+1/2)/L$ and $M_L(f)=\sum_{j=0}^{L-1}f(x_j)$. For smooth $f$ on $[0,1]$, norms below are integral norms $\|u\|_1=\int_0^1 |u(x)|\,\dd x$. We use
+\begin{align*}
+ \left| M_L(f)-L\int_0^1 f\right|&\le\frac{\|f''\|_1}{8L},\\
+ \left| M_L(f)-L\int_0^1 f+\frac{f'(1)-f'(0)}{24L}\right|
+      &\le\frac{\|f^{(4)}\|_1}{128L^3}.
+\end{align*}
+For the first bound, integrate the linear Taylor polynomial about the center of each interval of width $h=1/L$. In the integral remainder the kernel for $f''$ is bounded by $h^2/8$. Divide by $h$ after summing. For the second bound integrate the cubic Taylor polynomial. Its quadratic term gives $h^3 f''(x_j)/24$ per interval and the kernel for the fourth derivative is at most $(h/2)^4/24$. Replace the sum of second derivatives by their integral using the first bound. The error constants add to $1/384+1/192=1/128$.
+
+The smooth remainder of cosecant after removing the two poles is
+\[
+ R(x)=\cosec(\pi x)-\frac1{\pi x}-\frac1{\pi(1-x)}
+     =\frac1\pi\sum_{a=1}^\infty(-1)^a
+             \left(\frac1{a+x}+\frac1{a+1-x}\right).
+\]
+This is the usual partial fraction expansion. For $j\ge1$ differentiate the two series and bound each by the first omitted-pole term, using alternating signs. Integration gives
+\[
+                  \|R^{(j)}\|_1\le 2(j-1)!/\pi .
+\]
+
+\pg{9. Linear susceptibility and the third derivative}{linear}
+
+Let $U(L)=-D_2(L)$, the total zero-temperature transverse susceptibility for one ring in these units. The normalization is for the full chain, without division by the number of sites. Page 3 gives
+\[
+    U(L)=\tfrac12(A_{L,1}-\beta_L),\qquad D_3(L)=\tfrac32 U(L).
+\]
+Thus for $f=(R-\sin(\pi x))/2$,
+\[
+ U(L)=\frac1\pi F(L)+M_L(f)
+     =\frac1\pi F(L)+aL+\frac bL+\rho_L,
+ \quad |b|\le\tfrac16,\qquad |\rho_L|\le\frac1{3L^3}.
+\]
+Indeed $a=\int f$ and $|b|\le\|f''\|_1/24\le(1/\pi+\pi)/24$. Also $\|f^{(4)}\|_1\le6/\pi+\pi^3<34$. Use both bounds on page 8.
+
+The absolute second and third differences of $1/L$ are at most $2/L^3$ and $6/L^4$. Bounding differences of $\rho_L$ by sums of absolute values gives
+\begin{align*}
+ \left|\curv U(L)-\pi^{-1}\curv F(L)\right|&< 2/L^3,\\
+ \left|\Delta^3 U(L)-\pi^{-1}\Delta^3 F(L)\right|&< 4/L^3.
+\end{align*}
+By page 8, $\curv U$ is positive and strictly decreasing for $L\ge25$. For $1\le L\le24$ direct rational intervals as specified on page 19 show that the second differences are positive, and that the third differences are negative except at $L=1$, where the third difference is positive. Also
+\[
+     \curv U(3)<\curv U(1)<\curv U(2).
+\]
+This short initial exception affects the minimizer. With $r=\lfloor(T-2)/2\rfloor$ the exact minimum $d_2(T)$ is $\curv U(1)$ for $r=1,2$ and $\curv U(r)$ for $r\ge3$. Indeed a step contains at least its first positive summand, and any initial index through $r$ can be realized by padding a unit step. For order three multiply by $3/2$.
+
+In particular $\curv U(L)\sim1/(\pi L)$. On the integer rectangle $(L,L+h+k)$ versus $(L+h,L+k)$ with fixed $h,k\ge1$, sum $hk$ consecutive translates of this second difference. The susceptibility difference is asymptotic to $hk/(\pi L)$.
+
+\pg{10. The fourth and fifth derivatives}{four}
+
+The next two derivatives have a different scale. The expansion on page 3 gives
+\begin{align*}
+ D_4(L)&=\tfrac38(A_{L,3}-6A_{L,1}+5\beta_L),\\
+ -D_5(L)&=\tfrac{15}{16}(3A_{L,3}-10A_{L,1}+7\beta_L).
+\end{align*}
+For $(a,b,c)=(1,-6,5)$ or $(3,-10,7)$ put
+\[
+ G(L)=a A_{L,3}+b A_{L,1}+c\beta_L,\qquad K=\sum_{j\ge0}(j+1/2)^{-3}.
+\]
+We claim the uniform estimate
+\[
+  G(L)=\frac{2a K}{\pi^3} L^3+\frac{2}{\pi}(a/2+b) F(L)
+                  +\gamma L+\epsilon_L,\qquad |\epsilon_L|\le 7/L .
+\]
+Here $\gamma$ depends on $a,b,c$. To see this use $\cosec^3 z=((\cosec z)''+\cosec z)/2$, with derivatives in $z$. Subtracting the cubic and simple poles at both ends gives
+\[
+ G(L)=\frac{2aL^3}{\pi^3}\sum_{j=0}^{L-1}\frac1{(j+1/2)^3}
+       +\frac{2}{\pi}(a/2+b)F(L)+M_L(f),
+\]
+where
+\[
+              f(x)=\frac{a}{2\pi^2}R''(x)+(a/2+b)R(x)+c\sin(\pi x).
+\]
+For both triples, $\|f''\|_1\le 6a/\pi^3+2|a/2+b|/\pi+2\pi c<51$. The first bound on page 8 accounts for an error at most $51/(8L)$.
+
+For the tail of the cubic sum use the same midpoint error on intervals of width one from $L$ to infinity, now with $x^{-3}$. One obtains
+\[
+  \left| L^3\sum_{j=L}^\infty(j+1/2)^{-3}-L/2\right|
+    \le\frac{L^3}{8}\int_L^\infty 12x^{-5}\,\dd x=\frac3{8L}.
+\]
+After multiplication by $2a/\pi^3$ the total error is less than $7/L$ as claimed.
+
+\pg{11. Sharp minima and the role of the shortest ring}{minimum}
+
+In both cases on page 10, $a/2+b<0$ while $\Delta^3 F(L)<0$. Hence
+\[
+             \Delta^3 G(L)\ge\frac{12aK}{\pi^3}-\frac{56}{L}>0
+                      \qquad(L\ge25),
+\]
+since $K>8$. Direct interval checks for $1\le L\le24$ give the same strict sign. Thus the second differences of $D_4$ and $-D_5$ are strictly increasing. Substitution at $1,2,3$ gives
+\[
+              \curv D_4(1)=\frac{18\sqrt2-9}{8},
+          \qquad -\curv D_5(1)=\frac{225+30\sqrt2}{16}.
+\]
+Both are positive. Every step contains at least one such second difference, proving the two sharp bounds on page 7. For fixed positive $h,k$ the difference of $D_4$ on the rectangle of page 9 is asymptotic to $9KhkL/(2\pi^3)$. Thus even the same graph comparison can have a decreasing energy difference and an increasing fourth derivative difference in absolute value.
+
+\begin{theorem}\label{shortest}
+Require every length to be at least $m\ge1$. Over all comparable pairs with this restriction and all totals, a uniform positive absolute separation holds exactly at the following orders.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Minimum length & Even orders & Odd orders\\
+\midrule
+$1$ & $4$ & $5$\\
+$2$ & $4$ & $5,7,9$\\
+$3$ & $4,6$ & $5,7,9,11$\\
+$m\ge2$ & $4\le n\le m+3$ & $5\le n\le2m+5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+Orders zero through three have arbitrarily small differences already on single steps at large lengths. Orders four and five have sharp bounds $\curv D_4(m)$ and $-\curv D_5(m)$. To decide all remaining orders we need the last occurrence of a negative second difference after choosing the eventual sign. The proof uses exact interval calculations in specified finite ranges.
+
+
+\begin{center}
+\begin{tikzpicture}[x=.54cm,y=.385cm,font=\sffamily\footnotesize]
+\node[align=center,anchor=east,text=dimc] at (2.1,0){$m$};
+\foreach \c in {3,...,21} \node[text=dimc] at (\c,0){\c};
+\foreach \r in {1,...,6}{
+  \node at (1.75,-\r){\r};
+  \foreach \c in {3,...,21}{
+    \pgfmathtruncatemacro{\vpass}{(\r==1) ? ((\c==4)||(\c==5)) : ((\c>=4) && ((mod(\c,2)==0) ? (\c<=\r+3) : (\c<=2*\r+5)))}
+    \ifnum\vpass=1
+      \fill[jade] (\c,-\r) circle[radius=4pt];
+    \else
+      \fill[dimc!35] (\c,-\r) circle[radius=1.2pt];
+    \fi
+  }
+}
+\node[anchor=west,text=dimc] at (22,0){order};
+\end{tikzpicture}
+
+{\small Large dots mark orders with a uniform positive separation.}
+\end{center}
+\pg{12. The last change of sign}{last}
+
+For $n\ge6$ put $k=\lfloor n/2\rfloor$, $d=2k-1$ and
+\[
+  V_n(L)=(-1)^{n+k}D_n(L),\qquad
+  J(n)=\begin{cases}
+    n-4& n\text{ even},\\
+    1 & n=7,\\
+    (n-7)/2& n\text{ odd},\ n\ge9 .
+  \end{cases}
+\]
+\begin{theorem}\label{last}
+One has $\curv V_n(J(n))<0$, and $\curv V_n(L)>0$ for every integer $L>J(n)$. For fixed $n$, $\curv V_n(L)$ tends to positive infinity as $L\to\infty$.
+\end{theorem}
+
+No claim of monotonicity before $J(n)$ is needed. For example at order ten a negative second difference at length six and a positive one at length seven will suffice, even if there are other changes at smaller lengths.
+
+\smh{Deduction of Theorems \ref{uniform} and \ref{shortest}.} When $m>J(n)$ every sum in the step formula on page 7 has the same sign, with magnitude at least the positive minimum of $\curv V_n(L)$ for $L\ge m$. Otherwise take the two unit steps at $J(n)$ and $J(n)+1$, with oriented differences $-a,b$ for $a,b>0$. Their ratio $a/b$ is irrational. A rational ratio would allow positive integer copies of the two steps with total difference zero. The two lists obtained by concatenation are distinct because the sum of the squares of their lengths strictly decreases at every step. This would contradict Theorem \ref{identify}.
+
+For each large integer $q$, two of the $q+1$ fractional parts of $j a/b$, $0\le j\le q$, are within $1/q$ of each other by the pigeonhole principle. Thus $1\le u\le q$ and $0\le v\le q(a/b+1)$ can be chosen with $0<|ua-vb|\le b/q$. Concatenate $u$ and $v$ copies of the corresponding steps. Their total length is at most $C_n q$ for some constant. Take $q=\lfloor(T-m)/C_n\rfloor$ and append one common length to reach $T$. This proves the $O_n(1/T)$ assertion and gives the claimed classification by solving $m>J(n)$. Both directions separately occur by padding a single step.
+
+\pg{13. Length at least eight times the order}{tail}
+
+We first prove positive curvature for $L\ge8n$. By page 3, $V_n$ is a positive constant times $\sum_{i=0}^k a_i A_{L,d-2i}$, with
+\[
+ a_i=b_{n,k-i}/b_{nk},\qquad b_{n,0}=1,\qquad
+ |a_i|\le n^{2i}/(2i)! .
+\]
+Indeed $|b_{n,h-1}/b_{n,h}|=2h(2n-1-2h)/((n-2h+1)(n-2h+2))$. The top sign follows from $2n!\binom{1/2}{n}$ of sign $(-1)^{n-1}$ and $b_{nk}$ of sign $(-1)^k$.
+
+Interpolate half of the sum to real $y$ by
+\[
+    \sum_{u\text{ odd},\,1\le u<y} P(\pi u/(2y)),\qquad
+             P(t)=\sum_{i=0}^k a_i\cosec^{d-2i}t .
+\]
+We have $P(\pi/2)=P'(\pi/2)=0$. The value follows by using $L=1$ and the derivative follows by symmetry. Thus this interpolation agrees at integers, has continuous first derivative, and is piecewise twice differentiable.
+
+For $t=\pi u/(2y)$ put $z=t\cot t$, so $0\le z\le1$ and $z\ge1-t^2/2$ by integrating $v\sin v$ from 0 to $t$. For $j\ge1$ the contribution to the second derivative times $y^2$ is
+\[
+          y^2\frac{\dd^2}{\dd y^2}\cosec^j t
+           =j\cosec^j t\big((j+1)z^2-2z+t^2\big).
+\]
+This is nonnegative, since the bracket is at least $(j+1)z^2-4z+2\ge0$. It is at most $j(j+4)\cosec^j t$. For $\sin t$ the corresponding absolute bound is 3.
+
+Let $s=\sin(\pi/(2y))$. At $y\ge8n$ the term $u=1,j=d$ alone contributes at least $d(d-2)s^{-d}$, using $z\ge 1-(\pi/(2y))^2/2$ and $d\le n$. The remaining terms for $j=d$ are nonnegative. We compare all lower powers to this one term.
+
+\pg{14. Bounds for the remaining powers}{rest}
+
+For $j\ge3$ the sum of $\cosec^j t$ over the half list is at most $2s^{-j}$. In fact for $u\ge3$ the sine ratio is at most $\pi/(2u)$ by concavity of sine, and
+\[
+ \sum_{u=3}^\infty(\pi/(2u))^3
+       \le(\pi/2)^3(1/27+1/18)<1 .
+\]
+For all $j=d-2i\ge3$ with $i>0$, the sum of the absolute contributions relative to $d(d-2)s^{-d}$ is at most
+\[
+ \frac{2d(d+4)}{d(d-2)}
+         \sum_{i\ge1}\frac{(ns)^{2i}}{(2i)!}
+       \le 6(\cosh(1/4)-1)<1/5 .
+\]
+Here $d\ge5$ and $ns<1/4$. For the two powers $1,-1$ use $\sum\cosec t\le y(1+\log y)$ and $\sum1\le y$. This gives a relative bound of
+\[
+   \frac{ys^d}{d(d-2)}
+     \left(\frac{5n^{d-1}(1+\log y)}{(d-1)!}
+                          +\frac{3n^{d+1}}{(d+1)!}\right)
+   \le\frac{2\cdot4^{1-d}}{d(d-2)}
+          \left(\frac{5n}{(d-1)!}+\frac{3n^2}{(d+1)!}\right)<1/100 .
+\]
+Indeed $ys<2$, $s<2/y$, and $y^{1-d}(1+\log y)$ decreases. Evaluate at $8n$ and use $1+\log(8n)<n$ for $n\ge6$. The final inequality follows at $d=5$, $n\le7$, and decreases with $d$ using $n\le d+2$.
+
+The resulting lower bound for the second derivative grows as a positive constant times $y^{d-2}$ for fixed $n$. Integrate over the unit square, using continuity of the first derivative at each join. This proves the assertion of Theorem \ref{last} for $L\ge8n$, including divergence.
+
+\smh{Finite range below order 64.} For $6\le n\le63$ direct rational bounds for $1\le L<8n$ give exactly the values of $J(n)$ on page 12. These are 15,950 comparisons. Section 20 specifies the finite part of the proof. For larger orders we next use a different expression for the derivative.
+
+\pg{15. The contribution of the first pair of modes}{phase}
+
+Let $F_j(s)=[z^j](1-2sz+z^2)^{-3/2}$, a Gegenbauer polynomial. To avoid confusion with the function $F$ on page 8 we always include the subscript. Twice differentiating the square root in $z$ gives
+\[
+ [z^n](1-2sz+z^2)^{1/2}=\frac{(1-s^2)F_{n-2}(s)}{n(n-1)} .
+\]
+Use $z=-w/(2s)$ in the radical on page 3. With $\nu=n-1/2$, put $f(s)=(-1)^{k-1}F_{n-2}(s)/C$, choosing $C>0$ so that
+\[
+ u(a)=\cos^{3/2}(a) f(\sin a)
+\]
+has initial data $(u(0),u'(0))=(1,0)$ for even $n$ and $(0,\nu)$ for odd $n$. For $n-2=2j$ or $2j+1$, respectively, $C$ is $(3/2)_j/j!$ or $3(5/2)_j/(\nu j!)$, by the generating function. Here $(x)_j$ is the rising factorial. Both are at least one.
+
+Now use $s_L$ for the first sine at length $L$. For $L\ge2$ set $a_L=\pi/(2L)$, $s_L=\sin a_L$ and $A(L)=s_L^{1-n}\sqrt{\cos a_L}$. The normalized half sum is
+\[
+ W_n(L):=\frac{V_n(L)}{2^{2-n}(n-2)!\,C}
+   =\sum_{\substack{h\ \mathrm{odd}\\1\le h<L}}
+       (1-s^2)s^{1-n}f(s),\qquad s=\sin(h a_L)\ \text{in each summand}.
+\]
+The two reflected modes give one summand. An unpaired central mode contributes zero. Factoring the generating function into conjugate factors and bounding coefficients by absolute values gives $|F_{n-2}(s)|\le[z^{n-2}](1-z)^{-3}=n(n-1)/2$. For $h\ge3$ the sine ratio $s_L/s$ is at most $1/(3-4s_L^2)\le1/2$ when there are such modes. Thus
+\[
+                 \left|\frac{W_n(L)}{A(L)}-u(a_L)\right|
+                                      \le \frac{Ln^2}{2^n}.
+\]
+Here the sum uses at most $L/2$ terms and $\sqrt{\cos a_L}>1/2$. This estimate will also allow a decoding algorithm.
+
+\pg{16. The oscillation and its positive side}{positive}
+
+The equation for $F_j$ is $(1-s^2)F_j''-4sF_j'+j(j+3)F_j=0$, obtained by differentiating the generating function and comparing coefficients. Substitution into $u$ gives
+\[
+          u''+\left(\nu^2-\frac{3}{4\cos^2 a}\right)u=0.
+\]
+Write $r=1$ at even orders and $r=2$ at odd orders, $b=r\pi/2$, $t=\nu/r$, and let $Y(a)=\cos(\nu a)$ or $\sin(\nu a)$ respectively. For $0\le a\le\pi/4$,
+\[
+ u(a)=Y(a)+\frac1\nu\int_0^a
+              \sin(\nu(a-v))\frac{3u(v)}{4\cos^2 v}\,\dd v .
+\]
+Iterating the absolute bound over the ordered integration regions gives
+\[
+ |u(a)-Y(a)|\le\exp(3\tan a/(4\nu))-1,\qquad
+                |u(a_L)-Y(a_L)|\le\frac{2}{Ln}\quad(n\ge32).
+\]
+For the latter use $\tan a_L\le2/L$ by convexity and $\exp(x)-1\le x/(1-x)$.
+
+Assume $n\ge64$. On $0\le\nu a\le b$, both the kernel and $Y$ are nonnegative. The same iterations give $u\ge Y$. The differential equation gives concavity there, so $a u'(a)\le u(a)$. Consider real $y\ge\lceil t\rceil$, $a=\pi/(2y)$, and $A(y)$ as on page 15. Set
+\[
+          B=yA'(y)/A(y)=(n-1)a\cot a+\tfrac12a\tan a .
+\]
+Here $0.97n\le B\le n$ and $yB'\ge-1$, since $a\le\pi/64$, $1-a^2/2\le a\cot a\le1$, $a\cot a$ decreases in $a$, and $a(\tan a+a\sec^2 a)/2<1$.
+
+Twice differentiating the leading term $h(y)=A(y)u(a)$ gives
+\begin{align*}
+ y^2 h''/A&=(B^2-B+y B')u+(2-2B)a u'+a^2 u''\\
+ &\ge\big((B-1)(B-2)-1-\pi^2\big)u
+ \ \ge\ \tfrac12 n^2Y(a).
+\end{align*}
+
+\pg{17. Four comparisons near the last reversal}{fourtests}
+
+For $y\ge\lceil t\rceil$ we have $Y(a)=\sin(b(y-t)/y)\ge1/(2y)$. Indeed $y-t\ge1/2$ in the even case and $y-t\ge3/4$ in the odd case, where also $t\ge1$. Use the chord bounds for sine on both sides of $\pi/2$.
+
+If $\lceil t\rceil\le L<8n$, integrate page 16 over a unit square. For $L\le y\le L+2$, $A(y)\ge\exp(-4)A(L+2)$ by $B/y\le2$, and $y\le9n$. Thus
+\[
+ \curv h(L)\ge\frac{\exp(-4)}{4\cdot9^3 n}A(L+2)
+                >\frac{A(L+2)}{200000n}.
+\]
+The absolute error for $\curv W_n$ is at most $36 n^3 2^{-n}A(L+2)$ by page 15. It is smaller for every $n\ge64$, first at 64 and then by monotonicity of $n^4/2^n$.
+
+There are only four comparisons left per order, at $L=J(n),\ldots,\lceil t\rceil-1$. For $64\le n\le511$ the 1,792 interval comparisons of Section 20 give signs $-,+,+,+$. For $n\ge512$ use the following uniform estimates. Write $L=t+\delta$, where
+\[
+       \delta=-7/2+i\quad (r=1),\qquad
+       \delta=-13/4+i\quad (r=2),\qquad i=0,1,2,3 .
+\]
+Put $z=\delta+j$, $x=t+z$ for $j=0,1,2$. Then $x>252$, $|z|\le7/2$ and $|t/x-1|<0.014$. On this interval $0.998\le B/\nu\le1.001$ by the formula on page 16. Consequently $0.98r\le B/x\le1.02r$ and
+\[
+       \exp(-1.02r(2-j))\le \frac{A(x)}{A(L+2)}
+                              \le\exp(-0.98r(2-j)).
+\]
+For the other factor $Y(a_x)=\sin(bz/x)$, now of either sign. The two inequalities on pages 15 and 16 yield
+\[
+ \left|\frac{tW_n(x)}{b A(x)}-z\right|
+   \le\frac{z^2}{x}+\frac{t b^2|z|^3}{6x^3}
+        +\frac{2t}{b x n}+\frac{t x n^2}{b2^n}
+   \le\frac{z^2}{230}+\frac1{250}.
+\]
+
+\pg{18. Completing the classification and bounding precision}{precision}
+
+For each $r,i$ multiply the interval for $A(x)/A(L+2)$ on page 17 by the interval $[z-z^2/230-1/250,z+z^2/230+1/250]$. Sum over $j=0,1,2$ with coefficients $1,-2,1$ using the lower or upper endpoint as appropriate. This encloses
+\[
+                   \frac{t\,\curv W_n(L)}{b A(L+2)} .
+\]
+Here are outward bounds, in units of $10^{-3}$.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+ & $i=0$ & $i=1$ & $i=2$ & $i=3$\\
+\midrule
+Even & $[-235,-33]$ & $[210,321]$ & $[638,691]$ & $[1035,1093]$\\
+Odd & $[-748,-652]$ & $[22,72]$ & $[782,808]$ & $[1514,1570]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the exponentials, Taylor polynomials of degrees 33 and 34 bound $\exp(-x)$ below and above for $0\le x\le4.08$ by the Taylor remainder. All interval endpoints in the computation are rational. This proves Theorem \ref{last}, hence both classifications.
+
+\hd{What changes without comparability?}
+
+For any fixed finite set of $a\ge1$ derivative orders, arbitrarily close observations in \emph{all} those orders are possible for different multisets. In fact take $q$ independent choices
+\[
+           (3j,3j+2)\qquad\text{or}\qquad(3j+1,3j+1),
+                          \qquad 1\le j\le q .
+\]
+The disjoint supports give $2^q$ different multisets of total $3q^2+5q$ and size $2q$. They can start at any fixed larger $j$ to impose a minimum length. Pad identically to reach $T$ with $q$ of order $\sqrt T$, reserving room for a legal last ring.
+
+Every fixed derivative is polynomially bounded in $T$ by page 3, since $s_j\ge1/L$ there. Partition a box containing all the observations into fewer than $2^q$ congruent boxes, using $\lfloor 2^{(q-1)/a}\rfloor$ divisions per coordinate. Two observations differ by at most a polynomial in $T$ times $2^{-q/a}$ in each coordinate. Thus even a fixed collection of exact separating invariants can require order $\sqrt T$ fractional bits in the worst case, in the sense of a lower bound.
+
+\pg{19. Rational checks of derivatives}{dertests}
+
+The reproducible calculations use integer and rational operations with Python 3.10 or newer. In this directory run \file{python -B response.py}. It imports \file{chain.py} and \file{fixed.py}. The expected output is \file{response.txt}. Assertions must be enabled.
+
+\smh{The finite signs used on pages 9 and 11.} Compute the $s_j$ of page 3 using $\cos(\pi|L-2j-1|/(2L))$. Use the bounds on $\pi$ from $16\arctan(1/5)-4\arctan(1/239)$ with successive alternating truncations in \file{chain.py}. Cosines in the first quadrant are enclosed by degrees 38 and 40 with outward rounding, using the decreasing function for the two arguments. Round outward after the powers of the positive sines and after the final derivatives in units of $10^{-32}$. Evaluate the second differences for $1\le L\le25$ and their adjacent differences. The code checks 75 second differences, 72 comparisons and the extra comparison of indices 1 and 3 for the susceptibility.
+
+\smh{Checks independent of those sign tests.} Squaring the formal Taylor series for $\sqrt{1+w+yw^2/4}$ verifies the coefficient formula over $\RF[y]$ through order 40. In the fields $\RF(\zeta_{4L})$ evaluate the Fourier identity and pairing on page 5 for $1\le L\le24$ and odd powers through 15. For the twelve divisors of 60 and orders 0 through 16, the exact rational ranks inside $\RF(\zeta_{240})$ are 11, rising to 12 upon adjoining the total-length coordinate.
+
+For a direct spin check, quotient the binary states of the chain by rotations and simultaneous bit complement. Positivity implies that the ground vector lies in this invariant subspace. Row entries for flips count the transitions into each orbit from a representative. Form the determinant of $E I-H_L(1+w)$ as a polynomial in $E,w$. For $1\le L\le6$, plugging the predicted series into it gives exactly zero through order 12 in the corresponding cyclotomic field. Its partial derivative in $E$ at the initial root is nonzero in all six tests.
+
+At each total up to 30, the derivative intervals on all multisets are disjoint separately at every order from 0 to 16. This tests 486,676 intervals. These extra checks are independent of the general identification proof.
+
+\pg{20. A finite interval certificate for the last reversal}{bndtests}
+
+Run \file{python -B boundary.py} alongside \file{recover.py}. Compare to \file{boundary.txt}. Only the sign checks specified on pages 14, 17 and 18 are needed here. In particular they do not use fitted asymptotics. The following procedure describes all finite comparisons.
+
+\begin{enumerate}
+\item Take $6\le n\le63$ and $1\le L<8n$, or $64\le n\le511$ and $J(n)\le L<\lceil t\rceil$. In both cases evaluate $\curv V_n(L)$ up to a common positive scale. The first range checks the last negative index itself. The second tests $-,+,+,+$.
+\item Bound angles and sines with outward arithmetic on multiples of $2^{-208}$. Use the same Machin identity as on page 19, adding integer bounds for each term until the next term is smaller than a scale unit. Include one unit for the remainder in each direction. For the sine series on $[0,\pi/2]$ propagate bounds on successive unsigned terms and apply the alternating bound. Use the exact value at $\pi/2$.
+\item Compute $F_0=1$, $F_1=3s$, then
+\[
+           j F_j=(2j+1)s F_{j-1}-(j+1)F_{j-2}.
+\]
+The recurrence follows by differentiating the generating function in $z$. For each $Y=L,L+1,L+2$ compute the half sum on page 15 without dividing by the common $C$, scaled by $s_Y^{n-1}$. Each factor $(s_Y/s)^{n-1}$ is enclosed by repeated squaring.
+\item An uncomputed tail is bounded in absolute value by the number of its terms times the upper bound on the first omitted ratio power times $n(n-1)/2$. All later sines are larger. Rescale the three intervals by $(s_{L+2}/s_Y)^{n-1}$, then combine with signs $1,-2,1$. If necessary include more modes until the result excludes zero. At length one the sum is empty.
+\item Finally evaluate the eight interval expressions on page 18 with rational endpoints. No sampled values of $n$ stand in for an unbounded range.
+\end{enumerate}
+The finite calculations in this section and the small sign cases on page 19 form part of the proof of uniform separation. The proof of exact identification has no finite enumeration step.
+
+\pg{21. Recovery from a rounded value at high order}{decode}
+
+\begin{theorem}\label{decode}
+Let $T$ be known and choose any integer $n\ge16T$. Given one number within absolute error one of $D_n(\Pp)$, descending nearest-integer rounding recovers all multiplicities. If every length is at least three, the same conclusion holds with the Taylor coefficient $D_n(\Pp)/n!$ as input, again with absolute error one.
+\end{theorem}
+
+For $T=1$ there is nothing to decide. Otherwise $n\ge32$. We first bound the individual weights without a possible near-zero exception. Write
+\[
+        H_L=|Y(a_L)|,\qquad a_L=\pi/(2L),\qquad 2\le L\le T .
+\]
+Since $\nu a_L=(2n-1)\pi/(4L)$ has an odd numerator, its distance to a zero of the relevant sine or cosine is at least $\pi/(4L)$. Therefore $H_L\ge1/(2L)$. The estimates on pages 15 and 16 give
+\[
+    \frac{|W_n(L)/A(L)-Y(a_L)|}{H_L}
+             \le \frac4n+\frac{2L^2 n^2}{2^n}<\frac17.
+\]
+Here $L\le n/16$, and the bound decreases from $n=32$ upon making that substitution. In particular,
+\[
+   \tfrac12 H_L s_L^{1-n}\le |W_n(L)|\le\tfrac32 H_L s_L^{1-n}.
+\]
+As $C\ge1$, it follows that
+\[
+          |D_n(L)|\ge\frac{(n-2)!}{2L}(2s_L)^{1-n}>8.
+\]
+For the last inequality use $2s_L\le\sqrt2$, $L\le n/16$, and $n\ge32$.
+
+For Taylor coefficients we only need the analogous lower bound for $L\ge4$. Then $n\ge64$ and $2s_L\le 2\sin(\pi/8)<4/5$, so
+\[
+          \frac{|D_n(L)|}{n!}\ge\frac{(5/4)^{n-1}}{2Ln(n-1)}
+                                  \ge\frac{8(5/4)^{n-1}}{n^3}>8.
+\]
+At the final length three, the known total will suffice. Without a lower bound on the lengths the Taylor statement fails. For example $(1,3)$ and $(2,2)$ have Taylor coefficient differences tending to zero. Their radicals at $1+w$ factor into constant multiples of two terms $(1-\alpha w)^{1/2}$ with $|\alpha|\le1$. Each factor has absolutely summable coefficients, since $\sum_{k\ge1}|\binom{1/2}{k}|=1$.
+
+\pg{22. Dominance over all shorter lengths}{dominant}
+
+Use $v_L=D_n(L)$ or $v_L=D_n(L)/n!$ according to the observation. For $2\le j<L$ put $x=L/j$ and $y=n\log x$. The following bound holds in either normalization:
+\[
+                    \frac Tj\,\frac{|v_j|}{|v_L|}<\frac1{32}.
+\]
+To prove it, the logarithmic derivative of $\sin(\pi/(2L))$ in $L$ is $-a_L\cot a_L\le-\pi/4<-3/4$ on the log scale. Also sine and cosine are 1-Lipschitz, so
+\[
+      \frac{s_L}{s_j}\le x^{-3/4},\qquad
+      \frac{H_j}{H_L}\le1+\pi n(x-1)\le1+4xy .
+\]
+Here $H_L\ge1/(2L)$ was used. Since $\log x\ge1/L$, $y\ge n/L\ge16$ and $T/j\le xy/16$. Page 21 now gives
+\[
+ \frac Tj\,\frac{|v_j|}{|v_L|}
+      \le \frac{3xy}{16}(1+4xy)x^{-3(n-1)/4}
+      \le \frac{3y(1+4y)}{16}\exp(-13y/20)<\frac1{32}.
+\]
+Indeed $3/4-11/(4n)>13/20$ and the last expression decreases from $y=16$. Length one has zero weight.
+
+\smh{The algorithm.} From $T$ down to 2, divide the current residual by $v_L$, round to the nearest integer to find $m_L$, and subtract $m_L v_L$. In the Taylor case stop after length four. The smaller lengths contribute in absolute value at most $|v_L|\sum_{j<L}jm_j/(32T)\le |v_L|/32$. The observation error is at most one. Since $|v_L|>8$, rounding is correct at each step by induction. The remaining total gives the count of length one or three respectively. This proves Theorem \ref{decode}.
+
+The argument also works with approximate weights $\widehat v_L$ within $1/(16T)$ of each true weight. In comparing the residual with $m_L\widehat v_L$ the accumulated additional error is at most $1/16$. The total $1+1/16+|v_L|/32$ is still less than $|\widehat v_L|/2$.
+
+\pg{23. Why the order grows in this algorithm}{cost}
+
+The factor 16 in the theorem is a sufficient constant. The order of growth is necessary for this particular rule that starts by dividing by the length-$T$ weight and rounding. To see this, compare the single ring of length $T$ to $(T-m,m)$ with fixed $m$ the minimum allowed. For any order sequence $n=o(T)$,
+\[
+              \frac{D_n(T-m)+D_n(m)}{D_n(T)}\longrightarrow1 .
+\]
+Thus even with exact input the first rounding would incorrectly assign a ring of length $T$ to the second list. This observation puts no restriction on other decoding algorithms.
+
+\smh{Bounded orders.} For fixed orders 0 and 1 the leading growth is linear. For 2 and 3 it is a nonzero multiple of $T\log T$ by page 9. At each fixed order $n\ge4$, page 3 gives a nonzero multiple of $T^{2\lfloor n/2\rfloor-1}$ as leading term. Indeed for each fixed odd $d\ge3$,
+\[
+     L^{-d} A_{L,d}\ \longrightarrow\
+                 2\sum_{h\ge1,\ h\ {\rm odd}}(2/(\pi h))^d
+\]
+by reflection and domination by $h^{-d}$ on the half list. All lower powers are smaller. These estimates establish the ratio for bounded orders.
+
+\smh{Orders tending to infinity.} For $L=T,T-m$ we have $\nu a_L\to0$. The bound on page 16 shows that $u(a_L)\sim1$ at even orders and $u(a_L)\sim\nu a_L$ at odd orders. The other modes are negligible relative to each of these estimates. For even orders, after division by $A(L)$ they are bounded by a constant times
+\[
+               n^2\sum_{h\ge3}(\pi/(2h))^{n-1}.
+\]
+For odd orders $f(0)=0$ and $|f'(s)|\le n^4$ on $[0,1]$ by differentiating the generating function and using the same coefficient bound as on page 15. Thus use $n^4s_L\sum_{h\ge3}(\pi/(2h))^{n-2}$ times a constant. Both sums decay geometrically. Finally $A(T-m)/A(T)\to1$ by the logarithmic derivative on page 16. The fixed length $m$ is negligible by the sine powers in the sum on page 15, or zero if $m=1$. Taking subsequences covers arbitrary order sequences.
+
+\pg{24. A reproducible decoding example}{integer}
+
+The script \file{recover.py} computes on binary grids with outward rounding. Given $n,T$, it increases the number of fractional bits until every weight interval used has width at most $1/(16T)$. Each length has finitely many terms with positive sine, so the widths go to zero as the grid is refined.
+
+For each $s=\sin((2j+1)\pi/(2L))$, let $d=1/(4s^2)$. For $q(w)=\sqrt{1+w+dw^2}=\sum c_i w^i$,
+\[
+       (1+w+dw^2)q'=(1/2+dw)q
+\]
+gives the recurrence
+\[
+ c_0=1,\quad c_1=1/2,\qquad
+       i c_i=(3/2-i)c_{i-1}+(3-i)d\, c_{i-2}\quad(i\ge2).
+\]
+Multiply by $-2s$ and sum. For ordinary derivatives multiply further by $n!$. In both cases we omit any central mode because it is affine.
+
+\smh{For the graph on 48 vertices.} If the shortest permitted ring has length three, the lists at total eight are $(3,5)$, $(4,4)$ and $(8)$. The command below uses the Taylor coefficient at order 128.
+\begin{quote}\small
+\file{python -B recover.py --taylor --encode 3 5}\\
+\file{-265654217124673637119333}\\[5pt]
+\file{python -B recover.py --taylor --total 8 --value -265654217124673637119333}\\
+\file{3 5}
+\end{quote}
+The default order is $16T$. Without \file{--taylor} the command uses ordinary derivatives and permits every positive length. The input is assumed to be within one unit of a true value. It does not certify arbitrary inputs outside this promise.
+
+The test with no arguments compares the recurrence against 336 intervals from page 3. It checks all partitions at totals 4, 8, 12 and 16 at orders $16T$ and $16T+1$, using both normalizations where allowed. It also uses errors of either sign about the midpoint estimate. This gives 670 derivative and 68 Taylor round trips, with up to 686 and 178 integer digits respectively. Demanding absolute error one on a 686-digit number can still require hundreds of significant digits.
+
+\pg{25. Scope, sources and attribution}{sources}
+
+\smh{Scope.} The measurements are additive ground energies or derivatives of the specified finite chains. For comparable pairs, uniform separation refers to absolute differences of ordinary derivatives in a fixed field convention. For a fixed order, Taylor coefficients scale all such differences by the same $1/n!$. The claims concern multisets of lengths and do not reconstruct the cyclic order of the original graph blocks. They do not apply to arbitrary graphs. They do not equate one measured sample, one binary digit, or one low-cost laboratory experiment with an exact algebraic observation.
+
+\smh{Sources.} The graph construction and its relation to signed Hamilton cycles appear in \file{fixed.pdf} and \file{chain.pdf}. The latter derives the finite-chain spectrum with its parity convention and proves the extraction of the cosecant for order zero. The following sources cover the original question and the classical tools used here.
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://arxiv.org/abs/1308.5917}{B. Damski and M. M. Rams, Exact results for fidelity susceptibility of the quantum Ising model, Sections III--IV. We use the finite spectrum. Here the response is an energy derivative.}
+\reference{https://dlmf.nist.gov/4.22}{NIST DLMF, Section 4.22, equations 1, 3 and 5, sine product and cotangent and cosecant partial fractions.}
+\reference{https://dlmf.nist.gov/18.12\#E4}{NIST DLMF, 18.12.4, the Gegenbauer generating function.}
+\reference{https://dlmf.nist.gov/18.8\#T1}{NIST DLMF, Table 18.8.1, classical orthogonal polynomial differential equations.}
+\reference{https://math.mit.edu/classes/18.785/2021fa/LectureNotes19.pdf\#page=12}{A. V. Sutherland, MIT 18.785, Fall 2021, Lecture 19, Theorem 19.16, Dirichlet nonvanishing.}
+
+\smh{Development.} Yuta Shibahara proposed the Kronecker delta and standard basis steps for the signed-cycle dimension problem, and the subsequent questions connecting orthogonality with quantum mechanics, perturbation theory, arithmetic mixed differences and Conjecture 6.1. The finite-chain model, further results, arithmetic pairing, proofs, tests and exposition in this investigation were developed with AI assistance. See \file{../ORIGINS.md}. No claim of priority for established methods is intended.
+
+This discussion draft is not peer reviewed. The interval checks identified on pages 19--20 have not been formally verified.
+\end{document}

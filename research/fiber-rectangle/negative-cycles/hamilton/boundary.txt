@@ -1,0 +1,11 @@
+large order 1 offset 0 bounds in 1e-3 -235 -33
+large order 1 offset 1 bounds in 1e-3 210 321
+large order 1 offset 2 bounds in 1e-3 638 691
+large order 1 offset 3 bounds in 1e-3 1035 1093
+large order 2 offset 0 bounds in 1e-3 -748 -652
+large order 2 offset 1 bounds in 1e-3 22 72
+large order 2 offset 2 bounds in 1e-3 782 808
+large order 2 offset 3 bounds in 1e-3 1514 1570
+orders 64 to 511, boundary comparisons 1792
+last negatives for orders 6 to 17 2 1 4 1 6 2 8 3 10 4 12 5
+orders 6 to 63, second differences 15950
