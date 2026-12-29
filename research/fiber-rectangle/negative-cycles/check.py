@@ -137,6 +137,7 @@ def main():
         compare(HAM, "twins", PY + ["twins.py"])
     if opt.conditioned or opt.all:
         compare(HAM, "conditioned", PY + ["conditioned.py"])
+        compare(HAM, "affine", PY + ["affine.py"])
     if opt.sparse or opt.all:
         compare(HAM, "sparse", PY + ["sparse.py"])
     if opt.readout or opt.all:

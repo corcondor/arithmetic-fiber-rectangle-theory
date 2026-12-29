@@ -77,6 +77,10 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 柴原が提案した「直交性を量子力学の具体的な問題に移す」という方向から、[五角形の符号を使う計算](hamilton/pentagons.md)に進みました。辺のスピンに対する閉路の反転を摂動に選びました。三角形や四角形を作る最小の五角形の個数が、その状態の振幅が初めて出る次数になります。最短の組を数えるトレースと、挿入順ごとにエネルギーの分母が入る基底状態の係数は異なります。最小次数条件の証明、完全グラフでの係数、ハミルトン閉路3本の構成を含むこの段階の具体化には AI が参加しました。
 
+## 閉路の差の空間を測る
+
+予想6.1への応用で、指標を平均して取り出す対象を一本の閉路から二本の閉路の差が張る空間に替えました。独立公平な符号のもとでは、その次元が1増えるたびに全ハミルトン閉路が同符号になる確率は半分になります。ランダムに辺を加える過程で次数2の各頂点に対応する損失を分離し、条件付き法則での次数分布と、偏った符号で頂点切替が生む補正を計算したのが[差の空間の補論](hamilton/affine.md)です。三つ目のマッチングで二本のハミルトン閉路に同じ道を使わせる証明、確率評価、例と検算は、柴原からの応用の提案に続いて AI の助けを得て展開したものです。奇数位数の線形包についての先行研究は[同稿第19節](hamilton/affine.pdf#page=19)に挙げました。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

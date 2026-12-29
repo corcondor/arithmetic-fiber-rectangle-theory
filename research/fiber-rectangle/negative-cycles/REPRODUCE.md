@@ -22,7 +22,7 @@ python -B check.py --python
 | `python -B check.py --higher` | [初差15・19・20次の検算](ising/higher.md)は標準ライブラリで実行できます。二元行列の分類、巡回と有理数の積分、三次元部分空間、24種類の和の独立な検査、512頂点の構成の計5本。環境により数分から十数分程度かかります。 |
 | `python -B check.py --readout` | 局所度数からの復元、長方形の相殺と7次のエネルギー、131頂点の8閉路までを2本の計算で照合します。閉路計算には NumPy が必要です。 |
 | `python -B check.py --spin` | [横磁場イジング模型](ising/README.md)の5本。辺と頂点の係数、木と道の交換、連結偶グラフの生成、各頂点数の最難例をオイラー巡回から別計算します。標準ライブラリだけで動きます。 |
-| `python -B check.py --conditioned` | [存在だけに条件付けた場合](hamilton/conditioned.md)。定数12の区間評価、赤青の59,049通り、非一様な符号、端点の和集合、固定辺を保つ回転と次元の検査。標準ライブラリで動作します。 |
+| `python -B check.py --conditioned` | [存在だけに条件付けた場合](hamilton/conditioned.md)。定数12の区間評価、赤青の59,049通り、非一様な符号、端点の和集合、固定辺を保つ回転と次元の検査。[差の空間](hamilton/affine.md)の第三のマッチング、辺の細分、4〜6頂点の全ハミルトングラフの検査も含みます。標準ライブラリで動作します。 |
 | `python -B check.py --sparse` | 6か所を切る場合までの全マッチングを独立検算し、[分布表](hamilton/reconnect.txt)の9か所までの結果を使って確率を有理数で囲みます。6頂点までの全台グラフと5頂点までの全符号配置も検査します。 |
 | `python -B check.py --exceptions` | [6頂点までの全符号](hamilton/small_exceptions.py)を調べ、全閉路の符号積から例外数、平衡化頂点、隠れた辺の有無を計算し、切替を使った列挙と比較します。続けて[交互に通る道の検査](hamilton/twins.py)で最小次数3〜7の階数と3〜8の境目を照合します。 |
 | `python -B check.py --cpp tours` | [9か所までの全マッチング](hamilton/reconnect.cpp)を再生成し、成功した組合せの階数と閉路数の分布を比較します。続いて[8頂点までの例外数](hamilton/exceptions.cpp)をハミルトン閉路の一本を固定し再計算します。[低次数の頂点の検査](hamilton/low.cpp)では延べ12,300,602通りの道の森を列挙します。 |

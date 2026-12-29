@@ -1,0 +1,492 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Hamilton cycles and their differences}
+\newcommand{\longtitle}{The affine span of Hamilton cycles}
+\hypersetup{pdftitle={The affine span of Hamilton cycles},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\sig}{\sigma}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\hyp}{\mathsf{H}}
+\newcommand{\good}{\mathrm{good}}
+\newcommand{\Span}{\operatorname{span}_{\F}}
+\newcommand{\ev}{\mathcal E}
+\newcommand{\Ham}{\mathsf A}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\PP}{\mathbb P_{\!*}}
+\newcommand{\EE}{\mathbb E_{\!*}}
+\newcommand{\WH}{W(G)}
+\newcommand{\lo}{\mathcal L}
+\newcommand{\hi}{\mathcal U}
+\newcommand{\exc}{\mathcal D}
+\newcommand{\loss}{\Delta}
+\newcommand{\ext}{\partial}
+\newcommand{\cut}{\mathcal B}
+\newcommand{\whp}{with high probability}
+\newcommand{\two}{V_2}
+\newcommand{\smallo}{\mathfrak b}
+\newcommand{\dmin}{\delta}
+\newcommand{\bb}{\beta}
+\newcommand{\g}{\gamma}
+\newcommand{\thr}{\vartheta}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Star}{V_*}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\typ}{\mathscr G}
+\begin{document}
+\intro{In a random graph process, once minimum degree two is reached, vertices of degree two account for the entire loss of affine dimension of Hamilton cycles, with high probability. The formula covers both parities. We also study the binomial graph conditioned on having a tour, even when that event is rare. In a sign experiment the leading correction comes from switching at one vertex.}
+
+\hd{1. Count differences, then count signs}
+A tour is an unoriented Hamilton cycle in a simple graph $G$ on $n$ vertices with $m$ edges. Regard an edge set as a vector over $\F$. Write $\Z(G)$ for the cycle space and $\ev(G)$ for its subspace of even-size sets. If $C$ is any tour, define
+\[
+ \WH=\Span\{T+C:T\text{ a tour}\},\qquad a=\dim\WH,\qquad
+ b=|\two(G)|,\qquad \loss=m-n-a ,
+\]
+where $\two(G)$ is the set of degree-two vertices. $W$ is independent of the choice of $C$. It is contained in $\ev(G)$. For a connected nonbipartite graph, $\dim\ev(G)=m-n$. We use $\loss$ even in the bipartite case, when it may equal $-1$.
+
+Let $G_m$ be the process obtained by taking the first $m$ edges of a uniform random ordering of all $\binom n2$ possible edges. Let $\tau_i$ be the first step with minimum degree at least $i$. Edge sets on a subgraph are extended by zero.
+
+\begin{theorem}[Process]\label{process}
+As $n\to\infty$ through either parity, with probability tending to one, simultaneously at every $m\ge\tau_2$ the graph $G=G_m$ is Hamiltonian and
+\[
+ \boxed{\quad \WH=\ev(G-\two(G)),\qquad a=m-n-b.\quad}
+\]
+The degree-two vertices are independent and $G-\two(G)$ is connected and nonbipartite. In particular $\WH=\ev(G)$ first holds among Hamiltonian stages at $\tau_3$ and continues to hold.
+\end{theorem}
+
+For independent fair signs on the edges of a fixed host, all tours have a common sign precisely when the negative edge set is orthogonal to $W$. The exceptional probability on the event in Theorem~\ref{process} is therefore exactly $2^{n+b-m}$ at each stage. No independence of the different stages is needed.
+
+\smh{Scope.}
+This is a proposed refinement for differences. For odd order, generation of the full cycle space from $\tau_3$ onward is already a theorem of Zhang, Sun and Cheng [3], following the binomial result of Hefetz and Krivelevich [2]. See also Section 19. The arguments below are a discussion draft, with no claim of priority or independent verification.
+
+\newpage
+\hd{2. Conditioning on the existence of a tour}
+Use $G\sim\GG(n,p)$, $c=np\to\infty$, $N=\binom n2$. Denote the ordinary law by $\Prb$ and its conditioning on $\Ham=\{G\text{ has a tour}\}$ by $\PP$. In this note the limit $c\to\infty$ may be arbitrarily slow. Write
+\[
+   \mu=n\binom{n-1}{2}p^2(1-p)^{n-3}.
+\]
+This is the ordinary expectation of $b$.
+
+\begin{theorem}[Conditional host]\label{cond}
+For any fixed $0<\xi<1$,
+\[
+ \EE|\loss-b|=O_\xi\!\left(n c^5e^{-2\xi c}+c^4 e^{-\xi c}+e^{-2c}\right).
+\]
+If $c\ge(1/2+\epsilon)\log n$ for fixed $\epsilon>0$, the structural conclusions in Theorem~\ref{process} hold \whp\ under $\PP$ at this $p$. For any fixed positive integer $r$ and $c=O(\log n)$,
+\[
+ \EE (b)_{\underline r}=(1+o(1))\mu^r ,
+\]
+where the subscript denotes a falling factorial. Also $\EE b=(1+o(1))\mu$ for general $c\to\infty$, interpreted as two inequalities when $\mu=0$.
+\end{theorem}
+
+Consequently, if $\mu\to\infty$ then $b/\mu$ and $\loss/\mu$ tend to one in probability. In fact $\EE|\loss-b|=o(\mu)$ in this case. Here $c=O(\log n)$, $\mu\sim nc^2e^{-c}/2$, and we can take $\xi$ close to one. The conditional variance estimate follows from the first two factorial moments.
+
+If $c=\log n+2\log\log n+x+o(1)$ for fixed $x$, then $b$ and $\loss$ each converge in law to a Poisson variable of mean $\lambda=e^{-x}/2$, by factorial moments and equality \whp. In particular,
+\[
+       \PP(\WH=\ev(G))\longrightarrow e^{-\lambda}.
+\]
+For $c-\log n-2\log\log n\to+\infty$ the probability tends to one. For the difference tending to $-\infty$ with $c\to\infty$, it tends to zero. These are statements under the conditioning, including below the usual Hamiltonicity window.
+
+\smh{Two ranks.}
+The ordinary linear span of tours is $W+\langle C\rangle$. At a stage of Theorem~\ref{process}, for odd $n$ it has dimension $a+1$. For even $n$ its dimension is $a+\ind_{\{b>0\}}$. Indeed if $b>0$ a tour uses compulsory edges missing from $W$, while if $b=0$ all even tours already lie in $W$. For even $n$ the ordinary span is the full even subspace exactly at stages with $b\le1$, while the differences require $b=0$.
+
+\newpage
+\hd{3. The first correction to the sign probability}
+Fix a balanced or antibalanced signing of the complete graph. The reference sign is common to all tours, also after restricting to the host. On each present edge $e$ reverse this reference sign independently with probability $0\le r_e\le1/2$. The array is specified before sampling the graph. Write $M$ for the common-sign probability under $\PP$, including the sign experiment. Put
+\[
+ \begin{split}
+ U&=\prod_e(1-pr_e),\\
+ V_v&=\prod_{e\ni v}(1-p(1-r_e))\prod_{e\not\ni v}(1-pr_e),
+       \qquad \Star=\max_v V_v,\\
+ L&=(1-p/2)^{n-1}.
+ \end{split}
+\]
+In the ordinary law $U$ is the probability of no reversals and $V_v$ the probability that the reversed edges are exactly the present star of $v$.
+
+\begin{theorem}[Uniform correction]\label{bias}
+For every fixed $0<\xi<1$, uniformly in the array as $c=np\to\infty$,
+\[
+ \boxed{\qquad M=U+\Star+O_\xi(e^{-\xi c}).\qquad}
+\]
+Consequently $\sup_{\mathbf r}|M-U|=(1+o(1))L$. A sequence of arrays attains this last bound up to relative $o(1)$ if and only if
+\[
+ \min_v\left\{p\sum_{e\not\ni v}r_e+p\sum_{e\ni v}(1/2-r_e)\right\}=o(1).
+\]
+The number $1$ in the exponential rate of the remainder cannot be increased uniformly.
+\end{theorem}
+
+The meaning of uniformity is absolute error. If both leading terms are smaller than the error scale, the assertion does not give their relative accuracy. At $p=1$ the size of the largest first correction is $2^{-(n-1)}$. When $p=o(1)$ it is $\exp(-(1/2+o(1))c)$.
+
+\smh{Why this concerns Conjecture 6.1 [1].}
+We specify one law on Hamiltonian signed graphs and quantify the probability of missing a sign. With fair signs and $c\to\infty$ the conditional probability of both signs tends to one. A graph with a degree-two vertex has a simple extra obstruction. Negating just one compulsory edge makes every tour negative. The exact rank formula counts all such extra dimensions in the indicated range. This does not settle the family of fixed constants $1/2<c<12$ left in \file{conditioned.tex}, nor give a classification of arbitrary hosts.
+
+\newpage
+\hd{4. Two useful inequalities under the conditional law}
+First, an increasing event has at least its ordinary probability under $\PP$. This is the Harris inequality, obtained by conditioning on one independent bit at a time and using that conditional means are increasing. The same reasoning applies after forcing a fixed set of edges present, since $\Ham$ remains an increasing condition on the remaining bits. We will use it for decreasing lower tails of degrees after fixing short paths.
+
+Second, conditional upper bounds on the probability of a specified set of edges come from a different comparison. Under $\PP$ mark a tour uniformly among those present. By symmetry the mark is a uniformly random tour of $K_n$. Given that the mark is $C$, the distribution off $C$ is the independent product tilted by $1/H$, where $H$ counts tours of the resulting graph. The tilt decreases as edges are added. By Harris, the conditional law off $C$ is dominated on increasing events by the independent law. Thus $\PP$ lies between the ordinary law and the law obtained by adding a uniform tour to an independent graph, for increasing events.
+
+In particular, for any prescribed set $F$,
+\[
+                 \PP(F\subseteq G)\le ((c+10)/n)^{|F|}. \tag{1}
+\]
+For a fixed nonempty proper subset of a tour, its $k$ edges form a linear forest. Contracting its paths gives probability at most $2^k/(n-1)_{\underline k}$ of inclusion in a uniform tour. For one or two contracted vertices this upper bound also follows by orienting the paths and using a directed cyclic order. The geometric mean of the top $k$ factors is at least $((n-1)!)^{1/(n-1)}\ge(n-1)/e$. A whole prescribed tour has probability $2/(n-1)!$. These bounds give $(10/n)^k$ for all $k$, for sufficiently large $n$. Summing over the subset supplied by the mark proves (1). The ordinary law also satisfies (1).
+
+We will sometimes pay a coarser price. For $p\ge1/n$,
+\[
+                         \Prb(\Ham)\ge e^{-O(n)}. \tag{2}
+\]
+Reserve one vertex. Start at a fixed remaining vertex and build a path greedily through all other unreserved vertices. With $j$ unused vertices the tests are fresh and success has probability at least $1-e^{-j/n}\ge j/(2n)$. Finally join both ends through the reserved vertex at cost at most a factor $n^2$ in the reciprocal probability. The product proves (2).
+
+\smh{Use of these comparisons.}
+No claim that the conditional graph has independent edges is needed. We use (1) for sparse prescribed sets, Harris for absent edges, and (2) only for failures whose ordinary probability is exponentially small on the scale $cn$.
+
+\newpage
+\hd{5. Host properties and a division of the vertices}
+Fix $\xi<1$ and choose $\xi<\xi'<1$. All constants below are fixed as $n$ increases. Choose $0<\alpha<1/10$ small enough that
+\[
+              1-\alpha+\alpha\log\alpha>\xi'.
+\]
+A vertex is low if its degree is below $\alpha c$, high if above $Kc$ with $K=100$. Write $\lo,\hi$ for these sets. Choose $0<\eta<\alpha/10000$, then a sufficiently small $\bb>0$, and put $s=\lfloor\bb n\rfloor$, $h=\lceil s/1000\rceil$. For a set $Y$, $e(Y)$ counts its internal edges.
+
+Here and below a failure of probability at most $n^{-10}e^{-2c}$, for all sufficiently large $n$, can be discarded. The following estimates allow $n^{-A}e^{-A c}$ for any fixed $A$ by taking $n,c$ sufficiently large. They hold under either law.
+\begin{enumerate}\setlength\itemsep{2pt}
+\item Every $Y$ with $1\le |Y|\le 100s$ has $e(Y)\le\eta c |Y|$.
+\item Two disjoint sets of at least $h$ vertices have at least $ph^2/2$ edges between them.
+\item $|\lo|+|\hi|\le s/10$.
+\end{enumerate}
+Indeed, for $t=|Y|\le100s$ use (1) and the binomial coefficient bound to get, after summing at that size,
+\[
+        (en/t)^t \left(\frac{e t(c+10)}{2\eta cn}\right)^{\eta c t}.
+\]
+Take $\bb$ so the expression in parentheses is at most $(t/n)^{1/2}$. The sum is $\exp[-\Omega(c\log n)]$, by splitting at $\sqrt n$. For the second property use the binomial lower tail, Harris and $3^n$ choices, with failure $e^{-\Omega(cn)}$.
+
+For the third, $t=\lceil s/20\rceil$ low vertices would have at most $\alpha ct$ edges leaving them. For a fixed set the probability is $e^{-\Omega(ct)}$ by Harris and the ordinary binomial lower tail. For high vertices at least $Kct/2$ distinct edges touch the set. Apply (1) to subsets of at most $nt$ possible pairs, giving at most $(2e(c+10)/(Kc))^{Kct/2}$. Union bounds suffice, with immaterial rounding.
+
+For individual vertices the same comparisons give
+\[
+ \PP(v\in\lo)\le e^{-\xi' c},\qquad
+ \EE\big[(c+\deg v)\ind_{\{v\in\hi\}}\big]\le e^{-10c}. \tag{3}
+\]
+For the latter, the marked tour adds degree two to a binomial upper bound. The low bound also holds for a binomial on $n-O(1)$ trials.
+
+\newpage
+\hd{6. Reserving vertices for paths}
+Assume the three host properties. In a Hamiltonian host fix one tour $C$. Start with $D=\lo\cup\hi$ and put
+\[
+       S=V\setminus D,\qquad J=S\setminus N_C(D).
+\]
+Here $N_C(D)$ is the union of the tour neighborhoods. While a vertex in $S$ has fewer than $\alpha c/2$ neighbors in $J$, move it to $D$ and recompute $S,J$. We describe an alternative start below for the random graph process.
+
+Among the initial vertices mark as bad every high vertex, every low vertex within graph distance four of another low vertex, and every low vertex on a triangle. Call this initial bad set $B$. Two initially unmarked vertices of $D$ are at distance greater than four. Each vertex moved later can have at most three neighbors among these unmarked vertices and their tour neighbors, since it is within distance two of at most one of them. It loses at least $\alpha c/2$ neighbors outside the current $J$. Consequently at least $\alpha c/3$ of them are in the current bad set or its tour neighbors, counting all new deletions as bad.
+
+There are at most $|B|$ new deletions. If $B$ is empty none is possible. At the first $|B|$ new deletions otherwise, the union of $B$, these vertices and their tour neighbors has size at most $6|B|\le100s$ and at least $\alpha c|B|/6$ internal edges. This contradicts property 1. For bookkeeping, also mark each initially unmarked vertex within distance two of a bad or newly deleted vertex. At most $2|B|$ more are marked. Let $D_{\rm bad}$ be all the marked vertices. Then
+\[
+ |D_{\rm bad}|\le4|B|,\quad |D|\le 2(|\lo|+|\hi|),\quad
+ |V\setminus J|\le3|D|.
+\]
+Every clean vertex of $D$, meaning one not in $D_{\rm bad}$, has distance greater than two from all other vertices of $D$, and lies on no triangle.
+
+Keep the tour edges incident to $D$. They form disjoint path blocks. All vertices of $D$ are internal. The ends are in $S\setminus J$, and a vertex of $S$ internal to a block lies between two bad vertices. Each clean vertex of $D$ forms its own two-edge block. Vertices not used by any block are singleton blocks, precisely $J$.
+
+\smh{Starting without a tour.}
+If there are no high vertices, the low vertices are pairwise at distance greater than four and on no triangle, and minimum degree is at least two, choose any two neighbors for each low vertex to form its block. Put $D=\lo$ and keep the resulting singleton set $J$. Each remaining vertex loses at most three neighbors, so all of $S$ have at least $\alpha c/2$ neighbors in $J$. The proof below uses only these block properties.
+
+\newpage
+\hd{7. Ten parts and sparse choices of neighbors}
+Partition $J$ into ten sets $J_1,\ldots,J_{10}$ so each vertex in $S$ has at least $\alpha c/40$ neighbors in each part. Indeed color the vertices of $J$ independently and uniformly. A failure at one vertex, including all ten colors, has probability at most $10e^{-\alpha c/160}$ by the binomial lower tail. It shares variables with at most $(Kc)^2$ other events. The symmetric Lovász local lemma applies since $c\to\infty$.
+
+For $X\subseteq S$, $1\le |X|\le s$, the number of neighbors in $J_i$ outside $X$ is at least $20|X|$. Otherwise $X$ and those neighbors have size at most $21|X|$ and contain at least $\alpha c|X|/80$ edges, contrary to property 1. In particular each part has at least $20s$ vertices. The graph in any one part is connected, has diameter $O(\log n)$, and is nonbipartite. Balls grow by a constant factor up to size $s$, then property 2 joins them. An independent set of size $2h$ is impossible by property 2.
+
+The bipartite graph of edges across any two parts is also connected with diameter $O(\log n)$. Grow successive neighborhoods, alternating the sides, up to size $h$. One more step gives at least $h$ choices on the other side too. Two such neighborhoods on opposite sides either already give a connection or are joined by property 2. In particular two terminals outside these parts can be joined by a path with prescribed parity, using internal vertices only in the two parts. Choose neighbors on the same side for an even path, on opposite sides for an odd one.
+
+\smh{Sparse choices.}
+Fix an integer $r\ge1$. A later step allows changes involving at most $3r$ designated vertices, as well as deletions outside one chosen part. We require the following additional host property. For every $S$ and $R\subseteq S$ for which every $v\in S$ sees at least $\alpha c/40$ vertices of $R$, there is a subgraph with at most $\lambda c n$ edges such that
+\[
+   |N(X)\cap R\setminus X|\ge (3r+6)|X|
+       \quad (X\subseteq S,\ 1\le |X|\le \g n).                 \tag{4}
+\]
+Here $N(X)$ is a union of neighborhoods in that subgraph. We first fix $\g>0$ sufficiently small depending just on $\alpha,r$, with $\g<\bb$. Then $\lambda>0$ may be as small a fixed constant as needed. The order of these choices matters.
+
+\newpage
+\hd{8. A small witness and an unused edge}
+To prove (4), if any pair $S,R$ fails, choose one deterministically given the graph. Orient edges in $R$ with indegree and outdegree differing by at most one, using Euler tours after pairing odd vertices with extra edges. Direct edges from $S\setminus R$ toward $R$. At each $v\in S$ choose $k=\lfloor\lambda c\rfloor$ distinct outgoing neighbors in $R$ uniformly and independently across vertices. There are at least $\alpha c/100$ choices available per vertex. We take $\lambda<\alpha/200$.
+
+If (4) fails in the sample at a set $X$ of size $t\le\g n$, its choices land in $X$ and at most $L_0 t$ others, where $L_0=3r+6$. For any specified list of the $t$ choices of $k$-sets, all $kt$ edges are distinct by orientation. Conditional on the graph, the chance of this list is at most $(100k/(\alpha c))^{kt}$, and the list requires all its edges to exist. By (1) and a union bound over $X$, the extra vertices and the lists, the probability at this size is at most
+\[
+ \left(\frac{en}{t}\right)^{(L_0+1)t}
+ \left(\frac{e(L_0+1)t}{k}\cdot\frac{100k}{\alpha c}\cdot
+                     \frac{c+10}{n}\right)^{kt}.
+\]
+Where $k$ choices cannot fit, use zero. Take $\g$ so the second parenthesis is at most $(t/n)^{1/2}$. Summation gives $\exp[-\Omega(c\log n)]$. The selection of a failing pair required no union bound over pairs. If such a pair existed every sample for it would fail.
+
+\smh{An edge improving a compatible path.}
+On a subset of the host vertices consider a graph $F$ with at most $2\lambda cn$ real edges, all present in $G$, plus at most $2r+2$ artificial edges. Mark a subgraph of required edges consisting of disjoint paths, with other vertices singletons. A compatible path visits each block it meets in full, using all its required edges. A compatible spanning cycle does the same. Call a missing pair useful if adding it yields a compatible spanning cycle or increases the maximum number of vertices in a compatible path.
+
+With failure $e^{-\Omega(cn)}$, all such marked graphs with at least $\g^2 n^2/3$ useful pairs have a useful pair in $G$. Indeed in the ordinary law the failure probability is at most
+\[
+  2^n n^{O(r+1)}\exp(-\g^2cn/3)
+       \sum_{j\le 2\lambda cn}\binom Nj(2p)^j.
+\]
+The sum is at most $\exp(O(\lambda\log(1/\lambda)cn)$ by the binomial coefficient bound. Take $\lambda$ small enough after $\g$. Equation (2) transfers this bound to $\PP$. Markings are counted by the factor $2^j$. Useful pairs are determined from the marked graph and are disjoint from its edges.
+
+\newpage
+\hd{9. Completing a prescribed system of paths}
+Work on a host satisfying Sections 5, 7 and 8. Fix the block system and partition of Sections 6--7. Keep some whole blocks, retaining a part $R=J_i$ of singletons, with at most $3r$ exceptions in that part. We allow the following additional changes. Blocks may be discarded, or changed by requiring real or artificial paths. All remaining singletons and both ends of each remaining nonsingleton block must be in $S$. All vertices of $R$ except at most $3r$ must be present as singletons. The number of artificial edges is at most $2r+2$. The graph used for completion is $G$ on the retained vertices with those artificial edges allowed. All other required edges are present in $G$. Then there is a compatible spanning cycle.
+
+\begin{proof}
+Call the ends of the blocks and the singletons ports. Use only the required paths plus edges between ports. As allowed pivots take the remaining singletons of $R$, a set $R'$. The subgraph from (4), restricted to edges between ports, gives every set $X$ of at most $\g n$ ports at least $6|X|$ external neighbors in $R'$. Its edge count is at most $\lambda cn$. The full host graph on the ports is connected. Indeed every port sees $R'$ and the graph induced by $R'$ is connected by the part expansion of Section 7, losing at most $3r$ neighbors. For very small sets use the degree bound $\alpha c/40-3r$ directly, and use property 2 to rule out two components of size at least $h$. Add at most $n$ edges for connectivity, and include the required paths.
+
+Suppose the current graph has no compatible spanning cycle. Fix a longest compatible path. The ends are ports. Rotate at a singleton in $R'$ joined to the moving end, reversing the suffix after the pivot and deleting the edge to its successor. The first vertex is also an allowed pivot when in $R'$. No required edge is lost. Let $T$ be the possible moving ends with the other end fixed. Every neighbor of $T$ in $R'$ is on the path, by maximality. Every such neighbor outside $T$ is adjacent to $T$ on the original path. Indeed, if an original edge there was broken, its first removal made the other endpoint attainable. Otherwise its original neighbors remain, and a rotation makes one attainable unless one already is. This is the rotation argument of Pósa [4].
+
+The number of these external neighbors is at most $2|T|-1$, counting the original last vertex. Thus $|T|>\g n$. For each new end reverse the resulting path and repeat. More than $\g^2 n^2/3$ unordered pairs can close a longest compatible path. Every closing pair is missing and useful. A nonspanning cycle can be opened at a port adjacent to an unused block, breaking a nonrequired edge and appending that block. Connectivity on the ports ensures such an edge. The longest path has more than two vertices, by expansion.
+
+By Section 8 add a useful edge of $G$. One may restrict useful pairs to pairs of ports throughout, since a compatible path or cycle cannot use a new edge at an internal vertex of a block. At most $n$ additions suffice. Including all earlier edges we used at most $\lambda cn+3n\le2\lambda cn$ real edges.
+\end{proof}
+
+\newpage
+\hd{10. Linking terminals with disjoint short paths}
+We give the short path argument explicitly. It is the extendability method of [5]. Suppose $O(\log n)$ disjoint terminal pairs in $S$ lie outside a part $R=J_i$. Each pair can be linked by a path of length $O(\log n)$ with internal vertices in $R$, and all paths can be made vertex-disjoint.
+
+Let $U$ consist of $R$ and the terminals. Maintain a forest $F$ of maximum degree three, initially just the isolated terminals. Write $N(X)$ for the union of neighborhoods in $G$. For every $X\subseteq U$ of size at most $s$, maintain
+\[
+ \left|N(X)\cap(R\setminus V(F))\right|\ge \sum_{x\in X}q_F(x),\qquad
+ q_F(x)=\begin{cases}3-\deg_F(x)&x\in V(F),\\2&x\notin V(F).\end{cases}       \tag{5}
+\]
+Section 7 proves this initially. While $|V(F)|<s$, a set giving equality in (5) has size less than $s/2$ by the $20|X|$ expansion, except for the harmless empty set. The left side is submodular, and the right side modular. Hence two equality sets have an equality union, since their union has size at most $s$. The same holds for any finite family by induction.
+
+Given $v\in V(F)$ of degree below three, take the union $Z$ of equality sets avoiding $v$. Apply (5) to $Z\cup\{v\}$. At least $q_F(v)>0$ available neighbors of $v$ are outside $N(Z)$. Choose one, $w$, as a new leaf. On sets containing $v$ the demand decreases by one. On sets avoiding $v$ with no slack no neighbor is lost. The demand at $w$ stays two. Thus (5) persists. It also persists upon adding an edge between used vertices of available degree, and upon pruning a nonterminal leaf. Indeed a deleted leaf returns to the available set and compensates the extra unit at its parent.
+
+At the next pair grow two disjoint binary trees from the terminals to depth $\lceil\log_2 h\rceil$. There are at least $h$ leaves on each side. Property 2 gives an edge between the leaves. Join and prune back to the terminal path. The two trees use fewer than $8h$ vertices in addition to $O(\log^2 n)$ vertices from earlier stages, hence fewer than $s$ for large $n$. Continue until done. This argument imposes no distance assumption between the initial terminals.
+
+\smh{Use of two parts.}
+All these internal vertices are taken from one part. A different part remains available for Section 9, regardless of how the paths were chosen. The ability to retain an entire unused part avoids a condition on the local effect of deleting $O(\log^2 n)$ vertices.
+
+\newpage
+\hd{11. Writing a short even cycle as a difference of tours}
+Let $Q$ be a simple even cycle of length $O(\log n)$ whose vertices are singletons in at most eight of the ten parts. The same proof will allow one or two block ends on $Q$ subject to the conditions below. Split its edges alternately into matchings $M_1,M_2$. There exists a third perfect matching $M_3$ on its vertices such that both $M_1\cup M_3$ and $M_2\cup M_3$ are cycles on the entire vertex set of $Q$.
+
+Indeed, on four vertices take the diagonals. To insert two new vertices $x,y$ into the cyclic order on an edge $ab$ of $M_2$, put $xy$ in $M_1$ and replace $ab$ by $ax,yb$ in $M_2$. Split any edge $uv$ of $M_3$ by matching $u,v$ to $x,y$ in one of the two orders. The first union simply subdivides an edge by a path. In the second union, cutting $ab$ and $uv$ in the old cycle gives two paths, possibly one trivial. At least one of the two orders joins them into one cycle. This proves the assertion by induction. The third matching is a prescription for connections, and need not consist of present edges.
+
+Choose two untouched parts for linking and for completion. Realize all but one pair of $M_3$ by Section 10 through the linking part. Delete the vertices of these paths, including their ends. For the last pair, require a single marked edge between the two terminals, adding it if absent, and delete it from the resulting cycle. This uses Section 9 with the marked pair as a block. It gives a path through everything left over. Combining all common paths with $M_1$ or $M_2$ produces two tours whose difference is $Q$. Their matching edges cannot duplicate a path edge, since the paths have internal vertices off $Q$ and the spanning path has additional vertices.
+
+\smh{Allowing ends of blocks.}
+We also allow one block end on $Q$, or two on different blocks when $|Q|\ge6$. No other vertex of either block lies on $Q$. Leave for last a pair of $M_3$ avoiding those ends. Where a pair starts at a block end, traverse its whole required block first and use the opposite end as the terminal in Section 10. Do this at both ends if needed. These replacement terminals lie in $S$ outside the linking part. Delete the whole traversed blocks with the connecting paths. All remaining blocks are intact. This proves the same assertion.
+
+All tours so obtained include every originally required edge. We use this stronger observation only to compare signs. The enumeration of the matchings is not needed for existence.
+
+\newpage
+\hd{12. A common tour sign on the ordinary vertices}
+Write a signing additively as $x\in\F^{E(G)}$. Suppose $x\perp W(G)$. Section 11 forces zero sum on each even cycle covered there. Let $K(G)$ be the space generated by cuts and the all-ones edge vector. Its elements are the balanced and antibalanced signings. We show that $x$ agrees with a member of $K(G)$ on all edges within $J$.
+
+Choose a breadth-first tree inside $J_1$ and attach each remaining vertex of $J$ by one edge into $J_1$. The fundamental cycles have length $O(\log n)$ and each meets at most three parts. Every even one hence has sum zero. To compare two odd ones, choose an additional part disjoint from both. It contains a short odd cycle $D$, since a breadth-first tree has logarithmic depth and the part is nonbipartite.
+
+For either odd cycle $A$ under comparison, take an edge $ab$ on $A$ and $de$ on $D$. Join $a$ to $d$ and $b$ to $e$ by disjoint even-length paths, each using two fresh parts as in Section 7. The cycles formed using the two selected edges or the two complementary arcs are simple and even. Each meets at most $3+1+4=8$ parts. Their sum is $A+D$, so $x$ has the same sum on $A$ and $D$. Thus all odd fundamental cycles agree.
+
+Adding the all-ones vector if necessary kills their common value. All fundamental cycle sums on $J$ now vanish. Switching along the tree makes every edge on $J$ positive. We keep this normalization. Both operations preserve orthogonality to $W$.
+
+\smh{A useful stronger fact.}
+Every edge $uv$ inside $J$ lies on an even cycle covered by Section 11. Choose an odd path from $u$ to $v$ through two parts avoiding the endpoint parts, using neighbors on opposite sides of the bipartite graph. Adding $uv$ gives the desired cycle. In particular every such edge lies on some tour and is missing from another. This proves a bound on indispensable edges without assuming that every vertex is regular.
+
+\smh{Connectivity of what remains.}
+Every port in $S$ has neighbors in each part of $J$, and the singleton graph is connected and nonbipartite. Thus a graph made of $J$ together with any of these additional vertices and their edges to $J$ is connected and nonbipartite. This observation will also certify independence modulo $K(G)$.
+
+\newpage
+\hd{13. Restoring the blocks and counting the defect}
+For any end $u$ of a required path, all its edges to $J$ have the same sign after Section 12. For two distinct neighbors in $J$, join them by an even path through two fresh parts. The resulting even cycle through $u$ qualifies for the one-end version of Section 11. Switch at the ends to make these signs positive.
+
+For ends $u,v$ of different blocks, any edge $uv$ is now positive. Take neighbors $a,b$ of $u,v$ in distinct parts and join $a,b$ by an odd path through two other parts. The resulting cycle through $uv$ has length at least six and uses two ends. All terms but $uv$ have zero sign bit. The edge between the two ends of a single clean block is absent by the triangle exclusion. An edge between the two ends of any unchanged block cannot be used on a compatible tour, since it would close a proper cycle.
+
+Consider a clean vertex $v$ of $D$ with block $x v y$. Every other neighbor $w$ of $v$ lies in $J$, since $v$ has distance greater than two from all other vertices of $D$. If there is such a $w$, replace the block by $x v w$, freeing $y$, and use Section 9, choosing the completing part away from $w$. Also use the replacement $w v y$. Compare the three tours, keeping every other block unchanged. All edges between free ports in those tours have normalized sign zero by the preceding argument. All other required edges cancel in each comparison. Consequently
+\[
+                       x_{xv}=x_{yv}=x_{wv}.
+\]
+This holds for each extra neighbor. A switch makes all edges there positive. For degree two a switch leaves at most one undetermined bit.
+
+Write $b_0$ for the number of clean degree-two vertices. The remaining unspecified edges, apart from those $b_0$ bits, are incident to bad vertices in $D$, to internal $S$-vertices of bad blocks, or join ends of one bad block. There are at most
+\[
+     L_{\rm bad}= (2Kc+2)|D_{\rm bad}|+\sum_{v\in\hi}\deg v
+\]
+such edges. Indeed an internal $S$-vertex lies between bad vertices, there are at most $|D_{\rm bad}|$ such positions, and the number of bad blocks is at most $|D_{\rm bad}|$.
+
+For the converse, choose one incident edge per clean degree-two vertex. Each belongs to every tour, so its singleton sign is orthogonal to $W$. They are independent modulo $K(G)$. After their deletion the graph remains connected and nonbipartite by Section 12, the intact bad blocks and the surviving attachment at each clean vertex. A canonical signing zero on that subgraph is zero everywhere. Since $\dim K(G)=n$, we have
+\[
+                       b_0\le \loss\le b_0+L_{\rm bad}.           \tag{6}
+\]
+When $B$ is empty this gives $\loss=b$. The graph $G-\two$ is then connected and nonbipartite, with $m-2b$ edges. Its even cycle space has dimension $m-n-b$ and contains $W$ since tours agree on all edges incident to $\two$. This gives equality.
+
+\newpage
+\hd{14. Averaging errors and the transition in rank}
+All estimates in this section are under $\PP$. For a fixed simple path of length $1\le j\le4$, requiring its edges costs at most $((c+10)/n)^j$ by (1). Given those edges and Hamiltonicity, the chance that both ends are low is at most $e^{-2\xi' c}$. Indeed discard all bits among the path vertices. The two remaining stars have independent binomial counts on $n-O(1)$ trials before conditioning. Their simultaneous lower tail only decreases under the increasing condition. For a triangle with one specified low vertex the analogous cost is $((c+10)/n)^3 e^{-\xi' c}$. Thus
+\[
+       \EE |B|=O(n c^4e^{-2\xi'c}+c^3e^{-\xi'c}+ne^{-10c}).
+\]
+With (3), (6), $b-b_0\le |D_{\rm bad}|$ and the failure estimates, this proves the expectation bound of Theorem~\ref{cond}. For $c\ge(1/2+\epsilon)\log n$ choose $\xi'$ sufficiently close to one. The expected number of initial bad vertices tends to zero. Hence the exact structural formula holds \whp.
+
+\smh{The volume of the omitted region.}
+For later use define $Z=(V\setminus J)\cup N_G(V\setminus J)$ and $\vol Z=\sum_{v\in Z}\deg v$. On any failure take $Z=V$ and $J=\varnothing$. In constructing all the sets, break ties randomly in a permutation-invariant manner by first using independent uniform vertex labels in a deterministic construction. These extra choices are independent of the sign probabilities. For any fixed $\xi<\xi'<1$ we have
+\[
+    \EE \vol Z=O(n c^2 e^{-\xi' c}),\qquad
+    \EE\#\{\text{indispensable edges}\}=O(n c e^{-\xi' c}).       \tag{7}
+\]
+Indeed $\EE |V\setminus J|=O(ne^{-\xi' c})$ by Sections 5--6. Its volume is at most $Kc$ times its size plus the high-degree sum in (3). Adding its neighbors increases the size by at most this volume. Apply the same degree bound again. Every indispensable edge touches $V\setminus J$ by Section 12. The discarded probability times $n^2$ is harmless.
+
+\smh{Why a factor $n$ is absent for a single triangle.}
+There are fewer than $n^3$ ordered triples and the cost of its three edges has denominator $n^3$. For a path, the extra choice of its start leaves a factor of $n$. The distinction allows a statement about the whole structure in the transition window, even though the number of low vertices need not be bounded there.
+
+\newpage
+\hd{15. Factorial moments under a rare conditioning}
+Fix distinct vertices $U$ of size $r$, using this $r$ in Sections 7--9. The probability under $\PP$ that all have degree two is at most
+\[
+       \Prb(\operatorname{Bin}(n-r,p)\le2)^r,
+\]
+by using only the edges to the outside and applying Harris. For $c=O(\log n)$ this is $(1+o(1))(\mu/n)^r$. For $r=1$ the same upper estimate holds for all $c\to\infty$, since the ratios of the masses below two to the mass at two tend to zero (and all are zero at $p=1$ for large $n$).
+
+For the lower bound expose $G-U$ and let $f_U$ be the fraction of assignments of disjoint unordered pairs of outside endpoints to the vertices of $U$ such that adding the prescribed two-edge paths through $U$ gives a tour. There are $(n-r)_{\underline{2r}}/2^r$ such assignments before requiring the tour. This $f_U$ is a function of the outside graph alone.
+
+We claim $\EE f_U=1-o(1)$. Under the full conditional law use the successful structure above. By symmetry and (3), with probability $1-o(1)$ all vertices of $U$ lie in $J$ and $|J|/n=1-o(1)$ in probability. Every assignment into $J\setminus U$ works. Make the specified two-edge paths required blocks, treating their edges as artificial when necessary. Apply Section 9 with at most $3r$ disturbed singleton vertices. The centers are internal, so the resulting cycle uses no other edges incident to $U$. This certifies the claim about the outside graph even though the construction used information from the whole sample.
+
+Given the outside graph under the conditional law, the original product on the unexposed edges is conditioned on completion. The probability of exactly the prescribed pairs, and no other edges incident to $U$, summed over successful assignments, is therefore at least
+\[
+        f_U \frac{(n-r)_{\underline{2r}}}{2^r}p^{2r}
+            (1-p)^{r(n-r)+\binom r2-2r}.
+\]
+The conditioning denominator is at most one. For $c=O(\log n)$ this has expectation at least $(1-o(1))(\mu/n)^r$. For $r=1$ it gives the stated lower bound without any restriction on $p$. Multiplying by $(n)_{\underline r}$ proves the factorial moment assertion.
+
+The expectation formula also gives $m-a=n+o(n)$ in mean absolute error for $c\to\infty$. This improves the earlier $O(n\log c)$ control of $m-a$ in \file{conditioned.tex}. No comparison of conditional and planted limits by dividing two vanishing expectations is used.
+
+\newpage
+\hd{16. Simultaneous statements along the graph process}
+We supply the process argument separately. Give the pairs independent uniform birth times in $[0,1]$. Use $p_-=0.9\log n/n$, $p_+=2\log n/n$, and fix $\alpha$ small enough for the estimates below, for example with $1-3\alpha+3\alpha\log(3\alpha)>0.95$.
+
+The graph at $p_-$ still has an isolated vertex \whp. The mean number is $n(1-p_-)^{n-1}\to\infty$, and the joint isolation probability for two vertices is $(1-p_-)^{2n-3}$, giving the second moment bound. With high probability the two edge counts are within $1\%$ of their means by the binomial tail bound. At a stage $m$ write $c_m=nm/N$. Between these two times,
+\[
+              0.85\log n\le c_m\le 2.1\log n.
+\]
+Every low vertex at such a stage has degree below $2.1\alpha\log n$ at $p_-$. Even after ignoring a fixed number of possible neighbors the chance for a specified vertex is at most $n^{-0.84}$ for all large $n$, by the choice of $\alpha$.
+
+Require a path of length $j\le4$ at $p_+$, then test its ends at $p_-$ using only edges to vertices outside the path. These tests use independent birth times. A union bound costs $O(n(\log n)^4 n^{-1.68})=o(1)$. For a triangle with a low vertex the bound is $O((\log n)^3 n^{-0.84})$. A degree above $K\cdot0.85\log n$ anywhere in this interval has probability $o(1)$ by the upper tail at $p_+$. Thus no initial bad vertices occur throughout the interval.
+
+For later stages group the times starting at $p_+$ in dyadic intervals $[q,\min(2q,1)]$. Simultaneously the counts at the endpoints are within $1\%$ of their means. By testing lower degrees at the left and upper degrees at the right, a union bound over $n$ vertices and $O(\log n)$ intervals gives no low or high vertices. Indeed the lower test is below $3\alpha nq$ and has probability at most $e^{-0.95nq}$ with $nq\ge2\log n$. The upper test is above $0.9K nq$ at mean at most $2nq$.
+
+For the other host properties use the ordinary binomial estimates of Sections 5, 7 and 8 at $p=m/N$ for each fixed $m$ with $c_m\ge0.85\log n$. Conditioning on exactly $m$ edges costs at most $N+1$, since $m$ is a mode. The errors sum to $o(1)$ over all stages. At every stage with minimum degree at least two use the alternative start in Section 6. Section 9 first supplies a tour respecting all blocks. Sections 11--13 give the asserted formula on this simultaneous event. This proves Theorem~\ref{process}.
+
+\newpage
+\hd{17. Isolating the largest extra term}
+Put $\theta=p\sum_e r_e$ and $\theta_v=p\sum_{e\ni v}r_e$. First take $\theta\le c$. Choose $\xi<\xi'<1$ as in Section 5. Constants in this section may depend on both. A prescribed reversal pattern $F$ on the complete graph, restricted to $G$, has conditional-on-host probability $f(G)=\prod_{e\in G}(1-w_e)$ where $w_e=r_e$ off $F$ and $1-r_e$ on $F$.
+
+Both $-f$ and $f+\sum_{e\in G}w_e$ are increasing. Thus
+\[
+ 0\le \E f-\EE f\le \frac{\sum_e w_e}{N}\,(\EE m-pN),
+ \qquad \EE m-pN=(1-p)\EE\#\{\text{indispensable edges}\}.       \tag{8}
+\]
+For the identity expose all edges except one. Conditioning changes its probability only when it is necessary for a tour. Under the conditional law this is precisely indispensability. The factor before the parenthesis uses vertex symmetry. By (7), for no reversal or a single specified star the error in (8) is $O(c e^{-\xi' c})$, since $p\sum w_e\le2c$.
+
+Each of these patterns gives a common sign. On a Hamiltonian host no reversal and the star of a fixed vertex are disjoint outcomes. Therefore $M\ge U+\Star-O(e^{-\xi c})$. For the reverse bound we show that only boundedly many stars need consideration, even for very slowly growing $c$.
+
+\smh{Discarding rare events.}
+Use the following three exclusions.
+\begin{enumerate}\setlength\itemsep{3pt}
+\item No reversal touches $Z$ of (7). By symmetry the excluded probability is at most $(\theta/(pN))\EE\vol Z=O(c^2e^{-\xi' c})$. Also discard host failures.
+\item At most $10c$ reversals occur. For their number $Y$ and any $t\ge0$, expanding the product of $1+(e^t-1)\ind_{\{\text{edge reversed}\}}$ and using (1) gives
+\[
+       \EE e^{tY}\le\exp((e^t-1)(1+10/c)\theta).
+\]
+Use $t=1$ to bound the excluded probability by $e^{-2c}$ or less.
+\item Call a vertex heavy if $\theta_v\ge \zeta c$ with a sufficiently small fixed $\zeta>0$. At every other vertex fewer than $\alpha c/4$ incident reversals occur. Indeed set $k=\lceil\alpha c/4\rceil$. By (1) a violation at $v$ has probability at most $(2e\theta_v/k)^k$. Sum this over light vertices using $\sum\theta_v\le2c$ and take $\zeta$ so $2e\zeta c/k\le e^{-16/\alpha}$. This costs $O(e^{-2c})$.
+\end{enumerate}
+
+\newpage
+\hd{18. Sharpness and uniformity of the correction}
+On the retained event, a common sign forces the reversal pattern on $J$ to be a cut or its complement by Section 12. The complement includes every internal edge on its larger side and has more than $10c$ edges by property 2 of Section 5. For a cut with smaller side $A$, if $|A|\ge h$, property 2 again gives too many edges. Otherwise minimum degree into $J$ and property 1 give at least $(\alpha/2-2\eta)c|A|$ crossing edges. Hence $|A|$ is bounded. Each vertex of $A$ has at least $\alpha c/4$ incident reversals, so it is heavy. Also $A$ misses $Z$. Thus no vertex of $A$ sees $V\setminus J$. With no reversal touching $Z$ this is exactly the full cut of $A$ in $G$.
+
+There are at most $2/\zeta$ heavy vertices. For each fixed candidate $A$ with $|A|\ge2$, Harris bounds the probability by the ordinary product, at most $(1-p/2)^{|A|(n-|A|)}=O(e^{-\xi c})$. For singletons put
+\[
+       D_v=\theta+(n-1)p/2-2\theta_v,\qquad V_v\le L e^{-D_v}.
+\]
+This is the distance in Theorem~\ref{bias}. For distinct $v,w$, $D_v+D_w\ge p(n-2)$ since the two stars share only one edge. At most one can have $D_v<p(n-2)/2$. The total for all other heavy stars is $O(e^{-\xi c})$. The empty pattern contributes at most $U$. This proves the formula when $\theta\le c$.
+
+For $\theta>c$ scale the array down to have sum parameter $c$. For a given host the common-sign probability is
+\[
+                    2^{-a}\sum_{F\in W}\prod_{e\in F}(1-2r_e)
+\]
+by character orthogonality. This is decreasing in every $r_e$ in our range. At sum parameter at least $c$, both $U$ and $\Star$ are $O(e^{-c})$ since $\theta_v\le(n-1)p/2$. This proves the uniform assertion.
+
+Since $L\ge e^{-(\log 2)c}$, take $\xi>\log 2$. A single fair star and zero elsewhere gives $\Star=L$. Conversely $V_v/L\le e^{-D_v}$ and $1-V_v/L\le2D_v$ by the product formula, proving the near-equality criterion.
+
+\smh{The next exponent.}
+Set $p=n^{-1/2}$ and use probability $1/2$ on the union of two stars only. Then $U=\Star=(1-p/2)^{2n-3}$. In the ordinary graph each of the four cuts supported by those stars has probability $U$. Given a pattern the graph has independent edge probabilities at least $p/2$, by direct conditioning. It is Hamiltonian with probability $1-o(1)$ by Theorem~\ref{process} and a minimum-degree bound. The four patterns are distinct on a connected host for $n>2$. Thus $M-U-\Star\ge (2-o(1))U=e^{-(1+o(1))c}$ on the exponential scale.
+
+\newpage
+\hd{19. Precedents, small hosts and limits}
+The ordinary Hamilton cycle space consists of linear combinations of tours. The present question asks for their affine span, equivalently the linear span of their differences after translation by one tour. This distinction matters for even order. It is also the subspace that governs the Kronecker-delta calculation for signs. The degree-two contribution has a direct interpretation. All tours use both incident edges, so their differences see neither one. Switching removes one of the two choices and leaves a single binary parameter in the separated case.
+
+\smh{Why the process hypothesis matters.}
+In $K_{n-1}$ choose an edge $xy$ and add a vertex $v$ adjacent only to $x,y$. For $n\ge6$ every tour uses $xvy$ and none uses $xy$. The two singleton vectors on $xv$ and $xy$ give independent constraints modulo the canonical signings. Indeed deleting these two edges leaves a connected nonbipartite graph. Thus $\loss\ge2$ although $b=1$. The failure of triangle separation is substantive.
+
+\smh{Checking the argument.}
+The companion program \file{affine.py} constructs the common third matching, routes it in complete graphs and checks both resulting tours. It also computes the two binary ranks on finite hosts with and without extra edges inside a block. Small probability calculations compare direct sign enumeration to the orthogonality formula. For example, with three edges of $K_6$ forming a perfect matching subdivided once, $n=9$, $m=18$, $b=3$, $a=6$. Restoring all three old edges leaves the same eight tours and raises the defect from three to six. These are checks of identities and examples. The proofs of asymptotic assertions use the estimates in this note.
+
+\smh{Sources.}
+The formulation of the signed question comes from [1]. The spanning results of [2] and [3] for odd order are prior work. The proof above uses the familiar rotation and extension argument [4], the path embedding method [5], and the idea of changing matchings along an even cycle. We give the needed versions with blocks and specified available vertices. No theorem about an ordinary graph sampled without conditioning is presumed to transfer automatically to a conditioned graph.
+
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{[1] T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://arxiv.org/abs/2506.19731}{[2] D. Hefetz and M. Krivelevich, The Hamilton cycle space of random graphs.}
+\reference{https://arxiv.org/abs/2611.30619}{[3] H. Zhang, W. Sun and P. Cheng, The Hamilton cycle space in the Erdős--Rényi random graph process.}
+\reference{https://arxiv.org/pdf/1507.00205\#page=8}{[4] M. Krivelevich, Long paths and Hamiltonicity in random graphs, Section 2.3.}
+\reference{https://rhmontgomery.warwick.ac.uk/papers/7spanningtrees.pdf\#page=10}{[5] R. Montgomery, Spanning trees in random graphs, Section 3.}
+{\small
+Yuta Shibahara proposed the orthogonality and basis extraction steps for negative cycle vectors, and the application to Conjecture 6.1. The particular probabilistic and structural arguments here, the examples, the writing and the code were developed with AI assistance. See \file{../ORIGINS.md}. This draft has not been peer reviewed or formally verified.
+}
+\end{document}
