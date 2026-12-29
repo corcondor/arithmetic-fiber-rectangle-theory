@@ -139,6 +139,12 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 今回の証明では、端点が少ない頂点の重みの和、端点の集合から離れた頂点の次数、独立な寿命で辺を消すときの閉路の生存確率を導入した。次数と端点集合を独立とみなさずに見積もる部分、次元から本数の指数下界を得る部分、それらの検算と文章化には AI が参加した。予想6.1への応用は柴原の提案である。8.5を境目と断定する根拠はない。
 
+## 閉路本数と1辺の反転
+
+[閉路本数の続稿](hamilton/growth.md)では、柴原が提案したクロネッカーのデルタの計算で、符号平均の二乗期待値に現れる閉路本数の逆数を出発点とした。負辺数を固定した実験に移すと、2本の閉路が共有する辺数も必要になる。両符号が現れることと正負がほぼ半分ずつになることを区別した。
+
+向き付け、完全マッチングと回転には Glebov–Krivelevich の研究、エントロピーには Radhakrishnan の研究を参照した。存在を条件とする場合の切断位置の選び方、閉路本数から辺の使用率を得る計算、負辺数の分布と二つの判定条件の導出、執筆と検査には AI が参加した。[典拠と範囲](hamilton/growth.pdf#page=20)を参照。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

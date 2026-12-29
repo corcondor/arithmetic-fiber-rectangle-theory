@@ -1,0 +1,28 @@
+intersection 3 tours 1 coefficients 4
+intersection 4 tours 3 coefficients 5
+intersection 5 tours 12 coefficients 6
+intersection 6 tours 60 coefficients 7
+intersection 7 tours 360 coefficients 8
+intersection 8 tours 2520 coefficients 9
+intersection 9 tours 20160 coefficients 10
+cycles 3 permutations 6 coefficients 4
+cycles 4 permutations 24 coefficients 5
+cycles 5 permutations 120 coefficients 6
+cycles 6 permutations 720 coefficients 7
+cycles 7 permutations 5040 coefficients 8
+cycles 8 permutations 40320 coefficients 9
+regular factors 1570 cut tests 33954
+orientation 3 states 1 groups 1
+exposure 3 distinct rows 1 means 6
+orientation 4 states 9 groups 4
+exposure 4 distinct rows 2 means 20
+orientation 5 states 243 groups 53
+exposure 5 distinct rows 8 means 125
+orientation 6 states 19683 groups 2278
+exposure 6 distinct rows 45 means 984
+rotation 3 layers 80 larger end sets 16
+slice 3 hosts 1 sign moments 4
+rotation 4 layers 1638 larger end sets 512
+slice 4 hosts 4 sign moments 24
+rotation 5 layers 68030 larger end sets 25952
+slice 5 hosts 32 sign moments 272

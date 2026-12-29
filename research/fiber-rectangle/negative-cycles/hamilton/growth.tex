@@ -1,0 +1,537 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Counting tours after conditioning on existence}
+\newcommand{\longtitle}{How many Hamilton cycles survive?}
+\hypersetup{pdftitle={Counting tours after conditioning on existence},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ext}{\partial}
+\newcommand{\indep}{\alpha_{\rm ind}}
+\newcommand{\ok}{\mathcal P}
+\newcommand{\event}{\mathcal H}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\dd}{\bar d}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+\intro{Condition $G(n,p)$ on having at least one Hamilton cycle. Even if this is a rare event, as soon as $c=np\to\infty$ the logarithm of their number is $n(\log c-1+o(1))$ with high probability. We also estimate the fraction using a typical edge and the fraction of negative sign when a prescribed number of edges is negative.}
+
+\hd{1. Two counts in a conditioned graph}
+
+Let $\BB_p$ be the independent-edge law on $[n]$, $m$ the number of edges, $H$ the number of Hamilton cycles and $\PP_p=\BB_p(\cdot\mid H>0)$. A tour is an undirected Hamilton cycle counted once. For each present edge $e$, let $q_e$ be the fraction of tours containing $e$. Then $\sum_e q_e=n$. Put $\dd=2m/n$ and use natural logarithms.
+
+\begin{theorem}\label{count}
+Let $c=np\to\infty$, allowing $c\le n$. Put $\eps=c^{-1/10}$ and $\eta=c^{-1/20}$. Under $\PP_p$, off an event of probability $\exp(-\Omega(\eps n))$,
+\begin{align*}
+ |\dd/c-1|&=O(\eps),\\
+ \frac1n\log H&=\log c-1+O(\eta\log c),\\
+ \frac1m\sum_{e\in G}\left|\frac{m q_e}{n}-1\right|
+                     &=O\big(\sqrt{\eta\log c}\big),\\
+ \frac1n\sum_{e\in G}q_e^2&=O(\eta).
+\end{align*}
+\end{theorem}
+
+The last sum is the expected fraction of common edges of two independent uniform tours of the given graph. The third line concerns an average over edges. It permits exceptional edges in every tour, for example edges at a vertex of degree two.
+
+\smh{Example.} The theorem applies when $c=\log\log n$. In that case the unconditioned graph typically has isolated vertices. The proof starts from a tour whose existence is guaranteed by the conditioning. It keeps a small set of its edges intact. No uniformity or independence of that tour relative to its chords is required.
+
+\pg{2. Two distinct questions about signs}{signs}
+
+Request an integer $s=s_n\ge0$ before sampling the graph. Given the graph choose a uniform subset of exactly $s'=\min(s,\lfloor m/2\rfloor)$ edges to be negative. All others are positive. Write $X$ for the fraction of negative tours, determined by the product of signs around each tour. Both signs means $0<X<1$. If $s\le n/2$, the cap is never needed.
+
+\begin{theorem}\label{slice}
+For any sequence with $c=np\ge17/2$,
+\begin{align*}
+ \Pr(0<X<1)\to1
+ &\ \Longleftrightarrow\
+      s\ge1\text{ eventually and }c+s\to\infty,\\
+ X\longrightarrow\tfrac12\ \text{in probability}
+ &\ \Longleftrightarrow\ s/c\to\infty .
+\end{align*}
+If $c\to\infty$, the following more precise statements hold.
+\begin{enumerate}
+\item When $s/c\to\lambda<\infty$, the empirical distribution over all tours of the number of negative edges on a tour converges in probability, in total variation, to $\Poi(2\lambda)$. In particular
+\[
+                X\longrightarrow \frac{1-\ee^{-4\lambda}}{2}.
+\]
+\item When $1\le s=o(c)$, we have $X/(2s/c)\to1$ in probability.
+\end{enumerate}
+\end{theorem}
+
+Thus for one negative edge and $c\to\infty$ both signs occur with high probability while the negative fraction tends to zero. For $s/c\to1/4$ the negative fraction tends to $(1-\ee^{-1})/2$.
+
+\smh{Relation to earlier results.} Theorem 1 of Glebov and Krivelevich [1] establishes the logarithmic count for the ordinary binomial graph above the Hamiltonicity threshold. Their method of oriented factors and rotations motivates Sections 5--12. We treat the conditioning also for diverging $c$ below that threshold. For bounded $c$ in Theorem \ref{slice} we use the exponential count in \file{half.pdf}. The constant $17/2$ is sufficient. No threshold at that point is asserted.
+
+\pg{3. What the conditioning can cost}{conditioning}
+
+Set $D(p)=\BB_p(H>0)$, $h=(n-1)!/2$ and let $C$ be any fixed tour of the complete graph. For a uniform tour $T$ of that graph put $I=|T\cap C|$. By expanding $H^2$ over ordered pairs of tours,
+\[
+ \E_{\BB_p}H=hp^n,\qquad
+ \frac{\E_{\BB_p}H^2}{(\E_{\BB_p}H)^2}=\E p^{-I}.
+\]
+For $0\le k<n$ any $k$ fixed edges of $C$ form a union of paths and isolated vertices. Contract the paths and allow either orientation at each nontrivial path. The number of tours containing the subset is at most $2^k(n-k)!$. The bound also holds at $k=n$ since only $C$ remains. Consequently
+\[
+ \E p^{-I}
+ =\sum_{k=0}^n(1/p-1)^k\E\binom Ik
+ \le 2n\sum_{k=0}^n(2/p)^k/k!
+ \le 2n\exp(2n/c).
+\]
+Cauchy--Schwarz gives the useful bound
+\[
+                  \boxed{D(p)\ge(2n)^{-1}\exp(-2n/c).}
+\]
+Since $\log n+n/c=o(\eps n)$ when $c\to\infty$, any unconditioned failure probability at most $\exp(-\Omega(\eps n))$ remains of that form after conditioning. This observation applies to experiments with extra independent random choices as well.
+
+\smh{First estimates.} By a binomial tail bound $|\dd/c-1|\le2\eps$ except with probability $\exp(-\Omega(\eps^2 cn))$ before conditioning. Also $\log(hp^n)=n(\log c-1)+O(\log n)$ by Stirling's formula. Markov's inequality at $\exp(\eps n)\E_{\BB_p}H$ gives the upper bound in Theorem \ref{count}. We need a lower bound on a typical graph under $\PP_p$, beyond a lower bound on the mean.
+
+For the example in Section 1 the mean number of isolated vertices is $n(1-p)^{n-1}\sim n/\log n$. Its relative variance is at most the reciprocal of this mean plus $p/(1-p)$, by using the single shared edge. This verifies rarity in that example.
+
+\pg{4. A sparse graph for rotations}{reserve}
+
+Take a random subgraph $R\subseteq G$ by independently retaining present edges with probability $c^{-1/3}$. Under $\BB_p$ its edge probability is $c^{2/3}/n$. Fix $a_0=1/32$. We require
+\begin{align*}
+ |E(R)|&\le c^{2/3} n,\\
+ |\ext_R U|&\ge 10|U|
+ \quad\text{whenever}\quad \eps n\le|U|\le(\eps+a_0)n,
+\end{align*}
+where $\ext_R U$ denotes the vertices outside $U$ adjacent to $U$.
+
+The first condition follows from the binomial upper tail. For the second, choose $U$ and a set of at most $10|U|$ other vertices covering its exterior. For all sufficiently large $c$, the remainder has size at least $n/2$. The probability of no edges from $U$ to this remainder, summed over all choices, is at most
+\[
+               3^n\exp(-c^{2/3}\eps n/2).
+\]
+Thus both conditions hold with the required error after Section 3. In particular almost every conditioned host in the sense of Theorem \ref{count} admits at least one such $R$.
+
+\smh{A core relative to a tour.} Choose any tour $C$ of the host. Start with $S=[n]$. At each step set $D=[n]\setminus S$ and let $J$ be the members of $S$ with both circular neighbors in $S$. Delete from $S$ any nonempty $U\subseteq S$ of size at most $a_0n$ with $|\ext_R U\cap J|<8|U|$. At termination
+\[
+   |D|<\eps n,\qquad
+   |\ext_R U\cap J|\ge8|U|\quad(0<|U|\le a_0 n,\ U\subseteq S).
+\]
+Indeed at a first crossing of $|D|\ge\eps n$ the new $D$ has size at most $(\eps+a_0)n$. Each neighbor of $D$ outside $D\cup\ext_C D$ belonged to $J$ when an adjacent vertex was deleted. Hence $|\ext_R D|<8|D|+2|D|$, a contradiction.
+
+Call the edges of $C$ incident with $D$ protected. Every vertex of $D$ has both its incident tour edges protected. No protected edge meets $J$. This form of pruning also occurs in Section 7 of \file{conditioned.pdf}.
+
+\pg{5. Directed choices for the other edges}{orientation}
+
+Give each edge of $G$ one of its two directions independently and fairly. For sets of vertices $U,V$ let $\vec e(U,V)$ count arcs with tail in $U$ and head in $V$. The sets may overlap. With unconditioned failure probability at most $\exp(-\Omega(\eps^6 cn))$, simultaneously for all $U,V$,
+\[
+     \left|\vec e(U,V)-\frac{c}{2n}|U||V|\right|\le\eps^3 cn.
+\]
+For fixed sets, the count is a sum of independent indicators over unordered pairs, with mean $p(|U||V|-|U\cap V|)/2\le cn/2$. The missing diagonal contributes at most $c/2$. Apply the bounded Bernoulli tail estimate at $\eps^3cn/2$ and sum over at most $4^n$ choices. Here $\eps^6 c=c^{2/5}\to\infty$.
+
+For all but the required exceptional probability of conditioned hosts, at least half their orientations satisfy this estimate, by Markov's inequality for the conditional failure probability. From now on fix a host admitting such orientations and a sparse $R$ as above. Choose $R$ and $C$ before drawing an orientation. They need not be random.
+
+\smh{Identical indices on both sides.} Orient $C$ cyclically in its own right and denote its successor permutation by $\pi$. Remove every edge of $C$ from the randomly oriented graph, whatever its direction. Form a bipartite graph $B$ whose two sides are indexed by $[n]$. Allow $i$ on the left to meet $j$ on the right if the arc $i\to\pi(j)$ remains. Write $d_*=c/2$. For all index sets $X,Y$ in a good orientation we have
+\[
+      |e_B(X,Y)-d_* |X||Y|/n|\le 4\eps^3 d_*n ,
+\]
+because the removal costs at most $n$ arcs and $\eps^3 c\to\infty$.
+
+Start with the index set $A_0$ obtained by excluding each $i$ for which $i\pi(i)$ is protected. Its complement has size at most $2\eps n$. We will use a perfect matching between two copies of a large subset $A\subseteq A_0$. For each omitted index $i$ we can keep $i\to\pi(i)$, which restores exactly the omitted outgoing and incoming positions.
+
+\pg{6. Pruning the matching problem}{prune}
+
+\begin{lemma}\label{prune}
+For all sufficiently large $c$ there is $A\subseteq A_0$ with $|A|\ge(1-3\eps)n$ such that $B[A,A]$ has a spanning $r$-regular subgraph for
+\[
+                       r=\lfloor(1-12\eps)d_*\rfloor.
+\]
+\end{lemma}
+\begin{proof}
+Work with a current set $A$, initially $A_0$. By the integral max-flow min-cut theorem the condition on every $X,Y\subseteq A$ is
+\[
+              e_B(X,A\setminus Y)\ge r(|X|-|Y|).
+\]
+Indeed give the source and sink edges capacity $r$, and the internal edges capacity 1. In a failing cut put $x=|X|/n$, $y=|Y|/n$, $a=|A|/n$, $l=a-y$. We have $x>y$. While $a\ge1-3\eps$, at least one of $x,l$ is below $\eps$. Otherwise the discrepancy bound contradicts
+\[
+        xl-(1-12\eps)(x-y)
+         = y(a-x)+(a-1+12\eps)(x-y)>4\eps^3 .
+\]
+For $x-y\ge\eps/2$ use the second term. Otherwise both $y$ and $a-x$ are at least $\eps/2$, and use the first term.
+
+If $x<\eps$, remove $X\cup Y$ from both index sets and record $X$ as a left set. For $l<\eps$ use the transposed cut with sets $A\setminus Y,A\setminus X$ and record $A\setminus Y$ as a right set. If either works choose one. Each step removes fewer than $2\eps n$ indices and at most twice the recorded size.
+
+At a first crossing of $\eps n$ further removals, the remaining $A'$ has size at least $(1-5\eps)n$. On one side the disjoint recorded sets have union $U$ of size at least $\eps n/4$. If on the left, $e_B(U,A')<r|U|$, by summing the failing cuts. But
+\[
+      e_B(U,A')\ge d_*(1-5\eps)|U|-4\eps^3 d_* n
+                      >r|U|
+\]
+for small $\eps$. The right case is identical after transposing. A crossing is impossible. Each removal is nonempty so the process stops.
+\end{proof}
+
+This use of identical indices keeps the unused parts of the original tour compatible with all later matchings.
+
+\pg{7. Many directed cycle covers}{covers}
+
+In a good orientation choose a single $A$ from Lemma \ref{prune}, with $N=|A|$, and one $r$-regular subgraph on its two copies. The van der Waerden permanent theorem of Egorychev and Falikman gives at least
+\[
+                 r^N N!/N^N\ge(r/\ee)^N
+\]
+perfect matchings. Indeed the adjacency matrix divided by $r$ is doubly stochastic. Complete each matching by retaining the prescribed arcs of $C$ at all omitted indices.
+
+The resulting permutation is a directed cycle cover, with no loops since all arcs were actual edges. There is no cycle of length two. Two opposite arcs could not both come from a single orientation. The retained arcs of $C$ do not form such a pair either, and the two sources have disjoint underlying edge sets. Every protected edge is retained. Distinct matchings yield distinct directed covers.
+
+\smh{Returning the direction factor.} Let $L$ count directed cycle covers in $G$ of lengths at least three that contain the protected edges in their prescribed directions. For a particular generated cover, $A$ is exactly the set of indices where its successor differs from $\pi$. Thus $A$ is determined even if the pruning depends on the orientation. The probability that this cover is generated is at most $2^{-|A|}$ since all changed edges must receive their specified directions. It follows by counting pairs of orientations and covers that
+\[
+     L\,2^{-(1-3\eps)n}
+          \ \ge\ \tfrac12(r/\ee)^{(1-3\eps)n}.
+\]
+Here at least half the orientations were good and $r/\ee>1$ for all large $c$. Since $r=(c/2)(1-O(\eps))$ we obtain
+\[
+               \log L\ge n(\log c-1)-O(\eps n\log c).
+\]
+
+In this argument we keep only one matching problem per orientation, which prevents multiplicity from the choice of a regular subgraph. Averaging over orientations recovers the factor lost by having only one direction per edge. We next remove covers with too many components before forgetting the directions.
+
+\pg{8. Ruling out too many components}{components}
+
+Let $K_n$ here denote the number of cycles of a uniform permutation on $n$ letters and use
+\[
+                        k_0=\left\lceil\frac{\eta n}{\log n}\right\rceil.
+\]
+The insertion rule for permutations gives, for $u>1$,
+\[
+    \E u^{K_n}=\prod_{i=1}^n(1+(u-1)/i)
+                 \le\exp\{(u-1)(1+\log n)\}.
+\]
+To insert the next letter, either create a singleton cycle or place it after one of the old letters. Use $u=\sqrt n$. Since $c\le n$ and $\eta\ge n^{-1/20}$, Markov's inequality gives
+\[
+                   \Pr(K_n\ge k_0)\le\exp(-\eta n/3)
+\]
+for all large $n$.
+
+In the unconditioned graph, a fixed permutation having no cycles of lengths one or two requires exactly $n$ distinct unordered edges. Thus the expected number of directed covers with at least $k_0$ components, all of length at least three, is at most
+\[
+             n!p^n \Pr(K_n\ge k_0)
+             \le \exp\{n(\log c-1)-\eta n/3+O(\log n)\}.
+\]
+The probability that this number exceeds $\exp\{n(\log c-1)-\eta n/5\}$ is at most $\exp(-\Omega(\eta n))$ even after conditioning, by Section 3. The upper bound counts all such covers regardless of the chosen $C,D$ and their protected edges.
+
+Since $\eps\log c=o(\eta)$, the discarded number is less than half the lower bound of Section 7 for large $c$. Each remaining undirected spanning union of disjoint cycles is counted at most $2^{k_0}$ times. We conclude that the number $L_0$ of undirected covers with fewer than $k_0$ components containing the protected edges satisfies
+\[
+                 \log L_0\ge n(\log c-1)-O(\eps n\log c+k_0).
+\]
+It remains to show that many tours are near these covers. We do so with edges already present in the host, using a statement uniform over the choices made in the counting argument.
+
+\pg{9. Closing paths uniformly over choices}{close}
+
+A rotation of a simple path $(v_0,\ldots,v_b)$ fixes $v_0$. At a pivot $v_i\in J$, $0\le i\le b-2$, with $v_iv_b\in R$, replace it by
+\[
+        (v_0,\ldots,v_i,v_b,v_{b-1},\ldots,v_{i+1}).
+\]
+Pivots at the fixed end are allowed. Put $L_*=\lceil\log_2 n\rceil+1$. From an ordered path $P$ on at least three vertices do at most $L_*$ rotations, reverse the resulting path and do at most $L_*$ more. Include zero rotations in either stage. Let $\mathcal E(R,P,J)$ be all unordered pairs of ends so obtained. This set is determined by $R,P,J$ alone.
+
+\begin{lemma}\label{close}
+Except with probability $\exp(-\Omega(cn))$ under $\PP_p$, for every $R\subseteq G$ with at most $c^{2/3}n$ edges, every such path $P\subseteq G$ and every $J\subseteq[n]$,
+\[
+     |\mathcal E(R,P,J)|\ge a_0^2 n^2/2
+           \quad\Longrightarrow\quad
+          E(G)\cap\mathcal E(R,P,J)\ne\varnothing .
+\]
+\end{lemma}
+\begin{proof}
+Use $\BB_p$ first. A failure requires all edges of $U=E(R)\cup E(P)$ present and all pairs from the large set of ends absent. If the sets overlap this is impossible. Otherwise its probability is at most $p^{|U|}\exp(-a_0^2 cn/2)$. For a fixed union of size $j$ we can choose $E(R)$ and $E(P)$ in at most $4^j$ ways, the order of a path in at most two ways, and $J$ in at most $2^n$ ways.
+
+With $N=\binom n2$, $b=\lfloor(c^{2/3}+1)n\rfloor$, the resulting bound is
+\[
+        2^{n+1}\exp(-a_0^2 cn/2)\sum_{j=0}^b\binom Nj(4p)^j.
+\]
+The sum is at most $(b+1)(4\ee Np/b)^b$ for large $c$, since $b<4Np$ and $x\log(4\ee Np/x)$ increases up to $4Np$. Its logarithm is $O(c^{2/3}n\log c)=o(cn)$. Use Section 3 to finish the proof.
+\end{proof}
+
+\pg{10. Bounded rotation depth with protected edges}{depth}
+
+Consider a path $P$ together with disjoint cycles on the remaining vertices. They cover $[n]$ and include every protected edge. Assume $P$ has at least three vertices. Its ends belong to $S$, since each vertex of $D$ already needs its two protected edges. Rotations from Section 9 never break a protected edge, since no such edge meets an allowed pivot.
+
+At any stage an end with a neighbor in $J$ outside the path can be extended to take in another cycle. For this use an edge of $R$ to such a neighbor and open its cycle there by removing one incident edge. It is unprotected. The new path again has ends in $S$.
+
+\begin{lemma}\label{depth}
+Within $2L_*$ rotations one can either extend the path in this way or close it into a cycle with an edge of $G$, assuming Lemma \ref{close}'s property.
+\end{lemma}
+\begin{proof}
+Fix one end. Let $T_i$ consist of all opposite ends reachable within $i$ rotations. Suppose no extension has yet been found. Each $v\in\ext_R T_i\cap J$ then lies on the original path. We claim that $v$ is either in $T_{i+1}$ or next to it along that original path.
+
+Take a path reached within $i$ rotations whose moving end is a neighbor of $v$. If an original edge there at $v$ was broken, its first removal made $v$ or one of its original neighbors a moving end. If no incident original edge was broken, $v$ retains its original path neighbors. If it precedes the current end we are done. Otherwise rotating at $v$ exposes an original neighbor. In the case of an original moving end, $v$ already belongs to $T_i$.
+
+Thus $|\ext_R T_i\cap J|\le3|T_{i+1}|$. By Section 4, while $|T_i|\le a_0 n$, the next size at least doubles. After at most $L_*$ rotations there are more than $a_0 n$ possible ends unless extension was possible earlier. For each such end reverse a witnessing path, fix this new end and apply the same argument. Unless we can extend, more than $a_0^2n^2/2$ distinct unordered pairs result. Lemma \ref{close} supplies a closing edge.
+\end{proof}
+
+The original path used for the neighbor count in the second stage is the reversed witnessing path for that particular end. No common order across different second-stage starts is assumed.
+
+\pg{11. From cycle covers back to tours}{merge}
+
+Start with an undirected cover counted by $L_0$. Whenever it has at least two components, choose an edge of the original tour $C$ crossing between two of its cycles. This edge cannot be protected since all protected edges are in the cover. At each endpoint at most one incident edge is protected, as one incident edge of $C$ is the chosen crossing edge.
+
+Open the two cycles at those endpoints by removing an unprotected edge of each, then join by the crossing edge. Apply Lemma \ref{depth} to the resulting path. Every extension absorbs an entire additional cycle. Eventually we close the path. The new cover has fewer cycles, still includes all the protected edges and uses only edges of $G$. Repeat to get a tour.
+
+\smh{How many changes?} If the initial count is $k$, each opening of two cycles and each later extension reduces the number of path or cycle components by one. Closure leaves it unchanged. There are $k-1$ reductions and at most $k-1$ closures. Consequently the number of operations of Lemma \ref{depth} is at most $2k$, including those followed by extensions. Each uses at most $2L_*$ rotations. The number of deletions, counting even repeated changes, is at most
+\[
+                 (4L_*+4)k=O(\eta n)\qquad(k<k_0).
+\]
+This also bounds the number of original cover edges missing from the final tour.
+
+\smh{Multiplicity.} On the edge count estimate of Section 3 we have $m\le cn$. For a fixed tour the number of possible initial covers at that distance is at most
+\[
+    \sum_{i\le b_*}\binom ni\binom mi\le
+         \exp\{O(\eta n\log c)\},\qquad b_*=(4L_*+4)k_0.
+\]
+To see this choose which tour edges to omit and which host edges to use instead. For $b_*=O(\eta n)=o(n)$, the standard binomial bound gives logarithm at most $\log(b_*+1)+b_*\log(\ee^2 nm/b_*^2)$. Here $\log(1/\eta)=(\log c)/20$.
+
+Divide the bound for $L_0$ in Section 8 by this multiplicity. Together with Section 3 this proves the logarithmic count in Theorem \ref{count}. The only host properties used after choosing $C$ were proved simultaneously over the necessary choices, or by a bound counting all covers.
+
+\pg{12. How evenly do tours use the edges?}{entropy}
+
+Fix a Hamiltonian graph. Draw one of its $2H$ directed tours uniformly, viewed as a successor permutation $\Pi$. Write $r_{ij}=\Pr(\Pi(i)=j)$, so on each directed edge $ij$ we have $r_{ij}=q_{\{i,j\}}/2$ by reversal. Put $h_i=-\sum_j r_{ij}\log r_{ij}$ with the zero convention.
+
+\begin{lemma}\label{entropy}
+For $b(x)=x\log(1/x)/(1-x)$ extended by continuity to $b(0)=0$, $b(1)=1$,
+\[
+       \log(2H)\le \sum_i h_i-n+\sum_{i,j} r_{ij} b(r_{ij}).
+\]
+\end{lemma}
+\begin{proof}
+Expose the rows in order of independent continuous uniform arrival times. This random order is independent of $\Pi$. For row $i$ let $U_i$ be the still unused columns at its exposure and $A_i=\sum_{j\in U_i} r_{ij}$. The chain rule of entropy and comparison to the reference distribution $r_{ij}/A_i$ on $U_i$ imply
+\[
+     \log(2H)\le\sum_i \E[-\log r_{i,\Pi(i)}+\log A_i].
+\]
+Indeed conditional relative entropy is nonnegative. The reference distribution is positive wherever the true conditional probability is positive.
+
+Given $\Pi$ and the arrival time $t$ of row $i$, its assigned column is certainly free. Every other column is free with probability $1-t$. Thus $\E(A_i\mid\Pi,t)=1-t+t r_{i,\Pi(i)}$. By concavity of the logarithm,
+\[
+       \E(\log A_i\mid\Pi)\le\int_0^1\log(1-t+t r_{i,\Pi(i)})\,dt
+          =-1+b(r_{i,\Pi(i)}).
+\]
+Sum over the rows and average over the tours.
+\end{proof}
+
+The random order is inspired by Radhakrishnan's entropy proof of Brégman's theorem [2]. Here the comparison uses the actual row marginals of the tour distribution. No assumption of uniform choices among a vertex's neighbors is used.
+
+\pg{13. From entropy to average edge frequencies}{frequencies}
+
+Let $P(i,j)=r_{ij}/n$ and $Q(i,j)=1/(2m)$ on the directed edges. Both are probability distributions. Put
+\[
+       D=\KL(P\Vert Q)=\log\dd-\frac1n\sum_i h_i,
+           \qquad \dd=2m/n.
+\]
+On the host estimates already proved, Lemma \ref{entropy} implies
+\[
+              D\le O(\eta\log c)+\E_P b(r_{ij}).
+\]
+We give the quantitative step showing that the second term is small.
+
+Take $U=\{(i,j):r_{ij}\ge c^{-1/2}\}$ and $a=P(U)$. There are at most $n\sqrt c$ such arcs by row sums, so $Q(U)\le2/\sqrt c$ for large $c$. For any $v>0$, comparison with $Q$ reweighted by $\ee^{v\ind_U}$ gives
+\[
+              va\le D+\log(1+Q(U)(\ee^v-1)).
+\]
+Use $v=(\log c)/4$. Then $a\le 4(D+2c^{-1/4})/\log c$. Also $0\le b\le1$ and $b$ is increasing, since $-\log x\ge1-x$. Hence
+\[
+  \E_P b(r_{ij})\le a+b(c^{-1/2})
+      \le 4D/\log c+O(c^{-1/4}/\log c+c^{-1/2}\log c).
+\]
+Absorb the term $4D/\log c$ to get $D=O(\eta\log c)$ and $a=O(\eta)$. Pinsker's inequality gives
+\[
+       \frac1m\sum_e |m q_e/n-1|=\|P-Q\|_1
+                       \le\sqrt{2D}=O(\sqrt{\eta\log c}).
+\]
+Finally
+\[
+    \frac1n\sum_e q_e^2=2\E_P r_{ij}
+             \le2a+2c^{-1/2}=O(\eta).
+\]
+This proves Theorem \ref{count}. In particular, for independent uniform tours $T,U$ given the graph, $|T\cap U|/n\to0$ in probability when $c\to\infty$. The argument for the edge frequencies applies to any sequence of graphs satisfying the same bounds on $\dd$ and $\log H$.
+
+\pg{14. A small number of negative edges}{relative}
+
+Continue with $c\to\infty$. First suppose $1\le s=o(c)$. With probability tending to one the cap is inactive. In a fixed such host let $F$ be the random set of $s$ negative edges. For a tour $T$ let $Y_T=|T\cap F|$. The mean number of negative edges over tours is
+\[
+               Z=\frac1H\sum_T Y_T=\sum_{e\in F}q_e.
+\]
+Using the inclusion probability $s/m$ of each edge gives
+\[
+ \E_F\left|\frac{Z}{sn/m}-1\right|
+       \le \frac1n\sum_e |q_e-n/m|
+       =\frac1m\sum_e |m q_e/n-1|.
+\]
+Thus $Z/(sn/m)\to1$ in probability by Theorem \ref{count}. The difference from the negative fraction is also small since $0\le y-\ind_{\{y\text{ odd}\}}\le y(y-1)$ at nonnegative integers. Using sampling without replacement,
+\[
+     0\le \E_F(Z-X)
+        \le\frac1H\sum_T\E_F[Y_T(Y_T-1)]
+        =\frac{s(s-1)n(n-1)}{m(m-1)} .
+\]
+Dividing by $sn/m$ gives $o(1)$ on the edge-count estimate. Consequently
+\[
+           \boxed{\quad \frac{X}{2s/c}\longrightarrow 1
+                              \quad\text{in probability}.\quad}
+\]
+In particular $\Pr(0<X<1)\to1$ in this range. An absolute error tending to zero in a limiting formula for $X$ would not by itself imply this result.
+
+\smh{The one-edge experiment.} When $s=1$ the fraction of negative tours is exactly $q_e$ for a uniformly selected present edge. Its conditional mean is $n/m$ on every host. The edge frequency estimate makes this mean typical in relative error for the conditioned law with $c\to\infty$. For a complete graph $q_e=2/(n-1)$ for every edge by symmetry. Symmetry among the edges of a fixed host was not required in the preceding argument.
+
+\pg{15. A Poisson law across the actual tours}{poisson}
+
+Suppose $c\to\infty$ and $s/c\to\lambda<\infty$. Work on hosts with $m\sim cn/2$. Take two independent uniform tours $T,U$ on the host, independently of the signs. By Theorem \ref{count}, $t=|T\cap U|=o(n)$ in probability.
+
+For any such deterministic sequence of pairs with $t=o(n)$, the expected number of selected edges in their intersection is $st/m=o(1)$. The exclusive pieces have size $n-t$ each. If $Y_1,Y_2$ count selected edges there then for fixed nonnegative integers $a,b$,
+\[
+     \E_F[(Y_1)_a(Y_2)_b]
+        =\frac{(s)_{a+b}(n-t)_a(n-t)_b}{(m)_{a+b}},
+\]
+where $(x)_a=x(x-1)\cdots(x-a+1)$. For $\lambda>0$ the right side tends to $(2\lambda)^{a+b}$. For $\lambda=0$ the first moment alone gives the conclusion.
+
+The factorial moments for feasible orders are bounded by $(sn/m)^{a+b}$, since $(s)_l/(m)_l\le(s/m)^l$. For larger orders take the moment as zero. The joint generating function expanded at $(1,1)$ therefore converges on bounded sets by comparison with an exponential series. This proves convergence to two independent Poisson variables of mean $2\lambda$. The shared part vanishes in probability. Applying the calculation to random hosts and pairs is justified by subsequences on which the size estimates hold almost surely.
+
+\smh{From two tours to all tours.} For a realized set $F$ define
+\[
+           \nu_F(j)=H^{-1}\#\{T:|T\cap F|=j\}.
+\]
+Its mean is the one-tour probability. Its second moment is the two-tour probability that both counts equal $j$. Thus $\nu_F(j)$ tends in mean square to the mass of $\Poi(2\lambda)$ at $j$. Take a finite initial interval carrying all but an arbitrarily small Poisson mass. Convergence there and total mass one give total variation convergence in probability. The odd mass of the Poisson law is $(1-\ee^{-4\lambda})/2$.
+
+This conclusion describes the distribution one sees by listing all tours of the same signed graph. A calculation for a single randomly drawn tour gives only the first moment of this empirical distribution.
+
+\pg{16. When the two signs have equal proportions}{balance}
+
+For any fixed host and $0\le s'\le m/2$, write $K_m(s',t)$ for the expected parity sign $(-1)^{|F\cap A|}$ of the intersection of a uniform $s'$-set $F$ with a fixed $t$-set $A$ of edges. The pair calculation gives
+\[
+      \E_F(1-2X)^2=\E_{T,U}K_m(s',|T\triangle U|),\qquad
+      |K_m(s',t)|\le\exp\left(-\frac{s'\min(t,m-t)}{16m}\right).
+\]
+For the bound see \file{fixed.pdf}, Section 12. In brief, complement and interchange the two sets as necessary to sample $k=\min(s',t,m-t)$ positions against $h=\max(s',\min(t,m-t))$ marked positions. Use $k$ disjoint uniform pairs and select one from each by a fair independent coin. Any mixed pair makes the conditional sign mean zero. At each of the first $\lceil k/4\rceil$ draws the chance of a mixed pair is at least $h/(4m)$.
+
+For $c\to\infty$ we have $|T\triangle U|/n\to2$ in probability by Theorem \ref{count}. If $s/c\to\infty$, then $s'/c\to\infty$ in probability and the displayed upper bound tends to zero. This proves $X\to1/2$ in probability.
+
+\smh{Bounded parameters.} Suppose $17/2\le c\le C$ for a constant $C$. By Theorem 1 of \file{half.pdf}, with probability tending to one $H\ge\ee^{bn}$ for some $b>0$. Also $m\le C_1 n$ with high probability for some constant $C_1$. Indeed, given a uniform marked tour the other edges are dominated by independent chords of probability $p$ by the decreasing density $1/H$ and Harris's inequality.
+
+For any fixed edge set, even the complement of a tour, the number of edge sets within symmetric difference distance $\rho n$ is at most
+\[
+           \sum_{j\le\rho n}\binom mj\le (n+1)(\ee C_1/\rho)^{\rho n}
+\]
+for small $\rho>0$. Choose $\rho$ making this at most $\ee^{bn/2}$ for large $n$. Thus $\min(|T\triangle U|,m-|T\triangle U|)>\rho n$ with high probability. When $s\to\infty$ the pair bound proves $X\to1/2$ also on this interval.
+
+\pg{17. Necessity and sequences that cross regimes}{necessity}
+
+We need a reason why a bounded number of negative edges cannot suffice on a bounded interval of $c$. Mark a uniform tour as in Section 16. Under the upper comparison with independent chords, the number of vertices with no incident chord has mean
+\[
+              n(1-p)^{n-3}\ge\tfrac12\ee^{-C}n
+\]
+for large $n$. Its variance is $O_C(n)$ because two indicators share at most one chord and their covariance is at most $p$. The decreasing event of having at least $\ee^{-C}n/4$ such vertices therefore holds with high probability under the marked law as well.
+
+Each such vertex forces both its incident edges on every tour. There are at least $\ee^{-C}n/4$ distinct forced edges since an edge is counted at most twice. If $s\le K$ is bounded and $m\le C_1 n$, the probability that all negative edges are forced is bounded below by a positive constant depending only on $C,C_1,K$. On that event all tours have the same sign. In particular neither both signs with high probability nor convergence of $X$ to $1/2$ is possible along that subsequence.
+
+\begin{proof}[Completion of Theorem \ref{slice}]
+If $s/c$ fails to tend to infinity, pass to a subsequence with bounded ratio. Further restrict to bounded $c$ or $c\to\infty$. The preceding argument applies in the former case. In the latter extract a finite limit of $s/c$ and apply Section 15. The limit is strictly below $1/2$. Sufficiency is Section 16 on the same two kinds of subsequences.
+
+Both signs with high probability require eventual positivity of $s$. If $c+s$ stays bounded along a subsequence, the forced-edge argument applies. Conversely take $s\ge1$ eventually and $c+s\to\infty$. For bounded $c$ use Section 16 since then $s\to\infty$. For $c\to\infty$ take a further limit of $s/c$ in $[0,\infty]$. At zero use the relative estimate of Section 14, at a finite positive value use Section 15, and at infinity use Section 16. Every subsequence thus has a further one on which the required probability tends to one.
+\end{proof}
+
+The dependence on $c$ in the second equivalence is essential. For example, with $s=1$ and $c\to\infty$ the two signs coexist with high probability but their proportions are far apart.
+
+\pg{18. Examples and distinctions}{examples}
+
+The following table uses $c=np$ before conditioning, $s$ requested negative edges, and $X$ the negative fraction of tours. Only limits are displayed. A conclusion in probability concerns both the host and the random set of edges.
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+$c$ & $s$ & both signs with high probability & size of $X$\\
+\midrule
+$9$ & $1$ & no & common sign with positive chance\\
+$9$ & $\lfloor\sqrt n\rfloor$ & yes & tends to $1/2$\\
+$\log\log n$ & $1$ & yes & $\sim 2/(\log\log n)$\\
+$\sqrt n$ & $\lfloor n^{1/4}\rfloor$ & yes & $\sim 2 n^{-1/4}$\\
+$\sqrt n$ & $\lfloor\sqrt n/4\rfloor$ & yes & tends to $(1-\ee^{-1})/2$\\
+$\sqrt n$ & $\lfloor n^{2/3}\rfloor$ & yes & tends to $1/2$\\
+$n$ & $1$ & yes & exactly $2/(n-1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smh{Where orthogonality enters.} For independent fair signs at a fixed host, the expected square of the signed mean is $1/H$ by the Kronecker delta for the tour products. At a fixed count of minus signs, the corresponding pair term is $K_m(s',|T\triangle U|)$ from Section 16. Its dependence on distance is why we kept both a count and an estimate of the overlap of tours.
+
+\smh{Two senses of conditioning.} Under the law here every labelled host is drawn with its original probability renormalized on $H>0$. If one instead places a uniform tour first and then samples independent chords, the weight relative to this law is $H/\E_{\PP_p}H$. A count that holds typically in the latter law need not transfer by simply changing the name of the sampling model. Section 3 measures a cost of going directly from the ordinary graph to existence conditioning, and Sections 4--11 use the given tour without making its chords independent.
+
+\smh{What the errors mean.} The error $O(\eta n\log c)$ on the log count is sublinear in $n$ as $c\to\infty$. This permits a multiplicative factor $\exp(o(n))$ on $H$. No ratio tending to one between $H$ and its unconditioned expectation is claimed. The bounds on edge use are averages and supply no worst-edge guarantee.
+
+\pg{19. Reproducible finite checks}{checks}
+
+Run \file{python -B growth.py} with Python 3.10 or newer. Compare with \file{growth.txt}. All checks use the standard library. The program does not estimate an asymptotic probability by simulation.
+
+\begin{itemize}
+\item For $3\le n\le9$, enumerate the undirected tours of the complete graph. Compare all coefficients of the intersection moments with the count obtained by contracting runs of edges of a fixed tour. For a proper nonempty $k$-subset with $j$ runs, the number of subsets is
+\[
+          \frac n j\binom{k-1}{j-1}\binom{n-k-1}{j-1}.
+\]
+Choose an initial edge of a run and the successive positive lengths of runs and gaps, then divide by the $j$ choices of first run. Orienting runs and ordering the contracted units gives $2^{j-1}(n-k-1)!$ completions.
+\item For $3\le n\le8$, compute cycle counts on all permutations and check the insertion polynomial of Section 8 coefficient by coefficient.
+\item On every balanced bipartite graph with at most three vertices on each side and each possible positive target degree, check all cuts against the existence of disjoint perfect matchings. This gives 1,570 comparisons and 33,954 cut tests. Check the permanent lower bound whenever a factor exists.
+\item For a given circular order on three through six vertices, let each chord be absent, forward or reversed. Compare orientation-weighted counts grouped by changed indices and cycle number on all 19,936 assignments. Also verify the conditional means in the entropy calculation by counting subsets of columns that remain available, in 1,135 comparisons.
+\item On a fixed path on three through five vertices, take every auxiliary edge set and every pivot set. Check the containment used in Section 10 at all 69,748 explored layers, including layers at which no new end is added.
+\item With the fixed tour on three through five vertices and each subset of its chords, take every possible negative-edge count. On these 300 choices of host and count, check first and second parity moments and the bound on multiple hits by full enumeration of signings.
+\end{itemize}
+
+These tests concern finite identities used in the argument. The bounds on pruning, error probabilities and limiting distributions are proved analytically.
+
+\pg{20. Context, references and credit}{sources}
+
+\smh{Motivation.} Thomas Zaslavsky asks about the existence of positive and negative Hamilton circles in signed graphs [3]. For the frequency question one must specify how to choose the host and its signs. This note gives two different criteria under one host law. A description of all exceptional signings is a separate question.
+
+\smh{Counting.} Glebov and Krivelevich [1, Theorem 1] prove the estimate $n!p^n(1-o(1))^n$ with high probability when $np\ge\log n+\log\log n+\omega(1)$. They use random orientations, a permanent bound, counts of almost 2-factors and rotations. We use the same general strategy. For the conditioned experiment our matching indices refer to a tour guaranteed by existence. Retaining its omitted arcs gives exact covers. Protected edges let us rotate on a large remaining set. Section 9 counts the possible unions of the path and the sparse rotation graph so the same closing property can be used for every cover.
+
+\smh{Entropy.} The row-exposure calculation follows the random-order method of [2]. Its reference probabilities here are the one-row marginals of a uniform directed tour. The permanent theorem used in Section 7 is the van der Waerden bound proved by G. P. Egorychev and D. I. Falikman, also used in [1, Lemma 3].
+
+\reference{https://arxiv.org/abs/1207.2748}{[1] R. Glebov and M. Krivelevich, On the number of Hamilton cycles in sparse random graphs.}
+\reference{https://doi.org/10.1006/jcta.1996.2727}{[2] J. Radhakrishnan, An entropy proof of Brégman's theorem (1997).}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{[3] T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+
+\smh{Companion proofs.} \file{half.pdf}, Theorem 1, gives the exponential count used at bounded $c\ge17/2$. \file{fixed.pdf}, Section 12, gives the parity pairing estimate. \file{clipped.pdf}, Section 2, proves the domination for a marked tour. None of these three results is needed for the logarithmic count in Theorem \ref{count}.
+
+\smh{Credit and status.} Yuta Shibahara proposed the character orthogonality and standard basis arguments, the application to Conjecture 6.1, and investigating arithmetic and quantum perturbations. The extensions here, the proofs, writing and checks were developed with AI assistance. See \file{../ORIGINS.md}. This discussion draft has not been peer reviewed or formally verified.
+\end{document}

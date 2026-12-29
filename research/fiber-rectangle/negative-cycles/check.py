@@ -164,6 +164,7 @@ def main():
         compare(HAM, "ten", PY + ["ten.py"])
         compare(HAM, "nine", PY + ["nine.py"])
         compare(HAM, "half", PY + ["half.py"])
+        compare(HAM, "growth", PY + ["growth.py"])
         compare(HAM, "fixed", PY + ["fixed.py"])
         compare(HAM, "chain", PY + ["chain.py"])
     if opt.response or opt.all:
