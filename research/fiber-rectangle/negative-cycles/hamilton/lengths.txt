@@ -1,0 +1,206 @@
+circle transform 3 tests 7
+circle transform 4 tests 124
+circle transform 5 tests 1911
+circle transform 6 tests 19772
+two negative edges 5 tour star 8 matching 4
+two negative edges 6 tour star 36 matching 24
+two negative edges 7 tour star 192 matching 144
+two negative edges 8 tour star 1200 matching 960
+two negative edges 9 tour star 8640 matching 7200
+seven-edge pair [((1, 1), 7), ((2, 1), 15), ((2, 2), 6), ((3, 0), 3), ((3, 1), 18), ((3, 2), 6), ((4, 0), 3), ((4, 1), 6)]
+one exterior edge 5139
+nine-edge biclique 18 6 36 45
+edges 2 shapes 2 connected 1
+  d 0 0 min E+E,P2 max E+E,P2
+  direct shift bound 5 smaller exceptional pairs 0
+  all n >= 4
+edges 3 shapes 5 connected 3
+  d -14 -1 min C3,S3 max E+E+E
+  d 0 0 min C3,S3 max P3
+  d 1 1 min E+E+E max P3
+  d 2 2 min E+E+E max C3,P3,S3
+  d 3 14 min E+E+E max C3,S3
+  direct shift bound 23 smaller exceptional pairs 5
+  exception 6 4 min C3,S3 max E+E+E,P3
+  exception 6 6 min E+P2 max C3,S3
+  exception 7 5 min E+E+E,C3,S3 max P3
+  exception 7 7 min E+E+E,E+P2 max C3,S3
+  exception 8 5 min C3,S3 max E+E+E,E+P2,P3
+  last exception 8 5 min C3,S3 max E+E+E,E+P2,P3
+  all n >= 9
+edges 4 shapes 11 connected 5
+  d -28 -1 min S4 max E+E+E+E
+  d 0 1 min S4 max C4
+  d 2 3 min E+E+E+E max C4
+  d 4 4 min E+E+E+E max C4,03.12.13.23,S4
+  d 5 28 min E+E+E+E max S4
+  direct shift bound 41 smaller exceptional pairs 7
+  exception 8 5 min S4 max C4
+  exception 8 6 min E+E+E+E max C4
+  exception 8 7 min E+E+P2 max C4
+  exception 8 8 min E+E+E+E,P2+P2 max S4
+  exception 9 5 min S4 max E+E+E+E,C4
+  exception 10 6 min S4 max C4
+  exception 12 7 min S4 max C4
+  last exception 12 7 min S4 max C4
+  all n >= 13
+edges 5 shapes 26 connected 12
+  d -42 -1 min S5 max E+E+E+E+E
+  d 0 1 min S5 max C5
+  d 2 2 min S5 max 04.13.14.23.24
+  d 3 3 min E+E+E+E+E max 04.13.14.23.24
+  d 4 5 min E+E+E+E+E max 02.03.12.13.23
+  d 6 6 min E+E+E+E+E max 02.03.12.13.23,S5
+  d 7 42 min E+E+E+E+E max S5
+  direct shift bound 59 smaller exceptional pairs 10
+  exception 10 6 min S5 max E+C4
+  exception 10 7 min S5 max 04.13.14.23.24
+  exception 11 6 min S5 max E+C4
+  exception 11 7 min S5 max 04.13.14.23.24
+  exception 12 7 min S5 max E+C4
+  exception 12 8 min S5 max 04.13.14.23.24
+  exception 14 8 min S5 max E+C4
+  exception 14 9 min S5 max 04.13.14.23.24
+  exception 16 9 min S5 max E+C4
+  exception 16 10 min S5 max C5,04.13.14.23.24
+  last exception 16 10 min S5 max C5,04.13.14.23.24
+  all n >= 17
+edges 6 shapes 68 connected 30
+  d -56 -1 min S6 max E+E+E+E+E+E
+  d 0 1 min S6 max C6
+  d 2 2 min S6 max 03.04.13.14.23.24
+  d 3 4 min E+E+E+E+E+E max 03.04.13.14.23.24
+  d 5 7 min E+E+E+E+E+E max 01.02.03.12.13.23
+  d 8 8 min E+E+E+E+E+E max 01.02.03.12.13.23,S6
+  d 9 56 min E+E+E+E+E+E max S6
+  direct shift bound 77 smaller exceptional pairs 28
+  exception 12 7 min S6 max P2+C4,03.04.13.14.23.24,C6
+  exception 12 8 min S6 max 03.04.13.14.23.24
+  exception 12 9 min S6 max 03.04.13.14.23.24
+  exception 12 10 min E+E+E+E+E+E max 01.02.03.12.13.23,03.04.13.14.23.24
+  exception 13 7 min S6 max P2+C4
+  exception 13 8 min S6 max 03.04.13.14.23.24
+  exception 14 8 min S6 max P2+C4
+  exception 14 9 min S6 max 03.04.13.14.23.24
+  exception 14 10 min S6 max 03.04.13.14.23.24
+  exception 15 9 min S6 max 03.04.13.14.23.24
+  exception 16 9 min S6 max P2+C4
+  exception 16 10 min S6 max 03.04.13.14.23.24
+  exception 16 11 min S6 max 03.04.13.14.23.24
+  exception 18 10 min S6 max P2+C4
+  exception 18 11 min S6 max 03.04.13.14.23.24
+  exception 18 12 min S6 max 03.04.13.14.23.24
+  exception 20 11 min S6 max P2+C4
+  exception 20 12 min S6 max 03.04.13.14.23.24
+  exception 22 13 min S6 max 03.04.13.14.23.24
+  exception 24 14 min S6 max 03.04.13.14.23.24
+  exception 26 15 min S6 max 03.04.13.14.23.24
+  exception 28 16 min S6 max 03.04.13.14.23.24
+  exception 30 17 min S6 max 03.04.13.14.23.24
+  exception 32 18 min S6 max 03.04.13.14.23.24
+  exception 34 19 min S6 max 03.04.13.14.23.24
+  exception 36 20 min S6 max 03.04.13.14.23.24
+  exception 38 21 min S6 max 03.04.13.14.23.24
+  exception 40 22 min S6 max 03.04.13.14.23.24
+  last exception 40 22 min S6 max 03.04.13.14.23.24
+  all n >= 41
+edges 7 shapes 177 connected 79
+  d -70 -1 min S7 max E+E+E+E+E+E+E
+  d 0 1 min S7 max C7
+  d 2 3 min S7 max 05.13.14.23.24.35.45
+  d 4 5 min E+E+E+E+E+E+E max 03.04.12.13.14.23.24
+  d 6 8 min E+E+E+E+E+E+E max 03.04.13.14.23.24.34,04.12.13.14.23.24.34
+  d 9 70 min E+E+E+E+E+E+E max S7
+  direct shift bound 95 smaller exceptional pairs 34
+  exception 14 8 min S7 max C7
+  exception 14 9 min S7 max 05.13.14.23.24.35.45
+  exception 14 10 min S7 max 05.14.15.24.25.34.35
+  exception 14 11 min S7 max 03.04.12.13.14.23.24
+  exception 14 13 min E+E+E+E+E+E+E max 06.16.26.36.45.46.56
+  exception 15 8 min S7 max E+P2+C4
+  exception 15 9 min S7 max 05.13.14.23.24.35.45
+  exception 15 11 min S7 max 03.04.12.13.14.23.24
+  exception 16 9 min S7 max C7
+  exception 16 10 min S7 max 05.13.14.23.24.35.45
+  exception 16 14 min E+E+E+E+E+E+E max 03.04.13.14.23.24.34,04.12.13.14.23.24.34,06.16.26.36.45.46.56,S7
+  exception 17 10 min S7 max 03.05.12.15.24.34.45
+  exception 17 12 min S7 max 03.04.12.13.14.23.24
+  exception 18 10 min S7 max P3+C4
+  exception 18 11 min S7 max 05.13.14.23.24.35.45
+  exception 19 13 min S7 max 03.04.12.13.14.23.24
+  exception 20 11 min S7 max P3+C4
+  exception 20 12 min S7 max 05.13.14.23.24.35.45
+  exception 22 12 min S7 max P3+C4
+  exception 22 13 min S7 max 05.13.14.23.24.35.45
+  exception 24 13 min S7 max P3+C4
+  exception 24 14 min S7 max 03.05.12.15.24.34.45
+  exception 26 14 min S7 max E+P2+P2+P2
+  exception 26 15 min S7 max 03.05.12.15.24.34.45
+  exception 28 16 min S7 max 03.05.12.15.24.34.45
+  exception 30 17 min S7 max 03.05.12.15.24.34.45
+  exception 32 18 min S7 max 03.05.12.15.24.34.45
+  exception 34 19 min S7 max 03.05.12.15.24.34.45
+  exception 36 20 min S7 max 03.05.12.15.24.34.45
+  exception 38 21 min S7 max 03.05.12.15.24.34.45
+  exception 40 22 min S7 max 03.05.12.15.24.34.45
+  exception 42 23 min S7 max 03.05.12.15.24.34.45
+  exception 44 24 min S7 max 03.05.12.15.24.34.45
+  exception 46 25 min S7 max 03.05.12.15.24.34.45
+  last exception 46 25 min S7 max 03.05.12.15.24.34.45
+  all n >= 47
+edges 8 shapes 497 connected 227
+  d -84 -1 min S8 max E+E+E+E+E+E+E+E
+  d 0 1 min S8 max C4+C4
+  d 2 3 min S8 max 04.05.12.13.24.25.34.35
+  d 4 4 min S8 max 04.05.14.15.24.25.34.35
+  d 5 6 min E+E+E+E+E+E+E+E max 02.03.04.12.13.14.24.34
+  d 7 9 min E+E+E+E+E+E+E+E max 03.04.12.13.14.23.24.34
+  d 10 84 min E+E+E+E+E+E+E+E max S8
+  direct shift bound 113 smaller exceptional pairs 44
+  exception 16 9 min S8 max C4+C4
+  exception 16 10 min S8 max 04.05.12.13.24.25.34.35
+  exception 16 11 min S8 max 04.05.14.15.24.25.34.35
+  exception 16 12 min S8 max 04.05.14.15.24.25.34.35
+  exception 16 13 min E+E+E+E+E+E+E+E max 02.03.04.12.13.14.24.34,03.04.12.13.14.23.24.34
+  exception 16 15 min E+E+E+E+E+E+E+E max 07.17.27.37.47.56.57.67
+  exception 17 9 min S8 max C4+C4
+  exception 17 10 min S8 max 04.05.12.13.24.25.34.35
+  exception 17 15 min E+E+E+E+E+E+E+E max 03.04.12.13.14.23.24.34
+  exception 18 10 min S8 max C4+C4
+  exception 18 11 min S8 max 04.05.12.13.24.25.34.35
+  exception 18 12 min S8 max 04.05.14.15.24.25.34.35
+  exception 18 13 min S8 max 04.05.14.15.24.25.34.35
+  exception 19 11 min S8 max 04.05.12.13.24.25.34.35
+  exception 19 16 min E+E+E+E+E+E+E+E max 03.04.12.13.14.23.24.34
+  exception 20 11 min S8 max C4+C4
+  exception 20 12 min S8 max 04.05.12.13.24.25.34.35
+  exception 20 14 min S8 max 04.05.14.15.24.25.34.35
+  exception 21 17 min E+E+E+E+E+E+E+E max 03.04.12.13.14.23.24.34
+  exception 22 12 min S8 max C4+C4
+  exception 22 13 min S8 max 04.05.12.13.24.25.34.35
+  exception 22 15 min S8 max 02.03.04.12.13.14.24.34
+  exception 23 18 min E+E+E+E+E+E+E+E max 03.04.12.13.14.23.24.34
+  exception 24 13 min S8 max C4+C4
+  exception 24 14 min S8 max 04.05.12.13.24.25.34.35
+  exception 26 14 min S8 max C4+C4
+  exception 26 15 min S8 max 04.05.12.13.24.25.34.35
+  exception 28 15 min S8 max C4+C4
+  exception 28 16 min S8 max 04.05.12.13.24.25.34.35
+  exception 30 16 min S8 max P2+P2+P2+P2
+  exception 30 17 min S8 max 04.05.12.13.24.25.34.35
+  exception 32 18 min S8 max 04.05.12.13.24.25.34.35
+  exception 34 19 min S8 max 04.05.12.13.24.25.34.35
+  exception 36 20 min S8 max 04.05.12.13.24.25.34.35
+  exception 38 21 min S8 max 04.05.12.13.24.25.34.35
+  exception 40 22 min S8 max 04.05.12.13.24.25.34.35
+  exception 42 23 min S8 max 04.05.12.13.24.25.34.35
+  exception 44 24 min S8 max 04.05.12.13.24.25.34.35
+  exception 46 25 min S8 max 04.05.12.13.24.25.34.35
+  exception 48 26 min S8 max 04.05.12.13.24.25.34.35
+  exception 50 27 min S8 max 04.05.12.13.24.25.34.35
+  exception 52 28 min S8 max 04.05.12.13.24.25.34.35
+  exception 54 29 min S8 max 04.05.12.13.24.25.34.35
+  exception 56 30 min S8 max 04.05.12.13.24.25.34.35
+  last exception 56 30 min S8 max 04.05.12.13.24.25.34.35
+  all n >= 57
+joint bound 57

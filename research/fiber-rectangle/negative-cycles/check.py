@@ -177,6 +177,8 @@ def main():
         compare(HAM, "starcuts", PY + ["starcuts.py"])
         compare(HAM, "biaslaw", PY + ["biaslaw.py"])
         compare(HAM, "total_paths", PY + ["total_paths.py"])
+        compare(HAM, "lengths", PY + ["lengths.py"])
+        compare(HAM, "length_limits", PY + ["length_limits.py"])
     if opt.response or opt.all:
         for name in ("response", "boundary", "recover"):
             compare(HAM, name, PY + [name + ".py"])

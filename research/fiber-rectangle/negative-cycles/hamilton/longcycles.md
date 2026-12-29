@@ -110,6 +110,8 @@ $$
 
 [負閉路の総数とハミルトン閉路の最大値](totals.md)では、長い閉路の極限が一致する配置をさらに区別しました。長方形による相殺の議論で、一部の頂点のラベルを固定しても使える評価を与えます。
 
+[問7.1と負の割合の極限区間](lengths.md)では、切替で最小にした負辺数が頂点数に比例する場合に、どの極限値が実現できるかを求めました。[Popescu–Tomescu の定理3](https://doi.org/10.1016/0166-218X(95)00010-O)は、負次数が有界で負辺数と長さがそれぞれ $m/n\to\lambda>0$、$k/n\to s>0$ を満たす場合の極限 $(1-e^{-4s\lambda})/2$ を与えます。[文献目録457頁](https://people.math.binghamton.edu/zaslav/Bsg/bsg.pdf#page=466)にも記載があります。ここでは負次数が頂点数に比例する頂点も許します。
+
 ## 検算と出発点
 
 [profiles.py](profiles.py) と [longcycles.py](longcycles.py) を同じ場所に置き、Python 3.10 以上で `python -B profiles.py`、`python -B longcycles.py` を実行します。親ディレクトリでは `python -B check.py --long-cycles` を使えます。7頂点までの全符号配置を切替代表で検査し、星の式、負三角形ごとの度数、長方形、トレースを独立に照合しました。[第22節](longcycles.pdf#page=22)に有限検査の範囲を記載しました。

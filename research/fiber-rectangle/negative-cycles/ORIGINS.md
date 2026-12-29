@@ -161,6 +161,10 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 
 [負閉路の総数](hamilton/totals.md)では、Tomescu に帰される奇数の予想を Zaslavsky の[注釈付き文献目録の Popescu 1991a](https://people.math.binghamton.edu/zaslav/Bsg/bsg.pdf#page=466)で確認した。予想の出典はこの二次資料である。長方形の交換で得た極限と、頂点を一つ固定した道の符号を使い、十分大きい場合と有限計算を区別した。偶数・次点・二つの有力候補の比較は元の予想から派生した問題である。これらの導出、原稿と検算には AI が参加した。
 
+## 問7.1と閉路長の違い
+
+[長さごとに最適な形](hamilton/lengths.md)について、問題集の定理7.2の全長という記述と Schaefer–Zaslavsky の2019年掲載版638頁の限定を区別した。Popescu–Tomescu の固定した長さ・負辺数の場合と次数有界の場合は既存の成果である。今回の計算では、道の森の計数と指標による別の検算を組み合わせた。負辺7本での同点は、既存の星と三角形の置換を拡張したものと分かった。長さの境目、二つの係数による判定、極限区間と検算は、柴原の問題提起から進めた AI との共同作業である。
+
 ## Provenance in English
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.
