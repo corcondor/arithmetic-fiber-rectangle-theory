@@ -16,6 +16,7 @@ ATLAS = ROOT / "atlas"
 TREES = ROOT / "h_supplement"
 HAM = ROOT / "hamilton"
 ISING = ROOT / "ising"
+RESIDUES = ROOT / "residues"
 PY = [sys.executable, "-B", "-X", "utf8"]
 
 
@@ -64,6 +65,7 @@ def cpp(tmp, group, flags):
               "dirac": [(HAM, "dirac")],
               "pentagons": [(HAM, "pentagons")],
               "lattice": [(HAM, "tour_lattice")],
+              "bits": [(RESIDUES, "block_excess")],
               "paths": [(HAM, "transitions")],
               "turns": [(HAM, "paths_by_pairs")],
               "hosts": [(HAM, "dense"), (HAM, "multipartite"), (HAM, "two_cliques")],
@@ -80,6 +82,9 @@ def cpp(tmp, group, flags):
             subprocess.run(command, cwd=d, check=True)
             args = [str(ATLAS / "results")] if stem in ("response", "separation", "shortlist", "scalar") else []
             compare(d, stem, [str(exe), *args])
+            if stem == "block_excess":
+                for test in ("block_relations", "cycle_checks"):
+                    compare(RESIDUES, test, PY + [test + ".py"])
             if stem == "transitions":
                 for test in ("path_lifts", "rectangle_energy", "field_sweep", "symmetric_fields"):
                     compare(HAM, test, PY + [test + ".py"])
@@ -134,7 +139,7 @@ def main():
     parser.add_argument("--spin", action="store_true", help="spin, tails and invariant checks")
     parser.add_argument("--page", action="store_true", help="test the HTML logic with Node.js")
     parser.add_argument("--numeric", action="store_true", help="regenerate the numeric CSVs (NumPy)")
-    parser.add_argument("--cpp", nargs="?", const="all", choices=("counts", "hosts", "trees", "invariants", "tours", "dirac", "pentagons", "lattice", "paths", "turns", "all"))
+    parser.add_argument("--cpp", nargs="?", const="all", choices=("counts", "hosts", "trees", "invariants", "tours", "dirac", "pentagons", "lattice", "paths", "turns", "bits", "all"))
     parser.add_argument("--cxxflag", action="append", default=[], help="repeat for each compiler option")
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")

@@ -1,0 +1,342 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Joint residues of negative cycle counts}
+\newcommand{\longtitle}{How many bits survive across cycle lengths?}
+\hypersetup{pdftitle={Joint residues of negative cycle counts},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\Res}{\mathbb Z_{(2)}}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\ga}{\mathcal G}
+\newcommand{\Gg}{\widetilde{\mathcal G}}
+\newcommand{\proj}{\mathop{\rm proj}}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pmax}{p_{\rm max}}
+\newcommand{\shortt}{\log(h+2)}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+\intro{Give every edge of $K_n$ a sign. Count the negative simple cycles of each length, then keep only the lowest $h$ binary digits of every count. The number of independent bits grows as $\binom h2+\kappa h+O(\log^3(h+2))$. The same two terms govern the probability that two random records agree.}
+
+\hd{1. The question and the answer}
+Write $H$ for the graph of negative edges, $b_j$ for the number of unoriented simple $j$-cycles with negative sign product and $B_h=(b_3,\ldots,b_n)\bmod 2^h$. Throughout, $\log=\log_2$, $h\ge1$ is an integer precision, unrelated to the vertex histogram $h(t)$. Define
+\[
+  A=|\{B_h(H)\}|,\qquad
+  S=\langle B_h(H)\rangle_{\rm add},\qquad L=\log |S|.
+\]
+For any specified law put $p_z=\Pr(B_h=z)$, $\pmax=\max_z p_z$ and $\col=\sum_z p_z^2$. Counting possible records and counting their additive combinations are different problems.
+
+\begin{theorem}\label{th:bits}
+Uniformly for $n\ge\max(3,h+1)$ we have
+\[
+ L=\binom h2+\kappa h+O(\shortt^3),\qquad
+ 0.7990157930585<\kappa<0.7990157930587.
+\]
+If $n\ge (h+2)^3\,2^h$, then $\log A\ge L-O(\shortt)$, even restricting the negative graph to forests of maximum degree at most three. If $n/((h+2)^4\,4^h)\to\infty$, then
+\[
+  L-O(\shortt)\ \le\ -\log\pmax\ \le\ -\log\col\ \le\ \log A\ \le\ L
+\]
+for independent fair signs, uniform isomorphism classes, or uniform switching-isomorphism classes. Here the last chain uses all signings.
+\end{theorem}
+
+The constant is a convergent series of nonnegative integers divided by powers of two. Only the quoted decimal enclosure uses the long finite computation. The exact law at small precision, including nonlinear constraints, is addressed in the companion \file{finite_law.pdf}.
+
+\smh{Scope.}
+This concerns simultaneous congruences in the spirit of Zaslavsky's \S7.2d. Schaefer and Zaslavsky ask in \S5.5 about equality over the integers. Projecting to a comparatively small modulus does not determine that limit.
+
+\pg{2. From signs to an integral lattice}{generators}
+Write $P_{i,p}$ for the number of sets of $i$ edges in $H$ forming a disjoint union of $p$ nonempty paths. Let $Z_j$ count the $j$-cycles contained in $H$ and $\fall{x}{a}=x(x-1)\cdots(x-a+1)$, with empty product one. The path expansion of Shibahara gives
+\begin{align}
+ b_j&=(-2)^{j-1}Z_j+\sum_{\substack{1\le p\le i\\r=i+p\le j}} c_{j;i,p}P_{i,p},\label{eq:path}\\
+ c_{j;i,p}&=(-1)^{i-1}2^{r-2}\fall{n-r}{j-r}
+              (p-1)!\binom{j-r+p-1}{p-1} .\nonumber
+\end{align}
+Take $c_{j;i,p}=0$ for $j<r$. Indeed, in $(1-\prod_{e\in C}(1-2\ind_{e\in H}))/2$ a nonempty proper edge set of $C$ forms paths. Choose the $j-r$ remaining vertices, contract the paths, give each an orientation, and divide the oriented cyclic orders by two. This argument includes one or two contracted objects because the expanded cycle has at least three vertices.
+
+\begin{lemma}\label{lem:gen}
+The integral span $\Lambda_n$ of the full integer vectors is generated by the path-forest columns in \eqref{eq:path} with $i+p\le n$, and the individual cycle columns $(-2)^{j-1}e_j$. Its quotient in $\mathbb Z^{n-2}$ is a finite $2$-group.
+\end{lemma}
+\begin{proof}
+Choose one fixed edge set $F$ of the desired shape on these vertices. The alternating sum of the integer vectors for $H=B$, $B\subseteq F$, with signs $(-1)^{|F|-|B|}$ retains precisely its own coefficient. All shapes occur. The individual cycle columns imply the last statement.
+\end{proof}
+
+Let $s(x)$ count the ones in the binary expansion of a nonnegative integer. Legendre's formula gives $\nu_2(x!)=x-s(x)$ by summing $\lfloor x/2^k\rfloor$. Put $t=n-j$, $u=n-r$ and change row coordinates to
+\[
+     X_t=\frac{t!}{2^{n-2}}\,b_{n-t}.
+\]
+In these coordinates a column with $r\ge3$, up to sign and the odd unit $u!/2^{u-s(u)}$, is
+\[
+       2^{-s(u)}\ind_{t\le u}\prod_{a=1}^{p-1}(u-t+a).       \tag{2}
+\]
+At a fixed $u$ these polynomials have consecutive degrees beginning at zero and leading coefficients $\pm1$. Only the upper bound $p\le\lfloor r/2\rfloor$ restricts the degrees.
+
+\pg{3. A calculation on intervals of integers}{excess}
+Work over $R=\Res$, the rationals with odd denominator. This preserves every image modulo powers of two. On any nonempty integer interval $I\subset\mathbb Z_{\ge0}$ allow all polynomial degrees in (2). Set
+\[
+ \bi_I=\sum_{u\in I}2^{-s(u)}\ind_{t\le u}R[t],\qquad
+ D_I=\bigoplus_{t\in I}2^{-s(t)}R e_t,\qquad
+ e(I)=\log|\bi_I/R^I|-\sum_{t\in I}s(t).
+\]
+A polynomial here denotes its vector of values on $I$. The constant prefixes span a triangular lattice containing $R^I$, with determinant of valuation $-\sum s(t)$. Thus $e(I)\ge0$. They also contain $2D_I$ by subtraction of adjacent prefixes, since $s(t-1)\ge s(t)-1$ when $t\ge1$. At the smallest $t$ there is no subtraction.
+
+\begin{lemma}\label{lem:split}
+If $I$ of length at most $2^k$ splits consecutively into $I_-,I_+$, lower indices first, then
+\[
+     0\le e(I)-e(I_-)-e(I_+)\le 2k^2 .
+\]
+\end{lemma}
+\begin{proof}
+Projection to $I_+$ gives $\bi_{I_+}$. The kernel contains $\bi_{I_-}$. A further contribution on $I_-$ from higher prefixes is a single polynomial in $2^{-a}R[t]$, $a=\max_{u\in I_+}s(u)$. The lower lattice contains $2^{-b}R^{I_-}$ with $b=\min_{t\in I_-}s(t)$ by its constant prefixes. For $u>t$, $s(u)-s(t)\le s(u-t)\le k$, hence $a-b\le k$. Express the polynomial in the monic falling factorial basis. Degrees at least $2k$ vanish in this quotient since $\nu_2((2k)!)\ge k$ and $\fall{t}{d}$ is divisible by $d!$ at every integer $t$. At most $2k$ coefficients of at most $k$ bits each remain.
+\end{proof}
+
+\smh{Translation.}
+For $I=[a2^k,(a+1)2^k-1]$ one has $s(a2^k+t)=s(a)+s(t)$ over the translated interval. Translation preserves the ring of polynomials, and a common scaling of all columns changes both terms defining the excess by the same amount. Thus $e(I)$ depends only on $k$ for such an interval.
+
+\pg{4. The series and its remainder}{series}
+Write $E_k=e([0,2^k-1])$, $E_0=0$ and
+\[
+ g_k=E_k-2E_{k-1},\qquad \kappa=\sum_{k\ge1}2^{-k}g_k.
+\]
+Lemma~\ref{lem:split} gives $0\le g_k\le2k^2$ and therefore
+\[
+ 0\le\kappa-2^{-K}E_K\le 2(K^2+4K+6)2^{-K}.              \tag{3}
+\]
+For example, $E_1=1$. On $[0,1]$ the prefix at $1$ gives $(1,1)/2$ and the linear term gives $(0,1)/2$. Together they give both bits, one more than the constant prefixes alone.
+
+\begin{prop}\label{prop:interval}
+Uniformly over integer intervals of length $m\ge1$,
+\[
+       e(I)=\kappa m+O(\log^3(m+1)).
+\]
+\end{prop}
+\begin{proof}
+Partition $I$ into maximal aligned intervals of lengths $2^b$. There are at most two of each length since an internal pair of siblings would have been merged. Sum (3) on these intervals. The total error is $O(\sum_{b\le\log m}(b+1)^2)$. Joining them costs at most $2\ce{\log m}^2$ per join, again within the claimed bound. In particular $e(I)=O(m)$ uniformly in the starting position.
+\end{proof}
+
+\smh{Why a linear term can occur.}
+A single path produces one constant prefix for every length. The remaining terms give polynomials on prefixes. A relation which is invisible on the upper half can produce a new pattern on the lower half. This produces the positive correction $g_k$. Translation by a multiple of $2^k$ preserves that correction, even if the high digits of the endpoint change dramatically.
+
+The first seven excesses are $1,2,6,12,24,50,102$. Direct elimination of all prefix columns gives these numbers independently of the recursion used for large $K$. Section 11 describes the finite computation and its verification.
+
+\pg{5. Returning to the available columns}{back}
+Use $J=2h+6$, $k=\ce{\log J}$, $D=2k+4$ and $m=2D$. By \eqref{eq:path},
+\[
+ \nu_2(c_{j;i,p})\ \ge\ j-2+s(n-j)-s(n-r)+\nu_2((p-1)!)
+ \ \ge\ j-2-s(j-r)+\nu_2((p-1)!).                       \tag{4}
+\]
+Since $s(j-r)\le\lfloor\log(j-1)\rfloor$, the rows beyond $J$ vanish modulo $2^h$. The rows $h+2,\ldots,\min(n,J)$ cost at most $O(k^2)$ bits in total. Indeed, only $k$ rows can contribute, each at most $k$ bits. Cycle columns obey the same vanishing bounds.
+
+Consider the first rows $3\le j\le h+1$, corresponding to $I=[n-h-1,n-3]$ for $h\ge2$. In the original coordinates the constant prefixes at $r=3,\ldots,h+1$ are path columns with diagonal entries of absolute value $2^{j-2}$. Their span contains $2^{j-1}e_j$ by the inclusion $2D_I$ in Section 3. Hence it contains $2^h R^I$. These columns alone give $\binom h2$ bits. Allowing $\bi_I$ adds exactly $e(I)$ bits by the change of coordinates. The column at $r=2$ is $-(n-2)/2$ times the path column at $r=3$, so it costs at most one further bit.
+
+\smh{Lower bound.}
+Suppose $h$ is sufficiently large. On the final interval $m\le j\le h+1$ the columns originating in this interval give the entire corresponding lattice $\bi_{[n-h-1,n-m]}$. Indeed all $p=1,\ldots,D$ are available at each $r$. A polynomial of arbitrary degree can be truncated in the falling factorial basis at degree $D$. The error belongs to $2D_I$ on this interval, because $s(u)-s(t)\le k$ on a prefix and $\nu_2(D!)\ge k+1$. Constant prefixes absorb the error.
+
+Use the earlier single-path columns for the preceding rows. They contribute their full triangular count independently of later columns. By Proposition~\ref{prop:interval} the retained excess is $\kappa(h+2-m)+O(\shortt^3)$. Together these bounds give the formula for $L$ in Theorem~\ref{th:bits}. Bounded $h$ is absorbed by the constant since only the first $J$ rows matter.
+
+\begin{cor}
+$\log[\mathbb Z^{n-2}:\Lambda_n]=\binom{n-1}{2}-\kappa(n-1)+O(\log^3 n)$.
+\end{cor}
+Indeed $2^{n-1}\mathbb Z^{n-2}\subseteq\Lambda_n$ and the index logarithm is $(n-1)(n-2)-L$ at $h=n-1$.
+
+\pg{6. A finite group generated by actual graphs}{group}
+Encode disjoint union by the pair
+\[
+ \Phi(H)=\left(1+\sum_{1\le p\le i\le h+1}(-2)^i2^p P_{i,p}x^iy^p,\quad
+                 \sum_{3\le j\le h+1}(-2)^j Z_j x^j\right)
+\]
+over $\mathbb Z/2^{h+2}$, discarding powers of $x$ above $h+1$. Multiply the first component and add the second. The pair determines $B_h$ for the prescribed $n$. Indeed divide the weighted path coefficients by $-4$ and the cycle coefficients by $-2$ in \eqref{eq:path} before reducing. Denote the generated group by $\ga$. Write $\Gg$ for the lift formed by omitting the factors $(-2)^i2^p,(-2)^j$ and reducing the unweighted coefficients modulo $2^h$. There is a surjective homomorphism $\Gg\to\ga$. The lift keeps formal $P_{i,p},Z_j$ available in products and inverses. Uniform measure pushes forward to uniform measure.
+
+\smh{Connected generators.}
+For nonempty $F$ put
+\[
+ g_F=\prod_{B\subseteq F}\Phi(B)^{(-1)^{|F|-|B|}},\qquad
+ \Phi(H)=\prod_{\varnothing\ne F\subseteq E(H)}g_F.        \tag{5}
+\]
+The identities hold for both groups. Isolated vertices have no effect. Disconnected edge sets give $g_F=1$ by the rule for disjoint unions. Give each edge a variable, multiplying by it each time that edge is used. Setting any one such variable to zero makes the alternating product the identity. Every nonconstant term of $g_F$ uses every edge. Thus for $d=|F|$ the first degree is at least $d$, and the weighted pair agrees with the identity modulo $2^d$. It is trivial for $d\ge h+2$. The group is generated by actual connected graphs of at most $h+1$ edges and $h+2$ vertices.
+
+\smh{Size and exponent.}
+There are at most $(h+2)^2$ coefficient slots, so $\log|\ga|=O((h+2)^3)$. Filtering by successive slots in increasing degree gives cyclic factors, since any cross term uses smaller degrees. Each subgroup therefore needs at most $(h+2)^2$ generators. The first component is $1$ modulo four and the second is zero modulo four, so $2^h$ kills the group by repeated squaring. In the unweighted lift the exponent may be larger.
+
+\pg{7. Realization and random signs}{haar}
+\begin{lemma}\label{lem:haar}
+Every element of $\ga$ has a representative on $n\ge(h+2)^3 2^h$ vertices. The same bound holds in the subgroup generated by forests of maximum degree at most three, with representatives of that kind. For fair independent signs the mass of each element of $\ga$ is $|\ga|^{-1}$ times
+\[
+    1+O\left(\exp\{O((h+2)^3)-\Omega(n/((h+2)4^h))\}\right)
+\]
+in the growing regime of Theorem~\ref{th:bits}.
+\end{lemma}
+\begin{proof}
+In either group take a basis of the quotient by doubles from the images of the connected generators. These generators suffice in the group since a finite $2$-group equal to its doubles is trivial. Use fewer than $2^h$ copies of each, form their disjoint union and pad with isolated vertices. Connected subsets of a subcubic forest remain subcubic trees.
+
+For the distribution, choose a nontrivial character $\chi$ and a connected $F$ of largest size $d$ with $\chi(g_F)=\exp(\mathrm i\theta)\ne1$. Repeated squaring shows the order divides $2^{h+2-d}$. Reserve $N=\lfloor n/|V(F)|\rfloor$ vertex-disjoint copies of $F$, keeping just their edges random. After conditioning, (5) expresses the phase as a polynomial modulo $2\pi$. Its degree-$d$ terms are exactly $\theta$ times the full edge monomials of the copies. Connectedness and maximality exclude any other top terms.
+
+Group the variables by the position of each edge in the copy. Apply Cauchy--Schwarz once per group, replacing each group by two independent samples and taking the difference of phases. More explicitly, at each step $|\E f|^2\le\E_{\rm rest}|\E_{\rm group}f|^2$. Lower terms disappear. The surviving monomial in each copy is a product of $d$ independent differences, nonzero with probability $2^{-d}$ and then equally likely to have either sign. Consequently
+\[
+ |\E\chi(\Phi(H))|^{2^d}\le
+             (1-2^{-d}(1-\cos\theta))^{N}.
+\]
+The bound is uniform in the conditioning. Use $1-\cos\theta\ge8/4^{h+2-d}$, $|V(F)|\le h+2$, and Fourier inversion over $\ga$. Summing the nontrivial characters gives the stated relative error.
+\end{proof}
+
+\pg{8. A triangular family of trees}{trees}
+For $i\ge 2p-1$ choose a tree $T_{i,p}$ with $i$ edges, $p-1$ vertices of degree three and all other degrees at most two. Begin with one edge, attach two leaves to an existing leaf $p-1$ times and subdivide as needed. Write $L_i=T_{i,1}$.
+
+\begin{lemma}\label{lem:tree}
+In the unweighted multiplicative component of $g_{T_{i,p}}$, the coefficient at $x^iy^p$ is $(-3)^{p-1}$. Every nonconstant term $x^ay^b$ satisfies $a\ge i$ and $a+b\ge i+p$. At $a=i$ no smaller $b$ occurs. The additive component is zero.
+\end{lemma}
+\begin{proof}
+All edges are used. In any partition into paths a trivalent vertex allows at most one joining of two edges and a bivalent vertex allows one. At least $p$ paths are necessary, with equality precisely when all these joins are made. There are $3^{p-1}$ minimal partitions. A repeated occurrence of an edge can be deleted, splitting a path into at most two pieces. This never raises edges plus paths. Thus a collection with overlaps has weight at least $i+p$ as well.
+
+For the coefficient work first with integer series, taking a formal logarithm over the rationals. The squarefree term using every edge of the tree is unchanged by the logarithm of $g_T$ since every nonconstant term already uses all edges. In the alternating sum of logarithms only the full tree can contribute. Fix a minimal path partition. Its paths touch at the trivalent vertices and their intersection graph is a tree on $p$ vertices. It is connected, with exactly $p-1$ contacts. Two paths cannot meet twice.
+
+In the $z$th power of the path series for any nonnegative integer $z$, the ways to place these paths into factors are the proper colorings of this intersection tree. Paths within one factor have to be vertex-disjoint. The polynomial is $z(z-1)^{p-1}$. Its linear coefficient, which is the same coefficient in the formal logarithm, is $(-1)^{p-1}$. Sum over the minimal partitions. There are no cycle terms.
+\end{proof}
+
+For instance the leading coefficients for $p=1,2,3,4$ are $1,-3,9,-27$. Their oddness supplies independent coordinates even when the negative graph has maximum degree three.
+
+\smh{All squarefree coefficients.}
+More generally for any tree $T$ of $i\ge1$ edges, let $d_v$ be its degrees. The whole coefficient of $x^i$ in the unweighted product is
+\[
+  y\prod_{v\in V(T)}\left(\sum_{k=0}^{\lfloor d_v/2\rfloor}
+   \frac{d_v!}{2^k k!(d_v-2k)!}\,(-1)^{d_v-k-1}(d_v-k-1)!\,y^{d_v-k-1}\right).
+\]
+Indeed choose $k$ disjoint pairs of incident edges to join at $v$. Root the tree and color the paths outward. At a nonroot vertex the incoming path has a color and the other $d_v-k-1$ paths require distinct new colors there. The same rule at the root has one additional initial color choice. Taking the linear coefficient of the coloring polynomial gives the stated factors. No path revisits a vertex. For degrees $1,2,3$ the factors are $1,1-y,-3y+2y^2$.
+
+\pg{9. How much of the additive count is realized?}{conditional}
+Keep $J,k,D,m$ from Section 5 and take $h$ large enough that $h>4(m+D)$. Let $C$ be the subgroup of $S$ generated by columns with $m\le i\le h+1$ and $1\le p\le D$ that fit on $n$ vertices. Define
+\[
+        B=\sum_{j=3}^{m}(h-j+2).
+\]
+We claim that uniform measure on $\ga$, or on its subcubic forest subgroup, gives any record probability at most $2^{-B}/|C|$.
+
+Start with a uniform element in the appropriate unweighted lift. Multiply by independent powers of $g_{L_i}$ for $2\le i<m$, and of $g_{T_{i,p}}$ for $m\le i\le h+1$, $1\le p\le D$, with exponents uniform on $0,\ldots,2^h-1$. These translations preserve uniform measure. Condition on the starting element. In increasing $i$ the early powers change $b_{i+1}$ by $(-2)^{i-1}$ per step and leave all previous rows fixed. Matching prescribed early rows has probability at most $2^{-B}$.
+
+Condition further on all the early powers. In order of increasing $i$ and then $p$, the late coefficients $P_{i,p}$ for $p\le D$ are independent uniform residues by Lemma~\ref{lem:tree}. Indeed, the diagonal is odd, later powers have zero effect on earlier positions and products of nonconstant terms have strictly higher degree. Extra coefficients $P_{i,q}$ with $q>D$ depend only on powers through degree $i$. All $Z_j$ stay fixed.
+
+\smh{Absorbing the extra coefficients.}
+For $i\ge m$, $q>D$, (4) shows that every row of such a column through $J$ is divisible by $2^{j-1}$. Beyond $J$ all rows vanish modulo $2^h$. For a vector $v$ of this kind, take $v_2=0$ and express it in path columns with coefficients
+\[
+              \frac{v_j-(n-j+1)v_{j-1}}{(-2)^{j-2}},
+                     \qquad 3\le j\le\min(h+1,n).             \tag{6}
+\]
+Use the actual integer values through $h+1$. This reproduces $v$ modulo $2^h$ since the difference for subsequent rows vanishes there. The first possible index $j-1$ of a path used is $i+q-1>i$. Thus these corrections to the path coordinates are triangular translations and preserve the joint uniform law. The remaining output is uniform on a translate of $C$, proving the claim.
+
+\pg{10. Only logarithmically many bits can be lost}{cut}
+\begin{lemma}\label{lem:cut}
+$L\le B+\log |C|+O(k)$.
+\end{lemma}
+\begin{proof}
+Let $M$ be the least power of two at least $m+D$. Choose $R_0$ least with $R_0\ge m+D$ and $n-R_0\equiv M-1\pmod M$. Then $R_0<2M\le h$. Split the rows immediately before $R_0$.
+
+On the early rows the projected size of $S$ costs at most $\sum_{j=3}^{R_0-1}(h-j+2)+O(k)$ bits by Section 5 applied to this interval of $O(k)$ rows and the bound $e(I)=O(|I|)$. The projection of $C$ already pays for all path diagonals from $m+1$ through $R_0-1$.
+
+On the later rows compare with the subgroup $C_0\subset C$ from $r\ge R_0$. It has zero projection to early rows. Cycle columns and all $p>D$ columns restricted to these later rows lie in $C_0$ by (6) with the earlier values replaced by zero. For $r\ge R_0$ and $p\le D$ the shape is already included. Each remaining earlier column restricts in the scaled coordinates to a single polynomial of degree less than $D$ with denominator at most $2^{s(n-R_0)+1}$. Indeed, writing $n-R_0=AM+M-1$, adding $1\le R_0-r<2M$ gives a high part $A+1$ or $A+2$ with at most $s(A)+1$ ones. The low part has at most $\log M$ ones.
+
+At $r=R_0$ all $D$ polynomials are available at denominator $2^{s(n-R_0)}$. Their monic triangular form shows that the earlier columns can cost at most $D$ further bits. Formally, their scaled span lies in one half of this polynomial lattice, so the quotient has at most $2^D$ elements before projecting to residues. This argument also covers $r=2$. Hence $|S|\le |\proj_{\rm early} S|\,|C_0|\,2^D$ whereas $|C|\ge |\proj_{\rm early} C|\,|C_0|$. Division proves the bound.
+\end{proof}
+
+The claim in Section 9 and the lemma imply a maximum mass of $2^{-L+O(\shortt)}$ for either group. Lemma~\ref{lem:haar} yields the forest lower bound and transfers the estimate to random signs. The finitely many smaller precisions have bounded $L$ uniformly in $n$.
+
+\pg{11. Computing the constant without visiting every index}{transfer}
+For the numerical bound set $K=56$. Multiply the interval lattice by $2^K$ and work modulo $2^K$. The resulting image measures exactly the quotient by integral vectors. The state space consists of polynomials over $\mathbb Z/2^K$ of degree less than $d$, where $d$ is the smallest integer with $\nu_2(d!)\ge K$. All higher falling factorials vanish at integer arguments. Translation preserves degree.
+
+Scan a block of $2^b$ consecutive positions from high to low. Use local indices $x=0,\ldots,2^b-1$ and weights $q+s(x)$ with $q+b\le K$. At $x$ add any polynomial multiple of $2^{K-q-s(x)}$ to the state and report the updated value at $x$. The reports starting at zero give the scaled prefix lattice. Store only the relation of state pairs $(P,Q)$ admitting zero reports throughout the block.
+
+\smh{Leaf.}
+For $b=0$ the relation is $Q(0)=0$, $Q-P\in 2^{K-q}(\mathbb Z/2^K)[T]$ in the indicated degree range.
+
+\smh{Join.}
+With $a=2^{b-1}$, the upper child has weight offset $q+1$. Translate both states of its relation by substituting $T-a$. The lower child has offset $q$. Compose by equating the intermediate states. Let $U$ be the possible upper exit states for incoming zero and zero upper reports. Let $V$ be the possible lower inputs with zero lower reports and arbitrary exit. Then
+\[
+           g_b=\log |U+V|-\log |V|.
+\]
+Indeed the projection onto upper reports is the upper image. With these reports fixed to zero, lower reports from intermediate states $u\in U$ differ by translates of the lower image from zero. Two translates coincide exactly when their difference of inputs belongs to $V$. The two children's baseline sums of binary weights add to the parent's, so the gain is the excess increment. A common offset cancels as in Section 3.
+
+\smh{Elimination.}
+Choose a nonzero pivot of least valuation $a$ in a column and normalize it to $2^a$ by an odd unit. This contributes $K-a$ bits. After clearing the column one must keep $2^{K-a}$ times the pivot row, which can have a nonzero tail. The remaining rows generate the kernel of projection to this column. Repeating gives both sizes and the required kernels without division by an even element.
+
+\pg{12. Changing the sampling rule}{orbits}
+A vertex switching reverses the signs on a cut. It preserves each $b_j$. For the labelled model, factoring by all cuts gives the uniform distribution on labelled switching classes. We now allow vertex relabelling, either directly on signings or after this quotient.
+
+\begin{lemma}\label{lem:orbits}
+In both cases the probability of any invariant event changes by at most $2^{-\Omega(n)}$ when sampling uniformly from the vertex-permutation orbits.
+\end{lemma}
+\begin{proof}
+For a permutation moving $\ell$ vertices, at most $\binom{n-\ell}{2}+\ell/2$ edges are fixed. Thus at least $\ell(n-2)/2$ edges move. On the edge space over $\F$, the rank of $\pi-I$ is at least half the number moved, by summing over edge orbits. Passing to the cut quotient can lose at most $n-1$ in rank. For $\ell\ge8$ this still gives $\Omega(\ell n)$ as $n$ grows.
+
+For $2\le\ell<8$ choose a fixed vertex $v$ and switch its star positive. The remaining edges are free coordinates and $\pi$ acts on them as the ordinary edge permutation on $n-1$ vertices. The same rank bound follows. A fixed point fraction is two to the negative of the rank. Sum over at most $n^\ell$ permutations per support size. All nonidentity contributions to Burnside's formula together are $2^{-\Omega(n)}$ times the identity contribution. Applying the same formula to an invariant event proves the additive bound.
+\end{proof}
+
+This error is negligible compared with $|\ga|^{-1}$ in the regime in Theorem~\ref{th:bits}. Thus the maximum mass estimate applies in each model. Finally $1/A\le\col\le\pmax$ by Cauchy--Schwarz and summation, which completes the probability estimates. Every Rényi entropy of nonnegative order, including Shannon entropy, lies between the same bounds by monotonicity or the elementary inequalities for power sums.
+
+\smh{An implication for multiplicities.}
+Each fiber of the full integer vector is contained in a residue fiber. The largest fraction of classes it can contain is at most $2^{-\binom h2-\kappa h+O(\shortt^3)}$ in this regime. This fraction alone gives no upper bound tending to zero for the fraction of classes having at least one partner.
+
+\pg{13. A two-copy calculation and verification}{test}
+Let the index $x$ run over the objects sampled with probabilities $\mu_x$ and set $\ket{s}=\sum_x\sqrt{\mu_x}\ket{x}$. In the state $\sum_x\sqrt{\mu_x}\ket{x}\ket{B_h(x)}$ the reduced record has diagonal entries $p_z$, so its purity is $\col$. Equivalently, on two copies of the index space use the diagonal projector $\Pi$ with entries
+\[
+ \ind_{B_h(x)=B_h(y)}
+  =\frac{1}{|S|}\sum_{\chi\in\widehat S}
+           \chi(B_h(x))\,\overline{\chi(B_h(y))}.
+\]
+This is the finite character formula for the Kronecker delta. For
+\[
+ K(\lambda)=I-\ket{s,s}\bra{s,s}+\lambda\Pi
+\]
+the unperturbed ground state is simple and every orthogonal state has energy one. The ground energy has the expansion
+\[
+ E(\lambda)=\lambda\col-\lambda^2\col(1-\col)+O(\lambda^3).
+\]
+The first coefficient is the expectation of $\Pi$. The second is minus its variance since the reduced resolvent on the orthogonal complement is the identity. Equivalently the span of the projected and complementary parts gives the root through zero of $E^2-(1+\lambda)E+\lambda\col=0$. The model prescribes a generally nonlocal measurement. It gives no implementation or computational speedup.
+
+\smh{Reproducing (3).}
+The C++ program \file{block_excess.cpp} obtains $E_{56}=57\,575\,155\,646\,106\,700$. The Python program \file{block_relations.py} checks the recursion, the decimal bounds by exact rational arithmetic, and by default recomputes all gains through height 16. Give it argument 38 for a longer check. The file \file{cycle_checks.py} uses direct elimination on intervals through length 128 and compares Walsh enumeration with the integral generators through seven vertices. No large enumeration of switching classes is used here.
+
+\smh{Context and provenance.}
+The use of orthogonality to extract individual standard basis vectors, and the question about arithmetic and perturbation coefficients, are due to Yuta Shibahara. This extension was developed with AI assistance. See \file{../ORIGINS.md}, the earlier \file{atlas} notes \file{triangle.pdf}, Sections 8--14, and the references below. Priority has not been established.
+\reference{https://doi.org/10.5281/zenodo.25634127}{Y. Shibahara, negative cycle vectors, public draft and path expansion.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf}{T. Zaslavsky, problems on negative and positive cycles, Section 7.2d.}
+\reference{https://doi.org/10.26493/1855-3974.1605.43F}{Schaefer and T. Zaslavsky, negative cycle vectors, Section 5.5.}
+\reference{https://arxiv.org/abs/0904.2436}{P. G. Kolaitis and S. Kopparty, Random Graphs and the Parity Quantifier.}
+\end{document}

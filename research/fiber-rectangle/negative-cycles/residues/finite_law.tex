@@ -1,0 +1,320 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Congruences through 67 binary digits}
+\newcommand{\longtitle}{Which cycle counts can occur together?}
+\hypersetup{pdftitle={Congruences through 67 binary digits},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\Res}{\mathbb Z_{(2)}}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\ga}{\mathcal G}
+\newcommand{\Gg}{\widetilde{\mathcal G}}
+\newcommand{\proj}{\mathop{\rm proj}}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pmax}{p_{\rm max}}
+\newcommand{\shortt}{\log(h+2)}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+\intro{A double difference along cycle lengths, followed by interpolation at the next multiple of eight, gives an exact description modulo $2^h$ through $h=67$. Five disjoint negative edges show precisely where this rule first needs a correction.}
+
+\hd{1. Result and examples}
+Let $H$ be the negative edges of a signed complete graph $K_n$, let $b_j$ count unoriented negative simple cycles of length $j$ and let $B_h=(b_3,\ldots,b_n)\bmod 2^h$. The letter $h$ is a precision and $s(a)$ counts the binary ones in $a$. We use ordinary integer differences
+\[
+   D_j=b_j-(n-j+1)b_{j-1},\qquad E_j=D_j-(n-j+1)D_{j-1}.
+\]
+The table gives $\log_2$ of the number of distinct records for sufficiently large $n$. For example, modulo $1024$ there are $2^{49}$ possibilities for either parity. At precision 11 the classes $0$ and $6$ modulo eight separate.
+\begin{center}
+\begin{tabular}{c|rrrrrrrr}
+\toprule
+&\multicolumn{8}{c}{$n\bmod 8$}\\
+$h$&0&1&2&3&4&5&6&7\\\midrule
+ 9&39&40&39&40&39&40&39&40\\
+10&49&49&49&49&49&49&49&49\\
+11&59&60&59&60&59&60&60&60\\
+12&71&71&71&71&71&71&72&72\\
+13&85&84&83&84&83&84&84&85\\
+16&129&129&129&129&127&127&128&128\\
+32&517&517&517&517&515&515&516&516\\
+67&2257&2258&2257&2258&2257&2258&2258&2257\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}\label{th:law}
+For $1\le h\le67$ the conditions in Section 2 are necessary on every $K_n$ with $n\ge7$. They suffice whenever $n\ge(h+2)^3 2^h$. For fixed $h$, the probability of each admissible record tends to the reciprocal of the count with exponentially small relative error, for independent fair signs, uniform isomorphism classes, or uniform switching-isomorphism classes.
+\end{theorem}
+
+The sufficient size is deliberately loose. The distribution statement is asymptotic. Neither lifting nor uniformity is inferred from small graphs. We use the group construction and the tree lemma of \file{joint_bits.pdf}, Sections 6--8 and 12. The rest of the proof follows here.
+
+\pg{2. The complete test}{law}
+Cap every modulus $2^a$ at $2^h$. Ignore nonexistent coordinates. Compute the indicated residues only when needed, using integer lifts of the earlier coordinates.
+For odd $n$ set $u=b_3\bmod 2$ in $\{0,1\}$ and $m=(b_3-(n-2)u)/2\bmod2$. For even $n$ set $m=0$. Require
+\[
+ \begin{array}{ll}
+ b_3\equiv0\pmod2\ \ (n\ \text{even}),&D_4\equiv0\pmod4,\\
+ D_5\equiv-4(n-4)m\pmod8,&
+ D_6\equiv-4(n-5)(n-4)m\pmod{2^{3+(n\bmod2)}}.
+ \end{array}                                                        \tag{1}
+\]
+For odd $n$ put $X=D_4/4$, $Y=D_5/4$ and compute modulo two
+\[
+ \mu_3=X+(u+1)m,\qquad
+ \mu_4=\binom Y2+uX+\frac{n-3}2m .                                  \tag{2}
+\]
+These last expressions are used only at precisions at least ten and twelve, respectively.
+
+For $7\le j\le15$, put $e_j=j-2-\ind_{n-j\ {\rm even}}$ and require $E_j\equiv0\bmod 2^{e_j}$, except in the table. There each indicated $E_j$ is congruent to $2^{e_j-1}$ times the displayed digit modulo $2^{e_j}$. Use one common choice of each free bit within its row. Sums of bits are taken modulo two.
+\begin{center}
+\begin{tabular}{crll}
+\toprule
+$n\bmod8$&positions&digits in order&choice\\\midrule
+5&$12,13$&$\mu_3,\ \mu_3$&determined\\
+6&$13,14$&$z,\ z$&$z$ free\\
+7&$14,15$&$w+\mu_4,\ w$&$w$ free\\
+0&$15$&$v$&$v$ free\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each $j\ge16$ put $t=n-j$, $b=t\bmod8$ in $\{0,\ldots,7\}$, $\delta=8-b$, $e_j=j-2-\ind_{t\ {\rm even}}$. Require
+\begin{align}
+ F_j&=E_j-(\delta+1)\fall{t+\delta}{\delta}E_{j-\delta}
+       +\delta\fall{t+\delta+1}{\delta+1} E_{j-\delta-1}
+       \nonumber\\
+    &\equiv0\pmod{2^{e_j-\ind_{b<2}}}.                             \tag{3}
+\end{align}
+In particular, $j=16$ with $8\mid n$ brings a second free bit, independent of $v$. All coefficients of earlier counts in these congruences are integers. Conditions depending on divided earlier values use only digits already visible at that precision.
+
+\pg{3. How to count the records}{bits}
+Put $e_3=\ind_{n\ {\rm even}},\ e_4=2,\ e_5=3,\ e_6=3+(n\bmod2)$. For $j\ge7$ use $e_j$ from Section 2. For large $n$ define
+\[
+\begin{split}
+ N(n,h)={}&\sum_{j=3}^{15}\max(0,h-e_j)\\
+ &+\ind_{n\equiv6\ (8),\,h\ge11}
+   +\ind_{n\equiv7\ (8),\,h\ge12}
+   +\ind_{n\equiv0\ (8),\,h\ge13}\\
+ &+\sum_{j=16}^{h+4}
+        \max\big(0,h-e_j+\ind_{(n-j)\bmod8<2}\big).
+\end{split}                                                        \tag{4}
+\]
+Here a sum with upper endpoint below its lower endpoint is zero. The number of records in Theorem~\ref{th:law} for $n\ge(h+2)^3 2^h$ is precisely $2^{N(n,h)}$.
+
+Indeed, for fixed earlier values and prescribed exceptional bits, each test specifies one residue of $b_j$ modulo the indicated power of two, because the coefficient of $b_j$ is one. A common bit in a linked pair is counted only once. When a modulus is capped below its exceptional digit there is no choice to count. After $h+4$ the tests determine the entire remaining record. This argument counts formal solutions. Sections 7--10 will realize all of them.
+
+\smh{A concrete constraint.}
+If $n\equiv6\pmod8$ and $h=11$, then $E_{13}$ and $E_{14}$ must be equal modulo $2048$, and both must be $0$ or $1024$ modulo $2048$. Both choices occur when the size condition holds. Counting their two individual residue sets independently would double the answer.
+
+If $n\equiv5\pmod8$, the corresponding digit for lengths 12 and 13 is the parity of the number of three-edge matchings in $H$. Equation (2) reads it from $b_3,b_4$ alone. Thus an apparent freedom at two longer lengths can be fixed by the shortest observations.
+
+\smh{Relation to earlier work.}
+Sections 8--12 of the earlier \file{atlas} report \file{triangle.pdf} give the law through nine binary digits. Its identities for short lengths are included here to specify all conventions. The new issue is that a second difference by itself starts losing simultaneous information after that precision.
+
+\pg{4. Short lengths and matching parities}{match}
+Use $P_{i,p}$ for the number of $i$-edge sets in $H$ consisting of $p$ disjoint nonempty paths, $p_i=P_{i,1}$, $m_i=P_{i,i}$, $a=p_1$ and $Z_i$ for the cycles of $H$. A subscript separated by commas on a lowercase $p$ specifies individual path lengths. Section 2 of \file{joint_bits.pdf} gives Shibahara's expansion. In particular
+\[
+\begin{aligned}
+ b_3&=(n-2)a-2p_2+4Z_3,\\
+ D_4/4&=-m_2+p_3-(n-3)Z_3-2Z_4,\\
+ D_5/4&=-(n-4)m_2+2p_{2,1}-2p_4+2(n-4)Z_4+4Z_5,\\
+ D_6&\equiv-4(n-5)(n-4)m_2+8(n-5)P_{3,2}\pmod {16}.
+\end{aligned}
+\]
+For odd $n$, $u\equiv a$ and $m_2=\binom a2-p_2\equiv m$ modulo two. This proves (1) in both parities.
+
+Here are details of (2), from the matching supplement \file{parity.pdf}, Sections 1--3. In the rest of this section $n$ is odd, and equations of parities are modulo two. Extending a two-edge matching by one arbitrary edge gives $am_2\equiv m_3+p_3$ since the remaining shapes have even multiplicity. This and $X\equiv m_2+p_3$ give $\mu_3\equiv m_3$. Extending a three-edge path gives $ap_3\equiv p_3+p_{3,1}$. The other four-edge shapes arise in $4,2,2,2$ ways for a square, a path, a subdivided claw or a triangle with a pendant edge.
+
+Two unordered distinct two-edge matchings yield
+\[
+ \binom{m_2}2\equiv m_4+p_{3,1}+p_4+Z_4+m_3+p_{2,1}.
+\]
+For disjoint edge sets the first four shapes have multiplicities $3,1,1,1$ and two 2-paths or a 2-path with two isolated edges have multiplicity two. With a shared edge the last two shapes have multiplicities $3,1$. On the other hand
+\[
+ \binom Y2\equiv\binom{m_2}2+\tfrac{n-3}2m_2+p_{2,1}+p_4+Z_4 .
+\]
+This follows by substituting $D_5/4$ and using $\binom{4-n}{2}\equiv(n-3)/2$. Now $m_3+p_{3,1}\equiv u X$ gives $\mu_4\equiv m_4$ as asserted.
+
+\pg{5. The first two exceptional digits in a block}{twodigits}
+For $j\ge7$ consider $E_j$. The cycle terms are divisible by $2^{j-2}$, since the term at $j-2$ receives two consecutive factors. A single path contributes only when $r=i+1$ equals $j$ or $j-1$ and the latter term has a factor $n-j+1$. Two paths contribute only at $r=i+2=j$. Thus these terms vanish modulo $2^{e_j}$.
+
+For $p\ge3$ let $r=i+p$, $a=j-r$, $t=n-j$. The coefficient in $E_j$ is
+\[
+ (-1)^{i-1}2^{r-2}\fall{t+a}{a}(p-1)!\,B_p(a),\qquad
+ B_p(a)=
+ \begin{cases}
+ \binom{a+p-3}{p-3}&a\ge0,\\
+ 0&a<0 .
+ \end{cases}                                                        \tag{5}
+\]
+For $a<0$ the coefficient is zero. This is Pascal's identity applied twice to the path expansion. Its valuation for $a\ge0$ is at least
+\[
+     j-2+s(t)-s(t+a)+\nu_2((p-1)!).                                \tag{6}
+\]
+Write $t=8q+b$ with $0\le b<8$. Then $s(t+a)-s(t)\le s(a+b)-s(b)$. For $j\le15$ one has $a\le9$ and $a+b\le16$. Since $s(a+b)\le4$ and $p\ge5$ gives $a\le5$, (6) leaves only $p=3,4$ to consider.
+
+For $p=3,4$ a digit below $e_j$ requires $s(a+b)>s(b)+1+\ind_{b\ {\rm even}}$. If $b=0,1$ the only qualifying sum in range is $7$. For $b=2,3,4,5$ the only possible sum would be $15$, beyond the range. For $b=6,7$ the required value is at least five. Thus the two cases are
+\[
+           (b,a)=(1,6),\quad(0,7).
+\]
+Both have $t+a=8q+7$ and a loss of exactly one bit before including $B_p$. For $p=3$ this factor is one. For $p=4$ it is $7$ or $8$, so only the first digit sees four paths.
+
+Consequently for $r=6,7,8,9$ the two potential digits at $j=r+6,r+7$ are
+\[
+           P_{r-3,3}+P_{r-4,4},\qquad P_{r-3,3}\pmod2,             \tag{7}
+\]
+with nonexistent shapes zero. Using (2) for $r=6,8$ gives precisely the table for $j\le15$. We treat the second digit at $r=9$ next.
+
+\pg{6. Interpolation and the number 67}{interpolate}
+Use the scaled coordinate $t! E_j/2^{n-2}$. Divisibility by $2^{e_j}$ means a denominator with binary exponent at most
+\[
+    w(t)=s(t)+\ind_{t\ {\rm even}}=1+s(\lfloor t/2\rfloor).
+\]
+Let $t'=8q+8=t+\delta$. In these coordinates (3) subtracts linear interpolation from $t'$ and $t'+1$, with coefficients $\delta+1,-\delta$. These two earlier rows exist with indices at least 7. For the terms with $p\le2$ and for cycles we already have the bound $w(t)$ at $t$ and at most $s(q)+2$ at both interpolation points. All three bounds are at most $w(t)+\ind_{b<2}$.
+
+In (5) the scaled coefficient is, up to an odd unit, $2^{-s(t+a)}(p-1)!B_p(a)$. For $p=3,4$ it is affine in the row variable on its support. When $t+a\ge t'+1$ the interpolation cancels it exactly. Otherwise $t+a\le8q+8$ and the denominator exponent is at most $s(q)+2$. Among these remaining terms only $t+a=8q+7$ can reach exponent $s(q)+2$. This proves the required bound and identifies (7) as the only new contribution at that exponent from $p=3,4$ when $b<2$.
+
+\smh{Higher path counts.}
+For $p\ge5$ put
+\[
+   C=B_p(a)-(\delta+1)B_p(a-\delta)+\delta B_p(a-\delta-1).
+\]
+The valuation in $F_j$ is bounded below by
+\[
+       j-2+s(b)-s(a+b)+\nu_2((p-1)!C).                              \tag{8}
+\]
+A zero coefficient is harmless. For $j\ge73$ this is at least $j+1-\lfloor\log_2(j-9)\rfloor\ge68$, using $s(a+b)-s(b)\le s(a)$ and $a\le j-10$. For $16\le j\le72$, $a+b\le69$. To fall below $e_j-\ind_{b<2}$ one needs
+\[
+     s(a+b)>s(b)+\ind_{b\ {\rm even}}+\ind_{b<2}+\nu_2((p-1)!C).
+\]
+The first three terms sum to at least two, the factorial contributes at least three. The only possibility is $a+b=63$, $b\le5$, $p=5$ or $6$ and $C$ odd. For $p=5$ the quadratic gives $C=\delta(\delta+1)/2$, even at $b=4,5$. For $b\le3$ we have $j-5+s(b)\ge68-b+s(b)\ge67$. For $p=6$ use $r\ge12$ to get $j-5+s(b)\ge70-b+s(b)\ge67$ in all six cases. This proves (3) through precision 67.
+
+\pg{7. Translating a uniform group element}{translations}
+We prove sufficiency and count the conditional choices simultaneously. Use the unweighted lift $\Gg$ of Section 6 of \file{joint_bits.pdf}, with $\Phi$ denoting its graph record here. The first component is $1+\sum P_{i,p}x^iy^p$, the second is $\sum Z_i x^i$, truncated at $x$-degree $h+1$ modulo $2^h$. Multiply the first and add the second. Its weighted image $\ga$ determines the observations. Uniform measure on the lift projects to uniform measure on $\ga$, whose elements all have graph representatives under the stated size bound. The identities for actual records thus hold there.
+
+For the low parity expressions involving $P_{i,p}$, one can also use the lift directly. Every fixed lift element has a representative on some sufficiently large number of vertices, by replacing inverse powers by nonnegative powers and taking disjoint unions. Pad with isolated vertices to make the new order congruent to the original $n$ modulo $2^{h+2}$. The test involves only the coefficients of degree at most $h+1$ when their digits are needed. All the low parity identities, and (5) in any visible row, therefore hold on the formal lift. Equivalently the coefficients in the path expansion for fixed $j$ are integer polynomials in $n$.
+
+Write $g_T$ for the alternating product of $\Phi(B)$ over edge subsets of $T$ with exponents $(-1)^{|E(T)|-|B|}$. The tree lemma in Section 8 of \file{joint_bits.pdf} gives for $T_{i,p}$, $i\ge2p-1$, a first term $(-3)^{p-1}x^iy^p$. All other terms have degree at least $i$ and weight (degree plus path count) at least $i+p$. Set $L_i=T_{i,1}$ and $Y_i=T_{i,2}$. These are a path and a tree with one trivalent vertex.
+
+\smh{The ordinary steps.}
+For odd $n$, $g_{L_1}$ moves $b_3$ by $n-2$. For even $n$ use $g_{L_2}$, with step $-2$. For $j\ge4$, $g_{L_{j-1}}$ leaves all earlier observations fixed and changes $b_j$ by $(-2)^{j-2}$. To obtain the smaller step at $j\ge6$ with $j\equiv n\pmod2$, take $d=j-3$ and
+\[
+                     g_{Y_d}\,g_{L_{d+1}}^{-3}.                    \tag{9}
+\]
+It fixes through $b_{j-1}$ and changes $b_j$ by $3(-2)^d(n-j+1)$ modulo $2^{d+1}$. The two leading terms at weight $j-1$ cancel in row $j-1$. At weight $j$ the two-path contribution has twice the multiplier of the path contribution from the preceding weight. Cross terms with the starting record add weight at least two. These calculations give precisely the step $2^{e_j}$ up to odd factors, including (1).
+
+\pg{8. Choosing a pair of digits before the ordinary steps}{pair}
+A common digit may first be visible six rows after the shape that controls it. We choose such digits before exposing that shape's starting row. For $r\equiv n+1\pmod8$ put $n-r=8q+7$, $j_1=r+6$, $j_2=r+7$. At both rows $e=e_{j_1}=e_{j_2}=r+4$. The extra digit at position $e-1$, numbering from zero, is visible only for $h\ge e$.
+
+For $r\ge11$ choose the two raw digits of $E_{j_1}$ and $E_{j_2}$ at that position immediately before $b_r$. All lower digits have been determined by (3), since the two interpolation rows for either target are $r-1,r-2$. Consider two lift elements with identical $P$ of weight below $r$ and identical cycle terms. By (5) their two digit changes are exactly
+\[
+ \begin{pmatrix}1&1\\1&0\end{pmatrix}
+ \begin{pmatrix}
+   \Delta P_{r-3,3}\\
+   \Delta P_{r-4,4}
+ \end{pmatrix}\pmod 2 .                                            \tag{10}
+\]
+Indeed, for weight strictly above $r$ the contributing index $n-(i+p)$ lies in $[8q,8q+6]$, with at most $s(q)+2$ ones. For $p\ge3$ the factorial removes at least one, so these terms vanish modulo $2^e$. At weight $r$ the factorial removes at least three for $p\ge5$, and (7) applies to $p=3,4$. The one- and two-path terms vanish at this modulus.
+
+The tree products $g_{T_{r-4,4}}$ and $g_{T_{r-3,3}}$ fix all observations through $r-1$ and act transitively on the two bits. In the order four paths, then three paths, their changes of $P$ form a triangular matrix with odd diagonal. This follows from their degrees and the tree lemma. The condition $r\ge11$ guarantees both trees exist.
+
+Once these digits are chosen, (9) and the path steps for $b_r,b_{r+1},\ldots$ preserve them. The step at $r$ uses only a path since the parities of $r,n$ differ. Every later step starts in weight at least $r$ and degree at least $r-2$. None reaches the two coefficients in (10). A later pair is eight rows away, after both specified digits have appeared in the exposed observations. Thus these choices occur in disjoint stages.
+
+\pg{9. Initial choices before the five-cycle}{initial}
+For $r=6,7,8,9,10$ and $j=r+6,r+7$ the raw exceptional digits are given by (7), without earlier correction. In fact $a+b\le11$ here and, for $b=0,1$, the same binary calculation as in Section 5 leaves only the sum seven. This includes the rows $16,17$ used below. Choose only digits visible at precision $h$.
+
+\smh{At $r=6$.}
+Both digits are $\mu_3$, already fixed by shorter observations. There is no free choice. At $r=7$ use $g_{Y_4}g_{L_5}^{-3}$ after $b_6$. Equation (9) fixes through $b_6$ and the coefficient at $P_{4,3}$ changes by 5. This toggles both digits together. At $r=8$ use $g_{T_{5,3}}$ after $b_7$. Its change at $P_{5,3}$ is 9 and $\mu_4$ is already fixed. In each case later ordinary steps have degree too large to change these digits.
+
+\smh{At $r=10$.}
+The product $g_{T_{6,3}}$ starts at weight 9. Its change at $P_{6,4}$ is $-21$. Restore $b_9$ by a power of $g_{L_8}$, possible since the change is a multiple of $2^7$. The first term of $g_{T_{6,3}}$ at weight 9 is independent of the starting element. Now $g_{T_{7,3}}$ adjusts $P_{7,3}$ by 9 without changing $P_{6,4}$. The pair is free. No later ordinary step reaches degree 7 or less.
+
+\smh{Verifying the small coefficients.}
+For a tree or cycle $F$ with $i$ edges the coefficient of $P_{i,p}$ in $g_F$ can be computed by partitioning its edge set into $p$ paths and summing the linear coefficients of the chromatic polynomials of their intersection graphs. This is the squarefree argument of Section 8 in \file{joint_bits.pdf}, now without minimality. For the tree rows multiply the degree factors in Section 8 of \file{joint_bits.pdf}. On $C_5$ choose $p\ge2$ cuts in $\binom5p$ ways. The chromatic polynomial of the cycle of pieces has linear coefficient $(-1)^{p-1}(p-1)$, also valid for two pieces. The table is checked by alternating products in \file{cycle_checks.py}.
+\begin{center}
+\begin{tabular}{c|rrr}
+\toprule
+$F$&$P_{i,2}$&$P_{i,3}$&$P_{i,4}$\\\midrule
+$Y_4$&$-3$&$5$&$-2$\\
+$T_{6,3}$&0&9&$-21$\\
+$C_5$&$-10$&20&$-15$\\
+$L_5$&$-4$&6&$-4$\\\bottomrule
+\end{tabular}
+\end{center}
+Here $T_{6,3}$ is obtained from two adjacent trivalent vertices, each with two leaves, by subdividing a pendant edge. The remaining case $r=9$ needs the five-cycle.
+
+\pg{10. A five-cycle and the last two choices}{pentagon}
+Assume $8\mid n$ and $h\ge13$. At $r=9$ the two digits depend on $P_{6,3}$ and $P_{5,4}$. We will preserve $b_3,\ldots,b_8$ and toggle the second coefficient. Write $\alpha=n-11$ and start with
+\[
+             A=g_{C_5}\,g_{L_4}^{\,2}\,g_{L_5}^{\,\alpha}.
+\]
+The only cycle change is $\Delta Z_5=1$. At $b_5$ the change is $16-16=0$. At $D_6$ it is $-16(n-5)+96+16\alpha=0$ since the two $L_4$ products add $-6$ at $P_{4,2}$. Moreover $\Delta P_{5,4}$ is odd and $\Delta P_{5,2}$ even by the table and the even power of $g_{L_4}$. The degree-four changes in that power are even, so multiplying by the existing degree-one terms does not alter either parity.
+
+With $a=n-6$, the exact formula is
+\[
+ \begin{split}
+ E_7={}&-16a p_5-32p_6+32P_{5,2}+32a m_3-64P_{4,3}\\
+       &+16a(a+1)Z_5+64a Z_6+64Z_7 .
+ \end{split}
+\]
+Here $\Delta p_5=\alpha$, $\Delta p_6=0$, $\Delta m_3=0$. Thus the change is zero modulo 64 since $16a(a+1-\alpha)=96a$ is divisible by 64. Restore $b_7$ with an even power of $g_{L_6}$, whose step is $-32$. Equation (5) and the one-path terms give $E_8\equiv32p_6\bmod 64$ for $8\mid n$. The even power preserves this digit. A power of $g_{L_7}$ therefore restores $b_8$ without changing $P_{5,4}$.
+
+These corrections give a permutation of the lift. Indeed the corrections through weight 8 depend only on the original coefficients of weight at most 3, since $A$ starts at weight 5. They are unchanged by the procedure. Choose canonical exponents modulo the step orders on each such slice. Translation on that slice is bijective. Finally $g_{T_{6,3}}$ adjusts $P_{6,3}$ by 9 independently of $P_{5,4}$ and fixes $b_3,\ldots,b_8$. Later ordinary steps have degree at least 7. This completes the last case.
+
+\pg{11. Completing the proof and testing the next digit}{conclusion}
+\smh{Uniform choices.}
+Work in increasing $j$, inserting the advance choices just described before the corresponding $b_r$. Uniform measure on the lift is invariant under every fixed translation and under the slice permutations in Section 10. At an advance choice, the indicated bijections carry each possible digit pattern to the others, preserving the observations already fixed. Earlier pairs are then fully exposed. At an ordinary row the path step translates by the full $2^{j-2}$ step and, when needed, (9) exchanges its two cosets at step $2^{j-3}$. The operations preserve the advance choices still in force. For a row with a visible exceptional digit, that digit has already been prescribed or determined by the earlier rows. No division by an invisible bit is needed.
+
+It follows inductively that each choice has the same conditional mass as its alternatives. Every allowed record occurs with mass $2^{-N(n,h)}$ for a uniform lift, since the advance bits themselves are read from the record. The group realization, character estimate and orbit comparison in \file{joint_bits.pdf} now prove Theorem~\ref{th:law}.
+
+\smh{A failure of the unchanged interpolation rule.}
+Take $n=73+64k$, $k\ge0$, with exactly five disjoint negative edges. At $j=70$ one has $b=3$, $\delta=5$, and $e_{70}=68$. All shorter matching terms disappear under (3), while $P_{5,5}=1$. For $a=60$ the quadratic difference is $15$, so
+\[
+                 F_{70}=2^8\cdot360\cdot\fall{n-10}{60}.
+\]
+The 60 consecutive integers start at $64k+4$ and end at $64k+63$. They have the same binary valuations as $4,\ldots,63$, giving $8+3+(63-6)-(3-2)=67$. Thus (3) fails at precision 68 for arbitrarily large orders. This is a limit of the stated rule. A corrected higher-precision description could include further terms.
+
+\smh{Reproduction and attribution.}
+The proof uses the path expansion of Yuta Shibahara and the subsequent AI-assisted developments recorded in \file{../ORIGINS.md}. Earlier notes in \file{../atlas/output/pdf/} are \file{triangle.pdf} and \file{parity.pdf}. The independent checks in \file{cycle_checks.py} include signed cycles, small tree and cycle products, the 178,544 coefficient tests underlying (8) for $16\le j\le72$, and the five-edge examples. The inequalities in Section 6 do not rely on those tests.
+\reference{https://doi.org/10.5281/zenodo.25634127}{Y. Shibahara, public draft on negative cycle vectors.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf}{T. Zaslavsky, problems on negative and positive cycles, Section 7.2d.}
+\end{document}

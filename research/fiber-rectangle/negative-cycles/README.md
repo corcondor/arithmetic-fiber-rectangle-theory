@@ -19,6 +19,7 @@ HTML は保存してブラウザで開くと操作できます。公開した記
 | --- | --- | --- |
 | 次元、$h(t)$、量子力学、摂動論、算術の接点 | 指標直交性と基底を得る二段階、符号の演算子表示、縮退のある例、長方形の混合差分が現れる条件 | [着想の経緯](ORIGINS.md)・[頂点を基底にした模型](h_supplement/quantum.pdf)・[横磁場模型](ising/spin.pdf) |
 | Zaslavsky の問6.1・予想6.1 | 正だけ、負だけの追加例。固定した台グラフで独立等確率なら例外率は $2^{-a}$、両符号が高確率で出る必要十分条件はハミルトン閉路数の発散。三状態独立モデルでは主要指数も求めた | [日本語解説](hamilton/README.md)・[反例と頻度の証明](hamilton/frequency.pdf)・[偏った確率](hamilton/bias.pdf) |
+| 完全グラフで全長の下位 $h$ 桁を読む | 十分大きな $n$ で、法1024では $2^{49}$ 通り。法 $2^{67}$ までの必要十分条件、次の桁での反例、一般の精度での情報量の一次係数 $\kappa=0.799015793058\ldots$ と一致確率の摂動表示 | [日本語の要約](residues/README.md)・[情報量の証明13頁](residues/joint_bits.pdf)・[有限の法の証明11頁](residues/finite_law.pdf) |
 | 道への置き換えで二元体の次元に補正が出る条件 | 最小の11頂点では27例。3頂点連結のまま補正を任意の正の整数にでき、摂動で最初に差が現れる次数を $6,10,14,\ldots$ から選べる | [6本の閉路を手で足す](hamilton/turn_relations.md)・[証明17頁](hamilton/turn_relations.pdf)・[分類表](hamilton/marked_paths.txt) |
 | 予想6.1での同型類と切替同型類 | 各類を等確率に選んでも、正のハミルトン閉路の割合が $1/2$ に近づく必要十分条件は閉路数の発散。2因子数の上界、有限アーベル群への拡張と、三つの速さが出る例 | [三角柱で比べる](hamilton/orbit_signs.md)・[証明20頁](hamilton/orbit_signs.pdf)・[4頂点ブロックの環](hamilton/orbit_rings.txt) |
 | 予想6.1の例外の個数 | 原文のリスト外で、全て正の最小例は5頂点、全て負は6頂点。三状態を一様に選ぶと、ハミルトン閉路が全て同符号になる条件付き確率は $2^n(2/3)^{\binom n2}$ に漸近。ネックレスに限ると $8(n-2)2^{-n}$ に漸近 | [漸近個数の証明](hamilton/enumeration.pdf)・[全符号の検算](hamilton/small_exceptions.txt)・[8頂点まで](hamilton/exceptions.txt) |
