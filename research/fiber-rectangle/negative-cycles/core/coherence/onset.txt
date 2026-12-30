@@ -1,0 +1,11 @@
+g 0 YYYY=-512
+g 1 X=31744/105 XYY=-12032/15 XZZ=-256/5 YYYY=-512 YZ=-37376/315
+g 2 X=83968/105 XYY=-24064/15 XZZ=-512/5 YYYY=-512 YZ=-84992/315
+All Pauli supports on 13 spins, g=0 through 8. Polynomial interpolation OK.
+Top column projection, h 4 checks 9 OK
+Top column projection, h 6 checks 15 OK
+Top column projection, h 8 checks 21 OK
+Top column projection, h 10 checks 27 OK
+Top column projection, h 12 checks 33 OK
+Top column projection, h 14 checks 39 OK
+Top column projection, h 16 checks 45 OK

@@ -13,6 +13,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[時間発展と最適な観測](core/coherence/README.md)は `python -B check.py --coherence` を実行します。Python 標準ライブラリだけで、13スピンの全配置とパウリ積、準備と読み方ごとの成功率、4〜16行の最高次指標を調べます。
+
 [三つの等確率と振動子](core/finite/levels/README.md)は `python -B check.py --finite-levels` で検査します。最小格子、確率比、1変数のスペクトルと度数の検査は標準ライブラリを使用します。2変数の候補作成に NumPy と SciPy を使い、判定は整数演算で行います。
 
 [最低2準位の順序と局所三角形数](core/splitting/README.md)は `python -B check.py --splitting` で検査します。NumPy、python-flint を使います。13スピンの全対称性、強弱両端の余項と95区間の被覆、39スピンの必要な層、平均場の導関数を照合します。[第IX稿の訂正後の数値](core/finite/ninth/signed.txt)は `python -B core/finite/ninth/signed.py` で独立に得られます。

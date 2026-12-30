@@ -6,6 +6,7 @@
 
 | 読みたいところ | 英文原稿 | ソース |
 | --- | --- | --- |
+| [観測するスピンの個数と時間発展](coherence/README.md) | [時間の次数・測定・純度と復元](coherence/coherence.pdf) | [TeX](coherence/coherence.tex) |
 | [有限スピンの等確率と振動子のエネルギー](finite/levels/README.md) | [英文証明](finite/levels/finite_levels.pdf) | [TeX](finite/levels/finite_levels.tex) |
 | [頂点ごとの負三角形数と準位差の逆転](splitting/README.md) | [最低2準位の証明](splitting/splitting.pdf) | [TeX](splitting/splitting.tex) |
 | [横磁場、温度、経路の障壁](reversals/README.md) | [交点の証明](reversals/reversals.pdf) | [TeX](reversals/reversals.tex) |

@@ -4,6 +4,8 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**Real-time measurements.** [Reading a signed magnet in real time](core/coherence/coherence.pdf) gives exact short-time orders at every active support size. Without the transverse field, opposite coherences carry the entire difference. We give sharp success probabilities for different inputs and measurements, the reduced spectrum, the rectangle formula for purity and a one-time Walsh reconstruction criterion.
+
 **A finite magnet and a different oscillator.** [Three exact ties in a finite Ising magnet](core/finite/levels/finite_levels.pdf) classifies and minimizes the grids realizing the moment cubic. The discrete drift determines a reversible chain with Poisson equilibrium. An oscillator constructed from these rates gives sharp thresholds for excluding zero in one and several dimensions. Neither the distribution of the original primes nor the spectrum of the signed magnet is postulated by this construction.
 
 **First gaps and weighted triangles.** [When the larger tunnelling gap becomes smaller](core/splitting/splitting.pdf) locates a unique equality of the two gaps at $g=2.7932905194886613\ldots$. Both gaps stay positive. The first excited energies stay strictly ordered. Moments of the vertex counts of negative triangles recover the first cycle contrast. Weighting each vertex by its probability in the limiting one-spin state instead gives the leading high-field gap contrast for every even row count from four on. The [product-state correction](core/finite/ninth/signed.md) checks all thirteen eigenvector equations.

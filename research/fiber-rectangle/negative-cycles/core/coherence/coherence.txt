@@ -1,0 +1,8 @@
+Full 13-site energy lists checked. Identical Laurent polynomials 240 of 256
+packet 1 16 Newton sums OK, purity 97/1024
+packet -1 16 Newton sums OK, purity 65/1024
+pi/8. Product distance 1/4. Parity along (X+Y)/sqrt(2) contrast 1/2.
+Optimum in c 0.100554209153721368937924483563654942487443896370474856164110
+Product with joint measurement, distance 0.262909904571135445458125521855881847597388225836722070694322
+Equal-prior success 0.631454952285567722729062760927940923798694112918361035347161
+4 through 128 rows. Parity counts, second and absolute first moments OK.
