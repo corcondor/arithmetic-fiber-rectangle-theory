@@ -1,0 +1,392 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\usetikzlibrary{plotmarks}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Finite particle corrections for signed graphs}
+\newcommand{\longtitle}{Odd zeta values in the first finite-size correction}
+\hypersetup{pdftitle={Odd zeta values in the first finite-size correction},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}PART III  /  ADDENDUM}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{19.5}{24}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\R}{\widehat R}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lh}{\Lambda}
+\newcommand{\pg}[1]{\clearpage\pdfbookmark[1]{#1}{sec\thepage}\hd{#1}}
+\newcommand{\refpaper}{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/26c39f0b0a9a7411196ecca1ef1baba00cd7c10e/research/fiber-rectangle/negative-cycles/core/soliton.pdf}{Part III}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\begin{document}
+\pdfbookmark[0]{Odd zeta values in the first finite-size correction}{start}
+\intro{The first correction has two sources. Correlations in the internal particle coordinates give odd zeta values. The common column distribution contributes a second moment. Dividing the difference of the two tunnelling coefficients by their mean removes this second term for every admissible pair.}
+{\small\sffamily\color{dimc} A research note extending Yuta Shibahara's \refpaper\quad / \quad Derived and checked with AI}
+\hd{1\quad Two normalizations of the same gap data}
+Fix $h=2a\ge2$. For each odd $N>2h$ take two $h\times N$ sign tables $T,T'$ with all row sums $-1$. Their column multisets agree after deleting any one row, but differ in full. Use $\Delta u=u(T)-u(T')$. In the signed complete graph, row edges are negative, column edges positive and cross edges have signs $T_{ij}$. Write $b_j$ for the number of negative unoriented simple $j$-cycles. With $J>0$ and Pauli matrices $Z_i,X_i^{\rm spin}$, set
+\[
+ H/J=-\sum_{i<j}\sigma_{ij}Z_iZ_j-g\sum_i X_i^{\rm spin},
+ \qquad (E_1-E_0)/J=\gamma_N g^N+O_N(g^{N+1}).
+\]
+Take $g\downarrow0$ at each fixed graph first. Define $\bar\gamma_N=(\gamma_N(T)+\gamma_N(T'))/2$ and
+\[
+ A_N=\frac{N}{2^{N-1}(N-1)!},\qquad R_N=\frac{N^h\Delta\gamma_N}{A_N\Delta b_{3a}},
+ \qquad \R_N=\frac{N^h\Delta\gamma_N}{\bar\gamma_N\Delta b_{3a}}.
+\]
+Let $D(T)$ be the sum of Hamming distances over all unordered row pairs. Put
+$\nu_N=2(D(T)+D(T'))/((h-1)N)$ and $\lh=1+\log N$.
+\begin{theorem}\label{main}
+Uniformly over these pairs as $N\to\infty$ at fixed $h$,
+\[
+\boxed{\begin{aligned}
+ R_N&=L_h+\frac{K_h+L_h\zeta(2)\nu_N}{N}
+                 +O_h(\lh^{h+2}/N^2),\\
+ \R_N&=L_h+\frac{K_h}{N}+O_h(\lh^{h+2}/N^2).
+\end{aligned}}
+\]
+Here $L_h=(-1)^a4\zeta(2a)/(a-1)!$ and $K_h=(-1)^a4a\beta_a/(a-1)!$, with
+\[
+ B(z)=\frac{\tan(\pi z)}{\pi z},\quad
+ \beta_a=[z^{2a}]\B(z),\;
+ \B(z)=\frac{B(z)-1}{2}-z^2B(z)\left(1+2\sum_{r\ge1}r\zeta(2r+1)z^{2r}\right).
+\]
+\end{theorem}
+For $h=4$ this gives $L_4=4\zeta(4)$ and $K_4=48\zeta(4)-16\zeta(2)-16\zeta(3)$.
+The unadjusted slope $N(R_N-L_h)$ has a limit precisely when $\nu_N$ does.
+
+\hd{Guide to the argument}
+Sections 2 and 3 isolate two terms in the spin expansion. Sections 4--6 compute the first by separating shared spacings from repeated labels. Section 7 gives the constants and proves their sign. Sections 8 and 9 test two families whose original slopes differ.
+
+
+\pg{2\quad Inputs from the spin and cycle problems}
+For a uniformly chosen $s\in\{\pm1\}^h$ with $\sum_i s_i=0$, put
+\[
+ q_j=s\cdot T_{\cdot j},\qquad P_r=\sum_j q_j^r,\qquad
+ \delta=\Delta\sum_{j=1}^N\prod_{i=1}^h T_{ij}.
+\]
+Thus $P_1=0$ and $|q_j|\le h$. The difference in the multiplicities of a column $v$ is $2^{-h}\delta\prod_i v_i$. Indeed all characters supported on a proper subset of rows cancel. Hence $\delta\ne0$, $\Delta P_r=0$ for $r<h$ and $|\Delta P_r|\le h^r|\delta|$. At degree $h$, the monomials using every variable give
+\[
+ \Delta P_h=h!\delta\prod_i s_i=(-1)^a h!\delta .
+\]
+The two inputs from \refpaper, \S\S5 and 9, are the first cycle difference and the shortest flip paths. For a uniform permutation $\pi$, independent of $s$, set $S_t=\sum_{j\le t}q_{\pi(j)}$. Then
+\[
+ \Delta b_{3a}=\tfrac12(h-1)!(a-1)!\delta,\qquad
+ \frac{\gamma_N}{A_N}=\E_{s,\pi}\prod_{t=1}^{N-1}\frac{t(N-t)}{t(N-t)+S_t}.
+\]
+\hd{A single random spacing contributes to many labels}
+Take independent mean-one exponential variables $U_t$, $1\le t<N$. Label the ordered coordinates by $X_{\pi(i)}=X_{(i)}$ and write
+\[
+ X_{(i)}=\sum_t w_{it}U_t,\qquad w_{it}=
+ \begin{cases}1/t&i\le t,\\ -1/(N-t)&i>t.\end{cases}
+\]
+These are the centred relative positions of \refpaper, \S\S15--17. In particular
+\[
+ W=\sum_jq_j X_j,\qquad
+ \frac WN=\sum_t\frac{S_t U_t}{t(N-t)},\qquad
+ \frac{\gamma_N}{A_N}=\E_s\E e^{-W/N}.
+\]
+The inner expectation includes labels and spacings. Conditioning on rank gives $a_i(z)=\E e^{zX_{(i)}}=\prod_t(1-zw_{it})^{-1}$. Averaging over ranks gives
+\[
+ M_N(z)=\frac1N\sum_i a_i(z)=\prod_{t=1}^{N-1}(1-z^2/t^2)^{-1},
+ \qquad m(z)=\lim_N M_N(z)=\frac{\pi z}{\sin\pi z}.
+\]
+To see the product, multiply by its reciprocal. The average becomes $1/N$ times the coefficient of $u^{N-1}$ in $(1-u)^{z-1}(1-u)^{-z-1}$. The sine product now gives, through each fixed Taylor degree $p$,
+\[
+ \log m(z)=\sum_{j\ge1}\frac{\zeta(2j)}jz^{2j},\qquad
+ \log M_N(z)=\log m(z)-z^2/N+O_p(N^{-2}).
+\]
+Only the tail $\sum_{t\ge N}t^{-2}=1/N+O(N^{-2})$ enters at first order.
+
+\pg{3\quad Two degrees supply the entire correction}
+For $N\ge p$, let $c_{p,N}$ denote the coefficient of $P_p$ in $\E W^p$ as a symmetric polynomial in the charges. Work before setting $P_1=0$. Group the $p$ slots by equality of labels. For a partition into $k$ blocks, requiring distinct block labels in the charge sum gives the one-block inclusion-exclusion factor $(-1)^{k-1}(k-1)!$. This is the partition Möbius coefficient, obtained by taking the coefficient of $x$ in $x(x-1)\cdots(x-k+1)$. Ordering the blocks contributes $k!$ in the exponential generating function. Thus, to degree $p$,
+\[
+ C_N(z)=\sum_{k=1}^p\frac{(-1)^{k-1}}k\,\E\prod_{j=1}^k(e^{zX_j}-1),
+ \qquad [z^p]C_N(z)=c_{p,N}/p!.
+\]
+We prove in \S\S4--6 that, coefficientwise through fixed degree $p$,
+\[
+ C_N=\log m+\B/N+O_p(\lh^{p+2}/N^2). \tag{1}
+\]
+The same estimates give the independent-position limit with $O_p(1/N)$ error for every fixed mixed moment. By the finite partition expansion (\refpaper, \S20), each coefficient of a power-sum monomial in $\E W^p/p!$ therefore differs by $O_p(1/N)$ from its counterpart in
+\[
+ [u^p]\exp\left(\sum_{r\ge1}([z^r]\log m)\,P_r u^r\right).
+\]
+\smh{Degree $h$.} Only $P_h$ changes. Its contribution to $\Delta\gamma_N/A_N$ is $N^{-h}(-1)^a\delta\, [z^h]C_N$.
+
+\smh{Degree $h+2$.} Apart from a single $P_{h+2}$ with difference $O_h(|\delta|)$, only $P_hP_2$ can contribute. Its limiting coefficient is $\zeta(h)\zeta(2)/(a(1+\mathbf1_{h=2}))$. When $h=2$, the difference of squares cancels the factor two. For $h>2$ we have $P_2=P'_2$. As $\E_s s_i s_j=-1/(h-1)$ for $i\ne j$, each column with $c$ disagreeing row pairs contributes $4c/(h-1)$ to $\E_sP_2$. Thus $\E_s(P_2+P'_2)/2=N\nu_N$. The contribution is
+\[
+ \frac{(-1)^a\delta}{N^{h+1}}\frac{\zeta(h)}a\zeta(2)\nu_N
+ +O_h(|\delta|N^{-h-2}).
+\]
+\smh{All other degrees.} Odd moments vanish by reflection. For even $p\ge h+4$ through $2h+3$, telescoping each product gives $O_{p,h}(|\delta|N^{(p-h)/2})$ before division by $N^p$. One changed factor uses at least $h$ slots and each remaining factor uses at least two. All coefficients are bounded by the one-label transform and Hölder's inequality. Likewise $\E W^{4h+8}=O_h(N^{2h+4})$. Since $|S_t|\le h\min(t,N-t)$, we have $\E e^{2|W|/N}\le(1-4h/N)^{1-N}$ for $N>4h$. Cauchy--Schwarz bounds the Taylor remainder after $2h+3$ by $O_h(N^{-h-2})$.
+
+Divide by the cycle difference and use (1) at $p=h$. This gives the first formula. The quadratic term alone gives $\bar\gamma_N/A_N=1+\zeta(2)\nu_N/N+O_h(N^{-2})$ by the same bounds. Division yields the second formula.
+
+
+\pg{4\quad The effect of the shared spacings}
+In this section all identities in $z$ are through fixed degree $p$. Let $F(z)$ be the empirical transform of one random configuration. Define
+\[
+ F(z)=\frac1N\sum_i e^{zX_{(i)}},\qquad
+ D_t(z)=\sum_i w_{it}a_i(z),\qquad I_N(z)=\frac1N\sum_{t=1}^{N-1}D_t(z)^2 .
+\]
+The sum $D_t$ is the difference of two rank averages, one on each side of cut $t$. We claim for $2\le k\le p$ that
+\[
+ \E F^k=M_N^k+\binom{k}{2}M_N^{k-2}\frac{z^2}{N}I_N
+             +O_p(\lh^{p+2}/N^2). \tag{2}
+\]
+\smh{Proof.} Choose ranks $i_1,\ldots,i_k$ independently with replacement. At these ranks divide the joint transform by $\prod_j a_{i_j}(z)$. The logarithm of the quotient is
+\[
+ U=\sum_{d=2}^p\frac{z^d}{d}\sum_t
+ \left[\left(\sum_j w_{i_jt}\right)^d-\sum_j w_{i_jt}^d\right].
+\]
+Its quadratic part is $z^2\sum_{j<l}\sum_t w_{i_jt}w_{i_lt}$. In $\prod_j a_{i_j}\exp U$, averaging this term times the prefactor gives exactly the second term of (2).
+
+For a uniform rank $i$, write $e_i=\sum_t w_{it}^2$. The elementary estimates are
+\[
+ \E_i|w_{it}|=2/N,\quad
+ \E_i w_{it}^2=\frac{1/t+1/(N-t)}{N},\quad
+ e_i\le2\zeta(2),\quad \E_i e_i=O(\lh/N).
+\]
+Each mixed monomial of degree $d\ge3$ either contains a repeated rank variable and another independent one, or at least three distinct variables. In the former case its absolute expectation summed over $t$ is $O_p(\lh/N^2)$ by the first two estimates and $|w_{it}|\le1$. In the latter it is $O_p(N^{-2})$.
+
+Each coefficient of $U$ is uniformly bounded, since any two factors have absolute product summable in $t$ by Cauchy--Schwarz. For the product of two quadratic terms, each individual dot product satisfies
+\[
+ \left|\sum_t w_{i_jt}w_{i_lt}\right|^2\le e_{i_j}e_{i_l}
+ \quad(j\ne l).
+\]
+Its right hand side has mean $O(\lh^2/N^2)$. Cauchy--Schwarz also handles overlapping pairs. This controls all higher powers of $U$. The prefactor has coefficients $O_p(\lh^p)$ by $\sum_t |w_{it}|\le2(1+\log N)$. This proves (2). \hfill$\square$
+
+Different arguments $z_j$ give the same calculation with $z_j z_lD_t(z_j) D_t(z_l)$ in place of $z^2D_t(z)^2$. Once the mean squares of the coefficients of $D_t$ are bounded as below, the error from independent limiting positions is $O_p(1/N)$. Restricting to distinct ranks changes this by $O_p(1/N)$ by the collision estimate on the next page.
+
+\pg{5\quad Rank averages and sampling without replacement}
+Put $\ell(x)=\log((1-x)/x)$, $f(x)=e^{z\ell(x)}$, $Q(x)=x(1-x)$,
+\[
+ m=\int_0^1 f(x)\,\dd x=\frac{\pi z}{\sin\pi z},\quad
+ V(x)=\int_0^x(f(u)-m)\,\dd u,\qquad I(z)=\int_0^1\frac{V(x)^2}{Q(x)^2}\,\dd x .
+\]
+The beta integral gives the sine quotient. The difference of the two interval averages of $f$ at the cut $x$ is $V(x)/Q(x)$.
+\hd{Controlling the two ends of the rank list}
+Write $\mu_i=H_{N-i}-H_{i-1}$ with harmonic numbers $H_n$, $H_0=0$. For $1\le r\le p$ we have
+\[
+ \sum_i\left|[z^r]\left(a_i(z)-N\int_{(i-1)/N}^{i/N} f(x)\,\dd x\right)\right|
+       =O_r(\lh^r). \tag{3}
+\]
+Indeed $\log a_i=z\mu_i+\sum_{d\ge2} z^d\sum_t w_{it}^d/d$. Hence replacing $a_i$ by $e^{z\mu_i}$ costs $O_r(e_i\lh^{r-2})$ per rank for $r\ge2$ and zero for $r=1$. Sum using $\sum_i e_i=O(\lh)$. On interior cells the harmonic integral estimate gives $|\mu_i-\ell(x)|=O(1/\min(i,N+1-i))$. The difference of $r$th powers costs at most $O_r(\lh^{r-1})$ times this. The two outer cells cost $O_r(\lh^r)$ by rescaling the distance to the endpoint.
+
+At $x=t/N$ the error in the coefficient of $D_t$ is therefore $O_r(\lh^r(1/t+1/(N-t)))$. Each grid coefficient is $O_r(\lh^r)$. For $[z^r]V/Q$, bounds on the value and derivative are $O_r((1+|\log Q|)^r)$ and $O_r((1+|\log Q|)^r/Q)$ by the two interval averages. In particular the discrete mean squares are bounded. Integrating the derivative of the product over $[1/N,1-1/N]$ and adding the two end cells bounds the Riemann error. Together with (3) this gives $I_N=I+O_p(\lh^{p+1}/N)$.
+\hd{The correction for distinct labels}
+Equation (2) applied to the Taylor polynomial of $\log F$ at $1$ gives $\E\log F=\log M_N-z^2 I/(2Nm^2)+O_p(\lh^{p+2}/N^2)$. Put $G=F-1$, $H=F(2z)-2F(z)+1$. For $k\ge2$ exclusion of one equal pair of ranks and division by the probability of distinctness give
+\[
+ \E\prod_{j=1}^k(e^{zX_j}-1)
+ =\E G^k+\frac{\binom{k}{2}}N\E\big[G^{k-2}(G^2-H)\big]+O_p(N^{-2}).
+\]
+Two or more independent equality constraints cost $O_p(N^{-2})$ since conditioning on such equalities leaves each rank uniform. Hölder and $M_N$ bound all fixed moments. Replace $F$ by $m$ in the correction using (2) with mixed arguments. Summing the collision terms uses
+\[
+ \sum_{k\ge2}\frac{(-1)^{k-1}}k\binom k2 (m-1)^{k-2}=-\frac1{2m^2},
+ \qquad (m-1)^2-(m(2z)-2m+1)=m^2-m(2z).
+\]
+Combining with the one-particle tail gives (1) with
+\[
+ \B(z)=-z^2+\tfrac12(B(z)-1)-\frac{z^2 I(z)}{2m^2},\qquad B(z)=m(2z)/m^2. \tag{4}
+\]
+
+
+\pg{6\quad Evaluating the correlation integral}
+Use real $0<z<1/2$ first. Write $A(x)=V(x)+xm$, $m_2=m(2z)$ and define
+\[
+ C(z)=\int_0^1\int_0^1 f(x) f(y)|\ell(x)-\ell(y)|\,\dd x\,\dd y .
+\]
+As $\ell'=-1/Q$, integrate over the cut between $x$ and $y$. All unmarked integrals below run from $0$ to $1$. Expanding the result yields
+\[
+ C=2\int\frac{A(m-A)}Q
+   =2m^2+2m\int\frac{Q' V}Q-2\int\frac{V^2}Q .
+\]
+Since $(Q'/Q)'=2/Q-1/Q^2$, integration by parts gives
+\[
+ I=2\int \frac{V^2}Q+2\int\frac{Q' V(f-m)}Q.
+\]
+The boundary terms vanish since $V=O(x^{1-z})$ at $0$ and $V=O(1-x)$ at $1$. From $f'=-zf/Q$ we get $\int Q'f^k=kz\,m(kz)$ for $k=1,2$. Also $\int Vf=zm^2/2$ by $\int Af=m^2/2$ and $Q'=1-2x$. Consequently
+\[
+ \int\frac{Q'Vf}Q=\frac{1}{z}\int(-2Vf+Q'(f-m)f)=2(m_2-m^2),
+ \qquad I=4m_2-2m^2-C .
+\]
+\hd{A difference of two shifted reciprocal squares}
+In the variable $y=\ell(x)$ the density $f(x)|\dd x|$ becomes $p(y)\,\dd y$ with $p=(z-\partial_y)k$ and $k(y)=e^{zy}/(1+e^y)$. For $d>0$ the substitution $u=e^y$, partial fractions and the beta integral give
+\[
+ \begin{aligned}
+ J(d)&=\int_{\mathbb R} k(y)k(y-d)\,\dd y
+ =e^{-zd}\int_0^\infty\frac{u^{2z-1}\,\dd u}{(1+u)(1+ue^{-d})}\\
+ &=\frac{\pi}{\sin(2\pi z)}
+ \left(e^{-zd}-\frac{2\sinh(zd)}{e^d-1}\right).
+ \end{aligned}
+\]
+The autocorrelation of $p$ is $z^2J-J''$ by parts. Both $J$ and $J'$ decay exponentially, so
+\[
+ C=2z^2\int_0^\infty d\,J(d)\,\dd d-2J(0),\qquad
+ J(0)=\pi(1-2z)/\sin(2\pi z).
+\]
+Expand $(e^d-1)^{-1}$ geometrically and integrate each exponential with weight $d$. This is the step where the odd arguments enter.
+\[
+ \sum_{n\ge1}\left(\frac1{(n-z)^2}-\frac1{(n+z)^2}\right)
+   =4\sum_{r\ge1}r\zeta(2r+1)z^{2r-1}.
+\]
+Hence $C=2m_2(1-2\sum_{r\ge1}r\zeta(2r+1)z^{2r})$. Substitution into (4) proves Theorem~\ref{main}. Absolute convergence near the origin (dominated on $|z|\le r_0<1/2$ in the original integrals) justifies the Taylor identities.
+
+\pg{7\quad Which constants survive the reduction?}
+Writing $t_j=[z^{2j}]B(z)$, with $t_0=1$, gives the finite formula
+\[
+ \beta_a=\tfrac12t_a-t_{a-1}
+    -2\sum_{j=1}^{a-1}j\,\zeta(2j+1)t_{a-1-j},
+ \qquad (2j+1)t_j=\pi^2\sum_{i=0}^{j-1}t_i t_{j-1-i}\quad(j\ge1).
+\]
+The recurrence is the differential equation for the tangent. In particular $t_j\in\mathbb Q\pi^{2j}$. For $a\ge2$, the coefficient of $\zeta(2a-1)$ in this expression for $K_{2a}$ is $(-1)^{a+1}8a(a-1)/(a-1)!$. The first three cases are
+\[
+ \begin{aligned}
+ K_2&=4-4\zeta(2),\\
+ K_4&=48\zeta(4)-16\zeta(2)-16\zeta(3),\\
+ K_6&=-153\zeta(6)+72\zeta(4)+24\zeta(2)\zeta(3)+24\zeta(5).
+ \end{aligned}
+\]
+Products can be written using multiple zeta values. For example, splitting a double sum by $m>n$, $m<n$ and $m=n$ gives $\zeta(2)\zeta(3)=\zeta(2,3)+\zeta(3,2)+\zeta(5)$ with decreasing summation indices. At this order the whole answer reduces to single zeta values and products, treating $\nu_N$ as input. This says nothing about their algebraic independence or higher orders.
+\hd{A sign check valid for every even row count}
+In fact $\beta_1=\zeta(2)-1>0$ and $1-(3/2)^{1-2a}<\beta_a<1$ for $a\ge2$. To see this, let $\psi_1(z)=\sum_{n\ge0}(z+n)^{-2}$. Expanding at zero gives
+\[
+ \B=B\,U-\tfrac12,\qquad
+ U=\tfrac12-z^2-z/2+(z^3/2)(\psi_1(z)-\psi_1(1-z)).
+\]
+At each positive integer $n$ the residue of $\B$ is $-n^2/2$. At a positive half-integer $y$ it is $-U(y)/(\pi^2 y)$ with $U(1/2)=0$. The sine product gives $\psi_1(y)+\psi_1(1-y)=\pi^2$ there. Thus
+\[
+ c(y)=-2U(y)/(\pi^2y^3)=1-\big(2\psi_1(y)-2/y-1/y^2+1/y^3\big)/\pi^2.
+\]
+On the square $\max(|\Re z|,|\Im z|)=m+1/4$ for integer $m\to\infty$, the tangent and $\sum_{n\in\mathbb Z}|z-n|^{-2}$ are bounded. Hence $\B=O(m^2)$ and integration of $\B/z^{2a+1}$ gives, by pairing opposite poles,
+\[
+ \beta_a=\sum_{n\ge1}\big(n^{1-2a}-c(n+1/2)(n+1/2)^{1-2a}\big)\quad(a\ge2).
+\]
+The trapezoidal and integral bounds give $1/y+1/(2y^2)<\psi_1(y)<1/y+1/y^2$. Thus $y/(y+1/2)<c(y)<1$ for $y\ge3/2$, using $(2y+1)(1/y^2+1/y^3)<\pi^2$. Each summand lies between zero and $n^{1-2a}-(n+1)^{1-2a}$. Keep the first for the lower bound and telescope for the upper. Both $K_h$ and $L_h$ therefore have sign $(-1)^a$.
+
+
+
+\pg{8\quad A test that separates the two terms}
+Let $T_\pm$ contain each column with product $\pm1$ once, then one common all-minus column. Increase $N$ by adding the same opposite pairs $v,-v$ to both. Each deletion gives identical multisets and the row sums remain $-1$. Here $\delta=2^h$, so at four rows $\Delta b_6=48$ for every $N$. For a balanced $s$ the parity part has the same charge histogram for every choice of $s$ by row permutation. Each extra pair gives two zero charges for constant $v$, or $\{-2,2\}$ if only one entry of $v$ is negative. Averaging the two parity halves recovers the full cube. Thus
+\[
+ N\nu_N=h2^{h-1}+
+ \begin{cases}
+ 0&\text{constant pairs},\\
+ 4(N-2^{h-1}-1)&\text{one-minus pairs}.
+ \end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\definecolor{oxide}{HTML}{AC4825}
+\foreach \d/\tit in {0/{Original slope $N(R_N-L_4)$},8/{Relative slope $N(\widehat R_N-L_4)$}}{
+\begin{scope}[shift={(\d,0)}]
+\node[ink] at (3,4.18) {\tit};
+\foreach \x/\t in {0/33,1.16/65,2.32/129,3.48/257,4.64/513,5.8/1025}{
+\draw[dimc!25] (\x,0)--(\x,3.65);
+\node[below,dimc,font=\footnotesize] at (\x,0){\t};}
+\draw[dimc] (0,3.65)--(0,0)--(5.8,0);
+\node[font=\footnotesize,dimc] at (6.45,-.16){$N$};
+\end{scope}}
+\foreach \y in {10,20,30,40}{\node[left,dimc] at (0,\y*.08){\y};}
+\foreach \y in {6.5,7,7.5,8,8.5,9}{\node[left,dimc] at (8,{(\y-6.2)*1.25}){\y};}
+\draw[oxide,densely dashed] (0,2.79082)--(5.8,2.79082);
+\draw[jade,densely dashed] (0,.51197)--(5.8,.51197);
+\draw[ink,densely dashed] (8,.24957)--(13.8,.24957);
+\begin{scope}[y=.08cm,x=1.16cm]
+\draw[oxide,thick] plot[mark=triangle*,mark size=2.5pt] coordinates {(0,41.68261)(1,38.06260)(2,36.42393)(3,35.64268)(4,35.26107)(5,35.07245)};
+\draw[jade,thick] plot[mark=*,mark size=1.9pt] coordinates {(0,16.06649)(1,11.01760)(2,8.67037)(3,7.52728)(4,6.96176)(5,6.68031)};
+\end{scope}
+\begin{scope}[shift={(8,0)},y=1.25cm,x=1.16cm]
+\draw[oxide,thick] plot[mark=triangle*,mark size=2.5pt] coordinates {(0,2.54445)(1,1.34877)(2,.76954)(3,.48357)(4,.34137)(5,.27046)};
+\draw[jade,thick] plot[mark=*,mark size=1.9pt] coordinates {(0,2.25049)(1,1.17201)(2,.67341)(3,.43351)(4,.31584)(5,.25757)};
+\end{scope}
+\node[jade] at (2.4,-.85){$\bullet$ constant pairs};
+\node[oxide] at (7,-.85){$\blacktriangle$ one-minus pairs};
+\node[dimc] at (11.8,-.85){dashes give limits};
+\end{tikzpicture}
+\end{center}
+{\small\color{dimc}\textbf{Figure 1.} Both panels use the same finite path sums at $N=2^j+1$, $5\le j\le10$. The right panel expands the vertical scale. The limits are $6.399659698\ldots$ and $34.885265434\ldots$ on the left, and $6.399659698\ldots$ for both on the right.}
+\hd{An extraction formula for the four-row case}
+For every admissible sequence of four-row pairs, including sequences alternating between the two choices of $v$, Theorem~\ref{main} implies
+\[
+ \boxed{\displaystyle
+ \zeta(3)=3\zeta(4)-\zeta(2)-
+      \frac1{16}\lim_{N\to\infty} N\big(\R_N-4\zeta(4)\big).}
+\]
+For the parity examples $\,\R_N=N^4\Delta\gamma_N/(48\bar\gamma_N)$. This uses only a relative contrast and the first cycle difference. It is a limiting identity for model coefficients. Extracting a coefficient of order $g^N$ from a laboratory spectrum would be a separate problem.
+
+\pg{9\quad Reproducible numerical checks}
+\smh{Path sum.} In \texttt{finite\_dp.py} the state $c$ counts used charges. Write $t=\sum_x c_x$, $S=\sum_x x c_x$. Conditional on the last charge the average weight satisfies $f(0)=1$ and
+\[
+ f(c)=\frac{N-t}{t(N-t)+S}\sum_x c_x f(c-e_x)\quad(0<t<N).
+\]
+At $t=N$ the prefactor becomes $1/N$. All weights are positive, so rounding each step down and up in units of $10^{-55}$ encloses the exact ratio. The interval widths for both slopes are below $10^{-26}$ before decimal subtraction of the limit. The four-row interval at $N=9$ contains $3333935119161/246646400000$.
+\begin{center}\small
+\begin{tabular}{@{}rlrrrr@{}}
+\toprule
+$h$ & pairs & largest $N$ & raw slope & relative slope & extrapolated relative\\
+\midrule
+2 & constant & 65537 & $-2.580538$ & $-2.579877$ & $-2.579736267393$ \\
+4 & constant & 32769 & $6.408418$ & $6.401464$ & $6.399659698010$\\
+6 & constant & 4097  & $-5.563865$ & $-5.406898$ & $-5.384645125844$\\
+2 & one-minus & 1025 & $-46.012259$ & $-2.631347$ & $-2.579736267745$\\
+4 & one-minus & 1025 & $35.072447$ & $6.470457$ & $6.399659693507$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smh{An independent calculation of (1).} Expand the product in $C_N$. The binomial identity $\sum_{k=l}^p\binom{k}{l}/k=\binom{p}{l}/l$ gives
+\[
+ [z^p]C_N=\sum_{l=1}^p\frac{(-1)^{l-1}}l\binom pl
+       [z^p]\E\exp\left(z\sum_{j=1}^lX_j\right).
+\]
+In \texttt{cumulants.py}, mark $l$ random ranks without replacement. After $r$ marks in $t$ ranks, multiply the truncated series by $(1-z(r/t-(l-r)/(N-t)))^{-1}$ for $t<N$. The chance the next rank is marked is $(l-r)/(N-t)$. This calculation uses no sign tables. Rational arithmetic at $N=9,17$ agrees with the decimal implementation. At $p=2$ it gives $N H_{N-1}^{(2)}/(N-1)$, with $H_n^{(2)}=\sum_{j=1}^n j^{-2}$.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$h$ & $K_h$ (theory) & $\beta_a$ (theory) & extrapolated slope minus $\beta_a$\\
+\midrule
+2 & $-2.579736267393$ & $0.644934066848$ & $1.32\,10^{-21}$\\
+4 & $6.399659698010$ & $0.799957462251$ & $-5.11\,10^{-21}$\\
+6 & $-5.384645125843$ & $0.897440854307$ & $-7.84\,10^{-20}$\\
+8 & $2.534152671493$ & $0.950307251810$ & $-6.33\,10^{-19}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the slope is $N([z^h]C_N-\zeta(h)/a)$ for $N=257,\ldots,8193$ on the same dyadic grid. Both tables use polynomial interpolation in $1/N$ at zero on six points. These are diagnostics, without a certified extrapolation error. Run both scripts with Python 3.10+ and no optimization. The accompanying text files give the full logs.
+
+{\footnotesize\color{dimc}\textbf{Background.} \refpaper\ (cycle identity, spin reduction and units),
+\href{https://arxiv.org/abs/0807.2194}{Y. Castin, Internal structure of a quantum soliton}, NIST DLMF
+\href{https://dlmf.nist.gov/4.22}{\S4.22},
+\href{https://dlmf.nist.gov/5.12}{\S5.12},
+\href{https://dlmf.nist.gov/5.5}{\S5.5}
+(sine product, beta integral and reflection). The finite correction is derived here. No laboratory data enter these tests.}
+\end{document}
