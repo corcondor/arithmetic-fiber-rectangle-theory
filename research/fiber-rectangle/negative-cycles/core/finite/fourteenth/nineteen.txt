@@ -1,0 +1,10 @@
+p=19 t=0 equations OK
+state degree 27, first differences 6 5
+width 10 phases allowing simultaneous zero 360/360
+width 11 phases allowing simultaneous zero 45/360
+width 12 phases allowing simultaneous zero 0/360
+p=19 t=-1 equations OK
+state degree 33, first differences 13 17
+width 10 phases allowing simultaneous zero 360/360
+width 11 phases allowing simultaneous zero 18/360
+width 12 phases allowing simultaneous zero 0/360

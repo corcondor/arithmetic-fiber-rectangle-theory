@@ -30,6 +30,8 @@
 
 [四つの係数差は同時に消えるか](thirteenth/README.md) では $(p,r)=(5,3),(7,1)$ で全差が消えることを証明し、零点に必要な 24 個の素数をすべて 32000 超に強めた。素因子を制限した任意の大きさの $c$ を排除。11 進根の非整数性と全次数の非消滅は未解決。[図解 7 頁](thirteenth/proof.pdf) ｜ [モジュラー形式](thirteenth/trace.md)
 
+[二つの係数差と素数 41](fourteenth/README.md) では二差の同時消滅を $p^2\mid L_{2p+r}$ に帰着し、3 行を 10 万まで検証した。41 と虚二次体の関係を調べ、19 進の全層を加えて零点数の上界の指数を $3/7$ に改善した。全素数での排除、11 進根の非整数性、全次数非消滅は未証明。[図解 8 頁](fourteenth/notes.pdf)
+
 [元の反復括弧の零点の密度](density/README.md)では、どの位置から区間を取っても、区間長を大きくすると零点の割合が一様にゼロに近づくことを証明した。$121\nmid n(n+1)$ なら零点は正整数全体で高々10個。[英文証明](density/density.pdf) ｜ [二つの周期](density/jets.txt) ｜ [10個の候補の内訳](density/layers.txt)
 
 [各次数で深さの上限に届く偶数行の範囲](support/README.md) では $h\ge4r$ の全偶数を調べた。$(r,h)=(2,8),(3,12)$ の2例を除き、常に重み $h-r$、深さ $r$ の成分が残る。[英文証明](support/support.pdf) ｜ [整数係数表](support/grid.txt) ｜ [検出例](support/detect.txt)

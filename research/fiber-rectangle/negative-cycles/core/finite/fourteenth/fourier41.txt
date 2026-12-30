@@ -1,0 +1,10 @@
+a, v_(41^a), transformed coefficient, trace tau_a (mod 41^4)
+0 984 1 None
+1 259161 2671110 1541477
+2 998801 586670 1653612
+Dold congruences through index 300 comparisons 578
+transformed H and V checks, r=5,6: 158
+p, chi, two discrepancies, two twisted differences: 7 1 0 0 6 6
+p, chi, two discrepancies, two twisted differences: 11 -1 5 6 5 1
+p, chi, two discrepancies, two twisted differences: 41 1 26 1 40 7
+weight-two sign-twist comparisons 12

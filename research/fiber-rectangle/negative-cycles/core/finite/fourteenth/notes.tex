@@ -1,0 +1,363 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=186mm,paperheight=254mm,top=21mm,bottom=20mm,left=17mm,right=17mm,headheight=16pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 0.9pt
+\definecolor{ink}{HTML}{152D43}
+\definecolor{teal}{HTML}{006F72}
+\definecolor{rust}{HTML}{B24720}
+\definecolor{dim}{HTML}{445F73}
+\definecolor{pale}{HTML}{EBF5F4}
+\definecolor{grid}{HTML}{C5D4DC}
+\hypersetup{pdftitle={二つの係数差と素数 41},urlcolor=teal,linkcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\linespread{1.26}
+\renewcommand{\arraystretch}{1.18}\raggedbottom
+\newcommand\partnamex{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{teal}{算術繊維長方形理論}\quad 第III部}
+\fancyhead[R]{\small\sffamily\textcolor{dim}{\partnamex}}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}図解ゼミ\quad / \quad 二つの係数差と素数 41}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\pg}[2]{\clearpage\renewcommand\partnamex{#1}\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{ink}\fontsize{17}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}\large #1\par}\nopagebreak}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{\sffamily #1}}\endgroup\par}
+\newcounter{figx}
+\newcommand{\capx}[1]{\par\refstepcounter{figx}\begingroup\small\sffamily\textcolor{teal}{\bfseries 図\thefigx}\quad\textcolor{dim}{#1}\par\endgroup}
+\newenvironment{drawx}{\par\smallskip\begingroup\centering\begin{tikzpicture}[>=Stealth,font=\small]}{\end{tikzpicture}\par\endgroup}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/fourteenth/#1}{#2}}
+\begin{document}\color{ink}
+
+\pg{01　問題と結論}{二つの係数差は、整数のどの桁に現れるか}
+{\small 柴原勇太（corcondor）原案・着想。\quad 柴原勇太と AI の共同研究。\\
+2026 年 12 月 31 日　研究ノート第 14 稿　未査読・Lean 未形式化。}
+
+符号グラフのトンネル分裂を有限粒子数で調べると、補正に多重ゼータ値の候補が現れる。
+その深さを調べるために使う反復括弧を一つ固定する。
+\[
+ G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5,\qquad
+ L_1=1,\quad L_2=-36,\quad L_3=1728.
+\]
+\(L_m\) は切断の先頭係数を整数化した量で、行数 \(4m+2\)、重み \(3m+2\) の計算に使う。
+例えば \(m=3\) は 14 行、重み 11 に対応する。\(L_m\) 自体はエネルギーの値ではない。
+
+\sub{局所的な問い}
+\(p>32000\) を素数とし、ルジャンドル記号の積を
+\[
+ \chi(p)=\left(\frac p{167}\right)\left(\frac p{193}\right)
+\]
+と置く。\(\chi(p)=-1\) のとき、第 2 頁で定義する二つの差 \(\delta_1(p,1),\delta_2(p,1)\) の
+少なくとも一方は必ず非零だろうか。
+
+\key{今回証明した同値条件は、二差の同時消滅が \(p^2\mid L_{2p+1}\) と一致すること。
+符号に関係なく成立する。指定された全素数について、この整除を排除する証明は残る。}
+
+\begin{drawx}
+\foreach \x/\t/\y in {0/{$\delta_1\ne0$}/{$p\nmid L_{2p+1}$},4.9/{$\delta_1=0,\ \delta_2\ne0$}/{$p\parallel L_{2p+1}$},9.8/{$\delta_1=\delta_2=0$}/{$p^2\mid L_{2p+1}$}}{
+\node[fill=pale,minimum width=4.35cm,minimum height=9mm] at (\x,1.55){\t};
+\draw[teal,thick,<->] (\x,1.02)--(\x,.34);
+\node at (\x,0){\y};}
+\end{drawx}
+\capx{元の整数を下から 2 桁まで \(p\) 進表示すると、三つの場合を区別できる。}
+
+\sub{整数零点への帰結}
+\(r=1\) の全素数での排除ができれば、奇数添字と 11 進根の非負整数候補が消える。
+偶数添字には \(r=2\) の排除でも十分である。今回は \(r=1,2,3\) を10 万以下のすべての素数 \(p\ge5\) で検査した。
+
+\small\src{../fourth/intervals.md}{整数化の定義}\quad
+\src{sampling.md}{付値の証明}\quad \src{scan.md}{全体への帰結}\quad
+\src{verify.txt}{検算記録}\par
+
+\pg{02　局所方程式}{係数のずれを測る三次元の接続}
+形式的なべき級数では、\([x^n]\) は \(x^n\) の係数を取り出す記号である。
+\(D=x\,d/dx,\ f(r)=2r^2(r+1),\ \phi_r(z)=(f(r-z)-f(r))/z\) と置く。
+\[
+\begin{aligned}
+ W&=x+W^2W'-2xW(WW')',\quad W(0)=0,\qquad K=W^3/x^2,\\
+ U&=K\{1+\phi_r(D+f(r)U)U\},\\
+ \delta_j(p,r)&=[x^{jp}]U-[x^j]U\pmod p .
+\end{aligned}
+\]
+\(D+f(r)U\) は微分作用素と乗算作用素の和である。方程式は次数の低い側から解ける。
+\(p\ge5,\ 1\le r\le p-2\) なら \(f(r)\ne0\bmod p\)。
+
+\sub{なぜ \(p\) 倍の添字を比べるか}
+\(M=f(r)U,\ T=D-M\) とする。標数 \(p\) では \(D^p=D\)。積の微分則を \(p\) 回使うと
+\[
+ T^p-T=M-D^{p-1}M-M^p=f(r)\sum_{j\ge1}\delta_j x^{jp}.
+\]
+\(D^{p-1}\) が \(p\) の倍数でない次数を拾い、\(M^p\) が添字を \(p\) 倍にする。
+
+\sub{曲率の行列式}
+\(s=1/u,\ \partial=d/du,\ \rho=sa(s^2)\) とし、\(\partial^2\rho=2\rho(1-u\rho)\)、
+\(a(0)=1\) を課す。\(x=\rho^2,\ W=-\partial\rho\) で、前稿の接続は
+\[
+ \nabla=\partial-
+ \begin{pmatrix}0&1/a&0\\0&s&a\\-4rsa&-2&0\end{pmatrix},
+ \qquad\Psi_r=\nabla^p .
+\]
+\(\partial^p=0\) なので \(\Psi_r\) は行列となる。最初の非零差を第 \(j\) 項とすると、
+\[
+ \det\Psi_r=4f(r)\delta_j\,s^{(2j+1)p}+O(s^{(2j+3)p}).
+\]
+\key{行列式の位数が \(3p\) なら第一の差が非零、\(5p\) なら第二で初めて非零。
+\(7p\) 以上なら二差はともに零。恒等的な零の位数は無限大とする。}
+\small\src{../thirteenth/curvature.md}{前稿の作用素分解・座標変換・行列式の証明}\par
+
+\pg{03　整数による判定}{一つの整数で二つの差を読む証明}
+ここでは \(r=1,\ m=2p+1\) を扱う。第 2 頁の \(r\) を \(m\) に替えた級数を \(U_m\) とし、
+\(N_i=f(m)[x^i]U_m\) と置く。法 \(p\) で \(N_{ip}-N_i\equiv4\delta_i(p,1)\)。
+整数化公式の指数部分から分母を集めると
+\[
+ \frac{L_m}{4^{m-1}(m-1)!(m+1)}
+ =[x^{2p+1}]B(x)\exp\big(R_1x^p+R_2x^{2p}\big),
+ \qquad R_i=\frac{N_{ip}-N_i}{ip}\quad(i=1,2).
+\]
+ここで \(B\in x\mathbb Z_p[[x]]\)、\([x]B\equiv1/2\pmod p\)。
+実際、\(p\nmid d\) の項を
+\(\mathcal A(x^d)^{N_d/d}\) にまとめる。次の積の各指数は \(p\) 進整数だから
+\(\mathcal A\) の全係数も \(p\) 進整数になる。
+\[
+ \mathcal A(X)=\exp\left(\sum_{h\ge0}\frac{X^{p^h}}{p^h}\right)
+  =\prod_{p\nmid d}(1-X^d)^{-\mu(d)/d}.
+\]
+\(b_i=[x^i]B\) と置く。残る指数を展開すれば必要な係数は四項しかない。
+\[
+ b_{2p+1}+b_{p+1}R_1+b_1R_2+b_1R_1^2/2.
+\]
+
+\sub{第 1 桁}
+\(C=4^{2p}(2p)!(2p+2)\) と置く。Wilson の定理と Fermat の小定理から
+\(C/p^2\equiv16\cdot2\cdot2=64\pmod p\)。
+\(C\) を掛けると、法 \(p\) で残りうるのは最後の項だけである。
+\[
+ L_{2p+1}\equiv64\cdot\tfrac12\cdot(4\delta_1)^2/2
+                 =256\delta_1^2\pmod p .
+\]
+
+\sub{第 2 桁}
+\(\delta_1=0\) なら \(R_1\) は整で、\(pR_2\equiv2\delta_2\)。従って
+\[
+ \boxed{ L_{2p+1}/p\equiv64\delta_2\pmod p. }
+\]
+どちらの定数も単元だから、\(p^2\mid L_{2p+1}\) と二差の同時消滅は同値である。
+
+\sub{添字を変えても成り立つこと}
+\(m=r+ap,\ p\nmid L_r\) とし、最初の非零差が第 \(j\le(p-1)/2\) 項で
+\(j\mid a\) なら、\(t=a/j\) と置いて
+\[
+ \nu_p(L_m)=\nu_p((m-1)!)-t-\nu_p(t!).
+\]
+\src{sampling.md}{任意の倍数を扱う証明}では
+\(p\nmid L_r\) の下で最小付値の項の一意性を示す。
+
+\pg{04　モジュラー形式}{二次指標をフーリエ係数に組み込む}
+\(q=e^{2\pi i\tau}\)、\(\Theta=q\,d/dq\)、\(j\) をモジュラー不変量とする。
+前稿の格子多項式から、重さ 2 の有理型モジュラー形式が得られる。
+\[
+ V=-\frac{\Theta j}{j-1728}=\frac{E_4^2}{E_6}=\sum v_nq^n,
+ \qquad H_m=L_m V-\Theta A_m(j).
+\]
+\(H_m\) は元の反復括弧の格子から構成できる。微分された項では \(q^n\) の係数に
+\(n\) が掛かる。\(m=2p+r,\ 1\le r\le p-2\) の場合、原始関数の分母が失う精度は高々
+2 桁である。実際、\src{../thirteenth/trace.md}{前稿の次数評価}で分母に現れる正整数は \(p^3\) 未満となる。従って
+\[
+ [q^{p^e}]H_m\equiv L_m v_{p^e}\pmod{p^{e-2}}\qquad(e\ge3).
+\]
+\(p>32000\) なら \(v_{p^e}\equiv984\not\equiv0\bmod p\)。ここまでなら \(e=4\) でよい。
+
+\sub{指数を一つ増やす理由}
+\(B^\chi=\sum_n\chi(n)[q^n]B\cdot q^n\) と定義し、
+\[
+ J_m=\tfrac12(H_m-H_m^\chi+V+V^\chi)
+\]
+を作る。二次指標による捻りは有理平行移動の有限和で、レベル \(32231^2\) で扱える。
+\(\chi(p^4)=1\) だが \(\chi(p^5)=\chi(p)\) なので、次の二つに分かれる。
+\begin{drawx}
+\node[fill=pale,minimum width=3.1cm,minimum height=9mm] (j) at (0,0){$[q^{p^5}]J_m$};
+\node[anchor=west] (h) at (6,.75){$[q^{p^5}]H_m\equiv L_m v_{p^5}\pmod {p^2}$};
+\node[anchor=west] (v) at (6,-.75){$v_{p^5}\not\equiv0\pmod p$};
+\draw[teal,thick,->] (j.east)-- node[above,sloped]{$\chi(p)=-1$}(h.west);
+\draw[dim,thick,->] (j.east)-- node[below,sloped]{$\chi(p)=+1$}(v.west);
+\end{drawx}
+\capx{負の符号の素数だけに、元の整数の整除条件を課す。}
+\key{\(p>32000,\ p\nmid L_r\) のとき、\([q^{p^5}]J_{2p+r}\equiv0\bmod p^2\) は
+\(\chi(p)=-1\) と \(\operatorname{ord}_s\det\Psi_r\ge7p\) の同時成立と同値である。}
+形式自体が \(p\) とともに変わり、極も許す。これが全素数で非零となる根拠はまだない。
+\src{sampling.md}{係数判定の証明}
+\sub{四つの差を比べる場合}
+添字を \(m=r+12p\) に変える。12 は 1 から 4 の最小公倍数である。
+\(1\le r\le24,\ p>32000,\ p\nmid L_r\) のとき、最初の非零差の位置が
+\(1,2,3,4\) なら、前頁の式から \(L_m\) の付値は順に \(0,6,8,9\)。
+最初の四差が消えることと、付値が 10 以上になることが同値である。
+
+\pg{05　虚二次体と 41}{41 が現れる二つの計算}
+\sub{正方格子と \(j(i)=1728\)}
+\(V\) の最初の正次数の係数は \(v_1=j(i)-744=984=24\cdot41\)。
+\(\mathbb Z[i]\) で \(41=(5+4i)(5-4i)\) と分解する。指数 \(41^a\) の部分格子を
+乗数環の導手 \(41^b\) ごとに分類すると、
+\[
+ v_{41^a}=(a+1)984+2\sum_{b=1}^a(a-b+1)\tau_b .
+\]
+\(\tau_b\) はその導手の各格子類で \(j-744\) を足したもの。\(b=1\) では 20 類ある。
+さらに \( (q(j-1728))^{1/24}\) の整数係数の積表示を対数微分すれば
+\(v_{41^a}\equiv v_{41^{a-1}}\bmod 24\cdot41^a\) が従う。
+\(v_{41}\equiv287\bmod41^2\) を用いれば
+\[
+ \boxed{\nu_{41}(v_{41^a})=1\quad (a\ge0).}
+\]
+\(v_2=574488\)、\(3503v_1-6v_2=24\) より、重さ 2 の Hecke 作用素で
+\((3503I-6T_2)V/24\) を作ると、すべての素数のべきで係数が単元になる。
+
+\sub{符号が指定する体 \(K=\mathbb Q(\sqrt{-32231})\)}
+平方剰余の相互法則で \(\chi(p)=(-32231/p)\)。\(\chi(p)=-1\) は惰性を表す。
+\(\omega=(1+\sqrt{-32231})/2\) の方程式 \(T^2-T+8058=0\) は法 41 で
+\(18,24\) の二根を持つ。\(\mathfrak p=(41,\omega-18)\) と置く。
+\begin{center}
+\begin{tabular}{c c c c c}
+\toprule
+べき \(k\)&1&22&121&242\\
+\midrule
+\(\mathfrak p^k\) の被約形式 &\((41,35,204)\)&\((31,3,260)\)&\((90,13,90)\)&\((1,1,8058)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+判別式を固定して被約形式を列挙すると 242 個。最後の列だけが主類で、
+\(242/2=121,\ 242/11=22\) だから
+\(\mathrm{Cl}(K)=\langle[\mathfrak p]\rangle\simeq\mathbb Z/242\mathbb Z\)。
+\key{41 は二つの体で分解する。指定条件の負符号の集合には入らない。}
+別の判別式 \(-311\) でも同じ 3 行への十分条件を作れる。その体の類数は 19 で、
+41 は惰性になる。従って、どの二次指標を選んでも 41 が生成元になるわけではない。
+
+\small\src{fourier41.md}{正方格子のトレース}\quad
+\src{fields41.md}{イデアル類の計算}\quad\src{fields41.py}{全列挙コード}\par
+
+\pg{06　11 進根と反復括弧}{どの結論まで、何が必要か}
+\sub{重さ 1 の CM 形式に現れる 11}
+前頁の生成元を原始 \(121\) 乗根 \(\zeta\) に送る類群指標 \(\psi\) を取る。非零整イデアルを
+ノルムごとに足したテータ級数 \(f_\psi=\sum_{\mathfrak a}\psi([\mathfrak a])q^{N\mathfrak a}\)
+は重さ 1 の CM 固有形式である。惰性素数ではノルム \(p\) のイデアルが存在せず
+\(a_p=0\)。分解素数では \(a_p=\zeta^k+\zeta^{-k}\ne0\) である。
+\[
+ a_{11}=0,\qquad a_{41}=\zeta+\zeta^{-1},\quad
+ \nu_{11}(a_{41}-2)=\nu_{11}((\zeta-1)^2/\zeta)=1/55.
+\]
+最後の等式は \(\Phi_{121}(1+X)\) が 11 で Eisenstein となることによる。
+この 11 進合同が、次の別の関数の根を決めることは示されていない。
+
+\sub{仮に \(L_m=0\) と置く}
+既証の範囲から \(m>10^{740}\)。素数 \(167,193\) のそれぞれで \(m\equiv0,-1\) の
+いずれかである。\(1,2,3,4\) は両方で平方剰余、\(-1\) の符号だけが逆なので
+\(\chi(m-r)=-1\) が \(r=1,2,3\) すべてで成り立つ。
+\begin{drawx}
+\foreach \x/\r/\lab in {0/1/奇数,4.8/2/偶数,9.6/3/奇数}{
+\node[fill=pale,minimum width=4.15cm,minimum height=8mm] at (\x,1.7){$p_{\r}\mid m-\r$};
+\draw[teal,thick,->] (\x,1.2)--node[right,font=\footnotesize]{$m$ が\lab}(\x,.35);
+\node at (\x,0){$p_{\r}^2\mid L_{2p_{\r}+\r}$};}
+\end{drawx}
+\capx{各差に奇数乗で現れる惰性素数を一つ選ぶ。どの二つも異なる。下段は同じ偶奇の場合。}
+
+\(a=(m-r)/p_r\) とする。第一の差が非零なら付値公式で \(L_m\ne0\)。
+\(a\) が偶数なら第二の差まで同様に排除できる。小素数の例外を個別に処理すると、
+三つの \(p_r\) はすべて 10 万を超える。
+\key{\(F_{17}(t)\equiv7+5t\bmod11\) の唯一の 11 進根を \(\alpha\) とする。
+\(\alpha\) が非負整数なら \(m=17+22\alpha\) は奇数零点となる。
+\(r=1\) の一様排除でこの可能性は消える。負の整数についてはこの推論は使えない。}
+\small\src{../eleventh/exception.md}{補間関数}\quad\src{characters.md}{他の体による判定}\quad\src{scan.md}{各素数の必要条件}\par
+
+\pg{07　検証と残る問題}{有限検査と無限範囲の結果を分ける}
+\sub{整数演算による検査}
+各素数について \(r=1,2,3\) の第一の差を求め、零の場合だけ第二の差を計算した。
+個数は三つの行の合計である。
+\begin{center}
+\begin{tabular}{l r r r r}
+\toprule
+範囲と符号 & 素数 & 組 & \(\delta_1=0\) & 二差とも零\\
+\midrule
+\(5\le p\le32000\)　全体&3430&10290&7&2\\
+\(32000<p\le10^5,\ \chi=-1\)&3014&9042&0&0\\
+\(32000<p\le10^5,\ \chi=+1\)&3146&9438&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+同時消滅は \((p,r)=(5,3),(7,1)\) だけで、いずれも \(\chi=+1\)。
+\((9043,1)\) では第一の差が消え、第二は 7134。元の整数の独立計算で
+\(L_{18087}\equiv9043\cdot4426\bmod9043^2\)、
+\(4426\equiv64\cdot7134\bmod9043\) を得た。
+また \(p=32027\) では \(L_{64055}\equiv128895062\bmod p^2\) で、
+法 \(p\) で \(18414\equiv256\cdot29558^2\) となった。
+
+\sub{零点の個数について証明できたこと}
+\(Z(X)=\#\{1\le m\le X:L_m=0\}\) と置く。19 進の二つの系列に対し、各 360 通りの
+アフィン部分空間を計算した。最初の 12 座標に射影すると、どの空間も原点を含まない。
+これで 19 の任意の正の付値層を扱える。
+\[
+ Z(X)\ll Y\log(2Y)+X/Y^{4/3}+1.
+\]
+第一項は \(p=11,13,17,19\) のいずれかで
+\(\nu_p(m(m+1))\le\lfloor(\log_p Y)/3\rfloor\) となる層の補間から得る。
+残る層では 4 素数の合同条件を合わせた法が \(Y^{4/3}\) 以上になる。
+\(Y=(X/\log(2X))^{3/7}\) とすれば
+\[
+ \boxed{Z(X)=O\big(X^{3/7}(\log(2X))^{4/7}\big).}
+\]
+\key{孤立した零点の有無は残る。全次数非消滅と 11 進根の非整数性は未証明。
+本稿の検査は数論的な厳密計算であり、物理実験の測定値は含まない。}
+\small\src{nineteen.md}{上界の証明}\quad\src{verify.txt}{検算値}\quad\src{reproduce.sh}{再現手順}\quad\src{README.md}{全資料と参考文献への入口}\par
+
+\pg{08　41 を直接使う}{整数零点が強制する法 41 の平方剰余}
+最後に、元の整数列から 41 の役割を直接取り出す。先頭の整数と第一の差を
+各剰余で調べ、素数刻みの漸化式を使うと、仮に \(L_m=0\) なら次の表を得る。
+\begin{center}
+\begin{tabular}{c c c c}
+\toprule
+素数 \(\ell\) & \(m\bmod\ell\) の候補 & \(m-1\) の候補 & \(\left(\frac{m-1}{\ell}\right)\) \\
+\midrule
+41 & \(-1,0,22,38\) & \(-2,-1,21,37\)& \(+1\)\\
+127& \(-1,0\) & \(-2,-1\)& \(-1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+法 41 での四つの平方根は順に \(11,9,12,18\) と取れる。127 では \(-1\) が非平方、
+2 が平方なので両方とも非平方になる。従って
+\[
+ \eta(m-1)=-1,\quad
+ \eta(n)=\left(\frac n{41}\right)\left(\frac n{127}\right)
+         =\left(\frac{-5207}n\right).
+\]
+\sub{判別式 \(-5207\) を使う}
+この虚二次体の類数は 56。41 は分岐し、\(2,3,7,9043\) は分解する。
+第 7 頁の検査で \(r=1\) の第一の差が消えるのは 7 と 9043 だけなので、
+\(m-1\) にはこの体でも 10 万を超える惰性素因子が奇数乗で現れる。
+
+\sub{11 進根に戻る}
+法 41 の例外 \(22,38\) では第二の差が順に \(27,17\)。いずれも偶数添字は排除できる。
+\(m=r+41(1+2T)\) に対する補間関数の法 41 での値を調べる。
+\begin{center}
+\begin{tabular}{c c c c}
+\toprule
+\(r\) & 零に必要な式 & \(T\bmod41\) & \(m\bmod1681\) \\
+\midrule
+22&\(7+19T\equiv0\)&32&1006\\
+38&\(26+10T\equiv0\)&22&202\\
+\bottomrule
+\end{tabular}
+\end{center}
+\(\alpha\) が通常の非負整数なら \(m=17+22\alpha\) を代入できる。
+\[
+ \boxed{\alpha\equiv16,29\pmod{41}
+ \quad\text{または}\quad\alpha\equiv427,1613\pmod{1681}.}
+\]
+\key{法 1681 の候補は 84 個。一般の 11 進整数には法 41 の剰余を定義できない。
+任意の有限桁とこの条件は中国剰余定理で両立する。}
+\small\src{branch41.md}{証明と二つの指標の組合せ}\quad\src{branch41.py}{独立検算}\quad
+\src{branch41.txt}{計算記録}\par
+\end{document}

@@ -135,6 +135,8 @@ $$
 
 [四つの係数差は同時に消えるか](finite/thirteenth/README.md) では $(p,r)=(5,3),(7,1)$ で全差が消えることを証明し、零点に必要な 24 個の素数をすべて 32000 超に強めた。素因子を制限した任意の大きさの $c$ を排除。11 進根の非整数性と全次数の非消滅は未解決。[図解 7 頁](finite/thirteenth/proof.pdf) ｜ [モジュラー形式](finite/thirteenth/trace.md)
 
+[二つの係数差と素数 41](finite/fourteenth/README.md) では二差の同時消滅を $p^2\mid L_{2p+r}$ に帰着し、3 行を 10 万まで検証した。41 と虚二次体の関係を調べ、19 進の全層を加えて零点数の上界の指数を $3/7$ に改善した。全素数での排除、11 進根の非整数性、全次数非消滅は未証明。[図解 8 頁](finite/fourteenth/notes.pdf)
+
 [元の反復括弧の零点](finite/density/README.md)は、長さ $X$ のどの区間でも $O(X^{3/4}(\log(2X))^{1/4})$ 個以下です。零点の上バナッハ密度はゼロで、$121\nmid n(n+1)$ なら正整数全体で高々10個です。素数の分布予想を仮定しません。全次数での非消滅は未解決です。[英文証明](finite/density/density.pdf) ｜ [法121の検算](finite/density/layers.txt)
 
 [全偶数行への拡張](finite/support/README.md)では $h=4r+2s$、$s\ge0$ の範囲を一つの方法で扱います。深さ9で先頭の評価が消える元を使い、一次変分で深さを9ずつ上げます。例外は $(r,h)=(2,8),(3,12)$ のみです。[英文証明](finite/support/support.pdf) ｜ [16行での比較](finite/support/support.pdf#page=10)
