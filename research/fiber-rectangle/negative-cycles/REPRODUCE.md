@@ -13,6 +13,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[閉歩道とエネルギーのモーメント](core/spectrum/moments.md)は `python -B check.py --spectrum --trace-moments` で検算します。五つの開始長、混合比の上下限と最高準位の最小値を整数と有理数で調べます。
+
 [最少 48 辺のグラフ](core/spectrum/README.md)は `python -B check.py --spectrum` で検算します。標準ライブラリで区間の重み、円周上の誤差、実根の個数、原始閉歩道の合同式を調べます。
 
 [8 項と 242 項の CM 和](core/ordering/orbits.md)は `python -B check.py --cm-orbits` を使います。5 個の類多項式を整数区間で再構成し、第 15 稿の 242 項の和の整数係数を入力に使って各桁を検算します。

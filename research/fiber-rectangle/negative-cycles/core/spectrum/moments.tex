@@ -1,0 +1,707 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Closed walks and energy moments}
+\newcommand{\longtitle}{Which closed walks can be energy moments?}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={Which closed walks can be energy moments?},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}THE THRESHOLD AT ORDER 48}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.112}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\uu}{u_{\rm A}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\atanh}{arctanh}
+\DeclareMathOperator{\sign}{sgn}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dg}{\delta}
+\newcommand{\dd}{\Delta}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\ts}{\tau}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\bk}[1]{\langle#1\rangle}
+\newcommand{\ex}{\mathrm e}
+\newcommand{\id}{\mathbf1}
+\newcommand{\ch}{\mathcal E}
+\newcommand{\op}{\mathcal O}
+\newcommand{\herm}{\mathrm h}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\iii}{\mathrm i}
+\newcommand{\pmom}{\mathcal M}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\wh}{\widehat}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\mK}{\mathfrak k}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\logg}{\operatorname{log}}
+\newcommand{\tco}{\mathcal T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\rw}{\mathcal W}
+\newcommand{\vS}{V_{\square}}
+\newcommand{\vT}{V_{\triangle}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\HHr}{\mathcal H_r}
+\newcommand{\rR}{\mathcal R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\qh}{q_{\rm H}}
+\newcommand{\bh}{\beta_{\rm H}}
+\newcommand{\Te}{\mathcal E}
+\newcommand{\OQ}{\mathscr O}
+\newcommand{\Delt}{\Delta}
+\newcommand{\hX}{\mathsf X}
+\newcommand{\az}{\mathsf A}
+\newcommand{\Ps}{\Psi}
+\newcommand{\Jp}{\mathrm J}
+\newcommand{\Gm}{\mathrm G}
+\newcommand{\ssq}{{\square}}
+\newcommand{\str}{{\triangle}}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\avp}{\overline p}
+\newcommand{\Et}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\tg}{\mathsf T}
+\newcommand{\ttg}{\mathsf T'}
+\newcommand{\Jg}{\mathcal J}
+\newcommand{\pv}{P_{\rm m}}
+\newcommand{\clg}{\operatorname{Cl}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pr}{\mathfrak p}
+\newcommand{\Ff}{\mathbb F}
+\newcommand{\nm}{\operatorname{N}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Oo}{\mathcal O}
+\newcommand{\vp}{\nu_p}
+\newcommand{\pfrac}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\Dg}{\mathsf{D}}
+\newcommand{\gp}{\mathsf{G}}
+\newcommand{\Tt}{\mathsf{T}}
+\newcommand{\Jcal}{\mathcal J}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\Impart}{\operatorname{Im}}
+\newcommand{\trr}{\operatorname{Tr}}
+\newcommand{\VS}{\mathcal V}
+\newcommand{\bd}{\mathsf b}
+\newcommand{\ppref}{P}
+\newcommand{\uj}{\mathsf u}
+\newcommand{\Sc}{\mathsf S}
+\newcommand{\lp}{d}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\at}{\varrho}
+\newcommand{\nmA}{\mathcal A}
+\newcommand{\lpct}{\ell}
+\newcommand{\qf}{\mathcal F}
+\newcommand{\ro}{\mathcal R}
+\newcommand{\negat}{\mathrm{neg}}
+\newcommand{\U}{U}\newcommand{\mG}{G}\newcommand{\vr}{\varrho}\newcommand{\dt}{\delta}\newcommand{\tsc}{t_*}
+\begin{document}
+
+\chapnav{1}{01   Closed walks as energy moments}%
+\intro{Take the weighted counts of closed walks of lengths 3 to 7 from the bracket determinant. After division by the first count they are the first five energy moments of a quantum state exactly through order 47. Starting at order 48 a single quadratic test rules out every self-adjoint realization. The same test gives a second threshold at order 138.}
+{\sffamily\small\color{dimc}Original questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+
+\hd{1\quad A test with five numbers}
+Let $m\ge2$ be the bracket order, $S=C_m/m$ and $U_j=\tr(S^j)$. Write $\ell_k(X^j)=U_{k+j}/U_k$. Do a unit vector $\psi$ and a Hermitian matrix $A$ exist such that
+\[
+ \ell_k(X^j)=\langle\psi,A^j\psi\rangle,\qquad 0\le j\le q\,?
+\]
+We find the exact largest $q$ for each initial length $0\le k\le4$. We also determine when all the energies can be nonnegative.
+
+At $k=3$ the transition is seen directly by orthogonalizing $1,X,X^2$. The squared length of the last residual goes from $2.74\cdot10^{-7}$ to $-4.39\cdot10^{-7}$ in a single step. For a quantum state it must be nonnegative. Increasing the dimension cannot reverse its sign.
+
+\hd{Guide to the proof}
+\begin{tabular}{@{}ll@{}}
+\chapgo{2}{2--4\quad Input and answers}&\chapgo{5}{5--7\quad Constructing a Hamiltonian}\\
+\chapgo{8}{8--11\quad Two spectral limits}&\chapgo{12}{12--15\quad Certifying all orders}\\
+\chapgo{16}{16--19\quad Mixing two lengths}&\chapgo{20}{20--23\quad Energy bounds and checks}
+\end{tabular}
+
+The question concerns an auxiliary Hamiltonian constructed from traces. It imposes no identification of its levels with the energies of the original signed Ising system.
+
+\newpage\chapnav{2}{02   The input and the maximal degrees}%
+\hd{2\quad The matrix and two ways to compute the data}
+All series here are formal at zero. With $\partial=d/dx$ and $D=x\partial$, set
+\[
+\begin{aligned}
+ W&=x+W^2W'-2xW(WW')',\qquad W_t=W(tx)/t,\\
+ B_t&=(W_t\partial)^3W_t,\quad P_t=D+2\partial(W_t^3\partial D),\\
+ L_m(t)&=4^{m-1}[x^m]\prod_{j=1}^{m-1}(P_t-j) B_t .
+\end{aligned}
+\]
+At $m\ge2$ put $n=m-1$, $a=(x/W)^3$, $F=x((W')^2/W+2W'')$ and $u=1/m$. Index coefficients by subscripts, taking negative indices to be zero. Part XVI and the companion graph paper give
+\[
+ \begin{aligned}
+ S_{ij}&=\frac{1-ju}{2(j+1)j^2}(a_{i+1-j}-\id_{j=1}F_i),\quad 1\le i,j\le n,\\
+ D_m(z)&=\det(I-zS)=L_m(z/m)/L_m(0),\\
+ U_0&=n,\qquad U_j=-j[z^j]\log D_m(z)\quad(j\ge1).
+ \end{aligned}
+\]
+Thus the traces can be checked directly against the differential operators without forming $S$. The parameter $t$ here deforms the equation. We use a separate mixing parameter later.
+
+\hd{Which walks?}
+The graph paper constructs a rational nonnegative matrix similar to $C_m$. Give its edges weights divided by $m$. Then $U_j$ is the sum of the weight products along closed walks with a distinguished start. Each vertex contributes a length-zero walk. A loop can be repeated at every length, so $U_j>0$. The unscaled determinant and a positive change of energy units give the same feasibility tests.
+
+\pg{3\quad The exact range of a quantum interpretation}
+
+Call $q$ attainable over $\R$ if the equations on page 1 hold for some Hermitian $A$. For $[0,\infty)$ also require $A\ge0$. Such a realization is a discrete probability measure on the allowed energies, with masses given by the squared norms of the spectral projections of $\psi$. Conversely take a diagonal matrix and the square roots of the masses as coordinates.
+
+\begin{theorem}
+For $2\le m\le4$, every degree is attainable with $m-1$ positive levels at any starting length $k\ge0$. For $m\ge5$ the maximal degrees for $k=0,\ldots,4$ are given below. Each entry lists the real and nonnegative answers in that order. A single number means that both maxima agree.
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Order $m$ & $k=0$ & $k=1$ & $k=2$ & $k=3$ & $k=4$\\
+\midrule
+5--7    &5&5&5&5&5\\
+8--10   &5&5&5&7&7\\
+11--14  &5&5&7&7&7\\
+15--19  &5&5&7&7&7/6\\
+20--34  &5&5&7&7/6&5\\
+35--47  &5&5&7/6&5&5\\
+48--132 &5&5&7/4&3&5\\
+133--137&5&5&5/4&3&5\\
+138 onward&5&5/4&3&3&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each attainable $q$ uses exactly $\min(m-1,1+\lfloor q/2\rfloor)$ levels in a smallest realization. The nonnegative answers in this table admit strictly positive energies. The same maxima in the last row apply at the limit $m=\infty$ for $k\ge1$.
+
+For example, setting $m=80$ and starting at length two allows moments through degree seven with some negative energy, but only through degree four with all energies nonnegative. Shifting the origin of energy changes the prescribed data.
+
+\pg{4\quad A single polynomial separates both thresholds}
+
+\begin{theorem}
+Let
+\[
+       Q_u(X)=35X^2-(62-10u)X+17,\quad u=1/m.
+\]
+At $k=3$ and $m\ge48$, or at $k=2$ and $m\ge138$,
+\[
+ \boxed{\displaystyle
+   U_k\,\ell_k(Q_u^2)<-1/1000,\qquad \ell_k(Q_u^2)<-1/3000 .}
+\]
+This holds at the limit $u=0$ as well. Each earlier order in the respective series has $\ell_k(Q_u^2)\ge0$.
+\end{theorem}
+
+A violation uses exactly five consecutive counts. Write $b=62-10u$. The tested linear combination is
+\[
+  289U_k-34bU_{k+1}+(b^2+1190)U_{k+2}
+       -70bU_{k+3}+1225U_{k+4}.
+\]
+On any self-adjoint system the corresponding normalized expression is the squared norm $\|Q_u(A)\psi\|^2$. This applies to continuous energy distributions as soon as the fourth moment exists.
+
+\hd{How much error is needed?}
+The sum of the absolute coefficients of the square is at most $114^2$. To realize even approximate moments in the indicated ranges, at least one of the four normalized moments of positive degree must move by more than
+\[
+                       \boxed{1/40\,000\,000}.
+\]
+Indeed $3000\cdot114^2<40\,000\,000$. Here error means absolute error in the fixed units of $S$. The estimate makes no allowance for a change of energy units or unknown scaling of the raw counts.
+
+We chose the coefficients by looking for small integers near the monic polynomials on page 7. Their verification on whole intervals is independent of this search. The values $35,62,17,10$ need no uniqueness property.
+
+\newpage\chapnav{5}{03   From orthogonalization to a state}%
+\hd{5\quad Building the Hamiltonian}
+Write $G_{r,k}=(U_{k+i+j})_{0\le i,j<r}$ and $H_{r,k}=\det G_{r,k}$. Use real polynomials with the bilinear form $\ell_k(fg)$. For a moment problem with general data $s_j$ take $s_0>0$ and replace $U_{k+j}$ by $s_j$ in the definitions.
+
+\begin{lemma}
+If $G_{r,k}$ is positive definite, the data through degree $2r-1$ have an $r$-dimensional self-adjoint realization. This realization has nonnegative energies precisely when $G_{r,k+1}$ is positive semidefinite. Positive definiteness of the latter gives strictly positive energies.
+\end{lemma}
+\begin{proof}
+On polynomials of degree below $r$ take inner product $\ell_k(fg)$. Define the operator $A$ by
+\[
+       \langle f,Ag\rangle=\ell_k(Xfg).
+\]
+In the monomial basis this gives $G_{r,k}^{-1}G_{r,k+1}$. Symmetry of the defining form makes $A$ self-adjoint for this inner product. An orthonormal basis gives an ordinary real symmetric matrix. The criterion for its sign follows from the defining form.
+
+For $\psi=1$, $\|\psi\|=1$ and $A^j\psi=X^j$ for $0\le j<r$. Pairing two such vectors gives all moments through $2r-2$. Pairing $X^{r-1}$ with $A X^{r-1}$ gives the last moment. The $r$ vectors span, so the realizing state sees all $r$ simple levels.
+\end{proof}
+
+Orthogonalizing $1,X,\ldots,X^{r-1}$ gives a tridiagonal matrix, because $A$ increases degrees by at most one before the last step and is symmetric. The off-diagonal entries can be chosen positive by fixing leading signs. This is the finite Jacobi matrix of Gaussian quadrature.
+
+\pg{6\quad Even degrees and the first failed test}
+
+Any realization through degree $2r-2$ makes $G_{r,k}$ positive semidefinite. Its normalized entries are the inner products of $A^i\psi$ and $A^j\psi$, so its rank bounds the dimension from below. Nonnegative energies through degree $2r-1$ also require $G_{r,k+1}$ positive semidefinite by testing $Xf^2$.
+
+\hd{How to supply a missing odd moment}
+For degree $2r-2$, assume $G_{r,k}>0$ and leave the last entry of $G_{r,k+1}$ free. Any real choice works for unrestricted energies. If $G_{r-1,k+1}>0$, choose the free entry greater than the Schur complement threshold $b^\top G_{r-1,k+1}^{-1}b$, where $b$ is the known part of its last column. For $r=1$ choose any positive value. Page 5 now gives a positive realization.
+
+\begin{cor}
+Let $s(k)$ be the size of the first negative leading determinant at shift $k$, all preceding ones being positive. In the strict cases of page 3 the maximal degrees are
+\[
+  q_{\R}=2s(k)-3,\qquad
+  q_{+}=\min\{2s(k)-3,\ 2s(k+1)-2\}.
+\]
+Only the shifted determinants needed to decide this minimum must be known.
+\end{cor}
+\begin{proof}
+The two first failures occur at degrees $2s(k)-2$ and $2s(k+1)-1$. Below them the required matrices are positive definite by Sylvester's criterion. Apply the construction at odd or even degree.
+\end{proof}
+
+For $m=2,3,4$ the eigenvalues $x_i$ of $S$ are positive and distinct. Use the masses $x_i^k/U_k$ on these points. A Vandermonde matrix has full rank up to the number of distinct levels. This proves the minimal dimension claim in these cases as well.
+
+\pg{7\quad The norm that changes sign}
+
+For $r=2$, write $(a,b,c,d,e)=(U_k,\ldots,U_{k+4})$. The monic quadratic orthogonal to $1$ and $X$ under $\ell_k$ is
+\[
+ p(X)=X^2+\frac{bc-ad}{ac-b^2}X+\frac{bd-c^2}{ac-b^2}.
+\]
+For $m\ge3$ we prove $ac-b^2=H_{2,k}>0$. The residual after removing the projection on $1,X$ satisfies
+\[
+ \boxed{\ell_k(p^2)=\ell_k(X^2 p)=\frac{H_{3,k}}{U_k H_{2,k}}}.
+\]
+The last equality is a Schur complement. A negative value is possible for a formal trace functional since $S$ need not be Hermitian.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$k$&$m$&$H_{3,k}$&$\ell_k(p^2)$\\
+\midrule
+3&47& $1.1816873\cdot10^{-7}$&$2.7410760\cdot10^{-7}$\\
+3&48& $-1.8931244\cdot10^{-7}$&$-4.3878712\cdot10^{-7}$\\
+2&137& $2.9937837\cdot10^{-6}$&$4.4532667\cdot10^{-6}$\\
+2&138& $-4.2320086\cdot10^{-7}$&$-6.2983706\cdot10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Values here are rounded. Exact integer calculations decide every sign.
+
+\hd{What a measurement would test}
+For a state with energy distribution $\mu$, the return amplitude is $\int e^{-\ii t x}d\mu(x)$ in units $\hbar=1$. Its derivatives at zero are $(-\ii)^j$ times the moments when these exist. Thus five prescribed Taylor coefficients can be incompatible with unitary evolution even though the mean and variance separately pass the positivity tests. This is a mathematical obstruction to fitting local data.
+
+\newpage\chapnav{8}{04   Two spectral limits from the traces}%
+\hd{8\quad Strict log convexity at every length}
+
+\begin{theorem}
+For every $m\ge3$ and every $k\ge0$ the traces satisfy
+\[
+ U_k U_{k+2}-U_{k+1}^2>0 .
+\]
+The same is true at $m=\infty$ for $k\ge1$. With $x>y$ the two largest eigenvalues of $S$ in modulus or their limits, one has
+\[
+ \frac{U_{k+1}}{U_k}\ \nearrow\ x,\qquad
+ \frac{U_k}{x^k}\ \searrow\ 1,\qquad
+ H_{2,k}\sim (x-y)^2(xy)^k.
+\]
+Both arrows are strict. In particular $U_k>x^k$ for every indicated length, even when the remaining spectrum is complex.
+\end{theorem}
+
+At $m=3,4$ use the positive simple spectrum and the identity
+\[
+ H_{2,k}=\sum_{i<j}(x_i-x_j)^2(x_i x_j)^k .
+\]
+For $m\ge5$ we use a uniform spectral bound. Put $P=P_{28}(z,u)$, the determinant of the first 28 rows and columns of $I-zS$, using the formal variable $u$ from page 2. The graph paper, pages 10--13, proves that $D_m$ and $P$ each have exactly two roots in $|z|<5$ when $m\ge29$. Both roots of $D_m$ are simple, with reciprocals
+\[
+                  4/3<x<5/3,\qquad 1/3<y<2/5 .
+\]
+The same statements about $D_m$ hold for $5\le m<29$. For $u=0$ the limit determinant on the disk comes from increasing the interval at zero site parameter. We explain the limit on page 11.
+
+\pg{9\quad Isolating the exterior contribution}
+
+Let $m\ge29$ and $|z|=5$. From the graph paper,
+\[
+ D_m=PT+E,\quad |P|>3/100,\quad
+ |T-1|<1/199,\quad |E|<1/1000.
+\]
+On an annulus around this circle there is a branch
+\[
+ g=\log(D_m/P)=\log T+\log(1+E/(PT)).
+\]
+Use the two series at 1. On the circle, $|\log(1+v)|\le |v|/(1-|v|)$ gives
+\[
+ |g|\le\frac1{198}+
+ \frac{199}{30\cdot198-199}<0.041 .
+\]
+
+\hd{Which terms occur in the positive Fourier modes?}
+Each interior root $a$ gives $1-z/a=(-z/a)(1-a/z)$. In the ratio the monomial factors cancel up to a constant, since the two interior counts agree. The logs of $1-a/z$ contain only negative powers. Every exterior root contributes its ordinary log series on the circle. A different choice of log changes only the constant. Consequently the positive Laurent coefficient at $j$ is $-1/j$ times the difference of exterior reciprocal power sums.
+
+Cauchy's integral gives $|[z^j]g|\le0.041\cdot 5^{-j}$. At most 26 exterior roots belong to $P$. This proves
+\[
+ \boxed{\ U_j=x^j+y^j+R_j,\quad
+             |R_j|\le(26+0.041j)5^{-j}\quad(j\ge1).\ }
+\]
+For $5\le m<29$ there are at most 25 remaining eigenvalues, each smaller than $1/5$ in modulus. The bound follows directly. It is important here to bound the difference of the exterior sums. The total number of eigenvalues is unbounded in $m$.
+
+\pg{10\quad A uniform estimate from length ten}
+
+Expand $H_{2,k}$ using the decomposition on page 9. Its leading term is $B_k=(x-y)^2(xy)^k$. Put $b=26+0.041(k+2)$. The three cross terms involving $x$ have total absolute value at most
+\[
+                 b\, x^k 5^{-k}(x+1/5)^2 .
+\]
+Interchange $x$ and $y$ for the second group. The quadratic error is at most $2b^2 5^{-2k-2}$. Dividing by $B_k$ and using the two spectral intervals yields
+\[
+\begin{aligned}
+ \left|\frac{H_{2,k}}{B_k}-1\right|
+ &\le b\left\{\frac{23^2}{14^2}\left(\frac35\right)^k
+             +\frac{9^2}{14^2}\left(\frac3{20}\right)^k\right\}\\
+ &\quad+\frac{2b^2}{25}\frac{15^2}{14^2}
+                   \left(\frac9{100}\right)^k .
+\end{aligned}
+\]
+For instance $(x+1/5)/(x-y)$ decreases with $x$ and increases with $y$. Its upper bound is $23/14$. Each term on the right decreases for $k\ge10$, since $b(k+1)/b(k)<1.002$. At $k=10$ the entire bound is below $0.433$.
+
+The remaining lengths $1\le k\le9$ and the unshifted case follow from the rational tests on pages 12--15. This proves strict log convexity. The ratios therefore increase and must be strictly below their limit $x$. It follows that $U_k/x^k$ decreases strictly to 1. The displayed error tends to zero, giving the claimed asymptotic. \hfill$\square$
+
+\boxline{The ratio of consecutive variances before normalization recovers a second spectral scale. More precisely $y=\lim H_{2,k+1} U_k/(H_{2,k}U_{k+1})$.}
+
+\pg{11\quad Extracting two numbers from single zeta values}
+
+The interval formula on page 8 of the graph paper expresses $D_m(-z)$ as a positive sum over subsets. A site $i$ has factor $(1-i/m)/(2(i+1)i^2)$ and each maximal consecutive run has a positive weight independent of $m$. For each degree $j$ the sums increase with $m$ to the infinite-site sum with $u=0$. At radius 5 the prefix and tail bounds of that paper bound the whole positive sum. Thus convergence is uniform on the closed disk by absolute summability of the limiting series.
+
+The strict boundary comparison and the sign tests for the prefix at the four endpoints on page 8 apply at $u=0$. The limit has two simple roots in the indicated intervals of reciprocals. The corresponding roots of $D_m$ converge by isolation. This proves the existence of $x_\infty,y_\infty$. For fixed $j$ the trace converges, and page 9 passes to the limit.
+
+In the notation of Part XVII let $\xi_j=[s^j]P_j(s)$ with $P_j(s)=-j[t^j]\log\mathcal D(s,t)$ for the infinite interval determinant in that paper. These $P_j$ are distinct from our finite prefix in $z$. Taking the leading power of $s$ replaces each site numerator $s-i$ by $s$. Therefore
+\[
+     U_{\infty,j}=\xi_j,\qquad
+     \Delta_j=\xi_j\xi_{j+2}-\xi_{j+1}^2>0
+        \quad (j\ge1).
+\]
+Part XVII gives rational linear combinations of 1 and single zeta values for the $\xi_j$. We obtain
+\[
+ \boxed{x_\infty=\lim_j\frac{\xi_{j+1}}{\xi_j},\qquad
+        y_\infty=\lim_j\frac{\Delta_{j+1}\xi_j}{\Delta_j\xi_{j+1}} .}
+\]
+Only the first ratio is asserted to increase. At length zero $m-1$ has no finite limit, so this argument does not introduce a zeroth zeta moment.
+
+\newpage\chapnav{12}{05   Rational certificates for every order}%
+\hd{12\quad The cost of cutting off a walk}
+
+For $m\ge29$, let $M_j(u)=-j[z^j]\log P_{28}(z,u)$. These are polynomials of degree at most $j$. If $p_i=[z^i]P_{28}$ then
+\[
+        M_j=-jp_j-\sum_{i=1}^{j-1}p_iM_{j-i}.
+\]
+To compute $P_{28}$, use site weights $-z(1-iu)/(2(i+1)i^2)$ and run weights
+\[
+ K_l=(-1)^l[X^l](W/X)^3,\quad
+ B_l^*=\frac{2(-1)^l}{l+2}[X^{l+1}](W\partial)^3W ,
+\]
+where the series variable is $X$. The second weight is used exactly for a run beginning at site 1. This is the principal minor identity in the graph paper. Classifying a subset by the length of its final run, including zero, gives the recursion in \file{spectrum.run}.
+
+For $1\le j\le11$ one has
+\[
+ |U_j-M_j(u)|\le e_j=
+ \frac{j[X^j](\sum_{i=0}^j|a_i|X^i)^j}
+      {2^j(3j-1)(29-j)^{3j-1}} .
+\]
+Indeed any omitted closed walk visits site 29 or higher. A step from column $i$ to row $l$ has $l-i+1\ge0$ and these labels sum to $j$. The smallest site $b$ must be at least $30-j$, since a step descends by at most one. No first-column term can occur. Rotate the walk to start at $b$ with at most $j$ possible rotations. Drop all other constraints, bounding each column factor by $1/(2b^3)$. Sum over $b$ by an integral. This proves the bound, including at the limit.
+
+\pg{13\quad Keeping the small determinant after cancellation}
+
+For a polynomial $f$ of degree at most $d$, write $f(A+(B-A)t)=\sum c_it^i$. On $[A,B]$ it lies between the least and greatest of
+\[
+             b_j=\sum_{i\le j}c_i\binom ji\big/\binom di,
+                  \qquad 0\le j\le d.
+\]
+Indeed the Bernstein basis $\binom dj t^j(1-t)^{d-j}$ is nonnegative and sums to 1. Write $\|f\|$ for the largest absolute control on $[0,1/29]$.
+
+Let $P=(M_{k+i+j})$ for a given size $r$ and $k\ge1$. The error in its determinant is bounded by
+\[
+ E_{r,k}=\sum_{\substack{|I|=|J|\ge1}}
+   \|\det P_{I^c,J^c}\|
+         \sum_{\pi:I\to J\ {\rm bijective}}\prod_{i\in I} e_{k+i+\pi(i)} .
+\]
+Choose the rows that use an error term, then their matched columns. Expanding along those rows leaves the complementary minor with its cancellations intact. The empty determinant is 1. For size two one may instead telescope each of the two products, bounding entries by $\|M_j\|+e_j$.
+
+\hd{Length zero}
+For $k=0$ multiply the first row by $u$, so the corner entry is $1-u$. Compute the determinant polynomial with this entry and all other data from the prefix, with that row scaled. For each permutation telescope the product. Bound the corner by 1 with error 0, and all other entries by $\|M_j\|+e_j$ with error $e_j$, dropping the factor $u\le1$ in this error estimate. At sizes two and three the minima exceed $1.85$ and $0.192$, and the errors are below $0.0052$ and $0.0344$.
+
+\pg{14\quad Where the signs change}
+
+For $m\ge5$ the following are the complete positivity ranges needed for the proof. A blank range is written $\varnothing$. Except for the last column, the entries outside each range are strictly negative.
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+$k$&$H_{3,k}>0$&$H_{4,k}>0$&$H_{5,k}<0$ checked on\\
+\midrule
+0&all&$\varnothing$&\\
+1&all&$\varnothing$&\\
+2&5--137&11--132&11--132\\
+3&5--47 &8--34  &8--34\\
+4&all   &8--19  &8--19\\
+5&all   &7--14  &\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $H_{4,0}$ use the cubic in the graph paper. Its trace of a square is $\tr(q_u(S)^2)<-1/125$ for
+\[
+ q_u=25X^3-(45+13u)X^2+(13+36u)X-12u+3u^2 .
+\]
+Hence the form has a negative direction. Its leading three-dimensional block is positive definite, so the determinant is negative.
+
+For $k=1,\ldots,9$, $H_{2,k}>0$ follows by the page 13 bound. At $k=1$ the minimum control exceeds $2.891$ and the error is below $0.00286$. At $2\le k\le9$ every minimum exceeds $0.00192$, with errors below $0.000002$. All such comparisons are rational.
+
+At $m\le28$ compute the finite walk sums exactly. For the 161 indicated size-five tests do the same, even above the cut. The last column is needed only when all four earlier leading determinants are positive and the test at shift $k$ reaches five. The signs and page 6 prove the table on page 3.
+
+\pg{15\quad Endpoints of the certificates}
+
+An interval of indices $a\le m\le b$ is checked by controls on $[1/b,1/a]$, with $1/\infty=0$. The table shows lower bounds for the least signed control and upper bounds for the error, both multiplied by the indicated power of ten.
+\begin{center}
+\small
+\begin{tabular}{@{}rrlcrrr@{}}
+\toprule
+$r$&$k$&orders&sign&power&minimum $>$&error $<$\\
+\midrule
+3&1&29 onward&$+$&2&9.54&0.015\\
+3&2&29--137&$+$&6&2.99&0.030\\
+3&2&138 onward&$-$&7&4.18&0.296\\
+3&3&29--47&$+$&7&1.18&0.001\\
+3&3&48 onward&$-$&7&1.89&0.001\\
+3&4&29 onward&$+$&7&8.75&0.001\\
+3&5&29 onward&$+$&7&1.21&0.001\\
+4&1&29 onward&$-$&6&3.13&0.012\\
+4&2&29--132&$+$&11&7.99&0.084\\
+4&2&133 onward&$-$&12&3.86&0.832\\
+4&3&29--34&$+$&12&1.19&0.001\\
+4&3&35 onward&$-$&12&2.31&0.001\\
+4&4&29 onward&$-$&13&3.30&0.001\\
+4&5&29 onward&$-$&16&7.65&0.001\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For page 4 write $Q_u^2=\sum q_i(u) X^i$ and bound the upper controls of $\sum q_i M_{k+i}$, with error $\sum\|q_i\|e_{k+i}$ on the same interval. At $k=2$ the upper control is below $-0.001223$ with error below $0.000116$. At $k=3$ it is below $-0.001272$ with error below $0.00000015$. The controls also give $U_k<3$ in the relevant intervals. At earlier orders use positive semidefiniteness on quadratics. This proves the common test. \hfill$\square$
+
+\newpage\chapnav{16}{06   Mixing two consecutive lengths}%
+\hd{16\quad A range that closes between 132 and 133}
+
+For $0\le h\le1$ take the normalized moments
+\[
+ b_j(h)=\frac{(1-h)U_{2+j}+hU_{3+j}}{(1-h)U_2+hU_3}.
+\]
+The parameter weights the raw counts. Equivalently, for $h<1$ put $s=h/(1-h)$ and use $U_{2+j}+sU_{3+j}$ before normalization.
+
+\begin{theorem}
+For $m\le47$ all mixtures admit positive energies through degree five. For $m\ge138$, including the limit, none admits even unrestricted real energies through degree four. For $48\le m\le137$ there are two positive numbers $s_*,\tau$. In this range the following criteria are exact.
+\[
+\begin{array}{lc}
+\text{required moments and energies}&\text{allowed }s\\ \hline
+0,\ldots,4\quad\text{real or positive}&[0,s_*]\\
+0,\ldots,5\quad\text{real}&[0,s_*)\\
+0,\ldots,5\quad\text{nonnegative}&[\tau,s_*)\\
+0,\ldots,5\quad\text{positive}&(\tau,s_*)
+\end{array}
+\]
+The last two ranges are nonempty precisely for $48\le m\le132$.
+\end{theorem}
+
+For the first range mix the two representing measures with masses proportional to $(1-h)U_2$ and $hU_3$. For $m\ge138$ the same $Q_u$ works at both lengths. Linearity before normalization proves the impossibility, with the error bound of page 4. The proof for the middle range occupies the next two pages.
+
+\boxline{At $s_*$ two positive energies suffice for degree four. At $\tau<s_*$ a zero energy first becomes possible in the unique minimal three-level fit through degree five.}
+
+\pg{17\quad The two matrix inequalities}
+
+In the middle range write $A=G_{3,2}$, $B=G_{3,3}$ and $C=G_{3,4}$. Here $A,C$ are positive definite and $B$ has exactly one negative eigenvalue, by pages 8 and 14. Hence $A+sB$ is positive definite up to one simple crossing at $s_*$, and $B+sC$ is positive definite after one simple crossing at $\tau$. Indeed use the congruences by $A^{-1/2}$ and $C^{-1/2}$ respectively. Both matrices have positive definite leading blocks of size two for all finite $s\ge0$.
+
+For $s<s_*$ the lemma on page 5 therefore gives exactly the stated degree-five answers. For $s>s_*$ the negative direction forbids degree four. The endpoint $h=1$ fails by the shift-three theorem. Degree four below the crossing follows by the even completion on page 6.
+
+\hd{At the singular endpoint}
+At $s=s_*$ let $p$ be the monic quadratic spanning the kernel of $A+s_*B$. It annihilates the pairings with $1,X,X^2$ in the mixed data. The size-two construction on page 5 gives two positive energies fitting degrees zero through three. In the realization $p$ vanishes on both levels, since it is orthogonal to $1,X$ and these functions span the two-level space. Thus the fourth moment also agrees by the relation with $X^2$.
+
+Any realization through degree five at $s_*$ must have $p=0$ on the support, since its squared norm vanishes. The relation with $X^3$ would then hold as well. In the original shift-two data the cubic
+\[
+                          (1+s_*X)p(X)
+\]
+would annihilate all four pairings with $1,X,X^2,X^3$. This contradicts $H_{4,2}\ne0$. It excludes degree five in arbitrary dimension, with or without a positivity requirement on energies.
+
+\pg{18\quad A rank-one term decides the order of the crossings}
+
+Let $e=(0,0,1)^\top$. The Gram matrix of $X,X^2,X^3$ in the data starting at length two is $C$. Project onto $1,X,X^2$ using $A$. Only $X^3$ has a residual. Its formal squared length before normalization is a Schur complement, giving the identity
+\[
+ \boxed{C=BA^{-1}B+\delta ee^\top,\qquad
+              \delta=H_{4,2}/H_{3,2}.}
+\]
+This is an identity of matrices even when the enlarged form is indefinite.
+
+Write $T=A^{-1/2}BA^{-1/2}$, $v=A^{-1/2}e$. At the crossing $s_*$ the negative eigenvalue of $T$ is $-1/s_*$. Therefore
+\[
+  A^{-1/2}(B+s_* C)A^{-1/2}
+             =T+s_* T^2+s_*\delta vv^\top .
+\]
+The first two terms together are positive semidefinite of rank two. On their null line $v^\top$ does not vanish. Indeed a null vector $w$ corresponds to the coefficient vector $A^{-1/2}w$ of the kernel polynomial on page 17. Its quadratic coefficient is nonzero since the leading two-dimensional block is positive definite.
+
+Thus for $\delta>0$ the right side is positive definite. For $\delta<0$ it has a negative direction on the old null line. Monotonicity of $B+sC$ now proves
+\[
+ \begin{array}{rcl}
+ 48\le m\le132&\Longrightarrow&\tau<s_*,\\
+ 133\le m\le137&\Longrightarrow&\tau>s_* .
+ \end{array}
+\]
+The sign follows from $H_{4,2}$ on page 14. This completes the proof. \hfill$\square$
+
+At a feasible lower crossing the shifted matrix has rank two. Its kernel forces a zero level in the three-dimensional realization. Strictly positive energies cannot reproduce these moments.
+
+\pg{19\quad The closing interval in the mixing parameter}
+
+Let $h_0=\tau/(1+\tau)$ and $h_1=s_* /(1+s_*)$. The solid segments give the feasible intervals for nonnegative energies through degree five. For the last two rows the left endpoint required by the energy constraint has passed the upper bound from the square test.
+
+\begin{center}
+\begin{tikzpicture}[x=10cm,y=.69cm,font=\sffamily\small]
+\foreach \x in {0,.2,.4,.6,.8,1}{
+ \draw[dimc!25] (\x,0.55)--(\x,7.45);
+ \node[below,dimc] at (\x,.48) {\x};
+}
+\foreach \m/\y/\a/\b in {48/7/.0745554/.9994744,80/6/.5993348/.9717313,119/5/.6120685/.8692045,131/4/.6090275/.6875540,132/3/.6087342/.6512143,133/2/.6084364/.6060600,137/1/.6072062/.2119465}{
+ \node[left,ink] at (-.02,\y) {$\m$};
+ \ifdim\a pt<\b pt
+ \draw[jade,line width=2.2pt] (\a,\y)--(\b,\y);
+ \else
+ \draw[rust,dashed] (\a,\y)--(\b,\y);
+ \fi
+ \fill[ink] (\a,\y) circle[radius=2.6pt];
+ \draw[rust,fill=white,line width=.9pt] (\b,\y) circle[radius=2pt];
+}
+\node[left,ink] at (-.02,7.94) {$m$};
+\node[ink] at (.5,-.55) {Raw mixing weight $h$};
+\end{tikzpicture}
+
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$m$&$h_0$&$h_1$&nonnegative fit\\
+\midrule
+131&0.6090274531&0.6875540383&yes\\
+132&0.6087341825&0.6512142689&yes\\
+133&0.6084364329&0.6060600137&no\\
+134&0.6081344908&0.5484294049&no\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each printed grid value $g$ encloses the crossing in $(g,g+10^{-10}]$. The code uses integer bisection of the two determinant signs. The order of the crossings was decided algebraically before bisection.
+
+\newpage\chapnav{20}{07   An upper bound on energy}%
+\hd{20\quad A third threshold under an energy bound}
+
+The eigenvalues of $S$ all lie in $|z|<5/3$. One might also require the measured energies to lie in the interval $[0,5/3]$. For $k=3$ this changes the degree-five threshold.
+
+\begin{theorem}
+With $k=3$, degree five is attainable on $[0,5/3]$ exactly for $m\le43$. Degree four is attainable there exactly for $m\le47$. Degree three is attainable there at every order, including the limit.
+\end{theorem}
+
+For $4\le m\le47$, the smallest possible upper energy for a degree-five fit over all dimensions is
+\[
+ b_m=\max_{c\ne0}\frac{c^\top G_{3,4}c}{c^\top G_{3,3}c}.
+\]
+Every realizing measure must satisfy this bound by testing $(b-X)p(X)^2$ for quadratics $p$. The compressed matrix on page 5 attains equality and has positive spectrum. The analogous degree-three result uses size two. For $m=2,3$ take the original positive spectrum.
+
+Put $M=5/3$. At size two the controls on pages 12--13, applied to $V_j=M U_j-U_{j+1}$ for $3\le j\le5$, certify $V_3>0$ and $V_3 V_5>V_4^2$ throughout $m\ge29$. Use the prefix $M M_j-M_{j+1}$ and errors $M e_j+e_{j+1}$. Check smaller sizes directly. Thus degree three is always possible.
+
+At size three, integer bisection checks the two leading signs and the determinant of $bG_{3,3}-G_{3,4}$. The function being tested is positive definiteness, which holds exactly for $b>b_m$. The $b_m$ increase strictly from 4 through 47. The last five enclosures are on the next page.
+
+\pg{21\quad One small mass at a high energy}
+
+\begin{center}
+\begin{tabular}{@{}rll@{}}
+\toprule
+$m$&least upper energy $b_m$&mass in the three-level fit\\
+\midrule
+43 &1.4236220553&\\
+44 &1.9088995910&$4.69837\cdot10^{-6}$\\
+45 &2.8428868535&$1.46743\cdot10^{-7}$\\
+46 &5.1397792251&$3.25740\cdot10^{-9}$\\
+47 &19.6544850628&$2.21070\cdot10^{-12}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each listed energy $g$ gives $g\le b_m<g+10^{-10}$. Masses are rounded. Write $\mu=\ell_3(X)$, $v=\ell_3((X-\mu)^2)$, and $p$ as on page 7. At a level $b$ the mass is
+\[
+ \left(1+\frac{(b-\mu)^2}{v}+\frac{p(b)^2}{\ell_3(p^2)}\right)^{-1}.
+\]
+Indeed evaluations of the three orthonormal polynomials times the square roots of the masses form an orthogonal matrix. Take a row norm. On each reported bracket $b>\mu$, $p(b)>0$ and $p'(b)>0$, so the endpoints give certified mass bounds. A large energy may have very small probability.
+
+\hd{Dropping the last constraint}
+At degree four leave $U_8$ free. For $a>0$ and $ac>b^2$ write $f(a,b,c,d)=(c^3-2bcd+ad^2)/(ac-b^2)$. The Schur complement conditions for positive energies strictly below $M$ are
+\[
+ f(U_4,U_5,U_6,U_7)<U_8<MU_7-f(V_3,V_4,V_5,V_6).
+\]
+For $4\le m\le47$ the two bounds are strictly ordered by integer tests. Choosing their midpoint gives the compressed realization. At larger orders page 4 forbids a fit. This proves the theorem. \hfill$\square$
+
+\newpage\chapnav{22}{08   Reproduction and interpretation}%
+\hd{22\quad Exact checks and independent routes}
+
+Run \file{python -B spectrum.py} and \file{python -B moments.py} in this directory with Python 3.10 or later. The first script verifies the prefix, spectral and cubic inputs in the graph paper. The second script gives the new rational comparisons. All quantities used for decisions are integers or exact fractions.
+
+\hd{Finite orders}
+In \file{finite}, scale $S$ by $d=2m\operatorname{lcm}(1,\ldots,m)^2$. The column factors become integers since $i$ and $i+1$ are coprime. Use the interval recursion on the scaled data and Newton sums. For the matrix of size $r$ at shift $k$ the scaling multiplies its determinant by $d^{rk+r(r-1)}$. This factor is positive. The checker uses exact elimination with divisions by previous pivots.
+
+For $3\le m\le48$ a second route computes $L_m$ by applying the differential operators, then checks all twelve positive power sums used for the finite tests. It bypasses the interval recursion. The two implementations share the formal series for $W$ and its derivatives. At orders 5 through 138 the code constructs the multiplication matrix in a monomial basis at each of the five shifts. Matrix powers reproduce every prescribed moment up to the maximal unrestricted degree.
+
+\hd{Infinite ranges}
+The verifier transforms the prefix polynomials into rational Bernstein controls and compares them with tail errors before printing any decimals. It isolates the endpoints of the mixing ranges by bisection and also checks the energy and weight brackets. The only extrapolation to arbitrarily large orders is by the stated inequalities. All numerical signs in the theorems use strict rational comparisons.
+
+\boxline{For a normalized moment of order $j$ use $U_{k+j}/U_k$. Dividing every trace by the dimension in both numerator and denominator cancels. Taking traces of the original $C_m$ instead multiplies this moment by $m^j$ and changes the numerical energy cap.}
+
+\pg{23\quad What the three appearances of 48 mean}
+
+For two signed configurations the difference in the number of negative simple six-cycles is 48. A separate minimization of edges in a directed multigraph realizing $C_3$ gives 48 edges. Here 48 is the first bracket order at which the five consecutive counts beginning at length three fail the energy test.
+
+The three calculations use distinct data. The moment threshold changes when the starting length changes, and an upper energy bound moves the degree-five threshold to 44. We know no map carrying the two earlier counts to this failure of positivity.
+
+The graph representation counts walks with their multiplicities. The auxiliary energy distribution matches a finite list of normalized traces. Neither this distribution nor its maximal level is asserted to reproduce the Hamiltonian of the signed spin model. In particular the fixed evaluation $L_m(1)$ tests $1\in\operatorname{Spec}(C_m)$, a question left open by these positivity tests.
+
+\hd{Sources and attribution}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/94ea419e7da7d033bf19d93609532e7ff399b154/research/fiber-rectangle/negative-cycles/core/finite/sixteenth/norms.md}{Part XVI. Matrix definition and determinant identity.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/d7117d5addcf498ee5cf5b692c6b1ad0b6891a1d/research/fiber-rectangle/negative-cycles/core/finite/seventeenth/spectrum.md}{Part XVII. The infinite interval determinant and the single-zeta sums.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/e2c010217b9890949f8f0203a5421a9a316321a4/research/fiber-rectangle/negative-cycles/core/spectrum/spectrum.pdf}{A directed graph for every bracket order. Pages 8--16 and 17--22.}
+\reference{https://dlmf.nist.gov/3.5\#v}{NIST Digital Library of Mathematical Functions, \S3.5(v). Gauss quadrature and Jacobi matrices. Pages 5--6 above prove the finite claims directly.}
+
+Yuta Shibahara proposed using orthogonality to select a basis and connecting this idea to quantum perturbation theory. The moment calculations and their verification are joint work of Yuta Shibahara and AI. See \file{../../ORIGINS.md} for the questions about $1728$, the cubic, the two curves and the prime 41. No experiment or formal proof assistant was used.
+\end{document}
