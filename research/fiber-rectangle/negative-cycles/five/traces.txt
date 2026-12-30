@@ -1,0 +1,20 @@
+5 3 positive 0 negative 10 sum -10
+5 4 positive 15 negative 0 sum 15
+5 5 positive 0 negative 12 sum -12
+n 5 shapes 6 tour sum -12
+15 3 positive 185 negative 270 sum -85
+15 4 positive 2475 negative 1620 sum 855
+15 5 positive 15300 negative 20736 sum -5436
+15 6 positive 165300 negative 135000 sum 30300
+15 7 positive 1078920 negative 1237680 sum -158760
+15 8 positive 8517960 negative 7698240 sum 819720
+15 9 positive 48530880 negative 52369920 sum -3839040
+15 10 positive 280075968 negative 264788352 sum 15287616
+15 11 positive 1211656320 negative 1264999680 sum -53343360
+15 12 positive 4613500800 negative 4467571200 sum 145929600
+15 13 positive 12419827200 negative 12727756800 sum -307929600
+15 14 positive 23572477440 negative 23130178560 sum 442298880
+15 15 positive 21636688896 negative 21952456704 sum -315767808
+n 15 shapes 56 tour sum -315767808
+n 45 shapes 2002 tour sum -2619485054308370413720605556206537906585600000
+all trace checks passed

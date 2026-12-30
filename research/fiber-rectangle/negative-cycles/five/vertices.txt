@@ -1,0 +1,14 @@
+order 3 switching classes 2 general identities OK
+order 4 switching classes 8 general identities OK
+order 5 switching classes 64 general identities OK
+order 6 switching classes 1024 general identities OK
+order 7 switching classes 32768 general identities OK
+order 5 partitions 7 strict negative bounds 0
+order 6 partitions 11 strict negative bounds 1
+order 8 partitions 22 strict negative bounds 1
+order 12 partitions 77 strict negative bounds 17
+order 16 partitions 231 strict negative bounds 45
+order 20 partitions 627 strict negative bounds 105
+order 24 partitions 1575 strict negative bounds 444
+class partitions checked 7337
+all vertex formulas verified

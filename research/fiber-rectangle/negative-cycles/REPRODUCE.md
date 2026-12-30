@@ -13,6 +13,15 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[5組の符号付き完全グラフ](five/README.md)の整数検算と数値検算を分けて実行できます。
+
+~~~sh
+python -B check.py --five
+python -B five/levels.py
+~~~
+
+1行目は標準ライブラリで5頂点までの全入力、正負の辺分解、[15頂点の証明書](five/fifteen.json)、摂動係数、誘導部分グラフからの符号和、頂点を共有しない閉路を検査します。2行目は NumPy と SciPy を使い、1024次元の行列を対角化します。[保存値](five/levels.txt)の最終桁は環境に依存するので残差と許容誤差で判定します。英文原稿は `five` で `xelatex -no-shell-escape packing.tex` を2回実行して組版できます。
+
 [閉路の位相を一度に読む方法](hamilton/tour_queries.md)は次のコマンドで再現します。
 
 ```sh

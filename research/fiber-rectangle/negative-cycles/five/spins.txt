@@ -1,0 +1,8 @@
+r 1 hop cubic -12 spin E0 -2 spin quadratic -2 order 1 gap coefficient 1
+hopping n=15 pi/2 real -1/15 imaginary 2/5 return probability 37/225
+all 32768 classical states   ground -33 multiplicity 20 next gap 4
+r 3 hop cubic -34 spin E0 -33 spin quadratic -21/8 order 3 gap coefficient 3/8
+r 5 hop cubic -48 spin E0 -100 spin quadratic -125/56 order 5 gap coefficient 5/384
+r 9 hop cubic -52 spin E0 -342 spin quadratic -423/208 order 9 gap coefficient 1/1146880
+r 15 hop cubic 2 spin E0 -975 spin quadratic -150/77 order 15 gap coefficient 1/95221941534720
+contrast and uniform leading weights 3/5 1 at gap multiples 1 6

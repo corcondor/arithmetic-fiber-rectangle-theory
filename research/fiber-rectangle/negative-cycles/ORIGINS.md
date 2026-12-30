@@ -2,6 +2,10 @@
 
 柴原勇太（Yuta Shibahara、GitHub [corcondor](https://github.com/corcondor)）の研究記録。2026年12月29日。以下は本人が説明した発想の順序と、照合できる公開稿の所在を分けて残したものです。数学上の優先権や独立査読についての認定は行っていません。
 
+## 組を作った完全グラフの例
+
+2026年12月30日。柴原勇太が提案した、フーリエの直交性からクロネッカーのデルタと標準基底を得る考え方、摂動論と算術を対応させる方針、予想6.1や他の問題で具体例を増やす提案に基づきました。[5組の例](five/README.md)での辺分解、切替類の全数検査、頂点を共有しない閉路の公式、1粒子と横磁場の計算、測定の選択則、数値検算と執筆には AI が参加しました。[Gadouleau と Zeng の反例](https://arxiv.org/pdf/2606.11108#page=9)と [Geelen と Guenin の指摘](https://www.math.uwaterloo.ca/~jfgeelen/Publications/even.pdf#page=2)に照らし、予想5.4−の一般形の否定を今回の新規性とはしていません。
+
 ## 位相と予想6.1
 
 2026年12月30日。柴原勇太が提案した直交性と標準基底の抽出を、[閉路の位相の読み出し](hamilton/tour_queries.md)に二度使いました。摂動係数のべき乗から指定した辺集合を選び、重ね合わせた閉路から比較結果を標準基底として読み出します。位相問い合わせへの定式化、長方形からの多重グラフの構成、正則グラフの証明、同時に比較できる閉路の設計、検算と執筆には AI が参加しました。既知の量子問い合わせの研究および Pfenninger の分解定理を[英文原稿の第18節](hamilton/tour_queries.pdf#page=18)に記しました。
@@ -216,6 +220,8 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 この二稿の分類、二次係数の導出、構成、漸近展開、有限の証明と検算には AI が参加しました。問7.1と問7.2への部分的な回答であり、一般の台グラフで実現する全ての本数や、完全グラフでの第5.5節の比は残っています。
 
 ## Provenance in English
+
+The [five-class study](five/packing.pdf) develops Shibahara's proposal to test the physics and arithmetic link on several concrete problems. AI contributed to the packing constructions, proofs, Hamiltonian calculations, selection rules, checks and writing. The independent literature on odd-$K_5$ and the earlier refutation of Conjecture 5.4$^-$ are credited in sections 1 and 18.
 
 Shibahara proposed the orthogonality argument, extraction of the standard basis and the link between quantum perturbation theory, arithmetic and Conjecture 6.1. In [the phase-query note](hamilton/tour_queries.pdf) the delta identity selects a Fourier index and also reads out simultaneous comparisons. AI assisted with the model, parity lifts, proofs, affine families, testing and writing. The note identifies the existing quantum query results and the Hamilton decomposition theorem it uses.
 
