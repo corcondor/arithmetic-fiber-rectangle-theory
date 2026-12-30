@@ -85,7 +85,7 @@ $$
 
 is a strict contraction on the closed subset of $\mathcal A$ congruent to $A_1$ modulo $p$. Indeed inversion of units is nonexpanding, and each term involving an unknown on the right has a factor $p$. Iteration gives a unique solution there. At integer $j\ge1$ the falling factorial kills all terms with $l>j$. Induction gives $R(j,q)=Y_j/Y_{j-1}$.
 
-To terminate a path let its last visited multiple be $(q-l)P$. Its remaining length $b$ satisfies $0\le b\le\min(P-1,r+lP-1)$. Define $D_l(X)$ by adding over these lengths all compositions of $b$ with the usual $k$ factors, including the empty path at zero. At each positive partial sum $a$ including the endpoint use the factor
+To terminate a path let its last visited multiple be $(q-l)P$. Its remaining length $b$ satisfies $0\le b\le r+lP-1$. A jump may cross a multiple of $P$ without visiting it. Define $D_l(X)$ by adding over these lengths all compositions of $b$ for which no positive partial sum is divisible by $P$, with the usual $k$ factors, including the empty path at zero. At each positive partial sum $a$ including the endpoint use the factor
 
 $$
  \frac{f(r+lP-a)}{(X-l)P+a}.
@@ -102,6 +102,8 @@ $$
 belongs to that ring by uniform convergence. At $X=q$ it stops after $l=q$, and the ratio multiplying $D_l$ is $z_{(q-l)P}(m)/z_{qP}(m)$. This proves (2) since $\nu(m+1)=\nu(r+1)$. For $s=0$ use $\nu((m-1)!)=q+\nu(q!)$.
 
 For any root $a\in\mathbb Z_p$, the coefficients of $F(X)/(X-a)$ are $\sum_{j>i}a_j a^{j-i-1}$ at degree $i$, divisible by $p^{i+1}$. Dividing successively by distinct factors then evaluating at zero proves (3). In the simple-slope case $F/p$ is integral and reduces to an affine function of nonzero slope. Each successive digit of its root is uniquely obtained by solving a linear congruence with that slope. The divided difference at any two distinct arguments is a unit, proving the last valuation assertion.
+
+**Correction, 31 December 2026.** The earlier extra restriction $b<P$ excluded paths jumping across an unvisited multiple. The corrected formula above keeps exactly the tails with $P\nmid a$ for each positive partial sum $a$, so the denominator estimates are unchanged. The numerical recurrence already retained these paths. See the [eight direct checks](../twelfth/residues.py) and [their results](../twelfth/residues.txt).
 
 ## 3. Consequence for density
 

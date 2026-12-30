@@ -1,0 +1,268 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=186mm,paperheight=254mm,top=21mm,bottom=20mm,left=17mm,right=17mm,headheight=16pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 0.9pt
+\definecolor{ink}{HTML}{152D43}
+\definecolor{teal}{HTML}{006F72}
+\definecolor{rust}{HTML}{B24720}
+\definecolor{dim}{HTML}{445F73}
+\definecolor{pale}{HTML}{EBF5F4}
+\definecolor{grid}{HTML}{C5D4DC}
+\hypersetup{pdftitle={11 進根と反復括弧の非消滅},urlcolor=teal,linkcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\linespread{1.18}
+\renewcommand{\arraystretch}{1.18}\raggedbottom
+\newcommand\partnamex{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{teal}{算術繊維長方形理論}\quad 第III部}
+\fancyhead[R]{\small\sffamily\textcolor{dim}{\partnamex}}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}図解ゼミ\quad / \quad 11 進根と反復括弧の非消滅}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\pg}[2]{\clearpage\renewcommand\partnamex{#1}\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{ink}\fontsize{17}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}\large #1\par}\nopagebreak}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{\sffamily #1}}\endgroup\par}
+\newcounter{figx}
+\newcommand{\capx}[1]{\par\refstepcounter{figx}\begingroup\small\sffamily\textcolor{teal}{\bfseries 図\thefigx}\quad\textcolor{dim}{#1}\par\endgroup}
+\newenvironment{drawx}{\par\smallskip\begingroup\centering\begin{tikzpicture}[>=Stealth,font=\small]}{\end{tikzpicture}\par\endgroup}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/twelfth/#1}{#2}}
+\begin{document}\color{ink}
+\thispagestyle{empty}
+{\small\sffamily\bfseries\color{teal}算術繊維長方形理論　／　第III部　証明ゼミ\hfill 2026.12.31}
+\par\vspace{5mm}
+{\sffamily\bfseries\color{ink}\fontsize{23}{31}\selectfont
+11 進の根は整数になれるか\par}
+\smallskip
+{\sffamily\large 元の反復括弧で、残る三つの場合を分ける}
+\par\smallskip
+{\small 柴原勇太（corcondor）原案・着想。柴原勇太と AI の共同研究。未査読。}
+\sub{問いを一つの整数に絞る}
+元の反復括弧 $G_r=\operatorname{ad}_{\sigma_3}^{r-1}\sigma_5$ に付随する整数を
+$L_r=L_{G_r}$ とする。$L_1=1$、$L_3=1728$、$L_4=144000$。
+この整数が一度でも $0$ になるかを問う。添字は $r\ge1$ とする。
+\begin{drawx}
+\foreach \x in {0,...,10}{
+ \pgfmathtruncatemacro{\k}{\x}
+ \def\c{pale}\def\f{ink}
+ \ifnum\k=0\def\c{teal}\def\f{white}\fi
+ \ifnum\k=6\def\c{rust}\def\f{white}\fi
+ \ifnum\k=10\def\c{teal}\def\f{white}\fi
+ \node[fill=\c,text=\f,minimum width=10mm,minimum height=9mm] at (1.14*\x,0) {\bfseries\k};
+}
+\foreach \x/\y/\t/\c in {0/1.15/{$11\mid r$}/teal,6.84/6.84/{$r=17+22q$}/rust,11.4/10.3/{$11\mid r+1$}/teal}{
+ \draw[->,\c,thick] (\x,-.51)--(\y,-1.06);
+ \node[text=\c] at (\y,-1.38) {\t};
+}
+\end{drawx}
+\capx{添字を 11 で割った余り。淡色の 8 列はすべて非零。余り 6 の偶数も非零で、奇数だけに一つの 11 進根が残る。濃い緑の 2 列には別の解析が要る。}
+\sub{どの添字まで保証できるか}
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+対象 & 使う情報 & 非消滅の上限（含む）\\\midrule
+すべての奇数 & 548 素数と 17 次多項式 & $10^{740}$\\
+すべての偶数 & 555 素数と同じ多項式 & $10^{745}$\\
+$11\nmid r(r+1)$ & 根の 512 桁と 20 次多項式 & $10^{819}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\key{非負整数根の排除と全次数非消滅は未解決。上表は有限区間の証明である。さらに、添字の大きさを制限せず排除できる無限族を第 3、4 頁で示す。}
+{\small 本稿は数学上の係数を扱う。$L_r$ の零点と多体ハミルトニアンの準位差が消える条件は別の問題であり、実機による測定を含まない。}
+
+\pg{01　整数と 11 進整数}{桁を増やすと何が分かるか}
+$\nu_p(n)$ は素数 $p$ で $n$ を割れる回数とし、$\nu_p(0)=+\infty$ とする。11 進整数は $11,11^2,11^3,\ldots$ を法とする、矛盾のない余りの列である。
+\sub{11 進根のある枝}
+$r=17+22q$ では前稿の解析関数 $F_{17}$ が
+\[
+ F_{17}(q)\equiv7+5q\pmod {11},\qquad
+ \nu_{11}(L_r)=\nu_{11}((r-1)!)-q-\nu_{11}(q!)+\nu_{11}(q-\alpha)
+\]
+を満たす。$\alpha$ は $F_{17}$ の唯一の 11 進根。差商が 11 進単元なので
+各桁が一意に決まる。整数 $q\ge0$ では $L_r=0$ と $q=\alpha$ が同値になる。
+\begin{drawx}
+\foreach \x/\b/\q in {0/1/3,3.2/2/47,6.4/4/7186,9.6/8/73080417}{
+ \node[fill=pale,minimum width=26mm,minimum height=14mm,align=center] at (\x,0) {$B=\b$\\$\q$};
+}
+\foreach \x in {0,3.2,6.4}{\draw[->,teal,thick] (\x+1.32,0)--(\x+1.86,0);}
+\end{drawx}
+\capx{各箱の下段は $\alpha\bmod 11^B$ の最小非負剰余を十進表示したもの。右の値を左の法で割ると、左の値に戻る。}
+\sub{精度を倍にする仕組み}
+$H(q)=(\sigma(q)/5)^qF_{17}(q)$ とし、$\sigma(q)\equiv5\bmod11$ は
+\src{root.md}{証明稿}で定めた単元とする。$u=11^j$、$u\mid H(q)$ のとき、
+\[
+ D_q=\frac{H(q+u)-H(q)}u\equiv5\pmod{11},\qquad
+ q_{\rm new}\equiv q-H(q)D_q^{-1}\pmod{u^2}.
+\]
+積の単元部分の変化は $u$ の倍数で、$F_{17}(q)$ も $u$ の倍数である。
+従って一次の近似が法 $u^2$ まで正確になる。最終段では三角漸化式を
+$x^{30751}$ まで解いた。\src{root.txt}{全 512 桁}を添付した。
+\sub{もし有限の桁で終わるなら}
+$u=\alpha\bmod11^{512}$ を最小非負剰余とする。非負整数なら第 1 頁の有限区間の結果から $\alpha\ne u$。次頁の方法を $17+22\alpha$ に使うと、
+$\alpha=u+11^h c$、$h\ge512$、$11\nmid c$ と書いたとき必ず $c>10^{56}$。
+従って上の部分には 54 桁以上の幅が要る。途中の 0 の個数は制限していない。
+\key{非負整数なら、ある位置から上が永久に 0 になる。どれほど長い有限の桁列も、上をすべて 0 で埋められる。非整数性には別の論証が要る。}
+
+\pg{02　高いべきの一様排除}{指数に上限を付けずに調べる}
+\key{$1\le c\le10^{56}$ なら、すべての整数 $h\ge1$ に対して
+\[
+   \boxed{L_{c11^h}\ne0,\qquad L_{c11^h-1}\ne0.}
+\]
+$c$ が 11 の倍数なら、11 の因子をすべて $11^h$ に移せばよい。}
+\sub{45 個の素数から指数を見る}
+$r=c11^h-s$ と書く。$s=0,1$ はそれぞれ $r,r+1$ 側を表す。
+素数 $p$ ごとに、零点が入り得る剰余類の集合 $D_p$ が分かっている。
+$11^{14400}\equiv1\bmod p$ となる $5\le p\le10000$ を選ぶと
+\[
+ L_r=0\quad\Longrightarrow\quad
+ c\bmod p\in11^{-j}(s+D_p),\qquad j=h\bmod14400.
+\]
+従って、どれほど高いべきでも $j$ は 14400 通りで尽くせる。
+\begin{drawx}
+\node[fill=pale,minimum width=35mm,minimum height=9mm] (a) at (0,0) {9 素数　15552 通り};
+\node[fill=pale,minimum width=35mm,minimum height=9mm] (b) at (0,-1.25) {10 素数　18432 通り};
+\node[draw=teal,align=center,minimum height=15mm] (c) at (4.7,-.625) {中国剰余定理\\$1\le c\le10^{56}$};
+\node[fill=pale,align=center,minimum height=15mm] (d) at (9,-.625) {残る 26 素数で\\再検査};
+\draw[->,teal,thick] (a.east)--(c.west);\draw[->,teal,thick] (b.east)--(c.west);
+\draw[->,teal,thick] (c.east)--(d.west);
+\end{drawx}
+\capx{二つのリストを並べ替えて突き合わせる。各側で約 4 兆通りの組合せを扱う。候補の選別も最終判定も整数演算。}
+\begin{center}
+\begin{tabular}{lrrl}\toprule
+対象 & 選別直後 & 正の範囲内、$11\nmid c$ & 残った $(j,c)$\\\midrule
+$r=c11^h$ & 86738 & 65904 & なし\\
+$r=c11^h-1$ & 87110 & 66076 & $(0,1)$ のみ\\\bottomrule
+\end{tabular}
+\end{center}
+最後の組は選んだ素数すべてで $r\equiv0$ なので、同じ検査を繰り返しても落ちない。次頁の 11 進計算で、この組が入る枝を個別に排除する。
+
+{\small\src{cofactor.md}{一様排除の証明}\quad\src{cofactor.py}{任意精度の検証器}\quad\src{cofactor.txt}{検算結果}}
+
+\pg{03　付値による分類}{最後に残る一組をどう消すか}
+$h=\nu_{11}(r+1)\ge1$ とする。$11^h$ を取り除いたあとの最下位の数字を $b$ とし、
+\[
+ r=b11^h-1+q11^{h+1},\qquad 1\le b\le10
+\]
+と分ける。各 $h$ に対して $r$ の上限を設けずに零点数を上から押さえる。
+\begin{drawx}
+\foreach \x/\y in {1/3,2/0,3/0,4/0,5/5,6/3,7/1,8/0,9/2,10/1,11/0,12/2,13/0,14/2,15/2,16/10,17/1,18/0,19/0,20/1}{
+ \pgfmathsetmacro{\a}{.655*(\x-1)}
+ \ifnum\y=0
+  \fill[teal] (\a,0) circle (.065);
+ \else
+  \fill[dim] (\a-.19,0) rectangle (\a+.19,.31*\y);
+ \fi
+ \node[above,font=\scriptsize\bfseries] at (\a,.31*\y+.06) {\y};
+ \node[below,font=\scriptsize] at (\a,-.08) {\x};
+}
+\draw[grid](-.35,-.07)--(12.78,-.07);
+\node[above right,font=\sffamily\small,text=dim] at (-.3,2.8) {固定した $h$ における零点数の上界};
+\node[below,font=\small] at (6.2,-.64) {$h$ を 20 で割った余り（20 は余り 0）};
+\end{drawx}
+\capx{上界の合計は 33。緑の点が非消滅を証明した 8 種類。棒の高さは整数零点の実測個数ではない。}
+\sub{周期 20 をどう保証したか}
+$x^n$ の係数から $x^{11n}$ の係数を取り出す演算を、二変数の有理関数の分子に移す。同じ分子に戻ることを多項式の等式で検査した。最初の層も別に確かめる。こうしてすべての $h$ で同じ 20 行の表を使える。
+\sub{総数よりも、どの枝かが効く}
+前頁で残った $c=1$、$14400\mid h$ なら $20\mid h$ かつ $b=1$ である。
+表の 20 番は上界が 1 なので、これだけでは排除できない。
+\key{20 番で 11 進単元と判定できなかったのは $b=9$ だけだった。$b=1$ は単元だから $L_{11^h-1}\ne0$。これで前頁の証明が閉じる。}
+{\small\src{minus.md}{20 層の証明}\quad\src{minus.txt}{枝別の検算表}\quad\src{plus.md}{もう一方の $11\mid r$ の計算}}
+
+
+\pg{04　三つの素数}{もし零点が無限個あったら}
+$Z(X)=\#\{1\le r\le X:L_r=0\}$ とおく。11、13、17 の三つの素数について、付値を固定したときの零点数を調べた。
+\sub{補間が使えることを、全層で確かめる}
+$f(r)=2r^2(r+1)$、$s=\nu_p(f(r))$ とし、微分方程式から作る整数係数の級数 $U$ について
+\[
+ \delta_j=[x^{jp^{s+1}}]U-[x^{jp^s}]U\pmod p
+\]
+を考える。最初に消えない差の番号を $k$ とする。補間の刻み幅は
+$a=kp^{s+1}$。差が最初に消えても、次の差を調べられる。
+\begin{center}
+\begin{tabular}{crrl}
+\toprule
+$p$ & $k$ の上限 & $s$ に関する周期の例 & 判定方法\\\midrule
+11 &2&20& 係数を取り出した分子の一致\\
+13 &3&546& 9 次の漸化式\\
+17 &5&751536& 25 次の漸化式\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small 周期の例は $p\mid r+1$ 側で、初期項を別に処理する。17 進では初めの四つがすべて消える層が実際にある。}
+\sub{三つを同時に使う理由}
+$p\mid r$ 側で $h=\nu_p(r)$ を固定すると、等差数列は $O(p^h)$ 本、各数列の解析関数の零点は $O((h+1)p^{2h})$ 個以下となる。$p\mid r+1$ 側ならこれより少ない。どちらでも $p^{3h}\le Y$ の層の合計は $O(Y\log(2Y))$。
+それより深い層だけが三素数で同時に残ると、法の積が少なくとも $Y$ になる。中国剰余定理で、符号の選び方ごとに $X/Y+1$ 個以下。浅い層との和で $Y=\sqrt{X/\log(2X)}$ を選ぶ。
+\key{\[
+ \boxed{Z(X)=O\bigl(\sqrt{X\log(2X)}\bigr).}
+\]
+無限に異なる零点があれば、その列に沿って三素数すべてで $\nu_p(r(r+1))$ が無限大に向かわなければならない。}
+{\small\src{joint.md}{証明と係数の定義}\quad\src{states.cpp}{多項式の検査}\quad\src{states.txt}{周期の検算}}
+
+\pg{05　有限区間の証明}{数え上げずに巨大な範囲を保証する}
+\sub{偶奇で分けると、なぜ素数を増やせるか}
+$p$ が奇素数で、$r$ とその剰余 $u$ の偶奇が同じなら、$p\mid r-u$ から
+$2p\mid r-u$ が分かる。最初の係数差が消えても、第 2 の差が消えなければ、刻み幅 $2p$ の補間がここで使える。初期値も単元なら、その枝に零点はない。
+\begin{drawx}
+\foreach \j in {0,1,2,3,4,5,6}{
+ \ifodd\j\def\c{grid}\else\def\c{teal}\fi
+ \fill[\c] (1.8*\j,0) circle (.1);
+ \node[below] at (1.8*\j,-.13) {$u+\j p$};
+}
+\foreach \j in {0,2,4}{\draw[->,teal,thick] (1.8*\j,.18) to[bend left=24] (1.8*\j+3.6,.18);}
+\end{drawx}
+\capx{緑の点は偶奇を保つ。既存の 450 素数に、偶数で 105 個、奇数で 98 個を加えた。}
+\sub{整数の大きさと割り切れ方を比べる}
+採用した素数の積を $Q$、$R=\gcd(Q,r(r+1))$ とする。全体を調べるときは
+$r=y$、11 進根の枝では $r=a+My$ と置く。後者の $a$ は第 2 頁の根の 512 桁から決まり、$M=22\cdot11^{512}$ である。
+
+仮に零点なら、$Q$ の素因子のうち $R$ に入らないものは、既知の 445 本の枝のどれかに入る。各枝におけるテイラー係数の合同式を満たす整数多項式 $D(y)=\sum_i c_i y^i$ を用意すると
+\[
+ Q^K\mid R^K D(y),\qquad D(y)\ne0
+\]
+となる。最後の不等式は法 11 または法 3 で全剰余を調べるだけでよい。
+\key{仮に $1\le r\le T$ なら、全体では $M=1$ として
+\[
+ Q^K\le R^K |D(y)|\le (T(T+1))^K\sum_i|c_i|\lfloor T/M\rfloor^i<Q^K.
+\]
+右端を整数演算で検証したので矛盾する。$T$ は第 1 頁の三つの上限。}
+{\small\src{parity.md}{合同式の証明}\quad\src{parity.py}{多項式の検証器}\quad\src{parity.txt}{出力}}
+
+\pg{06　モジュラー形式}{どの消滅を排除すればよいか}
+$r\ge5$ とし、テータ定数から
+$C=\theta_3^4$、$D=\theta_4^4-\theta_2^4$ を作る。ここでの $D$ は前頁の補助多項式とは別の記号である。正方格子の点 $\tau=\mathrm i$ で $C$ は消えず、$D$ は単純に消える。
+\sub{格子の中心を固定する}
+$y_i=i-r/2$ に対し、カタラン数 $c_j=\binom{2j}j/(j+1)$ で
+\[
+ V_i=\sum_{j=0}^{r-2}c_j y_i^{j+1}D^j C^{r-2-j}\qquad(0\le i\le r)
+\]
+を作る。前稿の巡回削除多項式に入力したものを $M_r$ とする。
+重さは $2N=4(r+1)(r-2)$。反転の対称性から $D^r$ の項が消え、
+\[
+ M_r=D^{r-1}\left(L_r C^{N-r+1}+D^2 B_r(C,D)\right).
+\]
+\begin{drawx}
+\foreach \x/\t in {0/{$r-2$},3/{$r-1$},6/{$r$},9/{$r+1$}}{
+ \node at (\x,.56) {\t};
+}
+\foreach \x/\t in {0/{常に 0},6/{対称性で 0},9/{次の候補}}
+ \node[fill=pale,minimum width=26mm,minimum height=9mm] at (\x,-.25) {\t};
+\node[fill=rust,text=white,minimum width=26mm,minimum height=9mm] at (3,-.25) {$L_r$};
+\end{drawx}
+\capx{$M_r/C^N$ を $D/C$ で展開した各次数の係数。$L_r$ が消えると少なくとも二段上に移る。}
+\key{\[
+ L_r=0\quad\Longleftrightarrow\quad
+ \operatorname{ord}_{\tau=\mathrm i} M_r\ge r+1 .
+\]
+この等価性を $r=5,\ldots,10$ で有理数計算とも照合した。}
+\sub{全次数への残りの課題}
+11 進根が非負整数になること、または高いべきの側で残った枝に整数零点があることを、上の等価性だけでは否定できない。仮に零点が一つあれば、$r-1,\ldots,r-24$ に相異なる 1 万超の素因子が必要で、少なくとも二つの素数では最初の四つの差がすべて消える。この同時消滅を排除できれば十分である。
+
+{\small\src{cm.md}{モジュラー形式の証明と文献}\quad\src{anchors.md}{24 素数の条件}\quad\src{README.md}{全資料と再現手順}}
+\end{document}

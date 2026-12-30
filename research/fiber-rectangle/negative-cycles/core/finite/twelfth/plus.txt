@@ -1,0 +1,21 @@
+observable dimension 106
+reduced dimension 13
+every state has a zero continuation of length 3
+h and number of vanishing sections among the 10*11^(h-1) choices
+2 0 110
+3 63 1210
+4 444 13310
+5 12226 146410
+6 104111 1610510
+10 2923303063 23579476910
+20 156827848902908735126 611590904484145462910
+layer class 1 discrepancies [5, 2, 2]
+first nonzero at j=0..5 142329 12916 1162 116 7 0
+layer class 2 discrepancies [6, 7, 8]
+first nonzero at j=0..5 142213 12985 1224 96 11 1
+layer class 3 discrepancies [4, 8, 7]
+first nonzero at j=0..5 142354 12894 1154 115 13 0
+layer class 4 discrepancies [8, 6, 9]
+first nonzero at j=0..5 142372 12884 1166 98 10 0
+layer class 5 discrepancies [0, 10, 5]
+first nonzero at j=0..5 142219 12912 1266 124 8 1

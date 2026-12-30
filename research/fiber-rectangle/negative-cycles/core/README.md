@@ -130,6 +130,8 @@ $$
 
 [左右の楕円曲線と元の反復括弧の非消滅](finite/eleventh/README.md) では三次の差 $-6912$ を説明し、一般の $L_r$ をレベル 2 の正則形式のテイラー係数で表しました。$r\le10^{581}$ の非消滅と、非零の添字の自然密度が 1 であることを示しました。[図解 7 頁](finite/eleventh/pair.pdf) ｜ [11 進補間](finite/eleventh/layers.md)
 
+[11 進の根は整数になれるか](finite/twelfth/README.md) では全添字 $r\le10^{740}$ と、任意の $h\ge1$、$1\le c\le10^{56}$ に対する $r=c11^h,c11^h-1$ の非消滅を証明。11、13、17 進で零点数を $O(\sqrt{X\log(2X)})$ に抑えた。非負整数根の排除と全次数の証明は未解決。[図解 7 頁](finite/twelfth/layers.pdf) ｜ [一様排除](finite/twelfth/cofactor.md)
+
 [元の反復括弧の零点](finite/density/README.md)は、長さ $X$ のどの区間でも $O(X^{3/4}(\log(2X))^{1/4})$ 個以下です。零点の上バナッハ密度はゼロで、$121\nmid n(n+1)$ なら正整数全体で高々10個です。素数の分布予想を仮定しません。全次数での非消滅は未解決です。[英文証明](finite/density/density.pdf) ｜ [法121の検算](finite/density/layers.txt)
 
 [全偶数行への拡張](finite/support/README.md)では $h=4r+2s$、$s\ge0$ の範囲を一つの方法で扱います。深さ9で先頭の評価が消える元を使い、一次変分で深さを9ずつ上げます。例外は $(r,h)=(2,8),(3,12)$ のみです。[英文証明](finite/support/support.pdf) ｜ [16行での比較](finite/support/support.pdf#page=10)

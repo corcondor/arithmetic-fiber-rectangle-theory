@@ -4,6 +4,8 @@
 
 [図解と証明 7 頁](pair.pdf) ｜ [XeLaTeX・TikZ](pair.tex) ｜ [前稿](../tenth/README.md) ｜ [再現手順](reproduce.sh)
 
+[11 進の根は整数になれるか](../twelfth/README.md) では全添字 $r\le10^{740}$ と、任意の $h\ge1$、$1\le c\le10^{56}$ に対する $r=c11^h,c11^h-1$ の非消滅を証明。11、13、17 進で零点数を $O(\sqrt{X\log(2X)})$ に抑えた。非負整数根の排除と全次数の証明は未解決。[図解 7 頁](../twelfth/layers.pdf) ｜ [一様排除](../twelfth/cofactor.md)
+
 対象は $G_r=\operatorname{ad}_{\sigma_3}^{r-1}\sigma_5$ 単独で、$L_r$ は [第 4 稿の規格化](../fourth/intervals.md) による整数。別の生成元を加えない。この整数の消滅は、元の多体系のエネルギー差そのものがゼロという意味ではない。
 
 ## 1　なぜ三次で $-6912$ ずれるのか
