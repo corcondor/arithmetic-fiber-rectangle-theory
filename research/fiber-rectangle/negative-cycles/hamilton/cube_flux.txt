@@ -1,0 +1,26 @@
+chain t 1 tours 6 classes 32 one sign 2 min minority 2 free rank 0 torsion order 6
+faces 6 n 8 modulus 6 oriented cycle counts [(4, 12), (6, 32), (8, 12)]
+  energy 4 [0, 6, 0, 0, 0, 6]
+  energy 6 [0, 0, 12, 8, 12, 0]
+  energy 8 [0, 0, 0, 12, 0, 0]
+roots 2 t 1 classes 32 peaks 2 mixed twice-sum -4 4
+roots 3 t 1 classes 243 peaks 3 mixed twice-sum -6 6
+roots 4 t 1 classes 1024 peaks 2 mixed twice-sum -8 8
+roots 6 t 1 classes 7776 peaks 6 mixed twice-sum -10 10
+chain t 2 tours 12 classes 256 one sign 4 min minority 4 free rank 1 torsion order 6
+faces 9 n 14 modulus 12 oriented cycle counts [(4, 12), (6, 22), (8, 48), (10, 120), (12, 96), (14, 24)]
+roots 3 t 2 classes 6561 peaks 9 mixed twice-sum -12 12
+roots 4 t 2 classes 65536 peaks 8 mixed twice-sum -16 16
+chain t 3 tours 24 classes 2048 one sign 8 min minority 8 free rank 2 torsion order 6
+chain t 4 tours 48 classes 16384 one sign 16 min minority 16 free rank 3 torsion order 6
+chain t 5 tours 96 classes 131072 one sign 32 min minority 32 free rank 4 torsion order 6
+other t 3 tours 24 classes 2048 one sign 8 min minority 8 free rank 2 torsion order 6
+other t 4 tours 48 classes 16384 one sign 16 min minority 16 free rank 3 torsion order 6
+other t 5 tours 96 classes 131072 one sign 32 min minority 32 free rank 4 torsion order 6
+chain 2 orbits 37 exceptional orbits 3
+chain 3 orbits 226 exceptional orbits 6
+chain 4 orbits 1550 exceptional orbits 10
+chain 5 orbits 11612 exceptional orbits 20
+chain 10 orbits 358465712 exceptional orbits 528
+chain 20 orbits 384307718853056000 exceptional orbits 524800
+PASS

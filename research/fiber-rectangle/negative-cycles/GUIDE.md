@@ -4,6 +4,8 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**Face flux and Conjecture 6.1.** [When every Hamilton cycle has the same sign](hamilton/cube_flux.pdf) gives a signing outside the proposed list on every planar bipartite Hamiltonian graph of minimum degree at least three. For any graph formed by joining $t$ cubes at deleted vertices, the paper determines all exceptional switching classes, the oriented integer quotient and the sharp one-third minority bound. The binary exception probability is $4^{-(t+1)}$ for independent fair signs. A Fourier inversion of the energy coefficients recovers how shorter cycles split the vertices off them. [Source](hamilton/cube_flux.tex) · [Independent computation](hamilton/cube_flux.py) · [Results](hamilton/cube_flux.txt)
+
 A cycle is simple and counted without a starting point or orientation. Its sign is the product of the edge signs. Switching reverses all signs on a cut. It preserves every cycle sign. The negative cycle vector $b$ records the number of negative cycles at each available length. The proofs below are working drafts, with AI assistance. They have not been independently refereed or formally verified.
 
 ## Which lengths can we separate?

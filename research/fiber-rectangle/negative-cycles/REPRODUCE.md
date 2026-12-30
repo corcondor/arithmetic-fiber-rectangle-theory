@@ -13,6 +13,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+面の位相と予想6.1は `python -B check.py --flux` で検査します。[立方体の接合](hamilton/cube_flux.py)では、平面上の両側の頂点数、巡回群上の固有値級数、切替類全体のウォルシュ変換、整数格子の階数と有限部分の位数、軌道数を照合します。標準ライブラリを使います。
+
 | コマンド | 照合内容 |
 | --- | --- |
 | `python -B check.py --python` | 木、直交性、頂点の摂動、[閉路までの距離と射影](h_supplement/phase_projection.md)、長方形、ハミルトン閉路の位相、二辺交換、偏り、横磁場の計9本。HTML 内の入力と JSON の一致も調べます。 |
