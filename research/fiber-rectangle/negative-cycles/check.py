@@ -71,6 +71,7 @@ def cpp(tmp, group, flags):
               "pentagons": [(HAM, "pentagons")],
               "lattice": [(HAM, "tour_lattice")],
               "bits": [(RESIDUES, "block_excess")],
+              "ordering": [(CORE / "ordering", "sign")],
               "totals": [(HAM, "totals"), (HAM, "total_ext")],
               "paths": [(HAM, "transitions")],
               "turns": [(HAM, "paths_by_pairs")],
@@ -148,6 +149,7 @@ def main():
     parser.add_argument("--coherence", action="store_true", help="Real-time Ising readout, signed rectangles and local observation orders")
     parser.add_argument("--marginals", action="store_true", help="Sharp active-spin orders for signed bipartite cycles")
     parser.add_argument("--cm-modes", action="store_true", help="Two CM points, the Bose spectrum and the two walks")
+    parser.add_argument("--ordering", action="store_true", help="Spin crossings and the numerator 41")
     parser.add_argument("--density", action="store_true", help="11-adic zero count and two finite layers")
     parser.add_argument("--finite", action="store_true", help="Pair law, spin inversion and finite particle corrections")
     parser.add_argument("--core", action="store_true", help="Packing thresholds, exact spin gaps and the soliton correspondence")
@@ -169,12 +171,12 @@ def main():
     parser.add_argument("--spin", action="store_true", help="spin, tails and invariant checks")
     parser.add_argument("--page", action="store_true", help="test the HTML logic with Node.js and the embedded intervals with Python")
     parser.add_argument("--numeric", action="store_true", help="regenerate the numeric CSVs (NumPy)")
-    parser.add_argument("--cpp", nargs="?", const="all", choices=("counts", "hosts", "trees", "invariants", "tours", "dirac", "flux", "critical", "pentagons", "lattice", "paths", "turns", "bits", "totals", "all"))
+    parser.add_argument("--cpp", nargs="?", const="all", choices=("counts", "hosts", "trees", "invariants", "tours", "dirac", "flux", "critical", "pentagons", "lattice", "paths", "turns", "bits", "totals", "ordering", "all"))
     parser.add_argument("--cxxflag", action="append", default=[], help="repeat for each compiler option")
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
     opt = parser.parse_args()
-    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.reversals, opt.splitting, opt.finite_levels, opt.coherence, opt.marginals, opt.cm_modes, opt.density, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
+    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.reversals, opt.splitting, opt.finite_levels, opt.coherence, opt.marginals, opt.cm_modes, opt.ordering, opt.density, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
     if opt.hashes or defaults or opt.all:
         hashes(ROOT)
         hashes(ATLAS)
@@ -208,6 +210,8 @@ def main():
         for name in ("cm_primes", "cm_modes", "cm_thermal", "cm_spectra",
                      "cm_lattice", "cm_prefix", "cm_fluctuations", "cm_powers"):
             compare(CORE / "finite" / "cm_modes", name, PY + [name + ".py"])
+    if opt.ordering or opt.all:
+        compare(CORE / "ordering", "ordering", PY + ["ordering.py"])
     if opt.density or opt.all:
         for name in ("jets", "layers"):
             compare(CORE / "finite" / "density", name, PY + [name + ".py"])
