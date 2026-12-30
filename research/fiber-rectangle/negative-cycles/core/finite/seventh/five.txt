@@ -1,0 +1,14 @@
+pair determinant coefficients mod 5 [0, 2, 4, 1, 3]
+static determinant coefficients mod 5 [1, 3, 1]
+coefficients through 297 last nonzero index mod 5^5 31
+common limit mod 125 73
+k a n carries digits normalized_residue
+1 4 625 0 1 3
+1 5 3125 0 2 23
+1 6 15625 0 3 73
+2 5 6250 1 1 3
+3 4 1875 0 1 3
+3 5 9375 0 2 23
+4 5 12500 1 1 3
+6 4 3750 0 1 3
+7 5 21875 1 1 3

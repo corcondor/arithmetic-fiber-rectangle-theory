@@ -1,0 +1,7 @@
+P, Q, R, H terms 54 42 520 424
+W identity verified, quotient terms 1999
+C identity verified, quotient terms 4058
+Cartier state sizes 46 48 47 48
+State 1 = state 3
+a = 2 mod 2, a >= 2, k = 1, 2: 10 1
+a = 3 mod 2, a >= 2, k = 1, 2: 5 1

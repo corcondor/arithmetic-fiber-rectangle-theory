@@ -1,0 +1,359 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\usetikzlibrary{plotmarks}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Finite particle corrections for signed graphs}
+\newcommand{\longtitle}{Moments and prime-power limits}
+\hypersetup{pdftitle={Moments and prime-power limits},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}PART III  /  PRIME POWERS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.18}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{24}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\R}{\widehat R}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lh}{\Lambda}
+\newcommand{\pg}[1]{\clearpage\pdfbookmark[1]{#1}{sec\thepage}\hd{#1}}
+\newcommand{\refpaper}{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/26c39f0b0a9a7411196ecca1ef1baba00cd7c10e/research/fiber-rectangle/negative-cycles/core/soliton.pdf}{Part III}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+
+\newcommand{\third}{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/8200b02bfacbc4943b50a37ed4905c7aeffbdfb9/research/fiber-rectangle/negative-cycles/core/finite/third/third.pdf}{the third correction}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\scr}[1]{\texttt{#1}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\ff}{\mathbb F}
+\newcommand{\mz}{\zeta^{\mathfrak m}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\prev}{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/2c56dca62196df802d53072a49878fa0ffdc576b/research/fiber-rectangle/negative-cycles/core/finite/fourth/fourth.pdf}{the fourth note}}
+\newcommand{\ord}{\nu}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\prior}{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/ba99b937a5bb59edb4c59d032307e29b97fd0b19/research/fiber-rectangle/negative-cycles/core/finite/fifth/README.md}{the fifth note}}
+\newcommand{\uu}{\mathcal U}
+\newcommand{\co}[1]{[#1]}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\six}{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/59612ef4bcdf791376c2be15e54c1aa443147366/research/fiber-rectangle/negative-cycles/core/finite/sixth/README.md}{the sixth note}}
+\newcommand{\ct}{\operatorname{CT}}
+\begin{document}
+\pdfbookmark[0]{Moments and prime-power limits}{top}
+\intro{The five proposed binomial moments would force a lower density of $1/9$, optimally. The actual prime averages remain conjectural. For the same repeated bracket we prove a limit on a common subsequence at every prime, a nonzero normalized limit at five and an exact obstruction at eleven.}
+{\small\sffamily\color{dimc}Original idea by Yuta Shibahara. Research developed jointly with AI.}
+
+\hd{1\quad One integer, two questions}
+In the signed-graph calculation, $h=4n+2$ rows give a test at order $N^{-n}$, weight $3n+2$ and depth $n$. For the single Ihara word $G_n=\ad_{\sigma_3}^{n-1}\sigma_5$ let $L_n=L_{G_n}$ as in \six. It pairs with the specified motivic lift up to the nonzero factor
+\[
+ -(-1)^{h/2}\frac{2h}{(h/2-1)!}\frac{2n!(h-2)}{n+1}.
+\]
+The quotient removes products, lower depth and $\mz(2)$. The separate all-depth theorem in \prior{} uses a fixed combination of Lie elements. This note concerns the single word.
+
+\smh{Across primes.}For each prime $p\ge5$ let
+\[
+ E_p=\#\{1\le j\le p-2:L_{p+j}\equiv0\pmod p\}.
+\]
+The prime-step identity $L_{n+p}\equiv\lambda_p(n)L_n\bmod p$ leaves the unavoidable classes $0,-1$. If $E_p=0$ the prime is called good. Each integer zero $L_n=0$ forces $p\mid n(n+1)$ for every good prime. We certify $L_n\ne0$ through $10^{180}$ and study a sufficient criterion for infinitude.
+
+\smh{At one prime.}Set $S_n=L_n/(4^{n-1}(n-1)!)$. For all primes $p$ and all fixed $k\ge1$ we prove
+\[
+ \lim_{j\to\infty} S_{k p^{\,j!+s}}\quad\text{exists in }\mathbb Z_p
+ \qquad(s\in\mathbb Z\text{ fixed}).
+\]
+Neither a common value for different $k$ nor a nonzero limit in every case is asserted. Pages 5--9 explain exactly where the behavior changes.
+
+\pg{2\quad Sharp information from five moments}
+Let $M_j(X)$ be the mean of $\binom{E_p}{j}$ and $g(X)$ the proportion of good primes over $5\le p\le X$. The conjecture is $M_j(X)\to2^j/j!$. For nonnegative integers $x$,
+\[
+ \frac{(1-x)(x-3)^2(x-6)^2}{324}\le\mathbf1_{\{0\}}(x)
+ \le\frac{(x-2)^2(x-5)^2}{100}.
+\]
+Both polynomials equal one at zero and the signs elsewhere prove the inequalities. Expanding by forward differences gives
+\begin{align*}
+ g(X)&\ge1-M_1+\tfrac{77}{81}M_2-\tfrac{23}{27}M_3
+                 +\tfrac23 M_4-\tfrac{10}{27}M_5,\\
+ g(X)&\le1-\tfrac{21}{25}M_1+\tfrac{17}{25}M_2
+                 -\tfrac{12}{25}M_3+\tfrac6{25}M_4.
+\end{align*}
+\begin{theorem}
+If the first five binomial moments converge to the conjectured limits, then
+\[
+ \boxed{1/9\le\liminf g(X)\le\limsup g(X)\le1/5.}
+\]
+Both bounds are optimal given these limits and integer support. Four limits alone cannot force any mass at zero.
+\end{theorem}
+Substitution proves the inequalities. For sharpness at the lower end take masses $1/9,2/5,4/9,2/45$ at $0,1,3,6$. They match the five moments exactly. At the upper end take masses at $0,1,2,4,5,N$ for $N\ge8$ equal in that order to
+\[
+ \frac{N-2}{5N},\ \frac4{3(N-1)},\ \frac{2(N-4)}{3(N-2)},\
+ \frac2{3(N-4)},\ \frac{2(N-7)}{15(N-5)},\
+ \frac{16}{N(N-5)(N-4)(N-2)(N-1)} .
+\]
+Direct substitution gives all five moments and the mass at zero tends to $1/5$. Finally put masses $2/3-8/N^4,1/3,8/N^4$ at $1,4,N$. The first three moments tend to $2,2,4/3$ and the fourth to $1/3+8/24=2/3$. The support omits zero. See \scr{sharp.md} for realization by sequences. \hfill$\square$
+
+\smh{What remains.}It would be enough for the lower expression above to have strictly positive upper limit. This arithmetic estimate has not been proved. Infinitude of good primes and single-word nonvanishing at every depth remain open.
+
+\pg{3\quad The arithmetic data}
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Order $j$ & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Predicted $2^j/j!$ &2&2&$4/3$&$2/3$&$4/15$\\
+Totals at $X=5000$ &1342&1323&860&406&142\\
+Mean over 667 primes &2.012&1.984&1.289&0.609&0.213\\
+\bottomrule
+\end{tabular}
+
+\begin{tikzpicture}[x=1.33cm,y=.011cm,font=\footnotesize\sffamily]
+\foreach \y in {0,50,100,150,200}{
+\draw[dimc!22] (-.48,\y)--(7.46,\y);
+\node[left,dimc] at (-.48,\y){\y};}
+\foreach \x/\y in {0/82,1/186,2/185,3/116,4/66,5/22,6/6,7/4}{
+\fill[jade!72] (\x-.27,0) rectangle (\x+.27,\y);
+\node[below,dimc] at (\x,0){\x};}
+\draw[ink,line width=.85pt] plot[mark=*,mark size=1.5pt] coordinates
+{(0,90.27)(1,180.54)(2,180.54)(3,120.36)(4,60.18)(5,24.07)(6,8.02)(7,2.29)};
+\node[anchor=west,ink] at (7.5,-8){$E_p$};
+\end{tikzpicture}\\
+{\small\sffamily\color{dimc}Counts over primes (bars) and $667e^{-2}2^j/j!$ (dots).}
+\end{center}
+The observed count is 82, including 37 new primes above 2500. The inequalities on page 2 give $1840/27\le82\le124$. The fifth empirical moment is about $20\%$ below its target. Prime counts at this scale do not establish a limiting law.
+
+\hd{An exact certificate through $10^{180}$}
+Use the 56 largest good primes in the table and put $Q$ equal to their product. For each $p$ set $q=Q/p$ and $x_p=r_p q(q^{-1}\bmod p)\bmod Q$, with $r_p=0,p-1$. Each candidate is $\sum x_p\bmod Q$. Let $M=2^{64}$, $T=10^{180}<Q$, $u_p=\lfloor Mx_p/Q\rfloor$. For a candidate at most $T$,
+\[
+ (56+\sum_p u_p)\bmod M\ \le\ \lfloor MT/Q\rfloor+56<M .
+\]
+Indeed the 56 rounding errors sum to less than 56. Enumerate the first 52 primes as two sorted half lists of $2^{26}$ entries. For each of the last 16 choices add 56 to its shift and reduce modulo $M$. Scan the sum of the two lists and the shift against the admissible interval translated by $0,M,2M$. Decreasing the first entry makes both endpoints for the second entry nondecreasing.
+
+This covers all $2^{56}$ assignments. Of 973 hits, exact reconstruction kept 970 in $[2,T]$. Prime 4999 removed all of them, and $L_1=1$. See \scr{bound.txt}. The exact density of the full residual set is $\prod_p(E_p+2)/p<10^{-1747}$ using all 667 primes.
+
+\pg{4\quad A comparison theorem and its boundary}
+In ordinary powers let $\partial=d/dx$, $D=x\partial$, and take
+\[
+ W=x-x^2+\sum_{i\ge3}w_i x^i,\quad
+ B=(W\partial)^3W,\qquad P=D+2\partial(W^3\partial D).
+\]
+Set $H_1=B$, $H_{n+1}=(P-n)H_n$, $L_n=4^{n-1}[x^n]H_n$. The series from the original graph problem is uniquely specified by
+\[
+ W=x+W^2\partial W-2xW\partial(W\partial W). \tag{1}
+\]
+The following theorem retains $B$ as a function of $W$ but releases (1).
+
+\begin{theorem}
+Fix any prefix through $h\ge2$. Choose each later $w_i$ independently and uniformly from the integers in $[-2^{i^2},2^{i^2}]$. Almost surely $Z=\#\{n:L_n=0\}$ is finite and simultaneously for all $s\ge0$
+\[
+ \lim_{X\to\infty} M_s(X)=
+ \sum_{i=0}^s\binom Zi\,\frac{2^{s-i}}{(s-i)!}.
+\]
+In particular every prefix without a zero through $h$ has a continuation with all proposed moments and good-prime density $e^{-2}$.
+\end{theorem}
+\smh{Mechanism.}Put $k_d=[x^{d+2}]W^3$. The multiplier divided by $-8j^2(j+1)$ is affine in $k_p,\ldots,k_{p-m}$ for fixed $m$ and large $p$. Its direction indexed by $l$ is a polynomial of degree $2l$ in $t=j+1/3$ with leading coefficient $(-2)^l\binom{3l+3}l$. The monic quartic has linear coefficient $1/54$. This breaks the reflection ambiguity of the even leading powers.
+
+The proof in \scr{deformation.md} uses two alternating determinants to bound tuples of exceptional rank. The seed contributes a second set of equations with triangular pivots. Their combined field moments pass to almost sure prime averages by two-prime counting and variance bounds. This proves the comparison theorem for ordinary integer series.
+
+\smh{The gap.}Any specific infinite continuation, including (1), has probability zero in this construction. The comparison theorem supplies no equidistribution theorem for that particular point.
+
+\pg{5\quad A fixed series at every prime}
+Return to the distinguished $W$ of (1). The triangular path sum of \six{} is
+\[
+ c_j=[x^j]B+2(j+1)\sum_{1\le i<j}
+ \frac{i^2}{n-i}\,[x^{j-i+2}]W^3\,c_i,\qquad c_n=S_n.
+\]
+Let $n=kp^a$ and $b=\lfloor\log_p k\rfloor$. For $a\ge b$, every edge is integral at $p$ because
+\[
+ \frac{i^2}{n-i}=-i-n+\frac{n^2}{n-i}\equiv-i\pmod{p^{a-b}}.
+\]
+Consequently
+\[
+ \boxed{S_{kp^a}\equiv[x^{kp^a}]C\bmod p^{a-b},\qquad
+ C+2\partial(W^3\partial C)=B.} \tag{2}
+\]
+
+\begin{theorem}
+For each prime $p$ there are integers $b_p,d_p\ge1$ independent of $k$. For $m\ge1$ one has
+\[
+ \left.
+ \begin{aligned}
+ a,a'&\ge\max(b+m,1+mb_p)\\
+ a'&\equiv a\pmod{d_p p^{m-1}}
+ \end{aligned}\right\}
+ \ \Longrightarrow\quad S_{kp^{a'}}\equiv S_{kp^a}\pmod{p^m}.
+\]
+\end{theorem}
+\smh{Why the onset grows only linearly.}With $F=W/x$, $R=C/x$ the equations become
+\[
+ \begin{aligned}
+ F&=1-xF(2D+1)(F(D+1)F),\\
+ R+2x(D+3)(F^3(D+1)R)&=(F(D+1))^3F.
+ \end{aligned}
+\]
+Split both series into $p$ sections in $t=x^p$. On section $j$ the Euler derivative acts as $j+pt\,d/dt$. Replace this $p$ by a formal parameter and expand. At parameter zero the $2p$ equations have triangular Jacobian at $t=0$. After a triangular polynomial change the frozen system has form $U=t\Phi(t,U)$.
+
+The $r$th correction is rational in $t,U$ with denominators powers of $\det(I-t\Phi_U)$ and degrees growing at most linearly with $r$. The proof of this bound and the full argument on the next page are in \scr{cartier.md}.
+
+\pg{6\quad Why a common subsequence exists}
+Let $\Delta=\det(I-t\Phi_U)$ and $U_*=t\Phi(t,U_*)$. The formal residue change $Z=U-t\Phi(t,U)$ gives
+\[
+ h(t,U_*)=\ct_U\frac{h(t,U)\Delta}{\prod_i(1-t\Phi_i/U_i)}.
+\]
+Thus $\sum_{q\ge0}[x^{pq}]C\,t^q$ is the constant term of an element $g$ of
+\[
+ M=\sum_{i\ge0}p^i V_{K(i+1)},\qquad
+ Q=\Delta\prod_i(1-t\Phi_i/U_i).
+\]
+Here $V_l$ consists of numerators with absolute exponents bounded by $D_1l$ divided by $Q^l$, with $t$ exponents nonnegative. Constants $K,D_1$ can be chosen uniformly in the precision.
+
+The Cartier operator $T$ selects exponents divisible by $p$ in every variable and divides them by $p$. For $h=\lceil l/p\rceil$ and $R_*=(Q(t^p,U^p)-Q^p)/p$,
+\[
+ T(P/Q^l)=\sum_{j\ge0}p^j\binom{h+j-1}{j}
+ \frac{T(PQ^{ph-l}R_*^j)}{Q^{h+j}}.
+\]
+The fraction belongs to $V_{h+j}$. It follows that $T(M)\subseteq V_K+pM$. Thus on $M/pM$ the image has finite dimension. For some $b_p,d_p$,
+\[
+ T^{b_p}(T^{d_p}-1)M\subseteq pM .
+\]
+Expanding the $p^{m-1}$st power of $1+(T^{d_p}-1)$ now gives
+$T^{mb_p}(T^{d_p p^{m-1}}-1)M\subseteq p^m M$. Indeed the term of index $i\ge1$ has valuation at least $m-1-v_p(i)+\min(i,m)$ if $i\le p^{m-1}$, which suffices. Apply $[t^k]\ct_U$ to $T^{a-1}g$ and use (2).
+
+\hd{The part that persists}
+The limit $E=\lim_{j\to\infty}T^{d_p p^j}$ is an idempotent with finite free image. On that image the restriction $A$ of $T$ is invertible. Set $v=Eg$ and $\ell_k=[t^k]\ct_U$. Then
+\[
+ S_{kp^a}=\ell_k(A^{a-1}v)+
+ O_p\!\left(p^{\min(a-b,\lfloor(a-1)/b_p\rfloor)}\right).
+\]
+The full sequence converges exactly when $\ell_k(A^i v)$ is constant for all $i\ge0$. This permits several distinct limiting phases.
+
+\pg{7\quad A nonzero common limit at five}
+Write $n=k5^a$, $5\nmid k$, $b=\lfloor\log_5 k\rfloor$ and $v=v_5\binom{3k}k$.
+\begin{theorem}
+There is a single $\Lambda_5\in\mathbb Z_5^\times$ such that for $M\ge1$ and $a\ge M+v-1+\max(4,2b)$ one has
+\[
+ \boxed{\frac{5S_n}{n\binom{3n}n}\equiv\Lambda_5\pmod{5^M}},
+ \qquad \Lambda_5\equiv73\pmod{125}.
+\]
+In particular for $a\ge v+\max(4,2b)$,
+\[
+ v_5(L_n)=v_5((n-1)!)+a-1+v.
+\]
+\end{theorem}
+\smh{Where the factor $5/n$ comes from.}Take $z=W\partial W$, $x=X(z)$, $w=W(X)$, $h=w/X'$ and $s=1-z$. Modulo five,
+\[
+ X=zs^2,\qquad w=z(1-3z),\qquad h=z/s .
+\]
+The implicit equations lift with only one finite pole at $z=1$. In the coefficient residue the terms $s^{-\ell}$ give $\binom{3n+\ell-1}n$. After dividing by $\binom{3n}n$ their ratios have first-order expansion
+\[
+ \prod_{j=1}^{\ell-1}\left(1+\frac n{2n+j}\right)
+ =1+n\sum_{j=1}^{\ell-1}\frac1j+\text{higher terms}.
+\]
+The constant terms cancel. Harmonic denominators leave the leading scale $n/5$. Since (2) alone loses too much precision here, \scr{five.md} introduces a second static equation and proves
+\[
+ v_5(S_n-[x^n]C)\ge 2a-\max(2+b,2b)
+\]
+for $a\ge\max(4,2b)$. The full proof bounds all poles and remainders.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & $a$ & $n$ & modulus & normalized residue\\
+\midrule
+1&4&625&5&3\\
+1&5&3125&25&23\\
+1&6&15625&125&73\\
+2&5&6250&5&3\\
+4&5&12500&5&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\pg{8\quad At seven the full sequence converges}
+\begin{theorem}
+For every fixed $k\ge1$, $\lim_{a\to\infty}S_{k7^a}$ exists in $\mathbb Z_7$. For all $a\ge2$ the residues are
+\[
+ (S_{7^a},S_{2\cdot7^a},\ldots,S_{6\cdot7^a})
+ \equiv (0,2,4,3,2,6)\pmod7.
+\]
+In particular $v_7(L_n)=v_7((n-1)!)$ for $n=k7^a$, $2\le k\le6$, $a\ge2$.
+\end{theorem}
+\smh{Splitting the poles.}Parametrize $x=X(z)$ and let $w=W(X)$, $D=(w/X')d/dz$, $V=Dw$, $A=wC(X)$. Then
+\[
+ D V=\frac12+\frac{w(V-1)}{2X},\qquad
+ (1-V)A+2X D^2 A=XD^2V.
+\]
+At seven we find
+\[
+ X_0=\frac{-2z(z-3)^5(z+1)}{3(z-1)^3(z+2)^4},
+ \qquad w_0=\frac{z(z-3)^2(z^2-2z-2)}{(z-1)^2(z+2)^3}.
+\]
+A quadratic factor occurs in the determinant of a scalar linearization. In the quotient by the tangent direction it cancels with the determinant of multiplication by $2w_0$. This is the step allowing the lift to have only split poles. The two determinant calculations are in \scr{seven.md} and \scr{seven.py}.
+
+At each precision $\theta=zC(X)X'/X$ therefore has a rational representative regular at zero with finite poles confined to $1,-1,2,-2,3$. Modulo seven,
+\[
+ \theta=\frac{z(z-2)(z-1)(z^4+z^3-2z^2-z-1)}
+ {(z-3)^8(z+1)(z+2)}.
+\]
+For $T$ selecting every seventh coefficient, $T^s\theta$ stabilizes at each precision by partial fractions. Its limit modulo seven is
+\[
+ \frac{5z}{3-z}+\frac{6z}{-1-z}+\frac{3z}{-2-z}.
+\]
+Finally $[x^n]C=\ct_z\theta X^{-n}$. At precision $7^m$, for $a\ge m-1$ one can replace $X^{-k7^a}$ by $X_0(z^{7^{a-m+1}})^{-k7^{m-1}}$. All dependence on $a$ then moves to $T^{a-m+1}\theta$. This gives the full limit via (2).
+
+\pg{9\quad An exact two-cycle at eleven}
+\begin{theorem}
+For every $a\ge2$,
+\[
+ \boxed{(S_{11^a},S_{2\cdot11^a})\equiv
+ \begin{cases}(10,1)&a\ \mathrm{even},\\(5,1)&a\ \mathrm{odd}\end{cases}\pmod{11}.}
+\]
+Hence both families have $v_{11}(L_n)=v_{11}((n-1)!)$ and the first normalized sequence does not converge.
+\end{theorem}
+\begin{center}
+\begin{tikzpicture}[font=\sffamily]
+\node[draw=jade,rounded corners=4pt,fill=pale,inner sep=9pt,text=ink] (a) at (0,0) {even $a$\quad $(10,1)$};
+\node[draw=jade,rounded corners=4pt,fill=pale,inner sep=9pt,text=ink] (b) at (7,0) {odd $a$\quad $(5,1)$};
+\draw[->,thick,ink] (a.north east) to[bend left=18] node[above] {$a\mapsto a+1$} (b.north west);
+\draw[->,thick,ink] (b.south west) to[bend left=18] node[below] {$a\mapsto a+1$} (a.south east);
+\end{tikzpicture}
+\end{center}
+
+\smh{A finite proof of an infinite cycle.}In characteristic eleven let
+\[
+ Y(X)=\sum_{j\ge0}[x^{11j}]C\,X^j.
+\]
+The exact certificate in \scr{eleven.cert} gives $P(X,Y)=0$ of bidegree $(5,12)$ with $P_y(0,0)=3$. Substituting the certified rational expressions for the eleven sections of $W,C$ into their equations gives zero remainder after clearing denominators and dividing by $P$. This proves the branch identity. Write $D=P(uy,y)/y$, $A_0=yP_y(uy,y)$. Then $Y$ is the diagonal of $A_0/D$. For the bivariate Cartier operator $\mathcal T$ selecting multiples of eleven in both variables, set
+\[
+ A_{i+1}=\mathcal T(A_iD^{10}).
+\]
+Finite polynomial arithmetic gives $A_3=A_1$, hence $T^3Y=TY$ for the univariate Cartier operator. The first two positive coefficients of $TY$ and $T^2Y$ give the displayed pairs. See \scr{eleven.md} for all steps.
+
+\smh{Scope.}The ratio $S_{11^a}/S_{2\cdot11^a}$ does not converge. No normalizers with ratio tending to a nonzero limit can make both normalized sequences converge to nonzero values. This excludes a common scalar depending only on $a$. It allows different factors on the two phases. All calculations here concern arithmetic coefficients in a model. There is no laboratory measurement.
+\end{document}

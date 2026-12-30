@@ -33,6 +33,8 @@ python -B check.py --finite
 
 [反復括弧の素数判定と付値](core/finite/sixth/README.md)は同ディレクトリで `sh reproduce.sh` を実行。C++17 と Python 3.10 以上で $10^{135}$ 次までの整数篩と2進・3進の公式を検査します。素数表を再生成するには `sh reproduce.sh full` を使います。
 
+[剰余類のモーメントと素数べきに沿う極限](core/finite/seventh/README.md) は同ディレクトリで `sh reproduce.sh` を実行。Python 3.10 以上、SymPy、C++17 と128ビット整数を使い、667素数の集計、5・7・11進などの合同式と $10^{180}$ 次までの整数篩を検査します。篩の配列に約2 GiBを使います。追加302素数の表を再生成するには `sh reproduce.sh full` を使います。
+
 [全偶数行への拡張](core/finite/support/README.md)は二次方程式への直接代入、出発点の検査、先頭係数による独立計算の順に実行します。最後の計算には SymPy と前稿のコードを使います。[係数表](core/finite/support/grid.txt)の行は $s$ の昇べき、各行の先頭は指数で、以降は $r$ の昇べきの係数です。
 
 [詰め込みの境界、横磁場、ボース気体とゼータ値](core/README.md)の検算は Python 3.10 以上の標準ライブラリだけで実行できます。
