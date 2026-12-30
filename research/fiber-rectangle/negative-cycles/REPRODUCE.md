@@ -49,6 +49,8 @@ python -B check.py --finite
 
 [反復括弧と虚数乗法](core/finite/tenth/README.md) は同ディレクトリで `sh reproduce.sh` を実行します。Python 3.10 以上。三点の不変量、逆関数の三次項、有限格子での評価、奇数生成元の比較、印を付けた商曲線を検算します。[証明ゼミ](core/finite/tenth/cm.pdf)
 
+[左右の楕円曲線と反復括弧](core/finite/eleventh/README.md) は同ディレクトリで `sh reproduce.sh` を実行します。Python 3.10 以上。11 進の周期と整数証明書まで検算します。複素数での照合には mpmath と `sh reproduce.sh numeric` を使います。[図解 7 頁](core/finite/eleventh/pair.pdf)
+
 [元の反復括弧の零点](core/finite/density/README.md)は `python -B check.py --density` で照合します。Python 3.11 以上の標準ライブラリを使います。`jets.py` が二変数多項式の割り算と二つの周期を検査し、`layers.py` が120通りの初期値を別々の方法で検算します。英文稿は `core/finite/density` で `xelatex -no-shell-escape density.tex` を2回実行します。
 
 [全偶数行への拡張](core/finite/support/README.md)は二次方程式への直接代入、出発点の検査、先頭係数による独立計算の順に実行します。最後の計算には SymPy と前稿のコードを使います。[係数表](core/finite/support/grid.txt)の行は $s$ の昇べき、各行の先頭は指数で、以降は $r$ の昇べきの係数です。

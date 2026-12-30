@@ -1,0 +1,48 @@
+P, Q, R, H terms 54 42 520 424
+W identity verified, quotient terms 1999
+C identity verified, quotient terms 4058
+Cartier state sizes 46 48 47 48
+State 1 = state 3
+a = 2 mod 2, a >= 2, k = 1, 2: 10 1
+a = 3 mod 2, a >= 2, k = 1, 2: 5 1
+resultant degree bound 45636 K through 501996
+t 0 bidegree (7, 12) residual zero through 45636
+a 1 vector (0, 7) state size 59
+a 2 vector (2, 6) state size 63
+a 3 vector (7, 8) state size 63
+a 4 vector (10, 2) state size 66
+a 5 vector (5, 9) state size 67
+a 6 vector (5, 10) state size 61
+a 7 vector (9, 7) state size 67
+a 8 vector (4, 5) state size 62
+a 9 vector (1, 0) state size 65
+a 10 vector (6, 4) state size 61
+a 11 vector (6, 3) state size 63
+a 12 vector (2, 6) state size 63
+state at a=2 repeats after 10 steps
+first component equal, (s, second difference) [(5, 1), (10, 10)]
+t -1 bidegree (8, 12) residual zero through 45636
+a 1 vector (1, 10) state size 72
+a 2 vector (7, 10) state size 79
+a 3 vector (2, 3) state size 78
+a 4 vector (6, 5) state size 76
+a 5 vector (10, 0) state size 77
+a 6 vector (2, 7) state size 77
+a 7 vector (6, 1) state size 80
+a 8 vector (5, 0) state size 73
+a 9 vector (2, 4) state size 79
+a 10 vector (4, 6) state size 77
+a 11 vector (0, 4) state size 76
+a 12 vector (1, 2) state size 77
+a 13 vector (3, 9) state size 82
+a 14 vector (1, 2) state size 77
+a 15 vector (9, 5) state size 76
+a 16 vector (7, 10) state size 81
+a 17 vector (7, 7) state size 78
+a 18 vector (0, 8) state size 77
+a 19 vector (1, 9) state size 77
+a 20 vector (9, 9) state size 75
+a 21 vector (1, 10) state size 69
+a 22 vector (7, 10) state size 79
+state at a=2 repeats after 20 steps
+first component equal, (s, second difference) [(16, 8)]

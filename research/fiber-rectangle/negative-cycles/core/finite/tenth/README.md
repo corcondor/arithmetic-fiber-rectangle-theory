@@ -4,6 +4,8 @@
 
 [図解と証明 6頁](cm.pdf) ｜ [XeLaTeX・TikZ](cm.tex) ｜ [主定理の英文証明](bridge.md) ｜ [三点と補助系の対応](marks.md) ｜ [再現手順](reproduce.sh) ｜ [前稿](../ninth/README.md)
 
+[左右の楕円曲線と元の反復括弧の非消滅](../eleventh/README.md) では三次の差 $-6912$ を説明し、一般の $L_r$ をレベル 2 の正則形式のテイラー係数で表しました。$r\le10^{581}$ の非消滅と、非零の添字の自然密度が 1 であることを示しました。[図解 7 頁](../eleventh/pair.pdf) ｜ [11 進補間](../eleventh/layers.md)
+
 ## 主定理
 
 [元の反復括弧の定義](../fourth/intervals.md) と符号を用いる。$G_3=\operatorname{ad}_{\sigma_3}^{2}\sigma_5$ とし、格子の四点は $A_k+xA_k(4-A_k)=k,\ A_k(0)=k$ とする。左の三点と右の三点からそれぞれ

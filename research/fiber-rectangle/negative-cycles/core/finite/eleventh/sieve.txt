@@ -1,0 +1,19 @@
+primes 450 by number of initial roots [(0, 152), (1, 187), (2, 85), (3, 17), (4, 8), (5, 1)]
+simple branches 445 inherited 182 new 263
+Taylor congruences 1401
+no integer root by reduction modulo 2
+decimal digits of Q, norm, upper, Q^K 1579 8321 31561 31580
+Q^K / upper > 10^18
+no positive integer zero through 10^581
+through 10^600 primes missed at least 96 zeros at most 4
+through 10^650 primes missed at least 71 zeros at most 6
+through 10^700 primes missed at least 45 zeros at most 9
+through 10^750 primes missed at least 20 zeros at most 22
+through 10^780 primes missed at least 5 zeros at most 89
+through 10^789 primes missed at least 1 zeros at most 445
+at most 2 zeros in any interval of length 10^177
+at most 5 zeros in any interval of length 10^431
+at most 9 zeros in any interval of length 10^565
+at most 10 zeros in any interval of length 10^585
+at most 11 zeros in any interval of length 10^600
+at most 19 zeros in any interval of length 10^674

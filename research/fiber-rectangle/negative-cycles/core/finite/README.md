@@ -24,6 +24,8 @@
 
 [なぜ反復括弧の係数は 1728 になるのか](tenth/README.md) では三点の楕円曲線の $j$ 不変量を $J(x)$ として、元の格子と規格化で $L_3=J''(0)/6=J(0)=1728$ を導きました。[図解と証明 6頁](tenth/cm.pdf) ｜ [逆定理と有限格子での評価](tenth/bridge.md)
 
+[左右の楕円曲線と元の反復括弧の非消滅](eleventh/README.md) では三次の差 $-6912$ を説明し、一般の $L_r$ をレベル 2 の正則形式のテイラー係数で表しました。$r\le10^{581}$ の非消滅と、非零の添字の自然密度が 1 であることを示しました。[図解 7 頁](eleventh/pair.pdf) ｜ [11 進補間](eleventh/layers.md)
+
 [元の反復括弧の零点の密度](density/README.md)では、どの位置から区間を取っても、区間長を大きくすると零点の割合が一様にゼロに近づくことを証明した。$121\nmid n(n+1)$ なら零点は正整数全体で高々10個。[英文証明](density/density.pdf) ｜ [二つの周期](density/jets.txt) ｜ [10個の候補の内訳](density/layers.txt)
 
 [各次数で深さの上限に届く偶数行の範囲](support/README.md) では $h\ge4r$ の全偶数を調べた。$(r,h)=(2,8),(3,12)$ の2例を除き、常に重み $h-r$、深さ $r$ の成分が残る。[英文証明](support/support.pdf) ｜ [整数係数表](support/grid.txt) ｜ [検出例](support/detect.txt)
