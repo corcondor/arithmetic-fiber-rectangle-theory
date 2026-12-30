@@ -98,7 +98,7 @@ Let $M_j(X)$ be the mean of $\binom{E_p}{j}$ and $g(X)$ the proportion of good p
  \frac{(1-x)(x-3)^2(x-6)^2}{324}\le\mathbf1_{\{0\}}(x)
  \le\frac{(x-2)^2(x-5)^2}{100}.
 \]
-Both polynomials equal one at zero and the signs elsewhere prove the inequalities. Expanding by forward differences gives
+Expanding these pointwise inequalities by forward differences gives
 \begin{align*}
  g(X)&\ge1-M_1+\tfrac{77}{81}M_2-\tfrac{23}{27}M_3
                  +\tfrac23 M_4-\tfrac{10}{27}M_5,\\
@@ -118,9 +118,20 @@ Substitution proves the inequalities. For sharpness at the lower end take masses
  \frac2{3(N-4)},\ \frac{2(N-7)}{15(N-5)},\
  \frac{16}{N(N-5)(N-4)(N-2)(N-1)} .
 \]
-Direct substitution gives all five moments and the mass at zero tends to $1/5$. Finally put masses $2/3-8/N^4,1/3,8/N^4$ at $1,4,N$. The first three moments tend to $2,2,4/3$ and the fourth to $1/3+8/24=2/3$. The support omits zero. See \scr{sharp.md} for realization by sequences. \hfill$\square$
+Direct substitution gives all five moments and the mass at zero tends to $1/5$. Finally put masses $2/3-8/N^4,1/3,8/N^4$ at $1,4,N$. The first three moments tend to $2,2,4/3$ and the fourth to $1/3+8/24=2/3$. The support omits zero. \hfill$\square$
 
-\smh{What remains.}It would be enough for the lower expression above to have strictly positive upper limit. This arithmetic estimate has not been proved. Infinitude of good primes and single-word nonvanishing at every depth remain open.
+\smh{What remains.}The moment conjecture, infinitude of good primes and nonvanishing of the single word at every depth remain open.
+
+
+\smh{A weaker hypothesis.}Put $x=E_p$, $u=1-x/4$ and $v=x(2x-9)/4$. Let $A,B,C$ be the prime averages of $(x-1)$ times $u^2,uv,v^2$, respectively. For every real $t$, averaging $(1-x)(u+tv)^2\le\mathbf1_{\{0\}}(x)$ gives
+\[
+ (g+A)C\ge B^2,\qquad C\ge0.
+\]
+Assuming just the first four limits, expansion gives $A=o(1)$, $B=-1+o(1)$ and $C=1+30M_5+o(1)$. Hence
+\[
+ \limsup g(X)\ge(1+30\liminf M_5(X))^{-1}.
+\]
+Even a bounded subsequence of fifth moments would suffice under those four limits. See \scr{sharp.md} for proof details.
 
 \pg{3\quad The arithmetic data}
 \begin{center}

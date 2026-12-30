@@ -24,7 +24,7 @@ if test "${1:-}" = full; then
 fi
 grep -E '^(2609|3469|4931|4999) ' primes.txt > "$out/scalar.txt"
 check_log scalar
-for job in moments deformation five seven eleven local; do
+for job in moments quadratic deformation five seven eleven local; do
     "$python" -B "$job.py" > "$out/$job.txt"
     check_log "$job"
 done
