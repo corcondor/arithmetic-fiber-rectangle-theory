@@ -13,6 +13,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[非実固有値とフーリエ解析](core/spectrum/fourier.md)は `python -B check.py --spectrum --spectral-fourier` で検算します。全 4,897 件の実根数の上界、七つの符号、減衰率の分離、四次の平方の符号を整数区間と有理数で確認します。
+
 [閉歩道とエネルギーのモーメント](core/spectrum/moments.md)は `python -B check.py --spectrum --trace-moments` で検算します。五つの開始長、混合比の上下限と最高準位の最小値を整数と有理数で調べます。
 
 [最少 48 辺のグラフ](core/spectrum/README.md)は `python -B check.py --spectrum` で検算します。標準ライブラリで区間の重み、円周上の誤差、実根の個数、原始閉歩道の合同式を調べます。

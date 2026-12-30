@@ -4,6 +4,8 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**How many eigenvalues leave the real axis?** [Fourier profiles and closed walks](core/spectrum/fourier.md) · [Proof](core/spectrum/fourier.pdf). At least half the square root of the matrix size from order five on. The limiting profile recovers all fixed-length traces, with one correction. Its slowest rate is simple. It fails a positive-measure test for imaginary-time correlations.
+
 **When do closed walks give energy moments?** [Exact thresholds by starting length](core/spectrum/moments.md) · [Proof](core/spectrum/moments.pdf). Orthogonalization of a quadratic fails at order 48 for lengths 3 through 7. One polynomial separates two thresholds. A rank-one term explains the closing interval for mixtures. Consecutive minors extract the second spectral limit from single zeta values.
 
 **Why do 48 edges appear in a two-vertex minimization?** [A directed graph for every bracket order](core/spectrum/README.md) · [Proof](core/spectrum/spectrum.pdf). The graph realizes the Part XVI determinant. Two isolated positive eigenvalues rule out norms from totally imaginary fields. A negative trace of a square forces nonreal eigenvalues starting at order five.
