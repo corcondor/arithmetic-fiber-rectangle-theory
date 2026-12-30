@@ -1,0 +1,5 @@
+all hosts through 7 and minimal hosts on 9,11 [(3, 1), (5, 3), (7, 29), (9, 32), (11, 2516)]
+all signings at 3 and 5 vertices 1800
+structural samples on 13,15,17,19 108 [('odd-blocks', 20), ('odd-cut3', 24), ('odd-cut4', 24), ('odd-high', 40)]
+K21 rank 189, witness and decision lists of 190 tours each
+all odd checks passed

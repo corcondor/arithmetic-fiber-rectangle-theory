@@ -22,6 +22,8 @@ python -B check.py --cpp critical
 
 1行目は標準ライブラリで動きます。[独立検算](hamilton/critical.py)はバーンサイドの補題で台グラフの種類数を照合し、頂点の固有値方程式から取り出した係数、閉路の直接列挙、符号和の二乗のフーリエ変換を比べます。[出力](hamilton/critical_verify.txt)には二次係数の有理数もあります。[基底の検算](hamilton/basis_checks.py)は全7,792配置の判定、1,600本の固有ベクトル、14・16・18頂点の192例と完全グラフ $K_{20}$ などの双対基底を調べます。[出力](hamilton/basis_checks.txt)と照合します。
 
+[奇数頂点の検査](hamilton/odd_checks.py)では、[既存の小さいグラフ](hamilton/flux_cases.txt)から2,581例を取り出して、選んだ閉路と双対基底を検査します。3・5頂点の全配置、13〜19頂点の標本、21頂点の完全グラフも含めました。[出力](hamilton/odd_checks.txt)は1行目で検査します。
+
 4例の[閉路と反転の全リスト](hamilton/explicit_bases.json)だけを確認するには `python -B hamilton/verify_bases.py` を実行します。標準ライブラリだけを使い、階数の上下界とクロネッカーのデルタの全31,929成分を確認します。[出力](hamilton/verify_bases.txt)の照合も1行目に含めました。
 
 2行目は C++17 を使い、同型を除くグラフを生成して各グラフで必要な階数を検査します。12頂点で辺極小なグラフと2通りの追加だけでよい理由は[英文証明の第15節](hamilton/critical.pdf#page=15)にあります。1行目の総数検算と、2行目の個別の階数検査は役割が異なります。

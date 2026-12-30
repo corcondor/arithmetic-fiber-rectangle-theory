@@ -1,8 +1,8 @@
-"""A minimum set of Hamilton cycles testing signs on even Dirac graphs.
+"""A minimum set of Hamilton cycles testing signs on Dirac graphs.
 
 Python 3.10+, no external dependencies. Vertices are 0,...,n-1, input edges
-are unordered pairs. See critical.tex for the proof and the two cost models.
-Run basis_checks.py for independent validation. No input signing is needed.
+are unordered pairs. See critical.tex and odd_lift.md for proofs. Run
+basis_checks.py and odd_checks.py for tests. No input signing is needed.
 """
 
 from collections import deque
@@ -571,8 +571,7 @@ def equal_cut(a, cut, sides):
                         (
                             list(t) + [u]
                             for t in permutations(sorted(rem - {u}))
-                            if t[0] in starts
-                            and all(j in a[i] for i, j in zip(t, t[1:] + (u,)))
+                            if t[0] in starts and all(j in a[i] for i, j in zip(t, t[1:] + (u,)))
                         ),
                         None,
                     )
@@ -591,9 +590,7 @@ def equal_cut(a, cut, sides):
         for mask in range(1 << len(free)):
             lhs = [v for i, v in enumerate(free) if mask >> i & 1]
             rhs = sorted(set(free) - set(lhs))
-            if any(len(a[v] & left) < 2 for v in lhs) or any(
-                len(a[v] & right) < 2 for v in rhs
-            ):
+            if any(len(a[v] & left) < 2 for v in lhs) or any(len(a[v] & right) < 2 for v in rhs):
                 continue
             first = close_dense(a, left, p, q, lhs)
             second = close_dense(a, right, t, p, rhs)
@@ -777,9 +774,108 @@ def small_order(a, nodes):
         yield from paths(u, nodes - {0, u}, [0, u])
 
 
+def odd_blocks(a, nodes, rows):
+    """Fix one internal edge in the larger part. Swap two rows around a singleton."""
+    i, *others = sorted(rows)
+    cols = nodes - rows
+    inside = [(x, y) for x, y in combinations(sorted(cols), 2) if y in a[x]]
+    p, q = inside[0]
+    # In a p-to-q alternating path, two rows around z can be exchanged.
+    # Use a fixed column u different from p and q so every required pair fits.
+    u = min(cols - {p, q})
+    for v in sorted(cols - {u}):
+        z = min(cols - {p, q, u, v})
+        x, y = (v, u) if v == p else (u, v)
+        middle = sorted(cols - {p, q, x, y, z})
+        # Place the segment last if y=q and first otherwise.
+        before = ([] if x == p else [p]) + (middle if y == q else [])
+        after = [] if y == q else middle + [q]
+        order = before + [x, z, y] + after
+        assert order[0] == p and order[-1] == q and set(order) == cols
+        for j in others:
+            gap = order.index(x)
+            rest = [t for t in others if t != j]
+            for r, s in ((i, j), (j, i)):
+                gaps = rest[:gap] + [r, s] + rest[gap:]
+                yield [val for pair in zip(order, gaps) for val in pair] + [q]
+    for p, q in inside:
+        order = [p] + sorted(cols - {p, q})
+        yield [val for pair in zip(order, sorted(rows)) for val in pair] + [q]
+
+
+def odd_three_cut(nodes, cut, side, v):
+    """All insertion costs touching the smaller remaining clique are equal."""
+    s, t, u = sorted(cut)
+    b, *rest = sorted(nodes - cut - side)
+    # The paths on the clique beginning x,y,z compare consecutive edges.
+    for x, y, z in permutations(sorted(side - {v}), 3):
+        c = [s, x, y, z] + sorted(side - {v, x, y, z}) + [t, b, u] + rest
+        yield insert(c, x, y, [v])
+        yield insert(c, y, z, [v])
+    # Each link from the cut can be followed by an internal edge.
+    for s in sorted(cut):
+        t, u = sorted(cut - {s})
+        for x in sorted(side - {v}):
+            order = [x] + sorted(side - {v, x})
+            c = [s] + order + [t, b, u] + rest
+            yield insert(c, s, x, [v])
+            yield insert(c, x, order[1], [v])
+
+
+def odd_lift(a, nodes, cut):
+    """Delete one vertex, compare its insertion costs and lift an even list."""
+    if cut:
+        side = components(a, nodes - cut)[0]
+        v = min(side)
+    else:
+        v = min(nodes)
+    h = nodes - {v}
+    three = cut and len(cut) == 3
+    if three:
+        yield from odd_three_cut(nodes, cut, side, v)
+    else:
+        marks = [e for e in combinations(sorted(a[v]), 2) if e[1] in a[e[0]]]
+        for other in marks[1:]:
+            yield from triangles(a, nodes, v, marks[0], other)
+
+    # Renumber H to use the even-order algorithm. No recursive odd-order call.
+    names = sorted(h)
+    sub = [(i, j) for i, j in combinations(range(len(h)), 2) if names[j] in a[names[i]]]
+    base = certificate(len(h), sub)
+    assert len(base.differences) == len(sub) - len(h)
+    for tour in base.tests:
+        c = [names[x] for x in tour]
+        if three:
+            x = min(side - {v})
+            yield insert(c, x, c[(c.index(x) + 1) % len(c)], [v])
+        else:
+            yield fill_last(a, c, v)
+
+    # Fix one endpoint and compare endings. The last path fixes the common sign.
+    x, y, *rest = sorted(a[v])
+    for p, q in [(x, y), *((x, z) for z in rest), (y, rest[0])]:
+        path = marked_path(a, h, p, q)
+        assert path and path[0] == p and path[-1] == q
+        yield [v] + path
+
+
+def odd_candidates(a, nodes, m):
+    n = len(nodes)
+    if n <= 11:
+        return "odd-small", m - n, small_order(a, nodes)
+    rows = large_independent(a, nodes, n // 2)
+    if rows:
+        return "odd-blocks", m - n, odd_blocks(a, nodes, rows)
+    cut = separator(a, nodes, 3) or separator(a, nodes, 4)
+    kind = f"odd-cut{len(cut)}" if cut else "odd-high"
+    return kind, m - n, odd_lift(a, nodes, cut)
+
+
 def candidates(a, nodes, m):
     """Return the case, expected rank and a generator of actual tours."""
     n, k = len(nodes), len(nodes) // 2
+    if n % 2:
+        return odd_candidates(a, nodes, m)
     half = large_independent(a, nodes, k)
     if half:
         return "half", 0 if k == 2 else (k - 1) ** 2, initial_cases(a, nodes, half, None)
@@ -865,11 +961,11 @@ class Certificate:
 def certificate(n, edges, *, exhaust=False):
     """Return an affine basis of tours and a minimum absolute decision set.
 
-    With exhaust=True use all structural comparisons as a diagnostic on
-    orders >=14. Below this range the ordinary case is a bounded search.
+    With exhaust=True use all generated structural comparisons at the
+    top level as a diagnostic. Small orders use bounded search.
     """
-    if n < 4 or n % 2:
-        raise ValueError("an even order of at least four is required")
+    if n < 3:
+        raise ValueError("an order of at least three is required")
     nodes = set(range(n))
     edges = tuple(sorted({edge(x, y) for x, y in edges}))
     if any(not (0 <= x < y < n) for x, y in edges):
@@ -890,7 +986,7 @@ def certificate(n, edges, *, exhaust=False):
                 rows.append(masks[0] ^ mask)
             tests.append(tuple(c))
             masks.append(mask)
-        if len(rows) == target and (not exhaust or kind in ("small", "prism")):
+        if len(rows) == target and (not exhaust or kind in ("small", "odd-small", "prism")):
             break
     if len(tests) != target + 1:
         raise AssertionError(("rank", kind, len(rows), target))
@@ -900,5 +996,5 @@ def certificate(n, edges, *, exhaust=False):
         for c, mask in zip(tests, masks):
             if reduce_row(pivots, mask):
                 absolute.append(c)
-        assert len(absolute) == target + int(kind == "cut")
+        assert len(absolute) == target + int(n % 2 or kind == "cut")
     return Certificate(kind, edges, tuple(tests), tuple(rows), tuple(absolute))

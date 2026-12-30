@@ -6,6 +6,8 @@
 
 ## 予想6.1とハミルトン閉路
 
+[奇数頂点での最小リスト](hamilton/odd_lift.md)も構成しました。これで最小次数が頂点数の半分以上なら、偶数・奇数のどちらでも、両符号を見つけるために必要な最小本数の閉路を多項式時間で選べます。[実装](hamilton/dirac_basis.py) ｜ [検査結果](hamilton/odd_checks.txt)
+
 **最小次数がちょうど半分の場合も、同符号になる配置を分類しました。** 頂点数 $2k$、最小次数 $k$ 以上で、平衡・反平衡以外を調べる必要があるのは、独立な半分がある場合、2頂点を除くと分かれる場合、三角柱の3種類です。$k\ge4$ なら独立等確率で両符号が現れる確率は少なくとも $1-2^{-k(k-2)}$ で、この下界を達成する例があります。[日本語の解説](hamilton/critical.md) ｜ [英文証明24ページ](hamilton/critical.pdf) ｜ [有限部分の計算](hamilton/critical.txt)
 
 [必要最小限の閉路を選ぶ方法](hamilton/critical.pdf#page=20)では、選んだ比較を一つずつ反転できる辺集合を双対基底として構成します。$K_{20}$ は171本で正負の両方を示せます。両符号の有無だけなら170本です。[Python 実装](hamilton/dirac_basis.py) ｜ [検算結果](hamilton/basis_checks.txt) ｜ [二つの量子模型の固有値](hamilton/critical.pdf#page=23)

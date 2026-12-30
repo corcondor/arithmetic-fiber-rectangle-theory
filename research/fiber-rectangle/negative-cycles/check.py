@@ -168,6 +168,7 @@ def main():
         compare(HAM, "critical_verify", PY + ["critical.py"])
         compare(HAM, "basis_checks", PY + ["basis_checks.py"])
         compare(HAM, "verify_bases", PY + ["verify_bases.py"])
+        compare(HAM, "odd_checks", PY + ["odd_checks.py"])
     if opt.flux or opt.all:
         compare(HAM, "cube_flux", PY + ["cube_flux.py"])
         compare(HAM, "flux_hosts", PY + ["flux_hosts.py"])
