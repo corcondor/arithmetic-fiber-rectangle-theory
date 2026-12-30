@@ -1,0 +1,22 @@
+depth 3 3 5 (0, 0, 1728, -20736)
+depth 3 3 7 (0, 0, 60288, -844032)
+depth 3 5 3 (0, 0, 29568, -413952)
+depth r; h=4r+2; weight=3r+2; b=5
+2 10 8 G leading -4 grid (0, -36, 288) outer pivots 576
+cut functional on the single-power coefficient 384
+3 14 11 G leading 192 grid (0, 0, 1728, -20736) outer pivots 41472
+cut functional on the single-power coefficient -62208
+4 18 14 G leading -34816 grid (0, 0, 0, 144000, -2304000) outer pivots -4608000
+cut functional on the single-power coefficient -22118400
+5 22 17 G leading 15687680 grid (0, 0, 0, 0, 35500032, -710000640) outer pivots 1420001280
+cut functional on the single-power coefficient -28400025600
+6 26 20 G leading -14168457216 grid (0, 0, 0, 0, 0, 4090576896, -98173845504) outer pivots -196347691008
+cut functional on the single-power coefficient -20195762503680
+7 30 23 G leading 22488327651328 grid (0, 0, 0, 0, 0, 0, -37650421776384, 1054211809738752) outer pivots -2108423619477504
+cut functional on the single-power coefficient 1328306880270827520
+8 34 26 G leading -57368731898085376 grid (0, 0, 0, 0, 0, 0, 0, -187894830012825600, 6012634560410419200) outer pivots 12025269120820838400
+cut functional on the single-power coefficient 53873205661277356032000
+9 38 29 G leading 220459024965439586304 grid (0, 0, 0, 0, 0, 0, 0, 0, -934900909442334720000, 33656432739924049920000) outer pivots -67312865479848099840000
+cut functional on the single-power coefficient 2442649262532727846993920000
+10 42 32 G leading -1214877745512064221184000 grid (0, 0, 0, 0, 0, 0, 0, 0, 0, -5406335728185456501719040, 216253429127418260068761600) outer pivots 432506858254836520137523200
+cut functional on the single-power coefficient 142680080657740978570458562560000

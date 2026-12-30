@@ -1,0 +1,9 @@
+lie(5,3,3), lie(3,5,3), lie(3,3,5) -5 10 -5
+bracket 5 weight 11 lattice [0, 0, 0, 41472]
+bracket 7 weight 13 lattice [0, 0, 0, 1688064]
+bracket 9 weight 15 lattice [0, 0, 0, 27518976]
+bracket 11 weight 17 lattice [0, 0, 0, 340236288]
+bracket 13 weight 19 lattice [0, 0, 0, 3736204800]
+primitive functional on phi_7: -62208
+phi_7 vs Z(5,3,3): 62208/5
+relative contrast vs Z(5,3,3): -12096/25

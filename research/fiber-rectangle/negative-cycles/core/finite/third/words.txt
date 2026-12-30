@@ -1,0 +1,9 @@
+r,t,b = 2 3 5 weight 8 words 7 grid [0, -36, 288] PASS
+r,t,b = 2 3 7 weight 10 words 9 grid [0, -216, 2160] PASS
+r,t,b = 3 3 5 weight 11 words 45 grid [0, 0, 1728, -20736] PASS
+r,t,b = 3 3 7 weight 13 words 66 grid [0, 0, 60288, -844032] PASS
+r,t,b = 4 3 5 weight 14 words 286 grid [0, 0, 0, 144000, -2304000] PASS
+r,t,b = 4 3 7 weight 16 words 455 grid [0, 0, 0, -13409280, 241367040] PASS
+r,t,b = 5 3 5 weight 17 words 1820 grid [0, 0, 0, 0, 35500032, -710000640] PASS
+r,t,b = 5 3 7 weight 19 words 3060 grid [0, 0, 0, 0, -617103360, 13576273920] PASS
+r,t,b = 3 5 3 weight 13 words 66 grid [0, 0, 29568, -413952] PASS

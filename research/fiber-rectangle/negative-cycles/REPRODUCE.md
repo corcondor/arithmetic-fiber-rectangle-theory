@@ -23,6 +23,8 @@ python -B check.py --finite
 
 同名の原稿がある [core/finite](core/finite/README.md) は第III部の補遺です。こちらの2本のプログラムと、[二次補正の補遺](core/finite/second/README.md)の4本は、各フォルダの手順で別に実行します。二次補正の記号計算では SymPy と mpmath を使います。
 
+[四粒子相関と有限粒子数の三次補正](core/finite/third/README.md)は Python と mpmath で検査します。全9本の実行順と保存出力の比較方法は同補遺の「再現手順と検証の範囲」にあります。第VI部と補遺の分母をそろえた[4行の照合](core/finite/third/normalization.txt)も含みます。
+
 [詰め込みの境界、横磁場、ボース気体とゼータ値](core/README.md)の検算は Python 3.10 以上の標準ライブラリだけで実行できます。
 
 ~~~sh
