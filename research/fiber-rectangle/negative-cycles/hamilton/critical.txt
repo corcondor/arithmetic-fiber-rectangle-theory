@@ -1,0 +1,32 @@
+n 4 minimal by deficient size 1 0 total 1
+all 3
+  half 2 ranks 0 0
+  cut 0
+  prism 0
+  ordinary 1 ranks 2 2
+n 6 minimal by deficient size 2 1 1 total 4
+all 19
+  half 4 ranks 4 4
+  cut 2 ranks 2 2
+  prism 1 ranks 2 2
+  ordinary 12 ranks 4 9
+n 8 minimal by deficient size 6 4 7 0 total 17
+all 424
+  half 11 ranks 9 9
+  cut 2 ranks 8 8
+  prism 0
+  ordinary 411 ranks 8 20
+n 10 minimal by deficient size 60 142 269 11 1 total 483
+all 108376
+  half 34 ranks 16 16
+  cut 2 ranks 16 16
+  prism 0
+  ordinary 108340 ranks 15 35
+n 12 minimal by deficient size 7849 41905 118025 8449 95 0 total 176323
+minimal 176323
+  half 1 ranks 25 25
+  cut 1 ranks 26 26
+  prism 0
+  ordinary 176321 ranks 24 28
+first ordinary extensions 2 ranks 26 29
+all ranks verified

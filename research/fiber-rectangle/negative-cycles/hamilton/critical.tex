@@ -1,0 +1,760 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Hamilton cycles at the Dirac bound}
+\newcommand{\longtitle}{When can all Hamilton cycles have one sign?}
+\hypersetup{pdftitle={Hamilton signs, Fourier support and level splitting at the Dirac bound},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{19.5}{24}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+\begin{document}
+\intro{At minimum degree half the order, three kinds of graph can support one tour sign without balance or antibalance. Two persist to arbitrarily large orders. The Fourier support of a squared eigenvalue coefficient gives both the probability of a common sign and a way to choose a minimum list of tests.}
+
+\hd{1. A finite classification on a fixed graph}
+Let $G$ be a finite simple graph with $n=2k\ge4$ vertices, $m$ edges and $\delta(G)\ge k$. A \emph{tour} is an undirected Hamilton cycle. Its sign is the product of its edge signs. Switching reverses the signs at a vertex. A signing is \emph{canonical} if switching can make all edges positive or all negative. We count switching classes on a fixed vertex set.
+
+\begin{theorem}\label{main}
+Unless the graph has an independent half, has a separating pair or is the triangular prism, all tours have the same sign if and only if the signing is canonical. Sections 4 and 5 characterize all signings with a common sign in the three special families. The table gives their number of switching classes, the possible common signs and the codimension $a$ of the set of such signings in $\ff^m$.
+\end{theorem}
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Host, in order of application & Classes & Sign & $a$\\
+\midrule
+Independent half, $k=2$ & $2^{1+t}$ & $\pm$ & $0$\\
+Independent half, $k\ge3$ & $2^t$ & $+$ & $(k-1)^2$\\
+Two-vertex cut, $k\ge3$ & $2^{3+e}$ & $\pm$ & $k^2-k-4$\\
+Triangular prism & $4$ & $+$ & $2$\\
+Ordinary (all remaining graphs) & $2$ & $+$ & $m-2k$\\
+\bottomrule
+\end{tabular}
+\end{center}
+An independent half has $k$ vertices and $t$ counts edges in the other half. For the two-vertex cut, $e$ is 1 if its two vertices are adjacent and 0 otherwise. Each $\pm$ entry divides equally between the two signs.
+
+\smh{Scope.}
+This answers the question about signs of Hamilton cycles in [1, Section 6] for this class of hosts. It also gives a sharp probability when edge signs are independent and fair. The conjecture itself supplies no probability measure. The table concerns signs only. Continuous phases need separate arguments.
+
+\smh{Proof status.}
+Sections 6--14 give a structural argument for $k\ge7$. Section 15 gives a finite calculation for smaller $k$. Sections 16--19 return to the eigenvalue problem. Sections 20--23 construct minimum test lists and derive two spectra from their dual bases. This is an unrefereed, computer-assisted proof.
+
+\pg{2. Which Fourier modes detect a change of sign?}
+Use $f\in\ff^m$ with edge signs $(-1)^{f_e}$. For a set $L$ of edges write $\chi_L(f)=(-1)^{\langle f,L\rangle}$. Write $\hh$ for the set of tours and $h=|\hh|>0$ by Dirac's bound. Choose a vertex $v$. With signed adjacency matrix $S_f$ and $X=\operatorname{diag}(x_i)$, take the simple eigenvalue $E_v$ issuing from 1 of
+\[
+  |v\rangle\langle v|+g X^{1/2}S_f X^{1/2}.
+\]
+The coefficient used in the preceding phase notes is
+\[
+ F(f)=\tfrac12[g^n x_1\cdots x_n]E_v
+      =\sum_{T\in\hh}\chi_T(f)=h-2b_n(f),
+\]
+where $b_n$ counts negative tours. To see the normalization, remove $v$ and call the remaining weighted adjacency matrix $B$, with incident column $w$. The Schur complement gives
+\[
+ E_v=1+\sum_{j\ge2}g^j E_v^{1-j}w^* B^{j-2}w .
+\]
+Each summand has a factor $x_v$. Replacing $E_v^{1-j}$ by 1 changes only terms divisible by $x_v^2$. In the remaining first returns, squarefree vertex weight means one visit to every vertex. The two orientations have the same product. On a simple graph the first possible signed cycle term is cubic, from triangles. The tour term has order $n$.
+
+\smh{Apply the Kronecker delta to the square.}
+The average here is uniform over all $2^m$ signings. For each edge set $L$,
+\[
+  \mathbb E_f[\chi_L(f)F(f)^2]
+   =\sum_{T,U\in\hh}\ind_{\{T\triangle U=L\}}.
+\]
+Indeed the average of a character vanishes unless its index is empty. All counts on the right are nonnegative, so their support spans exactly
+\[
+ \D=\langle T\triangle U:T,U\in\hh\rangle_{\ff},
+ \qquad a=\dim\D,\qquad \K=\D^\perp.
+\]
+Consequently $|F|=h$ exactly on $\K$. Equivalently, retaining a basis $L_1,\ldots,L_a$ of the observed frequencies gives
+\[
+ \ind_{\K}(f)=\prod_{i=1}^a\frac{1+\chi_{L_i}(f)}{2}
+             =2^{-a}\sum_{L\in\D}\chi_L(f).
+\]
+A single eigenvalue coefficient at one signing does not supply its entire Fourier transform. This is an identity for a family of signings.
+
+\pg{3. A sharp bound for random signs}
+On a connected graph the space of cuts has dimension $n-1$. It lies in $\K$, because switching preserves every cycle product. The number of switching classes in $\K$ is $2^{m-n+1-a}$. The all-ones vector also lies in $\K$ since all tours have the same length. It is a cut exactly in the bipartite case, which here requires $K_{k,k}$ with no additional edge. On any ordinary host the canonical signings therefore give $a\le m-n$.
+
+\begin{cor}\label{fair}
+For $k\ge4$, on every graph of order $2k$ and minimum degree at least $k$ with independent fair signs,
+\[
+ \boxed{\Pr(\text{both tour signs occur})\ \ge\ 1-2^{-k(k-2)}.}
+\]
+Equality holds on every ordinary $k$-regular host and, at $k=4$, also on the two-vertex-cut family. These are all equality cases.
+\end{cor}
+\begin{proof}
+The exceptional probability is $2^{-a}$ by Section 2. For ordinary hosts $m\ge k^2$. The independent-half and two-cut ranks exceed $k(k-2)$ by 1 and $k-4$, respectively. Two copies of $K_k$ joined by a perfect matching give an ordinary $k$-regular graph. Its independent sets have size at most two and removing two vertices leaves a connecting edge. This proves sharpness.
+\end{proof}
+
+For $k=2,3$ the minimum ranks are 0 and 2. For odd $n$ the same degree requirement $\delta\ge n/2$ is strict. The companion result [4] gives $a=m-n$ there. A statement about most signings depends on how the graph and signs are chosen.
+
+\smh{Spatially varying errors.}
+Let the signs be independent with both probabilities at least $\epsilon$. Choose $a$ independent columns in the matrix with rows $L_i$. Conditional on the other signs there is exactly one allowed assignment on those columns. Thus
+\[
+       \Pr(f\in\K)\le (1-\epsilon)^a .
+\]
+On a sequence of these hosts of increasing order, let all negative-edge probabilities equal $p$ and put $q=\min(p,1-p)$. The probability of both signs tends to 1 exactly when $n^2q\to\infty$. Sufficiency follows above. For necessity, the more likely constant signing already has probability $(1-q)^m$, bounded away from zero on any subsequence with bounded $n^2q$. Section 19 refines this in the transition range.
+
+\smh{Link with the Hamilton space.}
+For the ordinary case $\D$ equals the full space of even-cardinality binary circulations, by inclusion and dimension. As every tour is even, the tours themselves span this same space. The even-order question here involves their differences. For related results on generation at odd order see [2].
+
+\pg{4. An independent half and the prism}
+We now use additive labels in $\ff$. The label of a path or cycle is the sum on its edges. Switching adds a vertex potential to the two ends of each edge. A tour with label 0 is positive.
+
+\smh{An independent half.}
+Write the two parts as $I,Y$ with $I$ independent and $|I|=|Y|=k$. All crossing edges are present by the degree bound. Every tour alternates because all $2k$ incidences at vertices of $I$ must use crossing edges. The $t$ edges in $Y$ are completely free.
+
+For $k=2$ there is just one tour. For $k\ge3$ every crossing rectangle is the symmetric difference of two tours. Fix rows $i,j$ and columns $a,b$. Join $i$ to $j$ through a third column. On the remaining vertices join $a$ to $b$ by an alternating path, using $k-2$ rows and $k-3$ internal columns. Connect the paths by either of the two pairs of crossing edges.
+
+\begin{center}
+\begin{tikzpicture}[scale=.96,thick,every node/.style={font=\small}]
+\foreach \s in {0,6.2}{
+ \begin{scope}[xshift=\s cm]
+ \coordinate (i) at (0,1.18);\coordinate (j) at (0,0);
+ \coordinate (a) at (3,1.18);\coordinate (b) at (3,0);
+ \draw[dimc] (i) .. controls (-1,1.18) and (-1,0) .. (j);
+ \draw[dimc] (a) .. controls (4,1.18) and (4,0) .. (b);
+ \ifdim \s pt=0pt \draw[jade,very thick] (i)--(a) (j)--(b);
+ \else \draw[rust,very thick] (i)--(b) (j)--(a);\fi
+ \foreach \v/\dir in {i/above,j/below,a/above,b/below}
+    \fill[ink] (\v) circle(2.2pt) node[\dir] {$\v$};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+Thus a common sign forces zero on every rectangle. Subtracting one row and one column (with the corner correction) makes the whole crossing matrix zero. Conversely this makes every tour positive. Once those edges are zero the connected crossing graph leaves no effective switch, giving $2^t$ classes.
+
+\smh{The triangular prism.}
+A tour crosses between the two triangles exactly twice. Each pair of matching edges gives just one tour. The three tours are distinct, so their differences have rank two. Each edge occurs twice across the three tours, forcing any common label to be zero. There are $2^{9-6+1-2}=4$ classes. Take all combinations of a constant label on each triangle and assign zero to the matching to obtain four representatives. They work because two edges of each triangle occur in every tour. The two triangle labels distinguish them.
+
+\begin{center}
+\begin{tikzpicture}[thick,every node/.style={font=\small}]
+\foreach \i in {0,1,2}{
+ \begin{scope}[xshift=\i*4.6cm]
+ \foreach \j in {0,1,2}{
+  \coordinate (a\j) at ({120*\j+90}:.72);
+  \coordinate (b\j) at ({120*\j+90}:1.40);
+  \ifnum\i=\j\draw[dimc,dashed] (a\j)--(b\j);
+  \else\draw[rust,very thick] (a\j)--(b\j);\fi
+ }
+ \foreach \j/\k/\h in {0/1/2,1/2/0,2/0/1}{
+   \ifnum\i=\h
+   \draw[dimc,dashed] (a\j)--(a\k) (b\j)--(b\k);
+   \else\draw[jade,very thick] (a\j)--(a\k) (b\j)--(b\k);\fi
+ }
+ \foreach \j in {0,1,2}{\fill[ink] (a\j) circle(2pt) (b\j) circle(2pt);}
+ \end{scope}}
+\end{tikzpicture}
+
+{\small\color{dimc}Each prism tour omits one link and one edge of each triangle.}
+\end{center}
+
+\pg{5. What a separating pair changes}
+If $S$ is a vertex cut of size $s$, each remaining component has at least $k+1-s$ vertices by the degree bound. There is no cut of size 0 or 1. If $S=\{x,y\}$ there are precisely two cliques $A,B$ of size $k-1$, with all edges to $S$. The edge $xy$ is optional. For $k=2$ this case has already been covered. For $k\ge3$ no independent half is possible.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small},thick]
+\node[draw=jade,fill=pale,rounded corners=4pt,minimum width=2.8cm,minimum height=1.55cm] (a) at (-3.8,0) {$A=K_{k-1}$};
+\node[draw=jade,fill=pale,rounded corners=4pt,minimum width=2.8cm,minimum height=1.55cm] (b) at (3.8,0) {$B=K_{k-1}$};
+\coordinate (x) at (0,1.05);\coordinate (y) at (0,-1.05);
+\draw[ink] (a.east)--(x)--(b.west)--(y)--cycle;
+\draw[rust,dashed] (x)--(y) node[midway,right]{unused};
+\fill (x) circle(2pt) node[above] {$x$};
+\fill (y) circle(2pt) node[below] {$y$};
+\end{tikzpicture}
+\end{center}
+
+Every tour consists of two spanning $x$--$y$ paths, one on each side, so $xy$ is unused. The paths can be chosen independently. Switch to put all edges from $x$ to $A\cup B$ at zero. The path sum must be independent of the ordering on each side. Interchanging the first two vertices in a list beginning $u,v,w$ gives $f(vw)=f(uw)$. Thus each clique has one internal label $\tau_A$ or $\tau_B$, also true for a clique of size two. Vary the last vertex to see that the edges from $y$ to a side have a single label $\beta_A$ or $\beta_B$.
+
+Conversely the common label is then
+\[
+       (k-2)(\tau_A+\tau_B)+\beta_A+\beta_B.
+\]
+The remaining switch at $y$ removes one degree of freedom, leaving $3+e$. Varying one $\beta$ exchanges the signs. Here $m=k^2+k-2+e$, so $a=k^2-k-4$. Equivalently, off $xy$ the space $\K$ is a direct product on two edge sets, each the canonical signings of $K_{k+1}-xy$. The potentials at $x,y$ can be chosen independently on the two sides in this description.
+
+\smh{What remains.}
+We assume no independent half and no separating pair. For $k\ge7$ take a minimum cut of size 3 or 4 if one exists (Sections 6--9). Otherwise use an independent set of size $k-1$ if present (Section 10). The final case has connectivity at least 5 and independence number at most $k-2$.
+
+\pg{6. A small cut with unequal components}
+In Sections 6--14 let $k\ge7$ and suppose all tours have a common label. We use the following closure rule. In a graph on $N$ vertices with $\ell$ marked edges, adding a missing edge $xy$ with $\deg x+\deg y\ge N+\ell$ preserves the existence of a tour through all marks. If a tour uses $xy$, deleting it gives a path $x=v_1,\ldots,v_N=y$. At least $\ell+1$ of the $N-1$ slots $i$ have both $xv_{i+1}$ and $yv_i$ present. Cut an unmarked such slot and add these two edges. This proves the rule. In particular $\delta\ge N/2$ gives a tour and $\delta\ge (N+1)/2$ gives a spanning path between any prescribed ends by adding and marking their edge and removing it at the end.
+
+Take a minimum cut $S$ of size $s=3$ or 4. There are exactly two components, each of size at least $k+1-s$, and every vertex of $S$ sees both by minimality. For unequal sizes they are
+\[
+       |A|=k+1-s\ge s,\qquad |B|=b=k-1\ge6 .
+\]
+Here $A$ is a clique complete to $S$. Each vertex of $B$ misses at most $s-2$ other vertices in $B\cup S$. It sees at least two vertices of $S$, and $B$ has minimum degree at least $b-3\ge b/2$, hence has a tour.
+
+\smh{At least two choices of ends.}
+A spanning path in $B$ from $c$ to $d$ can be bracketed by distinct vertices of $S$. There are at least two unordered pairs available unless both ends see exactly the same pair in $S$. In that case $d$ is adjacent to every other vertex of $B$. Keeping $c$ fixed we can end at any $z\ne c$ by reversing the suffix from $z$ to $d$ and joining its predecessor to $d$. Some $z$ sees a third vertex of $S$.
+
+\smh{The complete side.}
+For any distinct $p,q\in S$, arrange $S$ cyclically with $pq$ as a gap and with a different available pair as the gap for the path through $B$. Two distinct prescribed pairs fit on a cycle of size 3 or 4. Fill each other gap with a nonempty ordered list from $A$, using all of $A$. We can put precisely $u,v$ in the $pq$ gap for any distinct $u,v\in A$. Interchanging them gives
+\[
+         f(pu)+f(pv)+f(qu)+f(qv)=0.
+\]
+Thus switching makes all $S$--$A$ labels zero.
+
+\begin{center}
+\begin{tikzpicture}[thick,every node/.style={font=\small}]
+\foreach \x/\nam in {0/p,3/q,6/r,9/s,12/p}{
+  \node[draw=ink,circle,minimum size=6mm,inner sep=0pt] (\nam\x) at (\x,0) {$\nam$};
+}
+\foreach \a/\b/\x/\t in {p0/q3/1.5/{u,v},q3/r6/4.5/{A},s9/p12/10.5/{A}}{
+  \node[rounded corners=3pt,fill=pale,draw=jade,minimum width=17mm] (block) at (\x,0) {$\t$};
+  \draw[jade] (\a)--(block)--(\b);
+}
+\node[rounded corners=3pt,draw=rust,minimum width=17mm] (bb) at (7.5,0) {$B$};
+\draw[rust] (r6)--(bb)--(s9);
+\node[dimc] at (6,-.8) {A cyclic order for a cut of size four. The two copies of $p$ coincide.};
+\end{tikzpicture}
+\end{center}
+
+\pg{7. Moving a vertex of the cut into the other side}
+If $|A|=s$, the lists in Section 6 use just one internal edge of $A$, and we may prescribe it. If $|A|\ge s+1$, fit a list beginning $u,v,w$ and interchange $u,v$. In either case the internal edges have a common label $\tau$. Add $\tau$ to every edge and switch on $S$ if necessary so all edges of $A$ and from $A$ to $S$ are zero. This operation preserves equality of tour labels. Any edge $pq$ of $S$ may be used as the only empty gap among the $A$ lists. Redistribute its list to another such gap without changing the $B$ path. Hence every edge in $S$ is zero as well.
+
+\smh{Edges into $B$.}
+At $c\in B$ let $p,q$ be two neighbours in $S$. Start a spanning path in $B$ at $c$ by breaking a tour of $B$. If its end $d$ sees a vertex $r\in S\setminus\{p,q\}$, use $r$ there and compare $p$ with $q$ at $c$. All other gaps can be filled through $A$ at zero cost. This gives $f(cp)=f(cq)$. Otherwise $d$ sees exactly $p,q$ in $S$. If $c$ sees a third vertex, compare each with that third vertex using the other at $d$. If it does not, rotate the end $d$ as in Section 6. It follows that switching in $B$ makes all $S$--$B$ edges zero.
+
+Every spanning path in $B$ now has the same sum, since its ends can be attached to distinct vertices of $S$. Deleting one edge at a time in any tour $C$ of $B$ shows that its edge labels are constant along it.
+
+\smh{Forcing that constant to vanish.}
+Suppose adjacent $c,d$ on $C$ see a common $z\in S$. Some other edge $uv$ on $C$ has ends seeing distinct vertices in $S\setminus\{z\}$. Otherwise along $C-cd$ all vertices see the same singleton there, contradicting that every member of $S$ sees $B$. Break $uv$ and complete a tour of $G$ through $S,A$. Compare with the completion after replacing $cd$ by $czd$ and using the other $s-1$ cut vertices outside $B$. This gives $f(cd)=0$.
+
+If no such pair exists, $s=4$, the neighbourhoods in $S$ alternate between complementary pairs, $b$ is even and $B$ is complete. Another tour with a same-pair adjacency gives spanning path sum zero by the preceding argument. As $b-1$ is odd, $C$ also has constant zero. Every chord joins the two paths obtained by deleting the outgoing edges at its ends on $C$. The resulting spanning path forces that chord to be zero. This finishes the unequal case.
+
+\begin{center}
+\begin{tikzpicture}[thick, every node/.style={font=\small}]
+\foreach \i in {0,1}{
+ \begin{scope}[xshift=\i*6.1cm]
+ \draw[dimc] (0,0)--(1,0) (3.7,0)--(4.7,0);
+ \ifnum\i=0
+ \draw[rust,very thick] (1,0)--node[above] {$f(cd)$} (3.7,0);
+ \else
+ \draw[jade,very thick] (1,0)--node[above left] {$0$} (2.35,.95)--node[above right] {$0$}(3.7,0);
+ \fill[ink] (2.35,.95) circle(2pt) node[above] {$z$};
+ \fi
+ \foreach \x/\lab in {1/c,3.7/d}{\fill[ink] (\x,0) circle(2pt) node[below] {$\lab$};}
+ \end{scope}}
+\end{tikzpicture}
+
+{\small\color{dimc}The remaining vertices of $S$ still accommodate all of $A$.}
+\end{center}
+
+\pg{8. A four-vertex cut with equal components}
+The remaining small cut has $s=4$ and $|A|=|B|=b=k-2\ge5$. Each vertex on a side misses at most one other vertex within its side together with $S$. Thus each side is a complete graph minus a matching, with a spanning path between every two distinct ends.
+
+\smh{Path construction.}
+For $p,q\in S$ distinct and $R\subseteq S\setminus\{p,q\}$, we can join $p$ to $q$ through all of $B$ and precisely the interior vertices of the cut $R$, without using any $S$--$S$ edge, provided each member of $R$ sees at least two vertices of $B$.
+
+Indeed form this graph of order $N=b+2+|R|$ with just one edge inside the cut, the marked edge $pq$. Each vertex of $B$ has degree at least $N-2$. By closure we can complete $B$ and then fill every missing crossing edge at a member of the cut of degree at least three. At most one member of the cut initially has at most two neighbours in $B$, since for each pair their degrees into $B$ sum to at least $b$. Order the cut vertices from $p$ to $q$ and put nonempty lists of $B$ in the gaps. The possible restricted vertex needs one available neighbour if an endpoint, two distinct ones if internal. This fits since there are at most three gaps and $b\ge5$. Close by the mark, undo closure and remove the mark.
+
+\smh{Fixing the sum on paths through $A$.}
+Choose $p$ to be the member of the cut with at most one neighbour in $B$ if it exists. Then $p$ sees at least $k-4=b-2\ge3$ vertices of $A$. Otherwise choose $p$ with maximum degree into $A$, at least $\lceil3b/4\rceil$. Write $X=N_A(p)$. For every $q\in S\setminus\{p\}$ the path construction gives a fixed return path through $B$ and the other two members of the cut. Hence all $p$--$q$ paths with interior exactly $A$ have a fixed sum depending only on $q$. Switch at the three $q$ to make these sums zero.
+
+For $y\in A$, take a spanning path of $A$ from any $x\in X\setminus\{y\}$ to $y$. It follows that $f(yq)$ is constant among available $q\ne p$. Switch at $y$ to make those labels zero, for every $y$. Now every spanning path in $A$ from $x\in X$ has sum $f(px)$, since its far end sees a $q\ne p$.
+
+\begin{center}
+\begin{tikzpicture}[thick,every node/.style={font=\small}]
+\draw[jade,very thick] (0,0)--(1.9,1.08)--node[above] {all of $A$} (7.1,1.08)--(9,0);
+\draw[ink] (0,0)--node[below left] {$B_1$} (3,-1.08)--node[below] {$B_2$} (6,-1.08)--node[below right] {$B_3$} (9,0);
+\foreach \x/\y/\t in {0/0/p,9/0/q,3/-1.08/r,6/-1.08/s,1.9/1.08/x,7.1/1.08/y}{
+ \node[circle,inner sep=2pt,draw=ink,fill=white] at (\x,\y) {$\t$};
+}
+\node[dimc] at (4.5,-2.2) {The same return path works for every upper path.};
+\end{tikzpicture}
+\end{center}
+
+\pg{9. Comparing paths on both sides of the cut}
+Fix $x\in X$. Deleting either edge at $x$ from any tour of $A$ gives spanning paths from $x$, so these two edges have the same label. All edges at $x$ agree. Indeed when $b\ge6$, $A-x$ is Hamilton-connected by closure, so any pair works. When $b=5$, $A-x$ has a four-cycle. Consecutive ends on it work by deleting their edge, and its restriction to the at least three neighbours of $x$ is connected. Since $A[X]$ is connected, every edge meeting $X$ has one label $\tau_A$.
+
+For an edge $uv$ outside $X$, choose $w\in X$ adjacent to both ends, possible since $|X|\ge3$. In $A-\{v,w\}$ take a spanning path from some $x\in X\setminus\{w\}$ to $u$. For $b\ge7$ this follows by closure. For $b=6$ use a four-cycle, since at least one neighbour of $u$ there lies in $X\setminus\{w\}$. For $b=5$ we have $|X|=3$. If an edge is missing in $X$, take $w$ to be one end of it, necessarily adjacent to $u,v$. The other two vertices of $X$ are adjacent and one sees $u$, as needed. Comparing the endings $uvw$ and $uwv$ gives $f(uv)=\tau_A$. The path sum from $x\in X$ now gives $f(px)=(b-1)\tau_A$.
+
+Thus after switching within $A$ the internal label is constant and the crossing labels depend only on the vertex of the cut. The switches at $S$ can be undone while keeping that property. Repeat for $B$, then switch at $S$ to make the $A$ crossings zero. Denote the $B$ crossing label at $p$ by $\gamma_p$.
+
+\smh{Changing sides.}
+Choose any two vertices of the cut as transitions $p,q$ between the sides. Assign each remaining member of the cut to be internal on a side where it has at least two neighbours. This is possible since each has at least $k-3\ge4$ neighbours in $A\cup B$. At most one per side has fewer than two neighbours there, so at least two vertices can use either side. By Section 8 the two paths give a tour. Moving a flexible interior vertex between sides changes the sum by $\tau_A+\tau_B$, hence $\tau_A=\tau_B$. Varying the transitions now makes $\gamma_p+\gamma_q$ independent of the pair, so all $\gamma_p$ agree. Adding the common internal label globally and switching the sides makes every edge off $S$ zero. A single edge of $S$ can replace one transition by two consecutive members of the cut, with the last vertex assigned to an available side. Its label must be zero.
+
+\begin{center}
+\begin{tikzpicture}[thick,every node/.style={font=\small}]
+\foreach \i in {0,1}{
+ \begin{scope}[xshift=\i*6.1cm]
+ \draw[dimc,dashed] (0,0)--(1.5,0);
+ \fill[ink] (0,0) circle(2pt) node[below] {$x$} (1.5,0) circle(2pt) node[below] {$u$};
+ \ifnum\i=0
+  \draw[rust,very thick] (1.5,0)--(3,0);
+  \fill[ink] (3,0) circle(2pt) node[below] {$v$} (4.5,0) circle(2pt) node[below] {$w$};
+ \else
+  \draw[jade,very thick] (1.5,0)--(3,0);
+  \fill[ink] (3,0) circle(2pt) node[below] {$w$} (4.5,0) circle(2pt) node[below] {$v$};
+ \fi
+ \draw[dimc] (3,0)--(4.5,0);
+ \end{scope}}
+\end{tikzpicture}
+
+{\small\color{dimc}Only the edge out of $u$ changes in the sum.}
+\end{center}
+
+\pg{10. An independent set one short of half}
+Let $I$ be an independent set of $r=k-1\ge6$ rows. The remaining $r+2$ columns form $Y$. Each row misses at most one column, every column sees some row by maximality, and a column missing $j$ rows has at least $j+1$ neighbours in $Y$. A tour uses exactly two internal edges of $Y$.
+
+\smh{Filling gaps.}
+Given $s\ge4$ disjoint path blocks and $s$ remaining rows, they can be cyclically interleaved if every singleton sees at least two remaining rows and each other endpoint sees at least one. Indeed a row misses at most two gaps. Two gaps together admit at least two rows, since a row can miss both only through a shared singleton. A gap can be impossible only if its two endpoints account for all missing incidences of the rows, each row missing exactly one of the pair. This determines at most one forbidden pair of endpoints among those in use. Keep their blocks nonconsecutive if different. Hall's condition now holds.
+
+\smh{Comparing rows.}
+Fix $i,j\in I$ and let $U$ be their common columns, $|U|\ge r$. Among the $r-2$ remaining rows at most one column $h$ sees fewer than two, since $2(r-3)>r-2$. Choose two disjoint edges of $Y$. Pairwise intersecting edges form a star or a triangle up to isolated vertices. The former would give an independent half and the latter cannot cover $Y$. If $h$ exists, require that they include $h$. An edge away from $h$ exists and $\deg_Y(h)\ge r-2$. If $h$ sees no remaining row, use instead two edges forming a path with middle $h$.
+
+These edges and the singletons form $r$ blocks. Choose endpoints $a,b$ in $U$ from different blocks and a third, singleton block $c\in U$. Join the three blocks by $a\,i\,c\,j\,b$. The filling rule applies to the resulting $r-2$ blocks. Swapping $i,j$ shows that $f(iy)+f(jy)$ agrees at $y=a,b$. At least four blocks have eligible ends and at least two eligible singletons exist. For fixed $c$ all eligible ends outside it agree by using a different block for comparison. Vary $c$ to include it. Only a middle $h\in U$ remains possible. Use the disjoint pair through $h$ and take $a=h$ with $b,c$ eligible singletons. Then $h$ needs no remaining row either.
+
+Every triple of rows shares a column, so these pairwise constants are differences of row potentials. Switch to make all crossings zero. If all columns see two rows, any two distinct internal edges extend by the rule, so all labels agree. If one column sees just one row, any pair including an edge there works. At least three edges there force common pair sum zero, hence again all agree. Switching $I$ if needed gives a canonical signing.
+
+\begin{center}
+\begin{tikzpicture}[thick,every node/.style={font=\small}]
+\foreach \i/\u/\v in {0/i/j,1/j/i}{
+ \begin{scope}[xshift=\i*6.8cm]
+ \draw[jade] (0,0)--(1,0)--(2,0)--(3,0)--(4,0);
+ \draw[dimc,dashed] (-.58,0)--(0,0) (4,0)--(4.58,0);
+ \foreach \x/\t in {0/a,2/c,4/b}{\fill[ink] (\x,0) circle(2.2pt) node[above] {$\t$};}
+ \foreach \x/\t in {1/\u,3/\v}{\fill[rust] (\x,0) rectangle ++(.13,.13) node[below=4pt] {$\t$};}
+ \end{scope}}
+\end{tikzpicture}
+
+{\small\color{dimc}Exchanging the two rows preserves both ends of the joined block.}
+\end{center}
+
+\pg{11. A long cycle through one or two marked edges}
+The rest of the proof uses a refinement of the attachment argument in [4]. It allows one additional vertex and describes the possible omissions. Related work on dominating cycles through a linear forest appears in [3].
+
+\begin{lemma}\label{marks}
+Let $\ell\in\{1,2\}$. Suppose $H$ is $(\ell+2)$-connected, has $\ell$ distinct marked edges, and
+\[
+  \delta(H)\ge d\ge\ell+4,\quad
+  |H|=N\le 2d+3-\ell,\quad
+  \alpha(H)\le d+1-\ell.
+\]
+A longest cycle through the marks either spans or misses a clique of vertices of degree exactly $d$ in $H$, each adjacent to all ends of the marks. If $N\le2d+2-\ell$, at most one vertex is missed.
+\end{lemma}
+Take a longest such cycle $C$. We have $|C|\ge\ell+2$. For disjoint marks, subdivide them and use two internally disjoint paths between the new vertices by 2-connectivity. For adjacent marks delete their shared vertex and use a path of length at least two between the other ends in the remaining 2-connected graph.
+
+Suppose a component $R$ outside $C$ has $r\ge2$ vertices. There are $q\ge\ell+2$ attachment vertices on $C$ by connectivity. The $q$ arcs between successive attachments are called gaps. Each of the at least $q-\ell$ unmarked gaps has length at least two, since it can be replaced by a detour through $R$. Thus
+\[
+  r+2q-\ell\le N,\qquad p=d-q+1,\qquad
+  r\le2p+1,\qquad \delta(R)\ge p-1.
+\]
+
+Call a gap good if its ends admit distinct neighbours in $R$. At least $\ell+2$ gaps are good. For $r\ge\ell+2$, a matching of size $\ell+2$ joins $R$ to $C$. Otherwise K\H{o}nig's theorem gives a smaller vertex cover separating surviving vertices on the two sides. Between consecutive matched attachments there must be a good gap, since a run of bad gaps has the same singleton neighbourhood throughout.
+
+If $r<\ell+2$ then $q\le d$. For $r=2$ at least $2(d-1)-q\ge d-2$ attachments see both vertices. For $r=3$, necessarily $\ell=2$, at least $\lceil(3d-6-q)/2\rceil\ge d-3$ attachments see two or more. All incident gaps are good, giving at least $\ell+2$ in either case.
+
+\begin{center}
+\begin{tikzpicture}[thick,every node/.style={font=\small}]
+\draw[dimc] (-1,0)--(1,0) (7,0)--(9,0);
+\draw[rust,densely dashed] (1,0)--node[below] {unmarked gap} (7,0);
+\draw[jade,very thick] (1,0)--(2.5,1.35)--node[above]{a path in $R$} (5.5,1.35)--(7,0);
+\foreach \x/\y/\t in {1/0/x,7/0/y,2.5/1.35/u,5.5/1.35/v}{
+ \fill[ink] (\x,\y) circle(2.1pt) node[below] {$\t$};}
+\node[dimc] at (4,-1.05) {A good gap has a detour with $u\ne v$.};
+\end{tikzpicture}
+\end{center}
+
+\pg{12. How the extra vertex can be missed}
+Two good unmarked gaps have length at least three. Thus $r\le2p-1$. If equality holds with $r\ge5$, $R$ has no bridge. On the smaller side of a bridge there would be at most $p-1$ vertices, contradicting $\delta(R)\ge p-1\ge2$ at a vertex other than the bridge end, or at a singleton. Any distinct neighbours then admit a path of length at least two, lengthening the gap bound. If $r=3=2p-1$, $q=d-1\ge\ell+3$. At least $d-2$ attachments see two or more by the same incidence count, giving three good unmarked gaps. Both conclusions contradict equality.
+
+Hence $r\le2p-2$, so $\delta(R)\ge r/2$. Use the longer arc of a tour of $R$ between distinct neighbours, or the single edge when $r=2$. The two gaps now give $r+2\lceil r/2\rceil\le2p+1$, hence $r\le p$. The degree bound forces $r=p$, with $R$ complete and joined to every attachment. Each unmarked gap has length at least $r+1$, giving
+\[
+                (q-\ell)(r-1)\le r+1.
+\]
+As $q\ge\ell+2$ this gives $r\le3$. With $q=d+1-r$ and $d\ge\ell+4$, only equality remains for $r=2,3$. Thus $N=2d+3-\ell$, nothing else is missed, each mark is a unit gap and the degrees in $R$ are $d$ in $H$.
+
+\smh{Only singletons remain.}
+For a missed vertex $x$ take $x$ and all successors of neighbours of $x$ whose outgoing edge is unmarked. This set is independent. Otherwise insert $x$, or replace two unmarked edges by joining their tails through $x$ and their heads directly. The independence cap forces degree $d$ and every marked tail to see $x$. Reverse direction for the heads.
+
+Write a 1 at neighbours of $x$ around $C$ and 0 elsewhere. The $11$ pairs are exactly the marks. With $t$ missed vertices, there are $N-t-2d+\ell\le3-t$ pairs $00$. If $t\ge2$ two missed vertices cannot have identical words, since one could enlarge the other's independent set. If there is no $00$, alternation between marks fixes the entire word. Thus there must be one $00$ on the unique odd-length arc from a marked head to the next marked tail. All other entries alternate. Its positions for $x,y$ differ by an even number. A shift of two gives $100101$ versus $101001$ locally. The new 1 has a 0 predecessor in the first word, so $y$ can still be added. A larger shift gives four consecutive vertices $a,b,c,d'$ with words $1010,0101$. Replace them by $a\,x\,c\,b\,y\,d'$, preserving the marks. Both contradictions prove Lemma~\ref{marks}. \hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[thick,every node/.style={font=\small}]
+\draw[dimc,dashed] (0,0)--(2.6,0) (5.2,0)--(7.8,0);
+\draw[jade,very thick] (0,0)--(2.6,.85)--(5.2,0)--(2.6,0)--(5.2,-.85)--(7.8,0);
+\foreach \x/\t in {0/a,2.6/b,5.2/c,7.8/{d'}}{
+ \node[draw=ink,circle,inner sep=2pt,fill=white] at (\x,0) {$\t$};}
+\fill[rust] (2.6,.85) circle(2pt) node[above] {$x$} (5.2,-.85) circle(2pt) node[below] {$y$};
+\end{tikzpicture}
+\end{center}
+
+\pg{13. A common triangle label in the highly connected case}
+Now $\kappa(G)\ge5$ and $\alpha(G)\le k-2$. Each vertex $v$ lies on a triangle. Let $t_v(a,b)=f(va)+f(vb)+f(ab)$ for $ab$ in its neighbourhood. This is the cost of inserting $v$ on $ab$.
+
+\smh{Comparing two insertions.}
+Mark two distinct such edges in $G-v$. Lemma~\ref{marks} applies with $\ell=2,d=k-1$. On a spanning cycle compare inserting $v$ at either mark. Otherwise the missed clique $R$ sees all mark ends and also $v$, since each member has degree $k-1$ after deletion.
+
+First take adjacent marks $ab,bc$. Splice all of $R$ into $ab$ ending at some $z\in R$ next to $b$. Comparing the insertions at $zb,bc$ gives $t_v(z,b)=t_v(b,c)$. Splice $R$ into $bc$ beginning at the same $z$. We get $t_v(b,z)=t_v(a,b)$. For disjoint marks $ab,cd$, use any $z\in R$ and compare successively $ab,az,zc,cd$ by the adjacent case. Thus $t_v$ has a single value $\tau_v$, shared by all vertices in each triangle through $v$.
+
+\smh{Comparing two vertices.}
+If $\tau_u\ne\tau_v$ and $a,c$ are distinct common neighbours, add and mark $ac$ in $G-\{u,v\}$. Lemma~\ref{marks} applies with $\ell=1,d=k-2$. A missed vertex would see $u,v,a,c$ and give two triangles equating the values. Thus we have a spanning $a$--$c$ path after removing the mark. The connectivity, degree and independence bounds in both uses of the lemma follow immediately by deleting one and two vertices respectively. Close through $u$ or through $v$. The last vertex can always be inserted at cost $\tau_v$ or $\tau_u$, since it sees more than half the cycle. Hence
+\[
+ g(a)+g(c)=1,\qquad g(w)=f(uw)+f(vw).
+\]
+This cannot hold for three common neighbours.
+
+If the values differ anywhere, take an edge $xy$ across them. There is no common neighbour, so $N(x),N(y)$ partition the vertices into sets of size $k$. In a triangle $xab$, the vertex $a$ misses $y$ and shares at most two neighbours with $y$. Hence $a$ sees every vertex of $N(x)\setminus\{a,y\}$. They all lie on triangles with $x$, and repeating the argument gives a clique on $\{x\}\cup(N(x)\setminus\{y\})$. Similarly on the other side. Every cross edge joins different values, so the cross edges form a perfect matching.
+
+Switch to the constant triangle label on each clique. Comparing tours using any two matching edges makes all matching labels equal. A tour with four matching edges exists by pairing their ends in different ways on the two sides, inserting remaining vertices in the paths. Relative to a two-link tour it uses one fewer internal edge per side. Comparison forces the two triangle labels equal, a contradiction.
+
+\begin{center}
+\begin{tikzpicture}[thick,every node/.style={font=\small}]
+\foreach \i in {0,1}{
+\begin{scope}[xshift=\i*6.1cm]
+\draw[dimc] (0,0)--(4.6,0);
+\foreach \x/\t in {0/a,2.3/b,4.6/c}{
+  \fill[ink] (\x,0) circle(2pt) node[below] {$\t$};}
+\ifnum\i=0
+\draw[jade,very thick] (0,0)--(1.15,1.12)--(2.3,0);
+\fill[rust] (1.15,1.12) circle(2pt) node[above] {$R$};
+\else
+\draw[jade,very thick] (2.3,0)--(3.45,1.12)--(4.6,0);
+\fill[rust] (3.45,1.12) circle(2pt) node[above] {$R$};
+\fi
+\end{scope}}
+\end{tikzpicture}
+
+{\small\color{dimc}Insert the missed clique on either side of $b$, keeping $z$ next to $b$.}
+\end{center}
+
+\pg{14. From triangles to a vertex potential}
+Add the common triangle label to all edges, so all triangles sum to zero. Every cycle of length $2k-1$ can be enlarged at zero cost by insertion.
+
+For a square $abcd$, add and mark $ac$ in $G-\{b,d\}$ as in Section 13. If there is a spanning $a$--$c$ path, closing it via $b$ or $d$ and comparing gives zero on the square. Otherwise a missed vertex sees all four vertices. Sum the four triangles through it.
+
+\smh{An induced pentagon.}
+A chord splits a pentagon into a triangle and a square. For a chordless $abcde$, an outside vertex seeing $b,d,e$ or any rotation splits it into a triangle and two squares. Assume there is no such vertex. In particular no outside vertex sees four of the five.
+
+Set $H=G-\{b,d,e\}$, $d_0=k-2\ge5$. Then $|H|=2d_0+1$, $\delta(H)\ge d_0$ and $\kappa(H)\ge2$. We need a spanning $a$--$c$ path. If $H$ is 3-connected add and mark $ac$. Lemma~\ref{marks} applies with $\ell=1,d=d_0$. A missed vertex sees $a,c$ and at least two deleted vertices, impossible.
+
+For a separating pair $T$ in $H$ the component sizes are $d_0-1,d_0$. The smaller $A$ is a clique joined to $T$. In the larger $B$ each vertex misses at most one other in $B\cup T$, so $B$ is Hamilton-connected. Each member of $T$ sees both components. Since $a,c$ are nonadjacent, and cannot be $T$ (vertices of $A$ would see four pentagon vertices), the following cases suffice up to reversal.
+
+\smallskip
+\smh{Both in $B$.}
+Both see all of $T$. Replace the first edge of a spanning path from $a$ to $c$ in $B$ by a route through $T,A,T$, using the end adjacent to the next vertex last.
+
+\smh{One in $A$, one in $B$.}
+Split $A$ into two nonempty lists starting the first at $a$. Separate them by one member of $T$ and use the other to enter $B$ away from $c$, possible since each vertex there sees $T$. End at $c$.
+
+\smh{One in $T$, one in $B$.}
+Go from $a$ through $A$ to the other cut vertex. It sees some vertex in $B-c$, since otherwise all of $B-c$ see $a,c$ and at least two deleted vertices. Enter there and end at $c$.
+
+Close this path by $abc$ or $aedc$. In the shorter cycle $d$ sees at least half the vertices. Its neighbours cannot alternate exactly, since it sees $c$ and misses $a$ at distance two. Insert $d$ and then $e$ at zero cost. The other cycle lacks only $b$. Hence the pentagon has sum zero. The diameter is at most two by the degree bound. Every fundamental cycle of a breadth-first tree has length at most five, so integrating on the tree gives a potential. This proves canonicity.
+
+\pg{15. The finite step and why it suffices}
+The computation uses only existence of individual tours and binary row reduction. In \file{critical.cpp}, start a tour at vertex 0, keep the orientation with smaller second than last vertex, and subtract the first tour. Coordinates of edges at vertex 0 can be omitted since parity at every other vertex recovers them. The first pass samples different starting paths. Below the cycle-space upper bound in Sections 3--4 an unrestricted pass follows. On ordinary graphs it suffices to exhibit $m-n$ independent differences. A rank shortfall is an error.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rllrrr@{}}
+\toprule
+$n$ & Scope & Number & Half & Cut & Ordinary\\
+\midrule
+4 & All & 3 & 2 & 0 & 1\\
+6 & All & 19 & 4 & 2 & 12\\
+8 & All & 424 & 11 & 2 & 411\\
+10 & All & 108\,376 & 34 & 2 & 108\,340\\
+12 & Edge-minimal & 176\,323 & 1 & 1 & 176\,321\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining order-six graph is the prism. Here and throughout this section the counts are up to graph isomorphism.
+
+\smh{Coverage.}
+In the complement the maximum degree is at most $k-1$. Maximality at this cap means that vertices below the cap form a clique. Fix that clique, complete those vertices first and fill the remaining degrees exactly. Unprocessed ordinary vertices with equal current neighbourhoods are interchangeable. Thus taking a prefix of each group for each possible count loses no completion. Pruning uses residual capacities, degree parity and necessary degree-sum inequalities. At a leaf, ordered refinement by neighbour counts and individualization give a canonical adjacency matrix. Only interchangeable twins are skipped. Below order 12, delete complement edges in all ways to reach every graph. An independent Burnside count checks each total. At order 12 the counts by deficient set size $0,\ldots,5$ are
+\[
+          7\,849,\quad 41\,905,\quad 118\,025,\quad 8\,449,\quad 95,\quad 0.
+\]
+
+\smh{Upward step at order 12.}
+In an ordinary graph every edge is on a tour by Lemma~\ref{marks} with $d=6,\ell=1$ and $\alpha\le5$. Once the restriction to an ordinary spanning subgraph is canonical, normalize it to zero. Add missing edges one by one. Each enlarged graph stays ordinary, so a tour using the new edge forces its label to zero. From $K_{6,6}$ one first needs an edge in each part. From a separating pair with $xy$ absent one needs a link between the components. Each choice is unique up to symmetry, and their directly verified ranks are 26 and 29. This covers all ordinary supergraphs of the exceptional minimal hosts and finishes Theorem~\ref{main}.
+
+\pg{16. A Hamiltonian built from the observed coefficient}
+For a second model put a qubit on each edge. In the signing basis let $X_e$ flip bit $e$ and let $\widehat F$ be diagonal with entries $F(f)$. Define
+\[
+ H_0=I-\widehat F^{\,2}/h^2,\qquad
+ \varepsilon(f)=1-\frac{F(f)^2}{h^2}
+               =\frac{4b_n(f)(h-b_n(f))}{h^2},
+ \qquad H(g)=H_0-g\sum_e X_e .
+\]
+Here $g$ is a new perturbation parameter. This energy measures the chance of detecting both signs by the interference test of [5]. The Hamiltonian is specified by the normalized tour sum. It generally involves many edges. The zero-energy states at $g=0$ are the basis states of $\K$. Translation by $z\in\K$ preserves $\varepsilon$ everywhere, so it also commutes with $H(g)$. This permits a second use of orthogonality.
+
+\smh{A formula for a single split.}
+For every character $\chi$ of $\K$ the normalized vector
+\[
+      |\chi\rangle=|\K|^{-1/2}\sum_{z\in\K}\chi(z)|z\rangle
+\]
+spans the zero eigenspace in that character sector. Write $E_\chi(g)$ for its simple analytic branch there. For $\chi\ne1$ put $d_\chi=\min\{|z|:z\in\K,\ \chi(z)=-1\}$. Then, with the graph fixed,
+\[
+ E_\chi(g)-E_1(g)=
+ 2g^{d_\chi}\!
+ \sum_{\substack{z\in\K,\ |z|=d_\chi\\\chi(z)=-1}}
+ \ \sum_{\pi\ {\rm ordering\ of}\ z}\ \
+ \prod_{j=1}^{d_\chi-1}\varepsilon(\{\pi_1,\ldots,\pi_j\})^{-1}
+ +O(g^{d_\chi+1}).
+\]
+For completeness, project onto all ground states and eliminate the other states by the Schur complement. Its matrix on $\K$ is a convolution. The term of length $r$ from 0 to $z$ is a sum over single flips avoiding $\K$ internally, with factor $-g^r$ and one denominator $\varepsilon(w)-E$ per intermediate state $w$. This follows by the geometric series for the inverse on the complement, including the direct $r=1$ term separately. Fourier transformation multiplies each displacement by $\chi(z)$. Before order $d_\chi$ the two equations agree. At that order all distinguishing paths flip each required bit once. No proper nonempty prefix is in $\K$, since either it or its complement in $z$ would distinguish earlier. Thus the displayed coefficient follows at $E=0$. Energy dependence affects only later terms since every path term has positive order in $g$.
+
+\pg{17. How the exceptional families split}
+Write $\K_j=\langle z\in\K: |z|\le j\rangle$. Every coefficient in Section 16 distinguishing a character from the trivial one is positive. For small $g>0$ the ground branch is $E_1$. The number of other branches still tied with it through order $j$ is
+\[
+ 2^{\dim\K-\dim\K_j}-1 .
+\]
+Thus the first splitting order is the minimum nonzero weight in $\K$, while the order of the gap between the lowest two levels is the first $j$ for which $\K_j=\K$. These statements concern the degenerate ground manifold. The orders for a fully free register are both one.
+
+\smh{An independent half, $k\ge3$.}
+The $t$ internal edges are free, and the remaining space is the cut space of $K_{k,k}$. Its minimum nonzero weight is $k$. Indeed a smaller side of size $s\le k$ in a cut of any Dirac graph sends at least $s(k+1-s)\ge k$ edges across. The stars of size $k$ generate the cut space here. Thus the dimension rises by $t$ at order 1 and by $2k-1$ at order $k$.
+
+\smh{A separating pair, $k\ge6$.}
+There is a free bit if $xy$ is present. Each of the two factors from Section 5 contributes the following dimensions cumulatively.
+\[
+\begin{array}{c|cccc}
+ j & j<k-1 & k-1 & k\le j<b_* & j\ge b_*\\ \hline
+ \dim &0&2&k&k+1
+\end{array}
+ \qquad b_*=\lfloor k^2/4\rfloor-1.
+\]
+The stars at $x,y$ have weight $k-1$, the other stars weight $k$. Cuts with at least two vertices on each side have size at least $2(k-1)-1>k$. The minimum weight in the all-ones translate of the cut space is the total edge count minus the maximum cut. A balanced partition keeping $x,y$ together attains $\lfloor(k+1)^2/4\rfloor$ cut edges, proving the formula for $b_*$.
+
+\smh{Ordinary hosts.}
+Let $b=m-\operatorname{MaxCut}(G)$. The first splitting order is $\min(\delta(G),b)$. Indeed a cut of smaller side $s\le k$ has size at least $s(\delta+1-s)\ge\delta$, and a minimum-degree star attains this. The other coset contributes $b$. In particular there are no free edges for $k\ge4$, as the next argument shows. If $b>\Delta(G)$, the stars generate before the first vector of the other coset and the lowest gap has order $b$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Order 12, two-cut host & $j=1$ & $j=5$ & $j=6$ & $j=8$\\
+\midrule
+New dimensions, $xy$ absent &0&4&8&2\\
+New dimensions, $xy$ present &1&4&8&2\\
+\bottomrule
+\end{tabular}
+
+{\small\color{dimc}One unused edge changes the first split while preserving the lowest gap order.}
+\end{center}
+
+\pg{18. Exactly when an ordinary host splits at second order}
+\begin{prop}\label{two}
+For $k\ge4$ an ordinary host has first splitting order two exactly when it is obtained from $K_{k,k}$ by adding one internal edge in each part and possibly removing a matching between the ends of those two edges. The weight-two element of $\K$ is unique.
+\end{prop}
+\begin{proof}
+If a partition leaves at most two internal edges, its parts have equal size. A larger part of size $k+s$, $s\ge1$, would need at least $\lceil s(k+s)/2\rceil\ge3$ internal edges by the degree bound. Both equal parts need an edge by the independence assumption. Every missing cross edge must therefore join endpoints of the two internal edges and none can share a vertex. This also rules out $b=1$. Two distinct weight-two vectors would both be in the non-cut coset and would differ by a cut of size at most four. For $k\ge5$ this is impossible. For $k=4$, a cut of size at most four in this construction is a single star. Indeed for smaller side $s=2,3$ the bound of Section 17 is at least six, and for $s=4$ the original $K_{4,4}$ sends at least eight edges across, with at most two removed. A star cannot contain both disjoint internal edges.
+
+Conversely the construction gives minimum degree $k$. A mixed independent set has size at most two, and each part contains an edge. Removal of two vertices leaves at least two vertices on each side with at least three on one side, hence a connected crossing graph. Thus the host is ordinary. Every tour uses the two internal edges together or neither, by comparing the degree sums of the two parts. The pair belongs to $\K$.
+\end{proof}
+\smh{Two different orders.}
+For $k\ge5$ let $j=0,1,2$ cross edges be removed in the construction. The lowest gap has order $k+1$ for $j=0,1$ and $k$ for $j=2$. Indeed a cut with smaller side $2\le s\le k$ has size at least $ks-\lfloor s^2/2\rfloor-2\ge2k-4$. For comparing with $k+2$ we can sharpen this to $2k-2$ at $s=2$ by minimum degree, and to $3k-6$ for $s\ge3$. Both exceed $k+2$ when $k\ge5$. Adding the pair to a star never decreases its weight. Thus through order $k$ only the pair and the stars of degree $k$ are needed. There are $2k-4+2j$ such stars, independent unless all stars occur. Their sole full-set relation is their sum. The pair lies outside the cut space, giving the claimed orders.
+
+\begin{center}
+\begin{tikzpicture}[thick, every node/.style={font=\small}]
+\foreach \i in {0,1,2}{
+\begin{scope}[xshift=\i*4.75cm]
+ \foreach \x in {0,...,4}\foreach \y in {0,...,4}{
+  \pgfmathtruncatemacro{\omitted}{(\x==\y)&&(\x<\i)}
+  \ifnum\omitted=0\draw[dimc!33,line width=.33pt] (\x*.76,0)--(\y*.76,1.75);\fi}
+ \foreach \z in {0,1.75}{
+  \draw[rust,very thick] (0,\z)--(.76,\z);
+  \foreach \x in {0,...,4}{\fill[ink] (\x*.76,\z) circle(2pt);}
+ }
+ \node at (1.52,-.52) {$j=\i$};
+\end{scope}}
+\end{tikzpicture}
+
+{\small\color{dimc}The same two red edges form the unique weight-two displacement in all three cases.}
+\end{center}
+
+\pg{19. The coefficient and the dilute limit}
+Take Section 18 with no cross edges removed, write $e,f$ for the new edges, and put $L=k(k-1)$. The number of tours avoiding both is $h_0=k!(k-1)!/2$, by alternating circular orders. Contracting both edges gives a tour of $K_{k-1,k-1}$, with two choices of orientation at each contraction. Hence the number using both is $h_1=4(k-1)!(k-2)!/2$. In the energy of Section 16,
+\[
+ \varepsilon(e)=\varepsilon(f)=\frac{4h_0h_1}{(h_0+h_1)^2}
+     =\frac{16L}{(L+4)^2}=:\eta,\qquad \varepsilon(\{e,f\})=0.
+\]
+Each character odd on the pair therefore has
+\[
+              E_\chi(g)-E_1(g)=\frac{(L+4)^2}{4L}g^2+O(g^3).
+\]
+As a check, apply a field only on $e,f$ and freeze all other bits at zero. In the even sector of simultaneous flip, use the normalized sums for $00,11$ and $01,10$. The matrix and lower eigenvalue are
+\[
+  \begin{pmatrix}0&-2g\\-2g&\eta\end{pmatrix},
+       \qquad \frac{\eta-\sqrt{\eta^2+16g^2}}{2}.
+\]
+The odd sector has energies $0,\eta$. Subtraction gives exactly the same quadratic term $4g^2/\eta$. This two-bit calculation gives the leading split for the indicated characters in the full problem. The lowest gap in the full problem can be of higher order as in Section 18.
+
+If $j=1,2$ cross edges are absent, replace $h_0,h_1$ in $\eta$ by
+\[
+ h_0\left(1-\frac{2j}{k}+\binom j2\frac{2(2k-3)}{k(k-1)^2}\right),
+ \qquad h_1\left(1-\frac{j}{2(k-1)}\right).
+\]
+In an alternating tour each edge occurs with probability $2/k$, and given one there are $2k-3$ disjoint tour edges among $(k-1)^2$ candidates. In the contracted tour the two blocks are adjacent with probability $2/(k-1)$, with one of four endpoint choices. The two forbidden choices cannot occur together.
+
+\smh{Rare sign changes.}
+Let $m_*$ count the edges after dropping the $t$ free edges from an independent-half host or the optional $xy$ from a two-cut host. In the ordinary case $m_*=m$. For $q=\min(p,1-p)=O(n^{-2})$, independently on each edge,
+\[
+   \Pr(f\in\K)=(1-q)^{m_*}\bigl(1+O(q^2)\bigr)
+\]
+uniformly as $n=2k\to\infty$. Indeed complementing every bit preserves $\K$. After removing the free bits the space has dimension $O(k)$. By Section 17 the two special families have minimum weight at least $k-1$ for $k\ge6$. In the ordinary case at most one nonzero vector has weight below $k/2$, since two would differ by a nonzero cut of size less than $k$. It has weight at least two. With $u=q/(1-q)$ the relative excess is bounded by $u^2+2^{2k+2}u^{\lceil k/2\rceil}$. In particular if $n^2 q\to\lambda<\infty$ and $m_*/n^2\to c$, the limiting probability is $e^{-c\lambda}$.
+
+\pg{20. How few tours have to be tested?}
+A sign query returns the product on a specified tour. Assume the host is known. The following distinction matters even when the host is complete.
+
+\begin{theorem}\label{queries}
+Let a graph have at least one tour and let the difference rank $a$ be positive.
+\begin{itemize}
+\item A fixed list on which both signs must appear whenever both occur anywhere needs exactly $a+1$ tours.
+\item For a yes/no decision using absolute sign queries, the exact deterministic worst-case cost is $a$ if a common negative sign is impossible, and $a+1$ otherwise. Adaptive queries do not reduce that cost.
+\end{itemize}
+Both optima can be constructed in polynomial time for the hosts of Theorem~\ref{main}.
+\end{theorem}
+For $a=0$ all signings are constant on tours, so the decision takes no queries. One may keep a single tour as an anchor.
+
+\smh{Linear algebra.}
+Fix $T_0$ and choose tours $T_1,\ldots,T_a$ so $L_i=T_i\triangle T_0$ form a basis of $\D$. This list works. Any list of size at most $a$ has difference span of dimension below $a$. Some signing annihilates those differences but not all of $\D$, proving the first lower bound.
+
+For the second part, follow any correct adaptive algorithm on the all-positive input. The span of the queried tours must contain $\D$. Otherwise a signing zero on the queries and nonzero on $\D$ takes the same branch and gives the other answer. If a common negative sign is possible, each tour lies outside $\D$ and at least $a+1$ are necessary. Otherwise $T_0\in\D$, by binary duality, so the list contains a linear basis of $a$ tours. A negative product on any of those already certifies both signs. If all are positive, every tour is positive.
+
+\smh{Examples.}
+The program constructs the following lists. In the first example use the two extra edges and remove no crossing edge. In the second example omit the edge of the separating pair. In the third the other half is a clique.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Host & All tours & Witness list & Decision\\
+\midrule
+Ten-vertex example & 1\,728 &18&17\\
+Separating pair, $n=14$ & 518\,400 &39&39\\
+Independent half, $n=14$ & 1\,814\,400 &37&36\\
+$K_{20}$ & $19!/2$ &171&170\\
+\bottomrule
+\end{tabular}
+\end{center}
+These bounds count queries for exact decisions, assuming only the requested sign products are revealed. With all edge signs available, the characterization can be tested directly.
+
+\pg{21. Constructing the lists in polynomial time}
+The proof of Theorem~\ref{main} uses only polynomially many tour comparisons, provided the marked-cycle step can be performed efficiently. We detail the algorithm, since finding a longest constrained cycle in general would be an unwarranted assumption.
+
+\smh{Local improvements suffice.}
+Start as in Section 11. For two disjoint marks use two disjoint paths from the ends of one mark to the ends of the other, found by unit vertex capacities and two flow augmentations. For a single mark or two adjacent marks use ordinary path search, avoiding the marked edge or the shared vertex and the direct shortcut, respectively.
+
+While possible, increase the length as follows. In an unmarked gap try two incident edges to an outside component, joined inside the component. Try an ordinary path, a path avoiding the direct edge between distinct chosen neighbours, and, when the component is Dirac, both arcs of one tour between them. Allow the same neighbour at both ends. In a clique joined completely to the attachments one can take consecutive ends on its tour and use the long arc. For two vertices take their edge. Try also the insertion, the two-successor move and the four-consecutive-vertices move of Section 12. Each search is polynomial. After at most $N$ increases none of these moves applies.
+
+Every appeal to maximality in Sections 11--12 uses just these moves. In particular the no-bridge argument needs only the path avoiding one direct edge. Thus the returned cycle either spans or has exactly the stated omission property. No optimality computation is needed. The closure rule in Section 6 is constructive by saving the added edges, then undoing them in reverse order.
+
+\smh{Producing a spanning set of comparisons.}
+Search subsets of at most four vertices for the stated cuts. An independent set of size at least $k-1$ can be found by fixing one vertex and omitting at most one of its nonneighbours. At bounded orders through 12 use enumeration. For larger hosts generate the comparisons in the proof. All choices can be fixed before seeing signs. In the independent-half and separating-pair cases take crossing rectangles and prefix swaps with each possible final vertex, respectively. When a cut has size three or four, the lists with prescribed initial entries use at most three specified side vertices. The other positions may be filled in a fixed order. Try all cut orders, choices of transitions and assignments of the remaining vertices of the cut, a constant number. On the larger side in Section 7 use a single tour, its cuts, the indicated suffix reversals and the paths through individual chords. In the alternating case include also the regrouped tour.
+
+\pg{22. From the tour list to the standard basis}
+In Section 9 the path comparisons use prescribed endpoints and one choice of return path for each cut endpoint. In Section 10 use bipartite matching to fill the gaps. It suffices to fix two different choices of the singleton $c$ and compare eligible ends along a spanning tree of the complete multipartite graph on ends in different blocks. If $h$ was internal, add the indicated one comparison. Three internal edges give the pair tests forcing zero common sum, after which each remaining edge needs just one comparison.
+
+In Section 13 compare one fixed triangle at $v$ with every other one there. For any two vertices with at least three common neighbours take just three and test the three pairs. An omitted vertex already gives the required equality from triangles. The possible two-clique partition is found by trying edges $xy$ with no common neighbour as in Section 13. For the last step use only fundamental cycles of a breadth-first tree, splitting those with chords. These operations take polynomial time even if all choices of up to five vertices are tried.
+
+A signing constant on the generated list satisfies every equality used in the proof. Hence its difference span is $\D$ by taking orthogonal complements. Subtract one anchor and retain each tour that increases the binary rank, stopping at the target in Section 1. This finishes the constructive assertion of Theorem~\ref{queries}. The implementation is \file{dirac_basis.py}. Its bounded search for small orders is independent of the upper-order construction.
+
+\smh{Extract a standard basis.}
+Form the $a$-by-$m$ matrix $L$ of selected differences and reduce $[L\mid I_a]$ over $\ff$. Set nonpivot variables to zero and solve for the $a$ unit right-hand sides. This gives edge sets $w_1,\ldots,w_a$ with
+\[
+                 \langle L_j,w_i\rangle=\delta_{ji}.
+\]
+Thus changing exactly the signs on $w_i$ toggles the $i$th comparison and no other selected comparison. It may change both absolute signs in an unchanged comparison. This is a dual basis in the quotient $\ff^m/\K$ and requires no Gram--Schmidt orthogonalization over $\ff$.
+
+\smh{A four-vertex check.}
+On $K_4$ take the three tours in cyclic order $0123$, $0132$ and $0213$. Choose $w_1=\{12\}$ and $w_2=\{01\}$. The pairing matrix is
+\[
+ \begin{array}{c|cc}
+     &w_1&w_2\\ \hline
+   L_1=\{12,03,13,02\}&1&0\\
+   L_2=\{01,23,02,13\}&0&1
+ \end{array}.
+\]
+For instance, flipping $12$ changes the first and third tour products together. The comparison of those two tours is preserved.
+
+As a certificate, it is enough to check that the $a+1$ lists are actual tours, that their differences against the first have the displayed pairings, and that $a$ reaches the independent upper bound for the host. The construction of the lists need not be trusted to verify a given certificate.
+
+\pg{23. Two exact spectra from the same tests}
+Let $Z_L=\prod_{e\in L}Z_e$ be the diagonal operator with entries $\chi_L(f)$, and let $X_w=\prod_{e\in w}X_e$. Both models on this page use the full edge register. Their unperturbed zero sets are exactly $\K$.
+
+\smh{A list with an optimal minimum signal.}
+For a minimum comparison list put
+\[
+        H_{\rm list}= I-\left(\frac1{a+1}\sum_{i=0}^a Z_{T_i}\right)^2.
+\]
+If $r$ of the $a$ comparisons differ from the anchor, the energy and number of states with that $r$ are
+\[
+ \frac{4r(a+1-r)}{(a+1)^2},\qquad 2^{m-a}\binom ar,\qquad 0\le r\le a .
+\]
+Indeed the $a$ bits are independent coordinates by Section 22. Multiplicities add for equal energies. The minimum positive signal is $4a/(a+1)^2$ for $a\ge1$. This is best among nonnegative weights summing to 1 on a list of this size that detects every mixed signing. Such a list has independent differences. It can realize the pattern with any single tour on one side, up to common sign. The lightest tour has weight $w\le1/(a+1)$ and gives signal $4w(1-w)$.
+
+\smh{Dual flips give independent two-level systems.}
+Consider instead
+\[
+ H_{\rm dual}(g)=\sum_{j=1}^a \left(\frac{I-Z_{L_j}}2-g X_{w_j}\right).
+\]
+Each $f$ has a unique expression $z+\sum b_iw_i$ with $z\in\K$, $b_i=\langle L_i,f\rangle$. The Kronecker delta ensures that $X_{w_i}$ changes just $b_i$. Equivalently $Z_{L_j}X_{w_i}=(-1)^{\delta_{ij}}X_{w_i}Z_{L_j}$. On each fixed $z$ the operator is a sum of independent copies of $\left(\begin{smallmatrix}0&-g\\-g&1\end{smallmatrix}\right)$. Its levels and multiplicities are therefore
+\[
+  \frac a2+\left(r-\frac a2\right)\sqrt{1+4g^2},
+  \qquad 2^{m-a}\binom ar,\qquad 0\le r\le a .
+\]
+The $2^{m-a}$ ground states remain degenerate. A dual flip may act on many edges. The single-edge field of Section 16 behaves differently because the operator itself changes. These exact spectra require neither a uniform state over all tours nor a count of all tours.
+
+\pg{24. Reading the result and reproducing the checks}
+\smh{Example at ten vertices.}
+Start with $K_{5,5}$ and add the two internal edges of Section 19. The host has 27 edges. Its 1\,440 alternating tours are positive when the crossing edges are positive. There are 288 more tours. Their signs reverse if exactly one of the two extra signs changes. Thus $F$ goes from $1\,728$ to $1\,152$ and back to $1\,728$ as the two bits flip. The energy penalty is $5/9$. The first split is $36g^2/5$ to leading order, while the gap to the next level above the ground state begins at order six. Under fair edge signs exactly one signing in $2^{17}$ has all tour signs equal.
+
+\smh{Three uses of order.}
+The triangle term is cubic in the marked-vertex hopping parameter. The squarefree tour term has order $n$ in the same parameter. The quadratic term just computed uses a different parameter, the field flipping edge signs in Section 16. The character basis diagonalizes the translations of $\K$. Changing basis by itself does not alter any eigenvalue.
+
+\smh{Checks.}
+From the parent folder run \file{python -B check.py --critical} for independent counts, coefficient checks and perturbation examples. Run \file{python -B check.py --cpp critical} for the finite rank calculation. These use the files \file{critical.py}, \file{critical.cpp} and the corresponding text outputs. Run \file{python -B hamilton/basis_checks.py} separately for the constructive tests of Sections 20--23 (also included in \file{--critical}). The tests check the Kronecker pairings on 192 structural samples of orders 14, 16 and 18. They compare queries with full enumeration on 7\,792 small signings and check 1\,600 eigenvectors at $g=3/8$. Only Section 15 of the classification relies on a computer. Section 3 uses the earlier strict bound only for the separate remark on odd order.
+
+\smh{Origin and limitations.}
+Yuta Shibahara proposed character orthogonality, extracting a standard basis using the Kronecker delta, the comparison with quantum perturbation theory and the application to Conjecture 6.1. AI assisted with the derivations, implementation, tests and writing of this extension. The marked-cycle estimate builds on the approach of [4]. The parameters here specify mathematical models. No physical realization, priority claim, formal certification or general resolution for arbitrary Hamiltonian hosts is asserted.
+
+\smh{References and companion notes.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{[1] T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://arxiv.org/abs/2503.15950}{[2] X. Hou and Z. Yin, Dirac-type condition for Hamilton-generated graphs. The large odd-order result concerns the span of cycles themselves.}
+\reference{https://doi.org/10.1016/j.disc.2008.02.031}{[3] K. Ozeki and T. Yamashita, Hamiltonian cycles and dominating cycles passing through a linear forest, Discrete Mathematics 309 (2009), 1584--1592.}
+{\small [4] \file{flux_dense.pdf}, Sections 2--5, signed and integral differences above half the order. [5] \file{interference.pdf}, \file{field.pdf} and \file{locality.pdf}, interference tests, transverse fields and the orders of spectral gaps. All are in the same directory.}
+\end{document}

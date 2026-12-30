@@ -4,6 +4,8 @@
 
 ## 位相と予想6.1
 
+2026年12月30日。柴原勇太が提案した「直交性でクロネッカーのデルタを得る」「各標準基底を取り出す」という二段階を、[最小次数が頂点数の半分の場合](hamilton/critical.md)でも使いました。ここでは固有値の係数を二乗して、二つの閉路の差を先に取り出します。その基底に双対な辺集合を選ぶと、指定した比較だけを反転できます。量子力学の摂動論と算術を対応させること、予想6.1に応用することも柴原の提案です。今回の例外の分類、指定辺を通る閉路の補題、最小の検査リスト、二つの場の具体化と固有値の導出、検算、文章化には AI が参加しました。[証明と位置付け](hamilton/critical.pdf) ｜ [コード](hamilton/dirac_basis.py)
+
 2026年12月30日。柴原が提案した量子摂動と算術の対応を予想6.1に使い、固有値の係数で全ての経路の位相がそろう条件を調べました。[最小次数が頂点数の半分を超える場合](hamilton/flux_dense.md)では、両向きのハミルトン閉路の差が作る整数格子を使います。頂点の挿入と道の入れ替えによる証明、有限部分の2通りの検算、原稿作成には AI が参加しました。Hou・Yin の奇数頂点の定理、Ozeki・Yamashita の指定辺を含む閉路の研究、グリンバーグの面の恒等式との関係を[英文原稿](hamilton/flux_dense.pdf)に記しています。
 
 柴原が提案した直交性、クロネッカーのデルタから標準基底を取り出す考え、量子摂動との対応、予想6.1への応用をもとに、[面の位相と閉路の分離](hamilton/cube_flux.md)を調べました。面の重みの恒等式はグリンバーグの定理で使われてきたもので、二部グラフの符号にはカステレインの方法による説明もあります。今回の復元式、接合した立方体での全分類と3分の1の境界の導出、原稿の作成、検算には AI が参加しました。
@@ -212,5 +214,7 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 この二稿の分類、二次係数の導出、構成、漸近展開、有限の証明と検算には AI が参加しました。問7.1と問7.2への部分的な回答であり、一般の台グラフで実現する全ての本数や、完全グラフでの第5.5節の比は残っています。
 
 ## Provenance in English
+
+The [even Dirac-bound note](hamilton/critical.pdf) follows Shibahara's proposals to use character orthogonality and the Kronecker delta to extract standard basis vectors and to connect quantum perturbation theory and arithmetic with Conjecture 6.1. The squared eigenvalue coefficient identifies tour differences. A dual family of flips realizes the individual comparison coordinates. AI contributed to this classification, the marked-cycle argument, the constructive algorithms, the models, the calculations and the writing.
 
 Yuta Shibahara proposed both steps of the dimension proof, using cycle-character orthogonality as a Kronecker delta and extracting each standard coordinate vector by a signed average. AI assisted with checking and exposition. Shibahara had also proposed using the histogram of negative triangle incidences. Thomas Zaslavsky's comments prompted a shorter proof for the two trees. The neighborhood-degree identity was then suggested by ChatGPT. Shibahara subsequently proposed exploring the connections to Fourier series, quantum mechanics, perturbation theory and arithmetic mixed differences, and applying the orthogonality argument to Conjecture 6.1. The subsequent models, examples, proofs and computations were developed with AI assistance. These statements document the development of this project and make no claim to priority for established methods.

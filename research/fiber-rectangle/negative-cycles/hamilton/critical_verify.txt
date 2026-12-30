@@ -1,0 +1,32 @@
+Burnside 4 all 3 minimal by deficit 1 0
+Burnside 6 all 19 minimal by deficit 2 1 1
+Burnside 8 all 424 minimal by deficit 6 4 7 0
+Burnside 10 all 108376 minimal by deficit 60 142 269 11 1
+Burnside 12 minimal 176323 minimal by deficit 7849 41905 118025 8449 95 0
+eigen 4 half 0 classes 2 tours 1 rank 0 all positive 1 all negative 1
+eigen 4 half 1 classes 4 tours 1 rank 0 all positive 2 all negative 2
+eigen 4 complete 0 classes 8 tours 3 rank 2 all positive 2 all negative 0
+eigen 6 half 2 classes 64 tours 6 rank 4 all positive 4 all negative 0
+eigen 6 cut 0 classes 32 tours 4 rank 2 all positive 4 all negative 4
+eigen 6 cut 1 classes 64 tours 4 rank 2 all positive 8 all negative 8
+eigen 6 twins 0 classes 16 tours 3 rank 2 all positive 4 all negative 0
+eigen 6 pair 0 classes 64 tours 10 rank 5 all positive 2 all negative 0
+field 6 half 1 tours 6 dimension increments 1:1 3:5
+field 8 half 1 tours 72 dimension increments 1:1 4:7
+field 10 half 1 tours 1440 dimension increments 1:1 5:9
+field 12 half 1 tours 43200 dimension increments 1:1 6:11
+field 12 cut 0 tours 14400 dimension increments 5:4 6:8 8:2
+field 12 cut 1 tours 14400 dimension increments 1:1 5:4 6:8 8:2
+field 10 pair 0 tours 1728 dimension increments 2:1 5:6 6:3
+  avoid 1440 use 288 penalty 5/9 gap coefficient 36/5
+field 10 pair 1 tours 1116 dimension increments 2:1 5:8 6:1
+  avoid 864 use 252 penalty 672/961 gap coefficient 961/168
+field 10 pair 2 tours 756 dimension increments 2:1 5:9
+  avoid 540 use 216 penalty 40/49 gap coefficient 49/10
+field 12 pair 0 tours 48960 dimension increments 2:1 6:8 7:3
+  avoid 43200 use 5760 penalty 120/289 gap coefficient 289/30
+field 12 pair 1 tours 33984 dimension increments 2:1 6:10 7:1
+  avoid 28800 use 5184 penalty 1800/3481 gap coefficient 3481/450
+field 12 pair 2 tours 24192 dimension increments 2:1 6:11
+  avoid 19584 use 4608 penalty 272/441 gap coefficient 441/68
+all independent checks passed

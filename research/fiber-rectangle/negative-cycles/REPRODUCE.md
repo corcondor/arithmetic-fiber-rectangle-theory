@@ -13,6 +13,19 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[最小次数がちょうど半分のときの分類](hamilton/critical.md)を確認するには、次の二行を実行します。
+
+```sh
+python -B check.py --critical
+python -B check.py --cpp critical
+```
+
+1行目は標準ライブラリで動きます。[独立検算](hamilton/critical.py)はバーンサイドの補題で台グラフの種類数を照合し、頂点の固有値方程式から取り出した係数、閉路の直接列挙、符号和の二乗のフーリエ変換を比べます。[出力](hamilton/critical_verify.txt)には二次係数の有理数もあります。[基底の検算](hamilton/basis_checks.py)は全7,792配置の判定、1,600本の固有ベクトル、14・16・18頂点の192例と完全グラフ $K_{20}$ などの双対基底を調べます。[出力](hamilton/basis_checks.txt)と照合します。
+
+4例の[閉路と反転の全リスト](hamilton/explicit_bases.json)だけを確認するには `python -B hamilton/verify_bases.py` を実行します。標準ライブラリだけを使い、階数の上下界とクロネッカーのデルタの全31,929成分を確認します。[出力](hamilton/verify_bases.txt)の照合も1行目に含めました。
+
+2行目は C++17 を使い、同型を除くグラフを生成して各グラフで必要な階数を検査します。12頂点で辺極小なグラフと2通りの追加だけでよい理由は[英文証明の第15節](hamilton/critical.pdf#page=15)にあります。1行目の総数検算と、2行目の個別の階数検査は役割が異なります。
+
 面の位相と予想6.1は `python -B check.py --flux` で検査します。[立方体の接合](hamilton/cube_flux.py)では、平面上の両側の頂点数、巡回群上の固有値級数、切替類全体のウォルシュ変換、整数格子の階数と有限部分の位数、軌道数を照合します。標準ライブラリを使います。
 
 同じ `--flux` で、[最小次数が頂点数の半分を超える場合](hamilton/flux_dense.md)の有限部分も再検証します。[バーンサイドの補題で総数を求めるコード](hamilton/flux_hosts.py)と[任意精度整数の検算](hamilton/flux_verify.py)はコンパイラを使いません。[入力2,664件](hamilton/flux_cases.txt)の全てで非同型性と総数を確認し、実際の閉路から作った行列式の最大公約数が理論上の下限に達することを確かめます。候補が足りない場合は失敗で停止します。Pythonの最適化は無効にしてください。
@@ -44,6 +57,7 @@ python -B check.py --python
 | `python -B check.py --cpp pentagons` | [五角形による最短分解](hamilton/pentagons.md)。5〜10頂点の全単純グラフを同型を除いて生成し、条件を満たす各グラフの二元階数と実際の分解を照合します。続いて小例の摂動係数を分数で比較し、奇数31頂点までのハミルトン閉路3本の構成を検査します。 |
 | `python -B check.py --cpp dirac` | [長さ5以上の次数条件](hamilton/dirac.md)。4〜11頂点の873,106個の台グラフで、長さごとの二元階数とバーンサイドの補題による独立な総数を照合します。 |
 | `python -B check.py --cpp flux` | [向き付きハミルトン閉路の差](hamilton/flux_dense.cpp)。補グラフを生成し、整数の行演算で格子の指数を計算します。[出力](hamilton/flux_dense.txt)と上記の入力2,664件を再生成して照合します。 |
+| `python -B check.py --cpp critical` | [次数の境界](hamilton/critical.cpp)。4・6・8・10頂点の全グラフと、12頂点の辺極小なグラフおよび2例の拡張で、実際の閉路の差の階数を求めて[出力](hamilton/critical.txt)と照合します。 |
 | `python -B check.py --cpp hosts` | 最小次数、完全多部グラフ、二つの完全グラフ間の辺の条件。 |
 | `python -B check.py --cpp trees` | 道の森による短い証明と、保存済みの重複対に対する摂動係数の照合。 |
 | `python -B check.py --cpp invariants` | [全506,116対の初めて分かれる次数](ising/separation.txt)、[62候補からの選択](ising/shortlist.txt)、[行列からの追加の整数](ising/scalar.txt)を一から計算します。 |
