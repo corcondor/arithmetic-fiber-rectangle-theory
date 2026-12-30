@@ -1,0 +1,640 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Odd zeta values in a tunnelling gap}
+\newcommand{\longtitle}{Odd zeta values in a tunnelling gap}
+\hypersetup{pdftitle={Finite particle corrections in the signed graph and quantum soliton correspondence},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+\newcommand{\br}{B_r}
+\newcommand{\pp}{p'_{+}}
+\newcommand{\pmc}{p'_{-}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathbf I}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\gap}{\mathsf{gap}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\negp}{\nu}
+\newcommand{\mub}{\mu}
+\newcommand{\dd}{\delta}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spec}{spec}
+\newcommand{\tfracp}[1]{{\textstyle\frac{#1}{2}}}
+
+\newcommand{\bb}{\boldsymbol b}
+\newcommand{\rowop}{\mathcal S}
+\newcommand{\Dlt}{\mathop{\rm diff}}
+\newcommand{\gas}{\mathcal G}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Eq}{\mathcal E}
+\newcommand{\mg}{\mathcal M}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\sphi}{\Phi}
+\newcommand{\gam}{\gamma_N}
+\newcommand{\Zz}{\zeta}
+\DeclareMathOperator{\Var}{Var}
+
+\newcommand{\Lmd}{\lambda}
+\newcommand{\hp}[1]{H_{#1}}
+\newcommand{\bvec}{\boldsymbol b}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\mk}{\mathcal M}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Ucal}{\mathcal U}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\Gcal}{\mathcal G}
+\newcommand{\Ffr}{\mathfrak F}
+\newcommand{\cN}{c_{4,N}}
+\newcommand{\ddt}{\theta}
+\newcommand{\one}{\mathbf1}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\arctanh}{arctanh}
+
+\newcommand{\deltab}{\Delta b_{3a}}
+\newcommand{\oddf}{\mathcal B}
+\newcommand{\riseq}{\mathcal C}
+\newcommand{\tsum}{\mathcal T}
+\newcommand{\bigO}{O^{\!*}}
+\newcommand{\Err}{\bigO(N^{-2})}
+\begin{document}
+\intro{The limit of a normalized tunnelling coefficient contains $\zeta(2a)$. Its first finite-size correction contains $\zeta(2a-1)$ for every $a\ge2$, even in a reflection-symmetric system. This term comes from the covariance of the internal density of a quantum soliton.}
+{\sffamily\color{dimc}Yuta Shibahara \qquad Research notes with AI assistance \qquad Part VI}
+
+\hd{1\quad A prediction for four active spins}
+Consider the two four-row tables of \S2 with $N$ odd block spins. They have the same projections on any three rows. The number of negative six-cycles differs by 48. Let $\gamma_N$ be the coefficient of $Jg^N$ in the lowest gap of the transverse-field Ising model, at fixed $N$ as $g\downarrow0$. Write
+\[
+          A_N=\frac{N}{2^{N-1}(N-1)!},\qquad
+          R_4(N)=\frac{N^4\Delta\gamma_N}{48 A_N}.
+\]
+For the padding by constant columns we prove
+\[
+ \boxed{\begin{aligned}
+ R_4(N)&=4\zeta(4)+\frac{48\zeta(4)-16\zeta(2)-16\zeta(3)}N\\
+       &\quad +\frac{286.9923163442\ldots}{N^2}
+                     +\frac{678.0731265505\ldots}{N^3}
+                     +o(N^{-3}).
+ \end{aligned}}
+\]
+The exact expressions for the last two coefficients are in §§16--17. At $N=2049$, summing the four displayed terms gives $4.332484679979516\ldots$. A separate calculation with the finite spin paths gives $4.332484680596821\ldots$ to the same precision. Neither value is used to fit coefficients.
+
+\boxline{The first correction depends on the family of tables. Repeating the parity blocks as $N$ grows changes it by a computable term. The leading limit stays the same. The general statement is on page 3.}
+
+All results concern a weak-field coefficient followed by a large-size limit. They do not assert a uniform expansion for the energy gap at fixed nonzero field.
+
+\pg{2\quad The signed graph inputs}
+Take $h=2a$ active vertices and $N>2h$ odd block vertices. In the complete graph, edges among the active vertices are negative and edges within the block are positive. A sign table $T$ on the cross edges has all row sums $-1$. Compare two tables $T,T'$ with the same column multisets on every proper subset of rows. Write $\Delta$ for the first value minus the second, and suppose
+\[
+      \delta=\Delta\sum_j\prod_{i=1}^h T_{ij}\ne0.
+\]
+Let $b_l$ count unoriented negative simple cycles of length $l$. Part III proves
+\[
+       \Delta b_l=0\ (l<3a),\qquad
+       \deltab=\frac{(h-1)!(a-1)!}{2}\,\delta .
+\]
+Let $H/J=-\sum_{i<j}\sigma_{ij} Z_i Z_j-g\sum_i X_i^{\rm P}$, with Pauli operators on vertices, signs as above, $J>0$. Take $s$ uniform on the balanced active layer $\sum s_i=0$ with $s_i=\pm1$. Define $b_j(s)=\sum_i s_i T_{ij}$, using an argument to distinguish charges from cycle counts. Then $\sum b_j(s)=0$. Part III, §§7--16, gives
+\[
+      \gamma_N/A_N=\E_{s,X}e^{-\sum_j b_j(s) X_j/N}.
+\]
+Here $X$ is independent of $s$ and distributed on $\sum X_i=0$ with density proportional to $\exp(-\sum_{i<j}|X_i-X_j|/N)$. The coordinates are internal positions of the attractive one-dimensional Bose gas of Part V.
+
+\hd{The example on page 1}
+Take all sign columns of product $+1$ in $T$ and product $-1$ in $T'$, one copy each. This gives $2^{h-1}$ columns. Pad both with an all-minus column and pairs of opposite constant columns. Then $\delta=2^h$ and the padding carries no charge for balanced $s$. With $h=4$ the nonzero charges are $(4,-4)$ and four copies of $(2,-2)$ respectively, in some order. The first admissible block size is nine, for thirteen spins in total.
+
+\pg{3\quad The first correction for every even row count}
+Write $P_j=\sum_i b_i(s)^j$, $P'_j$ for the other table, and put
+\[
+    Q_N=\tfrac12 \E_s(P_2+P'_2),\quad
+    D_h=\frac{(-1)^a\,2}{(h-1)!(a-1)!},\quad
+    \kappa_h=2(h-1)!\zeta(h).
+\]
+We use $\bigO(N^{-k})$ for $O(N^{-k}(1+\log N)^C)$ with a fixed finite exponent that may depend on the fixed order. Define
+\[
+   T(z)=\frac{\tan(\pi z)}{\pi z},\qquad
+   \mathcal C(z)=\frac{T(z)-1}{2}
+         -z^2T(z)\left(1+2\sum_{m\ge1}m\,\zeta(2m+1)z^{2m}\right).
+\]
+\begin{theorem}\label{master}
+Put $d_h=h![z^h]\mathcal C(z)$. Uniformly over the tables of \S2 with fixed $h$, as $N\to\infty$ through odd sizes,
+\[
+ \boxed{\begin{aligned}
+ R_h(N):=\frac{N^h\Delta\gamma_N}{A_N\deltab}
+    &=D_h\left(\kappa_h+\frac{d_h}N+
+                   \frac{\kappa_h\kappa_2 Q_N}{2N^2}\right)+\Err.
+ \end{aligned}}
+\]
+\end{theorem}
+A column has charge squared at most $h^2$, so $Q_N=O_h(N)$. The coefficient at order $1/N$ has a limit whenever $Q_N/N$ has a limit. In the family on page 1, $Q_N=32$. Repeating the eight columns many times and adding one all-minus column gives $Q_N/N\to4$ for $h=4$.
+
+The quantity $Q_N$ is available directly from the graph. If $d_{ij}$ counts columns on which rows $i,j$ disagree, then
+\[
+                \E_s P_2=\frac{4}{h-1}\sum_{i<j} d_{ij}.
+\]
+Indeed two distinct balanced spins have mean product $-1/(h-1)$. Apply this identity column by column and then average over the tables.
+
+\pg{4\quad Why the single-particle answer is insufficient}
+Let $\mu$ be the logistic law, with decreasing quantile $q(u)=\log((1-u)/u)$, $0<u<1$. Write
+\[
+ M(z)=\int e^{zx}d\mu(x)=\frac{\pi z}{\sin\pi z},\qquad
+ M_N(z)=\E e^{zX_1}=\prod_{j=1}^{N-1}(1-z^2/j^2)^{-1}.
+\]
+The beta integral gives $M$, and Part V, \S9 proves $M_N$. Expanding the logarithm of the sine product gives
+\[
+ \log M(z)=\sum_{a\ge1}\zeta(2a)z^{2a}/a,\qquad
+ \log M_N(z)=\log M(z)-z^2/N+O(N^{-2})
+\]
+at each fixed Taylor degree. We always use coefficientwise estimates in finite-degree expansions. In particular the fourth and higher cumulants of a single position have no correction of order $1/N$.
+
+\hd{The statistic needed in the spin problem}
+For a list of charges $\bvec$ let $W=\sum b_i X_i$. At fixed degree $m$ and $N\ge m$ write the symmetric polynomial $\E W^m$ in products of power sums $P_j$. Denote the coefficient of the single power sum $P_m$ by $c_{m,N}$. Setting $P_1=0$ does not change it for $m\ge2$.
+\[
+            \boxed{c_{h,N}=\kappa_h+d_h/N+\Err.}
+\]
+This is the central intermediate statement. A finite population produces two additional effects. Different charge labels select different particles. Moreover the relative positions of different particles fluctuate together.
+
+\hd{Plan of proof}
+Sections 5--9 compute the leading covariance of an empirical density and evaluate its transform. Sections 10--12 impose distinct particle labels and obtain the box. Sections 13--14 pass to the spin signal uniformly in the number of nonzero charges. The last pages examine the first three nontrivial row counts and refine the four-row expansion.
+
+The limiting covariance agrees with the kernel given by Castin. We derive it with error estimates for every fixed polynomial moment, since the sampling step needs these estimates as well as the kernel itself.
+
+\pg{5\quad Separate fluctuations of the ordered positions}
+For a polynomial $f$ put $\widehat f=N^{-1}\sum_j f(X_j)$. Order the positions decreasingly. In terms of independent mean-one exponentials $E_t$ from the spacing law of Part V,
+\[
+   X_{(j)}=m_j+L_j,\quad
+   L_j=\sum_{t=1}^{N-1}a_{jt}(E_t-1),\quad m_j=\sum_t a_{jt},
+ \qquad
+ a_{jt}=\begin{cases}1/t&j\le t,\\-1/(N-t)&j>t.\end{cases}
+\]
+For $r_j=\min(j,N+1-j)$,
+\[
+ |m_j|+\sum_t|a_{jt}|=O(1+\log(N/r_j)),\quad
+ \sum_t a_{jt}^2=O(1/r_j),\quad \|L_j\|_p=O_p(r_j^{-1/2}).
+\]
+The coefficient bounds follow by summing harmonic tails. For the norm bound expand any even moment of the centred independent sum. Index patterns with singletons vanish. Each block of size $d\ge2$ contributes at most a constant times $(\sum_t a_{jt}^2)^{d/2}$. Higher even moments bound intermediate norms.
+
+Taylor expansion of the polynomial about $m_j$ gives
+\[
+    \widehat f-\E\widehat f
+       =U_f+V_f,\qquad
+    U_f=\frac1N\sum_{t=1}^{N-1}A_{f,t}(E_t-1),
+\]
+\[
+     A_{f,t}=\frac1t\sum_{j\le t} f'(m_j)
+                -\frac1{N-t}\sum_{j>t} f'(m_j).
+\]
+Here $V_f$ is the centred remainder of degree at least two in $L_j$ before centring. Each nonconstant Taylor coefficient is bounded by a fixed power of $1+\log N$. The bounds above give
+\[
+     \|V_f\|_p=\bigO(N^{-1}),\quad
+     \|U_f\|_p=\bigO(N^{-1/2})
+\]
+for every fixed finite $p\ge1$, using $\sum_j r_j^{-1}=O(\log N)$ and the even-moment argument for $U_f$.
+
+\pg{6\quad Covariance to the accuracy needed}
+Let $f,g$ be two fixed polynomials. The product $V_f V_g$ has expectation $\Err$. For the product of a linear term and a higher Taylor term, fix $j,t$ and $d\ge2$. With $\xi_t=E_t-1$,
+\[
+ \left|\E\,\xi_t L_j^d\right|\le C_d\,|a_{jt}|/r_j .
+\]
+For $d=2$ the expectation is $2a_{jt}^2$ and $|a_{jt}|\le1/r_j$. For $d\ge3$ write $L_j=a_{jt}\xi_t+Z$ with $Z$ independent of $\xi_t$. The term with no $\xi_t$ in the power vanishes. Bound the rest using $\|Z\|_p=O_p(r_j^{-1/2})$ and the same bound on $|a_{jt}|$. After removing one such coefficient the remaining power is at least two, giving the estimate.
+
+In $\E U_f V_g$ the two averages contribute $N^{-2}$. Summing the displayed bound over $t$ and $j$ costs at most a power of $1+\log N$ by \S5. Thus
+\[
+ \boxed{\Cov(\widehat f,\widehat g)=
+     \frac1{N^2}\sum_{t=1}^{N-1}A_{f,t}A_{g,t}+\Err.}
+\]
+
+\hd{Products of more averages}
+The expectation of a product of three centred empirical averages is $\Err$. Terms with a Taylor remainder have this order by Hölder and \S5. For the three linear terms only coincident indices survive, giving $N^{-3}\sum_t 2 A_{f,t}A_{g,t}A_{k,t}$ for a third polynomial $k$. Four or more centred factors are handled directly by Hölder. Consequently the expectation of a product of any fixed number of averages is its product of means plus the sum over one covariance times the other means, with error $\Err$.
+
+These estimates concern coefficients of the exponential transform by taking polynomial tests. We do not need to interchange a large-$N$ expansion with an unbounded series of moment orders.
+
+\pg{7\quad Passing from finite ranks to a kernel}
+For $0<v<1$ put
+\[
+ A_f(v)=\frac1v\int_0^v f'(q(u))\,du-
+                     \frac1{1-v}\int_v^1 f'(q(u))\,du .
+\]
+Then the covariance in \S6 is
+\[
+              \Cov(\widehat f,\widehat g)
+                   =N^{-1}\mathcal V(f,g)+\Err,\qquad
+              \mathcal V(f,g)=\int_0^1 A_f(v) A_g(v)\,dv .
+\]
+Here are details controlling the endpoints. Write $L=1+\log N$ and allow powers $L^C$ to vary with the polynomial. On the $j$th cell $((j-1)/N,j/N)$,
+\[
+ \int_{\rm cell}|f'(q(u))-f'(m_j)|du\le\frac{C L^C}{N r_j}.
+\]
+For interior cells compare the harmonic sums for $m_j$ with their logarithmic integrals, with error $O(1/r_j)$ throughout the cell. The derivative of the polynomial is bounded there by $CL^C$. For the first cell use $u=v/N$ and integrate a power of $1+|\log v|$ over $0<v<1$. Reflection handles the last cell. Therefore
+\[
+       |A_{f,t}-A_f(t/N)|\le C L^C(1/t+1/(N-t)).
+\]
+Both terms separately are bounded by $CL^C$. This changes the normalized Riemann sum of the products by $\bigO(N^{-1})$.
+
+Lastly, with $d(v)=\min(v,1-v)$, the two integral averages defining $A_f(v)$ are bounded by $C(1+|\log d(v)|)^C$. Differentiating gives a bound of this type divided by $d(v)$. For the product, the same estimates apply. Integrate its derivative in absolute value on $[1/N,1-1/N]$ and multiply by the mesh. The two omitted endpoint integrals are also $\bigO(N^{-1})$. This proves the covariance estimate, including its error.
+
+Every approximation here is for a fixed test degree. No asymptotic normality of the gas is assumed.
+
+\pg{8\quad Identifying the density covariance}
+Let $p(x)=1/(1+e^x)$ be the upper-tail function of the logistic law. Define $K(x,y)=\min(p(x),p(y))-p(x)p(y)$. For $v=p(y)$ the numerator $v(1-v)A_f(v)$ is the covariance under this law of $f'(X)$ with $\ind_{\{X\ge y\}}$. Integrating $f''$ therefore gives
+\[
+               v(1-v) A_f(v)=\int_{\R}f''(x)K(x,y)\,dx .
+\]
+For instance subtract $f'(0)$ before writing the integral so that the constant cancels. The polynomial tests and exponential tails ensure absolute convergence. Since $dv=-p(y)(1-p(y))dy$, the kernel acting on the two second derivatives in $\mathcal V$ is
+\[
+         \int_{\R}\frac{K(x,y)K(t,y)}{p(y)(1-p(y))}\,dy .
+\]
+For $x\le t$, the three regions $y\le x$, $x<y<t$ and $y\ge t$ give respectively $1$, $t-x$ and $1$, all multiplied by $(1-p(x))p(t)$. In the first region the integrand is $p(x)p(t)e^y$. The middle integrand is constant, and the last is $(1-p(x))(1-p(t)) e^{-y}$.
+
+We have proved
+\[
+  \boxed{\mathcal V(f,g)=\int_{\R^2} f''(x)g''(t)
+      \frac{2+|x-t|}{(1+e^{\max(x,t)})(1+e^{-\min(x,t)})}\,dx\,dt.}
+\]
+This is the bilinear form associated with Castin's equation (46) in our length unit. The derivation here controls the remainder for a fixed collection of polynomial tests. With $f=g=x^2$, Part V gives the check
+\[
+           \mathcal V(x^2,x^2)=16\big(\zeta(2)+\zeta(3)\big).
+\]
+
+\smh{Physical meaning.}A constant potential has no internal fluctuation. A linear potential acts on the centre of mass only. The two second derivatives enforce exactly these cancellations. The first nontrivial polynomial test is the squared width of the cloud.
+
+\pg{9\quad Evaluating the covariance transform}
+For small complex $z,w$ write $V(z,w)=\mathcal V(e^{z x},e^{w x})$, using the convergent kernel integral of \S8. There is no complex conjugation. Put
+\[
+ \mathcal B(z)=4\sum_{m\ge1}\big(\zeta(2m)+m\zeta(2m+1)\big) z^{2m-1}.
+\]
+We claim
+\[
+         \boxed{V(z,w)=z^2 w^2 M(z+w)
+                      \frac{\mathcal B(z)+\mathcal B(w)}{z+w}.}
+\]
+The quotient extends across $z+w=0$ since $\mathcal B$ is odd.
+
+On the half-plane $t=x+v$, $v>0$, substitute $r=e^x$. For $s=z+w$ the integral over $x$ without the second-derivative factors and $2+v$ becomes
+\[
+  e^{wv}\int_0^\infty\frac{r^s}{(1+r)(1+e^v r)}dr
+    =\frac{\pi}{\sin(\pi s)}\,\frac{e^{wv}-e^{-zv}}{e^v-1}.
+\]
+Use partial fractions and the beta integral for $-1<\Re s<0$, then analytic continuation around zero. For the other half-plane exchange $z,w$. For each argument $z$ the remaining difference integrates to
+\[
+       \int_0^\infty (2+v)\frac{e^{zv}-e^{-zv}}{e^v-1}\,dv=\mathcal B(z).
+\]
+Indeed expand the denominator as a geometric series in $e^{-v}$ and integrate the odd powers term by term. Absolute convergence for sufficiently small arguments justifies these operations, including Taylor coefficient extraction from the kernel. This proves the box.
+
+\hd{The source of the odd powers in the denominator}
+The constant 2 in the kernel yields the even zeta values. The distance $v$ contributes one additional power when the exponential is integrated. Its contribution is $4m\zeta(2m+1)$ at degree $2m-1$. No asymmetry of the original particle density has entered the calculation.
+
+\pg{10\quad What changes when two labels must be distinct}
+Introduce a symmetric series
+\[
+ \begin{aligned}
+  R(z,w)&=\frac{M(z+w)}{M(z)M(w)},\\
+  K_2(z,w)&=1-R(z,w)+\frac{V(z,w)}{M(z)M(w)}.
+ \end{aligned}
+\]
+For distinct particle labels $1,\ldots,l$ with $l$ fixed, the following identity holds through every fixed total degree,
+\[
+ \begin{aligned}
+ \E\exp\left(\sum_i z_i X_i\right)
+   =\prod_i M(z_i)\left(1+\frac1N
+       \left[-\sum_i z_i^2+\sum_{i<j}K_2(z_i,z_j)\right]\right)
+       +\Err .
+ \end{aligned}
+\]
+
+\hd{Proof by sampling}
+First choose ranks independently with replacement. Conditional on the positions this gives the product of the $l$ empirical exponential averages. By §§4--7, the expectation of this product equals the product of the limiting means times
+\[
+     1+\frac1N\left[-\sum_i z_i^2+
+          \sum_{i<j}\frac{V(z_i,z_j)}{M(z_i)M(z_j)}\right]
+\]
+up to the indicated error. All estimates are coefficientwise, so only polynomial tests are being used.
+
+Excluding a specified coincidence of two ranks costs $1/N$. In that term the two exponents combine to $z_i+z_j$, so the cost after dividing by the product of limiting means is $R(z_i,z_j)/N$ to first order. Two different coincidence constraints have probability $N^{-2}$, even if they share a label. All conditional moments at fixed degree are bounded by Hölder and the one-body transform. Finally divide by the probability of distinctness, $1-\binom l2/N+O_l(N^{-2})$. This adds one for each pair inside the correction and gives the asserted formula.
+
+\boxline{The spin paths require distinct sites. Using only the finite product $M_N$ loses both the exclusion correction $1-R$ and the connected fluctuation $V/(M M)$. Neither correction by itself gives the answer.}
+
+\pg{11\quad Extracting a single power sum}
+In \S10 set $z_i=b_i u$ and expand to degree $m$ before taking a large-size limit. The leading product has logarithm $\sum_{j\ge1}\kappa_j P_j u^j/j!$, where $\kappa_j=0$ for odd $j$. Write
+\[
+        K_2(z,w)=\sum_{r,s\ge1} k_{rs}\frac{z^r w^s}{r!\,s!}.
+\]
+There are no terms on either axis, and $k_{rs}=k_{sr}$. The correction to the logarithm of the joint transform, multiplied by $N$, is
+\[
+       -P_2 u^2+
+       \frac12\sum_{r,s\ge1}\frac{k_{rs}}{r!s!}
+                         (P_rP_s-P_{r+s})u^{r+s}
+\]
+up to $\bigO(N^{-1})$. At fixed degree $m$, choosing $l=m$ suffices. All coefficients of the symmetric polynomial in the full list of $N$ charges are determined by setting all but $m$ charges to zero: each monomial uses at most $m$ distinct variables. The change of basis from monomial symmetric functions to products of power sums at that degree is independent of $N\ge m$. Thus the error estimate holds for these coefficients even if the eventual charge support grows with $N$.
+
+Products of positive-degree terms in the logarithm cannot contribute a single power sum upon exponentiating. It follows that
+\[
+            \sum_{m\ge1}\frac{c_{m,N}}{m!}z^m
+         =\log M(z)+\frac1N\left(-z^2-\tfrac12 K_2(z,z)\right)+\Err
+\]
+coefficientwise. The left side is interpreted only to each fixed degree $m\le N$.
+
+\hd{A finite way of checking the extraction}
+For $h=2a$, use $j$ pairs of charges $+1,-1$ and otherwise zero. At degree $h$, the resulting moment $m_h(j)$ is a polynomial of degree at most $a$ in $j$, since $P_{2r}=2j$ and $P_{2r+1}=0$. Its linear term is $2c_{h,N}$. Lagrange interpolation at $0,\ldots,a$ gives
+\[
+       c_{h,N}=\frac12\sum_{j=1}^a
+                     \frac{(-1)^{j-1}}{j}\binom aj m_h(j).
+\]
+
+\pg{12\quad The first correction in closed form}
+At $w=z$, the elementary ratio $R(z,z)=T(z)$. By \S9,
+\[
+    \frac{V(z,z)}{M(z)^2}
+       =4z^2 T(z)\sum_{m\ge1}
+                        \big(\zeta(2m)+m\zeta(2m+1)\big) z^{2m}.
+\]
+The logarithmic derivative of $M$ gives
+\[
+        \sum_{m\ge1}\zeta(2m)z^{2m}
+                    =\tfrac12(1-\pi z\cot\pi z).
+\]
+Since $T(z)\pi z\cot\pi z=1$, substitution in \S11 yields
+\[
+         -z^2-\tfrac12 K_2(z,z)
+            =\frac{T(z)-1}2-
+                  z^2 T(z)\left(1+2\sum_{m\ge1} m\zeta(2m+1)z^{2m}\right).
+\]
+This proves the expression $\mathcal C$ of \S3 and the intermediate claim of \S4.
+
+\hd{The first three coefficients}
+For brevity put $Z_j=\zeta(j)$. The following constants are in the graph normalization,
+\[
+ \begin{aligned}
+     D_2d_2&=4-4Z_2,\\
+     D_4d_4&=48Z_4-16Z_2-16Z_3,\\
+     D_6d_6&=-153Z_6+72Z_4+24Z_2Z_3+24Z_5 .
+ \end{aligned}
+\]
+For every $a\ge2$ the term with highest odd argument in $D_{2a}d_{2a}$ is
+\[
+                (-1)^{a+1}\frac{8a}{(a-2)!}\zeta(2a-1).
+\]
+This follows by taking the constant term of $T$ in the last product. The remaining terms are rational multiples of powers of $\pi^2$ and products with zeta values of lower odd argument.
+
+The statement describes an explicit expression. It does not assume linear or algebraic independence of these constants. No multiple zeta value of higher depth is required in this first correction.
+
+\pg{13\quad Returning to the graph}
+For a sign column $v\in\{\pm1\}^h$, the difference of its two multiplicities is $\delta\,2^{-h}\prod_i v_i$. To see this, expand the indicator of a specified column using $\prod_i(1+v_i T_{ij})/2^h$ and sum over columns. All proper projections cancel. Consequently, for every balanced $s$,
+\[
+   \Delta P_j=0\ (j<h),\qquad
+   \Delta P_h=(-1)^a h!\delta,\qquad
+   |\Delta P_j|\le h^j|\delta| .
+\]
+At degree $h$ each surviving monomial uses every row exactly once, and $\prod_i s_i=(-1)^a$. This is the Kronecker delta extraction on the sign cube.
+
+The exponential moment in \S2 now has no difference below degree $h$. At degree $h$ its difference, before the factor $N^{-h}$, is $(-1)^a\delta\,c_{h,N}$. At degree $h+2$ we must also keep the term involving $P_hP_2$. By \S11 the leading polynomial is generated by $\exp(\sum \kappa_jP_j u^j/j!)$. For $h>2$ the coefficient is $\kappa_h\kappa_2/(2h!)$. For $h=2$ the coefficient of $P_2^2$ is $\kappa_2^2/8$. Using $\Delta(P_2^2)=\Delta P_2(P_2+P'_2)$ in the latter case gives the same averaged formula in both cases,
+\[
+ \frac{\Delta\E_{s,X}W^{h+2}}{(h+2)!}
+       =(-1)^a\delta\,\frac{\kappa_h\kappa_2 Q_N}2
+                + O_h(|\delta|).
+\]
+Indeed all terms with $P_1$ vanish, the single power sum of degree $h+2$ changes by $O_h(|\delta|)$, and the $O_h(N^{-1})$ coefficient error multiplying the two-factor difference costs $O_h(|\delta|)$ since $P_2=O_h(N)$. No term containing more factors can change.
+
+The result identifies the extra graph statistic at this order. Individual Hamming distances suffice through their sum. The weighted count of all negative rectangles is not required.
+
+\pg{14\quad Uniformity when most sites carry charge}
+At any fixed even degree $j\ge h+4$, a changing product of power sums requires a factor of degree at least $h$. After setting $P_1=0$, each of the other factors has degree at least two. Telescoping, using the uniform coefficient bounds of \S11, gives
+\[
+               |\Delta\E W^j|\le C_{j,h}|\delta| N^{(j-h)/2}.
+\]
+Independently, $\E W^{2j}=O_{j,h}(N^j)$ for each table. The internal density is even under simultaneous reversal, so odd moments vanish.
+
+For a permutation $\pi$ of the charges and an ordered spacing with index $t$ let $S_t=\sum_{i\le t} b_{\pi(i)}$. Since $P_1=0$ and $|b_i|\le h$, one has $|S_t|\le h\min(t,N-t)$. The spacings in \S5 give
+\[
+           W/N=\sum_{t=1}^{N-1}\frac{S_t E_t}{t(N-t)},\qquad
+           \E e^{2|W|/N}\le(1-4h/N)^{1-N}=O_h(1)
+\]
+for $N>4h$ as $N$ grows. Expand the exponential through degree $2h+3$. The expected absolute remainder is $O_h(N^{-h-2})$ by Cauchy--Schwarz with the moment of order $4h+8$ and the last exponential bound. This bound is valid for each table. Division by $|\delta|$ is harmless because $|\delta|\ge1$.
+
+Combining the changes through degrees $h,h+2$ with the higher-degree estimates, we get
+\[
+ \frac{N^h\Delta\gamma_N}{A_N}
+  =(-1)^a\delta\left(\kappa_h+\frac{d_h}N+
+                       \frac{\kappa_h\kappa_2 Q_N}{2N^2}+\Err\right).
+\]
+Dividing by the cycle formula in \S2 proves Theorem~\ref{master}. \hfill$\square$
+
+\smh{Dependence on the sequence.}If $Q_N/N$ has two accumulation points then $N(R_h-D_h\kappa_h)$ has two distinct accumulation points too. Even here the leading limit exists. This distinction matters when extrapolating a correction from one family of graphs to another.
+
+\pg{15\quad Between systems of different sizes}
+Use the constant-column padding of \S2. Define $L_h=\lim R_h(N)$ and $B_h=\lim N(R_h(N)-L_h)$. Then $L_h=D_h\kappa_h$ and $B_h=D_hd_h$. In particular
+\[
+       L_2=-4Z_2,\qquad L_4=4Z_4,\qquad L_6=-2Z_6 .
+\]
+The relations suggested by comparing these three systems follow immediately from the even zeta values,
+\[
+                 \boxed{L_4=L_2^2/10,\qquad L_6=L_2^3/140.}
+\]
+More generally $L_{2a}/L_2^a$ is rational by the even zeta evaluation, and $L_8=\pi^8/14175$. The same leading identities hold for the other families of Theorem~\ref{master}.
+
+\hd{Removing the even part}
+The first corrections for this padding satisfy
+\[
+ \boxed{16Z_3=12L_4+4L_2-B_4,\qquad
+      24Z_5=B_6+153Z_6-72Z_4-24Z_2Z_3 .}
+\]
+If desired, the constants $B_h$ themselves may be recovered using only the two finite sizes $N,2N+1$ along the same family,
+\[
+       B_h=\lim_{\substack{N\to\infty\\N\text{ odd}}}
+                       2N\big(R_h(N)-R_h(2N+1)\big).
+\]
+The factor $2N(1/N-1/(2N+1))$ tends to one. Section 12 gives a triangular extraction of the successively higher odd values. Part V, \S13 offers a different exact procedure at finite sizes using derivatives in the cross coupling.
+
+These relations do not require the odd and even constants to be arithmetically independent. They give neither a new irrationality result nor a statement about zeros of the zeta function. They describe which terms of the response contain a given constant.
+
+\smh{A change of padding.}For $h=4$ with a growing number of repeated parity blocks and one all-minus column, the first correction is $B_4+16 Z_2 Z_4$. This follows from $Q_N/N\to4$ in \S3. The subtraction in the identity involving $B_4$ must use the specified family.
+
+\pg{16\quad Two more orders for the difference of 48}
+Return to the four-row example with the original eight parity columns followed by common constant padding. Since the charge support is bounded, all fixed moments of $W$ are bounded independently of $N$ by the one-body transform and Hölder. Put $x=1/N$. Taylor expansion and symmetry as in \S14 now give
+\[
+        R_4(N)=\frac{c_{4,N}}{3}
+            +x^2\frac{\Delta\E W^6}{48\cdot6!}+O(x^4).
+\]
+The leading factor follows from $\Delta P_4=384$. Use the exact harmonic expression of Part V,
+\[
+       \frac{c_{4,N}}3=8\,\frac{H_2^2+H_4-(1-x)(3H_4+2xH_3)}
+                                      {(1-x)(1-2x)(1-3x)}.
+\]
+Here $H_j=\sum_{i=1}^{N-1}i^{-j}$. The elementary tails are
+\[
+ \begin{aligned}
+ H_2 &= Z_2-x-x^2/2-x^3/6+O(x^4),\\
+ H_3 &= Z_3-x^2/2-x^3/2+O(x^4),\\
+ H_4 &= Z_4-x^3/3+O(x^4).
+ \end{aligned}
+\]
+They follow, for example, by subtracting the proposed tails at $N,N+1$ and summing the remainders. The numerator before multiplication by 8 has coefficients
+\[
+ \begin{aligned}
+ a_0&= Z_4/2, & a_1&=3Z_4-2Z_2-2Z_3,\\
+ a_2&=1-Z_2+2Z_3, & a_3&=8/3-Z_2/3 .
+ \end{aligned}
+\]
+Use $Z_2^2=5Z_4/2$. The reciprocal denominator is $1+6x+25x^2+90x^3+O(x^4)$. This independently gives $L_4$ and $B_4$. The coefficients at orders two and three from this term alone are
+\[
+     C_{20}=8-104Z_2-80Z_3+244Z_4,\quad
+     C_{30}=8(a_3+6a_2+25a_1+90a_0).
+\]
+
+\pg{17\quad The sixth moment changes the numerical answer}
+The histograms of \S2 satisfy $P_2=P'_2=32$, $P_3=P'_3=0$, $\Delta P_4=384$, $\Delta P_6=7680$. At degree six the only changing products are $P_6$ and $P_4 P_2$. By \S11,
+\[
+ \begin{aligned}
+ \frac{\Delta\E W^6}{48\cdot6!}
+    =&\ \frac29(\kappa_6+x d_6)\\
+     &+\frac{16}{3}\left(\kappa_4\kappa_2+
+           x(d_4\kappa_2+\kappa_4d_2+k_{24})\right)+\Err .
+ \end{aligned}
+\]
+Indeed $7680/(48\cdot6!)=2/9$, and $32\cdot384/(48\cdot4!\,2!)=16/3$. The two-factor term receives the mixed log coefficient $k_{24}$ as well as the two single-factor corrections.
+
+To evaluate it use §§9--11. The coefficient of $z^2 w^4$ in $V(z,w)/(M(z)M(w))$ is $4Z_4+8Z_5$. In $R(z,w)$ it is $12Z_6$, by taking two derivatives in $z$ at zero and using $Z_2 Z_4=7Z_6/4$. Thus
+\[
+                   k_{24}=48(4Z_4+8Z_5-12Z_6).
+\]
+Combining with \S16 yields the exact constants of page 1,
+\[
+ \boxed{\begin{aligned}
+ C_2 &=C_{20}+\tfrac{832}{3}Z_6,\\
+ C_3 &= C_{30}+\tfrac29 d_6
+          +\tfrac{16}3(2Z_2d_4+12Z_4d_2+k_{24}).
+ \end{aligned}}
+\]
+Here $d_2=-B_2/2$, $d_4=3 B_4$, $d_6=-120 B_6$, by \S3. The remaining error is $\bigO(N^{-4})$. This proves the expansion of page 1. \hfill$\square$
+
+Nearly all the coefficient $C_2$ comes from the sixth moment. The contribution from $c_{4,N}/3$ is about $4.84917$ out of $286.99232$. Truncating the calculation at the first differing moment would miss this effect.
+
+\pg{18\quad A finite prediction checked against paths}
+For each histogram, average the product of cut denominators over its permutations. For a prefix of size $t$ and multiplicities $m_v$, put $S=\sum v m_v$. With $F(0)=1$ the recurrence is
+\[
+ F(m)=w(m)\sum_{v:m_v>0}\frac{m_v}{t}F(m-e_v),\quad
+ w(m)=\begin{cases}\dfrac{t(N-t)}{t(N-t)+S}&t<N,\\1&t=N.\end{cases}
+\]
+The last label is sampled uniformly. For the parity tables the full result is $\gamma_N/A_N$. This is a finite calculation separate from the asymptotic expansion.
+
+\begin{center}
+\small
+\begin{tabular}{rrr}
+\toprule
+Block size $N$ & $R_4(N)$ from paths & $N(R_4(N)-L_4)$\\
+\midrule
+9&13.517063776974&82.689938\\
+33&4.816156327880&16.066492\\
+129&4.396505117931&8.670372\\
+513&4.342863610345&6.961757\\
+2049&4.332484680597&6.539887\\
+8193&4.330078324663&6.434699\\
+16385&4.329684584389&6.417178\\
+\midrule
+Limit&4.329292934845&6.399660\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{Resolving the discrepancy at 2,049 block spins}
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Terms kept & Prediction & Absolute error\\
+\midrule
+Limit&4.329292934844553&$3.19\cdot10^{-3}$\\
+Through $1/N$&4.332416243628354&$6.84\cdot10^{-5}$\\
+Through $1/N^2$&4.332484601156934&$7.94\cdot10^{-8}$\\
+Through $1/N^3$&4.332484679979516&$6.17\cdot10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The physical system has $N+4=2053$ spins. The high-precision number refers to a ratio of coefficients. It is not a precision estimate for an energy measurement at a nonzero transverse field.
+
+\pg{19\quad Verification and limits of inference}
+\hd{The finite enclosures}
+In \file{correction.py} all weights of \S18 are positive rational numbers. At each step the program rounds a lower and an upper numerator outwards on a mesh of width $10^{-74}$. It combines positive and negative histograms only after enclosing both and uses the exact normalization $N^h/\Delta b_{3a}$. It verifies a final interval width below $10^{-45}$ and a common truncation at 24 decimal places for all reported finite values. Smaller inputs are compared to rational evaluation without rounding.
+
+The constants in the asymptotic predictions are evaluated separately at high decimal precision. Those approximations illustrate the proven formulas. The code checks $c_{4,N}$ by three independent formulas and $c_{6,N}$ by paired charges and six-row tables. For $h=6$ the discrepancy from the first-order estimate is visible even at $N=513$. The leading limit there is $-2.034686124\ldots$ and the computed result is $-2.047990077\ldots$.
+
+\hd{Which symmetries survive}
+The gas is reflection symmetric. Odd moments of one signed coordinate vanish. The covariance of two even test functions of different labels need not vanish. It contains the absolute distance of two integration variables in \S8. This mechanism accounts for the odd zeta values while preserving the evenness of the observed response.
+
+The signs of the leading constants alternate with $a$ because the product of the balanced active spins is $(-1)^a$. The orders $3a$, $N$ and $1/N$ refer respectively to cycle length, transverse-field perturbation order, and finite-size correction. They serve different roles.
+
+\hd{What remains open here}
+We have a closed first correction for all fixed even $h$. For four rows and the specified constant padding we carried the expansion two orders further. Higher connected fluctuations for arbitrary $h$ may lead to more complicated sums. These calculations do not establish that irreducible multiple zeta values occur. The hypotheses on the block and on the projections are used in the proof. They cannot be dropped solely on the strength of this numerical comparison.
+
+\pg{20\quad Sources and attribution}
+\hd{Published physics and standard identities}
+\reference{https://doi.org/10.1063/1.1704156}{J. B. McGuire, Study of Exactly Soluble One-Dimensional N-Body Problems, J. Math. Phys. 5 (1964), 622--636.}
+\reference{https://arxiv.org/pdf/0807.2194\#page=5}{Y. Castin, Internal structure of a quantum soliton and classical excitations due to trap opening, equations (39)--(46). The size fluctuation and the connected kernel in \S8 are established physical results.}
+\reference{https://dlmf.nist.gov/4.22}{DLMF \S4.22, infinite products for the trigonometric functions.}
+\reference{https://dlmf.nist.gov/5.12}{DLMF \S5.12, beta integral.}
+\reference{https://dlmf.nist.gov/25.6\#i}{DLMF \S25.6(i), zeta at even positive integers.}
+
+The calculation here derives a quantitative polynomial version of the covariance, evaluates its generating function and transfers it through a distinct-label constraint to a graph-dependent spin coefficient. The finite harmonic expression for the fourth moment is proved in Part V.
+
+\hd{Local references and reproduction}
+\file{soliton.pdf}, Part III, §§3--9 and 15--24. The cycle formula, leading spin paths and limiting cumulant. In particular, the comparison on page 18 answers the numerical question raised by its table in \S24.
+
+\file{pair.pdf}, Part V, §§2--9 and 12--14. Exact pair transform, size variance and extraction from a continuously variable cross coupling.
+
+Run \file{python -B correction.py} in this folder using Python 3.10 or newer and assertions enabled. It uses the standard library and sibling scripts. Run XeLaTeX twice with shell escape disabled to build the text.
+
+\smh{Attribution.}Yuta Shibahara proposed the Kronecker delta and basis approach, the physical and arithmetic questions, the comparison of $L_2,L_4,L_6$ and the study of the finite correction, odd zeta values and universality. AI contributed to the derivations, proofs, tests and writing. This research draft has not been peer reviewed or formally verified. It makes no priority claim.
+\end{document}

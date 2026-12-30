@@ -13,6 +13,14 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[粒子間距離と有限サイズ補正](core/finite.md)は、Python 3.10 以上の標準ライブラリで再現できます。
+
+```sh
+python -B check.py --finite
+```
+
+粒子間距離の母関数、静的構造因子、Castin の分散式、2サイズからの14次までの逆数和、4行の3次補正を検査します。有限の分裂係数は整数区間で囲み、漸近予測は別に計算します。英文は `core` 内で `xelatex -no-shell-escape pair.tex` と `xelatex -no-shell-escape correction.tex` をそれぞれ2回実行します。
+
 [詰め込みの境界、横磁場、ボース気体とゼータ値](core/README.md)の検算は Python 3.10 以上の標準ライブラリだけで実行できます。
 
 ~~~sh

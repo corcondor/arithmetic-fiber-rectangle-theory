@@ -11,6 +11,10 @@
 | 負閉路の詰め込みが初めて失敗する境界 | [第II部](threshold.pdf) | [TeX](threshold.tex) |
 | 符号の直交性、トンネル分裂、ボース気体、ゼータ値 | [第III部](soliton.pdf) | [TeX](soliton.tex) |
 | なぜ三次になるか。結合を動かすとどうなるか | [第IV部](centre.pdf) | [TeX](centre.tex) |
+| 距離と構造因子、2行の表で奇数の逆数和を読む | [第V部](pair.pdf) | [TeX](pair.tex) |
+| 奇数のゼータ値と、有限の粒子数での補正 | [第VI部](correction.pdf) | [TeX](correction.tex) |
+
+[第V・VI部の日本語解説](finite.md)では、4行で負6閉路が48個ずれる族を使い、極限と有限の値の差を3次補正まで追います。[2,049個のブロックスピンでの比較](correction.pdf#page=18)もあります。
 
 ## まず手で作れる13頂点の例
 

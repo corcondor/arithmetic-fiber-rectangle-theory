@@ -2,6 +2,12 @@
 
 柴原勇太（Yuta Shibahara、GitHub [corcondor](https://github.com/corcondor)）の研究記録。2026年12月29日。以下は本人が説明した発想の順序と、照合できる公開稿の所在を分けて残したものです。数学上の優先権や独立査読についての認定は行っていません。
 
+## 有限粒子補正と奇数のゼータ値
+
+柴原は偶数ゼータ値の間の有理係数の関係 $L_4=L_2^2/10$、$L_6=L_2^3/140$ に着目し、反射対称性と奇数値、有限粒子数補正、完全グラフ以外での普遍性を研究課題として提示しました。[粒子間距離の単一和と応答の反転](core/pair.pdf)、[一般の最初の補正と4行の3次補正](core/correction.pdf)は、この問いを受けて AI が導出、証明の文章化、検算を行ったものです。
+
+[Castin の式 (34)–(46)](https://arxiv.org/pdf/0807.2194#page=4) に、ソリトンの幅の分散、先頭項の $\zeta(3)$、密度の共分散の核がすでにあります。これを先行結果として明記し、有限和の別表現を元の式と照合しました。ここでは異なる列を選ぶ条件を通してスピンの摂動係数と負閉路数の差に移す部分を区別しています。[数値と物理量の対応](core/finite.md)も参照してください。
+
 ## 閉路の詰め込みと横磁場に関する追究
 
 2026年12月30日。柴原勇太の着想は、指標の直交性からクロネッカーのデルタを得て標準基底を取り出すこと、その手順を量子力学の摂動論や算術と結び、いくつもの例で解釈を確かめることでした。特に「なぜ三次か」「エネルギー固有値の何を見ているのか」という質問が、[同じ符号表で最低2準位の平均と差を別々に計算する](core/README.md)きっかけになりました。柴原による $h(t)$ の定義や次元証明の経緯は以下に別記しています。
@@ -226,6 +232,8 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 この二稿の分類、二次係数の導出、構成、漸近展開、有限の証明と検算には AI が参加しました。問7.1と問7.2への部分的な回答であり、一般の台グラフで実現する全ての本数や、完全グラフでの第5.5節の比は残っています。
 
 ## Provenance in English
+
+Shibahara pointed out the rational relations between the limiting constants for two, four and six active spins, and proposed the questions on odd zeta values, finite-size corrections and universality. AI contributed the single-sum derivation, response inversion, finite-size expansions, verification and text in Parts V and VI. Castin's exact variance sums, leading odd zeta term in that gas observable, and covariance kernel predate these notes.
 
 Shibahara's questions about the origin of a cubic term and which energy is observed led to the [comparison of mean shift and splitting](core/brief.pdf). His proposal to connect orthogonality, the Kronecker delta, basis extraction, perturbation theory and arithmetic motivates these examples. AI participated in the threshold proof, the character calculation, the binding-density identity, the finite-field response analysis, verification and writing. The routing theorems and the earlier results on the attractive Bose gas are credited separately in Parts II and III.
 
