@@ -1,0 +1,12 @@
+h 4 packet 1 states 299 orbits 30
+h 4 packet -1 states 299 orbits 33
+Delta odd, first power 3
+modulus x^3 + (-4)*x^2 + (-41)*x + 68
+coefficient (-12591/395876)*x^2 + (-981/395876)*x + 205929/98969
+prediction from weighted triangles agrees
+h 6 packet 1 states 584935 orbits 1711
+h 6 packet -1 states 584935 orbits 1956
+Delta odd, first power 5
+modulus x^3 + (-26)*x^2 + (-225)*x + 1050
+coefficient (-87866253/6500740480)*x^2 + 2162539503/6500740480*x + 2079135675/650074048
+prediction from weighted triangles agrees

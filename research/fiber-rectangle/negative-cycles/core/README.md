@@ -2,10 +2,11 @@
 
 [研究の索引](../README.md) ｜ [英文要約2頁](brief.pdf) ｜ [発想と帰属](../ORIGINS.md) ｜ [再現手順](../REPRODUCE.md)
 
-2026年12月30日　柴原勇太。AI と共同で検討した未査読の研究記録です。Lean 未形式化です。物理の結果は理想模型の計算で、実験で観測した値は含みません。
+2026年12月31日　柴原勇太。AI と共同で検討した未査読の研究記録です。Lean 未形式化です。物理の結果は理想模型の計算で、実験で観測した値は含みません。
 
 | 読みたいところ | 英文原稿 | ソース |
 | --- | --- | --- |
+| [頂点ごとの負三角形数と準位差の逆転](splitting/README.md) | [最低2準位の証明](splitting/splitting.pdf) | [TeX](splitting/splitting.tex) |
 | [横磁場、温度、経路の障壁](reversals/README.md) | [交点の証明](reversals/reversals.pdf) | [TeX](reversals/reversals.tex) |
 | 結論と13スピンの例を2頁で読む | [要約](brief.pdf) | [TeX](brief.tex) |
 | 15頂点での三角形と3スピン同時反転 | [第I部](../five/packing.pdf) | [TeX](../five/packing.tex) |

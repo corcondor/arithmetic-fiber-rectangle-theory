@@ -1,0 +1,8 @@
+h 4 N 9 histogram difference [(20, 2), (22, -3), (26, 1)] first unweighted power sum 24 inequality equality
+Z^2 Delta Q = 384, Z Delta M = 96, C^2/Delta Q = 54
+h 4 N 11 histogram difference [(24, 2), (26, -3), (30, 1)] first unweighted power sum 24 inequality strict
+h 6 N 33 histogram difference [(105, -5), (107, 9), (111, -5), (117, 1)] first unweighted power sum 720 inequality equality
+h 6 N 35 histogram difference [(111, -5), (113, 9), (117, -5), (123, 1)] first unweighted power sum 720 inequality strict
+h 8 N 129 histogram difference [(528, 14), (530, -28), (534, 20), (540, -7), (548, 1)] first unweighted power sum 40320 inequality equality
+h 8 N 131 histogram difference [(536, 14), (538, -28), (542, 20), (548, -7), (556, 1)] first unweighted power sum 40320 inequality strict
+product-state derivatives, rows 4 to 20, three integer fields each OK

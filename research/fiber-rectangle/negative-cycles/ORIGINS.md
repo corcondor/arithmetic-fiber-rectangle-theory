@@ -2,6 +2,10 @@
 
 柴原勇太（Yuta Shibahara、GitHub [corcondor](https://github.com/corcondor)）の研究記録。2026年12月29日。以下は本人が説明した発想の順序と、照合できる公開稿の所在を分けて残したものです。数学上の優先権や独立査読についての認定は行っていません。
 
+## 頂点ごとの負三角形数から最低2準位へ
+
+原案・着想は柴原勇太。**柴原勇太 × AI の共同研究**です。柴原が提案した $h(t)$ と、直交性から基底を取り出して摂動論に結び付ける考えを[準位差の研究](core/splitting/README.md)で合わせました。頂点を一様に数える場合と、1個の反転の確率で重み付けする場合を比べ、平均場と量子系の二つの係数を接続しました。[13スピンの規格化の訂正](core/finite/ninth/signed.md)も記録しています。
+
 ## 反転経路と基底エネルギーの順序
 
 原案・着想は柴原勇太。**柴原勇太 × AI の共同研究**です。低次の情報をそろえた符号表を、横磁場の摂動、最短の反転経路、量子ソリトンと対応させる着想から、[磁場と温度を変えたときの順位](core/reversals/README.md)を調べました。ここでは同じ系の最低2準位の差、異なる系の基底エネルギーの差、全状態を使う熱平衡の差、古典的な障壁を区別しています。
@@ -248,6 +252,8 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 この二稿の分類、二次係数の導出、構成、漸近展開、有限の証明と検算には AI が参加しました。問7.1と問7.2への部分的な回答であり、一般の台グラフで実現する全ての本数や、完全グラフでの第5.5節の比は残っています。
 
 ## Provenance in English
+
+Original idea by Yuta Shibahara. Joint research by Yuta Shibahara and AI. The [gap comparison](core/splitting/splitting.pdf) combines Shibahara's triangle histogram and his proposal to use character orthogonality and basis extraction in quantum perturbation theory. We derived the weighted moments, the high-field law, the product-state comparison and the finite certificate together.
 
 Shibahara pointed out the rational relations between the limiting constants for two, four and six active spins, and proposed the questions on odd zeta values, finite-size corrections and universality. AI contributed the single-sum derivation, response inversion, finite-size expansions, verification and text in Parts V and VI. Castin's exact variance sums, leading odd zeta term in that gas observable, and covariance kernel predate these notes.
 
