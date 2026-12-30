@@ -2,6 +2,15 @@
 
 柴原勇太（Yuta Shibahara、GitHub [corcondor](https://github.com/corcondor)）の研究記録。2026年12月29日。以下は本人が説明した発想の順序と、照合できる公開稿の所在を分けて残したものです。数学上の優先権や独立査読についての認定は行っていません。
 
+## 1728、三次式、左右の楕円曲線、素数41についての四つの着想
+
+2026年12月31日に柴原勇太（corcondor）が説明した発想の経緯を記録します。以下の四つの問いは、いずれも**柴原勇太が提案しました**。各稿での定式化、証明の検討、計算と文章化は**柴原勇太 × AI の共同研究**です。
+
+1. **1728と虚数乗法**　柴原が元の反復括弧の値 $L_3=1728$ を見て、楕円曲線の $j$ 不変量や虚数乗法との関係を調べることを提案しました。[第IX稿](core/finite/ninth/README.md)で候補を比較し、[第X稿](core/finite/tenth/bridge.md)で規格化を固定した二次変化の式と逆定理を導きました。
+2. **三次式と物理**　素数のモーメントに現れた $R(X)=(X-1)(X-3)(X-4)$ が、楕円曲線やイジング模型の平均場近似の自己無撞着方程式と関係するのではないか、と柴原が問いかけました。[第IX稿の導出](core/finite/ninth/ising.md)では楕円曲線の構成、実根の対応、集団磁化の時間発展を区別しています。
+3. **左右の曲線と高次係数**　三次項に残った差 $-6912$ の理由を調べ、左右の楕円曲線を両方使って $L_4,L_5$、さらに一般の $L_r$ をモジュラー形式で表す方針を柴原が提案しました。[第XI稿](core/finite/eleventh/modular.md)で左右の平均と尺度の寄与を分けました。
+4. **41と虚二次体**　[第XIII稿のフーリエ極限](core/finite/thirteenth/trace.md)で $m_p=1$ とする中、$m_{41}=2$ とした点に柴原が着目し、41という数から虚二次体との関係を調べることを提案しました。この問いの帰属と、特定の体がこの例外を説明できるかどうかの数学的判定は区別します。
+
 ## 直交性で列を読み、基底を選んで測定を減らす
 
 柴原勇太が提案した指標の直交性と基底の選択を、[完全二部グラフの負閉路数](hamilton/marginals/README.md)にも適用した。クロネッカーのデルタで列型ごとの本数の差を抽出し、途中まで復元した列型に制限して基底を選ぶ。必要な相関の次数、問い合せの回数、有限精度のためにスピンを準備し直す回数を分けた。長さごとの境界と例外の証明、測定の上下界、検算コードは柴原勇太とAIの共同研究である。
@@ -264,6 +273,8 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 この二稿の分類、二次係数の導出、構成、漸近展開、有限の証明と検算には AI が参加しました。問7.1と問7.2への部分的な回答であり、一般の台グラフで実現する全ての本数や、完全グラフでの第5.5節の比は残っています。
 
 ## Provenance in English
+
+On 31 December 2026 Yuta Shibahara (corcondor) identified the following four questions as his original proposals in this project. He suggested investigating $L_3=1728$ through the elliptic $j$-invariant and complex multiplication, and asking whether the moment cubic $R$ relates both to elliptic curves and to the Ising mean-field self-consistency equation. He then proposed explaining the cubic discrepancy $-6912$ and using both adjacent curves to express $L_4,L_5$ and general $L_r$ by modular forms. Finally, seeing that the Fourier limit in [Part XIII](core/finite/thirteenth/trace.md) uses $m_p=1$ except for $m_{41}=2$, he suggested exploring the link between 41 and imaginary quadratic fields. The derivations, checks and exposition form part of the joint research by Yuta Shibahara and AI. The attribution concerns the research questions and does not imply that a proposed explanation is true.
 
 The [bipartite observation theorem](hamilton/marginals/marginals.pdf) applies Shibahara's orthogonality and basis-selection ideas to signed column counts. The bounds for individual cycle lengths, the six-column exception and finite-sample analysis were developed jointly with AI.
 

@@ -2,6 +2,8 @@
 
 Original idea by Yuta Shibahara (corcondor). Joint research with AI. 31 December 2026. Unrefereed.
 
+Yuta Shibahara noticed the value $L_3=1728$ and proposed investigating its relation to the elliptic $j$-invariant and complex multiplication. The derivation and verification under a fixed normalization are joint work by Yuta Shibahara and AI.
+
 We use the original repeated word $G_3=\operatorname{ad}_{\sigma_3}^{2}\sigma_5$ in the [interval convention](../fourth/intervals.md). The calculation starts with the polynomial before extracting its coefficient. No value for $L_3$ will be assumed. We use the classical invariant $j$, with $j(i)=1728$.
 
 ## 1. Two adjacent elliptic curves

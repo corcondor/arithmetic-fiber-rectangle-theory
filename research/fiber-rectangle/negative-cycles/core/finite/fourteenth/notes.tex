@@ -4,8 +4,15 @@
 \usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[unicode,colorlinks=true]{hyperref}
-\setmainfont{Noto Serif CJK JP}
-\setsansfont{Noto Sans CJK JP}
+% Use local Japanese OTFs from https://github.com/notofonts/noto-cjk
+% when supplied alongside this file, or the installed families.
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{
+  \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf]
+  \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf]
+}{
+  \setmainfont{Noto Serif CJK JP}
+  \setsansfont{Noto Sans CJK JP}
+}
 \setmonofont{Latin Modern Mono}
 \XeTeXlinebreaklocale "ja"
 \XeTeXlinebreakskip=0pt plus 0.9pt
@@ -38,7 +45,8 @@
 
 \pg{01　問題と結論}{二つの係数差は、整数のどの桁に現れるか}
 {\small 柴原勇太（corcondor）原案・着想。\quad 柴原勇太と AI の共同研究。\\
-2026 年 12 月 31 日　研究ノート第 14 稿　未査読・Lean 未形式化。}
+2026 年 12 月 31 日　研究ノート第 14 稿　未査読・Lean 未形式化。\\
+柴原勇太が前稿の $m_{41}=2$ に着目し、41 と虚二次体との関係を調べることを提案した。}
 
 符号グラフのトンネル分裂を有限粒子数で調べると、補正に多重ゼータ値の候補が現れる。
 その深さを調べるために使う反復括弧を一つ固定する。

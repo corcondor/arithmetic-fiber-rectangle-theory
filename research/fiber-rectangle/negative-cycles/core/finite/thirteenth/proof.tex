@@ -4,8 +4,15 @@
 \usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[unicode,colorlinks=true]{hyperref}
-\setmainfont{Noto Serif CJK JP}
-\setsansfont{Noto Sans CJK JP}
+% Use local Japanese OTFs from https://github.com/notofonts/noto-cjk
+% when supplied alongside this file, or the installed families.
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{
+  \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf]
+  \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf]
+}{
+  \setmainfont{Noto Serif CJK JP}
+  \setsansfont{Noto Sans CJK JP}
+}
 \setmonofont{Latin Modern Mono}
 \XeTeXlinebreaklocale "ja"
 \XeTeXlinebreakskip=0pt plus 0.9pt
@@ -37,12 +44,13 @@
 \begin{document}\color{ink}
 \thispagestyle{empty}
 {\small\sffamily\bfseries\color{teal}算術繊維長方形理論　／　第III部　証明ゼミ\hfill 2026.12.31}
-\par\vspace{6mm}
+\par\vspace{4mm}
 {\sffamily\bfseries\color{ink}\fontsize{23}{32}\selectfont
 四つの係数差は同時に消えるか\par}
 {\sffamily\large 反復括弧、11 進根、正方格子のモジュラー形式}
-\par\medskip
-{\small 柴原勇太（corcondor）原案・着想。柴原勇太と AI の共同研究。未査読。}
+\par\smallskip
+{\small 柴原勇太（corcondor）原案・着想。柴原勇太と AI の共同研究。未査読。}\par
+{\footnotesize 本稿の $m_{41}=2$ に着目し、41 と虚二次体との関係を問うたのは柴原勇太である。\par}
 \sub{局所的な検査と、元の整数の違い}
 元の反復括弧 $G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ 単独に付随する
 整数 $L_m=L_{G_m}$ を調べる。別の括弧を加えていない。初項は

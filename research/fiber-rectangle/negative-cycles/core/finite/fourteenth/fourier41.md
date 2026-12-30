@@ -2,6 +2,8 @@
 
 Original idea by Yuta Shibahara (corcondor). Research developed jointly with AI. 31 December 2026. Unrefereed.
 
+The question addressed here was posed by Yuta Shibahara. He singled out the choice $m_{41}=2$ among the indices $m_p=1$ in Part XIII and proposed looking for a connection between 41 and imaginary quadratic fields.
+
 In the [level-one trace construction](../thirteenth/trace.md) write $q=e^{2\pi i\tau}$, $\Theta=q\,d/dq$,
 $$
  V=-\frac{\Theta j}{j-1728}=\frac{E_4^2}{E_6}=\sum_{n\ge0}v_n q^n,\qquad

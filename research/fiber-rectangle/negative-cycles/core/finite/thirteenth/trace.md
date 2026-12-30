@@ -2,6 +2,8 @@
 
 Original idea by Yuta Shibahara (corcondor). Research developed jointly with AI. 31 December 2026. Unrefereed.
 
+After seeing the choice $m_{41}=2$ in Section 3, Yuta Shibahara asked whether 41 is related to an imaginary quadratic field. That question motivated the subsequent investigation. Here $m_p$ specifies a choice of indices giving a uniform denominator valuation.
+
 This note constructs a level-one holomorphic form $F_r$ and a level-one meromorphic form $H_r$ of weight two directly from the centered deletion, without using the target $L_r$ as input. The number $L_r$ for the **single** word $G_r=\operatorname{ad}_{\sigma_3}^{r-1}\sigma_5$ is simultaneously a constant term, a normalized complex residue, an ordinary Fourier limit and a Fourier limit at every prime. We then use the same change of variable to identify the first four discrepancies with a Hecke congruence at the cusp. The two forms used for these purposes are distinct. This gives additional tests for nonvanishing. It does not establish that they always succeed.
 
 ## 1. Level one by tracing three markings

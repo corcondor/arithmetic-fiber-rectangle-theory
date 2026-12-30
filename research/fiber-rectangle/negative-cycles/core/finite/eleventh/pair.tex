@@ -4,8 +4,15 @@
 \usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[unicode,colorlinks=true]{hyperref}
-\setmainfont{Noto Serif CJK JP}
-\setsansfont{Noto Sans CJK JP}
+% Use local Japanese OTFs from https://github.com/notofonts/noto-cjk
+% when supplied alongside this file, or the installed families.
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{
+  \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf]
+  \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf]
+}{
+  \setmainfont{Noto Serif CJK JP}
+  \setsansfont{Noto Sans CJK JP}
+}
 \setmonofont{Latin Modern Mono}
 \XeTeXlinebreaklocale "ja"
 \XeTeXlinebreakskip=0pt plus 0.9pt
@@ -37,12 +44,13 @@
 \begin{document}\color{ink}
 \thispagestyle{empty}
 {\small\sffamily\bfseries\color{teal}算術繊維長方形理論　／　第III部　証明ゼミ\hfill 2026.12.31}
-\par\vspace{4mm}
+\par\vspace{2mm}
 {\fontsize{20}{27}\selectfont\bfseries 左右の楕円曲線と反復括弧の非消滅\par}
 {\sffamily\large 三次の差 $-6912$ をほどき、一般の $L_r$ へ進む}
 \par\vspace{2mm}
-{\small 柴原勇太（corcondor）原案・着想　／　柴原勇太と AI の共同研究　／　未査読}
-\par\vspace{3mm}
+{\small 柴原勇太（corcondor）原案・着想　／　柴原勇太と AI の共同研究　／　未査読}\par
+{\footnotesize 柴原勇太が三次の差の解明と、左右の曲線による $L_4,L_5$ と一般の $L_r$ の表示を提案した。\par}
+\par\vspace{2mm}
 \key{元の格子で、左の曲線の $j$ 不変量を使うと三次の係数がずれる。
 左右の平均を取り、中央の長さを戻すと、ずれの全量が説明できる。
 \[

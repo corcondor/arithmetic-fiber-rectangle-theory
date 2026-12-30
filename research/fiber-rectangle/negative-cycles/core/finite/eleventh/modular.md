@@ -2,6 +2,8 @@
 
 Original idea by Yuta Shibahara (corcondor). Research developed jointly with AI. 31 December 2026. Unrefereed.
 
+Yuta Shibahara proposed explaining the discrepancy $-6912$ at degree three and using both adjacent elliptic curves to obtain modular expressions for $L_4,L_5$ and general $L_r$. The formulas, proofs and checks were developed jointly with AI.
+
 We prove three different statements. The two **marked** elliptic germs at depth three recover the leading bracket at every depth. On the original grid this gives normalized Taylor coefficients of holomorphic forms of level two constructed without knowing the target integers. The ordinary generating series of the integers cannot itself be the Fourier expansion of one holomorphic modular form. Here "jet through degree $k$" means the Taylor polynomial including degree $k$.
 
 ## 1. The missing cubic term

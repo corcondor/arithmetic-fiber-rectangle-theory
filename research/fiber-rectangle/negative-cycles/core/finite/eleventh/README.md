@@ -2,6 +2,8 @@
 
 柴原勇太（corcondor）原案・着想。柴原勇太と AI の共同研究。2026 年 12 月 31 日。未査読・Lean 未形式化。
 
+三次項の差 $-6912$ の原因を調べ、左右の楕円曲線を両方用いて $L_4,L_5$ と一般の $L_r$ をモジュラー形式で表す方針は、柴原勇太が提案した。 [発想の記録](../../../ORIGINS.md)
+
 [図解と証明 7 頁](pair.pdf) ｜ [XeLaTeX・TikZ](pair.tex) ｜ [前稿](../tenth/README.md) ｜ [再現手順](reproduce.sh)
 
 [11 進の根は整数になれるか](../twelfth/README.md) では全添字 $r\le10^{740}$ と、任意の $h\ge1$、$1\le c\le10^{56}$ に対する $r=c11^h,c11^h-1$ の非消滅を証明。11、13、17 進で零点数を $O(\sqrt{X\log(2X)})$ に抑えた。非負整数根の排除と全次数の証明は未解決。[図解 7 頁](../twelfth/layers.pdf) ｜ [一様排除](../twelfth/cofactor.md)

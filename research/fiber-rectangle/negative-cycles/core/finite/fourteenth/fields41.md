@@ -2,6 +2,8 @@
 
 Original idea by Yuta Shibahara (corcondor). Research developed jointly with AI. 31 December 2026. Unrefereed.
 
+Yuta Shibahara proposed studying the link between 41 and imaginary quadratic fields after noticing the exceptional index $m_{41}=2$ in Part XIII. This note investigates the field attached to the separate quadratic sign condition.
+
 The [first quadratic certificate](../thirteenth/upgrade.txt) uses 167 and 193. Its product of two signs is a single Kronecker character. The associated field is different from the [square lattice field](fourier41.md). We give an explicit ideal-class calculation for this particular certificate and an equivalent modular test for its conjecture. The test still requires a nonvanishing proof.
 
 ## 1. Why the sign is an inertness condition
