@@ -1,0 +1,12 @@
+parity 0 m rows 381 columns 380 rank 380
+parity 0 m+1 1 2 rows 420 columns 393 rank 393
+parity 0 m+1 2 4 rows 360 columns 188 rank 188
+parity 0 m+1 4 3 rows 354 columns 188 rank 188
+parity 0 m+1 12 5 rows 191 columns 188 rank 188
+parity 1 m rows 392 columns 379 rank 379
+parity 1 m+1 1 2 rows 407 columns 394 rank 394
+parity 1 m+1 2 4 rows 362 columns 189 rank 189
+parity 1 m+1 4 3 rows 341 columns 189 rank 189
+parity 1 m+1 12 5 rows 189 columns 189 rank 189
+prefixes 513 distinct 469 cutoff 1100 pivots before obstruction 181 193
+first block of eleven distinct prefixes starts at 0

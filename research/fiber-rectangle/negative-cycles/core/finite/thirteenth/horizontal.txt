@@ -1,0 +1,2 @@
+p,r 5 3 initial terms and both rational differential identities OK
+p,r 7 1 initial terms and both rational differential identities OK

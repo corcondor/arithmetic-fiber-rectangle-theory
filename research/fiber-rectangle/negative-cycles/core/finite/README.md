@@ -28,6 +28,8 @@
 
 [11 進の根は整数になれるか](twelfth/README.md) では全添字 $r\le10^{740}$ と、任意の $h\ge1$、$1\le c\le10^{56}$ に対する $r=c11^h,c11^h-1$ の非消滅を証明。11、13、17 進で零点数を $O(\sqrt{X\log(2X)})$ に抑えた。非負整数根の排除と全次数の証明は未解決。[図解 7 頁](twelfth/layers.pdf) ｜ [一様排除](twelfth/cofactor.md)
 
+[四つの係数差は同時に消えるか](thirteenth/README.md) では $(p,r)=(5,3),(7,1)$ で全差が消えることを証明し、零点に必要な 24 個の素数をすべて 32000 超に強めた。素因子を制限した任意の大きさの $c$ を排除。11 進根の非整数性と全次数の非消滅は未解決。[図解 7 頁](thirteenth/proof.pdf) ｜ [モジュラー形式](thirteenth/trace.md)
+
 [元の反復括弧の零点の密度](density/README.md)では、どの位置から区間を取っても、区間長を大きくすると零点の割合が一様にゼロに近づくことを証明した。$121\nmid n(n+1)$ なら零点は正整数全体で高々10個。[英文証明](density/density.pdf) ｜ [二つの周期](density/jets.txt) ｜ [10個の候補の内訳](density/layers.txt)
 
 [各次数で深さの上限に届く偶数行の範囲](support/README.md) では $h\ge4r$ の全偶数を調べた。$(r,h)=(2,8),(3,12)$ の2例を除き、常に重み $h-r$、深さ $r$ の成分が残る。[英文証明](support/support.pdf) ｜ [整数係数表](support/grid.txt) ｜ [検出例](support/detect.txt)

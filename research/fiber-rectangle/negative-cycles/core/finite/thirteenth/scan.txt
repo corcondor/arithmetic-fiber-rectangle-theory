@@ -1,0 +1,9 @@
+primes from 5 through 10000 1227 nonstructural pairs 5733937
+first discrepancy nonzero 5732712 second first 1221
+5 3 four differences 0 0 0 0
+7 1 four differences 0 0 0 0
+13 5 four differences 0 0 5 3
+509 56 four differences 0 0 379 215
+primes 10001..32000 2203 pairs 52872
+first discrepancy zero above 10000 [(11423, 15), (19543, 15), (26489, 20)]
+second discrepancies in that order 4760 13614 8183

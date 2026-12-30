@@ -55,6 +55,8 @@ python -B check.py --finite
 
 [11 進根と高いべきの一様排除](core/finite/twelfth/README.md) は同ディレクトリで `sh reproduce.sh` を実行します。Python 3.10 以上、NumPy、C++17（GCC または Clang）、GMP が必要です。512 桁を再構成するには `sh reproduce.sh full` を使います。[図解 7 頁](core/finite/twelfth/layers.pdf)
 
+[四つの係数差と反復括弧](core/finite/thirteenth/README.md) は同ディレクトリで `sh reproduce.sh` を実行します。Python 3.10 以上、NumPy、C++17 を使います。追加の素数表と 13 進の恒等式を再生成するには OpenMP 対応の GCC で `sh reproduce.sh full` を使います。[図解 7 頁](core/finite/thirteenth/proof.pdf)
+
 [元の反復括弧の零点](core/finite/density/README.md)は `python -B check.py --density` で照合します。Python 3.11 以上の標準ライブラリを使います。`jets.py` が二変数多項式の割り算と二つの周期を検査し、`layers.py` が120通りの初期値を別々の方法で検算します。英文稿は `core/finite/density` で `xelatex -no-shell-escape density.tex` を2回実行します。
 
 [全偶数行への拡張](core/finite/support/README.md)は二次方程式への直接代入、出発点の検査、先頭係数による独立計算の順に実行します。最後の計算には SymPy と前稿のコードを使います。[係数表](core/finite/support/grid.txt)の行は $s$ の昇べき、各行の先頭は指数で、以降は $r$ の昇べきの係数です。
