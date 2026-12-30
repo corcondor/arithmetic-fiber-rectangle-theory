@@ -15,6 +15,7 @@
 | 四粒子相関と三重ゼータ値、一般の次数と深さ | [第III部 三次補正](finite/third/third.pdf) | [TeX](finite/third/third.tex) |
 | 深さと最小行数、全次数の非消滅 | [第III部 全次数](finite/fourth/fourth.pdf) | [TeX](finite/fourth/fourth.tex) |
 | 全次数に共通の式と補正なしの非消滅 | [第III部 非消滅](finite/fifth/fifth.pdf) | [TeX](finite/fifth/fifth.tex) |
+| 反復括弧の素数判定と進数ごとの極限 | [第III部 素数と付値](finite/sixth/sixth.pdf) | [TeX](finite/sixth/sixth.tex) |
 | 各次数で深さの上限に届く偶数行の範囲 | [第III部 行数の範囲](finite/support/support.pdf) | [TeX](finite/support/support.tex) |
 | なぜ三次になるか。結合を動かすとどうなるか | [第IV部](centre.pdf) | [TeX](centre.tex) |
 | 距離と構造因子、2行の表で奇数の逆数和を読む | [第V部](pair.pdf) | [TeX](pair.tex) |
@@ -107,6 +108,8 @@ $$
 [全次数と最小行数](finite/fourth/README.md)では、$N^{-r}$ の係数にモチーフ版の深さ $r$ の成分が残る行数を調べました。$4r+2$ 行で全次数に届き、$r\ge4$ なら $4r$ 行でも届きます。最小値は10次まで確定しました。[英文証明](finite/fourth/fourth.pdf) ｜ [256次までの整数検査](finite/fourth/intervals.txt)
 
 [固定したリー元の組合せ](finite/fifth/README.md)では、係数1の和で全次数を検出できます。補正を加えない反復括弧でも、$10^{100}$ 次までと複数の無限系列で非消滅を証明しました。[英文証明](finite/fifth/fifth.pdf) ｜ [合同式](finite/fifth/scalar.md)
+
+[元の反復括弧の素数判定と付値](finite/sixth/README.md)では、単独での非消滅を $10^{135}$ 次まで証明し、2進・3進の無限系列と共通極限を導きました。良い素数の無限性と単独での全次数非消滅は未解決です。[英文研究稿](finite/sixth/sixth.pdf)
 
 [全偶数行への拡張](finite/support/README.md)では $h=4r+2s$、$s\ge0$ の範囲を一つの方法で扱います。深さ9で先頭の評価が消える元を使い、一次変分で深さを9ずつ上げます。例外は $(r,h)=(2,8),(3,12)$ のみです。[英文証明](finite/support/support.pdf) ｜ [16行での比較](finite/support/support.pdf#page=10)
 

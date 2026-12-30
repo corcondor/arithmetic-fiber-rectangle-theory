@@ -1,0 +1,6 @@
+k 1 a 6 n 729 carries 0 modulus 27 result 9
+k 2 a 6 n 1458 carries 0 modulus 27 result 18
+k 4 a 6 n 2916 carries 0 modulus 27 result 9
+k 5 a 7 n 10935 carries 1 modulus 81 result 54
+k 7 a 8 n 45927 carries 2 modulus 243 result 81
+k 8 a 8 n 52488 carries 2 modulus 243 result 81

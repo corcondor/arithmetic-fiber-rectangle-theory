@@ -1,0 +1,16 @@
+m 1 modulus 3 heights 2 2 common factor 0
+m 2 modulus 9 heights 2 3 common factor 0
+m 3 modulus 27 heights 3 4 common factor 18
+m 4 modulus 81 heights 5 6 common factor 18
+m 5 modulus 243 heights 6 7 common factor 99
+m 6 modulus 729 heights 7 8 common factor 585
+m 7 modulus 2187 heights 9 9 common factor 585
+m 8 modulus 6561 heights 10 11 common factor 585
+m 9 modulus 19683 heights 11 11 common factor 7146
+m 10 modulus 59049 heights 14 15 common factor 26829
+m 11 modulus 177147 heights 15 16 common factor 144927
+m 12 modulus 531441 heights 16 17 common factor 322074
+m 13 modulus 1594323 heights 18 18 common factor 1384956
+m 14 modulus 4782969 heights 19 20 common factor 2979279
+m 15 modulus 14348907 heights 20 20 common factor 12545217
+m 16 modulus 43046721 heights 21 22 common factor 12545217

@@ -1,0 +1,31 @@
+leading coefficient nonzero for 2760 primes below 25000
+limit 1499 primes 237 good 32
+23 59 127 131 139 167 193 211 241 311 313 593 701 727 743 773 797 877 907 919 947 1049 1091 1109 1223 1237 1279 1289 1291 1319 1429 1459
+zeros 219 clean primes 84
+zeros 248 clean primes 87
+extra roots 466 histogram [(0, 32), (1, 63), (2, 71), (3, 39), (4, 20), (5, 10), (7, 2)]
+binomial totals [237, 466, 450, 289, 140, 52] lower bound 20
+cubic sum -2 outside 0,1,4 122
+initial binomial totals [237, 219, 79, 13]
+residual density < 10^-498
+adjacent collisions after skipping empty initial sets [(29, 31), (101, 107), (227, 229)] out of 152
+limit 1999 primes 301 good 36
+23 59 127 131 139 167 193 211 241 311 313 593 701 727 743 773 797 877 907 919 947 1049 1091 1109 1223 1237 1279 1289 1291 1319 1429 1459 1567 1699 1811 1901
+zeros 289 clean primes 102
+zeros 302 clean primes 115
+extra roots 590 histogram [(0, 36), (1, 89), (2, 87), (3, 47), (4, 28), (5, 12), (7, 2)]
+binomial totals [301, 590, 558, 349, 158, 54] lower bound 24
+cubic sum 22 outside 0,1,4 148
+initial binomial totals [301, 289, 112, 23]
+residual density < 10^-669
+adjacent collisions after skipping empty initial sets [(29, 31), (101, 107), (227, 229)] out of 198
+limit 2500 primes 365 good 45
+23 59 127 131 139 167 193 211 241 311 313 593 701 727 743 773 797 877 907 919 947 1049 1091 1109 1223 1237 1279 1289 1291 1319 1429 1459 1567 1699 1811 1901 2027 2203 2281 2297 2357 2411 2417 2459 2477
+zeros 357 clean primes 124
+zeros 362 clean primes 140
+extra roots 718 histogram [(0, 45), (1, 102), (2, 109), (3, 57), (4, 37), (5, 13), (7, 2)]
+binomial totals [365, 718, 674, 405, 172, 55] lower bound 33
+cubic sum -10 outside 0,1,4 181
+initial binomial totals [365, 357, 145, 32]
+residual density < 10^-846
+adjacent collisions after skipping empty initial sets [(29, 31), (101, 107), (227, 229)] out of 240
