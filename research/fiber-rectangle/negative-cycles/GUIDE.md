@@ -1,8 +1,10 @@
 # Negative cycle counts in signed graphs
 
-**A short guide to the research drafts** · Yuta Shibahara · 30 December 2026
+**A short guide to the research drafts** · Yuta Shibahara · 31 December 2026
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
+
+**Where does the ordering reverse?** [Ground energies, magnetic response and costs of spin paths](core/reversals/reversals.pdf) gives the first different spectral moment and a positive large-field coefficient for general even row counts. The 13-spin example has exactly one ground-energy crossing and two magnetization coincidences at positive field. A connected set of free-energy coincidences joins the classical thermal crossing to the zero-temperature field crossing. [Exact interval checks](core/reversals/field_cover.txt) cover the intermediate fields. The two tails use series bounds. The minimum barrier changes when one allows longer walks.
 
 **Can a symmetric gas produce odd zeta values?** [Pair distances and the static structure factor](core/pair.pdf) · [Finite corrections](core/correction.pdf) · [Japanese guide](core/finite.md). For four active rows with fixed parity columns and constant padding, the first correction to $N^4\Delta\gamma_N/(48A_N)$ is $(48\zeta(4)-16\zeta(2)-16\zeta(3))/N$. The general first correction includes a term depending on the row Hamming distances. A [direct interval computation](core/correction.txt) tests the four-row expansion through order $N^{-3}$. Two active rows and two sizes suffice for [exact recovery of odd and even harmonic sums](core/invert.txt) from even derivatives in the cross strength. [Pair transform source](core/pair.tex) · [Correction source](core/correction.tex).
 

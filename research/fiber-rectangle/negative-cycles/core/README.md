@@ -6,6 +6,7 @@
 
 | 読みたいところ | 英文原稿 | ソース |
 | --- | --- | --- |
+| [横磁場、温度、経路の障壁](reversals/README.md) | [交点の証明](reversals/reversals.pdf) | [TeX](reversals/reversals.tex) |
 | 結論と13スピンの例を2頁で読む | [要約](brief.pdf) | [TeX](brief.tex) |
 | 15頂点での三角形と3スピン同時反転 | [第I部](../five/packing.pdf) | [TeX](../five/packing.tex) |
 | 負閉路の詰め込みが初めて失敗する境界 | [第II部](threshold.pdf) | [TeX](threshold.tex) |

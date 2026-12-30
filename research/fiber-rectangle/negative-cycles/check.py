@@ -142,6 +142,7 @@ def main():
     parser.add_argument("--hosts", action="store_true", help="Dense ferromagnets, order potentials and marked degrees")
     parser.add_argument("--probes", action="store_true", help="Opposite fields, overlap and exact switch intervals")
     parser.add_argument("--probe-levels", action="store_true", help="Six-spin spectral enclosures by integer determinants")
+    parser.add_argument("--reversals", action="store_true", help="Thirteen-spin crossings, minimax barriers and thermal response")
     parser.add_argument("--density", action="store_true", help="11-adic zero count and two finite layers")
     parser.add_argument("--finite", action="store_true", help="Pair law, spin inversion and finite particle corrections")
     parser.add_argument("--core", action="store_true", help="Packing thresholds, exact spin gaps and the soliton correspondence")
@@ -168,7 +169,7 @@ def main():
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
     opt = parser.parse_args()
-    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.density, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
+    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.reversals, opt.density, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
     if opt.hashes or defaults or opt.all:
         hashes(ROOT)
         hashes(ATLAS)
@@ -182,6 +183,10 @@ def main():
     if opt.hosts or opt.all:
         for name in ("order", "hosts"):
             compare(CORE, name, PY + [name + ".py"])
+    if opt.reversals or opt.all:
+        for name in ("wells", "strong", "barriers", "six_rows", "thermal", "tails",
+                     "anchors", "field_cover"):
+            compare(CORE / "reversals", name, PY + [name + ".py"])
     if opt.density or opt.all:
         for name in ("jets", "layers"):
             compare(CORE / "finite" / "density", name, PY + [name + ".py"])

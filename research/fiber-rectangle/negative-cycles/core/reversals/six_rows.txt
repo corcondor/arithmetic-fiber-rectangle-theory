@@ -1,0 +1,6 @@
+1 1-gamma+/gamma- between scaled integers 13657017 13657018 denominator 1000000000000
+3 1-gamma+/gamma- between scaled integers 9506104 9506105 denominator 1000000000000
+5 1-gamma+/gamma- between scaled integers 6756452 6756453 denominator 1000000000000
+7 1-gamma+/gamma- between scaled integers 4892211 4892212 denominator 1000000000000
+9 1-gamma+/gamma- between scaled integers 3601811 3601812 denominator 1000000000000
+11 1-gamma+/gamma- between scaled integers 2691848 2691849 denominator 1000000000000

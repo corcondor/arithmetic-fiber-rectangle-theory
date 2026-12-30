@@ -13,6 +13,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[13スピンの交点、障壁、温度による順位の変化](core/reversals/README.md)は `python -B check.py --reversals` で再現できます。NumPy と python-flint が必要です。候補の作成には近似計算を使い、すべての証明に使う不等式は整数か有理数で検査します。どの処理がどの主張に必要かは[英文証明の35頁](core/reversals/reversals.pdf#page=35)にまとめました。
+
 [相互作用グラフとフルヴィッツゼータ値](core/hosts.md)は Python 3.11 以上の標準ライブラリで検算できます。`python -B check.py --hosts` で位置の順序と経路和を検査します。英文原稿は `core` で `xelatex -no-shell-escape hosts.tex` を2回実行します。
 
 [逆向きの縦磁場と共通の隣接点](core/probes.md)は `python -B check.py --probes --probe-levels` で照合します。Python 3.11 以上の標準ライブラリを使います。`--probes` は経路和の表、極限の零点の区間、有限グラフの多項式の符号を検査します。`--probe-levels` は全64状態から二つの対称性の空間を作り、最低2準位の差を有理数で挟みます。英文原稿は `core` で `xelatex -no-shell-escape probes.tex` と `xelatex -no-shell-escape switch.tex` をそれぞれ2回実行します。

@@ -1,0 +1,21 @@
+packet 1 rectangles 120 negative cycles 114 944 7260 50320
+Emin -38 histogram step 4 20 10 12 36 124 188 178 812 1080 1380 1704 1154 960 374 82 78 0 0
+minimax, reachable strictly below, witness masks, costs 28 284 [3, 2, 18, 82, 210, 1234, 5330, 5362, 5618, 6130, 8178] [0, 4, 16, 24, 28, 28, 24, 24, 20, 12, 0]
+charges -4 0 0 0 0 0 0 0 4 Q2,Q4 32 512
+peak: paths, grouped by equal charges [(32, 9), (36, 7), (40, 26), (44, 6), (48, 24)]
+gamma/A 5975048369/2766234240
+largest eigenvalue A-xD through 9 13 -38 39/2 87/4 3389/32 23565/64 380909/256 2535735/512 119620881/8192 498059685/16384
+equitable classes 270
+packet -1 rectangles 120 negative cycles 114 944 7260 50272
+Emin -38 histogram step 4 20 10 8 58 76 234 200 684 1224 1330 1704 1184 840 488 80 42 8 2
+minimax, reachable strictly below, witness masks, costs 24 203 [3, 67, 323, 1347, 3395, 7491, 7507, 7539, 7667, 8179] [0, 12, 20, 24, 24, 24, 24, 20, 12, 0]
+charges -2 -2 -2 -2 0 2 2 2 2 Q2,Q4 32 128
+peak: paths, grouped by equal charges [(24, 1), (28, 8), (32, 48), (36, 96), (40, 180), (44, 144), (48, 112), (52, 32), (56, 9)]
+gamma/A 1403777108647/681080400000
+largest eigenvalue A-xD through 9 13 -38 39/2 87/4 3389/32 23565/64 384941/256 2477127/512 121517457/8192 484057005/16384
+equitable classes 330
+ratio 48547267998125/46324644585351
+Delta thermal polynomial 0 0 4 -22 48 -46 -22 128 -144 50 0 -30 120 -114 2 36 -8 -2
+brackets / 10^16: x 5334233428487191 5334233428487192 beta J 1571099764551789 1571099764551790
+Delta normalized trace at zero field 0 0 0 0 0 0 -69120
+strong-field Delta e0, coefficient of g^(1-d), d=0..9 0 0 0 0 0 0 63/4 -3663/32 14817/64 -1750335/2048

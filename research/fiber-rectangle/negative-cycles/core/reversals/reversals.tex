@@ -1,0 +1,917 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Signed graphs in a transverse field}
+\newcommand{\longtitle}{When the ground energies exchange order}
+\hypersetup{pdftitle={Ground-energy reversals, spectral moments and a thermal crossing for parity-related signed graphs},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.16}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{{\mdseries\texttt{\detokenize{#1}}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+\newcommand{\br}{B_r}
+\newcommand{\pp}{p'_{+}}
+\newcommand{\pmc}{p'_{-}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathbf I}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\gap}{\mathsf{gap}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\negp}{\nu}
+\newcommand{\mub}{\mu}
+\newcommand{\dd}{\delta}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spec}{spec}
+\newcommand{\tfracp}[1]{{\textstyle\frac{#1}{2}}}
+
+\newcommand{\bb}{\boldsymbol b}
+\newcommand{\rowop}{\mathcal S}
+\newcommand{\Dlt}{\mathop{\rm diff}}
+\newcommand{\gas}{\mathcal G}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Eq}{\mathcal E}
+\newcommand{\mg}{\mathcal M}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\sphi}{\Phi}
+\newcommand{\gam}{\gamma_N}
+\newcommand{\Zz}{\zeta}
+\DeclareMathOperator{\Var}{Var}
+
+\newcommand{\Lmd}{\lambda}
+\newcommand{\hp}[1]{H_{#1}}
+\newcommand{\bvec}{\boldsymbol b}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\mk}{\mathcal M}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Ucal}{\mathcal U}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\Gcal}{\mathcal G}
+\newcommand{\Ffr}{\mathfrak F}
+\newcommand{\cN}{c_{4,N}}
+\newcommand{\ddt}{\theta}
+\newcommand{\one}{\mathbf1}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\arctanh}{arctanh}
+
+\newcommand{\Vol}{\mathcal V}
+\newcommand{\kx}{\varkappa}
+\newcommand{\te}{\theta}
+\newcommand{\barc}{\mathcal C}
+\newcommand{\tg}{\mathcal T}
+\newcommand{\RT}{\mathscr R}
+\newcommand{\Qa}{\mathbb Q}
+\newcommand{\nd}{\mathbb N}
+\newcommand{\Xx}{\mathsf X}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\cond}{\operatorname{cum}}
+\newcommand{\Dl}{\Delta}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\Pas}{\mathcal A}
+\newcommand{\row}{\mathcal S}
+\newcommand{\sg}{\varepsilon}
+\newcommand{\zetaodd}{Z_{\rm odd}}
+\begin{document}
+\intro{For two signed graphs differing only in their highest row correlation, which one has the lower ground energy? If the row count is a multiple of four, the answer changes with the transverse field. For thirteen spins we count the changes on the entire positive axis.}
+{\sffamily\color{dimc}Yuta Shibahara $\times$ AI\qquad Joint research\qquad Signed graphs}
+
+\hd{1\quad Three comparisons for one pair of graphs}
+Between a negative clique on four spins and a positive clique on nine, put all eight possible sign columns of a prescribed product, followed by the all-minus column. Compare product $+1$ to product $-1$ in that order. With $g=\Gamma/J$ and energy unit $J>0$, put
+\[
+       e(g)=E_0(g)/J,\quad M_X(g)=-e'(g),\quad
+       \Delta e=e_+-e_- .
+\]
+These are spin-$1/2$ Pauli conventions. The two ground energies agree classically. For $g>0$ their difference satisfies
+\[
+ \Delta e(g)=
+ \begin{cases}
+ -41g^3/(19200\sqrt6)+O(g^4),&g\downarrow0,\\
+ (63/4)g^{-5}+O(g^{-6}),&g\to\infty .
+ \end{cases}
+\]
+The first line comes from Part IV. We derive the second by a connected spin correlation and check both by series on the spin cube.
+
+\boxline{The first graph has 48 more negative six-cycles. Their sixth normalized energy moments differ by $-69120$ at \emph{every} field. At zero field the free energies agree at exactly one finite positive inverse temperature, $\beta J=0.15710997645\ldots$}
+
+The ground-energy crossing is unique at positive field. The two total transverse magnetizations agree twice. We also connect the zero-field thermal crossing to the zero-temperature field crossing by a connected set of free-energy equalities.
+
+Each graph individually has a simple ground state at positive field. The comparisons throughout are between two Hamiltonians. The field-dependent sign of their energy difference has no implication of a phase transition.
+\pg{2\quad Assumptions and a sign convention}
+Take $h=2a\ge2$ active vertices and $N>2h$ block vertices with $N$ odd. On $n=h+N$ spins let
+\[
+ \begin{aligned}
+ V_T&=-\sum_{i<l\le h} Z_i Z_l
+       +\sum_{j<k\le N} Z_{h+j}Z_{h+k}
+       +\eta\sum_{i,j}T_{ij} Z_i Z_{h+j},\\
+ K_T(g)&=H_T(g)/J=-V_T-g A,\qquad A=\sum_{v=1}^n X_v .
+ \end{aligned}
+\]
+Here $X,Z$ are Pauli matrices. The cross coupling $0<\eta\le1$ is fixed. Each row of the $h\times N$ sign table has sum $-1$. Write $\Delta$ for the first table minus the second. Suppose that every projection onto a proper subset of the rows has the same column multiset in both tables. Set
+\[
+ m_U(T)=\sum_j\prod_{i\in U} T_{ij},\qquad
+                   \delta=\Delta m_{[h]}>0 .
+\]
+Exchanging the tables arranges the last sign when the multisets differ. By orthogonality, the multiplicity difference at a column $v$ is $2^{-h}\delta\prod_i v_i$. In particular every proper product sum agrees.
+
+\hd{What the graph reads}
+Let $b_\ell$ count the negative simple unoriented cycles in this complete signed graph. The weights do not enter $b_\ell$. Part III, §§3--5, gives
+\[
+  \Delta b_\ell=0\quad(\ell<3a),\qquad
+       \Delta b_{3a}=\tfrac12(h-1)!(a-1)!\delta .
+\]
+A changing term needs all $h$ active vertices and $a$ or more block slots. At equality the active vertices are alternately joined directly and through a slot. Requiring distinct slot labels supplies the inclusion-exclusion coefficient $(-1)^{a-1}(a-1)!$.
+\pg{3\quad General field and temperature results}
+\begin{theorem}\label{main}
+Under the assumptions of page 2 there is a positive rational $c_h$, independent of $N,T,T'$ and $\eta$, for which
+\[
+ \boxed{\Delta e(g)=\delta\eta^h c_h g^{1-3a}+O(g^{-3a})}
+        \qquad(g\to\infty).
+\]
+In particular $c_2=3/8$ and $c_4=63/64$. At small positive field the sign of $\Delta e$ is $(-1)^{a+1}$. When $4\mid h$, the ground energies agree at least once for $g>0$ and the total transverse magnetizations agree at least twice.
+\end{theorem}
+
+\begin{theorem}\label{temp}
+Write $Z_T(\theta,g)=\tr e^{-\theta K_T(g)}$ with $\theta=\beta J$. Put $\kx_h=h![t^h]\log\cosh t$. At every fixed field the first difference in normalized spectral moments is
+\[
+ \boxed{2^{-n}\Delta\tr K_T(g)^{3a}
+        =(3a)!\,(h-1)!!\,\kx_h\,\eta^h\delta .}
+\]
+For $4\mid h$ and all sufficiently small $g\ge0$, there is at least one positive finite temperature at which the free energies coincide. For all sufficiently large $\theta$ there is at least one positive field with this property.
+\end{theorem}
+
+The two theorems use the same coefficient extraction. At order $3a$ all active vertices must participate. The direct interactions form one of $(h-1)!!$ perfect matchings. A connected $h$-point function of a single block spin supplies the rest. Instantaneous spin variables give the trace identity. Their correlations in imaginary time give $c_h$.
+
+\smh{Restrictions.}All estimates are at fixed finite graph size. The strong-field result, the trace identity and the sign in a fixed thermal background only require the matched projections with $\delta>0$. The weak-field and low-temperature arguments use the row constraint and the large block.
+\pg{4\quad How a single connected function is selected}
+Let $\xi_v(t)$ be independent copies of a bounded process on $[0,L]$, each invariant under global sign reversal of its path. Replace every $Z_v$ by $\xi_v(t)$ in $V_T$ and define
+\[
+ F_T(u)=\E\exp\left(u\int_0^L V_T(\xi(t))\,dt\right).
+\]
+Write $R(s,t)=\E\xi(s)\xi(t)$ and
+$U_h(t_1,\ldots,t_h)=\cond(\xi(t_1),\ldots,\xi(t_h))$.
+Set $P_L(s,t)=\int_0^L R(s,v)R(t,v)\,dv$.
+
+\begin{lemma}\label{extract}
+Both $\Delta F_T$ and $\Delta\log F_T$ vanish through degree $3a-1$. Their common coefficient at $3a$ is
+\[
+ (-1)^a\delta\eta^h\sum_{\mathcal M}
+       \int_{[0,L]^h} U_h(t_1,\ldots,t_h)
+                 \prod_{\{i,j\}\in\mathcal M}P_L(t_i,t_j)\,d\mathbf t ,
+\]
+where $\mathcal M$ ranges over the perfect matchings of $[h]$.
+\end{lemma}
+
+\hd{Why lower terms agree}
+Expand the exponential into edge occurrences. Every active spin must occur evenly. Group the block slots by their coincidences, then remove the distinct-label condition by inclusion-exclusion. Process moments for any fixed coincidence pattern are independent of the actual block labels. Each resulting sign sum factors into $m_U$'s. A difference needs a factor with $U=[h]$, so some class of merged slots has an odd number of cross edges to each row.
+
+That takes at least $h$ cross occurrences. Each active row now needs at least one further incident edge outside those occurrences. This requires at least $a$ more edges. At equality the extra edges must be a direct perfect matching of the active vertices. There are no block-block interactions and there is exactly one cross occurrence per active vertex.
+\pg{5\quad Cumulants, sign and the spectral moment}
+For this remaining pattern sum the block labels without a distinctness restriction. At the $i$th active vertex the block variable is
+\[
+                  Y_i(t_i)=\sum_j T_{ij}\xi_{h+j}(t_i).
+\]
+An ordinary joint moment of the $Y_i$ expands over partitions into joint cumulants. The cumulant on a set $S$ equals $m_S U_{|S|}$ with the corresponding times, by multilinearity and independence. Only the one-class partition changes. Its change is $\delta U_h$. Each endpoint of a matching edge gives one factor $R$ from its two spin insertions. Integrating its interaction time gives $P_L$.
+
+All edge types in this pattern are distinct, so the factorial from the exponential is cancelled by all their orders. Each direct edge has sign $-1$ and each cross interaction carries $\eta$. Finally $F_T(0)=1$ and all lower coefficients agree, which proves Lemma~\ref{extract} also for the logarithm.
+
+\hd{An instantaneous test}
+First set $g=0$ and $L=1$. Take independent constant paths with uniform signs. Then $F_T(\theta)=2^{-n}Z_T(\theta,0)$, $P_1=1$ and $U_h=\kx_h$. Since
+\[
+   \kx_{2a}=(-1)^{a-1}|\kx_{2a}|\ne0 ,
+\]
+the first partition function difference is negative for positive $\delta$. The sign also follows by putting $t=iz$ in $\log\cosh t$ and differentiating. The coefficients of $\tan z$ in odd degrees are strictly positive by $y'=1+y^2$.
+
+At any fixed $g$, expand $K^d$ as ordered Pauli words. A nonzero trace requires even $Z$ and even $X$ counts separately at each site. The coincidence argument on page 4 still applies, including the sites of the $X$'s. A surviving difference uses at least $3a$ pair interactions. At equality no $X$ remains. Multiplication by $(-1)^{3a}(3a)!$ proves the trace formula.
+\pg{6\quad Where counting simple cycles stops being sufficient}
+Let $D_{3a}=[\theta^{3a}]\,2^{-n}\Delta Z_T(\theta,g)$. The ratio
+\[
+       \rho_a=\frac{-D_{3a}}{2\eta^h\,\Delta b_{3a}}
+       =\frac{|\kx_{2a}|}{2^{a-1}((a-1)!)^2}
+\]
+does not depend on $g$. For the first three even row counts it equals one.
+\begin{center}
+\begin{tabular}{rcrr}
+\toprule
+Rows & First degree & $|\kx_h|$ & $\rho_a$\\
+\midrule
+2&3&1&1\\
+4&6&2&1\\
+6&9&16&1\\
+8&12&272&$17/18$\\
+10&15&7,936&$31/36$\\
+12&18&353,792&$691/900$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{prop}
+$\rho_a$ decreases strictly after $a=3$ and tends to zero.
+\end{prop}
+Put $Z_s=\sum_{j\ge0}(2j+1)^{-s}$. The cosine product, or the sine product divided by the product for half its argument, gives
+\[
+  |\kx_{2a}|=2(2a-1)!(2/\pi)^{2a} Z_{2a}.
+\]
+Hence
+\[
+      \rho_{a+1}/\rho_a
+       =\frac{8+4/a}{\pi^2}\frac{Z_{2a+2}}{Z_{2a}}<1
+                     \qquad(a\ge3).
+\]
+The ratio tends to $8/\pi^2$. This proves the claim.
+
+In the classical high-temperature expansion simple cycles coexist with other even edge sets. In a connected moment a single spin can be used more than twice. The factor $\rho_a$ quantifies the net effect on the first differing coefficient. The cycle difference still determines that coefficient exactly.
+\pg{7\quad An arbitrary thermal transverse background}
+One can hold the dimensionless transverse parameter $b=\beta\Gamma$ fixed instead of $g$. Consider
+\[
+       \Phi_T(u,b)=\frac{\tr\exp(b A+u V_T)}{(2\cosh b)^n},
+                              \qquad u=\beta J .
+\]
+For every finite $b\ge0$ the first nonzero coefficient of $\Delta\log\Phi_T$ is still at $u^{3a}$, and is negative.
+
+For $b>0$, use the single-spin process on a unit circle obtained by starting at a uniform sign and flipping at Poisson rate $b$, conditioned to return at time one. To verify this representation, for successive insertions of $Z$ in the exponential expansion insert the $Z$ basis. A free interval of length $t$ has transition matrix
+\[
+       e^{-bt}\exp(btX)=
+       \frac12\begin{pmatrix}1+e^{-2bt}&1-e^{-2bt}\\
+                              1-e^{-2bt}&1+e^{-2bt}\end{pmatrix}.
+\]
+The trace closes the path. The scalar factors cancel on normalization. The ordered integrals of the perturbation expansion give exactly $F_T$ of page 4.
+
+At distinct times the signs have a zero-field ferromagnetic Ising law on a ring. Across a gap $t$ its coupling is $\tfrac12\log\coth(bt)>0$. The sign theorem for even Ising Ursell functions, e.g. Camia, Jiang and Newman, equation (6), gives
+\[
+                      (-1)^{a-1}U_{2a}\ge0.
+\]
+The two-point functions are strictly positive. The signed cumulant is positive on a set of positive measure since coalescing the times gives $|\kx_{2a}|>0$. Thus the sign in Lemma~\ref{extract} is strict after integration. The constant-path case covers $b=0$.
+
+This argument uses the ferromagnetic sign theorem only on one spin's time circle. The spatial graph can have many frustrated cycles.
+\pg{8\quad A long open interval at large field}
+Set $x=1/g$, let $\ket{+}$ be the product of the $+1$ eigenvectors of $X$, and consider
+\[
+      G_T(x,L)=e^{-nL}\bra{+} e^{L(A+x V_T)}\ket{+}.
+\]
+The same transition matrix as on page 7, with rate one, now gives independent sign processes started uniformly with the endpoint free. Write $\mu_T(x)$ for the top eigenvalue of $A+xV_T$. For each fixed Taylor degree,
+\[
+          \lim_{L\to\infty}L^{-1}\log G_T(x,L)=\mu_T(x)-n
+                     \quad\text{coefficientwise}.
+\]
+Here the logarithm is the branch vanishing at $x=0$. To justify the limit, the simple eigenvalue $n$ of $A$ is separated from the rest by two. On a sufficiently small complex disk its projection $P(x)$ is analytic and $\bra{+}P(x)\ket{+}$ stays near one. A fixed contour around the remaining spectrum can be chosen with real parts uniformly below $\Re\mu_T(x)$ by a positive constant. The resolvent on the contour is uniformly bounded. Thus the exponential has leading term $e^{L\mu_T(x)}P(x)$ with exponentially small relative remainder in the matrix element. Cauchy's formula gives the claimed limit.
+
+\hd{Why time boundaries disappear}
+Now $R(s,t)=e^{-2|s-t|}$. On extending the matching interaction times to the line, the factor on an edge becomes
+\[
+ P_\infty(s,t)=\int_\R e^{-2|s-v|-2|t-v|}\,dv
+                =\big(\tfrac12+|s-t|\big)e^{-2|s-t|}.
+\]
+For fixed ordered time gaps, averaging the earliest time over $[0,L]$ with the last time also in this interval gives the product of these factors in the limit after division by $L$. Each $P_L$ is bounded by $P_\infty\le1/2$. The next page supplies an integrable majorant for the remaining cumulant.
+\pg{9\quad A positive formula for the time cumulant}
+Consider a single free sign process and a real source $f$. Let $m(t)$ be the expectation of $\exp(\int_0^t f(s)\xi(s)\,ds)$ and $v(t)$ the same expectation with insertion of $\xi(t)$. The two-state generator gives
+\[
+        m'=fv,\quad v'=fm-2v,\quad m(0)=1,\ v(0)=0 .
+\]
+With imaginary source $if$, put $v/m=iy$. Then
+\[
+     y'=f(1+y^2)-2y,\qquad -(\log m)'=fy,\qquad y(0)=0.
+\]
+The formulas may be read formally at zero source.
+
+For ordered times $t_1<\cdots<t_h$, differentiate $-\log m$ once at each source time. The last insertion gives $y$. Reading backwards, across a gap $d$ the monomial $y^k$ acquires $e^{-2kd}$. At a source insertion it is replaced by $k(y^{k-1}+y^{k+1})$. This is differentiation by the vector field $(1+y^2)\partial_y$. One justification is to use disjoint intervals of length $\epsilon$ and differentiate the integral equation at zero amplitude. Dividing each insertion by $\epsilon$ and shrinking the intervals gives the stated operations by continuity of all joint moments.
+
+Write $d_j=t_{h-j+1}-t_{h-j}$. Evaluation at $y(0)=0$ gives
+\[
+ \boxed{(-1)^{a-1}U_h(\mathbf t)
+      =\sum_{\mathbf k}\prod_{j=1}^{h-1}k_j e^{-2k_j d_j}.}
+\]
+Here $k_1=1$, $k_h=0$, $k_j\ge1$ for $j<h$ and $k_{j+1}-k_j=\pm1$. The sign comes from $-i^h$. Every summand is positive and integrable over the $h-1$ gaps. Thus the open-interval calculation needs neither an assumption on clustering nor a spin-correlation sign theorem.
+\pg{10\quad The large-field coefficient}
+For each height walk on page 9, order the rows by decreasing marked time. For a pair $e=(i,j)$, $i<j$, write $s_e=d_i+\cdots+d_{j-1}$. Let $o_j$ count the pairs spanning gap $j$. Combining pages 4, 8 and 9 gives
+\[
+\begin{split}
+ c_h={}&h!\sum_{\mathbf k}\sum_{\mathcal M}
+       \left(\prod_{j=1}^{h-1} k_j\right)
+       \int_{\R_+^{h-1}}\prod_{e\in\mathcal M}(\tfrac12+s_e)\\
+   &\hspace{40mm}{}\cdot\exp\left(-2\sum_{j=1}^{h-1}(k_j+o_j)d_j\right)
+                                          \,d\mathbf d .
+\end{split}
+\]
+The factor $h!$ counts the orders after summing over all matchings. Every integral is positive and rational, by monomial integration. The two signs $(-1)^a$ and $(-1)^{a-1}$ give $[x^{3a}]\Delta\mu_T(x)=-\delta\eta^h c_h$. Since $e(g)=-g\mu_T(1/g)$, this proves the large-field assertion. For $h=2$ one gets $2\int_0^\infty(\tfrac12+t)e^{-4t}dt=3/8$.
+
+\hd{The four-row calculation}
+Only $(k_1,k_2,k_3)=(1,2,1)$ contributes. The integrals before the common factor $4!\cdot2$ are
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Matching & Exponential rates & Integral\\
+\midrule
+$(12)(34)$ & $4,4,4$ & $9/1024$\\
+$(13)(24)$ & $4,8,4$ & $25/4096$\\
+$(14)(23)$ & $4,8,4$ & $23/4096$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Their sum times $48$ is $63/64$. Here $48$ is a time-order and cumulant factor, independent of the particular graph. The value of $\delta$ is still to be supplied by the graph.
+\pg{11\quad Computing the matching sum without listing pairs}
+For fixed $k$ and number $o$ of open pairs, store a homogeneous polynomial in $X,Y$ of degree $o$. For open pairs of ages $u_1,\ldots,u_o$ the contribution to this polynomial, besides the accumulated scalar, is
+\[
+                       \prod_{i=1}^o\big(X+(\tfrac12+u_i)Y\big).
+\]
+The most recent insertion starts with $k=o=1$ and $X+Y/2$. Between consecutive insertions all ages advance by a common time $d$. Thus the integral operator for a gap is
+\[
+ \int_0^\infty e^{-2(k+o)d}e^{dY\partial_X}\,dd
+                =\sum_{j=0}^o\frac{(Y\partial_X)^j}{(2k+2o)^{j+1}} .
+\]
+At the next insertion, each of $k\mapsto k\pm1$ carries weight $k$. Independently, opening a pair multiplies by $X+Y/2$. Closing any one of the open pairs is summed by $\partial_Y$, which supplies its final age factor. A state with $k=0$ before the end cannot contribute. Read out $k=o=0$ at the end and multiply by $h!$. This proves the recurrence used by \file{strong.py}.
+
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+$h$ & $c_h$\\
+\midrule
+2& $3/8$\\
+4& $63/64$\\
+6& $322245/16384$\\
+8& $625560705/524288$\\
+10& $2666356541275/16777216$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The recurrence has polynomially many states and transitions in $h$. Integer lengths still matter for exact timings. The row count is fixed in taking the large-field limit. No joint limit of field, row count and block size is used.
+\pg{12\quad Comparing small and large fields}
+For the opposite endpoint we use Part IV, Theorem 1 and §6. Put
+\[
+  C_\eta=\frac{(-1)^a h!\,\delta\,\eta^h}
+                      {2\prod_{j=0}^h (N-1+\eta(2j-h))}.
+\]
+The weak-field formula from that paper for the difference of ground energies in units of $J$ is
+\[
+  \Delta e(g)=\begin{cases}
+               -C_\eta g^2+O(g^3),&0<\eta<1,\\
+               -C_1 \dfrac{d(T)+d(T')}{2\sqrt{a(a+1)}}g^3+O(g^4),
+                                                 &\eta=1 .
+              \end{cases}
+\]
+The layer response $d$ is strictly positive. All the denominator factors are positive. The small-field sign is therefore $(-1)^{a+1}$. At $\eta=1$ two degenerate layers mix, cancelling the quadratic difference. This is a change of the common energy of the lowest pair of levels to the displayed orders. The tunnelling gap starts at higher order.
+
+\hd{A consequence for the transverse magnetization}
+For $g>0$ the ground state is simple by positivity on the connected spin cube. Real analyticity and the Hellmann--Feynman identity give
+\[
+                       M_X=-e'=\sum_v\langle X_v\rangle_0 .
+\]
+At either endpoint the finite matrix perturbation expansions used here are analytic in $g$ or $1/g$ after the indicated power is removed, so the leading terms can be differentiated.
+
+When $4\mid h$, $\Delta e$ starts negative and ends positive. Its derivative is negative at both ends. It must be positive somewhere by the mean value theorem between a negative and a positive value. Consequently $\Delta M_X$ vanishes at least twice, with at least one ground-energy crossing between two such zeros. This proves Theorem~\ref{main}.
+
+When $h\equiv2\bmod4$, both endpoint signs for $\Delta e$ are positive. The same formulas force at least one zero of $\Delta M_X$. They leave the number of interior energy crossings open.
+\pg{13\quad Low temperature and the first different level}
+At positive field, a strictly lower ground energy gives a strictly larger partition function as $\theta\to\infty$. For $4\mid h$ take one small and one large positive field using Theorem~\ref{main}. The signs are opposite for every sufficiently large $\theta$, proving the fixed-temperature assertion. At any sufficiently small fixed positive field the sign is positive for large $\theta$ and negative for small $\theta$ by page 5. This proves a temperature crossing. It remains to treat $g=0$ where both ground energies coincide.
+
+With aligned block orientation $\rho$ and active-spin sum $M$, the energy is $-\binom N2+(M^2-h)/2+\eta\rho M$. This part of the spectrum is common. For $t$ reversed block spins relative to their majority $\rho$, $1\le t\le(N-1)/2$, the extra cost is at least
+\[
+ 2t(N-t-\eta h)=2(N-1-\eta h)+2(t-1)(N-1-t-\eta h).
+\]
+The last term is nonnegative. Equality for $t>1$ requires $N=2h+1$, $\eta=1$, $t=h$, and the reversed columns all identical at their extreme charge. The column multiplicity difference is an integer of magnitude at least one at each word, so $N\ge 2^{h-1}$ and the odd $N$ is at least $2^{h-1}+1$. For $4\mid h$ this leaves just $h=4,N=9$, where each word occurs at most twice.
+
+Take $\rho=+1$. At the first possible nonaligned cost above the ground, $2(N-1-\eta h)$, we must flip one column equal to $-s$. Here $s$ is an active minimizer, with $a$ plus signs, or also $a-1$ when $\eta=1$. Including reversal, the change in multiplicity at that energy is
+\[
+ 2^{1-h}\delta(-1)^a
+   \left(\binom ha-\ind_{\eta=1}\binom h{a-1}\right)>0
+                  \qquad(4\mid h).
+\]
+This is enough for the low-temperature sign at zero field. The proof of Theorem~\ref{temp} is complete.
+\pg{14\quad Thirteen spins at zero transverse field}
+From here on $h=4$, $N=9$, $\eta=1$, and the tables are those of page 1. Here are direct counts. The rectangles use only cross edges.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Quantity& $T_+$ & $T_-$\\
+\midrule
+Negative rectangles & 120&120\\
+$b_3$ &114&114\\
+$b_4$ &944&944\\
+$b_5$ &7260&7260\\
+$b_6$ &50320&50272\\
+$m_{[4]}$ &9&$-7$\\
+Classical minimum & $-38$&$-38$\\
+Multiplicity at the minimum &20&20\\
+Multiplicity at $-34$ &10&10\\
+Multiplicity at $-30$ &12&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{prop}
+At $g=0$ there is exactly one positive finite crossing of the two free energies. It lies in
+\[
+       0.1571099764551789<\beta J<0.1571099764551790 .
+\]
+\end{prop}
+Set $q=e^{-4\theta}$. For each of the $2^{13}$ assignments take the monomial $q^{(K+38)/4}$. The difference of the two sums factors as
+\[
+ \begin{aligned}
+  e^{-38\theta}\Delta Z&=-2q^2(q-1)^6(q+1)(q+2)P(q),\\
+ P(q)&=q^7+7q^6+4q^5+5q^4-q^2+q-1.
+\end{aligned}
+\]
+$P(0)<0<P(1)$ and $P'(q)>0$ on $[0,1]$. Indeed $1-2q$ is nonnegative up to $1/2$, and $20q^3>2q$ thereafter. Rational substitution brackets the root between $0.5334233428487191$ and $0.5334233428487192$. For $v=(1-q)/(1+q)$, truncate $\tfrac12\arctanh v$ after $v^{63}$. Its positive remainder is at most $v^{65}/(130(1-v^2))$. This gives the stated enclosure.
+\pg{15\quad A path peak and the tunnelling coefficient}
+For balanced active signs $s$ put $q_j=\sum_i s_i T_{ij}$. The six choices have a common histogram in each table.
+\begin{center}
+\begin{tabular}{lrrrrr@{\quad}rr}
+\toprule
+ & $-4$&$-2$&0&2&4&$\sum q_j^2$&$\sum q_j^4$\\
+\midrule
+$T_+$&1&0&7&0&1&32&512\\
+$T_-$&0&4&1&4&0&32&128\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fourth-power difference is $384=8\Delta b_6$. Along a shortest path between opposite block orientations, all active spins stay fixed. Both endpoints are ground configurations only for balanced $s$. After $t$ flips in the order $\pi$, the cost above the common minimum is
+\[
+                 V_t/J=2\left(t(9-t)+\sum_{i=1}^t q_{\pi(i)}\right).
+\]
+Sorting charges increasingly minimizes every prefix sum simultaneously. This gives the minimum peak over these shortest paths, $32J$ and $24J$ respectively.
+
+\hd{The leading gap at weak field}
+In Part III the lowest splitting is $J\gamma_9 g^9+O(Jg^{10})$. With $A_9$ the coefficient for zero charges, the order average is
+\[
+  \gamma_9/A_9=\frac1{9!}\sum_{\pi\in\Sg_9}
+                \prod_{t=1}^8\frac{t(9-t)}{t(9-t)+\sum_{i=1}^t q_{\pi(i)}} .
+\]
+The exact values, respectively, are
+\[
+     \frac{5975048369}{2766234240},\qquad
+     \frac{1403777108647}{681080400000}.
+\]
+Thus $\gamma_9(T_+)/\gamma_9(T_-)=48547267998125/46324644585351$.
+The larger minimum peak here belongs to the larger leading splitting. All denominators and their multiplicities enter. This ratio is a limit at small field.
+\pg{16\quad When active spins are allowed to move}
+A different question allows any single-spin walk between the two sets of classical ground configurations. In this question one can reduce the larger barrier.
+
+\begin{prop}
+The minimax costs on the entire 13-dimensional spin cube are $28J$ for $T_+$ and $24J$ for $T_-$.
+\end{prop}
+Order the eight prescribed columns lexicographically using $-1<1$, then append the all-minus column. Encode a negative spin by one, with the four active coordinates in the lowest bits, in increasing order of bit position. Ground configurations on the first side have masks below 16 and those on the second have masks at least 8176. Paths realizing the asserted bounds, given as masks, are
+\[
+\begin{aligned}
+  &3,2,18,82,210,1234,5330,5362,5618,6130,8178 ,\\
+  &3,67,323,1347,3395,7491,7507,7539,7667,8179 .
+\end{aligned}
+\]
+Their costs in units of $J$ are
+\[
+ \begin{aligned}
+  &0,4,16,24,28,28,24,24,20,12,0 ,\\
+  &0,12,20,24,24,24,24,20,12,0 .
+ \end{aligned}
+\]
+For the exact lower bounds, start with all ten source masks, repeatedly adjoining their 13 one-bit neighbours of cost strictly below the proposed bound until the set stops growing. The final reachable sets contain 284 and 203 masks, respectively, with no target. This exhaustive closure is computed by \file{wells.py}. Reversal of every spin interchanges source and target.
+
+\boxline{The first path above uses ten flips. A path of length ten cannot enter the order-nine perturbative amplitude. Thus a lower barrier for a longer walk is consistent with the formula on page 15.}
+
+The continuous-time Markov chain used in the proof of the large-field expansion runs in imaginary time. The energy barriers computed here refer to the discrete classical configuration graph. Neither computation is a real-time switching protocol.
+\pg{17\quad A global count of the field crossings}
+\begin{theorem}\label{specific}
+For the two thirteen-spin Hamiltonians of page 1, the positive roots of the two differences below are simple and each lies in the open interval indicated. There are no other positive roots.
+\end{theorem}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Difference & Lower endpoint & Upper endpoint\\
+\midrule
+$\Delta M_X$ & $2.8841991312846748$ & $2.8841991312846749$\\
+$\Delta e$   & $5.3345944489924278$ & $5.3345944489924279$\\
+$\Delta M_X$ & $6.7769897311086209$ & $6.7769897311086210$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+  \draw[thick,->,ink] (0,0) -- (12.7,0) node[right] {$g$};
+  \foreach \x/\u in {0/0,4.16/2.884,7.7/5.335,9.78/6.777}{
+   \draw[ink] (\x,-.09)--(\x,.09);
+   \node[below=3pt] at (\x,0) {\u};}
+  \foreach \x in {4.16,7.7,9.78}{\draw[densely dotted,dimc](\x,.1)--(\x,2.2);}
+  \node[left] at (-.15,1.67) {$\Delta e$};
+  \node[left] at (-.15,.65) {$\Delta M_X$};
+  \foreach \x/\y/\c/\t in {0/7.7/rust/-,7.7/12.5/jade/+}{
+     \draw[\c,very thick] (\x+.12,1.67)--(\y-.12,1.67);
+     \node[fill=white,text=\c,inner sep=1.5pt] at ({(\x+\y)/2},1.67){\large$\boldsymbol{\t}$};}
+  \foreach \x/\y/\c/\t in {0/4.16/jade/+,4.16/9.78/rust/-,9.78/12.5/jade/+}{
+     \draw[\c,very thick] (\x+.12,.65)--(\y-.12,.65);
+     \node[fill=white,text=\c,inner sep=1.5pt] at ({(\x+\y)/2},.65){\large$\boldsymbol{\t}$};}
+\end{tikzpicture}
+
+{\small Signs only. The rightmost segments continue to infinity.}
+\end{center}
+
+\hd{Proof plan}
+We give a computer-assisted proof. On the tails $0<g\le2^{-10}$ and $g\ge2^{10}$ we use exact series coefficients and Cauchy bounds. On the rest we use a finite cover by rational intervals. A spectral gap inside each reduced matrix controls the error in the eigenvalue and its first two derivatives. Floating point proposes vectors. Only integer and rational inequalities authorize a sign, a gap or a root enclosure.
+
+All counts concern the difference between two different finite systems. At the first and third marked fields the two slopes agree. At the middle field the energies are equal and the slopes are different.
+\pg{18\quad An exact reduction of the spin cube}
+Write $D$ for the diagonal classical cost matrix after adding 38. The entries are in $\{0,4,\ldots,68\}$. Use $A$ for the hypercube adjacency matrix and write $\lambda_1$ for a largest eigenvalue. Set
+\[
+        y(g)=\lambda_1(gA-D),\qquad
+        \mu(x)=\lambda_1(A-xD),\qquad x=1/g .
+\]
+Now $e(g)=-38-y(g)$, $y(g)=g\mu(x)$ and $M_X=y'=\mu-x\mu'$. The symbol $\mu$ from page 8 has thus been shifted by $-38x$, which cancels in the difference.
+
+Classify the masks first by cost. Split each class by its vector of numbers of neighbours in the current classes until the split stabilizes. On the resulting space of class-constant functions the adjacency is represented by the integer neighbour counts $A_{ij}$. We retain the same letters for the restrictions. For class sizes $w_i$,
+\[
+  W=\diag(w_i),\qquad WA=A^\top W,\qquad
+  \langle u,v\rangle_W=u^* Wv .
+\]
+Every norm used below for a vector or operator is the induced one. Direct refinement in \file{wells.py} gives dimensions 270 and 330. The matrices have $\|A\|\le13$ and $\|D\|\le68$.
+
+The positive top eigenvector belongs to this space. Indeed the class adjacency is irreducible by connectivity, and a positive eigenvector of the quotient at positive field lifts to a positive eigenvector on the whole cube. Positivity here follows after a scalar shift of the diagonal. Global spin reversal preserves every class by induction from the initial costs. Thus the space lies in the even sector. In particular at $x=0$ its top gap is at least four, by the hypercube eigenvalues $13-2j$ and reversal parity $(-1)^j$.
+
+\boxline{Only the gap inside the class-constant space is used for the certificate. A different sector can lie much closer to the ground state. In particular the reduced gap is not the tunnelling splitting.}
+\pg{19\quad The two unbounded tails in logarithmic field}
+For the weak-field tail, exactly two quotient classes have $D=0$. Denote them by $G$ and the others by $Q$. The block $A_{GG}$ has zero diagonal and off-diagonals $b,6/b$ by counting allowed flips. Set $y(g)=g\nu(g)$. Eliminating $Q$ gives the two-dimensional equation
+\[
+  \det\left(\nu I-A_{GG}
+       -g A_{GQ}(D_Q+g(\nu I-A_{QQ}))^{-1} A_{QG}\right)=0 .
+\]
+For $|g|\le1/64$ and $|\nu-\sqrt6|\le1$, the inverse exists and the last term has norm at most $169/(256-17)<1$. On the circle the inverse of $\nu I-A_{GG}$ has norm one in the weighted metric. Scaling the last term from zero to full strength preserves one simple zero in the disk by the argument principle. The branch is analytic and gives $y/g$ for positive real $g$ near zero by the two first-order eigenvalues. Simplicity extends this identification. Hence $|\Delta\nu|\le8$.
+
+For the strong-field tail, on $|x|\le1/64$ the perturbation of $A$ has norm at most $68/64<2$. The radius-two circle about 13 isolates a single analytic eigenvalue on the even space, so $|\Delta\mu|\le30$.
+
+\hd{Exact checks}
+In \file{tails.py}, solve $(gA-D)v=yv$ with the first ground coordinate one. At each order solve the excited entries by division by $D_j$, then use the two ground equations at the next order to determine the other ground entry and the next eigenvalue coefficient. For the other tail, normalize the eigenvector to have mean one. In the Walsh basis the inverse of $13I-A$ away from constants divides by $2|S|$ at subset $S$. This gives the series using only rational arithmetic there, and $\Qa(\sqrt6)$ at weak field.
+\pg{20\quad Bounds on the series and on the second eigenvalue}
+Take weak coefficients through degree 15 in $y$ and strong coefficients through degree 22 in $\mu$. The leading terms are
+\[
+       \Delta y=\tfrac{41\sqrt6}{115200}g^3+\cdots,\qquad
+       \Delta\mu=-\tfrac{63}{4}x^6+\cdots .
+\]
+For $g,x\le2^{-10}$ on their respective tails, compare four series to their leading coefficients after dividing by their initial powers. Cauchy's formula bounds the two absolute tails for $\Delta y/g^3$ and $\Delta y'/g^2$ by
+\[
+        \tfrac87\cdot8\cdot64^{15}\cdot16^j\cdot2^{-130},
+                  \qquad j=0,1,
+\]
+respectively. For $\Delta\mu/x^6$ and $\Delta(\mu-x\mu')/x^6$ the corresponding bounds are
+\[
+        \tfrac87\cdot30\cdot64^{23}\cdot22^j\cdot2^{-170}.
+\]
+Here successive majorant terms have ratio below $1/8$. Adding absolute bounds for all computed higher terms gives less than half the leading magnitude in every case, checked in \file{tails.py} using $12/5<\sqrt6<3$. These comparisons give all four tail signs.
+
+\hd{A uniform bound in the quotient}
+For each of the two quotients let $\mu_2(x)$ be the second eigenvalue of $A-xD$. Use the following pairs $(u_i,b_i)$.
+\[
+\begin{array}{c|rrrrrr}
+ 128u_i&0&11&19&25&32&64\\
+ 16b_i&146&116&98&82&61&24
+\end{array}
+\]
+At every left endpoint $\mu_2(u_i)<b_i$. At each next endpoint $\mu(u_{i+1})>b_i+1/2$. The last lower bound follows for all $x$ by the trial value $\sqrt6$ on $G$. Both eigenvalues decrease weakly in $x$ since $D\ge0$. Hence $\mu-\mu_2>1/2$ on the entire nonnegative axis.
+\pg{21\quad Integer witnesses and local polynomials}
+The finite tests for page 20 are in \file{anchors.py}. At an upper threshold form
+\[
+             H=128W(b_i I-A+u_iD).
+\]
+If the quotient dimension is $d$, generate an integer $d\times(d-1)$ matrix $Y$ and check for $T=128\cdot2^{44}$ that
+\[
+              16\|Y^\top H Y-TI\|_{\rm F}^2<T^2 .
+\]
+The Frobenius norm bounds the operator norm. Hence this Gram matrix is positive definite, proving the upper bound on eigenvalue two by the min-max principle. At a lower threshold use one integer vector of negative quadratic form with the new $b_i+1/2$ and $u_{i+1}$. The small integer input matrix is assembled in signed 64-bit arithmetic. Its entries are bounded in magnitude by $8192(8\cdot154+64\cdot68+128\cdot13)$. The Gram products and tests use unbounded integers.
+
+\hd{Local coordinates}
+On an interval $[\alpha,\beta]\subset[2^{-10},1]$ use $z=c+rt$ where $c=(\alpha+\beta)/2$, $r=(\beta-\alpha)/2$ and $|t|\le1$. Use one of
+\[
+ \begin{array}{c|ccc}
+      &z&B(z)& m\\
+ \hline
+ \text{weak side} &g&gA-D&\alpha\\
+ \text{strong side} &x&A-xD&1 .
+ \end{array}
+\]
+For real $t$ the gap from the top $\lambda(t)$ in either case is greater than $m/2$. Let $\Lambda_2$ bound eigenvalue two from above on the interval. Use $\beta\cdot24/16$ on the weak side and the smallest $b_i$ with $u_i\le\alpha$ on the strong side. This follows from page 20 by the factor $g$ on the weak side.
+
+Find polynomial proposals $v(t)=V(t)/S$, $p(t)=L(t)/S$, where $S=2^{184}$, $V,L$ have integer coefficients of degree at most 28, and $v$ is a vector. Their mode of generation is irrelevant to the inequalities on the next page.
+\pg{22\quad From residuals to certified derivatives}
+Write $v_0=v(0)$ and $d_0=\lfloor\|V(0)\|_W\rfloor/S>0$. Check
+\[
+\begin{aligned}
+ \|v-v_0\|_W&\le d_0/8,&
+ \|(B-pI)v\|_W&\le \epsilon d_0 \quad (|t|\le129/128),\\
+ \epsilon&\le m/128,&
+        r\|B'(z)\|/128&\le m/16,\\
+ p(t)&>\Lambda_2+m/4 &&(-1\le t\le1).
+\end{aligned}
+\]
+Use sums of coefficient norms times powers of the radius. Norms of integer vectors are rounded up by one plus the integer square root of their weighted squared norms. The last test subtracts the sum of all nonconstant absolute coefficients. This uses exact arithmetic in \file{field_cover.py}.
+
+Fix any real $t$ in the interval and let $P$ be its top projection. Then $\|(I-P)v(t)\|\le4\epsilon d_0/m\le d_0/32$ by the spectral theorem. On the circle of radius $m/4$ about $\lambda(t)$ the resolvent norm is at most $4/m$. At a complex argument $t'$ with $|t'-t|\le1/128$ the matrix changes by at most $m/16$. The resolvent identity and contour integration give a rank-one projection $P'$ with $\|P'-P\|\le1/3$. Thus
+\[
+ \begin{aligned}
+ \|P'v(t')\|
+ &\ge \|v(t)\|-d_0/32-\|v(t')-v(t)\|-\|v(t')\|/3\\
+ &\ge\tfrac23\|v_0\|-d_0(1/8+1/32+1/4+1/24)
+       \ \ge\ 7d_0/32 .
+ \end{aligned}
+\]
+Project the residual at $t'$ and use $\|P'\|\le4/3$. This yields $|\lambda(t')-p(t')|\le8\epsilon$. The analytic branch on this disk is the real top branch near $t$. For derivatives in $z$, Cauchy therefore gives errors at most $8\epsilon\, j!(128/r)^j$ for $j=0,1,2$.
+\pg{23\quad Signs, simple roots and coverage}
+Denote the difference of the two proposed polynomials by $p$. Add the respective error bounds on page 22. At low field test the signs of $-\Delta y$ and $\Delta y'$ using $-p$ and $p'$. Each test compares the absolute constant term in $t$ to the sum of all other absolute coefficients and the error bound. At high field test $-\Delta\mu$ and $\Delta M_X$ using $-p$ and $p-x p'$. The magnetization error is bounded by the value error plus $\beta$ times the derivative error. The factor $g$ in the energy is positive.
+
+Where the sign test on the strong side is inconclusive, test monotonicity. The derivative of $\Delta M_X$ in $x$ is $-x\Delta\mu''$. Thus one can use just the first and second derivative certificates and $x>0$. If strict monotonicity is established, test both endpoints by exact evaluation with errors. Equal nonzero signs exclude a root. Opposite signs give exactly one simple root. Its narrower enclosure is accepted only after the reciprocal endpoints of the proposed decimal interval in $g$ give the required opposite signs within the same certified cell.
+
+\begin{center}
+\begin{tabular}{crc}
+\toprule
+Parameter & Cells & Cells with a root, in that parameter\\
+\midrule
+$g$&26& none\\
+$x$&43&$[17/128,19/128]$ \quad ($M_X$)\\
+&&$[47/256,25/128]$ \quad ($e$)\\
+&&$[11/32,3/8]$ \quad ($M_X$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The algorithm subdivides at exact midpoints whenever a check fails, and has a hard failure at the recursion limit. It checks all consecutive endpoints, the start and the end. Every reported crossing enclosure has width $10^{-16}$ in $g$. Together with the two tails this completes the proof of Theorem~\ref{specific}. The raw interval list is in \file{field_cover.txt}. Other floating-point libraries might produce a different accepted subdivision.
+\pg{24\quad An exact barrier theorem with a length budget}
+The two barriers on pages 15--16 are instances of one optimization. Take even $h=2a\ge4$ and odd $s\ge1$. Use one copy of every column of product $(-1)^b$, $b=0,1$, together with $(s+1)/2$ all-minus and $(s-1)/2$ all-plus columns. Put
+\[
+       N=2^{h-1}+s=2m+1,\qquad C=2m(m+1).
+\]
+Let $U$ be the sum of absolute charges in the parity packet that contains zeros, $V$ the corresponding sum in the packet that avoids zero. Thus
+\[
+    U=\sum_{j\equiv a\ (2)}\binom hj |h-2j|,\qquad
+    V=\sum_{j\not\equiv a\ (2)}\binom hj |h-2j|,\qquad
+    D_*=V-U=4\binom{h-2}{a-1}.
+\]
+The last identity follows by pairing $j,h-j$, using
+$(h-2j)\binom hj=h(\binom{h-1}j-\binom{h-1}{j-1})$ and summing alternating binomials through $a-1$.
+
+\begin{theorem}\label{bar}
+Let $\mathcal H_b(L)$ be the minimum peak above the common classical minimum, divided by $J$, over all single-spin walks of length at most $N+L$ between ground configurations of opposite block orientation. Put $W_0=U,W_1=V$ and $\ell(k)=2k-\ind_{k>0,\ \eta=1}$. For any nonnegative integer $L$, or $L=\infty$,
+\[
+\boxed{
+ \mathcal H_b(L)=C+
+    \min_{\substack{0\le k\le a\\\ell(k)\le L}}
+  \left\{2k^2-\eta\left(W_z+2sk-4z\ind_{k>0}\right)\right\},
+ \quad z=(b+k)\bmod2 .
+}
+\]
+\end{theorem}
+Here $k$ is half the absolute sum of the active spins at one edge of the walk. The shortest paths have $k=0$. Their peak difference is always $\eta D_*$, independent of the padding $s$.
+\pg{25\quad Proof by the central edge of a walk}
+Start with the block positive. With active signs $u$, write $M=\sum_i u_i$, $k=|M|/2$, $q_j=\sum_i u_iT_{ij}$. For a set $S$ of $t$ reversed block spins the exact cost is
+\[
+    2t(N-t)+M^2/2+\eta\left(M+2\sum_{j\in S}q_j\right).
+\]
+Every walk crosses an edge $t=m$ to $m+1$. The active signs are fixed on this edge. The least possible costs at its endpoints are achieved simultaneously using the $m$ and $m+1$ smallest charges. Let $q_*$ be the median. Since $\sum_j q_j=-M$, and the charges are symmetric pairs together with one extra $-M$, the larger of these endpoint costs is
+\[
+                C+2k^2-\eta\sum_j |q_j|+2\eta|q_*| .
+\]
+Indeed the bottom $m$ charges are nonpositive and the top $m$ are nonnegative. Taking the maximum gives their signed difference plus $|q_*|$.
+
+Multiplying the packet by $u$ changes its product by $(-1)^{a-M/2}$. Hence the number of negative signs in a transformed column has parity $a+b+k$. The packet type is $z=(b+k)\bmod2$ and $\sum_j|q_j|=W_z+2sk$. When $z=0$ or $M=0$ the median vanishes. Otherwise its absolute value is two, because the packet has charges of magnitude two and $|M|\ge2$.
+
+\hd{The necessary length}
+The block uses at least $N$ flips. For $\eta<1$ the active sum must start and end at zero, so reaching $M$ costs at least $2k$ active flips in total. For $\eta=1$ the initial sum is in $\{0,-2\}$ and the final one in $\{0,2\}$. At nonzero $M$ this saves at most one flip. These are exactly the restrictions $\ell(k)\le L$ on page 24.
+\pg{26\quad Constructing the optimal walk}
+Choose the central active signs at any admissible $k$. Keep them fixed while reversing the entire block in nondecreasing order of charges $q_{(1)},\ldots,q_{(N)}$. The cost difference from $t$ to $t+1$ is
+\[
+                  2(N-2t-1+\eta q_{(t+1)}).
+\]
+For $1\le l\le m$ one has
+\[
+               q_{(m-l+1)}\ge-2l,\qquad q_{(m+1+l)}\le2l.
+\]
+For $l\ge a$ the bound $|q|\le h$ suffices. Otherwise remove the extra charge $-M$. In the symmetric list of length $2m$, each half has at least $a$ entries of magnitude at most two adjacent to its centre. Indeed the packet alone supplies $\binom{2a}a/2$ on each side if it contains zeros, and $\binom{2a}{a-1}$ otherwise. Reinserting one charge can shift an index by at most one. This proves the inequalities.
+
+Thus the costs increase weakly up to $m$ and decrease weakly after $m+1$. The central bound is attained. It remains to connect to the allowed endpoints. With aligned block orientation $\rho$ the cost $M^2/2+\eta\rho M$ is convex in $M$. Move the active sum monotonically between an allowed minimizer and the chosen value on each end of the sorted path. Nested sets of positive signs realize these moves one bit at a time. Neither attachment exceeds the corresponding aligned endpoint cost of the sorted path. Choosing the nearer allowed endpoint at each end takes exactly $\ell(k)$ active flips. This proves Theorem~\ref{bar}.
+
+\boxline{For the original thirteen spins, one additional flip changes the first optimal barrier from $32J$ to $28J$. In general, at $\eta=s=1$, one extra flip reduces the difference between the two optimal peaks from $4\binom{h-2}{a-1}J$ to $4J$.}
+\pg{27\quad Reversals under the addition of identical columns}
+Write $B=\mathcal H_0(\infty)-\mathcal H_1(\infty)$. With no added pairs, $s=1$, Theorem~\ref{bar} gives
+\[
+                    B=\min\{\eta D_*,\,2+2\eta\}.
+\]
+Indeed the second packet prefers $k=0$, while in the first packet only $k=0$ and $k=1$ need be compared. At $\eta=1$ and arbitrary odd $s$ the full formula is
+\[
+ B=\begin{cases}
+     4,&s=1,\\
+     0,&3\le s\le h-1,\\
+     (-1)^a\min\{2(s-h+1),\,D_*-4\},&s\ge h+1 .
+    \end{cases}
+\]
+For $s\ge3$, $k=2$ is at least as good as zero in either table. On $k\ge1$, apart from a common constant, minimize $2(k-s/2)^2$ with a penalty $D_*-4$ on indices of the wrong parity ($z=0$). Up to $s=h-1$ both adjacent nearest integers are available and have opposite parity. Thereafter compare $a$ and $a-1$.
+
+\hd{Arbitrarily many sign changes}
+For $\eta=1/2$ and odd $7\le s\le2h-1$ one obtains
+\[
+                     \boxed{ B=(-1)^{\lfloor(s+1)/4\rfloor}. }
+\]
+Again $k=2$ beats zero. The two closest positive indices to $s/4$ have opposite parity and distances $1/4$ and $3/4$, and both are allowed. The quadratic costs differ by one, below the penalty $(D_*-4)/2\ge2$. Thus each table uses its favoured parity. The parity of the nearest integer decides the sign.
+
+As $h$ grows this produces arbitrarily many reversals within a single row count by adding the same opposite pair of columns to both tables repeatedly. Throughout, $\Delta b_{3a}$ and the shortest-path barrier difference stay positive and constant at fixed $h$.
+\pg{28\quad Reversed barriers with the same sign of the gap contrast}
+At $h=6$ the two packet charges sum in absolute value to $U=48$ and $V=72$. Here $N=32+s$, $\eta=1$ and $D_*=24$. The graph contrast is
+\[
+            \Delta b_9=5!\,2!\,2^6/2=7680 .
+\]
+Each added pair is common to both tables. It changes neither this contrast nor the leading order at which the cycle counts differ.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$s$ & $N$ & $\mathcal H_0(\infty)$ & $\mathcal H_1(\infty)$ &
+$\lfloor10^{12}(1-\gamma_+/\gamma_-)\rfloor$\\
+\midrule
+1 & 33 & 476 &472&13657017\\
+3 & 35 & 540 &540&9506104\\
+5 & 37 & 604 &604&6756452\\
+7 & 39 & 668 &672&4892211\\
+9 & 41 & 736 &744&3601811\\
+11 & 43 & 808 &820&2691848\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column uses the leading coefficient for each given $N$. The power of the field is $N$ in each table at that size. The two shortest-path peaks differ by $24J$ in every row of this display. In contrast, either sign and equality occur for the optimal walk comparison. All six ratios of leading gap coefficients remain below one.
+
+\hd{Reproducing the last column}
+Balanced active signs give one charge histogram per table. Let $u_q$ be the numbers of unused charges, $r=\sum_q u_q$, $t=N-r$ and $S=-\sum_q q u_q$. With $D(0)=1$ recurse by
+\[
+    D(u)=\frac{tr}{tr+S}\sum_{q:u_q>0}\frac{u_q}{r}D(u-e_q) ,
+\]
+with the prefactor set to one at $t=0$. At the initial histogram this gives $\gamma/A_N$ by conditioning on the next charge in the random order. The script \file{six_rows.py} uses exact rationals. The table makes no claim on the ratio of gaps at arbitrary nonzero field.
+\pg{29\quad A small field shifts the thermal crossing}
+Let $A_0(q)=e^{-38\theta}\Delta Z(\theta,0)$ be the polynomial on page 14. Let $n_{ij}$ be the difference in the numbers of unordered edges of the spin cube between cost levels $4i,4j$, $i\le j$. For $q=e^{-4\theta}$ define
+\[
+ B_0(q)=\sum_{i<j} n_{ij}\frac{q^i-q^j}{4(j-i)},\qquad
+ C_0(q)=\sum_i n_{ii}q^i .
+\]
+Here $A_0,B_0,C_0$ are local notation for polynomials. Then
+\[
+ e^{-38\theta}\Delta Z(\theta,g)=A_0(q)+
+      g^2\{\theta B_0(q)+\theta^2 C_0(q)\}+O_\theta(g^4).
+\]
+Indeed the two insertions must traverse an edge and return. The two starting directions combine to give
+$\theta\int_0^\theta e^{-4i(\theta-t)-4jt}\,dt$. The partition function is even in $g$ by conjugation with the product of all $Z$'s. At fixed finite $\theta$ it is analytic.
+
+Let $\theta_0$ denote the classical crossing and $q_0=e^{-4\theta_0}$. The root is simple by page 14. The analytic implicit function theorem gives a locally unique even branch
+\[
+ \theta_*(g)=\theta_0+c g^2+O(g^4),\qquad
+ c=\frac{\theta_0 B_0(q_0)+\theta_0^2 C_0(q_0)}{4q_0 A_0'(q_0)} .
+\]
+Using the exact edge counts and the rational intervals on page 14 gives
+\[
+                    0.0013787366<c<0.0013787367 .
+\]
+See \file{thermal.py}. In particular the crossing initially moves to lower physical temperature. The coefficient $B_0(0)=1/30$ will also be visible from the two ground layers.
+
+The following pages address the possibility of other crossings escaping the local calculation by approaching zero temperature or arbitrarily large field.
+\pg{30\quad The field and temperature boundaries}
+\begin{theorem}\label{curve}
+For the thirteen-spin pair of page 1, the two partition functions obey the following statements for $g\ge0$, $\theta>0$.
+\begin{enumerate}
+\item $\Delta Z<0$ at all sufficiently large fields, uniformly in $\theta$, and at all sufficiently small $\theta$, uniformly in $g$.
+\item At each sufficiently small $g$ the crossing in $\theta$ is unique. At each sufficiently large $\theta$ the crossing in $g$ is unique.
+\item In the closed $(g,1/\theta)$ half-plane the equal-free-energy set, continued to zero temperature by the ground energies, has a connected subset joining $(0,1/\theta_0)$ and $(g_*,0)$. Here $g_*$ is the positive energy crossing on page 17.
+\end{enumerate}
+\end{theorem}
+
+\hd{A uniform sign at large field}
+Take $x=1/g$ and $b=\theta g$. Write
+\[
+        U(x,b)=e^{-nb}\Delta\tr\exp b(A+x V_T),\qquad d=3a.
+\]
+On compact intervals $0\le b\le B$, $U/(bx)^d$ extends continuously to both axes. Indeed Lemma~\ref{extract} for periodic paths removes all lower powers of $x$, and the ordinary exponential expansion gives a factor $b^j$ at $x^j$. At $x=0$ the extension is strictly negative by page 7, including the limiting value at $b=0$ by page 5. This proves strict negativity for sufficiently small positive $x$ in that range.
+
+To make $B$ arbitrarily large, split off the simple eigenvalue near $n$ in each trace. On a fixed small complex disk $|x|\le R$, choose $R$ so $R\|V_T\|\le1/4$ for both tables. All other eigenvalues have real part at most $n-7/4$ by the resolvent of $A$. Thus the difference of the two remaining traces, with the exponential normalization, is at most $2^{n+1}e^{-7b/4}$ in absolute value there.
+\pg{31\quad A two-parameter estimate near the classical corner}
+The top eigenvalues of $A+xV_T$ agree through degree $d-1$ by page 10. The two remaining traces therefore also agree through that degree. On $0<x\le R$ their normalized difference is bounded by $2^{n+1}(x/R)^d e^{-7b/4}$ by the maximum principle. On the positive real axis and after shrinking $R$ if necessary, the top terms have a negative difference of magnitude at least $c' b x^d e^{-b/4}$ for some $c'>0$, by page 10 and the mean value theorem. This proves the large-field assertion for every $\theta>0$. The small-$\theta$ sign now follows on the remaining compact field range from the first trace difference and a uniform Taylor remainder. This part works for all even row counts on page 2.
+
+\hd{Why the zero-field degeneracy matters}
+We prove that $\Delta Z>0$ whenever $g$ is sufficiently small and $\theta$ sufficiently large, with both conditions independent. Use the thirteen-spin pair. After shifting by 38 the trace is that of $\exp\theta(gA-D)$, and its zero-field leading space consists of twenty classical masks. Diagonalize the associated analytic spectral block near $g=0$ within this fixed space. After division of the operator by $g$ it has the form
+\[
+               A_0+gB_T+O(g^2),\qquad
+   A_0=PAP,\quad B_T=PAQ D_Q^{-1}QAP .
+\]
+Here $P$ is the projection onto these masks, $Q=I-P$. One direct derivation uses the graph of the invariant subspace over $P$. Its graph map is $gD_Q^{-1}QAP+O(g^2)$ by the lower block equation. Substitution into the upper block gives this formula. Orthonormalizing changes the divided operator by $O(g^2)$ since the graph metric is $I+O(g^2)$.
+
+The spaces and the first matrix $A_0$ are identical for the two tables. In each block orientation $A_0$ is bipartite, with six balanced masks and four masks in the adjacent minimizing layer. Let $S$ be $+1$ on the former and $-1$ on the latter.
+\pg{32\quad The two cancelling layers}
+The difference of the second-order matrices is exactly
+\[
+                 B_+-B_-=\tfrac1{120}S.
+\]
+Only a block spin flipped and immediately flipped back can depend on the table. Its contribution on a mask with positive block orientation is $\sum_j(2(8+q_j))^{-1}$. For the balanced layer the difference is $1/120$ by the charges on page 15. In the other layer the two packet types interchange and the common column cancels. Spin reversal covers the other orientation.
+
+Let $v=\theta g$ and denote the contribution from the twenty eigenvalues by $F_T(g,v)$, so
+\[
+ F_T(g,v)=\tr\exp v(A_0+gB_T+O(g^2)).
+\]
+For fixed $v$,
+\[
+             \partial_g\Delta F(0,v)
+                   =\frac{v}{120}\tr(S e^{v A_0})=\frac v{30}.
+\]
+Indeed the two diagonal blocks of every positive even power of a bipartite adjacency matrix have equal trace. Odd powers have zero diagonal. Only the identity contributes, with trace difference $2(6-4)=4$.
+
+On every bounded $v$-interval, uniformly for $v\ge0$ there,
+$\Delta F=vg/30+O(vg^2)$. The factor $v$ in the remainder follows from analyticity and vanishing at $v=0$. Write $R_T$ for the remaining contribution to $e^{-38\theta}Z_T$. The zero-field difference $\Delta R(\theta,0)$ is positive for large $\theta$ by page 14. Furthermore
+\[
+          \Delta R(\theta,g)=\Delta R(\theta,0)+O(g^2 e^{-3\theta}).
+\]
+To see this, on a fixed sufficiently small complex disk the other eigenvalues of $gA-D$ have real part at most $-3$. The trace of the separated cluster is analytic and even in $g$. Cauchy bounds its change from zero field. For bounded $v$, $vg=\theta g^2$ therefore dominates the possible negative change. At $g=0$ use the classical sign directly.
+\pg{33\quad Letting the scaled inverse temperature grow}
+The two largest eigenvalues of $A_0$ are both $\lambda=\sqrt6$, one per orientation. The next ones are at most $\sqrt2$. For example, in one orientation the incidence matrix from the six pairs to the four singletons has Gram matrix $2I+\mathbf1\mathbf1^\top$ on the latter. For the divided operator of page 31, both top eigenvalues in one table exceed both in the other by at least $c_1 g^2$ for small $g>0$, with $c_1>0$. Indeed page 1 gives the cubic ground-energy contrast and the within-table splitting is $O(g^9)$ before division by $g$. Their contribution to $\Delta F$ is at least
+\[
+              2c_1 v g^2 e^{v(\lambda-\epsilon)}
+\]
+for small $g$, with $\epsilon>0$ fixed such that $\lambda-\epsilon>\sqrt2+\epsilon$.
+
+The first derivatives in $g$ of these two top trace contributions at zero have difference zero, since the eigenvalue differences start at $g^2$ after division. The rest of the twenty-dimensional trace difference therefore still has first derivative $v/30$. In a fixed complex disk about zero the remaining divided eigenvalues have real part at most $\sqrt2+\epsilon$. Cauchy's formula on the analytic sum of their exponentials bounds its difference by
+\[
+          vg/30+O\left(g^2 e^{v(\sqrt2+\epsilon)}\right)
+\]
+in the sense of an expansion with an absolute remainder bound. The positive top contribution dominates this error for all sufficiently large $v$. The high-cost cluster on page 32 obeys the same estimate as before with error $O(g^2e^{-3\theta})$.
+
+Combining the two $v$ ranges proves the uniform corner sign. In particular, taking $g$ small and then letting the temperature vary cannot introduce an unseen crossing asymptotic to the degenerate zero-field ground space.
+
+\boxline{The sign at this corner uses two effects on different scales. The imbalance of the two layer dimensions controls bounded $\theta g$. The cubic energy difference controls the two highest Boltzmann weights at large $\theta g$.}
+\pg{34\quad Connecting the two crossings}
+As $g\downarrow0$, the other two boundary estimates and compact convergence to the classical trace leave only the root on page 29. It remains simple and unique by the implicit function theorem. As $\theta\to\infty$, the two boundary estimates instead leave a compact positive field interval. On it the free energies $-\theta^{-1}\log Z_T$ converge in $C^1$ to the ground energies. Indeed the latter are simple with a positive uniform gap on that compact interval. In the derivative formula $\partial_g\log Z=\theta\tr(A e^{-\theta K})/Z$ the excited contributions are uniformly exponentially suppressed. Theorem~\ref{specific} and the mean value theorem now give a unique simple field root near $g_*$. It depends continuously on $\theta$ and tends to $g_*$.
+
+Choose a rectangle in $(g,\theta)$ with left side $g=0$, bottom at sufficiently small positive $\theta$, right side at sufficiently large $g$, and top at a sufficiently large finite $\theta$. There are precisely two boundary zeros, one simple zero on the left and one on the top. Triangulate with mesh tending to zero, assigning vertices with $\Delta Z\ge0$ one sign and the others the opposite. Interpolate these values $+1,-1$ linearly on each triangle. The interpolated zero segments form paths or loops. There are exactly two boundary endpoints for fine meshes, so one path connects them.
+
+A subsequence of these compact paths converges in Hausdorff distance to a compact connected set. For completeness, their distance functions are uniformly bounded and 1-Lipschitz. Pass to a uniformly convergent subsequence on the rectangle. Compactness shows that the zero set of the limit is the Hausdorff limit. A separation of that set into two disjoint compact pieces would separate all sufficiently late paths. Every path point is within a mesh of a true zero by the intermediate value theorem on a sign-changing edge. Thus the limiting set consists of zeros and joins the two boundary roots.
+
+Append the continuous field root above the top and its limit at $1/\theta=0$. This proves Theorem~\ref{curve}. It does not establish that the intermediate crossing set is a single graph or exclude additional components.
+\pg{35\quad Reproduction and scope}
+\smh{Research credits.}The original research idea is due to Yuta Shibahara. This paper is joint work by Yuta Shibahara and AI. The starting question was how equality of lower correlations and a change in a higher one appear in the energy of a spin system. The proofs and computations are research drafts, without independent peer review or formal proof verification.
+
+\hd{Reproduction}
+Use Python with assertions enabled. The first six scripts need only the standard library. The last two also use NumPy and python-flint.
+\begin{description}\setlength{\itemsep}{2pt}
+\item[\file{wells.py}] Cycle counts, states, path costs, exact amplitudes, thermal polynomial, Walsh series and quotient construction.
+\item[\file{strong.py}] Positive rational recurrence through $h=20$.
+\item[\file{barriers.py}] Independent maximization along constant-charge runs, with raw columns through ten rows and multiplicities through 34 rows.
+\item[\file{tails.py}] Series with explicit remainder inequalities.
+\item[\file{six_rows.py}] Exact coefficient ratios for six rows.
+\item[\file{thermal.py}] Quadratic displacement of the thermal crossing.
+\item[\file{anchors.py}] Six spectral thresholds per quotient.
+\item[\file{field_cover.py}] Polynomial residual certificates on both finite intervals. Run the anchor and tail checks as well.
+\end{description}
+The accompanying text files give run outputs. The general formulas on pages 4--13 and 24--27 are analytic. The isolated thirteen-spin crossing counts do rely on exact calculations. Neither finite-size crossings nor the imaginary-time paths supply a laboratory observation.
+
+\hd{References}
+Y. Shibahara and AI, this project, Part III, \file{../soliton.tex}, §§3--5 and the tunnelling calculation. Part IV, \file{../centre.tex}, Theorem 1 and §§5--7. Both are research drafts.
+
+\reference{https://arxiv.org/abs/2207.12247}{F. Camia, J. Jiang and C. M. Newman, \emph{Monotonicity of Ursell functions in the Ising model}, equation (6).}
+\end{document}
