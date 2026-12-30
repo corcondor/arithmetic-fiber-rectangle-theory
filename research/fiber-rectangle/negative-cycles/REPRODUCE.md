@@ -13,6 +13,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[8 項と 242 項の CM 和](core/ordering/orbits.md)は `python -B check.py --cm-orbits` を使います。5 個の類多項式を整数区間で再構成し、第 15 稿の 242 項の和の整数係数を入力に使って各桁を検算します。
+
 [弱磁場の交点と 41](core/ordering/README.md)は `python -B check.py --ordering` で有理数検算、`python -B check.py --cpp ordering` で準位差の符号の有限部分を検査します。後者は符号付き 128 ビット整数を使う C++17 コンパイラが必要です。
 
 [二つの CM 点と理想気体](core/finite/cm_modes/README.md)は `python -B check.py --cm-modes` で 8 件を再計算します。Python 3.10 以上の標準ライブラリを使い、CM のトレース、整数格子、熱平均、中央値、ランダムウォークなどを検査します。検算の範囲と精度は [英文証明 83 頁以降](core/finite/cm_modes/cm_modes.pdf#page=83)にあります。

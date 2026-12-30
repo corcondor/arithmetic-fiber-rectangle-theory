@@ -1,0 +1,694 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Two CM sums at 41}
+\newcommand{\longtitle}{Two CM sums and the spectrum at 41}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={Two CM sums and the spectrum at 41},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}FINITE SPINS AND CM ORDERS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.112}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\uu}{u_{\rm A}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\atanh}{arctanh}
+\DeclareMathOperator{\sign}{sgn}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dg}{\delta}
+\newcommand{\dd}{\Delta}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\ts}{\tau}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\bk}[1]{\langle#1\rangle}
+\newcommand{\ex}{\mathrm e}
+\newcommand{\id}{\mathbf1}
+\newcommand{\ch}{\mathcal E}
+\newcommand{\op}{\mathcal O}
+\newcommand{\herm}{\mathrm h}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\iii}{\mathrm i}
+\newcommand{\pmom}{\mathcal M}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\wh}{\widehat}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\mK}{\mathfrak k}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\logg}{\operatorname{log}}
+\newcommand{\tco}{\mathcal T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\rw}{\mathcal W}
+\newcommand{\vS}{V_{\square}}
+\newcommand{\vT}{V_{\triangle}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\HHr}{\mathcal H_r}
+\newcommand{\rR}{\mathcal R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\qh}{q_{\rm H}}
+\newcommand{\bh}{\beta_{\rm H}}
+\newcommand{\Te}{\mathcal E}
+\newcommand{\OQ}{\mathscr O}
+\newcommand{\Delt}{\Delta}
+\newcommand{\hX}{\mathsf X}
+\newcommand{\az}{\mathsf A}
+\newcommand{\Ps}{\Psi}
+\newcommand{\Jp}{\mathrm J}
+\newcommand{\Gm}{\mathrm G}
+\newcommand{\ssq}{{\square}}
+\newcommand{\str}{{\triangle}}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\avp}{\overline p}
+\newcommand{\Et}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\tg}{\mathsf T}
+\newcommand{\ttg}{\mathsf T'}
+\newcommand{\Jg}{\mathcal J}
+\newcommand{\pv}{P_{\rm m}}
+\newcommand{\clg}{\operatorname{Cl}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pr}{\mathfrak p}
+\newcommand{\Ff}{\mathbb F}
+\newcommand{\nm}{\operatorname{N}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Oo}{\mathcal O}
+\newcommand{\vp}{\nu_p}
+\newcommand{\pfrac}[2]{\left(\frac{#1}{#2}\right)}
+\begin{document}
+
+\chapnav{1}{01   From two finite magnets to a CM order}%
+\intro{A 17-spin block singles out a sum of eight singular moduli. It lies in the same real quadratic field as the sum of 242 in Part XV. An affine combination of the sums gives the two eigenvalues at depth three to exactly two base-41 digits. We prove sharp errors for all power traces, and construct a sequence of CM orders at increasing precision.}
+{\sffamily\small\color{dimc}Original questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+
+\hd{1\quad Why 17 occurs}
+In the signed Ising family, a block of size $N=8k+1$, $k\ge1$, produces a reduced numerator $P(N)=(N^2+1)/2$. Prescribing trace one at this norm gives the quadratic discriminant $D_N=1-4P(N)$. Compare
+\[
+ \begin{array}{c|ccr}
+     N&P(N)&D_N&\text{class number}\\ \hline
+     9&41&-163&1\\
+    17&145&-3\cdot193&8\\
+    41&841&-3\cdot1121&16
+ \end{array}
+\]
+The earlier orbit uses $-167\cdot193$. The difference $167-3=4\cdot41$ preserves the two roots of the defining quadratic modulo 41. Among the allowed blocks 17 is the first with this property. The signed sum changes, and the change measures a digit that a single reduction cannot see.
+
+\hd{Reading guide}
+\begin{tabular}{@{}ll@{}}
+\chapgo{2}{2--5\quad The two sums}&\chapgo{6}{6--10\quad The spectral comparison}\\
+\chapgo{11}{11--14\quad Short Frobenius orbits}&\chapgo{15}{15--17\quad The local fields}\\
+\chapgo{18}{18--22\quad Varying the order}&\chapgo{23}{23--26\quad Proof of the finite data}
+\end{tabular}
+
+The trace-one prescription and the choice of alternating sums are arithmetic inputs. No identity of the spin Hamiltonian with the matrix of Part XVI is assumed.
+\pg{2\quad Two uses of a field response}
+\chapnav{2}{02   The two sums}%
+Take four active spins and $N=8k+1$ block spins. One sign table has $k$ copies of every positive-product column of height four, the other $k$ copies of every negative-product column. Add one all-minus column to each. In units of the common within-group coupling use
+\[
+ K=\sum_{i<i'}Z_i Z_{i'}-\sum_{l<l'} Z_l Z_{l'}
+       -\eta\sum_{i,l}T_{il}Z_iZ_l-g\sum_v X_v .
+\]
+Here $i$ labels active spins, $l$ the block, and $v$ all sites. The first part of \file{ordering.pdf} gives the coupling ratio at equality of the two lowest energies, comparing one magnet with the other, as $g\downarrow0$,
+\[
+ \eta_0=1+\alpha_N g^2+O(g^3),\qquad
+ \alpha_N=\frac{N^2+1}{4(N^2-1)}=\frac{P(N)}{4(P(N)-1)} .
+\]
+The first excited energies of the two systems give the same $\alpha_N$. Since $P(N)$ is odd, the last fraction is reduced.
+
+\hd{The trace-one choice}
+We impose trace one on an algebraic integer of norm $P=P(N)$. Thus
+\[
+ D_N=-2N^2-1,\qquad \theta_N=\frac{1+\sqrt{D_N}}2,\qquad
+ \Oo_N=\zz[\theta_N],\qquad g_N(X)=X^2-X+P .
+\]
+One may read the numerator already from $\alpha_N$ as $4\alpha_N/(4\alpha_N-1)$. All claims about $D_N$ below also follow algebraically from this prescription without using perturbation theory.
+
+A second norm, $P(N)=((N+1)/2)^2+((N-1)/2)^2$, is Gaussian at every size. Its trace generally differs from one. Thus the field generated by the trace-one element is extra information.
+\pg{3\quad The root selected by the two inverse series}
+For the inverse series of the frozen cubic in Part XV the two coefficients are $264,-720$. Their common residue modulo $p=41$ is $18$. The conjugate root is $1-18=24\bmod p$.
+
+\begin{prop}
+Among $N=8k+1$, $k\ge1$, the sizes giving this root are exactly
+\[
+                 N\equiv17,\ 65\pmod {328}.
+\]
+For the first of these sizes the class of the prime $(41,\theta_N-18)$ generates the eight-element class group.
+\end{prop}
+Indeed $2g_N(18)=613+N^2$. Vanishing is equivalent to $N^2\equiv2\bmod41$, or $N\equiv\pm17\bmod41$. Impose $N\equiv1\bmod8$. The class assertion is proved on page 5.
+
+At $N=17$, $P=145$, and
+\[
+ \begin{aligned}
+  -579&=-3\cdot193, & -32231&=-167\cdot193,\\
+   8058-145&=41\cdot193, &167-3&=4\cdot41 .
+ \end{aligned}
+\]
+Thus the defining polynomials agree modulo $41$ and differ modulo $41^2$. At $N=17$,
+$\gcd(984,264^2-264+145)=41$.
+The ideal generated by $\theta_N-264,\theta_N+720$ is already $(41,\theta_N-18)$, by substituting in the quotient. The corresponding index in Part XV before removing the factors at 2 and 3 was 246.
+
+\boxline{Part XV also imposed splitting at 2 and 3 in a minimality test. Here 2 is inert and 3 ramifies at $D=-579$. The smaller orbit solves a different selection problem.}
+\pg{4\quad How a real quadratic field enters}
+Let $H_D(X)$ be the monic ring class polynomial of the order of discriminant $D<0$. Its roots $j(I)$ are indexed by proper invertible ideal classes. We use $j=q^{-1}+744+\cdots$. When $p$ splits and $p\nmid D$, the reduction of $H_D$ is separable. Frobenius translates the classes by the inverse class of a prime above $p$, up to changing the prime. The references are on page 26.
+
+For $3\nmid N$, write $D_N=-3M$, $M=(2N^2+1)/3$. In this case the character
+\[
+ \chi(I)=\pfrac{\nm I}{3},\qquad
+ T_N=-\sum_{[I]\in\clg(\Oo_N)}\chi(I)j(I)
+\]
+uses representatives of index prime to 3. Its field and sign will be proved on page 18. In the two cases $N=17,41$, $\chi$ is nontrivial since it is $-1$ on either prime of norm 41. The sum is unchanged on replacing $j$ by $j-1728$.
+
+\hd{The earlier sum}
+Use the sign convention of Part XV, where $\pr$ is the prime with residue 18 for $D=-32231$ and the starting class is principal. That paper gives
+\[
+ A=\sum_{i=0}^{241}(-1)^i\big(j(\pr^i)-1728\big)=C\sqrt{193},
+ \qquad C\equiv148\pmod{41^2}.
+\]
+We use its certified integer $C$, reproduced in \file{orbits.py}, including more than two digits. Square roots of positive integers in these descriptions have their positive real signs. Choose one embedding into an algebraic closure of $\Q_p$ on all these numbers together. Every squared comparison will be independent of that choice.
+\pg{5\quad The eight terms can be checked directly}
+The primitive reduced forms at $D=-579$ are shown with signs for $T=T_{17}$. Use the argument $\tau=(-b+\sqrt D)/(2a)$ for a form $[a,b,c]$. If $3\mid a$, use $c$ to evaluate the character.
+
+\begin{center}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+Form & $-\chi$ & Form & $-\chi$\\
+\midrule
+$[1,1,145]$ & $-1$ & $[3,3,49]$ & $-1$\\
+$[5,-1,29]$ & $+1$ & $[5,1,29]$ & $+1$\\
+$[7,-3,21]$ & $-1$ & $[7,3,21]$ & $-1$\\
+$[11,-9,15]$ & $+1$ & $[11,9,15]$ & $+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With $H=H_{-579}$ the integer calculation of pages 23--25 gives
+\[
+ H(X)\equiv X^8+13X^7+4X^6+12X^5+23X^4+2X^2+34X+20 .
+\]
+From now on a congruence without a modulus is modulo 41. In $\Ff_{41}[X]/H$ the image $x$ of $X$ satisfies $x^{p^8}=x$ and $x^{p^4}-x$ is a unit. Thus every irreducible factor has degree eight, proving the class assertion on page 3. The alternating square of this orbit is $34$.
+
+The exact lift, with $B$ here denoting the integer coefficient, is
+\[
+ \boxed{T=B\sqrt{193},\qquad B=48687403563100565745406365302784.}
+\]
+In particular $B\equiv453\bmod p^2$. Consequently $A\equiv-8T$. The integer $-8$ is the representative of smallest absolute value for the required multiplier $C/B$ modulo $p$.
+The raw squared sums reduce to 3 and 34, respectively.
+\pg{6\quad Recovering two eigenvalues to two digits}
+\chapnav{6}{06   The spectral comparison}%
+Part XVI associates a rational matrix $C_m$ to the deformation of the bracket, with $L_m(t)/L_m(0)=\det(I-t C_m)$. Here
+\[
+ C_3=\begin{pmatrix}5&1/24\\ -195/2&1/8\end{pmatrix},
+ \quad x=\frac{41}{16},\quad e=\frac{481}{256},
+ \quad \det(I-t C_3)=(1-xt)^2-et^2 .
+\]
+Hence $L_3(1)=3072\cdot9/16=1728$. We approximate $x\pm\sqrt e$ using the signed sums in the shared field $\Q(\sqrt{193})$.
+
+\begin{theorem}
+Put $Y=(3A+8T)/2$ and $s=Y^2$. Then
+\[
+       \boxed{256s-481\equiv p^2+14p^3\bmod p^4.}
+\]
+The two numbers $x\pm Y$ agree with the two eigenvalues of $C_3$ to exactly two digits when paired by reduction. The corresponding determinants agree to exactly two digits coefficientwise.
+\end{theorem}
+
+\textit{Proof.} The following are reductions in $\zz/p^2$:
+\[
+\begin{array}{c|rrrr}
+ &A^2&(-8T)^2&s&e\\\hline
+ &1438&331&1151&1151\\
+ \text{as }3+up&u=-6&u=8&u=-13&u=-13
+\end{array}
+\]
+The extra digits follow by reducing $64\cdot193(3C+8B)^2-481$ with the certified integers. Since $e\equiv3$ is a nonsquare unit, the two eigenvalues lie in the unramified quadratic extension. Exactly one choice $y$ with $y^2=e$ satisfies $y\equiv Y$. Then $Y+y$ is a unit, so $\vp(Y-y)=2$. The difference of determinants is $-(s-e)t^2$.\hfill$\square$
+\pg{7\quad Why the weights are $3/2$ and $-1/2$}
+
+There is a precise sense in which this choice is forced. Restrict to affine combinations
+\[
+       Y(u)=(1-u)A+u(-8T),\qquad u\in\zz_p .
+\]
+Both endpoints have the same residue. Their difference has valuation exactly one since $C+8B\equiv10p\bmod p^2$. Thus all the $Y(u)$ are in a single residue class.
+
+\begin{prop}
+Within this affine line, agreement $Y(u)^2\equiv e\bmod p^2$ holds exactly for $u\equiv-1/2\bmod p$. There is a unique $u_*\in\zz_p$ giving equality. For every $u\ne u_*$,
+\[
+             \vp(Y(u)^2-e)=1+\vp(u-u_*).
+\]
+No rational weight gives equality.
+\end{prop}
+
+Indeed $Y(u)^2\equiv(1-u)A^2+u(-8T)^2\bmod p^2$. The condition is $-6+14u\equiv-13$, giving the first claim. The choice $y$ on page 6 belongs to the trace-zero line in the unramified extension. The element
+\[
+                 u_*=\frac{A-y}{A+8T}
+\]
+is fixed by conjugation and integral. Subtract $Y(u_*)$ and use that $Y(u)+y$ is a unit. Finally $y\in\Q(\sqrt{481})$ and $481=13\cdot37$. The two real quadratic fields are distinct.
+
+The first three residues of $u_*$ modulo $p,p^2,p^3$ are $20,1332,31590$. Each lift is obtained by varying one new digit. Thus a fixed rational combination and an adaptive sequence of weights give different precision statements. The affine choice was made to target the third-order discriminant.
+\pg{8\quad Exact error at every power}
+For a scalar $c$ define
+\[
+ R(c)=\begin{pmatrix}x&c\\1&x\end{pmatrix},
+ \qquad P_n(c)=\tr R(c)^n .
+\]
+The basis $e_2,(C_3-xI)e_2$ has determinant $-1/24$, a $p$-adic unit, and gives the matrix $R(e)$. Replacing $e$ by the rational number $s=Y^2$ therefore gives a rational matrix approximation with no choice of sign.
+
+\begin{theorem}
+$P_1(s)=P_1(e)$. For every integer $n>1$,
+\[
+ \boxed{\vp\big(P_n(s)-P_n(e)\big)=
+ \begin{cases}
+   2+\vp(n),&n\ {\rm even},\\
+   3+\vp(n(n-1)),&n\ {\rm odd}.
+ \end{cases}}
+\]
+More generally replace $2,3$ by $d,d+1$ for any unit $s$ with $d=\vp(s-e)\ge1$ finite.
+\end{theorem}
+By the binomial theorem $\vp(s^j-e^j)=d+\vp(j)$ for $j>0$. One can first raise to a power prime to $p$, then raise to $p$ repeatedly. Write
+\[
+ P_n(c)=2\sum_{\ell+2j=n}\binom n\ell x^\ell c^j.
+\]
+For even $n$, the term with $\ell=0$ gives the stated valuation in the difference. Other nonzero terms have valuation at least $d+\vp(n)+\ell$, using $2j\binom n\ell=n\binom{n-1}\ell$. For odd $n$ the first term has $\ell=1$ and yields the claim. For $\ell\ge3$ odd, use
+$\ell\binom{n-1}\ell=(n-1)\binom{n-2}{\ell-1}$
+and $\ell-\vp(\ell)>1$. The minimum is unique in both cases.\hfill$\square$
+\pg{9\quad A Fourier comparison that stops after one digit}
+The same expansion shows $\vp(P_n(e))=0$ for even $n$, and $1+\vp(n)$ for odd $n$. In the odd case use $\binom n\ell=(n/\ell)\binom{n-1}{\ell-1}$ for $\ell>0$. Define
+\[
+     U_a=192(-1)^a P_{p^a}(e)/p^a,\qquad
+     V_j=[q^j]\frac{E_4^2}{E_6}.
+\]
+At $a=0$ there is an exact trace identity $U_0=192\cdot41/8=984=V_1$. At all $a\ge1$,
+\[
+        U_a\equiv984,\qquad V_{p^a}\equiv287\pmod {p^2}.
+\]
+Indeed only $\ell=1$ in the preceding expansion contributes to $U_a$ to this precision. Since $e\equiv3$ is nonsquare, $e^{(p^a-1)/2}\equiv(-1)^a$. For the other congruence, expand
+\[
+ q(j-1728)=\prod_{d\ge1}(1-q^d)^{b_d},\qquad b_d\in\zz.
+\]
+The integers exist by removing the first remaining nonconstant term successively. Using $-qj'/(j-1728)=E_4^2/E_6$, with the derivative in $q$, gives $V_n=\sum_{d\mid n}d b_d$. Thus $V_{p^a}\equiv V_p\bmod p^2$. Direct division of $E_8$ by $E_6$ through degree 41 gives $V_p\equiv287\bmod p^2$.
+
+Consequently $\vp(U_a-V_{p^a})=1$ for every $a\ge1$. Replacing $e$ by $s$ in $U_a$ leaves this conclusion unchanged. The change has valuation exactly three by page 8.
+\pg{10\quad The normalized traces have a limit}
+Let $w$ be the unique lift of $\bar y$ with $w^{p^2-1}=1$ and $w\equiv y$. This lift exists by the simple root test, and $w^p=-w$. For the logarithm use the power series on $1+p\Oo$ in the unramified quadratic field. Then
+\[
+      U_\infty=192w\log\frac{y+x}{y-x}\in\zz_p,\qquad
+      \boxed{\vp(U_a-U_\infty)=a+2\quad(a\ge0).}
+\]
+The value is independent of reversing both signs $w,y$.
+
+Indeed write $u=\log((y+x)/w)$ and $v=\log((y-x)/w)$. Both are in $p\Oo$. We have $\vp(u-v)=1$ and $\vp(u+v)=1$. The first follows from $(y+x)/(y-x)-1=2x/(y-x)$. For the second,
+\[
+     (p-1)(u+v)=\log((-75/16)^{40}),\qquad
+     (-75/16)^{40}\equiv1-2p\bmod p^2
+\]
+since $w^2$ has order dividing $p-1$ and $e-x^2=-75/16$. For $n=p^a$,
+\[
+ \frac{U_a}{192w}=\frac{\exp(nu)-\exp(nv)}n
+     =(u-v)+\frac n2(u-v)(u+v)+\cdots .
+\]
+The next terms of index $j\ge3$ have valuation at least
+$(j-1)a+j-\vp(j!)>a+2$, using $\vp(j!)\le(j-1)/40$.
+The logarithm and exponential identities used here follow from the formal power series identities by convergence on these discs. This proves the formula.
+
+For $s$ the same argument holds with $y$ replaced by $Y$ and $w$ unchanged. Page 8 shows that the two limits differ by a number of valuation exactly three.
+\pg{11\quad All split orbits of length at most four}
+\chapnav{11}{11   Short Frobenius orbits}%
+For the rest of the paper the block size runs over $N=8k+1$, $k\ge1$. Assume $\pfrac{D_N}{41}=1$. Let $d$ be the common degree of the irreducible factors of $H_{D_N}$ over $\Ff_{41}$. For even $d$ and a root $j_0$ in the residue field define
+\[
+      Z=\sum_{i=0}^{d-1}(-1)^i j_0^{p^i}.
+\]
+Changing the starting point changes at most the sign. In particular $Z^p=-Z$ and $Z^2\in\Ff_p$.
+
+\begin{theorem}
+All split cases with $d\le4$ are in the following table. The last column gives the set of squared alternating sums, one per orbit, for even $d$.
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$N$&$D_N$&Class number&$d$&$Z^2$\\
+\midrule
+9&$-163$&1&1&\\
+57&$-6499$&14&2&$13,14,22,24,26,30,34$\\
+25&$-1251$&12&4&$11,22,27$\\
+41&$-3363$&16&4&$14,19,30,6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Exactly two such even orbits have $Z^{-2}=3$. The one at $N=41$ is the unique such orbit with $41\mid N$.
+\end{theorem}
+Here $3^{-1}=14$ in $\Ff_{41}$. In contrast to page 5, we take an inverse, and we impose no scalar multiple. At $N=57$ the construction requires just a pair of roots of $X^2+X+7$. Their squared difference is $1-28=14\bmod41$.
+\pg{12\quad Why a finite search suffices}
+Let $\pr$ be a prime of norm 41 in $\Oo_N$. Its order in the class group is $d$. A principal power $\pr^j$ has a generator $u+v\theta_N$, whose norm is
+\[
+                41^j=u^2+uv+P(N)v^2.
+\]
+It cannot be divisible by the opposite prime. In particular $v\ne0$ and the two integers $u,v$ are not both divisible by 41. Conversely these conditions, with the norm equation, make the ideal a power of just one prime over 41. This uses only factorization away from the conductor, which is prime to 41.
+
+For $|v|=1$ the norm is at least $P(N)$. For larger $|v|$ use
+\[
+              4\cdot41^j=(2u+v)^2+(4P(N)-1)v^2 .
+\]
+Therefore $P(N)\le41^d$, bounding both $N$ and $v$. Conjugation and sign let us take $v>0$ and $2u+v\ge0$. For each $j=1,2,3,4$ enumerate
+\[
+ 9\le N\le\sqrt{2\cdot41^j-1},\qquad
+ 1\le v\le\sqrt{\frac{4\cdot41^j}{2N^2+1}} .
+\]
+For $N$ of the required residue with 41 split, test whether the remaining difference is a square. The parity of its square root is automatically that of $v$.
+
+\begin{center}
+\begin{tabular}{@{}rrrcr@{}}
+\toprule
+$N$&First $j$&$u$&$v$&$P(N)$\\
+\midrule
+9&1&0&1&41\\
+57&2&7&1&1625\\
+25&4&9&95&313\\
+41&4&504&55&841\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exhaustive loop is \file{small_degrees} in \file{orbits.py}. The bound works for any prescribed maximum degree.
+\pg{13\quad Locating the factors}
+The program computes each required $H=H_{D_N}$ in $\zz[X]$ with the error control on pages 23--25. In $\Ff_p[X]/H$ put $x=X\bmod H$. Starting with $x$, iterate $p$-th powers, taking both the sum of all $d$ values and the alternating sum. The trace and the alternating square are constant on each orbit. Taking gcds with their possible scalar values separates the factors in the table on page 11.
+
+\hd{The two chosen factors}
+\[
+\begin{array}{c|l|rr}
+ N&\text{monic factor}&\text{trace}& Z^2\\\hline
+ 57& X^2+X+7 &40&14\\
+ 41& X^4+32X^3+11X^2+25X+38 &9&14
+\end{array}
+\]
+At $N=41$ the full factorization is obtained by adjoining the three rows
+\[
+\begin{array}{l|rr}
+   X^4+22X^3+2X^2+13X+11&19&19\\
+   X^4+7X^3+10X^2+21X+18&34&30\\
+   X^4+3X^3+37X^2+13X+29&38&6
+\end{array}
+\]
+At $N=57$ two factors have trace 31, so the second invariant is helpful. In fact at each size with $d=2,4$ in the table the values of $Z^2$ distinguish all the orbits. The conditions $x^{p^d}=x$ and $x^{p^{d/2}}-x$ invertible give an additional check on the degrees. This proves the finite assertions of the theorem.
+
+\boxline{The restriction to split 41 is essential. At an inert prime, the Frobenius action on the class set involves inversion, and short orbits do not yield the norm bound on page 12.}
+\pg{14\quad Lifting the alternating square}
+Use the unique monic lifts of the chosen factors dividing $H$ over $\zz_p$. Their roots are in the corresponding unramified extensions. Form the alternating sum with the actual Frobenius automorphism, which acts by $p$-th powers on residues. For general lifts the ordinary $p$-th power map does not serve this purpose.
+
+In degree two the alternating square is the discriminant. In degree four let the Frobenius cycle be $x_0,x_1,x_2,x_3$ for
+\[
+                      X^4+aX^3+bX^2+cX+d .
+\]
+Of the three pairings only the opposite pairing is fixed. The three values of the sum of the two products are distinct modulo $p$ because their differences factor into differences of distinct roots. The fixed one $z=x_0x_2+x_1x_3$ is the unique $\zz_p$ root of
+\[
+          Z^3-bZ^2+(ac-4d)Z+4bd-a^2d-c^2=0,
+\]
+as follows by expanding the three elementary symmetric functions. Thus the square of the alternating sum is $a^2-4(b-z)$.
+
+\hd{The inverses split at the second digit}
+Write $s_j$ for the inverse square for the selected degree-$j$ factor. Solving the polynomial congruences digit by digit gives
+\[
+\begin{array}{c|rrrrr}
+ \text{modulus}&p&p^2&p^3&p^4&p^5\\\hline
+ s_2&3&823&64701&1925568&41486222\\
+ s_4&3&946&7670&1110406&26542255
+\end{array}
+\]
+These are canonical values for the two selected Frobenius cycles. A lift of the residue field chosen independently of $H$ would not determine the same numbers.
+
+For clarity, these two lifts belong to $\zz_p$. An alternating sum itself changes sign under Frobenius, so it belongs to the trace-zero line over $\Q_p$ in the unramified quadratic field.
+\pg{15\quad Three local quadratic extensions}
+\chapnav{15}{15   The three local fields}%
+A second formula uses the whole class group. For $3\nmid N$ with $41\mid N$, page 18 proves $T_N=C_N\sqrt{M}$ with $C_N\in\Q_{>0}$. The inverse after this normalization has square
+\[
+         s(N)=\left(\frac{C_N}{T_N}\right)^2
+         =\frac{3}{2N^2+1}=3\,\frac{4\alpha_N-1}{12\alpha_N+1}.
+\]
+In particular $s(41)=1/1121\equiv3\bmod p^2$. The last expression follows by substitution from the measured coefficient. The normalization explicitly removes the rational coefficient of a known quadratic radical.
+
+Ask whether the other squared values $s$ can be obtained from this rational function on a $p$-adic neighbourhood of $N=0$. For any $s\equiv3$ the inverse equation is
+\[
+                 X^2=I(s):=\frac{3-s}{2s}.
+\]
+The direct square roots $\sqrt s$ all generate $\Q_p(\sqrt3)$ as $3$ is nonsquare. The inverse equation is sensitive to the next digit.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+$s$&$s\bmod p^2$&$I(s)/p\bmod p$&Field of $X$\\
+\midrule
+$A^2$&1438&1&$\Q_p(\sqrt{41})$\\
+$e$&1151&9&$\Q_p(\sqrt{41})$\\
+$64T^2$&331&26&$\Q_p(\sqrt{123})$\\
+$s_4$&946&3&$\Q_p(\sqrt{123})$\\
+$s_2$&823&24&$\Q_p(\sqrt{123})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each inverse in the table has odd valuation. None is a square in $\Q_p$. The coordinate $X$ here is an algebraic parameter, with no interpretation as a fractional number of spins.
+\pg{16\quad The first digit of a quotient}
+For $s=3+ap$ the middle entry on page 15 is $-a/6$. A unit is a square in $\Q_p$ precisely when its residue is a square. To see sufficiency, lift by one digit at a time using the unit derivative $2z$ at either root. Hence the square classes are represented by $1,3,p,3p$. The last three give all quadratic fields over $\Q_p$, since every quadratic polynomial can be completed to a square.
+
+The ratios of inverse coordinates in each of the two groups of the table now exist over $\Q_p$. The following choices have residues as displayed:
+\[
+ \sigma=\sqrt{\frac{I(e)}{I(A^2)}}\equiv3,\qquad
+ \sqrt{\frac{I(s_2)}{I(s_4)}}\equiv7,\qquad
+ \sqrt{\frac{I(64T^2)}{I(s_4)}}\equiv6.
+\]
+Indeed $24/3\equiv7^2$ and $26/3\equiv6^2$. For the first of them $256(3-e)=287=7p$, so
+\[
+    \sigma^2=\frac{7A^2}{481((3-A^2)/p)},\qquad
+    \boxed{\sigma\equiv1602\equiv3-2p\bmod p^2.}
+\]
+Here the signed value 1602 is the least nonnegative residue. The underlying integer $C$ on page 4 gives $A^2\equiv24972\bmod p^3$. Substitution verifies the displayed digit and fixes the sign.
+
+For comparison, the measured inverse always gives $I(s(N))=N^2$. Thus the rational, unramified quadratic and two ramified quadratic behaviours can all be seen with the chosen formulas. The distinction depends on which coordinate is to be reconstructed.
+\pg{17\quad Test against the two zero branches}
+Write $m=r+p(1+2J)$ and deform the nonlinear coefficient of Part XVI to $1+pV$. In the two exceptional ordinary residues the root condition is $J=\tau_r(V)$. We use its coefficientwise expansions in the ring of restricted integral power series:
+\[
+\begin{aligned}
+ \tau_{22}&\equiv32+3V+p(3+36V^2),\\
+ \tau_{38}&\equiv22+3V+p(39+5V+13V^2)
+ \qquad\pmod{p^2}.
+\end{aligned}
+\]
+These are inputs from \file{../finite/sixteenth/slopes41.md}. For each of the two branches
+\[
+    \frac{\tau'_r(V)-3}{p}\equiv
+      \begin{cases}72V,&r=22,\\5+26V,&r=38.\end{cases}
+\]
+Both are bijective isometries of $\zz_p$. In fact a restricted integral series congruent coefficientwise to a linear polynomial with unit slope preserves every distance by factoring a difference. Each next digit is determined uniquely by the slope modulo $p$.
+
+There is therefore precisely one point on each branch with tangent slope $\sigma$. The points are
+\[
+       V_{22}\equiv33,\qquad V_{38}\equiv36,
+\]
+by solving the two linear equations with target $-2$. Neither is the original point $V=0$. In fact the argument works for every target in $3+p\zz_p$. The existence of such points alone places no arithmetic constraint on the zeros at $V=0$.
+
+\boxline{The slope comparison tests a proposed interpretation. It does not explain the two first slopes by CM, nor does it prove nonvanishing of $L_m(1)$. In this paper $m$ indexes the bracket. It is independent of the block size $N$ used to select an order.}
+\pg{18\quad The genus character for a variable order}
+\chapnav{18}{18   Varying the order in a fixed field}%
+\begin{prop}
+Suppose $3\nmid N$ and $\pfrac{D_N}{41}=1$. Then $M=(2N^2+1)/3$ is a nonsquare and $T_N=C_N\sqrt M$ with $C_N\in\Q_{>0}$.
+\end{prop}
+Since $-3$ is a nonsquare modulo 41, the hypotheses make $M$ a nonsquare there. Ideals can be represented prime to $3D_N$, for instance by the leading coefficient of an equivalent form prime to this finite set. Primitivity gives a nonvanishing vector at each prime. Combine the vectors by the Chinese remainder theorem, taking a primitive integral lift by first choosing a nonzero first coordinate and then avoiding its other prime divisors in the second.
+
+For two representatives prime to 3 in the same class, their local ratio is generated by a unit in $\Oo_N\otimes\zz_3$. The norm of $u+v\theta_N$ is congruent to $(u-v)^2\bmod3$. It follows that $\chi$ is well defined and multiplicative. Its value on a prime over 41 is $-1$.
+
+Put $K=\Q(\sqrt{D_N})$. In the compositum of the ring class field and $K(\sqrt{-3})$, Frobenius at every prime $\mathfrak l$ of $K$ away from $3D_N$ acts on $T_N$ by the scalar $\chi(\mathfrak l)$. This is the class translation on page 4. It acts on $\sqrt{-3}$ by the same scalar, by its action on the cube roots of unity. Thus it fixes $T_N/\sqrt M$, as $\sqrt{D_N}\in K$. By Chebotarev over $K$ the quotient lies in $K$. Complex conjugation inverts classes and leaves $\chi$ invariant, so the quotient is rational. The sign follows next.
+\pg{19\quad Dominance and increasing precision}
+Write $R=\pi\sqrt{|D_N|}$. For each reduced primitive form,
+\[
+           |q|=\exp(-R/a)\le \exp(-\pi\sqrt3)<1/200 .
+\]
+The estimate on page 23 gives $|j-q^{-1}|<10^{10}$. Only the principal class has $a=1$, with $q^{-1}=-\exp R$. All other terms have modulus at most $\exp(R/2)+10^{10}$. Counting possible $a$ and $b$ gives at most $|D_N|$ forms. For the hypotheses on page 18 we have $N\ge17$, $|D_N|\ge579$ and
+\[
+ \exp R>10^{10}+|D_N|\big(\exp(R/2)+10^{10}\big).
+\]
+Indeed $R>75$ and $|D_N|<R^2$, so the inequality already follows from $\exp(R/2)>4R^2$ and $\exp(R/2)>10^{10}$. This proves $T_N>0$.
+
+If $41\mid N$, $D_N\equiv-1$ gives splitting. Let $v=\vp(N)\ge1$ and $3\nmid N$. We obtain the exact error
+\[
+       s(N)-3=\frac{-6N^2}{2N^2+1},\qquad
+       \boxed{\vp(s(N)-3)=2v.}
+\]
+Consequently, over the real field $\Q(\sqrt M)$ the polynomial norm of $1+tC_N/T_N$ is $1-s(N)t^2$, agreeing with $1-3t^2$ to exactly $2v$ digits. Meanwhile the common degree of the irreducible factors of $H_{D_N}\bmod41$ grows at least as $\log_{41}P(N)$ by page 12. Thus higher normalized precision can accompany ever longer orbits.
+\pg{20\quad Holding the imaginary field fixed}
+
+We give two complete families. Take $b=17$ or $41$ and $M_b=(2b^2+1)/3$, equal to 193 or 1121 respectively. These are squarefree, and $-3M_b$ is fundamental in each case.
+
+\begin{theorem}
+All block sizes with $\Q(\sqrt{D_N})=\Q(\sqrt{-3M_b})$ are given by
+\[
+ N_j\sqrt2+y_j\sqrt{3M_b}=(b\sqrt2+\sqrt{3M_b})^j,
+          \qquad j>0,\quad j\equiv1\bmod8.
+\]
+Here $D_{N_j}=-3M_b y_j^2$, and $y_j$ is the conductor.
+\end{theorem}
+
+Indeed equality of the fields gives $2N^2+1=3M_b y^2$ with integral $y>0$. Put $D=6M_b=4b^2+2$. Divide $2N+y\sqrt D$ by $2b+\sqrt D$ to obtain an element of $\zz[\sqrt D]$ of norm one. Integrality follows by multiplying by $(\sqrt D-2b)/2$. Its positive units of norm one are generated by
+\[
+             \epsilon=4b^2+1+2b\sqrt D=(b\sqrt2+\sqrt{3M_b})^2.
+\]
+For a unit $U+V\sqrt D>1$ of norm one, $U\ge2bV+1$ and $V\ge1$. Hence $4bV\le2V^2$ and $V\ge2b$, with equality for $\epsilon$. Dividing by powers of the least such unit proves generation. Negative powers in the quotient give $N<0$. This gives the positive odd powers in the theorem.
+
+Increasing $j$ by two replaces $(N,y)$ by
+\[
+     \big((4b^2+1)N+6bM_b y,\ 4bN+(4b^2+1)y\big).
+\]
+Induction gives $y_j\equiv1,\ N_j\equiv j\bmod8$, and $3\nmid N_j$. The block condition therefore selects exactly the displayed exponents.
+\pg{21\quad The two fields behave differently at 41}
+
+Use the notation of page 20. Write $V_j=N_j\sqrt2+y_j\sqrt{3M_b}$ on this page only. Its inverse is $-N_j\sqrt2+y_j\sqrt{3M_b}$, giving
+\[
+ \epsilon^j=V_j^2,\qquad
+ 2N_j\sqrt2=V_j-V_j^{-1},\quad
+ 2y_j\sqrt{3M_b}=V_j+V_j^{-1}.
+\]
+For $b=17$ the order of $\epsilon$ modulo 41 is 20, by powering in $\Ff_{41}[u]/(u^2-1158)$. Thus no odd $j$ gives $\epsilon^j=1$ or $-1$. Both $N_j,y_j$ are units at 41. Equality $N_j^2\equiv2$ is equivalent to $\epsilon^j+\epsilon^{-j}=\epsilon+\epsilon^{-1}$ after reduction. Work in an algebraic closure and choose any square root of $1158$. The two choices give inverses of the same order. The equality holds precisely when $j\equiv\pm1\bmod20$.
+
+For $b=41$ the element $\epsilon-1=4b^2+2b\sqrt D$ has valuation one at either choice of the square root, as $D\equiv2$. Thus
+\[
+ \boxed{\vp(N_j)=1+\vp(j),\qquad \vp(y_j)=0.}
+\]
+Indeed $\vp(\epsilon^j-1)=1+\vp(j)$ and $\epsilon^j+1$ is a unit. Taking $j=p^a$ gives admissible sizes of precision $2a+2$ in the same imaginary field. Moreover $y_j\mid y_{j l}$ for odd $l$ by expanding $V_j^l$. Hence these conductors define nested orders. In every case the split prime remains away from the conductor.
+\pg{22\quad An obstruction and one exact test value}
+
+No order in the trace-one family can have $M=481y^2$ with rational $y$ and $M$ a positive integer. The squarefreeness of 481 would make $y$ integral. But $2N^2+1=3\cdot481 y^2$ would require $-2$ to be a square modulo 13, which it is not. Thus the equality of the two real quadratic fields needed to realize the radical $\sqrt{481}$ as this genus character cannot be achieved just by changing $N$.
+
+For $41\mid N$ and $3\nmid N$ compare the actual normalized polynomial and the selected norm:
+\[
+ \frac{L_3(t)}{3072}-(1-s(N)t^2)
+    =\frac{41}{16}t(3t-2)-\frac{6N^2}{2N^2+1}t^2 .
+\]
+At $t=1$ the error has valuation one. At $t=2/3$, $L_3(2/3)=-1024$ and the error has valuation $2\vp(N)$. For fixed $t\in\Q_p$ the difference tends to zero as $\vp(N)\to\infty$ precisely for $t=0,2/3$. The polynomial identity as a whole fails already at the linear coefficient modulo $41^2$.
+
+The entire normalized polynomial does admit a local norm description after two changes. Restore the trace term $1-xt$ and rescale the radical by a unit $z$ with $z^2=eM$. This unit exists since $eM\equiv1$. Then
+\[
+  \frac{L_3(t)}{3072}
+     =\nm_{\Q_p(\sqrt M)/\Q_p}\left(1-xt+zt\,C_N/T_N\right).
+\]
+This uses $e$ as input. Part XVI gives the independent classification with $m$ varying. The obstruction at 13 here is a direct test for this particular family of spin sizes.
+\pg{23\quad Certification of the complex values}
+\chapnav{23}{23   Proof of the finite data}%
+We use integer enclosures for five discriminants in this paper. The integer for the much larger $-32231$ is imported separately from Part XV. For $|q|<1$ put
+\[
+ W(q)=q j(q)=E_4(q)^3\prod_{n\ge1}(1-q^n)^{-24}.
+\]
+On the circle of radius $r=1/8$,
+\[
+ |E_4|\le1+\frac{240}{1-r}\sum_{d\ge1}d^3 r^d
+       =1+\frac{240r(1+4r+r^2)}{(1-r)^5}<100.
+\]
+The logarithm of the absolute product is at most $24r/(1-r)^2<4$. Thus $|W|<10^9$ is more than sufficient. Cauchy's estimate gives $|[q^j]W|\le10^9\,8^j$ and
+\[
+ |W(q)-W_{\le400}(q)|\le
+       10^9\,\frac{25^{-401}}{1-1/25}\qquad(|q|\le1/200).
+\]
+Dropping only the constant term similarly gives $|j(q)-q^{-1}|<10^{10}$. These bounds apply to every reduced form.
+
+For the product alone, logarithmic differentiation gives $h_0=1$,
+\[
+              n h_n=24\sum_{d=1}^n\sigma_1(d)h_{n-d}.
+\]
+A sieve computes $\sigma_1$ and $\sigma_3$ up to 400. We divide exactly, cube the series $1+240\sum \sigma_3(n) q^n$, then multiply by the series for $h$. This is the only expansion in $q$ used to reconstruct the five class polynomials.
+\pg{24\quad From enclosures to equalities}
+For $S=10^{550}$, a triple $(x,y,r)$ encloses the complex numbers whose distance from $(x+\iii y)/S$ in the sum of absolute coordinates is at most $r/S$. This norm is submultiplicative. Rounding both coordinates down costs at most two units. Multiplication of centres propagates the radius as
+\[
+ r_{\rm new}=2+\left\lceil
+      \frac{(|x|+|y|)r'+(|x'|+|y'|)r+rr'}S\right\rceil .
+\]
+All bounds on complex moduli are doubled when passed to this norm.
+
+Compute $\pi=16\arctan(1/5)-4\arctan(1/239)$ using 401 terms of each alternating series. Each rounded term costs one unit and each final remainder at most one. For each reduced form $[a,b,c]$, enclose
+\[
+                 \beta=\pi(\sqrt{|D|}+\iii b)/a,\qquad q=\exp(-\beta)
+\]
+by an integer square root, division and multiplication. For either sign divide the exponent by 2048 and check that the resulting norm is below $1/5$. The exponential series through degree 321 has tail bounded by
+$2/(5^{322}322!)<1/S$. Square eleven times. Evaluate $W_{\le400}$ by Horner's rule and multiply the widened value by $\exp(\beta)$.
+
+The coefficients of $H_D$ are rational integers by complex multiplication. Each real character sum has an integral square since class translation acts through signs, complex conjugation fixes the sum and the summands are algebraic integers. For each reconstructed integer the program checks radius less than $1/2$ in ordinary units and containment of the asserted integer. It checks signs of the sums independently before taking square roots.
+\pg{25\quad Three characters at $N=41$}
+Here $P=841$, $D=-3363$. Write $g$ for the class of $(11,\theta-3)$ and $b$ for that of $(29,\theta)$. Since $\theta$ has norm $29^2$ and is primitive at 29, $b^2=1$. The code checks the 16 distinct classes $g^l b^u$, $0\le l<8$, $0\le u<2$, and $g^8=1$. Thus the group is $C_8\times C_2$. Its prime of residue 5 at 41 has class $g^2 b$.
+
+For these checks, lift a selected root $r$ of $X^2-X+841$ to each prime power and combine coprime roots by the Chinese remainder theorem. For modulus $a$ reduce the form $[a,1-2r,((1-2r)^2-D)/(4a)]$ by translation and interchange. This convention gives the lattice spanned by $a,\theta-(1-r)$, indexing the inverse class. Simultaneous inversion preserves every identity tested here and fixes all the quadratic characters.
+\[
+  T_{v,w}=-\sum_{l,u}(-1)^{vl+wu} j(g^l b^u)=B_{v,w}\sqrt{d_{v,w}} .
+\]
+The integer certificate gives
+\[
+\begin{array}{cc|rrr}
+ v&w&d_{v,w}&B_{v,w}\bmod41&T_{v,w}^2\bmod41\\\hline
+ 0&1&177&11&15\\
+ 1&1&1121&20&24\\
+ 1&0&57&22&36
+\end{array}
+\]
+Both 11 and 29 are $2\bmod3$, so the middle row gives $T_{41}$. Its actual square is $24\bmod41$, whereas its normalized inverse square is $3\bmod41^2$.
+\pg{26\quad Reproduction and sources}
+\hd{Computations}
+Run \file{python -B orbits.py} in this directory and compare with \file{orbits.txt}. The code uses only the standard library. For each monic factor lift it solves for the next digits by reducing the remainder of the class polynomial. Changing one coefficient by $p^j$ gives the corresponding column of the linearization modulo $p^{j+1}$. Coprimality guarantees invertibility. Every lifted remainder is checked again.
+
+\hd{Inputs in this project}
+See \file{../../ORIGINS.md} for Yuta Shibahara's questions on $L_3=1728$ and CM, on the moment cubic and the Ising mean field, on the cubic discrepancy and the two adjacent curves, and on the exceptional choice $m_{41}=2$ and imaginary quadratic fields.
+\begin{itemize}
+ \item \file{ordering.tex}, pp.~2--8, for the finite spin comparison.
+ \item \file{../finite/cm_modes/cm_modes.tex}, pp.~2--7, for the Fourier coefficient. Its value is also recalculated here.
+ \item \file{../finite/fifteenth/} for the discriminant selection, the signed sum in \file{orbit41.md} and the coefficient $C$ in \file{genus41.txt}.
+ \item \file{../finite/sixteenth/} for the determinant and the two analytic branches in \file{norms.md} and \file{slopes41.md}.
+\end{itemize}
+\hd{Classical results}
+\reference{https://arxiv.org/pdf/2301.11169}{Cremona and Sutherland, \S\S2.2--2.4 and Proposition 4, for class translation, orbit lengths and separability at a split prime.}
+\reference{https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec_s_21.pdf}{Sutherland, MIT 18.783, Lecture 21, for ring class fields and class polynomials.}
+\reference{https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf}{Sutherland, MIT 18.785, Lecture 28, for the Chebotarev density theorem.}
+These are joint research calculations by Yuta Shibahara and AI, without formal verification or peer review.
+\end{document}

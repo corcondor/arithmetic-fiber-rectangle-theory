@@ -6,6 +6,7 @@
 
 | 読みたいところ | 英文原稿 | ソース |
 | --- | --- | --- |
+| [8 項と 242 項の CM 和](ordering/orbits.md) | [第 16 稿の固有値と 41 進精度](ordering/orbits.pdf) | [TeX](ordering/orbits.tex) |
 | [二系のエネルギーの交点と 41](ordering/README.md) | [弱磁場の交点と 4 行の符号](ordering/ordering.pdf) | [TeX](ordering/ordering.tex) |
 | [完全二部グラフと必要な相関](../hamilton/marginals/README.md) | [全ての長さの境界と測定回数](../hamilton/marginals/marginals.pdf) | [TeX](../hamilton/marginals/marginals.tex) |
 | [観測するスピンの個数と時間発展](coherence/README.md) | [時間の次数・測定・純度と復元](coherence/coherence.pdf) | [TeX](coherence/coherence.tex) |
