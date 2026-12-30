@@ -13,6 +13,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[二つの CM 点と理想気体](core/finite/cm_modes/README.md)は `python -B check.py --cm-modes` で 8 件を再計算します。Python 3.10 以上の標準ライブラリを使い、CM のトレース、整数格子、熱平均、中央値、ランダムウォークなどを検査します。検算の範囲と精度は [英文証明 83 頁以降](core/finite/cm_modes/cm_modes.pdf#page=83)にあります。
+
 [完全二部グラフと必要な相関](hamilton/marginals/README.md)は `python -B check.py --marginals` を実行します。Python 3.10 以上と SymPy を使い、5行6列の全件照合、Hahn 多項式の恒等式と局所場の分布を検算します。
 
 [時間発展と最適な観測](core/coherence/README.md)は `python -B check.py --coherence` を実行します。Python 標準ライブラリだけで、13スピンの全配置とパウリ積、準備と読み方ごとの成功率、4〜16行の最高次指標を調べます。

@@ -1,0 +1,2357 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Two CM values and a Bose spectrum}
+\newcommand{\longtitle}{Why does 41 occur in the Fourier limit?}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={Why does 41 occur in the Fourier limit?},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}MODULAR FORMS AND PHYSICS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.112}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\uu}{u_{\rm A}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\atanh}{arctanh}
+\DeclareMathOperator{\sign}{sgn}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dg}{\delta}
+\newcommand{\dd}{\Delta}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\ts}{\tau}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\bk}[1]{\langle#1\rangle}
+\newcommand{\ex}{\mathrm e}
+\newcommand{\id}{\mathbf1}
+\newcommand{\ch}{\mathcal E}
+\newcommand{\op}{\mathcal O}
+\newcommand{\herm}{\mathrm h}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\iii}{\mathrm i}
+\newcommand{\pmom}{\mathcal M}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\wh}{\widehat}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\mK}{\mathfrak k}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\logg}{\operatorname{log}}
+\newcommand{\tco}{\mathcal T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\rw}{\mathcal W}
+\newcommand{\vS}{V_{\square}}
+\newcommand{\vT}{V_{\triangle}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\HHr}{\mathcal H_r}
+\newcommand{\rR}{\mathcal R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\qh}{q_{\rm H}}
+\newcommand{\bh}{\beta_{\rm H}}
+\newcommand{\Te}{\mathcal E}
+\newcommand{\OQ}{\mathscr O}
+\newcommand{\Delt}{\Delta}
+\newcommand{\hX}{\mathsf X}
+\newcommand{\az}{\mathsf A}
+\newcommand{\Ps}{\Psi}
+\newcommand{\Jp}{\mathrm J}
+\newcommand{\Gm}{\mathrm G}
+\newcommand{\ssq}{{\square}}
+\newcommand{\str}{{\triangle}}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\begin{document}
+
+\chapnav{1}{01   The exceptional primes 41 and 31}%
+\intro{At the square lattice the first Fourier coefficient is $1728-744=24\cdot41$. Part XIII doubled the index at 41. Part XIV proved convergence without doubling. We compute the associated trace of 20 singular moduli, and remove the valuation loss by combining two elliptic points. The smallest positive integral spectrum in this construction has a critical inverse temperature of $2\pi$.}
+{\sffamily\small\color{dimc}Original questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+
+\hd{1\quad A question about two quadratic fields}
+
+Shibahara proposed investigating $L_3=1728$ via complex multiplication, the moment cubic via elliptic curves and the Ising mean field, and the discrepancy $-6912$ via both adjacent elliptic curves. After the Fourier limit in Part XIII, he asked what the exceptional index $m_{41}=2$ has to do with imaginary quadratic fields. We distinguish two answers.
+
+\begin{center}
+\begin{tikzpicture}[font=\small\sffamily]
+\node[fill=pale,rounded corners=3pt,minimum width=48mm,minimum height=9mm] (c) at (0,0) {$41=(1728-744)/24$};
+\node[draw=jade,rounded corners=3pt,align=center,minimum width=62mm,minimum height=15mm] (a) at (-3.55,-1.9) {$\Q(\iii)$\\ $41=5^2+4^2$};
+\node[draw=rust,rounded corners=3pt,align=center,minimum width=62mm,minimum height=15mm] (b) at (3.55,-1.9) {$\Q(\sqrt{-163})$\\ $1-4\cdot41=-163$};
+\draw[->,thick,jade] (c) -- (a);
+\draw[->,thick,rust] (c) -- (b);
+\node[text=jade] at (-3.55,-3.03) {Sublattices of the square lattice};
+\node[text=rust] at (3.55,-3.03) {Norm with prescribed trace one};
+\end{tikzpicture}
+\end{center}
+
+The field on the left enters the Fourier coefficient itself. The field on the right answers a further question with an explicit trace condition. We classify the overlap. The class number of $-163$ is not needed to prove the Fourier limit.
+
+\hd{Reading guide}
+\begin{tabular}{@{}ll@{}}
+\chapgo{1}{1--7\quad The two quadratic fields}&\chapgo{8}{8--12\quad The minimum spectrum}\\
+\chapgo{13}{13--18\quad The original bracket}&\chapgo{19}{19--29\quad The thermal measurement}\\
+\chapgo{30}{30--50\quad Which spectra occur?}&\chapgo{51}{51--63\quad Random arithmetic}\\
+\chapgo{64}{64--70\quad Why 1728 and 41 recur}&\chapgo{71}{71--82\quad Two walks in one gas}\\
+\chapgo{83}{83--85\quad Reproduction}&\chapgo{86}{86--87\quad Sources}
+\end{tabular}
+
+These are constructions and proofs in specified models. We claim neither a physical realization nor nonvanishing of the original word at every depth.
+\pg{2\quad The index need not be doubled}
+
+Use $q=\ex^{2\pi\iii\tau}$, $\Theta=q\,d/dq$, the normalized Eisenstein series $E_k$, $\Delta=(E_4^3-E_6^2)/1728$, and $j=E_4^3/\Delta$. Put
+\[
+ V_c=-\frac{\Theta j}{j-c},\qquad v_n(c)=[q^n]V_c,\qquad
+ \vS=V_{1728}=\frac{E_4^2}{E_6},\quad \vT=V_0=\frac{E_6}{E_4}.
+\]
+Here $\Theta j=-jE_6/E_4$. Write $v_n=v_n(1728)$, $u_n=v_n(0)$.
+
+\begin{theorem}
+For every prime $p$ and integer $a\ge0$,
+\[
+ \boxed{\nu_p(v_{p^a})=\nu_p(984),\qquad
+ \nu_p(u_{p^a})=\nu_p(744).} \tag{1}
+\]
+At $p=41$ the first formula costs exactly one digit of precision. At $31$ the second formula does the same.
+\end{theorem}
+
+\textit{Proof.} For integral $c$, write $q(j-c)=\prod_{d\ge1}(1-q^d)^{b_d}$ with integral $b_d$, recursively removing the first nonconstant term. Logarithmic differentiation gives $v_n(c)=\sum_{d\mid n} d b_d$ for $n>0$. In particular
+\[
+ v_{p^a n}(c)\equiv v_{p^{a-1}n}(c)\pmod {p^a},\quad a\ge1 .
+\]
+The coefficients $v_n/24,u_n/24$ for $n>0$ also have this property, by the integral products proved on page 9. Their first terms are $41,-31$. It remains to examine just two primes. Integer series division yields
+\[
+ \begin{array}{c|rrr}
+ (c,p)&v_1(c)&v_2(c)\bmod p&v_p(c)\bmod p^2\\ \hline
+ (1728,41)&984&37&287=7\cdot41\\
+ (0,31)&-744&25&434=14\cdot31 .
+ \end{array}
+\]
+These residues persist modulo $p^2$ for every $a\ge1$, proving (1). The computation uses $E_4^2=E_8$, $[q^k]E_8=480\sigma_7(k)$ and the elementary quotient recursion on page 83. \hfill$\square$
+
+The unit choice $m_{41}=2$ in Part XIII remains valid. With $m_{41}=1$ the denominator has bounded valuation, which is sufficient for convergence.
+\pg{3\quad The first unit for an arbitrary integer pole}
+
+The exceptional index is an arithmetic property of a coefficient, which can be tested even when the pole has no CM interpretation. For a prime $p\ge5$ and an integer $c$ let
+\[
+ m(p,c)=\min\{m\ge1:p\nmid v_{mp^a}(c)\text{ for every } a\ge0\}.
+\]
+By page 2 this is the first index with a nonzero coefficient modulo $p$.
+
+\begin{prop}
+For $z=c-744$ one has
+\[
+ m(p,c)=
+ \begin{cases}
+ 1 & p\nmid z,\\
+ 2 & p\mid z,\ p\ne1823,\\
+ 3 & p\mid z,\ p=1823 .
+ \end{cases} \tag{2}
+\]
+For rational singular moduli only the first two cases occur.
+\end{prop}
+
+Indeed $q(j-c)=1-zq+196884q^2+21493760q^3+\cdots$ gives
+\[
+ v_1(c)=z,\quad v_2(c)=z^2-393768,\quad
+ v_3(c)=z^3-3\cdot196884z-3\cdot21493760.
+\]
+Now $393768=216\cdot1823$, with $1823$ prime, and $3\cdot21493760\equiv1770\bmod1823$. None of the thirteen values on page 6 is congruent to 744 modulo 1823.
+
+\hd{A stronger local invariance}
+For $p\mid c-c'$ and $n\ge1$,
+\[
+ \boxed{v_n(c)-v_n(c')\equiv0\pmod {p^{1+\nu_p(n)}}.} \tag{3}
+\]
+In fact $V_c-V_{c'}=-\Theta\log(1-(c-c')/(j-c'))$. In its logarithm the $k$th summand has valuation at least $k-\nu_p(k)\ge1$. The derivative contributes $n$ to the $n$th coefficient.
+
+Thus the one-digit loss persists for \emph{every} lift $c\equiv744\bmod41$ along $41^a$, $a\ge1$. There is an identical statement at 31. There are infinitely many such integers and only thirteen rational singular moduli. A CM hypothesis cannot be inferred from this valuation.
+\pg{4\quad How a Fourier coefficient counts CM lattices}
+
+Write $J=j-744$. The Faber polynomial identity gives, for $c=j(\tau)$,
+\[
+ \boxed{\displaystyle v_n(c)=
+ \sum_{\substack{ad=n\\a,d>0}}\ \sum_{0\le b<d}
+ J\left(\frac{a\tau+b}{d}\right).} \tag{4}
+\]
+This is the classical weight-zero Hecke identity, in a normalization with no factor $1/n$. We give the argument to specify multiplicities. See the sources on page 86.
+
+\hd{The principal part}
+Let $t=\ex^{2\pi\iii\tau}$, and write $j(q)=q^{-1}+744+\sum_{k\ge1}a_k q^k$ when using a Fourier variable as argument. Then
+\begin{align*}
+ -\log(q(j(q)-j(t)))&=\sum_{n\ge1}v_n(j(t))q^n/n,\\
+ q(j(q)-j(t))&=(1-q/t)
+ \left(1-\sum_{k\ge1}a_k\sum_{h=0}^{k-1}q^{k-h}t^{h+1}\right).
+\end{align*}
+In the second factor every nonconstant term has positive $t$-order. Thus $v_n(j(t))=t^{-n}+O(t)$ and is a polynomial in $j(t)$.
+
+\hd{The lattice sum}
+Every sublattice of $\zz+\zz\tau$ of index $n$ has a unique basis of the indicated triangular form $d,b+a\tau$. A change of ambient basis permutes the sublattices up to homothety, so the right side of (4) is modular. Only $d=1$ contributes to its principal part, as the negative power sums to zero over $b$ for $d>1$. Both sides are holomorphic in the upper half-plane. Their difference is holomorphic on the compact modular curve and vanishes at its cusp.
+
+Formula (4) includes all sublattices, even the noncyclic quotients at prime powers. This convention will matter for the second difference of the traces.
+\pg{5\quad The square and the hexagonal lattices}
+
+Let $\rho=\exp(2\pi\iii/3)$. Take the two Euclidean rings and the split primes
+\[
+\begin{array}{c|rrrrc}
+ O&D&c&p&e=|O^\times|/2&\text{element of norm }p\\\hline
+ \zz[\iii]&-4&1728&41&2&5+4\iii\\
+ \zz[\rho]&-3&0&31&3&6+\rho .
+\end{array}
+\]
+Write $T_b$ for the sum of $j-744$ over primitive classes of discriminant $Dp^{2b}$, each counted once. With $t_a=v_{p^a}(c)$ we have
+\[
+ t_a=(a+1)t_0+e\sum_{b=1}^a(a-b+1)T_b . \tag{5}
+\]
+The first row is the formula of Part XIV. Here is a common proof.
+
+\hd{Multiplicity}
+Given a sublattice $M$ of index $p^a$, write $OM=\gamma O$ and $M'=\gamma^{-1}M$. Say $[O:M']=p^b$. There are $a-b+1$ choices for the ideal $\gamma O$ by splitting. If $b=0$ the lattice $M'$ is $O$.
+
+If $b>0$, work at $p$ in $O_p=\zz_p^2$. Both projections of $M'_p$ are onto by saturation. Its reduction contains a vector with both entries units, since two proper subspaces cannot cover a vector space. After dividing by such a vector the lattice contains $(1,1)$ and has index $p^b$, so is precisely $\zz_p+p^b O_p$. Away from $p$ it is the full order. Its multiplier ring is therefore $\zz+p^b O$.
+
+Conversely a lattice of that multiplier ring can be scaled into $O$ with $O$-span $O$, by principality. The same argument determines the index. Two such representatives are homothetic precisely up to a unit of $O$. Their stabilizer is $\{\pm1\}$, giving the factor $e$ in (5). In particular there are $(p-1)/e$ classes for $b=1$, namely 20 and 10.
+\pg{6\quad A finite classification with a trace-one condition}
+
+For a negative order discriminant $D$ let $h(D)$ be the class number and write $j_D$ for the singular modulus when $h(D)=1$.
+\begin{theorem}
+For $p\ge5$ prime the conditions
+\[
+ h(D)=h(1-4p)=1,\qquad p\mid j_D-744
+\]
+hold precisely for
+\[
+ \boxed{(p,D)=(5,-19),\ (7,-12),\ (41,-4).} \tag{6}
+\]
+Only the last pair gives different quadratic fields for the two orders.
+\end{theorem}
+The class-number-one theorem for orders gives the following list. The last five entries per row are the residues of $j_D-744$.
+\begin{center}
+\small
+\begin{tabular}{rr|rrrrr}
+\toprule
+$D$&$j_D$&5&7&11&17&41\\\midrule
+-3&0&1&5&4&4&35\\
+-4&1728&4&4&5&15&\bfseries 0\\
+-7&-3375&1&4&6&12&22\\
+-8&8000&1&4&7&14&40\\
+-11&-32768&3&4&5&12&26\\
+-12&54000&1&\bfseries 0&5&12&38\\
+-16&287496&2&4&4&13&39\\
+-19&-884736&\bfseries 0&6&9&16&38\\
+-27&-12288000&1&1&5&12&22\\
+-28&16581375&1&4&1&4&26\\
+-43&-884736000&1&4&10&2&1\\
+-67&-147197952000&1&4&4&7&26\\
+-163&-262537412640768000&1&4&5&12&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $1-4p$ on this list forces precisely the five column primes. For $p=7$ the two discriminants $-12,-27$ both give $\Q(\sqrt{-3})$. Omitting nonmaximal orders would miss this case. The order of discriminant $-123$ associated with 31 has class number two, as is seen from the reduced forms $[1,1,31]$ and $[3,3,11]$.
+\pg{7\quad The norm 41 and the trace at conductor 41}
+
+An algebraic integer of trace one and norm $p$ generates an order of discriminant $1-4p$. For $p=41$ put
+\[
+ \omega=(1+\sqrt{-163})/2,\qquad
+ N(n+\omega)=n^2+n+41 .
+\]
+This explains the additional condition in (6). It is motivated by Euler's polynomial. In this field every ideal is principal. A nonreal algebraic integer has norm at least $163/4$, hence at least 41. No prime below 41 can split or ramify. An inert prime cannot divide the norm of $n+\omega$, since it would divide $n+\omega$ in the ring and its second coordinate is one. For $0\le n\le39$ the norm is less than $41^2$, so it is prime.
+
+But $j_{-163}\equiv10\bmod41$ and $744\equiv1728\equiv6\bmod41$. It is the square lattice that accounts for the Fourier anomaly. The field of the separate quadratic character in Part XIV has discriminant $-32231$. These are three distinct roles.
+
+\hd{Two cancellations in the traces}
+The computations on pages 2 and 83 give
+\[
+\begin{array}{c|rrrr}
+ (D,p)&t_1\bmod p^3&t_2\bmod p^3&T_1/p^2\bmod p&T_2/p\bmod p\\\hline
+ (-4,41)&52398&33907&15&-12\\
+ (-3,31)&2356&6200&22&8
+\end{array}
+\]
+Indeed $eT_1=t_1-2t_0$ and $eT_b=t_b-2t_{b-1}+t_{b-2}$ for $b\ge2$. Thus the trace valuations at conductors $p,p^2$ are exactly $2,1$, respectively. For all $b\ge2$ the second difference gives $\nu_p(T_b)\ge b-1$. The integer interval calculation sums the primitive classes directly at conductor $p$ without using (5).
+\newpage\chapnav{8}{02   The smallest integral spectrum}%
+\hd{8\quad Can the coefficients describe bosons?}
+
+An oscillator of energy $k$ contributes $(1-q^k)^{-1}$ to the partition function with vacuum energy zero. Let $c_k$ be the number of independent modes of this energy. We need $c_k$ to be a nonnegative integer at \emph{every} $k$. The coefficient of $q^k$ in the full product counts many-body states and is generally different.
+
+For $A,B\in\R$ take the branches with constant term one,
+\[
+ \Z_{A,B}=(q(j-1728))^{-A/24}(qj)^{-B/24}
+   =\prod_{k\ge1}(1-q^k)^{-c_k}.
+\]
+The equality uniquely defines formal exponents. Put
+\[
+ W_{A,B}=\frac{A\vS+B\vT}{24}
+     =\frac{A+B}{24}+\Theta\log\Z_{A,B},
+ \qquad w_n=[q^n]W_{A,B}.
+\]
+For $n\ge1$, Möbius inversion gives the two equivalent relations
+\[
+ w_n=\sum_{k\mid n} k c_k,\qquad
+ n c_n=\sum_{d\mid n}\mu(d)\,w_{n/d}. \tag{7}
+\]
+
+\begin{theorem}
+All $c_n$ are nonnegative integers if and only if
+\begin{align*}
+  &A+B\in\zz,\qquad 12A\in\zz,\\
+  &41A-31B\ge0,\qquad11948A+3344B\ge0. \tag{8}
+\end{align*}
+\end{theorem}
+\boxline{Only three energies are needed to test integrality, and only the first two to test positivity. At the two boundary rays one of these two energies may be absent.}
+
+Write $x_n,y_n$ for the formal exponents at $(1,0)$ and $(0,1)$. In this notation $c_n=A x_n+B y_n$. The first spectrum is positive, while $y_1=-31$ rules out the hexagonal kernel by itself.
+\pg{9\quad The exact lattice of integral exponents}
+
+Using $\Delta=q\prod_{n\ge1}(1-q^n)^{24}$, we have
+\[
+ \Z_{1,0}=E_6^{-1/12}\prod_{n\ge1}(1-q^n),\quad
+ \Z_{0,1}=E_4^{-1/8}\prod_{n\ge1}(1-q^n),
+ \quad
+ \left(\frac{\Z_{1,0}}{\Z_{0,1}}\right)^{1/12}
+ =(1-1728/j)^{-1/288}.
+\]
+All three series are integral. For completeness, in $(1+M T)^{-1/d}$ take $T\in q\zz[[q]]$ and $(|M|,d)=(504,12),(240,8),(1728,288)$, respectively. For $p\nmid d$, approximate $-1/d$ by nonnegative integers in $\zz_p$ to obtain $p$-integral binomial coefficients. For $p\mid d$, each $M/d$ is divisible by $p$, so the factor $(M/d)^k$ pays for all of $k!$ in the coefficient of $T^k$.
+
+Successive elimination of the first term in an integral series of constant term one gives an Euler product with integral exponents. Thus $x_n,y_n$ and $(x_n-y_n)/12$ are integers. Since
+\[
+ c_n=(A+B)y_n+12A\frac{x_n-y_n}{12},
+\]
+the first line of (8) suffices.
+
+\hd{Why these conditions are necessary}
+Equation (7) gives
+\[
+ \begin{pmatrix} x_1&y_1\\ x_2&y_2\\ x_3&y_3\end{pmatrix}
+ =\begin{pmatrix}41&-31\\11948&3344\\4265001&-512031\end{pmatrix}.
+\]
+The two determinants formed with the first row have gcd 12. Cramer's rule and Bézout give $12A,12B\in\zz$ whenever $c_1,c_2,c_3$ are integral. Now $31(A+B)=72A-c_1$ is integral, and $(31,12)=1$. This proves necessity and completes the integrality claim used on page 2.
+\pg{10\quad Why the first two inequalities suffice}
+
+Since $E_6\vS=E_8$,
+\[
+ v_n=480\sigma_7(n)+504\sum_{k=1}^n \sigma_5(k)v_{n-k},
+ \qquad v_0=1 .
+\]
+Thus $v_{n+1}\ge504v_n$ for $n\ge1$ and $v_n\ge984\cdot504^{n-1}$. Inverting (7) gives
+\[
+ 24n x_n\ge v_n-\sum_{j<n,\ j>0}v_j
+ \ \ge\ (502/503)v_n>0.
+\]
+The alternating kernel has the following upper bound.
+\begin{lemma}
+For $n\ge1$, $|u_n|\le744\cdot300^{n-1}$.
+\end{lemma}
+Indeed $u_1=-744$, $u_2=159768$. From $E_4\vT=E_6$,
+\[
+ |u_n|\le504\sigma_5(n)+240\sigma_3(n)
+       +240\sum_{k=1}^{n-1}\sigma_3(k)|u_{n-k}|.
+\]
+Use $\sigma_s(k)\le(5/4)k^s$ for $s=3,5$ by summing reciprocal powers. For $n\ge3$, divide by the proposed bound and apply induction. The ratio is at most
+\[
+ \frac{5n^5}{4\cdot300^{n-1}}+\frac{240}{300}
+       +300\sum_{k\ge2}\frac{k^3}{300^k}<0.84.
+\]
+Here the first term decreases from $0.003375$ and the sum is geometric after bounding consecutive ratios by $(3/2)^3/300$.
+
+For $n\ge3$ we conclude
+\[
+ \frac{|y_n|}{x_n}\le\frac{31}{41}
+ \left(\frac{300}{504}\right)^{n-1}\frac{300}{299}\frac{503}{502}
+ <\frac{3344}{11948}.
+\]
+Thus $(x_n,y_n)$ lies strictly inside the cone generated by the first two row vectors on page 9. Nonnegativity on those two rows suffices, with strict positivity thereafter for a nonzero pair. This proves (8).
+\pg{11\quad The smallest spectrum with a unit at every prime}
+
+For any integral spectrum, (7) implies $w_{p^a}\equiv c_1\bmod p$ for every prime $p$. Under nonnegativity, the condition that all these coefficients be units at the corresponding primes is equivalent to $c_1=1$. This is a single oscillator of energy one.
+
+\begin{cor}
+Within (8) the full set of solutions with $c_1=1$ is
+\[
+ \boxed{(A,B)=\frac1{12}(26+31t,34+41t),\qquad
+ t=0,1,2,\ldots .} \tag{9}
+\]
+For every $n\ge2$ the mode count is strictly increasing in $t$.
+\end{cor}
+Indeed $a=12A,b=12B$ satisfy $41a-31b=12$, and the particular solution $(26,34)$ together with the step $(31,41)$ describes every integer solution. Their sums are multiples of 12. At $t\le-1$ both entries are negative, so $c_2<0$. For $t\ge0$, (8) applies. The step has positive second count and hence positive counts thereafter by page 10.
+
+If $A,B$ are required to be integers, the smallest choice is $(28,37)$ at $t=10$. The actual smallest integral spectrum uses
+\[
+ A=13/6,\qquad B=17/6,\qquad
+ W=\frac{13\vS+17\vT}{144},\qquad w_0=\frac5{24}.
+\]
+Henceforth $c_n,w_n,\Z$ refer to this choice unless specified. The canonical partition function is
+\[
+ \boxed{\Z=(q(j-1728))^{-13/144}(qj)^{-17/144}.} \tag{10}
+\]
+
+Part XIV obtained a unit by applying $(3503I-6T_2)/24$ to the square kernel. Here the condition on oscillator counts is essential. For example the coefficient at $q^2$ of that Hecke transform is already negative.
+\pg{12\quad How many states does a mode count give?}
+
+Write $z_n=[q^n]\Z$. Counting occupation numbers and differentiating (10) give two independent recursions,
+\[
+ z_n=\sum_{\sum k m_k=n}\prod_{k=1}^n
+ \binom{c_k+m_k-1}{m_k},\qquad
+ n z_n=\sum_{k=1}^n w_k z_{n-k},\quad z_0=1 .
+\]
+Here $m_k$ counts the quanta of energy $k$ in all $c_k$ modes. Each occupation of $m_k$ quanta has the indicated number of weak compositions.
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+Energy & Modes $c_n$ & $w_n$ & States $z_n$\\\midrule
+1 &1 &1 &1\\
+2 &35\,362 &70\,725 &35\,363\\
+3 &7\,790\,081 &23\,370\,244 &7\,825\,444\\
+4 &3\,962\,686\,960 &15\,850\,818\,565 &4\,595\,765\,607\\
+5 &1\,543\,672\,756\,225 &7\,718\,363\,781\,126 &1\,823\,741\,366\,154\\
+\bottomrule
+\end{tabular}
+\end{center}
+At energy two the additional state has two quanta in the unique lowest mode. At energy three the three possibilities contribute
+\[
+ 7\,790\,081+35\,362+1=7\,825\,444.
+\]
+The full expansion through energy 36 satisfies both recursions and the power-series identity $\Z^{144}(q(j-1728))^{13}(qj)^{17}=1$.
+
+\hd{The meaning of 41 and 31 for mode counts}
+For the two formal spectra the first values are $41,-31$. At $p=41$ and $p=31$, respectively, the next prime-index exponents obey
+\[
+ x_{41}=\frac{v_{41}-984}{24\cdot41}\equiv1\bmod41,\qquad
+ y_{31}=\frac{u_{31}+744}{24\cdot31}\equiv-1\bmod31 .
+\]
+This is equivalent to the extra cancellation in $T_1$ on page 7 modulo $p^2$. In the positive combination even the first index is a unit at both primes.
+\newpage\chapnav{13}{03   Reading the bracket at every prime}%
+\hd{13\quad Which bracket does this measure?}
+
+The arithmetic input is the single word
+\[
+ G_r=\operatorname{ad}_{\sigma_3}^{\,r-1}\sigma_5 .
+\]
+In the signed-spin calculation it tests the depth-$r$ component of weight $3r+2$ with $4r+2$ rows. We take its integer $L_r$ in the deletion normalization of Parts IV and XI--XIII. No combination with an exceptional Lie element is made.
+
+Start with $\Phi_1(v_0,v_1)=(v_1-v_0)^4$. For $r\ge2$ use cyclic indices in the current list and set
+\[
+ \Phi_r(v)=\sum_{i=0}^r\big((v_i-v_{i-1})^2-(v_{i+1}-v_i)^2\big)
+      \Phi_{r-1}(v\setminus v_i).
+\]
+Let $y_i=i-r/2$, $C_k=\binom{2k}k/(k+1)$, and take
+\[
+ m=\begin{cases}r-1&r\le4,\\ r-2&r\ge5,\end{cases}
+ \quad
+ v_i(z)=\sum_{k=0}^m C_k y_i^{k+1}z^k,\qquad
+ b_j=[z^{r-1+2j}]\Phi_r(v(z)).
+\]
+This uses the inverse of $t\mapsto t-t^2$ through the stated order. The centered-grid theorem of Part XII identifies $b_0=L_r$ for $r\ge5$. This is the input from the earlier bracket calculation. For $r\le4$ the full jet is retained, and direct substitution gives
+\[
+ b_0=1,\ -36,\ 1728,\ 144000 .
+\]
+In particular the statistic in this paper can be defined entirely by the displayed coefficient even independently of its motivic origin.
+
+\hd{A parity check}
+Under $z\mapsto-z$ the list reverses and changes sign. The polynomial has even degree $2r+2$ and each deletion changes sign on reversal. Only powers of parity $r-1$ occur. We use the upper bound $K=\lceil((2r+2)m-r+1)/2\rceil$ for the subscript of $b_j$, appending a zero if needed.
+\pg{14\quad Selecting a marking without knowing the answer}
+
+Define polynomials using three roots counted with multiplicity,
+\begin{align*}
+ B_r(t)&=\sum_{j=0}^K b_j t^{K-j}(3(1-t))^j,\\
+ \Psi_r(X)&=\frac13\sum_{t(4t-3)^2=X}(4t-1)B_r(t),\\
+ d&=\lfloor(K+1)/3\rfloor,\qquad
+ P_r(Y)=(Y/1728)^d\Psi_r(1728/Y).
+\end{align*}
+For $r\ge5$ this is $R_r$ of Part XIII. The letter $P$ avoids confusion with the cubic of the prime moments. The construction starts with the actual deletion polynomial and includes all its coefficients above the cut.
+
+\begin{lemma}
+$P_r\in\Q[Y]$ has degree at most $d$ and $P_r(1728)=L_r$.
+\end{lemma}
+The power sums $S_j$ of the three roots start at $3,3/2,9/8$ and satisfy
+\[
+ 16 S_j=24 S_{j-1}-9 S_{j-2}+X S_{j-3}\quad(j\ge3).
+\]
+Thus $\deg_X S_j\le\lfloor j/3\rfloor$. At $X=1$ the three roots are $1,1/4,1/4$, so the weighted average retains precisely $B_r(1)=b_0$.
+
+\hd{Where the cubic comes from}
+With theta constants at $\tau$, put $C=\theta_3^4$, $D=\theta_4^4-\theta_2^4$. Then
+\[
+ E_4=(3C^2+D^2)/4,\qquad E_6=D(9C^2-D^2)/8.
+\]
+Taking $t=3C^2/(4E_4)$ gives $1728/j=t(4t-3)^2$. The three roots use $\theta_3^8,\theta_4^8,\theta_2^8$ in the numerator in place of $C^2$. This is a trace over the three markings of one elliptic curve. The two CM kernels on page 8 play a different role from the two adjacent curves in the original deformation.
+\pg{15\quad The unmodified square-lattice ratio}
+
+Let $D_r$ be the least positive common denominator of the coefficients of $P_r$ and $M_d=\operatorname{lcm}(1,\ldots,d)$, with $M_0=1$. Write
+\[
+ P_r(1728+z)=L_r+\sum_{k=1}^d b'_k z^k.
+\]
+Translation by an integer leaves the common denominator unchanged. The constant in this expansion is used to prove the formulas. It need not be supplied to construct the series from page 14.
+
+Put $H_r=\vS P_r(j)$, $s_n=[q^n]H_r$. These forms can have negative powers of $q$. Since $(j-1728)\vS=-\Theta j$,
+\[
+ H_r=L_r\vS-\Theta\sum_{k=1}^d\frac{b'_k}{k}(j-1728)^k .\tag{11}
+\]
+The Laurent coefficients of the primitive on the right belong to $(D_r M_d)^{-1}\zz$. Thus $s_0=L_r$, and
+\[
+ D_r M_d(s_n-L_r v_n)\in n\zz\quad(n\ne0),
+\]
+with $v_n=0$ for negative $n$. By (1), for $n=p^a$,
+\[
+ \boxed{\displaystyle
+ \nu_p\left(\frac{s_{p^a}}{v_{p^a}}-L_r\right)
+ \ge a-\nu_p(984D_r M_d).} \tag{12}
+\]
+Here $\nu_p(0)=+\infty$ and $\nu_p(M_d)=\lfloor\log_p d\rfloor$ for $d\ge1$.
+
+\boxline{The proof of (12) at 41 in Part XIV removes the need to double the index. The valuation loss from $984$ is independent of $a$. In particular the original square-lattice ratio converges for every prime.}
+
+We now keep the index fixed and impose two further conditions. We want a unit denominator at every prime power and nonnegative oscillator counts at every energy.
+\pg{16\quad A common numerator at the two elliptic points}
+
+For a nonzero integer $\lambda$ put
+\[
+ \mathcal H_{r,\lambda}=
+ \frac{13\vS P_r(1728+\lambda(j-1728))
+       +17\vT P_r(1728+\lambda j)}{144}.
+\]
+In the second summand the polynomial is translated so that it takes the same value at the pole of the kernel. This is a deliberate choice. Let $h_n=[q^n]\mathcal H_{r,\lambda}$.
+
+\begin{prop}
+One has
+\[
+ \mathcal H_{r,\lambda}=L_r W-\Theta U_{r,\lambda}(j),\quad
+ U_{r,\lambda}(Y)=
+ \sum_{k=1}^d\frac{b'_k\lambda^k}{144 k}
+ \big(13(Y-1728)^k+17Y^k\big). \tag{13}
+\]
+In particular
+\[
+ h_0=\frac5{24}L_r,\qquad
+ 24 D_r M_d(h_n-L_r w_n)\in n\zz\quad(n\ne0).
+\]
+\end{prop}
+Apply $V_c(j-c)=-\Theta j$ separately at $c=1728,0$. All coefficients of $13(Y-1728)^k+17Y^k$ are divisible by 6, since $6\mid30$ and $6\mid1728$. This proves both statements by integrality of the Laurent coefficients of $j$.
+
+\hd{No loss from the first Fourier coefficient}
+For the natural scale $\lambda=1$, at every prime one obtains
+\[
+ \nu_p\left(\frac{h_{p^a}}{w_{p^a}}-L_r\right)
+       \ge a-\nu_p(24D_r M_d).
+\]
+Here $w_{p^a}\equiv1\bmod p$. If $p>\max(3,d)$ the right side is $a$ already, because the power-sum construction on page 14 only introduces powers of 2 and 3 in $D_r$. The estimate also holds for any integral scale.
+\pg{17\quad Full prime-power precision by an integral dilation}
+
+We can avoid any precision loss by a sufficient, generally large, dilation. Use the empty product convention and put
+\[
+ \lambda_* =24D_r\prod_{p\le d,\ p\ {\rm prime}}p .
+\]
+\begin{theorem}
+Let $h_n^*=[q^n]\mathcal H_{r,\lambda_*}$. For every nonzero integer $n$,
+\[
+ \boxed{h_n^*\in\zz,\qquad h_n^*\equiv L_r w_n\pmod{|n|}.} \tag{14}
+\]
+Consequently for every prime $p$ and $a\ge1$,
+\[
+ \frac{h_{p^a}^*}{w_{p^a}}\equiv L_r\pmod {p^a}
+ \quad\text{in }\zz_p .
+\]
+\end{theorem}
+Indeed $24D_r k\mid\lambda_*^k$ for $1\le k\le d$ because $\nu_p(k)\le k$ and the primes dividing $k$ occur in the product. Together with the factor 6 of page 16 this gives $U_{r,\lambda_*}\in\zz[Y]$. Now apply (13). This also works for $d=0$.
+
+\hd{One coefficient test at a time}
+Fix a prime. The following conditions are equivalent.
+\begin{itemize}
+ \item $L_r=0$.
+ \item $p^a\mid h_{p^a}^*$ for an unbounded set of $a$.
+ \item $n\mid h_n^*$ for all positive integers $n$.
+\end{itemize}
+The second condition forces arbitrarily high divisibility of the same integer $L_r$. Conversely (14) gives the third when $L_r=0$. In particular a single failure of divisibility proves nonvanishing at the chosen depth.
+
+This is a reformulation. Neither a practically small Fourier index nor an unconditional witness for every $r$ follows from it. The dilation uses the computed polynomial denominators and can slow real convergence.
+\pg{18\quad The same 1728, with two different scales}
+
+At $r=3$ the first three centered coefficients are $1728,26624,358352$. The last two are $67885803,6707610$. The trace gives
+\[
+ P_3(1728+z)=1728-\frac{802193458133}{262144}z
+                    -\frac{27311223015}{16777216}z^2 .
+\]
+Thus $d=2$, $D_3=2^{24}$ and $\lambda_*=805306368$. The unscaled zeroth coefficient is $360$. The ratio of positive Fourier coefficients approaches $1728$ from a considerably larger value.
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+$n$&$h_n/w_n$ at $\lambda=1$ & $h_n^*/w_n$\\\midrule
+1 &$1.324876\cdot10^{11}$&$4.519465\cdot10^{27}$\\
+5 &$5.096983\cdot10^6$&$3.215124\cdot10^{24}$\\
+10 &$1729.835040$&$1.189791\cdot10^{18}$\\
+17 &$1728.000000$&$2809967.963796$\\
+31 &$1728.000000$&$1728.000000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are rounded real numbers. In contrast, the table below uses exact integer arithmetic after dilation.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$r$&$d$ (bound)&$L_r$&$h_{41}^*\bmod41$&$h_{31}^*\bmod31$\\\midrule
+1&0&1&1&1\\
+2&1&$-36$&5&26\\
+3&2&1728&6&23\\
+4&5&144000&8&5\\
+5&5&35500032&18&10\\
+6&9&4090576896&8&13\\
+7&12&$-37650421776384$&12&29\\
+\bottomrule
+\end{tabular}
+\end{center}
+No input of $L_r$ was used in composing the polynomials. The comparison values in the third column come from the separate integer recurrence. The bound $d$ may exceed the actual degree, as at $r=2$.
+\newpage\chapnav{19}{04   Temperature and occupations}%
+\hd{19\quad The nearest poles fix the energy scale}
+
+Let $\qh=\exp(-2\pi)$, $\alpha=13/72$, $\gamma=17/48$. The zeros of $j-1728$ and $j$ are the modular orbits of $\iii$ and $\rho$, of orders two and three respectively. The imaginary parts of their translates are
+\[
+ \frac{1}{s^2+t^2},\qquad
+ \frac{\sqrt3/2}{s^2-st+t^2},\qquad \gcd(s,t)=1.
+\]
+These follow from the transformation law for the imaginary part and the level-one valence formula. A zero of order $e$ at $q_*$ contributes the pole $e q/(q_*-q)$ to the corresponding $V_c$.
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Source & Norm & $q_*$ & Multiplier in $W$\\\midrule
+$\iii$&1&$\ex^{-2\pi}$&$\alpha$\\
+$\rho$&1&$-\ex^{-\pi\sqrt3}$&$\gamma$\\
+$\iii$&2&$-\ex^{-\pi}$&$\alpha$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The norm-one bottom rows differ by units. The norm-two rows in the square case give $\tau=1/2+\iii/2$ modulo translation. In the hexagonal case the norm is never two modulo three. The next possible norms are at least three. Each listed point in the $q$-disk is counted once.
+
+Subtract the three polar terms and apply Cauchy's estimate inside the disk of radius $\exp(-2\pi/3)$. For each fixed $\eps>0$,
+\begin{align*}
+ w_n={}&\alpha\ex^{2\pi n}+\gamma(-1)^n\ex^{\pi\sqrt3 n}\\
+       &+\alpha(-1)^n\ex^{\pi n}
+          +O_\eps(\ex^{(2\pi/3+\eps)n}). \tag{15}
+\end{align*}
+The first term is positive. The oscillatory second term records the other elliptic point even though its contribution to the leading asymptotic vanishes.
+\pg{20\quad Removing repeated quanta changes the expansion}
+
+The coefficients $w_n$ count contributions from all divisors of $n$. Repeated occupations produce an extra term large enough to affect the error bound. With the same conventions as on page 19,
+\begin{align*}
+ n c_n={}&\alpha\ex^{2\pi n}+\gamma(-1)^n\ex^{\pi\sqrt3 n}\\
+ &+\alpha\big((-1)^n-\ind_{2\mid n}\big)\ex^{\pi n}\\
+ &-\ind_{2\mid n}\gamma(-1)^{n/2}\ex^{\pi\sqrt3 n/2}\\
+ &+O_\eps(\ex^{(2\pi/3+\eps)n}). \tag{16}
+\end{align*}
+The fourth term is defined to be zero for odd $n$. In fact the divisor $2$ in (7) subtracts $w_{n/2}$ when $n$ is even. Both leading terms of this subtraction exceed the remainder scale. The other divisors contribute at most $O(n\ex^{2\pi n/3})$. This proves (16), including the cancellation of the $\exp(\pi n)$ term for even $n$.
+
+\hd{Many-body states}
+Write $\Z=(1-q/\qh)^{-\alpha}G(q)$ near the origin using the branch equal to one there. The factor $G$ is holomorphic for $|q|<\exp(-\pi\sqrt3)$, because the removed square zero is double and the remaining factors in (10) are zero-free on this disk. Moreover
+\[
+ G(\qh)=
+ \left(\frac{\qh^3 j''_q(\qh)}{2}\right)^{-13/144}
+ (1728\,\qh)^{-17/144}>0 ,
+\]
+where $j''_q$ is the second derivative with respect to $q$. Expanding $G$ about $\qh$ and using the binomial coefficients gives
+\[
+ z_n=\frac{G(\qh)}{\Gamma(\alpha)}\,\ex^{2\pi n}
+                 n^{\alpha-1}(1+O(n^{-1})).
+\]
+Indeed the remainder after the constant term is $(1-q/\qh)$ times a function analytic on a larger disk. Its convolution with the binomial series is $O(\qh^{-n} n^{\alpha-2})$ by exponential decay of the analytic factor's scaled coefficients.
+\pg{21\quad A thermal limit, in fixed energy units}
+
+Measure energies in units of the first quantum and put Boltzmann's constant equal to one. On bosonic Fock space use
+\[
+ \mathsf H=\sum_{\ell\ge1}\sum_{k=1}^{c_\ell}\ell N_{\ell,k},
+ \qquad q=\ex^{-\beta}.
+\]
+Each occupation $N_{\ell,k}$ takes values $0,1,\ldots$. At inverse temperature $\beta$ the normalized Gibbs law, when finite, makes them independent geometric variables with ratio $q^\ell$. Particle number is not fixed. This is the zero-chemical-potential ensemble. No zero-point energy is included.
+
+By page 20, $\tr \exp(-\beta\mathsf H)$ is finite exactly for $\beta>\bh=2\pi$. We call $\bh$ the Hagedorn inverse temperature, meaning the boundary of convergence due to exponential growth of the states. No assertion about a continuation to a second phase is needed.
+
+\begin{theorem}
+As $t=\beta-\bh\downarrow0$, with $\alpha=13/72$,
+\[
+ t\mathsf H\ \Longrightarrow\ G_\alpha,\qquad
+ G_\alpha\sim\operatorname{Gamma}(\alpha,\text{rate }1),
+\]
+with convergence of every moment. In particular
+\[
+ \E_\beta\mathsf H=\frac{\alpha}{t}+O(1),\qquad
+ \var_\beta\mathsf H=\frac{\alpha}{t^2}+O(1).
+\]
+\end{theorem}
+Write $\Z(\exp(-\bh-t))=t^{-\alpha}C(t)$, where $C$ is analytic near zero, $C(0)=G(\qh)>0$. For complex $s$ near zero the moment generating function is
+\[
+ \E_\beta\exp(st\mathsf H)
+  =(1-s)^{-\alpha}\frac{C((1-s)t)}{C(t)}.
+\]
+Locally uniform convergence gives the law and all its moments. Differentiating $\log\Z$ twice gives the displayed mean and variance. The critical fluctuation scale is as large as the mean.
+\pg{22\quad A diagonal observable for the original bracket}
+
+For each fixed $r,\lambda$ form $h_n$ by page 16. Only strictly positive indices are used in the physical observable. Define
+\[
+ a_\ell=\frac1{\ell c_\ell}\sum_{d\mid\ell}\mu(d)h_{\ell/d},
+ \qquad
+ \az=\sum_{\ell\ge1}\sum_{k=1}^{c_\ell}\ell a_\ell N_{\ell,k}. \tag{17}
+\]
+Every $c_\ell>0$ in the minimum spectrum. This defines an observable with a real eigenvalue on each occupation vector. Take the maximal diagonal domain. It commutes with $\mathsf H$.
+
+\begin{prop}
+For every $\eps>0$, with constants depending on $r,\lambda,\eps$,
+\[
+ h_n-L_r w_n=O(\ex^{\eps n}),\quad
+ a_\ell-L_r=O(\ex^{-(2\pi-\eps)\ell}),\quad
+ \frac{h_n}{w_n}\longrightarrow L_r .
+\]
+For $\beta>2\pi$,
+\[
+ \E_\beta\az=\sum_{n\ge1}h_n q^n,\qquad
+ \E_\beta\mathsf H=\sum_{n\ge1}w_n q^n .
+\]
+\end{prop}
+The derivative in (13) has finite principal part and is analytic on the punctured unit disk, so Cauchy's estimate gives the first bound. Sum over divisors in (17) and use (16), starting with a smaller $\eps$ to absorb the divisor count. This gives the second bound. The limit follows from (15). Since $a_\ell$ is bounded, absolute convergence permits use of
+\[
+ \E_\beta N_{\ell,k}=\frac{q^\ell}{1-q^\ell}.
+\]
+Collecting powers and applying Möbius inversion proves both identities.
+
+The grid polynomial specifies the observable explicitly. It gives a second model for the same arithmetic coefficient. The occupations have no asserted microscopic identification with the vertices or with the particles in the attractive gas.
+\pg{23\quad The common thermal fluctuation}
+
+\begin{theorem}
+Set $\mathsf B=\az-L_r\mathsf H$. For some $\eta>0$ depending on $r,\lambda$,
+\[
+ \sup_{\beta>2\pi}\E_\beta\exp(\eta|\mathsf B|)<\infty .
+\]
+Consequently, as $t=\beta-2\pi\downarrow0$,
+\[
+ \boxed{\quad t(\mathsf H,\az)\Longrightarrow
+                  (G_\alpha,L_r G_\alpha)\quad} \tag{18}
+\]
+with convergence of all mixed moments.
+\end{theorem}
+
+Let $b_\ell=\ell|a_\ell-L_r|$. This sequence is bounded and decays exponentially by page 22. Choose $\eta$ so small that $\eta b_\ell\le\pi$ for all $\ell$. By the geometric generating function, for any finite set of modes, the logarithm of the exponential moment of their sum of absolute contributions is bounded by
+\[
+ \sum_{\ell\ge1}c_\ell\log\frac{1-q^\ell}
+                                  {1-q^\ell\exp(\eta b_\ell)}
+ \le \frac{\eta\ex^\pi}{1-\ex^{-\pi}}
+     \sum_{\ell\ge1}c_\ell \ex^{-2\pi\ell} b_\ell <\infty .
+\]
+Here $q^\ell\exp(\eta b_\ell)\le\ex^{-\pi}$, so the logarithm is uniformly Lipschitz in its argument on the required interval. The last sum converges by (16). Monotone convergence justifies the full absolute bound.
+
+Thus $t\mathsf B$ tends to zero in every finite $L^p$ norm. Combine this with page 21 and Hölder's inequality to obtain (18). Even if $L_r=0$ the scaled observable then converges to zero, and its unscaled absolute moments stay bounded.
+
+\hd{The other component}
+There is also a limit for $\mathsf B$ without scaling. Its distribution at the boundary can be defined by independent geometric variables of ratios $\qh^\ell$, since the absolute sum has finite expectation. No normalized Gibbs trace at the boundary is required.
+\pg{24\quad What would a zero of the bracket mean?}
+
+Let $b(t)=\sum_{n\ge1}(h_n-L_r w_n)\exp(-(2\pi+t)n)$. It extends analytically across $t=0$ by page 22. In particular $\E_\beta\az=L_r\E_\beta\mathsf H+b(t)$, so
+\[
+ \frac{\E_\beta\az}{\E_\beta\mathsf H}
+   = L_r+\frac{b(0)}{\alpha}\,t+O(t^2).
+\]
+Differentiating the identity with respect to inverse temperature and using $\partial_\beta\E_\beta\az=-\operatorname{Cov}_\beta(\az,\mathsf H)$ gives
+\[
+ \boxed{\displaystyle
+ \frac{\operatorname{Cov}_\beta(\az,\mathsf H)}
+      {\var_\beta\mathsf H}
+ =L_r-\frac{b'(0)}{\alpha}\,t^2+O(t^3).} \tag{19}
+\]
+Differentiation is valid by absolute convergence at every $\beta>2\pi$ and boundedness of $a_\ell$. In particular the covariance ratio removes the first-order bias in the ratio of means.
+
+\hd{An exact equivalence}
+The following four statements are equivalent at a given depth.
+\begin{enumerate}
+ \item $L_r=0$ in the single-word normalization.
+ \item $P_r(1728)=0$.
+ \item $|\E_\beta\az|$ stays bounded as $\beta\downarrow2\pi$.
+ \item $p^a\mid h_{p^a}^*$ for arbitrarily large $a$ at one fixed prime.
+\end{enumerate}
+Indeed page 14 gives the second condition, the mean has only the possible simple pole $\alpha L_r/t$ and page 17 gives the fourth. This agreement of real and $p$-adic tests depends on constructing the same derivative term in (13).
+
+\boxline{The observable changes with the bracket. A proof of its nonzero leading thermal response for all $r$ would require further control of the deletion coefficients. The construction by itself does not supply that control.}
+\newpage\chapnav{25}{05   A strict bound at depth three}%
+\hd{25\quad A one-sided approach to 1728 at every energy}
+
+The trace polynomial at $r=3$ gives more than a limit. Here $\lambda>0$ can be any real number. The limits on page 22 also hold for real dilations by the same analytic argument.
+
+\begin{theorem}
+At depth three both $h_n/w_n$ and the mode weights $a_n$ in (17) are strictly decreasing for $n\ge1$, with
+\[
+ \boxed{\displaystyle \frac{h_n}{w_n}>1728,\qquad a_n>1728.} \tag{20}
+\]
+For every nonvacuum occupation vector one has $\az>1728\mathsf H$ on that vector. The ratio of Gibbs means decreases strictly to 1728 as $\beta$ decreases to $2\pi$.
+\end{theorem}
+
+\hd{Two positive sequences}
+In this proof let $P(q)=j-q^{-1}-744=\sum_{n\ge1}p_nq^n$. Write
+\[
+ B(q)=2(P(q)/q-p_1)-\tfrac{48}{5}P(q)+P(q)^2
+       =\sum_{n\ge1}B_n q^n .
+\]
+Indeed $30 B_n=[q^n](13(j-1728)^2+17j^2)$ at positive indices, since $60\cdot744-26\cdot1728=-288$. Therefore
+\[
+ h_n-1728w_n=n g_n,\quad
+ g_n=\frac{30}{144}\left(
+ \frac{802193458133}{262144}\lambda p_n+
+ \frac{27311223015}{2\cdot16777216}\lambda^2 B_n\right).
+\]
+We will prove all required inequalities separately for $g_n=p_n$ and $g_n=B_n$. They are linear in $g_n$ after the positive denominators are cleared, so this proves the assertion for all positive dilations simultaneously.
+
+Two estimates are needed. Multiplication by $(1-q)^4$ controls divisors from below, and the elementary product for $qj$ gives an upper bound for growth from one index to the next.
+\pg{26\quad Fourth differences of the two sequences}
+
+Put $b_n=[q^n](1-q)^4P$. We have $b_n>0$ and $b_{n+1}\le766 b_n$ for all $n\ge1$. In fact for $n\ge5$,
+\[
+ b_n=[q^{n+1}]E_4^3\,(1-q)^{-20}
+                      \prod_{k\ge2}(1-q^k)^{-24}.
+\]
+For the partition factor delete a part of size one if present, recording its color. Otherwise replace a smallest part by a part one unit smaller of fixed color and record its old color. The new smallest part is unique in the latter case. With a fixed rule for ties there are at most $24+24$ preimages, and in this product at most $20+24$.
+
+The successive ratios for $E_4$ are bounded by 240, and from degree two on by $10$ since $\sigma_3(k)/\sigma_3(k-1)\le(5/4)(k/(k-1))^3$. In any convolution choose one nonzero index and lower it by one. The sum of the available ratio bounds is an upper bound on the ratio for the product. Thus $44+3\cdot240\le766$ suffices. For the remaining transitions the first five $b_n$ are
+\[
+ {196884,\quad20706224,\quad779506234,\quad
+ 16916831400,\quad257319237240.}
+\]
+For the product $qj$ without $(1-q)^4$, use the bound $48$ for the partition factor. At total degree at least four, either a partition index is positive, or one of the three $E_4$ indices is at least two. This gives $p_{n+1}\le78p_n$ for $n\ge2$.
+
+\hd{The quadratic sequence}
+For $n\ge5$, the fourth difference of $B$ equals
+\[
+ 2b_{n+1}-\tfrac{48}5 b_n+\sum_{i=1}^{n-1}p_i b_{n-i}>0 ,
+\]
+because $p_1=196884>(48/5)\cdot766$. Directly, the first four coefficients of $5(1-q)^4B$ are $205487168$, $200605897828$, $41674268139408$ and $3845229931649240$ in degrees one through four.
+\pg{27\quad A uniform bound on all divisor corrections}
+
+For either $g=p$ or $g=B$ write $G(q)=\sum_{n\ge1}g_n q^n$. Page 26 proves that $(1-q)^4G$ has positive coefficients at every positive index. Then for $d\ge2$, $m\ge1$,
+\[
+ g_{dm}\ge d^2 g_m .
+\]
+Indeed at index $j\in[1,m]$ the ratio of weights is
+$\binom{dm-j+3}3/\binom{m-j+3}3$. It is smallest at $j=1$, where it equals $d(dm+1)(dm+2)/((m+1)(m+2))$. This increases with $m$ and starts at $\binom{d+2}3\ge d^2$ for $d\ge2$. The last inequality follows from $(d-1)(d-2)\ge0$.
+
+With $U_n=\sum_{d\mid n}\mu(d)(n/d)g_{n/d}$ this gives
+\[
+ \frac34 n g_n<U_n<\frac54 n g_n ,
+ \qquad \sum_{d\ge2}d^{-3}<\tfrac18+\int_2^\infty x^{-3}\,dx=\tfrac14 .
+\]
+We also need $g_{n+1}/g_n<157$ for $n\ge4$. For $p$ this is immediate. Write $S_n=[q^n]P^2$. In $S_{n+1}$ at least one of the two indices is at least three. Lower such an index and use page 26 to obtain $S_{n+1}\le156 S_n$. Since $S_n\ge196884 p_{n-1}$, one has
+\[
+ B_n\ge 2p_{n+1}+
+     \left(1-\frac{48\cdot78}{5\cdot196884}\right)S_n .
+\]
+The upper estimate $B_{n+1}\le2\cdot78 p_{n+1}+156 S_n$ now gives the required bound.
+
+Both $n g_n$ and $U_n$ therefore have successive ratios bounded above by $(5/4)\cdot157\cdot(5/3)<350$ for $n\ge4$. In particular all their entries are strictly positive.
+\pg{28\quad Comparing growth proves the strict inequalities}
+
+Take $C_n=n c_n$. Both $C_n$ and $w_n$ lie between
+\[
+ \frac{13v_n}{144}
+ \left(\frac{502}{503}-K s^{n-1}\right)
+ \quad\text{and}\quad
+ \frac{13v_n}{144}
+ \left(\frac{504}{503}+K s^{n-1}\right),
+ \quad
+ K=\frac{17\cdot744}{13\cdot984}\frac{300}{299},\quad
+ s=\frac{300}{504},
+\]
+by the estimates of page 10 and (7). Therefore for $n\ge4$ their successive ratios are at least
+\[
+ 504\frac{502/503-Ks^4}{504/503+Ks^3}>350 .
+\]
+It follows that $ng_n/w_n$ and $U_n/C_n$ decrease strictly at these indices. The first three comparisons in each sequence are direct. The table gives lower bounds for the cross products $f_n t_{n+1}-f_{n+1}t_n$ with $(f,t)=(ng_n,w_n)$ and $(U_n,C_n)$, taking the smaller in each pair.
+\begin{center}
+\begin{tabular}{rccc}
+\toprule
+$g$ & $n=1$ & $n=2$ & $n=3$\\\midrule
+$p$ &$10^{10}$&$8\cdot10^{14}$&$3\cdot10^{19}$\\
+$5B$ &$10^{13}$&$3\cdot10^{17}$&$10^{24}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All numbers follow from the coefficients of $qj$ through degree six. The positive linear combination on page 25 proves (20) using (17). Since all energy weights exceed 1728 the strict inequality holds on each nonvacuum vector of the occupation basis.
+
+For the thermal claim, use the probability weights proportional to $w_n q^n$ on $n\ge1$. The derivative of the ratio of means with respect to $\log q$ is the covariance of $n$ with $h_n/w_n$. It is strictly negative by the two-copy formula for covariance, since one sequence increases and the other strictly decreases. Page 24 gives the limit.
+\pg{29\quad A finite expression for the thermal correction}
+
+One can compute $b(0)$ on page 24 without a series truncation. At $q=\qh$ the derivative of $j$ vanishes. In (13) the difference $\mathcal H_{r,\lambda}-L_r W$ therefore vanishes at $\qh$ after removal of its apparent pole. The constant term of this difference is zero. Consequently
+\[
+ \boxed{\displaystyle b(0)=-\sum_{k=1}^d h_{-k}\,\ex^{2\pi k}.} \tag{21}
+\]
+The same reasoning evaluates the analytic excess at the second elliptic point using $(-1)^k\exp(\pi\sqrt3 k)$ instead of $\exp(2\pi k)$.
+
+For $\lambda\in\Q^\times$ and nonconstant $P_r$, the value (21) is transcendental. Indeed if $\deg P_r=l\ge1$, then $h_{-l}=(30/144)b'_l\lambda^l\ne0$. By the Gelfond--Schneider theorem $\exp(2\pi)=(-1)^{-2\iii}$ is transcendental, using $\log(-1)=\pi\iii$. A nonconstant polynomial over $\Q$ evaluated there is transcendental. This concerns a thermal correction in the constructed model and does not establish independence of real multiple zeta values.
+
+\hd{A direct numerical comparison}
+At $r=3,\lambda=1$ the exact value is
+\[
+ b(0)=\frac{32005804656275}{50331648}\ex^{2\pi}
+         +\frac{45518705025}{134217728}\ex^{4\pi}.
+\]
+Summing the first 192 positive terms gives $437767247.083096642\ldots$, matching the displayed formula. Thus the coefficient of $t$ in the ratio of means is about $2.424557061\cdot10^9$. The large value explains why the small correction in the Fourier ratios on page 18 does not imply comparably rapid convergence of thermal means.
+
+Here $b'(0)<0$ because all the positive-index excess coefficients are positive. Hence the quadratic term of the covariance ratio is strictly positive as well.
+\newpage\chapnav{30}{06   Critical inverse temperatures}%
+\hd{30\quad Which temperatures can CM spectra have?}
+
+The two-point minimum can be placed in a wider class. Let $\mathcal W$ be a nonzero meromorphic modular form of weight two on $\mathrm{SL}_2(\zz)$, holomorphic at the cusp, with all its upper half-plane poles at CM points. Allow arbitrary finite pole orders. Suppose
+\[
+ [q^n]\mathcal W=\sum_{\ell\mid n}\ell c_\ell\quad(n>0),
+ \qquad c_\ell\in\zz_{\ge0}.
+\]
+We impose no condition on its constant term. Let $d_*$ be the largest absolute order discriminant of a pole.
+
+\begin{theorem}
+In energy units with $q=\ex^{-\beta}$, the possible critical inverse temperatures for this class are exactly
+\[
+ \boxed{\displaystyle \bh=\pi\sqrt{d_*}=2\pi\sqrt{k},\qquad
+        k=1,2,3,\ldots .} \tag{22}
+\]
+Every value occurs with simple poles, $c_1=1$ and all $c_n>0$. Every pole is necessarily simple. At the minimum $2\pi$ the full list for $c_1=1$ is (9). Its first member is the unique coordinatewise minimum.
+\end{theorem}
+
+\hd{Why an entire CM orbit is forced}
+The differential $\mathcal W\,dq/q$ descends to a meromorphic differential on $X(1)$, the sphere with coordinate $j$. Thus $\mathcal W/(-\Theta j)$ is rational in $j$. It vanishes at infinity and has poles only at singular moduli. In a local coordinate at an elliptic point, $dj$ vanishes to order $e-1$, where $e$ is its ramification index. A pole of order $m$ of the rational function produces order $e(m-1)+1$ upstairs. In particular no pole can disappear.
+
+Partial fractions now give a finite linear combination of $-\Theta j/(j-c)^m$. For fixed possible pairs $(c,m)$ these functions are independent even after their Fourier constant terms are discarded. Indeed a constant of weight two must vanish, and partial fractions are unique.
+\pg{31\quad Galois conjugates and a positive real pole}
+
+The basis from page 30 has algebraic Fourier coefficients. Some finite set of its positive coefficients has full column rank, by independence. Solving there shows that the coefficients of the partial fractions are algebraic. Apply any automorphism of $\overline{\Q}$ to these fractions. The resulting expression represents a weight-two form with the same positive coefficients because the latter are integers. Their difference is constant, hence zero. In particular the pole set is Galois stable.
+
+By the main theorem of complex multiplication the conjugates of a singular modulus run through all primitive classes of its discriminant. For discriminant $-d$, a reduced form $[a,b,c]$ has
+\[
+ \tau=\frac{-b+\iii\sqrt d}{2a},\qquad
+ \operatorname{Im}\tau\le\sqrt d/2 .
+\]
+There is exactly one principal representative with $a=1$ modulo translation. The maximum height over the whole orbit is $\sqrt d/2$, since every translate comes from an integral positive form of the same discriminant. Thus the unique closest pole in the $q$-disk has modulus $R=\exp(-\pi\sqrt{d_*})$. Its sign is positive for $d_*\equiv0\bmod4$ and negative for $d_*\equiv3\bmod4$.
+
+\hd{Positivity rules out the negative pole}
+If that pole were at $-R$, its principal part would give coefficients asymptotic to a nonzero real constant times $(-1)^n n^{m-1}R^{-n}$ for its pole order $m$. The remaining poles are separated in modulus by discreteness. This contradicts coefficient nonnegativity. We obtain $d_*=4k$.
+
+There must be a pole since a holomorphic level-one form of weight two is zero. The positive pole gives $w_n\sim C n^{m-1}R^{-n}$ with $C>0$, where $w_n=[q^n]\mathcal W$. Now $\log\Z=\sum_{n\ge1}w_n q^n/n$ diverges at $R$ and converges inside. This proves necessity in (22). At $k=1$ only discriminants $-3,-4$ remain, and simple poles give exactly the span on page 8. Pages 37--38 prove that all poles must be simple.
+\pg{32\quad Constructing every allowed temperature}
+
+For $k\ge2$ put $d=4k$, $Y=\sqrt d/2$ and $\Lambda=\exp(\pi\sqrt d)$. Sum over the $h=h(-d)$ distinct singular moduli of discriminant $-d$,
+\[
+ F_d=\sum_{\xi}V_\xi,\qquad f_n=[q^n]F_d .
+\]
+Let $H_{-d}$ be their monic class polynomial in $\zz[X]$. The series $q^h H_{-d}(j)$ is integral with constant term one. Its negative logarithmic derivative is $F_d-h$, so its associated mode counts are integral.
+
+Choose $B$ uniquely in $[-20,20]\cap\zz$ with $31B\equiv f_1-1\bmod41$, and put
+\[
+ A=\frac{1-f_1+31B}{41},\qquad
+ \mathcal W_d=F_d+\frac{A\vS+B\vT}{24}.
+\]
+The new first count is one. All counts are integers, by page 9. It remains to prove strict positivity from the second count onwards.
+
+\hd{An absolute error for a reduced $j$-value}
+On the fundamental domain $|q|\le\ex^{-\pi\sqrt3}<1/220$. At $r_0=1/220$ use $\sigma_3(n)\le n^4$ and sum $n^4 r_0^n$ to bound $E_4(r_0)<9/4$. Also
+\[
+ \log\prod_{n\ge1}(1-r_0^n)^{-24}
+ \le 24r_0/(1-r_0)^2.
+\]
+The product formula gives $r_0 j(r_0)<13$. Since the coefficients of $qj$ are nonnegative,
+\[
+ |J(\tau)-q^{-1}|\le220(13-1)-744<3000,\qquad J=j-744 .
+\]
+This intentionally loose bound is enough for a uniform proof covering all $k$. The principal class of discriminant $-d$ has $\tau=\iii Y$. All other reduced representatives have imaginary part at most $Y/2$.
+\pg{33\quad A uniform dominance estimate}
+
+For $d\ge8$ divisible by four, $\Lambda>7200$. Counting reduced forms gives $h\le\sum_{a\le\sqrt{d/3}}2a\le d$. In fact
+\[
+ \frac{h}{\sqrt{\Lambda}}\le\frac1{30},\qquad
+ \frac h\Lambda\le\frac1{7200}.
+\]
+For $d=8,12$ use $h=1$. For $d\ge16$ use $h\le d$ and monotonic decrease of $d\exp(-\pi\sqrt d/2)$ and $d\exp(-\pi\sqrt d)$, starting with $\exp(4\pi)>286000$. Thus
+\[
+ |f_1|\le\Lambda+h(\sqrt\Lambda+3000)<\tfrac32\Lambda,\qquad
+ |A|+|B|\le\frac{3\Lambda/2+621}{41}+20<\frac\Lambda{23}.
+\]
+
+For an index-$n$ sublattice of $\zz+\zz\tau$, a reduced basis represents a point of height
+\[
+ \frac{n\operatorname{Im}\tau}{|u\tau+v|^2}
+\]
+where $u\tau+v$ is its first basis vector, by the area formula. The ambient lattice is reduced, so $|u\tau+v|\ge1$. For $\tau=\iii Y$ the one sublattice with a unit-length vector is $\zz+\zz n\tau$. Every nonzero ambient vector except the units has squared length at least $\min(4,Y^2)\ge2$. For all other classes the starting height is already at most $Y/2$.
+
+There are $\sigma_1(n)$ sublattices per class. By (4) and page 32,
+\[
+ |f_n-\Lambda^n|\le h\,\sigma_1(n)(\Lambda^{n/2}+3000).
+\]
+For the two correcting lattices the same argument without an exceptional sublattice yields
+\[
+ \max(|v_n|,|u_n|)\le\sigma_1(n)(536^n+3000).
+\]
+Indeed the larger base is $\exp(2\pi)<536$.
+\pg{34\quad Realization and the temperature spectrum}
+
+Apply (7) to $\mathcal W_d$ for $n\ge2$. The unique principal contribution at index $n$ is $\Lambda^n$. Every proper divisor is at most $n/2$, so the same bound $\Lambda^{n/2}+3000$ covers even its principal sublattice. Since $\sum_{m\mid n}\sigma_1(m)\le n^3$,
+\[
+ \left|\frac{n c_n}{\Lambda^n}-1\right|
+ \le
+ \frac{h n^3(\Lambda^{n/2}+3000)}{\Lambda^n}
+ +\frac{n^3(536^n+3000)}{23\cdot24\,\Lambda^{n-1}}.
+\]
+Both bounds decrease with $n\ge2$, by comparing successive terms using $(3/2)^3$. At $n=2$ the first is less than $1/500$ by page 33, and the second is less than $3/5$. This proves strict positivity, completing (22).
+
+\hd{Examples including a nontrivial orbit}
+In the construction on page 32, $c_1=1$ throughout. The first line below uses the minimum spectrum of page 11.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & $-d$ & $h(-d)$ & $c_2$ & $\bh$\\\midrule
+1 & $-4$ & 1 & $35\,362$ & $2\pi$\\
+2 & $-8$ & 1 & $23\,911\,020$ & $2\pi\sqrt2$\\
+3 & $-12$ & 1 & $1\,402\,159\,924$ & $2\pi\sqrt3$\\
+4 & $-16$ & 1 & $41\,029\,302\,520$ & $4\pi$\\
+5 & $-20$ & 2 & $798\,220\,571\,308$ & $2\pi\sqrt5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $k=5$ the class polynomial is $X^2-1264000X-681472000$. The two roots contribute together. For $k\ge2$ the leading pole is from a single unramified point with coefficient one. Thus the scaled energy in these examples has limiting law $\operatorname{Gamma}(1,1)$ by the same proof as page 21. The minimum case has shape $13/72$ instead.
+\pg{35\quad The same bracket at every allowed temperature}
+
+Use the spectra on pages 11 and 32. Write $\mathcal W=\sum_\xi t_\xi V_\xi$, and put
+\[
+ \mathcal T_{r,\lambda}=\sum_\xi t_\xi V_\xi
+                          P_r(1728+\lambda(j-\xi)).
+\]
+For $k>1$ the class orbit contributes $t_\xi=1$ and the two correcting weights are $A/24,B/24$. For $k=1$ use the two weights in (10). In both cases
+\[
+ 24\sum_\xi t_\xi(Y-\xi)^l\in\zz[Y]\quad(l\ge0).
+\]
+Indeed the orbit sum is Galois invariant with algebraic integer coefficients, and at the minimum the factor 6 on page 16 applies.
+
+\hd{Arithmetic and thermal consequences}
+The proof of (13) now gives $\mathcal T_{r,\lambda}=L_r\mathcal W-\Theta U(j)$, where
+\[
+ U(Y)=\sum_{l=1}^{d}\frac{b'_l\lambda^l}{l}
+                            \sum_\xi t_\xi(Y-\xi)^l .
+\]
+Here $d$ still denotes the degree bound of page 14, independent of the discriminant. The same $\lambda_*$ gives $U\in\zz[Y]$. Thus (14) holds for every constructed spectrum, at the same scale and with $w_{p^a}$ always a unit.
+
+At fixed temperature parameter $k$ the positive-index errors remain $O_\eps(\exp(\eps n))$ while $w_n\sim C\exp(2\pi\sqrt{k}\,n)$ with $C>0$. Use (17) with these coefficients. The proofs of pages 21--24 give
+\[
+ \lim_{\beta\downarrow\,2\pi\sqrt{k}}
+   \frac{\E_\beta\az}{\E_\beta\mathsf H}=L_r
+ =\lim_{a\to\infty}\frac{[q^{p^a}]\mathcal T_{r,\lambda_*}}{w_{p^a}}
+ \quad\text{in the respective real and $p$-adic topologies}.
+\]
+The coefficient being read is unchanged. The critical inverse temperature and the limiting energy law depend on the chosen spectrum.
+\pg{36\quad A low Fourier index for the discrepancy tests}
+
+One can trade a large Fourier index for a depth-dependent dilation. We record the trade explicitly. Let $p\ge5$, $B_0\ge2$, and $\nu_p(\lambda)\ge B_0-1$. The denominators of $b'_l$ are supported at 2 and 3. For $l\ge1$,
+\[
+ l\nu_p(\lambda)-\nu_p(l)\ge B_0-1.
+\]
+Hence (13) gives
+\[
+ [q^p]\mathcal H_{m,\lambda}\equiv L_m w_p\pmod {p^{B_0}}. \tag{23}
+\]
+The extra digit comes from $\Theta$ at $q^p$. No crude bound on the polynomial degree is needed. For $m>s$ let
+\[
+ \lambda_{m,s,B_0}=\left(\prod_{j=1}^s(m-j)\right)^{B_0-1}.
+\]
+The following implications use the two equivalences of Part XIV, \file{sampling.md}. Here $\delta_j$ are its unshifted coefficient discrepancies and $p\nmid L_r$.
+\begin{itemize}
+ \item For $1\le r\le p-2$, take $m=2p+r$, $s=r$, $B_0=2$. The coefficient in (23) vanishes modulo $p^2$ exactly when $\delta_1=\delta_2=0$.
+ \item For $p>32000$, $1\le r\le24$, take $m=12p+r$, $s=24$, $B_0=10$. It vanishes modulo $p^{10}$ exactly when the first four discrepancies vanish.
+\end{itemize}
+In either case $p\mid m-r$ and $w_p$ is a unit. If the sign condition of Part XIV is wanted as well, replace $\mathcal H$ by
+\[
+ \big(\mathcal H-\mathcal H^\chi+W+W^\chi\big)/2,\quad
+ \chi(n)=\left(\frac n{167}\right)\left(\frac n{193}\right).
+\]
+For $p>32000$ this selects $\mathcal H$ at $p$ if $\chi(p)=-1$ and $W$ otherwise. The form changes with $m$. This reduction in index alone gives no guarantee of a faster computation or a nonvanishing theorem.
+\newpage\chapnav{37}{07   Pole rigidity and integrality}%
+\hd{37\quad Why integrality forbids higher poles}
+
+A mode condition imposed only at the cusp controls the poles everywhere. In this section we allow signed integer counts. Neither positivity nor complex multiplication is needed for the following implication.
+
+\begin{theorem}
+Suppose $\mathcal W$ is meromorphic of weight two at level one, holomorphic at the cusp, and $[q^n]\mathcal W=\sum_{\ell\mid n}\ell c_\ell$ with $c_\ell\in\zz$ for $n>0$. Write $T=\mathcal W(0)$ in the $q$-coordinate. Then
+\[
+ \mathcal W=\sum_\xi t_\xi V_\xi,\qquad
+ t_\xi\in\Q,\quad t_{\sigma\xi}=t_\xi,\quad
+ 24T=24\sum_\xi t_\xi\in\zz . \tag{24}
+\]
+The sum runs over finitely many algebraic $\xi$ in whole Galois orbits, and every pole is simple. The denominator bound on $T$ is sharp.
+\end{theorem}
+
+\hd{The integral coordinate change}
+Set $x=1/j=q+O(q^2)$. Both this series and its inverse $q(x)$ have integer coefficients by recursive inversion. Write
+\[
+ \mathcal W=V_0 R(x),\qquad
+ V_0=\frac{\Theta x}x,\qquad
+ g(x)=\frac{x q'(x)}{q(x)}=\frac1{V_0(q(x))}.
+\]
+As on page 30, $R$ is a rational function regular at zero. In fact $R\in\Q(x)$. For every automorphism of $\C$ over $\Q$ apply it to the finitely many coefficients of $R$. The new weight-two form has the same positive Fourier coefficients. The difference is therefore a constant, necessarily zero. Hence $R$ is fixed. Here the fixed field is $\Q$ by conjugacy for algebraic numbers and extension of a transcendence basis for transcendental ones.
+
+In particular $T=R(0)\in\Q$. Under the CM assumption the finite rank argument on pages 30--31 already gives this conclusion.
+\pg{38\quad Reduction to Minton's theorem}
+
+Let $\Z(q)=\prod_{\ell\ge1}(1-q^\ell)^{-c_\ell}$ as a formal series. From page 37,
+\[
+ R(x)=T+x\frac{d}{dx}\log
+     \left((q(x)/x)^T\Z(q(x))\right).
+\]
+Choose $M\ge1$ with $MT\in\zz$. The unit
+\[
+ F(x)=(q(x)/x)^{MT}\Z(q(x))^M
+\]
+is integral. Thus $M(R-T)=xF'/F$ satisfies the congruences on page 2 in the variable $x$, by the same Euler factor argument. This is why the change of coordinate preserves the required congruences even though Fourier indices are mixed.
+
+By Minton's theorem in the form of Beukers, Houben and Straub, Theorem 8.1, $R$ is a constant plus a rational linear combination of $xu'/u$ for irreducible $u\in\Q[x]$ with $u(0)=1$. Indeed that theorem only requires $[x^{pn}]R\equiv[x^n]R\bmod p$ for all $n$ at almost all $p$.
+
+For $u=\prod_\xi(1-\xi x)$,
+\[
+ V_0\,x u'/u=\sum_\xi(V_0-V_\xi).
+\]
+This proves the simple-pole and rational-weight assertions of (24), including the point $\xi=0$. At a branch point the logarithmic derivative still has a simple pole. The sum has unique weights by its residues.
+
+\hd{How this affects the gas}
+For CM spectra this finishes the minimum classification in (22). At the leading point $\xi_*$ the logarithmic coefficient of the partition function is
+\[
+ \alpha_*=e_*t_{\xi_*}>0,\qquad
+ e_*=\begin{cases}2&k=1,\\1&k>1.\end{cases}
+\]
+It is rational. Every positive spectrum of (22) consequently has the gamma limit of page 21 with shape $\alpha_*$, even without a pole-order hypothesis. The absence of higher poles is essential for this conclusion.
+\pg{39\quad Denominators at primes above three}
+
+The relation $R(x)=Tg(x)+g(x)(\mathcal W(q(x))-T)$ implies
+\[
+ R(x)-Tg(x)\in x\zz[[x]],\qquad g=\frac{E_4}{E_6}\Big|_{q=q(x)}.
+\]
+Suppose $\nu_p(T)<0$. Then the rational function $R/T$ reduces to $g$ modulo $p$. Here a rational function with $p$-integral Taylor coefficients reduces to a rational series. Clear denominators with a primitive $p$-integral polynomial denominator. Its product with the series is an integral polynomial, and the reduced denominator is nonzero.
+
+\hd{A degree obstruction for $p\ge5$}
+Write $m=(p-1)/2$ and $y=(1-1728x)^{-1}=E_4^3/E_6^2$. The normalized $E_{p-1}$ satisfies $E_{p-1}\equiv1\bmod p$ by von Staudt--Clausen. It is a $p$-integral homogeneous polynomial in $E_4,E_6$. For the latter fact, remove the constant term at each weight by a monomial, divide the resulting cusp form by $\Delta$ and iterate, using $1728\in\zz_p^\times$ and the zero space in weight two.
+
+Consequently in characteristic $p$,
+\[
+ g(x)^m\equiv g(x)^m E_{p-1}
+  =\sum_{2a+3b=m} e_{ab} y^{(m+a)/3}\pmod p .
+\]
+The equality uses $m+a=3(a+b)$ and $m-b=2(a+b)$. All exponents are positive and at most $m/2$. The polynomial is nonzero because it has value one at $y=1$. Its degree lies strictly between zero and $m$. This is impossible for an $m$th power in $\mathbb F_p(y)=\mathbb F_p(x)$, by the pole order at infinity in $y$. Thus $T$ is integral at $p$.
+
+The argument fails at 2 and 3 because $y$ then reduces to the constant one.
+\pg{40\quad The remaining factor of 24}
+
+Since $g-1\in24x\zz[[x]]$, write $G=(g-1)/24$. If $\nu_p(24T)<0$ for $p=2$ or $3$, the rational function $(R-T)/(24T)$ would reduce to $G$ by page 39. We show that $G$ is irrational in both characteristics.
+
+Put $S(q)=\sum_{n\ge1}\sigma_1(n)q^n$. For these primes $G(x(q))$ reduces to $S(q)$ since
+\[
+ \frac{E_4-E_6}{24E_6}=
+  \frac{\sum_{n\ge1}(10\sigma_3(n)+21\sigma_5(n))q^n}{E_6}.
+\]
+Also $x(q)\equiv\Delta(q)$. Niebur's identity gives
+\[
+ \Delta=(1-24S)\Theta^4 S+
+           384(\Theta S)(\Theta^3 S)-432(\Theta^2 S)^2 .
+\]
+It follows directly by substituting $S=(1-E_2)/24$ and the three Ramanujan differential identities. Thus $\Delta\equiv\Theta^4 S$. For $p=2,3$ one has $n^4\equiv\ind_{p\nmid n}$ and $\sigma_1(pn)\equiv\sigma_1(n)$ modulo $p$. Hence
+\[
+ \Delta\equiv S(q)-S(q^p),\qquad
+ \boxed{G(x)-G(x)^p\equiv x\pmod p.}
+\]
+A rational function with a pole of order $a>0$ would have pole order $pa$ there after subtracting its $p$th power. The pole of $x$ at infinity has order one. This proves nonrationality, and finishes $24T\in\zz$.
+
+\hd{Sharpness}
+The single kernel $V_{1728}/24$ has $T=1/24$ and strictly positive integer modes by pages 9--10. The minimum unit spectrum $W$ has $T=5/24$. The denominator statement concerns the constant term of the modular form. No zero-point energy is imposed in defining the Hamiltonian on page 21.
+\pg{41\quad A finite integrality criterion}
+
+Return to CM points and write $H_D(Y)$ for the monic order polynomial of discriminant $D<0$, of degree $h_D$. Put $B_D(x)=x^{h_D}H_D(1/x)$. In particular $B_{-3}=1$. With only finitely many nonzero rational $t_D$, set
+\[
+ \mathcal W=\sum_D t_D\sum_{H_D(\xi)=0} V_\xi,\qquad
+ T=\sum_D h_D t_D,\qquad U(x)=\prod_D B_D(x)^{-t_D}.
+\]
+The partition function obtained by formal integration has the exact factorization
+\[
+ \Z(q)=(qj)^{-T} U(1/j).
+\]
+
+\begin{theorem}
+Every CM form with integer modes has the displayed shape. For a form of this shape let $M$ be a positive common denominator of all $t_D$ with $D\ne-3$. Write $U^M=P/Q$ with $P,Q\in\zz[x]$ of constant term one by separating positive and negative powers. The following are necessary and sufficient for integral modes.
+\[
+ \begin{gathered}
+ 24T\in\zz,\quad\text{and for each prime }p\mid M,\\
+ \boxed{P(x)^p Q(x^p)\equiv P(x^p) Q(x)^p\pmod {p^{1+\nu_p(M)}}.} \tag{25}
+ \end{gathered}
+\]
+\end{theorem}
+
+Indeed the shape and the first condition follow from (24) and CM conjugacy. When $24T\in\zz$, both $(qj)^{-T}$ and its inverse are integral by page 9. Both directions of the coordinate change are integral. Thus integer modes are equivalent to $U(x)\in\zz[[x]]$ by Euler factorization.
+
+For $p\nmid M$, the rational power with exponent $1/M$ preserves integrality at $p$ by the binomial argument on page 9. For $p\mid M$, page 42 gives precisely the finite check (25). No Fourier cutoff has to be guessed.
+\pg{42\quad Proof of the polynomial test}
+
+We include the elementary one-variable integrality argument behind (25). It is the usual formal power series criterion of Dieudonné and Dwork. For a rational series unit $A\in1+x\Q[[x]]$,
+\[
+ A\in\zz_p[[x]]
+ \quad\Longleftrightarrow\quad
+ \frac{A(x)^p}{A(x^p)}\in1+p x\zz_p[[x]].
+\]
+Frobenius gives necessity. For sufficiency, suppose all coefficients below degree $n$ are integral at $p$ and divide by their truncation. This preserves the right side by necessity for integral units. For the quotient $1+a x^n+\cdots$, the coefficient of $x^n$ on the right is $pa$, so $a$ is integral. Induction proves the claim.
+
+Let $b=\nu_p(M)$. For any unit $C\in1+x\Q[[x]]$ we have
+\[
+ C\in1+p x\zz_p[[x]]
+ \quad\Longleftrightarrow\quad
+ C^M\in1+p^{b+1}x\zz_p[[x]] .
+\]
+The forward implication follows by raising successively to $p$ and to a unit integer power. For the reverse implication expand the $M$th root. The coefficient of degree $j$ in the binomial expansion in the variable $(C^M-1)/p^{b+1}$ has valuation at least
+\[
+ j(b+1)-jb-\nu_p(j!)\ge1,\qquad j\ge1.
+\]
+This includes $p=2$. Apply the two equivalences to $A=U$ and $C=U(x)^p/U(x^p)$, then clear the denominators, which have constant term one. This proves (25).
+
+\hd{Example of a hidden obstruction}
+For $\mathcal W=(V_{1728}-V_0)/576$ the first count is 3 and $T=0$. Here $P=1,Q=1-1728x,M=576$. The $x^2$ term of $Q(x^2)-Q(x)^2$ has 2-adic valuation 6, one short of 7. Already $c_2=(11948-3344)/24=717/2$. With 288 instead of 576 the test succeeds.
+\pg{43\quad Deciding positivity in finitely many steps}
+
+There is also a finite positivity test for any given nonzero CM form passing (25). Let $d_*$ be the largest $|D|$ with $t_D\ne0$. Page 31 requires $4\mid d_*$ and $t_*=t_{-d_*}>0$. At $d_*=4$ use (8). For $d_*\ge8$ put
+\[
+ \Lambda=\exp(\pi\sqrt{d_*}),\qquad C=\sum_D h_D|t_D|,\qquad \text{and}
+\]
+\[
+ \rho=\max\big(\{\sqrt\Lambda\}\cup\{\exp(\pi\sqrt{|D|})\mid |D|<d_*,\ t_D\ne0\}\big).
+\]
+Use $\rho=\sqrt\Lambda$ when no smaller orbit occurs. The sublattice estimate on pages 33--34, applied also to every smaller orbit, gives for $n\ge2$
+\[
+ |nc_n-t_*\Lambda^n|\le Cn^3(\rho^n+3000).
+\]
+All maxima in $\rho$ are strictly below $\Lambda$. Choose $N\ge2$ so large that
+\[
+ (1+1/N)^3\rho<\Lambda,\qquad
+ CN^3(\rho^N+3000)<t_*\Lambda^N .
+\]
+Both inequalities are strict for all sufficiently large $N$ and can be certified by rational bounds on the exponentials. By decrease of the relative bound every $c_n$ with $n\ge N$ is positive. Testing (7) below $N$ therefore decides nonnegativity. The bound is for a particular input. It need not be uniform over the coefficients of all forms.
+
+\hd{What the arithmetic determines}
+Together, (24), (25) and this estimate give a finite decision procedure for integral nonnegative modes given a finite CM expansion. In particular the spectrum of inverse temperatures (22) and the minimum case do not require a separate simple-pole assumption. Individual modes and state counts are integers. The coefficient of the logarithmic singularity is a rational number, and the limiting energy remains a random variable even after rescaling.
+\newpage\chapnav{44}{08   Three moduli and finite observations}%
+\hd{44\quad Adding the point $j=8000$}
+
+What changes if we allow the next possible temperature? We first study the three moduli $0,1728,8000$, of discriminants $-3,-4,-8$. This is a specified set. Discriminant $-7$, which could also occur below the leading height, is excluded in the next four pages.
+
+Use $v=V_{1728}$, $u=V_0$, $s=V_{8000}$ and define
+\[
+ B=2\frac{v-u}{288}-\frac{s-u}{800},\qquad
+ R=\frac{98u-125v+27s}{3225600}.
+\]
+Here and below mode counts are linear in the form, by (7). The three columns have data
+\[
+ \begin{array}{c|rrr}
+    &u/24&B&R\\\hline
+    24T&1&0&0\\
+    c_1&-31&2&0\\
+    c_2&3344&-31121&210
+ \end{array}
+\]
+
+\begin{prop}
+A form supported at these three points with $c_1=1$ has integral modes precisely when it can be written uniquely as
+\[
+ \mathcal W=\frac{m}{24}u+lB+zR,\qquad
+ m\in 2\zz+1,\quad l=(1+31m)/2,\quad z\in\zz . \tag{26}
+\]
+\end{prop}
+
+First, $B$ has integral modes by the binomial check on page 9 with pairs $(1728,288)$ and $(8000,800)$. For $R$, use $T=0$ in (25), with
+\[
+ M=3225600=2^{11}3^2 5^2 7,\qquad
+ P=(1-1728x)^{125},\quad Q=(1-8000x)^{27}.
+\]
+The congruences can be checked by integer polynomial multiplication (degrees at most $7\cdot152$). Page 45 gives a direct explanation of their validity. The first mode of $B$ uses $2\cdot6-10=2$.
+\pg{45\quad Why the third direction is primitive}
+
+For $R$ on page 44, integrality outside $2,3,5,7$ follows from the binomial expansion. At 3 the exponent of $1-8000x$ in the root is integral at 3. In the other factor $\nu_3(1728)=3>2$. At 5 interchange the two factors and use $\nu_5(8000)=3>2$. At 7 group the powers into a ratio to the power $27/M$ and a remaining exponent $98/M$. The ratio differs from 1 by a multiple of $7^2$ since $8000-1728=6272$. Thus the binomial test applies.
+
+At 2 the coefficient of $x^n$ in $\log U$ from page 41 is
+\[
+ \frac{27\cdot8000^n-125\cdot1728^n}{nM}.
+\]
+The linear term is zero. For $n=2$ the coefficient is 210. For $n\ge3$ its valuation is at least $6n-11-\nu_2(n)\ge1$. Exponentiation preserves integrality since $\nu_2(j!)<j$.
+
+The mode counts of $R$ at energies two through seven are
+\[
+\begin{gathered}
+ 210,\quad1049440,\quad5711279175,\quad33034638419328,\\
+ 198992115490169890,\quad1232902625121208981440 .
+\end{gathered}
+\]
+Their gcd is one. An integral spectrum proportional to $R$ is therefore an integer multiple of $R$.
+
+\hd{The parity obstruction}
+For an integral spectrum $m=24T\in\zz$. Subtract $m u/24$. In the $x$-coordinate its remaining product $U$ has integral coefficients by page 41. Its logarithmic derivative $xU'/U$ has denominator dividing $(1-1728x)(1-8000x)$, with integral numerator by the series expansion. Modulo 2 this is a polynomial. Its coefficients satisfy $a_{2n}=a_n$ modulo 2, hence every positive one vanishes. In particular $1+31m$ is even. Subtract $lB$ as well. The two constraints leave only the span of $R$, proving (26).
+\pg{46\quad Positivity on the three-point lattice}
+
+Let $y=3z-448l$. The coefficient of $s$ in (26) is $y/358400$. Equivalently, put $X=v/24$ and $Y=u/24$. Then
+\[
+ \mathcal W=\frac{1+31m}{72}X+\frac{41m-1}{72}Y+\frac y3 R .
+\]
+\begin{theorem}
+For the lattice (26), nonnegative modes are equivalent to
+\[
+ \boxed{y\ge0,\qquad c_2=(239+14097m)/2+70y\ge0.} \tag{27}
+\]
+The integrality restriction on $y$ is $y\equiv-l\bmod3$. Every mode at energy at least three is strictly positive.
+\end{theorem}
+
+Necessity follows from the leading pole when $y\ne0$ and the displayed second count. Write $r_n=[q^n]R$. The identities
+\[
+ R=\frac{420(-\Theta j)}{j(j-1728)(j-8000)}
+  =420q^2\frac{v-u}{1728q}\frac{1}{q(j-8000)}
+\]
+give $r_2=420$ and $r_{n+1}\ge6272r_n$ for $n\ge2$. Indeed $v_n>|u_n|$ for $n>0$ by page 10. Also $F=1/(q(j-1728))=\Z_{1,0}^{24}$ has nonnegative coefficients and $F_0=1$. The other factor $G=1/(q(j-8000))$ satisfies $G=F+6272qFG$, proving the ratio bound by convolution. Möbius inversion now gives
+\[
+ n c_n(R)\ge\frac{6270}{6271}r_n>419\cdot6272^{n-2}
+ \qquad(n\ge2).
+\]
+When $m\ge1$ the first two terms of $\mathcal W$ already satisfy both inequalities of (8). This proves sufficiency for positive $m$.
+\pg{47\quad The second count can be any integer $\ge0$}
+
+For $m\le-1$, (27) implies $y/3\ge32|m|$ since $(14097-239)/420>32$. In the first two terms on page 46 the absolute coefficients add up to $|m|$.
+The recurrence of page 10 gives $v_n\le984\cdot600^{n-1}$. Check $n=1,2$ directly. For $n\ge3$ the inductive bound after division by $984\cdot600^{n-1}$ is at most
+\[
+ \frac{5 n^7}{4\cdot600^{n-1}}+\frac{504}{600}
+ +630\sum_{k\ge2}\frac{k^5}{600^k}<1 .
+\]
+Use $n=3$ in the decreasing first term and bound successive ratios in the sum by $(3/2)^5/600$. With (7), the absolute contribution of the two terms to $n c_n$ is at most $42|m|600^{n-1}$. This is smaller than $32|m|\cdot419\cdot6272^{n-2}$ for $n\ge3$. Thus (27) suffices.
+
+\hd{No missing second count}
+In (26), $c_2=3344m-31121l+210z$. Increasing $m$ by two changes the residue modulo 210 by $-958063$, coprime to 210. Given any nonnegative integer $b$, take a negative odd $m$ in the appropriate residue class and solve for $z$. Then $c_2=b$ and $y>0$ by (27). This gives infinitely many realizations.
+\begin{center}
+\begin{tabular}{rrr r r}
+\toprule
+$m$ & $y$ & $c_1$ & $c_2$ & $c_3$\\\midrule
+$-167$ &16814 &1 &0 &5623855041\\
+$-1$ &99 &1 &1 &33153121\\
+1 &2 &1 &7308 &2310721\\
+3 &1 &1 &21335 &5050401\\
+5 &0 &1 &35362 &7790081\\
+5 &3 &1 &35572 &8839521\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $c_2=0$ there is still one state of energy two. Its two quanta occupy the same oscillator. The integer $-167$ here comes from the residue calculation. No relation to the character of page 36 is assumed.
+\pg{48\quad Exact cancellation for the bracket}
+
+For any integral CM spectrum define $\mathcal T_{r,\lambda}$ as on page 35, using (24). For all $a\ge1$ the power sums $\sum t_\xi \xi^a$ are integers. Indeed $v_a(Y)$ is monic of degree $a$ in $\zz[Y]$ by formal division. Its constant $u_a$ is divisible by 24. Since $24T$ is integral, induction using $w_a=\sum t_\xi v_a(\xi)$ proves the claim. Thus
+\[
+ 24\sum t_\xi(Y-\xi)^b\in\zz[Y]\quad(b\ge0).
+\]
+In particular the common dilation on page 17 works for all these spectra.
+
+\begin{theorem}
+Suppose two spectra have equal $T$ and equal mode counts through energy $N$. At every depth for which $\deg P_r\le N+1$ and every common scale $\lambda$,
+\[
+ \boxed{\mathcal T^{(2)}_{r,\lambda}-\mathcal T^{(1)}_{r,\lambda}
+        =L_r(\mathcal W^{(2)}-\mathcal W^{(1)}) .} \tag{28}
+\]
+This holds as a meromorphic identity.
+\end{theorem}
+
+By the same triangular argument the two lists of weighted power sums agree through degree $N$, including degree zero. The two primitives on page 35 differ by at most a constant. Indeed in $(Y-\xi)^b$ every nonconstant coefficient uses powers of $\xi$ of degree at most $b-1$. Applying $\Theta$ kills the remaining constant.
+
+\hd{One finite measurement at depth three}
+Take the last two rows of page 47, that is, $W$ and $W+R$. The primitive directions give at index two
+\[
+ [q^2](\mathcal T^{(2)}_{3,\lambda}-\mathcal T^{(1)}_{3,\lambda})
+ =420\cdot1728=725760 .
+\]
+The first modes and both constant terms agree. The second counts differ by 210. The same calculation works with every common dilation. It uses the original deletion polynomial and does not give an independent proof of its nonvanishing in general.
+\pg{49\quad How much can a finite spectrum determine?}
+
+\begin{theorem}
+Fix an integral nonnegative CM spectrum as in (22) and any $N\ge1$. For every sufficiently large integer $k$ there is another such spectrum with
+\begin{itemize}
+ \item the same constant $T$, modes and state counts through energy $N$,
+ \item strictly more modes at every energy above $N$,
+ \item critical inverse temperature $2\pi\sqrt k$.
+\end{itemize}
+All matching pairs satisfy (28) at the indicated depths. The augmentation can be chosen with the same positive integer gamma shape for all such $k$.
+\end{theorem}
+
+\hd{An integer interpolation problem}
+Use the orbit forms $F_d$ from page 32 for $4\mid d$, $d\ge8$, and set $f_0(d)=h(-d)$. The vectors
+\[
+ b(d)=(f_0(d),f_1(d),\ldots,f_N(d))^t
+\]
+span $\Q^{N+1}$. Indeed if a nonzero linear relation held, divide by $\Lambda^a$ for its largest nonzero index $a\ge1$ and take $d\to\infty$. Page 33 gives $f_a(d)/\Lambda^a\to1$ and every lower entry is negligible since $h\le d$. A relation supported on $f_0$ alone is impossible.
+
+Choose $N+1$ columns forming a matrix $B$ of full rank, with fixed discriminants $-d_j$. Let $C=|\det B|$ and
+\[
+ b'_j(d)=-(C B^{-1}b(d))_j,\qquad
+ D_d=C F_d+\sum_j b'_j(d) F_{d_j}.
+\]
+All multipliers are integers by the adjugate formula. They satisfy $b'_j(d)=O_N(\Lambda^N)$ for the fixed choice of $B$. The constant and the first $N$ Fourier coefficients of $D_d$ vanish, so the same holds for the mode counts by (7). All its modes are integral. It remains to prove a simultaneous strict inequality at infinitely many energies.
+\pg{50\quad Uniform control beyond the matched energies}
+
+Let $\Lambda_0=\max_j \exp(\pi\sqrt{d_j})$. Page 34 without the two correcting terms gives, for all $n\ge N+1\ge2$,
+\[
+ n c_n(F_d)\ge(1-1/500)\Lambda^n .
+\]
+The absolute contribution from the fixed orbits to $n c_n(D_d)$ is bounded by
+\[
+ C_N\Lambda^N n^3\Lambda_0^n
+\]
+for some $C_N$, by the full sublattice estimate on page 33 and the finite number of columns. After dividing by $\Lambda^n$ this tends to zero uniformly over $n\ge N+1$. Indeed for large $d$ the maximum is at $N+1$ by the ratio test, and there it is $O_N(\Lambda^{-1})$.
+
+For $d=4k$ large enough, $D_d$ consequently adds a positive number of modes at every energy above $N$. Add it to the original spectrum and also take $d$ larger than all previous absolute discriminants. The leading pole is unramified with weight $C$. All coefficients of the two partition functions through degree $N$ agree by their products. This proves the theorem. Replacing $D_d$ by $j_0 D_d$ for any integer $j_0>0$ multiplies the new gamma shape by $j_0$ while leaving the same initial data and inverse temperature.
+
+\hd{What remains identical in the gas}
+When the original counts are strictly positive, both observables (17) exist with no empty energy levels. By (28) the mean excess
+\[
+ \E_\beta(\az-L_r\mathsf H)
+\]
+is identical for the pair at every common admissible $\beta$, as are all its derivatives there. Even knowledge of this function on the whole shared interval, together with any fixed finite block of levels, cannot determine the critical inverse temperature. The means of energy itself do distinguish the spectra. No equality of the full distributions of the excess is asserted.
+\newpage\chapnav{51}{09   The law of the excess}%
+\hd{51\quad Fluctuations after the leading energy is removed}
+
+Return to the minimum spectrum of (10). The next results concern an ideal gas constructed from the Fourier coefficients. They do not assert that its probability laws hold for the original finite Ising system.
+
+Let $R=\qh$, $\alpha=13/72$, and take $r,\lambda$ fixed with $\lambda$ real. In (17) put $d_\ell=\ell(a_\ell-L_r)$, so that
+\[
+ \mathsf B=\az-L_r\mathsf H=\sum_\ell d_\ell K_\ell,
+ \qquad K_\ell=\sum_{j=1}^{c_\ell} N_{\ell,j}.
+\]
+Here $d_\ell$ is a signed excess per quantum. At $q=R$ form independent geometric variables as on page 23, with $\Prob(N_{\ell,j}=m)=(1-R^\ell)R^{\ell m}$. Write $B_\infty$ for the resulting almost surely absolutely convergent excess. We study two ways of choosing a state.
+\begin{theorem}
+In the canonical ensemble with $t=\beta-2\pi\downarrow0$,
+\[
+ (t\mathsf H,\mathsf B)\ \Longrightarrow\ (G_\alpha,B_\infty)
+ \quad\text{with independent components}. \tag{29}
+\]
+In the uniform ensemble on the $z_n$ occupation states of exact energy $n$, $\mathsf B\Longrightarrow B_\infty$ as $n\to\infty$. Both assertions include convergence of all moments.
+\end{theorem}
+
+\hd{A function analytic beyond the energy singularity}
+For $s$ near zero define
+\[
+ F(q,s)=\prod_{\ell\ge1}
+   \left(\frac{1-q^\ell}{1-q^\ell\exp(s d_\ell)}\right)^{c_\ell}.
+\]
+Pages 20 and 22 give $c_\ell|d_\ell|=O_\eps(\exp(\eps\ell))$ for every $\eps>0$. The logarithm converges normally on $|q|\le R+\delta$, $|s|\le\eta$ for positive small $\delta,\eta$. Indeed the denominators are bounded away from zero there, and each log difference is $O(|s|\,|q|^\ell|d_\ell|)$. In particular $F(R,s)=\E\exp(sB_\infty)$.
+\pg{52\quad The fixed-energy correction}
+
+For $q=R\exp(-t)$, the joint transform with $u,s$ near zero is
+\[
+ \E_\beta\exp(-ut\mathsf H+s\mathsf B)
+ =\frac{\Z(q\exp(-ut))}{\Z(q)}F(q\exp(-ut),s)
+ \longrightarrow (1+u)^{-\alpha} F(R,s).
+\]
+The convergence is locally uniform, proving (29) with mixed moments. The factorization proves independence in the limit.
+
+Write $\E_n$ for the uniform mean at exact energy $n$. Then
+\[
+ \E_n\exp(s\mathsf B)=\frac{[q^n]\Z(q)F(q,s)}{[q^n]\Z(q)} .
+\]
+By page 20, $\Z=(1-q/R)^{-\alpha}G(q)$. Both $G$ and $F$ are analytic on a larger disk. Taylor expansion to first order about $R$ in numerator and denominator gives
+\[
+ \boxed{\E_n\exp(s\mathsf B)
+ =F(R,s)-\frac{(\alpha-1)R}{n}\partial_qF(R,s)
+       +O(n^{-2}).} \tag{30}
+\]
+Indeed with $z=q/R$ the ratio of binomial coefficients of $(1-z)^{1-\alpha}$ and $(1-z)^{-\alpha}$ is $(\alpha-1)/(n+\alpha-1)$. Terms with two extra factors of $1-z$ have relative size $O(n^{-2})$, by the same convolution argument as on page 20. The derivatives of $G$ cancel.
+
+Uniformity in $s$ gives convergence of moments as well as the limiting law. Differentiating once yields
+\[
+ \frac{\E_n\az}{n}=L_r+\frac{b(0)}n+
+        \frac{(\alpha-1)b'(0)}{n^2}+O(n^{-3})
+\]
+with $b$ as on page 24, since $\partial_sF(R\exp(-t),0)=b(t)$. The same transcendental number (21) is the first excess term in this ensemble. At $r=3$ and $\lambda>0$ the first two displayed corrections are both positive.
+\pg{53\quad A singular continuous distribution}
+
+Take $r=3$ and $\lambda>0$. We now prove
+\[
+ \boxed{\displaystyle d_\ell>0,\qquad
+             \log d_\ell=-2\pi\ell+o(\ell).} \tag{31}
+\]
+The upper bound follows from pages 20 and 22. For the lower bound, pages 25 and 27 give $c_\ell d_\ell\ge C_\lambda\ell p_\ell$ with $C_\lambda>0$, where $p_\ell=[q^\ell]j\ge1$. Thus (31) follows from (16).
+
+\begin{theorem}
+The law of $B_\infty$ has support $[0,\infty)$, has no atoms and gives measure one to a set of Hausdorff dimension zero. In particular it is singular continuous.
+\end{theorem}
+
+\hd{Strict positivity and absence of atoms}
+For every $x>0$ approximate $x$ to arbitrary accuracy by a nonnegative integer multiple of one sufficiently small $d_\ell$. Prescribe that occupation and set the other occupations up to a large cutoff to zero. This finite event has positive probability, independently of the remaining tail, whose mean tends to zero with the cutoff. The same argument with no occupation proves the support assertion at zero.
+
+The logarithm of the moment generating function at the boundary is
+\[
+ \log F(R,s)=\sum_{\ell,j\ge1}
+     \frac{c_\ell R^{\ell j}}j \big(\exp(sj d_\ell)-1\big).
+\]
+Through $\ell\le M$ this is a compound Poisson sum with finite total rate $a_M$. Its jumps are positive. Conditional on an infinite independent list of these jumps, the partial sums increase strictly with the Poisson count. Hence its largest point mass is at most the largest point mass of $\operatorname{Poisson}(a_M)$, which tends to zero by Stirling's formula since
+\[
+ a_M\ge\sum_{\ell\le M} c_\ell R^\ell\sim\alpha\log M .
+\]
+Convolution with the independent tail cannot increase this bound. The limit law has no atoms.
+\pg{54\quad Dimension zero and the lower tail}
+
+Let $J_M=\sum_{\ell\le M}K_\ell$. For $0<s<1$, the same geometric product gives $\log\E\exp(sJ_M)=O(\log M)$ by (16). Thus for a sufficiently large fixed $C$ the probabilities of $J_M>C\log M$ are summable by the exponential Markov inequality. Almost surely $J_M\le C\log M$ for all large $M$.
+
+There are at most $\binom{M+\lfloor C\log M\rfloor}{M}=\exp(O(\log^2 M))$ possible prefix sums at that cutoff. On the event that the count bound holds from a fixed index onward, (31) bounds the remaining sum by $O(\exp(-\pi M))$. Covering by intervals about the possible prefixes has total $s$-power length tending to zero for every $s>0$. Take the countable union over starting indices. This finishes the dimension assertion without any assumption about rational independence of the jumps.
+
+\hd{Small values have a logarithmic law}
+With $\gamma_{\rm E}$ Euler's constant and $G$ as on page 20,
+\[
+ \boxed{\displaystyle
+ \Prob(B_\infty\le x)\sim
+ \frac{\exp(-\alpha\gamma_{\rm E})}{G(R)}
+       \left(\frac{2\pi}{\log(1/x)}\right)^\alpha
+ \quad(x\downarrow0).} \tag{32}
+\]
+Indeed $P_M=\Prob(J_M=0)=\exp(-a_M)$. By (16), $c_\ell R^\ell-\alpha/\ell$ is absolutely summable, as are the $j\ge2$ terms of the rate. Subtract $-\alpha\log(1-q/R)$ from $\log\Z(q)$ and take $q\uparrow R$. This gives $a_M=\alpha\sum_{\ell\le M}1/\ell+\log G(R)+o(1)$.
+
+Let $M_\pm=\lfloor(1\pm\eps)\log(1/x)/(2\pi)\rfloor$ for $0<\eps<1$. By (31) an empty prefix through $M_-$ is necessary. After $M_+$ the expected tail is $o(x)$, by (31) and $\E K_\ell\sim\alpha/\ell$. Thus $P_{M_+}(1-o(1))\le\Prob(B_\infty\le x)\le P_{M_-}$. Let $\eps\downarrow0$.
+\pg{55\quad The square period in the small-value probability}
+
+The constant in (32) has a CM evaluation. At $\tau=\iii$ the equation $\Theta E_6=(E_2 E_6-E_4^2)/2$ and $\Theta j=-jE_6/E_4$ give
+\[
+ R^2 j''_q(R)=\Theta^2 j(\iii)=864 E_4(\iii).
+\]
+Therefore the prefactor in (32) is
+\[
+ \boxed{\displaystyle
+ \lim_{x\downarrow0}(\log(1/x))^{13/72}\Prob(B_\infty\le x)
+ =\ex^{-\alpha\gamma_{\rm E}}(2\pi)^\alpha
+   (432 R E_4(\iii))^{13/144}(1728R)^{17/144}.} \tag{33}
+\]
+The exponents are positive because the product in (32) uses the reciprocal of $G(R)$. This probability constant is independent of the positive scale $\lambda$.
+
+\hd{An evaluation at the square lattice}
+At $\iii$ the two theta constants $\theta_2,\theta_4$ are equal, giving $E_4(\iii)=3\theta_3(\iii)^8/4$ by page 14. With the elliptic modulus convention,
+\[
+ K(1/\sqrt2)=\frac{\pi}{2}\theta_3(\iii)^2
+ =\sqrt2\int_0^1\frac{du}{\sqrt{1-u^4}}
+ =\frac{\Gamma(1/4)^2}{4\sqrt\pi}.
+\]
+The first identity is the elliptic integral and theta relation. In the defining integral use $t=\sqrt2 u/\sqrt{1+u^2}$, then evaluate the beta integral by reflection. Thus
+\[
+ E_4(\iii)=\frac{3\Gamma(1/4)^8}{64\pi^6}.
+\]
+The value 1728 entered at the beginning through the square lattice. Here its local period fixes a probability in the gas constructed from that lattice. The period computation is classical. The connection in (33) uses the specific exponents obtained by the integer-mode minimization.
+\pg{56\quad How typical is the mean?}
+
+At $r=3,\lambda=1$, (21) gives $\E B_\infty=437767247.083096642\ldots$. The median $m_{\rm B}$ is unique by the support and continuity on page 53. There is a large separation of the two statistics,
+\[
+ \boxed{d_{61}<m_{\rm B}<d_{61}+10^{-155},\qquad
+ d_{61}=8.9984717387319566\ldots\times10^{-102}.} \tag{34}
+\]
+The integer intervals used here are independent of the asymptotic formula (32).
+
+\hd{A finite certificate}
+Write $P_m=\prod_{\ell\le m}(1-R^\ell)^{c_\ell}$, and let
+\[
+ t_m=b(0)-\sum_{\ell\le m}
+       \frac{c_\ell d_\ell}{R^{-\ell}-1}
+\]
+be the exact mean of the remaining independent tail. The first 61 jumps are at least $d_{61}$ by direct comparison. Thus $\Prob(B_\infty\le d_{61})\le P_{61}<0.499017$ since the tail is almost surely positive.
+
+Put $x=d_{61}+10^{-155}$. Two disjoint events give a lower bound. In the first, all levels through 61 are empty and the rest contribute at most $x$. In the second, there is one quantum at 61, every other level through 96 is empty and the remainder is at most $10^{-155}$. Independence and Markov's inequality give
+\[
+ \Prob(B_\infty\le x)\ \ge\
+ \underbrace{P_{61}(1-t_{61}/x)}_{>0.4990077}
+ +\underbrace{P_{96}\,c_{61}R^{61}(1-10^{155}t_{96})}_{>0.0013616}
+ >0.500369 .
+\]
+The extra multiplier counts the choice of the only occupied mode and its relative probability compared with an empty prefix.
+
+In particular a large mean need not describe a typical realization. For instance the first jump alone is about $1.32\cdot10^{11}$ and has an occupation probability $R=\exp(-2\pi)$.
+\newpage\chapnav{57}{10   Arithmetic of a random limit}%
+\hd{57\quad A number-theoretic property of a random limit}
+
+We now use one common random occupation sequence at $q=R$ for all observables. The $K_n$ are the independent level counts of page 51. Each finite observation of a rationally weighted excess is rational. The almost sure assertion below concerns the infinite sum.
+
+For $U\in\Q[Y]$ define
+\[
+ D_n(U)=-\frac1{c_n}\sum_{l\mid n}\mu(n/l)\,l[q^l]U(j),
+ \qquad X(U)=\sum_{n\ge1}D_n(U)K_n .
+\]
+For the polynomial in (13), $D_n(U)=d_n$ by (17) and $X(U)=B_\infty$. Put $X_a=X(Y^a)$ for $a\ge1$.
+
+\begin{theorem}
+Almost surely the numbers $X_1,X_2,\ldots$ are algebraically independent over $\Q$, and every element of $\Q(X_1,X_2,\ldots)$ outside $\Q$ is a Liouville number. In particular $B_\infty$ in (34) is almost surely a Liouville number. The same holds for (13) at every nonzero rational scale whenever $P_r$ is nonconstant.
+\end{theorem}
+
+A Liouville number here is an irrational real number having rational approximations of error strictly below $q^{-A}$ with arbitrarily large denominators $q$ for every fixed $A>0$. The assertion about the field includes products and quotients, since the approximations will share their denominators before applying rational functions.
+
+\boxline{Neither the fixed integers $L_r$ nor fixed real multiple zeta values are the random variables in this assertion. No transcendence statement about them follows. The construction uses no random choice of a prime and no hypothesis about a distribution of primes.}
+
+The proof has two ingredients. First, the logarithmic growth of the Fourier coefficients strictly orders the jumps by polynomial degree. Second, the randomly occupied levels leave long gaps on a logarithmic energy scale. We prove both properties explicitly.
+\pg{58\quad Distinct polynomial degrees separate the jumps}
+
+For every fixed positive integer $a$,
+\[
+ \log [q^n] j^a=4\pi\sqrt{an}+O_a(\log n) . \tag{35}
+\]
+Indeed $q^a j^a=E_4^{3a}\prod_{k\ge1}(1-q^k)^{-24a}$. In the $24a$ partition factors the Hardy--Ramanujan estimate gives
+$\log p(m)=\pi\sqrt{2m/3}+O(\log(m+2))$ for the ordinary partition number. For a lower bound use the constant coefficient of $E_4^{3a}$ and split $n+a$ as evenly as possible. For the upper bound use Cauchy--Schwarz on the square roots of the parts. The coefficients of $E_4^{3a}$ and the number of splits are polynomially bounded at fixed $a$.
+
+All proper divisors in the definition of $D_n$ have size at most $n/2$. Thus the term of largest degree evaluated at $n$ dominates both lower degrees and all proper divisors. For nonconstant $U$ with leading coefficient $u_a$ one obtains
+\[
+ D_n(U)\sim-\frac{n u_a}{c_n}[q^n]j^a,\qquad
+ \boxed{\log |D_n(U)|=-2\pi n+4\pi\sqrt{an}+O_U(\log n).} \tag{36}
+\]
+This also proves absolute convergence almost surely since $\E K_n\sim\alpha/n$.
+
+\hd{A common direction in any fixed dimension}
+For $v_n=(D_n(Y),\ldots,D_n(Y^b))$ in dimension $b$, (36) implies
+\[
+ \frac{v_n}{\|v_n\|}\longrightarrow -e_b .
+\]
+Indeed every ratio of a lower coordinate to the last tends to zero, and the last coordinate is eventually negative. Nonzero positive sums of vectors sufficiently close in direction to $-e_b$ are still close in direction to $-e_b$. Use, for example, the convex cone $\|v_{<b}\|\le\eta(-v_b)$, $v_b<0$.
+
+At nonzero rational scale the leading coefficient of (13) is nonzero when $P_r$ is nonconstant since the sum of the two weights is $5/24$.
+\pg{59\quad Avoiding algebraic relations}
+
+In each finite dimension $b$, every fixed nonzero real polynomial $P$ satisfies
+\[
+ \Prob(P(X_1,\ldots,X_b)=0)=0 .
+\]
+We prove this for all dimensions by induction on the total degree. Constants give the base case. Drop unused final coordinates so $P$ depends on the last coordinate. Its derivative $\partial_bP$ is nonzero as a polynomial, so by induction its zero set has probability zero.
+
+\hd{Transversality with positive sums}
+Cover the region $\partial_bP\ne0$ by countably many open balls with compact closures in that region. On each ball the last derivative has a fixed sign and is bounded away from zero. The remaining derivatives are bounded. For a sufficiently narrow cone about $-e_b$, the directional derivative of $P$ has a fixed strict sign for all directions in that cone throughout this ball.
+
+Choose $n_0$ so that $v_n$ is in the cone for $n\ge n_0$. In the block $n_0\le n\le M$ the random vector has the law of a compound Poisson sum with jumps $jv_n$, $j\ge1$, of respective rates $c_n R^{nj}/j$. This follows by the geometric series as on page 53. The total rate tends to infinity with $M$.
+
+Condition on all contributions outside this block and on an independent infinite list of jumps inside it, each chosen proportionally to its rate. Only the Poisson count is left to vary. At most one count gives a vector in the chosen ball with $P=0$. Indeed the difference of two possible such vectors is a positive sum of jumps in the cone. The line segment joining them is in the ball, where $P$ is strictly monotone along that segment.
+
+The maximum point probability of the count tends to zero. Taking the countable union of the balls completes the induction. Finally take the countable union over polynomials with rational coefficients in all finite dimensions. This proves almost sure algebraic independence.
+
+The argument for a fixed real polynomial does not take an uncountable union over all real coefficients.
+\pg{60\quad Gaps in the occupied energies}
+
+Call $n$ occupied if $K_n>0$. There are almost surely infinitely many occupied levels by independence and $\Prob(K_n>0)\sim\alpha/n$. For occupied $N$ let $N'$ be the next one. Then almost surely
+\[
+ \boxed{\displaystyle
+ \limsup_{N\ {\rm occupied}}
+ \frac{\log(N'/N)}{\log\log N}=\frac1\alpha=\frac{72}{13}.} \tag{37}
+\]
+This is a statement about the limiting occupation law. For $I_m=[2^m,2^{m+1})$ the events of emptiness are independent, with probabilities
+\[
+ \Prob(I_m\text{ empty})=2^{-\alpha}\big(1+O(2^{-m})\big).
+\]
+Indeed the negative logarithm is $\sum_{\ell\in I_m}-c_\ell\log(1-R^\ell)$. Use (16) to replace the summand by $\alpha/\ell$ with exponentially small error, then compare the harmonic sum to the integral.
+
+For $a>0$ the probability that $I_m$ is occupied and the next $\lfloor a\log_2 m\rfloor$ blocks are empty is bounded above and below by positive multiples of $m^{-\alpha a}$. If $\alpha a>1$ these events occur only finitely often by Borel--Cantelli. For all large occupied $N\in I_m$, this bounds $N'/N$ by $4m^a$.
+
+If $\alpha a<1$, take $m_j=\lfloor j(\log j)^2\rfloor$. For all sufficiently large $j$ the block ranges used are disjoint and the sum of their event probabilities diverges. By independence these events occur infinitely often. For the last occupied $N$ in the first block the ratio $N'/N$ is at least $m_j^a/2$. Finally $\log\log N=\log m+O(1)$. Taking countably many rational $a$ on each side proves (37).
+
+The number $72/13$ comes from the multiplicity two of the square zero and its weight $13/144$ in (10).
+\pg{61\quad Rational approximations with common denominators}
+
+Use the finite prefix sums $X_{a,N}$ of $X_a$. Since $j$ has integral Laurent coefficients, a common denominator for all $a$ is
+\[
+ Q_N=\prod_{\substack{\ell\le N\\K_\ell>0}} c_\ell.
+\]
+No minimality of this denominator is assumed. Almost surely along occupied $N$,
+\[
+ c N\le\log Q_N\le C N\log\log N
+\]
+for positive constants and all large $N$. The lower bound follows from the last factor and (16). For the upper bound put $Y_M=\sum_{\ell\le M}\ell\ind_{K_\ell>0}$. Since $\Prob(K_\ell>0)=O(1/\ell)$, independence gives
+\[
+ \log\E\exp(Y_M/M)
+ \le\sum_{\ell\le M}O(1/\ell)(\exp(\ell/M)-1)=O(1).
+\]
+Exponential Markov at $M=2^m$ with threshold $3M\log m$, followed by Borel--Cantelli and monotonicity between dyadic cutoffs, gives the upper bound since $\log c_\ell=O(\ell)$.
+
+For fixed $a$, the omitted terms are eventually all of one sign by (36). Their absolute sum is at least the first omitted jump. The estimate $J_M=O(\log M)$ from page 54 gives the upper bound, so that
+\[
+ \log |X_a-X_{a,N}|^{-1}=(2\pi+o(1))N'.
+\]
+Together with (37), this proves the more precise assertion
+\[
+ \boxed{\displaystyle
+ \limsup_{N\ {\rm occupied}}
+ \frac{\log\left(\log |X_a-X_{a,N}|^{-1}/\log Q_N\right)}
+      {\log\log N}=\frac{72}{13}.} \tag{38}
+\]
+The denominator estimate costs only $O(\log\log\log N)$ in the numerator. The exponent concerns this particular simultaneous approximation scheme. It is not a finite irrationality exponent.
+\pg{62\quad Passing to a field and recovering the bracket}
+
+For any fixed finite set of the variables, (37) and page 61 give a common subsequence on which every approximation error is smaller than $Q_N^{-A}$ for arbitrarily large $A$. This is simultaneous since the same $N'$ works for every fixed degree. Take a nonconstant rational function $f$ in those variables with coefficients in $\Q$.
+
+The evaluation $f(X)$ is well-defined and irrational by page 59. For large $N$, $f$ has bounded first derivatives near the segment from the finite vector $X_N$ to its limit. Hence $|f(X_N)-f(X)|$ is at most a fixed constant times the maximum coordinate error. Clearing denominators of the polynomials in $f$ shows that the denominator of the rational value $f(X_N)$ is at most $C_f Q_N^b$, where $b$ is the larger total degree of its numerator and denominator. Indeed the coordinates of $X_N$ stay bounded. These approximants converge to an irrational value, so their reduced denominators tend to infinity. This proves the Liouville assertion. Countability makes the conclusion simultaneous for the whole rational function field.
+
+\hd{Which observables have independent values?}
+For fixed rational scales, any finite list of the limiting excesses (13) is algebraically independent almost surely if and only if its polynomials $U_{r,\lambda}$ are linearly independent over $\Q$ modulo constants. Necessity follows by linearity of $X$. For sufficiency express each as a rational linear form in the $X_a$ and complete the coefficient rows to a basis. An invertible linear substitution preserves algebraic independence.
+
+In particular for $r=3$, the two nonconstant coefficients in (13) have degree one and two in $Y$. The quadratic coefficient is a nonzero multiple of $\lambda^2$ and the linear coefficient is a nonzero multiple of $\lambda$ plus a multiple of $\lambda^2$. Thus any two distinct nonzero rational scales give algebraically independent excesses for the same random occupations. Any three are linearly dependent over $\Q$.
+
+This is a statement about centered observations with the leading $L_r\mathsf H$ removed. It neither requires nor proves $L_r\ne0$ for general $r$.
+\pg{63\quad Which facts persist for other CM spectra?}
+
+Let the spectrum be any form on page 30, with leading weight $t_*$ at the principal modulus of discriminant $-4k$. Put
+\[
+ \beta_* = 2\pi\sqrt k,\qquad R_*=\exp(-\beta_*),\qquad
+ \alpha_* = e_*t_*,\quad
+ e_*=\begin{cases}2& k=1,\\1& k>1.\end{cases}
+\]
+Pages 31 and 38 give a unique nearest simple pole. As on page 19 its singular part is $\alpha_* q/(R_*-q)$, so $\alpha_*>0$. In particular
+\[
+ n c_n R_*^n=\alpha_*+O(\exp(-\delta n))
+\]
+for some $\delta>0$, by the next pole bound and Möbius inversion. All sufficiently high levels have positive counts. In (35)--(38) skip levels with $c_n=0$, putting their occupations and jumps equal to zero.
+
+\begin{cor}
+The conclusions for the field on page 57 and the common denominators on pages 60--61 remain true with $2\pi,\alpha$ replaced by $\beta_*,\alpha_*$ in the estimates and exponents.
+\end{cor}
+The change in (36) is just the linear term $-\beta_* n$. It cancels in the direction estimate. In (37) the empty-block probability tends to $2^{-\alpha_*}$. All other bounds use exponential decay and the same harmonic estimate. Finite missing levels affect none of these arguments. In this extension we use the monomial observables directly. A prescribed Fourier derivative need not be realizable on missing levels.
+
+\hd{Two different exponents}
+At $m=3,y=1$ on page 47, the nearest pole has discriminant $-8$, weight $1/358400$ and ramification one. The analogue of (37) is $358400$. At the minimum of (9) it is $72/13$. Both models have $c_1=1$.
+
+In the next result the critical inverse temperature enters only through its lower bound $2\pi$. As a consequence the new exponential rate is the same for \emph{all} the spectra in this class.
+\newpage\chapnav{64}{11   Recovering both CM endpoints}%
+\hd{64\quad Recovering 1728 and 41 from large powers}
+
+Fix any one spectrum as on page 63. Write $X(U;K)$ for the linear measurement of page 57 on a deterministic vector of level counts $K_n$ of subexponential growth. Counts at absent levels must vanish. In particular almost all the boundary configurations qualify by page 54.
+
+\begin{theorem}
+For any two different such vectors $K,K'$ let $\Delta X(U)=X(U;K)-X(U;K')$. For complex $s$,
+\[
+ \boxed{\displaystyle
+ \limsup_{a\to\infty}|\Delta X((Y-s)^a)|^{1/a}=\max\{|s|,|1728-s|\}.} \tag{39}
+\]
+In particular the rates for $Y$ and $(Y-744)/24$ are exactly
+\[
+ 1728=L_3,\qquad
+ 41=\frac{1728-744}{24}=-\frac{L'_3(0)}{384}.
+\]
+The derivative uses the deformation of Part XV, not the lattice variable on page 13.
+\end{theorem}
+
+Here the scale 24 is fixed by the pair of first Fourier coefficients, $\gcd(984,744)=24$. Replacing it by another scale rescales the second answer accordingly. The proof works for signed or complex level counts. Cancellations between many levels are allowed.
+
+\hd{What is recovered?}
+Every tail of the sequence of measurements determines all level totals. In fact two records with errors growing at a strictly smaller exponential rate cannot describe different vectors. This is a uniqueness theorem for infinite data. It gives no uniform bound for finite precision. Changing which of $c_n$ equal-energy oscillators carries a quantum without changing its level total is invisible.
+
+By contrast any finite list of rational polynomial measurements fails to distinguish all configurations, even with finite support. Choose more available levels than measurements plus one, and include exact energy as an extra row. An integral dependence of the columns has both signs by the energy row. Its two parts give different nonnegative configurations with the same energy and readings.
+\pg{65\quad The transform of a signed difference}
+
+For $c_n>0$ put $u_n=(K_n-K'_n)/c_n$, and set $u_n=0$ at missing levels. Use $R=\exp(-2\pi)$ throughout the proof of (39). Define
+\[
+ b_n=\sum_{d\ge1}\mu(d)u_{dn},\qquad
+ H(\tau)=\sum_{n\ge1}b_n\exp(-2\pi\iii n\tau).
+\]
+By page 63, for every $\eps>0$ we have $|u_n|+|b_n|=O_\eps(\exp((-2\pi+\eps)n))$. Hence $H$ is holomorphic for $\operatorname{Im}\tau<1$, including the real line. Inverting the absolutely convergent transform gives $u_n=\sum_{d\ge1}b_{dn}$. In particular $H$ is not identically zero.
+
+For any polynomial $U$, switch the sums on page 57 to obtain
+\[
+ \Delta X(U)=-\sum_{n\ge1} n b_n [t^n]U(j(t)). \tag{40}
+\]
+For $|t|=r$ with $R<r<1$ this gives
+\[
+ |\Delta X((Y-s)^a)|\le
+       \left(\max_{|t|=r}|j(t)-s|\right)^a\sum_{n\ge1}n|b_n|r^{-n}.
+\]
+Thus the generating function below has positive radius. For real $s\le744$ the maximum is $j(r)-s$ by coefficient positivity. In this case $r\downarrow R$ already gives the desired upper bound.
+\hd{Faber reciprocity}
+Recall $v_n(Y)$ from page 4 and put $T_n(q)=v_n(j(q))-q^{-n}$. For $m,n\ge1$ the symmetric second factor on that page gives
+\[
+ \frac{[q^m]T_n(q)}n=\frac{[q^n]T_m(q)}m .
+\]
+Let $G_s(z)=\sum_{a\ge1}\Delta X((Y-s)^a)z^a/a$. Then as germs at $q=0$,
+\[
+ F(q):=\sum_{n\ge1}b_n T_n(q)
+ =-\sum_{m\ge1}\frac{\Delta X(v_m)}{m}q^m
+ =-G_s\left(\frac1{j(q)-s}\right). \tag{41}
+\]
+The first equality uses (40). For the second, expand $-\log(q(j(q)-Y))$ in powers of $(Y-s)/(j(q)-s)$ and apply $\Delta X$, which kills constants.
+\pg{66\quad Continuing the positive Fourier part}
+
+Write $q=\exp(2\pi\iii\tau)$, $S\tau=-1/\tau$. On the upper half-plane take the open set
+\[
+ D=\{\tau:\operatorname{Im}(\gamma\tau)<1
+     \text{ for every }\gamma\in\mathrm{SL}_2(\zz)
+     \text{ with lower left entry nonzero}\}.
+\]
+The inequalities are locally finite near equality by the height formula $y/|c\tau+d|^2$. They hold whenever $y=\operatorname{Im}\tau>1$.
+
+\begin{lemma}
+The series defining $F(q)$ in (41) converges normally on $D$ as a function of $\tau$, and also in a neighborhood of $q=0$.
+\end{lemma}
+
+Indeed $T_n(q)$ is the coefficient of $w^n$ in
+\[
+ -\frac{\Theta_w j(w)}{j(w)-j(q)}-\frac1{1-w/q}. \tag{42}
+\]
+The roots of $j(w)=j(q)$ come from the modular orbit of $\tau$. In $|w|\le R$ the only possible root is $w=q$, because nontranslation images have height below one. If present it is simple, since an elliptic stabilizer at height at least one would violate membership in $D$. The subtraction removes it.
+
+On every compact subset of $D$ the same cancellation works on $|w|\le R+\eta$ for some $\eta>0$, by the uniform strict inequalities for the other images. Equivalently use the factorization on page 4. Expression (42) is the negative logarithmic derivative in $w$ of its second factor. That factor is holomorphic for $|q|,|w|<1$ and equals 1 at $q=0$. This also gives the bound there. Thus $T_n=O((R+\eta)^{-n})$ locally, as required.
+
+\hd{The important overlap}
+For $\tau$ and $S\tau$ in $D$ with heights below one, both sums below converge and
+\[
+ F(q)+H(\tau)=\sum_{n\ge1}b_n v_n(j(\tau))
+            =F(\exp(2\pi\iii S\tau))+H(S\tau).
+\]
+This equality uses the common $j$ value. It does not require termwise continuation through the square point itself.
+\pg{67\quad A function on the slit sphere}
+
+For $w$ off the real segment $[0,1728]$, choose $q(w)$ by inverting $j$ in the usual fundamental region
+\[
+ |\operatorname{Re}\tau|\le1/2,\qquad |\tau|\ge1 .
+\]
+This gives a single holomorphic function with $q(\infty)=0$. For clarity, $j$ identifies the compact modular curve with the sphere. The two vertical boundaries are identified by translation, which preserves $q$. On the circular boundary, $j$ is real since $-1/\tau=-\overline\tau$ there and the Fourier coefficients are real. On each half arc it runs injectively from $0$ to $1728$ by the fundamental region theorem. Deleting this segment removes the other boundary identification and both elliptic points. Local inverses now glue.
+
+The chosen lift belongs to $D$. If its height exceeds one this is immediate. For height below one, all images have at most that height by the fundamental region inequalities. At height one, equality for a nontranslation image would force the square point. Consequently
+\[
+ \Phi(w)=-F(q(w))
+\]
+is holomorphic off the segment, zero at infinity, and
+\[
+ G_s(z)=\Phi(s+1/z)
+\]
+near zero by (41). In particular its radius is at least $1/\max(|s|,|1728-s|)$.
+
+\hd{A consequence of a local symmetry}
+If $H(\tau)=H(S\tau)$ on any nonempty open set with both heights below one, then $H=0$. Both sides are holomorphic on the connected domain
+\[
+ \{\operatorname{Im}\tau<1\}\ \setminus\ \{|\tau-\iii/2|\le1/2\}.
+\]
+It contains the lower half-plane. The identity theorem at $\tau=-\iii t$, $t\downarrow0$, gives
+\[
+ H(-\iii t)=H(-\iii/t)=O(\exp(-2\pi/t)).
+\]
+Since $H$ is analytic at zero, every Taylor coefficient vanishes. This contradicts page 65. The point of the next step is to force this symmetry from a putative extension in the $w$-plane.
+\pg{68\quad Both endpoints are genuine obstructions}
+
+Suppose $\Phi$ extended holomorphically to a disk about one endpoint, agreeing on the slit disk. We claim that $F$ would agree with $-\Phi\circ j$ on nearby open sets paired by $S$.
+
+\hd{The circular arc}
+Choose an interior point $\tau_0$ of the right half arc arbitrarily close to the relevant elliptic point, but distinct from it. Its image $S\tau_0$ is on the left half arc. Both have height below one and belong to $D$. Choose small neighborhoods related by $S$ in which the heights are still below one and $j$ takes values in the disk. Each neighborhood meets the interior of the fundamental region in an open set. There $F=-\Phi\circ j$ by definition. Hence this identity holds on both neighborhoods by analytic continuation.
+
+By page 66 this would give $H(\tau)=H(S\tau)$ on an open set, impossible by page 67. The argument works at either end. Thus neither end admits the stated extension.
+
+\hd{The exact radius}
+Put $d_s=\max(|s|,|1728-s|)$. If $G_s$ had radius greater than $1/d_s$, it would continue $\Phi$ to a disk about any farthest endpoint by $z=1/(w-s)$. The extension agrees first outside the circle $|w-s|=d_s$, then on the connected slit disk. This is a contradiction. The root test now gives (39), since the divisor $a$ does not affect the rate.
+
+\boxline{The rates for $Y$, $Y-744$ and $(Y-744)/24$ are therefore $1728,984,41$. Among translations alone the smallest possible rate is $864$, attained only at $s=864$ by the triangle inequality. This recovers both CM endpoints from a signed difference without fixing an occupation pattern.}
+
+The sign and size of individual measurements need not stabilize in this argument. The assertion is about an upper exponential rate. In particular it does not give any positive lower bound for a single coefficient at a chosen order.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[very thick,ink] (0,0)--(12,0);
+\fill[jade](0,0) circle(2.4pt) node[below=3pt] {$0$};
+\fill[rust](12,0) circle(2.4pt) node[below=3pt] {$1728$};
+\draw[thick,ink] (6,-.11)--(6,.12) node[below=5pt] {$864$};
+\draw[thick,jade] (5.16667,-.10)--(5.16667,.70);
+\draw[<->,jade,thick](0,.35)--(5.16667,.35) node[midway,above] {$24\cdot31$};
+\draw[<->,rust,thick](5.16667,.35)--(12,.35) node[midway,above] {$24\cdot41$};
+\node[above,jade] at (5.16667,.68) {$s=744$};
+\end{tikzpicture}
+\end{center}
+\pg{69\quad A second basis with rate 432}
+
+Translations of powers are only one way of choosing a basis. Define
+\[
+ P_0^*=2,\quad P_1^*=Y-864,\quad
+ P_{a+1}^*=(Y-864)P_a^*-432^2 P_{a-1}^* .
+\]
+For $a\ge1$ these are monic integral polynomials. For the same nonzero difference as in (39),
+\[
+ \boxed{\displaystyle
+ \limsup_{a\to\infty}|\Delta X(P_a^*)|^{1/a}=432.} \tag{43}
+\]
+To see this, use
+\[
+ -\log(1-(Y-864)z+432^2z^2)
+      =\sum_{a\ge1}P_a^*(Y)z^a/a .
+\]
+After applying $\Delta X$ the left side becomes $\Phi(864+z^{-1}+432^2z)$ by (41). For $|432z|<1$ this argument is off the segment. Indeed $v+v^{-1}$ with $v=432z$ is real in $[-2,2]$ only on $|v|=1$.
+
+\hd{Why the fold cannot remove the hexagonal point}
+At $z=-1/432$ the argument has a double zero. Near $w=0$, $\Phi$ has a convergent expansion in $w^{1/3}$ since $j$ has a triple zero at the hexagonal point and $F$ is analytic there by page 66. Use the branch on the slit disk agreeing with the chosen lift. Page 68 implies the presence of at least one nonintegral power. Substitution at a double zero changes the first such exponent $b/3$ to $2b/3$, still nonintegral. Hence the radius is exactly $1/432$.
+
+These are the rescaled Chebyshev polynomials $2\cdot432^a T_a((Y-864)/864)$. Their uniform norm on the segment is minimal among monic polynomials of that degree by alternation. A strict improvement would force the real part of the difference to change sign at least $a$ times despite having degree at most $a-1$. This minimization concerns the segment norm. We make no optimality claim for arbitrary observation schemes.
+\pg{70\quad The inverse problem with exact infinite data}
+
+There is a reconstruction interpretation of pages 65--68. From measurements on all powers, compute $F$ as a germ by (41). Continue it inside $D$ to neighborhoods of the two halves of the circular arc. On a pair of neighborhoods related by $S$, compute
+\[
+ F(e^{2\pi\iii S\tau})-F(e^{2\pi\iii\tau})=H(\tau)-H(S\tau).
+\]
+The right side has a unique continuation to the connected domain on page 67. Its full asymptotic Taylor expansion at $\tau=-\iii t$, $t\downarrow0$, gives the Taylor series of $H$ at zero because the second term is exponentially small. That germ determines $H$ on the lower half-plane. Fourier extraction and inversion on multiples give $b_n$ and then $u_n$ on page 65.
+
+The same procedure works with finitely many initial powers missing. Assign arbitrary values to them. This adds a polynomial in $1/(j-s)$ to the expression for $F$, which cancels on the paired neighborhoods. Choose the neighborhoods off $j=s$. When continuing from the cusp one can avoid these isolated poles.
+
+\hd{Finite observations have a different limitation}
+For any fixed finite list as at the end of page 64, each of the two indistinguishable integer patterns on the chosen levels has positive probability in the boundary product measure. The remaining coordinates have the same independent law in both cases. Consequently even after removal of a null set the finite list cannot determine the whole configuration. In fact for almost every common tail both finite patterns remain in any prescribed full-measure set.
+
+\boxline{Almost sure algebraic independence of finitely many readings, uniqueness from infinitely many readings, and numerical stability are different issues. The inversion here uses analytic continuation of exact data and repeated limits, which may amplify errors.}
+
+In particular different rational scales at depth three give at most two directions (page 62). To measure all powers we explicitly enlarge the family of observables. No assumption that the original brackets span all these powers is used.
+\newpage\chapnav{71}{12   The walk and the inverse of j}%
+\hd{71\quad A random walk at the square lattice}
+
+Return to the minimum spectrum, its boundary product measure, and $R=\exp(-2\pi)$. For $s\le744$ define
+\[
+ M_s=1728-s,\quad
+ p_s(l)=\frac{R^l}{M_s}[q^l](j(q)-s),\quad l=-1,0,1,\ldots .
+\]
+This is a probability distribution by $j(R)=1728$. It has finite exponential moments near zero. Let $S_a^{(s)}$ be the sum of $a$ independent such steps. By page 55, the step has mean zero and variance
+\[
+ \sigma_s^2=\frac{864E_4(\iii)}{M_s}.
+\]
+It has span one even when $s=744$, since $-1,1,2$ all occur. Write
+\[
+ A_a(s)=-X\left(\big((Y-s)/M_s\big)^a\right).
+\]
+These are observations on the \emph{same} occupations for every $s,a$. The walk is a method of computing their coefficients.
+
+\begin{prop}
+The boundary mean is the expected positive part of the walk,
+\[
+ \boxed{\displaystyle
+ \E A_a(s)=\E(S_a^{(s)})^+
+           =\tfrac12\E|S_a^{(s)}|
+           \ \sim\ \sigma_s \sqrt{a/(2\pi)}.} \tag{44}
+\]
+\end{prop}
+Indeed $\E(K_n/c_n)=R^n/(1-R^n)$, and $\sum_{d\ge1}\mu(d)R^{dl}/(1-R^{dl})=R^l$ by expanding and grouping multiples. Use (40) with these means and
+\[
+ \Prob(S_a^{(s)}=l)=R^l[q^l]\big((j(q)-s)/M_s\big)^a .
+\]
+All sums converge absolutely. Centering gives the second equality. The central limit theorem and bounded standardized second moments give the last estimate.
+
+The constant term of $j$ has an exact meaning in this construction. At $s=0$ it is the probability of a zero step after normalization. At $s=744$ every step is nonzero.
+\pg{72\quad The same inverse of $j$ counts random trees}
+
+Give each vertex independently $k\ge0$ children with probability $p_s(k-1)$. The mean offspring number is one. The probability of extinction is one since its generating function $g(v)=v(j(Rv)-s)/M_s$ is strictly convex with $g(1)=g'(1)=1$. Indeed iterating $g$ from zero gives the smallest fixed point on $[0,1]$.
+
+Let $T_s(z)$ generate the total number of vertices, so $T_s=z\,g(T_s)$ by conditioning at the root. For the cusp inverse $q(w)$ of page 67,
+\[
+ T_s(z)=\frac{q(s+M_s/z)}{R}.
+\]
+Lagrange inversion for $a\ge1,k\ge1$ gives
+\[
+ [z^a]T_s(z)^k=\frac{k}{a}[v^{a-k}]g(v)^a
+              =\frac{k}{a}\Prob(S_a^{(s)}=-k).
+\]
+Sum over $k$ and use the equality of the two expected parts of the walk. We obtain
+\[
+ \boxed{\displaystyle
+ \sum_{a\ge1}\frac{\E A_a(s)}{a}z^a
+ =\frac{T_s(z)}{1-T_s(z)}
+ =\frac{q(s+M_s/z)}{R-q(s+M_s/z)}.} \tag{45}
+\]
+The coefficient counts a sum over all positive numbers of independent trees in a forest. Division by $a$ comes from Lagrange inversion.
+
+\hd{An integral polynomial in a transcendental number}
+For integral $s$ and the unnormalized reading,
+\[
+ -\frac{\E X((Y-s)^a)}{a}
+ =[x^a]\sum_{k=1}^a e^{2\pi k} q(s+1/x)^k .
+\]
+Since $q(s+1/x)=x+(744-s)x^2+\cdots$ is integral by series inversion, the result is a monic integral polynomial of degree $a$ in $\exp(2\pi)$. Thus the mean is transcendental. The formal coefficient identity extends to all integral $s$ by polynomiality, including $s=1728$ where the probability model for steps is not defined.
+\pg{73\quad On average, 41 active steps out of 72}
+
+Use $p=41/72$ on this page. With $J=Y-744$ in the polynomial variable,
+\[
+ \boxed{\frac{Y}{1728}=\frac{31}{72}+
+                \frac{41}{72}\frac{J}{984}.} \tag{46}
+\]
+Consequently a walk of type $s=0$ can be formed by keeping each step independently with probability $p$ and using a type $s=744$ step when kept. In the tree a zero step means a vertex with just one child. Contracting chains of these vertices gives the second offspring law. In reverse, put an independent number $k$ of unary vertices above each remaining vertex, including the root, with probability $p(1-p)^k$. Thus
+\[
+ T_0(z)=T_{744}\left(\frac{41z}{72-31z}\right).
+\]
+On every individual occupation vector the binomial formula gives
+\[
+ A_a(0)=\sum_{b=0}^a\binom ab p^b(1-p)^{a-b}A_b(744),
+ \qquad A_0(744)=0 .
+\]
+The observation at power $72m$ is an average centered at power $41m$ of the second sequence. The common variance of the two walks at those deterministic lengths is
+\[
+ V=72m\,\sigma_0^2=41m\,\sigma_{744}^2
+   =36 E_4(\iii)m.
+\]
+
+\hd{An independent appearance in the bracket}
+Part XV derived $L_3(t)=16(192-984t+900t^2)$ from a deformation of the original nonlinear equation. Hence
+\[
+ p=-\frac{L'_3(0)}{16L_3(1)}.
+\]
+For $x=1/(j-1728)$, one also has $1/(j-744)=x/(1+984x)$, the shift appearing in the change of parameters in Part XV. These comparisons use the specified deformation and the standard $j$. They identify the same rational numbers. They do not turn the original equation into a branching process.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small]
+\foreach \k in {0,...,71}{
+ \pgfmathsetmacro{\x}{mod(\k,24)*.44}
+ \pgfmathsetmacro{\y}{-floor(\k/24)*.29}
+ \ifnum\k<41 \fill[jade] (\x,\y) circle (2.9pt);
+ \else \draw[rust,thick] (\x,\y) circle (2.7pt);\fi}
+\node[jade,anchor=west] at (-.15,-1.05) {41 active};
+\node[rust,anchor=east] at (10.25,-1.05) {31 zero steps};
+\node[dimc] at (5,-1.51) {Expected composition of 72 steps, grouped by type};
+\end{tikzpicture}
+\end{center}
+\pg{74\quad What happens in a single configuration?}
+
+In (44), $A_a(s)$ has order $\sqrt a$ in mean. For a nonnegative nonzero configuration of subexponential growth the root limit in (39), with $K'=0$ and $s\le744$, is a true limit. To prove this write $P_a(l)=\Prob(S_a^{(s)}=l)$ and
+\[
+ A_a(s)=\sum_n\frac{K_n}{c_n}
+             \sum_{l\mid n}\mu(n/l)\,l R^{-l}P_a(l). \tag{47}
+\]
+Here $R=e^{-2\pi}$ and $c_n$ is from the minimum spectrum.
+
+For fixed $l$ the lattice local limit theorem gives $\sqrt a\,P_a(l)\to1/(\sigma_s\sqrt{2\pi})$ and $\sup_l\sqrt a\,P_a(l)=O_s(1)$. Indeed off a neighborhood of zero the characteristic function on $[-\pi,\pi]$ has modulus strictly below one. Near zero use the quadratic expansion and a Gaussian bound in Fourier inversion.
+
+For fixed $n$, $\sum_{l\mid n}\mu(n/l)l R^{-l}>0$, since even the sum over all $l<n$ is smaller than $nR^{-n}$. Thus for a finite nonempty configuration $\sqrt a\,A_a(s)$ tends to a positive constant. For an infinite configuration the sum of the proper-divisor contributions to $\sqrt a\,A_a(s)$ is bounded by
+\[
+ C_s\sum_n \frac{K_n}{c_n} n^2 R^{-n/2}<\infty .
+\]
+The positive main terms meanwhile have divergent sum in the limit by Fatou's lemma, since $n R^{-n}/c_n\sim n^2/\alpha$ and infinitely many $K_n$ are positive integers. Thus in this case $\sqrt a\,A_a(s)\to+\infty$. Combined with the upper bound (39) this proves the assertion.
+
+The probability law of the $\sqrt a$-normalized measurement itself requires examining levels $n$ of order $\sqrt a$. At the boundary the number occupied on that scale has a nontrivial random limit.
+\newpage\chapnav{75}{13   Comparing orders 72m and 41m}%
+\hd{75\quad Two observation orders in the same gas}
+
+At the boundary $R=e^{-2\pi}$ use the same independent $K_n$ as on page 51. Let $h=\sqrt V=6\sqrt{m E_4(\iii)}$ and put
+\[
+ B_m=\frac{\sqrt{2\pi}}h A_{72m}(0),\qquad
+ C_m=\frac{\sqrt{2\pi}}h A_{41m}(744),\quad
+ \kappa=\frac{31}{8\cdot72\cdot41}.
+\]
+For $x>0$ write
+\[
+ f(x)=\frac{x^2}{\alpha}\exp(-x^2/2),\qquad
+ g(x)=(x^4-6x^2+3)f(x),\qquad \alpha=13/72.
+\]
+Let $\Pi$ be a Poisson point process on $(0,\infty)$ with intensity $\alpha\,dx/x$. Counts in disjoint intervals are independent Poisson variables with the integrated intensities. Write $Z_f=\sum_{x\in\Pi}f(x)$ and similarly for $g$. Both sums converge absolutely almost surely by integrability.
+
+\begin{theorem}
+As $m\to\infty$,
+\[
+ \boxed{\displaystyle
+ (C_m,\ m(B_m-C_m))\ \Longrightarrow\
+             (Z_f,\ \kappa Z_g)} \tag{48}
+\]
+with convergence of every mixed moment. In particular $B_m-C_m$ tends to zero in every finite $L^p$. The means, variances and covariance satisfy
+\[
+ \begin{array}{lll}
+ \E Z_f=1,&\var Z_f=1/(2\alpha),\\
+ \E Z_g=-1,&\var Z_g=21/(2\alpha),&
+ \operatorname{Cov}(Z_f,Z_g)=-3/(2\alpha).
+ \end{array}
+\]
+\end{theorem}
+
+Here the limit concerns a growing degree in a new family of observations, at the boundary of the gas. It is different from the fixed-degree, increasing-energy limit of page 51. In (48) the variance does not tend to zero. Two different choices of degree on the \emph{same} configuration agree at leading order while retaining common random fluctuations.
+\pg{76\quad The local expansion that compares the walks}
+
+Write $P_0(n),P_1(n)$ for the probabilities at $n$ after $72m$ steps of type $s=0$ and $41m$ steps of type $s=744$. Let $x=n/h$. Then
+\[
+ \begin{aligned}
+ \sqrt{2\pi}h P_1(n)&=e^{-x^2/2}+o(1),\\
+ \sqrt{2\pi}h\,m(P_0(n)-P_1(n))
+ &=\kappa(x^4-6x^2+3)e^{-x^2/2}+o(1).
+ \end{aligned} \tag{49}
+\]
+The errors tend to zero uniformly even after multiplication by any fixed power of $1+|x|$.
+
+\hd{Cancellation of the first three cumulants}
+Let $\phi(t)$ be the characteristic function of one active step, $p=41/72$, $\sigma^2=\sigma_{744}^2$, $\psi=1-p+p\phi$. Since $\phi-1=-\sigma^2 t^2/2+O(t^3)$,
+\[
+ \log\psi-p\log\phi
+ =\frac{p(1-p)}2(\phi-1)^2+O((\phi-1)^3)
+ =\frac{p(1-p)\sigma^4}8 t^4+O(t^5).
+\]
+Thus at $t=u/h$ and $h^2=41m\sigma^2$,
+\[
+ \phi(t)^{41m}\to e^{-u^2/2},\qquad
+ m(\psi(t)^{72m}-\phi(t)^{41m})\to\kappa u^4 e^{-u^2/2}.
+\]
+Fourier inversion gives the fourth derivative of a Gaussian.
+
+For the weighted uniform statement use a smooth cutoff near zero. Away from zero both powers and all fixed derivatives are exponentially small up to polynomial factors in $m$. Integrate by parts on the period for each integer $n$. On the cutoff put $a=72m\log\psi(u/h)$ and $b=41m\log\phi(u/h)$. Write $m(e^a-e^b)=m(a-b)\int_0^1 e^{va+(1-v)b}\,dv$. The real parts are bounded by $-cu^2$. The prefactor and all fixed derivatives are polynomially bounded uniformly, by the fourth-order zero. The same is true of derivatives of $a,b$. Dominated convergence in every fixed derivative and integration by parts prove (49).
+\pg{77\quad Taking the limit over the occupied levels}
+
+Write $Y_m(n)$ for the vector of per-quantum contributions to the left side of (48). Formula (47) and (49) show that
+\[
+ Y_m(n)\to(f(x),\kappa g(x))\quad\text{when}\quad n/h\to x>0
+\]
+uniformly on compact subintervals. Indeed the main factor multiplying the two left sides of (49) is $nR^{-n}/(c_n h^2)\sim (n/h)^2/\alpha$. The total contribution per quantum from proper divisors is $O(n^3 R^{n/2}/h^2)$, since the two scaled walk probabilities in (49) are bounded. Hence for every fixed $b>0$,
+\[
+ |Y_m(n)|\le C_b (n/h)^2(1+n/h)^{-b}.
+\]
+Use the exponential factor to absorb the extra $n$ in the divisor estimate.
+
+\hd{The two-dimensional transform}
+For a bounded complex pair $z$, as $m$ grows the log moment generating function is
+\[
+ \sum_{n\ge1}\sum_{j\ge1}
+   \frac{c_n R^{nj}}j\{\exp(j z\cdot Y_m(n))-1\}.
+\]
+Its $j\ge2$ part tends to zero locally uniformly. For large $n$ use $c_n R^n=O(1/n)$ and the uniform bound on $Y_m(n)$ to dominate by a summable geometric tail. For fixed $n$, $Y_m(n)\to0$. In the $j=1$ part, replacing $c_nR^n$ by $\alpha/n$ costs $o(1)$ by (16). Riemann sums and the bound above give
+\[
+ \alpha\int_0^\infty\left(\exp(z_1 f(x)+z_2\kappa g(x))-1\right)\frac{dx}x .
+\]
+This is the log transform of the stated Poisson sums, first on bounded intervals away from zero by independent counts, then by integrability. Local uniform convergence proves (48) including moments.
+
+For example the covariance is $\alpha\int f(x)g(x)\,dx/x$. Using $\int_0^\infty x^{2k-1}e^{-x^2}dx=(k-1)!/2$ gives the three second moments in centered form on page 75.
+\pg{78\quad A continuous law from singular readings}
+
+With $y=x^2/2$, the points used in $Z_f$ have intensity $\alpha\,dy/(2y)$ and the jump is $2y e^{-y}/\alpha$. Thus its cumulants of every positive order are
+\[
+ \boxed{\displaystyle
+ \operatorname{cum}_r(Z_f)=
+ \left(\frac2\alpha\right)^{r-1}\frac{(r-1)!}{r^r}.} \tag{50}
+\]
+These follow by expanding the exponent of page 77. In particular the variance is $36/13$. The correlation of the leading value and the scaled difference in (48) is $-3/\sqrt{21}$.
+
+\hd{Absolute continuity}
+Consider, for example, disjoint intervals $(2^{-j-1},2^{-j})$ in the $y$ variable for $j\ge1$. Each is occupied with probability $1-2^{-\alpha/2}$ independently. Condition on the first occupied interval and its positive count. Within it the locations are independent with a density proportional to $1/y$. The jump is strictly increasing with nonvanishing derivative there. Thus even one location gives an absolutely continuous summand, independent of the others after this conditioning. Taking the countable mixture proves that $Z_f$ is absolutely continuous.
+
+In contrast at each fixed degree the reading in (48) is concentrated on a set of Hausdorff dimension zero by (36) and the covering argument on page 54, and has no atoms by page 59. This difference is compatible with weak convergence.
+
+\hd{Dependence on the relative order}
+At observation scales with widths $h$ and $v h$, for fixed $v>0$, the same proof gives two limiting kernels $f(x),f(x/v)$ on the same process. Their covariance and correlation are respectively
+\[
+ \frac{2v^2}{\alpha(1+v^2)^2},
+ \qquad\frac{4v^2}{(1+v^2)^2}=\operatorname{sech}^2(\log v).
+\]
+These follow by one Gaussian integral. Equal widths give correlation one. For the two types in (46) this is exactly the proportion $72:41$ of the observation orders.
+\pg{79\quad Temperature and degree can vary together}
+
+Keep the minimum spectrum and take $\beta_m=2\pi+\tau/h$ for fixed $\tau>0$, using $h$ as on page 75. Let $\Pi_\tau$ have intensity $\alpha e^{-\tau x}\,dx/x$, and define $Z_{f,\tau},Z_{g,\tau}$ as on page 75 with these points. Then
+\[
+ \boxed{\displaystyle
+ \left(\frac{\mathsf H}{h}, C_m, m(B_m-C_m)\right)
+ \ \Longrightarrow\
+ \left(\sum_{x\in\Pi_\tau}x,\ Z_{f,\tau},\ \kappa Z_{g,\tau}\right).} \tag{51}
+\]
+Indeed the proof of page 77 replaces each $R^{nj}$ by $R^{nj}\exp(-\tau nj/h)$ and adds a test coefficient times $n/h$ to the single-quantum exponent. Restrict the real part of that coefficient to be less than $\tau/2$. The extra exponential then controls the upper tail and the new kernel is $O(x)$ near zero. This proves local uniform convergence of the joint transforms, including mixed moments.
+
+\hd{When the energy and excess are dependent}
+The energy limit has Laplace transform
+\[
+ \exp\left(\alpha\int_0^\infty(e^{-u x}-1)e^{-\tau x}\frac{dx}x\right)
+ =(1+u/\tau)^{-\alpha}.
+\]
+The covariance of this energy and the second coordinate in (51) is
+\[
+ \alpha\int_0^\infty f(x)e^{-\tau x}\,dx>0 .
+\]
+This contrasts with the independence in (29), which holds for a fixed observation as the temperature varies.
+
+The mean of the second coordinate has a direct crossover formula,
+\[
+ \E Z_{f,\tau}=\int_0^\infty x e^{-x^2/2-\tau x}\,dx .
+\]
+It decreases strictly from one at $\tau=0$ and is asymptotic to $1/\tau^2$ for large $\tau$ by $x=u/\tau$ and dominated convergence. The single scale $h$ thus identifies when the cutoff from temperature reaches the levels used by the observation.
+\newpage\chapnav{80}{14   Fixed total energy}%
+\hd{80\quad A fixed total energy that grows with degree}
+
+Let $N=N_m$ be an integer with $N/h\to u>0$, and choose the state uniformly among occupation vectors of energy $N$. To state the limit take independent variables $V_i$ on $(0,1)$ with density $\alpha(1-v)^{\alpha-1}$ and form
+\[
+ P_i=V_i\prod_{j<i}(1-V_j).
+\]
+The $P_i$ sum to one almost surely since the expected leftover after $b$ steps is $(\alpha/(1+\alpha))^b$. This is the usual size-biased order of the Poisson--Dirichlet proportions with parameters $(0,\alpha)$.
+
+\begin{theorem}
+In this ensemble,
+\[
+ \boxed{\displaystyle
+ (C_m,m(B_m-C_m))\Longrightarrow
+ \sum_{i\ge1}\left(f(uP_i),\kappa g(uP_i)\right)} \tag{52}
+\]
+with mixed moments. In particular
+\[
+ \lim\E_N C_m=\alpha\int_0^1 f(uv)(1-v)^{\alpha-1}\frac{dv}{v}.
+\]
+\end{theorem}
+
+\hd{Marking a packet of quanta}
+Expand $\log\Z$ as a sum of $c_n q^{nj}/j$. Give a packet with label $(n,j)$ size $l=nj$ and occupation $j$ at level $n$. A multiset with $m_{n,j}$ such packets has weight
+\[
+ \prod_{n,j}\frac{(c_n/j)^{m_{n,j}}}{m_{n,j}!}.
+\]
+At total size $N$ the weights sum to $z_N$. Marking each level by a separate variable raised to $j$ in its packet verifies that the induced totals $K_n$ have exactly the desired occupation law, by exponentiating.
+
+Choose a packet proportionally to its size. Multiplication by its count cancels a factorial, giving
+\[
+ \Prob(l\text{ chosen})=\frac{w_l z_{N-l}}{N z_N},\qquad
+ \Prob(n=l\mid l)=\frac{l c_l}{w_l}.
+\]
+The remaining packets have exactly the same rule with size $N-l$. The second probability tends exponentially fast to one by page 20.
+\pg{81\quad Proof of the fixed-energy limit}
+
+For $l/N$ in a compact subinterval of $(0,1)$, pages 19--20 give
+\[
+ \frac{w_l z_{N-l}}{N z_N}
+ =\frac{\alpha}{N}(1-l/N)^{\alpha-1}(1+o(1))
+\]
+uniformly. The limiting density integrates to one, so no probability escapes to the endpoints. Thus the fraction removed in the first step converges to $V_1$. The remainder diverges in probability. Conditioning successively on the reduced size proves convergence to independent $V_i$ for every fixed number of steps. Indeed the expectation of each bounded continuous test of the next fraction converges uniformly for all remaining sizes above a sufficiently large threshold. The chosen sizes divided by $N$ therefore converge jointly to $P_i$.
+
+For any fixed number of steps, with probability tending to one all chosen packets have $j=1$ by the last formula on page 80. Their contribution then converges by page 77. For every packet, repeated or not,
+\[
+ j|Y_m(n)|\le Cj(n/h)^2\le C(l/h)^2.
+\]
+The remaining contribution after any number of steps is bounded by $C$ times the square of the remaining size divided by $h^2$. Its limiting expectation tends to zero as the number of steps grows, using the leftover bound on page 80. The same estimate bounds the entire sum uniformly by $C(N/h)^2$, proving mixed moment convergence.
+
+The conditional mean of the selected contribution divided by its fraction of total size equals the sum of contributions over all packets. The divided contribution is bounded by $C(N/h)^2(l/N)$. Passing to the first fraction in the limit gives the integral in (52).
+
+\boxline{At fixed observation order, pages 51--52 give the same limiting measurement under canonical and exact energy sampling. At growing order the limiting statistics retain an energy constraint through the fractions in (52). The mechanism is explicit in the factor $w_l z_{N-l}/(Nz_N)$.}
+\pg{82\quad Mixing the energy recovers the other ensemble}
+
+Take $T$ with the gamma law of shape $\alpha$ and rate $\tau>0$, independently of the fractions on page 80. The two limits give an explicit identity in distribution,
+\[
+ \left(T,\sum_i f(TP_i),\sum_i g(TP_i)\right)
+ \ \stackrel{\rm law}=\
+ \left(\sum_{x\in\Pi_\tau}x,Z_{f,\tau},Z_{g,\tau}\right). \tag{53}
+\]
+To prove it internally, condition the ensemble of (51) on its energy. Conditional states are uniform. For every bounded continuous test on the three coordinates, (52) holds along every sequence $N/h\to u>0$. Its limiting expectation is continuous in $u>0$ by the tail bound on page 81. Hence convergence is uniform for $N/h$ in each compact subinterval of $(0,\infty)$, by the subsequence criterion. The energy converges to $T$, so the probability omitted by those intervals can be made arbitrarily small. Mixing and comparing with (51) proves (53). This is the gamma and Poisson--Dirichlet relation for the particular kernels in this problem.
+
+\hd{Changing the spectrum above the minimum}
+If all counts are positive and $\beta_*>2\pi$ on page 63, the walk still uses $R=\exp(-2\pi)$, whereas occupations use $R_*$. For fixed $s\le744$ almost surely
+\[
+ \sqrt a\,A_a(s)\longrightarrow
+ \frac1{\sigma_s\sqrt{2\pi}}
+ \sum_n\frac{K_n}{c_n}\sum_{l\mid n}\mu(n/l)\,l R^{-l}.
+\]
+Indeed the bound on $\sqrt a\,P_a(l)$ on page 74 now gives a summable majorant, also in expectation, since $R_*<R$. The result holds in $L^1$ as well. In particular the scaling of (48) would give zero here. For any spectrum of page 30 at $2\pi$ with all counts positive the proof of (48) works with its own $\alpha_*$.
+
+Thus the two endpoints in (39) are universal for this class. The factors of polynomial size and the laws of fluctuations can still distinguish the spectra.
+\newpage\chapnav{83}{15   Reproducibility}%
+\hd{83\quad Reproduction and numerical error control}
+
+Run Python 3.10 or newer with assertions enabled. No package installation is needed. From the negative-cycles directory, the combined command is
+\[
+ \texttt{python -B check.py --cm-modes}.
+\]
+Each script has a matching text file. Only the arithmetic claims specified as interval or exact calculations use certified error control.
+
+\hd{The CM verification}
+\file{cm_primes.py} computes $qj=E_4^3\prod(1-q^k)^{-24}$ and compares logarithmic differentiation through 256 with series division. For $F=G/H$, $H_0=1$, the division step is $F_n=G_n-\sum_{k=1}^n H_k F_{n-k}$. At $p=31,41$ it also computes to $p^2$ modulo $p^3$. All thirteen small moduli and both conductor-$p$ traces are checked by a second route using reduced forms.
+
+For $[a,b,c]$ the Fourier variable has absolute value $\exp(-\pi\sqrt{4ac-b^2}/a)<1/200$ and argument $-\pi b/a$. Integer intervals at scale $10^{180}$ use the integer square root, Machin's formula with 140 terms per arctangent, the cosine polynomial through degree 240 and the exponential through degree 130 after dividing the argument by 1024. Squaring ten times recovers the exponential. The first omitted terms for the arctangents and the derivative bounds $1$ for cosine and $3$ for the reduced exponential cost less than one grid unit before interval propagation.
+
+At $r_0=1/32$ the same argument as on page 32 gives $|qj|<10^4$ (use the exponential bound on the product). The tail of $J$ from power 96 onwards is bounded by
+\[
+ 10^4\cdot32^{97}\,200^{-96}(1-32/200)^{-1}.
+\]
+Each real class sum is enclosed within $10^{-50}$ of a unique integer, which identifies the exact value by integrality. In particular the trace of discriminant $-6724$ has 112 digits.
+\pg{84\quad What the verifiers test}
+
+\smh{Positive spectra.}\file{cm_modes.py} inverts (7) through 256, checks 11,808 lattice pairs and 673 prime-power relations, and counts states using both the independent product and the logarithmic derivative through energy 36. It verifies the polynomial identity after raising (10) to the power 144. These finite checks supplement the estimates of pages 9--11.
+
+\smh{The bracket.} For depths one through four the code interpolates the centered polynomial by forward differences. At depths five through ten it calls the centered-grid implementation of Part XIII. It composes both Laurent series by Horner's rule, preserving all powers from $-d$ through 96, and compares the same integer from the interval recurrence with the three-marking trace. The congruence checks include all nonzero indices in this interval. We did not expand a polynomial at depth $2p+r$ for large $p$ on page 36.
+
+\smh{Thermal response.}\file{cm_thermal.py} checks both fourth differences, both lists of cross products and the directly composed Laurent numerators through 192. It compares the pole-subtracted energy series with a derivative computed from $j$, and the excess with (21). The decimal tests are numerical diagnostics. They are distinct from the integer inequalities proving (20).
+
+\smh{Further discriminants.}\file{cm_spectra.py} verifies the rational bounds and constructs examples for $2\le k\le24$ through energy 64. For $h=h(-4k)$ it computes $f_1,\ldots,f_{h+2}$ by (4), reducing each sublattice to a primitive form. A homothetic rescaling does not affect $j$. Each sum is identified by an interval of radius below $10^{-30}$ about its integer value. The first $h$ values recover $Q=q^hH_{-4k}(j)$ through degree $h$ by
+\[
+ Q_0=1,\qquad n Q_n=-\sum_{i=1}^n f_iQ_{n-i}.
+\]
+The series $q^i(qj)^{h-i}$ start with $q^i$, so triangular elimination gives the monic class polynomial. Two unused Hecke sums then check the recovered polynomial. This is a check of the examples. The all-$k$ existence proof uses the bounds on pages 32--34.
+\pg{85\quad Integrality, fluctuations and power checks}
+
+\smh{Lattices.} \file{cm_lattice.py} checks the integral polynomial congruences in (25), the lattice, both primitive directions and the signs of the examples on page 47. \file{cm_prefix.py} constructs vanishing initial coefficients for eight choices of the cutoff. The proof for arbitrarily long prefixes is on pages 49--50.
+
+\smh{A certified median.} \file{cm_fluctuations.py} forms $\delta_i=c_i d_i$ by exact Möbius inversion. In integer intervals of scale $10^{180}$ it starts with the two-term value of $b(0)$ and subtracts $\delta_i/(R^{-i}-1)$. Multiplication by the scale precedes division, even for very large denominators. To enclose $-\log P_m$, at level $i$ the code sums $c_i R^{ij}/j$ through $j=1+\lfloor80/i\rfloor$ and bounds what follows by $2c_iR^{i(j+1)}$. The terms used in (34) have strictly positive denominators. The reported bounds on the distribution are outward rounded. The independent fixed-energy diagnostics use
+\[
+ nz_n=\sum_{i=1}^n w_i z_{n-i},\qquad
+ z_n\E_n\mathsf B=\sum_{i=1}^n(h_i-L_3 w_i)z_{n-i}.
+\]
+The last formula follows by differentiating the marking in the product of page 51.
+
+\smh{The walk.} \file{cm_powers.py} eliminates the principal parts of powers of $j$ directly. It checks the Faber pairing (41), Chebyshev coefficients and the two inverse substitutions in (45) through order 24, including all forest coefficients separately. It tests (50) and the covariance formulas by rational gamma integrals. For numerical diagnostics it convolves the two walk laws separately using nonnegative fixed-point integers. No simulated occupations are used. These last numerical tables are not proofs of the limiting statements.
+
+\hd{Numerical convention for the two walks}
+Keep the steps from $-1$ through 40, dropping probability below $10^{-52}$ at each multiplication. Integer packing uses more bits per coefficient than the product of the two total masses needs. For numerical covariances, the factor $c_n R^n$ beyond 160 is replaced by $\alpha/n$, and divisor factors below $10^{-60}$ are dropped. At $m=4096$ the normalized means are approximately $0.999999995$ and $-1.000002832$ after dividing the second coordinate in (48) by $\kappa$. The limiting means are $1,-1$.
+\newpage\chapnav{86}{16   References}%
+\hd{86\quad Sources and scope}
+
+\smh{Earlier parts of this project.} The files below are relative to \file{core/finite/} unless specified. The four original questions on page 1 and their chronology are recorded in \file{negative-cycles/ORIGINS.md}. This is joint research by Yuta Shibahara and AI. Each of these project results is a research draft.
+
+\begin{itemize}
+\item \file{fourth/intervals.md} fixes the bracket convention. For the moment cubic, the square-lattice connection and the two adjacent curves see Parts IX--XI, especially \file{tenth/bridge.md} and \file{eleventh/modular.md}.
+\item \file{thirteenth/trace.md} gives the marked trace, the original Fourier limits and the $m_{41}=2$ choice. We use its centered construction on pages 13--15.
+\item \file{fourteenth/fourier41.md} already treats $m_{41}=1$ and gives a different unit construction. \file{fourteenth/sampling.md} supplies the discrepancy criteria on page 36. See also \file{fourteenth/fields41.md}.
+\item \file{fifteenth/norm41.md} and \file{fifteenth/pullback.md} give the deformation and the shift in (46). That work also studies an alternating class sum at discriminant $-32231$.
+\end{itemize}
+
+\hd{External inputs and background}
+The following links cover the classical identities and the CM facts used in the proofs. All positivity, normalization and thermal comparisons here refer to the specified class of spectra.
+\reference{https://arxiv.org/pdf/1609.08100}{Bringmann, Kane, Löbrich, Ono and Rolen, \emph{On divisors of modular forms}, (1.1)--(1.2), for the Asai--Kaneko--Ninomiya identity and the Hecke system.}
+\reference{https://people.mpim-bonn.mpg.de/zagier/files/tex/TracesSingModuli/fulltext.pdf}{Zagier, \emph{Traces of singular moduli}, especially \S6, for traces and products.}
+\reference{https://people.mpim-bonn.mpg.de/zagier/files/tex/ECMHirzebruchLecture/ECMHirzebruchLectureCorrected.pdf}{Zagier, \emph{Elliptic modular forms and their applications}, for $j$ and the level-one identities.}
+\reference{https://dlmf.nist.gov/20.7}{NIST DLMF, \S20.7, on theta identities and transformations.}
+\reference{https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec_s_21.pdf}{Sutherland, MIT 18.783, Fall 2025, Lecture 21, for irreducibility and ring class fields.}
+\reference{https://doi.org/10.1016/j.jmaa.2024.129192}{Barquero-Sánchez and Calvo-Monge, \emph{The density and distribution of CM elliptic curves over $\Q$}, Table 3, for the class number one orders.}
+\reference{https://mathworld.wolfram.com/GelfondsConstant.html}{Weisstein, \emph{Gelfond's constant}, for the transcendence of $\exp(\pi)$.}
+\reference{https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S3.html}{Tong, \emph{Statistical physics}, \S3, for the occupation-number description of bosons.}
+
+\pg{87\quad Sources for the analytic and probabilistic arguments}
+
+\hd{Arithmetic}
+\reference{https://arxiv.org/pdf/1710.00423}{Beukers, Houben and Straub, \emph{Gauss congruences for rational functions in several variables}, Theorem 8.1, for Minton's one-variable theorem on page 38.}
+\reference{https://warwick.ac.uk/fac/sci/maths/people/staff/phlee/tcc/lecture1.pdf}{TCC, \emph{$p$-adic modular forms}, Lecture 1, for the Eisenstein congruence used on page 39.}
+\reference{https://doi.org/10.1007/s11139-025-01295-0}{\emph{A revisit to Ramanujan--Serre derivative map on quasimodular forms and some applications}, for Niebur's divisor-sum identity on page 40.}
+\reference{https://dlmf.nist.gov/20.9}{NIST DLMF, \S20.9, on theta constants and the elliptic integral used on page 55.}
+\reference{https://dlmf.nist.gov/27.14}{NIST DLMF, \S27.14, for the Hardy--Ramanujan estimate on page 58.}
+\reference{https://arxiv.org/abs/1312.7151}{K. Senthil Kumar, R. Thangadurai and M. Waldschmidt, \emph{Liouville numbers, Liouville sets and Liouville fields}, for the existing theory of common approximants.}
+\reference{https://dlmf.nist.gov/18.5}{NIST DLMF, \S18.5, for the classical Chebyshev polynomials used on page 69.}
+
+\hd{Counting and probability}
+\reference{https://algo.inria.fr/flajolet/Publications/book.pdf}{Flajolet and Sedgewick, \emph{Analytic Combinatorics}, especially Chapters I and VI, on inversion and asymptotic coefficient extraction.}
+\reference{https://arxiv.org/abs/1308.3279}{Arratia and Tavaré, \emph{Independent process approximations for random combinatorial structures}, on conditioning independent counts by size.}
+\reference{https://arxiv.org/abs/1112.0510}{Janson, \emph{Simply generated trees, conditioned Galton--Watson trees, random allocations and condensation}, for the tree formalism of pages 72--73.}
+
+The logarithmic component model and size-biased sampling in pages 80--82 are classical probabilistic constructions. We give direct arguments to fix the normalization for our modes. The arithmetic readings, their limits and the CM comparisons here are research claims subject to independent review. We make no priority claim for the general methods.
+\end{document}

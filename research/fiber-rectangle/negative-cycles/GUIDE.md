@@ -4,6 +4,8 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**Where do 1728 and 41 reappear?** [Two CM points and a Bose spectrum](core/finite/cm_modes/cm_modes.pdf) starts from [Yuta Shibahara's four questions](ORIGINS.md). Pages 2–7 distinguish the three quadratic fields. Pages 11–29 recover the same bracket by a thermal limit and by prime powers. Pages 64–70 prove that the two elliptic values determine the growth of every nonzero signed difference of level totals. Pages 71–82 compare powers of orders 72m and 41m. This ideal gas is a separate construction. [Guide in Japanese and verification](core/finite/cm_modes/README.md).
+
 **How many spins determine a cycle count?** [Sharp bounds for every length](hamilton/marginals/marginals.pdf) distinguish the presence of a sign from counting it. For the whole negative cycle vector on $K_{h,N}$ the answer is the largest $2a\le h$ with $4^{a-1}+a\le N$. The proof for a single length uses Hahn polynomials and explains why six columns are exceptional at length ten. A one-time measurement scheme and a field-sampling lower bound also determine the first two terms of the log sample cost on $K_{n,n}$.
 
 **Real-time measurements.** [Reading a signed magnet in real time](core/coherence/coherence.pdf) gives exact short-time orders at every active support size. Without the transverse field, opposite coherences carry the entire difference. We give sharp success probabilities for different inputs and measurements, the reduced spectrum, the rectangle formula for purity and a one-time Walsh reconstruction criterion.
