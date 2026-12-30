@@ -1,0 +1,413 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\usetikzlibrary{plotmarks}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Finite particle corrections for signed graphs}
+\newcommand{\longtitle}{Which row counts detect depth r?}
+\hypersetup{pdftitle={Which row counts detect depth r?},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}PART III  /  DEPTH AND ROW COUNT}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{24}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\R}{\widehat R}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lh}{\Lambda}
+\newcommand{\pg}[1]{\clearpage\pdfbookmark[1]{#1}{sec\thepage}\hd{#1}}
+\newcommand{\refpaper}{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/26c39f0b0a9a7411196ecca1ef1baba00cd7c10e/research/fiber-rectangle/negative-cycles/core/soliton.pdf}{Part III}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+
+\newcommand{\third}{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/8200b02bfacbc4943b50a37ed4905c7aeffbdfb9/research/fiber-rectangle/negative-cycles/core/finite/third/third.pdf}{the third correction}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\scr}[1]{\texttt{#1}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\ff}{\mathbb F}
+\newcommand{\mz}{\zeta^{\mathfrak m}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\ev}{\operatorname{ev}}
+\begin{document}
+\pdfbookmark[0]{Which row counts detect depth r?}{top}
+\intro{At order $N^{-r}$, the proposed $4r+2$ rows always work. For every $r\ge4$, two fewer rows suffice. A weight-twelve class first seen at sixteen rows supplies both the missing cases in the first proof and the starting point of the second.}
+
+{\small\sffamily\color{dimc} A research note extending Yuta Shibahara's \refpaper\quad / \quad Derived and checked with AI}
+\hd{1\quad Two all-order results}
+Use the coefficientwise motivic lift of \third, pp.~8--10, and decreasing indices. At positive depth take the quotient by products of positive weights, lower depth and $\mz(2)$. We say that $h$ detects $r$ if the coefficient of $N^{-r}$ in the relative signed-graph contrast has a nonzero depth-$r$ class. Page 2 specifies the sequence of graphs and the order of limits.
+\begin{theorem}\label{main}
+For every $r\ge2$, $h=4r+2$ detects depth $r$ in weight $3r+2$. For every $r\ge4$, $h=4r$ detects depth $r$ in weight $3r$. The same statements hold for the original contrast with the factorial normalization.
+\end{theorem}
+\begin{center}
+\begin{tikzpicture}[x=1.23cm,y=.135cm,>=stealth]
+\foreach \h in {10,18,26,34,42}{
+ \draw[dimc!22] (1.8,\h)--(10.3,\h);
+ \node[left,dimc,font=\small] at (1.8,\h) {\h};
+}
+\foreach \r in {2,...,10}{
+ \node[below,ink,font=\small] at (\r,8) {\r};
+ \fill[ink] (\r,{4*\r+2}) circle (2.3pt);
+}
+\foreach \r in {4,...,10}{
+ \draw[jade,line width=1.25pt] (\r,{4*\r})--(\r,{4*\r+2-.46});
+ \fill[jade] (\r,{4*\r}) circle (2.4pt);
+}
+\node[anchor=west,font=\small\sffamily,dimc] at (1.65,45.5) {Rows $h$};
+\fill[ink] (2.3,36) circle (2.3pt);
+\node[anchor=west,ink,font=\small] at (2.45,36) {$4r+2$};
+\fill[jade] (2.3,32) circle (2.3pt);
+\node[anchor=west,jade,font=\small] at (2.45,32) {$4r$};
+\node[ink,font=\small\sffamily] at (6,1.5) {Order $r$ of the finite-size correction};
+\end{tikzpicture}
+\end{center}
+\smh{Minimality.} The least even $h$ is $4$ at $r=1$, $10,14$ at $r=2,3$ and $4r$ for $4\le r\le10$, using the rank bounds in [3]. Beyond this range we prove that $4r+2$ is never minimal. The exact minimum there would be $4r$ under the vanishing part of the Broadhurst--Kreimer conjecture. We do not use that conjecture for Theorem~\ref{main}.
+
+These are computer-assisted proofs in a specified motivic algebra. They make no claim about injectivity of the real period map. The integers concern a model and contain no experimental measurements.
+
+\pg{2\quad The contrast and the period being tested}
+Use the notation of \third. For $h=2a$, put the $2^{h-1}$ columns of each parity into two separate sign tables. Append to both one all-minus column, then common pairs of constant opposite columns until the column count is $N>2h$, odd. The two tables agree on every proper row projection. Give all row edges sign $-1$, column edges sign $+1$ and cross edges the table signs. Denote differences in the order positive parity minus negative parity by $\Delta$ and their arithmetic means by bars. Let $b_j$ count negative unoriented simple $j$-cycles.
+\[
+ H/J=-\sum_{i<j}\sigma_{ij}Z_iZ_j-g\sum_i X_i^{\rm spin},
+ \qquad (E_1-E_0)/J=\gamma_N g^N+O_N(g^{N+1}).
+\]
+First take $g\downarrow0$ for each fixed graph. Next take the expansion in $\e=1/N$ with $h$ fixed. Our two ratios are
+\[
+ R_N=\frac{N^h\Delta\gamma_N}{A_N\Delta b_{3a}},\qquad
+ \R_N=\frac{N^h\Delta\gamma_N}{\bar\gamma_N\Delta b_{3a}},\qquad
+ A_N=\frac{N}{2^{N-1}(N-1)!}.
+\]
+The single-power-sum term $C_N(z)$ is the coefficient linear in $k$ in the logarithm of the joint exponential transform of $k$ distinct internal positions with equal marks $z$. This is polynomial interpolation in $k$ at fixed Taylor degree. For the graph put $P_j=\sum_l(s\cdot T_{\cdot l})^j$ for a balanced sign vector $s$. The first change is $\Delta P_h=c_h\Delta b_{3a}$, with $c_h=(-1)^a2h/(a-1)!$.
+
+\hd{Reduction to the end pivots}
+We use the analytic expansion and error bound of \third, pp.~2--8. At order $r$, only $c_h[\e^r z^h]C_N$ can contribute a new depth-$r$ class. Indeed a changed monomial of total degree $p$ with $l$ power sums costs $p-h-l+1\ge(p-h)/2$ powers of $\e$, leaving fewer than $r$ orders in the integral if $p>h$. Inverting the mean has the same property. At $p=h$ only one changed factor survives. A connected integral at order $r$ has at most $r+1$ labels. After removing translation, a collision, zero summation index, or tie lowers the number of independent indices. An interior pivot gives products or lower depth.
+
+Lift the end sums by shuffle regularization as in that note. The conversion from harmonic regularization changes no top-depth primitive term [4]. For a functional on depth $r$ and weight $w$, the surviving sum has a particularly simple evaluation. We derive it next for \emph{all} depth-graded Lie elements, including ones outside the subalgebra generated in depth one.
+
+\pg{3\quad A selection rule for the row count}
+Identify the dual of indecomposables with Brown's depth-graded motivic Lie algebra [1, \S4]. For a homogeneous element $F$ of weight $w$ and depth $r$ use [1, (6.1)] with $y_0=0$. Its polynomial $P_F(y_1,\ldots,y_r)$ pairs with decreasing indices $(p_1,\ldots,p_r)$ through the coefficient of $\prod y_j^{p_{r+1-j}-1}$. A common depth-dependent sign in iterated integral conventions is immaterial if the same normalization is applied to the test and the reference value. Write $d=w-r$. We may assume $d$ even by depth parity [1, Prop.~4.3].
+
+Let $k=r+1$, $x=\e z$, $A_i+x A_i(k-A_i)=i$ with $A_i(0)=i$ and $F_*(x)=P_F(A_1,\ldots,A_r)$. The end-pivot formula of \third, (7), is
+\[
+ \frac{(-1)^r r!}{r+1}[\e^r z^h]\, z^{w-r-1}
+ B_r(\e,z)\big(F_*(-x)+(-1)^rF_*(x)\big). \tag{1}
+\]
+Here $B_r(0,z)=z^{r+1}$. Only its value at zero will be needed. Expanding the strict denominators $1/(n-\alpha_i)$ with $\alpha_i=zA_i$ gives exactly the monomials of $P_F$ and a factor $z^d$. The opposite pivot reverses the grid by $k-A_{k-i}(x)=A_i(-x)$. The signs of the powers give $(-1)^d=1$. The interpolation weight $(-1)^r/k$, the ordering factor $k!$ and the translation pole $1/(kz)$ give (1). This argument is linear in the functional.
+
+\begin{lemma}\label{select}
+Put $L_F=[x^{r-1}]F_*(x)$. The pairing (1) equals
+\[
+ \boxed{-{\bf1}_{h=w+r}\frac{2r!}{r+1}(w+r-2)L_F.} \tag{2}
+\]
+\end{lemma}
+\smh{Proof, first step.} Let $U=e_1$, $T=e_0$, $\partial V=[V,T]$. Each positive-depth ordinary Lie polynomial is a Lie polynomial in the letters $\partial^j U$, by Jacobi. On products these letters give consecutive gap powers $(y_i-y_{i-1})^j$. For $Y_i-\lambda Y_i^2=i$, $Y_i(0)=i$, evaluate the resulting gap word on a translated segment starting at $i$. In degree $m$ its dependence on $i$ has degree at most $m-(r-1)$ for Lie words of length $r$. For a letter this follows from the degree $j+1$ of $[\lambda^j]Y_i$ in $i$. In a commutator the two products use opposite orders with fixed integer translations. Their highest possible powers of $i$ cancel in each convolution term. This proves the assertion by induction, in particular vanishing through degree $r-2$.
+
+\pg{4\quad Reversal and the first smaller example}
+Let $Q(\lambda)=P_F(Y_1,\ldots,Y_r)$ and $D=1-2\lambda Y_r$. Reflection of the grid satisfies $Y_r-Y_{r-i}=Y_i(-\lambda/D^2)/D$. Reversing any Lie word of length $r$ in gap letters gives sign $(-1)^{r-1}$ by the ordinary antipode. Hence
+\[
+ D^{-d}Q(-\lambda/D^2)=(-1)^{r-1}Q(\lambda).
+\]
+Since $D=1-2r\lambda+O(\lambda^2)$ and $Q$ starts at degree at least $r-1$, comparison at degree $r$ gives
+\[
+ [\lambda^r]Q=r(d+2r-2)[\lambda^{r-1}]Q.
+\]
+Substitute $\lambda=x/(1+kx)^2$ and $A_i=Y_i(\lambda)/(1+kx)$. The leading coefficient is unchanged and
+\[
+ F_*(x)=L_F x^{r-1}\big(1-(w+r-2)x\big)+O(x^{r+1}).
+\]
+The parity combination in (1) removes the first term. The remaining $x^r$ already uses all $r$ powers of $\e$, proving (2). \hfill$\square$
+
+\hd{The exceptional element at weight twelve}
+For a cyclic rotation $(a,b,c,d,e)$ of $(0,y_1,y_2,y_3,y_4)$ set $u=e-d$, $v=c-b$, $s=c-d$. Use the polynomial
+\[
+ P_E=\sum_{\rm cyclic}\big\{uv(v^2-u^2)^3-(a-b)su(s-u)^2(s+u)^3\big\}.
+ \tag{3}
+\]
+This is [1, (8.5), Example 8.4] with sign fixed by $[y_3y_4^7]P_E=1$. That example proves that the weight-twelve, depth-four space is one-dimensional and motivic. We need no general conjecture on exceptional generators.
+
+Direct substitution of $k=5$ gives $E_*(x)=-27520x^3+385280x^4+O(x^5)$. By (2), in weight 12 modulo products and lower depth,
+\[
+ [\e^4 z^{16}]C_N^{\mathfrak m}
+ \equiv 3698688\,\mz(8,2,1,1).
+\]
+Multiplying by $c_{16}=32/7!$ gives $352256/15$ as the multiplier of this same class for the graph. Thus already at order four the proposed $18$ rows are not minimal. We next turn (3) into a construction in every higher depth.
+
+
+
+\smh{A direct check.} One can test a bracket on the original grid without leading symbols. In $D_FG$ replace one gap of $G$ by the sum of $r+1$ consecutive gaps. Multiply by $F$ on the first $r$ of them minus $F$ on the last $r$, then sum over slots. This is $[F,U]$ in gap coordinates. The code \scr{direct.py} evaluates this substitution through depth nine for the exceptional family and through depth eight for mixed brackets.
+\pg{5\quad An algebra for the leading coefficient}
+Write $\delta=w-3r$. The three inputs are $A=\partial^2 U$, $B=\partial^4 U$ and $E$ of (3). They have $(r,\delta)=(1,0),(1,2),(4,0)$. Use the Ihara convention [1, \S2]
+\[
+ D_F T=0,\quad D_F U=[F,U],\qquad
+ \{F,G\}=D_F G-D_G F+[G,F]. \tag{4}
+\]
+Square brackets are ordinary commutators. The two gradings $r$ and $\delta$ add under the braces. All words constructed with these braces are in the depth-graded motivic Lie algebra, possibly zero until a nonzero evaluation has been shown.
+
+\hd{Shift calculation}
+Let $y(t)=(1-\sqrt{1-4t})/2$, $v=y'=(1-4t)^{-1/2}$. Represent $T$ by multiplication by $y(t)/\lambda$ and $p$ by the shift $t\mapsto t+\lambda$. Write
+\[
+ U=\sum_{n\ge1} u_n v^{4n-4}p^n
+\]
+with finite support. All identities for an arbitrary coefficient are stable as the support increases. At $u_1=1$ and all other $u_i=0$, applying the word on $r$ steps starting at $t=0$ gives $Q(\lambda)$ of page 4. In general $\partial$ multiplies the leading term of frequency $n$ by $nv$. The first term of a commutator of $a(t)p^m,b(t)p^n$ is $\lambda(ma b'-na'b)p^{m+n}$. Since $v'=2v^3$, after removing one $2\lambda$ the rule for monomials is
+\[
+ [v^{4m+q}p^m,v^{4n+q'}p^n]_{\rm lead}
+ =(mq'-nq)v^{4(m+n)+q+q'+2}p^{m+n}. \tag{5}
+\]
+In particular, a Lie word $F$ on $r$ gap letters starts at $(2\lambda)^{r-1}$. Its coefficient is
+$\sum_n f_n(u)v^{4n+\delta-2}p^n$.
+Indeed $\partial^a U$ has offset $a-4$ and (5) adds the offsets plus two. Write $f=\sum_n f_n$, where each monomial $u_{i_1}\cdots u_{i_r}$ has frequency $n=\sum i_j$. With $\mathbf e=(1,0,\ldots)$ we have
+\[
+ \boxed{L_F=2^{r-1} f(\mathbf e).} \tag{6}
+\]
+Using an arbitrary input allows us to differentiate before setting $u=\mathbf e$. Inserting $D_F U$ in a word raises the input offset by $\delta_F$ at the inserted slot. This change is essential for the mixed brackets on page 8.
+
+\pg{6\quad A second test when the first is zero modulo a prime}
+For the three seeds define $K_F$ by $[F,U]=\partial K_F$. In gap coordinates $z_1,\ldots,z_{r+1}$ this amounts to
+\[
+ K_F=\frac{F(z_1,\ldots,z_r)-F(z_2,\ldots,z_{r+1})}{z_1+\cdots+z_{r+1}}, \tag{7}
+\]
+where $F$ in (7) denotes the gap polynomial. For $E$ divisibility follows by rotating the closed polygon when the sum of the gaps is zero. The quotient is integral since the divisor is monic. For $A$ and $B$ we obtain
+\[
+ K_A=[\partial U,U],\qquad
+ K_B=[\partial^3 U,U]-[\partial^2 U,\partial U].
+\]
+The quotient for $E$ is also a Lie element. For instance, apply the reduced coproduct with primitive gap letters. On each split $\partial$ multiplies by the sum of the gaps of the two words and so is injective. Since $[E,U]$ is primitive, $K_E$ is primitive and hence Lie. The script \scr{seeds.py} also verifies this by re-expansion.
+
+As $D_F$ commutes with $\partial$ and $[D_F,D_G]=D_{\{F,G\}}$, induction gives the companion of any bracket used here,
+\[
+ K_{\{F,G\}}=D_F K_G-D_G K_F . \tag{8}
+\]
+It has depth $r+1$ and excess $\delta-3$ when $F$ has depth $r$ and excess $\delta$. Denote its leading polynomial by $k_F$. At $\mathbf e$, (5) and $[F,U]=\partial K_F$ give
+\[
+ \boxed{(r+1)k_F(\mathbf e)=-(4r+\delta-2)f(\mathbf e).} \tag{9}
+\]
+Consequently either nonzero test suffices over $\mathbb Q$. We never invert $r+1$ in a residue field to deduce this.
+
+\hd{Checking the small polynomials}
+For a Lie polynomial expanded in associative gap words, replace each word by its left-normed commutator and divide by its length. This Dynkin identity follows by applying the antipode convolved with the degree derivation to a primitive element. More generally weighting a letter by its exponent gives the first letter's exponent times the left-normed commutator, divided by total exponent degree. Indeed appending a letter to a nonempty word takes the ordinary bracket with that letter in the convolution, by antipode cancellation. For the length-five $K_E$ use divisor $5$ modulo $7$ or total degree $7$ modulo $5$. Both bracket expansions are equal over $\mathbb Q$.
+
+\pg{7\quad Four residue classes from ordinary cuts}
+Put $G_s=\ad_A^{s-1}B$ with $\ad_F G=\{F,G\}$. Let $b_s$ on this page denote $L_{G_s}$, independently of the earlier notation for cycle counts. We prove
+\[
+ b_s\not\equiv0\pmod7\quad\text{if}\quad s\bmod7\in\{2,3,4,5\}. \tag{10}
+\]
+We include the finite recurrence so the certificate is independently reproducible. Full interval derivations are given in \scr{intervals.md}. For sequences indexed by $t\ge0$ write $Df(t)=f(t+1)$, $Xf(t)=tf(t)$ and
+$(f*g)(t)=\sum_{j=0}^t\binom tj f(j)g(t-j)$.
+The integer recursion takes the form
+\[
+\begin{aligned}
+ V(0)&=1,\quad V_i=(X+1)^iV,\\
+ DV&=-2(X+2)(4V_2*V-3V_1*V_1),\\
+ H_1&=(X+1)^4 V,\qquad Z_s=(X+s)H_s,\\
+ H_{s+1}&=DH_s+4\{2(X+s+1)^2(Z_s*V)-Z_s*V_2\}.
+\end{aligned}\tag{11}
+\]
+Then $H_s(0)=b_s$. One derivation takes the leading terms of $D_A^t U$ and $D_A^t G_s$ at the unit input, retaining the powers of two. Each application of $D_A$ adds one step. In (4), the last two terms give the factor $4i(2(i+j)^2-j^2)$ on a pair of frequencies $i=s+l$ and $j=t-l+1$ by (5). The first term shifts $t$. The Leibniz rule gives the binomial convolution. The $V$ equation follows from $[A,U]$ by symmetrizing the two input frequencies.
+
+\hd{Why a finite test covers infinitely many depths}
+Over $\ff_7$ the space of sequences with $f(t+42)=f(t)$ for $t\ge7$ has dimension 49. It is closed under $D,X,*$. For the last claim take the basis $e_{a,i}(7k+j)={\bf1}_{i=j}a^k$, $a\in\ff_7$, $0\le i,j<7$, $0^0=1$ (Vandermonde). Lucas' identity gives $e_{a,i}*e_{b,j}=\binom{i+j}i e_{a+b,i+j}$ if $i+j<7$ and zero otherwise.
+
+Compute $V(0),\ldots,V(48)$ by (11) and check the next value is $V(7)$. Closure and uniqueness then prove the sequence identity at every index. With the last shift wrapped to index 7, the full 49-entry vectors at $s=8$ and $50$ coincide. The residues of $s$ with $H_s(0)=0$ among $2\le s<50$ are exactly $0,1,6$. This proves (10). All these finite equalities are checked in \scr{congruences.py 7}.
+
+
+\smh{Small certificate.} For an additional check, the output $H_s(0)$ modulo 7 from depth 8 to 49 splits into six successive blocks of seven as follows
+\[
+\begin{array}{lll}
+(0,4,4,1,3,0,0)&(0,5,5,5,2,0,0)&(0,1,1,4,6,0,0)\\
+(0,3,3,6,4,0,0)&(0,2,2,2,5,0,0)&(0,6,6,3,1,0,0).
+\end{array}
+\]
+Before these blocks the values at depths two through seven are $6,6,3,1,0,3$.
+\pg{8\quad Filling the three missing classes}
+Let $r\equiv6,0,1\pmod 7$ with $r\ge2$. Set $s=r-4$, so $s\equiv2,3,4$ respectively. Use $H=\{E,G_s\}$. Its depth is $r$ and weight $3r+2$. Put $g=f_{G_s}(\mathbf e)$, nonzero modulo 7 by (6) and (10), writing $f_F$ for the polynomial of $F$.
+
+To differentiate the seeds, let $T_F(j)$ be the coefficient linear in $\eta$ in the leading symbol of $F$ when
+\[
+ U=p+\eta\, v^{4j-4+2}p^j .
+\]
+Here we read just the scalar, omitting $v$ and $p$ powers. The extra $2$ is the excess of $G_s$. Use the same definition for $K_F$. These expressions are polynomials in $j$ with coefficients integral at 7 by page 6. Equation (5) gives the following short table, reproduced by \scr{seeds.py}.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$s\bmod7$ & $j$ & $T_E(j)$ & $T_{K_E}(j)$ & pair modulo 7\\
+\midrule
+2&3&$-43503696$&$149156512$&$(2,1)$\\
+3&4&$-304349888$&$1065224608$&$(4,0)$\\
+4&5&$-1408861952$&$5009286176$&$(6,6)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $\mathbf e$ one has $f_E=-3440\equiv4$ and $k_E=9632$. The variation $D_E U$ has scalar $-14 f_E$, zero modulo 7. Thus $D_E G_s$ and $D_E K_{G_s}$ vanish at this input modulo 7. Integrality for arbitrarily large $s$ follows by iterating (4) and (8) from the integral brackets for $A,B,K_A,K_B$. The remaining variation $D_{G_s}U$ has scalar $-4s g$. In (4) the ordinary bracket $[G_s,E]$ contributes $-2s g f_E$. Therefore modulo 7,
+\[
+\begin{aligned}
+ f_H(\mathbf e)&\equiv g\{4sT_E(s+1)-2s f_E(\mathbf e)\},\\
+ k_H(\mathbf e)&\equiv 4s g\,T_{K_E}(s+1).
+\end{aligned}
+\]
+For $s\equiv3,4$ the first line gives $3g,g$ respectively. For $s\equiv2$ the second gives $g$. Now (9) over $\mathbb Q$ completes the last case. This proves the $4r+2$ assertion. It leaves open whether the single repeated bracket $G_r$ alone suffices at every depth. The calculation in \scr{mixed\_check.py} checks the mixed construction over $\mathbb Q$ through $r=96$.
+
+
+
+\begin{center}
+\begin{tikzpicture}[x=1.36cm,y=.85cm,>=stealth]
+\foreach \i/\out in {2/6,3/0,4/1}{
+ \draw[->,thick,dimc] (\i,1.5)--(\out,0.42);
+}
+\foreach \i in {0,...,6}{
+ \node[font=\small] at (\i,-.27) {$\i$};
+}
+\foreach \i in {2,...,5}{
+ \fill[jade] (\i,1.8) circle (8.8pt);
+ \node[white,font=\small\bfseries] at (\i,1.8) {\i};
+ \fill[jade] (\i,0) circle (4pt);
+}
+\foreach \i in {0,1,6}{\fill[ink] (\i,0) circle (4pt);}
+\node[anchor=east,ink,font=\small] at (1.5,1.8) {$s\bmod 7$};
+\node[anchor=east,ink,font=\small] at (-.29,0) {$r\bmod 7$};
+\end{tikzpicture}
+
+{\small The four teal classes use $G_r$. Bracketing with $E$ adds four to the depth and provides the three dark classes. Only the move $2\to6$ needs the companion.}
+\end{center}
+\pg{9\quad A finite algebra for the smaller row count}
+We now work entirely at excess zero, so insertion of any $D_F U$ preserves the input exponents $4n-4$ of page 5. We will use both the direct and companion calculations, independently. All coefficients lie in the localization of $\zz$ at $5$ by the Dynkin calculation on page 6 and the recursive brackets.
+
+\hd{Reducing frequencies}
+Send $u_n$ in the symbolic input to the frequency class $n\bmod5$ by first collecting the variables $x_j=\sum_{n\equiv j}u_n$. More precisely every frequency factor in (5) reduces modulo 5, so summing all input choices is equivalent to using the five variables $x_j$ as coefficients. Frequency is the sum of the indices in a monomial modulo 5. Work in
+\[
+ \mathcal R=\ff_5[x_0,\ldots,x_4]/(x_0^5,x_1^5-1,x_2^5,x_3^5,x_4^5).
+\]
+The ideal is homogeneous in frequency and in total degree modulo 5. All ordinary partial derivatives preserve it in characteristic five. Evaluation at the unit input $x_1=1$, $x_i=0$ for $i\ne1$ descends to this quotient. There are $5^5$ monomials, of which only $5^4=625$ have any one specified degree modulo 5.
+
+\hd{Two formulas for one action}
+Let $f_m$ denote the frequency-$m$ part of a direct symbol $f$ in $\mathcal R$. With indices summed modulo 5, (5) gives the vector field
+\[
+ V_f x_j=\sum_{m+i=j}(-4m+2i) f_m x_i .
+\]
+It represents $D_F U$. Thus for a varying direct symbol $g$ the action of $\ad_F$ is
+\[
+ g\longmapsto V_f g - V_g f+
+ \sum_{m,n}2(m-n) f_m g_n. \tag{12}
+\]
+Alternatively, for the companion $k=k_F$ one has $W_k x_j=j k_j$ by $D_F U=\partial K_F$. For a varying companion $l$, (8) gives
+\[
+ l\longmapsto W_k l-W_l k . \tag{13}
+\]
+Both maps are linear in the varying argument. Formulas (12) and (13) commute with reduction since every operation is a sum, product, frequency projection or partial derivative. This justifies the finite computation even for arbitrarily long brackets.
+
+\pg{10\quad Five repeating families for all depths from four}
+Let $a=\ad_A$, $e=\ad_E$ and $J=ae-ea$. Thus $a$ raises depth by one, $e$ by four and $J$ by five. Words act from right to left. Each test is of the form
+\[
+             P J^n S(E),\qquad n\ge0 .
+\]
+In the table $1$ denotes the identity and $S_* = a^3 e a^3 e a^3 e a^3$. The initial depth $r_0$ increases to $r_0+5n$.
+\begin{center}
+\begin{tabular}{rcccrr}
+\toprule
+$r_0$ & $P$ & $S$ & test & values for $n\bmod4$ & support at 4\\
+\midrule
+5 & $a$ & $1$ & direct & $4,3,1,2$ & 493\\
+6 & $1$ & $a^2$ & direct & $2,1,3,4$ & 486\\
+7 & $1$ & $a^3$ & direct & $2,3,2,3$ & 510\\
+8 & $a$ & $a^3$ & direct & $4,3,1,2$ & 510\\
+29 & $a$ & $S_*$ & companion & $2,4,3,1$ & 479\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smh{Finite certificate.} Start with the image of $S(E)$ in the appropriate copy of $\mathcal R$, and let $v_n$ be the full vector before applying $P$. For each of the five rows \scr{orbits.py} proves the equalities
+\[
+ v_4=v_{24},\qquad
+ \ev_{\mathbf e}(P v_n)=\text{entry at }n\bmod4\quad(0\le n<24).
+\]
+The support size in the table is only a check. The program compares \emph{every coefficient} in $v_4,v_{24}$. By the fixed linear transition $J$, the vectors repeat every 20 steps from step 4. Since $4$ divides $20$, the displayed scalar pattern holds at every step. Every entry is nonzero.
+
+To complete the residue $4$ modulo 5, take $a^{r-4}E$ at $r=4,9,14,19,24$. Integer evaluation by \scr{seeds.py} gives the following check, with $f$ normalized as in (6).
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$r$ & 4 & 9 & 14 & 19 & 24\\
+$f(\mathbf e)\bmod 101$ & 95 & 82 & 73 & 47 & 59\\
+\bottomrule
+\end{tabular}
+\end{center}
+By (9), a nonzero companion also forces a nonzero direct value over $\mathbb Q$. This covers every $r\ge4$. Applying (2) with $w=3r$ proves the second part of Theorem~\ref{main}. \hfill$\square$
+
+
+\begin{center}
+\begin{tikzpicture}[x=1.54cm,y=1cm,>=stealth]
+\foreach \i/\lab in {0/0,1/1,2/2,3/3,4/4,5/5,6/23,7/24}{
+ \node[font=\small,text=ink] at (\i,0) {$v_{\lab}$};
+}
+\foreach \i in {0,1,2,3,4,6}{\draw[->,dimc] (\i+.18,0)--(\i+.78,0);}
+\draw[dashed,dimc] (5.24,0)--(5.72,0);
+\draw[->,jade,thick] (7,-.22) to[out=255,in=285] node[midway,below,font=\small] {20 steps} (4,-.22);
+\end{tikzpicture}
+\end{center}
+\pg{11\quad Which row counts are minimal?}
+Let $m_r$ be the smallest even row count detecting depth $r$ in the sense of page 1. The selection rule (2) forces weight $w=h-r$ for a nonzero pairing. Thus excluding smaller weights rules out smaller row counts. The converse requires the nonzero evaluation, which the previous pages supplied.
+\begin{center}
+\begin{tabular}{c|rrrrrrrrrr}
+\toprule
+Order $r$ &1&2&3&4&5&6&7&8&9&10\\
+\midrule
+Minimum $m_r$&4&10&14&16&20&24&28&32&36&40\\
+Weight $m_r-r$&3&8&11&12&15&18&21&24&27&30\\
+\bottomrule
+\end{tabular}
+\end{center}
+At depth one use the first correction, with the $\pi^2$ factor set aside. Its coefficient for $h=2$ is rational modulo even zeta values. For $h=4,6$ it includes respectively $-2\mz(3)$ and $-4\mz(5)$ in the single-power coefficient modulo products and even zeta values. This also covers $4r+2$ for $r=1$.
+
+In depths two and three the brackets of odd generators span the depth-graded Lie algebra [1, \S7]. Repeating only the weight-three generator gives zero. Thus $8$ and $11$ are the first possible weights, attained by page 7. In depths four to ten we use the containment of the depth-graded motivic algebra in linearized double shuffle [1, \S5]. The upper bounds of Naef and Willwacher [3, Theorem 5, Corollary 6 and Table 1] exclude $w<3r$ through weight 29. This suffices even at $r=10$. These preprint rank computations are external inputs to the table.
+
+\hd{Bounds beyond the table}
+By [2, Theorem 1.1], motivic Hoffman words in $2,3$ span each weight $w$. A word with $q$ threes has depth $(w-q)/2$. All twos reduce to powers of $\mz(2)$, and one three reduces to singles and products by [2, Theorem 4.3]. Thus for $r>1$ a depth-$r$ class requires $q\ge2$ in some spanning term of depth at least $r$, with $q\equiv w\equiv r\pmod2$. Combining this observation with [3] gives, for $r\ge11$,
+\[
+ \boxed{\max\{3r+2,r+30\}+(r\bmod2)\ \le m_r\le 4r.}
+\]
+If the predicted vanishing below $w=3r$ holds for every depth, then $m_r=4r$ for every $r\ge4$. The series in [3, (3)] has this support since every building block has weight at least three times its depth. An unconditional proof of that last minimum for unbounded $r$ is left open.
+
+\pg{12\quad Checks and references}
+\hd{What the computations certify}
+\smh{All orders.} The file \scr{congruences.py} verifies a 49-coordinate identity modulo 7 and a repeated full state. The three substitutions on page 8 are in \scr{seeds.py}. The separate modulo 5 calculation uses the finite algebra on page 9 and \scr{orbits.py}. Each all-order result uses induction from equality of full states. No statistical inference or numerical identification of periods is involved.
+
+\smh{Longer checks.} We also evaluated the original repeated bracket $G_r$ by integer recursion through $r=256$. All 255 coefficients from $r=2$ are nonzero. At $r=256$ the parameters are $h=1026$ and $w=770$. The script \scr{intervals.py} first compares the grid coefficients with direct deletion from the previous paper through depth ten. The sign of $L_{G_r}$ changes many times. Its uniform nonvanishing remains a stronger question than the existence in Theorem~\ref{main}.
+
+\smh{A check of the mixed case.} The file \scr{mixed\_check.py} computes the companion over $\mathbb Q$ through $r=96$ for all 39 relevant mixed cases. It propagates a unit input and a first variation of frequency 5 in the $A$ flow. Independently, \scr{seeds.py} compares the direct-symbol and interval formulas for $G_r$ through 32. The scripts, human-readable outputs and \scr{intervals.md} accompany this paper.
+
+\smh{Scope.} We test coefficients of the large-$N$ expansion after taking the weak-field coefficient. No simulation at a spin count of order $2^{1025}$ was made. Under the real period map the formulas still represent the corresponding real coefficients. No separation of real numbers by depth, spectral equivalence of models or observation in a laboratory follows from this argument.
+
+\hd{References}
+{\small
+[1] F. Brown, \href{https://arxiv.org/abs/1301.3053}{Depth-graded motivic multiple zeta values}, Compos. Math. 157 (2021), 529--572. Numbering in this note follows the arXiv version.\par
+[2] F. Brown, \href{https://arxiv.org/abs/1102.1312}{Mixed Tate motives over $\mathbb Z$}, Ann. of Math. 175 (2012), 949--976.\par
+[3] F. Naef and T. Willwacher, \href{https://arxiv.org/abs/2508.08081v2}{Numerical computation of linearized KV and the Deligne--Drinfeld and Broadhurst--Kreimer conjectures}, preprint, v2 (2026).\par
+[4] K. Ihara, M. Kaneko and D. Zagier, \href{https://doi.org/10.1112/S0010437X0500182X}{Derivation and double shuffle relations for multiple zeta values}, Compos. Math. 142 (2006), 307--338, Theorem 1.\par
+The model and the chamber expansion are from \refpaper{} and \third. For the exact file list and execution order see the accompanying Japanese introduction.}
+\end{document}

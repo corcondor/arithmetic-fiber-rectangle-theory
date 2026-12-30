@@ -25,6 +25,8 @@ python -B check.py --finite
 
 [四粒子相関と有限粒子数の三次補正](core/finite/third/README.md)は Python と mpmath で検査します。全9本の実行順と保存出力の比較方法は同補遺の「再現手順と検証の範囲」にあります。第VI部と補遺の分母をそろえた[4行の照合](core/finite/third/normalization.txt)も含みます。
 
+[全次数の非消滅と最小行数](core/finite/fourth/README.md)には、整数漸化式の256次までの確認、法7と法5の有限計算、二次方程式への直接代入があります。Python と SymPy を使用します。6本の実行手順は同補遺の「再現手順と出力」にあります。
+
 [詰め込みの境界、横磁場、ボース気体とゼータ値](core/README.md)の検算は Python 3.10 以上の標準ライブラリだけで実行できます。
 
 ~~~sh

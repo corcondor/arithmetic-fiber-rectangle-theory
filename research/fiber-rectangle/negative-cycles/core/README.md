@@ -13,6 +13,7 @@
 | 有限粒子数補正と奇数ゼータ値 | [第III部 補遺](finite/correction.pdf) | [TeX](finite/correction.tex) |
 | 三粒子相関と二重ゼータ値 | [第III部 二次補正](finite/second/second.pdf) | [TeX](finite/second/second.tex) |
 | 四粒子相関と三重ゼータ値、一般の次数と深さ | [第III部 三次補正](finite/third/third.pdf) | [TeX](finite/third/third.tex) |
+| 深さと最小行数、全次数の非消滅 | [第III部 全次数](finite/fourth/fourth.pdf) | [TeX](finite/fourth/fourth.tex) |
 | なぜ三次になるか。結合を動かすとどうなるか | [第IV部](centre.pdf) | [TeX](centre.tex) |
 | 距離と構造因子、2行の表で奇数の逆数和を読む | [第V部](pair.pdf) | [TeX](pair.tex) |
 | 奇数のゼータ値と、有限の粒子数での補正 | [第VI部](correction.pdf) | [TeX](correction.tex) |
@@ -100,6 +101,8 @@ $$
 [有限粒子数の二次補正](finite/second/README.md)は、三粒子の相関を二重和に変換し、一般の偶数行で $1/N^2$ まで展開します。10行では、正規化した比の二次係数に $-64\zeta(5,3)$ が現れます（降順規約）。モチーフ版でこの成分が消えないことと、実数としての独立性は区別します。[10行の式](finite/second/second.pdf#page=11) ｜ [2〜14行の検算](finite/second/checks.txt)
 
 [有限粒子数の三次補正](finite/third/README.md)では、14行で四粒子の連結相関から重み11・深さ3の成分が残ります。降順規約で、モチーフ版の積と低い深さを除いた係数は $-12096/25$ です。一般の $1/N^r$ 項について深さの上界と、行数を選べばその深さに届くことを示します。[英文証明](finite/third/third.pdf) ｜ [整数による検算](finite/third/higher.txt)
+
+[全次数と最小行数](finite/fourth/README.md)では、$N^{-r}$ の係数にモチーフ版の深さ $r$ の成分が残る行数を調べました。$4r+2$ 行で全次数に届き、$r\ge4$ なら $4r$ 行でも届きます。最小値は10次まで確定しました。[英文証明](finite/fourth/fourth.pdf) ｜ [256次までの整数検査](finite/fourth/intervals.txt)
 
 ここでの有限集合のフーリエ展開、相対位置の連続フーリエ変換、摂動論での固有ベクトルの選択は別の操作です。スピンと気体で一致したのは特定の係数と指数モーメントです。気体では虚数の波数に対応する実指数を使います。実時間の推移や全固有値の一致は主張しません。まず各グラフで $g\downarrow0$ の係数を取り、それから $N$ を大きくします。
 
