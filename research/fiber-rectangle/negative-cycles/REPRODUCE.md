@@ -21,6 +21,8 @@ python -B check.py --finite
 
 粒子間距離の母関数、静的構造因子、Castin の分散式、2サイズからの14次までの逆数和、4行の3次補正を検査します。有限の分裂係数は整数区間で囲み、漸近予測は別に計算します。英文は `core` 内で `xelatex -no-shell-escape pair.tex` と `xelatex -no-shell-escape correction.tex` をそれぞれ2回実行します。
 
+同名の原稿がある [core/finite](core/finite/README.md) は第III部の補遺です。こちらの2本のプログラムと、[二次補正の補遺](core/finite/second/README.md)の4本は、各フォルダの手順で別に実行します。二次補正の記号計算では SymPy と mpmath を使います。
+
 [詰め込みの境界、横磁場、ボース気体とゼータ値](core/README.md)の検算は Python 3.10 以上の標準ライブラリだけで実行できます。
 
 ~~~sh

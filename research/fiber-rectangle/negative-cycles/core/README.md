@@ -10,6 +10,8 @@
 | 15頂点での三角形と3スピン同時反転 | [第I部](../five/packing.pdf) | [TeX](../five/packing.tex) |
 | 負閉路の詰め込みが初めて失敗する境界 | [第II部](threshold.pdf) | [TeX](threshold.tex) |
 | 符号の直交性、トンネル分裂、ボース気体、ゼータ値 | [第III部](soliton.pdf) | [TeX](soliton.tex) |
+| 有限粒子数補正と奇数ゼータ値 | [第III部 補遺](finite/correction.pdf) | [TeX](finite/correction.tex) |
+| 三粒子相関と二重ゼータ値 | [第III部 二次補正](finite/second/second.pdf) | [TeX](finite/second/second.tex) |
 | なぜ三次になるか。結合を動かすとどうなるか | [第IV部](centre.pdf) | [TeX](centre.tex) |
 | 距離と構造因子、2行の表で奇数の逆数和を読む | [第V部](pair.pdf) | [TeX](pair.tex) |
 | 奇数のゼータ値と、有限の粒子数での補正 | [第VI部](correction.pdf) | [TeX](correction.tex) |
@@ -91,6 +93,10 @@ $$
 $$
 
 4行では極限が $2\pi^4/45=4.3292929\ldots$ です。実際には $N=9$ で約13.517、$N=2049$ で約4.332です。[収束の証明](soliton.pdf#page=19) ｜ [数表](soliton.txt) ｜ [有限サイズの分散と高次モーメントの検算](density.txt)
+
+[第III部の補遺](finite/README.md)では、この $O_a(N^{-1})$ の係数を導きます。4行の例に全正・全負の列対を加えると、係数は $48\zeta(4)-16\zeta(2)-16\zeta(3)=6.399659698\ldots$ です。列対を変えると同じ次数に行間のハミング距離による項も入ります。$A_N$ の代わりに二つの分裂係数の平均で割ると、列の追加方法による違いがこの次数で消えます。[比較図](finite/correction.pdf#page=8) ｜ [反転経路和](finite/finite_dp.txt) ｜ [母関数の検算](finite/cumulants.txt)
+
+[有限粒子数の二次補正](finite/second/README.md)は、三粒子の相関を二重和に変換し、一般の偶数行で $1/N^2$ まで展開します。10行では、正規化した比の二次係数に $-64\zeta(5,3)$ が現れます（降順規約）。モチーフ版でこの成分が消えないことと、実数としての独立性は区別します。[10行の式](finite/second/second.pdf#page=11) ｜ [2〜14行の検算](finite/second/checks.txt)
 
 ここでの有限集合のフーリエ展開、相対位置の連続フーリエ変換、摂動論での固有ベクトルの選択は別の操作です。スピンと気体で一致したのは特定の係数と指数モーメントです。気体では虚数の波数に対応する実指数を使います。実時間の推移や全固有値の一致は主張しません。まず各グラフで $g\downarrow0$ の係数を取り、それから $N$ を大きくします。
 
