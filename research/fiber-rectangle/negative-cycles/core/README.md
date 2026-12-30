@@ -123,6 +123,8 @@ $$
 
 [反復括弧と楕円曲線、イジング平均場](finite/ninth/README.md) では $L_3=1728$ と虚数乗法の現れる条件を調べ、モーメントの三次式を自己無撞着方程式で実現しました。[図解ゼミ 10頁](finite/ninth/square.pdf) ｜ [13スピンの四次項と負6閉路の差48](finite/ninth/signed.md)
 
+[なぜ反復括弧の係数は 1728 になるのか](finite/tenth/README.md) では三点の楕円曲線の $j$ 不変量を $J(x)$ として、元の格子と規格化で $L_3=J''(0)/6=J(0)=1728$ を導きました。[図解と証明 6頁](finite/tenth/cm.pdf) ｜ [逆定理と有限格子での評価](finite/tenth/bridge.md)
+
 [元の反復括弧の零点](finite/density/README.md)は、長さ $X$ のどの区間でも $O(X^{3/4}(\log(2X))^{1/4})$ 個以下です。零点の上バナッハ密度はゼロで、$121\nmid n(n+1)$ なら正整数全体で高々10個です。素数の分布予想を仮定しません。全次数での非消滅は未解決です。[英文証明](finite/density/density.pdf) ｜ [法121の検算](finite/density/layers.txt)
 
 [全偶数行への拡張](finite/support/README.md)では $h=4r+2s$、$s\ge0$ の範囲を一つの方法で扱います。深さ9で先頭の評価が消える元を使い、一次変分で深さを9ずつ上げます。例外は $(r,h)=(2,8),(3,12)$ のみです。[英文証明](finite/support/support.pdf) ｜ [16行での比較](finite/support/support.pdf#page=10)

@@ -20,6 +20,8 @@
 
 [反復括弧と楕円曲線、イジング平均場](ninth/README.md) では $L_3=1728$ と虚数乗法の現れる条件を調べ、モーメントの三次式を自己無撞着方程式で実現しました。[図解ゼミ 10頁](ninth/square.pdf) ｜ [13スピンの四次項と負6閉路の差48](ninth/signed.md)
 
+[なぜ反復括弧の係数は 1728 になるのか](tenth/README.md) では三点の楕円曲線の $j$ 不変量を $J(x)$ として、元の格子と規格化で $L_3=J''(0)/6=J(0)=1728$ を導きました。[図解と証明 6頁](tenth/cm.pdf) ｜ [逆定理と有限格子での評価](tenth/bridge.md)
+
 [元の反復括弧の零点の密度](density/README.md)では、どの位置から区間を取っても、区間長を大きくすると零点の割合が一様にゼロに近づくことを証明した。$121\nmid n(n+1)$ なら零点は正整数全体で高々10個。[英文証明](density/density.pdf) ｜ [二つの周期](density/jets.txt) ｜ [10個の候補の内訳](density/layers.txt)
 
 [各次数で深さの上限に届く偶数行の範囲](support/README.md) では $h\ge4r$ の全偶数を調べた。$(r,h)=(2,8),(3,12)$ の2例を除き、常に重み $h-r$、深さ $r$ の成分が残る。[英文証明](support/support.pdf) ｜ [整数係数表](support/grid.txt) ｜ [検出例](support/detect.txt)
