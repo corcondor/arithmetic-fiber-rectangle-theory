@@ -4,8 +4,15 @@
 \usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[unicode,colorlinks=true]{hyperref}
-\setmainfont{Noto Serif CJK JP}
-\setsansfont{Noto Sans CJK JP}
+% Use local Japanese OTFs from https://github.com/notofonts/noto-cjk
+% when supplied alongside this file, or the installed families.
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{
+  \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf]
+  \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf]
+}{
+  \setmainfont{Noto Serif CJK JP}
+  \setsansfont{Noto Sans CJK JP}
+}
 \setmonofont{Latin Modern Mono}
 \XeTeXlinebreaklocale "ja"
 \XeTeXlinebreakskip=0pt plus 0.9pt
@@ -362,15 +369,15 @@ $A=10/(7\sqrt7)$ で補助系を固定すると $Z=(8-3X)/\sqrt7$ で $(dX/ds)^2
 \]
 \begin{center}\begin{tabular}{crrr}
 \toprule 符号表 & 負6閉路 & 列和の四乗和 & $Q$\\\midrule
-$+$ & 50,320 & 768 & 0.108327213148\ldots\\
-$-$ & 50,272 & 384 & 0.108326043109\ldots\\\bottomrule
+$+$ & 50,320 & 768 & 0.110378715234\ldots\\
+$-$ & 50,272 & 384 & 0.110378638271\ldots\\\bottomrule
 \end{tabular}\end{center}
-4頂点側が各 $1/2$ になるようにした固有ベクトルのノルムの二乗を $D$ とすると
+4頂点側を各 $1/2$ とすれば、9頂点側の成分の和は $-2/(\lambda-8)$。この固有ベクトルのノルムの二乗を $D$ とすると
 \[
  Q_+-Q_-=\frac{768-384}{16(\lambda+1)^4D^2}
  =\frac{48}{2(\lambda+1)^4D^2}.
 \]
-\key{$g$ が $\lambda$ に下から近づくと、最適な積状態のエネルギー差は\\[2pt]$6.19650620627\ldots\times10^{-6}(\lambda-g)^2+O((\lambda-g)^3)$ になる。}
+\key{$g$ が $\lambda$ に下から近づくと、最適な積状態のエネルギー差は\\[2pt]$3.92584703233\ldots\times10^{-7}(\lambda-g)^2+O((\lambda-g)^3)$ になる。}
 \small 積状態近似の分岐であり、有限13スピンの厳密な量子相転移を示すものではない。同じ系の最低二準位の間隔は弱磁場で $g^9$ から始まる。
 \par\sffamily\src{signed.md}{固有ベクトルと極小化の証明}\quad\src{signed.txt}{50桁の区間}\quad\src{README.md}{研究記録・再現手順}
 \end{document}

@@ -1,4 +1,5 @@
-"""Product-state bifurcation in the two 13-site signed Ising graphs."""
+"""Product-state bifurcation in the two 13-site signed Ising graphs.
+Original idea by Yuta Shibahara. Joint research by Yuta Shibahara and AI."""
 from fractions import Fraction as F
 from itertools import product, permutations
 from math import prod
@@ -43,9 +44,18 @@ def digits(name,L,U,n=50):
     assert 0<L<=U and h-l==1
     print(name,'in',fmt(l),fmt(h))
 
+# Clear the denominator 2(z-8)(z+1) of the proposed eigenvector.
+# Every residual has degree at most three, so four integer tests suffice.
+def verify_direction(q,h):
+    for z in range(4):
+        w=[(z-8)*(z+1)]*4+[c*(z-8)-4 for c in q]
+        residual=[sum(a*b for a,b in zip(row,w))-z*d for row,d in zip(h,w)]
+        assert residual==[-P(z)]*4+[0]*9
+    print('all 13 polynomial eigenvector identities OK')
+
 def bounds(q,L,U):
     def w(t,z):
-        return (1/(z-8)-F(t,2))/(z+1)
+        return (2/(z-8)-F(t,2))/(z+1)
     assert all(w(t,U)>0 for t in q)
     def powers(z,d):
         return F(4,2**d)+sum(w(t,z)**d for t in q)
@@ -69,6 +79,7 @@ def main():
         q,h=graph(s)
         counts.append(verify(h))
         print('sign',s,'negative 6-cycles',counts[-1],'q',*q)
+        verify_direction(q,h)
         qs.append(q)
         results.append(bounds(q,L,U))
         digits('Q',*results[-1][2:])
@@ -77,6 +88,7 @@ def main():
             for k in range(5)]==[0,0,0,0,8*(counts[0]-counts[1])]
     (n,m,x,y),(r,s,z,w)=results
     assert n==r and m==s and z<w<x<y
+    digits('D',n,m)
     dlo,dhi=24/((U+1)**4*m*m),24/((L+1)**4*n*n)
     assert x-w<=dlo<=dhi<=y-z
     digits('Qplus-Qminus',dlo,dhi)
