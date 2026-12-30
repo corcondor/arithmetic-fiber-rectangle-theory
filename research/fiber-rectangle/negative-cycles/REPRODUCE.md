@@ -15,7 +15,7 @@ python -B check.py --python
 
 | コマンド | 照合内容 |
 | --- | --- |
-| `python -B check.py --python` | 木、直交性、頂点の摂動、長方形、ハミルトン閉路の位相、二辺交換、偏り、横磁場の計8本。HTML 内の入力と JSON の一致も調べます。 |
+| `python -B check.py --python` | 木、直交性、頂点の摂動、[閉路までの距離と射影](h_supplement/phase_projection.md)、長方形、ハミルトン閉路の位相、二辺交換、偏り、横磁場の計9本。HTML 内の入力と JSON の一致も調べます。 |
 | `python -B check.py --page` | Node.js の標準機能で [14例の HTML](hamilton/interference.html) の計算を簡略化した DOM 上で実行します。さらに[確率と横磁場を比較する HTML](hamilton/20261229-tour-ising.html) の確率1,002点、横磁場800点と操作ボタンを検査します。[微分階数を選ぶ HTML](hamilton/20261229-critical-orders.html) の全176マスとボタンを調べ、Python で528個の表示値の有効数字8桁を再計算します。[負8閉路のHTML](hamilton/20261229-eight-cycle.html)は6例の操作、948配置の一次・二次係数、丸めの例外と順位の逆転を検査します。ブラウザの描画の比較は含みません。 |
 | `python -B check.py --numeric` | NumPy を使用。識別確率の CSV 145行と225行を一時フォルダで再生成。識別列は厳密一致、数値は絶対・相対許容誤差を各 $2\times10^{-8}$ として照合します。 |
 | `python -B check.py --locality` | [4辺・6辺の検査と最低二準位の差](hamilton/locality.md)。標準ライブラリで348指標の有理数、二つの基底と全四角形、完全グラフ14頂点・二重星19頂点までの次数分布を確認します。 |
@@ -62,6 +62,8 @@ python -B check.py --all
 - **証明の範囲**　任意のグラフに関する証明や漸近的な主張について、有限例の一致だけから一般の場合を結論することはできません。一般の場合の論証は各原稿にあります。コードの正常終了は査読や形式証明を意味しません。
 
 ## 原稿と図
+
+三角形の[操作例](h_supplement/20261230-triangle-energy.html)は `python -B check.py --page` で3ボタンと9,025通りを比較します。追加の直接対角化は `python -B h_supplement/phase_projection.py --numpy` です。最大誤差の末尾は環境により変わります。
 
 `h_supplement`、`hamilton`、`ising` の独立原稿は同名の TeX と PDF を配布しています。XeLaTeX を各ディレクトリで2回実行します。`forest_short.tex` は旧稿に挿入する断片です。日本語の原稿では游明朝・游ゴシックまたは Noto CJK、英語は Latin Modern、図入りの原稿では TikZ を使います。例えば `ising` では次のように実行できます。
 

@@ -54,6 +54,7 @@ def basics():
     assert json.loads(data) == json.loads((HAM / "examples.json").read_text(encoding="utf-8"))
     for d, name in [(TREES, "check_forest_h"), (TREES, "bridge"),
                     (TREES, "walks"), (TREES, "replace"),
+                    (TREES, "phase_projection"),
                     (HAM, "phases"), (HAM, "tour_checks"),
                     (HAM, "bias"), (HAM, "field")]:
         compare(d, name, PY + [name + ".py"])
@@ -204,6 +205,7 @@ def main():
         for name in ("spin", "degree", "patterns", "tails", "euler"):
             compare(ISING, name, PY + [name + ".py"])
     if opt.page or opt.all:
+        compare(TREES, "test_triangle", ["node", "test_triangle.cjs"])
         compare(HAM, "test_page", ["node", "test_page.cjs"])
         compare(HAM, "test_eight", ["node", "test_eight.cjs"])
         compare(HAM, "test_chain", ["node", "test_chain.cjs"])

@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>負三角形がエネルギーの三次に現れる理由</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;family=Ubuntu+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>/* HTML document design system */
+
+:root {
+  --mb-bg: #FAF9F6;
+  --mb-surface: #FFFFFF;
+  --mb-ink: #111110;
+  --mb-ink-body: #1A1A1A;
+  --mb-border: #111110;
+  --mb-rule: #DFDFDF;
+  --mb-muted: #595959;
+  --mb-faint: #A5A5A5;
+  --mb-link: #2990DA;
+  --mb-accent: #D63A2F;
+  --mb-font-sans: "Ubuntu Sans", "Noto Sans JP", sans-serif;
+  --mb-font-mono: "UbuntuMono Nerd Font", "Ubuntu Mono", monospace;
+  --mb-radius: 12px;
+  --mb-border-w: 1.5px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--mb-bg);
+}
+
+body {
+  margin: 0;
+  background: var(--mb-bg);
+  color: var(--mb-ink-body);
+  font-family: var(--mb-font-sans);
+  font-size: 16px;
+  line-height: 1.9;
+  font-feature-settings: "palt";
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---- ページ骨格 ---------------------------------------------------- */
+
+.mb-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 48px 64px;
+}
+
+.mb-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 48px;
+  align-items: start;
+}
+
+.mb-main { min-width: 0; }
+
+aside.mb-glossary {
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding-left: 24px;
+  border-left: var(--mb-border-w) solid var(--mb-rule);
+}
+
+@media (max-width: 1000px) {
+  .mb-page { padding: 24px 20px 48px; }
+  .mb-wrap { display: block; }
+  aside.mb-glossary {
+    position: static;
+    max-height: none;
+    padding-left: 0;
+    border-left: none;
+    margin-bottom: 32px;
+  }
+}
+
+/* ---- ヘッダー・フッター --------------------------------------------- */
+
+.mb-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 8px;
+}
+
+.mb-logo {
+  flex: none;
+  height: 30px;
+  margin-top: 4px;
+}
+
+.mb-footer {
+  margin-top: 64px;
+  font-size: 12px;
+  color: var(--mb-faint);
+}
+
+/* ---- 見出し --------------------------------------------------------- */
+
+h1, h2, h3, h4 {
+  color: var(--mb-ink);
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0;
+}
+
+h1 {
+  font-size: 28px;
+  border-left: 12px solid var(--mb-ink);
+  padding-left: 18px;
+}
+
+h2 {
+  font-size: 22px;
+  border-left: 10px solid var(--mb-ink);
+  padding-left: 14px;
+  margin: 56px 0 16px;
+}
+
+h3 {
+  font-size: 18px;
+  margin: 36px 0 12px;
+}
+
+.mb-lede {
+  margin: 16px 0 0;
+  font-size: 16.5px;
+}
+
+.mb-meta-line {
+  margin: 4px 0 0;
+  font-family: var(--mb-font-mono);
+  font-size: 13px;
+  color: var(--mb-muted);
+}
+
+/* ---- 本文要素 -------------------------------------------------------- */
+
+p { margin: 12px 0; }
+
+a {
+  color: var(--mb-link);
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+strong { color: var(--mb-ink); }
+
+em {
+  font-style: normal;
+  color: var(--mb-accent);
+  font-weight: 700;
+}
+
+ul, ol { padding-left: 1.6em; margin: 12px 0; }
+
+ul { list-style: none; }
+
+ul > li { position: relative; }
+
+ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.15em;
+  top: 0.85em;
+  width: 0.42em;
+  height: 0.42em;
+  border-radius: 50%;
+  background: var(--mb-ink);
+}
+
+ul ul > li::before {
+  width: 0.3em;
+  height: 0.3em;
+  top: 0.9em;
+  background: var(--mb-muted);
+}
+
+hr {
+  border: none;
+  border-top: var(--mb-border-w) solid var(--mb-rule);
+  margin: 40px 0;
+}
+
+/* ---- カード ---------------------------------------------------------- */
+
+.mb-card {
+  background: var(--mb-surface);
+  border: var(--mb-border-w) solid var(--mb-border);
+  border-radius: var(--mb-radius);
+  padding: 20px 24px;
+  margin: 20px 0;
+}
+
+.mb-card > :first-child { margin-top: 0; }
+.mb-card > :last-child { margin-bottom: 0; }
+
+.mb-card-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--mb-ink);
+  border-bottom: var(--mb-border-w) solid var(--mb-border);
+  margin: -20px -24px 16px;
+  padding: 12px 24px;
+}
+
+/* .mb-card > :first-child の margin-top: 0 に負けないよう帯の食い込みを明示する */
+.mb-card > .mb-card-title:first-child { margin-top: -20px; }
+
+.mb-card-label {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--mb-ink);
+  margin: 0 0 8px;
+}
+
+.mb-grid-2, .mb-grid-3 {
+  display: grid;
+  gap: 20px;
+  align-items: stretch;
+  margin: 20px 0;
+}
+
+.mb-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mb-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.mb-grid-2 > .mb-card, .mb-grid-3 > .mb-card { margin: 0; }
+
+@media (max-width: 1000px) {
+  .mb-grid-2, .mb-grid-3 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- 要約ボックス ----------------------------------------------------- */
+
+.mb-summary {
+  background: var(--mb-surface);
+  border: var(--mb-border-w) solid var(--mb-border);
+  border-radius: var(--mb-radius);
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+
+.mb-summary::before {
+  content: "要点";
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--mb-ink);
+  margin-bottom: 8px;
+}
+
+.mb-summary > :last-child { margin-bottom: 0; }
+
+/* ---- 目次 ------------------------------------------------------------ */
+
+nav.mb-toc {
+  background: var(--mb-surface);
+  border: var(--mb-border-w) solid var(--mb-border);
+  border-radius: var(--mb-radius);
+  padding: 16px 24px;
+  margin: 24px 0;
+}
+
+nav.mb-toc ol {
+  list-style: none;
+  counter-reset: toc;
+  margin: 0;
+  padding: 0;
+}
+
+nav.mb-toc > ol > li { counter-increment: toc; }
+
+nav.mb-toc > ol > li::before {
+  content: counter(toc, decimal-leading-zero);
+  font-family: var(--mb-font-mono);
+  color: var(--mb-muted);
+  margin-right: 0.8em;
+}
+
+nav.mb-toc ol ol { padding-left: 2.6em; }
+
+nav.mb-toc a { color: var(--mb-ink-body); }
+nav.mb-toc a:hover { color: var(--mb-link); }
+
+/* ---- チップ（角丸の小ラベル） ------------------------------------------ */
+
+.mb-chip {
+  display: inline-block;
+  border: var(--mb-border-w) solid var(--mb-border);
+  border-radius: 8px;
+  padding: 0 0.6em;
+  font-size: 14px;
+  line-height: 1.7;
+  background: var(--mb-surface);
+  color: var(--mb-ink);
+  margin: 2px 2px;
+}
+
+/* ---- 引用 ------------------------------------------------------------ */
+
+blockquote.mb-quote {
+  background: var(--mb-surface);
+  border: var(--mb-border-w) solid var(--mb-border);
+  border-radius: var(--mb-radius);
+  padding: 20px 28px;
+  margin: 24px 0;
+}
+
+blockquote.mb-quote::before {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 20px;
+  margin-bottom: 8px;
+  background: var(--mb-ink);
+  -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 20"><path d="M0 20V11C0 5 3 1 9 0l1 3c-3 1-5 3-5 6h6v11H0zm15 0V11c0-6 3-10 9-11l1 3c-3 1-5 3-5 6h6v11H15z"/></svg>') no-repeat center / contain;
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 20"><path d="M0 20V11C0 5 3 1 9 0l1 3c-3 1-5 3-5 6h6v11H0zm15 0V11c0-6 3-10 9-11l1 3c-3 1-5 3-5 6h6v11H15z"/></svg>') no-repeat center / contain;
+}
+
+blockquote.mb-quote .mb-quote-original {
+  margin: 0 0 14px;
+}
+
+blockquote.mb-quote .mb-quote-ja {
+  border-top: var(--mb-border-w) solid var(--mb-rule);
+  padding-top: 14px;
+  margin: 0;
+}
+
+blockquote.mb-quote .mb-quote-source {
+  font-family: var(--mb-font-mono);
+  font-size: 13px;
+  margin: 12px 0 0;
+}
+
+/* ---- 用語リスト・表 ----------------------------------------------------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  background: var(--mb-surface);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+th, td {
+  border: var(--mb-border-w) solid var(--mb-rule);
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+th {
+  color: var(--mb-ink);
+  border-bottom: var(--mb-border-w) solid var(--mb-border);
+  background: var(--mb-surface);
+}
+
+/* 行見出しのラベル列。折り返しを禁止し、残り幅を本文列へ譲る */
+th.mb-rowlabel, td.mb-rowlabel { white-space: nowrap; }
+
+aside.mb-glossary h2 {
+  border-left: none;
+  padding-left: 0;
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+aside.mb-glossary table { font-size: 13.5px; }
+
+aside.mb-glossary th, aside.mb-glossary td { padding: 6px 8px; }
+
+/* ---- コード・等幅 ------------------------------------------------------ */
+
+code, kbd, samp {
+  font-family: var(--mb-font-mono);
+  font-size: 0.92em;
+}
+
+p code, li code, td code {
+  background: #F1EFE9;
+  border-radius: 5px;
+  padding: 0.08em 0.35em;
+}
+
+pre {
+  background: var(--mb-surface);
+  border: var(--mb-border-w) solid var(--mb-border);
+  border-radius: var(--mb-radius);
+  padding: 16px 20px;
+  overflow-x: auto;
+  line-height: 1.6;
+  margin: 20px 0;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  font-size: 13.5px;
+}
+
+/* ---- シンタックスハイライト（Highlight.js） ----------------------------- */
+
+pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  color: var(--mb-ink-body);
+  background: transparent;
+}
+
+.hljs-comment,
+.hljs-quote,
+.hljs-meta,
+.hljs-doctag {
+  color: var(--mb-muted);
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-selector-id,
+.hljs-built_in,
+.hljs-type {
+  color: var(--mb-link);
+  font-weight: 700;
+}
+
+.hljs-string,
+.hljs-attr,
+.hljs-literal,
+.hljs-number,
+.hljs-regexp {
+  color: var(--mb-accent);
+}
+
+.hljs-title,
+.hljs-title.function_,
+.hljs-title.class_,
+.hljs-section,
+.hljs-name,
+.hljs-selector-class {
+  color: var(--mb-ink);
+  font-weight: 700;
+}
+
+.hljs-variable,
+.hljs-property,
+.hljs-params,
+.hljs-symbol,
+.hljs-bullet {
+  color: var(--mb-ink-body);
+}
+
+/* ---- 図 ---------------------------------------------------------------- */
+
+figure.mb-figure {
+  margin: 24px 0;
+  text-align: center;
+}
+
+figure.mb-figure svg { max-width: 100%; height: auto; }
+
+figure.mb-figure img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+figure.mb-figure figcaption {
+  font-family: var(--mb-font-mono);
+  font-size: 13px;
+  color: var(--mb-muted);
+  margin-top: 8px;
+  text-align: center;
+}
+
+.mb-figure-frame {
+  background: var(--mb-surface);
+  border: var(--mb-border-w) solid var(--mb-border);
+  border-radius: var(--mb-radius);
+  padding: 24px;
+}
+
+/* ---- 読みやすい差分（GitHub風。緑・赤の淡背景は差分部品に限る機能色） --------- */
+
+pre.mb-diff {
+  padding: 12px 0;
+  /* span間の改行テキストノードが空行にならないよう、行スパン側だけ pre にする */
+  white-space: normal;
+}
+
+pre.mb-diff .add, pre.mb-diff .del, pre.mb-diff .ctx {
+  display: block;
+  white-space: pre;
+  padding: 1px 20px 1px 8px;
+}
+
+pre.mb-diff .add::before,
+pre.mb-diff .del::before,
+pre.mb-diff .ctx::before {
+  display: inline-block;
+  width: 1.4em;
+  color: var(--mb-muted);
+}
+
+pre.mb-diff .add {
+  background: #E6FFEC;
+}
+
+pre.mb-diff .add::before {
+  content: "+";
+  color: #1A7F37;
+}
+
+pre.mb-diff .del {
+  background: #FFEBE9;
+}
+
+pre.mb-diff .del::before {
+  content: "-";
+  color: #CF222E;
+}
+
+pre.mb-diff .ctx::before { content: " "; }
+
+/* ---- 印刷 --------------------------------------------------------------- */
+
+@media print {
+  @page { size: A4; margin: 15mm; }
+
+  html, body {
+    font-size: 10.5pt;
+    line-height: 1.55;
+    background: #FFFFFF;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .mb-page { max-width: none; padding: 0; }
+
+  .mb-wrap { display: block; }
+
+  aside.mb-glossary {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-left: 0;
+    border-left: none;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 2px solid #000;
+    break-before: page;
+    page-break-before: always;
+  }
+
+  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+
+  .mb-card, .mb-summary, blockquote.mb-quote, figure.mb-figure,
+  nav.mb-toc, table, tr, pre, .mb-lede {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .mb-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  a { color: #000; text-decoration: none; }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    font-family: var(--mb-font-mono);
+    word-break: break-all;
+  }
+}
+
+/* ---- 数式コピー --------------------------------------------------------- */
+
+.mb-math-block {
+  position: relative;
+  margin: 20px 0;
+}
+
+.mb-math-copy {
+  font-family: var(--mb-font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 1px 8px;
+  background: var(--mb-surface);
+  color: var(--mb-ink);
+  border: var(--mb-border-w) solid var(--mb-border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.mb-math-copy:hover { background: var(--mb-rule); }
+
+.mb-math-block > .mb-math-copy {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.mb-math-inline > .mb-math-copy {
+  display: none;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.mb-math-inline:hover > .mb-math-copy,
+.mb-math-inline:focus-within > .mb-math-copy {
+  display: inline-block;
+}
+
+@media print {
+  .mb-math-copy { display: none; }
+}
+.triangle-demo{--qc:var(--chart-1,#2990da);--qline:var(--border,#d2d2d2);--qsub:var(--muted-foreground,#595959);--qbg:var(--background,white);--qfg:var(--foreground,#111);color:var(--qfg);font:14px/1.55 var(--font-sans,"Ubuntu Sans","Noto Sans JP",sans-serif);font-variant-numeric:tabular-nums;container-type:inline-size}
+.triangle-demo *{box-sizing:border-box}.triangle-demo svg{display:block;overflow:visible;width:100%}.triangle-demo svg text{font:14px var(--font-sans,sans-serif);fill:currentColor;text-anchor:middle}.triangle-demo svg .sm{font-size:12px;fill:color-mix(in srgb,var(--qfg) 80%,var(--qbg))}.triangle-demo svg .math{font:italic 19px Georgia,serif}
+.triangle-demo .plots{display:grid;grid-template-columns:37% 63%;align-items:center;margin:1px 0 5px}.plots>div{min-width:0}.plots .label{font-size:13px;font-weight:600;text-align:center;margin-bottom:2px}
+.triangle-demo .field{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin:6px 0}.triangle-demo .field label{min-width:5.9em;font-size:13px}.triangle-demo input{width:100%;min-width:0;accent-color:var(--qc);cursor:pointer;margin:0;min-height:27px;background:none;padding:0}.triangle-demo output{font:600 15px var(--font-mono,monospace);font-variant-numeric:tabular-nums;text-align:right;min-width:5ch}
+.triangle-demo .choices{display:flex;gap:8px;margin:7px 0 11px}.triangle-demo button{padding:7px 5px;line-height:1.4;flex:1;cursor:pointer;background:transparent;color:inherit;border:1px solid var(--qline);border-radius:var(--radius,8px);font-size:13px;font-family:inherit}.triangle-demo button[aria-pressed=true]{color:var(--qfg);background:color-mix(in srgb,var(--qc) 12%,transparent);border-color:var(--qc);font-weight:bold}.triangle-demo :focus-visible{outline:2px solid var(--qc);outline-offset:2px}
+.triangle-demo .values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--qline);padding-top:11px;margin-top:9px}.triangle-demo .values>div{display:flex;flex-direction:column;gap:4px}.values span,.triangle-demo .hint{font-size:12px;color:color-mix(in srgb,var(--qfg) 80%,var(--qbg))}.triangle-demo .values b{font:600 clamp(13px,3.9cqw,19px) var(--font-mono,monospace);letter-spacing:-.035em}.triangle-demo .hint{margin:10px 0 1px;line-height:1.6}.triangle-demo .accent{color:var(--qc)}.triangle-demo .plots svg{max-height:168px}
+@container (max-width:490px){.triangle-demo .plots{grid-template-columns:36% 64%}.plots .label{font-size:11px}.triangle-demo .choices{gap:5px}.triangle-demo button{font-size:12px}.triangle-demo .values{gap:4px}.values span{font-size:11px}.triangle-demo .field{gap:7px}.triangle-demo .plots .sm{font-size:17px}.triangle-demo .plots .math{font-size:21px}.triangle-demo .plots .vertex{font-size:20px}.triangle-demo .plots svg text{font-size:18px}}
+.mb-main, .mb-main p,.mb-main li{overflow-wrap:anywhere}.mb-page .mb-figure-frame{padding:16px}.triangle-demo {--qfg:var(--mb-ink); --qbg:var(--mb-surface);--qc:var(--mb-link);--qline:var(--mb-rule)}.mb-main mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:4px 0}.mb-glossary{overflow-wrap:anywhere}@media(max-width:500px){.mb-page .mb-figure-frame{padding:10px}.mb-page h1{font-size:23px}.mb-main table{font-size:14px}.mb-main td,.mb-main th{padding:7px 5px}}
+</style>
+<script>(function () {
+  function fallbackCopy(tex) {
+    var ta = document.createElement('textarea');
+    ta.value = tex;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+
+  function copyText(tex) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(tex).catch(function () {
+        fallbackCopy(tex);
+      });
+    }
+    fallbackCopy(tex);
+    return Promise.resolve();
+  }
+
+  function makeButton(tex) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mb-math-copy';
+    btn.setAttribute('aria-label', '数式の LaTeX をコピー');
+    btn.textContent = 'copy';
+    btn.addEventListener('click', function () {
+      copyText(tex).then(function () {
+        btn.textContent = 'copied';
+        setTimeout(function () {
+          btn.textContent = 'copy';
+        }, 1200);
+      });
+    });
+    return btn;
+  }
+
+  function attachCopyUi(item) {
+    var root = item.typesetRoot;
+    if (!root || !root.parentNode) return;
+    var wrap = document.createElement(item.display ? 'div' : 'span');
+    wrap.className = item.display ? 'mb-math-block' : 'mb-math-inline';
+    root.parentNode.insertBefore(wrap, root);
+    wrap.appendChild(root);
+    wrap.appendChild(makeButton(item.math));
+  }
+
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$']],
+      displayMath: [['$$', '$$']]
+    },
+    startup: {
+      pageReady: function () {
+        return MathJax.startup.defaultPageReady().then(function () {
+          for (var item of MathJax.startup.document.math) {
+            attachCopyUi(item);
+          }
+        });
+      }
+    }
+  };
+})();</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{if(window.hljs)hljs.highlightAll()})</script>
+</head><body>
+<div class="mb-page">
+<header class="mb-header"><h1>負三角形がエネルギーの三次に現れる理由</h1></header>
+<p class="mb-lede">辺を一つ通るごとに結合の強さ $g$ が一つ掛かります。二歩で戻ると辺の符号は消えます。三歩で三角形を回ると、一周の符号が残ります。その寄与は、結合については三次、位相についてはフーリエ級数の基本波です。</p>
+<div class="mb-wrap">
+<main class="mb-main">
+<nav class="mb-toc" aria-label="目次"><ol>
+<li><a href="#walk">二歩の往復と三歩の周回</a></li>
+<li><a href="#phase-experiment">三角形の位相を変える</a></li>
+<li><a href="#fourier">フーリエ係数が行列要素になる理由</a></li>
+<li><a href="#local">同じ負閉路数をもつ二つの例</a></li>
+<li><a href="#all-lengths">任意の長さで、指定した閉路を選ぶ証明</a></li>
+<li><a href="#sources">出典と検算</a></li>
+</ol></nav>
+<h2 id="walk">二歩の往復と三歩の周回</h2>
+<p>粒子がグラフの頂点にいる状態を $|u\rangle$ と書きます。辺の符号を $\sigma_{uw}=\pm1$ とします。辺のある場所に符号を置き、それ以外を零にした対称行列を $\boldsymbol S$ とします。ループも多重辺もないグラフを考えます。</p>
+<p>頂点 $v$ のエネルギーだけを 1 にして、他を 0 にそろえます。このエネルギー差を 1 とする単位で、頂点間の移動の振幅を $g\sigma_{uw}$ とします。系のエネルギーを決める行列がハミルトニアンです。</p>
+$$\boldsymbol H_v(g)=|v\rangle\langle v|+g\boldsymbol S,\qquad E_v(0)=1.$$
+<p>$E_v(g)$ は、$g$ を零から少し変えたときに 1 から連続して動くエネルギー固有値です。ここで追うのは上側の準位です。三次係数とは、この固有値を $g$ のべきで展開したときの $g^3$ の係数 $E_v'''(0)/6$ です。</p>
+<table>
+<tr><th class="mb-rowlabel">次数</th><th>出発点に戻る経路</th><th>各経路が係数に寄与する値</th></tr>
+<tr><td class="mb-rowlabel">一次</td><td>$v$ の自己ループはありません。</td><td>0</td></tr>
+<tr><td class="mb-rowlabel">二次</td><td>$v,u,v$</td><td>$\sigma_{vu}^2=1$</td></tr>
+<tr><td class="mb-rowlabel">三次</td><td>$v,u,w,v$</td><td>$\sigma_{vu}\sigma_{uw}\sigma_{wv}$</td></tr>
+</table>
+<p>この模型では、途中に現れるエネルギー差がすべて $1-0=1$ です。対角成分 $S_{vv}$ も零です。このため、三次までの計算が特に簡単になります。頂点 $v$ に接する辺の本数を $d_v$、通る三角形の総数を $m_v$、そのうち負のものを $t_v$ と書きます。各三角形には二つの回り方があります。</p>
+$$E_v(g)=1+d_vg^2+2(m_v-2t_v)g^3+O(g^4).$$
+<p>正の三角形は $+2$、負の三角形は $-2$ を三次係数に加えます。一つの三角形の符号が正から負に変わると、その三角形の寄与は 4 下がります。</p>
+<h2 id="phase-experiment">三角形の位相を変える</h2>
+<p>三つの頂点を $v,a,b$ とします。二つの辺の符号を正にそろえ、残った辺の符号を複素数 $e^{i\phi}$ に広げます。逆向きの移動には複素共役を使います。これでハミルトニアンはエルミート行列になり、エネルギーが実数になります。</p>
+$$\boldsymbol H=\begin{pmatrix}1&g&g\\g&0&g e^{i\phi}\\g&g e^{-i\phi}&0\end{pmatrix}.$$
+<p>時計回りと反時計回りの寄与を足すと、次の式になります。</p>
+$$g^3(e^{i\phi}+e^{-i\phi})=2g^3\cos\phi.$$
+<p><strong>0° と 180° を切り替えてください。</strong> 二次までの値 $1+2g^2$ が同じでも、三次の項の符号が逆になります。90° では二方向の振幅がちょうど打ち消し合います。0° と 180° 以外は複素数に拡張した模型です。360° は 0° と同じ位相です。</p>
+<figure class="mb-figure"><div class="mb-figure-frame"><section class="triangle-demo" aria-label="三角形を一周する位相と三次のエネルギー補正">
+<div class="plots">
+<div><div class="label" id="triName">負の三角形</div>
+<svg viewBox="0 0 200 156" role="img" aria-label="頂点 v のエネルギーが1、下の二頂点は0。下の辺の位相だけを変えます。">
+<path d="M32 109L100 22L168 109" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M32 109H168" stroke="var(--qc)" stroke-width="3" fill="none"/>
+<path d="M95 102L85 109L95 116M105 102L115 109L105 116" stroke="var(--qc)" stroke-width="2.4" fill="none"/>
+<g stroke="currentColor" stroke-width="1.7" fill="var(--qbg)">
+<circle cx="32" cy="109" r="14"/><circle cx="168" cy="109" r="14"/></g>
+<circle cx="100" cy="23" r="18" fill="var(--qfg)"/>
+<text x="100" y="29" class="math" style="fill:var(--qbg)">v</text>
+<text x="32" y="115" class="vertex">a</text><text x="168" y="115" class="vertex">b</text>
+<text class="math" x="52" y="54">g</text><text class="math" x="148" y="54">g</text>
+<text class="math" x="100" y="141" id="bond">−g</text><text class="math" x="100" y="143" id="complex" visibility="hidden">g e<tspan dy="-8" font-size="72%">±iφ</tspan></text>
+</svg></div>
+<div><div class="label">三次係数　2 cos φ</div>
+<svg viewBox="0 0 338 156" role="img" aria-label="横軸は一周の位相、縦軸は三次係数。0度では2、90度では0、180度ではマイナス2。">
+<path d="M36 18H322M36 122H322M179 18V122" stroke="var(--qline)" stroke-dasharray="3 4" fill="none"/>
+<path d="M36 18V122M36 70H322" stroke="currentColor" opacity=".5" fill="none"/>
+<g class="ticks"><text x="17" y="23" class="sm">+2</text><text x="17" y="75" class="sm">0</text><text x="17" y="127" class="sm">−2</text>
+<text x="36" y="148" class="sm">0°</text><text x="107.5" y="148" class="sm">90°</text><text x="179" y="148" class="sm">180°</text><text x="250.5" y="148" class="sm">270°</text><text x="322" y="148" class="sm">360°</text></g>
+<path id="curve" fill="none" stroke="var(--qc)" stroke-width="2.8" stroke-linejoin="round"/>
+<path id="mark" stroke="currentColor" stroke-dasharray="4 3" opacity=".75"/>
+<circle id="pointer" cx="179" cy="122" r="6" fill="var(--qc)" stroke="var(--qbg)" stroke-width="2"/>
+</svg></div></div>
+<div class="field"><label for="phase">一周の位相 φ</label><input type="range" min="0" max="360" step="1" value="180" id="phase"><output for="phase" id="angle">180°</output></div>
+<div class="choices" role="group" aria-label="位相の例">
+<button type="button" data-a="0">正辺　0°</button><button type="button" data-a="90">位相　90°</button><button type="button" data-a="180" aria-pressed="true">負辺　180°</button>
+</div>
+<div class="field"><label for="hop">結合の強さ g</label><input type="range" min="1" max="25" step="1" value="10" id="hop"><output for="hop" id="coupling">0.10</output></div>
+<div class="values" aria-live="polite" aria-atomic="true">
+<div><span>三次の項</span><b id="cubic">−0.002000</b></div>
+<div><span>三次までの近似</span><b id="trunc">1.018000</b></div>
+<div><span>実際の固有値</span><b id="exact">1.017891</b></div>
+</div>
+<div class="hint" id="why">一周で掛かる数はどちら向きも −1 です。二つの寄与が加わり、三次係数は −2 です。</div>
+</section></div><figcaption>図 1　左は頂点間の移動の振幅、右は三次係数です。数値は準位差を 1 とする単位で、下の方程式から計算しています。</figcaption></figure>
+<p>「実際の固有値」には、次の特性方程式で 1 から出る解を使っています。等式を $g$ の次数ごとに比べても上の結果が得られます。</p>
+$$(E-1)(E^2-g^2)=2g^2(E+g\cos\phi).$$
+<p>物理的には、粒子が $v$ から $b$ に直接行く経路と、$a$ 経由で行く経路との相対位相が、向きに応じて $\pm\phi$ です。これが干渉を決めます。磁場中の格子模型では、一周の位相は輪を貫く磁束に対応します。この解釈は<a href="https://boulderschool.yale.edu/sites/default/files/files/Lecture_slides_II.pdf#page=2">格子上の磁場の講義にあるパイエルス置換</a>に基づきます。符号付きグラフだけから実際の磁場の有無までは分かりません。</p>
+<p>一つの頂点の基底ベクトルを $-|u\rangle$ に変えると、接続する辺の符号がすべて反転します。グラフでいう切替です。閉路はその頂点を通るときに一度入り、一度出ます。二度の符号反転が消えるので、一周の位相は同じです。物理では、このような局所的な位相の取り方の変更をゲージ変換といいます。</p>
+<h2 id="fourier">フーリエ係数が行列要素になる理由</h2>
+<p>円周上を動く粒子では、角度 $\theta$ の関数 $e^{in\theta}/\sqrt{2\pi}$ を基底に選べます。二つの波の内積は、番号が同じなら 1、違えば 0 です。この 0 と 1 をクロネッカーのデルタ $\delta_{mn}$ と書きます。</p>
+$$\frac1{2\pi}\int_0^{2\pi}e^{-im\theta}e^{in\theta}\,d\theta=\delta_{mn}.$$
+<p>この粒子に弱いポテンシャル $V(\theta)$ を加えます。二つの波を結び付ける行列要素は、ちょうどフーリエ係数です。</p>
+$$\langle m|V|n\rangle=\frac1{2\pi}\int_0^{2\pi}V(\theta)e^{-i(m-n)\theta}\,d\theta.$$
+<p>たとえば $V(\theta)=\cos\theta$ なら、行列要素が零でないのは $m=n+1$ と $m=n-1$ だけです。値はいずれも $1/2$ です。このように、どの状態どうしが結び付くかを限定する条件を選択則といいます。</p>
+<h3>辺の符号を変数にすると何が起こるか</h3>
+<p>今度は辺の符号付け全体を考えます。辺の本数を $M$ とし、各辺の符号 $\sigma_e$ を独立に確率 $1/2$ ずつで選びます。辺集合 $D$ ごとに $\chi_D(\sigma)=\prod_{e\in D}\sigma_e$ と置きます。これが有限フーリエ解析で円周上の波に当たる指標です。</p>
+$$2^{-M}\sum_\sigma\chi_C(\sigma)\chi_D(\sigma)=\delta_{CD}.$$
+<p>異なる集合なら片方だけに属する辺があります。その符号を反転した配置と対にすると、各項が消えます。同じ集合ならどの項も 1 です。全辺集合から得る $2^M$ 個の指標は、一様平均の内積で既に正規直交基底です。単純閉路はその一部です。</p>
+<p>長さ $j$ の無向単純閉路の集合を $\mathcal C_j$、その個数を $N_j$ とします。負閉路数を $b_j$ と書き、実現する長さを並べたベクトルを $\boldsymbol b$ とします。固定した単純閉路 $C$ の長さを $\ell$ とすると、次の等式が成り立ちます。</p>
+$$b_j=\frac12\left(N_j-\sum_{D\in\mathcal C_j}\chi_D\right),\qquad -2\mathbb E_\sigma[\chi_C b_j]=\delta_{\ell j}.$$
+<p>初めのデルタは<strong>辺集合の一致</strong>を判定します。長さ別に足した後のデルタは<strong>長さの一致</strong>を判定します。したがって $-2\mathbb E_\sigma[\chi_C\boldsymbol b]=\boldsymbol e_\ell$ です。右辺は長さ $\ell$ の座標だけが 1 の標準基底です。これが負閉路数ベクトルの次元を求める議論です。</p>
+<h3>どこからが量子力学の摂動計算か</h3>
+<p>各辺に量子ビットを一つ置き、符号付けを区別する基底を $|\sigma\rangle$ とします。$\widehat B_j$ は各基底状態に $b_j(\sigma)$ を掛ける演算子です。次のフーリエ基底を使います。</p>
+$$|D\rangle_X=2^{-M/2}\sum_\sigma\chi_D(\sigma)|\sigma\rangle.$$
+<p>空集合に対応する状態はすべての符号付けの一様な重ね合わせです。この状態と閉路 $C$ の状態との行列要素は、先ほどの平均と一致します。</p>
+$$ {}_X\langle C|\widehat B_j|\varnothing\rangle_X=-\frac12\delta_{\ell j}.$$
+<p>たとえば辺 $e$ の符号を反転する演算子を $X_e$ として、$\boldsymbol H_0=-\sum_e X_e$ を選びます。上の基底はこのハミルトニアンの固有基底でもあります。空集合から $C$ までのエネルギー差は $2\ell$ です。$g\widehat B_j$ を加えると、基底状態に $C$ が混ざる一次の振幅は $g\delta_{\ell j}/(4\ell)$ になります。ここで初めて $g$ とエネルギー差が必要です。</p>
+<p>この辺の模型では、摂動の中に長さ $j$ の閉路をまとめて入れました。最初の頂点の模型では、一回の移動で一辺だけを使いました。模型を区別すると、同じ三角形がある式では一次、別の式では三次に現れる理由が分かります。</p>
+
+<h2 id="local">同じ負閉路数をもつ二つの例</h2>
+<p>最初の頂点の模型に戻ります。完全グラフ $K_n$ で頂点 $v$ を通る三角形は、他の頂点を二つ選ぶだけで決まります。$m_v=\binom{n-1}{2}$ なので、三次係数は次のようになります。</p>
+$$[g^3]E_v=(n-1)(n-2)-4t_v.$$
+<p>ここで $[g^k]$ は $g^k$ の係数を取り出す記号です。頂点別の値を集めれば、ちょうど $t$ 個の負三角形に入る頂点の個数 $h(t)$ が分かります。</p>
+<p>負辺が木をなす 12 頂点の例 A と B は、どの長さでも負閉路数が一致します。負三角形はともに 82 個です。ところが、$t_v=30$ に対応する三次係数 $110-4\cdot30=-10$ の出現数は違います。</p>
+<table><tr><th>負辺の木</th><th>三次係数の総和</th><th>係数が $-10$ の頂点数</th></tr>
+<tr><td class="mb-rowlabel">A</td><td>336</td><td>0</td></tr><tr><td class="mb-rowlabel">B</td><td>336</td><td>1</td></tr></table>
+<p>この総和は、頂点を一つずつ選び直した 12 個のハミルトニアンから集めた値です。各負三角形を三頂点で数えるので、$\sum_v t_v=3b_3$ です。合計してしまうと、各頂点への集中の仕方は消えます。</p>
+<h3>二つの頂点を同時に選ぶ場合</h3>
+<p>頂点 $u,v$ の両方をエネルギー 1 にすると、二状態が同じエネルギーをもつ縮退が起きます。この二次元の空間で、摂動の行列を対角化します。選ぶ基底は次の二つです。</p>
+$$|\phi_\pm\rangle=\frac{|u\rangle\pm \sigma_{uv}|v\rangle}{\sqrt2}.$$
+<p>マイナスの組から第三の頂点 $w$ へ移るとき、振幅の二乗に現れる因子は $(\sigma_{wu}-\sigma_{uv}\sigma_{wv})^2/2$ です。正の三角形なら二つの経路が打ち消し合い、負の三角形なら 2 になります。辺 $uv$ を通る負三角形数を $t_{uv}$ と書くと、</p>
+$$E_-(g)=1-g+2t_{uv}g^2+O(g^3)\qquad (K_n).$$
+<p>この場合は二次で足ります。一辺の符号が既に初期の重ね合わせに含まれているからです。一頂点の模型と二頂点の模型では、初めにどの頂点のエネルギーを上げたかが異なります。同じ行列を別の基底で表示するだけなら固有値は変わりません。</p>
+<h3>スピンの模型との違い</h3>
+<p>各頂点に二つの向きをもつスピンを置く横磁場イジング模型でも、同じ $h(t)$ が現れます。<a href="https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/12f89b7afa092d837d6943f61131f7423f469f26/research/fiber-rectangle/negative-cycles/ising/README.md">研究ノートで定めた単位</a>では、基底状態で頂点 $v$ のスピンが反転している確率の三次係数が $m_v-2t_v$ です。12 頂点で $t_v=30$ なら $55-60=-5$ です。先ほどの $-10$ は頂点の模型のエネルギーに対する値です。</p>
+
+<h2 id="all-lengths">任意の長さで、指定した閉路を選ぶ証明</h2>
+<p>ここからは、一頂点の模型のエネルギーを符号付けの関数として読みます。グラフ上に長さ $\ell\ge3$ の単純閉路 $C$ を一つ固定します。辺の符号を独立かつ一様に変えて平均すると、次式が得られます。$\mathbf1_{\{v\in C\}}$ は $v$ がその閉路に属するとき 1、それ以外で 0 です。</p>
+$$\mathbb E_\sigma[\chi_C(\sigma) E_{v,\sigma}(g)]=2\,\mathbf1_{\{v\in C\}}g^\ell+O(g^{\ell+2}).$$
+<p><strong>証明。</strong> 頂点 $v$ とそれ以外に分け、$\boldsymbol S$ の $v$ 列から対角成分を除いたものを $\boldsymbol s$、$v$ の行と列を除いた行列を $\boldsymbol R$ とします。$v$ 成分を 1 に取った固有ベクトルの残りを消去します。$E=E_{v,\sigma}(g)$ と略記すると、原点付近で次式が成り立ちます。</p>
+$$\begin{aligned}
+E-1&=g^2\boldsymbol s^\top(E\boldsymbol I-g\boldsymbol R)^{-1}\boldsymbol s\\
+&=\sum_{r\ge2}g^r E^{1-r}\boldsymbol s^\top\boldsymbol R^{r-2}\boldsymbol s.
+\end{aligned}$$
+<p>右辺の行列積は、$v$ を出て途中で $v$ に戻らず、$r$ 歩目で初めて戻る経路を足します。$E^{1-r}$ を $E-1$ で展開して再帰的に代入すると、$k$ 次の各項は、このような経路の長さの総和が $k$ になる積です。</p>
+<p>$\chi_C$ を掛けて平均すると、奇数回使う辺がちょうど $C$ になった項だけが残ります。少なくとも $\ell$ 歩が必要です。余分な歩数は偶数なので、$\ell+1$ 次も零です。</p>
+<p>$\ell$ 歩ちょうどなら、$C$ の各辺を一度ずつ使う以外にありません。単純閉路を、辺を共有しない複数の閉じた経路に分けることはできません。したがって $E^{1-\ell}$ からは定数項 1 だけを使います。$v$ が $C$ 上にあれば二方向で合計 2、なければ 0 です。これで証明が終わります。</p>
+<p>たとえば四角形なら四次でその符号積が取り出せます。高次の係数そのものには往復や複数の閉路が混ざります。ここでそれらを除けたのは、符号を動かして指定したフーリエ成分を取ったからです。固定した一つの符号付けのエネルギーを一度測るだけで全閉路が読めるとは言えません。</p>
+<h2 id="sources">出典と検算</h2>
+<p>指標の直交性を利用すること、そこから標準基底を取り出すこと、$h(t)$ の利用、量子力学の摂動論との対応を探ることは、柴原勇太さんの提案です。<a href="https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/12f89b7afa092d837d6943f61131f7423f469f26/research/fiber-rectangle/negative-cycles/ORIGINS.md">着想の記録</a>と<a href="https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/12f89b7afa092d837d6943f61131f7423f469f26/research/fiber-rectangle/negative-cycles/h_supplement/quantum.pdf">研究ノートの第 1～6 節</a>を参照しました。連続的に位相を変える三角形の図と、最後の一頂点模型での射影の導出は、この解説のために AI が作成しました。未査読の数理模型です。</p>
+<ul>
+<li>格子の位相と磁束には <a href="https://boulderschool.yale.edu/sites/default/files/files/Lecture_slides_II.pdf#page=2">Boulder School の講義資料</a>、平面波の行列要素には <a href="https://www.damtp.cam.ac.uk/user/tong/aqm/justaqm.pdf#page=105">David Tong の講義ノート</a>を参照しました。</li>
+<li>固有値の展開については <a href="https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/a0889c5ca8a479c3e56c544d646fb770_MIT8_06S18ch1.pdf">MIT の時間に依存しない摂動論</a>、有限フーリエ基底については <a href="https://www.cs.cmu.edu/~odonnell/papers/Analysis-of-Boolean-Functions-by-Ryan-ODonnell.pdf#page=24">Ryan O’Donnell の教科書第 1 章</a>を参照しました。</li>
+<li>図の方程式の数値解と、三行三列の行列を直接対角化した結果を照合しました。結合を 0.01 から 0.25 まで 0.01 刻み、角度を 0° から 360° まで 1° 刻みで調べました。9,025 通りの最大絶対誤差は $7\times10^{-16}$ 未満です。</li>
+<li>12 頂点の数値は<a href="https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/12f89b7afa092d837d6943f61131f7423f469f26/research/fiber-rectangle/negative-cycles/h_supplement/check_forest_h.txt">木ごとの検算表</a>にあります。最後の射影の式は、<a href="https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/12f89b7afa092d837d6943f61131f7423f469f26/research/fiber-rectangle/negative-cycles/h_supplement/bridge.py">固有値の係数を整数で計算するコード</a>を利用し、$K_3,K_4,K_5$ でそれぞれ 8、64、1,024 通りの全符号付けを使って確かめました。頂点と無向単純閉路の組は順に 3、28、185 組です。</li>
+</ul>
+</main>
+<aside class="mb-glossary"><h2 id="terms">記号と用語</h2>
+<table><tr><td class="mb-rowlabel">$g$</td><td>辺を一回移る振幅の大きさです。図では正の値を使います。</td></tr>
+<tr><td class="mb-rowlabel">位相 $\phi$</td><td>波の向きを表す角度です。ここでは一周で余分に加わる角度です。</td></tr>
+<tr><td class="mb-rowlabel">$[g^k]E$</td><td>エネルギーを $g$ のべきで展開したときの $g^k$ の係数です。</td></tr>
+<tr><td class="mb-rowlabel">負閉路</td><td>辺の符号を一周分掛けると $-1$ になる閉路です。</td></tr>
+<tr><td class="mb-rowlabel">正規直交基底</td><td>長さがすべて 1 で、異なる二つの内積が 0 になる基底です。</td></tr>
+<tr><td class="mb-rowlabel">$h(t)$</td><td>負三角形にちょうど $t$ 回入る頂点の個数です。</td></tr></table>
+</aside></div></div>
+<script>(function(){
+  const $=id=>document.getElementById(id), choices=document.querySelectorAll('.triangle-demo button[data-a]');
+  function energy(g,c){
+    let lo=1,hi=1+2*g;
+    for(let k=0;k<58;k++){
+      const y=(lo+hi)/2;
+      if((y-1)*(y*y-g*g)-2*g*g*(y+g*c)>0)hi=y;
+      else lo=y;
+    }
+    return (lo+hi)/2;
+  }
+  const cos=a=>Math.cos(a*Math.PI/180), X=a=>36+286*a/360, Y=a=>70-52*cos(a);
+  const format=(x,n)=> (Math.abs(x)<.5*10**-n?0:x).toFixed(n).replace('-','−');
+  $('curve').setAttribute('d',Array.from({length:181},(_,i)=>(i?'L':'M')+X(2*i)+' '+Y(2*i)).join(' '));
+  function update(){
+    const a=Number($('phase').value), g=Number($('hop').value)/100, c=cos(a), t=2*g**3*c, positive=a===0||a===360;
+    $('mark').setAttribute('d','M'+X(a)+' '+Y(a)+'V70');
+    $('pointer').setAttribute('cx',X(a)); $('pointer').setAttribute('cy',Y(a));
+    $('angle').textContent=a+'°';$('coupling').textContent=g.toFixed(2);
+    $('phase').setAttribute('aria-valuetext',a+' 度');$('hop').setAttribute('aria-valuetext',g.toFixed(2));
+    $('triName').textContent=positive?'正の三角形':a===180?'負の三角形':'複素位相をもつ三角形';
+    $('bond').textContent=positive?'+g':a===180?'−g':'';
+    $('complex').setAttribute('visibility',positive||a===180?'hidden':'visible');
+    choices.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.a)===a%360)));
+    $('cubic').textContent=(t>=.0000005?'+':'')+format(t,6);
+    $('trunc').textContent=(1+2*g*g+t).toFixed(6);
+    $('exact').textContent=energy(g,c).toFixed(6);
+    $('why').textContent=positive?'一周で掛かる数はどちら向きも +1 です。二つの寄与が加わり、三次係数は +2 です。':
+      a===180?'一周で掛かる数はどちら向きも −1 です。二つの寄与が加わり、三次係数は −2 です。':
+      a===90||a===270?'二つの向きで +i と −i が打ち消し合い、三次係数は 0 です。二次の項は残ります。':
+      '二つの向きで虚数部分が打ち消し合い、三次係数は '+format(2*c,4)+' になります。二次の項は位相によりません。';
+  }
+  choices.forEach(b=>b.addEventListener('click',()=>{$('phase').value=b.dataset.a;update()}));
+  $('phase').addEventListener('input',update);$('hop').addEventListener('input',update);update();
+})();</script>
+</body></html>

@@ -1,0 +1,1 @@
+Triangle controls 3 buttons and 9025 points PASS
