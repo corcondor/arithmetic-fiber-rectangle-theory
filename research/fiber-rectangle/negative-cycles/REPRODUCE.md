@@ -13,6 +13,14 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[詰め込みの境界、横磁場、ボース気体とゼータ値](core/README.md)の検算は Python 3.10 以上の標準ライブラリだけで実行できます。
+
+~~~sh
+python -B check.py --core
+~~~
+
+小さな多重グラフ、全長の負閉路数、最短経路の有理数和、全スピン状態での残差、横磁化、相対座標の母関数を検査します。ゼータ値への収束表は有限桁の数値計算です。極限は別途証明しています。各英文原稿は `core` で `xelatex -no-shell-escape` に `brief.tex`、`threshold.tex`、`soliton.tex`、`centre.tex` のいずれかを付け、2回実行します。
+
 [5組の符号付き完全グラフ](five/README.md)の整数検算と数値検算を分けて実行できます。
 
 ~~~sh

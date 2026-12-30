@@ -2,6 +2,12 @@
 
 柴原勇太（Yuta Shibahara、GitHub [corcondor](https://github.com/corcondor)）の研究記録。2026年12月29日。以下は本人が説明した発想の順序と、照合できる公開稿の所在を分けて残したものです。数学上の優先権や独立査読についての認定は行っていません。
 
+## 閉路の詰め込みと横磁場に関する追究
+
+2026年12月30日。柴原勇太の着想は、指標の直交性からクロネッカーのデルタを得て標準基底を取り出すこと、その手順を量子力学の摂動論や算術と結び、いくつもの例で解釈を確かめることでした。特に「なぜ三次か」「エネルギー固有値の何を見ているのか」という質問が、[同じ符号表で最低2準位の平均と差を別々に計算する](core/README.md)きっかけになりました。柴原による $h(t)$ の定義や次元証明の経緯は以下に別記しています。
+
+[命題5.1の後の問いへの境界と全ての達成例](core/threshold.pdf)、[負閉路数・トンネル分裂・ボース気体の相対位置の公式](core/soliton.pdf)、[静的応答と結合を動かした場合の公式](core/centre.pdf)の導出、証明、検算、文章化には AI が参加しました。端点対の経路を取る定理、1次元ボース気体の束縛状態とその密度には各原稿に記した先行研究があります。物理の数値は理想模型での予測です。
+
 ## 組を作った完全グラフの例
 
 2026年12月30日。柴原勇太が提案した、フーリエの直交性からクロネッカーのデルタと標準基底を得る考え方、摂動論と算術を対応させる方針、予想6.1や他の問題で具体例を増やす提案に基づきました。[5組の例](five/README.md)での辺分解、切替類の全数検査、頂点を共有しない閉路の公式、1粒子と横磁場の計算、測定の選択則、数値検算と執筆には AI が参加しました。[Gadouleau と Zeng の反例](https://arxiv.org/pdf/2606.11108#page=9)と [Geelen と Guenin の指摘](https://www.math.uwaterloo.ca/~jfgeelen/Publications/even.pdf#page=2)に照らし、予想5.4−の一般形の否定を今回の新規性とはしていません。
@@ -220,6 +226,8 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 この二稿の分類、二次係数の導出、構成、漸近展開、有限の証明と検算には AI が参加しました。問7.1と問7.2への部分的な回答であり、一般の台グラフで実現する全ての本数や、完全グラフでの第5.5節の比は残っています。
 
 ## Provenance in English
+
+Shibahara's questions about the origin of a cubic term and which energy is observed led to the [comparison of mean shift and splitting](core/brief.pdf). His proposal to connect orthogonality, the Kronecker delta, basis extraction, perturbation theory and arithmetic motivates these examples. AI participated in the threshold proof, the character calculation, the binding-density identity, the finite-field response analysis, verification and writing. The routing theorems and the earlier results on the attractive Bose gas are credited separately in Parts II and III.
 
 The [five-class study](five/packing.pdf) develops Shibahara's proposal to test the physics and arithmetic link on several concrete problems. AI contributed to the packing constructions, proofs, Hamiltonian calculations, selection rules, checks and writing. The independent literature on odd-$K_5$ and the earlier refutation of Conjecture 5.4$^-$ are credited in sections 1 and 18.
 

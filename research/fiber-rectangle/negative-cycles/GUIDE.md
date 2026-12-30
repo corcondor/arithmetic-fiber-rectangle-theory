@@ -4,6 +4,10 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**What can a cycle count predict?** [Two-page overview](core/brief.pdf) · [Japanese guide](core/README.md). The [first failure of negative cycle packing](core/threshold.pdf) on a signed clique occurs at frustration $3n/2-4$ for even $n\ge86$ and $2n-6$ for odd $n\ge109$. All first failures are classified. A reduction also bounds the deficit by $O((\ell/n)^2)$ and gives an algorithm for the two values.
+
+Two thirteen-spin inputs agree on all three-row projections and 120 negative rectangles. They differ by 48 negative six-cycles, a [cubic shift in the mean of the lowest pair](core/centre.pdf) and a 4.8 percent change in the [ninth-order tunnelling coefficient](core/soliton.pdf). An exact internal Bose-gas moment gives a large-size ratio involving $\zeta(2a)$. [Integer residuals](core/spectrum.txt) · [Detuning](core/detune.txt) · [Direct magnetization](core/magnetism.txt) · [Moment tests](core/density.txt). The TeX files are beside each PDF.
+
 **Why does a cubic term occur?** [Five groups of signed spins](five/packing.pdf) · [TeX](five/packing.tex) · [Japanese guide](five/README.md). The same fifteen vertices give a third-order hopping coefficient of $-34$ and a third-order tunnelling gap with coefficient $3/8$. A uniform longitudinal probe misses the lowest transition and sees a line six times as high to leading order. [Numerical check](five/levels.txt) · [Exact arithmetic](five/spins.py).
 
 The [prior general refutation of Conjecture 5.4$^-$](https://arxiv.org/pdf/2606.11108#page=9) uses a wheel. The draft classifies the failures through five vertices, exhibits a quadratic deficit on complete graphs, attains both edge packing maxima by actual decompositions and gives vertex packing formulas. [Census](five/census.txt) · [Certificates](five/fifteen.json) · [All cycle lengths at order fifteen](five/traces.txt).

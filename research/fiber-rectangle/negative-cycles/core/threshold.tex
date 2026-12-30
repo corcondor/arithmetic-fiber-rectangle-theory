@@ -1,0 +1,414 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Frustration in complete graphs}
+\newcommand{\longtitle}{When does cycle packing first fail?}
+\hypersetup{pdftitle={Sharp frustration thresholds for packing negative cycles in complete graphs},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{19.5}{24}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+\newcommand{\br}{B_r}
+\newcommand{\pp}{p'_{+}}
+\newcommand{\pmc}{p'_{-}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathbf I}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\gap}{\mathsf{gap}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\negp}{\nu}
+\newcommand{\mub}{\mu}
+\newcommand{\dd}{\delta}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spec}{spec}
+\newcommand{\tfracp}[1]{{\textstyle\frac{#1}{2}}}
+\begin{document}
+\intro{In a signed complete graph, how small can the frustration index be when the maximum number of edge-disjoint negative cycles falls short of it? The first obstruction has a different size at even and odd orders.}
+{\sffamily\color{dimc}Yuta Shibahara \qquad Research notes with AI assistance \qquad Part II}
+
+\hd{1\quad Sharp thresholds for large orders}
+Let $\ell$ be the fewest negative edges after switching, $\nu=p'_-$ the largest number of edge-disjoint negative simple cycles, and $p'$ the corresponding unsigned maximum. Switching changes signs on a cut and does not change cycle products. Each negative cycle needs a negative edge, so $\nu\le\ell$.
+
+\begin{theorem}\label{main}
+Among signings of $K_n$ with $\nu<\ell$, the minimum $\ell$ is
+\[
+ L(n)=
+ \begin{cases}
+ 3n/2-4 & n\text{ even},\quad n\ge86,\\
+ 2n-6   & n\text{ odd},\quad n\ge109.
+ \end{cases}
+\]
+The same minimum holds with $\nu<\min(\ell,p')$. At this first failure $\ell-\nu$ is 1 for even $n$ and 2 for odd $n$.
+\end{theorem}
+
+\smh{All first failures.}Up to switching and relabelling, take $k=3$ active vertices for even $n$ or $k=4$ for odd $n$. Join them all negatively. Join the other $N=n-k$ vertices all positively. In each of the $k$ rows between these parts choose precisely $(N+1)/2$ negative entries, independently of all other rows. This description is necessary and sufficient. Different choices can be isomorphic.
+
+\boxline{For example, every signing of $K_{86}$ with $\ell\le124$ packs $\ell$ negative cycles. At $\ell=125$ a packing can stop at 124. On $K_{109}$ the corresponding first failure has $\ell=212$ and $\nu=210$.}
+
+This addresses the requested improvement after Proposition 5.1 in Zaslavsky's problem collection. The unrestricted Conjecture 5.4$^-$ is already known to be false. The constants 86 and 109 are sufficient starting orders for the proof. We make no claim that they are minimal.
+
+\pg{2\quad Two elementary reductions}
+A negative edge set is denoted by $F$. In intermediate multigraphs every copy is distinct. A negative loop is a cycle, and two parallel edges of opposite signs form a negative digon. When we collapse a set of vertices we keep the signs, loops and edge multiplicities. This operation is used for counting, without any signed-minor convention.
+
+\begin{lemma}\label{collapse}
+Collapse a vertex set to a single vertex. Both $\nu$ and $\ell$ can only increase. Positive loops can be discarded and each negative loop adds exactly one to both counts.
+\end{lemma}
+A simple cycle becomes a closed trail. Splitting at repeated vertices partitions its edges into cycles whose product is the original sign. Every negative trail supplies at least one negative cycle. Different trails use different edges. For $\ell$, a switching of the collapsed graph lifts to one constant on the collapsed set. Loop contributions are independent. \hfill$\square$
+
+\begin{lemma}\label{cancel}
+Deleting two parallel edges of opposite signs decreases $\ell$ and $\nu$ by exactly one each.
+\end{lemma}
+Every switching leaves exactly one of the two edges negative. Their digon can always be added to a packing in the smaller graph. Conversely, a packing using at most one of them, or using them together, loses at most one member. If two different cycles use them, removing the parallel edges leaves two paths with opposite products between the endpoints. Their union is a negative closed trail, hence contains a negative cycle. Replace the two members by one. \hfill$\square$
+
+\hd{A first consequence of routing}
+If signs are minimized on $K_n$, then $d_F(v)\le(n-1)/2$ by switching $v$. Consider the demand multigraph with two copies of each $F$-edge. Its maximum degree is at most $n-1$. When $\ell\le n-3$ there are at most $2n-6$ demands. The sparse routing theorem in \S3 realizes them by edge-disjoint paths in $K_n$. Using one copy directly on each negative edge leaves positive paths for the other copies. Closing them gives $\nu=\ell$.
+
+This short consequence alone improves the earlier $(n-1)/2$ sufficient bound for $n\ge6$. To reach Theorem~\ref{main} we must also handle highly concentrated negative edges above the sparse routing range.
+
+\pg{3\quad Routing the connections left by a collapse}
+For a loopless demand multigraph $D$ on $N$ vertices, a realization in $K_N$ is a path for each demand joining its ends, with the paths pairwise edge-disjoint. Paths may share vertices.
+
+\hd{External input}
+Győri, Mezei and Mészáros, Theorems 3 and 6 in the cited preprint, give a realization if either of the following sufficient conditions holds.
+\begin{align*}
+ \Delta(D)&\le q(N):=2\lfloor N/6\rfloor-4,\\
+ |E(D)|&\le2N-5\quad\text{and}\quad \Delta(D)\le N-1 .
+\end{align*}
+In the terminal formulation one may pad to the prescribed even number of external terminals per vertex and pair unused terminals arbitrarily. Two unused terminals on the same vertex create no internal routing requirement. Discard the padding paths afterwards.
+
+\begin{lemma}\label{direct}
+In any realizable demand list with selected demands having distinct endpoint pairs, one can require that each selected demand takes its direct edge.
+\end{lemma}
+Fix them successively. For demand $uv$, write $P$ for its present path. If $uv$ is unused, shorten $P$. If another demand uses $uv$, substitute $P$ in its route, deleting closed subwalks, and give $uv$ to the selected demand. No previously fixed direct edge is affected. The new paths are edge-disjoint. \hfill$\square$
+
+\hd{A second useful sufficient condition}
+The same argument with two copies of every negative edge shows that $\nu=\ell=|F|$ whenever a representative on $K_n$ satisfies
+\[
+                     \Delta(F)\le\lfloor n/6\rfloor-2 .
+\]
+Minimality of that representative need not be known in advance. The paths give $\nu\ge|F|$ and the reverse inequalities are automatic. This criterion allows quadratically many negative edges when spread over the vertices. The first failures in \S1 instead concentrate many negative edges at very few vertices.
+
+\reference{https://arxiv.org/pdf/1605.05857\#page=3}{E. Győri, T. R. Mezei and G. Mészáros, Terminal-Pairability in Complete Graphs, Theorems 3, 6.}
+
+\pg{4\quad An exact reduction for both counts}
+Partition the vertices into $H$ and $L$, of sizes $h$ and $N$. Put $F_L=F\cap E(L)$, $d=\Delta(F_L)$ and $b_i=\sum_{v\in L}\sigma_{iv}$ for $i\in H$. The reduced multigraph $C$ has the signed clique on $H$ and one extra vertex $o$. Join $i$ to $o$ by $|b_i|$ parallel edges of sign $\sgn b_i$, with no edge when $b_i=0$.
+
+\begin{theorem}\label{rigid}
+Write $c=|F_L|+\sum_{i\in H}(N-|b_i|)/2$. If
+\[
+                2d+h\le 2\lfloor N/6\rfloor-4,
+\]
+then
+\[
+      \boxed{(\ell(G),\nu(G))=(c,c)+(\ell(C),\nu(C)).}
+\]
+The equality for $\ell$ alone holds under $2d+h<N/2$.
+\end{theorem}
+
+\hd{Proof for the frustration index}
+Hold the switching on $H$ fixed. Among the two possible signs on $L$, let the minority have size $u\le N/2$. Make those vertices agree with the others. There are $u(N-u)$ crossing pairs within $L$, of which at most $du$ were negative in the original representative. The number of unsatisfied internal edges drops by at least $u(N-u-2d)$. At most $hu$ edges to $H$ can be lost. Thus at any minimum $L$ must be constant if $2d+h<N/2$.
+
+The optimal cost is consequently unchanged by collapsing $L$ to $o$. Its negative loops number $|F_L|$. Cancelling opposite spokes at each $i$ adds $(N-|b_i|)/2$ to the cost relative to the reduced graph. This proves the formula for $\ell$. The stronger routing assumption implies the strict alignment inequality.
+
+\hd{Upper bound on packing}
+Lemmas~\ref{collapse} and~\ref{cancel} give $\nu(G)\le c+\nu(C)$ without either degree assumption. A lift is necessary for the opposite inequality. Edges internal to $L$ cannot be used indiscriminately, since a negative edge on a connecting path can reverse the sign of a cycle.
+
+\pg{5\quad Restoring every cycle at once}
+Start with a maximum packing in $C$, restore the cancelled digons as additional members and keep the negative loops aside. Every edge to $o$ now has its own original endpoint in $L$.
+
+A cycle through $o$ uses exactly two such spokes. If their original endpoints are distinct, request a path between those two vertices of $L$. If they coincide, no path is needed. In particular a restored digon never has coincident endpoints, since the original graph is simple. There are at most $h$ requests incident at any vertex of $L$, one per possible edge from that vertex to $H$.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,scale=1.02]
+\foreach \x in {0,7}{
+\begin{scope}[xshift=\x cm]
+\node[circle,fill=ink,text=white,inner sep=3pt] (i) at (0,2) {$i$};
+\node[circle,fill=ink,text=white,inner sep=3pt] (j) at (3.4,2) {$j$};
+\draw[thick,ink] (i)--(j);
+\ifnum\x=0
+\node[circle,fill=jade,text=white,inner sep=3pt] (o) at (1.7,.20) {$o$};
+\draw[thick,rust] (i)--(o) node[midway,left] {$-$};
+\draw[thick,jade] (j)--(o) node[midway,right] {$+$};
+\else
+\fill[pale,rounded corners] (-.65,-.6) rectangle (4.05,.78);
+\foreach \v/\a/\b in {x/0/.4,z/1.7/-.14,y/3.4/.4}{
+\node[circle,fill=jade,text=white,inner sep=3pt] (\v) at (\a,\b) {$\v$};}
+\draw[thick,rust] (i)--(x) node[midway,left] {$-$};
+\draw[thick,jade] (j)--(y) node[midway,right] {$+$};
+\draw[very thick,jade] (x)--(z)--(y);
+\fi
+\end{scope}}
+\node[font=\small\sffamily,ink] at (1.7,-1.05) {Before lifting};
+\node[font=\small\sffamily,ink] at (8.7,-1.05) {Positive connection inside $L$};
+\end{tikzpicture}
+\end{center}
+
+Add two demands for each edge of $F_L$. The entire demand list has maximum degree at most $h+2d\le q(N)$. Apply \S3 and fix one copy of each negative edge to its direct path. All other routes now consist entirely of positive edges.
+
+Use the original spokes and the requested positive paths to expand the packed cycles. A route stays in $L$, disjoint in vertices from the rest of that cycle lying in $H$, so the expansion is simple. It has the original product. The second copy for each negative edge of $F_L$ closes with its direct edge into one more negative simple cycle, since its path cannot be direct. The edge sets are pairwise disjoint by construction. This gives $c+\nu(C)$ cycles and finishes Theorem~\ref{rigid}. \hfill$\square$
+
+\pg{6\quad Absorbing a vertex with many spokes}
+Suppose the current reduced multigraph has $k$ explicit vertices and a hub. If one vertex $i$ has at least $k-1$ spokes, switch at $i$ if necessary to make them positive. Contract $i$ into the hub, then discard positive loops and cancel any newly opposite pairs.
+
+\begin{lemma}\label{absorb}
+Before cancellation this contraction preserves both $\nu$ and $\ell$. Each subsequent opposite pair contributes one to both offsets.
+\end{lemma}
+Given the other spins, aligning $i$ to the hub satisfies all its spokes. Changing $i$ can improve at most $k-1$ clique edges. Thus some optimum is aligned, which suffices for the minimum value. It need not be unique.
+
+In the reverse direction for a packing, a cycle at the new hub uses edges originally incident to $i$, the old hub, or both. If both contacts were at the same vertex, reconnect them there. If they differ, insert a fresh positive spoke from $i$ to the old hub. Every such use needs an original edge from $i$ to another explicit vertex. There are at most $k-1$ uses, so the spokes suffice. A negative digon with split endpoints becomes a triangle. Lemmas~\ref{collapse} and~\ref{cancel} complete the proof. \hfill$\square$
+
+\hd{What remains when this stops}
+Let $k$ now denote the final number of explicit vertices. For $k>0$ the signed spoke counts satisfy
+\[
+                 |b_i|\le k-2,\qquad b_i\equiv n-k\pmod2 .
+\]
+Indeed each newly absorbed vertex adds one signed unit to every remaining row. Cancelling a pair preserves the signed sum. The total offset can be expressed using the original graph after switching the absorbed vertices to their chosen orientation. If $L'$ is the enlarged block, it is exactly
+\[
+        c'=|F[L']|+\sum_{i=1}^{k}\frac{n-k-|b_i|}{2}.
+\]
+To see this, at absorption all pairs previously cancelled in the absorbed row become internal edges, each such pair contributing exactly one negative edge. The uncancelled spokes in that row are positive after the possible switch. This proves the identity inductively, even in a tie. Consequently
+\[
+                         \ell\ \ge\ k(n-2k+2)/2 .
+\]
+
+\pg{7\quad A bounded set of exceptional vertices}
+Take a representative with exactly $\ell$ negative edges and suppose $\ell\le L(n)$. Initially $H=\varnothing$. At stage $i=|H|$, stop if the routing condition in Theorem~\ref{rigid} holds. Otherwise transfer a vertex of maximum current negative degree in $L$ from $L$ to $H$.
+
+A failed test removes from $F[L]$ at least
+\[
+             D_i=\lfloor(n-i)/6\rfloor-1-\lceil i/2\rceil
+\]
+edges. This follows by solving $2d+i>2\lfloor(n-i)/6\rfloor-4$ in integers. Charges at different steps use disjoint edges. Summing over full blocks of six gives
+\[
+\begin{aligned}
+ \sum_{i=0}^{17}D_i &=3n-132,\\
+ \sum_{i=0}^{24}D_i &=4n-241+\lfloor n/6\rfloor.
+\end{aligned}
+\]
+For example $\sum_{i=0}^{5}\lfloor(n-i)/6\rfloor=n-5$, and successive blocks decrease by six. For even $n\ge86$ the first budget exceeds $3n/2-4$. For odd $n\ge109$ the second exceeds $2n-6$. Thus the test succeeds with at most 17 or 24 vertices in $H$, respectively.
+
+\hd{After absorption}
+The lower bound $\ell\ge k(n-2k+2)/2$ from \S6 is increasing in $k$ throughout the ranges in use. If $n$ is even, $k\ge4$ would force
+\[
+                  \ell\ge 2n-12>3n/2-4.
+\]
+If $n$ is odd, $k\ge5$ would force
+\[
+                   \ell\ge(5n-40)/2>2n-6.
+\]
+It remains to inspect $k\le3$ at even orders and $k\le4$ at odd orders. These arguments only use the total negative edge budget. They impose no randomness, regularity, or independence on the signs in the rows.
+
+\boxline{The large starting orders come from the routing theorem and the budget estimates. The small final graphs follow from cancellation, saturation of the spoke supply and the parity of each row length.}
+
+\pg{8\quad The only two cores at first failure}
+With $k=0$ the residual problem is empty. A single explicit vertex is automatically absorbed. With two explicit vertices the terminal condition forces both spoke counts to be zero and there is only one edge. With three, the counts have magnitude at most one. They all vanish at odd order, leaving a triangle, where $\ell=\nu$. At even order they all have magnitude one, giving a signing of $K_4$. Finally, for odd $n$ and $k=4$ each count is odd of magnitude at most two, giving a signing of $K_5$.
+
+\begin{lemma}\label{tiny}
+Among signings of $K_j$, $j=4,5$, the only switching class with $\nu<\ell$ is the all-negative class. Its values $(\ell,\nu)$ are $(2,1)$ and $(4,2)$ respectively.
+\end{lemma}
+
+Switch to a minimum negative graph $F$. On $K_4$ its maximum degree is at most one. With zero or one edge equality is immediate. Two edges form a perfect matching, which switches to all negative by reversing the cut between its pairs.
+
+On $K_5$, $\Delta(F)\le2$, and any two vertices of degree two in $F$ must be adjacent in $F$. Otherwise their cut of size six contains four negative edges, contradicting minimality. Thus at most three vertices have degree two. Four or more edges force exactly three such vertices forming a triangle and the other two forming a separate edge, a switching of $-K_5$.
+
+For smaller $F$ close each negative edge by a positive path. The table lists all two- and three-edge shapes up to permutation. In each row the paths have the matching endpoints in the indicated order and share no edges.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Negative edges & positive paths\\
+\midrule
+$01,\ 12$ & $031,\ 142$\\
+$01,\ 23$ & $041,\ 243$\\
+$01,\ 12,\ 23$ & $031,\ 1402,\ 243$\\
+$01,\ 12,\ 34$ & $0231,\ 142,\ 304$\\
+$01,\ 12,\ 02$ & $031,\ 142,\ 0432$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the exceptional cases the maximum cuts of $K_4,K_5$ have sizes 4,6. Two triangles in $K_4$ share an edge. In $K_5$ two edge-disjoint triangles exist, but three odd cycles would leave a single edge after deleting cycles from an even-degree graph. This proves the lemma without computation. \hfill$\square$
+
+\pg{9\quad Necessity and sufficiency}
+We finish the proof of Theorem~\ref{main}. The two numbers $\ell,\nu$ acquire identical offsets. Consequently a failure at or below $L(n)$ must come from Lemma~\ref{tiny}. Switch the residual core to all negative, with the hub sign fixed. The surviving active vertices then have mutual signs $-1$ and signed sums $-1$ to the enlarged block. This last switching affects no edge internal to that block.
+
+Let $q$ count the remaining negative edges inside the block of size $N=n-k$. The offset from \S6 and the residual frustration give
+\[
+ \ell=q+k(N-1)/2+
+  \begin{cases}
+   2 & k=3,\\
+   4 & k=4
+  \end{cases}
+ =q+L(n).
+\]
+The assumed budget forces $q=0$ and $\ell=L(n)$. Thus every first failure has the claimed form. Conversely any of those signings has $d=0$ and $h=k$ in Theorem~\ref{rigid}, so the sufficient routing condition holds in both stated ranges. The core is $-K_{k+1}$. This proves the claimed deficit for every row choice.
+
+\hd{The unsigned bound is inactive}
+Greedily remove triangles from $K_n$ until the remaining graph is triangle-free. It has at most $\lfloor n^2/4\rfloor$ edges by Mantel's theorem. Indeed, along every remaining edge $uv$, $d_u+d_v\le n$, so $\sum_v d_v^2\le n e$ for $e$ remaining edges. Cauchy--Schwarz gives $4e^2\le n^2e$. Therefore
+\[
+          p'\ \ge\ \frac{\binom n2-\lfloor n^2/4\rfloor}{3}
+                    \ \ge\ L(n)
+\]
+in the stated ranges. The threshold is the same for either comparison. \hfill$\square$
+
+\boxline{For even $n\ge86$ the largest universal integer bound guaranteeing $\nu=\ell$ is $3n/2-5$. For odd $n\ge109$ it is $2n-7$. A first failure always has a large internally positive clique after switching.}
+
+\pg{10\quad Explicit witnesses below the starting orders}
+A concrete first-failure shape has identical rows. It gives a direct construction of packings at smaller orders too. Take $k=3$ or 4 and $N=2t+1\ge2k+1$. Label the block
+\[
+           x_0,\ldots,x_{t-1},\quad y_0,\ldots,y_{t-1},\quad w.
+\]
+Use all positive signs within the block and negative signs among the active vertices $0,\ldots,k-1$. Each row is positive at the $x$'s and negative at the $y$'s and at $w$.
+
+For each active vertex $i$ use the $t$ negative triangles
+\[
+                    (i,x_j,y_{i+j\bmod t}).
+\]
+The offsets $i$ are distinct modulo $t$, so no internal edge is repeated. Add $(0,1,2)$, and if $k=4$ also $(0,3,w)$. These meet the upper bound of \S4. Alignment gives the exact frustration since $N>2k$. The construction still works if the entries of row zero at $x_0,y_0$ are exchanged. That triangle retains exactly one negative spoke.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $k$ & $N$ & $\ell$ & $\nu$ & $\ell-\nu$\\
+\midrule
+10 &3&7 &11&10&1\\
+12 &3&9 &14&13&1\\
+13 &4&9 &20&18&2\\
+15 &4&11&24&22&2\\
+86 &3&83&125&124&1\\
+109&4&105&212&210&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rows below the sufficient starting orders give witnesses, without a claim of minimality there. In particular $K_{12}$ and $K_{13}$ have the same size of the internally positive block. In Part III we apply the same transverse field to every spin in each graph and find different powers of the field in the lowest splitting. At $n=13$ an exchange in one row changes its coefficient while preserving both entries $\ell,\nu$.
+
+\pg{11\quad Computing both numbers with a small residual graph}
+\begin{theorem}
+Put $b=1+\ell/n$. The two values $\ell,\nu$ can be computed in time $2^{O(b^2)}n^{O(1)}$ on a signed complete graph. One need not know a minimizing switching in advance. In particular, for each fixed $C$, the values are computable in polynomial time when $\ell\le Cn$.
+\end{theorem}
+For each vertex switch its star positive. In this representative the negative edges count the negative triangles through the vertex. In a minimum representative every negative triangle uses at least one of the $\ell$ negative edges. Thus the sum of star counts is at most $3(n-2)\ell$. Choose the smallest star count, obtaining at most $3\ell$ negative edges.
+
+Run the maximum-degree transfers of \S7 until success or the first $i\ge n/8$. If $n\ge144$, then at each failure with $i<n/8$ the removed degree exceeds
+\[
+         n/6-2i/3-3\ >\ n/12-3\ \ge\ n/16 .
+\]
+There can be at most $48\ell/n$ failures. If the cutoff is reached, $n\le384\ell/n$, and brute force on the whole graph has the claimed complexity. Bounded $n$ can also be handled directly. Otherwise reduce and absorb, leaving $k\le48\ell/n$ explicit vertices.
+
+The reduced multigraph has at most $\binom{k}{2}+k(k-2)$ edges when $k\ge2$. Enumerate its cuts to compute $\ell$. For $\nu$, enumerate negative cycles and use a table over remaining edge subsets. Either leave a distinguished edge unused or remove a negative cycle through it and add one. There are at most $2^{O(k^2)}$ states and options per state, since a cycle is determined by its edge subset. Copies with equal endpoints and sign can equivalently be counted together. Restore the recorded offsets. \hfill$\square$
+
+This algorithm computes the values. The proof of lifting uses the cited routing theorem. A path finder for arbitrary demand inputs is not needed in the implementation. Large residual graphs can still make the exponential step expensive.
+
+\pg{12\quad The size of the deficit}
+\begin{cor}
+On all signed complete graphs
+\[
+                 0\le\ell-\nu=O\big((\ell/n)^2\big).
+\]
+This order is attainable even along a sequence with $\ell=o(n^2)$ and $\ell/n\to\infty$.
+\end{cor}
+After reduction the difference is unchanged. Make all remaining spokes positive by switching their explicit endpoints, at a cost of at most $\binom{k}{2}$ negative edges in the remaining clique. The bound now follows from $k\le48\ell/n$. At the cutoff use $\ell-\nu\le\binom n2$ and $n\le384\ell/n$. The bounded orders only alter the constant, with zero deficit when $\ell=0$.
+
+\hd{Embedding any small signed clique}
+Take a signed $K_{k+1}$ with one designated hub. Replace the hub by a positive clique of odd size $N$ with $2\lfloor N/6\rfloor-4\ge k$. Make each external row sum equal to its original spoke sign, keeping all other edges unchanged. Theorem~\ref{rigid} gives
+\[
+ \ell_{\rm new}=\ell_{\rm old}+k(N-1)/2,\qquad
+ \nu_{\rm new}=\nu_{\rm old}+k(N-1)/2.
+\]
+Thus the deficit of any source survives. There is no requirement that the positive entries in different rows line up.
+
+Choose as source the five equal classes of Part I, with $r=3s$, $s$ odd, $k=5r-1$. The source has $\ell=4r^2$ and $\nu=10r^2/3$, by the explicit triangle packing and spin minimization there. Choose $N=100k^2+1$. In the enlarged graph
+\[
+ \frac{\ell_{\rm new}}{n}\sim\frac k2,\qquad
+ \ell_{\rm new}-\nu_{\rm new}=\frac23r^2
+ \sim\frac{8}{75}\left(\frac{\ell_{\rm new}}{n}\right)^2 .
+\]
+This proves the lower example. The displayed constant is a construction value, without an optimality assertion. \hfill$\square$
+
+In particular a sequence with $\ell=o(n^2)$ and $\ell>0$ satisfies $\nu/\ell\to1$, although exact equality can already fail when $\ell$ is linear in $n$.
+
+\pg{13\quad What survives in the spin system?}
+Assign the classical energy $E(s)=-J\sum_{ij}\sigma_{ij}s_is_j$, $J>0$, $s_i=\pm1$. The minimum divided by $J$ is $2\ell-m$ for $m$ edges. Put $\delta=N/2-2d-h>0$ in the notation of Theorem~\ref{rigid}. For any fixed active spins the improvement used in \S4 is quantitative. A minority of $u$ spins in $L$ costs at least
+\[
+                    2Ju(N-u-2d-h)\ \ge\ 2Ju\delta
+\]
+relative to its aligned configuration. When $N$ is even, choose either majority in a tie. Thus all eigenstates of the diagonal Ising Hamiltonian strictly below $E_0+2J\delta$ are supported on aligned configurations.
+
+There the interaction with $L$ is exactly $-J\rho\sum_i b_i s_i$, with $\rho=\pm1$ the common spin in $L$. The internal energy is the constant $J(2|F_L|-\binom N2)$. The signed spoke counts are genuine effective couplings. Absorbing further vertices by \S6 preserves the minimum value with offsets, but can change the degeneracies.
+
+\hd{A finite-temperature estimate}
+Let $Z$ be the zero-transverse-field partition function at inverse temperature $\beta>0$, and $Z_{\rm al}$ its sum over aligned configurations, including both orientations. For each aligned configuration the number of preimages with minority size $u$ is at most $\binom Nu$. Therefore
+\[
+       0\le\frac{Z}{Z_{\rm al}}-1
+           \le(1+e^{-2\beta J\delta})^N-1 .
+\]
+This gives an explicit regime where the compression is accurate beyond the minimum.
+
+\hd{Fields and symmetry}
+If a transverse field acts only on $H$, each assignment on $L$ is still conserved. The comparison is then an operator inequality between blocks, since the same transverse operator occurs in both. If the field also acts on $L$, the two aligned directions communicate by virtual intermediate configurations. In Part III these configurations distinguish sign tables whose entire aligned Hamiltonians agree. The contraction alone does not supply that splitting.
+
+\pg{14\quad Prior work, limits and checks}
+\smh{Question.}Zaslavsky proves $\nu=\ell$ on $K_n$ for $\ell\le(n-1)/2$ in Proposition 5.1 and asks to raise this bound. We determine the first failure and all its sign patterns in the stated large-order ranges. The general assertion about $\min(\ell,p')$ has an earlier counterexample due to Gadouleau and Zeng. The odd-$K_5$ obstruction to packing versus hitting was known much earlier.
+
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=11}{T. Zaslavsky, Negative (and positive) circles in signed graphs, pp.~11--12 of the author's version, Proposition 5.1 and the question following it.}
+\reference{https://doi.org/10.1016/j.akcej.2018.01.011}{Journal version of the problem collection.}
+\reference{https://arxiv.org/abs/2606.11108v2}{M. Gadouleau and H. Zeng, On the maximum and negative frustration indices of graphs, \S4.2.}
+\reference{https://www.math.uwaterloo.ca/~jfgeelen/Publications/even.pdf}{J. Geelen and B. Guenin, Packing Odd Circuits in Eulerian Graphs, JCT B 86 (2002), pp.~280--295.}
+
+\smh{External theorem.}The two routing bounds in \S3 are used with loopless demands and a simple complete host. In particular the proof of Theorem~\ref{main} uses the maximum-degree bound, independently of the small-total bound.
+\reference{https://arxiv.org/abs/1605.05857}{E. Győri, T. R. Mezei and G. Mészáros, Terminal-Pairability in Complete Graphs, Theorems 3 and 6 of the preprint.}
+
+\hd{Reading and reproducing the results}
+The sibling file \file{../five/packing.pdf} contains Part I. The code in \file{reduce.py} implements the value reduction. The script \file{threshold.py} verifies the finite cores through five explicit vertices, the integer budgets through order 3000 and two concrete rows of examples at each listed order. None of these finite loops is the proof for unbounded $n$. See the accompanying guide for an independent check of cancellation and absorption.
+
+\smh{Attribution.}Yuta Shibahara proposed extending the signed-cycle work to other questions and testing the physical interpretation by solving concrete examples. The routing argument, classification, spin reduction, code and writing were developed with AI assistance. This is a research draft, without a claim of peer review, formal verification or priority.
+\end{document}

@@ -1,0 +1,11 @@
+two full 8192-state matrices; cells 540 660
+half m 16384 ratio squared 0.999999899334
+half m 262144 ratio squared 0.999999999607
+half m 4194304 ratio squared 0.999999999998
+linear m 16384 ratio squared 0.999441016777
+linear m 262144 ratio squared 0.999965055205
+linear m 4194304 ratio squared 0.999997815918
+quadratic m 16384 ratio squared 0.999964739892
+quadratic m 262144 ratio squared 0.999997798299
+quadratic m 4194304 ratio squared 0.999999862402
+all three detuning regimes verified

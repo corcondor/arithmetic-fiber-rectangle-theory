@@ -1,0 +1,18 @@
+h 2 N 9 cubic times sqrt(a(a+1)) 13/6400 half coupling quadratic 1/504
+h 3 N 9 quadratic 8/1155 half coupling quadratic 16/20995
+h 4 N 9 cubic times sqrt(a(a+1)) -41/19200 half coupling quadratic -1/2520
+h 5 N 17 quadratic -128/969969 half coupling quadratic -256/69153777
+h 6 N 33 cubic times sqrt(a(a+1)) 545/3070040064 half coupling quadratic 1/94143280
+h 7 N 65 quadratic 1024/875351130147 half coupling quadratic 2048/227583135907875
+h 8 N 129 cubic times sqrt(a(a+1)) -8321/59041460418969600 half coupling quadratic -1/456671275632000
+h 4 sign 1 bias 25/96
+h 4 sign -1 bias 121/480
+h 3 m 1024 ratio 0.999996589173
+h 3 m 16384 ratio 0.999999986676
+h 3 m 262144 ratio 0.999999999948
+h 3 m 4194304 ratio 1.000000000000
+h 4 m 1024 ratio squared 0.997240065633
+h 4 m 16384 ratio squared 0.999827323549
+h 4 m 262144 ratio squared 0.999989207017
+h 4 m 4194304 ratio squared 0.999999325436
+all field response tests passed

@@ -1,0 +1,13 @@
+h 3 eta 1 magnetization order 1
+m 16384 ratio 0.999999973353
+m 262144 ratio 0.999999999896
+m 4194304 ratio 1.000000000000
+h 4 eta 1 magnetization order 2
+m 16384 ratio squared 0.999769769573
+m 262144 ratio squared 0.999985609374
+m 4194304 ratio squared 0.999999100581
+h 4 eta 1/2 magnetization order 1
+m 16384 ratio 0.999999899334
+m 262144 ratio 0.999999999607
+m 4194304 ratio 0.999999999998
+direct transverse magnetizations verified

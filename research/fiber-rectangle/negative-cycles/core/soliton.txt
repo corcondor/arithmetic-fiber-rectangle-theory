@@ -1,0 +1,23 @@
+exact h 2 N 5 sign 1 ratio 1
+exact h 2 N 5 sign -1 ratio 371/192
+exact h 4 N 9 sign 1 ratio 5975048369/2766234240
+exact h 4 N 9 sign -1 ratio 1403777108647/681080400000
+ordered gap integrals agree with shortest paths
+h 2 signed limit -6.579736267
+  N 9 scaled -7.733716784 ratio 1.175384008
+  N 33 scaled -6.709045981 ratio 1.019652720
+  N 129 scaled -6.602934574 ratio 1.003525720
+  N 513 scaled -6.584965279 ratio 1.000794714
+  N 2049 scaled -6.581007812 ratio 1.000193252
+h 4 signed limit 4.329292935
+  N 9 scaled 13.517063777 ratio 3.122233580
+  N 33 scaled 4.816156328 ratio 1.112457946
+  N 129 scaled 4.396505118 ratio 1.015524979
+  N 513 scaled 4.342863610 ratio 1.003134617
+  N 2049 scaled 4.332484681 ratio 1.000737244
+h 6 signed limit -2.034686124
+  N 33 scaled -3.088725496 ratio 1.518035366
+  N 65 scaled -2.308393167 ratio 1.134520524
+  N 129 scaled -2.122148235 ratio 1.042985554
+  N 257 scaled -2.066919176 ratio 1.015841781
+all finite comparisons passed

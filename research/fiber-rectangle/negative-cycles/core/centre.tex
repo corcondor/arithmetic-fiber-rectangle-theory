@@ -1,0 +1,439 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Quadratic and cubic responses}
+\newcommand{\longtitle}{Why does the difference start at third order?}
+\hypersetup{pdftitle={A finite response formula for signed Ising systems},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.2}{22}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+\newcommand{\br}{B_r}
+\newcommand{\pp}{p'_{+}}
+\newcommand{\pmc}{p'_{-}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathbf I}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\gap}{\mathsf{gap}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\negp}{\nu}
+\newcommand{\mub}{\mu}
+\newcommand{\dd}{\delta}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spec}{spec}
+\newcommand{\tfracp}[1]{{\textstyle\frac{#1}{2}}}
+
+\newcommand{\bb}{\boldsymbol b}
+\newcommand{\rowop}{\mathcal S}
+\newcommand{\Dlt}{\mathop{\rm diff}}
+\newcommand{\gas}{\mathcal G}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Eq}{\mathcal E}
+\newcommand{\mg}{\mathcal M}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\sphi}{\Phi}
+\newcommand{\gam}{\gamma_N}
+\newcommand{\Zz}{\zeta}
+\DeclareMathOperator{\Var}{Var}
+\begin{document}
+\intro{Two sign tables can agree on every lower marginal while shifting the lowest pair of energies at order two or three in the field. This shift is distinct from the much smaller tunnelling gap. A change of the coupling strengths moves the effect between orders.}
+{\sffamily\color{dimc}Yuta Shibahara \qquad Research notes with AI assistance \qquad Part IV}
+
+\hd{1\quad The thirteen-spin answer}
+Take the eight columns of product $+1$ in $\{\pm1\}^4$ and one extra all-minus column. Compare with the eight columns of product $-1$ and the same extra column. In each graph join the four rows negatively, the nine columns positively and the two sets by the indicated signs. Write $\Delta$ for the first input minus the second.
+
+In the transverse-field Ising model of Part III let $E_0,E_1$ be the two lowest energies, $J>0$ the Ising energy unit, $g=\Gamma/J$ the positive dimensionless field and $C=(E_0+E_1)/(2J)$. We find
+\[
+   \boxed{\Delta C=-\frac{41}{19200\sqrt6}\,g^3+O(g^4).}
+\]
+If the row-column couplings alone are halved, the answer is instead
+\[
+             \boxed{\Delta C=-\frac{1}{2520}g^2+O(g^3).}
+\]
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+What is compared at equal couplings? & First difference\\
+\midrule
+Negative cycle counts & 48 at length six\\
+Classical minimum & None, both $-38J$\\
+Mean of the two lowest energies & Cubic in the field\\
+Splitting of the two energies & Ninth order in the field\\
+\bottomrule
+\end{tabular}
+\end{center}
+The third-order effect comes from mixing the two active layers. It is distinct from the cubic hopping term counting triangles in Part I. Here two spin flips already sample all rows. Their contributions cancel after projection onto the first-order ground vector.
+
+The calculation is for a finite, closed system and $g\downarrow0$. A change of measurement convention or an added bias field can change this answer.
+
+\pg{2\quad Inputs and the finite response formula}
+Take $h\ge2$ active spins and an odd block size $N>2h$. Use an $h\times N$ sign table $T$ with row sums $-1$. Introduce a row-column coupling factor $0<\eta\le1$. With $Z,X$ Pauli matrices the Hamiltonian in units of $J$ is
+\[
+ K=\sum_{i<l\in H} Z_iZ_l-\sum_{j<k\in L} Z_jZ_k
+          -\eta\sum_{i\in H,j\in L}T_{ij}Z_iZ_j-g\sum_{v\in H\cup L} X_v.
+\]
+Two inputs $T,T'$ have identical column multiplicities after projection onto any proper subset of rows. Put $\delta=\sum_j(\prod_iT_{ij}-\prod_iT'_{ij})\ne0$. Write $a=\lfloor h/2\rfloor$ and
+\[
+  c_\eta=\frac{(-1)^a h!\,\delta\,\eta^h}
+                      {2\prod_{j=0}^h (N-1+\eta(2j-h))}.
+\]
+The positive denominators and $\eta>0$ guarantee $c_\eta\ne0$.
+
+\begin{theorem}\label{response}
+For fixed input sizes and $\eta$, let $C=(E_0+E_1)/(2J)$. If $h$ is odd or $0<\eta<1$, then
+\[
+                     \Delta C=-c_\eta g^2+O(g^3).
+\]
+If $h=2a$ and $\eta=1$, put $\lambda=\sqrt{a(a+1)}$. Then
+\[
+   \Delta C=-\frac{c_1\big(d(T)+d(T')\big)}{2\lambda}\,g^3+O(g^4),
+\]
+where $d(T)>0$ is the explicit layer difference in \S6 and $d(T)-d(T')=c_1$. Both displayed leading coefficients are nonzero.
+\end{theorem}
+
+In both regimes the formulas hold for the ground energy divided by $J$ as well. Indeed the two classical block orientations require at least $N\ge5$ flips to communicate. The distinction between their mean and the lower level is higher order than any term used here.
+
+\pg{3\quad What a one-spin return reads}
+Write $s_i=\pm1$, $M=\sum_i s_i$, $b_j(s)=\sum_i T_{ij}s_i$, $r=|\{i:s_i=+1\}|$. As in Part III, a minority of $u$ block spins costs at least $2u(N-u-\eta h)$ more than aligning the block. At a classical minimum the common block orientation is $\rho=\pm1$. The diagonal energy then equals
+\[
+              -\binom N2+(M^2-h)/2+\eta\rho M .
+\]
+Work at $\rho=+1$. If $h$ is odd then $r=a$ is the unique minimizing size. If $h$ is even and $\eta<1$ it is again $a$. If $h$ is even and $\eta=1$ both $a$ and $a-1$ minimize. Reversal covers the other orientation.
+
+Let $F_j=N-1+\eta b_j(s)$. A flip of block spin $j$ costs $2F_j$ in these units. The return weight is
+\[
+                         p_T(s)=\sum_j\frac{1}{2F_j}.
+\]
+We claim that
+\[
+        \boxed{\Delta p(s)=
+          \frac{(-1)^r h!\,\delta\,\eta^h}
+               {2\prod_{j=0}^h (N-1+\eta(2j-h))}.}
+\]
+Indeed the difference of column multiplicities at $z$ is $2^{-h}\delta\prod_i z_i$ by the Kronecker delta of Part III. Replace $z_i$ by $s_i z_i$. The product picks up $\prod_i s_i=(-1)^{h-r}$. For $x=N-1-\eta h>0$, the needed finite difference follows from
+\[
+            \sum_{j=0}^h\frac{(-1)^j\binom hj}{x+2\eta j}
+             =\int_0^1 t^{x-1}(1-t^{2\eta})^h\,dt
+             =\frac{h!(2\eta)^h}{\prod_{j=0}^h(x+2\eta j)} .
+\]
+Here $j$ counts positive transformed entries, so the product contributes $(-1)^{h-j}$. Combining signs proves the claim. In particular the return shift is $c_\eta$ on the main layer and $-c_\eta$ on its adjacent layer when both occur.
+
+\pg{4\quad The quadratic case}
+Let $P$ project onto all classical minima, $Q=\Id-P$, $A=\sum X_v$, $K_0=K+gA$ and $e_*$ the classical minimum. Put $R=Q(K_0-e_*)^{-1}Q$ with the inverse restricted to $Q$. At $z=e_*+O(g)$ the effective operator obtained by eliminating $Q$ is
+\[
+       e_* P-gPAP-g^2 B+O(g^3),\qquad B=PARAP .
+\]
+This is the expansion of $PKP+PKQ(z-QKQ)^{-1}QKP$. The spectrum near $e_*$ is obtained by matching the trial energy $z$ to each eigenvalue of the effective operator. The derivative in $z$ has norm $O(g^2)$, so the substitution does not alter the terms displayed.
+
+\hd{A single layer in either orientation}
+In this case $PAP=0$. Within the positive orientation, $B$ has a term from active flips and the diagonal term $p_T(s)$. The active part depends only on $M$ and $\eta$ because the row sums are fixed. Two flips involving the block must undo one another in order to return to a minimum. Thus
+\[
+                        B(T)-B(T')=c_\eta\Id
+\]
+there and, by reversal, also in the other orientation. This scalar identity alone gives $\Delta C=-c_\eta g^2+O(g^3)$.
+
+The largest eigenvalue of $B$ in each orientation is simple. Every exchange of one up and one down spin contributes two positive terms via nonminimal adjacent layers. The graph of these exchanges is connected, and the diagonal is nonnegative. The positive eigenvector need not be uniform. There are two low states separated from the rest on the scale $g^2$. This proves the first case of Theorem~\ref{response}.
+
+\hd{An odd example with no tuning}
+For $h=3,N=9$ use four parity columns, one common all-minus column and two pairs of all-plus and all-minus columns. Then $\delta=8$ and $\eta=1$ gives
+\[
+                  \Delta b_6=24,\qquad \Delta C=\frac{8}{1155}g^2+O(g^3).
+\]
+Thus even a common first differing length need not imply a common power of the field.
+
+\pg{5\quad Two layers cancel at second order}
+Assume now $h=2a$ and $\eta=1$. In the positive orientation call $r=a$ the upper layer and $r=a-1$ the lower layer. Denote by $S$ the diagonal operator equal to $+1$ on the upper layer and $-1$ on the lower. Let $A_0=PAP$ in this sector.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\foreach \a/\b [count=\k from 0] in {1/2,1/3,1/4,2/3,2/4,3/4}{
+\coordinate (p\k) at (1.45*\k,2.05);
+\foreach \z in {\a,\b}{\draw[thin,dimc!55] (p\k)--({1.45*(\z)},0);}
+}
+\foreach \name [count=\k from 0] in {12,13,14,23,24,34}
+{\node[circle,fill=jade,text=white,inner sep=3pt] at (p\k) {\name};}
+\foreach \k in {1,...,4}{\node[circle,fill=ink,text=white,inner sep=4pt] at ({1.45*\k},0){\k};}
+\node[right,align=left,text=jade] at (8,2.05){shift $+c_1$ in $B$\\total weight $1/2$};
+\node[right,align=left,text=ink] at (8,0){shift $-c_1$ in $B$\\total weight $1/2$};
+\end{tikzpicture}
+\end{center}
+For four rows, the six pairs are linked to the four singletons they contain. In general $A_0$ is the incidence adjacency between the two sizes. It is connected with upper degree $a$ and lower degree $a+1$. Its largest eigenvalue is $\lambda=\sqrt{a(a+1)}$. The positive unit eigenvector $u$ is constant on each layer and gives total probability $1/2$ to each. This follows by applying the two incidence maps to constant vectors.
+
+The vector $v=Su$ is orthogonal to $u$ and $A_0v=-\lambda v$. This is the partner eigenvector under the sign reversal of a bipartite adjacency.
+
+\hd{The cancellation}
+Every two-flip return to the minimum set uses either only active spins or a single block spin twice. The active part is common to both tables. Section 3 now gives
+\[
+     \Delta B=c_1 S,\qquad
+     u^{\mathsf T}\Delta B u=0,\qquad \Delta B u=c_1 v .
+\]
+Thus $B$ has the same expectation in the first-order ground vector. Its action on that vector differs by exactly one orthogonal mode. This one mode is responsible for the cubic shift below.
+
+\pg{6\quad Why the mode cannot disappear}
+Write $\bar p_r(T)$ for the uniform average of $p_T(s)$ over the active layer of size $r$. Define
+\[
+     d(T)=v^{\mathsf T}B(T)u
+          =\frac14+\frac{\bar p_a(T)-\bar p_{a-1}(T)}2 .
+\]
+To verify the constant, insert an excited active state between two flips. From size $a$ the only such intermediate size is $a+1$, at cost 4. The $a$ choices for the up flip and $a+1$ choices for the down flip give row sum $a(a+1)/4$. From size $a-1$ the corresponding sum is $(a-1)(a+2)/4$ through size $a-2$. Their difference is $1/2$. The factor $1/2$ from the layer weights gives $1/4$ in the formula. A zero number of available flips gives zero contribution, including when $a=1$.
+
+\hd{A bound for every sign table}
+Average uniformly over edges $st$ between the two layers, taking $s$ in the upper layer. Both endpoints are then uniform on their respective layers. Suppose row $i$ changes from up to down. For each $j$ the difference of the two return contributions is
+\[
+  \frac{1}{2(N-1+b_j(s))}-\frac{1}{2(N-1+b_j(t))}
+     =\frac{-T_{ij}}{(N-1+b_j(s))(N-1+b_j(t))}.
+\]
+There are $(N-1)/2$ negative terms, since the row sum is $-1$. The denominators in the product differ by 2 and each is at least $N-1-h$. Therefore
+\[
+   d(T)\ge\frac14-\frac{N-1}{4((N-h)^2-1)}>0 .
+\]
+The last inequality uses $N\ge2h+1$ and $h\ge2$. Finally $\Delta B=c_1 S$ implies $d(T)-d(T')=c_1$.
+
+\boxline{The third-order energy shift will contain a difference of squares $d(T)^2-d(T')^2$. Its first factor is fixed by the missing character. Its second factor is strictly positive for every allowed input.}
+
+\pg{7\quad Checking every direct cubic term}
+At the lowest pair, $z=e_*-\lambda g+O(g^2)$. Expand the Schur complement of \S4 one order further. In either orientation it is
+\[
+        e_*\Id-gA_0-g^2 B+g^3 L+O(g^4),\qquad
+        L=\lambda PAR^2AP-PARARAP .
+\]
+The factor $R$ is zero on $P$, so no intermediate minimum can occur in these products. The first term is the cost of evaluating the resolvent at the shifted energy. We need only its expectation and that of the second term in $u$.
+
+\hd{Squared denominators}
+Only block returns depend on $T$ in $PAR^2AP$. Their diagonal entries are $\sum_j[2(N-1+b_j(s))]^{-2}$. Between tables, the change in the sum is a constant times $(-1)^r$ by the same substitution as in \S3. This works for any single function of $b_j$. The two layers have opposite parity and equal weight. Their expectation difference is zero.
+
+\hd{Three flips with both intermediates excited}
+With only active flips the weights are common. Any other contributing path must use the same block spin twice and one active spin once. Its endpoints $s,t$ are adjacent ground configurations. If the active flip is first or last, one intermediate configuration would be a minimum. This leaves just
+\[
+                     \text{block } j,\quad\text{active }i,\quad\text{block }j.
+\]
+The weight for that column is $1/[4(N-1+b_j(s))(N-1+b_j(t))]$. Flipping the $i$th sign in the column interchanges the two factors. The product is unchanged, so its projection onto the full character vanishes. Thus the sum over columns agrees for each adjacent pair.
+
+We have proved
+\[
+                        u^{\mathsf T}\Delta L u=0 .
+\]
+This cancellation is needed in addition to the cancellation at second order. Keeping only three-flip walks would miss the leading difference entirely.
+
+\pg{8\quad Mixing with the reflected mode}
+Subtract $e_*$ and divide the effective operator by $g$. The leading operator is now $-A_0$ and its lowest eigenvalue $-\lambda$ is simple. With orthonormal eigenvectors $w$ of $A_0$ and eigenvalues $\lambda_w$, the centre is
+\[
+\begin{aligned}
+ C={}& e_*-\lambda g-(u^{\mathsf T}Bu)g^2\\
+     &+\left(u^{\mathsf T}Lu-
+             \sum_{w\perp u}\frac{|w^{\mathsf T}Bu|^2}{\lambda-\lambda_w}
+       \right)g^3+O(g^4).
+\end{aligned}
+\]
+For the formula, write the trial vector as $u+g y+O(g^2)$ with $y\perp u$. Projecting the first correction in the divided equation onto $w$ gives $w^{\mathsf T}y=w^{\mathsf T}Bu/(\lambda-\lambda_w)$. The next projection onto $u$ gives the displayed sum. All denominators are positive. The trial energy in \S7 was needed only through first order, since the derivative of the undivided operator has norm $O(g^2)$.
+
+Only the mode $v=Su$ changes its matrix element by \S5. Its denominator is $2\lambda$. The direct cubic expectation is common by \S7. Taking differences gives
+\[
+\begin{aligned}
+     \relax [g^3]\Delta C
+       &=-\frac{d(T)^2-d(T')^2}{2\lambda}\\
+       &=-\frac{c_1(d(T)+d(T'))}{2\lambda}\ne0 .
+\end{aligned}
+\]
+This proves Theorem~\ref{response}. \hfill$\square$
+
+\hd{The concrete numbers}
+For the four-row nine-column inputs, $c_1=1/120$, $d(T)=25/96$, $d(T')=121/480$. Their sum is $41/80$. With $\lambda=\sqrt6$ this gives the coefficient on page 1. At $\eta=1/2$, only the main layer remains and $c_{1/2}=1/2520$.
+
+\boxline{The characteristic cubic scale is $g^2\cdot g^2/g$. Two couplings of order $g^2$ mix modes whose energy separation is already of order $g$.}
+
+\pg{9\quad Approaching the equality of the couplings}
+For $h=2a$, Theorem~\ref{response} gives different powers at $\eta<1$ and $\eta=1$. The fixed-coupling expansion is not uniform near the degeneracy. Let $\tau\ge0$ be fixed and approach it along two different curves.
+
+\begin{cor}\label{curves}
+As $g\downarrow0$,
+\[
+ \begin{array}{ll}
+ \eta=1-\tau g: &
+    \displaystyle\Delta C=-c_1\frac{\tau}{\sqrt{\tau^2+\lambda^2}}g^2+O(g^3),\\[5pt]
+ \eta=1-\tau g^2: &
+    \displaystyle\Delta C=-\frac{c_1(d(T)+d(T')+2\tau)}{2\lambda}g^3+O(g^4).
+ \end{array}
+\]
+\end{cor}
+
+Use the two-layer $P$ of $\eta=1$ throughout. Within it the additional diagonal cost is $2(1-\eta)P_{\rm low}$, where $P_{\rm low}=(\Id-S)/2$ projects onto the layer of size $a-1$. The perturbation changing $\eta$ is diagonal, with no entries between $P$ and $Q$.
+
+For the first curve the first-order operator is $-A_0+2\tau P_{\rm low}$. Its lowest eigenvector is constant within each layer by symmetry and positivity. In the orthonormal basis of the normalized uniform layers the matrix is
+\[
+                    \begin{pmatrix}0&-\lambda\\-\lambda&2\tau\end{pmatrix}.
+\]
+The ground expectation of $S$ is $\tau/\sqrt{\tau^2+\lambda^2}$ by diagonalization. The quadratic difference is $-c_1$ times this number. A change in the $Q$ denominators of order $g$ first affects the next order.
+
+For the second curve replace $B$ by $B-2\tau P_{\rm low}$. The $Q$ denominators change only at order $g^2$, too late to affect $L$. Since $v^{\mathsf T}P_{\rm low}u=-1/2$, the two layer differences in \S8 each increase by $\tau$. This proves the formulas. \hfill$\square$
+
+For $h=4,N=9,\tau=1$, the coefficients are $-1/(120\sqrt7)$ for linear detuning and $-201/(19200\sqrt6)$ for quadratic detuning.
+
+\pg{10\quad What would be measured?}
+For fixed couplings the ground energy in units of $J$ is denoted by $e(g)$. In a finite positive field it is simple by positivity of the spin-flip dynamics. Differentiating the eigenvalue gives
+\[
+                -e'(g)=\left\langle\sum_i X_i\right\rangle .
+\]
+This is total transverse magnetization in Pauli units. The finite-dimensional eigenvalue branches are analytic from the right at zero. One can also see this after splitting by global reversal and dividing the low operator by $g$ or $g^2$, since the lowest eigenvalue in each reduced parity is simple. Thus the leading power of a difference of means is one lower for this observable.
+
+For the two thirteen-spin tables the predictions are
+\[
+ \Delta\left\langle\sum_i X_i\right\rangle=
+  \begin{cases}
+  \dfrac{41}{6400\sqrt6}\,g^2+O(g^3) & \eta=1,\\[4pt]
+  \dfrac1{1260}\,g+O(g^2) & \eta=1/2 .
+  \end{cases}
+\]
+For the two twelve-spin tables of \S4 the difference at $\eta=1$ is instead $-16g/1155+O(g^2)$. The signs assume the order of subtraction on page 1 and positive transverse field.
+
+\hd{A static derivative and a transition}
+The operator $\sum X_i$ is even under global spin reversal. Its off-diagonal matrix element between the two lowest states vanishes exactly, as explained in Part III. Nevertheless its diagonal expectation has the difference above. Static magnetization and spectroscopy of the lowest gap answer distinct physical questions. An absolute energy reference is unnecessary for the magnetization comparison.
+
+\boxline{For the two $\eta(g)$ curves on page 9, differentiating along the curve would also differentiate the row-column coupling. The pure magnetization formula uses a partial derivative with $\eta$ fixed.}
+
+These statements refer to ground-state expectations in the stated isolated model with a calibrated $J$ and field. Finite temperature, symmetry-breaking biases and preparation time have not been modeled. A simple estimate of an experimental error bar cannot be inferred from the field powers alone.
+
+\pg{11\quad Locating the two levels in the tests}
+At $g=1/m$ subtract the common classical energy and divide by $Jg$. The trial matrices are formed from all spin strings as in Part III. On each reversal parity, the weighted cell residual lifted to the full space is less than $10^{-70}$ times the vector norm. Here we justify the level number in the additional examples. Tests with changing coupling use $m\ge16384$.
+
+\hd{Linear and quadratic detuning}
+Use the two unit-coupling layers at $h=4,N=9$. Outside these layers, classical costs are at least 3 throughout $1/2\le\eta\le1$, as checked at both endpoints for every string. Put $k=m(1-\eta)\in[0,1]$ for the two curves with $\tau=1$. In either parity the two lowest projected eigenvalues are
+\[
+                  k-\sqrt{k^2+6},\qquad k-\sqrt{k^2+2}.
+\]
+Indeed each singular pair of the incidence matrix gives a two by two problem, and the other modes have value zero. At $x=-3/2$ the Schur correction is bounded by $169/(3m-26)$. The first eigenvalue is below $x$ and the second stays above $x$ even with the correction. There is one level below $x$ in each parity. The two residual intervals are below this boundary.
+
+\hd{Half coupling}
+Here $P$ is just the balanced active layer and its reverse. The minimum positive cost is 1. In either parity $PAP=0$. For the symmetric tables the return diagonal $p_T$ is constant on the layer, $0<p_T\le3/4$. With $w=(1-\eta^2)^{-1}=4/3$ the second-order $B$ has diagonal $2w+p_T$ and exchange entries $w$. The exchange graph is the graph of edges of $K_4$ adjacent at a vertex. Its top eigenvalues are 4 and 0, by the incidence matrix in Part III. Thus the two largest eigenvalues of $B$ are $6w+p_T$ and $2w+p_T$.
+
+At $x=-6/m$ replacing the effective matrix by $-B/m$ costs at most $13^3/[m(m-26)]$ in norm by the resolvent identity. This leaves exactly one eigenvalue per parity below $x$. The certified trial intervals are between $-10/m$ and $-6/m$.
+
+\pg{12\quad Checking energy shifts without flip sums}
+For the three-row parity inputs of \S4 the diagonal $p_T$ is constant on the occupied layer by symmetry. It lies between $9/22$ and $9/10$. The calculation of Part III, \S13 now gives the top two eigenvalues of $B$ as $7/2+p_T$ and $1/2+p_T$. At $m\ge1024$ the scaled inverse error is at most $12^3/[m(2m-24)]$. Thus $x=-(2+4/14+5/18)/m$ still has one eigenvalue below it in each parity. Both trial intervals satisfy this test. For four rows with $\eta=1$ we use Part III directly.
+
+\hd{Direct calculation}
+At each field compute the two lowest energies for each table independently, then subtract the two means. Denote the difference divided by the predicted leading term by $r$. For irrational coefficients we check its sign and report $r^2$, avoiding all rounding of square roots.
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Rows and coupling & Quantity & $m=16384$ & $m=4194304$\\
+\midrule
+3,\ $\eta=1$ & $r$ &0.999999986676&1.000000000000\\
+4,\ $\eta=1$ & $r^2$ &0.999827323549&0.999999325436\\
+4,\ $\eta=1/2$ & $r^2$ &0.999999899334&0.999999999998\\
+4,\ $\eta=1-g$ & $r^2$ &0.999441016777&0.999997815918\\
+4,\ $\eta=1-g^2$ & $r^2$ &0.999964739892&0.999999862402\\
+\bottomrule
+\end{tabular}
+\end{center}
+The displayed decimals are rounded values. In particular an entry printed as one does not imply an identity at that nonzero field. For fixed $J$ the error in $\Delta C$ from the four enclosures is at most $2\cdot10^{-70}/m$.
+
+\boxline{At the same four-row sign pattern and nearly identical couplings, detuning by $g$ produces a quadratic shift. Detuning by $g^2$ changes the coefficient of the cubic shift. The order of the detuning matters as much as its sign.}
+
+The physical Hamiltonian is held fixed for each separate spectral calculation. Comparing the results at several $m$ tests a sequence of Hamiltonians. No assumption about adiabatic evolution is made.
+
+\pg{13\quad Testing a magnetization directly}
+A derivative need not be estimated by subtracting close energies. Use the even trial vector $x$ lifted to the full spin space and evaluate
+\[
+        \frac{x^{\mathsf T} A x}{x^{\mathsf T}x}
+       =\frac{\sum_{u}\sum_i x_u x_{u\oplus 2^i}}{\sum_u x_u^2}.
+\]
+The even ground state is the true ground state at positive field. Indeed the connected off-diagonal hypercube with negative matrix entries has a unique positive ground vector, which reversal preserves.
+
+\hd{Controlling the vector error}
+In the three fixed-coupling tests, the measured distance from the trial energy to the boundary that isolates its parity eigenvalue is at least $1/(4m)$ in scaled units. For three rows the trial is below $-3/m$ and the boundary is $-(2+4/14+5/18)/m$. For four rows at unit strength use $-9/4$ and $-2$, and at half strength use $-7/m$ and $-6/m$.
+
+The trial component orthogonal to the lowest even eigenvector has relative norm at most $4m\cdot10^{-70}$ by the residual and the spectral expansion. For the normalized vector, choose a phase giving norm distance at most twice that. The expectation error is at most twice the distance times $\|A\|\le13$. Hence the error in the difference is below $512m\cdot10^{-70}$. The very small gap to the odd state is irrelevant for this bound because the parity is exact.
+
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Rows and coupling & Quantity & $m=16384$ & $m=4194304$\\
+\midrule
+3,\ $\eta=1$ & $r$ &0.999999973353&1.000000000000\\
+4,\ $\eta=1$ & $r^2$ &0.999769769573&0.999999100581\\
+4,\ $\eta=1/2$ & $r$ &0.999999899334&0.999999999998\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $r$ is the directly evaluated magnetization difference divided by the prediction in \S10. The exact intervals verify all printed digits and the sign. These tests keep $\eta$ fixed and use no numerical derivatives.
+
+The distinction between static response and a transition is operational. The operator used above is diagonal in reversal parity, even though the two parities differ by an energy much smaller than the response being tested.
+
+\pg{14\quad How to use the result}
+\hd{The graph input determines a low-order coefficient}
+For the matched tables of \S2, Part III gives the first different negative cycle count in closed form.
+\[
+  \Delta b_{3\lceil h/2\rceil}=
+   \begin{cases}
+       (2a-1)!(a-1)!\,\delta/2 & h=2a,\\
+       (2a+1)!\,a!\,\delta/2 & h=2a+1 .
+   \end{cases}
+\]
+One may recover $\delta$ from this count. For a single active layer this determines the quadratic shift exactly from $h,N,\eta$. At the two-layer point the additional positive factor $d(T)+d(T')$ can be calculated from the two row tables by \S6. Thus even there the cycle difference alone determines the sign and the order of the mean shift. The hypotheses on the marginals matter throughout.
+
+\hd{Reproduction}
+Run \file{python -B check.py --core} in the parent directory. The scripts require Python 3.10 or later and use only the standard library.
+\begin{itemize}
+\item \file{centre.py} tests the return difference through eight active rows and the third-order cancellations, with symmetric and asymmetric common padding. It computes finite-field means using the solver in \file{spectrum.py}.
+\item \file{detune.py} constructs a new scaled matrix at each changed coupling, checking all 8,192 strings before using the stable partition.
+\item \file{magnetism.py} evaluates the transverse operator on the lifted even state. The checks for Part III are described in \file{soliton.pdf}.
+\end{itemize}
+All finite-field comparisons here are arithmetic checks of the model. The proofs apply to arbitrary allowed sign tables. No experimental evidence or physical implementation is claimed.
+
+\smh{Attribution.}Yuta Shibahara proposed the orthogonality and basis argument and asked why a cubic coefficient occurs, how it relates to an energy, and how to test this on different examples. AI contributed to the response formulas, perturbation analysis, finite-field certification and writing. This is an unreviewed research draft.
+\end{document}

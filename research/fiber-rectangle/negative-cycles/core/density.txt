@@ -1,0 +1,8 @@
+rank transforms at two nonzero arguments and through degree 8 verified N 2 to 23
+h 2 N 5 c_h,N / (2 (h-1)!) 1.779513889
+h 2 N 21 c_h,N / (2 (h-1)!) 1.675971406
+h 4 N 9 c_h,N / (2 (h-1)!) 1.275591515
+h 4 N 17 c_h,N / (2 (h-1)!) 1.180711449
+h 4 N 41 c_h,N / (2 (h-1)!) 1.122072555
+h 6 N 33 c_h,N / (2 (h-1)!) 1.102061501
+quadratic lower bound and first moment differences verified
