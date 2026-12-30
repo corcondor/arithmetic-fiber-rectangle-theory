@@ -1,0 +1,11 @@
+H at multiples of 169 2 5 8 1 12 2 7 6 11 4 6 8 6
+unit classes 149 exceptional 7
+k   F(0) mod 13^3   F(1) mod 13^2   slope mod 13   root mod 13^5
+18 676 39 3 83187
+47 611 0 5 72502
+90 1833 78 8 56625
+96 1339 91 8 214427
+108 2028 52 4 30043
+157 195 130 8 136074
+162 1703 91 6 237174
+all 156 classes checked
