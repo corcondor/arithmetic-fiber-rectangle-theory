@@ -146,6 +146,7 @@ def main():
     parser.add_argument("--splitting", action="store_true", help="First excited energies, gap crossing, weighted triangles and product-state contrast")
     parser.add_argument("--finite-levels", action="store_true", help="Exact finite Curie-Weiss grids, cubic oscillator, one- and two-copy residuals")
     parser.add_argument("--coherence", action="store_true", help="Real-time Ising readout, signed rectangles and local observation orders")
+    parser.add_argument("--marginals", action="store_true", help="Sharp active-spin orders for signed bipartite cycles")
     parser.add_argument("--density", action="store_true", help="11-adic zero count and two finite layers")
     parser.add_argument("--finite", action="store_true", help="Pair law, spin inversion and finite particle corrections")
     parser.add_argument("--core", action="store_true", help="Packing thresholds, exact spin gaps and the soliton correspondence")
@@ -172,7 +173,7 @@ def main():
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
     opt = parser.parse_args()
-    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.reversals, opt.splitting, opt.finite_levels, opt.coherence, opt.density, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
+    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.reversals, opt.splitting, opt.finite_levels, opt.coherence, opt.marginals, opt.density, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
     if opt.hashes or defaults or opt.all:
         hashes(ROOT)
         hashes(ATLAS)
@@ -199,6 +200,9 @@ def main():
     if opt.coherence or opt.all:
         for name in ("coherence", "onset"):
             compare(CORE / "coherence", name, PY + [name + ".py"])
+    if opt.marginals or opt.all:
+        for name in ("cycles", "hahn", "sampling"):
+            compare(HAM / "marginals", name, PY + [name + ".py"])
     if opt.density or opt.all:
         for name in ("jets", "layers"):
             compare(CORE / "finite" / "density", name, PY + [name + ".py"])

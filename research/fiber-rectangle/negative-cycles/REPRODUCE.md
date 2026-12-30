@@ -13,6 +13,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[完全二部グラフと必要な相関](hamilton/marginals/README.md)は `python -B check.py --marginals` を実行します。Python 3.10 以上と SymPy を使い、5行6列の全件照合、Hahn 多項式の恒等式と局所場の分布を検算します。
+
 [時間発展と最適な観測](core/coherence/README.md)は `python -B check.py --coherence` を実行します。Python 標準ライブラリだけで、13スピンの全配置とパウリ積、準備と読み方ごとの成功率、4〜16行の最高次指標を調べます。
 
 [三つの等確率と振動子](core/finite/levels/README.md)は `python -B check.py --finite-levels` で検査します。最小格子、確率比、1変数のスペクトルと度数の検査は標準ライブラリを使用します。2変数の候補作成に NumPy と SciPy を使い、判定は整数演算で行います。

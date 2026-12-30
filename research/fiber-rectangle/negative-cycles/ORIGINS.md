@@ -2,6 +2,10 @@
 
 柴原勇太（Yuta Shibahara、GitHub [corcondor](https://github.com/corcondor)）の研究記録。2026年12月29日。以下は本人が説明した発想の順序と、照合できる公開稿の所在を分けて残したものです。数学上の優先権や独立査読についての認定は行っていません。
 
+## 直交性で列を読み、基底を選んで測定を減らす
+
+柴原勇太が提案した指標の直交性と基底の選択を、[完全二部グラフの負閉路数](hamilton/marginals/README.md)にも適用した。クロネッカーのデルタで列型ごとの本数の差を抽出し、途中まで復元した列型に制限して基底を選ぶ。必要な相関の次数、問い合せの回数、有限精度のためにスピンを準備し直す回数を分けた。長さごとの境界と例外の証明、測定の上下界、検算コードは柴原勇太とAIの共同研究である。
+
 ## 符号表を時間発展から復元する
 
 原案・着想は柴原勇太（corcondor）。**柴原勇太 × AI の共同研究**です。直交性をクロネッカーのデルタとして使う発想と、そこから基底を選ぶ発想はいずれも柴原によります。これを量子力学の観測や摂動論につなげるという柴原の提案をもとに、[実時間の観測と復元](core/coherence/README.md)を共同で導出・検算しました。純度を長方形の四隅の混合差分で計算し、見るスピンの個数に応じて、初めて差が出る時間の次数を求めました。
@@ -260,6 +264,8 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 この二稿の分類、二次係数の導出、構成、漸近展開、有限の証明と検算には AI が参加しました。問7.1と問7.2への部分的な回答であり、一般の台グラフで実現する全ての本数や、完全グラフでの第5.5節の比は残っています。
 
 ## Provenance in English
+
+The [bipartite observation theorem](hamilton/marginals/marginals.pdf) applies Shibahara's orthogonality and basis-selection ideas to signed column counts. The bounds for individual cycle lengths, the six-column exception and finite-sample analysis were developed jointly with AI.
 
 Yuta Shibahara proposed using orthogonality to obtain a Kronecker delta, extracting a basis and studying the relation to quantum mechanics and perturbation theory. The [short-time orders, rectangle formula for purity and state reconstruction](core/coherence/coherence.pdf) were developed and checked jointly by Yuta Shibahara and AI.
 

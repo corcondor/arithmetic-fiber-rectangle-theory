@@ -4,6 +4,8 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**How many spins determine a cycle count?** [Sharp bounds for every length](hamilton/marginals/marginals.pdf) distinguish the presence of a sign from counting it. For the whole negative cycle vector on $K_{h,N}$ the answer is the largest $2a\le h$ with $4^{a-1}+a\le N$. The proof for a single length uses Hahn polynomials and explains why six columns are exceptional at length ten. A one-time measurement scheme and a field-sampling lower bound also determine the first two terms of the log sample cost on $K_{n,n}$.
+
 **Real-time measurements.** [Reading a signed magnet in real time](core/coherence/coherence.pdf) gives exact short-time orders at every active support size. Without the transverse field, opposite coherences carry the entire difference. We give sharp success probabilities for different inputs and measurements, the reduced spectrum, the rectangle formula for purity and a one-time Walsh reconstruction criterion.
 
 **A finite magnet and a different oscillator.** [Three exact ties in a finite Ising magnet](core/finite/levels/finite_levels.pdf) classifies and minimizes the grids realizing the moment cubic. The discrete drift determines a reversible chain with Poisson equilibrium. An oscillator constructed from these rates gives sharp thresholds for excluding zero in one and several dimensions. Neither the distribution of the original primes nor the spectrum of the signed magnet is postulated by this construction.

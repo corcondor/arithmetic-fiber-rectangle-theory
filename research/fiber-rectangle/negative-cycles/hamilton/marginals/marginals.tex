@@ -1,0 +1,756 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Local spin data and cycle counts}
+\newcommand{\longtitle}{How many spins determine a cycle count?}
+\hypersetup{pdftitle={How many spins determine a cycle count?},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}COMPLETE BIPARTITE GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.112}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\uu}{u_{\rm A}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\atanh}{arctanh}
+\DeclareMathOperator{\sign}{sgn}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dg}{\delta}
+\newcommand{\dd}{\Delta}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\ts}{\tau}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\bk}[1]{\langle#1\rangle}
+\newcommand{\ex}{\mathrm e}
+\newcommand{\id}{\mathbf1}
+\newcommand{\ch}{\mathcal E}
+\newcommand{\op}{\mathcal O}
+\newcommand{\herm}{\mathrm h}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\iii}{\mathrm i}
+\newcommand{\pmom}{\mathcal M}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\wh}{\widehat}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\mK}{\mathfrak k}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\logg}{\operatorname{log}}
+\newcommand{\tco}{\mathcal T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\rw}{\mathcal W}
+\begin{document}
+\intro{On $K_{n,n}$, observing two spins at a time suffices to tell whether Hamilton cycles of both signs occur. Counting exactly how many are negative requires two, four, six, eight, \ldots\ spins as $n$ passes $2,6,19,68,\ldots$. We prove the sharp threshold for every cycle length and quantify the number of independent preparations.}
+{\sffamily\small\color{dimc}Original idea by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+
+\hd{1\quad The exception between two visible lengths}
+
+Two $6$ by $6$ sign tables have equal pairwise row inner products. Their exact reduced states on any three row spins coincide at all times in the experiment on page 2. Direct enumeration gives the following negative cycle counts.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Length&4&6&8&10&12\\
+\midrule
+First table &96&1136&8208&25920&21312\\
+Second table&96&1136&8064&25920&21888\\
+Difference&0&0&144&0&$-576$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Why does the difference disappear at length ten and return at twelve? With six columns, pairwise inner products determine the negative ten-cycle count on \emph{any} number of rows. With seven columns this fails. There is only one exception of this kind. Its explanation involves the zero of a discrete orthogonal polynomial and the structure of small changes preserving marginals.
+
+\boxline{The model puts one spin on each vertex and uses the edge signs as fixed couplings. We observe only the row vertices. A bound on the number of spins per marginal is a bound on the order of the required correlations. It does not count the number of distinct marginals or of experimental repetitions.}
+
+\hd{Guide}
+Pages 2--8 give the model, sharp bounds for the whole vector and an inverse algorithm. Pages 9--21 treat individual lengths, including the exception and the Hamilton formula. Pages 22 onward distinguish exact information from finite sampling. All statements are mathematical. We assume no experimental data.
+\pg{2\quad The experiment and its exact information}
+Give the edge $ij$ of $K_{h,N}$ the sign $T_{ij}=\pm1$, where $i$ is the row and $j$ is the column. Assume $h,N\ge2$, both known. Use dimensionless time $\tau$ and
+\[
+       H/J=-\sum_{i,j}T_{ij}Z_i Z'_j,\qquad
+       \ket{\psi_0}=\ket{+X}^{\otimes(h+N)} .
+\]
+There are no interactions within either side and no transverse field. Trace out all column spins. In the $Z$ basis a row marginal on $S$ has entries
+\[
+  2^{|S|}\rho_S(s,t)=
+       \prod_{j=1}^N\cos\left(\tau\sum_{i\in S}(s_i-t_i)T_{ij}\right).
+                                                               \tag{1}
+\]
+Indeed the unobserved columns are independent uniform signs in the diagonal sum. Row spins outside $S$ contribute phase differences zero.
+
+\begin{lemma}
+For $1\le k\le h$, at any one time $0<\tau<\pi/(4k)$ the collection of exact, labelled row marginals of sizes at most $k$ contains precisely the information
+\[
+      M_I=\sum_{j=1}^N\prod_{i\in I}T_{ij},
+      \qquad |I|\le k,\quad |I|\ \text{even}.                 \tag{2}
+\]
+Equal data imply equal marginals of those sizes for every time.
+\end{lemma}
+
+For $\chi_I(s)=\prod_{i\in I}s_i$ use the orthogonality $\E_s\chi_I\chi_J=\ind_{I=J}$. Taking logs at $t=-s$ in (1) gives
+\[
+ \wh{\log(2^{|S|}\rho_S(s,-s))}(I)=
+ \wh f_S(I) M_I,\qquad f_S(s)=\log\cos(2\tau\textstyle\sum_{i\in S}s_i).
+\]
+All nonconstant even coefficients of $f_S$ are negative. The Taylor coefficients of $\tan z$ in odd degrees are positive by $y'=1+y^2$. Integrate and use the positive coefficient of $\chi_I$ in $(\sum s_i)^{|I|}$. Conversely, even moments invert to the projected column counts up to sign. These determine (1). This is the bipartite case of the one-time reconstruction argument in our companion paper on real-time spin dynamics.
+\pg{3\quad Four tasks and their sharp thresholds}
+Write $b_{2\ell}$ for the number of simple, unoriented, negative cycles of length $2\ell$. A column type is taken up to multiplying its signs by $-1$. The \emph{order} of a task is the least $k$ for which (2) determines the answer on all sign tables of the given dimensions. A switching isomorphism allows vertex sign changes and graph isomorphisms, including a side exchange in the square case.
+
+\begin{theorem}
+In each line below take the largest even $k=2a\le h$ passing the test, with $m=2^{k-2}=4^{a-1}$. This gives the exact order.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Task & Test\\
+\midrule
+All column multiplicities up to sign & $N\ge m$\\
+Switching isomorphism class & $N\ge m+1$\\
+All negative cycle counts & $N\ge m+a$\\
+One count $b_{2\ell}$ & $N\ge m+a$ and $k\le\ell$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last line $2\le\ell\le\min(h,N)$. Use order two instead of four at $(N,\ell)=(6,5)$.
+\end{theorem}
+
+\boxline{For the Hamilton count $b_{2n}$ on $K_{n,n}$ there is no exception. The threshold is the same as for the entire vector. For the presence of both signs, the order is two when $n\ge3$. At $n=2$ both signs are impossible.}
+
+\hd{How to read the tests}
+With at least eight rows, the column thresholds for successive increases in order are
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Order &2&4&6&8\\
+\midrule
+Column multiplicities &1&4&16&64\\
+Switching isomorphism &2&5&17&65\\
+Negative cycle vector &2&6&19&68\\
+\bottomrule
+\end{tabular}
+\end{center}
+The unit entry describes the column test before imposing $N\ge2$. For example, four row spins suffice for the entire vector when $6\le N\le18$, even if there are far more than four rows.
+\pg{4\quad The first missing character}
+Suppose two tables first differ in (2) at some even $k$. Choose these rows as rows $1,\ldots,k$. Orient each column so that the first coordinate is positive. For the resulting $2^{k-1}$ possible base patterns $x$, let $c_\pm(x)$ be the two multiplicities. Put $\chi(x)=\prod_{i=1}^k x_i$.
+
+Ordinary characters in coordinates $2,\ldots,k$ correspond to even ones by adjoining coordinate one when necessary. Thus only the last character can differ. Fourier inversion, and interchanging the tables if needed, give
+\[
+   c_+(x)-c_-(x)=d\chi(x),\qquad d\in\zz_{>0}.
+\]
+The coefficient is integral by evaluating at a single pattern. There are $m=2^{k-2}$ patterns of either sign. Hence $N\ge dm$. Denote the two collections of $m$ patterns by $P_+$ and $P_-$. We will call each a packet. They are half as large as the oriented packets in the complete-graph problem, since here column signs are free.
+
+\hd{A support bound}
+A nonzero function on a sign cube annihilating all characters of degree $<s$ has support at least $2^s$. Indeed choose one nonzero character coefficient of smallest degree $d$. Summing over the complementary coordinates gives a nonzero multiple of that character on all $2^d$ points.
+
+\hd{The narrow range above the minimum}
+We need the following concrete form of a small trade, where a trade is a signed difference preserving low moments. We include a proof for arbitrary multiplicities. For related trade results see the references at the end.
+\begin{lemma}
+Suppose $k\ge4$ and $N=m+r$ with $0\le r<m/2$. After deleting $r$ identical columns from each table as a multiset, exactly $P_+$ and $P_-$ remain, extended to $h$ rows by the same signed copies of the $k$ base rows.
+\end{lemma}
+Here and below common columns may have arbitrary entries. The description of extra rows applies on the two remaining packets only.
+\pg{5\quad Why additional rows can only copy earlier ones}
+In the range of the lemma $d=1$. At base pattern $x$ let $r_x=\min(c_+(x),c_-(x))$, so that $\sum_x r_x=r$. For an extra row $y$ take the difference of its sums within each pattern
+\[
+     D(x)=\sum_{+\text{ at }x}y-\sum_{-\text{ at }x}y.
+\]
+Extend $D$ to the full cube by oddness. It is odd-valued as an integer since there are $1+2r_x$ entries counted. Put $F=\chi D$. For odd $J$ of size at most $k-3$ the average of $D\chi_J$ vanishes by (2), using $y$ as one of the rows. Even coefficients vanish by oddness. Taking complements shows
+\[
+   F(x)=\sum_{i=1}^k c_i x_i,\qquad
+   c_i\in\zz,\qquad \E|F|\le 1+r/m.
+\]
+Indeed $2c_i$ is a difference of two odd integers. The last bound follows by summing $1+2r_x$ over the $2m$ oriented patterns.
+
+If some $|c_i|\ge2$, conditioning on its sign and using convexity gives $\E|F|\ge2$. If at least three coefficients are nonzero and all have modulus one, conditioning on any three gives $\E|F|\ge3/2$. The number of unit coefficients must be odd. Thus $F=\pm x_i$.
+
+\hd{Simultaneous lifting}
+At every pattern with $r_x=0$ all extra rows therefore have the prescribed signs. Subtract from the full signed difference the pure difference of the two packets with these copies. This subtracted measure annihilates (2) below $k$, since replacing a repeated row by its base row cannot increase the number of distinct odd occurrences.
+
+The residual is supported over $r_x>0$, on at most $\sum_{r_x>0}(2r_x+2)\le4r$ full types. With the first row fixed positive, it annihilates every ordinary character of degree at most $k-2$. The support bound requires at least $2^{k-1}=2m$ points if it is nonzero, contradicting $4r<2m$. This proves the lemma.
+\pg{6\quad Why the tasks have different thresholds}
+At $N=m$ the two packets are exchanged by flipping the signs of a whole row group, meaning a base row together with all its signed copies. Thus the tables are switching isomorphic. This also holds at $k=2,N=1$.
+
+For the cycle vector assume $N<m+a$. The only new case is $0\le r<a$ and $k\ge4$, so $r<m/2$ and the lemma applies. Prescribe a simple cycle's row order, which column slots are common, and the distinct common columns used there. Sum the cycle signs over injective choices of packet columns for the other slots.
+
+\boxline{Flipping any one row group switches the packet family and gives a bijection of these choices, allowing column reorientations. The change in a sign equals $(-1)^{e_i}$ where $e_i$ is the number of common edges incident with group $i$. Each row has even cycle degree, so packet and common incidences have the same parity there.}
+
+A difference requires all $k$ values $e_i$ to be odd. Yet at most $2r<k$ common incidences are available. Thus every length has the same negative count.
+
+A cycle of length $2\ell$ uses only $\ell$ rows. The data for that row subset determine its projected columns up to sign and consequently all its cycle counts. This supplies the additional upper bound $k\le\ell$ in the sense that one need never read more than $\ell$ rows. The stronger bound at length ten is proved on page 19.
+
+\hd{Sharpness for the first two tasks}
+Use the two packets, $h-k$ extra copies of row one, and $r=N-m$ all-positive common columns. They agree below order $k$ and the projected column counts differ. If $r\ge1$ and $k\ge4$, the number of pairs of proportional columns differs by $r$ since just the positive packet contains the constant column. Proportional row pairs agree in number since distinct base rows are orthogonal on each packet. Adding the two pair counts is invariant even under side exchange. At $k=2$ compare the all-positive table and a table with just one minus sign.
+\pg{7\quad The first cycle count that can change}
+Use the construction of page 6, $r=N-m$, and write $\dd$ for the first table minus the second. When $r\ge a$, the first difference for $k\ge4$ is
+\[
+ \boxed{\dd b_{2k}=(-1)^a (k-1)!(a-1)!\,m\,
+                \fall r a\,(h-k+1).}                            \tag{3}
+\]
+The falling factorial counts ordered choices of distinct objects. Shorter cycles omit a group and agree. At length $2k$, one row per group is necessary, giving $h-k+1$ choices. Fix a cyclic row order and label its $k$ gaps. A column in gap $i$ contributes the product of its two endpoint signs.
+
+To sum over distinct column labels, identify slots in blocks of a partition and weight each block of size $s$ by $c_s=(-1)^{s-1}(s-1)!$. This inversion follows by summing permutation signs inside each class of equal labels. A class of size $>1$ has sum zero.
+
+Each block yields $M_I$ for the odd boundary $I$ of its slots. A proper nonempty block has nonempty boundary, and yields $r$ unless the boundary is all rows. Only the two alternating sets $B,B^c$ have full boundary, with value $q=r\pm m$. For a fixed full-boundary block the partitions of the other $a$ slots contribute $\fall r a$ at $q=r$. Counting both choices and the change when both are present, the part depending on $q$ is, up to a constant,
+\[
+        2c_a q\fall r a+c_a^2(q-r)^2.
+\]
+The square cancels. Multiply $4c_a m\fall r a$ by $(k-1)!/2$ for cyclic orders, then by $-1/2$ to pass from signed to negative counts. This proves (3) and sharpness for the full vector. At $k=2$ one negative edge already changes $b_4$.
+
+\boxline{At $k=h=4$ and $N=6$, formula (3) gives $48$. Here the difference occurs on eight-cycles of a bipartite graph. In the earlier thirteen-spin complete graph, a difference of $48$ occurs on six-cycles.}
+\pg{8\quad A small adaptive list of moments}
+The column threshold admits a direct reconstruction using at most $(h-1)N$ adaptive queries of exact individual moments. This statement counts moment values. Page 22 treats obtaining them from spin measurements.
+
+Fix row one positive and process the other rows one by one. Suppose the distinct prefix patterns are $x_1,\ldots,x_t$, with known multiplicities, and let $d=\lfloor\log_2 t\rfloor$. The restrictions of the characters of degree at most $d$ span all functions on these $t$ points. Otherwise a nonzero signed measure on them annihilates these characters, requiring support $2^{d+1}>t$ by page 4.
+
+Choose $t$ independent restrictions. If $y$ is the next row and $u_j$ is its unknown sum on prefix $x_j$, request for each chosen character the value
+\[
+         \sum_{j=1}^t \chi_I(x_j) u_j.
+\]
+This is one moment with the new row adjoined, adding row one if the order would be odd. Solve the nonsingular linear system for $u_j$. Each current multiplicity $n_j$ splits into $(n_j+u_j)/2$ and $(n_j-u_j)/2$. Discard empty children. At most $N$ moments were required, of even order at most
+\[
+        2+2\lfloor\log_4 N\rfloor,
+\]
+also bounded by the largest even integer at most $h$. This is exactly the column threshold.
+
+\hd{Finding the basis}
+Start with the constant vector. At each degree multiply the retained vectors pointwise by each coordinate vector and retain an independent spanning subfamily of the previous and new vectors. By induction this spans the restriction space through the new degree and all retained vectors are characters. At most $t$ are kept at any step. Thus choosing the queries does not require listing all subsets of the row set.
+
+\boxline{The Kronecker delta from the character inner product removes all but the desired coefficients. Selecting a basis from these characters then reduces the number of required exact moments. These are the two steps originally proposed by Shibahara.}
+\pg{9\quad Presence of both signs}
+In the square case $n\ge3$, the following statements are equivalent.
+\begin{enumerate}
+\item Every Hamilton cycle has the same sign.
+\item Every rectangle is positive.
+\item $|M_{\{i,j\}}|=n$ for every pair of rows.
+\item The table has the form $T_{ij}=s_i t_j$.
+\end{enumerate}
+
+To prove the first implication choose two row and two column vertices. Join the row pair by a path using one spare column. Join the column pair by a path through all vertices still unused, alternating sides. The two ways of completing these paths using a matching on the original four vertices give Hamilton cycles whose product of signs is the rectangle sign.
+
+For a fixed row pair, every rectangle on it is positive precisely when the two rows are proportional. This proves the next two equivalences. In a table $s_i t_j$, every vertex sign on a cycle occurs twice, so the common sign is positive. Thus one-spin data, which are constant across tables by (1), fail to decide presence, and two-spin data suffice.
+
+\boxline{Under independent uniform edge signs, the probability of missing one of the two signs among Hamilton cycles is $2^{-(n-1)^2}$. There are $2^{2n-1}$ distinct factorizable tables, since simultaneous negation of both factors is the only redundancy.}
+
+\hd{Other lengths and the scope of the result}
+For $3\le\ell\le\min(h,N)$, restrict a negative rectangle to any surrounding $K_{\ell,\ell}$ and apply the same argument. Thus the corresponding exceptional probability for a fixed length is $2^{-(h-1)(N-1)}$. At length four, the existence of a positive rectangle is automatic if one side has at least three vertices, by comparing two of three equal-or-opposite sign products on a pair. The sole $K_{2,2}$ cycle has just one sign.
+
+This is a fixed-support, independent-sign specialization of the question of both Hamilton signs in Zaslavsky's Conjecture 6.1. The model has a specified probability law. No statement about all exceptional host graphs is needed.
+\pg{10\quad Forcing a difference at an individual length}
+We next prove sharpness for every individual count. The proof uses a Fourier coefficient in the \emph{common edge signs}. Fix $k=2a\ge4$, $k\le\ell\le\min(h,N)$ and $N=m+r$, $r\ge a$.
+
+Rows are of $k$ types on the packet. Type $H$ is coordinate one, fixed at $+1$, and $X$ is a second type. The other $2b$ types, $b=a-1$, form $b$ pairs. Start with one row of each type and put every extra row in type $H$. In the $r$ common columns all $hr$ signs are freely variable, including at rows of the same packet type.
+
+Choose integers
+\[
+     a\le q\le m,\qquad a\le y\le r,\qquad q+y=\ell .
+\]
+Here $q$ columns of the cycle come from the packet and $y$ are common. Specify two distinct row endpoints for each of $y$ particular common columns. Multiply their $2y$ entries together as a character in the common signs. A simple cycle has precisely this character if it uses exactly those common columns with exactly their specified endpoints.
+
+\hd{Prescribed paths}
+Use one common column for each of the $b$ pairs, and the remaining $y-b$ for a path from a row of type $H$ to $X$, all internal rows of type $H$. This occupies $y+a$ physical rows. The $z=q-a$ other rows of a contributing cycle are isolated copies of $H$ in the prescribed forest. There are enough rows since $h\ge\ell$.
+
+Orient the marked path toward $X$. After contraction, there are $b$ items of type $P$ (the pairs), $z$ items of type $H$, and the marked path. Every completion is read just once by starting along the marked path. For a fixed set of rows, each binary word with $b$ letters $P$ and $z$ letters $H$ has
+\[
+                        2^b b!\,z!
+\]
+labellings and orientations. The $q$ gaps between items take distinct packet columns. This is a Fourier coefficient of the signed sum. Multiply it by $-1/2$ for the negative count.
+\pg{11\quad A Hahn polynomial in the remaining length}
+Start the word after the endpoint $X$ and end at the starting endpoint $H$. Each gap involving a nonconstant type contributes its character in the packet columns. Every nonconstant type occurs exactly once among the gap endpoints. The product over the nontrivial gaps is the packet parity. Any nonempty proper subset gives a nontrivial, non-parity character and sums to zero over the packet.
+
+Let $j$ count runs of $H$ followed by $P$, equivalently transitions $HP$ inside the word. The number of nontrivial gaps is $t=a+j$. Indeed the $b$ pairs of types supply $2b$ incidences, plus one at $X$, and $b-j$ gaps have a nonconstant endpoint on both sides. The number of words is $\binom b j\binom z j$, by choosing the $j$ positive gaps before the $b$ letters $P$ and distributing the $H$'s there and in the final gap.
+
+In the partition inversion of page 7 on the $t$ nontrivial gaps only the single block survives. Assign unused packet columns freely to all other gaps. The signed difference per word, before the labelling factor, is
+\[
+          2m(-1)^{t-1}(t-1)!\,(m-t)!/(m-q)! .              \tag{4}
+\]
+Write $M=m-a$. Summing over words gives
+\[
+   \frac{2m(-1)^b b!M!}{(m-q)!}\ T_z,\qquad
+   T_z=\sum_{j=0}^b A_j\binom z j,\qquad
+   A_j=(-1)^j\binom b j\frac{\fall{b+j}j}{\fall M j}.       \tag{5}
+\]
+Here $T_z=Q_b(z;0,0,M)$ is the Hahn polynomial for the uniform grid. In particular $T_0=1$. Formula (4) also holds if the packet is enlarged by any number of copies of the full set of oriented base patterns with first coordinate positive. In that case replace the factorials involving $m$ by the enlarged size, keeping the original $2m$ in the numerator. All proper nonconstant sums remain zero.
+\pg{12\quad Two adjacent values cannot both vanish}
+The difference equation of the Hahn polynomial in (5) is
+\[
+\begin{split}
+ (z+1)(M-z)(T_{z+1}-T_z)&+z(M+1-z)(T_{z-1}-T_z)\\
+                         &=-b(b+1)T_z .
+\end{split}\tag{6}
+\]
+For a direct check, the operator on the left sends $\binom zj$ to
+\[
+        -j(j+1)\binom zj+j(M+1-j)\binom z{j-1}.
+\]
+Substituting $A_{j+1}/A_j=-(b-j)(b+j+1)/((j+1)(M-j))$ proves (6). Two consecutive zeros on $0,\ldots,M$ propagate back to $T_0$, a contradiction. In particular $T_M\ne0$ by the endpoint equation. In fact $T_M=(-1)^b$ by the $b$th finite difference of $\binom{b+j}b$.
+
+\hd{The free choice of $q$}
+The feasible values form the interval
+\[
+             \max(a,\ell-r)\le q\le\min(m,\ell-a).
+\]
+For $r>a$ either an endpoint $q=a,m$ is feasible or there are at least two consecutive values. Thus (5) supplies a nonzero coefficient for some $q$. A nonzero Walsh coefficient guarantees a choice of common signs giving a difference, while all moments below $k$ remain equal.
+
+When $r=a$, exactly one value $q=\ell-a$ is possible. For $a=2$ one has $M=2$ and $T_z=1-z$. Its zero at $z=1$ corresponds to $\ell=5,N=6$. The universal cancellation is established on page 19.
+
+\boxline{For $a\ge3$ the polynomial can also vanish. For example at $a=4$, $M=60$ and $T_{30}=0$. To avoid a false exception it is essential to allow a second repeated row type. We give an explicit change of one row.}
+\pg{13\quad Replacing one isolated row}
+Take $r=a\ge3$ and $1\le z\le M$. In the prescribed forest of page 10 there is an $H$--$X$ pair and $b$ other pairs. Replace just one additional row of type $H$ by a second row of type $X$, keeping the same prescribed common endpoints. Cycles avoiding the new row have coefficient zero if $T_z=0$. In those using it we have $b$ letters $P$, $z-1$ ordinary $H$'s and one marked letter, now of type $X$.
+
+Sum over words and choices of the marked position among the $z$ letters that were $H$. The labelling factor is now $2^b b!(z-1)!$ per choice of the additional rows. Normalize the sum by the prefactor in (5). Denote the answer by $U_z$.
+
+\begin{lemma}
+When $a\ge3$, $T_z=0$ implies $U_z\ne0$. For example $a=4$ and $z=30$ give $U_{30}=-992/16815$.
+\end{lemma}
+
+\hd{Which slots can now be identified?}
+Call the gaps touching a $P$ compulsory. Write $c$ for their number. Every one contains at least one coordinate appearing nowhere else. Hence all $c$ belong to the same block in a contributing partition of the nontrivial slots. Let $l$ count other gaps with an odd number of incidences of type $X$. Then $0\le l\le3$. All remaining gaps carry the trivial character. As each of the $2b$ paired coordinates occurs once and $X$ occurs three times, the total product is still parity.
+
+In addition to the one-block term, two of the $l$ remaining nontrivial gaps can now form a separate block with character one. This yields the following signed difference per word, with $s=c+l$:
+\[
+ \frac{2m(m-s)!}{(m-q)!}\!
+ \left((-1)^{s-1}(s-1)!
+   -\binom l2 m(-1)^{s-3}(s-3)!\right).                     \tag{7}
+\]
+Omit the second term if $l<2$. There are no other possibilities since $l\le3$.
+\pg{14\quad The integral that counts identifications}
+We give the algebra of the marked sum, including a certificate using a quadratic polynomial on page 17. Introduce
+\[
+ y=-\frac{x}{1-x},\qquad
+ \mathcal I(g)=-m!\int_0^1 \frac{(1-x)^m}{x}\,g(y)\,dx.
+\]
+Here $y$ is a formal weight, unrelated to the earlier count of common columns. For $1\le s\le m$ the beta integral gives
+\[
+              \mathcal I(y^s)=(-1)^{s-1}(s-1)!(m-s)! .
+\]
+Use a separate variable $Y$ for the $l$ optional gaps. On the monomial $y^cY^l$ apply
+\[
+ \mathcal A(g)=\left.
+        \left(g-\frac{(1-y)^2}{2(m-1)}
+                   \frac{\partial^2 g}{\partial Y^2}\right)\right|_{Y=y}.
+\]
+Indeed
+\[
+ \mathcal I\big((1-y)^2 y^{s-2}\big)
+       =m(m-1)(-1)^{s-3}(s-3)!(m-s)! .
+\]
+Thus $\mathcal I\mathcal A$ gives exactly (7) after restoring the factor $2m/(m-q)!$. These integrations are applied to fixed polynomial coefficients, of degree at most $m$.
+
+\hd{Generating the words}
+Use $w$ for the number of isolated letters including the marked one, and $t=w/(1-w)$. The $b$ ordered letters $P$ leave one leading space, $b-1$ interior spaces and one trailing space. A space of size zero has a single gap. For an unmarked space of arbitrary size the corresponding series are
+\[
+       L=y(1+Yt),\qquad V=y(1+yt),\qquad D=y/(1-w).
+\]
+For example, a positive leading space begins after the original $X$. Its first gap has only $X$ and $H$, and the last touches $P$. A positive interior space has a compulsory gap at each end. The trailing space ends at the original $H$.
+\pg{15\quad Summing the possible positions of the mark}
+For a space containing the mark the three series become
+\[
+\begin{aligned}
+ L_*&=yw(1+Yt)(1+Y^2t),\\
+ V_*&=y^2w(1+Yt)^2,\\
+ D_*&=yYt(1+Yt).
+\end{aligned}
+\]
+In an interior space the mark has an optional incident gap on either side exactly when that side contains further isolated letters. In the trailing space its right side always gives one optional gap. For the leading space the possibilities are
+\[
+ yw + y(Y+Y^2)\frac{w^2}{1-w}
+                  +yY^3\frac{w^3}{(1-w)^2}.
+\]
+If the mark is first, the adjacent $X$'s cancel on their shared gap. If the mark is last, a positive number of ordinary letters before it gives two optional gaps. If the mark is strictly inside, all three survive.
+
+Consequently the generating function before the integral is
+\[
+       G=L_* V^{b-1}D+(b-1)LV_*V^{b-2}D+LV^{b-1}D_*.
+\]
+Direct differentiation gives
+\[
+\begin{aligned}
+ \mathcal A(G)
+  =\frac{w y^a}{1-w}\bigg\{&
+       (1+yt)^b(1+b y+a t y^2)\\
+       &-\frac{3t(1-y)^2}{m-1}(1+yt)^{b-1}(1+a t y)\bigg\}.
+\end{aligned}\tag{8}
+\]
+
+\boxline{The mark is summed over all eligible positions. The chosen physical row is fixed. Thus the test uses one more copy of a single type, with no assumption of a chosen cyclic order in the actual graph.}
+
+For comparison, without the mark we get $y^a(1+yt)^b/(1-w)$ at $Y=y$. Applying $\mathcal I$ to its coefficient of $w^z$ and dividing by $(-1)^b b! M!$ reproduces (5).
+\pg{16\quad A finite binomial sum for the change}
+Use $\mathcal I(y^a)=(-1)^b b!M!$. In (8) we need three ratios to $\mathcal I(y^{a+j})$. For $0\le j\le b$ they are
+\[
+\begin{array}{ll}
+ \text{additional factor}&\text{ratio}\\[2pt]
+ y&-(a+j)/(M-j)\\
+ y^2&(a+j)(a+j+1)/((M-j)(M-j-1))\\
+ (1-y)^2&m(m-1)/((M-j)(M-j-1)).
+\end{array}
+\]
+These all follow from page 14. Now
+\[
+ [v^j](1+v)^{b-1}(1+a v)=(j+1)\binom b j,\qquad
+ [w^z]\,t^{j+1}=\binom{z-1}j .
+\]
+The factors with one extra $t$ use $\binom{z-1}{j+1}=(z-1-j)\binom{z-1}j/(j+1)$. Thus
+\[
+ \begin{aligned}
+ U_z&=\sum_{j=0}^b A_j\binom{z-1}j\,D_j,\\
+ D_j&=1-\frac{b(a+j)}{M-j}\\
+  &\quad+\frac{z-1-j}{(M-j)(M-j-1)}
+       \left(\frac{a(a+j)(a+j+1)}{j+1}-3m\right).
+ \end{aligned}                                                  \tag{9}
+\]
+All denominators are nonzero since $M=4^{a-1}-a$ and $a\ge3$.
+
+\hd{Target of the summation}
+With $t_j=A_j\binom z j$, this says $zU_z=\sum_j t_j(z-j)D_j$. We will replace $(z-j)D_j$ by a linear polynomial in $j$ inside this sum. Its slope has fixed sign. Since
+\[
+             \sum_{j=0}^b j t_j=z(T_z-T_{z-1}),
+\]
+at a root of $T_z$ only a nonzero multiple of the adjacent value will remain.
+\pg{17\quad A quadratic telescoping certificate}
+Define the following negative number and quadratic polynomial:
+\[
+\begin{split}
+ B&=-\frac{(M-ab)(m-4)+2(z-1)((a-3)M+ab)}
+               {(M-a)(M+1-a)(m-1)},\\
+ P_0&=-za,\qquad
+ P_M=\frac{(z-M)m\{a(m-1)-3M\}}{(M-a)(m-1)},\\
+ P(j)&=P_0+\frac{j}{M}(P_M-P_0)+Bj(j-M).
+\end{split}
+\]
+Here $m=M+a=4^{a-1}>a^2$ for $a\ge3$, so $M>ab$. Use
+\[
+ c_j=\frac{jP(j)}{M-j},\qquad
+ R_j=-\frac{(b-j)(a+j)(z-j)}{(j+1)^2(M-j)},\qquad
+ W_j=(z-j)D_j-R_jc_{j+1}+c_j.
+\]
+Direct polynomial arithmetic gives
+\[
+                 W_j=W_0+(M-z+1)B\,j .                     \tag{10}
+\]
+For verification, multiply $W_j$ by $(j+1)(M-j)(M-j-1)$. The three terms then have numerators
+\[
+\begin{aligned}
+ (z-j)\Big(& (j+1)(M-j-1)(M-j-b(a+j))\\
+           &+(z-j-1)(a(a+j)(a+j+1)-3m(j+1))\Big),\\
+         &(b-j)(a+j)(z-j)P(j+1),\\
+         &j(j+1)(M-j-1)P(j).
+\end{aligned}
+\]
+The sum vanishes at $j=-1,M-1,M$, using $P_0,P_M,B$. The fifth-degree terms cancel. The fourth-degree coefficient is $(M-z+1)B$, proving (10). A separate calculation over the polynomial ring with integer coefficients is included in the verification code.
+\pg{18\quad Removing all accidental zeros}
+We have $R_jt_j=t_{j+1}$, including when both sides are zero. Since $c_0=t_{b+1}=0$, summing (10) gives the exact identity
+\[
+ \boxed{\displaystyle
+ U_z=\frac{W_0}{z} T_z+(M-z+1)B(T_z-T_{z-1}).}              \tag{11}
+\]
+Thus at a zero of $T_z$ we have $U_z=-(M-z+1)B T_{z-1}\ne0$ by (6). This proves the lemma of page 13.
+
+\hd{What this means for a finite graph}
+For example take $k=8$, so $a=4$, $m=64$, and put $N=68$. Fix $\ell=38$ and any $h\ge38$. Then $q=34$ and $z=30$. In (5), the two columns of numbers are
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+$z$&$T_z$&$U_z$\\
+\midrule
+0&$1$&$0$\\
+1&$4/5$&$4/5$\\
+30&$0$&$-992/16815$\\
+60&$-1$&$28/15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The word with one distinguished isolated letter is needed at the central grid point. The dependence on the other $h-\ell$ rows causes no problem. All choices of ordinary isolated rows with the distinguished row included have the same coefficient. Choices omitting it have coefficient zero at this grid point.
+
+\hd{From a coefficient to a pair of tables}
+For every case considered here the Fourier character is a product of specified entries of the freely chosen common columns. If its coefficient in $\dd b_{2\ell}$ is nonzero, averaging $\dd b_{2\ell}$ against the character gives a nonzero number. At least one actual sign assignment then has unequal counts. One may also fix signs successively, maintaining a nonzero conditional average. This is a finite existence proof and does not assert that computing the conditional averages is efficient.
+\pg{19\quad Six columns force the ten-cycle exception}
+It suffices to compare any five selected rows, since every ten-cycle uses exactly five. If two such tables agree on pair moments, they agree on all even moments or they first differ at $k=4$. In the latter case $m=4$, $N=6$, $d=1$, $r=2$. Page 5 still gives an odd-valued integral linear form $F$ with $\E|F|\le3/2$. Its only possibilities are a signed coordinate or the sum of three signed coordinates. A coefficient of modulus at least two would violate the bound. An even number of unit coefficients would give even values.
+
+\hd{One coordinate}
+For each base pattern, its total multiplicity difference and the signed sum difference in the extra row determine the two individual multiplicity differences with extra sign $+$ and $-$. Thus the full difference consists of the two packets with a signed duplicate row. There are two arbitrary common columns. Switch rows and reorient columns to use the notation of page 10.
+
+Any differing contribution requires at least one common incidence per group. Hence both common columns must be used with four endpoints in four distinct groups. For each possible character these columns prescribe a matching on the four groups, including one of the two physical copies of the repeated group. The remaining copy is the isolated letter. Formula (5), with $b=1,M=2,z=1$, gives zero. Every Fourier coefficient vanishes, proving equality for all common signs.
+
+\hd{Three coordinates}
+Here $\E|F|=3/2$, so equality holds in $|D(x)|\le1+2r_x$ at every pattern. The two full tables share no oriented columns, since any common column gives strict inequality. Flip the base coordinate omitted by $F$ and reorient to the anchor if needed. This changes the sign of the full difference. Indeed the differences of counts with extra entry $u=\pm1$ are
+\[
+                  \tfrac12\chi(x)(1+u F(x)).
+\]
+This expression is invariant under simultaneous negation of $x,u$. Because the two supports are disjoint, this switching interchanges the tables. Their counts agree.
+
+Finally a single negative edge versus all positive signs always changes $b_{2\ell}$ and leaves one-row data unchanged. This proves order two in the exceptional case and finishes the individual-length proof.
+\pg{20\quad Explicit Hamilton witnesses for every size}
+Take $h=N=n=m+r$, $r\ge a$, $k=2a\ge4$. Use the packets with one row of each type and all extra rows of type $H$. Give every common entry sign $+1$. Put $B=2a-1$ and $p=n-B$. Define
+\[
+       R_B(r)=\frac{2}{B}\fall r B
+           +\sum_{v=1}^{a-1}(v-1)!\binom{B-1}{2v-1}
+                                   \fall r{B-v}.
+\]
+Then this single explicit pair always works:
+\[
+        \boxed{\dd b_{2n}=-\frac{m}{2}(p-1)!\,p!\,B!\,R_B(r)<0.} \tag{12}
+\]
+The last summand is positive. The argument still holds with an enlarged packet as on page 11, using $p=n-B$ and the actual number $r$ of remaining constant columns. The contrast multiplier $m$ is unchanged.
+
+\hd{Grouping the rows by runs}
+Place the $p$ labelled $H$ rows around an oriented circle, marking a fixed one as start. The $B$ singleton rows lie in $d$ nonempty runs in the $p$ gaps. There are $(p-1)!\,B!$ choices of orders for a given run-length specification. After accounting for both orientations divide by two.
+
+Classify each column slot incident to a singleton as packet or common. A difference requires exactly one incident slot of each kind at each singleton by the row-switch argument of page 6. Thus the two kinds alternate on each run. Let $t$ and $u$ be the respective slot counts, so $t+u=B+d$.
+The only nonzero packet difference requires identifying all $t$ slots as one block in the inversion. Choose distinct labels for the $u$ common slots and then assign all $p-d$ remaining slots freely. This gives signed difference
+\[
+              2m(-1)^{t-1}(t-1)!\,\fall r u\,(p-d)!.
+\]
+Terms requiring too many labels vanish. In particular $t\le B\le m$, and $u>r$ is handled by the falling factorial.
+\pg{21\quad The alternating sum has positive coefficients}
+Write $v=B-u$, the number of common slots between two singletons. Then $t=d+v$. For a nonempty run, count singleton rows by $x$ and internal common slots by $y$. The two alternating choices give
+\[
+ H(x,y)=\frac{2x+(1+y)x^2}{1-yx^2},\qquad
+ 1+H(x,y)=\frac{(1+x)^2}{1-yx^2}.
+\]
+Indeed a run of $2s+1$ rows has $s$ internal slots of each kind. A run of $2s+2$ has either $s$ or $s+1$ internal common slots. Choose the $d$ nonempty runs in $\binom p d$ ways. Since $\binom p d(p-d)!=p!/d!$, the coefficient of $\fall r{B-v}$ left in (12) is
+\[
+ [x^B y^v]\sum_{d\ge1}
+        \frac{(-1)^{d+v-1}(d+v-1)!}{d!}H(x,y)^d .
+\]
+This unrestricted sum is valid because $p\ge B$ when $a\ge2$ and $m+r\ge4^{a-1}+a$.
+
+At $v=0$ we get $[x^B]\log(1+H(x,0))=2/B$, since $B$ is odd. At $v\ge1$ the answer is
+\[
+\begin{aligned}
+ &(-1)^{v-1}(v-1)![x^B y^v](1+H)^{-v}\\
+ &\qquad=-(v-1)![x^{B-2v}](1+x)^{-2v}\\
+ &\qquad=(v-1)!\binom{B-1}{2v-1}.
+\end{aligned}
+\]
+No $v>(B-1)/2$ contributes. The factors for cyclic row order and for conversion to negative counts give exactly (12).
+
+\boxline{At $a=2,n=6$, $B=p=3$ and $R_3(2)=4$. Hence $\dd b_{12}=-576$ with no search over common signs. The same tables give $+144$ at length eight and zero at length ten.}
+\pg{22\quad How many preparations are needed?}
+A \emph{use} of the device supplies a fresh unobserved block of column spins with the uniform product diagonal in $Z$. One can interact with it through the bipartite coupling of page 2 and measure the row spins. Allow arbitrary row inputs and reference systems, choices of the time, and adaptive operations across uses. There is no direct control or readout of individual columns. The row-field vector is constant during one use. We count independent preparations, with no runtime bound on processing the outcomes.
+
+\begin{theorem}
+For each of the four tasks of Theorem 2, let $K$ be its exact order, and $s_*$ the least number of uses sufficient for success probability at least $2/3$ on every table. There are absolute constants $0<c<C$ such that
+\[
+      \boxed{\left(\frac{cN}{K^2}\right)^K\le s_*
+         \le\left(\frac{CN}{K^2}\right)^K\log(2h).}           \tag{13}
+\]
+The upper bound uses just one fixed input, time and measurement setting repeated independently. It measures every row in the $Y$ basis. Only correlations up to order $K$ from the resulting records are required.
+\end{theorem}
+
+For $K_{n,n}$ and the Hamilton count, $K=\log_2 n+O(1)$, so with natural logarithms
+\[
+     \log s_*=\frac{(\log n)^2-2\log n\,\log\log n}{\log 2}
+                     +O(\log n).                             \tag{14}
+\]
+The same asymptotic holds for the whole vector and both reconstruction tasks.
+
+\boxline{A need for just logarithmically many spins in a correlation can coexist with a need for more than any polynomial number of preparations. The two-type example of the earlier paper admits a constant advantage at a special time. The lower bound here concerns the worst case, and allows all times.}
+\pg{23\quad A single measurement setting suffices}
+Use $+X$ inputs and $2\tau=1/(4\sqrt N)$. By the column threshold, $N\ge2^{K-2}$ implies $K\le 2\sqrt N$ for the allowed even $K$. Thus the arguments of all needed cosines are at most $1/2$ in modulus.
+
+For $I$ of even size $j>0$ let $f_I$ be as on page 2 and put
+\[
+ L_I(s)=\sum_{\substack{J\subseteq I\\ |J|\ {\rm even}}}
+                    \wh f_I(J) M_J\chi_J(s).
+\]
+From (1) and $Y\ket{s}=\ii s\ket{-s}$ for a single sign, we have
+\[
+     \bk{Y_I}=(-1)^{j/2}\E_s \chi_I(s)\exp L_I(s).
+\]
+When all lower moments are known, regard this expression as a function of a real variable $M_I$. Its derivative has fixed sign and magnitude at least
+\[
+     |\wh f_I(I)|\,\E_s\exp L_I(s)
+         \ \ge\ |\wh f_I(I)|\,\exp(N\wh f_I(\varnothing)).
+\]
+The last step is Jensen's inequality. For $|u|\le1/2$, $\log\cos u\ge-u^2$. Hence $N\wh f_I(\varnothing)\ge-j/16$.
+
+The coefficient of $u^{2l-1}$ in $\tan u$ is at least $3^{1-l}$ by induction from $y'=1+y^2$ and $(l-1)/(2l-1)\ge1/3$ for $l\ge2$. Keeping only the degree $j$ term in $-\log\cos u$ gives
+\[
+ |\wh f_I(I)|\ge 3^{1-j/2}(j-1)!(4\sqrt N)^{-j}.
+\]
+Thus the expectation separates consecutive integer values of $M_I$ by at least $(c_0 j/\sqrt N)^j$ for an absolute $c_0>0$.
+\pg{24\quad From samples to integer data}
+Decrease $c_0$ if necessary so that $(c_0 j/\sqrt N)^j$ is decreasing on $1\le j\le2\sqrt N$. Put $\eta=(c_0 K/\sqrt N)^K$. Each complete $Y$ measurement gives one $\pm1$ product for every $I$. Across independent uses a fixed product has independent samples. Its average deviates by at least $\eta/3$ with probability at most $2\exp(-s\eta^2/18)$ in $s$ uses, by the bounded-variable exponential estimate.
+
+At most $(2h)^K$ products are needed. Taking a union bound and rounding successively to the closest allowed expectation recovers every moment in (2) with probability at least $2/3$ in
+\[
+                   O(\eta^{-2}K\log(2h))
+\]
+uses. The factor $K$ is absorbed into a constant to the power $K$. This proves the upper bound. A finite search over compatible tables suffices for any task whose order is $K$. The proof makes no claim of fast enumeration for a cycle count.
+
+\hd{A classical lower bound on quantum readout}
+Even giving the observer the exact vector of integer fields
+\[
+                     S=T\epsilon,\qquad
+       \epsilon\ \text{uniform on }\{-1,1\}^N,                 \tag{15}
+\]
+independently in each use does not remove the worst-case cost. Indeed, conditional on the diagonal signs of the columns, time evolution applies the known rotation $\exp(\ii\tau\sum_i S_i Z_i)$ to the rows. Tracing the columns averages over those signs, also for arbitrary entanglement with a reference. All row operations can therefore be simulated from the samples (15).
+
+\boxline{It suffices to find two tables with different answers whose laws in (15) are very close. Measuring every block spin independently would change the information available. Such access is outside this experiment.}
+\pg{25\quad A pair that remains hard at all times}
+We may assume $N$ sufficiently large, since the remaining finitely many $N$ are covered by decreasing $c$ in (13). Take $k=K$ if $N\ge 4\cdot 2^{K-2}$ and $k=K-2$ otherwise. Then $k=2a\ge2$, $m=2^{k-2}\le N/4$. For $k\ge4$ put $d=1$ and for $k=2$ put $d=2$. Choose the largest $n=(2L+d)m\le3N/4$, $L$ a nonnegative integer. For $k=2$ take $N\ge8$. We have
+\[
+              N/4<n\le3N/4,\qquad L\ge1,\qquad r=N-n>a.
+\]
+In the first $n$ columns use $L$ copies of the full set of $2m$ anchored patterns and $d$ copies of $P_+$ or of $P_-$. On this part, extend extra rows as copies of the first. The remaining $r$ columns are common.
+
+\hd{Why the answers differ}
+For the individual count use pages 10--12 with packet size $n$, contrast $2dm$ in (4), and $M=n-a$. The proof uses only the zero sums of proper nonconstant characters and the contrast of the full parity. Thus $r>a$ provides the needed choice of common columns. For $k=2$ the single nonconstant row occurs once on the packet gaps in the prescribed construction. Its character sum differs by $2d$, with all other gaps trivial, so the same conclusion holds directly. For the other three tasks use a difference at length $2k$, which also implies distinct switching classes and column multisets.
+
+\hd{The remaining random vector}
+The field law on $h$ rows is obtained by duplicating entries of the first $k$ fields on the first $n$ columns, then adding an independent common vector. Both operations can be simulated without knowledge of the choice of sign. It therefore suffices to bound the distance for the first $k$ rows on the $n$ columns. The choice $d=2$ at $k=2$ is necessary here to align lattice cosets in this construction.
+\pg{26\quad Locating all the peaks of the characteristic function}
+On the core of page 25 let $v_j\in\{\pm1\}^k$ be the columns. For either choice of packet write $S=\sum_j v_j\epsilon_j$, $p_\pm(s)=\Prob_\pm(S=s)$ and
+\[
+ C_\pm(u)=\prod_{j=1}^{n}\cos(u\cdot v_j),\qquad
+ \Sigma_\pm=\sum_{j=1}^n v_j v_j^\top=nI+O(1).
+\]
+Here and below constants are absolute, and $k=O(\log n)$. For $k\ge4$ the error is zero. For $k=2$ the off-diagonal entries are $\pm2$.
+
+On the torus $\R^k/(2\pi\zz)^k$ put
+\[
+ \Lambda=\left\{\lambda:\lambda_i\in(\pi/2)\zz,\
+                           \sum_i\lambda_i\in\pi\zz\right\}.
+\]
+Its $4^k/2$ points are the simultaneous peaks of $|C_\pm|$. Indeed all patterns with first entry positive occur. For these patterns one has
+\[
+  \sum_{v:\,v_1=1}\sin^2(u\cdot v)
+           =m\left(1-\prod_i\cos(2u_i)\right)
+           \ \ge\ c_1 m\min(1,\operatorname{dist}(u,\Lambda)^2).
+\]
+To see this round to the nearest grid point with step $\pi/2$. An odd sum of grid indices gives a nonpositive product. Otherwise the product is at most $\exp(-2\operatorname{dist}(u,\Lambda)^2)$ by $\cos t\le e^{-t^2/2}$ for $|t|\le\pi/2$.
+
+Under a shift by $\lambda\in\Lambda$, the characteristic function gains the sign $\exp(\ii\lambda\cdot\sum_j v_j)$. The two vector sums agree for $k\ge4$ and differ by $(0,4)$ for $k=2$. Thus the signs agree. At points $s$ in either support the integrand $e^{-\ii u\cdot s}C_\pm(u)$ is invariant under these shifts for both laws. This also holds for complex $u$.
+\pg{27\quad A relative estimate on the central lattice}
+Fix large absolute $A$, and consider any support point with $\|s\|\le A\sqrt{nk\log n}$. In Fourier inversion shift the integration variable to $\xi=u-\ii s/n$. This is valid by periodicity and analyticity in each coordinate. Let $R=B\sqrt{k\log n/n}$ with $B$ a sufficiently large absolute constant. For each column $|v_j\cdot s/n|\le\sqrt{k}\|s\|/n=o(1)$. Use
+\[
+ |\cos(a-\ii b)|^2=\cosh^2 b-\sin^2 a
+         \le\exp\{b^2-\sin^2 a/\cosh^2 b\}.
+\]
+Since $Lm\ge n/4$, page 26 bounds the shifted integrand in modulus by
+\[
+ \exp\{-\|s\|^2/(2n)+o(1)
+            -c_2n\min(1,\operatorname{dist}(u,\Lambda)^2)\}.
+\]
+Here $o(1)$ includes the covariance error $O(\|s\|^2/n^2)$. Outside the $R$-balls the normalized integral is therefore at most $n^{-6k}D(s)$, where
+\[
+         D(s)=|\Lambda|(2\pi n)^{-k/2} e^{-\|s\|^2/(2n)}.
+\]
+Indeed it suffices that $c_2 B^2>8$ for large $n$.
+
+The balls are disjoint and identical in contribution, so use the one at zero. Uniformly for $\|u\|\le R$,
+\[
+ \log C_\pm(\xi)=-n\,\xi\cdot\xi/2
+                  +O(\|\xi\|^2+n k^2\|\xi\|^4).
+\]
+Use the analytic branch at zero and the bilinear dot product. The error is $O(k^4\log^2 n/n)=o(1)$. After the phase is included the integrand is
+\[
+          e^{-\|s\|^2/(2n)-n\|u\|^2/2}(1+o(1)).
+\]
+A standard normal vector $G$ in $k$ dimensions satisfies $\E e^{\|G\|^2/4}=2^{k/2}$. Hence truncating the Gaussian to this ball loses a vanishing proportion. In particular $p_\pm(s)=(1+o(1))D(s)$ uniformly.
+\pg{28\quad The first missing moment controls the contrast}
+Within the central ball, the $2mL$ common columns cancel from the difference of the logarithms. In the Taylor series of $\log\cos z$ all degrees below $k$ cancel too, by equality of the even moments. Since this function is analytic on $|z|\le1$ and $\sqrt{k}\|\xi\|\le1/2$ for large $n$, we have
+\[
+        |\log C_+(\xi)-\log C_-(\xi)|
+                       \le C_1 dm(\sqrt k\,\|\xi\|)^k .
+\]
+Integrating the difference of exponentials uses the larger of their two moduli times the log difference, by the integral along the segment joining the logarithms. Page 27 and Gaussian integration therefore give
+\[
+ \frac{|p_+(s)-p_-(s)|}{D(s)}
+ \le 2 n^{-6k}
+     +C_2 dm (k/n)^{k/2}
+             (\|s\|/\sqrt n+C_3\sqrt k)^k .                  \tag{16}
+\]
+Here we extended the nonnegative Gaussian bound to all $u$ and used the triangle inequality in $L^k$, with $(\E\|G\|^k)^{1/k}\le C_3\sqrt k$ by the exponential moment on page 27.
+
+\hd{No loss of a logarithmic factor from the tail}
+The field has $\E e^{t\cdot S}\le e^{n\|t\|^2}$ by $\cosh v\le e^{v^2/2}$ and $\|\Sigma_\pm\|\le2n$. Using an independent standard normal vector gives
+\[
+ \E e^{\|S\|^2/(8n)}
+       =\E_{G,S}e^{G\cdot S/(2\sqrt n)}\le 2^{k/2}.
+\]
+Consequently the probability outside the central lattice region is at most $n^{-6k}$ for $A$ sufficiently large. Also $\E\|S\|^{2k}\le(C_4 nk)^k$, by the degree $k$ term of the exponential. These estimates apply to both choices of sign. It is important to integrate the power of $\|s\|$ in (16) instead of using the maximum over the central region.
+\pg{29\quad A lower bound even with exact field samples}
+Define $H^2=\sum_s(\sqrt{p_+(s)}-\sqrt{p_-(s)})^2$. At central points in either support, page 27 gives $D(s)/2\le p_\pm(s)\le 2D(s)$ for large $n$. Divide the square of the probability difference by $(\sqrt{p_+}+\sqrt{p_-})^2$. Thus we can sum the square of the right side of (16) against a constant times $p_+$. Outside the central region use $p_++p_-$. This yields
+\[
+   H^2\le C_5 n^{-6k}
+       + C_6 (dm)^2(k/n)^k(C_7 k)^k
+       \le (C_8 k^2/n)^k ,
+\]
+because $d\le2$ and $m=2^{k-2}$.
+
+For $s$ independent uses the affinity $\sum\sqrt{p_+p_-}$ is raised to power $s$. The new squared distance is $2-2(1-H^2/2)^s\le sH^2$. By Cauchy--Schwarz the total variation distance is at most $\sqrt{sH^2}$. Correctly returning the respective answers with probability at least $2/3$ requires total variation at least $1/3$. The simulation on page 24 now proves
+\[
+                      s_*\ge(c_3 N/k^2)^k.
+\]
+If $k=K-2$, we have $N<4\cdot2^{K-2}=2^K$. The loss from replacing $k$ by $K$ is at most a constant to power $K$, since $(N/K^2)^2\le4^K$. This proves (13). The finite range excluded from the estimates has bounded $K$ and $N$. Each task has two possible answers already by the single-edge example, giving $s_*\ge1$ there.
+
+\boxline{For (14) use $K=\log_2 n+O(1)$ in $K(\log n-2\log K)+O(K+\log\log(2n))$. The use of both upper and lower bounds fixes the coefficient of the second term as well as the first. Neither bound estimates the runtime of an optimal classical algorithm.}
+\pg{30\quad Checks, context and scope}
+\hd{Reproducible checks}
+\file{cycles.py} enumerates labelled simple cycles directly, verifies the six-column exception by an independent finite calculation on five rows, and checks the alternating-run calculation against (12). Among 54,264 column multisets there are 51,584 distinct row Gram matrices. Each of the 2,600 nonsingleton fibres has constant $b_{10}$.
+
+\file{hahn.py} evaluates the marked and unmarked words independently of the binomial formulas. It checks (10) after clearing denominators as an identity of polynomials, tests (6) and (11), and reproduces the example on page 18.
+
+\file{sampling.py} uses exact field multiplicities and rational trigonometric data to check the lower-bound construction, the field representation and the one-setting correlation identity for small systems. The estimates for arbitrary dimensions follow from the proofs, not from extrapolating these tests.
+
+Each script has a plain text transcript with the same stem. See the accompanying README for run instructions, including the dependencies used by the exact polynomial check.
+
+\hd{Sources and related questions}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Conjecture 6.1.}
+\reference{https://arxiv.org/abs/1706.09041}{A. Schaefer and T. Zaslavsky, The dimension of the negative cycle vectors of signed graphs.}
+\reference{https://arxiv.org/abs/1810.02296}{E. Ghorbani, S. Kamali, G. B. Khosrovshahi and D. S. Krotov, On the volumes and affine types of trades.}
+\reference{https://arxiv.org/abs/1811.00015}{D. S. Krotov, On the gaps of the spectrum of volumes of trades.}
+\reference{https://dlmf.nist.gov/18.20}{NIST Digital Library of Mathematical Functions, \S18.20, explicit representations.}
+\reference{https://dlmf.nist.gov/18.22}{NIST Digital Library of Mathematical Functions, \S18.22, difference equations.}
+
+\boxline{The graph is complete bipartite and edge signs are held fixed during each experiment. No transverse-field splitting or physical implementation is assumed. The lower bound needs hidden, freshly prepared columns. The Hamilton presence criterion has a different scope from a general classification of exceptional host graphs.}
+\end{document}
