@@ -140,11 +140,11 @@ The same estimates give the independent-position limit with $O_p(1/N)$ error for
 \[
  [u^p]\exp\left(\sum_{r\ge1}([z^r]\log m)\,P_r u^r\right).
 \]
-\smh{Degree $h$.} Only $P_h$ changes. Its contribution to $\Delta\gamma_N/A_N$ is $N^{-h}(-1)^a\delta\, [z^h]C_N$.
+\smh{Degree $h$.} Only $P_h$ changes. Its contribution to $\Delta\gamma_N/A_N$ is $N^{-h}(-1)^a h!\delta\, [z^h]C_N$.
 
 \smh{Degree $h+2$.} Apart from a single $P_{h+2}$ with difference $O_h(|\delta|)$, only $P_hP_2$ can contribute. Its limiting coefficient is $\zeta(h)\zeta(2)/(a(1+\mathbf1_{h=2}))$. When $h=2$, the difference of squares cancels the factor two. For $h>2$ we have $P_2=P'_2$. As $\E_s s_i s_j=-1/(h-1)$ for $i\ne j$, each column with $c$ disagreeing row pairs contributes $4c/(h-1)$ to $\E_sP_2$. Thus $\E_s(P_2+P'_2)/2=N\nu_N$. The contribution is
 \[
- \frac{(-1)^a\delta}{N^{h+1}}\frac{\zeta(h)}a\zeta(2)\nu_N
+ \frac{(-1)^a h!\delta}{N^{h+1}}\frac{\zeta(h)}a\zeta(2)\nu_N
  +O_h(|\delta|N^{-h-2}).
 \]
 \smh{All other degrees.} Odd moments vanish by reflection. For even $p\ge h+4$ through $2h+3$, telescoping each product gives $O_{p,h}(|\delta|N^{(p-h)/2})$ before division by $N^p$. One changed factor uses at least $h$ slots and each remaining factor uses at least two. All coefficients are bounded by the one-label transform and Hölder's inequality. Likewise $\E W^{4h+8}=O_h(N^{2h+4})$. Since $|S_t|\le h\min(t,N-t)$, we have $\E e^{2|W|/N}\le(1-4h/N)^{1-N}$ for $N>4h$. Cauchy--Schwarz bounds the Taylor remainder after $2h+3$ by $O_h(N^{-h-2})$.
