@@ -13,6 +13,14 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[閉路の位相を一度に読む方法](hamilton/tour_queries.md)は次のコマンドで再現します。
+
+```sh
+python -B check.py --queries
+```
+
+標準ライブラリで実行できます。[アフィン型の閉路](hamilton/query_checks.py)の階数と全52,232設定の検査、[整数ウォルシュ変換での畳み込み](hamilton/tour_diameter.py)、[指定した偶奇と多重度の確認](hamilton/query_modes.py)を行い、各出力を保存したテキストと比較します。全出力は順に[同時比較](hamilton/query_checks.txt)、[最小回数](hamilton/tour_diameter.txt)、[多重度](hamilton/query_modes.txt)です。量子計算機は使いません。英文原稿は `hamilton` で `xelatex -no-shell-escape tour_queries.tex` を2回実行して組版できます。
+
 [最小次数がちょうど半分のときの分類](hamilton/critical.md)を確認するには、次の二行を実行します。
 
 ```sh

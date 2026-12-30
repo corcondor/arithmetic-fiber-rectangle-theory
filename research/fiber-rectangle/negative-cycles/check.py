@@ -137,6 +137,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hashes", action="store_true", help="check both manifests")
     parser.add_argument("--flux", action="store_true", help="planar phase sums and independent integral Hamilton difference certificates")
+    parser.add_argument("--queries", action="store_true", help="Exact Walsh and Hamiltonian phase queries")
     parser.add_argument("--critical", action="store_true", help="Dirac boundary counts, Fourier coefficients and energy splitting")
     parser.add_argument("--python", action="store_true", help="run standard-library checks")
     parser.add_argument("--orbits", action="store_true", help="signing orbits, 2-factors, finite phase distributions and rings")
@@ -158,12 +159,15 @@ def main():
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
     opt = parser.parse_args()
-    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
+    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
     if opt.hashes or defaults or opt.all:
         hashes(ROOT)
         hashes(ATLAS)
     if opt.python or defaults or opt.all:
         basics()
+    if opt.queries or opt.all:
+        for name in ("query_checks", "tour_diameter", "query_modes"):
+            compare(HAM, name, PY + [name + ".py"])
     if opt.critical or opt.all:
         compare(HAM, "critical_verify", PY + ["critical.py"])
         compare(HAM, "basis_checks", PY + ["basis_checks.py"])

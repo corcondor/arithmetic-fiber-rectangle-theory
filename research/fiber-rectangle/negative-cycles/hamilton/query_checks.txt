@@ -1,0 +1,19 @@
+K 3 queries 0 rank 0 settings enumerated 0
+K 4 queries 2 rank 2 settings enumerated 4
+K 5 queries 4 rank 5 settings enumerated 16
+K 6 queries 5 rank 9 settings enumerated 20
+K 7 queries 5 rank 14 settings enumerated 40
+K 8 queries 7 rank 20 settings enumerated 56
+K 9 queries 7 rank 27 settings enumerated 112
+K 10 queries 9 rank 35 settings enumerated 144
+K 11 queries 9 rank 44 settings enumerated 288
+K 12 queries 11 rank 54 settings enumerated 352
+K 13 queries 11 rank 65 settings enumerated 704
+K 20 queries 19 rank 170 settings enumerated 9728
+K 21 queries 19 rank 189 settings enumerated 19456
+K 32 queries 31 rank 464 settings enumerated 0
+K 63 queries 61 rank 1890 settings enumerated 0
+K 64 queries 63 rank 1952 settings enumerated 0
+all ranks for n=3,...,64 and graceful endpoints through 1099
+all 52232 tour settings for n=3,...,21
+integer Walsh checks passed

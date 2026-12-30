@@ -4,6 +4,8 @@
 
 ## 位相と予想6.1
 
+2026年12月30日。柴原勇太が提案した直交性と標準基底の抽出を、[閉路の位相の読み出し](hamilton/tour_queries.md)に二度使いました。摂動係数のべき乗から指定した辺集合を選び、重ね合わせた閉路から比較結果を標準基底として読み出します。位相問い合わせへの定式化、長方形からの多重グラフの構成、正則グラフの証明、同時に比較できる閉路の設計、検算と執筆には AI が参加しました。既知の量子問い合わせの研究および Pfenninger の分解定理を[英文原稿の第18節](hamilton/tour_queries.pdf#page=18)に記しました。
+
 2026年12月30日。柴原勇太が提案した「直交性でクロネッカーのデルタを得る」「各標準基底を取り出す」という二段階を、[最小次数が頂点数の半分の場合](hamilton/critical.md)でも使いました。ここでは固有値の係数を二乗して、二つの閉路の差を先に取り出します。その基底に双対な辺集合を選ぶと、指定した比較だけを反転できます。量子力学の摂動論と算術を対応させること、予想6.1に応用することも柴原の提案です。今回の例外の分類、指定辺を通る閉路の補題、最小の検査リスト、二つの場の具体化と固有値の導出、検算、文章化には AI が参加しました。[証明と位置付け](hamilton/critical.pdf) ｜ [コード](hamilton/dirac_basis.py)
 
 2026年12月30日。柴原が提案した量子摂動と算術の対応を予想6.1に使い、固有値の係数で全ての経路の位相がそろう条件を調べました。[最小次数が頂点数の半分を超える場合](hamilton/flux_dense.md)では、両向きのハミルトン閉路の差が作る整数格子を使います。頂点の挿入と道の入れ替えによる証明、有限部分の2通りの検算、原稿作成には AI が参加しました。Hou・Yin の奇数頂点の定理、Ozeki・Yamashita の指定辺を含む閉路の研究、グリンバーグの面の恒等式との関係を[英文原稿](hamilton/flux_dense.pdf)に記しています。
@@ -214,6 +216,8 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 この二稿の分類、二次係数の導出、構成、漸近展開、有限の証明と検算には AI が参加しました。問7.1と問7.2への部分的な回答であり、一般の台グラフで実現する全ての本数や、完全グラフでの第5.5節の比は残っています。
 
 ## Provenance in English
+
+Shibahara proposed the orthogonality argument, extraction of the standard basis and the link between quantum perturbation theory, arithmetic and Conjecture 6.1. In [the phase-query note](hamilton/tour_queries.pdf) the delta identity selects a Fourier index and also reads out simultaneous comparisons. AI assisted with the model, parity lifts, proofs, affine families, testing and writing. The note identifies the existing quantum query results and the Hamilton decomposition theorem it uses.
 
 The [even Dirac-bound note](hamilton/critical.pdf) follows Shibahara's proposals to use character orthogonality and the Kronecker delta to extract standard basis vectors and to connect quantum perturbation theory and arithmetic with Conjecture 6.1. The squared eigenvalue coefficient identifies tour differences. A dual family of flips realizes the individual comparison coordinates. AI contributed to this classification, the marked-cycle argument, the constructive algorithms, the models, the calculations and the writing.
 
