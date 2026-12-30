@@ -29,6 +29,8 @@ python -B check.py --finite
 
 [固定した式と非消滅](core/finite/fifth/README.md)は、C++17 で素数ごとに漸化式を計算し、Python で $10^{100}$ 次までの非消滅を再現します。法7の検査と2進付値の照合も含みます。
 
+[全偶数行への拡張](core/finite/support/README.md)は二次方程式への直接代入、出発点の検査、先頭係数による独立計算の順に実行します。最後の計算には SymPy と前稿のコードを使います。[係数表](core/finite/support/grid.txt)の行は $s$ の昇べき、各行の先頭は指数で、以降は $r$ の昇べきの係数です。
+
 [詰め込みの境界、横磁場、ボース気体とゼータ値](core/README.md)の検算は Python 3.10 以上の標準ライブラリだけで実行できます。
 
 ~~~sh

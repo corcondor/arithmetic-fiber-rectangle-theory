@@ -1,0 +1,11 @@
+Dynkin expansion and nine depth-four seed extensions agree
+leading symbols equal the grid polynomial on 27 x 9 disjoint arguments
+depth and excess parameter before bracketing; resulting L 1 0 -1875803292577051590164391533740032
+depth and excess parameter before bracketing; resulting L 1 1 30639844949933158661373570897149952
+depth and excess parameter before bracketing; resulting L 2 1 -173867187269441320699956918903751311360
+depth and excess parameter before bracketing; resulting L 3 1 333956376990566317126375779486354659868672
+depth and excess parameter before bracketing; resulting L 4 0 -20415055720803314000505454379495500598476800
+depth and excess parameter before bracketing; resulting L 4 3 -18133252580770824598980392159980224831632808345600
+depth and excess parameter before bracketing; resulting L 5 1 1635331863298247331519647527602063110936985600000
+depth and excess parameter before bracketing; resulting L 6 2 -487559591890611526908236717107775714181552696144691200
+full brackets checked 8
