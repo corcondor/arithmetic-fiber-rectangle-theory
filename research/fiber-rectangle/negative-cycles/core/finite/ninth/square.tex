@@ -1,0 +1,376 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=186mm,paperheight=254mm,top=21mm,bottom=20mm,left=17mm,right=17mm,headheight=16pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 0.9pt
+\definecolor{ink}{HTML}{152D43}
+\definecolor{teal}{HTML}{006F72}
+\definecolor{rust}{HTML}{B24720}
+\definecolor{dim}{HTML}{445F73}
+\definecolor{pale}{HTML}{EBF5F4}
+\definecolor{grid}{HTML}{C5D4DC}
+\hypersetup{pdftitle={反復括弧と楕円曲線に現れる1728},urlcolor=teal,linkcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\linespread{1.23}
+\renewcommand{\arraystretch}{1.18}\raggedbottom
+\newcommand\partnamex{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{teal}{算術繊維長方形理論}\quad 第III部}
+\fancyhead[R]{\small\sffamily\textcolor{dim}{\partnamex}}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}図解ゼミ\quad / \quad 非線形方程式と虚数乗法}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\pg}[2]{\clearpage\renewcommand\partnamex{#1}\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{ink}\fontsize{17}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}\large #1\par}\nopagebreak}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{\sffamily #1}}\endgroup\par}
+\newcounter{figx}
+\newcommand{\capx}[1]{\par\refstepcounter{figx}\begingroup\small\sffamily\textcolor{teal}{\bfseries 図\thefigx}\quad\textcolor{dim}{#1}\par\endgroup}
+\newenvironment{drawx}{\par\smallskip\begingroup\centering\begin{tikzpicture}[>=Stealth,font=\small]}{\end{tikzpicture}\par\endgroup}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/ninth/#1}{#2}}
+\begin{document}\color{ink}
+\thispagestyle{empty}
+{\small\sffamily\bfseries\color{teal}算術繊維長方形理論　／　第III部　図解ゼミ\hfill 2026.12.31}
+\par\vspace{5mm}
+{\fontsize{22}{30}\selectfont\bfseries 反復括弧と楕円曲線に現れる 1728\par}
+{\sffamily\large 同じ数を生む二つの計算を追う}
+\par\vspace{3mm}
+{\small 柴原勇太（corcondor）原案・着想　／　柴原勇太と AI の共同研究　／　未査読}
+\par\vspace{3mm}
+\key{深さ 3 の係数は $L_3=1728$。一方、深さ 3 の格子の四点が作る楕円曲線は $j=35152/9$。では $j=1728$ はどこに現れるか。微分方程式を力学系に移し、エネルギーを追跡する。}
+\sub{量子多体系から整数列に至るまで}
+第III部の符号グラフ上の横磁場イジング模型では、弱い横磁場 $g$ による最低二準位の間隔を
+$(E_1-E_0)/J=\gamma_N g^N+O_N(g^{N+1})$ と書ける。負閉路数の差と比較するのは、二つの符号表の間の $\gamma_N$ の差である。
+\begin{drawx}
+\foreach \x/\a/\b/\c in {0/1/6/5,4.9/2/10/8,9.8/3/14/11}{
+\begin{scope}[xshift=\x cm]
+\fill[pale,rounded corners=3pt] (0,0) rectangle (4,1.95);
+\node[teal] at (2,1.56){$N^{-\a}$ の項};
+\node at (2,.98){$\b$ 行・重み $\c$};
+\end{scope}}
+\node at (2,.38){$L_1=1$};
+\node at (6.9,.38){$L_2=-36$};
+\node[rust] at (11.8,.38){$L_3=1728$};
+\draw[->,dim] (4.08,.98)--(4.82,.98);
+\draw[->,dim] (8.98,.98)--(9.72,.98);
+\end{drawx}
+\capx{行数 $4n+2$ の系列で、深さ $n$ の成分を同じ規約の反復括弧で評価する。}
+先に各グラフで $g\to0$ とし、その後に $1/N$ で展開する。積や低い深さを除いたモチーフ版多重ゼータ値の成分を取り出すと、既知の有理因子を除いて整数 $L_n$ が現れる。$L_n$ 自体にはエネルギーの単位はない。
+\sub{深さ 3 の値を手計算する}
+$W=x+s x^2+t x^3+\cdots$ を
+\[
+ W=x+W^2W'-2xW(WW')'
+\]
+に代入すると $s=-1,\ t=-10s=10$。次頁の行列計算から
+\[
+ L_3=16(100s^2+984s+80t+192)=16\cdot108=1728.
+\]
+\small 第III部で用いる $G_n=\operatorname{ad}_{\sigma_3}^{\,n-1}\sigma_5$ の規約を使用した。以下で扱う力学系は係数を計算する補助手段であり、実機で観測した運動は含まない。\normalsize
+
+\pg{01　係数と複比}{数値が等しいとき、何を比較するか}
+\sub{生成元の大きさに依存しない比を取る}
+$D=x\partial_x$ とし、$B=(W\partial_x)^3W$、$P=D+2\partial_x(W^3\partial_xD)$ を $x,x^2,x^3$ の基底で計算する。列ベクトルに作用させると
+\[
+ B=\begin{pmatrix}1\\15s\\40t+50s^2\end{pmatrix},\qquad
+ P=\begin{pmatrix}1&0&0\\6&2&0\\24s&32&3\end{pmatrix}.
+\]
+$4(P-I)B$ の第2成分と $16(P-2I)(P-I)B$ の第3成分が $L_2,L_3$ である。生成元をそれぞれ $a,b$ 倍すると $L_n$ は $a^{n-1}b$ 倍されるが、次の比は変わらない。
+\[
+ \boxed{\frac{L_1L_3}{L_2^2}=\frac{1728}{1296}=\frac43
+ =\frac{(0-2)(1-3)}{(0-3)(1-2)}}
+\]
+右端は四点の複比である。順序を固定し、$\lambda=(a-c)(b-d)/((a-d)(b-c))$ と書く。
+\sub{四点を分岐点に持つ曲線}
+\begin{drawx}
+\foreach \y/\a/\b/\c/\d/\la/\jj in {2.2/0/1/2/3/{4/3}/{35152/9},.38/0/2/3/6/{2}/{1728}}{
+\draw[grid,thick] (0,\y)--(7.8,\y);
+\foreach \x in {0,...,6}{\draw[grid] (.25+1.2*\x,\y-.08)--(.25+1.2*\x,\y+.08);}
+\foreach \x in {\a,\b,\c,\d}{
+\fill[teal] (.25+1.2*\x,\y) circle(2.6pt);
+\node[below] at (.25+1.2*\x,\y-.05){$\x$};}
+\node[anchor=west] at (8.25,\y){$\lambda=\la\qquad j=\jj$};}
+\node[anchor=west,font=\footnotesize\sffamily,dim] at (0,2.86){深さ 3 の四点};
+\node[anchor=west,font=\footnotesize\sffamily,dim] at (0,1.05){深さ 5 で初めて可能になる調和四点組};
+\end{drawx}
+\capx{四点を動かすと複比が変わる。下の組は複比 2 で、正方格子に対応する。}
+Legendre 形の公式を使うと
+\[
+ j(\lambda)=256\frac{(1-\lambda+\lambda^2)^3}{\lambda^2(1-\lambda)^2}.
+\]
+虚数乗法（CM）を持つ楕円曲線の $j$ は代数的整数である。従って有理数 $35152/9$ は CM の値にはなれない。比 $4/3$ の一致だけでは全次数にわたる関係は示せない。
+\par\small\sffamily\src{grid.md}{格子の証明と厳密な係数抽出}\quad
+\href{https://math.mit.edu/classes/18.783/2015/LectureNotes21.pdf}{Sutherland, MIT 18.783, Cor. 21.12}\normalsize\rmfamily
+
+\pg{02　力学系への変換}{三次ポテンシャルの中央にある正方格子}
+$V=WW'$ と置くと $x/W=1-V+2xV'$。ここで
+\[
+ r=\sqrt x,\quad u=\frac{1-V}{r},\quad v=-W
+ \quad\Longrightarrow\quad
+ \frac{du}{dr}=-2V'-\frac{1-V}{x}=-\frac1W.
+\]
+よって $dr/du=v,\ dv/du=2r(1-ur)$ となる。これを生成する補助ハミルトニアンは
+\[
+ H=\frac{v^2}{2}-r^2+\frac23ur^3,\qquad
+ \frac{dH}{du}=\frac23r^3 .
+\]
+$u$ を一定の正の値に固定し、$a=ur,\ b=uv,\ h=u^2H$ と置く。固定した系のエネルギー曲線は $b^2/2+U(a)=h$ である。
+\begin{drawx}
+\begin{scope}[x=5.8cm,y=9.5cm]
+\draw[->,dim] (-.49,0)--(1.67,0) node[right]{$a$};
+\draw[->,dim] (0,-.39)--(0,.105) node[above]{$U(a)$};
+\draw[grid,dashed] (0,-.33333)--(1,-.33333)--(1,0);
+\draw[rust,thick] (-.42,-.166667)--(1.575,-.166667);
+\draw[teal,very thick,domain=-.45:1.55,samples=140] plot(\x,{-(\x)^2+2*(\x)^3/3});
+\foreach \a in {-.3660254,.5,1.3660254}\fill[rust] (\a,-.166667) circle(2pt);
+\fill[teal] (1,-.33333) circle(2pt);
+\node[below] at (1,-.344){極小 $h=-1/3$};
+\node[above] at (1,0){$1$};
+\node[above left] at (0,0){$0$};
+\node[rust,above] at (.91,-.166667){$h=-1/6$};
+\node[teal] at (.77,.067){$U(a)=-a^2+2a^3/3$};
+\end{scope}
+\end{drawx}
+\capx{極大値と極小値の中点では、水平線と三次曲線の三つの交点が等間隔になる。}
+\sub{等間隔の根が虚数乗法を生む}
+$Z=2a-1,\ A=1+6h$ とすると、$6b^2=2A+3Z-Z^3$。複素数上で $Y=\sqrt{-6}\,b$ と置き直すと
+\[
+ Y^2=Z^3-3Z-2A,\qquad
+ \boxed{j=\frac{1728}{1-A^2}} .
+\]
+中点では $A=0$ で根は $-\sqrt3,0,\sqrt3$。写像 $(Z,Y)\mapsto(-Z,iY)$ は方程式を保ち、2回で $(Z,-Y)$ となる。これが通常の整数倍に加えて $i$ 倍ができる、という意味である。
+\par\small\sffamily\src{trajectory.md}{導出と実軌道の存在証明}\quad
+\href{https://www.lmfdb.org/EllipticCurve/Q/32/a/3}{LMFDB 32.a3　正方格子の標準例}\normalsize\rmfamily
+
+\pg{03　実軌道と周期}{変化する軌道は一度だけ中点を通る}
+\sub{発散する級数から実解を選ぶ}
+$W=x-x^2+10x^3-229x^4+\cdots$ の収束半径はゼロである。正の実軸では、$u\to\infty$ で $r=1/u+O(u^{-3})$ を満たす解を選ぶ。$y=r-1/u$ とすると
+\[
+ y(u)=-\int_u^\infty\frac{\sin(\sqrt2(t-u))}{\sqrt2}
+       \left(\frac2{t^3}+2t y(t)^2\right)\,dt .
+\]
+$u\ge16$ で $\sup u^3|y|\le3$ の範囲に限れば右辺は縮小写像になる。これで実解を一つ選べる。$H<0$ のまま $u=0$ へ延長でき、$A(0)=1,\ A(\infty)=-1$ となる。
+\begin{drawx}
+\begin{scope}[x=4.65cm,y=3.6cm]
+\draw[->,dim](-1.1,0)--(1.15,0) node[right]{$A$};
+\draw[->,dim](-1.08,0)--(-1.08,1.25) node[above]{$1728/j$};
+\draw[grid,dashed](-1.08,1)--(0,1)--(0,0);
+\draw[teal,very thick,domain=-1:1,samples=121]plot(\x,{1-\x*\x});
+\draw[teal,very thick,->] (.69,.5239)--(.62,.6156);
+\draw[teal,very thick,->] (-.62,.6156)--(-.69,.5239);
+\fill[rust](0,1)circle(2.4pt);
+\node[rust,above] at (0,1.025){$j=1728$};
+\node[below right] at (-1.065,-.01){$-1\quad (u\to\infty)$};
+\node[below] at (0,0){$0$};
+\node[below left] at (1.08,0){$(u=0)\quad 1$};
+\node[left] at (-1.08,1){$1$};
+\node[teal] at (0,.45){$1-A^2$};
+\end{scope}
+\end{drawx}
+\capx{横軸はエネルギー変数 $A$。$u$ を増やすと右から左へ進む。両端は特異な極限。}
+整数演算で残差と導関数の誤差を抑えた。$0<u\le128$ を2,048区間に分け、残りは漸近展開で評価し、全域で $A'=6u(v^2-2r^2(1-ur))<0$ を確かめた。
+\key{中点を通るのは $u_*=0.93405322434320289225\ldots$ の一度だけである。\\[2pt]$x_*=0.51368777968317566660\ldots,\quad W(x_*)=0.43219338906923672353\ldots$}
+この点で $u$ を固定した系の一周期は、ベータ積分により
+\[
+ T_*=\sqrt6\int_0^{\sqrt3}\!\frac{dZ}{\sqrt{3Z-Z^3}}
+ =\frac{3^{1/4}\Gamma(1/4)^2}{2\sqrt\pi}=4.880199001739228\ldots
+\]
+\small\sffamily\src{orbit.txt}{56桁の区間}\quad\src{period.md}{周期の計算}　この周期を実スピンのトンネル時間とは同定していない。\normalsize\rmfamily
+
+\pg{04　素数ごとの還元}{周期を素数で調べると何が消えるか}
+\sub{実数の周期と有限体の多項式}
+井戸の底からの相対的な高さを $z=1+3h$ と置く。周期を逆関数の級数で計算すると、$0<z<1$ で
+\[
+ F(z)=\frac{T}{\pi\sqrt2}
+   =\sum_{n\ge0}\binom{6n}{3n}\binom{3n}n\frac{z^n}{432^n}.
+\]
+今回は $z=1/2$ で $j=1728$ となる。Clausen の公式により、$0<z\le1/2$ の枝では
+\[
+ F(z)^2=\sum_{n\ge0}\frac{(6n)!}{(3n)!(n!)^3\, j^n}.
+\]
+$F_p$ を $n=p-1$ までの打切りとする。$p\ge5$ で曲線を法 $p$ に移すと、Hasse 不変量は次の係数で与えられる。$m=(p-1)/2$ と置いた。
+\[
+ \mathfrak h_p=[a^{p-1}]\left(2h+2a^2-\frac43a^3\right)^m
+ \equiv(-2)^m F_p(z)\pmod p .
+\]
+中点では $a=w+1/2$ と平行移動すると括弧内は $w-4w^3/3$。その $m$ 乗で $w^{2m}$ を作るには、三次項をちょうど $m/2$ 個選ぶ必要がある。従って
+\[
+ \boxed{\mathfrak h_p(-1/6)=0\quad\Longleftrightarrow\quad p\equiv3\pmod4.}
+\]
+\sub{元の「良い素数」とはどう重なるか}
+反復括弧の合同式で、$0,-1$ 以外の候補が残らない素数を良いと呼ぶ。前稿の全数表で照合した。
+\begin{center}\begin{tabular}{lrrr}\toprule
+$5\le p\le10{,}000$ & 素数の数 & 良い素数 & 比率\\\midrule
+$p\equiv1\pmod4$ &609&82&13.46\%\\
+$p\equiv3\pmod4$ &618&69&11.17\%\\\bottomrule\end{tabular}\end{center}
+$7$ と $23$ はともに中点で $\mathfrak h_p=0$。しかし $7$ は余分な類を一つ持ち、$23$ は良い。法4による分類だけでは良さを判定できない。統計的な独立性も未証明である。
+\par\small\sffamily\src{period.txt}{全数検算}\quad
+\href{https://dlmf.nist.gov/16.12\#E2}{DLMF 16.12.2}\quad
+\href{https://arxiv.org/abs/1011.6676}{Z.-W. Sun, Cor. 1.3（法 $p^2$）}\normalsize\rmfamily
+
+\pg{05　格子と係数}{深さ 5 で初めて現れる CM 楕円曲線}
+反復括弧の評価に使う二次方程式 $A_i+x A_i(r+1-A_i)=i$ の解は平方根を含む。深さ $r$ で、係数を取り出す前の関数を $F_r=P_{G_r}(A_1,\ldots,A_r)$ と書く。$k=r+1$ として
+\[
+ U=\frac{(1+kx)^2}{4x},\qquad z_i^2=U-i,\qquad
+ z_0z_k=\frac{1-k^2x^2}{4x}.
+\]
+この $U$ は格子の変数であり、力学系の $u$ と区別する。関数体を調べると
+\[
+ \mathbb C(x,F_r)=\mathbb C(U,z_0z_1,\ldots,z_0z_k).
+\]
+\sub{目印となる四点組}
+\begin{drawx}
+\foreach \y in {0,1.15}{
+\draw[grid,thick] (0,\y)--(9,\y);
+\foreach \k in {0,...,6}{\fill[grid] (1.5*\k,\y)circle(2pt);
+\node[below] at (1.5*\k,\y-.06){$\k$};}}
+\foreach \k in {0,2,3,6}\fill[teal](1.5*\k,1.15)circle(3.5pt);
+\foreach \k in {0,3,4,6}\fill[rust](1.5*\k,0)circle(3.5pt);
+\node[anchor=west,teal] at(9.5,1.15){$(0,2,3,6)$};
+\node[anchor=west,rust] at(9.5,0){$(0,3,4,6)$};
+\end{drawx}
+\capx{深さ5の分岐ラベル。どちらの組も複比2で、独立な正則微分を与える。}
+各組 $S$ から $Y^2=\prod_{i\in S}(U-i)$ への写像が得られる。深さ4以下では六点の分岐から生じる種数2の曲線も調べ、CM 楕円曲線への非定数写像がないことを示した。従って、この意味の最小の深さは 5 である。
+\sub{取り出した整数列に戻る}
+$S_n=L_n/(4^{n-1}(n-1)!)$ とする。$n=\ell p^a$ で $b=\lfloor\log_p \ell\rfloor<a$ なら、元の方程式から次の判定が得られる。
+\[
+ \boxed{10S_n\equiv[x^{n+1}](WW')^2\pmod{p^{a-b}}}
+\]
+これにより、素数べきに沿う判定を $W$ 一つに帰着できる。合同式が零を返す場合の判定や、良い素数の無限性は残る。
+\par\small\sffamily\src{grid.md}{全次数の関数体}\quad \src{harmonic.md}{調和四点組の漸近式}\quad \src{static.md}{係数の合同式}\quad \src{README.md}{研究記録・再現手順}
+
+\pg{06　モーメントと格子}{素数を選ぶ三次式はどこにあるか}
+前稿で、余分な剰余類の数 $E_p$ を調べるために使った多項式は
+\[
+ R(X)=(X-1)(X-3)(X-4),\qquad S(X)=XR(X).
+\]
+非負整数 $X$ に対して負の値を取るのは、$R$ では $X=0$ だけで、$S$ では一度もない。$R(E_p)<0$ で良い素数を見分けられる理由である。
+\begin{drawx}
+\begin{scope}[x=2.25cm,y=.32cm]
+\draw[->,dim](-.1,0)--(5.15,0)node[right]{$X$};
+\draw[->,dim](0,-13)--(0,9)node[above]{$R(X)$};
+\fill[pale] (3,0) --plot[domain=3:4,samples=30](\x,{(\x-1)*(\x-3)*(\x-4)})--cycle;
+\draw[teal,very thick,domain=0:5,samples=150]plot(\x,{(\x-1)*(\x-3)*(\x-4)});
+\foreach \x in {1,2,3,4,5}{
+\fill[teal] (\x,{(\x-1)*(\x-3)*(\x-4)}) circle (2.4pt);
+\node[below] at (\x,-.9){$\x$};}
+\fill[rust](0,-12) circle(2.6pt) node[right]{$R(0)=-12$};
+\node[dim] at (3.1,-8.6){$3<X<4$ には整数がない};
+\draw[->,dim] (3.5,-7.2)--(3.5,-1.2);
+\end{scope}
+\end{drawx}
+\capx{多項式を実数上で見ると負の区間が増える。素数の問題では横軸は整数だけを動く。}
+\sub{深さ 3 の関数体から実際に取り出す}
+前頁で $r=3$ とする。$U$ を横軸に取ると $(z_0z_1z_3z_4)^2=S(U)$。さらに
+\[
+ X=7-\frac{12}U,\quad Y=\frac{6z_0z_2z_3z_4}{U^2}
+ \quad\Longrightarrow\quad 2Y^2=R(X).
+\]
+$\sqrt2$ を使えば通常の $Y^2=R(X)$ へ移る。有理数上ではこの係数2が重要である。二つの曲線の $j$ は $21952/9$ と $1556068/81$ で、どちらも CM を持たない。
+\sub{トレースだけで素数を選べるか}
+各曲線のトレースを $p+1$ から法 $p$ での点数を引いた値とする。$R,S$ の順で $67,131$ はともに $(4,4)$ で、法64の剰余も同じ。それでも $E_{67}=2$、$E_{131}=0$。この情報では判定できない。
+\par\small\sffamily\src{rgrid.md}{二次捻りと係数の分解}\quad\src{rtrace.md}{点数の表と反例}\normalsize\rmfamily
+
+\pg{07　平衡平均場}{三つの根をそのまま自己無撞着解にする}
+一様な強磁性イジング模型で、平均磁化 $m$ が作った有効磁場から、同じ磁化が戻る条件は $m=\tanh(Km+B)$。$K$ は無次元の結合、$B$ は無次元の縦磁場である。次の例では近似式に展開せずに解ける。
+\[
+ m=\frac{20X-53}{63},\qquad
+ K=\frac{63}{40}\log 2,\qquad B=\frac12\log\frac54-\frac7{40}\log2 .
+\]
+\begin{drawx}
+\begin{scope}[x=7.6cm,y=3.4cm]
+\draw[->,dim](-.82,0)--(.86,0)node[right]{$m$};
+\draw[->,dim](0,-1.05)--(0,1.05)node[above]{$m_{\rm out}$};
+\draw[dim,thick](-.8,-.8)--(.8,.8);
+\draw[teal,very thick,domain=-.8:.8,samples=96] plot(\x,{tanh(1.09170681*\x-.00972898)});
+\foreach \x/\k/\dx/\dy in {-.52381/1/-.18/.65,.111111/3/-.28/.63,.428571/4/.20/-.56}{
+\fill[rust] (\x,\x) circle(2.6pt);
+\draw[dim,thin] (\x,\x)--({\x+\dx},{\x+\dy})node[fill=white,inner sep=1pt]{$X=\k$};}
+\node[teal,anchor=west] at(-.78,.87){$\tanh(Km+B)$};
+\node[dim] at(.55,-.83){対角線 $m_{\rm out}=m$};
+\end{scope}
+\end{drawx}
+\capx{交点の横座標は $-11/21,\,1/9,\,3/7$。両端は自由エネルギーの極小、中央は極大である。}
+\sub{三つの解しかないことも分かる}
+自己無撞着条件の両辺をオッズに直すと
+\[
+ \frac{1+m}{1-m}=e^{2(Km+B)}=\frac54\,2^{X-3}.
+\]
+$X=1,3,4$ で両辺はそれぞれ $5/16,5/4,5/2$ になる。$f(m)=\operatorname{arctanh}m$ は $f'''(m)>0$ なので $f(m)-Km-B$ が4個の根を持つと Rolle の定理に反する。
+\key{3点の補間剰余を使うと $f(m)-Km-B=(20/63)^3R(X)f'''(\xi)/6$。$|m|<1$ では符号まで一致する。}
+\par\small\sffamily\src{ising.md}{間隔の比が 2 対 1 になる全解}\quad
+\href{https://www.damtp.cam.ac.uk/user/tong/sft/sfthtml/S1.html}{Tong, Statistical Field Theory, (1.11)}\normalsize\rmfamily
+
+\pg{08　平均場の運動}{磁化の二乗が同じ楕円曲線を動く}
+\sub{全スピン上向きの状態から横磁場を急に入れる}
+一様全結合の強磁性模型で長さ1の集団スピン $(s_x,s_y,m)$ を使う。Pauli 行列の規約で結合と $\hbar$ を1とする。保存されるエネルギーは $e=-m^2/2-\Gamma s_x=-1/2$。$\dot m=-2\Gamma s_y$ なので
+\[
+ \dot m^2=4\Gamma^2(1-m^2)-(1-m^2)^2 .
+\]
+$\Gamma=1/\sqrt6$ とし、$X=4-3m^2$ と置けば
+\[
+ \boxed{\dot X^2=\tfrac43(X-1)(X-3)(X-4)=\tfrac43R(X)}.
+\]
+\begin{drawx}
+\begin{scope}[x=2.6cm,y=1.35cm]
+\draw[dim,->](.7,0)--(5,0)node[right]{$X$};
+\draw[dim,->](.8,-1.93)--(.8,1.94)node[above]{$\sqrt3\,\dot X/2$};
+\foreach \k in {1,3,4}{\fill[rust](\k,0) circle(2.6pt);}
+\node[below] at(1.13,-.04){$1$};\node[below] at(3.16,-.04){$3$};\node[below] at(3.86,-.04){$4$};
+\foreach \s in {1,-1}{
+\draw[teal,very thick,domain=0:180,samples=101]plot({2-cos(\x)},{\s*sin(\x)*sqrt(2+cos(\x))});
+\draw[grid,very thick,domain=0:.8,samples=48]plot({4+\x*\x},{\s*\x*sqrt((3+\x*\x)*(1+\x*\x))});}
+\draw[teal,very thick,->](1.9,1.442)--(2.09,1.377);
+\draw[teal,very thick,->](2.09,-1.377)--(1.9,-1.442);
+\node[dim] at(2,.40){実際の軌道};
+\node[dim,font=\footnotesize] at(3.95,1.45){別の枝};
+\end{scope}
+\end{drawx}
+\capx{磁化は $1$ と $1/\sqrt3$ の間を往復する。実数の運動は閉じた楕円曲線の枝をたどる。}
+\sub{補助ハミルトニアンとの共通の積分}
+$A=10/(7\sqrt7)$ で補助系を固定すると $Z=(8-3X)/\sqrt7$ で $(dX/ds)^2=2R(X)/\sqrt7$。時間の尺度を除き、有界な運動は同じになる。
+\[
+ I=\int_1^3\frac{dX}{\sqrt{R(X)}},\qquad
+ \begin{aligned}T_{\rm spin}&=\sqrt3 I=4.05791820549\ldots,\\
+ T_{\rm frozen}&=\sqrt{2\sqrt7} I=5.38929763784\ldots.\end{aligned}
+\]
+この周期は集団磁化の平均場運動を記述する。13スピンのトンネル分裂から求めた時間とは区別する。
+\par\small\sffamily\src{ising.txt}{80桁の周期区間}\quad\href{https://arxiv.org/abs/1108.5068}{Sciolla \& Biroli, arXiv:1108.5068}\normalsize\rmfamily
+
+\pg{09　元の13スピン}{負6閉路の差 48 は平均場でどこに残るか}
+\sub{符号表を保存して13個の磁化を使う}
+4頂点内は負、9頂点内は正。間は積が $+1$ または $-1$ の全8列と共通の全負列でつなぐ。符号付き隣接行列を $\Sigma$ とする。横磁場 $g>0$ のもとで積状態に限って最小化するエネルギーと、その停留条件は
+\[
+ e(m)=-\tfrac12m^\mathsf T\Sigma m-g\sum_i\sqrt{1-m_i^2},
+ \qquad m_i=\frac{(\Sigma m)_i}{\sqrt{g^2+(\Sigma m)_i^2}}.
+\]
+原点のヘッセ行列は $gI-\Sigma$。どちらの配置でも $\Sigma$ の最大固有値は
+\[
+ P(\lambda)=\lambda^3-4\lambda^2-41\lambda+68=0,\qquad
+ \lambda=8.04550000904716\ldots
+\]
+の最大根である。ここに現れる $P$ は素数を調べた $R$ と異なる。
+\sub{固有値は同じでも、固有ベクトルの四乗和が違う}
+単位固有ベクトルを $\phi$、$Q=\sum_i\phi_i^4$ とする。$m=a\phi$ に沿うエネルギーは
+\[
+ e(a\phi)=-13g+\tfrac12(g-\lambda)a^2+\tfrac18gQa^4+O(a^6).
+\]
+\begin{center}\begin{tabular}{crrr}
+\toprule 符号表 & 負6閉路 & 列和の四乗和 & $Q$\\\midrule
+$+$ & 50,320 & 768 & 0.108327213148\ldots\\
+$-$ & 50,272 & 384 & 0.108326043109\ldots\\\bottomrule
+\end{tabular}\end{center}
+4頂点側が各 $1/2$ になるようにした固有ベクトルのノルムの二乗を $D$ とすると
+\[
+ Q_+-Q_-=\frac{768-384}{16(\lambda+1)^4D^2}
+ =\frac{48}{2(\lambda+1)^4D^2}.
+\]
+\key{$g$ が $\lambda$ に下から近づくと、最適な積状態のエネルギー差は\\[2pt]$6.19650620627\ldots\times10^{-6}(\lambda-g)^2+O((\lambda-g)^3)$ になる。}
+\small 積状態近似の分岐であり、有限13スピンの厳密な量子相転移を示すものではない。同じ系の最低二準位の間隔は弱磁場で $g^9$ から始まる。
+\par\sffamily\src{signed.md}{固有ベクトルと極小化の証明}\quad\src{signed.txt}{50桁の区間}\quad\src{README.md}{研究記録・再現手順}
+\end{document}

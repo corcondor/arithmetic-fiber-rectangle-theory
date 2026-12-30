@@ -41,6 +41,8 @@ python -B check.py --finite
 
 [良い素数と双子素数のモーメント](core/finite/eighth/README.md) は同ディレクトリで `sh reproduce.sh` を実行します。Python 3.10 以上、C++17、GMP の C++ 用開発ファイルを使います。1万以下の集計、モーメントの逆算、13進の検算、素数べきの持ち上げと $10^{420}$ 次までの整数篩を照合します。追加560素数と182個の補間表を再計算するには `sh reproduce.sh full` を使います。
 
+[反復括弧と楕円曲線、イジング平均場](core/finite/ninth/README.md) は同ディレクトリで `sh reproduce.sh full` を実行します。Python 3.10 以上と C++17 を使います。補助軌道の誤差区間、深さ3の写像、周期、13スピンの四次項、2,760素数の補助係数と追加素数14407を照合します。[図解ゼミ](core/finite/ninth/square.pdf)
+
 [元の反復括弧の零点](core/finite/density/README.md)は `python -B check.py --density` で照合します。Python 3.11 以上の標準ライブラリを使います。`jets.py` が二変数多項式の割り算と二つの周期を検査し、`layers.py` が120通りの初期値を別々の方法で検算します。英文稿は `core/finite/density` で `xelatex -no-shell-escape density.tex` を2回実行します。
 
 [全偶数行への拡張](core/finite/support/README.md)は二次方程式への直接代入、出発点の検査、先頭係数による独立計算の順に実行します。最後の計算には SymPy と前稿のコードを使います。[係数表](core/finite/support/grid.txt)の行は $s$ の昇べき、各行の先頭は指数で、以降は $r$ の昇べきの係数です。

@@ -1,0 +1,30 @@
+linear formula checked for r from 2 through 64
+r=4 genus-two quotients, j 21952/9 20034997696/455625
+L 1 -36 1728 144000 35500032 4090576896 ratio 4/3
+r 1 four-point sets 0 harmonic []
+nonzero polynomials 2 of 2 lower coefficients zero, total 1
+r 2 four-point sets 1 harmonic []
+nonzero polynomials 4 of 4 lower coefficients zero, total -36
+r 3 four-point sets 5 harmonic []
+S () ascending (-80,) contribution 0
+S (0, 1) ascending (-752, 672, -128) contribution 16980
+S (0, 2) ascending (608, -624, 128) contribution -64000
+S (1, 2) ascending () contribution 0
+S (0, 3) ascending (-288, 192) contribution -103032
+S (1, 3) ascending (112, 144, -128) contribution 247296
+S (2, 3) ascending (-112, -96, 128) contribution -177436
+S (0, 1, 2, 3) ascending (-160,) contribution 81920
+nonzero polynomials 7 of 8 lower coefficients zero, total 1728
+r 4 four-point sets 15 harmonic []
+all r=4 four-point j 3631696/2025 470596/225 21952/9 35152/9 1906624/225 1556068/81 13997521/225
+nonzero polynomials 16 of 16 lower coefficients zero, total 144000
+r 5 four-point sets 35 harmonic [(0, 2, 3, 6), (0, 3, 4, 6)]
+x quartic (2, 3) j 287496
+x quartic (3, 4) j 287496
+S (2, 3) ascending (-6240, -35904, 23040, -3072) contribution 1935402480
+S (3, 4) ascending (104928, -43968, -30144, 15360, -1536) contribution -32175457296
+nonzero polynomials 31 of 32 lower coefficients zero, total 35500032
+r 6 four-point sets 70 harmonic [(0, 2, 3, 6), (0, 3, 4, 6), (1, 3, 4, 7), (1, 4, 5, 7)]
+S (0, 2, 3, 6) ascending (323776, -8736, -150976, 47040, -3584) contribution 767699989483648
+S (0, 3, 4, 6) ascending (352000, -163296, -78400, 38976, -3584) contribution 645404871593568
+nonzero polynomials 62 of 64 lower coefficients zero, total 4090576896

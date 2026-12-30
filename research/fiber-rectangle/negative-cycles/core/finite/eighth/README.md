@@ -4,6 +4,8 @@
 
 [第III部と物理模型](../../soliton.pdf) ｜ [反復括弧の定義](../fourth/README.md) ｜ [前稿](../seventh/README.md) ｜ [整数計算の証明](certificate.md) ｜ [検算手順](reproduce.sh)
 
+[反復括弧と楕円曲線、イジング平均場](../ninth/README.md) では $L_3=1728$ と虚数乗法の現れる条件を調べ、モーメントの三次式を自己無撞着方程式で実現しました。[図解ゼミ 10頁](../ninth/square.pdf) ｜ [13スピンの四次項と負6閉路の差48](../ninth/signed.md)
+
 ## 結果と未解決の範囲
 
 元の Ihara 括弧 $G_n=\operatorname{ad}_{\sigma_3}^{n-1}\sigma_5$ 単独で、整数係数 $L_n=L_{G_n}$ について次を得た。
