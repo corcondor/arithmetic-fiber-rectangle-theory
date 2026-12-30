@@ -4,6 +4,8 @@
 
 [図解ゼミ 10頁](square.pdf) ｜ [XeLaTeX・TikZ](square.tex) ｜ [第III部のスピン模型](../../soliton.pdf) ｜ [深さと行数](../fourth/README.md) ｜ [前稿の良い素数](../eighth/README.md) ｜ [検算手順](reproduce.sh)
 
+[有限磁石での対応](../levels/README.md)では、この平均場の3根が、62スピンの平衡確率の等しい3組に厳密に現れます。第IX稿の[13スピンの固有ベクトル](signed.md)と、続稿の[強磁場の分裂と負三角形数](../../splitting/README.md)は、符号表を保った別の模型です。
+
 ## 何が同じで、何を区別するか
 
 $R(X)=(X-1)(X-3)(X-4)$ と $S(X)=XR(X)$ は[前稿の四モーメント評価](../eighth/rate.md)に使った多項式である。余分な剰余類の数を $E_p$ とすると、非負整数上で $R(E_p)<0$ と $E_p=0$ が同値になる。ここでは次の三つの問いを調べた。

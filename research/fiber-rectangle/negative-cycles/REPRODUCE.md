@@ -13,6 +13,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[三つの等確率と振動子](core/finite/levels/README.md)は `python -B check.py --finite-levels` で検査します。最小格子、確率比、1変数のスペクトルと度数の検査は標準ライブラリを使用します。2変数の候補作成に NumPy と SciPy を使い、判定は整数演算で行います。
+
 [最低2準位の順序と局所三角形数](core/splitting/README.md)は `python -B check.py --splitting` で検査します。NumPy、python-flint を使います。13スピンの全対称性、強弱両端の余項と95区間の被覆、39スピンの必要な層、平均場の導関数を照合します。[第IX稿の訂正後の数値](core/finite/ninth/signed.txt)は `python -B core/finite/ninth/signed.py` で独立に得られます。
 
 [13スピンの交点、障壁、温度による順位の変化](core/reversals/README.md)は `python -B check.py --reversals` で再現できます。NumPy と python-flint が必要です。候補の作成には近似計算を使い、すべての証明に使う不等式は整数か有理数で検査します。どの処理がどの主張に必要かは[英文証明の35頁](core/reversals/reversals.pdf#page=35)にまとめました。

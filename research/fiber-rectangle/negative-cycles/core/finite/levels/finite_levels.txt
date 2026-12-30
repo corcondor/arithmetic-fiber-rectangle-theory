@@ -1,0 +1,30 @@
+All exact tie triples up to 284 spins 18
+Minimum without input zero 34 spins
+M 4 spins 62 edges 15 35 45
+M 5 spins 62 edges 15 35 45
+M 6 spins 284 edges 96 152 180
+M 7 spins 284 edges 96 152 180
+grid with 34 spins 34 adjacent ratios OK ties 3 21 30
+grid with 62 spins 62 adjacent ratios OK ties 15 35 45
+grid with 284 spins 284 adjacent ratios OK ties 96 152 180
+grid with 776 spins 776 adjacent ratios OK ties 297 407 462
+grid with 1646 spins 1646 adjacent ratios OK ties 672 854 945
+grid with 3002 spins 3002 adjacent ratios OK ties 1275 1547 1683
+X = 0 through 5 ratios 29/16 1 19/20 1 1 8/11
+X = 0 through 7 ratios 496/459 1 92/93 1 1 99/104 189/236 81/176
+All reduced central fractions C < 512 OK
+V(3), V(4), U(3), U(4) 8/3 9/4 224/45 21/5
+Cubic and quintic Taylor identities OK
+Poisson R, xR, R^2, 2W 0 8 88 8 energy mean 4 variance 28
+First excitation N = 148
+lower 2.89267307471883857763067978114637727624990159311995337018119982278273573314873966
+interval width 10^-80 exact squared residual OK
+Dirichlet N = 148
+lower 0.95856347905998140957992998211443054391705987579912410675637001337698194079693108
+interval width 10^-80 exact squared residual OK
+Penalty at 11/20 in (8.18554, 8.18555)
+p <= 1000 hist 21 46 50 28 14 7 0 0 energy floor x10^8 95650890 lower bound for zero count 0
+p <= 2500 hist 45 102 109 57 37 13 0 2 energy floor x10^8 181656185 lower bound for zero count 0
+p <= 5000 hist 82 186 185 116 66 22 6 4 energy floor x10^8 44148069 lower bound for zero count 9
+p <= 7500 hist 117 271 268 155 94 32 7 4 energy floor x10^8 33141196 lower bound for zero count 26
+p <= 10000 hist 151 352 342 205 117 45 10 5 energy floor x10^8 29562665 lower bound for zero count 39

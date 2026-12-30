@@ -2,6 +2,10 @@
 
 柴原勇太（Yuta Shibahara、GitHub [corcondor](https://github.com/corcondor)）の研究記録。2026年12月29日。以下は本人が説明した発想の順序と、照合できる公開稿の所在を分けて残したものです。数学上の優先権や独立査読についての認定は行っていません。
 
+## 三次式と動的な意味
+
+原案・着想は柴原勇太（corcondor）。**柴原勇太 × AI の共同研究**です。素数のモーメントから得た $R$ の物理的意味を探る柴原の提案から、[有限個のスピンの確率と量子振動子](core/finite/levels/README.md)を調べました。平均場を解に持つ離散的な確率比、格子の分類、量子振動子の構成と残差の検査を共同で進めました。
+
 ## 頂点ごとの負三角形数から最低2準位へ
 
 原案・着想は柴原勇太。**柴原勇太 × AI の共同研究**です。柴原が提案した $h(t)$ と、直交性から基底を取り出して摂動論に結び付ける考えを[準位差の研究](core/splitting/README.md)で合わせました。頂点を一様に数える場合と、1個の反転の確率で重み付けする場合を比べ、平均場と量子系の二つの係数を接続しました。[13スピンの規格化の訂正](core/finite/ninth/signed.md)も記録しています。
@@ -252,6 +256,8 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 この二稿の分類、二次係数の導出、構成、漸近展開、有限の証明と検算には AI が参加しました。問7.1と問7.2への部分的な回答であり、一般の台グラフで実現する全ての本数や、完全グラフでの第5.5節の比は残っています。
 
 ## Provenance in English
+
+Shibahara proposed looking for physical meaning in the cubic arising from the prime moments. The [finite grids, equilibrium limits and cubic oscillator](core/finite/levels/finite_levels.pdf) were developed jointly by Yuta Shibahara and AI. The construction uses established methods from statistical mechanics, birth and death processes and quantum theory.
 
 Original idea by Yuta Shibahara. Joint research by Yuta Shibahara and AI. The [gap comparison](core/splitting/splitting.pdf) combines Shibahara's triangle histogram and his proposal to use character orthogonality and basis extraction in quantum perturbation theory. We derived the weighted moments, the high-field law, the product-state comparison and the finite certificate together.
 
