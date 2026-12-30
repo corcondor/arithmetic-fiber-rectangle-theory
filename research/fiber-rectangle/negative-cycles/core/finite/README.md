@@ -16,6 +16,8 @@
 
 [剰余類のモーメントと素数べきに沿う極限](seventh/README.md) では元の一語で $10^{180}$ 次まで証明。全素数で同じ指数列を使える収束定理と、11進で全列の収束が破れる例を得た。元の五つのモーメントの極限は未証明。[英文研究稿](seventh/seventh.pdf) ｜ [667素数の集計](seventh/moments.txt)
 
+[元の反復括弧の零点の密度](density/README.md)では、どの位置から区間を取っても、区間長を大きくすると零点の割合が一様にゼロに近づくことを証明した。$121\nmid n(n+1)$ なら零点は正整数全体で高々10個。[英文証明](density/density.pdf) ｜ [二つの周期](density/jets.txt) ｜ [10個の候補の内訳](density/layers.txt)
+
 [各次数で深さの上限に届く偶数行の範囲](support/README.md) では $h\ge4r$ の全偶数を調べた。$(r,h)=(2,8),(3,12)$ の2例を除き、常に重み $h-r$、深さ $r$ の成分が残る。[英文証明](support/support.pdf) ｜ [整数係数表](support/grid.txt) ｜ [検出例](support/detect.txt)
 
 訂正　下記の一次補正の英文証明3頁で、$\Delta P_h$ を代入する二つの途中式に $h!$ を補った。最終式と数表は変わらない。

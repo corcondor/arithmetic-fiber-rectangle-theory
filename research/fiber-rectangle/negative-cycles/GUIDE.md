@@ -12,6 +12,8 @@ Two thirteen-spin inputs agree on all three-row projections and 120 negative rec
 
 The finite-size series studies [odd zeta values](core/finite/README.md), [double sums](core/finite/second/README.md) and [four-particle correlations](core/finite/third/README.md). The [selection rule](core/finite/fourth/fourth.pdf) and [fixed combination](core/finite/fifth/fifth.pdf) lead to a question about the range of row counts. Our [depth-nine construction](core/finite/support/support.pdf) detects a primitive motivic class at every even $h\ge4r$, except $(r,h)=(2,8),(3,12)$. A single 16-row family realizes successive depths one through four. Real period independence and the minimum at every depth above ten remain open.
 
+**How often does the original repeated bracket work?** The [uniform zero bound](core/finite/density/density.pdf) gives $O(X^{3/4}(\log(2X))^{1/4})$ possible failures in every interval of length $X$, without a prime distribution hypothesis. At most ten integer zeros can lie outside $0,-1$ modulo 121. Whether there is even one integer zero remains open. [Finite certificate](core/finite/density/jets.py) · [First two layers](core/finite/density/layers.txt)
+
 **Which interactions preserve the limit?** [Dense graphs and marked degrees](core/hosts.pdf) · [Code and examples](core/hosts.md)
 
 With the same contrast of 48 negative six-cycles, halving the degree of eight marked sites changes the limit from $4\zeta(4)$ to $60\zeta(4)$. A relative degree $\alpha$ produces a Hurwitz zeta value. We give an equivalence between bulk degree regularity and a mean distance test under a uniform cut bound, and explain when a three-particle interaction survives in the parent Hamiltonian.

@@ -17,6 +17,7 @@
 | 全次数に共通の式と補正なしの非消滅 | [第III部 非消滅](finite/fifth/fifth.pdf) | [TeX](finite/fifth/fifth.tex) |
 | 反復括弧の素数判定と進数ごとの極限 | [第III部 素数と付値](finite/sixth/sixth.pdf) | [TeX](finite/sixth/sixth.tex) |
 | 余分な剰余類と素数べきに沿う収束 | [第III部 モーメントと極限](finite/seventh/seventh.pdf) | [TeX](finite/seventh/seventh.tex) |
+| 元の反復括弧が消える次数の密度 | [第III部 零点の一様上界](finite/density/density.pdf) | [TeX](finite/density/density.tex) |
 | 各次数で深さの上限に届く偶数行の範囲 | [第III部 行数の範囲](finite/support/support.pdf) | [TeX](finite/support/support.tex) |
 | なぜ三次になるか。結合を動かすとどうなるか | [第IV部](centre.pdf) | [TeX](centre.tex) |
 | 距離と構造因子、2行の表で奇数の逆数和を読む | [第V部](pair.pdf) | [TeX](pair.tex) |
@@ -116,6 +117,8 @@ $$
 [元の反復括弧の素数判定と付値](finite/sixth/README.md)では、単独での非消滅を $10^{135}$ 次まで証明し、2進・3進の無限系列と共通極限を導きました。良い素数の無限性と単独での全次数非消滅は未解決です。[英文研究稿](finite/sixth/sixth.pdf)
 
 [剰余類のモーメントと素数べきに沿う極限](finite/seventh/README.md)で、元の反復括弧の非消滅を $10^{180}$ 次まで延ばしました。全素数で共通に選べる部分列での収束、5進の共通極限、7進の収束、11進の周期2を証明し、五つのモーメント予想から従う最良の密度下界を得ました。元の列でのモーメントの極限と全次数非消滅の証明は残ります。[英文研究稿](finite/seventh/seventh.pdf)
+
+[元の反復括弧の零点](finite/density/README.md)は、長さ $X$ のどの区間でも $O(X^{3/4}(\log(2X))^{1/4})$ 個以下です。零点の上バナッハ密度はゼロで、$121\nmid n(n+1)$ なら正整数全体で高々10個です。素数の分布予想を仮定しません。全次数での非消滅は未解決です。[英文証明](finite/density/density.pdf) ｜ [法121の検算](finite/density/layers.txt)
 
 [全偶数行への拡張](finite/support/README.md)では $h=4r+2s$、$s\ge0$ の範囲を一つの方法で扱います。深さ9で先頭の評価が消える元を使い、一次変分で深さを9ずつ上げます。例外は $(r,h)=(2,8),(3,12)$ のみです。[英文証明](finite/support/support.pdf) ｜ [16行での比較](finite/support/support.pdf#page=10)
 

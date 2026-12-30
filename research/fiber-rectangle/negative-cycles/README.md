@@ -22,6 +22,8 @@
 
 [有限粒子数補正](core/finite/README.md)では、奇数ゼータ値から多重ゼータ値へ進み、[深さと最小行数](core/finite/fourth/README.md)、[固定したリー元での検出](core/finite/fifth/README.md)を扱いました。[行数の範囲](core/finite/support/README.md)では16行の同じ符号表族で一次から四次まで、順に重み15、14、13、12の成分を検出します。これは指定したモチーフ版の商での結果です。[英文証明](core/finite/support/support.pdf)
 
+[元の反復括弧だけで検出できる次数](core/finite/density/README.md)の割合は、区間をどこに移しても区間長とともに1に近づきます。$121\nmid n(n+1)$ の範囲では例外は全体で高々10個です。例外が一つもないかどうかは未解決です。[英文証明](core/finite/density/density.pdf) ｜ [候補の検算](core/finite/density/layers.txt)
+
 [相互作用グラフを変える](core/hosts.md)と、同じ48でも極限は変わります。違いを置く8頂点だけで接続先を半分にした例では $4\zeta(4)$ が $60\zeta(4)$ になります。グラフ全体の次数のばらつきと、指定した頂点の次数を別々に扱います。[英文証明](core/hosts.pdf) ｜ [数表](core/hosts.txt)
 
 [2個のスピンに逆向きの縦磁場をかける](core/probes.md)と、原点では消える三階と五階の対数微分から $24\zeta(3)$ と $1440\zeta(5)$ を取り出せます。接続の重なりを一つ増やすと、弱い縦磁場では分裂の先頭係数が増え、古典的な交差点の近くでは減ります。[縦磁場と4準位](core/probes.pdf) ｜ [辺を移したときの逆転](core/switch.pdf) ｜ [6スピンの準位差の検算](core/probe_levels.txt)

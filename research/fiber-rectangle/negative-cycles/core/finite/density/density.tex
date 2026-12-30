@@ -1,0 +1,561 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{The repeated bracket at 11}
+\newcommand{\longtitle}{How often can the repeated bracket vanish?}
+\hypersetup{pdftitle={A uniform zero count for the repeated Ihara bracket},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+\newcommand{\br}{B_r}
+\newcommand{\pp}{p'_{+}}
+\newcommand{\pmc}{p'_{-}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathbf I}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\gap}{\mathsf{gap}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\negp}{\nu}
+\newcommand{\mub}{\mu}
+\newcommand{\dd}{\delta}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spec}{spec}
+\newcommand{\tfracp}[1]{{\textstyle\frac{#1}{2}}}
+
+\newcommand{\bb}{\boldsymbol b}
+\newcommand{\rowop}{\mathcal S}
+\newcommand{\Dlt}{\mathop{\rm diff}}
+\newcommand{\gas}{\mathcal G}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Eq}{\mathcal E}
+\newcommand{\mg}{\mathcal M}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\sphi}{\Phi}
+\newcommand{\gam}{\gamma_N}
+\newcommand{\Zz}{\zeta}
+\DeclareMathOperator{\Var}{Var}
+
+\newcommand{\Lmd}{\lambda}
+\newcommand{\hp}[1]{H_{#1}}
+\newcommand{\bvec}{\boldsymbol b}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\mk}{\mathcal M}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Ucal}{\mathcal U}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\Gcal}{\mathcal G}
+\newcommand{\Ffr}{\mathfrak F}
+\newcommand{\cN}{c_{4,N}}
+\newcommand{\ddt}{\theta}
+\newcommand{\one}{\mathbf1}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\arctanh}{arctanh}
+
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\nuu}{\nu}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\Art}{\mathcal E_p}
+\newcommand{\Oo}{\mathcal O}
+\newcommand{\J}{\mathcal J}
+\newcommand{\vstar}{\nu_*}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ob}{\operatorname{obs}}
+\begin{document}
+\intro{A fixed prime gives a uniform bound on the number of integer zeros of the original repeated word in any interval. In particular the zero set has upper Banach density zero. At most ten zeros can lie outside the two classes $0,-1$ modulo $121$.}
+{\sffamily\color{dimc}Yuta Shibahara $\times$ AI \qquad Joint research \qquad Finite corrections}
+
+\hd{1\quad The question and the result}
+Use the integer normalization of the fourth note for
+\[
+ G_n=\ad_{\sigma_3}^{\,n-1}\sigma_5,\quad L_n=L_{G_n},\quad
+ Z=\{n\ge1:L_n=0\}.
+\]
+Section 2 defines the integers independently of the motivic interpretation.
+
+\begin{theorem}
+For every real $X\ge2$, uniformly in $Y\ge0$,
+\[
+ \boxed{\quad\#(Z\cap(Y,Y+X])\ll X^{3/4}(\log(2X))^{1/4}.\quad}
+\]
+For each $a\ge0$ only finitely many members of $Z$ satisfy
+$\nu_{11}(n(n+1))=a$. Over the entire positive axis,
+\[
+ \#\{n\in Z:121\nmid n(n+1)\}\le10.
+\]
+\end{theorem}
+
+No distribution law for primes enters the proof. The first bound improves the previous fixed upper bound on the asymptotic density. It says little about the first possible zero. The finite sieve of the seventh note already excludes all $n\le10^{180}$.
+
+\smh{What remains.} These bounds still allow an isolated zero or a sequence of zeros approaching $0$ or $-1$ in $\mathbb Z_{11}$. The all-order nonvanishing of a combination involving the exceptional weight-twelve element is a separate result.
+
+\smh{Attribution.} The original proposal and ideas are due to Yuta Shibahara. Yuta Shibahara and AI jointly developed the derivations, computations and exposition. This is an unrefereed computer-assisted proof, without formal verification.
+\pg{2\quad An integer definition and a change of coordinate}
+Let $g_1=1$ and, for $j\ge2$, put
+\[
+ g_j=-2j\sum_{i=1}^{j-1}\binom{j-2}{i-1}
+      g_i g_{j-i}\big(i(j-i)+2(j-2i)^2\big).
+\]
+For $j\ge r$ write $h_{r,j}$ for the entry indexed by $(r,j-r)$ in the fourth note. Set $h_{1,j}=j^4g_j$ and for $j>r$ set
+\[
+ h_{r+1,j}=h_{r,j}
+ +4\sum_{i=1}^{j-r}\binom{j-r-1}{i-1}
+ (j-i)(2j^2-i^2)h_{r,j-i}g_i.
+\]
+Our sequence is $L_n=h_{n,n}$, starting with $1,-36,1728,144000$. Write
+\[
+ S_n=\frac{L_n}{4^{n-1}(n-1)!}.
+\]
+We recall the variable change from the fifth note. With $\theta=t\,d/dt$, put
+\[
+ x=\sum_{j\ge1}\frac{g_j t^j}{4^{j-1}(j-1)!},\qquad
+ A_r=\sum_{j\ge r}\frac{h_{r,j}t^j}{4^{j-1}(j-r)!}.
+\]
+Coefficient comparison gives
+\[
+ (\theta-1)x=(\theta x)(\theta^2x)-2x\theta^3x,\qquad
+ A_1=\theta^4x,\qquad A_{r+1}=(P-r)A_r,
+\]
+where $P=\theta+2\theta^2\circ x\circ\theta-(\theta^2x)\theta$ and a series between operators denotes multiplication. For the first identity, average the product coefficient and its reversal $i\leftrightarrow j-i$. The averaged numerator before the factorials is $-j(i(j-i)+2(j-2i)^2)/2$. For the second recursion the off-diagonal factor is $(j-i)(2j^2-i^2)$ with the displayed change of factorials.
+\pg{3\quad The obstruction at an integer eigenvalue}
+Use $\partial=d/dx$, $D=x\partial$, $W(x)=\theta x$. Since $x=t+O(t^2)$, $\theta=W\partial$ and leading coefficients are preserved. Section 2 gives
+\[
+ W=x+W^2W'-2xW(WW')',\quad H=W^3/x^2,\quad B=(W\partial)^3W .
+\]
+The equation determines $W\in x\mathbb Z[[x]]$ successively. Each coefficient of its nonlinear part uses earlier ones. Applying the product rule and this equation gives
+\[
+ P=D+2\partial\circ W^3\circ\partial\circ D
+   =D+2(D+1)HD^2.
+\]
+On positive powers its diagonal is $i$ and its entry from $i$ to $j>i$ is $2(j+1)i^2 H_{j-i}$, where subscripts denote ordinary coefficients.
+
+\smh{Obstruction.} Solve $(P-n)y=B$ successively in degrees below $n$. Let the coefficient in degree $n$ of $B-(P-n)y$ be the obstruction. It is independent of $y_n$, since the diagonal there vanishes. The row giving this linear functional is a left eigenvector of $P$ through degree $n$, with last entry one. Applied to $(P-n+1)\cdots(P-1)B$ it gives $(n-1)!$ times its value on $B$. The product starts with $L_n x^n/4^{n-1}$ by Section 2. Hence the obstruction is $S_n$.
+
+\boxline{An invertible lower triangular change of unknown preserves the obstruction. Multiplication of both sides on the left by a lower triangular matrix with diagonal one also preserves it. Both statements follow by looking at the first row which can have a residual.}
+
+We will eliminate equations with invertible diagonal, keeping the target row. This is ordinary forward substitution. All manipulations through any given degree are finite.
+\pg{4\quad Two small primes with different roles}
+For now let $p=5$ or $11$. Reduce $P$ modulo $p$. On any block of $p$ consecutive degrees the diagonal entries are distinct and exhaust $\mathbb F_p$. Thus $P^p-P$ raises degree by at least $p$. To compute its first entry starting in degree $c$, solve
+\[
+ (P-c)V=O(x^{c+p}),\qquad V=x^c+O(x^{c+1}).
+\]
+Write $\beta_1(c)=[x^{c+p}](P-c)V$. Its value depends only on $c\bmod p$. In $(P^p-P)V=((P-c)^p-(P-c))V$ the first term on the right has zero coefficient there because the diagonal at $c+p$ vanishes. Hence
+\[
+ L_{n+p}\equiv -4\beta_1(c)L_n\pmod p,\qquad n\equiv c\pmod p .
+\]
+Indeed the $p$ consecutive factors taking $A_n$ to $A_{n+p}$ give $P^p-P$ modulo $p$, and $4^p\equiv4$.
+
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+$p$ & Initial values $L_c$ and multipliers $-4\beta_1(c)$, $1\le c<p$\\
+\midrule
+5 & $1,4,3,0$ \quad and \quad $1,4,0,0$\\
+11 & $1,8,1,10,7,10,1,6,6,0$\\
+   & $8,6,6,7,2,0,6,1,8,0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smh{Use of 5.} Every $n\equiv1\bmod5$ has $L_n\ne0$. A progression with step prime to five has a witness among its first five entries.
+
+\smh{Use of 11.} Every possible zero lies in the classes $0,6,-1$. Continue the same elimination from $c=6$ to $c+22$, setting $[x^{c+11}]V=0$ and solving at the nonmultiples of 11 in the increment. The two residuals in degrees $c+11,c+22$ are $0,10$. These finite calculations are in \file{jets.py}.
+\pg{5\quad Two factorizations near the exceptional classes}
+Henceforth $p=11$, $\nu=\nu_p$ and $n=c+Ms$ with $1\le c\le M$ and $s\ge0$. Use the following choices.
+\begin{center}
+\begin{tabular}{@{}clccl@{}}
+\toprule
+Case & Condition & $M$ & $c$ & Restrictions\\
+\midrule
+I & $n\equiv6\bmod p$ & $p$ & 6 & none\\
+II & $\nu(n)=a\ge1$ & $p^{2a}$ & $p^a b$ & $1\le b<p^a,\ p\nmid b$\\
+III & $\nu(n+1)=a\ge1$ & $p^a$ & $M-1$ & $p\nmid s+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In I retain the original equation. In II write
+\[
+ K_n=1+2(D+1)H(D+n),\quad
+ P-n=K_n(D-n)+2n^2(D+1)H.
+\]
+Multiply on the left by $K_n^{-1}$. All strict entries are divisible by $M$ because $n^2=M(b+p^as)^2$.
+
+In III put $V=W\partial W$. Direct differentiation gives
+\[
+ B=\partial(W^2\partial V-V^2/2),\qquad
+ \beta=(D+1)^{-1}B=(W^2\partial V-V^2/2)/x .
+\]
+Thus $\beta$ is $p$-integral. Substitute $y=(D+1)y_1$ in Section 3 and divide row $j$ by $j+1$. The new obstruction is $S_n/(n+1)$. The new operator is
+\[
+ D-n+2H D^2(D+1)=K(D-n)+2(n+1)H D^2,\quad K=1+2H D^2 .
+\]
+Multiply by $K^{-1}$ on the left. Again every strict entry carries $M$. Both inverses are unit lower triangular with integral entries since $H$ has order one.
+
+Write $T_s=S_n$ in I and II and $T_s=S_n/(n+1)$ in III.
+\pg{6\quad Retain a single progression}
+Keep precisely the rows and columns $c+Mv$, $v\ge0$, now indexed by $z^v$. Eliminate all other rows. Divide the resulting operator by $M$, leaving the right side unchanged. This amounts to multiplying the old unknown by $M$. The equation has the form
+\[
+ Qy=A(z,s),\qquad Q=D_z-s+\sum_{d\ge1}z^d b_d(D_z,s),
+ \qquad D_z=z\,d/dz .
+\]
+The obstruction at $z^s$ is $T_s$. A restricted series in one or two variables has coefficients tending to zero $p$-adically with total degree. All assertions about such series here are made separately in each $z$-degree.
+
+\begin{lemma}
+In I the coefficient of $v^k s^j$ in $b_d(v,s)$ has valuation at least $k+j-1$, and $[z^d s^j]A$ has valuation at least $j$. Moreover
+$p b_1\equiv0,\ p b_2\equiv10\bmod p$.
+In II the bounds are $k+j$ and $j$. In III they are $k+\max(j-1,0)$ and $j$.
+\end{lemma}
+
+\smh{Proof.} A contribution from $c+Mv$ to $c+M(v+d)$ is a sequence of strict jumps. At an eliminated intermediate offset $l$ from the starting index it has the additional factor
+\[
+ -\frac1{l+M(v-s)}
+ =-\frac1l\sum_{j\ge0}\left(-\frac{M}{l}\right)^j(v-s)^j.
+\]
+Here $M\nmid l$ and $\nu(M/l)\ge1$. The strict entries, after removing $M$ per jump in II and III, are integral polynomials in the current index and in $n$, with the extra scalar $(b+p^a s)^2$ in II or $s+1$ in III. This follows by expanding the triangular inverses in Section 5. An index increment in $v$ costs at least one power of $p$.
+\pg{7\quad What survives the elimination}
+In I all intermediate denominators are units. Only the final division by $p$ loses a digit. The two residues follow from Section 4. In II and III one jump pays for the division by $M$. Each other jump pays for one intermediate denominator with at least one power of $p$ left. This pays for its possible unweighted factor $s+1$ in III. Only the first such factor can be free. Higher powers from the geometric expansions and ordinary index polynomials have the stated costs.
+
+For the right side there is no division by $M$. Each jump from an eliminated row pays for its own denominator, whose constant term has valuation below $\nu(M)$ even if the row precedes $c$. The preconditioned right side in II has only the dependence through $K_n^{-1}$, with $n=c+Ms$. Thus the same estimates give the source bound. This proves the lemma. \hfill$\square$
+
+\hd{Two fixed series determine the jumps}
+Modulo $p$ all paths with an intermediate row disappear in II and III after the scaling. We obtain
+\[
+ b_d\equiv
+ \begin{cases}
+   2b^2 R_{Md}&\text{in II},\\
+   2(s+1)[x^{Md}]T&\text{in III},
+ \end{cases}
+ \qquad
+ \begin{aligned}
+ (1+2(D+1)HD)R&=(D+1)H,\\
+ (1+2H(D-1)^2)T&=H .
+ \end{aligned}
+\]
+Here $R_j=[x^j]R$. In II the starting exponent is $0$ modulo $p$, so moving its monomial to the left replaces $D$ by $D+0$ modulo $p$. In III it is $-1$, which changes $D$ to $D-1$ and the initial factor $D^2$ to one.
+
+Both series have integral coefficients and vanish at zero. We need just two samples of each after taking sections.
+\pg{8\quad A scalar differential equation}
+There is an exact factorization
+\[
+ Q=U(D_z-s+F),\qquad U=1+\sum_{d\ge1}z^d u_d(D_z,s),\qquad
+ F=\sum_{d\ge1}F_d(s)z^d .
+\]
+Construct the coefficients successively. In degree $d$ form
+\[
+ b_d(v,s)-\sum_{j=1}^{d-1}u_{d-j}(v+j,s)F_j(s)
+         =u_d(v,s)(v-s)+F_d(s).
+\]
+Set $v=s$ to find $F_d$, subtract its value and divide by $v-s$ to find $u_d$. This is valid for restricted series by the identity for $(v^k-s^k)/(v-s)$.
+
+In I the coefficient of $s^j$ in $F_d$ has valuation at least $j-1$ and that of $v^k s^j$ in $u_d$ at least $k+j$. Indeed translation by an integer preserves the total-degree bound, and difference division reduces total degree by one. Thus $F_1$ is integral and $pF_2\equiv10$, since $p b_1\equiv0$ and the first correction uses $F_1$.
+
+In II and III the $F_d$ are integral restricted series in $s$, and the coefficient of $v^k$ in $u_d$ belongs to $p^{k+1}\mathbb Z_p\langle s\rangle$. Induct using Section 6, retaining just the $v$-bound. In particular $F_d\equiv b_d\bmod p$ with the values of Section 7.
+
+Put $G=U^{-1}A$. It is coefficientwise integral restricted in $s$, with the stronger bound $\nu([z^d s^j]G)\ge j$ in I. Finally, multiplication by the integrating factor and the same change of unknown give
+\[
+ \boxed{\quad T_s=[z^s]G(z,s)\exp\left(\sum_{d\ge1}F_d(s)z^d/d\right).\quad}
+\]
+Indeed the transformed operator is $D_z-s$ and the multiplier has constant term one.
+\pg{9\quad A certificate in characteristic eleven}
+For $J=R,T$ let $Y(X)=\sum_{d\ge0}[x^{pd}]J\,X^d$ over $\mathbb F_p$. We show exactly how a finite file certifies the required infinite subsequences. The file \file{jets.cert} has one group per $J$. Each row after its two labels encodes a polynomial in $(X,y)$. Strings correspond to consecutive powers of $X$ from zero. The characters in each string give coefficients of increasing powers of $y$, with A denoting ten.
+
+Let $P_0(X,y)$ be the row marked P, distinct from the operator $P$. The bidegrees for $R,T$ are $(7,12),(8,12)$ respectively. The file supplies a polynomial $q=Q(x^p,y)$ and polynomials
+\[
+ w=\sum_{i=0}^{p-1}x^i w_i(x^p,y),\qquad
+ f=\sum_{i=0}^{p-1}x^i f_i(x^p,y)
+\]
+where the $f_i$ have the label of $J$. Exact arithmetic verifies
+\[
+ P_0(0,0)=0,\quad (P_0)_y(0,0)\ne0,\quad q(0,0)=1,\quad
+ f_0(X,y)=Q(X,y)y.
+\]
+Insert $w/q$ for $W$ and $f/q$ for $J$ in the defining equations, working with $\partial y=0$. After multiplying the second equation by $x^2$, its two possible forms are
+\[
+ \begin{aligned}
+ x^2R+2(D-1)(W^3DR)&=(D-1)W^3,\\
+ x^2T+2W^3(D-1)^2T&=W^3 .
+ \end{aligned}
+\]
+Clear the denominators by $q^3$ in the $W$ equation and $q^4$ here. All four residual polynomials divide by $P_0(x^p,y)$ with zero remainder. The routine \file{algebraic} checks this by ordinary long division.
+\pg{10\quad From the certificate to all exponents}
+The unique root $\widehat Y$ of $P_0(X,y)$ through zero has derivative zero after substitution of $x^p$ for $X$. Thus Section 9 proves the original equations for $w/q,f/q$ after putting $y=\widehat Y(x^p)$. The former has initial term $x$. Triangular uniqueness identifies both functions. Taking the residue-zero section of $f/q$ proves $Y=\widehat Y$.
+
+Put $D_0=P_0(uv,v)/v$, $A_1=v(P_0)_y(uv,v)$. The diagonal of $A_1/D_0$ is $Y$. Indeed write $P_0(X,v)=(v-Y(X))U(X,v)$ with $U$ a unit, and set $u=X/v$. The constant term in $v$ of $v^2/(v-Y)$ is $Y$, while $v^2U_v/U$ has none. This is the elementary diagonal formula for a simple root.
+
+Let $\mathcal C$ retain exactly the monomials whose two exponents are multiples of $p$ and divide both exponents by $p$. Form
+\[
+ A_{e+1}=\mathcal C(A_eD_0^{p-1}).
+\]
+Since $D_0^p=D_0(u^p,v^p)$, the first and second positive diagonal coefficients of $A_e/D_0$ are $[x^{p^e}]J$ and $[x^{2p^e}]J$. The following identities concern whole polynomials. The last column lists the only consecutive pairs in the indicated range with equal first coordinate.
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+$J$ & Equality & Exponents used & Equal first coordinate\\
+\midrule
+$R$ & $A_{12}=A_2$ & even $e\ge2$ & $0\bmod10$, $(6,4)\to(6,3)$\\
+$T$ & $A_{22}=A_2$ & $e\ge1$ & $16\bmod20$, $(7,10)\to(7,7)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The recurrence is fixed. One pass including the transition back to $A_2$ proves the assertion for every $e$. See \file{orbit} and \file{jets.txt}.
+\pg{11\quad Extracting one exponential}
+We will write $s=r+mq$ with $0\le r<m$. Here $q$ is a new interpolation variable. In I take $m=2$ and $u=5$. In II or III first fix $s\bmod p$ and choose the first $\ell\in\{1,2\}$ with
+\[
+ F_{p\ell}(s)-F_\ell(s)\not\equiv0\pmod p.
+\]
+Such an $\ell$ exists by Sections 7, 8 and 10 with $M=p^e$. The two prefactors $2b^2$ and $2(s+1)$ are units on the permitted classes. Put $m=p\ell$ and take the integer $1\le u<p$ lifting $(F_{p\ell}-F_\ell)/\ell$ modulo $p$. Use only $r$ consistent with the fixed residue.
+
+With $s=r+mq$ throughout, define the residual series by
+\[
+ G(z,s)\exp\left(\sum_{d\ge1} F_d(s)z^d/d\right)
+   =\exp(u z^m/p)\sum_{d\ge0} H_d^*(q)z^d.
+\]
+The following bound controls its dependence on both indices. For $f(q)=\sum f_j q^j$ let $\nu_*(f)=\inf_j(\nu(f_j)-j/10)$. It is superadditive under products and obeys the minimum bound under sums.
+
+\begin{lemma}
+We have $\nu_*(H_d^*)\ge-\rho d$ with
+\[
+ (m,\rho)=(2,11/30),\quad(11,1/20),\quad(22,1/30).
+\]
+\end{lemma}
+
+\smh{Proof in I.} The bound for $G$ gives $\nu_*\ge0$. After subtracting $u z^2/p$ from the logarithm, its first two coefficients have $\nu_*\ge-1/10$ by Section 8, and later coefficients have $\nu_*\ge-1-\nu(d)$. Exponentiation costs at most $1/10$ per factor since $\nu(j!)\le j/10$. For $d\ge3$, $(1.1+\nu(d))/d\le11/30$. This proves the first case.
+\pg{12\quad The two cases with integral jumps}
+When $m=p$ or $2p$, the substitution $s=r+mq$ in any integral restricted series gives $q^j$-coefficients divisible by $p^j$. In particular $G$ and the $F_d$ have nonnegative $\nu_*$.
+
+\smh{Removing integral factors.} Use the Artin--Hasse exponential
+\[
+ \Art(t)=\exp\left(\sum_{i\ge0}\frac{t^{p^i}}{p^i}\right)
+       =\prod_{p\nmid j}(1-t^j)^{-\mu(j)/j}.
+\]
+Logarithms give the equality by divisor summation. The product has integral coefficients since binomial coefficients of $p$-adic integers are integral, by approximation with nonnegative integers. Thus every $z$-coefficient of
+\[
+ I=\prod_{p\nmid j}\Art\big((F_j/j)z^j\big)
+\]
+has $\nu_*\ge0$. Remove $I$ from the exponential in Section 11. The remaining logarithm is supported on $d=p^i j$, $i\ge1$, $p\nmid j$, with coefficients
+\[
+ C_d=\frac{F_d-j(F_j/j)^{p^i}}{d}.
+\]
+For $i=1$ the numerator is congruent to $F_{pj}-F_j$ modulo $p$ by Fermat's theorem. In degrees $d\le m$, after also subtracting $u z^m/p$, the constant numerator is divisible by $p$. The $q^k$ terms for $k\ge1$ have numerator valuation at least $k$. Hence the modified coefficients have $\nu_*\ge-1/10$.
+
+For $d>m$ we have $\nu_*(C_d)\ge-\nu(d)$. The largest possible $(\nu(d)+1/10)/d$ for $p\mid d,\ d>m$ is $1/20$ if $m=11$ and $1/30$ if $m=22$. For $\nu(d)\ge2$ use $d\ge11^{\nu(d)}$. Exponentiating as on page 11 and multiplying by $G I$ proves the lemma. \hfill$\square$
+\pg{13\quad An analytic function for every progression}
+For a nonnegative integer $i$ let $(q)_i=q(q-1)\cdots(q-i+1)$, with $(q)_0=1$. Define
+\[
+ f(q)=\sum_{i\ge0}(q)_i(p/u)^i H^*_{r+mi}(q).
+\]
+At $q\in\mathbb Z_{\ge0}$ terms with $i>q$ vanish. Expanding the extracted exponential in Section 11 gives the exact equality
+\[
+ \boxed{\quad f(q)=q!(p/u)^q T_{r+mq}.\quad}
+\]
+All prefactors are nonzero.
+
+Each summand has $\nu_*$ at least
+\[
+ (1-1/10-m\rho)i-\rho r\ \ge\ i/10-1 .
+\]
+Thus the sum converges as a restricted series on the closed unit disk, and
+$\nu([q^j]f)\ge j/10-1$. In particular $f$ is analytic on a slightly larger disk. The normalization by $q!$ only occurs in the identity at nonnegative integer inputs. We do not interpolate a factorial function.
+
+The index $n=c+M(r+mq)$ has step $Mm$ prime to five. Section 4 supplies some $0\le q_0\le4$ with $f(q_0)\ne0$. Thus the restricted series is nonzero.
+
+\hd{A short zero count}
+Let $d$ be the last index of minimum coefficient valuation in a nonzero restricted series. It has at most $d$ distinct roots in $\mathbb Z_p$. Indeed if $a$ is such a root, the quotient by $q-a$ has coefficient at $q^j$ equal to $\sum_{k>j} f_k a^{k-1-j}$. For $d>0$ its last minimum occurs at $d-1$. If $d=0$ the constant term dominates. This proves Strassmann's bound by induction.
+
+Since the minimum is at most $\nu(f(q_0))$, the number of integer zeros on this progression is at most $10(\nu(f(q_0))+1)$.
+\pg{14\quad Counting across all progressions}
+The witness has $n_0=c+M(r+mq_0)\le110 M$. We use the elementary height estimate $\log(1+|L_n|)\ll n\log(2n)$. To check it, take $C=32$ in the bounds
+\[
+ |g_j|\le C^{j-1}(j!)^6,\qquad
+ |h_{r,j}|\le 2^r C^{j-1}(j!)^6 j^4 .
+\]
+In either convolution in Section 2 the binomial is at most $\binom ji$ and the polynomial factor at most $8j^3$. After dividing by the bound in the target degree the factorials supply $\binom ji^{-6}$. Since $\binom ji\ge j$ in the interior, the sum costs at most $8j^4 j^{-5}/C$ before the factor two for a new row. Induction gives the estimates including the unchanged term.
+
+By Section 13, $\nu(f(q_0))\le4+\nu(L_{n_0})\ll M\log(2M)$. Indeed $\nu(q_0!)=0$ and the remaining nonunit divisors can only lower the valuation. Hence each progression contributes $O(M\log(2M))$ zeros on the entire positive axis.
+
+At fixed $a\ge1$ there are fewer than $p^a$ choices of $b$ in II and just one base class in III. Each splits into at most 22 progressions. Consequently
+\[
+ \begin{aligned}
+ \#\{n\in Z:\nu(n)=a\}&\ll(a+1)p^{3a},\\
+ \#\{n\in Z:\nu(n+1)=a\}&\ll(a+1)p^a .
+ \end{aligned}
+\]
+Case I contributes a bounded number. For $a>A$ use the two classes modulo $p^{A+1}$ directly. In any interval of length $X$ the total is
+\[
+ O\big((A+1)p^{3A}+2X/p^{A+1}+2\big).
+\]
+Choose $p^A\asymp(X/\log(2X))^{1/4}$. This proves the first two assertions of the theorem. For III alone the same argument gives $O(\sqrt{X\log(2X)})$.
+\pg{15\quad A much smaller bound in the first two layers}
+We now prove the bound of ten. All reductions below are coefficientwise in $\mathbb Z_p\langle q\rangle$, so the degree of a nonzero reduction bounds the number of roots by Section 13.
+
+\smh{Case I.} For $r=0,1$ every term of $f$ with $i\ge2$ is divisible by $p$, by $i-(11/30)(r+2i)>0$. This also holds for $i=1,r=0$. In $H_1^*$ the linear term can survive modulo $p$ through $F_1$, but higher powers of $q$ cannot. In $p H_3^*$ the only possible surviving contribution is through $pF_3/3$ times $G_0$, which is constant modulo $p$. Thus the two reductions are constant and at most affine, respectively. Evaluating at $q=0,1$ by Section 2 gives
+\[
+ f(q)\equiv \begin{cases}1&r=0,\\5+2q&r=1.\end{cases}
+\]
+There is at most one zero, with $q\equiv3\bmod11$.
+
+\smh{Cases II and III with $a=1$.} Here
+\[
+ R_{p^3}-R_{p^2}\equiv5,\qquad [x^{p^2}]T-[x^p]T\equiv6 .
+\]
+Thus $m=p$. Put $V=G I$ using the integral product of Section 12. Write $C'_p=C_p-u/p$ and $C'_d=C_d$ for higher multiples of $p$. Then $C'_p$ is integral, at most affine modulo $p$, and $pC'_{2p}$ is constant modulo $p$. Every coefficient of $q^j$ in $V$ is divisible by $p^j$.
+
+For $0\le r<p$ the reduction of $f$ is just $V_r\bmod p$, where $V_i=[z^i]V$. Indeed $H^*_r=V_r$, $H^*_{r+p}$ is integral, and for $i\ge2$ the bound $i-(r+pi)/20>0$ suffices.
+\pg{16\quad The next digit when the first vanishes}
+Suppose $V_r\equiv0\bmod p$. Then $f/p$ is integral restricted, and
+\[
+ \boxed{\quad f(q)/p\equiv V_r(q)/p+(q/u)V_{r+p}(q)\pmod p.\quad}
+\]
+In particular its reduction has degree at most one.
+
+To see this, in the term $i=1$ use $H^*_{r+p}=V_{r+p}+C'_p V_r$. At $i=2$ the only possible pole in $H^*_{r+2p}$ is $C'_{2p} V_r$, now integral. At $i=3$ the coefficient has valuation at least $-1$, as its degree is below $4p$ and only one factor of degree $\ge2p$ can occur. At $i\ge4$ use $i-(r+pi)/20>1$. This proves the displayed formula and its degree bound. Two values now determine the entire reduction.
+
+\hd{Two ways to compute the first digit}
+For $s=r<p$, no coefficient from the residual logarithm is needed. By the jump calculation, $U\equiv1$ and the eliminated right sides modulo $p$ come from
+\[
+ C=(1+2(D+1)HD)^{-1} B,\qquad J=(1+2H D^2)^{-1}\beta .
+\]
+Set $Y_j=C_{c+Mj}$ in II and $Y_j=J_{c+Mj}$ in III. Write $D_i=2b^2 R_{Mi}$ in II and $D_i=2(r+1)[x^{Mi}]T$ in III. Then
+\[
+ f(0)\equiv\sum_{j=0}^r Y_j e_{r-j},\qquad
+ e_0=1,\qquad e_k=k^{-1}\sum_{i=1}^k D_i e_{k-i}\quad (k\le r).
+\]
+This uses an ordinary convolution, including the source at every index. The second calculation works directly with moving denominators and also gives the next digit.
+\pg{17\quad The arithmetic check through two digits}
+For $j=1,\ldots,n$ compute in increasing order
+\[
+ z_j=B_j+2(j+1)\sum_{i<j}H_{j-i}\frac{i^2}{n-i}z_i .
+\]
+This is forward substitution from Section 3. In III replace $B_j$ by $\beta_j$, omit $j+1$ and replace $i^2$ by $i^2(i+1)$. In both cases $z_n=T_s$. At $a=1$, $s=r+pq$, $0\le q\le2$, precisely $q$ denominators retain a factor $p$ after cancellation, each only once. Indeed any loss requires $i\equiv c\bmod M$ and $(n-i)/M$ divisible by $p$. For these indices $\nu(i)=1$ in II or $\nu(i+1)=1$ in III. The positive multiples of $p$ up to $s$ are $p,\ldots,pq$.
+
+To compute $p^q z_n\bmod p^2$ multiply the accumulated source scale and previously stored terms by $p$ at each such loss, inserting the current entry with its denominator cancelled. The new entry uses the scale just before the loss. Then multiply the answer by $q!u^{-q}$. This keeps all operations integral.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Classes & $f$ a unit & $f/p$ constant unit mod $p$ & $f/p$ linear mod $p$\\
+\midrule
+II, $10\cdot11$ choices &101&1&8\\
+III, $10$ choices &8&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here a unit means a series with constant nonzero reduction. The next page lists every exceptional class. The script \file{layers.py} checks both calculations for all 120 initial values, the first three samples for every zero initial digit and a small independent set of integer values from Section 2. Thus at most $1+8+1=10$ integer zeros lie outside $0,-1$ modulo $121$. \hfill$\square$
+\pg{18\quad All ten possible locations}
+For cases II and III with $a=1$ define $q$ by
+\[
+ n=11 b+121(r+11q)\quad\text{or}\quad n=10+11(r+11q),
+\]
+respectively. The following table gives every class with $f(0)\equiv0$. The lift $u$ is chosen exactly as in Section 11. The samples are the least residues of $f(0), f(1), f(2)$ modulo $121$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Case & $b$ & $r$ & $u$ & Samples & $f(q)/11\bmod11$ & Possible $q\bmod11$\\
+\midrule
+II &1&0&10& $22,33,44$ & $2+q$ &9\\
+II &1&1&10& $33,66,99$ & $3+3q$ &10\\
+II &2&0&7 & $77,77,77$ & $7$ & none\\
+II &4&7&6 & $99,77,55$ & $9+9q$ &10\\
+II &4&9&6 & $22,55,88$ & $2+3q$ &3\\
+II &7&8&6 & $88,0,33$ & $8+3q$ &1\\
+II &8&10&2& $77,99,0$ & $7+2q$ &2\\
+II &10&4&10& $44,0,77$ & $4+7q$ &1\\
+II &10&5&10& $66,33,0$ & $6+8q$ &2\\
+III & &1&2& $11,11,11$ & $1$ & none\\
+III & &7&8& $11,33,55$ & $1+2q$ &5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The tenth possibility is case I, $n=17+22q$, $q\equiv3\bmod11$. Each nonconstant affine reduction lifts to precisely one root in $\mathbb Z_{11}$. Indeed a change by $11^k t$ in the input changes the value modulo $11^{k+1}$ by $11^k t$ times the unit slope, for $k\ge1$. Only a root lying in $\mathbb Z_{\ge0}$ could yield an actual zero. The table asserts no such occurrence.
+\pg{19\quad Consequences for sparse inputs}
+The estimates on the entire positive axis in Section 14 are stronger than an ordinary density statement. They continue to give information when the orders are chosen along a thin sequence.
+
+\begin{cor}
+Let $P_1\in\mathbb Z[t]$ be a nonconstant polynomial of degree $d$ with positive leading coefficient. Among $1\le j\le X$ the number with $P_1(j)\in Z$ is
+\[
+ O_{P_1}\left(X^{3d/(3d+1)}(\log(2X))^{1/(3d+1)}\right).
+\]
+For every fixed integer $k\ge2$ prime to $11$ the number with $k^j\in Z$ is $O_k(\sqrt{X\log(2X)})$.
+\end{cor}
+
+\smh{Proof.} Each order has at most $d$ preimages. For $\nu(n(n+1))\le A$ use Section 14. For the rest, factor $P_1(t)$ or $P_1(t)+1$ over an algebraic closure of $\mathbb Q_p$, using the extended valuation. If the value is divisible by $p^{A+1}$, at least one of the $d$ factors $t-\alpha$ has valuation at least $(A+1-\nu(c_d))/d$, with $c_d$ the leading coefficient. Any two integer inputs for this factor agree modulo the corresponding rounded-up power of $p$. The total cost is $O_{P_1}(1+Xp^{-A/d})$. Balance this against $(A+1)p^{3A}$.
+
+For powers of $k$, let $e$ be its order modulo $p$ and $t=\nu(k^e-1)$. For $A+1\ge t$ the order modulo $p^{A+1}$ is $ep^{A+1-t}$ by the binomial expansion. Only the class $-1$ can occur above the cutoff, in at most one exponent class. Now the lower layers involve only III and the bounded contribution of I. Balance $(A+1)p^A$ against $1+Xp^{-A}$. \hfill$\square$
+\pg{20\quad Scope, sources and reproduction}
+\smh{Return to the spin problem.} Under the normalization of the fourth note the pairing of the primitive part at order $N^{-n}$ with the word $G_n$ for $h=4n+2$ is a nonzero rational multiple of $L_n$. The present proof therefore gives a single specified detector for a set of orders of uniform density one. The all-order results with other detectors remain valid. There is no claim that failure of a detector implies vanishing of the underlying component.
+
+All arithmetic results here refer to the original integer sequence of Section 2. No random deformation, infinitude of good primes, moment limit or conjecture on the dimension of motivic multiple zeta values enters their proof. The physical interpretation uses a specified motivic lift of a perturbative coefficient. Real period independence and experimental energy measurements are separate questions.
+
+\hd{Reproduction}
+From this directory use Python 3.11 or later with assertions enabled.
+\begin{itemize}
+\item \file{python -B jets.py} proves the finite identities in Sections 4, 9 and 10 using \file{jets.cert}. Compare with \file{jets.txt}.
+\item \file{python -B layers.py} verifies Sections 15--18. Compare with \file{layers.txt}. Only the standard library is used.
+\item Run XeLaTeX twice with shell escape disabled on \file{density.tex}.
+\end{itemize}
+
+\hd{Background}
+The preceding notes in \file{../fourth/}, \file{../fifth/}, \file{../sixth/} and \file{../seventh/} give the graph normalization, triangular operator, moving denominators, finite sieve and earlier section method. The proofs of the two analytic facts used here are included on pages 12 and 13.
+\reference{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/robert.pdf\#page=409}{A. M. Robert, A Course in p-adic Analysis, Artin--Hasse exponential.}
+\reference{https://kconrad.math.uconn.edu/math5020f11/evertsepadicnotes.pdf\#page=13}{J.-H. Evertse, p-adic numbers, Theorem 5.1 on zeros of a restricted series.}
+\end{document}
