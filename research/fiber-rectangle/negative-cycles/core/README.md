@@ -139,6 +139,8 @@ $$
 
 [微分方程式から素数 41 へ](finite/fifteenth/README.md) では三次の括弧と類群の交代和を法 41 のノルムで結んだ。惰性素数で二つのフロベニウス差の一次独立性を証明し、元の二差の同時消滅を 20 万まで排除した。11 進根を 768 桁まで求めた。全素数での排除、根の非整数性、全次数非消滅は未証明。[図解 11 頁](finite/fifteenth/notes.pdf)
 
+[全次数のノルムと素数 41](finite/sixteenth/README.md) では微分方程式から任意の添字の行列式を構成し、法 41 と 41 進体上のノルムを分類した。三次の二次体を固定したときの四次以降の不可能性を証明した。元の整数評価の全次数非消滅は未証明。[図解 8 頁](finite/sixteenth/notes.pdf)
+
 [元の反復括弧の零点](finite/density/README.md)は、長さ $X$ のどの区間でも $O(X^{3/4}(\log(2X))^{1/4})$ 個以下です。零点の上バナッハ密度はゼロで、$121\nmid n(n+1)$ なら正整数全体で高々10個です。素数の分布予想を仮定しません。全次数での非消滅は未解決です。[英文証明](finite/density/density.pdf) ｜ [法121の検算](finite/density/layers.txt)
 
 [全偶数行への拡張](finite/support/README.md)では $h=4r+2s$、$s\ge0$ の範囲を一つの方法で扱います。深さ9で先頭の評価が消える元を使い、一次変分で深さを9ずつ上げます。例外は $(r,h)=(2,8),(3,12)$ のみです。[英文証明](finite/support/support.pdf) ｜ [16行での比較](finite/support/support.pdf#page=10)

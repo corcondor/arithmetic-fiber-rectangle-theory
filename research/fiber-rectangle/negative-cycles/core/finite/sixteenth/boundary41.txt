@@ -1,0 +1,4 @@
+r T m normalized coefficient [V^41]/41^19 22 19 1621 0
+r T m normalized coefficient [V^41]/41^19 22 20 1703 20
+r T m normalized coefficient [V^41]/41^19 38 19 1637 0
+r T m normalized coefficient [V^41]/41^19 38 20 1719 17
