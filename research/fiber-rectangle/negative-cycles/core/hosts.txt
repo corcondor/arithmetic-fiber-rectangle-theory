@@ -1,0 +1,41 @@
+orbit DP and individual spin subsets agree on 8 graph and charge inputs
+clique core and two probes, N 35
+  fraction 1 /4 degree 8 scaled -89.729516943 limit -68.789316618
+  fraction 2 /4 degree 16 scaled -23.595118031 limit -19.739208802
+  fraction 3 /4 degree 24 scaled -11.841831098 limit -10.167518591
+  fraction 4 /4 degree 33 scaled -7.195987577 limit -6.579736267
+  Catalan estimate from the quarter pair 1.216995091
+clique core and two probes, N 99
+  fraction 1 /4 degree 24 scaled -73.612138718 limit -68.789316618
+  fraction 2 /4 degree 48 scaled -20.858633295 limit -19.739208802
+  fraction 3 /4 degree 72 scaled -10.680575671 limit -10.167518591
+  fraction 4 /4 degree 97 scaled -6.775068366 limit -6.579736267
+  Catalan estimate from the quarter pair 0.983305673
+clique core and two probes, N 259
+  fraction 1 /4 degree 64 scaled -70.396291175 limit -68.789316618
+  fraction 2 /4 degree 128 scaled -20.141764699 limit -19.739208802
+  fraction 3 /4 degree 192 scaled -10.355052921 limit -10.167518591
+  fraction 4 /4 degree 257 scaled -6.651808498 limit -6.579736267
+  Catalan estimate from the quarter pair 0.938144348
+clique core and two probes, N 515
+  fraction 1 /4 degree 128 scaled -69.564103162 limit -68.789316618
+  fraction 2 /4 degree 256 scaled -19.937988769 limit -19.739208802
+  fraction 3 /4 degree 384 scaled -10.260573751 limit -10.167518591
+  fraction 4 /4 degree 513 scaled -6.615595781 limit -6.579736267
+  Catalan estimate from the quarter pair 0.926617647
+four rows, half density at the probes 35 286.691264913 limit 64.939394023
+four rows, half density at the probes 67 122.171186038 limit 64.939394023
+four rows, half density at the probes 131 87.237145124 limit 64.939394023
+four rows, half density at the probes 259 74.921848962 limit 64.939394023
+four rows, half density at the probes 515 69.676697378 limit 64.939394023
+balanced bipartite, density corrected 33 -6.919959530 limit -6.579736267
+balanced bipartite, density corrected 65 -6.696068395 limit -6.579736267
+balanced bipartite, density corrected 129 -6.624863028 limit -6.579736267
+balanced bipartite, density corrected 257 -6.599063313 limit -6.579736267
+balanced bipartite, density corrected 513 -6.588591987 limit -6.579736267
+per-vertex log normalization, equal and unequal bipartitions 32 0.005566708 0.079265914
+per-vertex log normalization, equal and unequal bipartitions 64 0.002856389 0.076412998
+per-vertex log normalization, equal and unequal bipartitions 128 0.001446271 0.074930115
+per-vertex log normalization, equal and unequal bipartitions 256 0.000727632 0.074174742
+per-vertex log normalization, equal and unequal bipartitions 512 0.000364937 0.073793595
+all comparisons passed

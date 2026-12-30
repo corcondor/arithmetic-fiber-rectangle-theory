@@ -12,6 +12,10 @@ Two thirteen-spin inputs agree on all three-row projections and 120 negative rec
 
 The finite-size series studies [odd zeta values](core/finite/README.md), [double sums](core/finite/second/README.md) and [four-particle correlations](core/finite/third/README.md). The [selection rule](core/finite/fourth/fourth.pdf) and [fixed combination](core/finite/fifth/fifth.pdf) lead to a question about the range of row counts. Our [depth-nine construction](core/finite/support/support.pdf) detects a primitive motivic class at every even $h\ge4r$, except $(r,h)=(2,8),(3,12)$. A single 16-row family realizes successive depths one through four. Real period independence and the minimum at every depth above ten remain open.
 
+**Which interactions preserve the limit?** [Dense graphs and marked degrees](core/hosts.pdf) · [Code and examples](core/hosts.md)
+
+With the same contrast of 48 negative six-cycles, halving the degree of eight marked sites changes the limit from $4\zeta(4)$ to $60\zeta(4)$. A relative degree $\alpha$ produces a Hurwitz zeta value. We give an equivalence between bulk degree regularity and a mean distance test under a uniform cut bound, and explain when a three-particle interaction survives in the parent Hamiltonian.
+
 **Why does a cubic term occur?** [Five groups of signed spins](five/packing.pdf) · [TeX](five/packing.tex) · [Japanese guide](five/README.md). The same fifteen vertices give a third-order hopping coefficient of $-34$ and a third-order tunnelling gap with coefficient $3/8$. A uniform longitudinal probe misses the lowest transition and sees a line six times as high to leading order. [Numerical check](five/levels.txt) · [Exact arithmetic](five/spins.py).
 
 The [prior general refutation of Conjecture 5.4$^-$](https://arxiv.org/pdf/2606.11108#page=9) uses a wheel. The draft classifies the failures through five vertices, exhibits a quadratic deficit on complete graphs, attains both edge packing maxima by actual decompositions and gives vertex packing formulas. [Census](five/census.txt) · [Certificates](five/fifteen.json) · [All cycle lengths at order fifteen](five/traces.txt).

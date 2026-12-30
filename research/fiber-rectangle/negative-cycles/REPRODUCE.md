@@ -13,6 +13,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[相互作用グラフとフルヴィッツゼータ値](core/hosts.md)は Python 3.11 以上の標準ライブラリで検算できます。`python -B check.py --hosts` で位置の順序と経路和を検査します。英文原稿は `core` で `xelatex -no-shell-escape hosts.tex` を2回実行します。
+
 [粒子間距離と有限サイズ補正](core/finite.md)は、Python 3.10 以上の標準ライブラリで再現できます。
 
 ```sh

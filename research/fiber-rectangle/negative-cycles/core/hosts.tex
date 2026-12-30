@@ -1,0 +1,611 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Tunnelling on dense graphs}
+\newcommand{\longtitle}{When does the soliton law survive?}
+\hypersetup{pdftitle={Dense ferromagnets, marked degrees and Hurwitz zeta values in a tunnelling coefficient},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+\newcommand{\br}{B_r}
+\newcommand{\pp}{p'_{+}}
+\newcommand{\pmc}{p'_{-}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathbf I}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\gap}{\mathsf{gap}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\negp}{\nu}
+\newcommand{\mub}{\mu}
+\newcommand{\dd}{\delta}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spec}{spec}
+\newcommand{\tfracp}[1]{{\textstyle\frac{#1}{2}}}
+
+\newcommand{\bb}{\boldsymbol b}
+\newcommand{\rowop}{\mathcal S}
+\newcommand{\Dlt}{\mathop{\rm diff}}
+\newcommand{\gas}{\mathcal G}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Eq}{\mathcal E}
+\newcommand{\mg}{\mathcal M}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\sphi}{\Phi}
+\newcommand{\gam}{\gamma_N}
+\newcommand{\Zz}{\zeta}
+\DeclareMathOperator{\Var}{Var}
+
+\newcommand{\Lmd}{\lambda}
+\newcommand{\hp}[1]{H_{#1}}
+\newcommand{\bvec}{\boldsymbol b}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\mk}{\mathcal M}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Ucal}{\mathcal U}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\Gcal}{\mathcal G}
+\newcommand{\Ffr}{\mathfrak F}
+\newcommand{\cN}{c_{4,N}}
+\newcommand{\ddt}{\theta}
+\newcommand{\one}{\mathbf1}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\arctanh}{arctanh}
+
+\newcommand{\ZetaH}{\zeta}
+\newcommand{\GamG}{A(G)}
+\newcommand{\pcut}{C}
+\newcommand{\fdens}{d_N}
+\newcommand{\cp}{C_{\rm part}}
+\newcommand{\LTV}{\mathcal Z}
+\newcommand{\entr}{\mathcal I}
+\newcommand{\tg}{\mathbb P_*}
+\newcommand{\eg}{\mathbb E_*}
+\newcommand{\eu}{\mathbb E_0}
+\newcommand{\pu}{\mathbb P_0}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\Eng}{\mathcal E}
+\newcommand{\eps}{\epsilon}
+\begin{document}
+\intro{Keep the active spins, but allow the ferromagnetic block to have missing edges. The same limit survives on a large class of dense graphs. A finite number of atypical degrees, invisible in the bulk density, can replace the Riemann zeta value by a Hurwitz zeta value.}
+{\sffamily\color{dimc}Yuta Shibahara $\times$ AI \qquad Joint research \qquad Part VII}
+
+\hd{1\quad A test that changes the limiting constant}
+Use $h=2a$ active spins and the two sign tables of Part III with one copy of each parity column, padded with common constant columns. Keep the block sites of the first $m=2^{h-1}$ columns independent, and join each of them to the same $\lfloor\alpha(N-m)\rfloor$ vertices of a positive clique on the remaining $N-m$ sites. All these new edges are positive. Fix $0<\alpha\le1$. The block $G$ has $N$ sites in total.
+
+The leading gap in a weak transverse field is $J\gamma_G g^N+O_G(Jg^{N+1})$. With the neutral reference $\GamG$ defined in \S2 and the difference of negative cycle counts $\Delta b_{3a}$, we prove
+\[
+ \boxed{\lim_{\substack{N\to\infty\\N\ {\rm odd}}}
+       \frac{N^{2a}\Delta\gamma_G}{\GamG\,\Delta b_{3a}}
+       =\frac{(-1)^a\,4}{(a-1)!}\zeta(2a,\alpha),\quad
+       \zeta(s,\alpha)=\sum_{k=0}^\infty(k+\alpha)^{-s}.}
+\]
+The unmarked bulk is a clique for every $\alpha$. At $\alpha=1/2$, $\zeta(2a,1/2)=(2^{2a}-1)\zeta(2a)$. Thus the two-row limit is multiplied by three and the four-row limit by fifteen. At four rows the first differing count is still 48 negative six-cycles.
+
+\boxline{The relevant degrees are those of the sites carrying the nonconstant columns. We also prove a different result for averaging over all placements, where the bulk degree distribution controls the answer.}
+
+\pg{2\quad Graph assumptions and normalization}
+Let $G=G_N$ be a simple graph on $N$ vertices. Write $C(S)$ for the number of edges crossing from $S$ to its complement, $\lambda_t=t(N-t)$, and
+\[
+         d_N=\frac{2|E(G)|}{N^2},\qquad
+         v_N=\frac1N\sum_i\left(\frac{\deg_G i}{N}-d_N\right)^2.
+\]
+We assume a constant $c>0$ independent of size such that
+\[
+       C(S)\ge c\,\lambda_{|S|}\quad\text{for every }S,\qquad
+       d_N\to d>0 .
+\]
+Call $v_N\to0$ the bulk regularity condition. It allows exceptional vertices. The cut bound excludes macroscopic bottlenecks and degrees of sublinear size. Our principal example in \S1 satisfies it for all large $N$. Indeed, for a smaller side containing $b$ marked and $t$ clique vertices the clique contributes $t(N-m-t)$ and the marks inside contribute at least $b(\lfloor\alpha(N-m)\rfloor-t)_+$. If $t$ exceeds half the marked degree the first term suffices, since $m$ is fixed.
+
+For an order $\pi$ let $S_t$ be its prefix of size $t$. Define the neutral normalization
+\[
+     \boxed{ A(G)=2^{1-N}\sum_{\pi\in\mathfrak S_N}
+                        \prod_{t=1}^{N-1}\frac1{C(S_t)}.}
+\]
+For the clique this is $A_N=N/[2^{N-1}(N-1)!]$. The density $d_N$ here uses $N^2$, so the exact edge fraction is $\bar d_N=N d_N/(N-1)$. Both tend to $d$.
+
+\hd{A probability on orders}
+Let $\pu$ be uniform and define
+\[
+      W(\pi)=\prod_{t<N,\ t\ge1}\frac{d_N\lambda_t}{C(S_t)},\qquad
+      Z_N=\eu W,\qquad
+      \tg(\pi)=\pu(\pi)W(\pi)/Z_N .
+\]
+Then $Z_N=d_N^{N-1}A(G)/A_N$. The distinction between a uniform order and this weighted order is essential away from the clique.
+
+\pg{3\quad Conclusions for marked sites and for random sites}
+Use the internal density on the hyperplane $\sum X_i=0$ given by
+\[
+       p_G(X)\ \propto\
+             \exp\left(-\frac1N\sum_{ij\in E(G)}|X_i-X_j|\right).
+\]
+Every edge is counted once. This density represents the path integrals of the graph. We give a separate quantum realization in \S5.
+
+\begin{theorem}\label{mark}
+Under the cut bound and bulk regularity, for any fixed number of distinct designated vertices with $\deg i/(N d_N)\to\alpha_i$, the variables $d_N X_i$ there converge jointly, with all polynomial moments, to independent variables of densities
+\[
+       f_{\alpha_i}(x)=\frac{[2\cosh(x/2)]^{-2\alpha_i}}
+                                  {\mathrm B(\alpha_i,\alpha_i)} .
+\]
+In particular a fixed number of uniformly sampled distinct vertices have independent standard logistic limits.
+\end{theorem}
+The parameter is positive by the cut bound. At $\alpha=1$ the density is $1/(4\cosh^2(x/2))$. Independence refers to the limit. The finite coordinates sum to zero.
+
+\begin{theorem}\label{inverse}
+Under the cut and density assumptions of \S2, the following conditions are equivalent.
+\begin{enumerate}
+\item $v_N\to0$.
+\item $N^{-1}\log Z_N\to0$.
+\item For uniform distinct $i,j$, $\E d_N|X_i-X_j|\to2$.
+\item For the same sampling, all even moments of $d_N(X_i-X_j)$ converge to the moments of the difference of independent standard logistic variables.
+\end{enumerate}
+\end{theorem}
+Here and below the expectation for random sites includes both the internal law and the choice of sites. Sections 6--14 prove the two theorems. Sections 15--18 apply them to signed graphs and spin gaps. The equivalence concerns the full family of even pair moments. It makes no claim that any single even moment characterizes bulk regularity.
+
+\pg{4\quad Sorting the positions produces the weighted order}
+Write $X_{(1)}>\cdots>X_{(N)}$ and use $\pi$ for the labels in this order. Set $D_t=X_{(t)}-X_{(t+1)}$. Each edge has length equal to the sum of the gaps that separate its endpoints. Thus
+\[
+       \sum_{ij\in E}|X_i-X_j|=\sum_{t<N}C(S_t)D_t,\qquad
+       X_{(j)}=\sum_{t<N}(\ind_{j\le t}-t/N)D_t .
+\]
+The Jacobian on the centred hyperplane is constant and the same for all orders. Integrating over $D_t>0$ proves that the order has law $\tg$. Conditionally on it the $D_t$ are independent with $D_t=NE_t/C(S_t)$ for independent rate-one exponentials $E_t$.
+
+\hd{An integrability estimate, including both ends}
+For every order we have the simultaneous bounds
+\[
+      |X_{(j)}|\le c^{-1}\left(\sum_{t=j}^{N-1} E_t/t+
+                                 \sum_{t=1}^{j-1} E_t/(N-t)\right).
+\]
+For $0<b<c/2$, taking the expectation of the exponential of $b$ times the right side gives at most
+\[
+              K_{b,c}\left(\frac{N^2}{j(N-j+1)}\right)^{b/c}.
+\]
+This follows from $-\log(1-x)=x+O(x^2)$ and the bounded sum of reciprocal squares. The average over $j$ is bounded. Hence for a uniform site, or one drawn uniformly from a deterministic set of at least $\eta N$ sites, $\E\exp(b|X_i|)$ is bounded independently of $N$. This argument alone does not control a specified site.
+
+\hd{A useful special case}
+The unweighted expectation of a prefix cut is $\eu C(S_t)=\bar d_N\lambda_t$. By Jensen's inequality,
+\[
+      \log Z_N\ \ge\ \eu\log W\ \ge\ (N-1)\log(1-1/N).
+\]
+The hard direction is an upper bound despite the product of $N-1$ factors. Concentration under $\pu$ alone need not persist after reweighting.
+\pg{5\quad What Hamiltonian has this density?}
+In units $\hbar^2/(2m)=1$ let $V=\sum_{ij\in E}|x_i-x_j|/(2N)$,
+$q_i=\sum_{j\sim i}\sgn(x_i-x_j)$, and $Q_i=\partial_i+\partial_i V$. Remove free centre-of-mass motion. The state $e^{-V}$ has internal density $p_G$ after normalization. In quadratic form language
+\[
+ \sum_i Q_i^\dagger Q_i
+ =-\sum_i\partial_i^2-\frac2N\sum_{ij\in E}\delta(x_i-x_j)
+                       +\frac{1}{4N^2}\sum_i q_i^2 .
+\]
+One can first integrate by parts on compactly supported functions, using $\partial_x^2|x|=2\delta(x)$, then take the closure. Connectivity gives internal integrability, and $Q_i e^{-V}=0$.
+
+Let $T$ count triangles and $P$ induced paths with two edges, with no order on the endpoints. Let $B(x)$ count those paths with the central site spatially between the other two. Off the coincidence planes,
+\[
+          \sum_i q_i^2=2|E|+2T+2P-4B(x).
+\]
+The diagonal terms give $2|E|$. In a triangle two extreme vertices give $+1$ and the middle one $-1$ before doubling. An open path contributes just the one sign product at its centre. Thus the kinetic and contact terms together with $-B(x)/N^2$ have ground energy $-(|E|+T+P)/(2N^2)$.
+
+\hd{When can this order potential be absorbed in a constant?}
+Swap adjacent sites $u,v$ in the spatial order with $uv\in E$. If both are at the top, constancy forces equal degrees since the change in the sum of squares is $\pm4(\deg u-\deg v)$. Put one vertex above them adjacent to just one of the two. The change now differs by $\pm8$, impossible. Hence every adjacent pair has identical closed neighbourhoods. This characterizes disjoint unions of cliques, which clearly suffice.
+
+A connected nonclique generally describes labelled particles with an extra interaction. Graph-based Jastrow parent Hamiltonians are prior work. See \S22.
+\pg{6\quad A concentration statement for the order}
+For $x\in[0,1]$ write $q(x)=x(1-x)$. To show that the large-$N$ logarithm of the product in \S2 cannot pay for a macroscopic rearrangement, we will compare the cost of rearranging the labels with the gain from smaller cuts.
+
+\begin{lemma}\label{tilt}
+Under the cut and density hypotheses with $v_N\to0$,
+\[
+       \frac1N\log Z_N\longrightarrow0 .
+\]
+For each deterministic sequence of sets $D\subseteq V(G)$ the following two quantities tend to zero in $\tg$-probability,
+\[
+ \max_t\left|\frac{C(S_t)}{N^2}-d_N q(t/N)\right|,\qquad
+ \max_t\left|\frac{|D\cap S_t|}N-\frac{|D|}N\frac tN\right|.
+\]
+For either one and any fixed positive tolerance, the probability of exceeding the tolerance is at most $\exp(-bN)$ for some $b>0$ and all sufficiently large $N$. The bound is uniform in the choice of a single deterministic set $D$.
+\end{lemma}
+
+\hd{Compress the adjacency matrix}
+Let $A_{ij}$ be its entries, with zero diagonal. Given $\eps>0$, partition the vertices into at most $2\cdot 4^{\lceil\eps^{-2}\rceil}$ cells refining $D,D^c$ so that the matrix $A'$ of averages on cell pairs satisfies
+\[
+          \left|\sum_{i\in U,\, j\in V}(A_{ij}-A'_{ij})\right|
+                  \le\eps N^2
+              \quad\text{for every }U,V .
+\]
+Indeed, if a witness $U,V$ violates this bound, refine each cell by membership in the two sets. The squared norm $N^{-2}\sum (A'_{ij})^2$ increases by more than $\eps^2$, by orthogonality of successive averages and Cauchy--Schwarz against the witness rectangle. It is at most one. This is the weak regularity argument of Frieze and Kannan.
+
+All parameters of the partition will be fixed before $N$ tends to infinity. No relation between the rate $v_N\to0$ and the number of cells is required.
+\pg{7\quad The cost of a histogram of ranks}
+Fix an integer $K\ge2$. Group ranks in $K$ successive bins with boundaries $\lfloor kN/K\rfloor$ and record, for each bin, how many labels from each cell it contains. There are at most $(N+1)^{K l}$ histograms for $l$ cells. Discard empty cells. For cell $i$ of size $a_i N$ let $F_i(x)$ be the fraction of the cell revealed at the bin boundaries $x=t/N$, linearly interpolated in between. Write $f_i=F_i'$ almost everywhere. We have
+\[
+   F_i(0)=0,\quad F_i(1)=1,\quad f_i\ge0,\qquad
+   \sum_i a_i F_i(x)=x,\quad \sum_i a_i f_i(x)=1 .
+\]
+When indexed by a vertex $u$, $F_u$ denotes the function of its cell.
+
+For bin sizes $b_k$ and entries $m_{ik}$ the probability of the histogram under a uniform permutation is
+\[
+       \frac{\prod_i(a_i N)!\,\prod_k b_k!}{N!\prod_{i,k}m_{ik}!}
+       =\exp\{-N\entr+O_{K,l}(\log N)\},\qquad
+       \entr=\int_0^1\sum_i a_i f_i\log f_i\,dx .
+\]
+Here $0\log0=0$. Use Stirling's formula with logarithmic error, including bins or cells of bounded size.
+
+\hd{A fractional cut}
+Define
+\[
+             \cp(x)=N^{-2}\sum_{u,v} A_{uv}F_u(x)(1-F_v(x)).
+\]
+Replacing $A$ by $A'$ preserves this expression. At bin boundaries the cut for $A'$ of an actual prefix is exactly $N^2\cp$. Hence the error for $A$ after division by $N^2$ is at most $\eps$. Throughout any bin,
+\[
+          |N^{-2}C(S_t)-\cp(t/N)|\le\eps+3(1/K+1/N),
+\]
+since $\cp$ is $2$-Lipschitz by monotonicity and the mean constraint, and changing one vertex changes a cut by at most $N$.
+\pg{8\quad Paying for the smaller cuts}
+Take each vertex $u$ independently into a random set with probability $F_u(x)$. Its expected cut divided by $N^2$ is $\cp(x)$, since there are no loops. The random size has mean $Nx$ and variance at most $Nq(x)$. Applying the cut bound and the trivial upper estimate yields
+\[
+            c(1-1/N)q(x)\le \cp(x)\le q(x).
+\]
+Consequently the summands of $\log W$ and the following integrand are bounded by constants depending only on $c$. For $0<\tau<1/4$, \S7 gives, uniformly over permutations in one histogram,
+\[
+ \frac{\log W}N=\int_0^1\log\frac{d_N q(x)}{\cp(x)}\,dx
+       +O_c\left(\tau+\frac{\eps+K^{-1}}\tau\right)+o_N(1).
+\]
+Indeed, omit the end intervals of length $\tau$ at bounded cost. On the remainder, cuts are bounded below by a constant times $\tau$, and the Lipschitz estimate gives a uniform Riemann sum error for fixed $\tau$.
+
+\hd{An entropy inequality with a sharp constant}
+Let $U(x)=\sum_i a_i F_i(1-F_i)\le q(x)$. Except at finitely many bin boundaries $U>0$, since the sum of slopes with weights $a_i$ is one. The log-sum inequality applied to $a_i f_i$ and $a_i F_i(1-F_i)$ gives
+\[
+   \entr\ \ge\ \int_0^1\sum_i a_i f_i\log(F_i(1-F_i))\,dx
+            -\int_0^1\log U\,dx
+   =\int_0^1 \log\frac{q(x)}{U(x)}\,dx .
+\]
+Zero slopes contribute zero, and each substitution $y=F_i(x)$ gives $\int_0^1\log q(y)\,dy=-2$. Thus, up to the specified errors, the negative log contribution per vertex of a histogram to $Z_N$ is at least
+\[
+                       \int_0^1\log\frac{\cp(x)}{d_N U(x)}\,dx .
+\]
+\pg{9\quad Why mixing the labels is optimal}
+Set $r_u=\deg_G u/N-d_N$, $\Bcal(x)=N^{-1}\sum_u|F_u(x)-x|$ and
+\[
+        \Eng(x)=\frac1{2N^2}\sum_{u,v} A_{uv}(F_u(x)-F_v(x))^2 .
+\]
+Expanding the square and using symmetry gives the exact decomposition
+\[
+ \cp=d_N U+\frac1N\sum_u r_u F_u(1-F_u)+\Eng
+      \ \ge\ d_N U-\sqrt{v_N}+\Eng .
+\]
+The cut bound implies a useful scalar inequality. Integrate it over the level sets $\{u:F_u>y\}$ for $0<y<1$, counting both orientations. Jensen's inequality in the second index then gives
+\[
+  \frac1{N^2}\sum_{u,v} A_{uv}|F_u-F_v|
+  \ge \frac c{N^2}\sum_{u,v}|F_u-F_v|
+  \ge c\Bcal .
+\]
+Cauchy--Schwarz implies $\Eng\ge c^2\Bcal^2/2$. On $[\tau,1-\tau]$ use $\log t\ge1-1/t$ and $\cp\le 1$ to obtain
+\[
+       \log\frac{\cp}{d_N U}\ge
+       \frac{\Eng-\sqrt{v_N}}{\cp}
+       \ge \tfrac12c^2\Bcal^2-O_c(\sqrt{v_N}/\tau).
+\]
+Near the ends the log is bounded below by $\log(c/2)$ because $U\le q$. Combining §§7--8, the logarithm per vertex of the contribution from any histogram is bounded above by
+\[
+ -\frac{c^2}2\int_0^1\Bcal(x)^2\,dx+
+ O_c\left(\tau+\frac{\eps+K^{-1}+\sqrt{v_N}}\tau\right)+o_N(1).
+\]
+The polynomial number of histograms adds only $o_N(1)$. Take $N$ to infinity at fixed parameters, then let $\eps,1/K$ tend to zero and finally $\tau$ to zero. With \S4 this gives $N^{-1}\log Z_N\to0$.
+\pg{10\quad Concentration and a converse lower bound}
+The function $\Bcal$ is $2$-Lipschitz and vanishes at both ends. We have $|\cp-d_Nq|\le2\Bcal$ by the product difference inequality. For the deterministic set $D$, the interpolated deviation $\left|N^{-1}\sum_{u\in D}(F_u-x)\right|$ is at most $\Bcal$. It agrees with the actual deviation at bin boundaries, with error at most $2(1/K+1/N)$ elsewhere.
+
+If a permutation violates either estimate of Lemma~\ref{tilt} at tolerance $\eta>0$, choose $\eps,1/K\ll\eta$. Then $\max\Bcal\ge\eta/4$ for large $N$, hence $\int\Bcal^2\ge c_0\eta^3$ for an absolute $c_0>0$. Choose $\tau$ small enough in \S9, then $\eps,1/K$ sufficiently small relative to $\tau$. All such histograms together make an exponentially small contribution. The lower bound on $Z_N$ in \S4 completes the proof of the lemma.
+
+\hd{The obstruction from unequal degrees}
+We next allow $v_N$ to stay positive. Generate an order by increasing independent arrival times in $[0,1]$ with distribution functions
+\[
+     F_u(x)=x+\lambda r_u q(x)(2x-1),\quad
+     r_u=\deg u/N-d_N,\qquad 0<\lambda<1/4 .
+\]
+These new $F_u$ have strictly positive derivatives, averaging to one. Write $Q$ for the law of the times and $P$ for independent uniforms. Taylor expansion of $t\log t$ at $1$, using the bounded derivative of $q(x)(2x-1)$, gives
+\[
+      D(Q\Vert P)=\sum_u\int_0^1 F'_u\log F'_u\,dx
+               \le C\lambda^2 N v_N .
+\]
+Under $P$ the order is uniform. Applying Jensen's inequality to $W\,dP/dQ$ gives
+\[
+       \log Z_N\ \ge\ \E_Q\log W-D(Q\Vert P).
+\]
+The gain from a systematic change in cut sizes will be linear in $\lambda$.
+\pg{11\quad An observable criterion for bulk regularity}
+The expected cut of the arrived set divided by $N^2$ is
+\[
+ C_F(x)=N^{-2}\sum A_{uv}F_u(1-F_v)
+ =d_N q-\lambda v_N q(2x-1)^2+O(\lambda^2 v_N q^2).
+\]
+Here $N^{-2}\sum A_{uv}r_u=v_N$ and $N^{-2}\sum A_{uv}|r_u r_v|\le v_N$. The first two terms arise from the constant and linear parts of the product.
+
+Uniformly in $x$ the realized fraction arrived and the normalized cut are within $o(1)$ of $x$ and $C_F(x)$ in probability. For each fixed $x$ both variances are $O(1/N)$ by bounded differences. Apply this on a finite grid, then bound changes by the fraction arriving between grid points. Let the mesh tend to zero. Passing to prefix sizes uses the same bound. As in \S8 the end intervals cost $O_c(\tau)$ and the logs are bounded. Therefore
+\[
+ \begin{aligned}
+ N^{-1}\E_Q\log W
+ &=\int_0^1\log\frac{d_N q}{C_F}\,dx+o_N(1)\\
+ &=\lambda\,v_N/(3d_N)+O_c(\lambda^2 v_N)+o_N(1).
+ \end{aligned}
+\]
+Fix $\lambda>0$ small enough depending only on $c$. This gives $N^{-1}\log Z_N\ge b_c v_N-o(1)$ for some $b_c>0$.
+
+\hd{A bound valid at finite size}
+For uniform distinct sites $i,j$, the gap $D_t$ separates them with probability $2\lambda_t/[N(N-1)]$. Thus
+\[
+ \E d_N|X_i-X_j|=\frac2{N-1}\eg\sum_{t<N}\frac{d_N\lambda_t}{C(S_t)}
+   \ \ge\ 2\exp\left(\frac{\log Z_N}{N-1}\right)
+\]
+by Jensen and $\eg\log W=\log Z_N+D(\tg\Vert\pu)$. The mean is also $-2d_N/(N-1)$ times the derivative of $\log A(G)$ when adding a coupling $s$ to every pair and differentiating at zero.
+\pg{12\quad The bulk tends to a logistic profile}
+Assume $v_N\to0$. Fix $0<\tau<\eta<1/2$ and $\eta N\le j\le(1-\eta)N$. By \S4, conditional on the order,
+\[
+    \E[d_N X_{(j)}\mid\pi]
+       =\sum_{t<N}(\ind_{j\le t}-t/N)\frac{d_N N}{C(S_t)} .
+\]
+Removing $t/N$ outside $[\tau,1-\tau]$ costs $O_c(\tau)$ uniformly. On the remaining interval use Lemma~\ref{tilt} and the cut bound to replace $C(S_t)$ by $d_N t(N-t)$ with total error $o_{\tg}(1)$. The resulting sum, with its ends restored, is
+\[
+ \sum_{t=j}^{N-1}\frac1t-\sum_{t<j}\frac1{N-t}
+           =y(j/N)+o_\eta(1),\qquad y(u)=\log\frac{1-u}u.
+\]
+The conditional variance is $O_{c,\eta}(1/N)$ by squaring the coefficients of $E_t$ in \S4. These bounds are uniform over the indicated ranks. Let $\tau\downarrow0$. A fixed number of uniform distinct ranks, divided by $N$, tend jointly to independent uniforms. The exponential bound in \S4 permits convergence of every fixed mixed moment. This proves the uniform-site assertion.
+
+\hd{A deterministic neighbourhood}
+For $|D|\ge\epsilon_0 N$, the empirical distribution of ranks divided by $N$ within $D$ tends to uniform in probability by Lemma~\ref{tilt}. For interior ranks the preceding error bounds also apply to the average over $D$, by conditional expectation of the absolute errors. The two ends have fraction at most $(2\eta+2/N)/\epsilon_0$, and their contribution to the first absolute moment tends to zero as $\eta\downarrow0$ by \S4 and Cauchy--Schwarz. Thus the empirical law of $d_N X_i$, $i\in D$, tends in probability to the logistic law in Wasserstein distance of order one. Equivalently we have weak convergence with convergence of first absolute moments.
+\pg{13\quad Inserting a fixed number of particles}
+Remove $m$ designated vertices and let $n=N-m$. The remaining graph still satisfies the hypotheses of Lemma~\ref{tilt}. For a smaller side of size $t$ it loses at most $mt$ crossing edges, hence eventually has cut bound $c/2$. Its density differs by $O_m(N^{-1})$ and its normalized degrees change by $O_m(N^{-1})$.
+
+Scale all coordinates by $d_N$ and fix the mean of the remaining $n$ coordinates to zero. Changing this translation convention gives a constant Jacobian. Write $x_j$ for those coordinates and $y_i$ for the inserted ones. Use as reference the remaining graph with potential $\sum_{jk\in E_{\rm rem}} |x_j-x_k|/(N d_N)$. This is a dilation by $Nd_N/(n d_n^{\rm rem})\to1$ of its scaled law in \S12.
+
+Let $D_i$ be the neighbours of mark $i$ in the remaining graph and $a_i=|D_i|/(N d_N)\to\alpha_i>0$. The additional weight with respect to Lebesgue measure in $y$ is
+\[
+  H(x,y)=\exp\left\{-\sum_i a_i U_i(y_i)
+       -\frac1{N d_N}\sum_{ij\in E_{\rm marks}}|y_i-y_j|\right\},\qquad
+  U_i(t)=\frac1{|D_i|}\sum_{j\in D_i}|t-x_j| .
+\]
+By \S12 each $U_i$ converges uniformly in $t$ in probability to
+\[
+       U(t)=\E|t-Y|=2\log(2\cosh(t/2)),\quad
+           Y=\log((1-U_0)/U_0),\quad U_0\sim{\rm Unif}(0,1).
+\]
+Indeed the functions $x\mapsto|t-x|$ have Lipschitz constant one. The expression for $U$ follows from its derivative $\tanh(t/2)$ and $U(t)-t\to0$ at positive infinity. Hence $H$ tends on compact sets to the product $\prod_i e^{-\alpha_i U(y_i)}$. No disjointness assumption on the $D_i$ was used.
+\pg{14\quad The law of the marked particles}
+Let $\bar x_i$ denote the mean over $D_i$. For all sufficiently large $N$ there is $a_*>0$ such that
+\[
+     0\le H(x,y)\le\exp\left\{-a_*\sum_i|y_i-\bar x_i|\right\}.
+\]
+This is Jensen's inequality. By \S4 on the remaining graph and convexity, $\E e^{b|\bar x_i|}$ is uniformly bounded for some $b>0$. Integrating the last bound first in $y$, then applying Hölder's inequality, bounds $\E\int e^{b'\sum|y_i|}H(x,y)\,dy$ uniformly for sufficiently small $b'>0$. Here the expectation uses the remaining graph alone.
+
+Compact convergence in probability, boundedness by one and this tail bound give convergence of the normalizing integral and every polynomial moment. The limit normalizer is positive. Restoring the full centre of mass subtracts $\sum_i y_i/N$ from each $y_i$, negligible in every fixed moment. With $t=e^y/(1+e^y)$ we obtain
+\[
+       \int_{\R} e^{zy} e^{-\alpha U(y)}\,dy
+                =\mathrm B(\alpha+z,\alpha-z),\qquad |\Re z|<\alpha .
+\]
+Division by the value at zero proves Theorem~\ref{mark}. In particular the limiting log transform of one specified site is
+\[
+ \log\frac{\Gamma(\alpha+z)\Gamma(\alpha-z)}{\Gamma(\alpha)^2}
+       =\sum_{a\ge1}\frac{\zeta(2a,\alpha)}{a}z^{2a}
+ \qquad(|z|<\alpha),
+\]
+by the gamma product. The odd cumulants vanish.
+
+\hd{Completing the equivalence}
+Lemma~\ref{tilt} and \S11 give the equivalence of (1) and (2) in Theorem~\ref{inverse}, and (3) implies (2). Theorem~\ref{mark} gives (1) implies (4). Symmetry and the exponential bound of \S4 give determinacy and uniform integrability, so (4) implies (3). Indeed for independent logistic variables the mean absolute difference is $2\int F(1-F)\,dx=2$ since the distribution function satisfies $F'=F(1-F)$.
+\pg{15\quad Tunnelling on the actual spin graph}
+Add $h=2a$ active vertices joined by negative edges. The cross edges to $G$ have signs $T_{ij}$, with each row summing to $-1$. The only other edges are those of $G$, positive. Write
+\[
+ H/J=\sum_{i<i'\le h}Z_i Z_{i'}-\sum_{jk\in E(G)}Z_j Z_k
+            -\sum_{i,j} T_{ij}Z_i Z_j-g\sum_v X_v^{\rm Pauli}
+\]
+where $i,i'$ denote active spins, $j,k$ block spins, and $v$ either kind. Take $J>0$ and $N$ odd, sufficiently large relative to $h,c$.
+
+For a block configuration with $t>0$ minority spins, aligning them saves at least $2t(c(N-t)-h)>0$. After alignment to $\rho=\pm1$ the energy divided by $J$ is $-|E(G)|+((M+\rho)^2-h-1)/2$, where $M=\sum s_i$ for active spins $s_i=\pm1$. Thus the two minimizing sectors, interchanged by global reversal, have active up-spin counts $a-1,a$ and $a,a+1$, respectively.
+
+In either sector single flips at first order form the connected bipartite inclusion graph of the two layers. Its positive top eigenvector is constant within layers with half the probability on each. The proof of Part III, §§8--9, now applies with the same vector. At fixed $N$ the intra-sector separation is of order $g$, and a path to the other sector needs at least $N$ flips. All shortest paths keep $s$ balanced and flip the block in some order $\pi$.
+
+Set $b_j=\sum_i s_iT_{ij}$ and $L_t=\sum_{j\in S_t} b_j$, so $\sum b_j=0$. Intermediate costs are $2(C(S_t)+L_t)$, strictly positive. The two-state splitting doubles the off-diagonal element in absolute value, cancelling the weight $1/2$ on the shared layer. Therefore for $g\downarrow0$,
+\[
+ \frac{E_1-E_0}J=\gamma_G(T)g^N+O_G(g^{N+1}),\quad
+ \gamma_G(T)=2^{1-N}\E_s\sum_\pi\prod_{t<N}\frac1{C(S_t)+L_t},
+\]
+with $s$ uniform on balanced signs.
+\pg{16\quad Placement is part of the observable}
+Section 4 and $\sum b_j=0$ give $\sum b_j X_j=\sum L_t D_t$. Integrating each exponential spacing yields
+\[
+          \frac{\gamma_G(T)}{A(G)}=\E_s\E_G
+             \exp\left\{-\frac1N\sum_j b_j X_j\right\}.
+\]
+Here $\E_G$ is expectation for the internal law. The spectral interpretation is limited to this coefficient.
+
+Compare $T$ and $T'$ with the same multiset of columns after deleting any one row. Put $\delta=\Delta\sum_j\prod_{i=1}^h T_{ij}\ne0$, where $\Delta$ takes the first value minus the second. Consider two experiments.
+\begin{enumerate}
+\item Assign all columns uniformly at random to the $N$ block sites. Compare the two mean coefficients and the two mean negative cycle counts.
+\item Assign the differing tables to a fixed set of $m$ designated sites and use identical constant columns elsewhere. Average over the $m!$ placements on those sites. If all their permutations preserve $G$, the average is unnecessary.
+\end{enumerate}
+In the second experiment the restricted tables have the same proper projections, since the columns outside them cancel. The same notation $\Delta$ will include the indicated averages. Neither experiment takes the mean of a ratio.
+
+\hd{The first differing negative cycle count}
+Group simple cycles by the cyclic pattern of active vertices, designated slots and other vertices. For fixed labels off the designated set, an average over placements is the sum over distinct assigned columns divided by the falling factorial of the number of available sites. The factor enforcing adjacency inside $G$ is independent of this assignment. As in Part III, \S4, a term can change only if a block of coincident column indices in the inclusion-exclusion sum meets every active row an odd number of times. This requires all $h$ active vertices and at least $a$ designated slots.
+
+At equality every designated slot lies between active vertices and there are no block edges. Summing over actual sites cancels the falling factorial. Thus missing edges cannot change the leading count in these experiments.
+\pg{17\quad Converting the count to a limiting response}
+At length $3a$ direct active edges and the two-edge segments through the slots alternate. There are $(h-1)!$ patterns including the triangle case. Each has $a$ negative direct edges. The full coincidence term in the distinct-label sum is $(-1)^{a-1}(a-1)!\delta$. Passing from sign sum to negative count multiplies by $-1/2$. Consequently
+\[
+       \Delta b_j=0\ (j<3a),\qquad
+       \Delta b_{3a}=\tfrac12(h-1)!(a-1)!\delta .
+\]
+For the spin calculation, put $P_r=\sum b_j^r$. Multilinearity and proper projections give $\Delta P_r=0$ for $r<h$, $\Delta P_h=(-1)^a h!\delta$ and $|\Delta P_r|\le h^r|\delta|$. Indeed the multiplicity difference of a sign column $u$ is $\delta\,2^{-h}\prod_i u_i$ by the Kronecker delta identity on the sign cube. In the first surviving term every row occurs once and $\prod_i s_i=(-1)^a$.
+
+\hd{The coefficient of one power sum}
+Write $Y_j=d_N X_j$ and $V_b=\sum b_jY_j$. For $p$ factors group the choices of column index by their equality partition $\pi$. Under a uniform placement the associated positions are a uniform ordered sample without replacement from the allowed sites. Put
+\[
+          m_{\pi,N}=\E\prod_{B\in\pi}Y_{i(B)}^{|B|}
+\]
+for this sample and the internal law. For $p=h$ there are enough sites since $\delta\ne0$ requires at least $2^{h-1}\ge h$ columns. To enforce distinct choices of column index for the blocks, apply inclusion-exclusion on their partitions. The term merging all $|\pi|$ blocks gives the coefficient of $P_h$. The others give products of smaller power sums, which cancel. Hence
+\[
+ \Delta\E V_b^h=(-1)^a h!\delta\,C_{h,N},\quad
+ C_{h,N}=\sum_{\pi\vdash[h]}(-1)^{|\pi|-1}(|\pi|-1)!\,m_{\pi,N}.
+\]
+Here $\pi\vdash[h]$ denotes set partitions. Lower moments agree.
+\pg{18\quad The universality result}
+For uniform placement on all sites, $C_{h,N}\to\kappa_h(1)$, since the distinct samples tend in all moments to independent logistic variables. For fixed $m$ and all marked degree ratios tending to the same $\alpha$, the same argument gives $C_{h,N}\to\kappa_h(\alpha)$. In either case the partition sum is the cumulant expansion of the log transform in \S14,
+\[
+                   \kappa_{2a}(\alpha)=2(2a-1)!\,\zeta(2a,\alpha).
+\]
+
+\hd{Control after cancellation}
+At any fixed degree $p$, the same partition expansion has bounded coefficients by §§4 and 14. With fixed $m$, omit partitions needing more than $m$ distinct indices. All nonzero power sums have degree at least two since $P_1=0$. Each is $O_{p,h}(N)$. A changed factor needs at least $h$ units of degree and is $O_{p,h}(|\delta|)$. Thus for even $p\ge h$ we have
+\[
+      \E V_b^p=O_p(N^{p/2}),\qquad
+      |\Delta\E V_b^p|=O_p(|\delta| N^{(p-h)/2}).
+\]
+Constants may depend on $h,c$ and the fixed number of marks. Moreover
+$\E e^{2|V_b|/(Nd_N)}\le (1-4h/(cN))^{1-N}$ for large $N$ by \S4 and $|L_t|\le h\min(t,N-t)$. Taylor expansion through $2h+1$ and Cauchy--Schwarz with $p=4h+4$ bound the remainder by $O(N^{-h-1})$. Odd powers disappear by reflection.
+
+\begin{theorem}\label{spin}
+With the assumptions of Theorem~\ref{mark}, in experiment 1 of \S16 put $\alpha=1$. In experiment 2 suppose the designated sites have a common limiting relative degree $\alpha$. In both cases
+\[
+  \boxed{\lim_{N\to\infty}\frac{(Nd_N)^h\,\Delta\gamma_G}
+           {A(G)\,\Delta b_{3a}}
+          =\frac{4(-1)^a}{(a-1)!}\,\zeta(2a,\alpha).}
+\]
+\end{theorem}
+Indeed, divide the surviving term of \S17 by $h!\Delta b_{3a}$ and use $|\delta|\ge1$. The example on page 1 has $d_N\to1$.
+\pg{19\quad What fixed placements can see}
+Suppose the $m$ designated relative degrees instead have different limits $\alpha_i$. For experiment 2, \S17 remains valid. Its limiting $m_{\pi,N}$ is the average of the products of moments of $f_{\alpha_i}$ over distinct assignments of the blocks of $\pi$. At four rows this gives, with $v_i=2\zeta(2,\alpha_i)$ and bars denoting averages over the $m$ sites,
+\[
+   \lim C_{4,N}=\overline{12\zeta(4,\alpha_i)}
+                +\frac{3m}{m-1}\bigl(\overline{v_i^2}-\bar v^2\bigr).
+\]
+Indeed the single fourth moment contributes $\overline{12\zeta(4,\alpha_i)+3v_i^2}$. The three pair partitions subtract three times the average of $v_i v_j$ over $i\ne j$. Blocks of odd size vanish. Multiply the displayed expression by $1/3$ for the scaled spin ratio. An average of the homogeneous answers would miss the variance.
+
+\hd{A lower-order signal without averaging}
+Take the four-row parity tables of page 1. Give one marked site relative degree $\alpha\ne1$ with $0<\alpha<1$, using a fraction $\alpha$ of the clique as neighbours. Join the seven other marks to the whole clique. Put the all-plus column at the exceptional site in the positive table and any odd column there in the negative table. Hold that placement fixed.
+
+For uniform balanced $s$, $\E_s(s\cdot u)^2=(16-(\sum u_i)^2)/3$ for a four-sign column $u$. Thus the difference at the exceptional site is $-4$ and the sum of differences on the other seven sites is $4$. By Theorem~\ref{mark} mixed covariances vanish in the limit. Expansion through degree two gives
+\[
+     \lim_{N\to\infty}\frac{N^2\Delta\gamma_G}{A(G)}
+                =-4\{\zeta(2,\alpha)-\zeta(2)\}\ne0 .
+\]
+Here $d_N\to1$. This is a term two orders earlier than in Theorem~\ref{spin}. Proper projections of unlabelled columns do not control a fixed assignment to inequivalent sites.
+\pg{20\quad From relative degree to a Dirichlet series}
+Let $R_h(\alpha)$ be the limit in Theorem~\ref{spin}. For any positive integer $q$ and $1\le r\le q$, the construction on page 1 gives
+\[
+     \zeta(h,r/q)=q^h\sum_{\substack{j\ge1\\j\equiv r\bmod q}}j^{-h}.
+\]
+Consequently for a Dirichlet character $\chi$ modulo $q$,
+\[
+     L(h,\chi)=\frac{(-1)^a(a-1)!}{4q^h}
+                    \sum_{r=1}^q\chi(r) R_h(r/q).
+\]
+Complex coefficients here describe a linear combination of real numbers. In particular
+\[
+       \frac{R_2(3/4)-R_2(1/4)}{64}
+             =\sum_{k\ge0}\frac{(-1)^k}{(2k+1)^2}
+             =0.9159655941\ldots
+\]
+is Catalan's constant. This is an identity of limits of weak-field coefficients. No claim about measuring these very small gaps at large $N$ is needed.
+
+\hd{Direct calculation without particles}
+For a set $S$ of flipped sites, put $t=|S|$, $F(\varnothing)=1$ and
+\[
+ F(S)=\frac{\sum_{i\in S}F(S\setminus\{i\})}{t}
+      \frac{t(N-t)}{C(S)+\sum_{j\in S} b_j}.
+\]
+At $t=N$ omit the last factor. This averages over orders via the last site added. With zero charges $F(V)=A(G)/A_N$. For each charge list divide $F(V)$ by this neutral value before averaging over balanced active signs. This gives $\gamma_G/A(G)$. Equal-neighbour classes of equal charge can be counted by multiplicity at each step.
+
+In the example of page 1, parity columns and the zero-sum active signs give the same charge multiset for every balanced choice. The probe calculation therefore needs only one charge list per sign table. Four rows give $\Delta b_6=48$, at every positive marked degree.
+\pg{21\quad Numerical tests and size effects}
+The table shows the ratio of \S1, using $N^h$ for clique cores and $(N/2)^h$ for balanced bipartite hosts. Both scales agree asymptotically with $(Nd_N)^h$. For odd $N$ the two parts of a balanced bipartite graph differ by one. Its marked sites are in the same part. For the clique cores the degree is rounded down as in \S1.
+
+\begin{center}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Host & $h$, relative degree & $N=35$ & $N=259$ & $N=515$\\
+\midrule
+Clique core & $2,\ 1/4$ & $-89.7295$&$-70.3963$&$-69.5641$\\
+            & $2,\ 1/2$ & $-23.5951$&$-20.1418$&$-19.9380$\\
+            & $2,\ 3/4$ & $-11.8418$&$-10.3551$&$-10.2606$\\
+            & $2,\ 1$   & $-7.1960$&$-6.6518$&$-6.6156$\\
+            & $4,\ 1/2$ & $286.6913$&$74.9218$&$69.6767$\\
+\midrule
+& & $N=33$ & $N=257$ & $N=513$\\
+Bipartite & $2,\ 1$ & $-6.9200$&$-6.5991$&$-6.5886$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The four-row half-degree prediction is $60\zeta(4)=64.9393940\ldots$. The finite answer is still over $15\%$ high at $N=259$ and over $7\%$ high at $N=515$. In the two-row experiment the Catalan estimate at $N=515$ is $0.92661765$, compared to $0.91596559\ldots$.
+
+For complete bipartite graphs, use $\bar d_N$ in place of $d_N$ in the neutral normalization only. This changes $N^{-1}\log Z_N$ by $o(1)$ and the new value is nonnegative at every size. At $N=512$ the balanced and $1:3$ splits give respectively $0.000364937$ and $0.073793595$. Only the first family is bulk regular. Both satisfy a uniform cut bound. For example, each cross-part pair already has an edge and every same-part pair can use all intermediate vertices in the other part to make paths of length two. Counting separated pairs along these paths charges each edge a bounded total weight when both parts have linear size.
+
+These are finite calculations. The large-size claims follow from the proofs in §§6--18.
+\pg{22\quad Sources, replication and limits}
+\reference{https://arxiv.org/abs/2602.22315}{N. Sasmal and A. del Campo, Taxonomy of integrable and ground-state solvable models: Jastrow wave functions on graphs and parent Hamiltonians. The graph formulation and pair and three-body terms belong to this work.}
+\reference{https://doi.org/10.1063/1.1704156}{J. B. McGuire, Study of Exactly Soluble One-Dimensional N-Body Problems. The attractive complete-graph case.}
+\reference{https://arxiv.org/abs/0807.2194}{Y. Castin, Internal structure of a quantum soliton and classical excitations due to trap opening. Internal coordinates of the complete-graph state.}
+\reference{https://www.math.cmu.edu/~af1p/Texfiles/matrix.pdf}{A. Frieze and R. Kannan, Quick approximation to matrices and applications. Background for the cut approximation of \S6.}
+\reference{https://dlmf.nist.gov/25.11}{NIST Digital Library of Mathematical Functions, \S25.11. Hurwitz zeta function, including the relation to polygamma functions.}
+
+\hd{Local sources}
+\file{soliton.pdf}, Part III, §§4--5, 7--9, 16 and 20--21 gives the projection, perturbation and cumulant arguments on the clique. \file{pair.pdf}, Part V, gives the pair law for that case. This part allows missing edges under the cut condition. No conclusion for fixed-degree lattices, arbitrary narrow cuts, or a thermodynamic limit at fixed $g$ follows from these proofs.
+
+Run \file{python -B order.py} for the exact tests of the order potential, gap representation and response derivative through five vertices. Run \file{python -B hosts.py} for the orbit calculation, its comparison with the individual-subset calculation, and the numerical tables. The scripts use Python 3.11 or newer, with assertions enabled. Decimal computations illustrate the asymptotics. They are separate from the exact checks. Run XeLaTeX twice on \file{hosts.tex} with shell escape disabled.
+
+\smh{Attribution.} The original proposal and ideas are due to Yuta Shibahara. He asked when the arithmetic constants survive a change of interaction graph and proposed exploring the physical interpretation of the sign projections. Yuta Shibahara and AI developed the derivations, proofs, computations and text jointly. This is a research draft with no priority claim or formal verification.
+\end{document}
