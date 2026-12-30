@@ -13,6 +13,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[最少 48 辺のグラフ](core/spectrum/README.md)は `python -B check.py --spectrum` で検算します。標準ライブラリで区間の重み、円周上の誤差、実根の個数、原始閉歩道の合同式を調べます。
+
 [8 項と 242 項の CM 和](core/ordering/orbits.md)は `python -B check.py --cm-orbits` を使います。5 個の類多項式を整数区間で再構成し、第 15 稿の 242 項の和の整数係数を入力に使って各桁を検算します。
 
 [弱磁場の交点と 41](core/ordering/README.md)は `python -B check.py --ordering` で有理数検算、`python -B check.py --cpp ordering` で準位差の符号の有限部分を検査します。後者は符号付き 128 ビット整数を使う C++17 コンパイラが必要です。

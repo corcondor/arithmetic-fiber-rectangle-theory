@@ -4,6 +4,8 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**Why do 48 edges appear in a two-vertex minimization?** [A directed graph for every bracket order](core/spectrum/README.md) · [Proof](core/spectrum/spectrum.pdf). The graph realizes the Part XVI determinant. Two isolated positive eigenvalues rule out norms from totally imaginary fields. A negative trace of a square forces nonreal eigenvalues starting at order five.
+
 **How can two CM traces approximate the spectrum at depth three?** [The eight-term sum at 17 block spins](core/ordering/orbits.md) · [Proof](core/ordering/orbits.pdf). The affine weights are selected to match the discriminant modulo $41^2$. The error in every power trace is exact. A separate Pell family varies the order in one imaginary quadratic field.
 
 **Why 41 in a crossing of two finite spin systems?** [Displacement and tunnelling](core/ordering/README.md) · [32-page proof](core/ordering/ordering.pdf) · [Finite sign certificate](core/ordering/sign.cpp). For one common negative column, the reduced numerator of the quadratic displacement is $(N^2+1)/2$. The block sizes start at $9\to41\to841$ in the four-row iteration. For arbitrary common columns in four rows we give a uniform finite-size lower bound on the change in the leading tunnelling coefficient. These are comparisons between two systems.
