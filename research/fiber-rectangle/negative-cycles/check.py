@@ -64,6 +64,7 @@ def cpp(tmp, group, flags):
     checks = {"counts": [(HAM, "bip_min"), (HAM, "all_lengths"), (HAM, "extremal")],
               "tours": [(HAM, "reconnect"), (HAM, "exceptions"), (HAM, "low")],
               "dirac": [(HAM, "dirac")],
+              "flux": [(HAM, "flux_dense")],
               "pentagons": [(HAM, "pentagons")],
               "lattice": [(HAM, "tour_lattice")],
               "bits": [(RESIDUES, "block_excess")],
@@ -86,6 +87,8 @@ def cpp(tmp, group, flags):
             if stem == "total_ext":
                 args = ["0", "4"]
             compare(d, stem, [str(exe), *args])
+            if stem == "flux_dense":
+                compare(HAM, "flux_cases", [str(exe), "--cases"])
             if stem == "block_excess":
                 for test in ("block_relations", "cycle_checks"):
                     compare(RESIDUES, test, PY + [test + ".py"])
@@ -132,7 +135,7 @@ def main():
         raise SystemExit("Run without -O or PYTHONOPTIMIZE")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hashes", action="store_true", help="check both manifests")
-    parser.add_argument("--flux", action="store_true", help="oriented phase sums, planar splits and Hamilton cycle exceptions")
+    parser.add_argument("--flux", action="store_true", help="planar phase sums and independent integral Hamilton difference certificates")
     parser.add_argument("--python", action="store_true", help="run standard-library checks")
     parser.add_argument("--orbits", action="store_true", help="signing orbits, 2-factors, finite phase distributions and rings")
     parser.add_argument("--exceptions", action="store_true", help="direct labelled census, local factors and path ranks")
@@ -148,7 +151,7 @@ def main():
     parser.add_argument("--spin", action="store_true", help="spin, tails and invariant checks")
     parser.add_argument("--page", action="store_true", help="test the HTML logic with Node.js and the embedded intervals with Python")
     parser.add_argument("--numeric", action="store_true", help="regenerate the numeric CSVs (NumPy)")
-    parser.add_argument("--cpp", nargs="?", const="all", choices=("counts", "hosts", "trees", "invariants", "tours", "dirac", "pentagons", "lattice", "paths", "turns", "bits", "totals", "all"))
+    parser.add_argument("--cpp", nargs="?", const="all", choices=("counts", "hosts", "trees", "invariants", "tours", "dirac", "flux", "pentagons", "lattice", "paths", "turns", "bits", "totals", "all"))
     parser.add_argument("--cxxflag", action="append", default=[], help="repeat for each compiler option")
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
@@ -161,6 +164,8 @@ def main():
         basics()
     if opt.flux or opt.all:
         compare(HAM, "cube_flux", PY + ["cube_flux.py"])
+        compare(HAM, "flux_hosts", PY + ["flux_hosts.py"])
+        compare(HAM, "flux_verify", PY + ["flux_verify.py"])
     if opt.orbits or opt.all:
         for name in ("orbit_tours", "factor_bound", "orbit_phases", "orbit_rings"):
             compare(HAM, name, PY + [name + ".py"])

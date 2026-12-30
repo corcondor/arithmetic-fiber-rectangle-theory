@@ -1,0 +1,9 @@
+n 3 all 1 minimal 1 by deficient size 1
+n 4 all 1 minimal 1 by deficient size 1
+n 5 all 3 minimal 1 by deficient size 0 1
+n 6 all 4 minimal 1 by deficient size 1 0
+n 7 all 29 minimal 5 by deficient size 2 2 1
+n 8 all 46 minimal 7 by deficient size 3 2 2
+n 9 all 1165 minimal 32 by deficient size 0 26 4 2
+n 10 all 3547 minimal 71 by deficient size 21 20 30 0
+n 11 all 868311 minimal 2516 by deficient size 266 780 1427 41 2

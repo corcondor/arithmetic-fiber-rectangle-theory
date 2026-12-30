@@ -1,0 +1,522 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Hamilton cycles above half the order}
+\newcommand{\longtitle}{When do Hamilton cycles force the signs?}
+\hypersetup{pdftitle={Signs and integral Hamilton differences above half the order},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\ttt}{\mathbb R/\mathbb Z}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\nbrsD}[1]{N(#1)}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+\begin{document}
+\intro{There is a finite answer for graphs of minimum degree strictly above half their order. A single sign on all Hamilton cycles forces balance or antibalance. If signs are replaced by phases, five planar graphs admit extra possibilities. Integer differences of oriented Hamilton cycles explain both results.}
+
+\hd{1. Two statements at the same threshold}
+All graphs are finite, undirected and simple. A tour is a Hamilton cycle. The sign of a cycle is the product of its edge signs. A switch at a vertex reverses all incident signs. We call a signing \emph{canonical} if switches can make all edges positive or all edges negative. These are balance and antibalance.
+
+\begin{theorem}\label{sign}
+Let $G$ have $n\ge3$ vertices, $m$ edges and $\delta(G)>n/2$. The tours have a single sign if and only if the signing is canonical. With independent fair edge signs the probability of both signs is $1-2^{n-m}$.
+\end{theorem}
+
+For the integral version orient each edge once. Let $Z=\ker_{\zz}\partial$ be the lattice of circulations, where $\partial$ is the vertex-edge incidence map. A directed tour $T$ has vector $z_T$ with entries $1,-1,0$ according to use with, against or outside the chosen orientations. Use both directions of each tour in
+\[
+      D=\langle z_T-z_U:T,U\text{ directed tours}\rangle_{\zz},
+      \qquad Z^+=\{z\in Z:\textstyle\sum_e z_e\equiv0\pmod2\}.
+\]
+Always $D\subseteq Z^+$. Reversal gives $2z_T\in D$.
+
+\begin{theorem}\label{integral}
+Under the same hypotheses,
+\[
+ \boxed{\displaystyle
+ Z/D\simeq
+ \begin{cases}
+   \zz/(2(n-2))\zz,&G\text{ planar},\\
+   \zz/2\zz,&G\text{ nonplanar}.
+ \end{cases}}
+\]
+In particular $D=Z^+$ for every $n\ge8$. The five hosts with $D\ne Z^+$ appear in Section 15.
+\end{theorem}
+
+The proof of Theorem~\ref{integral} is structural for even $n\ge8$ and odd $n\ge13$. Section 16 supplies finite certificates for the remaining orders, with additional checks at 8 and 10. The conclusion in Theorem~\ref{sign} concerns Conjecture 6.1 of Zaslavsky [1] on a specified class of hosts.
+
+\newpage
+\hd{2. The eigenvalue test and the lattice}
+Use an additive abelian group $A$ for labels $f(x,y)=-f(y,x)$ on ordered adjacent pairs. Sum the labels along any directed walk. A change by $p(y)-p(x)$ does not affect sums on closed walks. Write $\phi(C)$ for the sum on a directed cycle.
+
+\smh{The spectral origin.}
+For $A=\ttt$ put $S_{xy}=\exp(2\pi i f(x,y))$ on edges and zero elsewhere. Let $E_v$ be the eigenvalue issuing from $1$ for the Hermitian matrix $P_v+g X^{1/2}S X^{1/2}$, with $P_v$ the coordinate projection at $v$ and $X=\operatorname{diag}(x_1,\ldots,x_n)$. For $h$ unoriented tours,
+\[
+  F=\tfrac12[g^n x_1\cdots x_n]E_v
+    =\sum_{T\ {\rm unoriented}}\cos(2\pi\phi(T)),\qquad |F|\le h .
+\]
+Indeed a first-return expansion contributes one factor per visited vertex with multiplicity. Iterating the eigenvalue correction repeats $x_v$. The squarefree coefficient retains just the two conjugate orientations of each tour. It can be extracted with $x_i=0,1$ by inclusion-exclusion since the degree is $n$. Averaging $F\exp(-2\pi i\langle f,z_T\rangle)$ over independent uniform edge phases gives $1/2$ for a specified directed tour. This is character orthogonality on the torus. Section 2 of \file{cube_flux.pdf} gives the calculation. Equality holds exactly when all directed tours have the same sum, necessarily $0$ or $1/2$. At phases $0,1/2$ one has $F=h-2b_n$, with $b_n$ the number of negative tours.
+
+\smh{The algebraic task.}
+Suppose from now on that all directed tours have the same sum $\rho\in A$. Thus $2\rho=0$. For the structural ranges we shall prove
+\begin{equation}\label{form}
+     f(x,y)=p(y)-p(x)+\tau,\qquad 2\tau=0.
+\end{equation}
+Applying this with $A=\zz^{E(G)}/D$ and the oriented unit labels proves $Z^+\subseteq D$. Indeed a circulation cancels the potential and an even coordinate sum kills $\tau$. There is a triangle, so parity on $Z$ is nontrivial. This proves the index-two assertion in those ranges. Nonplanarity there follows from $m\ge n(\lfloor n/2\rfloor+1)/2>3n-6$ for $n\ge8$.
+
+\smh{Returning to signs.}
+On a connected graph gauge classes with group $A$ correspond to homomorphisms $Z\to A$. Set tree edges to zero, then the values on the other edges are the independent values on fundamental cycles. The common-sum condition means factoring through $Z/D$. Both cyclic groups of Theorem~\ref{integral} have exactly two maps to $\ff$. The zero signing and the all-negative signing represent the two maps since the graph contains a triangle. Each switching class has $2^{n-1}$ representatives. This proves Theorem~\ref{sign} from Theorem~\ref{integral}.
+
+\newpage
+\hd{3. Local comparisons}
+Two distinct vertices have a common neighbour, since the minimum degree exceeds half the order. In particular, each edge lies in a triangle and the graph has diameter at most two. We use the following comparisons throughout.
+
+\smh{A triangle.}
+For $xy$ in the graph induced by $\nbrsD v$, define the insertion cost
+\[
+      t_v(x,y)=f(x,v)+f(v,y)-f(x,y).
+\]
+This is a directed triangle sum. If two such edges occur on the same tour of $G-v$, inserting $v$ at either edge gives two tours of $G$. In the orientations supplied by the smaller tour the costs are equal. With independently chosen orientations, the two costs agree up to sign.
+
+\smh{Three triangles on an edge.}
+Suppose $bx_1,bx_2,bx_3$ in $G[\nbrsD v]$ can be compared in pairs by the preceding rule, possibly using a different tour for each pair. Along a tour through $x_i b$ and $b x_j$ they occur consecutively. Thus $t_v(b,x_i)=-t_v(b,x_j)$ for each distinct $i,j$. The three values agree and twice their common value is zero. From then on reversal has no effect when equality is propagated by comparisons.
+
+\smh{Removing the common value.}
+Once all triangle sums equal such a $\tau$, replace every ordered label by $f(x,y)-\tau$. This is antisymmetric. The new common tour sum is $\rho-n\tau$, and all triangles have sum zero. In the remainder of such a reduction $\rho$ denotes the updated sum.
+
+\smh{A square.}
+When triangles are zero, any tour in the graph with one or two vertices removed has sum $\rho$. Reinsert the missing vertices, one at a time, between consecutive neighbours. With two missing, the first has at least $\delta(G)-1>(n-2)/2$ neighbours on that cycle. The last has at least $\delta(G)>(n-1)/2$. Each insertion costs zero. Thus if $a b c d a$ is a square and $G-\{b,d\}$ has a spanning path from $c$ to $a$, close it by $a b c$ and by $a d c$. The sums agree, so the square has sum zero.
+
+\smh{Finishing the reduction.}
+If triangles, squares and pentagons have sum zero, take a breadth-first tree of depth at most two. Fundamental cycles have length at most five. Integrating on the tree gives a potential valid on every edge. This proves~\eqref{form} after restoring $\tau$. This last step uses only the diameter bound.
+
+\newpage
+\hd{4. A cycle through marked edges}
+We record two tools. A graph is Hamilton-connected if there is a spanning path between any two distinct prescribed vertices.
+
+\smh{Closure.}
+In a graph of order $N$ mark $\ell=0,1$ or 2 existing edges. A missing edge $xy$ with $\deg x+\deg y\ge N+\ell$ can be added without changing whether some tour contains the marked edges. If a new tour uses $xy$, remove it to obtain a path $x=v_1,\ldots,v_N=y$. At least $\ell+1$ indices $i$ satisfy $xv_{i+1},v_i y\in E$, by intersection in the $N-1$ possible slots. At least one corresponding edge $v_i v_{i+1}$ is unmarked. Remove it and use the two indicated edges to recover a tour through all marks. In a complete graph of the orders used below the marks extend directly. The zero-mark rule proves Dirac's bound. When a prescribed pair is to be joined by a spanning path, add their edge if needed, mark it, find a tour and remove the marked edge. In particular $\delta\ge(N+1)/2$ suffices for Hamilton-connectivity.
+
+\begin{lemma}\label{marked}
+Let $\ell=1$ or $2$. Let $H$ be an $(\ell+2)$-vertex-connected graph of order $N$ with $\ell$ distinct marked edges. Suppose that for an integer $d$,
+\[
+       \delta(H)\ge d,\qquad d\ge\ell+4,\qquad N\le 2d+2-\ell.
+\]
+If there is no tour containing all marks, there is an independent set of size at least $d+1-\ell$. If the independence number is at most $d+1-\ell$, such a set can be chosen disjoint from the endpoints of all marks.
+\end{lemma}
+
+The domination step below is also a special case of the theorem of Ozeki and Yamashita [3]. For graphs with an independent triple, the degree sum of every such triple is at least $3d\ge N+2\ell+2$. We give a direct proof in this range to make the endpoint condition explicit.
+
+\begin{proof}
+Choose a longest cycle $C$ containing the marks. It can be taken to have length at least $\ell+2$. For two disjoint edges use the common-cycle property in a 2-connected graph, obtained by subdividing the edges and taking two internally disjoint paths between the new vertices. For adjacent marks delete their common endpoint and take a path of length at least two between the other endpoints in the remaining 2-connected graph.
+For a single edge, use 2-connectivity. We first show that every component off $C$ is a singleton.
+
+\newpage
+\hd{5. The gaps between attachments}
+Suppose a component $R$ of $H-V(C)$ has size $r\ge2$. Let $q$ be the number of vertices of $C$ adjacent to $R$. Then $q\ge\ell+2$ by connectivity and $|C|\ge\ell+2$. Split $C$ cyclically into $q$ gaps between successive attachments. At most $\ell$ gaps contain a marked edge. Each other gap has length at least two, since it can be replaced by a path with interior in $R$. Thus
+\[
+     r+2q-\ell\le N,\qquad r\le2p,\qquad p=d-q+1.
+\]
+
+Call a gap good if its two ends admit distinct neighbours in $R$. There are at least $\ell+2$ good gaps. If $r\ge\ell+2$, a matching of size $\ell+2$ links $R$ to $C$. Otherwise by K\H{o}nig's theorem a smaller vertex cover of the crossing edges would separate surviving vertices on both sides. Each arc between successive matched attachments contains a good gap. Indeed across any run of bad gaps all attachment neighbourhoods in $R$ are the same singleton.
+
+If $2\le r<\ell+2$, two vertices in $R$ share at least
+\[
+       2(d-r+1)-q\ \ge\ d-2r+1+\lceil r/2\rceil
+\]
+neighbours in $C$. All gaps touching those neighbours are good. For $r=2$ this gives at least $d-2\ge\ell+2$. For $r=3$ we have $\ell=2$ and at least three such vertices among $q\ge4$ attachments, so at least four incident gaps.
+
+Two good gaps are therefore unmarked. Each has length at least three, giving $r\le2p-2$ and $\delta(R)\ge d-q=p-1\ge r/2$. For $r\ge3$ take the longer arc on a Hamilton cycle of $R$ between the distinct neighbours. It has at least $\lceil r/2\rceil$ edges. The same bound holds for $r=2$ using its single edge. Each of the two gaps thus has length at least $2+\lceil r/2\rceil$. Hence $r+2\lceil r/2\rceil\le2p$, so $r\le p$.
+
+Since $\delta(R)\ge p-1$, equality $r=p$ follows. Now $R$ is a clique joined completely to all $q$ attachments. Every unmarked gap has length at least $r+1$. This requires $(q-\ell)(r-1)\le r$, forcing $r=2$. Then $q=d-1\ge\ell+3$, again impossible.
+
+\smh{The independent set.}
+Any missed vertex $x$ has all its neighbours on $C$. Take $x$ and the successors of those neighbours whose outgoing edges are unmarked. No such successor sees $x$, by insertion. Two such successors cannot be adjacent. Otherwise delete the two outgoing edges, join their tails through $x$ and join their heads directly. This gives a longer cycle preserving the marks. The set has size at least $1+d-\ell$. At equality under the independence cap every marked tail sees $x$ and no marked head was selected. The set misses all endpoints, proving Lemma~\ref{marked}.
+\end{proof}
+
+\newpage
+\hd{6. The last short cycles}
+Here $n=2k$ with $k\ge4$ or $n=2k+1$ with $k\ge6$. Suppose we have subtracted the common triangle value, and all triangles and squares have sum zero. We prove that every pentagon has sum zero. A chord splits one into a triangle and a square, so consider an induced pentagon $a b c d e a$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.85,thick, every node/.style={text=ink,font=\small}]
+\foreach \x/\y in {0/0,7.7/0}{
+\begin{scope}[xshift=\x cm]
+\foreach \t/\j in {a/162,b/90,c/18,d/-54,e/-126}{
+\coordinate (\t) at (\j:1.54);
+\fill[ink] (\t) circle(2pt) node[shift={(\j:.35)}] {$\t$};
+}
+\draw[ink] (a)--(b)--(c)--(d)--(e)--cycle;
+\end{scope}}
+\fill[jade] (0,0) circle (2pt) node[left] {$x$};
+\foreach \j in {90,-54,-126}{\draw[jade] (0,0)--(\j:1.54);}
+\node at (0,-2.04) {One triangle and two squares};
+\begin{scope}[xshift=7.7cm]
+\draw[jade,very thick] (a)--(b)--(c);
+\draw[rust,very thick] (a)--(e)--(d)--(c);
+\draw[ink,densely dashed] (c) to[bend left=24] node[above] {$Q$} (a);
+\node at (0,-2.04) {The same return path};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+A vertex outside the pentagon seeing $b,d,e$ splits its boundary sum into three zero sums as on the left. The same holds for every rotation of this triple. Assume no such vertex exists. In particular no outside vertex sees four of the five vertices.
+
+Put $H=G-\{b,d,e\}$. Every vertex of $H$ lost at most two neighbours, including $a,c$ by chordlessness. A spanning $c$--$a$ path $Q$ of $H$ suffices. Close it first by $a b c$ and then by $a e d c$. Both resulting cycles have sum $\rho$ by Section 3, so the pentagon sum is zero. For even $n$, $|H|=2k-3$ and $\delta(H)\ge k-1$ supply this path by closure.
+
+For odd $n$ set $d_0=k-1$. Then $|H|=2d_0$ and $\delta(H)\ge d_0$, so $H$ is at least 2-connected. If it is 3-connected, add and mark $ac$. Lemma~\ref{marked} gives the path unless there is an independent set of size $d_0$ disjoint from $a,c$. Indeed no independent set can be larger by the degree bound. In $G$ each member misses at most one vertex outside this set, so sees at least four pentagon vertices, impossible.
+
+A two-vertex cut in $H$ leaves two cliques of size $d_0-1$, each complete to the cut, by the degree bound. Nonadjacent $a,c$ in different cliques can be joined by visiting $a$, the first cut vertex, the rest of its clique, the second cut vertex, then the other clique ending at $c$. The only other possibility is that $a,c$ are the cut. Every other vertex then has degree $d_0$ in $H$, so sees at least two of $b,d,e$ in $G$. It sees $a,c$ and one of $d,e$, a forbidden rotation.
+
+\newpage
+\hd{7. Tours alternating with blocks}
+We use a direct computation for graphs with a spanning complete bipartite subgraph between $A_0$ and $B_0$. Set $r=|B_0|$. Partition $A_0$ into $r$ directed path blocks, including singletons, and interleave them arbitrarily with the vertices of $B_0$ in a circle. This always gives a tour.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small, text=ink},thick]
+\foreach \t/\s in {0/1,-1.2/-1}{
+\begin{scope}[yshift=\t cm]
+\draw[dimc] (-.8,0)--(8.8,0);
+\foreach \p/\w in {0/x,4/y,8/z}{
+\fill[ink] (\p,0) circle (2.2pt);
+\node[above] at (\p,0) {$\w$};}
+\ifnum\s=1
+\node[draw=jade,fill=pale,minimum width=2.4cm,rounded corners=3pt] at (2,0) {$s_i\to t_i$};
+\node[draw=rust,fill=white,minimum width=2.4cm,rounded corners=3pt] at (6,0) {$s_j\to t_j$};
+\else
+\node[draw=rust,fill=white,minimum width=2.4cm,rounded corners=3pt] at (2,0) {$s_j\to t_j$};
+\node[draw=jade,fill=pale,minimum width=2.4cm,rounded corners=3pt] at (6,0) {$s_i\to t_i$};
+\fi
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+
+\smh{Eliminating crossing labels.}
+Assume $r\ge4$ and all blocks have one or two vertices. For blocks $i,j$ with starts $s_i,s_j$ and ends $t_i,t_j$ write
+\[
+  g(x)=f(x,s_i)-f(x,s_j),\qquad h(x)=f(x,t_i)-f(x,t_j).
+\]
+Exchanging the blocks as above leaves the sum unchanged. The internal costs cancel and
+\[
+       g(x)-h(y)=g(y)-h(z)
+\]
+for any distinct $x,y,z\in B_0$. Holding $y,z$ fixed shows that $g$ is constant, since for any two choices of $x$ we can avoid both. Either end of a two-vertex block can be the start. For vertices in the same block compare both with one in another block. Thus for every $u,v\in A_0$ the difference $f(x,u)-f(x,v)$ is independent of $x\in B_0$. These are exactly the relations permitting a gauge with every crossing label zero. For example fix $u_0\in A_0$ and $x_0\in B_0$ and use
+\[
+  p(x)=-f(x,u_0),\quad p(u)=f(x_0,u)-f(x_0,u_0).
+\]
+Subtract $p(y)-p(x)$ on each ordered edge $xy$.
+
+\smh{A single internal edge.}
+This settles one odd case immediately. Let $n=2k+1$, $k\ge6$. An independent set $B_0$ has size at most $k$. At size $k$ it is joined completely to its complement $A_0$, which has minimum internal degree at least one. Use one internal edge in either orientation and leave the rest single. After the crossing gauge, every internal edge has value $\rho$ in both directions. We have~\eqref{form} with $\tau=\rho$ since a constant $\tau$ on every edge can be made zero across the cut by switching one side by $\tau$.
+
+\newpage
+\hd{8. Even order and the complement}
+Let $n=2k$, $k\ge4$. The complement has maximum degree at most $D_0=k-2$. Call a component full if it is $D_0$-regular. First suppose there are at least two full components. The smallest such component $B_0$ has size $r=k$ or $k-1$ and the crossing to the remaining vertices $A_0$ is complete in $G$.
+
+\smh{Equal sides.}
+When $r=k$ use singleton blocks in Section 7. Once the crossing labels vanish, each side has minimum internal degree at least one. Choose one edge in each side, contracting each to a block, then alternate blocks and singletons to give a tour. Reversing either block forces twice its value to be zero. For any fixed edge on one side, varying the other shows that the labels on each side are constant, say $\tau_A,\tau_B$.
+
+\smh{The two constants agree.}
+An alternating tour has sum zero. The tours just constructed give $\tau_A+\tau_B=0$, so the constants agree. Adding a potential constant on each side gives~\eqref{form}.
+
+\smh{Unequal sides.}
+If $r=k-1$ then $B_0$ is independent and $G[A_0]$ has $k+1$ vertices and minimum degree at least two. It has two disjoint edges. Indeed if every edge meets a particular edge and the others are independent, every other vertex sees both ends, yielding a disjoint pair. Use two disjoint two-vertex blocks and otherwise singletons. For $k\ge5$, Section 7 removes all crossing labels.
+
+For $k=4$, $r=3$. An edge $ac$ in $A_0$ with a disjoint partner can be reversed as a block between any distinct $x,y\in B_0$, with the partner fixed in the same tour. For $g(x)=f(x,a)-f(x,c)$ this yields
+\[
+                 g(x)+g(y)+2f(a,c)=0 .
+\]
+Thus $g$ is constant. Such edges form a connected spanning subgraph. Indeed $G[A_0]$ is connected by its minimum degree on five vertices. If an edge has no disjoint partner, the other three vertices see both its ends and all six resulting crossing edges have disjoint partners. Constancy therefore extends along paths, giving the same gauge.
+
+\smh{Equal internal costs.}
+With the crossing labels zero, choose any two different edges in $A_0$. Draw them as two blocks if disjoint or as one three-vertex path if adjacent. In either case there are $r$ blocks. A disjoint pair first gives two elements of order dividing two by reversing each separately. Their sum is $\rho$. Any third edge can be paired with either edge, including as a path. Since the original two values are unchanged by reversal, the third value must equal both. Thus all internal values are one $\tau$ with $2\tau=0$, again proving~\eqref{form}.
+
+\newpage
+\hd{9. Even order and vertex insertion}
+Suppose there is at most one full component. Let $U$ be its vertex set if present and all vertices otherwise. In $G$ every vertex of $U$ is joined to every vertex outside $U$.
+
+\smh{Closure after deletion.}
+For $v\in U$ the complement induced after deleting $v$ has no full component, and the same remains true after further deletions. Indeed any new $D_0$-regular component could have had no edges to a deleted vertex. Take $G-v$ with two marked edges, or $G-\{v,w\}$ with one marked edge added if necessary to prescribe endpoints. As long as a missing edge exists, we can choose one whose endpoints have complementary degrees at most $D_0$ with at least one strictly below $D_0$. For the current order $N$, the sum of their graph degrees is at least
+\[
+        2N-2-(2D_0-1)=2N-2D_0-1 .
+\]
+This is $N+2$ and $N+1$ respectively. Adding that edge cannot create a full component in the complement. Iterating Section 4 gives a tour through any two marks in $G-v$ and Hamilton-connectivity of $G-\{v,w\}$.
+
+\smh{At one vertex.}
+All $t_v$ on the edges of $G[\nbrsD v]$ therefore agree up to sign. Each vertex in this neighbourhood has at least $\deg v+\delta(G)-n\ge2$ neighbours there. Degree at least three anywhere gives a common value $\tau_v$ with $2\tau_v=0$ by Section 3.
+
+Otherwise $\deg v=k+1$ and the neighbourhood is 2-regular. Each of its vertices sees every vertex outside $\nbrsD v\cup\{v\}$ by the degree bound. Select a path of three vertices and a disjoint edge in the neighbourhood. These exist in a union of cycles on at least five vertices. With all other neighbours single this gives $k-2$ blocks. Alternate them with the $k-2$ remaining vertices in $G-v$. Reverse the edge block while keeping the path orientation. Its insertion cost and its negative both equal a fixed path-edge cost. Again a common $\tau_v$ has twice its value zero.
+
+\smh{Agreement on $U$.}
+Adjacent $v,w\in U$ share a triangle, so their values agree. If nonadjacent, take distinct common neighbours $a,c$. Close a spanning $c$--$a$ path of $G-\{v,w\}$ with $a v c$ or $a w c$. The sums are $\rho-\tau_w$ and $\rho-\tau_v$ by reinsertion. Thus $g(a)-g(c)=\tau_v-\tau_w$ for $g(a)=f(a,v)-f(a,w)$. There are at least four common neighbours. Using any three forces the difference to vanish.
+
+Every triangle outside $U$ is the sum of three triangles through a fixed vertex in $U$, hence has value $3\tau=\tau$. Subtract $\tau$ everywhere. A square meeting $U$ is zero by Section 3 and Hamilton-connectivity, and one outside is zero by splitting through a vertex of $U$. Section 6 and the tree argument complete the even case.
+
+\newpage
+\hd{10. Odd order with a small cut}
+Let $n=2k+1$, $k\ge6$, and suppose a minimum separating set $S$ has size $s\le4$. Every component of $G-S$ has at least $k+2-s$ vertices. Thus $s=3$ or $4$, and there are two components $A_0,B_0$ of sizes $k+2-s$ and $k-1$ respectively. The first is a clique completely joined to $S$ and $|A_0|\ge s$. Each vertex of $B_0$ misses at most $s-3\le1$ vertices in its own side together with $S$.
+
+\smh{Same endpoints, same sum.}
+Every vertex of $S$ has a neighbour in $B_0$ by minimality. Two distinct vertices in $S$ can choose distinct such neighbours since their neighbourhoods together cover $B_0$. Moreover $G[B_0]$ is Hamilton-connected by minimum degree at least $|B_0|-2$ on at least five vertices. Thus any spanning path on $A_0\cup S$ with endpoints in $S$ can be closed through all of $B_0$. For fixed ordered endpoints these paths have equal sum.
+
+\smh{The clique.}
+Order the vertices of $S$ in a line. Fill the $s-1$ gaps by nonempty lists from $A_0$. Use $p u v q$ at one gap, with $p,q\in S$ distinct and $u,v\in A_0$ distinct. This works for all choices. Swap $u,v$. Equality of sums gives
+\[
+       t_p(u,v)+t_q(u,v)=0.
+\]
+Using three choices in $S$ gives one value of order dividing two for each pair $u,v$. Set the edges from a fixed vertex of $S$ to $A_0$ to zero by a gauge. Then $2f(u,v)=0$ for all clique edges. Equality of the triangle costs shows that for every other $p\in S$, the values $f(p,u)$ are independent of $u\in A_0$. Set all these to zero as well.
+
+If $|A_0|=s$ the paths just used have a single internal clique edge, which can be chosen arbitrarily with the same endpoints in $S$. All its values are equal. Otherwise use the gap $p u v w q$ with any three distinct clique vertices and swap $u,v$. As $2f(u,v)=0$, we get $f(v,w)=f(u,w)$. Again all clique values equal one $\tau$ with $2\tau=0$.
+
+Subtract $\tau$ on every edge and gauge the $S$--$A_0$ edges back to zero by a shift on $S$. Every existing edge of $S$ now has value zero. Indeed make it the only empty gap in one path and compare with a path having no empty gap and the same endpoints. Thus $A_0\cup S$ carries zero labels.
+
+\newpage
+\hd{11. Finishing the cut and preparing the connected case}
+\smh{The other component.}
+For any $c\in B_0$ take a spanning path of $B_0$ from $c$ to a different endpoint $d$. Close it from $d$ to $q\in S$, across the zero side to $p\in S$, and back to $c$. To compare any two choices of $p$ adjacent to $c$, one may choose a common $q$ adjacent to $d$ distinct from both, since $d$ sees at least three vertices of $S$. Hence $f(p,c)$ is independent of $p$ and we may gauge all crossing edges to zero.
+
+For each edge $c d$ of $B_0$ take a spanning path there using $c d$. Close a spanning $c$--$d$ path by $dc$ and break the resulting cycle elsewhere to find one. Choose $z\in S$ seeing both $c,d$. Connect the endpoints of the new path to distinct vertices $p,q$ of $S$ different from $z$. This is possible as each endpoint has at least three neighbours in $S$. Compare two tours. In one, use the full zero side between $p,q$. In the other, omit $z$ on this side and insert it in the edge $cd$. Both paths on the zero side exist by filling the gaps with clique vertices. We obtain $f(c,d)=0$. This proves~\eqref{form} for a small cut.
+
+\smh{The remaining hypotheses.}
+From now on $\kappa(G)\ge5$ and $\alpha(G)\le b=k-1$, since Section 7 settles the maximum possible independence number $k$. Let $\mathcal I$ be the family of independent sets of size $b$. Say a vertex set meets the family if it intersects every member, vacuously true for the empty family.
+
+\begin{lemma}\label{meet}
+Two distinct triangles sharing a vertex have sums equal up to sign if their union meets the family. Once triangle sums vanish, a square has sum zero if its vertices meet the family.
+\end{lemma}
+\begin{proof}
+For triangles sharing $v$, mark their two opposite edges in $G-v$. Use Lemma~\ref{marked} with $\ell=2$, $d=k$, $N=2k$, connectivity at least four. Failure supplies a member of $\mathcal I$ disjoint from $v$ and both marks, impossible. Insertion at $v$ proves the claim.
+
+For a square $a b' c d' a$ delete $b',d'$, add $ac$ if needed and mark it. Use $\ell=1$, $d=k-1$, $N=2k-1$, connectivity at least three. The same argument gives a spanning $c$--$a$ path before the addition, so Section 3 applies.
+\end{proof}
+When three triangles on an edge can all be compared in this way, Section 3 forces twice each value to vanish. We will use this fact to remove the orientation ambiguity.
+
+\newpage
+\hd{12. Which large independent sets can occur?}
+\smh{The empty family.}
+If $\mathcal I=\varnothing$, all triangles are linked by comparisons. Indeed every edge of a connected graph here lies in a triangle, so a path between two triangles gives a sequence of triangles sharing vertices.
+
+Some edge lies in at least three triangles. Otherwise every $G[\nbrsD v]$ has maximum degree at most two. Choose adjacent $x,y$ in it. Outside $\nbrsD v\cup\{v\}$ there are at most $k-1$ vertices, of which each of $x,y$ sees at least $k-2$ by its degree in $G$. They share at least $k-3$ such neighbours as well as $v$, a contradiction. Therefore all triangles have a common $\tau$ with $2\tau=0$. After subtracting $\tau$, all squares vanish by Lemma~\ref{meet}, and Section 6 finishes this case.
+
+\smh{Intersecting sets.}
+Assume now $\mathcal I\ne\varnothing$. Each $u$ in a member $I$ misses at most one vertex outside $I$ since $|V\setminus I|=k+2$. Thus if $I'\ne I$ meets $I$, it has the form
+\[
+                   I'=I-\{a\}+\{x\}.
+\]
+The only neighbour of $x$ in $I$ is $a$, since $\alpha(G)=b$. A second partner of $I$ would have to use the same added vertex $x$, since the three sets would have a common vertex and that vertex cannot miss two outsiders. The neighbour $a$ is then forced. The intersection graph on $\mathcal I$ consists of isolated members and pairs.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small,text=ink}]
+\draw[jade,thick,fill=pale] (-1.9,0) ellipse (2.3 and .85);
+\draw[jade,thick] (-.1,0) ellipse (2.3 and .85);
+\node at (-3.08,0) {$a$};
+\node at (-1,0) {$U$};
+\node at (1.08,0) {$x$};
+\node at (-1,-1.18) {One intersecting pair};
+\draw[ink,thick,rounded corners=9pt] (3.15,-.85) rectangle (7.15,.85);
+\node at (5.15,0) {$J$};
+\node at (5.15,-1.18) {A disjoint member};
+\end{tikzpicture}
+\end{center}
+
+Different components of this intersection graph use disjoint vertices. There are at most two components, since $3b>n$. The \emph{core} of a component means the intersection of its members. A singleton member has itself as core. A pair has core $U=I\setminus\{a\}$ of size $b-1$. Its vertices see every vertex outside $U\cup\{a,x\}$. The edge $ax$ is present. In either case there are at least four core vertices.
+
+\newpage
+\hd{13. One or two components of the family}
+\smh{One component.}
+Let $U$ be its core. All triangles that meet $U$ are linked by comparisons. For two different core vertices choose a common neighbour. The two edges to it lie in triangles meeting $U$, and those triangles share the neighbour. Any triangle disjoint from $U$ has a vertex seeing $U$, since at most two outsiders miss the whole core. Use a triangle on that incident edge to make a comparison.
+
+There are three comparable triangles on one edge. To see this fix a member $I$ and put $A_0=V\setminus I$. The minimum degree in $G[A_0]$ is at least two. Choose two disjoint edges there. If $U=I$, each core vertex sees both ends of at least one of the edges, so one has at least $\lceil b/2\rceil\ge3$ common core neighbours. In the paired case, choose the edge avoiding $x$ from Section 12. Every vertex of $U$ sees both ends.
+
+Subtract the resulting $\tau$. A square meeting the family is zero by Lemma~\ref{meet}. A remaining square misses some $I$, so any $u\in U$ sees three consecutive vertices on it. Replace the middle vertex by $u$. The sum is unchanged by two zero triangles and the new square meets the family. Section 6 finishes this case.
+
+\smh{Two components.}
+Choose representatives $I,J$ with cores $U,W$, respectively, and put $P=V\setminus(I\cup J)$, so $|P|=3$. Between $U$ and $W$ the graph is complete except possibly for a matching. The triangles on these crossing edges are linked by comparisons since the crossing graph is connected, each edge is in a triangle and each triangle in this collection meets both cores.
+
+Fix $u\in U$. We find $p\in P$ adjacent to $u$ with at least three common neighbours in $W$. If the second component is paired then all of $W$ sees all but one fixed vertex of $P$ and all of $U$. Choose a permissible $p$ seen by $u$. If $W=J$ and $u$ sees all of $P$, at least $b-1$ neighbours in $W$ each see at least two vertices of $P$. One $p$ works since $2(b-1)>6$. If $u$ misses a vertex of $P$, it sees all of $W$. Each of the $b$ vertices there sees at least one of the two remaining vertices of $P$, so again one works. These three triangles on $up$ give a common value $\tau$ of order dividing two.
+
+Any triangle sharing a vertex with this collection can now be compared directly with a member. This includes all triangles meeting either core. We next deal with the vertices outside the cores.
+
+\newpage
+\hd{14. Completing the two-component case}
+Write $X=V\setminus(U\cup W)$. Then $|X|\le5$ and every vertex in $X$ has at least $k+1-4=b-2\ge3$ neighbours in the two cores together.
+
+\smh{All triangles.}
+A vertex of $X$ seeing both cores lies on a triangle with an edge between them. Indeed at least one side contributes two neighbours and only a matching can be missing. A vertex of $X$ seeing none of $U$ can occur only when the first component consists of a pair, and then it must be $a$ or $x$ as in Section 12. In the singleton case it would enlarge $I$. The same description holds for $W$.
+
+Consequently any triangle still unaccounted for consists of both $a,x$ from one pair and one vertex of the other pair, say $y$ from $c,y$. Compare it at $y$ with $u c y$ where $u\in U$. This is a triangle since the two components use disjoint vertices and $u$ sees all vertices outside $U\cup\{a,x\}$. The union hits every member, so the remaining triangle has value $\tau$ too.
+
+Subtract $\tau$. All triangles now vanish, as do all squares containing a vertex of each core by Lemma~\ref{meet}.
+
+\smh{A potential between the cores.}
+Any two vertices $u,u'\in U$ have a common neighbour in $W$. The sum from $u$ to $u'$ through such a neighbour is independent of the choice by a zero square. These sums add transitively since any three vertices of $U$ have a common neighbour in $W$. They are therefore potential differences on $U$. Extend the potential to $W$ along any incident crossing edge. The two-step identity ensures consistency, so gauge all crossing labels to zero.
+
+\smh{Extending to $X$.}
+For $z\in X$ the values from $z$ to neighbours in the same core agree. Close a square through a common neighbour in the opposite core. If $z$ sees both cores, a crossing edge between two of its neighbours gives the equality across the two sides by a triangle. Gauge these incident values to zero at every $z\in X$.
+
+For any remaining edge $zz'$ a shared core neighbour gives a zero triangle. An edge between their respective core neighbourhoods also suffices, giving a zero square through both cores. If neither exists, one neighbourhood has two vertices on one side. The other is then entirely on that same side as only a matching can be missing. It has at least three vertices, so both are on the same side. This is impossible for disjoint sets, since $2(b-2)>b$. We have proved~\eqref{form}, completing all structural cases.
+
+\newpage
+\hd{15. Why the smaller planar graphs are different}
+A plane graph satisfying the degree hypothesis is 2-connected. Its facial boundaries are cycles. It has a triangular face, since $m>2n-4$ and Euler's formula rules out all face lengths being at least four. Orient the faces coherently on the sphere. Write
+\[
+       L=2(n-2),\qquad w_F=|\partial F|-2,\qquad
+       \sum_F w_F=2m-2(m-n+2)=L.
+\]
+Give face $F$ sum $w_F$ in $\zz/L\zz$. These sums are realized by edge labels. Use a spanning tree of the dual and satisfy the leaves successively, assigning zero on the remaining edges. At the root the total constraint is automatic.
+
+On either side of a tour all vertices lie on its boundary. If there are $a$ edges in the interior of the disk, the disk has $a+1$ faces and total boundary length $n+2a$ counted with multiplicities. The face weights sum to $n-2$. This is the count behind Grinberg's identity [5]. Both orientations of every tour therefore have value $n-2$ modulo $L$. A triangular face has value one, so $Z/D$ surjects onto $\zz/L\zz$. This also explains why a computation giving index two excludes planarity for $n\ge4$.
+
+\begin{center}
+\begin{tabular}{clrr}
+\toprule
+$n$&Planar hosts&$[Z:D]$&Common tour class\\
+\midrule
+3&$K_3$&2&1\\
+4&$K_4$&4&2\\
+5&$K_5-e$, $K_5-2K_2$&6&3\\
+6&$K_{2,2,2}$&8&4\\
+7&$C_5$ joined to two nonadjacent vertices&10&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The notation $K_5-2K_2$ removes two disjoint edges. The two five-vertex graphs are a triangular bipyramid and its subgraph. The six- and seven-vertex graphs are bipyramids over the square and pentagon. The upper bounds in Section 16 give exactly $L$ for each listed graph and two for every unlisted host through order seven. Thus the map to $\zz/L\zz$ is an isomorphism here.
+
+\smh{One concrete distinction.}
+On the tetrahedron give every oriented face phase $1/4$ in turns. A directed tour surrounds two faces on either side, so its sum is $1/2$. All three cosines equal $-1$. Yet with binary signs a negative sum on all tours is impossible, since the order is even and both canonical signings are positive on tours.
+
+\newpage
+\hd{16. A finite certificate for the remaining orders}
+For $3\le n\le7$ check all unlabelled hosts. For $8\le n\le11$ check only edge-minimal spanning hosts with $\delta>n/2$. Each larger host contains such a spanning subgraph. If~\eqref{form} holds on the subgraph, subtract its potential and constant on the whole graph. Tours in the subgraph now give common sum zero. Each additional edge closes a spanning path of the smaller graph, by Hamilton-connectivity, so its residual label is zero. For a graph with $D=Z^+$, formula~\eqref{form} follows for every $A$ by evaluating the character on the odd class, then removing the resulting $\tau$ and integrating a potential.
+
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$n$ & All hosts & Checked & Index two & Other indices (multiplicity)\\
+\midrule
+3&1&1&1&\\
+4&1&1&0&4 (1)\\
+5&3&3&1&6 (2)\\
+6&4&4&3&8 (1)\\
+7&29&29&28&10 (1)\\
+8&46&7&7&\\
+9&1,165&32&32&\\
+10&3,547&71&71&\\
+11&868,311&2,516&2,516&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smh{Coverage.}
+The file \file{flux_cases.txt} lists complements. Bit $\binom i2+j$ means the edge $ij$ is missing for $0\le j<i<n$. The degree cap is $c=n-2-\lfloor n/2\rfloor$. In an edge-maximal complement at this cap the vertices below the cap form a clique, and conversely. The verifier checks these conditions, separates graphs by multisets of diagonal walk profiles, and tests all remaining possible isomorphisms by backtracking. Burnside counts below certify completeness.
+
+\smh{Index.}
+Deletion of the coordinates on a spanning tree identifies $Z$ integrally with $\zz^{m-n+1}$ by fundamental cycles. Choose $m-n+2$ directed tours and subtract the first from each other one. The absolute determinant in the remaining coordinates is a multiple of $[Z:D]$ whenever nonzero, and a nonzero determinant proves finite index. The gcd of the computed determinants reaches the proved lower bound on all 2,664 hosts. Thus the bound is exact. For the planar exceptions Section 15 additionally proves cyclicity. This finishes Theorem~\ref{integral}.
+
+\newpage
+\hd{17. Reproducing the certificates}
+The following files are in the same directory as the paper. All comparisons are exact. The finite argument only needs the input masks, the Python verifier and its two local imports. The C++ program independently regenerates the masks and computes the indices.
+
+\smh{Counting the hosts.}
+For the minimal cases fix the $s$ deficient vertices of the complement and fill their mandatory clique. Their remaining capacities are $c-s$ each. The other vertices have to attain degree $c$. The deficiency set is intrinsic, so count orbits under $S_s\times S_{n-s}$. In the all-host calculation use $S_n$ with just upper bounds $c$. For each permutation cycle type, a fixed graph is a union of edge orbits.
+\begin{itemize}
+\item Within a permutation cycle of length $a$, every cyclic distance below $a/2$ uses degree two and the antipodal orbit, if present, uses one.
+\item Between cycles of lengths $a,b$, the $\gcd(a,b)=g$ orbits each use $b/g$ and $a/g$ at their respective endpoints. Exclude edges already filled by the clique.
+\item Sum the counts over the allowed orbits. A part size $i$ of multiplicity $m_i$ contributes the denominator $i^{m_i}m_i!$ in the cycle-type average for its group.
+\end{itemize}
+The recursions in \file{burnside.py} and \file{flux_hosts.py} perform this calculation.
+
+\smh{Python, independent of the compiler.}
+Run \file{python -B flux_verify.py} with assertions enabled and Python 3.10 or later. A fixed seed selects candidate tours. The program checks each tour and uses fraction-free elimination with arbitrary-precision integers, verifying division remainders. An insufficient collection would give an error, never a conclusion based on statistical confidence. The reported bounds are in \file{flux_verify.txt}.
+
+\smh{C++17.}
+The program \file{flux_dense.cpp} grows complements one vertex at a time, taking a maximum-degree vertex last, and uses \file{small_graphs.hpp} for canonical forms. Pass \file{--cases} for the masks. Without it the program reduces integral rows by the Euclidean algorithm and can stop as soon as it obtains index two. Partial reductions with entries reaching $2^{30}$ are discarded in full before further arithmetic and the tour order is changed. There were 17 such restarts at order 11. The Python check is independent of that bound.
+
+From the parent directory, \file{python -B check.py --flux} checks the Python outputs and \file{python -B check.py --cpp flux} checks C++ output and all masks. Use \file{--hashes} to verify the distribution.
+
+\newpage
+\hd{18. Counts, sharpness and scope}
+\smh{Two consequences for integer flows.}
+Write $H_{\rm tour}=\langle z_T\rangle_{\zz}$. In $Z/D$ its image is generated by the common tour class, and $D\subseteq H_{\rm tour}$. Thus
+\[
+    Z/H_{\rm tour}\simeq
+    \begin{cases}
+       \zz/(n-2)\zz &\text{for planar hosts},\\
+       0 &\text{for nonplanar hosts of odd order},\\
+       \zz/2\zz &\text{for nonplanar hosts of even order}.
+    \end{cases}
+\]
+For phases in the $q$th roots of unity put $r=[Z:D]$. Exactly $\gcd(q,r)$ gauge classes maximize $|F|$. With independent uniform choices on the edges the probability is $\gcd(q,r)/q^{m-n+1}$. For signs the exception probability $2^{n-m}$ therefore holds on every host in the theorem. It tends to zero uniformly as the order grows. At even order every such exception has positive tours. At odd order the two possible signs occur equally among exceptions.
+
+\smh{Sharpness for signs.}
+For $n\ge5$, start with all edges between parts of sizes $\lceil n/2\rceil,\lfloor n/2\rfloor$. Make the smaller part a clique. In the first part insert one edge for odd $n$ and none for even $n$. The minimum degree is $\lfloor n/2\rfloor$ and a tour exists by alternation with the extra edge as a block when present. On any tour, the difference of the internal edge counts is the difference of the part sizes by counting degrees. No internal edge of the second part can occur. Make just one such edge negative. There are triangles of both signs, but all tours are positive. For $n=4$ take a square with one negative edge. Thus the strict bound is sharp for every $n\ge4$.
+
+\smh{Which question this answers.}
+Theorem~\ref{sign} classifies every exception on this class of graphs, irrespective of how signs are sampled. The probability uses a specified measure. Other host distributions and shorter cycles need separate arguments. The companion paper on planar bipartite graphs gives exceptions outside the proposed list on other hosts.
+
+\smh{Comparison.}
+Hou and Yin [2] prove binary generation for sufficiently large odd Hamilton-connected graphs under a weaker degree hypothesis. Their graph range and ours overlap. At odd order in our range, reduction modulo two of the tour span also gives the whole binary cycle space. Morris, Morris and Moulton [4] study integral tour generation for connected abelian Cayley graphs. The quotient by differences records the extra requirement of equality across all tours.
+
+\newpage
+\hd{19. How the argument fits together}
+\begin{center}
+\begin{tikzpicture}[box/.style={draw=jade,rounded corners=3pt,thick,align=center,fill=pale,text width=11.4cm,inner sep=7pt,font=\small\sffamily,text=ink},arrow/.style={->,thick,draw=dimc}]
+\node[box] (one) at (0,0) {Kronecker projection of the eigenvalue coefficient\\
+The product of the vertex variables selects tours.};
+\node[box] (two) at (0,-1.9) {Equality in the spectral bound\\
+All directed tours have the same phase.};
+\node[box] (three) at (0,-3.8) {Comparison after insertion, or exchange of blocks\\
+In the structural cases the edge phase is a potential difference plus a constant of order at most two.};
+\node[box] (four) at (0,-5.7) {The five small exceptions to index two\\
+A face of length three detects the full cyclic quotient.};
+\node[box] (five) at (0,-7.6) {Return to ordinary signs\\
+Every cyclic quotient of even order has just two binary characters.};
+\draw[arrow] (one)--(two);
+\draw[arrow] (two)--(three);
+\draw[arrow] (three)--(four);
+\draw[arrow] (four)--(five);
+\end{tikzpicture}
+\end{center}
+
+\smh{Origin and status.}
+Yuta Shibahara proposed using character orthogonality, extracting standard basis vectors via the Kronecker delta, exploring the relation to quantum perturbation theory and applying the correspondence to Conjecture 6.1. AI assisted with the mathematical arguments, computations and writing here. The equality of phases is a consequence of the coefficient calculation. The degree theorem additionally uses graph-theoretic comparisons and finite certificates. This draft has not been peer reviewed or formalized. No priority claim is made.
+
+\smh{Sources and related work.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{[1] T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://arxiv.org/abs/2503.15950}{[2] X. Hou and Z. Yin, Dirac-type condition for Hamilton-generated graphs.}
+\reference{https://doi.org/10.1016/j.disc.2008.02.031}{[3] K. Ozeki and T. Yamashita, Hamiltonian cycles and dominating cycles passing through a linear forest, Discrete Mathematics 309 (2009), 1584--1592.}
+\reference{https://arxiv.org/abs/math/0309050}{[4] D. Morris, J. Morris and D. P. Moulton, Flows that are sums of hamiltonian cycles in Cayley graphs on abelian groups.}
+\reference{https://www.sfu.ca/~mdevos/notes/graph/445_hamiltonian.pdf\#page=4}{[5] M. DeVos, Hamiltonian cycles, Theorem 10.9, for Grinberg's identity.}
+\end{document}

@@ -1,0 +1,14 @@
+n 3 all 1 retries 0 | index:count 2:1
+  exception n 4 missing 0 complement 0 cyclic order 4
+n 4 all 1 retries 0 | index:count 4:1
+  exception n 5 missing 2 complement 160 cyclic order 6
+  exception n 5 missing 1 complement 512 cyclic order 6
+n 5 all 3 retries 0 | index:count 2:1 6:2
+  exception n 6 missing 3 complement 1184 cyclic order 8
+n 6 all 4 retries 0 | index:count 2:3 8:1
+  exception n 7 missing 6 complement 414209 cyclic order 10
+n 7 all 29 retries 0 | index:count 2:28 10:1
+n 8 minimal 7 retries 0 | index:count 2:7
+n 9 minimal 32 retries 0 | index:count 2:32
+n 10 minimal 71 retries 0 | index:count 2:71
+n 11 minimal 2516 retries 17 | index:count 2:2516

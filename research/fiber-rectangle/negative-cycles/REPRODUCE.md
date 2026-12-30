@@ -15,6 +15,8 @@ python -B check.py --python
 
 面の位相と予想6.1は `python -B check.py --flux` で検査します。[立方体の接合](hamilton/cube_flux.py)では、平面上の両側の頂点数、巡回群上の固有値級数、切替類全体のウォルシュ変換、整数格子の階数と有限部分の位数、軌道数を照合します。標準ライブラリを使います。
 
+同じ `--flux` で、[最小次数が頂点数の半分を超える場合](hamilton/flux_dense.md)の有限部分も再検証します。[バーンサイドの補題で総数を求めるコード](hamilton/flux_hosts.py)と[任意精度整数の検算](hamilton/flux_verify.py)はコンパイラを使いません。[入力2,664件](hamilton/flux_cases.txt)の全てで非同型性と総数を確認し、実際の閉路から作った行列式の最大公約数が理論上の下限に達することを確かめます。候補が足りない場合は失敗で停止します。Pythonの最適化は無効にしてください。
+
 | コマンド | 照合内容 |
 | --- | --- |
 | `python -B check.py --python` | 木、直交性、頂点の摂動、[閉路までの距離と射影](h_supplement/phase_projection.md)、長方形、ハミルトン閉路の位相、二辺交換、偏り、横磁場の計9本。HTML 内の入力と JSON の一致も調べます。 |
@@ -41,12 +43,13 @@ python -B check.py --python
 | `python -B check.py --cpp lattice` | [閉路和の合同式と摂動の次数](hamilton/tour_groups.md)。9頂点までの全グラフでの整数格子、7〜29頂点の構成、三辺接合と位相の像を検査します。基底エネルギーは漸化式と最短経路の和で分数まで比較します。 |
 | `python -B check.py --cpp pentagons` | [五角形による最短分解](hamilton/pentagons.md)。5〜10頂点の全単純グラフを同型を除いて生成し、条件を満たす各グラフの二元階数と実際の分解を照合します。続いて小例の摂動係数を分数で比較し、奇数31頂点までのハミルトン閉路3本の構成を検査します。 |
 | `python -B check.py --cpp dirac` | [長さ5以上の次数条件](hamilton/dirac.md)。4〜11頂点の873,106個の台グラフで、長さごとの二元階数とバーンサイドの補題による独立な総数を照合します。 |
+| `python -B check.py --cpp flux` | [向き付きハミルトン閉路の差](hamilton/flux_dense.cpp)。補グラフを生成し、整数の行演算で格子の指数を計算します。[出力](hamilton/flux_dense.txt)と上記の入力2,664件を再生成して照合します。 |
 | `python -B check.py --cpp hosts` | 最小次数、完全多部グラフ、二つの完全グラフ間の辺の条件。 |
 | `python -B check.py --cpp trees` | 道の森による短い証明と、保存済みの重複対に対する摂動係数の照合。 |
 | `python -B check.py --cpp invariants` | [全506,116対の初めて分かれる次数](ising/separation.txt)、[62候補からの選択](ising/shortlist.txt)、[行列からの追加の整数](ising/scalar.txt)を一から計算します。 |
 | `python -B check.py --atlas` | [総覧の検査](atlas/src/recheck.py)で保存済みの表と34例の証拠を再確認します。大きなファイルを読む時間がかかります。 |
 
-`--cpp` のみで全12組を検査します。C++17 でコンパイルできる GNU C++ 互換コンパイラが必要です。既定は `g++` です。別の実行ファイルは環境変数 `CXX` に指定できます。追加オプションは一つずつ `--cxxflag=-march=native` のように渡します。実行ファイルと再生成する CSV は一時フォルダに作ります。保存済みの出力を上書きしません。
+`--cpp` のみで全13組を検査します。C++17 でコンパイルできる GNU C++ 互換コンパイラが必要です。既定は `g++` です。別の実行ファイルは環境変数 `CXX` に指定できます。追加オプションは一つずつ `--cxxflag=-march=native` のように渡します。実行ファイルと再生成する CSV は一時フォルダに作ります。保存済みの出力を上書きしません。
 
 すべての依存関係が使える場合は以下で同じ検査を通せます。複数の検査には数分から数十分かかるものがあります。
 
