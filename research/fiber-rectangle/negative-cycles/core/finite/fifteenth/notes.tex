@@ -1,0 +1,415 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=186mm,paperheight=254mm,top=21mm,bottom=20mm,left=17mm,right=17mm,headheight=16pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 0.9pt
+\definecolor{ink}{HTML}{152D43}
+\definecolor{teal}{HTML}{006F72}
+\definecolor{rust}{HTML}{B24720}
+\definecolor{dim}{HTML}{445F73}
+\definecolor{pale}{HTML}{EBF5F4}
+\definecolor{grid}{HTML}{C5D4DC}
+\hypersetup{pdftitle={微分方程式から素数 41 へ},urlcolor=teal,linkcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\linespread{1.26}
+\renewcommand{\arraystretch}{1.18}\raggedbottom
+\newcommand\partnamex{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{teal}{算術繊維長方形理論}\quad 第III部}
+\fancyhead[R]{\small\sffamily\textcolor{dim}{\partnamex}}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}図解ゼミ\quad / \quad 微分方程式から素数 41 へ}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\pg}[2]{\clearpage\renewcommand\partnamex{#1}\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{ink}\fontsize{17}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}\large #1\par}\nopagebreak}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{\sffamily #1}}\endgroup\par}
+\newcounter{figx}
+\newcommand{\capx}[1]{\par\refstepcounter{figx}\begingroup\small\sffamily\textcolor{teal}{\bfseries 図\thefigx}\quad\textcolor{dim}{#1}\par\endgroup}
+\newenvironment{drawx}{\par\smallskip\begingroup\centering\begin{tikzpicture}[>=Stealth,font=\small]}{\end{tikzpicture}\par\endgroup}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/fifteenth/#1}{#2}}
+\begin{document}\color{ink}
+
+\pg{01　研究の地図}{微分方程式から素数 41 へ}
+{\small 柴原勇太（corcondor）原案・着想。\quad 柴原勇太と AI の共同研究。\\
+2026 年 12 月 31 日　算術繊維長方形理論　研究ノート第 15 稿。未査読・Lean 未形式化。}
+
+\sub{最初の疑問}
+同じ 41 がフーリエ係数、虚二次体の類群、整数零点に必要な平方剰余に現れる。
+三つの計算を結ぶのは、第 5、6 頁で導く二次式のノルムである。出発点は符号グラフのトンネル分裂から生じた有限粒子数補正である。
+
+\begin{drawx}
+\draw[grid,thick] (0,0)--(0,-4.7);
+\foreach \y/\t/\z in {0/{符号グラフ}/{反転経路の和からトンネル分裂の先頭係数を得る},
+-1.45/{有限粒子数補正}/{モチーフ版の切断で反復括弧を評価する},
+-2.90/{整数列}/{元の括弧に対する検出量は $1,-36,1728,\ldots$},
+-4.35/{局所計算}/{微分方程式の係数を素数ごとに比較する}}{
+\fill[teal] (0,\y) circle (3pt);
+\node[anchor=west,text=teal,font=\sffamily\bfseries] at (.3,\y+.1){\t};
+\node[anchor=west] at (.3,\y-.48){\z};}
+\end{drawx}
+\capx{ここで扱うのは模型に由来する整数の性質である。物理実験や実数の多重ゼータ値の独立性についての結論は含まない。}
+
+\sub{対象を固定する}
+$G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$、$L_m=L_{G_m}$ とする。添字 $m$ は正整数で、行数は $4m+2$、重みは $3m+2$。補助的な括弧への取り替えは行わない。
+本稿でいう非消滅は、この評価 $L_m\ne0$ を指す。
+
+\key{41 における恒等式と、指定された全ての惰性素数での一次独立性を証明する。
+二つの差が同時に消えないという主張には、さらに微分方程式の係数に関する条件が残る。}
+
+\smallskip{\small\src{../fourth/intervals.md}{整数列の定義}\quad
+\src{../../soliton.pdf}{符号グラフからの導出}\quad\src{README.md}{証明・再現コードの案内}}
+
+\pg{02　座標を比較する}{同じ軌道を二つの物差しで測る}
+$x$ は元の形式変数である。$W(0)=0$ として
+\[
+ W=x+W^2W'-2xW(WW')'
+\]
+を係数の低い方から解く。$W=x-x^2+10x^3+\cdots$ となる。
+凍結した三次曲線のパラメーターを
+\[
+ a=1-WW',\quad A=1+3a^2 W^2/x-6a^2+4a^3,\quad
+ J=\frac{1728}{1-A^2}
+\]
+と書く。$A=-1+3x-6x^2+56x^3+\cdots$ を代入し、$y=x/288$ とすれば
+\[
+ J=y^{-1}+1008-1029888 y+\cdots .
+\]
+
+\sub{定数項をそろえる}
+\begin{drawx}
+\node[draw=grid,rounded corners,minimum width=5cm,fill=pale] (t) at (0,0) {$J=y^{-1}+1008+\cdots$};
+\node (l) at (-3.2,-1.6) {$j(q)=q^{-1}+744+\cdots$};
+\node (r) at (3.2,-1.6) {$J=X^{-1}+1728$};
+\draw[teal,->,thick] (t)--(l);\draw[teal,->,thick] (t)--(r);
+\node[text=teal] at (-3.2,-2.6) {$y=q+264q^2+\cdots$};
+\node[text=teal] at (3.2,-2.6) {$y=X-720X^2+\cdots$};
+\end{drawx}
+\capx{左はフーリエ変数、右は $X=1/(J-1728)$。$y=t+ct^2+\cdots$ なら
+$1/y=1/t-c+\cdots$ なので、定数項の差が逆変換の二次係数となる。}
+
+二つの係数を $c_q,c_X$ と書く。$\Theta=q\,d/dq$ に対し $\Theta\log X=E_4^2/E_6$ である。
+$E_4=1+240q+\cdots$、$E_6=1-504q+\cdots$ から
+\[
+ \boxed{c_q-c_X=264-(-720)=[q]E_4^2/E_6=984=24\cdot41.}
+\]
+差を取ると $1008$ は消える。元の軌道に依存するのは、二つの係数が法 41 でともに $18$ になる点である。
+
+{\small\src{pullback.md}{全次数の微分恒等式と座標の依存性}\quad\src{pencils.md}{非線形項を変形した計算}}
+
+\pg{03　虚二次体}{二つの逆変換が同じ素イデアルを選ぶ}
+$D=-167\cdot193=-32231$、$K=\mathbb Q(\sqrt D)$ とし、
+$\omega=(1+\sqrt D)/2$、$\mathcal O=\mathbb Z[\omega]$ と書く。$\omega$ の方程式は $g(T)=T^2-T+8058=0$ である。
+
+\sub{二つの値を同時に代入する}
+$\omega$ が $264$ と $-720$ の両方に等しい商環では、二つの差 $984$ と $g(264)=77490$ がともにゼロになる。従って
+\[
+ \mathcal O/(\omega-264,\omega+720)
+ \simeq\mathbb Z/246\mathbb Z,\qquad 246=2\cdot3\cdot41 .
+\]
+2 と 3 の成分を取り除くと
+\[
+ \boxed{(\omega-264,\omega+720):6^\infty
+  =(41,\omega-18)=:\mathfrak p.}
+\]
+左辺の記号は、6 のあるべき倍が元のイデアルに入る元を全て集める操作を表す。
+
+\begin{drawx}
+\node at (0,0) {$g(T)\equiv (T-18)(T-24)\pmod {41}$};
+\draw[teal,thick,->] (-.3,-.37)--(-3,-1.22);
+\draw[dim,->] (.3,-.37)--(3,-1.22);
+\node[teal] at (-3,-1.65){$\mathfrak p=(41,\omega-18)$};
+\node[dim] at (3,-1.65){$\overline{\mathfrak p}=(41,\omega-24)$};
+\node[teal] at (-3,-2.42){$264\equiv-720\equiv18$};
+\node[dim] at (3,-2.42){共役なもう一つの根};
+\end{drawx}
+\capx{41 はこの体で分解する。これから検査する惰性素数の集合に 41 自身は入らない。}
+
+\sub{242 個を巡る}
+判別式 $D$ の被約形式を数えると 242 個ある。$\mathfrak p$ のべきを順に簡約すると最初の形式は $(41,35,204)$ で、242 個全てを一巡する。従って
+$\mathrm{Cl}(K)=\langle[\mathfrak p]\rangle\simeq\mathbb Z/242\mathbb Z$。
+根の一致は一桁の現象であり、逆変換の交点を使った自然な持ち上げは法 $41^2$ で外れる。
+
+{\small\src{../fourteenth/fields41.md}{類群の証明}\quad\src{pullback.md}{法 1681 でのずれ}}
+
+\pg{04　判別式の選択}{41 を知らずに同じ体に到達できるか}
+素数 $q$ ごとの零点候補を、最初の検査だけで
+\[
+ R_q=\{0,-1\}\cup\{i:1\le i\le q-2,\ L_i\,\delta_1(q,i)=0\bmod q\}
+\]
+と定める。$\delta_1$ は次頁で定義する。次の二条件を満たす負の基本判別式 $-d$ の絶対値を最小化する。
+
+\sub{選択条件}
+（1）$2,3,5,7,349,443,619,9043$ が分解する。これは 2、3 と、第 1〜3 行の 10 万までの第一差の零点から、別証明で処理済みの 43 を外した集合である。
+
+（2）各 $q\mid d$ で $m\bmod q$ を $R_q$ から独立に選んでも、三つの整数 $m-r$（$r=1,2,3$）に対する指標の値が常に $-1$ になる。
+
+\sub{四つの反例で最小性を証明する}
+一つの $q$ だけ $m\bmod q$ を $0$ から $-1$ に変える。$r=1,2$ で符号が変わらないためには 2 と 3 がともに法 $q$ の平方剰余であることが必要である。このような素数の積で $d\le32231$ を調べると（1）の後に五つ残る。
+
+\begin{center}
+\begin{tabular}{rrrc}
+\toprule
+$d$ & $i$ & $r$ & 除外の理由\\ \midrule
+8231&6772&2&$d\mid L_i,\quad(\frac{i-r}{d})=+1$\\
+12071&1039&3&同上\\
+21839&4255&1&同上\\
+24239&8503&1&同上\\
+\textcolor{teal}{32231}& & &\textcolor{teal}{全ての条件を満たす}\\ \bottomrule
+\end{tabular}
+\end{center}
+
+最後の $d=167\cdot193$ では両方の $R_q$ が $\{0,-1\}$ である。$-1,-2,-3,-4$ の符号は 167 で全て負、193 で全て正になる。
+
+\key{この最小化に 41 は使っていない。得た判別式が $-32231\equiv36\equiv(2\cdot18-1)^2\bmod41$ を満たし、前頁の根を許す。最小性は選択条件に依存する。}
+{\small\src{selector.md}{二通りの最小性の証明}\quad\src{minimum.py}{整数による全候補の検査}}
+
+
+\pg{05　中心となる恒等式}{三次の括弧が二次体のノルムになる}
+非線形項全体に $t$ を掛けて、$W_t=x+t\{W_t^2W_t'-2xW_t(W_tW_t')'\}$ とする。
+$W_t=W(tx)/t=x-tx^2+10t^2x^3+\cdots$ を三次までの三角行列に入れると
+\[
+ L_3(t)=16(192-984t+900t^2),\qquad L_3(1)=1728 .
+\]
+一次の係数から $-L'_3(0)/16=[q]E_4^2/E_6$ が出る。3 より大きい素数のうち、この多項式が偶関数になるのは法 41 だけである。
+
+\sub{二つの根の積を使う}
+$N=N_{K/\mathbb Q}(-2-\omega)=g(-2)=8064$ とする。$g(18)-g(-2)=20\cdot15=300$ なので、整数の上で
+\[
+ \boxed{L_3(t)/48=64-Nt^2+41t(204t-8).}
+\]
+
+\sub{類群の 242 個の値を交互に足し引きする}
+$\mathfrak p^k$ に対応する特異モジュラスを $j_k$ とし、
+$A_*=\sum_{k=0}^{241}(-1)^k(j_k-1728)$ と置く。類群の二次指標に対応するこの和は $C\sqrt{193}$ である。整数区間演算から $C\equiv25\bmod41$。
+$A_*$ を $\mathfrak p$ の上で還元した元 $\Omega$ は
+\[
+ \Omega^{41}=-\Omega,\qquad \Omega^2=193\cdot25^2=3=N/64\quad(\bmod 41)
+\]
+を満たす。従って $t$ を固定したノルムで
+\[
+ \boxed{\frac{L_3(t)}{L_3(0)}=1-3t^2
+   =N_{\mathbb F_{41^2}/\mathbb F_{41}}(1+t\Omega).}
+\]
+$3^{20}\equiv-1$ より右辺は全ての $t\in\mathbb F_{41}$ で非零になる。
+
+\key{$(-2-18)(-2-24)\equiv8^2\cdot3$ は非平方である。二つの因子のうち、$-2-18\equiv21\equiv12^2$ だけが平方になる。この符号の差を生むのも同じ 3 である。}
+{\small\src{norm41.md}{ノルムの証明と法 1681 での限界}\quad\src{norm41.py}{二通りの検算}}
+
+\pg{06　三つの二次体}{どの体で 41 が分解するか}
+前頁の二次式は有理数の上でもノルムで書ける。そのために必要な二次体は、判別式 $-32231$ の虚二次体と異なる。両者のつながりを追う。
+
+\sub{三次の括弧から決まる実二次体}
+$L_3(t)/192=16-82t+75t^2$ の判別式は $4\cdot481$ である。
+\[
+ E=\mathbb Q(\sqrt{481}),\qquad \theta=\frac{41+\sqrt{481}}{16}
+\]
+と置けば、$\operatorname{Tr}\theta=41/8$、$N\theta=75/16$ だから
+\[
+ \boxed{\frac{L_3(t)}{3072}=N_{E/\mathbb Q}(1-\theta t),
+ \qquad 192\,\operatorname{Tr}_{E/\mathbb Q}\theta=[q]\frac{E_4^2}{E_6}.}
+\]
+$t=1$ でノルムが $9/16$ となり、$3072\cdot9/16=1728$ を得る。
+
+\sub{41 での振る舞い}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+体 & 由来 & 41 の振る舞い \\ \midrule
+$\mathbb Q(\sqrt{-32231})$ & 三つの隣接整数の指標 & 分解\\
+$\mathbb Q(\sqrt{193})$ & 類群の二次指標 & 惰性\\
+$\mathbb Q(\sqrt{481})$ & 三次の括弧の変形 & 惰性\\ \bottomrule
+\end{tabular}
+\end{center}
+共通の剰余体の代数閉包で考える。$\bar\theta^2=481/256=3$ と、類群の交代和から得た $\Omega^2=193\cdot25^2=3$ が一致する。
+従って $\bar\theta=\pm\Omega$。共役の向きはノルムを変えない。
+
+\sub{どこまで一致するか}
+整数 $C$ で $A_*=C\sqrt{193}$ と書いたとき、
+\[
+ \frac{256\cdot193C^2-481}{41}\equiv29\pmod{41}.
+\]
+\key{二つの実二次体に由来する平方は、法 41 で一致し、法 $41^2$ で異なる。
+$1728$ という整数値は元の三次式から得られる。法 41 の一致だけからは決まらない。}
+
+{\small\src{norm41.md}{有理数と有限体におけるノルムの計算}\quad\src{genus41.txt}{整数 $C$ の値}}
+
+\pg{07　平方剰余条件}{41 を法として三つの計算をつなぐ}
+$D_x=x\,d/dx$、$f(r)=2r^2(r+1)$、$\phi_r(z)=(f(r-z)-f(r))/z$ とする。形式級数 $U_r$ を次式で係数の低い方から定める。
+\[
+ U_r=\frac{W^3}{x^2}\{1+\phi_r(D_x+f(r)U_r)U_r\},\quad u_n(r)=[x^n]U_r .
+\]
+$u_0=0,u_1=1$ であり、差は $\delta_i(p,r)=u_{ip}(r)-u_i(r)\bmod p$ である。
+
+\sub{類群の軌道を使う}
+主イデアル類の特異モジュラスを $j_0$ とする。法 41 で
+$\beta=\overline{j_0-1728}=\overline{j_0-744}$ と書ける。
+類多項式の既約性から $1,\beta,\ldots,\beta^{241}$ は $\mathbb F_{41^{242}}$ の基底になる。
+トレースの対が非退化なので
+\[
+ \operatorname{Tr}(\lambda_r\beta^n)=u_n(r)\qquad(0\le n<242)
+\]
+を満たす $\lambda_r$ がただ一つある。$41i<242$ なら
+$\delta_i(41,r)=\operatorname{Tr}(\lambda_r(\beta^{41i}-\beta^i))$。
+この書き換えは任意の 242 項で可能である。
+
+\sub{元の方程式が効く箇所}
+$M(r)=-4f(r)\operatorname{Tr}(\lambda_r(\beta^{41}-\beta))$ と置く。全 41 行を計算すると
+\begin{center}
+\begin{tabular}{r|rrrr}
+$M(r)=0$ となる $r$ &0&22&38&40\\ \midrule
+$r-1\bmod41$ &40&21&37&39\\
+平方根の一つ &9&12&18&11
+\end{tabular}
+\end{center}
+$1\le r\le39$ で $L_r$ は全て法 41 の単元である。
+$B(m)=1-(m-1)^{20}$ とし、漸化式 $L_{m+41}\equiv M(m)L_m$ を剰余 $1,\ldots,39$で使うと
+\[
+ \boxed{B(m)M(m)^{40}=B(m)=B(m)L_m^{40}\quad\text{in }\mathbb F_{41}.}
+\]
+よって整数零点では必ず $(\frac{m-1}{41})=+1$。逆は $m=2$ で成り立たない。
+
+{\small\src{orbit41.md}{トレースと類群の二次指標}\quad\src{selector.md}{平方剰余の恒等式}}
+
+\pg{08　惰性素数での定理}{惰性素数で二つのベクトルを分ける}
+判別式 $-32231$ のヒルベルト類多項式を $1728$ だけ平行移動したものを $H(T)$ と書く。
+$A_p=\mathbb F_p[T]/(H)$、$b=T\bmod H$ と置く。
+
+\key{定理　$p>241$、$(\frac p{167})(\frac p{193})=-1$ のとき、
+$b^p-b$ と $b^{2p}-b^2$ は $A_p$ 上の元として $\mathbb F_p$ 上一次独立である。}
+
+\begin{drawx}
+\foreach \x/\z in {0/0,2/1,4/2,6/3,8/4,10/5}{
+ \fill[teal] (\x,0) circle (2.5pt);
+ \node[below] at (\x,-.12) {$\z$};}
+\draw[teal,<->,thick] (0,.13) to[bend left=20] (10,.13);
+\draw[teal,<->,thick] (2,.13) to[bend left=20] (8,.13);
+\draw[teal,<->,thick] (4,.13) to[bend left=20] (6,.13);
+\end{drawx}
+\capx{類群をべきの番号で表す。惰性素数のフロベニウスは $k\mapsto a-k$ と作用する。図は 6 個の番号での模式例。実際の 242 個では固定点は 0 個か 2 個である。}
+
+\sub{従属なら中心対称が必要になる}
+$b^p=b$ なら $H$ は $T^p-T$ を割り、全ての根が相異なる有理点になるので、上の入れ替えに矛盾する。残る従属の形は、ある $c$ に対し
+\[
+ H(T)\mid(T^p-T)(T^p+T-2c).
+\]
+二つの異なる根が入れ替わると和は $2c$。同じ値に還元されても重根となるので、第一因子の根が単純であることからその値は $c$ となる。
+固定点を鏡に映した二点を補えば、$H(Z+c)(Z^2+sZ+t)$ が偶多項式になるはずである。
+
+\sub{奇数次の係数で排除する}
+次数が最高次より $1,3,5,7,9$ 低い五つの係数から $s,t,c$ を消去する。
+三つの終結式の最大公約数を整数計算すると
+\[
+ 2^{67}3^9 7^4 11^{12}19\cdot61^3 241^2 .
+\]
+$p>241$ はこれを割れない。従って一次独立である。
+
+{\small\src{reflection.md}{消去の全手順と証明}\quad\src{reflection.py}{終結式の検証コード}}
+
+\pg{09　残った条件}{なぜ一次独立性だけでは足りないか}
+$H(T)=\sum_{j=0}^{242}H_jT^j$ と書く。$i=1,2$ に対して多項式の割り算を行い、
+\[
+ T^{ip}-T^i=H(T)Q_i(T)+R_i(T),\qquad \deg R_i<242
+\]
+とする。$\ell_r$ を $b^j\mapsto u_j(r)$ で定める
+$(0\le j<242)$。$D_k=\sum_j H_j u_{j+k}(r)$ とすれば
+\[
+ \boxed{\delta_i(p,r)=
+ \underbrace{\ell_r(b^{ip}-b^i)}_{\text{類多項式の余り}}
+ +\underbrace{\sum_{k\ge0}[T^k]Q_i\,D_k}_{\text{元の級数による補正}}.}
+\]
+$p=41$ では商 $Q_1,Q_2$ がともにゼロになる。大きな素数では商が現れる。
+
+\sub{消える場合と残る場合}
+\begin{center}
+\begin{tabular}{rr|rrr}
+\toprule
+$p$ & $i$ & 余りの寄与 & 補正 & 合計（法 $p$）\\ \midrule
+41&1&26&0&26\\
+9043&1&4809&4234&\textcolor{rust}{0}\\
+9043&2&3518&3616&7134\\
+32009&1&14138&31509&13638\\
+32009&2&25841&10886&4718\\ \bottomrule
+\end{tabular}
+\end{center}
+全て $r=1$。9043 は比較用の分解素数で、第一差だけが消える。
+32009 は指定された惰性素数である。各行は元の微分方程式から別に計算した $u_{ip}-u_i$ と一致する。
+
+\sub{一次独立性の正確な帰結}
+二ベクトルが一次独立なら、それらを評価する写像 $A_p^\vee\to\mathbb F_p^2$ は全射である。補正を固定したとき、打ち消しを生む線形写像の集合は次元 $242-2=240$ のアフィン空間になる。
+
+\key{課題は実際の $\ell_1$ が、同じ微分方程式から生じる補正を同時に打ち消す空間に入らないことを示す点にある。}
+{\small\src{decompose.txt}{全 12 行の数値}\quad\src{obstruction.md}{固定した類群で全係数を再現できない理由}}
+
+\pg{10　法 p の整数計算}{どこまで二乗による整除を排除したか}
+元の整数に対して前稿の標本公式は
+\[
+ \begin{aligned}
+ L_{2p+1}&\equiv256\,\delta_1(p,1)^2\pmod p,\\
+ \delta_1(p,1)=0\quad&\Longrightarrow\quad
+ L_{2p+1}/p\equiv64\,\delta_2(p,1)\pmod p
+ \end{aligned}
+\]
+を与える。従って素数 $p\ge5$ で二差の同時消滅と $p^2\mid L_{2p+1}$ は同値になる。
+
+\sub{指定された全惰性素数を区間ごとに調べる}
+\begin{drawx}
+\foreach \y/\n/\t in {2/1775/{5～32000},1/3014/{32001～100000},0/4184/{100001～200000}}{
+\node[anchor=east] at (0,\y){\t};
+\draw[grid] (0,\y)--(7,\y);
+\fill[teal] (0,\y-.18) rectangle ({\n/600},\y+.18);
+\node[anchor=west] at ({\n/600},\y){\n};}
+\end{drawx}
+\capx{棒の長さは惰性素数の個数。最初の区間の $r=3$ に限り $p=43$ で第一差がゼロになる。第二差は 38 で、前稿が別に両方の進行列を処理した。}
+
+$32000<p\le200000$ の 7198 素数について $r=1,2,3$ の全 21594 組で第一差が非零。
+特に $r=1$ では $p$ 自体が $L_{2p+1}$ を割らない。
+
+\sub{最初の追加例}
+$p=100003$ では $\delta_1=96293$ である。係数差を用いずに、元の三角漸化式を逆向きに解くと
+\[
+ L_{200007}\equiv757326614\bmod100003^2
+ \quad\Longrightarrow\quad L_{200007}\equiv3895\bmod100003 .
+\]
+これは $256\cdot96293^2\bmod100003$ に等しい。
+
+\key{ここでの排除は有限区間の整数計算である。全素数に対する前頁の課題は残る。}
+{\small\src{range15.md}{計算量と整数の範囲}\quad\src{range15.txt}{検査結果}\quad\src{../fourteenth/sampling.md}{標本公式の証明}}
+
+\pg{11　11 進根と全次数}{有限の桁から何が証明できるか}
+$11\nmid m(m+1)$ とする。前稿までの評価により、正整数零点があれば
+\[
+ m=17+22\alpha,\qquad F_{17}(\alpha)=0,\qquad
+ F_{17}(q)\equiv7+5q\pmod{11}
+\]
+である。$\alpha$ は $\mathbb Z_{11}$ でただ一つ。問題はその桁がいつか全てゼロになるかである。
+
+\sub{512 桁から 768 桁へ}
+$h=11^{256},\ u=\alpha\bmod h^2$ とする。単元倍した関数を $H_*(q)$ とし、
+$x=H_*(u+h)\bmod h^2,\ y=H_*(u)\bmod h^3$ を求める。$d=x/h\equiv5\bmod11$ なので
+\[
+ v=\alpha\bmod h^3=u+h^2\bigl(-(y/h^2)d^{-1}\bmod h\bigr).
+\]
+最初の 768 桁のうち 690 桁が非零である。後述の周期ごとの検査を残りの桁にも使うと、非負整数ならその先にも 10 個以上、全体で 700 個以上の非零桁が必要になる。候補を $17+22v+22h^3 z$ に限れる。さらに 54 個の素数で法ごとに二通りの剰余を課し、区間内の 61576 個を法 7691 で 17 個に、法 7669 で 0 個に絞る。
+
+\key{有限範囲の結論　$11\nmid m(m+1)$ かつ $1\le m\le10^{1003}$ なら $L_m\ne0$。この上限は、$m\equiv0,-1\bmod11$ の場合には適用しない。}
+
+\sub{大きさの上限を設けない結論}
+$w_{11}(a)$ を 11 進表記の非零桁の個数とする。指数を周期ごとに分類する有限検査から
+\[
+ w_{11}(m)\le8\quad\text{または}\quad w_{11}(m+1)\le3
+ \quad\Longrightarrow\quad L_m\ne0 .
+\]
+例として $m=11^{10^6}+3\cdot11^{37}+4$ は非零桁が三つである。
+
+\sub{全次数に必要なこと}
+$r=1$ の全対象素数で二差を排除できれば、奇数零点が消え、$\alpha$ は非負整数にならない。偶数零点を消すには、例えば $r=2$ の一様な排除でも十分である。いずれの一様排除も未証明である。
+
+{\small\src{integer.md}{11 進根の証明}\quad\src{sparse.md}{桁数の証明}\quad\src{README.md}{資料と全コード}}
+\end{document}

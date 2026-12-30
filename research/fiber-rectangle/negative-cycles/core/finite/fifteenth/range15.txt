@@ -1,0 +1,10 @@
+inert 4 < p <= 32000 1775 primes, first failures (p,r,delta2) [(43, 3, 38)]
+inert 32000 < p <= 100000 3014 primes, first failures (p,r,delta2) []
+inert 100000 < p <= 200000 4184 primes, first failures (p,r,delta2) []
+inert 32000 < p <= 200000 7198 primes, first failures (p,r,delta2) []
+inert 4 < p <= 200000 8973 primes, first failures (p,r,delta2) [(43, 3, 38)]
+p, delta1 at 1, L_(2p+1) modulo p 100003 96293 3895
+p, delta1 at 1, L_(2p+1) modulo p 149771 126926 2369
+p, delta1 at 1, L_(2p+1) modulo p 199999 142366 100005
+direct reversal p, index, residue mod p^2, residue mod p 100003 200007 757326614 3895
+direct reversal p, index, residue mod p^2, residue mod p 199999 399999 14672626642 100005

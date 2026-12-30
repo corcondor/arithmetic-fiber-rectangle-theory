@@ -1,0 +1,9 @@
+inverse coefficients, difference, joint quotient order 264 -720 984 246
+q*, c*, g(c*) mod 41^4 2671601 1732719 1686781
+m=-1-c mod 41, multipliers vanish only at c=18
+r, m, F(T)/41 mod 41, T mod 1681, m mod 41^3 22 2687 25 155 12773
+r, m, F(T)/41 mod 41, T mod 1681, m mod 41^3 38 1883 20 1621 64080
+possible alpha residues from the two exceptional offsets mod 41^3 25642 43638
+period, differential identities and normalized Hasse transport through degree 88
+rank-one operator checks through 2p 72
+first variation through depth 160 OK

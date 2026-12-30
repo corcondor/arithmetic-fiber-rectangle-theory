@@ -1,0 +1,6 @@
+1 original first failure mod 41 242 gcd of first 2 through first 5 2 1 1 1
+1 trajectory first failure mod 41 242 gcd of first 2 through first 5 288 288 288 288
+2 original first failure mod 41 242 gcd of first 2 through first 5 40 1 1 1
+2 trajectory first failure mod 41 242 gcd of first 2 through first 5 288 288 288 288
+3 original first failure mod 41 242 gcd of first 2 through first 5 22 1 1 1
+3 trajectory first failure mod 41 242 gcd of first 2 through first 5 288 288 288 288
