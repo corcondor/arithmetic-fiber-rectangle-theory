@@ -140,6 +140,8 @@ def main():
     parser.add_argument("--hashes", action="store_true", help="check both manifests")
     parser.add_argument("--flux", action="store_true", help="planar phase sums and independent integral Hamilton difference certificates")
     parser.add_argument("--hosts", action="store_true", help="Dense ferromagnets, order potentials and marked degrees")
+    parser.add_argument("--probes", action="store_true", help="Opposite fields, overlap and exact switch intervals")
+    parser.add_argument("--probe-levels", action="store_true", help="Six-spin spectral enclosures by integer determinants")
     parser.add_argument("--finite", action="store_true", help="Pair law, spin inversion and finite particle corrections")
     parser.add_argument("--core", action="store_true", help="Packing thresholds, exact spin gaps and the soliton correspondence")
     parser.add_argument("--five", action="store_true", help="Edge packings, signed traces and transverse-field spectra")
@@ -165,12 +167,17 @@ def main():
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
     opt = parser.parse_args()
-    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
+    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
     if opt.hashes or defaults or opt.all:
         hashes(ROOT)
         hashes(ATLAS)
     if opt.python or defaults or opt.all:
         basics()
+    if opt.probes or opt.all:
+        for name in ("probes", "probe_switch", "probe_roots"):
+            compare(CORE, name, PY + [name + ".py"])
+    if opt.probe_levels or opt.all:
+        compare(CORE, "probe_levels", PY + ["probe_levels.py"])
     if opt.hosts or opt.all:
         for name in ("order", "hosts"):
             compare(CORE, name, PY + [name + ".py"])

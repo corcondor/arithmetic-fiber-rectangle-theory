@@ -1,0 +1,548 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Two probes in opposite fields}
+\newcommand{\longtitle}{Odd zeta values from two spin probes}
+\hypersetup{pdftitle={Opposite longitudinal fields, finite corrections and a change in the tunnelling order},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+\newcommand{\br}{B_r}
+\newcommand{\pp}{p'_{+}}
+\newcommand{\pmc}{p'_{-}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathbf I}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\gap}{\mathsf{gap}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\negp}{\nu}
+\newcommand{\mub}{\mu}
+\newcommand{\dd}{\delta}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spec}{spec}
+\newcommand{\tfracp}[1]{{\textstyle\frac{#1}{2}}}
+
+\newcommand{\bb}{\boldsymbol b}
+\newcommand{\rowop}{\mathcal S}
+\newcommand{\Dlt}{\mathop{\rm diff}}
+\newcommand{\gas}{\mathcal G}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Eq}{\mathcal E}
+\newcommand{\mg}{\mathcal M}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\sphi}{\Phi}
+\newcommand{\gam}{\gamma_N}
+\newcommand{\Zz}{\zeta}
+\DeclareMathOperator{\Var}{Var}
+
+\newcommand{\Lmd}{\lambda}
+\newcommand{\hp}[1]{H_{#1}}
+\newcommand{\bvec}{\boldsymbol b}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\mk}{\mathcal M}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Ucal}{\mathcal U}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\Gcal}{\mathcal G}
+\newcommand{\Ffr}{\mathfrak F}
+\newcommand{\cN}{c_{4,N}}
+\newcommand{\ddt}{\theta}
+\newcommand{\one}{\mathbf1}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\arctanh}{arctanh}
+
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Bta}{\mathrm B}
+\newcommand{\Zcr}{\mathcal Z}
+\newcommand{\BA}{\mathcal A}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Sf}{S_\alpha}
+\newcommand{\ab}{\alpha,\beta}
+\begin{document}
+\intro{Two spins see opposite longitudinal fields and the same number of neighbours on a ferromagnetic clique. Near a tunable classical crossing the leading power of the transverse field drops by two. Below the crossing, differentiating the logarithm of a tunnelling coefficient gives all the odd zeta values starting at three.}
+{\sffamily\color{dimc}Yuta Shibahara $\times$ AI \qquad Joint research \qquad Part VIII}
+
+\hd{1\quad A specific prediction for a spin system}
+Take a positive clique on $n$ spins, $4\mid n$, and two additional spins, each coupled to $3n/4$ clique sites. Put opposite fields $Jnt$ and $-Jnt$ on the extra spins. For fixed $n$ and $|t|<3/4$, let $\gamma_n(t)$ be the leading coefficient of the lowest gap divided by $J$ in powers of the transverse field $g$. Its order is $n+2$. Put
+\[
+     A_n=\frac{n}{2^{n-1}(n-1)!},\qquad
+     K_n(t)=\frac{2n^2\gamma_n(t)}{A_n}.
+\]
+At $t=1/4$ we prove for every integer $k\ge2$
+\[
+ \boxed{\lim_{n\to\infty}\frac{d^k}{dt^k}\log K_n(t)\Big|_{t=1/4}
+     =2(k-1)!\big(2^k-1+(-1)^k\big)\zeta(k).}
+\]
+In particular the third and fifth derivatives tend to $24\zeta(3)$ and $1440\zeta(5)$. For identical neighbourhoods we also obtain
+\[
+     K_n(1/4)=4\left(1+\frac{4(\pi-2-\log2)}n
+                         +O\left(\frac{(1+\log n)^2}{n^{3/2}}\right)\right).
+\]
+
+\boxline{The derivatives vary the longitudinal field at a biased point. They act on the leading coefficient after taking the weak transverse-field limit. At zero bias every odd derivative vanishes exactly. There is no identification of a full energy spectrum with a zeta function.}
+\pg{2\quad Model and degeneracies}
+Fix $n\ge3$. Let $\BA,\BB\subseteq[n]$ have size $u$, $1\le u\le n$, and set
+\[
+ \ell=|\BA\cap\BB|,\qquad \alpha=u/n,\qquad \beta=\ell/n .
+\]
+Write $A,B$ for the two probe sites. Use Pauli matrices $X^{\rm P},Z$ with eigenvalues $\pm1$, coupling scale $J>0$ and $g\ge0$. The Hamiltonian is
+\[
+ \frac HJ=-\sum_{i<j\le n} Z_iZ_j-Z_A\sum_{i\in\BA}Z_i
+ -Z_B\sum_{i\in\BB}Z_i-nt(Z_A-Z_B)-g\sum_{i\in[n]\cup\{A,B\}}X_i^{\rm P}.
+\]
+A permutation exchanging the two sets exists and may be chosen involutive. Exchanging the probes and applying this permutation sends $t$ to $-t$. Composing with global spin reversal gives an exact symmetry at fixed $t$.
+
+\hd{Ground configurations at zero transverse field}
+By the symmetry in the parameter take $t\ge0$. For aligned probes the energy is minimized by the matching aligned clique. The two states have energy $J E_*$ with $E_*=-\binom n2-2u$. For probes $(+,-)$ the two uniform cliques have energy $J(E_*+2\delta)$ where
+\[
+                           \delta=u-nt .
+\]
+For $(-,+)$ replace $\delta$ by $u+nt$. With either opposite pair a clique containing $m$ minority spins costs at least $2Jm(n-m-1)>0$ above a uniform clique. Indeed the net field at any clique site in units of $J$ has magnitude at most one.
+
+For $\delta>0$ there are two aligned ground states. For $\delta<0$ the probes are fixed at $(+,-)$ and the clique has two ground orientations. At $\delta=0$ all four configurations minimize the energy. For fixed $n$ all other states remain separated by a positive gap in a neighbourhood of the crossing.
+\pg{3\quad The shortest paths and their multiplicity}
+For $|t|<\alpha$, start with all spins negative. Let $C(S)$ be the number of edges of the full graph from $S$ to its complement. When $S$ is the set of positive spins the cost above the aligned minimum divided by $J$ is $2c_t(S)$, where
+\[
+          c_t(S)=C(S)-nt(\ind_{A\in S}-\ind_{B\in S}).
+\]
+Every proper nonempty set has positive cost. Write $N=n+2$ and let $S_j$ denote a prefix of a permutation $\pi$ of all $N$ labels. Then
+\[
+ \frac{E_1-E_0}J=\gamma_n(t)g^{N}+O_{n,t}(g^{N+1}),\qquad
+ \gamma_n(t)=2^{2-N}\sum_\pi\prod_{j=1}^{N-1}c_t(S_j)^{-1}.
+\]
+
+\hd{Why the factor is twice a path amplitude}
+Subtract $E_*$ and use the dimensionless Hamiltonian in the two ground states and their complement. Eliminating the latter gives the two by two matrix
+\[
+          M(E)=H_{00}+H_{01}(E-H_{11})^{-1}H_{10}.
+\]
+Its diagonal entries agree by the symmetry in \S2. The derivative with respect to $E$ is $O_{n,t}(g^2)$ near zero. The off-diagonal element requires at least $N$ flips. At order $N$ each spin flips once, the possible orders are exactly $\pi$, and at $E=0$ every term is negative, with $N$ factors $-g$ and $N-1$ negative inverse costs. The first two eigenvalues tend to zero. Solving the two scalar fixed-point equations gives twice the magnitude of this off-diagonal element to leading order.
+
+At fixed $t>\alpha$ only the $n$ clique spins have to flip. The same argument gives order $n$ with a different amplitude computed in \S14. The degeneracy at $t=\alpha$ requires a separate calculation.
+\pg{4\quad Integrating the two probe coordinates}
+Use centred clique positions $X_1,\ldots,X_n$ of density proportional to
+\[
+            \exp\left\{-\frac1n\sum_{i<j\le n}|X_i-X_j|\right\}.
+\]
+For a set $D$ of $u$ indices put
+\[
+ U_D(y)=\frac1u\sum_{i\in D}|y-X_i|,\qquad
+ I_D(t)=\int_\R \exp\{ty-\alpha U_D(y)\}\,dy .
+\]
+The exact relation to \S3 is
+\[
+                    \boxed{K_n(t)=\E[I_\BA(t)I_\BB(-t)].}
+\]
+
+To check constants, first pin one clique coordinate at zero and integrate with respect to the others. Sort all $N$ coordinates in decreasing order. The map to the adjacent gaps in each ordering has absolute Jacobian one. In the exponent of the full density, give every edge the factor $-1/n$ times its length, and add $t(y-z)$ for the probe coordinates $y,z$. The coefficient of gap $j$ is $-c_t(S_j)/n$. The full integral is therefore $n^{N-1}2^{N-2}\gamma_n(t)$. The clique alone has integral
+\[
+       \Zcr_n=n!\prod_{j=1}^{n-1}\frac n{j(n-j)}=(2n)^{n-1}A_n .
+\]
+Taking the ratio gives the claimed factor $2n^2$. Translating all positions to the clique mean leaves $y-z$ and every length unchanged. The linear change between pinning and centring has constant Jacobian, cancelled by normalization.
+
+\hd{Symmetry and interpretation}
+Under the neutral full position law $K_n(t)/K_n(0)$ is the moment generating function of $y-z$. At a nonzero real $t$, derivatives of $\log K_n$ give cumulants under exponential tilting. The two probes are distinguishable. The density for the clique is the internal probability law of the attractive one-dimensional Bose gas in the scaling of Part III.
+\pg{5\quad The marginal at finite size}
+Let $Y$ have the standard logistic distribution and put
+\[
+ a_y=(1+e^y)^{-1},\qquad f(y)=a_y(1-a_y),\qquad
+ U(y)=\E|y-Y|=2\log(2\cosh(y/2)).
+\]
+The last formula follows by comparing derivatives and the limit at infinity. For a fixed clique label the transform is
+\[
+ \E e^{sX_i}=\prod_{j=1}^{n-1}(1-s^2/j^2)^{-1},\quad |\Re s|<1 .
+\]
+Indeed, the label has uniform rank $k$ and the decreasing spacings are $nE_j/(j(n-j))$ with independent rate-one exponentials $E_j$. Its conditional transform is the product of $(1-s/j)^{-1}$ over $j\ge k$ through $n-1$ and $(1+s/j)^{-1}$ over $j>n-k$ through $n-1$. After division by the claimed product, the sum over $k$ is $[z^{n-1}](1-z)^{s-1}(1-z)^{-s-1}=n$.
+
+Euler's product and the logistic transform $\pi s/\sin(\pi s)$ thus allow the coupling $Y=X_i+T_n$ with independent tail $T_n$, a sum of centred Laplace variables of rates $j\ge n$. Its second moment is $2/n+O(n^{-2})$ and its fourth is $O(n^{-2})$, by summing variances and fourth cumulants.
+
+\hd{Uniform bias}
+The density $f_n$ of $X_i$ is a convolution with the rate-one Laplace density, hence bounded and Lipschitz with universal constants. In particular $\|f_n-f\|_\infty=O(n^{-1/2})$ by the coupling. The function $y\mapsto\E|y-X_i|$ has second derivative $2f_n$. Taylor expansion in $T_n$ now gives, uniformly on the line,
+\[
+                 \E U_D(y)=U(y)-2f(y)/n+O(n^{-3/2}).
+\]
+\pg{6\quad Uniform finite-size expansion}
+Write $d_y(x)=|y-x|-U(y)$, $0<s<1$, and define two kernels
+\[
+\begin{aligned}
+ D_y(s)&=\frac{2(\min(s,a_y)-sa_y)}{s(1-s)},\\
+ H(y,z)&=\int_0^1 D_y(s)D_z(s)\,ds,\\
+ V(y,z)&=\E[d_y(Y)d_z(Y)] .
+\end{aligned}
+\]
+The bounds $0\le D_y\le2$, $|d_y(x)|\le |x|+\E|Y|$ make them uniformly bounded. Set
+\[
+\begin{aligned}
+ C_{\ab}(y,z)={}&2\alpha(f(y)+f(z))\\
+ &+\frac{\alpha^2}2\{H(y,y)+2H(y,z)+H(z,z)\}\\
+ &+\frac{\alpha-\alpha^2}2\{V(y,y)+V(z,z)\}
+       +(\beta-\alpha^2)V(y,z).
+\end{aligned}
+\]
+For $|t|<\alpha$ put $Z(t)=\Bta(\alpha+t,\alpha-t)$. Let $Y_t,Y_{-t}$ be independent, with respective densities $e^{\pm t y-\alpha U(y)}/Z(t)$. Substitution of $a_y$ proves normalization. Let $C_{\ab}(t)$ denote the expectation of $C_{\ab}(Y_t,Y_{-t})$.
+
+\begin{theorem}\label{expansion}
+For $\alpha$ bounded away from zero, uniformly over the possible overlaps and the whole real interval $|t|<\alpha$,
+\[
+ \boxed{\frac{K_n(t)}{Z(t)^2}
+     =1+\frac{C_{\ab}(t)}n
+       +O\left(\frac{(1+\log n)^2}{n^{3/2}}\right).}
+\]
+The same expansion may be differentiated any fixed number of times on compact interior intervals with a fixed positive margin from the ends.
+\end{theorem}
+The parameters $\alpha,\beta$ on the right are the actual fractions at size $n$. Sections 7--10 give the estimates, including the uniformity near the two poles.
+\pg{7\quad How much can the rank threshold move?}
+The ordered positions and empirical upper tail are
+\[
+ X_{(k)}=\sum_{j=k}^{n-1}E_j/j-\sum_{j<k} E_j/(n-j),\qquad
+ R_y=n^{-1}\#\{i:X_i>y\}.
+\]
+We require the uniform estimate $\E|R_y-a_y|=O(n^{-1/2})$.
+
+For $b=\min(k,n-k)\ge6$ put $x=k/n$, $y_x=\log((1-x)/x)$ and $V_k=X_{(k)}-y_x$. Integral comparison in the two harmonic sums shows $|\E V_k|\le C/b$. The sum of squared coefficients of the exponentials is $O(1/b)$ and the largest magnitude is at most $1/b$. Expanding a centred fourth moment by independence gives $\E V_k^4=O(1/b^2)$. Also $\E e^{4|V_k|}=O(1)$, since $-\log(1-v)-v=O(v^2)$ for $|v|\le2/3$.
+
+The derivative of $s\mapsto a_s$ in absolute value along the segment from $y_x$ to $X_{(k)}$ is bounded by $(b/n)e^{|V_k|}$. Cauchy--Schwarz therefore gives
+\[
+         \E(a_{X_{(k)}}-x)^2
+          \le (b/n)^2(\E V_k^4\,\E e^{4|V_k|})^{1/2}
+          =O(n^{-1}).
+\]
+Compare the indicator $X_{(k)}>y$ with $x<a_y$. A mismatch has probability at most $\min(1,C/(n|x-a_y|^2))$, interpreting a zero denominator by the bound one. Averaging these bounds costs $O(n^{-1/2})$ by splitting at distance $n^{-1/2}$ and summing reciprocal squares beyond it. The omitted end ranks and the rounding of $na_y$ cost $O(n^{-1})$.
+
+This method treats the tails where a bound on the error in the untransformed position alone would lose uniformity.
+\pg{8\quad Fluctuations of the whole clique}
+Put $U_0(y)=n^{-1}\sum_i|y-X_i|$ and $s_j=j/n$. Almost everywhere
+\[
+ \partial_{E_j} U_0(y)=n^{-1}D(R_y,s_j),\qquad
+ D(r,s)=\frac{2(\min(r,s)-rs)}{s(1-s)}.
+\]
+This follows by summing the two signs in the rank formula of \S7. Approximate the random part by
+$L_y=n^{-1}\sum_j D_y(s_j)(E_j-1)$. For any $r,a\in[0,1]$ the absolute difference $|D(r,s)-D(a,s)|$ is at most $2\min(1,|r-a|/\min(s,1-s))$. Summing over $s_j$ bounds the sum by $C n|r-a|(1+\log n)$ and the sum of squares by $C n|r-a|$.
+
+For independent exponentials $\Var F\le4\sum_j\E|\partial_j F|^2$. In one variable integrate $(F-F(0))^2 e^{-x}$ by parts and use Cauchy--Schwarz. Conditional variances give the product inequality, first for smooth functions and then by approximation for the piecewise smooth functions here. With \S7 this gives $\Var(U_0(y)-L_y)=O(n^{-3/2})$.
+
+\hd{The mixed term}
+Integration by parts gives $\E[(E_j-1)F]=\E[E_j\partial_j F]$. Thus $|\Cov(L_z,U_0(y)-L_y)|$ is bounded by
+\[
+    \frac2{n^2}\E\sum_j E_j |D(R_y,s_j)-D_y(s_j)|.
+\]
+For $E_j\le3\log n$ use the first sum bound and \S7. The remainder costs $O(n^{-4}(1+\log n))$ by the exponential tail. Finally $D_yD_z$ has uniformly bounded variation, so the Riemann sum for $n\Cov(L_y,L_z)$ has error $O(1/n)$. Consequently
+\[
+ n\Cov(U_0(y),U_0(z))=H(y,z)+O((1+\log n)^2/\sqrt n).
+\]
+\pg{9\quad Sampling the same particles twice}
+Conditional on the ordered positions, the indices of $\BA,\BB$ are assigned by one uniform permutation. Define
+\[
+  V_n(y,z)=\frac1n\sum_i d_y(X_i)d_z(X_i)
+     -(U_0(y)-U(y))(U_0(z)-U(z)).
+\]
+For two individual labels the centred conditional covariance is $V_n$ if identical, and $-V_n/(n-1)$ otherwise. Among the $u^2$ ordered choices from the two sets exactly $\ell$ coincide. Hence
+\[
+ \Cov(U_\BA(y),U_\BB(z))
+ =\Cov(U_0(y),U_0(z))
+       +\frac{n\ell-u^2}{u^2(n-1)}\,\E V_n(y,z).
+\]
+Use $\beta=\alpha$ for the variance on one set. The product in $V_n$ has expectation $O(1/n)$ by §§5 and 8. For the first part couple one position to $Y$ as in \S5 and use the uniform Lipschitz and growth bounds of \S6. We get $\E V_n=V+O(n^{-1/2})$ uniformly.
+
+\hd{A fourth moment estimate}
+The centred fourth moment of $U_0(y)$ is $O(n^{-2})$. Indeed the gradient has squared norm at most $4/n$. Apply the variance inequality on page 8 to $U_0$ and then to the square of $U_0-\E U_0$.
+
+Given the positions, let $c_i=|y-X_i|-U_0(y)$, $p_j=\sum_i c_i^j$ and $q_j=(u)_j/(n)_j$ with falling factorials and $n\ge4$. For a uniform subset $D$ of size $u$ the conditional fourth moment of $\sum_{i\in D}c_i$ equals
+\[
+ (q_1-7q_2+12q_3-6q_4)p_4+3(q_2-2q_3+q_4)p_2^2 .
+\]
+Expand by equal indices and use $\sum c_i=0$. Since $p_2^2\le np_4$ and $\E p_4=O(n)$ by \S5, division by $u^4$ gives $O(n^{-2})$. Together with the bias bound this yields $\E|U_D(y)-U(y)|^4=O(n^{-2})$.
+\pg{10\quad Integrating the expansion}
+Put
+\[
+        R=-\alpha(U_\BA(y)-U(y)+U_\BB(z)-U(z)).
+\]
+By the triangle inequality and the rank representation on page 7,
+\[
+ |R|\le 2\E|Y|+\frac2n\sum_i |X_i|
+       \le 2\E|Y|+\frac4n\sum_{j<n}E_j .
+\]
+For the last bound, each $E_j$ has total absolute coefficient two in the vector of positions. In particular $\E e^{4|R|}$ is bounded uniformly for all sufficiently large $n$. By \S9 and Hölder's inequality,
+\[
+ \E e^R=1+\E R+\tfrac12\E R^2+O(n^{-3/2}).
+\]
+Here the Taylor remainder in absolute value is bounded by $|R|^3e^{|R|}/6$. The mean is $2\alpha(f(y)+f(z))/n+O(n^{-3/2})$. Its square is $O(n^{-2})$. Substituting §§8--9 for the variance gives
+\[
+       \E e^R
+         =1+\frac{C_{\ab}(y,z)}n
+           +O\big((1+\log n)^2 n^{-3/2}\big)
+\]
+with constants independent of $y,z$. Multiply by the two probability densities on page 6 and integrate. This proves the real-parameter assertion of Theorem~\ref{expansion} even for a sequence of $t$ approaching an endpoint.
+
+\hd{Differentiation}
+For complex $t$ in a compact set strictly inside the strip $|\Re t|<\alpha$ the unnormalized integrands are bounded in modulus after expectation by a constant times $e^{-\eta(|y|+|z|)}$ for some $\eta>0$. The function $Z(t)$ has no zero there by the gamma product. Thus the same error estimate holds locally uniformly in the strip, interpreting $C_{\ab}(t)$ by its normalized double integral. Cauchy's formula proves the assertion for derivatives. On these compact sets $K_n/Z^2$ tends to one, so its logarithm tending to zero obeys the same expansion with the constant term removed.
+\pg{11\quad Response at nonzero bias}
+Take a fixed $\alpha>0$ realized by the fractions $u/n$ along the sequence, or let the fractions converge to $\alpha$ and work on a compact interior interval. By \S10 the limiting logarithm is
+\[
+ 2\log\Gamma(\alpha+t)+2\log\Gamma(\alpha-t)-2\log\Gamma(2\alpha).
+\]
+The first derivative is $2\{\psi(\alpha+t)-\psi(\alpha-t)\}$. For $k\ge2$ the differentiated gamma product gives
+\[
+ \boxed{\lim_{n\to\infty}\partial_t^k\log \gamma_n(t)
+   =2(k-1)!\{\zeta(k,\alpha-t)+(-1)^k\zeta(k,\alpha+t)\}.}
+\]
+Here $\zeta(k,x)=\sum_{j=0}^\infty(j+x)^{-k}$. The normalization between $K_n$ and $\gamma_n$ has no $t$ dependence.
+
+\hd{Choosing the field and the neighbours}
+At $\alpha=3/4$, $t=1/4$ the two parameters are $1/2$ and $1$. Thus $Z^2=4$ and the first derivative tends to $4\log2$. The identity $\zeta(k,1/2)=(2^k-1)\zeta(k)$ proves the formula on page 1. In particular
+\[
+     \zeta(3)=\frac1{24}\lim_{4\mid n,\ n\to\infty}
+                        \left.\partial_t^3\log\gamma_n(t)\right|_{t=1/4}.
+\]
+At $\alpha=1/2$ and $t=1/4$ the odd derivatives instead select the residues $1,3$ modulo four with opposite signs. The third derivative tends to
+\[
+  4\cdot4^3\sum_{j\ge0}\frac{(-1)^j}{(2j+1)^3}=8\pi^3 .
+\]
+The sum follows by integrating the Fourier series for the second Bernoulli polynomial, or by the gamma reflection formula differentiated three times in logarithmic form.
+
+The unconditioned system at $t=0$ has reflection symmetry. Here the source of odd orders is the choice of bias. The odd values in the finite-size expansion of a symmetric sign contrast in Parts III and VI have a separate origin.
+\pg{12\quad Calculating the first correction at a quarter}
+In this and the next section $\alpha=3/4$ and $t=1/4$. For independent probes with the limiting densities in \S6, the variables $a_{Y_t},a_{Y_{-t}}$ have the respective distributions of $u^2$ and $1-u^2$ with $u$ uniform on $(0,1)$. In particular $\E f(Y_t)=2/15$. Write subscripts $d,c$ for averaging a kernel on the diagonal and over the independent pair. Reflection makes both diagonal averages equal.
+
+\hd{The ordered spacings}
+Splitting the integral at $a_y$ gives $H(y,y)=8a_y(1-a_y)$ and $H_d=16/15$. Also
+\[
+ \E D_{Y_t}(x)
+ =2\left(\int_0^{\sqrt x}\frac{u^2}x\,du+
+                \int_{\sqrt x}^1\frac{1-u^2}{1-x}\,du\right)
+ =\frac{4}{3(1+\sqrt x)} .
+\]
+The other probe replaces $x$ by $1-x$. Therefore
+\[
+ H_c=\frac{16}9\int_0^1\frac{dx}{(1+\sqrt x)(1+\sqrt{1-x})}
+               =\frac{16}9(\pi-4\log2).
+\]
+For the integral use $x=\sin^2\theta$ on $[0,\pi/2]$. The integrand with its differential becomes $2(1-1/(1+\sin\theta))(1-1/(1+\cos\theta))\,d\theta$. Each single reciprocal integrates to one. For the product set $v=\tan(\theta/2)$ and integrate $(1+v^2)/(1+v)^2$ from zero to one.
+
+\hd{The sampling term on the diagonal}
+Since $Y$ has variance $\pi^2/3$,
+\[
+  V(y,y)=\pi^2/3-4\log a_y\log(1-a_y),\qquad
+  V_d=7\pi^2/3-32+16\log2.
+\]
+Indeed the mean log product is $8-4\log2-\pi^2/2$ by taking the mixed derivative of the beta integral at $(1/2,1)$ and dividing by its value.
+\pg{13\quad The contribution from shared neighbours}
+Let $X(x)=\log((1-x)/x)$, $A(x)=\arctanh\sqrt{x}$ and $B(x)=A(1-x)$. Averaging $d_{Y_t}(X(x))$ gives $X(x)+4A(x)-4$. Indeed the derivative with respect to $X$ is $1-2\sqrt{x}$, and the difference from $X$ tends to $2\E\log a_{Y_t}=-4$ as $x\downarrow0$. The other average is $-X+4B-4$. We need the following integrals, all over $(0,1)$,
+\[
+ \int A=1,\qquad
+ \int XA=2\log2-\pi^2/4,\qquad
+ \int AB=\pi-\pi^2/4 .
+\]
+The first follows from $\int X=0$ and the centred average. For the second integrate by parts using $-x\log x-(1-x)\log(1-x)$ as primitive for $X$. With $x=u^2$ the result is
+$\int_0^1(u^2\log(u^2)/(1-u^2)+\log(1-u^2))\,du$.
+Expand $(1-u^2)^{-1}$ and sum the odd reciprocal squares.
+
+For the third integrate by parts with primitive $x-1/2$ and use reflection. The result is $2\int_0^1 b(u)\,du-\int_0^1 b(u)/(1-u^2)\,du$, where $b(u)=\arctanh\sqrt{1-u^2}$. Since $b'(u)=-1/(u\sqrt{1-u^2})$, the first term is $\pi$. The subtracted integral becomes $\int_0^\infty v/\sinh v\,dv=\pi^2/4$ by parts and $u=\tanh v$.
+
+Multiplication of the two averages gives
+\[
+ V_c=16(\pi-1-\log2)-7\pi^2/3=0.1460506326\ldots
+\]
+and $V_d+V_c=16(\pi-3)$. Substitution in \S6 yields
+\[
+   \boxed{C_{3/4,\beta}(1/4)
+     =4(\pi-2-\log2)-(3/4-\beta)V_c.}
+\]
+The $\pi^2$ terms cancel when all neighbours are shared.
+\pg{14\quad The double pole measures a different gap}
+For a clique subset $S$ put $b(S)=|S\cap\BA|-|S\cap\BB|$. With prefixes of permutations of the clique alone define
+\[
+  A_* =2^{1-n}\sum_{\pi\in\mathfrak S_n}
+          \prod_{j=1}^{n-1}\big(j(n-j)-b(S_j)\big)^{-1}.
+\]
+With the probes fixed at $(+,-)$ these denominators are the positive intermediate costs divided by $2J$. For fixed $t>\alpha$ the leading gap is therefore $2JA_*g^n$. If all neighbours are shared, $A_*=A_n$.
+
+\begin{prop}\label{pole}
+For each $n$ the coefficient below the crossing satisfies
+\[
+  \lim_{t\uparrow\alpha}(\alpha-t)^2 K_n(t)
+    =\frac{A_*}{A_n}
+    =\E\exp\left(\frac{\sum_{i\in\BA}X_i-\sum_{i\in\BB}X_i}n\right).
+\]
+\end{prop}
+Only two intermediate ground states become available in paths from all minus to all plus. To pass both, flip $A$ first and $B$ last. Each of these intermediate states contributes $1/\delta$ in the product on page 3. Between them run through all clique permutations with the costs defining $A_*$. This gives $\gamma_n(t)\sim A_*/(2\delta^2)$ and proves the first equality. The second follows by sorting as on page 4, with the displayed linear tilt.
+
+\hd{Dependence on the overlap}
+For fixed $n,u$ the pole coefficient strictly decreases at each increase of $\ell$ by one. Indeed there are $u-\ell$ plus and as many minus positions in the exponent. Drop one of each. Conditional on the other labelled positions, symmetry of the dropped pair replaces its exponential by a hyperbolic cosine strictly greater than one almost surely. The remaining expectation is exactly the one for the larger overlap.
+
+In particular a universal leading limit for a fixed bias is compatible with a finite-size pole coefficient that resolves every possible overlap.
+\pg{15\quad Approaching the crossing as size grows}
+Take $\alpha$ bounded away from zero. The bounded kernels of \S6 have continuous limits when either position tends to infinity with either sign. Dominated convergence gives this from $D_y(s)\to0$ and $d_y(x)\to\mp x$ as $y\to\pm\infty$. Thus
+\[
+ C_{\ab}(+\infty,-\infty)=(\alpha-\beta)\pi^2/3 .
+\]
+As $t\uparrow\alpha$ the tilted laws escape to these two ends in probability, since $Z(t)\sim1/(\alpha-t)$. The uniform expansion and the exact pole of \S14 imply
+\[
+  \frac{A_*}{A_n}=1+\frac{(\alpha-\beta)\pi^2}{3n}
+                +O\left(\frac{(1+\log n)^2}{n^{3/2}}\right).
+\]
+Here we may take the limit in $t$ at each size because the error is uniform.
+
+\hd{A fixed physical detuning}
+Let $\alpha=3/4$ and take $t=\alpha-\delta/n$ with fixed $\delta>0$ as $n$ grows. The coefficient in \S3 still has order $n+2$. Writing $s=\delta/n$,
+\[
+ s^2 Z(\alpha-s)^2
+  =\left(\frac{\Gamma(1+s)\Gamma(2\alpha-s)}
+                       {\Gamma(2\alpha)}\right)^2
+  =1+2(\psi(1)-\psi(2\alpha))s+O(s^2).
+\]
+The recurrence for $\psi$ gives the coefficient $4(\log2-1)$ at $\alpha=3/4$. Consequently
+\[
+ \boxed{\frac{2\delta^2\gamma_n(\alpha-\delta/n)}{A_n}
+ =1+\frac{(\alpha-\beta)\pi^2/3+4\delta(\log2-1)}n+o(n^{-1}).}
+\]
+This limit first extracts a coefficient for each finite graph. The next calculation concerns a different limit, with $n$ fixed and $\delta$ varying together with $g$.
+\pg{16\quad Keeping four levels at the crossing}
+\begin{theorem}\label{window}
+At fixed $n$ let $g>0$ and $(g,\delta)\to(0,0)$ with either sign of $\delta$. Uniformly in their relative scale,
+\[
+  \boxed{\frac{E_1-E_0}{J}
+     = A_*g^n\left(1-\frac{\delta}{\sqrt{\delta^2+g^2}}\right)
+                           (1+O_n(g+|\delta|)).}
+\]
+\end{theorem}
+Write $r=\sqrt{\delta^2+g^2}$. In each orientation use two states, the aligned state and the one with probes $(+,-)$, in that order. The involution of \S2 exchanges the orientations and preserves this ordering. In each parity sector the Schur complement on these four states is represented by $M(E)\pm T(E)$ with symmetric two by two matrices. The energy is measured from $E_*$ and divided by $J$. Uniformly for $|E|=O_n(r)$,
+\[
+\begin{aligned}
+ M(E)&=\begin{pmatrix}0&-g\\-g&2\delta\end{pmatrix}+O_n(g^2),\\
+ T(E)&=-A_*g^n\begin{pmatrix}
+ O_n(g^2)&O_n(g)\\ O_n(g)&1+O_n(r)
+ \end{pmatrix}.
+\end{aligned}
+\]
+Indeed the complementary states stay a positive distance away. A path between opposite orientations needs $n$ clique flips and also one flip for each mismatched probe. At length $n$ the only transition is between the two $(+,-)$ states, and every intermediate state lies in the eliminated space. Evaluating its coefficient at $E=\delta=0$ gives $-A_*$. The convergent resolvent expansion gives the stated remainder. Both matrices have energy derivative bounded by $O_n(g^2)$ from the two external flips.
+
+The diagonal block has separation $2r+O_n(g^2)$. The component in the second basis state of the normalized lower eigenvector of its displayed leading matrix has magnitude $v=\sqrt{(1-\delta/r)/2}$.
+\pg{17\quad Relative control of the splitting}
+The component $v$ on page 16 satisfies $v\ge g/(2r)$. The corresponding unit vector $w$ for the entire $M(E)$ changes by $O_n(g^2/r)$ in norm, by projecting the eigenvalue equation onto the upper unperturbed vector. Thus $|w_2|=v(1+O_n(g))$ even when $\delta/g$ is large and positive. The entries of $T$ give
+\[
+     -w^{\mathsf T}T(E)w
+       = A_*g^n v^2 \{1+O_n(r+g/v+g^2/v^2)\}
+       = A_*g^n v^2(1+O_n(r)).
+\]
+
+At the same $E$ the lower eigenvalues of $M\pm T$ equal the lower eigenvalue of $M$ plus or minus $w^{\mathsf T}Tw$, with error $O_n(g^{2n}/r)$ by the two by two eigenvalue formula. Relative to $g^n v^2$ this costs $O_n(g^{n-2}r)$. The two scalar equations equating $E$ to those eigenvalues have slopes on the right of size $O_n(g^2)$. Hence their root difference agrees with the difference at a common root argument up to a relative factor $1+O_n(g^2)$. These are the lowest two levels since the upper pair is separated by order $r$ and the eliminated space by a fixed positive distance. This proves Theorem~\ref{window}.
+
+\hd{Three regimes}
+For $\delta=0$ the leading gap divided by $J$ is $A_*g^n$. For $\delta<0$ with $g/|\delta|\to0$ it is asymptotic to $2A_*g^n$. For $\delta>0$ with $g/\delta\to0$ it is asymptotic to $A_*g^{n+2}/(2\delta^2)$, matching the double pole from below.
+
+\boxline{The power changes because two extra classical configurations become degenerate. The square root comes from diagonalizing a local pair of states. No uniform error as the clique size diverges is asserted for Theorem~\ref{window}.}
+\pg{18\quad Computing the response from spin paths}
+For $S\subseteq[n]\cup\{A,B\}$ set $m=|S|$ and $F(\varnothing)=1$. Use the last vertex in each prefix to compute
+\[
+ F(S)=\frac{N-m}{c_t(S)}\sum_{i\in S}F(S\setminus\{i\})\quad(0<m<N).
+\]
+At $m=N$ use $1/N$ in place of the fraction. Thus $F$ at the final set is the mean over paths of the product of $j(N-j)/c_t(S_j)$. With $N=n+2$ the conversion is $K_n=(n+2)F/(n+1)$. The program counts the selected sites in the four regions defined by $\BA,\BB$, keeping both probe occupations. For Taylor coefficients in $t$ multiply the equation by its linear denominator and compare powers.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $K_n$ & $\partial_t\log K_n$ & $\partial_t^3\log K_n$ & $\partial_t^5\log K_n$\\
+\midrule
+4 & 5.735943 & 2.376926 & 29.542461 & 1503.661937\\
+16 & 4.444371 & 2.647015 & 29.319863 & 1494.192220\\
+64 & 4.111849 & 2.738860 & 28.998216 & 1493.011401\\
+256 & 4.028011 & 2.763995 & 28.888846 & 1493.099038\\
+512 & 4.014010 & 2.768278 & 28.869302 & 1493.134296\\
+\midrule
+Limit & 4 & 2.772589 & 28.849366 & 1493.175967\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table uses $\alpha=\beta=3/4$ and $t=1/4$. These are rounded numerical evaluations. For $n=1024$ the first-correction statistic $n(K_n/4-1)$ is $1.7935176$, compared with $1.7937819$ in \S13. For $\beta=1/2$ it is $1.7560161$ at $n=128$, with prediction $1.7572692$. No monotone convergence of all the derivatives is required.
+\pg{19\quad Comparing with complete finite Hamiltonians}
+At $n=4$ there are six spins and 64 basis states. With $u=3$ all the values in the next table are rational.
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+$\ell$ & $K_4(1/4)$ & $A_*/A_4$\\
+\midrule
+3 & $100379/17500$ & $1$\\
+2 & $589216319/102900000$ & $917/720$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The full ordering calculation on page 4 and the spin recursion of page 18 agree through degree five in the Taylor expansion at $t=1/4$. The former sums over each of the $720$ labelled orders, including the coefficient of the pole, for six neighbourhood inputs.
+
+\hd{Enclosing the gap itself}
+For both rows of the table and each $g=1/16,1/128,1/1024$, use five detunings $2,g,0,-g,-1$. Use the leading formula from \S3 at $2$, Theorem~\ref{window} at the three central choices, and $2A_*g^4$ at $-1$. The code compares the actual gap to these expressions without fitting a parameter.
+
+The involution exchanges all basis states in pairs. Split into its two parities using normalized sums and differences, obtaining symmetric matrices of dimension 32 with rational entries. A trial lower bound on a ground eigenvalue is strict exactly when the shifted matrix is positive definite. Test its consecutive leading principal minors by integer elimination after clearing denominators, and bisect a bracket of width eight in units $Jg$ for 90 steps. The two resulting lowest intervals are disjoint. To certify that these are the lowest two eigenvalues overall, delete one row and the matching column in each parity matrix. Verify positivity at the larger upper bound on each reduced matrix and use eigenvalue interlacing.
+
+\boxline{The numerical table concerns a coefficient. The parity calculation includes the higher powers of $g$ and checks gaps at finite transverse fields. It is an independent finite-dimensional calculation, with no claim about an experiment.}
+\pg{20\quad Sources and reproduction}
+\reference{https://dlmf.nist.gov/5.12\#E1}{NIST Digital Library of Mathematical Functions, §5.12.1. Euler's beta integral and the gamma product used on page 6.}
+\reference{https://dlmf.nist.gov/5.4}{NIST Digital Library of Mathematical Functions, §5.4. Special values of the logarithmic derivative of the gamma function.}
+\reference{https://dlmf.nist.gov/25.11}{NIST Digital Library of Mathematical Functions, §25.11. Hurwitz zeta and the relation to polygamma functions on page 11.}
+\reference{https://arxiv.org/abs/0807.2194}{Y. Castin, Internal structure of a quantum soliton and classical excitations due to trap opening. Background on the internal probability law.}
+\reference{https://arxiv.org/abs/2105.02058}{G. Dusson, I. Sigal and B. Stamm, The Feshbach--Schur map and perturbation theory. Background on the elimination used on pages 3 and 16.}
+
+\hd{Relation to the signed graphs}
+Part III, \file{soliton.pdf}, derives a clique integral from shortest paths with fixed sign charges. Part VII, \file{hosts.pdf}, identifies the beta law at specified sites of dense interaction graphs. Here an imposed pair of longitudinal fields supplies a continuous source. There are no active sign rows in this experiment. The derivative on page 1 makes no assertion about the number of negative cycles. Part IX studies the effect of moving a single contact.
+
+\hd{Reproduction}
+Use Python 3.11 or later with assertions enabled. Run \file{python -B probes.py} for the two path calculations and tables on pages 18--19, then \file{python -B probe_levels.py} for the rational gap enclosures. Use \file{soliton.py} from the same directory. Compare the outputs with the corresponding text files. Run XeLaTeX twice on \file{probes.tex} with shell escape disabled.
+
+\smh{Attribution.} The original proposal and ideas are due to Yuta Shibahara, including the question about breaking reflection symmetry to access odd zeta values. Yuta Shibahara and AI jointly developed the model, derivations, checks and exposition. This draft is unrefereed and has no formal verification or priority claim.
+\end{document}

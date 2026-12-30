@@ -1,0 +1,552 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{A single contact in a spin graph}
+\newcommand{\longtitle}{When does moving one edge reverse the gap?}
+\hypersetup{pdftitle={Overlap, a conditional product representation of the soliton, and a single change of sign in the leading gap coefficient},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+\newcommand{\br}{B_r}
+\newcommand{\pp}{p'_{+}}
+\newcommand{\pmc}{p'_{-}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathbf I}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\gap}{\mathsf{gap}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\negp}{\nu}
+\newcommand{\mub}{\mu}
+\newcommand{\dd}{\delta}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spec}{spec}
+\newcommand{\tfracp}[1]{{\textstyle\frac{#1}{2}}}
+
+\newcommand{\bb}{\boldsymbol b}
+\newcommand{\rowop}{\mathcal S}
+\newcommand{\Dlt}{\mathop{\rm diff}}
+\newcommand{\gas}{\mathcal G}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Eq}{\mathcal E}
+\newcommand{\mg}{\mathcal M}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\sphi}{\Phi}
+\newcommand{\gam}{\gamma_N}
+\newcommand{\Zz}{\zeta}
+\DeclareMathOperator{\Var}{Var}
+
+\newcommand{\Lmd}{\lambda}
+\newcommand{\hp}[1]{H_{#1}}
+\newcommand{\bvec}{\boldsymbol b}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\mk}{\mathcal M}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Ucal}{\mathcal U}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\Gcal}{\mathcal G}
+\newcommand{\Ffr}{\mathfrak F}
+\newcommand{\cN}{c_{4,N}}
+\newcommand{\ddt}{\theta}
+\newcommand{\one}{\mathbf1}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\arctanh}{arctanh}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Bta}{\mathrm B}
+\newcommand{\Zcr}{\mathcal Z}
+\newcommand{\BA}{\mathcal A}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Sf}{S_\alpha}
+\newcommand{\ab}{\alpha,\beta}
+\begin{document}
+\intro{For degree at least two, move a single contact of one probe to a site that already sees the other probe. At zero longitudinal bias this increases the leading tunnelling coefficient. Near the classical crossing it decreases it. For all sufficiently large clique sizes we prove that the sign changes exactly once, uniformly over the degrees and overlaps that admit this move.}
+{\sffamily\color{dimc}Yuta Shibahara $\times$ AI \qquad Joint research \qquad Part IX}
+
+\hd{1\quad A degree-preserving change at the probes}
+In the two-probe system of Part VIII let $n$ be the size of the clique and $u$ the number of neighbours of each probe. Denote their overlap by $\ell$. Write $\alpha=u/n$, and give the two probes opposite fields $Jnt,-Jnt$. For $0\le t<\alpha$, let $K_\ell(t)$ be the normalized coefficient of the gap at order $g^{n+2}$ in a transverse field.
+
+\begin{theorem}\label{main}
+For $n\ge3$, $2\le u<n$ and $\max(0,2u-n)\le\ell<u$,
+\[
+    \Delta K_\ell(0)>0,\qquad
+    \Delta K_\ell(t)<0\quad\text{near }\alpha,\qquad
+    \Delta K_\ell=K_{\ell+1}-K_\ell .
+\]
+At any fixed $t$ in the interval these differences increase strictly with $\ell$ whenever two consecutive ones exist. For all sufficiently large $n$, each difference has a unique zero $t_{n,u,\ell}$ in $(0,\alpha)$, and this zero is simple. At fixed $n,u$ these zeros are strictly increasing in $\ell$.
+\end{theorem}
+The statement about the ordering of zeros applies in the uniqueness regime. For $u=1$ the difference vanishes at zero and is negative throughout the open interval. For $u=n$ no move exists.
+
+\boxline{The signs refer to a comparison between two graphs. Each individual gap coefficient is positive throughout the interval. At fixed size and away from a zero the comparison carries over to sufficiently small positive $g$.}
+\pg{2\quad Where the reversal occurs}
+Two regimes give different scales. All limits here are for a growing clique and allow the overlap to vary with size.
+
+\begin{theorem}\label{location}
+For $\alpha=u/n$ bounded away from zero,
+\[
+             t_{n,u,\ell}=t_*(\alpha)+O(1/n).
+\]
+The limiting zero $t_*(\alpha)$ in $(0,\alpha)$ is characterized by a scalar covariance on page 7. In particular
+\[
+ \boxed{0.2881103883620<t_*(3/4)<0.2881103883621.}
+\]
+For $u/n\to0$, $u\ge2$, uniformly in admissible overlaps,
+\[
+ \boxed{t_{n,u,\ell}
+ =\frac{\pi u}{\sqrt{15}\,n^2}\sqrt{4(u-1)^2+5\ell}
+                          +O((u/n)^3).}
+\]
+\end{theorem}
+For fixed degree two the predicted limits of $n^2 t_{n,2,\ell}$ are $4\pi/\sqrt{15}$ and $6\pi/\sqrt{15}$, for $\ell=0,1$. For a degree growing to infinity but negligible relative to $n$, the limit of $t_{n,u,\ell}/\alpha^2$ is $2\pi/\sqrt{15}$. At positive limiting density the overlap is invisible in the first approximation to the zero. Page 15 resolves the finer spacing in that regime.
+
+\hd{What is exact at finite size?}
+We obtain a positive measure whose consecutive moments, starting at the minimum overlap, give the coefficients $K_\ell(t)$. In particular all available even differences are positive, at every $n$. The construction uses a Brownian exponential representation of the internal positions. It yields the first two signs in Theorem~\ref{main} as well.
+
+The eventual uniqueness proof gives no explicit threshold in $n$. A separate polynomial certificate proves uniqueness at every size $3\le n\le12$. We leave uniqueness at all intermediate sizes as a question.
+\pg{3\quad Spin and particle formulations}
+The clique labels are $[n]$ and the probe sites are $A,B$ with neighbourhoods $\BA,\BB$. The Hamiltonian, with Pauli matrices, is
+\[
+  H/J=-\sum_{i<j\le n}Z_iZ_j-Z_A\sum_{i\in\BA}Z_i
+    -Z_B\sum_{i\in\BB}Z_i-nt(Z_A-Z_B)-g\sum_i X_i^{\rm P} .
+\]
+The last sum includes both probes. The overlap move changes $\BB$ by replacing a member of $\BB\setminus\BA$ by one of $\BA\setminus\BB$. All choices are equivalent by permuting the clique. Write
+\[
+ \frac{E_1-E_0}J=\gamma_\ell(t)g^{n+2}+O_{n,t}(g^{n+3}),\quad
+ K_\ell(t)=\frac{2n^2\gamma_\ell(t)}{A_n},\quad
+ A_n=\frac{n}{2^{n-1}(n-1)!}.
+\]
+We use the exact relation from Part VIII, §§2--4. For internal positions of density proportional to $\exp\{-\sum_{i<j}|X_i-X_j|/n\}$ with translations removed, set
+\[
+ k_y(x)=e^{-|y-x|/n},\qquad
+ I_D(t)=\int_\R e^{t y}\prod_{i\in D} k_y(X_i)\,dy .
+\]
+Then
+\[
+                     K_\ell(t)=\E[I_\BA(t)I_\BB(-t)].
+\]
+To recall why, a shortest path flips all $n+2$ spins once. Ordering their coordinates, each successive positive spacing integrates to $n$ divided by the cut size reduced by the field contribution. This gives the product of inverse costs, with the constants fixed by the integral for $n$ clique labels alone. The integrand after both probe integrations is unchanged by common translation of all $X_i$. We can either set the mean to zero or pin a label at zero.
+
+The proofs of finite positivity and asymptotic uniqueness use different descriptions of this same expectation.
+\pg{4\quad A conditional product representation}
+Let $B(x)$ be two-sided standard Brownian motion with $B(0)=0$, and define
+\[
+ L(x)=\exp(\sqrt{2/n}\,B(x)-|x|),\qquad W=\int_\R L(x)\,dx .
+\]
+The covariance of $B(x),B(y)$ is $(|x|+|y|-|x-y|)/2$. Hence
+\[
+ \E\prod_{j=1}^n L(x_j)=
+       \exp\left(-n^{-1}\sum_{i<j}|x_i-x_j|\right).
+\]
+Taking $x_1=0$ and integrating the others gives $\E W^{n-1}=\Zcr_n=(2n)^{n-1}A_n$. Thus $0<W<\infty$ almost surely.
+
+\begin{lemma}\label{iid}
+Bias the Brownian law by $W^{n-1}/\Zcr_n$ and, given the resulting path, sample $n$ independent points from density $p=L/W$. For every nonnegative translation-invariant observable this gives the internal law on page 3.
+\end{lemma}
+The tilt by $L(r)^n$ has mean one. Under it the field $L_r(x)=L(r+x)/L(r)$ has the original law of $L$. Indeed the increments have unchanged covariance, while the Gaussian change in the log mean is $|r+x|-|r|-|x|$. This gives mean $-|x|$ after including the drift. Equality extends from finite sets to the continuous fields. This is an exponential change of measure for stationary Gaussian increments.
+
+Put $x_1=r$ and $x_i=r+y_i$, $y_1=0$. Since $L_r(-r)=1/L(r)$, the change of measure gives
+\[
+ \E\frac{\prod_i L(r+y_i)}W
+   =\E\left[\frac{L(-r)}W\prod_i L(y_i)\right].
+\]
+Integrating over $r$ cancels $W$. The left side divided by $\Zcr_n$ is exactly the mixture density before integrating the translation, while the right side gives the desired pinned density. Tonelli's theorem proves the lemma.
+\pg{5\quad A moment sequence indexed by the overlap}
+Use $\E_*$ for the biased law of Lemma~\ref{iid}. Given $p$ put
+\[
+  m_y=\int k_y(x)p(x)\,dx,\qquad
+  m_{yz}=\int k_y(x)k_z(x)p(x)\,dx,\qquad
+  R_{yz}=\frac{m_{yz}}{m_y m_z}.
+\]
+Conditional independence on the clique now gives
+\[
+   K_\ell(t)=\E_*\iint e^{t(y-z)}(m_y m_z)^u R_{yz}^{\,\ell}\,dy\,dz .
+\]
+Let $b=\max(0,2u-n)$. Push the positive integrand with $\ell=b$, including the underlying biased law, forward by $R_{yz}$. This gives a positive measure $\mu_t$ on $(0,\infty)$ of mass $K_b(t)$ with
+\[
+          K_{b+j}(t)=\int R^j\,d\mu_t(R),\qquad 0\le j\le u-b .
+\]
+Finiteness is guaranteed by page 3 for the stated moments. No higher moments are needed. Each realized $p$ has full support. At $y=z$, $R_{yy}>1$ by positive variance, whereas for fixed $y$ the average of $R_{yz}$ with weight $m_z\,dz/(2n)$ is one since $\int k_z(x)\,dz=2n$. By continuity, $R$ ranges over an interval with values on both sides of one. In particular the support of $\mu_t$ is infinite.
+
+\hd{Consequences for a finite graph}
+Every available even forward difference is strictly positive, since its integrand is $R^j(R-1)^{2k}$. Also $K_{\ell+1}^2<K_\ell K_{\ell+2}$ by strict Cauchy--Schwarz. More generally each matrix $(K_{b+s+i+j})_{0\le i,j\le k}$ with $s+2k\le u-b$ and integer $s\ge0$ is positive definite by integrating a squared polynomial times $R^s$.
+
+Thus at fixed field strength a minimum over overlaps can only occur at one overlap or two consecutive overlaps. A maximum is always at an endpoint.
+\pg{6\quad Strict signs at the two ends}
+First take $t=0$. Choose two distinct labels $i,j$ outside two base sets $D,F$ of size $u-1$ and overlap $\ell$. They exist since $2u-\ell\le n$. Subscripts $Di$ and $Dj$ denote adjoining one label. Exchange of $i,j$ gives the exact identity
+\[
+  \Delta K_\ell(t)=\tfrac12\E\big[(I_{Di}(t)-I_{Dj}(t))
+                          (I_{Fi}(-t)-I_{Fj}(-t))\big].
+\]
+It holds for any representation of the internal configuration with exchangeable labels, since every product is translation invariant.
+
+In the mixture on page 4, condition on $p$, $X_i,X_j$ and all the common labels of $D,F$. The remaining sites in the two factors are independent and identically distributed between the two sets. At $t=0$ the conditional expectation of the product is the square of $h(X_i)-h(X_j)$, where
+\[
+ h(x)=\int_\R k_y(x)m_y^{u-1-\ell}
+                      \prod_{s\in D\cap F}k_y(X_s)\,dy .
+\]
+If $u\ge2$, the weight multiplying $k_y(x)$ is integrable, being bounded by a single $m_y$ or $k_y(X_s)$. Hence $h$ is positive continuous and tends to zero at both ends. Since $p$ has full support, the expectation of this square is strictly positive.
+
+At the other end Part VIII, \S14 gives
+\[
+ \lim_{t\uparrow\alpha}(\alpha-t)^2 K_\ell(t)
+ =\E\exp\left(\frac{\sum_{i\in\BA}X_i-\sum_{j\in\BB}X_j}{n}\right).
+\]
+This strictly decreases with overlap by exchanging a plus and a minus label, so $\Delta K_\ell$ is negative near $\alpha$. For $u=1$ use $I_{\{i\}}(t)=e^{tX_i}\,2\alpha/(\alpha^2-t^2)$. The sign then follows from $\E\cosh(t(X_i-X_j))>1$ for $i\ne j$ and $t>0$.
+\pg{7\quad The sign in the dense limit}
+Use the notation of Part VIII. Let $Y$ be standard logistic, $U(y)=\E|y-Y|$, $d_y(x)=|y-x|-U(y)$ and
+\[
+  V(y,z)=\E[d_y(Y)d_z(Y)],\qquad Z(t)=\Bta(\alpha+t,\alpha-t).
+\]
+Let $Y_t,Y_{-t}$ have the independent densities $e^{\pm ty-\alpha U(y)}/Z(t)$, and take them independent of $Y$. Define
+\[
+     \Sf(t)=\E V(Y_t,Y_{-t})=\Cov(h_t(Y),h_{-t}(Y)),
+       \qquad h_t(x)=\E|x-Y_t|.
+\]
+Here $h_t$ depends on $\alpha$. The next two pages and page 10 prove that for $\alpha$ bounded away from zero,
+\[
+ \boxed{\frac{n^2\Delta K_\ell(t)}{Z(t)^2}=\Sf(t)+O(1/n),}
+\]
+uniformly for $|t|<\alpha$, with the same estimate for one derivative on compact interior intervals. This estimate resolves a single edge. Subtracting the two first-order expansions of Part VIII would give a remainder larger than the effect being studied.
+
+\hd{An exchange at fixed positions of the probes}
+Use the centred clique law. Define $\widetilde k_y(x)=e^{-d_y(x)/n}$ and
+\[
+ J_\ell(y,z)=\E\prod_{s\in\BA}\widetilde k_y(X_s)
+                         \prod_{s\in\BB}\widetilde k_z(X_s).
+\]
+Then $K_\ell/Z^2=\E J_\ell(Y_t,Y_{-t})$. With $D,F,i,j$ as on page 6 set
+$B_y=d_y(X_i)-d_y(X_j)$ and $T_y=\sum_{s\in D}d_y(X_s)/n$, defining $T_z$ with $F$. The same swap gives
+\[
+ n^2\Delta J_\ell=\tfrac12\E e^{-T_y-T_z}
+ \big[n(\widetilde k_y(X_i)-\widetilde k_y(X_j))\big]
+ \big[n(\widetilde k_z(X_i)-\widetilde k_z(X_j))\big].
+\]
+\pg{8\quad Moment estimates uniform in the two positions}
+The centred variables satisfy $|d_y(X_i)|\le |X_i|+\E|Y|$. Part VIII, \S5 shows that all fixed moments of $X_i$ are uniformly bounded and $\E d_y(X_i)=O(1/n)$. Write $\mu$ for the empirical measure of the clique. We shall use
+\[
+\begin{aligned}
+ \E\mu(d_y d_z)&=V(y,z)+O(1/n),\\
+ \Var\mu(d_y d_z)&=O(1/n),\\
+ \E|\mu d_y|^4&=O(n^{-2}).
+\end{aligned}
+\]
+The last bound is Part VIII, \S9. All three hold uniformly in $y,z$.
+
+For the first, use the independent coupling $Y=X_i+T_n$ from Part VIII. The density of $X_i$ is bounded by $Ce^{-|x|}$ because the first Laplace summand has rate one and the remaining summands have uniformly bounded absolute exponential moment of order one. The product $d_y d_z$ has second derivative bounded in absolute value by two off the two corners. The jump of its derivative at $y$ is bounded by $C(1+|y|)$, with the same bound at $z$ including coincident corners by addition. In the first-order Taylor remainder for increment $s$, each jump costs at most
+\[
+ C|s|(1+|y|)\,\ind_{\{|X_i-y|\le |s|\}}.
+\]
+Averaging in $X_i$ bounds this by $Cs^2(1+|s|)$ using $(1+|y|)\le 1+|X_i|+|s|$ on that event and the density bound. The linear term vanishes by centring the independent tail. Its variance and fourth moment give the first estimate.
+
+\hd{Additional integrability}
+Any fixed exponential moment of $n^{-1}\sum_i |X_i|$ is uniformly bounded for all large $n$ by the independent spacings of Part VIII, \S10. This will allow Taylor estimates inside expectations even for the largest possible neighbourhoods.
+\pg{9\quad Why the linear Taylor term is small}
+For the variance on page 8 differentiate the rank representation in the independent exponential $E_j$. With $a_k=1+|X_{(k)}|$, the absolute derivative of $\mu(d_y d_z)$ is bounded by
+\[
+ \frac Cn\left(\frac1j\sum_{k\le j}a_k+
+                \frac1{n-j}\sum_{k>j}a_k\right).
+\]
+The sum over $j$ of squared prefix means is bounded by $6\sum a_k^2$. Indeed, Cauchy--Schwarz with weights $\sqrt{k}$ bounds the square by $2j^{-3/2}\sum_{k\le j}\sqrt{k}a_k^2$. Sum in the other order. Apply the same bound to suffixes and use the exponential variance inequality of Part VIII, \S8. This proves $\Var\mu(d_y d_z)=O(1/n)$.
+
+Conditioning on the ordered positions alone yields
+\[
+ \tfrac12\E[B_y B_z\mid\text{positions in order}]
+ =\frac n{n-1}\{\mu(d_y d_z)-(\mu d_y)(\mu d_z)\}.
+\]
+Thus $\tfrac12\E B_y B_z=V(y,z)+O(1/n)$ and this conditional expectation has variance $O(1/n)$. We also have
+\[
+             \E T_y B_y B_z=O(1/n).
+\]
+Indeed condition first on the ordered positions and the two labels $i,j$. The conditional mean of $T_y$ is
+\[
+    \frac{u-1}{n(n-2)}
+         \{n\mu d_y-d_y(X_i)-d_y(X_j)\}.
+\]
+The last two terms give $O(1/n)$ after multiplication and expectation. For the remaining term use $\E\mu d_y=O(1/n)$ and Cauchy--Schwarz for the covariance of $\mu d_y$ with the conditional product given the ordered positions. Both variances are $O(1/n)$. This also applies with $z$ in place of $y$.
+\pg{10\quad The error for one or more contacts}
+The fourth moment of $T_y$ is $O(n^{-2})$ by the sampling calculation in Part VIII, \S9. For a set of size $u-1$, divide the fourth moment of the sum there by $n^4$ and add the contribution of $(u-1)\mu d_y/n$. In the exchange identity of page 7 the bracketed factor for $y$ equals $-B_y+O_{L^p}(1/n)$ for any fixed finite $p$. Indeed $|d_y(X_i)|$ has bounded moments and its exponential divided in the exponent by $n$ has bounded moments of any fixed order for large $n$.
+
+By Hölder's inequality and page 8, replacing both brackets costs $O(1/n)$ in expectation. Expand $e^{-T_y-T_z}$ through degree one. The quadratic remainder times $B_yB_z$ costs $O(1/n)$ by Cauchy--Schwarz, the fourth moment bound and exponential integrability. Page 9 controls the linear term. Thus
+\[
+              n^2\Delta J_\ell(y,z)=V(y,z)+O(1/n).
+\]
+Integration proves the assertion of page 7. On intervals separated from the boundary one may differentiate the densities. Their logarithmic derivatives grow at most linearly in $|y|+|z|$, with uniformly integrable products against those densities.
+
+\hd{Repeated swaps}
+For any fixed positive $k$ with $\ell+k\le u$, take two sets of size $u-k$ and overlap $\ell$, and $k$ disjoint pairs of new labels. There are enough labels because $2u-\ell\le n$. Swap within the pairs independently, applying page 7 in each slot. Then $n^{2k}\Delta^k J_\ell$ is the expectation of $2^{-k}e^{-T_y-T_z}$ times the $k$ pairs of brackets, with the base sets just chosen. In the expansion, equal choices in a pair raise the overlap by one and different choices contribute the minus sign.
+
+For these finitely many pairs the positions tend jointly in moments to independent logistic variables by the uniform-rank law in Part VII, \S12. Thus
+\[
+        n^{2k}\Delta^k J_\ell(y,z)=V(y,z)^k+o(1).
+\]
+The uniformity needed for integration is detailed on page 15.
+\pg{11\quad A single zero of the limiting covariance}
+For $0\le t<\alpha$ let $R_t=|Y_t|$. It has density proportional to $e^{-\alpha U(r)}\cosh(tr)$ on $r>0$. Conditional on $R_t=r$, the mean of the sign of $Y_t$ is $\tanh(tr)$. Thus for any $x$,
+\[
+ h_t(x)=e_t(|x|)-\sgn(x)o_t(|x|),\quad
+ \begin{cases}
+ e_t(s)=\E\max(s,R_t),\\
+ o_t(s)=\E\{\tanh(tR_t)\min(s,R_t)\}.
+ \end{cases}
+\]
+Reflection and symmetry of $Y$ give
+\[
+      \Sf(t)=\Var e_t(|Y|)-\E[o_t(|Y|)^2].
+\]
+
+For $t>0$ the derivative of an expectation in $R_t$ has a covariance term with the strictly increasing score $r\tanh(tr)$, plus the derivative inside the integrand. For $s_2>s_1\ge0$, the difference $e_t(s_2)-e_t(s_1)$ is positive with strictly negative derivative. Indeed the difference of the two maxima is nonincreasing and nonconstant in $r$. The covariance sign follows by subtracting an independent copy. Taking two independent copies of $|Y|$ proves that the variance has negative derivative. Also $o_t(s)>0$ with strictly positive derivative for $s>0$. All differentiations are justified locally by exponential tails. Hence $\Sf'(t)<0$ on $(0,\alpha)$.
+
+At zero $\Sf$ is a strictly positive variance. As $t\uparrow\alpha$, $R_t$ escapes to infinity. Thus $e_t(s)-e_t(0)\to0$, $o_t(s)\to s$, with both bounded by $s$. The limiting covariance is $-\pi^2/3$. These limits are continuous also when $\alpha$ varies in a compact subinterval of $(0,1]$. Consequently the unique zero $t_*(\alpha)$ stays away from both endpoints there, with slope bounded away from zero. The estimate and derivative control on page 7 prove existence, uniqueness, simplicity and the location bound for positive limiting densities.
+\pg{12\quad Sparse contacts require a new scale}
+Now let $\alpha=u/n\to0$. Set $z=t/\alpha$ and
+\[
+   Z_0(t)=\frac{2\alpha}{\alpha^2-t^2},\qquad
+   \rho_z(y)=Z_0(t)^{-1}e^{t y-\alpha|y|}.
+\]
+Use the centred clique. With the sets of page 6 define
+\[
+ G_D(z)=\frac{n}{Z_0(t)}(I_{Di}(t)-I_{Dj}(t)),\qquad
+ \frac{n^2\Delta K_\ell(t)}{Z_0(t)^2}=\tfrac12\E G_D(z)G_F(-z).
+\]
+Write $b_s(y)=|y-X_s|-|y|$, $L_D=\sum_{s\in D}X_s$,
+$\Delta X=X_i-X_j$, $\Delta_2=X_i^2-X_j^2$. We claim
+\[
+ \boxed{G_D(z)= z\Delta X-\frac{\alpha(1-z^2)}2\Delta_2
+       +\frac{\Delta X}n\left(L_D+\frac{X_i+X_j}2\right)
+       +O_{L^2}(\alpha^2).}
+\]
+The bound is uniform on $|z|<1$, also for the derivative of the error on $|z|\le1/2$.
+
+\hd{Taylor expansion before averaging}
+The integrand of $G_D$ relative to $\rho_z$ is
+$n e^{-\sum_D b_s/n}(e^{-b_i/n}-e^{-b_j/n})$. Since $|b_s|\le |X_s|$, we obtain
+\[
+ -(b_i-b_j)+\frac{b_i-b_j}n\left(\sum_D b_s+\frac{b_i+b_j}2\right)
+        +O_{L^2}(\alpha^2).
+\]
+Indeed the pointwise absolute error is bounded by $C(|X_i|+|X_j|)Q^2 e^Q$ with $Q=n^{-1}\sum_{s\in D\cup\{i,j\}}|X_s|$. Each fixed $L^p$ norm of $Q$ is $O(\alpha)$ by Minkowski, and all needed exponential moments are bounded by page 8.
+\pg{13\quad Integrating short contacts}
+The function $b_s(y)$ equals $-\sgn(y)X_s$ plus a nonnegative triangular function supported between zero and $X_s$. The triangle has area $X_s^2$ and height at most $2|X_s|$. Under $\rho_z$ the mean sign is $z$, the density at the origin is $\alpha(1-z^2)/2$, and its Lipschitz constant is at most $\alpha^2$. Thus the first term on page 12 integrates to
+\[
+               z\Delta X-\alpha(1-z^2)\Delta_2/2+O_{L^2}(\alpha^2).
+\]
+In each quadratic product replace both $b_s$ by $-\sgn(y)X_s$. The integrated error per product is $O_{L^2}(\alpha)$ by the triangular supports and $\|\rho_z\|_\infty\le\alpha/2$. The sum has $O(u)$ terms divided by $n$. This proves the claimed expansion. For $|z|\le1/2$, the signed density $\partial_z\rho_z$ has bounded total variation norm, supremum $O(\alpha)$ and Lipschitz constant $O(\alpha^2)$ by scaling $\alpha y$. The same estimates apply to the derivative.
+
+\hd{Localizing the zeros}
+Independently of the overlap, $\Gcal(z)=\tfrac12\E G_D(z)G_F(-z)$ satisfies
+\[
+   \Gcal(z)=-\tfrac12 z^2\E(\Delta X)^2
+                           +O(\alpha|z|+\alpha^2).
+\]
+The second moment in this expression tends to $2\pi^2/3$, by exchangeability, centring and Part VIII, \S5. Thus $\Gcal(z)<0$ on $C\alpha<z<1$ for a sufficiently large fixed $C$. It remains to put $z=\alpha\lambda$ with $\lambda$ in a fixed bounded interval. The expansion becomes
+\[
+ \alpha^{-1}G_D(\alpha\lambda)=\lambda\Delta X
+       -\frac{u-1}{2u}\Delta_2+\frac{\Delta X}u L_D
+       +O_{L^2}(\alpha)
+\]
+also in first derivative with respect to $\lambda$.
+\pg{14\quad A quadratic law for the sparse zero}
+Mixed moments of at most four designated $X_i$ of total degree at most four agree with independent logistic moments up to $O(1/n)$. To see this, odd degrees vanish by reflection and the marginal claims follow from Part VIII, \S5. The mean of $X_i^2 X_j^2$ for $i\ne j$ follows by expanding $\E(\mu x^2)^2$, using $\Var(\mu x^2)=O(1/n)$ by the gradient estimate of page 9 with $x^2$. For any remaining monomial with a singleton label, sum this label over all unused indices. Since $\sum_i X_i=0$, this gives a bounded number of moments divided by $n-O(1)$. The independent counterpart vanishes. This proves the assertion.
+
+In the product from page 13 the sums of absolute polynomial coefficients are uniformly bounded because $L_D,L_F$ carry factors $1/u$. Put $v=\E Y^2=\pi^2/3$ and $m_4=\E Y^4=7\pi^4/15$ from the logistic transform. Independence gives
+\[
+ \frac{\Gcal(\alpha\lambda)}{\alpha^2}
+   =-v\lambda^2+\frac{(u-1)^2}{4u^2}(m_4-v^2)
+                           +\frac{\ell v^2}{u^2}+O(\alpha).
+\]
+Here $\E(\Delta_2)^2$ in the independent model equals $2(m_4-v^2)$, while $\E L_D L_F=\ell v$. Cross terms vanish. The error is also $O(\alpha)$ for the derivative on bounded $\lambda$ intervals.
+
+The positive quadratic root is $\pi\sqrt{4(u-1)^2+5\ell}/(u\sqrt{15})$. For $u\ge2$ it stays bounded above and away from zero. Thus the positive root of the actual expression is unique, simple and within $O(\alpha)$, by uniform signs off a small neighbourhood and the derivative bound inside it. Rescaling $t=\alpha^2\lambda$ proves Theorem~\ref{location}. Any sequence violating eventual uniqueness has a subsequence on which $u/n$ converges. The two regimes exclude every such subsequence, proving Theorem~\ref{main} together with pages 5--6.
+\pg{15\quad The spacing between consecutive reversals}
+For fixed $k$ the repeated-swap limit on page 10 is uniform in the two real positions. To see this, pass to a subsequence along which each of $y,z$ converges in $[-\infty,\infty]$. The functions $d_y(x)$ converge uniformly on bounded $x$ intervals, including to $\mp x$ at the two ends. They have a common bound $|x|+\E|Y|$. The finite-label convergence with all moments, truncation in $x$ and the exponential bounds on page 8 prove convergence of the products of brackets. Each pair contributes $2V$ before the power of two is applied. The base exponent tends to zero in $L^2$ with bounded exponential moments. This proves uniformity by contradiction. In particular
+\[
+      \frac{n^{2k}\Delta^k K_\ell(t)}{Z(t)^2}
+              =\E V(Y_t,Y_{-t})^k+o(1).
+\]
+
+\begin{cor}
+Suppose $u/n\to a>0$ and both $\ell,\ell+1$ admit an increase. At the common limiting zero $T=t_*(a)$,
+\[
+     \boxed{\lim_{n\to\infty}n^2(t_{n,u,\ell+1}-t_{n,u,\ell})
+       =\frac{\E V(Y_T,Y_{-T})^2}{-S_a'(T)}>0,}
+\]
+where $Y_{\pm T}$ use parameter $a$.
+\end{cor}
+At the first zero evaluate the next normalized first difference $n^2\Delta K_{\ell+1}/Z^2$. It equals $n^2\Delta^2 K_\ell/Z^2$ there. Apply the mean value theorem up to the next zero using page 7 and the formula just obtained for $k=2$. The numerator is positive by continuity and $V(0,0)=\Var |Y|>0$. The denominator is positive by page 11.
+
+Thus the limiting zero is shared across overlaps, while the finite ordering persists on a finer scale. The leading spacing depends on the limiting degree fraction alone.
+\pg{16\quad Integrating the limiting covariance by series}
+Take $\alpha=3/4$, $1/4\le t\le3/10$, $a=\alpha-t$, $b=\alpha+t$, and write $X(x)=\log((1-x)/x)$. Since $(1+e^Y)^{-1}$ is uniform, put
+\[
+ H_{a,b}(v)=h_t(X(v/2))-h_t(0),\qquad H_{b,a}(v)=h_{-t}(X(v/2))-h_{-t}(0).
+\]
+Writing these as $H_+,H_-$ and integrating over $0<v<1$, reflection gives
+\[
+     \Sf(t)=\int H_+ H_- -\left(\int (H_++H_-)/2\right)^2 .
+\]
+The tail coordinate of $Y_t$ has beta density with parameters $a,b$. If $F_{a,b}$ is its distribution function then
+$h_t'(X(x))=1-2F_{a,b}(x)$.
+For $x\le1/2$ use
+\[
+ F_{a,b}(x)=\frac{x^a}{\Bta(a,b)}\sum_{m\ge0}
+                   \frac{f_m x^m}{a+m},\qquad
+ f_0=1,\quad f_{m+1}=f_m\frac{m+1-b}{m+1}.
+\]
+Multiply by $X'(x)=-1/(x(1-x))$ in the chain rule, expand $1/(1-x)$ and integrate from $1/2$ to $v/2$. With $C_j=\sum_{m=0}^j f_m/(a+m)$,
+\[
+ \begin{split}
+ H_{a,b}(v)={}&-\log v-\sum_{j\ge1}\frac{v^j-1}{j2^j}\\
+ &+\frac{1}{2^a\Bta(a,b)}\sum_{j\ge0}
+    \frac{2C_j}{(a+j)2^j}(v^{a+j}-1).
+ \end{split}
+\]
+Both power series converge absolutely and uniformly on the closed interval since $|f_m|\le1$. The separated logarithm has integrable square. For the normalization use
+\[
+     2^a\Bta(a,b)=Q(a,b)+2^{-2t}Q(b,a),\qquad
+     Q(a,b)=\sum_{j\ge0}\frac{f_j}{(a+j)2^j},
+\]
+obtained by splitting the beta integral at $1/2$.
+\pg{17\quad A rational enclosure of the zero}
+Use $M=88$, $P=2^{112}$ and $\eta=2^{-72}$. Retain $1\le j\le M$ in the elementary sum and $0\le j<M$ in the other sums on page 16. Each $Q$ has tail at most $2/(M2^M)$. Compute $2^{-2t}$ by enclosing $\log 2$ with 44 terms of $2\arctanh(1/3)$ and error $9/(4\cdot3^{89})$. Exponentiate $2t\log 2<1$ through degree 33 with positive remainder at most $2/34!$, then invert. Round outwards to denominator $P$.
+
+In both orientations the reciprocal normalizing factor in $H$ is at most one, as checked using the lower bound for $2^a\Bta(a,b)$ and $2^{-2t}\le1$. Since $a,b\ge0.45$, $|C_j|/(a+j)\le4$ for $j\ge M$. The two tails in each $H$ together cost at most $17\cdot2^{-M}$. For each retained fractional power choose the lower coefficient bound rounded down to denominator $P$. The script checks that tails plus all interval and rounding errors are less than $\eta$ per function and that the sum of absolute retained coefficients is at most 64.
+
+Thus $\int |H_{\rm approx}|\le65$. The two terms in the covariance together introduce error less than $262\eta$ under these replacements. Integrate each product using
+\[
+        \int_0^1 v^s(-\log v)^k\,dv=\frac{k!}{(1+s)^{k+1}}.
+\]
+Round only the products of two power differences down to denominator $P$, adding $(2M)^2/P$ to the upper bound. The resulting enclosures, rounded outwards, are
+\[
+\begin{array}{rr}
+\toprule
+ 10^{13}t & 10^{18} S_{3/4}(t)\\
+\midrule
+ 2881103883620 &[294535,294536]\\
+ 2881103883621 &[-114986,-114985]\\
+\bottomrule
+\end{array}
+\]
+The strict decrease on page 11 proves the claimed interval. For comparison, the closed form at $1/4$ is $16(\pi-1-\log2)-7\pi^2/3$ by Part VIII, \S13.
+\pg{18\quad A finite polynomial certificate}
+For fixed $n,u$ use $q=t/(\alpha-t)$. Each internal step of a path on page 3 has inverse cost $1/(c-dnt)$, where $c$ is the number of cut edges and $d$ the difference of the two probe indicators. Use one positive common denominator per step, independent of the overlap.
+
+When $d\ne0$ at step $j$, the number of clique labels present is $m=j-1$. The cut has the form
+\[
+ c=m(n-m)+u+i,\qquad
+ |i|\le \min(m,n-m,u,n-u).
+\]
+Indeed $i$ is a signed difference of the counts of present neighbours of the two probes. The exclusive sets have equal size at most $\min(u,n-u)$, and taking the complement reverses the difference. Then
+\[
+               \frac1{c-dnt}=\frac{1+q}{c+(c-du)q}.
+\]
+All possible linear factors are positive for $q\ge0$, since $c\ge u$. Use their product over all indicated $i$ and $d=\pm1$ at this step. If $d\ne0$, remove the selected factor and multiply by $1+q$. If $d=0$, retain the full product and divide by the constant cut. In both cases also multiply by the common integer
+\[
+              \operatorname{lcm}(1,\ldots,\lfloor n^2/4\rfloor+2u)
+\]
+to clear constant divisions. At the final step no factor is used.
+
+\hd{Counting the orders}
+Use four counts for the shared, first exclusive, second exclusive and unused clique sites, and two probe bits. At an occupied state sum the preceding polynomials over one-coordinate decrements, each multiplied by the present count in that coordinate. Then apply the factor above. This counts paths to a specified subset, by choice of the last label. Start with one for the empty set.
+
+The terminal polynomials $P_\ell$ have a common positive multiplier relative to the $K_\ell$. Hence positive zeros of $P_{\ell+1}-P_\ell$ correspond to zeros in the desired open interval with the same multiplicity.
+\pg{19\quad Exact checks at small sizes}
+For $3\le n\le12$ and all $2\le u<n$, every admissible polynomial difference on page 18 starts with a positive constant coefficient and ends with a negative leading coefficient. After zeros are omitted, its coefficients have exactly one sign change. Descartes' rule gives a unique positive root counted with multiplicity. For $u=1$ the constant coefficient is zero and all nonzero coefficients are negative. The full counts are
+\[
+\begin{array}{r|rrrrrrrrrr}
+\toprule
+ n&3&4&5&6&7&8&9&10&11&12\\
+\midrule
+ u\ge2 &1&3&5&8&11&15&19&24&29&35\\
+ u=1 &1&1&1&1&1&1&1&1&1&1\\
+\bottomrule
+\end{array}
+\]
+For $n\le6$ the code also compares ratios for adjacent overlaps at $q=0,1,3$ with an evaluation using the normalized spin recursion of Part VIII. This checks constants up to a common factor, which suffices for the sign comparisons.
+
+\hd{Examples at degree fraction three quarters}
+The entries below follow from exact bisection in $q/(1+q)$, with endpoints rounded outwards in the $t$ coordinate.
+\[
+ \begin{array}{rrrr}
+ \toprule
+ n&u&\ell& t_{n,u,\ell}\\
+ \midrule
+ 4&3&2&[0.25938126,0.25938127]\\
+ 8&6&4&[0.26813329,0.26813330]\\
+ 8&6&5&[0.27784891,0.27784892]\\
+ 12&9&6&[0.27360515,0.27360516]\\
+ 12&9&7&[0.27786102,0.27786103]\\
+ 12&9&8&[0.28210325,0.28210326]\\
+ \bottomrule
+ \end{array}
+\]
+Each row compares the displayed overlap with the next larger one. For example, at $n=8$ and $t=0.27$ the coefficient is smallest at overlap five. Below the first root it is smallest at overlap four, and above the second at overlap six. At either root the two corresponding overlaps tie. No search over the individual subsets is required.
+\pg{20\quad Scope and reproduction}
+The calculation describes the change in the leading small-field gap coefficient upon moving one edge of the interaction graph. It gives an extremal statement for the overlap at every fixed bias. It also predicts two distinct scales for the location of a change of sign, depending on how the degree grows with the clique size.
+
+The observed one-variation property of the finite polynomials on page 19 is a stronger test than uniqueness of the positive root. We have no proof of that coefficient property at every size. The large-size proof uses the conditional moment identity for ordering and the estimates on pages 7--14 for uniqueness. It gives no numerical value for the size threshold.
+
+\hd{Related work}
+\reference{https://arxiv.org/abs/0807.2194}{Y. Castin, Internal structure of a quantum soliton and classical excitations due to trap opening. The internal density in the attractive one-dimensional Bose system.}
+\reference{https://arxiv.org/abs/1605.03208}{E. Hashorva, Representations of max-stable processes via exponential tilting. Background on probability tilts of Gaussian fields with stationary increments.}
+\reference{https://dlmf.nist.gov/5.12\#E1}{NIST Digital Library of Mathematical Functions, §5.12.1. The beta integral.}
+The change of measure and the specific finite-particle representation used here are proved directly on page 4. Part VII, \file{hosts.pdf}, gives the uniform rank limit. Part VIII, \file{probes.pdf}, gives the gap representation, finite marginal and moment bounds, and the two ends of the crossing calculation.
+
+\hd{Reproduction}
+From the directory of this manuscript run \file{python -B probe_switch.py} for the limiting bracket and \file{python -B probe_roots.py} for the finite certificates. Use Python 3.11 or later with assertions enabled. The second script imports \file{probes.py}. The saved outputs have extension \file{.txt}. Run XeLaTeX twice with shell escape disabled on \file{switch.tex}.
+
+\smh{Attribution.} Yuta Shibahara proposed the original research ideas and their connection with quantum perturbation theory. Yuta Shibahara and AI jointly developed the mathematics, computations and exposition. This draft is unrefereed. No physical measurement, formal verification or priority claim is made.
+\end{document}

@@ -15,6 +15,8 @@ python -B check.py --python
 
 [相互作用グラフとフルヴィッツゼータ値](core/hosts.md)は Python 3.11 以上の標準ライブラリで検算できます。`python -B check.py --hosts` で位置の順序と経路和を検査します。英文原稿は `core` で `xelatex -no-shell-escape hosts.tex` を2回実行します。
 
+[逆向きの縦磁場と共通の隣接点](core/probes.md)は `python -B check.py --probes --probe-levels` で照合します。Python 3.11 以上の標準ライブラリを使います。`--probes` は経路和の表、極限の零点の区間、有限グラフの多項式の符号を検査します。`--probe-levels` は全64状態から二つの対称性の空間を作り、最低2準位の差を有理数で挟みます。英文原稿は `core` で `xelatex -no-shell-escape probes.tex` と `xelatex -no-shell-escape switch.tex` をそれぞれ2回実行します。
+
 [粒子間距離と有限サイズ補正](core/finite.md)は、Python 3.10 以上の標準ライブラリで再現できます。
 
 ```sh
