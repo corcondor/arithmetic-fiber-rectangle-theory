@@ -71,6 +71,8 @@ python -B check.py --finite
 
 [全次数のノルムと素数 41](core/finite/sixteenth/README.md) は同ディレクトリで `sh reproduce.sh` を実行します。Python 3.10 以上と NumPy を使います。短縮版 `sh reproduce.sh quick` は境界の直接検査だけを省きます。[図解 8 頁](core/finite/sixteenth/notes.pdf)
 
+[固有値 1 と整数零点](core/finite/seventeenth/README.md) は同ディレクトリで `sh reproduce.sh` を実行します。Python 3.10 以上、NumPy、C++17、GMP、OpenMP を使います。`sh reproduce.sh quick` は既存の局所表を用い、11 進補正と 23・29 の漸化式の再検査を省きます。
+
 [元の反復括弧の零点](core/finite/density/README.md)は `python -B check.py --density` で照合します。Python 3.11 以上の標準ライブラリを使います。`jets.py` が二変数多項式の割り算と二つの周期を検査し、`layers.py` が120通りの初期値を別々の方法で検算します。英文稿は `core/finite/density` で `xelatex -no-shell-escape density.tex` を2回実行します。
 
 [全偶数行への拡張](core/finite/support/README.md)は二次方程式への直接代入、出発点の検査、先頭係数による独立計算の順に実行します。最後の計算には SymPy と前稿のコードを使います。[係数表](core/finite/support/grid.txt)の行は $s$ の昇べき、各行の先頭は指数で、以降は $r$ の昇べきの係数です。

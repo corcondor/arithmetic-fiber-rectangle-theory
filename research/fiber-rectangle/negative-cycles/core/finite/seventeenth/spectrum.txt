@@ -1,0 +1,19 @@
+Interval determinants vs. deformed ODE, all coefficients through m=34: pass
+m=3, n= 1 infinite coefficients [constant, zeta(2), ..., zeta(2n)]:
+-5/2 9/2
+n 1 profiles 1 Newton traces m=1.. 3 and top two coefficients: pass
+m=3, n= 2 infinite coefficients [constant, zeta(2), ..., zeta(2n)]:
+1469/8 30 -198 81/4
+n 2 profiles 2 Newton traces m=1.. 4 and top two coefficients: pass
+m=3, n= 3 infinite coefficients [constant, zeta(2), ..., zeta(2n)]:
+7349483/192 -18465 -45045/8 405/2 -2673/2 729/8
+n 3 profiles 4 Newton traces m=1.. 5 and top two coefficients: pass
+m=3, n= 4 infinite coefficients [constant, zeta(2), ..., zeta(2n)]:
+4903356929/2304 -37817711/32 -490527/16 -110340 -158895/4 20817 -8019 6561/16
+n 4 profiles 8 Newton traces m=1.. 6 and top two coefficients: pass
+m=3, n= 5 infinite coefficients [constant, zeta(2), ..., zeta(2n)]:
+154803027210289/2211840 -146374013215/3072 5540541375/512 -1819972995/256 349889085/128 2487375/8 -8219475/32 1818855/8 -360855/8 59049/32
+n 5 profiles 16 Newton traces m=1.. 7 and top two coefficients: pass
+n 6 profiles 32 Newton traces m=1.. 8 and top two coefficients: pass
+n 7 profiles 64 Newton traces m=1.. 9 and top two coefficients: pass
+n 8 profiles 128 Newton traces m=1.. 10 and top two coefficients: pass

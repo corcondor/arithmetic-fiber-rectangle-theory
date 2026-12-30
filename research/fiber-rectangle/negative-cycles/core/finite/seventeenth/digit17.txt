@@ -1,0 +1,31 @@
+primitive base polynomials, irreducible at X=6
+P, Q, R, H terms 54 42 520 424
+W identity verified, quotient terms 1999
+C identity verified, quotient terms 4058
+Cartier state sizes 46 48 47 48
+State 1 = state 3
+a = 2 mod 2, a >= 2, k = 1, 2: 10 1
+a = 3 mod 2, a >= 2, k = 1, 2: 5 1
+step-W identity verified, quotient terms 2698
+step-H identity verified, quotient terms 6116
+C mod 1331 and H mod 121 related polynomial checks through X^23500
+matrix digit extraction cross-checked with direct coefficients
+h 2 sections 110 vanishing 0
+primary order counts 1085 114 10 1 0 0 sum 137
+second order counts 0 0 0 0 0 0 sum 0
+third order counts 0 0 0 0 0 0 sum 0
+combined order counts 1095 114 1 0 0 0 sum 116
+h 3 sections 1210 vanishing 63
+third order b 1178 0 0 0 0 0 0 0 0 0 0 0 sum 0
+primary order counts 11426 1082 99 10 0 0 sum 1310
+second order counts 618 59 3 1 1 0 sum 72
+third order counts 11 0 0 0 0 0 sum 0
+combined order counts 12157 1141 10 1 1 0 sum 1168
+h 4 sections 13310 vanishing 444
+third order b 10478 0 0 0 0 1 0 0 0 0 0 0 sum 1
+third order b 14449 0 0 0 0 0 0 0 0 0 0 0 sum 0
+third order b 14570 0 0 0 0 1 0 0 0 0 0 0 sum 1
+primary order counts 129290 11350 807 78 1 0 sum 13202
+second order counts 4409 408 31 3 0 0 sum 479
+third order counts 31 2 0 0 0 0 sum 2
+combined order counts 134545 11760 93 12 0 0 sum 11982

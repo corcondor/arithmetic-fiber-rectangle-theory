@@ -1,0 +1,8 @@
+p=23, t=0
+equation checked through 105950
+recurrence degree 38, starting differences 22 18
+stride 2640, rank 12, projected phases containing zero: 2640 2640 2640 2640 2640 2640 2640 2640 2640 2640 2640 2640 126 3 0
+p=23, t=-1
+equation checked through 106275
+recurrence degree 45, starting differences 10 14
+stride 528, rank 14, projected phases containing zero: 528 528 528 528 528 528 528 528 528 528 528 528 528 528 27 2 0
