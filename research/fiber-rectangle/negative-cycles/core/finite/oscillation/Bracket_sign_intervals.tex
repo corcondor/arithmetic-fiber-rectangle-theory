@@ -1,0 +1,317 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22.5mm,bottom=22.5mm,headheight=15pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,xcolor,fancyhdr,microtype,tikz,booktabs}
+\definecolor{ink}{HTML}{192F42}
+\definecolor{sea}{HTML}{00655F}
+\definecolor{muted}{HTML}{485F72}
+\definecolor{pale}{HTML}{E6F3F0}
+\definecolor{rust}{HTML}{9C3B23}
+\definecolor{light}{HTML}{FAEDE6}
+\usepackage[unicode,colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={Long intervals of one sign for a single iterated Ihara bracket},pdfsubject={An Archimedean argument for Shibahara's conjecture}}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/614f641f14d8edb1f491e9511fd3807476cc4f4c/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}SINGLE ITERATED BRACKETS\quad\textcolor{muted}{/}\quad ARCHIMEDEAN ESTIMATES}
+\fancyhead[R]{\small\sffamily\color{muted}31 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Computer-assisted proof\quad$\cdot$\quad AI-assisted research draft\quad$\cdot$\quad Unrefereed}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength\parindent{0pt}\setlength\parskip{5.7pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{3pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.06}\raggedbottom
+\newcommand{\sectionline}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{{\bfseries\color{sea}#1}\enspace}
+\newcommand{\sourcefoot}[1]{\par\vfill\noindent{\color{sea}\rule{\linewidth}{.42pt}}\par\vspace{-2pt}{\small\color{muted}#1\par}}
+\newcommand{\note}[2]{\par\begingroup\setlength{\fboxsep}{7pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup}
+\newcommand{\pg}[2]{\newpage{\color{sea}\sffamily\bfseries #1\par}{\LARGE\bfseries #2\par}\smallskip}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\let\hd\sectionline
+\let\bottom\sourcefoot
+\begin{document}\color{ink}
+{\sffamily\bfseries\color{sea}RESEARCH NOTE\quad / \quad THE SINGLE-BRACKET CONJECTURE\par}
+{\fontsize{23}{26}\selectfont\bfseries Long intervals of one sign for a\\single iterated Ihara bracket\par}
+{\large\color{muted}A lower bound from a complex zero of the auxiliary trajectory\par}
+\smallskip
+\textbf{Research question and conjecture: Yuta Shibahara (corcondor).}
+The proof below was developed by ChatGPT in response to Shibahara's request to investigate the cube-root oscillation scale. It uses the project's earlier joint work. This is a draft for independent checking.
+
+\hd{Main result}
+For $G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ write $L_m=L_{G_m}=L_m(1)$, and set
+\[
+ R_m=\frac{L_m}{L_m(0)},\qquad L_m(0)=8^{m-1}((m-1)!)^2(m+1)!/2.
+\]
+Here $0$ denotes the deformation parameter of \src{sixteenth/norms.md}{Part XVI}. Put $M=N^{1/3}$.
+\note{pale}{\textbf{Theorem 1.} For all sufficiently large integers $N$, there is an interval of at least $cN^{2/3}$ consecutive integers in $[N,2N]$ on which the $L_m$ have one strict sign and
+\[
+                 e^{-CM}\le |R_m|\le e^{CM}.
+\]
+The upper bound holds on the whole interval $[N,2N]$. There are at most $CM$ changes of sign after zeros are deleted. For all $t\ge0$,
+\[
+ \#\{N\le m\le 2N: |R_m|<e^{-tM}\}\ \le\ CM+CN e^{-ct}.
+\]
+Constants $c,C>0$ may change at each occurrence.}
+
+\lead{Theorem 2.} The original interpolation $\Dcal(s,1)$ of \src{seventeenth/spectrum.md}{Part XVII} has $O_\theta(N^{1/3})$ zeros, counted with multiplicity, in $N\le|s|\le2N$, $|\arg s|\le\theta$ for each fixed $0\le\theta<\pi/6$. The series $F$ of \src{twelfth/arch.md}{Part XII} has radius exactly one and its only singularity on the unit circle is $1$.
+
+\lead{Corollary.} For each fixed $A>0$ all samples with $|R_m|<e^{-C_A M\log N}$ in $[N,2N]$ lie within $N^{-A}$ of a complex zero of $\Dcal(s,1)$. See page 9. This locates the exceptional set relative to the actual zeros without a guessed spacing.
+\hd{Scope}
+The \src{cusp/README.md}{existing arithmetic estimate} gives a stronger count for exact integer zeros alone. Here we also control small nonzero values, changes of sign and complex zeros. Neither result excludes isolated integer zeros. The proposed frequency $2\pi$ remains unproved.
+\bottom{Sources throughout are pinned to the project revision \texttt{614f641f}. The computer-assisted step needed for Theorems 1 and 2 is the existence of one simple zero on a specified continuation. The separate action calculation is diagnostic.}
+\pg{01\quad NORMALIZATION}{Two transforms of the same sequence}
+Use the identities of \src{eighth/method.md}{Part VIII} and \src{twelfth/arch.md}{Part XII}. With $D=x\partial_x$ put
+\[
+ W=x+W^2 W'-2xW(WW')',\quad W=x+O(x^2),\qquad
+ B=(W\partial_x)^3W,\quad P=D+2\partial_x W^3\partial_x D.
+\]
+For each $m\ge1$ there is a unique formal eigenvector $e_m=x^m+O(x^{m+1})$, $Pe_m=me_m$, since $P$ has diagonal $1,2,\ldots$ on $x\mathbb Q[[x]]$. Thus
+\[
+ B=\sum_{m\ge1}S_me_m,\qquad S_m=\frac{L_m}{4^{m-1}(m-1)!}.
+\]
+Indeed applying $\prod_{j=1}^{m-1}(P-j)$ and taking $[x^m]$ gives $(m-1)!S_m$ by triangularity and $L_m/4^{m-1}$ by the bracket recursion. Define
+\[
+ F(z)=\sum_{m\ge1}a_m z^m,\qquad a_m=\frac{2^m S_m}{(2m)!}=w(m)R_m,\qquad
+ w(s)=\frac{\sqrt\pi(s+1)\Gamma(s)}{4\Gamma(s+1/2)} .
+\]
+In particular $w(m)>0$ and $w(m)\asymp\sqrt m$.
+
+\hd{An estimate on unbounded sectors}
+Use $\widehat f(s)=\sum_{j\ge0}2^j[x^j]f\,s^{2j}/(2j)!$, $E=(s/2)\partial_s$, $Ih=\int_0^s h$, straight convolution $*$ and $a\star b=(a*b)'$. Write $b=\widehat{W/x}$, $\alpha=b'$, $c=2\alpha+\alpha*\alpha$. By Part XII, (1),
+\[
+ L'=2s(1+Ic)+s^2c/2,\qquad
+ (1+s^2)\alpha=-2s-2sIc-(s^2/2)(\alpha*\alpha)-\alpha*L'.
+\]
+Here $L=(s^2/2)(b\star b)+I(s(b\star b))$ is auxiliary and unrelated to the integers $L_m$. For $|\arg s|\le\psi<\pi/2$ use the norm $\sup_s(1+A^2|s|^2)e^{-A|s|}|h(s)|$ on bounded sector truncations. Splitting a segment in half gives convolution norm at most $4\pi/A$. Since $|1+s^2|\gg_\psi 1+|s|^2$, division absorbs every polynomial of degree at most two, including ones inside $\alpha*L'$ by $|v|\le |s|$. Also $\|1\|=O(1)$. On a fixed ball larger than twice the forcing norm plus one, the remaining terms and their Lipschitz constants are $O_\psi(1/A)$, uniformly in the truncation. Contraction for large $A$ identifies the germ with the solution of Part XII and proves $|\alpha|\le Ce^{C|s|}$.
+
+\bottom{The estimate holds for any fixed number of derivatives by Cauchy's formula on a slightly wider sector and germ regularity at zero. In particular $\widehat B=((1+\alpha*)E)^3(2I^2b)$ satisfies the same type of bound.}
+\pg{02\quad FORWARD ESTIMATE}{The two ordered integrals}
+Set $A(s)=\sqrt{1+s^2}$, $X=sA^2/2$, $z(s)=s^2/A^2$, $k=I^2(b\star b\star b)'$,
+\[
+ p(u,v)=k(u-v)+uk'(u-v)/2,\qquad
+ K(u,v)=3u/2-4v+v^2p_{vv}+3vp_v+p .
+\]
+For $u-v$ in the preceding sector, $|K(u,v)|\le C(1+|u|+|v|)^3 e^{C|u-v|}$. We use the integral representation of \src{twelfth/arch.md}{Part XII, (5)--(7)}. Take $\pi/4<\theta<\pi/3$, $0\le\arg s\le\theta$ and $\psi=3\theta/2$. Use a horizontal segment from zero then a segment of direction $\psi$ ending at $s$. Reflect for the lower sector. Put
+\[
+ \phi_d(v)=dv/\sqrt{1+(1-d^2)v^2},\quad 0\le d\le1 .
+\]
+Along the sloped segment its image tangent for $d>0$ has argument $\psi-\tfrac32\arg(1+(1-d^2)v^2)\in[-\psi,\psi]$. All forward differences stay in this convex cone. Increasing the slope angle towards $\pi/2$ preserves positive real tangent, so this path is admissibly deformable to the one in Part XII.
+
+Write $v_0\prec\cdots\prec v_j=s$ in path order, $d_0=1$, $d_i=\lambda_1\cdots\lambda_i$, $v^{(i)}=\phi_{d_i}(v)$. The $j$th term for $F(z(s))$ integrates over the ordered $v$'s and $[0,1]^j$ in $\lambda$ the expression
+\[
+ 2^j\widehat B(v_0)A(s^{(j)})
+ \prod_{i=1}^j
+ \frac{1+(v_{i-1}^{(i)})^2}{1+(v_{i-1}^{(i-1)})^2}
+ \phi'_{d_{i-1}}(v_{i-1})K(v_i^{(i)},v_{i-1}^{(i)}).
+\]
+Here the differentials are $dv_0\cdots dv_{j-1}\,d\lambda_1\cdots d\lambda_j$. The ratios are bounded since $|1+av^2|\asymp1+a|v|^2$ for $0\le a\le1$. Each derivative costs $Cd_{i-1}$, cancelling the Jacobian in the change to ordered $d_i$. The sum of the transformed arc lengths is $O(H)$, $H=1+|s|$, by disjointness of the original arcs. This bounds the product of exponential costs from all $K$ by $e^{CH}$. Since $|\phi_d(v)|\le C\min(H,(1-d^2)^{-1/2})$, the factor $A(s^{(j)})$ costs $O(H)$. The polynomial cost in each $K$ is bounded by $C(1+\min(H,(1-d_i^2)^{-1/2}))^3$, with integral $O(H)$ by splitting at $1-d=H^{-2}$. Thus the two simplices give $e^{CH}(CH^2)^j/(j!)^2$. Since $\sum_{j\ge0}y^{2j}/(j!)^2\le e^{2y}$ for $y\ge0$, summing gives $|F(z(s))|\le e^{CH}$.
+
+\bottom{Near $1$, take $s=\sqrt{z/(1-z)}$. Thus $\log^+|F(z)|\le C_\varphi |1-z|^{-1/2}$ in each $|\arg(1-z)|\le\varphi<2\pi/3$. Elsewhere on the closed unit disk use compactness. Cauchy's inequality at radius $1-m^{-2/3}$ gives $|a_m|\le e^{Cm^{1/3}}$.}
+\pg{03\quad INVERSE ESTIMATE}{A convergent expansion at positive time}
+Normalize $h_m=(2m)!\,\widehat e_m/2^m$. By \src{twelfth/arch.md}{Part XII, (2)}, the transformed operator acts as $X\partial_s+s^2/2+\int_0^s K(s,v)(\,\cdot\,)(v)\,dv$. Substituting
+$h_m=z(s)^m b_m(s)/A(s)$ gives $b_m(0)=1$ and
+\[
+ b'_m(s)=-\frac{A(s)}{X(s)}
+ \int_0^s K(s,v)\frac{b_m(v)}{A(v)}
+ \left(\frac{z(v)}{z(s)}\right)^m dv .
+\]
+On rays $|\arg s|\le\theta_0<\pi/4$, $|z|$ increases to one, as follows by differentiating $|1+s^{-2}|^2$. The ratio costs at most one. For $|s|\ge1$, the rest of the kernel is bounded by $Ce^{C|s-v|}$ since $A/X=2/(sA)$ and $(1+|s|)/(1+|v|)\le1+|s-v|$. For small $s$, use $K(s,v)=O(|s|)$.
+
+Integrate once more and iterate from $1$. The $j$th term is bounded by $e^{C|s|}C^j|s|^{2j}/(2j)!$, using the ordered double integrations. Substitution $v=ts$ removes the apparent singularity at zero. On a small full disk $|z|$ also increases along each ray since $\Re((1+s^2)^{-1})>0$, so the estimates hold there too. Uniqueness identifies the formal germ. Consequently
+\[
+ |h_m(s)|\le Ce^{C|s|}|z(s)|^m,\qquad \widehat B(s)=\sum_{m\ge1}a_m h_m(s).
+\]
+The series converges normally on compact subsets by the forward estimate, and agrees near zero by triangularity.
+
+\hd{Laplace summation}
+Take $\mathcal L_p h=p\int_0^\infty e^{-ps}h(s)\,ds$, $x=2/p^2$. It takes $\star$ to product, $2I^2$ to multiplication by $x$, and $E$ to $D=-(p/2)\partial_p$ by integration by parts. Indeed $\widehat{xf}=2I^2\widehat f$, $\widehat{Df}=E\widehat f$ and $\widehat{fg}=\widehat f\star\widehat g$. Write $P=D+2(D+1)x(W/x)^3D^2$ before transforming. Thus $W=\mathcal L_p(2I^2 b)$ solves the original ODE, $g_m=\mathcal L_p h_m$ satisfies $Pg_m=mg_m$, and $B=\mathcal L_p\widehat B$. These operations converge for large $\Re p$ by the sector bounds and Cauchy estimates.
+
+\bottom{On a disk about a sufficiently large positive $p$, $|g_m|\le C_d e^{-d m^{1/3}}$ for any prescribed $d$. For $s\le1$ use $z(s)\le1/2$. For $s\ge1$ minimize $(\Re p-C)s/2+m/(2s^2)$, reserving the other half for integration. Taking $d$ greater than the forward constant justifies termwise integration, giving $B=\sum a_mg_m$ on this disk.}
+\pg{04\quad A LOCAL OBSTRUCTION}{A pole that no single eigenfunction has}
+Set $\rho=\sqrt{x}$, $V=WW'$, $u=(1-V)/\rho$. Direct substitution gives $du/dx=-1/(2\rho W)$, $\rho'=-W$, $\rho''=2\rho(1-u\rho)$, with primes now denoting $u$ derivatives. The Laplace germ gives $W=x+O(x^2)$ with differentiated expansions by Taylor expansion at the integral endpoint. Thus $\rho=1/u+O(u^{-3})$ on the positive ray, identifying the solution by \src{ninth/trajectory.md}{Part IX}. In this coordinate, as in \src{thirteenth/curvature.md}{Part XIII},
+\[
+ -4\rho(P-m)=\partial_u^3+(\rho'/\rho)\partial_u^2+
+ \big(2-(\rho'/\rho)^2\big)\partial_u+4m\rho .
+\]
+This formula continues through zeros of $\rho'$ where $\rho\ne0$. Along any fixed compact continuation path avoiding zeros and singularities of $\rho$, the system for $(g_m,g'_m/\lambda,g''_m/\lambda^2)$, $\lambda=m^{1/3}$, has matrix norm $O(\lambda)$. Initial derivatives are bounded by Cauchy's estimate. Gronwall gives $|g_m|\le e^{C\lambda}$ on a fixed tube of the path, following its sheets.
+
+\hd{Different local behavior}
+The certificate on page 11 gives a reachable simple zero $u_*\ne0$ of $\rho$. Write $t=u-u_*$, $v_*=\rho'(u_*)$. Since $W\partial_x=-(2\rho)^{-1}\partial_u$,
+\[
+ B=(W\partial_x)^2 V=\frac{u(\rho')^2}{4\rho^3}
+       -\frac{\rho'+u\rho''}{4\rho^2}
+   =\frac{u_*}{4v_*}\,t^{-3}+O(t^{-2}).
+\]
+For $g_m$ the indicial polynomial is $\beta^2(\beta-2)$. Thus on a fixed punctured disk each solution has form $\sum_{j=0}^2 H_j(t)(\log t)^j$ with $H_j$ holomorphic at zero.
+
+To see the last assertion, $Y=(g,tg',t^2g'')$ satisfies $tY'=M(t)Y$ with analytic $M$ of residue spectrum $0,0,2$. Transport on shrinking circles tends to $\exp(2\pi\ii M(0))$. These transports are conjugate, hence unipotent. For a fundamental matrix with right monodromy $U$, multiply on the right by $\exp(-\log t\,\log U/(2\pi\ii))$ to make it single-valued. The exponential is quadratic in $\log t$.
+\bottom{In a constant Jordan basis scaled to make off-diagonals small, inward radial transport grows at most as $O(|t|^{-\eps})$ for any $\eps>0$ since the limiting radial matrix is $-M(0)$. This holds over one full turn for each fixed $m$. The inward equation uses the real parameter $-\log|t|$. Logarithms cost another $|t|^{-\eps}$, so the single-valued factor has a removable singularity.}
+\pg{05\quad FROM LOCAL TO GLOBAL}{A lower bound on each scale}
+Fix a small circle about $u_*$ in the preceding disk. Choose $w=\log t$ continuously on one positive lap. Lagrange interpolation at the three values $w+2\pi\ii j$ evaluates any polynomial of degree at most two at zero using
+\[
+ \ell_j(w)=\prod_{\substack{0\le k\le2\\ k\ne j}}
+ \frac{-(w+2\pi\ii k)}{2\pi\ii(j-k)},\qquad
+ \mathcal J f=\frac1{2\pi\ii}\int_{|t|=r}t^2
+           \sum_{j=0}^2\ell_j(w)f(w+2\pi\ii j)\,dt .
+\]
+Here the arguments label consecutive sheets. This functional is bounded by a constant times the supremum on the three laps. It extracts the residue of $t^2H_0$ for an eigenfunction and the cubic pole coefficient for $B$. Hence
+\[
+                  \mathcal J g_m=0,\qquad \mathcal J B=u_* /(4v_*)\ne0 .
+\]
+
+\hd{Propagation with a finite sum}
+Write $E_N=B-\sum_{m<N}a_m g_m$. On a fixed tube from the base disk to and around all three laps, $|E_N|\le e^{AM}$ by pages 3 and 5, where $M=N^{1/3}$. Here $A$ is independent of how many subsequent coefficients we test. Suppose
+\[
+             |a_m|\le e^{-DM}\quad (N\le m\le KN).
+\]
+At the base, page 4 then gives $\|E_N\|\le C e^{-DM}+C e^{-d_0 K^{1/3}M}$ with $d_0>0$ by summing the remaining exponential tail and absorbing polynomial factors.
+
+Cover the fixed path and laps by a finite chain of disks of radius $4r_0$ in the tube with steps at most $r_0$, starting inside the base disk. The three-circles inequality at radii $r_0,2r_0,4r_0$ propagates the small bound with exponent $1/2$ at each step. Thus for some fixed $\eta>0$ the supremum on the laps is at most $\|E_N\|_{\rm base}^{\eta}e^{(1-\eta)AM}$. Choosing fixed $D,K$ large makes this tend to zero, contradicting $\mathcal J E_N=\mathcal J B$.
+
+\note{pale}{Consequently $\max_{N\le m\le KN}|a_m|\ge e^{-DN^{1/3}}$ for all large $N$. Together with page 3 this proves radius one. Part XII gives continuation through every other point on the unit circle. By Stirling's formula $\limsup_m (|L_m|/(8^m(m!)^3))^{1/m}=1$.}
+
+\hd{Why the finite sum matters}
+Analytic continuation of the infinite expansion to the small circle would require a new convergence theorem. Only the finite sum is transported. On the starting disk the convergent tail gives smallness, while the obstruction on the final circle stays independent of the truncation order.
+\pg{06\quad INTERPOLATION}{An analytic function with the correct samples}
+The lower bound so far concerns a maximum. We now control variation using exactly the determinant of \src{seventeenth/spectrum.md}{Part XVII}. Recall the run expansion
+\[
+ \Dcal(s,1)=\sum_{J\subset\mathbb N,\ |J|<\infty}
+ \prod_{I\text{ run of }J}\left(c(I)\prod_{j\in I}\frac{s-j}{2j^2(j+1)}\right).
+\]
+Use positive sites and maximal consecutive runs $I=[i,i+\ell-1]$. For $i=1$ take $c(I)=2[x^{\ell+1}]B/(\ell+2)$. For $i>1$ take $c(I)=[x^{\ell+3}]W^3$. The empty subset contributes one.
+
+After extracting $\prod_{j\in I}|1-s/j|$, the remaining absolute weight is bounded by $C(\ell+1)^{3/2}$ for $i=1$ and by
+\[
+               \frac{C(\ell+1)}{\binom{i+\ell-1}{\ell}\binom{i+\ell}{\ell}}
+                      \qquad(i\ge2).
+\]
+These are Part XVII, (2)--(3), using the central binomial estimate. The second bound is summable over both indices. Indeed the binomials are at least $i(\ell+1)/2$ and $(i+1)(\ell+1)(\ell+2)/6$ respectively, by comparing ratios in $i$ starting at $i=2$.
+
+\hd{A vertical bound}
+For $s=x+\ii y$, $x\ge5$, and $j>5$, use
+\[
+ |1-s/j|\le (1-5/j)
+ \max\{1,(x-5)/(j-5)\}\sqrt{1+y^2/(j-5)^2}.
+\]
+Over any subset, the maxima cost at most $e^x$ by the exponential series and the square roots at most $e^{\pi|y|/2}$ by the product for $\sinh$. The first five sites cost $O((1+|s|)^5)$. The factors $1-5/j$ on an initial run save $O((\ell+1)^{-5})$. The remaining sum is bounded by the exponential of the summable run weights, by allowing all finite collections of runs without the disjointness restriction. This proves absolute, locally uniform convergence there.
+
+Define $T(s)$ by the same expansion using only noninitial run coefficients with sites $s+k$, $k=1,2,\ldots$ and factors $-k/(2(s+k)^2(s+k+1))$. These are dominated by $1/(2j(j+1))$ at $j=\lfloor x\rfloor+k$. Hence $T$ is holomorphic for $x>5$ and tends to one uniformly as $x\to\infty$. It is real positive there on the real axis for large $x$.
+
+\bottom{At integer $m$ site $m$ has weight zero. Splitting there gives $\Dcal(m,1)=R_mT(m)$. Thus $d(s)=w(s)\Dcal(s,1)/T(s)$ satisfies $d(m)=a_m$ for large $m$ and $|d(s)|\le C(1+|s|)^C e^{x+\pi |y|/2}$ on a right half-plane by Stirling.}
+\pg{07\quad A CONTOUR FORMULA}{Cube-root growth of the determinant}
+We give the contour argument to ensure it applies to this particular interpolation. Fix $\sigma_0$ large and nonintegral, $k=\lfloor\sigma_0\rfloor$. Subtract $P_k(z)=\sum_{1\le j\le k}a_j z^j$. For $\sigma$ near $\sigma_0$ and $r>0$ the Lindelöf integral is
+\[
+ H(r)=F(-r)-P_k(-r)
+     =-\frac{1}{2\pi\ii}\int_{\Re s=\sigma}
+       \frac{\pi d(s)}{\sin\pi s}\,r^s\,ds ,
+\]
+with upward orientation. Indeed for $0<r<e^{-1}$ shift to the right through half-integers. The vertical bound on page 7 makes the final integral tend to zero and kills the horizontal sides. The residues give the series. Both sides continue along the positive $r$ axis by Part XII and exponential decay in $|\Im s|$.
+
+Consequently $H(r)=O(r^{\sigma_0})$ at infinity. Fourier inversion in $\log r$ gives, on a strip around $\sigma_0$,
+\[
+ d(s)=-\frac{\sin\pi s}{\pi}\int_0^\infty H(r)r^{-s-1}\,dr .
+\]
+The nearby contour lines imply integrability at infinity and $H=O(r^{k+1})$ at zero. For $R>1$ let $\gamma$ run counterclockwise from below $-R$ to above $-R$, enclosing zero and excluding the cut at $1$. With the principal logarithm this gives, for $\Re s>\sigma_0$,
+\[
+ d(s)=\frac1{2\pi\ii}\int_\gamma F(z)z^{-s-1}\,dz
+       -\frac{\sin\pi s}{\pi}\int_R^\infty F(-r)r^{-s-1}\,dr .
+\]
+First shrink the contour for $F-P_k$ to the negative slit in the strip. For each term $z^j$ the contour contribution is $R^{j-s}\sin(\pi(j-s))/(\pi(j-s))$, cancelling its tail term. Continue to the right.
+
+\hd{Indentation at the singularity}
+For $|\arg s|\le\theta<\pi/6$ fix $\pi/2+\theta<\varphi<2\pi/3$ and $R>e^{\pi\tan\theta}$. Use the outer circle cut by $1-z=t e^{\pm\ii\varphi}$, following these rays to $t=|s|^{-2/3}$ and connecting by the small arc through $1-t$. The outer portion and the tail decay exponentially since $R^{-\Re s}e^{\pi|\Im s|}$ does. The factor $F(-r)$ on the tail costs at most $C r^{\sigma_0}$ from the first integral. On the rays $|\arg\log z|\le\pi-\varphi$ by integrating $(z-1)/(1+h(z-1))$ over $0\le h\le1$. Hence $\Re(s\log z)\ge0$. On the small arc $|s\log z|=O(|s|^{1/3})$.
+\bottom{Using page 3 gives $|d(s)|\le\exp(C_\theta|s|^{1/3})$ in the stated cone for large $|s|$. The same bound holds for $\Dcal(s,1)$ since $T$ tends to one and $w$ has polynomial size.}
+\pg{08\quad DISTRIBUTION OF SMALL VALUES}{From one large sample to intervals of one sign}
+Take a bounded simply connected domain $U$ containing the compact set
+\[
+  [1,K]\ \cup\ \{1\le |z|\le 2,\ |\arg z|\le\theta\}
+\]
+with closure away from zero inside a slightly wider cone of angle less than $\pi/6$ on either side. Use a conformal map to the unit disk, writing $\zeta$ for its image coordinate. The compact set maps inside $|\zeta|\le r<R<1$.
+
+\lead{Zero count.} In this coordinate $f=d(Nz)$ has supremum at most $e^{CM}$ by page 8 and modulus at least $e^{-DM}$ at a point of the compact set by page 6. Remove all zeros $\alpha$ in $|\zeta|\le R$ by dividing out the corresponding factors $(\zeta-\alpha)/(1-\bar\alpha\zeta)$. The quotient $g$ still has bound $e^{CM}$ by the maximum principle. At the distinguished point each removed factor costs at most $(r+R)/(1+rR)<1$ in modulus. Thus their number is $O(M)$. Since $w/T$ is nonvanishing, this proves the remaining assertion of Theorem 2. The same argument applies to $f\pm e^{-tM}$ for $t>D+1$, with uniform constants. Real sign changes of $a_m$ require distinct real zeros of $d$ between successive opposite nonzero samples.
+
+\lead{Lower bounds.} Apply Harnack's inequality to $CM-\log|g|$ inside radius $R$. Its value at the distinguished point is $O(M)$, hence $|g|\ge e^{-C'M}$ throughout radius $r$. The images of the integer grid $m/N\in[1,2]$ are separated by at least $c|m-m'|/N$ by conformality on a compact interval.
+
+Discard a nearest grid point for each removed zero. For any subset of $q$ remaining points the $j$th distance to any such zero in increasing order is at least $cj/N$. A disk containing $j$ points also contains a discarded nearest point, so its diameter spans at least $j$ grid steps. The Blaschke denominators are at most two. Hence the product of each factor over the subset is at least $(c/N)^q q!$. If all $q$ samples satisfy $|a_m|<e^{-tM}$, multiplication gives $t\le C+C\log(N/q)$ for $q>0$. Since $w(m)\le e^{CM}$, this proves Theorem 1's count for $R_m$.
+
+\hd{Localization to the actual zeros}
+Fix $A>0$. If $|R_m|<\exp(-C_A M\log N)$ then $\Dcal(s,1)$ has a zero with $|s-m|<N^{-A}$. Indeed, otherwise every removed factor costs at worst $cN^{-1-A}$ in modulus by compactness and the nonzero derivative of the conformal map. Combining $O(M)$ factors with the Harnack bound contradicts the inequality for large enough $C_A$. Each such disk about a zero contains at most one integer for large $N$.
+
+\bottom{Choose a fixed large $t$ so at least half the samples have $|a_m|>e^{-tM}$. They lie in $O(M)$ intervals by the zero count for the two shifted functions. On each interval the sign is fixed. One contains $\gg N^{2/3}$ consecutive integers. Dividing by $w(m)$ proves the claim. In fact for any fixed $\eps>0$, choosing $t$ large then discarding short intervals covers at least a fraction $1-\eps$ by such blocks with constants depending on $\eps$.}
+\pg{09\quad THE PROPOSED FREQUENCY}{What the action calculation measures}
+In the $u$ coordinate the leading terms of the eigenvalue equation are $\partial_u^3g+4m\rho g$. Substitution of $\exp(-m^{1/3}Q)$ suggests the action
+\[
+ Q'=(4\rho)^{1/3},\qquad Q(u)-\tfrac32 4^{1/3}u^{2/3}\to0\quad(u\to+\infty)
+\]
+with positive root on the positive ray. At a simple zero $u_*$, $Q-Q(u_*)$ is a nonzero constant times $(u-u_*)^{4/3}(1+O(u-u_*))$. The cubic pole on page 5 therefore corresponds locally to exponent $-9/4$ in $Q-Q(u_*)$.
+
+\note{pale}{For the continuation on pages 11--12, interval arithmetic gives
+\[
+ \left|Q(u_*)-(-1.6080289004+6.2606584930\,\ii)\right|<10^{-9}.
+\]
+In particular $\Im Q(u_*)<2\pi-0.022$. If a conjugate pair with these actions controlled the leading oscillatory term with nonzero amplitude, its cosine would have a zero spacing of $\pi/\Im Q(u_*)\simeq0.5017990771$ in the cube-root variable.}
+
+The calculation identifies one action on one branch. It does not locate every singularity of the inverse map, compare the competing contributions, or prove a nonzero connection coefficient for the determinant. Even with control of a leading cosine, locating every real zero requires control near cancellation.
+
+\hd{Three checks on a proposed saddle proof}
+\lead{Frequency.} A spacing of $0.502968$ differs from $1/2$ by $0.5936\%$ relative to $1/2$. A finite spacing cannot identify the limit.
+
+\lead{Sector geometry.} For the model $\exp(A/\sqrt{1-z})$, a saddle satisfies $1-z\sim (A/2)^{2/3}m^{-2/3}$ on a compatible branch. The exponential constant is $3(A/2)^{2/3}$. At argument $\pm 2\pi/3$, imaginary part of magnitude $2\pi$ would force decay constant $2\pi/\sqrt3$, far from $1.54$. A continuation boundary alone does not specify a saddle.
+
+\lead{Arithmetic.} Summable window widths around deterministic centers need not give finitely many hits. Even $k^3/8$ is integral for every even $k$. A metric Borel--Cantelli argument requires a varying parameter and an appropriate measure.
+\bottom{A perturbation by a fixed polynomial in $x=\rho^2$ preserves the local pole used here. This is consistent with a theorem about many coefficients. It leaves open the vanishing of any specified coefficient.}
+\pg{APPENDIX A\quad CERTIFICATE USED IN THE PROOF}{Reaching a simple complex zero}
+Use the real solution and initial enclosures at $u=0$ from \src{ninth/trajectory.md}{Part IX}. Its \src{ninth/orbit.py}{integer certificate} is included as \texttt{orbit.py} with the corresponding output. The new computations use 256-bit ball arithmetic with outward enclosure. Define
+\[
+ c=-4.12676114638+1.34707087480\,\ii,\qquad R=1/28.
+\]
+At a step starting at $u$, set $r=\rho(u)$, $v=\rho'(u)$, $a=|r|+4$ and $b=|u|+R$. Check
+\[
+ R|v|+R^2a(1+ba)<4,\quad R^2(1+2ba)<1,\quad 8|h|<R.
+\]
+The twice-integrated equation with affine part $r+vz$ therefore contracts the ball $\|\rho(u+\cdot)-r\|_\infty\le4$ on the disk of radius $R$. In $Y(z)=\rho(u+hz)=\sum y_jz^j$, compute through $n=72$ by
+\[
+ Y''=2h^2(Y-(u+hz)Y^2),\quad y_0=r,\quad y_1=hv.
+\]
+Cauchy gives $|y_j|\le4/8^j$ for $j>0$. At $z=1$ enclose the missing tails in value and $z$ derivative by $e=4/(7\cdot8^n)$ and $(n+2)e$, then divide the latter by $|h|$ to bound the error for $\rho'$.
+
+\hd{A certified disk}
+After 1024 steps of $h=c/1024$, check the disk at $c$ again. The enclosures give $|\rho(c)|<7\cdot10^{-13}$ and $|\rho'(c)|>0.16$. For $d=10^{-10}$ and $2\cdot10^{-9}$ we have
+\[
+ |\rho(c)|+H(d)<d|\rho'(c)|,\qquad H(d)=4(d/R)^2/(1-d/R).
+\]
+The function $H$ bounds all Taylor terms from degree two onward. Rouché's theorem gives exactly one simple zero $u_*$ in the smaller disk and no other in the larger one.
+
+\lead{Accessibility.} The solution continues throughout a neighborhood of the compact segment to $c$. Any intervening zeros are isolated and can be bypassed inside this neighborhood. The explicit path on the next page also verifies accessibility directly.
+\bottom{Run \texttt{sh checks.sh} in the companion archive with Python 3 and \texttt{python-flint 0.9.0}. The script compares all three outputs to the supplied transcripts. The main proof needs only \texttt{orbit.py} and \texttt{zero\_path.py}. No sample of the sequence $L_m$ is used in these checks.}
+\pg{APPENDIX B\quad OPTIONAL ACTION CERTIFICATE}{Branch tracking and the tail at infinity}
+For the action path each step in \texttt{action.py} also satisfies
+\[
+ \sum_{j=1}^{72}2^j|y_j|+\frac4{3\cdot4^{72}}<|r|/2.
+\]
+Thus $g=Y/r-1$ has modulus below $1/2$ on $|z|\le2$. The analytic $G=(1+g)^{1/3}$ starting at one has modulus below two and satisfies $3(1+g)G'=g'G$. Both $G(1)$ and its integral from zero to one have truncation errors bounded by $2/2^{72}$. Multiply the current root by $G(1)$ and increment $Q$ by $h$ times the current root times this integral. This continues a single branch.
+
+From zero, use 1016 steps of $c/1024$, then 130 steps of $(c-u)/8$. The endpoint is in the disk of radius $D=2\cdot10^{-9}$ about $c$. On the remaining segment to $u_*$ bound the absolute integral by $2D(4M_0)^{1/3}$ with $M_0=|\rho(c)|+D|\rho'(c)|+H(D)$.
+
+\hd{The real constant}
+Integrate from zero to $U=24$ in steps of $1/256$. To compute $Q(U)$ put $t=u^{-2}$, $n=14$, $b=2n+2$, and $P_n=\sum_{j=0}^n c_jt^j$ with $c_0=1$,
+\[
+ c_j=-j(2j-1)c_{j-1}-\sum_{k=1}^{j-1}c_k c_{j-k}.
+\]
+Write $R_n=P_n/u$, $C_n=[P_n^{1/3}]_{\le n}$, $d=u(R_n''-2R_n+2uR_n^2)$, $e=C_n^3-P_n$. Use $\|f\|=\sum |f_j|U^{-2j}$, $A=\|P_n-1\|$, $E=2\|d\|/b$. Both residuals vanish through degree $n$. For $Y^2=2(\rho-R_n)^2+(\rho'-R_n')^2$, the oscillator equation gives
+\[
+ |Y'|\le3A(U/u)^2Y+uY^2+\|d\|(U/u)^b/u .
+\]
+Part IX gives $Y=o(u^{-b})$. Integration from infinity preserves $Y\le E(U/u)^b$ strictly since $3AU/(b+1)+U^2E/(2b-2)+1/2<1$. The two roots $(u\rho)^{1/3}$ and $C_n$ exceed $3/4$ by $A+UE<1/4$, $\|C_n\|-1<1/4$. Their difference is bounded by the difference of their cubes. Integration gives
+\[
+ \left|\frac{Q(U)}{(4U^2)^{1/3}}-\sum_{k=0}^n
+ \frac{[t^k]C_n}{U^{2k}(2/3-2k)}\right|
+ \le\frac{\|e\|}{b-2/3}+\frac{UE}{b-5/3}.
+\]
+Subtracting the real integral and adding the complex one gives page 10's enclosure.
+\bottom{Background on related methods: \href{https://dlmf.nist.gov/2.4}{NIST DLMF, \S2.4, contour integrals}, and \href{https://www.risc.jku.at/publications/download/risc_2483/gerhold_thesis.pdf}{S. Gerhold, doctoral thesis}, on Lindel\"of representations. The estimates used for the determinant and the action were derived above.}
+\end{document}

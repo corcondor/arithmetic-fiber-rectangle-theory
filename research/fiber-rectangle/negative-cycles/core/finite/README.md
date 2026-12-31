@@ -4,6 +4,8 @@
 
 2026年12月30日。柴原勇太の第III部に基づく、AI と共同で検討した未査読の研究記録。以下の証明は第III部の閉路差と反転経路和を出発点にする。Lean 未形式化。数値は理想模型の計算で、実験の測定値は含まない。
 
+[単一反復括弧の複素作用と符号変化](oscillation/README.md) では、無限に多くの区間 $[N,2N]$ で、公差 $d\le\gamma N^{2/3}$ の全剰余類に同時に $\gg N^{1/3}$ 回の符号変化があることを示しました。複素経路上の分枝を指定し、算術条件、局所補正の楕円周期、補間の変分に出るゼータ値を調べました。大域的な主要項の決定と全正整数での非消滅は未解決です。[前稿 12 頁](oscillation/Bracket_sign_intervals.pdf) ｜ [検証と拡張 39 頁](oscillation/Actions_and_sign_changes.pdf)
+
 [元の作用素の一次依存性と局所加法群](kernel/affine.md) では、$11\nmid m$ の全ての正整数で共鳴多項式の二次までに非零項があることを示しました。[双対積の微分](kernel/pairnew/README.md) と [超越的な形式解の構成](kernel/parama/README.md) を収録しています。元の $G_m$ の全次数非消滅は未証明です。
 
 [正整数での共鳴方程式](kernel/formal.md)では、$11\mid m+1$ で付値の20層ごとに整数零点を高々33個に抑え、[8種類の層で非消滅](kernel/eleven/README.md)を示しました。[双対性と微分ガロア群](kernel/galois/README.md)、[曲率の第2差](kernel/symbolp/README.md)も収録しています。元の $G_m$ の全次数非消滅は未証明です。
