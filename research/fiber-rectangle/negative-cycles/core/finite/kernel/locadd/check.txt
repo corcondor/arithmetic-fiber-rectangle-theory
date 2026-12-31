@@ -1,0 +1,3 @@
+operator, exponential power, second indicial polynomial OK
+second-branch conjugation, arbitrary first-order lift OK
+rank examples on the bivariate ring, including vanishing jets OK

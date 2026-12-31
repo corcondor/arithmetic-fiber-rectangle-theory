@@ -1,0 +1,23 @@
+U0,U1,U2: 33 identities, resultant bound 575, precision 601
+U initial 1 Cartier states 2 and 22 equal
+V initial 6 Cartier states 2 and 22 equal
+A1 initial 10 Cartier states 2 and 22 equal
+J1 initial 10 Cartier states 2 and 22 equal
+A2 initial 3 Cartier states 2 and 22 equal
+J2 initial 8 Cartier states 2 and 22 equal
+1 (digit, first nonzero order, residue) [(2, 1, 3), (8, 1, 8)]
+5 (digit, first nonzero order, residue) [(1, 1, 9), (7, 1, 2), (8, 1, 6), (9, 1, 3)]
+6 (digit, first nonzero order, residue) [(1, 2, 7), (5, 1, 2)]
+7 (digit, first nonzero order, residue) [(5, 1, 10)]
+9 (digit, first nonzero order, residue) [(3, 1, 3), (5, 1, 5)]
+10 (digit, first nonzero order, residue) [(8, 1, 8)]
+12 (digit, first nonzero order, residue) [(1, 1, 4), (5, 1, 2)]
+14 (digit, first nonzero order, residue) [(7, 1, 8), (9, 1, 9)]
+15 (digit, first nonzero order, residue) [(3, 1, 1)]
+16  k=2, A1 at level 17 = 8
+17 (digit, first nonzero order, residue) [(4, 1, 7)]
+20 (digit, first nonzero order, residue) [(9, 1, 9)]
+21 (digit, first nonzero order, residue) [(2, 1, 3), (8, 1, 8)]
+multiplicity at alpha=0 at most two for all 11 | m+1
+original operator, m = 21 coefficients 0..2 [0, 3, 2]
+original operator, m = 87 coefficients 0..2 [0, 8, 9]

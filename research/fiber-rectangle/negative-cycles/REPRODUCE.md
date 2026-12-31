@@ -2,7 +2,7 @@
 
 [研究の索引](README.md) ｜ [発想と出典](ORIGINS.md) ｜ [検査プログラム](check.py)
 
-[反復 Ihara 括弧の核](core/finite/kernel/README.md)は `python -B core/finite/kernel/run.py` で17組の保存結果を照合します。Python 3.10 以上と SymPy 1.14.0 を使用しました。
+[反復 Ihara 括弧の核](core/finite/kernel/README.md)は `python -B core/finite/kernel/run.py` で23組の保存結果を照合します。Python 3.10 以上と SymPy 1.14.0 を使用しました。
 
 このフォルダを下位フォルダごと取り出して、ここを作業ディレクトリにします。Python 3.10 以降を使い、`-O` や `PYTHONOPTIMIZE` によるアサーションの無効化は避けてください。最初の二行は標準ライブラリで実行できます。
 

@@ -1,0 +1,5 @@
+13 s mod 7: 4 normalized affine samples: [1, 2, 3]
+29 s mod 7: 6 normalized affine samples: [4, 1, 6]
+ghosts at Z=0,1: [[32, 25], [18, 4]]
+T_29(7Z), Z=0..6: [0, 6, 6, 6, 6, 0, 4]
+dual d2,lambda,mu: (0, 5, 3)

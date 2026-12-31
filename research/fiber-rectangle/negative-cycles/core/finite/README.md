@@ -4,6 +4,8 @@
 
 2026年12月30日。柴原勇太の第III部に基づく、AI と共同で検討した未査読の研究記録。以下の証明は第III部の閉路差と反転経路和を出発点にする。Lean 未形式化。数値は理想模型の計算で、実験の測定値は含まない。
 
+[元の作用素の一次依存性と局所加法群](kernel/affine.md) では、$11\nmid m$ の全ての正整数で共鳴多項式の二次までに非零項があることを示しました。[双対積の微分](kernel/pairnew/README.md) と [超越的な形式解の構成](kernel/parama/README.md) を収録しています。元の $G_m$ の全次数非消滅は未証明です。
+
 [正整数での共鳴方程式](kernel/formal.md)では、$11\mid m+1$ で付値の20層ごとに整数零点を高々33個に抑え、[8種類の層で非消滅](kernel/eleven/README.md)を示しました。[双対性と微分ガロア群](kernel/galois/README.md)、[曲率の第2差](kernel/symbolp/README.md)も収録しています。元の $G_m$ の全次数非消滅は未証明です。
 
 [二系列と二つの7進根](kernel/residual.md)では、$7\mid m$ または $49\mid m+1$ の全ての深さで核の傾きの付値を $\nu_7((m-1)!)$ 以上に強め、[一次変分の根](kernel/frequency/README.md)と結びました。[任意の反復側の双対性](kernel/dual/README.md)と[共鳴方程式の代数解の分類](kernel/dual/resonance.md)も収録しています。元の一語の全次数非消滅は未証明です。
