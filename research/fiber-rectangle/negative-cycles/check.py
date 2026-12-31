@@ -170,6 +170,8 @@ def main():
     parser.add_argument("--marked", action="store_true", help="marked prime sets, theta pair, local lifts and the bracket law at 41")
     parser.add_argument("--sections-full", action="store_true", help="also regenerate all nine plane equations and check small powers with python-flint")
     parser.add_argument("--sections", action="store_true", help="periods, residues, CM slopes and nine-prime interpolation")
+    parser.add_argument("--jacobian-full", action="store_true", help="include the two point counts, local residues and stable Cartier image with python-flint")
+    parser.add_argument("--jacobian", action="store_true", help="reconstruct the zeta numerator mod 41 and bound geometric factors")
     parser.add_argument("--density", action="store_true", help="11-adic zero count and two finite layers")
     parser.add_argument("--finite", action="store_true", help="Pair law, spin inversion and finite particle corrections")
     parser.add_argument("--core", action="store_true", help="Packing thresholds, exact spin gaps and the soliton correspondence")
@@ -196,7 +198,7 @@ def main():
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
     opt = parser.parse_args()
-    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.reversals, opt.splitting, opt.finite_levels, opt.coherence, opt.marginals, opt.cm_modes, opt.ordering, opt.cm_orbits, opt.spectrum, opt.trace_moments, opt.spectral_fourier, opt.spectral_fields, opt.spectral_phases, opt.rational, opt.ternary, opt.ternary_jets, opt.fluctuations, opt.cube, opt.cusp, opt.branches, opt.trace41, opt.marked, opt.sections_full, opt.sections, opt.density, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
+    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.reversals, opt.splitting, opt.finite_levels, opt.coherence, opt.marginals, opt.cm_modes, opt.ordering, opt.cm_orbits, opt.spectrum, opt.trace_moments, opt.spectral_fourier, opt.spectral_fields, opt.spectral_phases, opt.rational, opt.ternary, opt.ternary_jets, opt.fluctuations, opt.cube, opt.cusp, opt.branches, opt.trace41, opt.marked, opt.sections_full, opt.sections, opt.jacobian_full, opt.jacobian, opt.density, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
     if opt.hashes or defaults or opt.all:
         hashes(ROOT)
         hashes(ATLAS)
@@ -279,6 +281,12 @@ def main():
     if opt.sections_full:
         for name in ("direct", "surface"):
             compare(CORE / "finite" / "sections", name, PY + [name + ".py"])
+    if opt.jacobian or opt.jacobian_full or opt.all:
+        for name in ("pencil", "law", "factors"):
+            compare(CORE / "finite" / "jacobian", name, PY + [name + ".py"])
+    if opt.jacobian_full:
+        for name in ("points", "boundary", "residue", "invariant"):
+            compare(CORE / "finite" / "jacobian", name, PY + [name + ".py"])
     if opt.density or opt.all:
         for name in ("jets", "layers"):
             compare(CORE / "finite" / "density", name, PY + [name + ".py"])

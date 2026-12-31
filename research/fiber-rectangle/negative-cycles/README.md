@@ -28,6 +28,12 @@
 
 **何が見え、何が消えるか。** 各辺に正負を付け、単純閉路をその符号積で二つに分けます。負の本数を長さ別に並べると、どの長さの成分も独立に取り出せます。一方、異なる配置で全成分が一致することもあります。一つの頂点や辺を通る本数、二つの閉路が共有する頂点、摂動係数を使って、どこで違いが現れるかを調べました。
 
+## 分裂係数の余り 209 個から曲線の点数を復元する
+
+[日本語解説](core/finite/jacobian/README.md) ｜ [英文証明 42 頁](core/finite/jacobian/jacobian.pdf) ｜ [入力と出力](core/finite/jacobian/pencil.txt) ｜ [拡大体での検査](core/finite/jacobian/factors.txt)
+
+補助ハミルトニアンから得た曲線のゼータ関数の分子を法 41 で復元しました。ヤコビアンの 41 ランクは 78 です。代数閉包上でも通常型の楕円曲線因子はなく、41 ランク 31 以上の絶対単純因子が重複度 1 で現れます。明示した因子類を $41^h$ で割れる最小の拡大次数は $5\cdot41^h$ です。
+
 ## トンネル分裂の係数で 41 個の余りが一巡する
 
 [日本語解説](core/finite/sections/README.md) ｜ [英文証明 44 頁](core/finite/sections/sections.pdf) ｜ [素数べき](core/finite/sections/powers.txt) ｜ [留数と正則微分](core/finite/sections/regular.txt)

@@ -1,0 +1,6 @@
+finite T nonzero (37, 1719) with P_Y zero (2, 4)
+split node (27, 0) (8, 0) discriminant (4, 0)
+split node (35, 0) (27, 0) discriminant (20, 0)
+split node (34, 13) (12, 16) discriminant (22, 23)
+split node (34, 28) (12, 25) discriminant (22, 18)
+after normalization, finite T and Y, T nonzero 39 1723

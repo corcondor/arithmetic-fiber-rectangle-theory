@@ -4,6 +4,8 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**From 209 bracket digits to point counts.** [Notes](core/finite/jacobian/README.md) · [Proof](core/finite/jacobian/jacobian.pdf) · [The 209 digits](core/finite/jacobian/pencil.txt). A filter and two Hankel matrices recover the zeta numerator modulo 41. The Jacobian has 41-rank 78. Over the algebraic closure there is an absolutely simple factor of 41-rank at least 31 and no ordinary elliptic factor. An explicit class first admits division by 41 over the extension of degree 205.
+
 **A translation at prime powers.** [Japanese notes](core/finite/sections/README.md) · [Proof](core/finite/sections/sections.pdf) · [Periods](core/finite/sections/powers.txt). At powers of 41 a normalized coefficient from the tunnelling calculation cycles through all 41 digits at a fixed spacing. A regular differential and a residue account for the shift. The first exceptional multiplier is 92. For the integer zero problem we prove the simultaneous condition at nine primes.
 
 **Four curves and one visible bit at 41.** [Japanese notes](core/finite/marked/README.md) · [Proof](core/finite/marked/marked.pdf) · [Independent check](core/finite/marked/direct.txt). A marked theta pair gives the same Hadamard operator as an eight-cycle. The bracket at prime depth has a common 41-adic law on four disjoint prime sets. The image of an order-four subgroup changes that law. We compute support, collisions and optimal discrimination with one observation.

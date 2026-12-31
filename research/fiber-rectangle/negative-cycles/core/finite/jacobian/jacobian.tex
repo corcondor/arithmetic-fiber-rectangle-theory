@@ -1,0 +1,1139 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Point counts from tunnelling coefficients}
+\newcommand{\longtitle}{Point counts from 209 tunnelling coefficients}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={Point counts from 209 tunnelling coefficients},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}DIVISOR CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.16}
+\AtBeginDocument{\fontsize{12.8}{16.1}\selectfont}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Lmb}{\Lambda}
+\newcommand{\vp}{\nu_p}
+\newcommand{\dlog}{\,d\log}
+\newcommand{\teich}[1]{[#1]}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\ffp}{\F_p}
+\newcommand{\lbar}{\overline L}
+\newcommand{\tht}{\theta}
+\newcommand{\al}{\alpha}
+\newcommand{\sg}{\sigma}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\ffrac}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\argg}{\mathcal R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\prm}{\mathfrak p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\hl}[1]{\textcolor{jade}{\textbf{#1}}}
+\newcommand{\ul}[1]{\underline{#1}}
+\newcommand{\pt}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\eql}[1]{\quad\mathrm{(#1)}}
+\newcommand{\vfive}{\nu_5}
+\newcommand{\bm}{\mathbf b}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\op}{\mathsf P}
+\newcommand{\Del}{\mathcal N}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\FF}{\mathbb F_5}
+\newcommand{\ZZ}{\mathbb Z_5}
+\newcommand{\QQ}{\mathbb Q_5}
+\newcommand{\degm}{\mathfrak d}
+\newcommand{\RK}{30}
+\newcommand{\RP}{31}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sn}{s}
+\newcommand{\fr}{\mathcal F}
+\newcommand{\n}{\nu}
+\newcommand{\bmt}{\mathsf W}
+\newcommand{\tvl}{\mathcal V}
+\newcommand{\COV}{\begin{pmatrix}3/8&1/4\\1/4&1/4\end{pmatrix}}
+\newcommand{\Prev}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/a0339482e9e5e51ac3a01e270398fc75d7417e6f/research/fiber-rectangle/negative-cycles/core/finite/cusp/cusp.pdf\#page=#1}{#2}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\bas}{\boldsymbol{\omega}}
+\newcommand{\Hdg}{\mathsf H}
+\newcommand{\Pry}{\mathcal P}
+\newcommand{\four}{\mathsf U}
+\newcommand{\GP}{\mathsf G}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Cx}{\mathbb C}
+\newcommand{\frc}[1]{\mathfrak{#1}}
+\newcommand{\co}{\mathrel{:=}}
+\newcommand{\tref}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/a0339482e9e5e51ac3a01e270398fc75d7417e6f/research/fiber-rectangle/negative-cycles/core/#1}{#2}}
+\newcommand{\Zer}{\mathcal Z}
+\newcommand{\ru}{\mathfrak m}
+\newcommand{\ph}{\varphi}
+\newcommand{\Hd}{\mathcal H}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\SE}{\mathsf E}
+\newcommand{\bkr}[1]{\left(#1\right)}
+\newcommand{\old}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/a0339482e9e5e51ac3a01e270398fc75d7417e6f/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\ncv}[1]{\Prev{#1}{Cusp, p.\,#1}}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Frob}{\mathsf F}
+\newcommand{\ssg}{\mathsf S}
+\newcommand{\vpole}{\lambda}
+\newcommand{\Detp}{\Delta_p}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\fg}{\mathsf L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\Vect}{\mathcal V}
+\newcommand{\bx}[1]{\old{branches/branches.pdf\#page=#1}{Six poles, p.\,#1}}
+\newcommand{\cl}{\operatorname{Cl}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\red}{\operatorname{red}}
+\newcommand{\Mlat}{\mathcal M}
+\newcommand{\ptwo}{\mathfrak r}
+\newcommand{\pirel}{\varpi}
+\newcommand{\om}{\Omega}
+\newcommand{\ddif}{\partial}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\by}[1]{\old{trace41/trace41.pdf\#page=#1}{Three CM orders, p.\,#1}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\ta}{\tau}
+\newcommand{\kkp}{\mathbb Z_{41}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\LLL}{\mathcal S}
+\newcommand{\Ui}{\mathcal U}
+\newcommand{\Om}{\Omega}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\frobp}{\pi}
+\newcommand{\pK}{\varpi}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\rrat}{\mathsf r}
+\newcommand{\vvv}{\mathsf v}
+\newcommand{\Un}{\mathsf U}
+\newcommand{\leg}[1]{\left(\frac{#1}{41}\right)}
+\newcommand{\epsm}{\mathsf e}
+\newcommand{\narrow}[1]{\begingroup\small #1\par\endgroup}
+\newcommand{\mF}{\mathsf F}
+\newcommand{\FP}{\mathbb F_{41}}
+\newcommand{\Ca}{\mathcal C}
+\newcommand{\St}{\mathsf T}
+\newcommand{\car}{\mathcal C}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\omf}{\omega_F}
+\newcommand{\comb}{\mathcal R}
+\newcommand{\IR}{\mathsf R}
+\newcommand{\nuu}{\nu_{41}}
+\newcommand{\bfq}{\mathcal Q}
+\newcommand{\memo}[1]{\par{\small\sffamily\color{dimc}#1\par}}
+\newcommand{\sigbox}[1]{\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\continued}[3]{\newpage\chapnav{#1}{#1   #2}\hd{#1\quad #3}}
+\newcommand{\cred}{\memo{Original research questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}}
+\newcommand{\Xa}{\mathcal X}
+\newcommand{\JP}{\mathcal J}
+\newcommand{\SSS}{\mathsf S}
+\newcommand{\pc}{\mathop{\rm Pic}\nolimits}
+\newcommand{\Geo}{\overline{\mathbb F}_{41}}
+\newcommand{\POne}{\mathbb P^1}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\Te}{\mathsf T}
+\newcommand{\Xb}{\mathcal X}
+\newcommand{\ddagJ}{\widehat J}
+\newcommand{\Fpp}{\mathbb F_p}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\chpoly}{\operatorname{char}}
+\newcommand{\Prr}{\mathbb P}
+\newcommand{\Pow}{\operatorname{pow}}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\pdiv}{\operatorname{div}}
+\newcommand{\AR}[1]{\old{sections/sections.pdf\#page=#1}{Sections, p.\,#1}}
+\newcommand{\aacite}{\old{sections/sections.pdf}{\emph{A repeated Cartier eigenvalue at 41}}}
+\newcommand{\Hbar}{\overline H}
+\newcommand{\Rest}{\mathsf R}
+\newcommand{\Fq}{\mathbb F_{41}}
+\newcommand{\FFrob}{\operatorname{Fr}}
+\newcommand{\fold}{\operatorname{lcm}}
+\begin{document}
+
+
+\chapnav{1}{01   A curve from 209 scalar values}
+\intro{From the normalized single bracket we recover the zeta numerator of a curve from the same Hamiltonian, modulo 41. Its geometric 41-rank is 78. Its Jacobian requires an absolutely simple factor of dimension at least 31 and has no ordinary elliptic factor, even over the algebraic closure.}
+\cred
+\hd{1\quad The finite input}
+Let $p=41$, $m=41^a$ and
+\[
+       s_i=\left.\frac{L_m(1)}{4^{m-1}(m-1)!}\right|_{a=i+2}
+                       \pmod {41}\qquad(i\ge0).
+\]
+Reduce the rational number after cancellation. Page 3 recalls the choice of $L_m$. The first five values are $2,0,19,36,10$.
+
+\begin{theorem}
+Use the fixed filter on page 2 and the data $s_0,\ldots,s_{208}$ to form two Hankel matrices $H_0,H_1$ of size 78. Put $M=H_0^{-1}H_1$. For the smooth projective curve $X$ of page 5, at every $n\ge1$,
+\[
+        \boxed{\quad\# X(\F_{41^n})\equiv 1-\tr(M^n)\pmod{41}.\quad}
+\]
+The matrix $M$ is similar over $\FP$ to arithmetic Frobenius acting on the geometric points of $\Pic^0(X)[41]$.
+\end{theorem}
+
+\boxline{This determines the reduction of the zeta numerator. It does not determine the integral zeta function. The integer counts 49 and 1743 used in the proof are calculated independently on the normalization.}
+\pg{2\quad The filter and the answer}
+Write $E$ for forward shift in $i$. Define the monic polynomial
+\[
+ B(z)=\frac{(z^{40}-1)(z^9-1)(z^7-1)}{(z-1)^2},\qquad
+ W_*(z)=\frac{B(z)}{z-24}\in\FP[z].
+\]
+The filter $W_*$ has degree 53. The factor $z-24$ divides $z^{40}-1$. Its removal accounts for a component that the scalar reading misses. For $0\le i\le155$ use
+\[
+              y_i=(W_*(E)s)_i=\sum_{j=0}^{53} [z^j]W_*(z)\,s_{i+j}.
+\]
+The last required subscript is $155+53=208$. Set
+\[
+ H_0=(y_{i+j})_{0\le i,j<78},\qquad
+ H_1=(y_{i+j+1})_{0\le i,j<78}.
+\]
+The determinants are $19$ and $6$, respectively. For the usual zeta function over $\FP$ we obtain
+\[
+ \boxed{\quad Z_X(t)\equiv
+        \frac{\det(H_0-tH_1)}{\det(H_0)(1-t)}\pmod {41}.\quad}
+\]
+The series begins with constant term one. Its numerator in the displayed normalization has degree 78. The first twelve point counts reduce to
+\[
+           8,\ 21,\ 24,\ 14,\ 8,\ 26,\ 7,\ 16,\ 8,\ 31,\ 32,\ 4.
+\]
+For example $49=41+8$ and $1743=42\cdot41+21$. The latter count includes four split nodes in the finite chart, counted on their separate branches.
+
+\boxline{All 209 entries are supplied in \file{pencil.txt}. They were calculated by recurrence. The proof that the recurrence gives the bracket digits is essential since the indices reach $41^{210}$.}
+\continued{3}{Spin input and normalization}{Two determinants with different roles}
+For $\partial=d/dx$ and $D_x=x\partial$ define
+\[
+\begin{aligned}
+ W_t&=x+t\big(W_t^2W_t'-2xW_t(W_tW_t')'\big),\\
+ P_t&=D_x+2\partial(W_t^3\partial D_x),\\
+ L_m(t)&=4^{m-1}[x^m]\prod_{j=1}^{m-1}(P_t-j)(W_t\partial)^3W_t .
+\end{aligned}
+\]
+At $t=1$ the first three integer values are $1,-36,1728$. In the
+\old{sixteenth/README.md}{determinant formula for the deformation},
+$L_m(t)=L_m(0)\det(I-tC_m)$. Hence the input to page 1 can also be written, before reduction, as
+\[
+          2^{m-2}(m+1)!(m-1)!\,\det(I-C_m).
+\]
+The matrix $C_m$ has size $m-1$. Take the rational product first. Its determinant factor need not be integral at 41. The fixed matrix $M$ of page 1 acts in a space of dimension 78 and uses data from different $m$.
+
+\hd{The coefficient in the spin problem}
+Let $K_m$ be the pairing of the depth-$m$ single word
+$\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ with the specified motivic lift at $4m+2$ rows in the
+\old{eighteenth/cross.md}{tunnelling calculation}. By \AR{4},
+\[
+          s_{a-2}\equiv -\frac1{16}
+                   \frac{K_{41^a}}{41^{(41^a-1)/20}}\pmod {41}.
+\]
+The result pertains to the rational pairing. No operation on a real experimental signal or inference of independence of real periods is involved.
+\pg{4\quad Why an ambient calculation is needed}
+A cyclic space of differentials generated by the Hamiltonian gives a lower bound on the 41-rank. To identify all 41-torsion we must also rule out regular directions outside that cyclic space. These are the two bounds used here.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node[draw=jade,rounded corners=2pt,fill=pale,minimum width=5.2cm,minimum height=.97cm,align=center] at (2.8,0) {132 cyclic directions};
+ \node[draw=ink,rounded corners=2pt,minimum width=5.2cm,minimum height=.97cm,align=center] at (9,0) {3512 differentials};
+ \draw[->,thick,jade] (2.8,-.49)--(2.8,-1.79);
+ \draw[->,thick,ink] (9,-.49)--(9,-1.79);
+ \node[anchor=west,font=\sffamily\small] at (2.95,-1.13) {zero residue};
+ \node[anchor=west,font=\sffamily\small] at (9.15,-1.13) {Cartier};
+ \node[draw=jade,rounded corners=2pt,minimum width=5.2cm,minimum height=.97cm] at (2.8,-2.3) {78 regular directions};
+ \node[draw=ink,rounded corners=2pt,minimum width=5.2cm,minimum height=.97cm] at (9,-2.3) {97 directions};
+ \draw[->,thick,rust] (6.37,-2.3)--(5.47,-2.3);
+\end{tikzpicture}
+\memo{The horizontal arrow represents the exclusion of 19 extra dimensions. We do not assert a natural projection between the initial spaces.}
+\end{center}
+\smh{Lower bound}The cyclic calculation is taken from \aacite. The relevant characteristic polynomial is called $R$ below. Its eight irreducible factors are distinct.
+
+\smh{Upper bound}Two equations for position and velocity put regular differentials inside a space closed under Cartier. Its image has dimension 97. The possible extra factors have orders $1,2,3,6$. A residue at a place of degree six and two point counts remove them all.
+
+\smh{Consequence}The resulting upper bound makes the divisor obstruction on pages 27--30 intrinsic to the whole curve. In particular one cannot cancel it by adding regular forms from a different cyclic subspace.
+\continued{5}{The curve}{The curve from the time equation}
+Write $T=u^{-2}$ and $\theta=T\,d/dT$. The auxiliary time evolution and its formal solution are
+\[
+ \dot\rho=v,\qquad \dot v=2\rho-2u\rho^2,\qquad
+ A=u\rho,\qquad A-A^2=T(1+\theta)(1+2\theta)A .
+\]
+Choose $A(0)=1$. There is a unique solution, with $A=1-T+5T^2+\cdots$. Throughout this paper $X$ is the smooth projective curve with function field $\FP(T,A)$ for this solution reduced modulo 41.
+
+\hd{A reproducible equation}
+In independent variables $\rho,v,u$ define
+\[
+ \partial_u^\ast=\partial_u+v\partial_\rho+(2\rho-2u\rho^2)\partial_v,
+ \qquad J_j=(\partial_u^\ast)^j\rho.
+\]
+The Laurent series derivation $d/du$ has $p$th power zero, so $J_p,J_{p+1}$ vanish on the solution. Compute their resultant in $v$. Substitute $\rho=Y/u$, remove monomial factors and normalize the result as in \AR{10}. The file \file{surface41.txt} records $P(T,Y)$, with
+\[
+ P(T,A)=0,\quad P(0,Y)=Y-1,\quad
+ \deg_T P=141,\qquad \deg_Y P=247.
+\]
+We use the geometric irreducibility of this equation from \AR{20} and \bx{33}. In brief, the degree over $\FP(u)$ is 247 by the two good specializations there. Since $A=u\rho$, extending the field from $\FP(T)$ to $\FP(u)$ gives the same lower bound. The simple rational branch rules out a constant extension. In particular $T$ is separating and $X$ has a rational point.
+\pg{6\quad The input differential}
+At $x=\rho^2=TA^2$ one has $W=W_1=-v$ and $WW'=1-A$. Define
+\[
+       F=\frac{(WW')^2}{x},\qquad \omega=\car^2(F\dlog x).
+\]
+On series over a perfect field our Cartier convention is
+\[
+ \car\left(\sum_i b_i x^i\dlog x\right)=
+                \sum_i b_{pi}^{1/p} x^i\dlog x .
+\]
+On rational differentials defined over $\FP$ this is linear. It commutes with changes of parameter. In particular the coefficient of $x$ against $d\log x$ can also be read as the coefficient of $T$ against $d\log T$ at the distinguished point.
+
+\hd{Why these are the bracket digits}
+Let $\ell$ be this first-coefficient reading. The prime-power congruence in \AR{6} gives
+\[
+               10s_i=\ell(\car^i\omega).
+\]
+Indeed it replaces $j^2/(m-j)$ by $-j$ in triangular elimination at $m=41^{i+2}$, then uses the differential equation. The formula on \AR{7} also gives
+\[
+ F\dlog x=\left(1+\frac2A+\frac{2\theta A}{A}\right)
+                       \frac{dT}{T^2}
+          +d\left(-\frac1{\rho^2}+\frac{4u}{\rho}\right).
+\]
+The last term is exact. Cartier kills it, allowing computation in the plane coordinates of page 5.
+
+\boxline{The use of $i+2$ is significant. Two sections put the differential on a periodic orbit. The variable $u$ parametrizes the auxiliary trajectory and is unrelated to the exponent $i$.}
+\pg{7\quad The known cyclic subspace}
+We specify the input from \aacite. Write $V=\FP[\car]\omega$. Its cyclic polynomial has the form
+\[
+             H=B R,\quad \deg B=54,\quad \deg R=78.
+\]
+Here $B$ is given on page 2. To reconstruct $H$, read the recurrence in \file{phys41.txt} and remove one factor $z$ as on \AR{12}. The rank of the first 132 columns at the initial 132 cyclic states is 132. The determinant in the time coordinate is 33. For the single column $\ell$ the least recurrence polynomial is
+\[
+                      H_{\rm sc}=H/(z-24).
+\]
+This last division is checked by reducing the numerator of the scalar generating function against the reversed denominator.
+
+\hd{The kernel of the residue map}
+All forms of $V$ are periodic and have at most simple poles. Indeed Cartier strictly decreases a pole order greater than one. Its action on the residue is inverse Frobenius. The residue module has polynomial $B$, from normal-basis tests at the places of degrees $1,4,9,40,3,7$ on \AR{22} and \AR{23}, and the remaining pole analysis there. Consequently the kernel is
+\[
+            V_{\rm reg}=\FP[\car]B(\car)\omega.
+\]
+It is cyclic with polynomial $R$. The polynomials $R,B$ are squarefree with $\gcd(R,B)=z-16$. The factor degrees of $R$ are
+\[
+                     1,\ 4,\ 4,\ 5,\ 10,\ 10,\ 13,\ 31 .
+\]
+The linear factor is $z-16$ and $R$ is prime to $z(z^6-1)$. This gives 78 independent regular directions. The next issue is whether any further ones survive repeated application of Cartier.
+\pg{8\quad Which rank do we compute?}
+Let $U=H^0(X,\Omega_X^1)$ over $\FP$. Write
+\[
+             U_\infty=\bigcap_{j\ge0}\car^j U .
+\]
+Because $U$ is finite-dimensional, this descending sequence stabilizes. Cartier is invertible on $U_\infty$ and nilpotent on $U/U_\infty$. Thus $V_{\rm reg}\subset U_\infty$.
+
+\begin{theorem}
+For the curve on page 5,
+\[
+           U_\infty=V_{\rm reg},\qquad
+           \dim_{\FP}U_\infty=78,\qquad
+           \det(zI-\car\mid U_\infty)=R(z).
+\]
+In particular the geometric $41$-rank is 78.
+\end{theorem}
+The last assertion uses the correspondence with logarithmic differentials, proved on page 26. The genus of $X$ is the dimension of $U$, which can exceed 78. We make no claim of ordinarity.
+
+\hd{What an upper bound must do}
+A finite collection of additional holomorphic forms would not give an upper bound without a spanning argument. Instead we put $U$ inside an explicit, possibly much larger, space $\mathcal V$ of rational differentials. We prove both inclusions
+\[
+            U\subseteq\mathcal V,\qquad
+            \car\mathcal V\subseteq\mathcal V .
+\]
+The first comes from the adjunction formula. The second uses a residue in three variables. We compute $\car\mathcal V$ exactly. A further step removes all directions that this calculation leaves undecided.
+
+\boxline{Only the invertible part of Cartier contributes a factor to the reduction of the zeta numerator. A nilpotent summand would contribute a determinant equal to one.}
+\continued{9}{Two time equations}{Keep velocity as a variable}
+For the upper bound use the three torus coordinates
+\[
+       A=u\rho,\qquad B_0=u^2v,\qquad U_0=u^2=T^{-1}.
+\]
+The subscript on $B_0$ distinguishes this coordinate from the filter polynomial $B$. On the branch $B_0=-A-2\theta A$ belongs to $\FP(T,A)$ by implicit differentiation. In particular the field of the branch in three variables is still the field of $X$.
+
+Using $J_j$ of page 5, define
+\[
+           f=u^{p+1}J_p,\qquad g=u^{p+2}J_{p+1}.
+\]
+A monomial $\rho^iv^ju^k$ of $J_d$ contributes the same coefficient to $A^i B_0^j U_0^{(d+1-i-2j+k)/2}$ in $u^{d+1}J_d$. These exponents are nonnegative integers, checked term by term. The polynomials $f,g$ are coprime after torus monomials are removed. Their Newton polytopes both have dimension three. Each statement follows by exact polynomial arithmetic in \file{differential.py}.
+
+\hd{A common denominator}
+Form the Jacobian
+\[
+        \ddagJ=T^p(f_A g_{B_0}-f_{B_0}g_A)
+           =\det\frac{\partial(J_p,J_{p+1})}{\partial(\rho,v)} .
+\]
+All differentiated quantities here are polynomials before restriction. At the formal branch $\ddagJ$ is a unit. Thus $f,g$ cut out the trajectory generically with multiplicity one, and $T$ is a local parameter on a suitable open set.
+
+\boxline{The centered variable $T$ may vanish at the formal point. We make assertions about the three-dimensional torus only at its generic branch, and use the formal point for coefficient tests.}
+\pg{10\quad Why the Jacobian is a power}
+Use $D=\partial_u^\ast$. Set $Y=(J_p,J_{p+1})^t$, $b=(v,2\rho-2u\rho^2)^t$, and let $M_b$ be the matrix of partial derivatives of $b$ with respect to $\rho,v$. In characteristic $p$, $D^p$ is a derivation and $D^p u=0$. Since $D$ and $D^p$ commute,
+\[
+                  DY=M_bY,\qquad
+                  M_b=\mat{0}{1}{2-4u\rho}{0}.
+\]
+For $J=\partial Y/\partial(\rho,v)$, differentiating this equation and restricting to the curve $Y=0$ gives
+\[
+                    DJ=M_bJ-JM_b .
+\]
+Hence $D\det J=0$ on the curve. This also works at a singular matrix by the adjugate identity. As $DT=-2u^{-3}$, $\ddagJ$ has derivative zero with respect to $T$. It belongs to the $p$th powers in the function field. We write $\ddagJ=J_0^\ast(T)^p$ on our formal branch.
+
+\hd{The constant term}
+Use $s=1/u$, $a=u\rho$ and $b_0=uv$. The derivation takes the polynomial form
+\[
+ \mathfrak d=-s^2\partial_s+(b_0+sa)\partial_a
+                              +(2a-2a^2+sb_0)\partial_{b_0}.
+\]
+It vanishes at $(0,1,0)$. Here $\mathfrak d^p(a,b_0)^t=uY$ and the derivative with respect to $(a,b_0)$ is $J$. At the formal point this two-by-two matrix is the $p$th power of $\mat{0}{1}{-2}{0}$. This follows by iteration of the linear terms at the fixed point, on the invariant subspace $\delta s=0$. Thus $\ddagJ(0)=2^p$ is a unit.
+\continued{11}{Adjunction}{An upper bound from two polytopes}
+Let $\Delta_f,\Delta_g$ be the convex hulls of the monomial exponents in the coordinates $A,B_0,U_0$. Put $\Delta=\Delta_f+\Delta_g$. On a smooth complete toric refinement $Z$ of the normal fan of $\Delta$ the polytopes define generated line bundles $L_f,L_g$. The sections $f,g$ vanish along divisors with no common component. Indeed a common component meeting the torus contradicts the gcd calculation. On each boundary divisor the relevant face of each polynomial is a nonzero section. Thus neither divisor contains a toric boundary divisor.
+
+Their intersection $Y_0$ is a proper complete intersection curve, possibly with other components. Write $K_Z$ for the canonical sheaf. Adjunction and the Koszul resolution give
+\[
+\begin{split}
+ 0\longrightarrow K_Z\ \longrightarrow\
+     (K_Z L_f)\oplus(K_Z L_g)\ \longrightarrow\
+      K_Z L_f L_g\ \longrightarrow\ \omega_{Y_0}\longrightarrow0 .
+\end{split}
+\]
+Here tensor products are implicit and $\omega_{Y_0}$ is extended by zero. The sections of $K_Z L_f L_g$ surject onto those of $\omega_{Y_0}$. In fact $H^2(K_Z)=0$ and $H^1(K_Z L_f)=H^1(K_Z L_g)=0$ by \href{https://arxiv.org/pdf/math/0610165\#page=12}{Fujino, Theorem 4.1}, using dimensions $0,3,3$ for the three polytopes. Split the displayed sequence at the image of its middle map.
+
+\hd{Why other components cause no loss}
+The normalization $X$ of the chosen component maps finitely to $Y_0$. Finite duality gives a trace of canonical sheaves from $X$ to $Y_0$. It is the identity over the smooth open set of that component disjoint from all others, where the normalization is an isomorphism. Generic multiplicity one was checked on pages 9--10. Thus every regular form on $X$ is the generic restriction of a global section of $\omega_{Y_0}$.
+\pg{12\quad The ambient forms}
+On the three-dimensional torus take the volume form
+\[
+                \Omega=\dlog A\wedge d\log B_0\wedge d\log U_0 .
+\]
+It has a simple pole along each toric boundary component. Consequently $H^0(Z,K_Z L_f L_g)$ is spanned by the characters with exponent in the interior of $\Delta$, multiplied by $\Omega$. Indeed each primitive ray gives the support inequality for the polytope with the integral distance from its supporting plane increased by one. All facet inequalities occur, and any extra rays preserve every interior lattice point.
+
+At a generic point of the chosen curve take the complete intersection residue of $A^i B_0^j U_0^k\Omega/(fg)$. By the determinant on page 9, up to a common sign, this gives
+\[
+             \boxed{\quad \xi_{ijk}
+       =\frac{T^{p-k}A^{i-1}B_0^{j-1}}{\ddagJ}\dlog T .\quad}
+\]
+The variable change from $U_0$ to $T$ contributes a minus sign that can be absorbed in the choice of order of the residue. This explicit formula realizes adjunction on the open part where $f,g,T$ are coordinates.
+
+\hd{Enlarging the set safely}
+The calculation takes a finite set of integral normals $\mathcal N$ including both signs of each coordinate vector. Define
+\[
+ \mathcal I=\{\alpha\in\zz^3:\;
+   \langle n,\alpha\rangle<
+     \max_{\beta\in\Delta_f}\langle n,\beta\rangle+
+     \max_{\beta\in\Delta_g}\langle n,\beta\rangle
+                 \text{ for every }n\in\mathcal N\}.
+\]
+These maxima use the full supports. We only require that $\mathcal I$ contain all interior lattice points. By the trace and surjectivity of page 11 the span $\mathcal V$ of $\xi_\alpha$, $\alpha\in\mathcal I$, contains all regular differentials.
+\pg{13\quad The same space is closed under Cartier}
+For a Laurent polynomial $Q$ let $\Lambda Q$ keep exponents in $p\zz^3$ and divide those exponents by $p$. If $\xi(Q)$ denotes the residue expression of page 12, then
+\[
+                  \car\,\xi(Q)=\xi\big(\Lambda(Q(fg)^{p-1})\big).
+\]
+Here all coefficients before restriction are in $\FP$. To see the formula, write $Q\Omega/(fg)$ with denominator $(fg)^p$. Cartier on rational top forms selects $\Lambda$ on monomials against $\Omega$ and removes the $p$th power from the denominator. This operation is intrinsic. Equivalently the inverse Cartier map on top forms sends a product of logarithmic differentials to its class modulo exact forms and raises the coefficient to the $p$th power.
+
+In local coordinates $f,g,T-t$ at a smooth geometric point with the Jacobian nonzero, the two residues select the zero powers of $f,g$ against $d\log f\wedge d\log g$. This selection commutes with retaining multiples of $p$ in all coordinates and taking the $p$th root of each coefficient. The equality thus holds as a rational differential on $X$.
+
+\hd{The strict inequalities are preserved}
+If $\alpha\in\mathcal I$ and $\gamma$ occurs in $(fg)^{p-1}$, then for each chosen normal $n$,
+\[
+          \langle n,\alpha+\gamma\rangle
+                 <p\max_{\delta\in\Delta}\langle n,\delta\rangle .
+\]
+Whenever $(\alpha+\gamma)/p$ is integral it therefore belongs to $\mathcal I$. This proves the second inclusion on page 8.
+
+\boxline{In particular the upper bound does not rely on a smooth toric closure of the affine curve, or on the exact list of all facets being supplied by a polytope package.}
+\continued{14}{Identity test}{When is a finite row an identity?}
+Use $s,a,b_0$ of page 10, so $T=s^2$, $A=a$ and $B_0=b_0/s$. Against $d\log T$ the numerator in the display on page 12 is
+\[
+          s^{2(p-k)-j+1} a^{i-1} b_0^{j-1}.
+\]
+The enumeration gives nonnegative exponents in all three coordinates. For weights $1,2,3$, respectively, the weighted degree is
+\[
+       2p-4+2(i+j-k)\le e=80 .
+\]
+The denominator is the same unit for every row.
+
+\begin{lemma}
+A linear combination in $\mathcal V$ vanishing through index
+$\lfloor(p+2)(p+3)e/12\rfloor=12613$ against $d\log T$ is zero.
+\end{lemma}
+
+\smh{Proof}If the numerator has finite order $M$ in $s$, intersect it with $\mathfrak d^p a,\mathfrak d^p b_0$ of page 10. These have weighted degrees at most $p+2,p+3$ since $\mathfrak d$ raises weight by at most one. Under $a=y^2,\ b_0=z^3-1$ these bounds become ordinary degree bounds. There are six distinct lifts over $s=0$, all with invertible Jacobian in $y,z$. The local intersection length at each is $M$ by the formal implicit function theorem.
+
+The affine degree bound for isolated intersections gives $6M\le(p+2)(p+3)e$. This version still holds if other components are present, by the local argument in the \old{thirteenth/curvature.md}{degree estimate for the time equation}. Since $M$ is twice the $T$-order, a nonzero numerator must begin by index 12613. \hfill$\square$
+
+\boxline{The same test applies after taking Cartier, by closure on page 13. It proves every relation in the image with a common truncation.}
+\pg{15\quad Computing the image exactly}
+Use \file{differential.py} and \file{invariant.py}. There are 3512 triples in the outer approximation. For the first Cartier step the row at $\alpha=(i,j,k)$ is
+\[
+     c_{\alpha,n}=[T^{pn-(p-k)}] A^{i-1}B_0^{j-1},
+                 \qquad 0\le n\le12613 .
+\]
+Negative indices give zero. Divide the series of this row by $J_0^\ast(T)$ on page 10 to obtain the actual differential against $d\log T$. The denominator is common, so elimination can use just the displayed rows.
+
+\hd{Two exact checks}
+\begin{enumerate}
+ \item Choose 97 rows and 97 pivot columns by elimination in a short projection. Invert the square minor. For every one of the 3512 rows, the resulting expression in the chosen rows is checked at every index $0$ through $12613$. A sum of 97 products of representatives in $[0,40]$ fits in 32 bits. Packing a row in base $2^{32}$ therefore gives no carries in these dot products.
+ \item To compute Cartier on a chosen row, divide by $J_0^\ast(T)$, retain multiples of 41, then multiply by $J_0^\ast(T)$ again. Read just the pivot columns and use the same minor inverse. These columns are enough because every image is already in the certified span. For the last pivot, at index 97, this calculation needs coefficients only through $41\cdot97=3977$.
+\end{enumerate}
+The formal series $A$ is generated by the time equation to the required order. This uses a divide-and-conquer convolution for the quadratic term. The routine comes from \old{sections/direct.py}{the direct check of prime powers}.
+
+\boxline{Rank in the short projection proves independence. The full row comparisons and the bound of page 14 prove spanning.}
+\pg{16\quad Four possible extra factors}
+Write $\mathcal W=\car\mathcal V$. The matrix on page 15 has rank 97, so $\car$ acts invertibly on $\mathcal W$. Direct calculation gives
+\[
+\begin{aligned}
+ \det(zI-\car\mid\mathcal W)
+   &= R(z)(z-1)^{10}(z+1)^5\Phi_3(z)\Phi_6(z),\\
+ \text{minimal polynomial} &= R(z)(z^6-1).
+\end{aligned}
+\]
+Here $\Phi_3=z^2+z+1$ and $\Phi_6=z^2-z+1$ are irreducible in $\FP[z]$. The script also evaluates the second polynomial on the matrix by Horner's rule and checks the zero matrix. This polynomial is squarefree, so the action on $\mathcal W$ is semisimple.
+
+By pages 7--8 and 11--13 we have
+\[
+             V_{\rm reg}\subseteq U_\infty\subseteq\mathcal W .
+\]
+The left hand space has polynomial $R$, prime to $z^6-1$. It follows that
+\[
+ \det(zI-\car\mid U_\infty)=
+             R(z)(z-1)^a(z+1)^b\Phi_3(z)^c\Phi_6(z)^d
+\]
+for integers in the ranges
+\[
+     0\le a\le 10,\qquad 0\le b\le5,\qquad c,d\in\{0,1\}.
+\]
+
+\hd{Two ways of detecting the extra directions}
+The first two point counts give $a=c$ and $b=d$. This leaves four cases. Separately a pole in $\mathcal W$ will force $c=d=0$. It is enough to exhibit both quadratic factors in the image of one residue map. There is only one copy of each factor in $\mathcal W$.
+
+\boxline{We use the same bounded-space test at 17 and 29 as a comparison on page 39. Only the calculation at 41 is needed to identify the point counts.}
+\continued{17}{Counting points}{The finite part of the plane model}
+We count points on the normalization over $\FP$ and $\F_{41^2}$, always in this order. First let $T\ne0$ be finite and $Y$ finite. For $\Omega^2=3$ use $\F_{41^2}=\FP[\Omega]$. The element 3 is a nonsquare since $3^{20}=-1$ in $\FP$.
+
+The file \file{points.py} tabulates all zeros of $P$ and checks $P_Y$ there. The two evaluation tables are built by multiplying power matrices by the coefficient tables and then by the transpose of the second power matrix. The counts are
+\[
+      P=0:\quad(37,1719),\qquad
+      P=P_Y=0:\quad (2,4).
+\]
+The four points where $P_Y=0$ have $P_T=0$ as well. The last column below gives the binary quadratic discriminant at each.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+ $T$&$Y$& discriminant\\
+\midrule
+ 27&8&4\\
+ 35&27&20\\
+ $34+13\Omega$&$12+16\Omega$&$22+23\Omega$\\
+ $34-13\Omega$&$12-16\Omega$&$22-23\Omega$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The discriminants are nonzero squares in the indicated residue fields. In fact $20=15^2\bmod41$ and the last two have norm 4. Hence each point is an ordinary node with two distinct rational tangents over its own field. Separating them adds one point per node. Every other point in this chart is smooth. We obtain
+\[
+                   \boxed{(39,1723)} .
+\]
+A point rational over a given field maps to a rational point in the plane chart or at the boundary over the same field. Thus no higher-degree center has been lost from this count.
+\pg{18\quad Finite poles away from the origin}
+The leading coefficient in $Y$ has the form
+\[
+        c\,T^6 (T-4)^{14}(T-24)^{14}(T^2+34T+31)^{12}
+\]
+with $c\ne0$. For a nonzero root $t$, put $h=T-t$ and let $e$ be the multiplicity in the display. Substitute $1/Y=h^2 z$ in the reversed equation $Y^{-247}P(T,Y)$, then remove $h^e$.
+
+The checks in \file{boundary.py} give a polynomial in $z$ at $h=0$ of degree $e/2$ with nonzero constant term. Every lower power of $h$ vanished. This accounts for all places over the center $1/Y=0$. Indeed the reversed equation there has a root of order exactly $e/2$ in $1/Y$, and this substitution accounts for the entire local degree by its first edge.
+
+\hd{The two possibilities}
+For $t=4,24$ the polynomial has a single root in $\FP$ of multiplicity seven. The coefficient of $h$ at the root is nonzero. Thus the transformed curve is smooth with one branch there. The map to $T$ has ramification index seven.
+
+At each conjugate root of $t^2+34t+31=0$ the initial polynomial has one root $z_0$ of multiplicity six. Substitute $z=z_0+hz_1$ and divide by $h^6$. Continue until six such steps have been made, each with a single root of multiplicity six over $\F_{41^2}$ before substitution. The last equation at $h=0$ has simple factors of degrees
+\[
+                          1,\quad 1,\quad 1,\quad 3
+\]
+over $\F_{41^2}$. All are unramified by Hensel's lemma. The cubic gives one closed point of degree six over $\FP$. Counting the branches over the two fields gives $\boxed{(2,8)}$.
+\pg{19\quad The fiber at zero}
+Here $P(0,Y)=Y-1$. The one finite point is smooth. For the other points put $h=1/Y$, $z=T Y^{41}$. If $P=\sum c_{ij}T^iY^j$ the required equation is
+\[
+            G(h,z)=\sum c_{ij}h^{41i+1-j}z^i=0 .
+\]
+All exponents of $h$ are nonnegative and
+\[
+                 G(0,z)=37(z-30)^2(z-7)^2(z-5)^2 .
+\]
+For each root $r$ the check finds $\ord_h G(h,r)=42$ and $\ord_h G_z(h,r)\ge24$. Substitution $z=r+h^{21}w$ and division by $h^{42}$ give the following initial quadratics.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$r$&equation for $w$&residue degrees\\
+\midrule
+30&$37w^2+10=0$&1,1\\
+7&$23w^2+40=0$&1,1\\
+5&$4w^2+14=0$&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each root lifts uniquely in $h$. In particular $h$ is the local parameter on the separated branch, so $T=h^{41}z$ has order 41. Counting geometric points with ramification, including the finite one, gives
+\[
+                      1+6\cdot41=247 .
+\]
+The projection to $T$ has degree 247, so this accounts for the entire fiber. Counting the separate points over the two fields gives
+\[
+                         \boxed{(5,7)} .
+\]
+\boxline{The factor of 41 here is ramification in one fiber. It is distinct from the factor of 41 in the period of a differential, which comes from a nontrivial extension of two lines.}
+\pg{20\quad The fiber at infinity}
+The three supporting lines for $T$ infinite can be read from the exponents in $P$. The check in \file{boundary.py} uses the following local coordinates. The last column gives the degrees of nonzero factors on each edge, with multiplicity one unless indicated.
+\begin{center}
+\small\begin{tabular}{llll}
+\toprule
+maximum&parameter candidate&unit&degrees\\
+\midrule
+$i-j=54$&$1/T$&$TY$&$3,7$\\
+$2i-j=118$&$Y$&$TY^2$&$1,1,3,9,24,39$\\
+$i+j=305$&$1/T$&$Y/T$&$1,2$ (multiplicities $1,41$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substitute the parameter and unit, remove the least power of the parameter and set it to zero. For each simple factor Hensel's lemma gives one branch per root, with orders of $1/T$ equal to $1,2,1$ in the three charts.
+
+In the last chart, up to a constant and the unit monomial, the polynomial in $z=Y/T$ is
+\[
+                     (z+6)(z^2+40z+4)^{41}.
+\]
+The coefficient of $1/T$ is prime to the quadratic. Thus at the two multiple roots the transformed curve is already smooth, with order of $1/T$ equal to 41. The full degree is
+\[
+                10+2\cdot77+1+2\cdot41=247 .
+\]
+The three charts use different orders of $Y$ relative to $T$ so no branch is repeated. This gives $\boxed{(3,5)}$ at infinity.
+
+\hd{Two integer point counts}
+Adding all four disjoint parts gives
+\[
+       (39,1723)+(2,8)+(5,7)+(3,5)=\boxed{(49,1743)} .
+\]
+These are counts on the smooth model before reduction.
+\pg{21\quad What the point counts say}
+Let $N_n=\# X(\F_{41^n})$. Write the zeta function as
+\[
+       Z_X(t)=\frac{L_X(t)}{(1-t)(1-41t)},\quad L_X(0)=1 .
+\]
+The Hasse--Witt congruence in the Cartier convention gives
+\[
+      L_X(t)\equiv\det(I-t\car\mid U)
+               =\det(I-t\car\mid U_\infty)\pmod {41}.
+\]
+See \href{https://www.math.colostate.edu/~achter/math/hwcm0618.pdf\#page=7}{Achter and Howe, p.\,7}. Here the base field is prime, so no twisted matrix product is required. The nilpotent quotient has determinant one in this convention.
+
+Take $tZ_X'/Z_X=\sum_{n\ge1}N_nt^n$ over the integers and reduce. Since the denominator is a unit in the power series ring and each matrix determinant has constant term one, we obtain for all $n\ge1$
+\[
+             N_n\equiv1-\tr(\car^n\mid U_\infty)\pmod {41}.
+\]
+No division by $n$ after reduction occurs.
+
+\hd{Using only two traces}
+The first two power sums of $R$ are 34 and 21. Thus $N_1=49$, $N_2=1743$ agree modulo 41 with the contribution of $R$ alone. For the additional factors on page 16 the traces give
+\[
+                  a-b-c+d=0,\qquad a+b-c-d=0 .
+\]
+These are integer equalities, since the bounds put both left sides strictly between $-41$ and $41$. We have $a=c$ and $b=d$.
+
+\boxline{The first two counts alone allow three nontrivial possibilities. A residue in a degree-six field distinguishes them from the case $a=b=c=d=0$.}
+\continued{22}{The last two factors}{One residue removes both quadratic factors}
+At the degree-six place of page 18 set $h=T-t$, $A=h^{-2}A_\star$, $B_0=h^{-3}B_\star$. The series $A_\star$ is the inverse of the lifted $z$ there, and
+\[
+        B_\star=-h A_\star-2T(hA_\star'-2A_\star).
+\]
+Both have nonzero constant terms. The check in \file{residue.py} gives $\ddagJ=h^{-41}J_\star$ with $J_\star(0)\ne0$. Here is the precision check. Rescale $f,g$ by $h^{43},h^{44}$ and differentiate in $A_\star,B_\star$. Their determinant times $T^{41}$ equals $h^{82}\ddagJ$. All operations are integral in $h$ and its first nonzero term has index 41. The input precision 113 in the reverse equation loses $12+6\cdot6=48$ powers. The last root is simple and Newton lifting to precision 52 suffices.
+
+Take $\xi_{1,15,28}$ from page 12. Its order is $-42+41=-1$ and its residue is
+\[
+             y=t^{12}B_\star(0)^{14}/J_\star(0).
+\]
+The conjugate product for $y$ is
+\[
+       z^6+25z^5+15z^4+2z^3+40z^2+13z+24 .
+\]
+The element $y+y^{41^3}$ moves under 41st powering and $y-y^{41^3}$ moves under the square of Frobenius. The former detects $\Phi_3$ and the latter $\Phi_6$ for Frobenius of order six, hence also for its inverse.
+
+The residue of $\car\xi_{1,15,28}\in\mathcal W$ is that inverse applied to $y$. Both quadratic factors therefore occur in the residue image of $\mathcal W$, with neither available in its regular subspace. This proves $c=d=0$ and completes the upper bound.
+\continued{23}{The Hankel formula}{Recovering the regular part}
+We can now prove the formulas on pages 1 and 2. For a scalar sequence $v$ with least monic recurrence $g$ in forward shift $E$, the annihilator ideal is $(g)$. If $w$ divides $g$, then $w(E)v$ has annihilator $(g/w)$. Indeed $a(E)w(E)v=0$ if and only if $g$ divides $aw$. The argument needs no coprimality of the two factors.
+
+Use $v=s$, $g=H_{\rm sc}$ and $w=W_*$. Thus $y$ has least polynomial $R$, including its root 16. The other copy of that root was removed by the filter.
+
+\begin{lemma}
+For a sequence with least monic recurrence $R$ of degree $b$ valid from the start, the Hankel matrix $(y_{i+j})_{0\le i,j<b}$ is invertible.
+\end{lemma}
+If a nonzero column combination vanished, the same combination of shifts would have its first $b$ terms zero. Since it also satisfies $R$, it would vanish identically. This would give an annihilator of degree less than $b$.\hfill$\square$
+
+The first $b-1$ columns of $H_1$ are the last $b-1$ columns of $H_0$. Its last column is their full recurrence combination from $H_0$. Thus $M=H_0^{-1}H_1$ is a companion matrix for $R$. The upper bound just proved and page 21 give
+\[
+          L_X(t)\equiv t^{78}R(1/t)
+               =\frac{\det(H_0-tH_1)}{\det H_0}\pmod {41}.
+\]
+The similarity statement about geometric torsion follows on page 26.
+
+\boxline{One obtains a rational function, including the numerator at degrees divisible by 41. Integrating just a sequence of traces in characteristic 41 would leave an ambiguity at those degrees.}
+\pg{24\quad A formula without filtering}
+Use the unfiltered sequence $s_i$ and the same construction with matrices of size 131. Call the resulting endomorphism $M_0$. It has characteristic polynomial $H_{\rm sc}=R W_*$. In this case the point count is
+\[
+ \boxed{\quad
+  N_n\equiv-1-\tr(M_0^n)
+             +\sum_{\substack{d\in\{40,9,7\}\\ d\mid n}}d
+             -24^n\pmod{41}.\quad}
+\]
+In fact the $n$th power sum of the roots of $z^d-1$ is $d$ for $d\mid n$ and zero otherwise. The two divisions by $z-1$ subtract two. The last subtraction removes the factor missed by the scalar reading. The formula counts roots with multiplicity, even for a Jordan block.
+
+\hd{Checks on both readings}
+For the two sizes the determinants in $\FP$ are
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+size&first matrix&shifted matrix&digits used\\
+\midrule
+131&37&13&262\\
+78&19&6&209\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \file{pencil.py} verifies the shifted columns and recurrence column of both matrix identities. It checks the two formulas through degree 250 by Newton sums. The proof works for every positive degree. For example
+\[
+              N_{41}\equiv N_1\equiv8,\qquad
+              N_{205}\equiv N_5\equiv8 .
+\]
+These equalities modulo 41 are forced by Frobenius. Neither of them states that the corresponding integer point counts are equal.
+
+\boxline{Filtering reduces the number of input entries needed by this method. The assertion is a sufficient reconstruction procedure, with no claim that 209 is minimal.}
+\pg{25\quad The two least periods}
+Let $Q$ be the multiplicative order of $z$ in $\FP[z]/R$. Its exact value, written in three consecutive pieces, is
+\begin{center}
+\begin{tabular}{l}
+\texttt{129429797492610039398350478145}\\
+\texttt{080250710524075344994970695954}\\
+\texttt{7572434627715697323629746400}
+\end{tabular}
+\end{center}
+The certificate in \file{law.py} starts with the prime-to-41 period $D$ of \AR{14}. It checks $z^Q=1$ and $z^{Q/l}\ne1$ for each distinct prime $l$ dividing $Q$, using the primality certificates from that calculation. One obtains
+\[
+      \gcd(Q,2520)=840,\qquad D=\fold(Q,2520)=3Q .
+\]
+
+\begin{prop}
+The least period of the point counts modulo 41 is $Q$. The least period of the bracket digits $s_i$ is $123Q$.
+\end{prop}
+
+\smh{Proof}Write $N_n$ modulo 41 as 1 minus the sum of the $n$th powers of the 78 distinct roots of $R$. Each root is a unit. If a shift $l$ leaves all sufficiently late values fixed, subtracting gives a linear relation among the exponential sequences with coefficients $z_j^l-1$. The Vandermonde matrix is invertible, so all coefficients vanish. This is exactly $Q\mid l$.
+
+On the other hand $W_*$ has order $\fold(40,9,7)=2520$. Removing $z-24$ leaves primitive roots of order 40. The shared root 16 has multiplicity two in $R W_*$. Thus $R W_*$ divides $z^l-1$ precisely for multiples of $41D$.\hfill$\square$
+
+\boxline{The ratio is $3\cdot41$. The 3 comes from extra residue orders. The 41 comes from the repeated eigenvalue 16.}
+\continued{26}{Geometric torsion}{Frobenius on geometric 41-torsion}
+Let $J_X=\Pic^0(X)$, $\Geo$ the algebraic closure of $\FP$, and $\FFrob$ the arithmetic Frobenius, acting on points by 41st powers. We use geometric points throughout, with no assertion that the full 41-torsion group scheme is reduced.
+
+A Cartier-fixed rational differential over $\Geo$ is $df/f$ for a rational function $f$. For a proof using $(d/dx-g)^p$ see \AR{26}. In the regular case all orders of $f$ are divisible by 41. The map
+\[
+                df/f\ \longmapsto\
+          [\pdiv(f)/41]\in J_X[41](\Geo)
+\]
+is an equivariant isomorphism of $\FP$-spaces. The kernel is zero since a principal divisor on the right makes $f$ a constant times a 41st power. Conversely if $41D=\pdiv(f)$ then $df/f$ has no poles. Changing $D$ by a principal divisor leaves the differential unchanged.
+
+Every regular Cartier-fixed form belongs to $U_\infty\otimes\Geo$. In a rational basis there, with matrix $C$ of Cartier, the equation on column vectors is
+\[
+                              z^{(41)}=Cz .
+\]
+The derivative is $-C$, invertible. The 78 equations have $41^{78}$ distinct solutions by the degree theorem, since their homogenizations have no common point at infinity. Independent solutions over $\FP$ stay independent over $\Geo$. In a shortest relation normalize one coefficient to one, apply Frobenius and multiply by $C^{-1}$. Subtraction forces all coefficients into $\FP$.
+
+Thus Frobenius on geometric torsion has characteristic polynomial $R$. Its squarefreeness gives similarity over $\FP$ with the companion matrix of page 23. This proves both assertions on page 1.
+\pg{27\quad An explicit divisor over the fifth extension}
+Use the degree-40 factor of $P(T,0)$ on \AR{22}. Let $P_0$ be a geometric point on this orbit, and put $P_j=\FFrob^jP_0$. Set
+\[
+  (d_0,d_1,d_2,d_3,d_4)=(1,-23,-4,10,16),\qquad
+  D_*=\sum_{j=0}^{39} d_{j\bmod5} P_j .
+\]
+The five coefficients sum to zero and $d_j\equiv16^{-j}$ for $0\le j<5$. Thus $D_*$ has degree zero and is defined over $\F_{41^5}$. Moreover
+\[
+                 (1+\FFrob+\cdots+\FFrob^4)D_*=0.
+\]
+Changing the initial geometric point conjugates the divisor.
+
+\hd{From a residue to the divisor}
+Let $w$ be the projection of $\omega$ to the generalized eigenspace for 16 in $V$. Put $v=(\car/16-1)w$. By the double factor on page 7,
+\[
+             v\ne0,\qquad \car v=16v,\qquad
+             \car w=16(w+v).
+\]
+The residues give just one copy of $z-16$, so $v$ is regular and $w$ has nonzero residue. The only contributing orbit is the above one, since 16 has order five and the other orbit degrees are prime to five. Write $r=\res_{P_0} w$. Then $r\ne0$ and $r^{41}=16^{-1}r$, by the inverse Frobenius action.
+
+Take $c=r^{-1}$. Thus $c^{41}=16c$, and $cv$ is Cartier-fixed, defining a nonzero class $P_v$ with $\FFrob P_v=16P_v$. The residue of $cw$ at $P_j$ equals $cr^{41^j}=16^{-j}$.
+
+\boxline{The integral coefficients of $D_*$ were chosen to have zero sum while preserving every logarithmic residue.}
+\pg{28\quad The obstruction to dividing by 41}
+Choose $d$ with $d^{41}-d=1$ in $\Geo$. As in \AR{28},
+\[
+             \eta=c(w+dv),\qquad
+             \car\eta=\eta,\qquad
+             \FFrob^5\eta-\eta=5cv .
+\]
+Indeed the coefficient vector of $\eta$ in the basis $w,v$ has 41st powers $(16c,16c(d+1))$. Hence $\eta=df/f$ for a rational function over $\Geo$. Its residues at all points agree with the coefficients of $D_*$ modulo 41. Put
+\[
+               D'=\frac{\pdiv(f)-D_*}{41}.
+\]
+This is an integral divisor of degree zero. By the equivariant correspondence on page 26 applied to the ratio $\FFrob^5(f)/f$,
+\[
+           (\FFrob^5-1)[D']=5P_v\ne0,
+                        \qquad 41[D']=-[D_*] .
+\]
+
+\begin{theorem}
+The class $[D_*]$ does not belong to $41 J_X(\F_{41^5})$.
+\end{theorem}
+
+\smh{Proof}If a rational division point existed, one could add a geometric 41-torsion point $T_0$ to $[D']$ to make it fixed by $\FFrob^5$. This would give
+\[
+                        (\FFrob^5-1)T_0=-5P_v .
+\]
+But $\FFrob$ acts semisimply by page 26. The image of $\FFrob^5-1$ on this torsion space meets its kernel only at zero and $P_v$ is in the kernel. This is a contradiction.\hfill$\square$
+
+\boxline{The conclusion concerns the entire Jacobian. Knowing the double factor in the original cyclic space alone would leave open the possibility of a compensating point outside that space.}
+\pg{29\quad A single compatible eigenvalue}
+Write $G_n=J_X[41^n](\Geo)$ and $G=\bigcup_n G_n$. Multiplication by 41 is surjective on the geometric Jacobian. In particular it maps $G_{n+1}$ onto $G_n$ with kernel $G_1$. Lifting a basis of $G_1$ compatibly gives
+\[
+          G_n\simeq(\zz/41^n)^{78},\qquad
+          T_{41}=\varprojlim G_n\simeq\kkp^{78}.
+\]
+Indeed applying $41^{n-1}$ first excludes any relation with a unit coefficient. Induction and the orders of the groups give the assertion. The transition maps on the compatible bases are reduction.
+
+The characteristic polynomial of $\FFrob$ on $T_{41}$ reduces to $R$. Since $\gcd(R,z^5-1)=z-16$ with this factor simple, Hensel lifting and the coprime factor decomposition give a rank-one direct summand on which $\FFrob$ acts by a unit
+\[
+                         \alpha\equiv16\pmod {41}.
+\]
+On the complementary summand $\FFrob^5-1$ is an isomorphism modulo 41 and hence at every level. The same splitting applies to $G$, whose rank-one summand is a copy of $\Q_{41}/\kkp$.
+
+\hd{The order over the fifth extension}
+Put $t_0=\nuu(\alpha^5-1)$. We have $1\le t_0<\infty$, since otherwise $J_X(\F_{41^5})$ would be infinite. The subgroup of 41-power order over $\F_{41^5}$ is cyclic of order $41^{t_0}$. The projection of $[D_*]$ generates this subgroup by page 28. Indeed multiplication by 41 is invertible on the prime-to-41 part.
+
+\boxline{Nothing in the argument so far sets $t_0=1$. Its precise value will cancel from the division criterion.}
+\continued{30}{The division criterion}{Exact degrees for all divisions}
+\begin{theorem}
+For every positive integer $q$ one has
+\[
+  \boxed{\quad
+  \max\{h\ge0:[D_*]\in41^hJ_X(\F_{41^{5q}})\}
+                   =\nuu(q) .\quad}
+\]
+In particular the least absolute extension degree admitting a $41^h$-division of this class is $5\cdot41^h$.
+\end{theorem}
+
+\smh{Proof}On the rank-one component of page 29 the subgroup fixed by $\FFrob^{5q}$ is cyclic of order
+\[
+                     41^{t_0+\nuu(q)}.
+\]
+This follows by expanding $(\alpha^5)^q-1$. A power prime to 41 preserves the valuation of $\alpha^5-1$, and raising to the 41st power increases it by exactly one. The component of $[D_*]$ has order $41^{t_0}$, hence exact divisibility $\nuu(q)$ in this cyclic group.
+
+Other summands can acquire new rational points over the larger field but the component of $[D_*]$ there is zero. On the prime-to-41 part division is always possible. These facts give the asserted maximum.
+
+If a division is defined over a field of degree $n$, so is $[D_*]$. Its 41-primary component is nonzero and has Frobenius orbit of length five since the reduction of $\alpha$ has order five and $\FFrob^5$ already fixes it. Thus $5\mid n$. Taking $n=5q$ proves the least-degree assertion.\hfill$\square$
+
+\boxline{The first three absolute degrees, for $h=0,1,2$, are $5$, $205$ and $8405$. These are degrees for division of the divisor class. They refer neither to extraction of roots of a chosen function nor to the field of every division point.}
+\continued{31}{After arbitrary base change}{How large must a geometric factor be?}
+A rank computation over the prime field gives more than a test for elliptic factors defined over that field. The orders of certain ratios in the residue fields put constraints on all finite extensions at once.
+
+\begin{theorem}
+Over $\Geo$ the Jacobian $J_X$ has an absolutely simple isogeny factor of 41-rank at least 31, occurring with multiplicity one. No ordinary elliptic curve, ordinary abelian surface or ordinary abelian threefold is an isogeny factor, even after base change.
+\end{theorem}
+
+The result says nothing about supersingular elliptic factors. We prove a dimension bound also for the possible multiplicities of nonordinary factors with positive 41-rank.
+
+\hd{Conventions and standard inputs}
+Write $g_X$ for the genus. Pages 12 and 15 give $g_X\le3512$. Let $\Pi$ be the multiset of $2g_X$ reciprocal roots of the \emph{integral} zeta numerator. These are Frobenius eigenvalues of $J_X$, algebraic integers of complex absolute value $\sqrt{41}$. Fix an embedding into $\overline{\Q}_{41}$. Call a member a unit if its 41-adic valuation is zero.
+
+By page 23 there are exactly 78 units, all simple and reducing bijectively to the roots of $R$. By Hensel lifting they belong to unramified extensions. For any degree $n$ the new multiset is $(\pi^n)_{\pi\in\Pi}$. The number of units, counted with multiplicity, is the 41-rank. The multisets add under products and are invariant under isogenies.
+
+\boxline{We use the usual theory of Weil polynomials and Newton polygons. See \href{https://arxiv.org/pdf/2003.05380\#page=7}{Dupuy, Kedlaya, Roe and Vincent, Sections 2.3--2.4}.}
+\pg{32\quad A bound for ratios of eigenvalues}
+If two distinct units $\pi,\pi'$ have the same $n$th power then their ratio is a root of unity. Its order $t$ is the order of the ratio of their reductions. Indeed the units are unramified, and the principal units of an unramified extension at this odd prime have no torsion, by binomial expansion.
+
+\begin{lemma}
+Suppose $\pi^n=(\pi')^n$ and exactly $k$ distinct members of $\Pi$ have this common $n$th power. Then
+\[
+                    \varphi(t)\le 2g_X(k-1),
+                    \qquad k\le78 .
+\]
+The same estimate holds with $g_X$ replaced by the dimension of an abelian factor over $\FP$ if both roots and the fiber being counted are taken in that factor.
+\end{lemma}
+\smh{Proof}All members of the fiber are units. Every rational conjugate of $\pi/\pi'$ is represented by an ordered pair of eigenvalues with equal $n$th powers. Galois transport preserves the size of this fiber. For each of at most $2g_X$ possible first entries there are at most $k-1$ second entries. The number of conjugates of a primitive $t$th root is $\varphi(t)$.\hfill$\square$
+
+\hd{Testing a whole residue orbit}
+Given a root of $R$ of degree $d$ and multiplicative order $a$, the orders of the ratios to its other Frobenius conjugates are
+\[
+                      t_j=\frac{a}{\gcd(a,41^j-1)},
+                                 \qquad 1\le j<d .
+\]
+Use these integer orders before taking any powers on the curve. For all $n$ the bound on the right in the lemma is at most
+\[
+                           7024\cdot77=540848 .
+\]
+A totient above the bound rules out that pair for every extension simultaneously.
+\pg{33\quad The eight residue orbits}
+The table gives the minimum over the nontrivial internal ratios in each orbit. The verification in \file{factors.py} uses the exact orders from a prime factorization certificate and the formula on page 32.
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+orbit&degree&minimum $\varphi(t_j)$\\
+\midrule
+0&1&no pair\\
+1&4&812\\
+2&4&812\\
+3&5&2317120\\
+4&10&29592000\\
+5&10&2959200\\
+6&13&$>10^{18}$\\
+7&31&$>10^{45}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every degree at least five the conjugates stay distinct after every positive power. Each orbit is transitive under local Frobenius and remains of full size. Two different orbits of unequal degrees cannot then meet after taking powers if the larger orbit has degree at least five.
+
+For the two ten-element orbits the smallest cross value is $171420537600000$. It suffices to express one root of the second factor in the field of the first and run through all ten relative positions. The same procedure for the quartics gives the three possibilities
+\[
+       (t,\varphi(t))=(50460,12992),\ (88305,38976),
+                                     \ (176610,38976).
+\]
+For ratios with 16 the quartics give totients $623616,311808$. Only the linear root and the two quartics could now lie in a fiber containing 16, hence $k\le9$. Both values exceed $7024\cdot8$.
+
+\boxline{Consequently any two distinct unit eigenvalues that become equal at a common positive power must both come from the two quartic orbits. The computation does not assert any such equality.}
+\pg{34\quad The 31-dimensional lower bound}
+Take a finite extension over which a decomposition up to isogeny into absolutely simple factors is defined. Such an extension exists since the varieties and the isogeny use finitely many algebraic coefficients. Write $n$ for the extension degree. All factors have rational integer Weil polynomials.
+
+Consider one eigenvalue $\pi$ lifting a root in orbit 7. Its 31 local Frobenius conjugates have distinct $n$th powers and remain a single orbit. In particular the irreducible polynomial of $\pi^n$ over $\Q$ has at least 31 distinct roots that are units. Any factor whose polynomial contains $\pi^n$ must contain all 31.
+
+Page 33 also excludes equality of $\pi^n$ with any other eigenvalue raised to this power. Any such eigenvalue would have to be a unit. Thus the absolutely simple factor carrying $\pi^n$ occurs exactly once and has 41-rank at least 31. Its dimension is at least its 41-rank.
+
+\hd{What happens to the other large orbits?}
+Each of orbits $3,4,5,6,7$ individually gives a bound of its own degree on the rank of a factor containing it. Each belongs to a multiplicity-one factor over the algebraic closure. The linear direction 16 also belongs to a multiplicity-one factor. These factors may coincide. We cannot count the number of simple factors by counting irreducible polynomials over the residue field.
+
+\boxline{The lower bound 31 is obtained using the mod-41 numerator and a genus upper bound. In general an irreducible residue factor of degree 31 alone would give a bound over the original field only. The ratio test is what lets the bound survive arbitrary extensions.}
+\pg{35\quad A bound for repeated factors}
+Let $B_1$ be an absolutely simple geometric factor of dimension $d$ and positive 41-rank. Write $Y$ for its full isotypic part in $J_X$. It is the sum of images of all maps from $B_1$ to the geometric Jacobian. This sum descends to $\FP$. In fact a conjugate of $B_1$ by Frobenius is isogenous to $B_1$ by relative Frobenius. Thus the sum is Frobenius stable, and a stable closed subscheme over a finite extension descends by Galois descent.
+
+Over a sufficiently large extension of degree $n$, $Y$ is isogenous to $B_1^b$ for its multiplicity $b$. The Weil polynomial of $B_1$ there is $h^e$ with $h$ irreducible over $\Q$. Put $l=be$. Thus
+\[
+                    2bd=l\deg h,\qquad \deg h\le2d .
+\]
+For each unit root of $h$ there are exactly $l$ distinct units in the base-field spectrum of $Y$ with that $n$th power, since those base-field units are simple. These roots form a fiber in the sense of page 32.
+
+If $l>1$, all units of $Y$ must come from the two quartics on page 33. They form a union of entire orbits since $Y$ descends. Their total number is four or eight. Thus $l=2,4$ or $8$.
+
+\hd{Counting conjugates one fiber at a time}
+If one unit fiber has $a_t$ ordered pairs with ratio of order $t$, then
+\[
+                        \varphi(t)\le a_t\deg h\qquad(a_t>0).
+\]
+Indeed all fibers over roots of $h$ are conjugate, so the same count holds for every one, including the nonunit fibers. Together they must account for every conjugate of the chosen ratio.
+\pg{36\quad A dimension gap at 406}
+For $l=8$ the fiber uses both quartics. Exactly eight ordered pairs have ratio of order $176610$. The four relative positions across the two orbits have orders $50460,88305,50460,176610$ in a suitable numbering. Each position gives four pairs, and reversing the orientation doubles the count. There are no internal pairs of this order. The last bound on page 35 would give
+\[
+                  38976\le 8\deg h\le 8(7024/8),
+\]
+a contradiction.
+
+For $l=4$ either a fiber uses both quartics, giving a cross ratio with totient at least 12992, or it contains a full quartic orbit. In the second case adjacent conjugates give an order of $70644$ or $23548$, with totient at least 9744. Since $a_t\le12$, both cases imply $\deg h\ge812$.
+
+For $l=2$ the ratio gives $\varphi(t)\ge9744$ unless $t=1682$. In this last case put $K=\Q(\pi^n)$ at a unit fiber. Its absolute Galois group permutes the two entries, fixing $\zeta+\zeta^{-1}$ for their ratio $\zeta$. Thus $K$ contains the maximal real cyclotomic subfield of degree $812/2=406$. It is strictly larger, since a real Weil number of absolute value $41^{n/2}$ cannot be a 41-adic unit. Again $\deg h\ge812$.
+
+\begin{cor}
+Any absolutely simple geometric factor of positive 41-rank and dimension below 406 occurs once and descends up to isogeny to $\FP$. Its rank is a subset sum of $1,4,4,5,10,10,13,31$.
+\end{cor}
+Indeed $l>1$ forces $2d\ge812$. For $l=1$ we have $b=e=1$ and the descended $Y$ is itself the required model. The subset sum statement comes from the unit orbits.
+\pg{37\quad Elliptic curves and a surface test}
+For an ordinary factor the 41-rank equals the dimension. This dimension is at most 78. By page 36 every absolutely simple ordinary factor descends up to isogeny to the prime field, with its dimension a subset sum of the eight degrees. Dimensions two and three are impossible. The remaining case below four would be an ordinary elliptic curve with its unit eigenvalue reducing to 16.
+
+Its integral trace must then be congruent to 16. The other root has positive 41-adic valuation. Every such trace has absolute value at least 16, but
+\[
+                               16>2\sqrt{41}.
+\]
+This excludes the elliptic case. An arbitrary ordinary factor of dimension at most three would have an ordinary simple constituent of at most that dimension, so none exists. This proves the theorem on page 31.
+
+\hd{A necessary condition in dimension two}
+An absolutely simple abelian surface with positive 41-rank would therefore have rank one. For the descended model write its polynomial
+\[
+                 z^4-a z^3+b z^2-41a z+41^2 .
+\]
+Necessarily $a\equiv16$, $b\equiv0\bmod41$. Its two real traces $x_1,x_2$ satisfy $x_1+x_2=a$, $x_1 x_2=b-82$ and $|x_i|\le2\sqrt{41}$. In particular
+\[
+             a^2\ge4(b-82),\quad b+82\ge2\sqrt{41}|a|.
+\]
+Enumerating $|a|\le25,\ |b|\le246$ under these restrictions gives the single pair
+\[
+                             (a,b)=(16,123).
+\]
+The check in \file{factors.py} uses squared integer inequalities. This is a test for a possible factor. Its occurrence remains undecided.
+\continued{38}{Elliptic comparison}{What survives of the CM interpretation?}
+At $p=41$ the two time-equation quantities that entered the original CM comparison were a parameter $h$ and an auxiliary slope $\lambda$. The \old{sections/sections.pdf\#page=40}{three special values of $h^2$} are $10,15,32$. For the conjugate pair with $h^2=15$ and $\Omega^2=3$ one has, for a compatible sign,
+\[
+              h=13\Omega,\qquad \lambda=2\Omega,\qquad
+              \frac{\lambda}{h}=-3,\qquad
+              \frac{j_h}{2}=1+h^2=16
+\]
+in characteristic 41. This is the pair labelled by discriminant $-67$ in \by{8}. The elliptic curve used in this comparison is
+\[
+                         y^2=4x^3-x/3+h .
+\]
+Its Hasse invariant vanishes at the indicated pair. Thus the label 16 obtained from $j_h/2$ is not a unit Frobenius eigenvalue of this elliptic curve.
+
+\hd{Three separate conclusions}
+\begin{enumerate}
+ \item For the original quadratic grid the depth-three coefficient is recovered from the variation of an elliptic $j$-invariant at 1728. See \old{tenth/bridge.md}{the inverse-function criterion}.
+ \item In the Hamiltonian reduction at 41 the value 16 labels both a residue line and a regular differential. Their extension is detected on $J_X$ by the divisor of page 27.
+ \item The regular line cannot be explained by the occurrence of an ordinary elliptic factor, even after arbitrary finite extension. Page 37 applies to all ordinary elliptic curves.
+\end{enumerate}
+\boxline{The 41-rank calculation cannot detect a supersingular factor. It gives no exclusion of that possibility and no identification of the full Jacobian with a CM variety.}
+\continued{39}{Two comparisons}{The same rank test at 17 and 29}
+For the time equation at 17 and 29 we run the construction on pages 9--16 on the component selected by $A(0)=1$. For this upper bound it suffices that the two equations have no common factor on the torus and that the selected branch is generically simple. The Jacobian computation on page 10 works unchanged for both primes.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+prime &17&29&41\\
+\midrule
+selected facet normals&15&14&14\\
+admitted triples&180&1162&3512\\
+weight bound&32&56&80\\
+last section index tested&1013&4629&12613\\
+image rank&13&46&97\\
+degree of minimal polynomial&8&41&84\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the last index is $\lfloor(p+2)(p+3)e/12\rfloor$. The short matrix pivots end at indices 13, 46 and 97. Each first image has invertible Cartier matrix. The verification includes a direct matrix evaluation of each proposed annihilator.
+
+For $p=17,29$ all irreducible factors of the minimal polynomial of that image have exponent at most two. Thus on the stable regular space the prime-to-$p$ part of a period, multiplied by $p$, always suffices. At 41 every factor on the image is simple. The exponent two found on the cyclic space at 41 is possible because that space includes a differential with residues.
+
+\boxline{The ranks 13 and 46 here are upper bounds for the corresponding geometric $p$-ranks. We used a separate pole and point analysis at 41 to pass from 97 to the exact answer 78.}
+\pg{40\quad Reproducing the finite checks}
+In this directory run the three programs
+\begin{center}
+\file{python -B pencil.py}\qquad\file{python -B law.py}\\
+\file{python -B factors.py}
+\end{center}
+using the standard library in Python 3.10 or newer. They read the saved physical data and polynomial routines in the adjacent \file{sections} directory. The first gives all 209 bracket digits and both determinant pairs. The second verifies the order $Q$ and the two trace equations. The third checks the eight irreducible factors, the internal and mixed ratio orders, and the surface restriction.
+
+\hd{The larger calculations}
+With \file{python-flint} installed, run
+\begin{center}
+\file{python -B points.py}\qquad\file{python -B boundary.py}\\
+\file{python -B residue.py}\qquad\file{python -B invariant.py}
+\end{center}
+These use exact arithmetic throughout. The first two enumerate the finite chart and check the branch expansions of the boundary. The third works in the degree-six residue field. It reports the product over conjugates so that its output is independent of the chosen root. The last uses fast polynomial arithmetic to calculate every row on pages 15 and 39. Use \file{invariant.py 41} to restrict to 41.
+
+\hd{One command}
+From the directory containing the main \file{check.py}, use
+\begin{center}
+          \file{python -B check.py --jacobian-full}
+\end{center}
+to compare all seven outputs, or \file{--jacobian} for the first three. Keep assertions enabled. The separate \old{sections/README.md}{reconstruction procedure for the input series} includes the costlier integer convolutions needed to rebuild those data from scratch.
+\pg{41\quad Sources and proof dependencies}
+\smh{Curve and differential}
+The cyclic calculation, its coefficient normalization and the local residue tests are from \aacite. For the generic degree use \bx{33}. The \old{seventeenth/cartier.md}{finite section criterion} explains the local degree bound used on page 14.
+
+\smh{Adjunction}
+For the fan refinement use Cox, Little and Schenck, \emph{Toric Varieties}, Theorem 11.1.9, a construction by star subdivisions. The lattice construction applies over our split base. The vanishing is \href{https://arxiv.org/pdf/math/0610165\#page=12}{Fujino, Theorem 4.1}. For regular immersions and finite duality see the Stacks Project,
+\href{https://stacks.math.columbia.edu/tag/0BR0}{Tag 0BR0} and
+\href{https://stacks.math.columbia.edu/tag/0AU3}{Tag 0AU3, item 6}. On canonical modules the finite trace evaluates a homomorphism at 1.
+
+\smh{Cartier}
+For the intrinsic Cartier map and logarithmic forms see \href{https://math.uchicago.edu/~emerton/prismatic/Deligne-Illusie.pdf\#page=21}{Deligne and Illusie}. For the curve conventions see \href{https://arxiv.org/pdf/1604.08241\#page=11}{Bridy, Proposition 3.7}. The zeta congruence is quoted on page 21 from \href{https://www.math.colostate.edu/~achter/math/hwcm0618.pdf\#page=7}{Achter and Howe}.
+
+\smh{Jacobians and Weil polynomials}
+For the Picard variety and surjectivity of multiplication see the Stacks Project,
+\href{https://stacks.math.columbia.edu/tag/0B9R}{Tag 0B9R} and
+\href{https://stacks.math.columbia.edu/tag/0BF9}{Proposition 39.9.11}. For isogeny decomposition and the Weil polynomial background see
+\href{https://www.jmilne.org/math/CourseNotes/AV.pdf}{Milne, \emph{Abelian Varieties}} and \href{https://arxiv.org/abs/2003.05380}{Dupuy, Kedlaya, Roe and Vincent, Section 2}. These general results are inputs. The selected differential, the certificates and the ratio estimates are specific to the time equation.
+\pg{42\quad Contributions and limits}
+\cred
+
+\hd{Four questions proposed by Yuta Shibahara}
+\begin{enumerate}
+ \item Does the value $L_3=1728$ come from the elliptic $j$-invariant and complex multiplication?
+ \item Is $(x-1)(x-3)(x-4)$ related to elliptic curves and to the mean-field self-consistency equation for the Ising model?
+ \item Can the cubic difference $-6912$ be explained using both adjacent curves, leading to a modular expression for $L_4,L_5$ and then general $L_r$?
+ \item Does the observed exception $m_{41}=2$, among values $m_p=1$ in the original calculation, reflect an imaginary quadratic field?
+\end{enumerate}
+Shibahara also proposed the use of orthogonality, extraction of a standard basis, and the comparison with quantum perturbation theory. The derivations, computational tests and exposition in this paper form part of the joint work by Shibahara and AI. The fourth question is recorded with the scope of the original data.
+
+\hd{What remains open}
+We have recovered the numerator modulo 41 and located a divisor obstruction. We have not determined the integral numerator or the exact geometric decomposition. The minimum extension degree for division of a class is independent of the still unspecified order of the 41-part of that class over the fifth extension.
+
+The original single-bracket nonvanishing question at every positive integer remains open. Our input is a rational pairing from a specified motivic lift. There is no claim of independence of real periods, experimental detection, or diagonalization of the corresponding large spin systems.
+
+\boxline{This is an unreviewed mathematical draft with computer-assisted finite proofs. The proofs have not been formalized in a proof assistant.}
+\end{document}

@@ -25,6 +25,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[曲線の点数とヤコビアン](core/finite/jacobian/README.md)は `python -B check.py --jacobian` で 3 本を照合します。`--jacobian-full` では python-flint による 4 本を加え、全 7 本を実行します。隣の sections に保存した入力を使います。
+
 [素数べきの周期と 9 素数での補間](core/finite/sections/README.md)は `python -B check.py --sections` で 6 本を照合します。`--sections-full` では python-flint を使った 2 本を加えます。C++17 と GMP による大きな証明書の再構築方法は[個別の手順](core/finite/sections/README.md)を参照してください。
 
 [四つの楕円曲線と反復括弧](core/finite/marked/README.md)は `python -B check.py --marked` で環類、写像、位数、テータ級数、係数、根、分布、条件別の判別、前向きの独立計算の 9 本を照合します。Python 3.10 以降の標準ライブラリを使います。
