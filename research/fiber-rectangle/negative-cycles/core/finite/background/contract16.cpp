@@ -44,7 +44,7 @@ struct Distinct{
 int main(int argc,char **argv){
     assert(argc==4);
     int h=stoi(argv[1]),N=stoi(argv[2]),K=stoi(argv[3]);
-    assert(N%2==1 && 2<=h && h%2==0 && h<=18 && N>2*h && N>=(1<<(h-1)) && N<=1000000 && K>=1 && K<=20 && 2*K<=N);
+    assert(2<=h && h%2==0 && h<=18 && N>2*h && N>=(1<<(h-1)) && N<=1000000 && K>=1 && K<=20 && 2*K<=N);
     vector<P> list={{}};
     map<P,int> ids={{{},0}};
     vector<vector<Step>> steps(K+1);
@@ -106,7 +106,7 @@ int main(int argc,char **argv){
         Z excess=0;
         for(int t=1;t<N;t++)
             excess+=(sums[t][k]-sums[t-1][k])*sums[N-t][k];
-        // Fold the convolution for odd N=2m+1. Keep all weights nonnegative.
+        // Fold the convolution for N=2m or 2m+1. Keep all weights nonnegative.
         int m=N/2;
         #pragma omp parallel
         {
@@ -117,7 +117,10 @@ int main(int argc,char **argv){
                 for(int i=0;i<w;i++){
                     z=g[N-t][l+i]-g[N-t-1][l+i];
                     z*=2;
-                    if(t==m)z+=g[m][l+i];
+                    if(t==m){
+                        if(N%2==0) z=0;
+                        z+=g[m][l+i];
+                    }
                     if(z==0)continue;
                     for(int j=0;j<w;j++)
                         mpz_addmul(local[addr[i*w+j]].get_mpz_t(),z.get_mpz_t(),g[t][l+j].get_mpz_t());

@@ -1,12 +1,15 @@
-"""Exact interval postprocessing for h=16, N=32769. Python 3.10+."""
+"""Exact interval postprocessing for h=16, N=32768 or 32769. Python 3.10+."""
 from fractions import Fraction as Q
 from itertools import accumulate
 from math import comb, factorial, prod
 from pathlib import Path
+import sys
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
-h, N, K, bits = 16, 32769, 18, 416
+h, N, K, bits = 16, int(sys.argv[1]) if len(sys.argv)>1 else 32769, 18, 416
+assert N in (32768,32769)
+multiplier=1 if N%2 else 2
 rho = Q(1, 25)
 db = 2**15 * factorial(15) * factorial(7)
 print("h, N, spins, Delta b_24", h, N, h+N, db)
@@ -35,7 +38,7 @@ for parity in [0, 1]:
     assert M1/(5*(2*K+1)) + 2*M2/(2*K+1) + 2*U**2 < rho
     print("+-"[parity], "M1 M2 U", M1, M2, U)
 
-head, *rows = Path(__file__).with_name("coefficients.txt").read_text().splitlines()
+head, *rows = Path(__file__).with_name("coefficients.txt" if N%2 else "coefficients_even.txt").read_text().splitlines()
 assert head == f"input {h} {N} {K} {bits}" and len(rows) == K
 lo, hi = [Q(1),Q(1)], [Q(1),Q(1)]
 for k,row in enumerate(rows,1):
@@ -65,14 +68,14 @@ for a in [0,1]:
     show("F"+"+-"[a], lo[a], hi[a], 70)
 d0, d1 = lo[0]-hi[1], hi[0]-lo[1]
 assert 0 < d0 < d1 and d1-d0 < Q(28,10**74)
-show("Delta gamma / A_N", d0, d1, 16, -56)
+show("Delta gamma / A_N", multiplier*d0, multiplier*d1, 16, -56 if N%2 else -55)
 p0, p1 = d0/hi[1], d1/lo[1]
 show("percent", 100*p0, 100*p1, 16, -54)
 r0 = 2*N**h*d0/(db*(lo[0]+hi[1]))
 r1 = 2*N**h*d1/(db*(hi[0]+lo[1]))
 show("Rhat", r0, r1, 18)
 factor = Q(factorial(7),h)*prod(Q(N+2*j-h-1,N) for j in range(h+1))
-show("X", factor*r0, factor*r1, 16)
+if N%2: show("X", factor*r0, factor*r1, 16)
 scale = Q(N**h,2**17*factorial(15))
 Y0, Y1 = scale*p0/(1+p0), scale*p1
 show("Y", Y0, Y1, 16)
@@ -111,5 +114,29 @@ show("Y - zeta(16)", a0, a1, 12, -4)
 show("Y - zeta(16) - 8*beta8/N", e0, e1, 10, -7)
 show("error reduction factor", a0/e1, a1/e0, 7)
 print("Exact rational lower and upper endpoints for Delta gamma / A_N")
-print(d0)
-print(d1)
+print(multiplier*d0)
+print(multiplier*d1)
+
+# Direct subset recurrence as an independent test of both folds.
+if len(sys.argv)>2:
+    n=9 if N%2 else 10
+    file=Path(sys.argv[2])
+    hdr,*test=file.read_text().splitlines()
+    assert hdr==f"input 4 {n} 4 416" and len(test)==4
+    for parity in [0,1]:
+        q=[0]*(n-8)
+        for j in range(parity,5,2):
+            q += [4-2*j]*comb(4,j)
+        dp=[[Q(1)]+[Q(0)]*8]
+        for m in range(1,1<<n):
+            ix=[i for i in range(n) if (m>>i)&1]
+            t=len(ix)
+            row=[sum(dp[m^(1<<i)][j] for i in ix)/t for j in range(9)]
+            if t<n:
+                u=Q(sum(q[i] for i in ix),t*(n-t))
+                for j in range(1,9):row[j]+=row[j-1]*u
+            dp.append(row)
+        for row in test:
+            j,d,x,e,y,f=map(int,row.split())
+            v,w=[(x,e),(y,f)][parity]
+            assert abs(dp[-1][j]*d-v)<=w
