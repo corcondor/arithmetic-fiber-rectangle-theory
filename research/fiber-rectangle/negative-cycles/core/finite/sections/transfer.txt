@@ -1,0 +1,16 @@
+D 3882893924778301181950514344352407521315722260349849120878642717303883147091970889239200
+H [33, 5, 12, 30] lambda/h [39, 2, 15, 25] columns h^2, ratio, j, Euler
+  (10, 32, 28, 1)
+  (15, 38, 32, 40)
+  (32, 26, 3, 1)
+  multiplicity two, degree 215 values 11 33 inverse [38, 37]
+  multiplicity two, degree 251 values 6 19 inverse [20, 12]
+  multiplicity two, degree 132 values 38 15 inverse [40, 12]
+phase 13 CM pair in units of Omega 13 2 normalized slopes 21 19 11
+lambda squared 12
+first-coordinate difference in S 8 first-coordinate difference in the crossing 36
+crossing difference frequencies [2, 20, 32, 33, 36]
+candidate p, z, t, Euler 41 10 35 40
+candidate p, z, t, Euler 41 16 15 40
+candidate p, z, t, Euler 131 61 15 1
+candidate p, z, t, Euler 244209221 37531978 37699554 1

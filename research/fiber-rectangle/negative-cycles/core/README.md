@@ -6,6 +6,7 @@
 
 | 読みたいところ | 英文原稿 | ソース |
 | --- | --- | --- |
+| [トンネル分裂と 41 個の余り](finite/sections/README.md) | [カルティエ作用と素数べき](finite/sections/sections.pdf) | [TeX](finite/sections/sections.tex) |
 | [四つの楕円曲線と反復括弧](finite/marked/README.md) | [素数上の分布と判別](finite/marked/marked.pdf) | [TeX](finite/marked/marked.tex) |
 | [三つの CM 作用](finite/trace41/README.md) | [極のエネルギーと傾き](finite/trace41/trace41.pdf) | [TeX](finite/trace41/trace41.tex) |
 | [六つの極と 41](finite/branches/README.md) | [共役な二つの極と反復括弧](finite/branches/branches.pdf) | [TeX](finite/branches/branches.tex) |

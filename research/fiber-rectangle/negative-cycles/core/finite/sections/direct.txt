@@ -1,0 +1,36 @@
+p 11 a 1 S in the original x coordinate [0]
+p 11 a 2 S in the original x coordinate [10]
+p 11 a 3 S in the original x coordinate [5]
+  equation checked through degree 1332
+p 13 a 1 S in the original x coordinate [4]
+p 13 a 2 S in the original x coordinate [7]
+p 13 a 3 S in the original x coordinate [2]
+  equation checked through degree 2198
+p 17 a 1 S in the original x coordinate [1]
+p 17 a 2 S in the original x coordinate [13]
+p 17 a 3 S in the original x coordinate [15]
+  equation checked through degree 4914
+p 19 a 1 S in the original x coordinate [5]
+p 19 a 2 S in the original x coordinate [16]
+p 19 a 3 S in the original x coordinate [5]
+  equation checked through degree 6860
+p 23 a 1 S in the original x coordinate [0]
+p 23 a 2 S in the original x coordinate [16]
+p 23 a 3 S in the original x coordinate [6]
+  equation checked through degree 12168
+p 29 a 1 S in the original x coordinate [26]
+p 29 a 2 S in the original x coordinate [6]
+p 29 a 3 S in the original x coordinate [19]
+  equation checked through degree 24390
+p 31 a 1 S in the original x coordinate [16]
+p 31 a 2 S in the original x coordinate [26]
+p 31 a 3 S in the original x coordinate [16]
+  equation checked through degree 29792
+p 41 a 1 S in the original x coordinate [34, 34, 15]
+p 41 a 2 S in the original x coordinate [2, 11, 31]
+p 41 a 3 S in the original x coordinate [0, 40, 38]
+  equation checked through degree 206764
+p 43 a 1 S in the original x coordinate [8]
+p 43 a 2 S in the original x coordinate [20]
+p 43 a 3 S in the original x coordinate [4]
+  equation checked through degree 79508

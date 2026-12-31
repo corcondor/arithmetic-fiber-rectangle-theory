@@ -1,0 +1,8 @@
+  multiplicity two, degree 215 values 11 33 inverse [38, 37]
+  multiplicity two, degree 251 values 6 19 inverse [20, 12]
+rank counts [(1, 15), (2, 365)]
+ratios [9, 7, 12, 8, 13, 11, 7, 10, 12, 6, 10, 8, 8, 12, 7, 7, 12, 6, 10, 9, 12, 15, 10, 16, 9, 9, 12, 7, 11, 5, 10, 8, 3, 11, 7, 7, 11, 7, 6, 8, 6] constant 6 contained 0
+fixed evolution 12 first degeneracy (39, 18, 6, 28)
+least period 205
+prime 41 root 16 Euler witness 40
+prime 7267728431 root 4699297134 Euler witness 1
