@@ -4,6 +4,8 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**Sign alternation at finite size.** For one copy of each column of prescribed parity with common constant padding, the difference of the leading tunnelling coefficients has sign $(-1)^{h/2}$ for every even row count $h$ and every admissible block size. [Theorem](core/finite/alternation/README.md) · [Brownian estimate](core/finite/alternation/tail.md) · [Uniform bounds](core/finite/alternation/slab.md) · [Checks up to 8,207 spins](core/finite/alternation/contract.md).
+
 **Why does 41 occur?** [The marked cubic](core/finite/cube/README.md) · [Proof](core/finite/cube/cube.pdf). The trace-free part of the depth-three matrix selects a twist. For the given scale, exactly one finite field has all three quartic collision slopes as its complete image. We classify product decompositions of the surface and the Jacobian and recover two interference measurements.
 
 **How does the valuation fluctuate?** [Digit sums and a random correction](core/finite/fluctuations/README.md) · [Proof](core/finite/fluctuations/fluctuations.pdf). On three residue classes, the original integer and its factorial normalization have joint Brownian fluctuations along prefixes. Their limiting correlation is $\sqrt{2/3}$. The comparison with the central binomial has an almost surely stable valuation difference and a sharp negative tail.

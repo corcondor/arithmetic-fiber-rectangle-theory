@@ -158,6 +158,8 @@ $$
 
 [13 スピンを越えて、偶数と奇数の両方へ](finite/sizes/README.md) では、全ての整数サイズ $n\ge12$ で負六角形の差 48 と分裂係数の順序を保つ 4 行の族を構成。12〜29 スピンで最低二準位、10 行・523 スピンで経路和を検算しました。[比較図 5 頁](finite/sizes/notes.pdf)
 
+[有限サイズでのトンネル分裂の符号交替](finite/alternation/README.md)では、各列型を指定した積ごとに一度ずつ用い、共通の定数列を足す族で、全偶数行・全許容列数の符号を計算機援用で証明しました。12 行と 14 行をともに 8207 スピンまで比較し、二重括弧の母関数を楕円曲線の $j$ 不変量で表しました。[図解 8 頁](finite/alternation/notes.pdf)
+
 [元の反復括弧の零点](finite/density/README.md)は、長さ $X$ のどの区間でも $O(X^{3/4}(\log(2X))^{1/4})$ 個以下です。零点の上バナッハ密度はゼロで、$121\nmid n(n+1)$ なら正整数全体で高々10個です。素数の分布予想を仮定しません。全次数での非消滅は未解決です。[英文証明](finite/density/density.pdf) ｜ [法121の検算](finite/density/layers.txt)
 
 [全偶数行への拡張](finite/support/README.md)では $h=4r+2s$、$s\ge0$ の範囲を一つの方法で扱います。深さ9で先頭の評価が消える元を使い、一次変分で深さを9ずつ上げます。例外は $(r,h)=(2,8),(3,12)$ のみです。[英文証明](finite/support/support.pdf) ｜ [16行での比較](finite/support/support.pdf#page=10)

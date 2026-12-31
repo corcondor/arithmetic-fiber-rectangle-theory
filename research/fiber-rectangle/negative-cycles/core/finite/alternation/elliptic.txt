@@ -1,0 +1,13 @@
+210 depth-two pairs: derivative and sign pass
+210 nonsymmetric triples: shape and generating function through t^20 pass
+h p q L signed_log_pairing
+10 3 5 -36 1920
+12 3 7 -216 17280
+14 3 9 -972 108864
+14 5 7 -324 36288
+16 3 11 -4032 602112
+reference 3 7 cut -14 coordinate -8640/7
+reference 3 9 cut 42 coordinate 2592
+reference 5 7 cut 14 coordinate 2592
+14 rows, triple cut -435456 coordinate 435456/5
+j from square, cross-weight and triple identities 1728
