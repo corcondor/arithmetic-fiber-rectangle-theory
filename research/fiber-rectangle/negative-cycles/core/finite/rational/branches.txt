@@ -1,0 +1,19 @@
+pole recurrence through index 6, exclusions 67 and 109: verified
+Newton branch at 5 verified
+linear determinant [1, 4]
+  0 kernel preperiod 2 period 1 first coefficients [1, 3, 1]
+  0 seed preperiod 2 period 1 first coefficients [3, 3, 0]
+  -1 kernel preperiod 1 period 1 first coefficients [1, 4]
+  -1 seed preperiod 1 period 1 first coefficients [0, 0]
+Newton branch at 37 verified
+linear determinant [26, 33, 6]
+  0 kernel preperiod 2 period 1 first coefficients [1, 36, 10]
+  0 seed preperiod 1 period 1 first coefficients [19, 1]
+  -1 kernel preperiod 1 period 1 first coefficients [1, 0]
+  -1 seed preperiod 1 period 1 first coefficients [0, 25]
+Newton branch at 79 verified
+linear determinant [22, 62, 31, 12, 75]
+  0 kernel preperiod 2 period 2 first coefficients [1, 27, 26, 29]
+  0 seed preperiod 1 period 2 first coefficients [40, 2, 1]
+  -1 kernel preperiod 1 period 6 first coefficients [1, 77, 56, 65, 15, 39, 3]
+  -1 seed preperiod 1 period 6 first coefficients [0, 11, 29, 78, 67, 52, 55]

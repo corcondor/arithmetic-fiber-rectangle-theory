@@ -4,6 +4,12 @@
 
 **何が見え、何が消えるか。** 各辺に正負を付け、単純閉路をその符号積で二つに分けます。負の本数を長さ別に並べると、どの長さの成分も独立に取り出せます。一方、異なる配置で全成分が一致することもあります。一つの頂点や辺を通る本数、二つの閉路が共有する頂点、摂動係数を使って、どこで違いが現れるかを調べました。
 
+## 素数 37 では一つ、79 では二つになる極限
+
+[日本語解説](core/finite/rational/README.md) ｜ [英文証明 47 頁](core/finite/rational/trajectory.pdf) ｜ [桁の検算](core/finite/rational/limits.txt)
+
+補助ハミルトニアンの形式解が法 $p$ で有理関数になる素数 $p\ge5$ を分類しました。37 と 79 では $1\le k<p$、$a\ge1$ に対して $L_{kp^a}$ の付値が決まります。$\nu_{79}(m(m+1))\le2$ で 79 進の局所根は 5,656 個です。正整数の零点にはこれが上界になります。
+
 ## 41 元のフーリエ測定と虚数乗法
 
 [日本語解説](core/spectrum/phases.md) ｜ [英文証明 81 頁](core/spectrum/phases.pdf) ｜ [操作できる図](core/spectrum/readout.html) ｜ [点数の検算](core/spectrum/quartic.py)

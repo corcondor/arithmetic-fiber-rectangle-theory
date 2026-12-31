@@ -13,6 +13,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[素数 37 と 79 で変わる極限](core/finite/rational/README.md)は `python -B check.py --rational` で六つの出力を照合します。64 ビットの Python 3.10 以降と python-flint が必要です。最後は元の経路で八つの値を別に計算するため、実行に時間がかかります。
+
 [41 元のフーリエ測定と虚数乗法](core/spectrum/phases.md)は `python -B check.py --spectral-phases` で五つの出力を照合します。NumPy を使います。枝の係数、拡大体の点数、停留点と一次の差、8,405 例の桁の復元は整数・有理数、元の位相配列のフーリエ変換は浮動小数点による照合です。実行には数分かかります。
 
 [41 と 1728 を固有値から読む](core/spectrum/fields.md)は `python -B check.py --spectral-fields` で類群、分母、素数密度、分岐の別証を、`python -B check.py --cpp fields` で分解型、判別式の階数と 14 区間の篩を照合します。C++ の篩は長時間かかります。

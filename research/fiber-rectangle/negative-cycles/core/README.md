@@ -6,6 +6,7 @@
 
 | 読みたいところ | 英文原稿 | ソース |
 | --- | --- | --- |
+| [素数 37 と 79 で変わる極限](finite/rational/README.md) | [有理関数になる運動と 79 進の局所根](finite/rational/trajectory.pdf) | [TeX](finite/rational/trajectory.tex) |
 | [41 元のフーリエ測定と虚数乗法](spectrum/phases.md) | [四乗差の曲線と変形の中心の復元](spectrum/phases.pdf) | [TeX](spectrum/phases.tex)・[図](spectrum/readout.html) |
 | [41 と 1728 を固有値から読む](spectrum/fields.md) | [虚数乗法と固有値の分解体](spectrum/fields.pdf) | [TeX](spectrum/fields.tex) |
 | [非実固有値とフーリエ解析](spectrum/fourier.md) | [減衰曲線から全次数のトレースを復元する](spectrum/fourier.pdf) | [TeX](spectrum/fourier.tex) |

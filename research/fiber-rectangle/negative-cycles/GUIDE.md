@@ -4,6 +4,8 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**Why do the limits split at 79?** [Rational trajectories](core/finite/rational/README.md) · [Proof](core/finite/rational/trajectory.pdf) · [All three quadratic tests](core/finite/rational/exceptions.txt). Only 5, 37 and 79 among primes at least 5 give a rational trajectory with the prescribed expansion. At 79 the two parity limits differ at all 78 one-digit indices. The 5,656 local roots through height two bound the number of integer zeros there.
+
 **What can a Fourier measurement at 41 recover?** [Two analytic branches and a CM curve](core/spectrum/phases.md) · [Proof](core/spectrum/phases.pdf) · [Interactive figures](core/spectrum/readout.html). The paired quartic and an interference measurement recover both coordinates of $5-4i$. A collision sequence detects the first nonconstant even degree at a specified center. The readout distinguishes supplied copies from coherent control of the inputs.
 
 **Can singular moduli recover an eigenvalue?** [Class invariants and the spectrum](core/spectrum/fields.md) · [Proof](core/spectrum/fields.pdf). At order three a pair at discriminant −1924 is optimal at 41. At orders 4–257 all eigenvalues retain their full degrees over the compositum of imaginary quadratic ring class fields. Includes prime densities and a necessary local condition for norm presentations at every order.

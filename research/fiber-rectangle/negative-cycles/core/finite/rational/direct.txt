@@ -1,0 +1,8 @@
+199711 normalized residue 4819 mod 6241
+268916 normalized residue 3713 mod 6241
+393894 normalized residue 1185 mod 6241
+6241 normalized residue 152234 mod 493039
+43687 normalized residue 84239 mod 493039
+511762 normalized residue 213271 mod 493039
+162266 normalized residue 2995782 mod 38950081
+655305 normalized residue 20959980 mod 38950081
