@@ -2,6 +2,8 @@
 
 2026年12月31日　柴原勇太（Yuta Shibahara）の研究記録。未査読、Lean 未形式化です。各主張に対応する証明、検算用の入力、プログラム、出力をまとめました。[English guide](GUIDE.md) ｜ [発想と帰属](ORIGINS.md) ｜ [再現手順](REPRODUCE.md) ｜ [研究全体の要約 PDF](atlas/output/pdf/summary.pdf) ｜ [先行公開稿](https://doi.org/10.5281/zenodo.25634127)
 
+[正整数での共鳴方程式](core/finite/kernel/formal.md)では、$11\mid m+1$ で付値の20層ごとに整数零点を高々33個に抑え、[8種類の層で非消滅](core/finite/kernel/eleven/README.md)を示しました。[双対性と微分ガロア群](core/finite/kernel/galois/README.md)、[曲率の第2差](core/finite/kernel/symbolp/README.md)も収録しています。元の $G_m$ の全次数非消滅は未証明です。
+
 [二系列と二つの7進根](core/finite/kernel/residual.md)では、$7\mid m$ または $49\mid m+1$ の全ての深さで核の傾きの付値を $\nu_7((m-1)!)$ 以上に強め、[一次変分の根](core/finite/kernel/frequency/README.md)と結びました。[任意の反復側の双対性](core/finite/kernel/dual/README.md)と[共鳴方程式の代数解の分類](core/finite/kernel/dual/resonance.md)も収録しています。元の一語の全次数非消滅は未証明です。
 
 [反復 Ihara 括弧の算術評価の核](core/finite/kernel/README.md)を、ある深さで消える場合と以後も消え続ける場合に分けて分類しました。$H_m=\{E,G_{m-4}\}$ は全ての $m\ge5$ で評価が非零です。元の $G_m$ は値と指定した一次変分が同時には消えません。値だけの全次数非消滅は未解決です。

@@ -4,6 +4,8 @@
 
 2026年12月30日。柴原勇太の第III部に基づく、AI と共同で検討した未査読の研究記録。以下の証明は第III部の閉路差と反転経路和を出発点にする。Lean 未形式化。数値は理想模型の計算で、実験の測定値は含まない。
 
+[正整数での共鳴方程式](kernel/formal.md)では、$11\mid m+1$ で付値の20層ごとに整数零点を高々33個に抑え、[8種類の層で非消滅](kernel/eleven/README.md)を示しました。[双対性と微分ガロア群](kernel/galois/README.md)、[曲率の第2差](kernel/symbolp/README.md)も収録しています。元の $G_m$ の全次数非消滅は未証明です。
+
 [二系列と二つの7進根](kernel/residual.md)では、$7\mid m$ または $49\mid m+1$ の全ての深さで核の傾きの付値を $\nu_7((m-1)!)$ 以上に強め、[一次変分の根](kernel/frequency/README.md)と結びました。[任意の反復側の双対性](kernel/dual/README.md)と[共鳴方程式の代数解の分類](kernel/dual/resonance.md)も収録しています。元の一語の全次数非消滅は未証明です。
 
 [反復 Ihara 括弧の核と一次変分](kernel/README.md)では、通常の核の最小関係式、全ての後続評価が消える条件、内側の重みを動かす判定を与えます。$m\ge5$ で $H_m=\{E,G_{m-4}\}$ 単独は非消滅。元の $G_m$ は二系列を除き、全正整数で零点は高々二つです。[証明](kernel/slopes/README.md) ｜ [判定コード](kernel/classify.py)

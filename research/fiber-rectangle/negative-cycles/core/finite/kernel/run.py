@@ -1,4 +1,4 @@
-"""Reproduce the twelve sets of finite checks. Python 3.10+, SymPy."""
+"""Reproduce the seventeen sets of finite checks. Python 3.10+, SymPy."""
 from pathlib import Path
 import subprocess
 import sys
@@ -19,7 +19,12 @@ for name,log,args in [
         ("dual/check","dual/check",[]),
         ("frequency/check","frequency/check",[]),
         ("layers/check","layers/check",[]),
-        ("roots/check","roots/check",[])]:
+        ("roots/check","roots/check",[]),
+        ("galois/check","galois/check",[]),
+        ("modres/check","modres/check",[]),
+        ("symbolp/check","symbolp/check",[]),
+        ("rigidity/check","rigidity/check",[]),
+        ("eleven/check","eleven/check",[])]:
     p=base/(name+".py")
     out=subprocess.check_output([sys.executable,"-B",p.name,*args],cwd=p.parent,text=True)
     if out!=(base/(log+".txt")).read_text(encoding="utf-8"):

@@ -1,0 +1,5 @@
+operator in t,v,r, both exceptional derivatives and odd-power recursion OK
+quadratic character and excluded primes OK
+13: normalized values at t=1+7z [1, 6, 4, 2, 0, 5, 3]
+m = 13 c_1 mod 7 = 4
+m = 29 c_1 mod 7 = 6
