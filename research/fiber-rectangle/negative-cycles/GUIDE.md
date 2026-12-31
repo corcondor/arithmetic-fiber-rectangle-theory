@@ -4,6 +4,8 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**Six poles at 41.** [Japanese notes](core/finite/branches/README.md) · [Proof](core/finite/branches/branches.pdf). Two conjugate poles recover the matrix of Note XVI. A finite test distinguishes 41 among all coincidences of rational singular moduli in the stated range. The same trajectory has symmetric groups of degrees 247 and 353 over two base fields. Its determinant generates both extensions away from three residues.
+
 **How far apart must the exceptional depths be?** [Interval bound](core/finite/cusp/README.md) · [Proof](core/finite/cusp/cusp.pdf). A moving Hamiltonian trajectory leads to a supersingular cubic at a pole. Every prime from seven onward has at most three exceptional residues. Prime weights on pairs of indices yield a polylogarithmic bound on the number of zeros in every interval, uniformly in its starting point.
 
 **Sign alternation at finite size.** For one copy of each column of prescribed parity with common constant padding, the difference of the leading tunnelling coefficients has sign $(-1)^{h/2}$ for every even row count $h$ and every admissible block size. [Theorem](core/finite/alternation/README.md) · [Brownian estimate](core/finite/alternation/tail.md) · [Uniform bounds](core/finite/alternation/slab.md) · [Checks up to 8,207 spins](core/finite/alternation/contract.md).

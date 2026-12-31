@@ -13,6 +13,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[六つの極と 41](core/finite/branches/README.md)は `python -B check.py --branches` で有理 CM 値の分類、フロベニウス作用、極の展開、終結式と二つの置換群の証明書を確認します。Python 3.10 以降の標準ライブラリと C++17 のコンパイラを使います。任意の別計算には `python-flint` を使います。
+
 [超特異曲線と区間定理](core/finite/cusp/README.md)は `python -B check.py --cusp` で例外候補、降下法の初期範囲、三次曲線の隣接係数、極の展開と補間の付値差を検査します。Python 3.10 以降の標準ライブラリを使います。
 
 [三乗写像と 41](core/finite/cube/README.md)は `python -B check.py --cube` で行列の還元、イデアルの最小ノルム、点数と軌道、貼り合わせを照合します。Python 3.10 以降の標準ライブラリを使います。

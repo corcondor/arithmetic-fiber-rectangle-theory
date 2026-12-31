@@ -1,0 +1,1166 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{The Hamiltonian in characteristic p}
+\newcommand{\longtitle}{Six poles at 41 and the original bracket}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={Six poles at 41 and the original bracket},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}LOCAL AND GLOBAL}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.16}
+\AtBeginDocument{\fontsize{12.8}{16.1}\selectfont}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Lmb}{\Lambda}
+\newcommand{\vp}{\nu_p}
+\newcommand{\dlog}{\,d\log}
+\newcommand{\teich}[1]{[#1]}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\ffp}{\F_p}
+\newcommand{\lbar}{\overline L}
+\newcommand{\tht}{\theta}
+\newcommand{\al}{\alpha}
+\newcommand{\sg}{\sigma}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\ffrac}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\argg}{\mathcal R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\prm}{\mathfrak p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\hl}[1]{\textcolor{jade}{\textbf{#1}}}
+\newcommand{\ul}[1]{\underline{#1}}
+\newcommand{\pt}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\eql}[1]{\quad\mathrm{(#1)}}
+\newcommand{\vfive}{\nu_5}
+\newcommand{\bm}{\mathbf b}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\op}{\mathsf P}
+\newcommand{\Del}{\mathcal N}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\FF}{\mathbb F_5}
+\newcommand{\ZZ}{\mathbb Z_5}
+\newcommand{\QQ}{\mathbb Q_5}
+\newcommand{\degm}{\mathfrak d}
+\newcommand{\RK}{30}
+\newcommand{\RP}{31}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sn}{s}
+\newcommand{\fr}{\mathcal F}
+\newcommand{\n}{\nu}
+\newcommand{\bmt}{\mathsf W}
+\newcommand{\tvl}{\mathcal V}
+\newcommand{\COV}{\begin{pmatrix}3/8&1/4\\1/4&1/4\end{pmatrix}}
+\newcommand{\Prev}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/b74870aaa7f06e19a74f9a8c0a49b3ccff428b75/research/fiber-rectangle/negative-cycles/core/finite/cusp/cusp.pdf\#page=#1}{#2}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\bas}{\boldsymbol{\omega}}
+\newcommand{\Hdg}{\mathsf H}
+\newcommand{\Pry}{\mathcal P}
+\newcommand{\four}{\mathsf U}
+\newcommand{\GP}{\mathsf G}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Cx}{\mathbb C}
+\newcommand{\frc}[1]{\mathfrak{#1}}
+\newcommand{\co}{\mathrel{:=}}
+\newcommand{\tref}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/b74870aaa7f06e19a74f9a8c0a49b3ccff428b75/research/fiber-rectangle/negative-cycles/core/#1}{#2}}
+\newcommand{\Zer}{\mathcal Z}
+\newcommand{\ru}{\mathfrak m}
+\newcommand{\ph}{\varphi}
+\newcommand{\Hd}{\mathcal H}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\SE}{\mathsf E}
+\newcommand{\bkr}[1]{\left(#1\right)}
+\newcommand{\old}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/b74870aaa7f06e19a74f9a8c0a49b3ccff428b75/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\ncv}[1]{\Prev{#1}{Cusp, p.\,#1}}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Frob}{\mathsf F}
+\newcommand{\ssg}{\mathsf S}
+\newcommand{\vpole}{\lambda}
+\newcommand{\Detp}{\Delta_p}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\fg}{\mathsf L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\Vect}{\mathcal V}
+\begin{document}
+
+\chapnav{1}{01   Why 41}%
+\intro{A pair of local branches recovers a two by two matrix from the third bracket. We identify the two permutation groups of the generating series, and test the local condition on every pair of rational singular moduli.}
+{\sffamily\small\color{dimc}Original research questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+\hd{1\quad A question about a vanished coefficient}
+The expansion of $-\Theta\log(j-1728)$ begins with
+\[
+                  1+984q+574488q^2+\cdots .
+\]
+At $p=41$ the first positive coefficient vanishes and the next is a unit. Shibahara asked whether the exceptional choice $m_{41}=2$ in the Fourier limit could have an explanation involving imaginary quadratic fields.
+
+We find a second occurrence of the same prime by following the auxiliary equation of motion of the bracket. The two calculations meet in a matrix over $\F_{41}$. There is also a finite classification involving CM values. Each comparison has a specified normalization.
+
+\boxline{\smh{The two answers at 41}%
+There are six ramified points over infinite time. Exactly two have conjugate energy parameters. Their common elliptic invariant $32$ is the reduction of the three rational CM values of discriminants $-11,-28,-67$. On a plane determined by these two points, normalized Frobenius is conjugate to the original matrix $C_3$.}
+
+This paper does not prove nonvanishing at every integer depth. It gives a field generation theorem for the determinant used to study such zeros.
+\pg{2\quad Where the coefficients enter physics}
+Let $G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ and $L_m=L_m(1)$ for this single word. The earlier \old{eighteenth/cross.md}{selection formula} in the signed spin construction reads
+\[
+  \left\langle G_m,[\varepsilon^m]X^{\mathfrak m}_{4m+2,N}\right\rangle
+                 =-\frac{16m\,m!}{m+1}\,L_m,\qquad \varepsilon=1/N .
+\]
+Here one takes the indicated motivic lift of the normalized tunnelling observable and discards products and smaller depth. The functional on the left tests the part of depth $m$. In particular a nonzero $L_m$ detects a term for this test. There are other tests.
+
+\hd{Two different determinants}
+\begin{itemize}
+\item For the deformation parameter $t$ of \old{sixteenth/README.md}{Note XVI},
+\[
+           L_m(t)/L_m(0)=\det(I-tC_m).
+\]
+We need only its case $m=3$ to compare Frobenius actions.
+\item The characteristic-$p$ determinant $\Detp(r)$ concerns a differential operator for the original word. It tests entire residue classes for the interpolation argument of \ncv{31}. In this paper we compute its leading term on every branch at a pole.
+\end{itemize}
+The result for $\Detp$ is an identity of algebraic functions. It does not assert $1\notin\Spec(C_m)$ for all $m$. Likewise, Frobenius on a space over a finite field is an arithmetic operation. The unitary model on page 9 uses a separate lift to characteristic zero.
+\pg{3\quad Reading guide}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={align=center,font=\sffamily\small,text=ink},
+box/.style={draw=jade,fill=pale,rounded corners=3pt, minimum height=1.18cm},
+arr/.style={->,draw=dimc,thick}]
+\node[box,text width=11.95cm] (a) at (0,0) {Formal Hamiltonian trajectory $\rho''=2\rho-2u\rho^2$};
+\node[box,text width=5.5cm] (b) at (-3.21,-1.94) {Local analysis\\$H(h)=0,\quad\lambda_h=J(h)/3$};
+\node[box,text width=5.5cm] (c) at (3.21,-1.94) {Global equation at $41$\\$\deg_\rho P=247$};
+\node[box,text width=5.5cm] (d) at (-3.21,-3.9) {Six ramified points\\Frobenius and CM};
+\node[box,text width=5.5cm] (e) at (3.21,-3.9) {Permutation groups\\$S_{247}$ and $S_{353}$};
+\node[box,text width=11.95cm] (f) at (0,-5.88) {The determinant $\Delta_p(r)$ generates the trajectory field\\for $r(r+1)(6r+1)\ne0$};
+\draw[arr] (a.south) -- ++(0,-.23) -| (b.north);
+\draw[arr] (a.south) -- ++(0,-.23) -| (c.north);
+\draw[arr] (b) -- (d);\draw[arr] (c) -- (e);
+\draw[arr] (d.south) -- ++(0,-.22) -| (f.north);
+\draw[arr] (c.south west) -- (d.north east);
+\end{tikzpicture}
+\end{center}
+\begingroup\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}ll@{}}
+\chapgo{2}{4--10}&The matrix, the projector and the CM comparison\\
+\chapgo{3}{11--17}&Classification of the branches\\
+\chapgo{4}{18--23}&A Hasse coefficient and multiplication by $p$\\
+\chapgo{5}{24--30}&The wild action and its field of definition\\
+\chapgo{6}{31--38}&Elimination and geometric permutation groups\\
+\chapgo{7}{39--46}&Leading determinant and field generation\\
+\chapgo{8}{47 onward}&Certificates and scope
+\end{tabular}\endgroup
+
+\smh{Dependencies}We use the pole estimates proved in the previous note, called \Prev{1}{Cusp} below. Links to earlier proofs point to fixed revisions. The CM comparison and the computations of the two groups can be checked independently.
+\newpage\chapnav{2}{02   Two conjugate energies}%
+\hd{4\quad The six energies}
+For $p\ge13$ prime take $k=\overline{\F}_p$, $d=(p-1)/2$ and
+\[
+ F_h(X)=4X^3-X/3+h,\qquad
+ H(h)=[X^{p-1}]F_h^d,\qquad J(h)=[X^{p-2}]F_h^d .
+\]
+Write $\lambda_h=J(h)/3$ and $j_h=1728/(1-729h^2)$. This is the invariant of the smooth cubic $Y^2=F_h(X)$. In the following tables $h$ ranges over the zeros of $H$. We prove on pages 11--17 that $h$ labels a pole and $\lambda_h$ controls its expansion.
+
+\hd{At the prime in the question}
+At $41$ direct expansion gives
+\[
+ \begin{aligned}
+ H&=33+5h^2+12h^4+30h^6\\
+  &=30(h^2-32)(h^2-10)(h^2-15),\\
+ J&=35h+6h^3+4h^5+34h^7,\\
+ J/3&\equiv32h+32h^3+5h^5\pmod H .
+ \end{aligned}
+\]
+Let $\Omega^2=3$, so $\Omega^{41}=-\Omega$. Each row below has two choices. The signs within a row are linked.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$h^2$&$j_h$&$h$&$\lambda_h$&$\lambda_h^2$\\
+\midrule
+$32$&$3$&$\pm14$&$\mp5$&$25$\\
+$10$&$28$&$\pm16$&$\pm20$&$31$\\
+$15$&$32$&$\pm13\Omega$&$\pm2\Omega$&$12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are exactly four rational energies and a conjugate pair. On page 34 we show that all six belong to the component of the original series.
+\pg{5\quad From the class sum to the residue field}
+One may choose the sign by using the quadratic resolvent of
+\old{fifteenth/orbit41.md}{Note XV}. Take the imaginary quadratic field of fundamental discriminant $-32231=-167\cdot193$. With the specified generator above 41, the signed sum of the CM values shifted by 1728 is
+\[
+                  \sum_{k=0}^{241}(-1)^k(j_k-1728)
+                     = C\sqrt{193},\qquad C\equiv25\bmod41 .
+\]
+The sign depends on the initial class. The class generator exchanges the two conjugates of the sum. We use only the reduction $\Omega$ of this sum. The prior certificate gives
+\[
+                      \Omega^2=193\cdot25^2=3\quad\text{in }\F_{41}.
+\]
+The local calculations can equally use the abstract field $\F_{41}[z]/(z^2-3)$. No class number calculation is needed to reproduce them.
+
+\hd{The matrix of Note XVI}
+Reduce its prescribed basis modulo 41. We obtain
+\[
+ C_3=\begin{pmatrix}5&1/24\\-195/2&1/8\end{pmatrix}
+   \ \longmapsto\
+ A=\begin{pmatrix}5&12\\5&36\end{pmatrix},\qquad A^2=3I .
+\]
+Thus the two slopes in the last row of the table, divided by two, are the eigenvalues of $A$. Equivalently
+\[
+           \prod_{h^2=15}(1-t\lambda_h/2)=1-3t^2=\det(I-tA).
+\]
+This determinant identity uses the energy slopes themselves. A second one below uses Frobenius on a space of coefficients of additive equations.
+\pg{6\quad A basis for the conjugate plane}
+For each $h$ take $\gamma_h^{40}=\lambda_h$ in $k$. The line $\F_{41}\gamma_h$ does not depend on the choice. The additive equations on page 25 explain this fortieth root. Let $\Frob$ denote $z\mapsto z^{41}$ on the span of these lines.
+
+For a rational slope the line is stable and $\Frob$ acts by that slope. For a nonrational slope the line is taken to the line of the conjugate slope, since $(\gamma_h^{41})^{40}=\lambda_h^{41}$. On the last two lines put $\gamma=\gamma_{13\Omega}$. Then
+\[
+ \Frob^2\gamma=\lambda_h^{42}\gamma=-12\gamma,\qquad
+ [\Frob]_{(\gamma,\Frob\gamma)}
+             =\begin{pmatrix}0&-12\\1&0\end{pmatrix}.
+\]
+Indeed the two vectors are independent since $\lambda_h$ is nonrational. The four rational eigenvalues $\pm5,\pm20$ are distinct and $-12$ is a nonsquare. All six lines together have rank six.
+
+\begin{theorem}
+With $i=9$ in $\F_{41}$, define
+\[
+        T=\begin{pmatrix}1&8\\0&8\end{pmatrix},\qquad
+        Z=\frac{-I+9A}{2}=\begin{pmatrix}22&13\\2&18\end{pmatrix}.
+\]
+On the indicated plane,
+\[
+       \boxed{\quad T\Frob T^{-1}=2i A=2(2Z+I).\quad}
+\]
+\end{theorem}
+The columns of $T$ are $e_1$ and $2iAe_1$. The identity follows since $(2iA)^2=-12I$. Moreover $Z^2+Z+I=0$. The scaling $2i$ accounts for both the factor two in $\lambda_h$ and the sign in the norm of a conjugate pair.
+\pg{7\quad A finite classification over all primes}
+Let $\mathcal C$ be the thirteen rational singular moduli, with their usual integral $j$ normalization. Refer to
+\href{https://arxiv.org/pdf/1410.1806\#page=3}{Bilu, Luca and Pizarro-Madariaga, Table 1}. We say $(p,j)$ is a coincidence if at least two different members of $\mathcal C$ reduce to $j$.
+
+\begin{theorem}
+Among all coincidences with $p\ge13$ and $j\ne0,1728$ in $\ffp$, put
+\[
+               h^2=\frac{j-1728}{729j}.
+\]
+Every such $h$ satisfies $H(h)=0$. The following three conditions are equivalent on this finite set.
+\begin{enumerate}
+\item $\lambda_h^2=12$.
+\item $j^2=-1$ and $h\notin\ffp$.
+\item $(p,j)=(41,32)$.
+\end{enumerate}
+\end{theorem}
+The local property in the first condition is unchanged by $h\mapsto-h$. The second is a check in the prime field alone. The classification uses no prime cutoff. Its proof, including the scope of the finite computation, follows on the next page.
+
+\hd{The three complex values}
+In the exceptional case the CM orders have discriminants
+\[
+ \begin{array}{c|rrr}
+ D&-11&-28&-67\\\hline
+ j_D&(-32)^3&255^3&(-5280)^3
+ \end{array}
+\]
+All three displayed cube roots reduce to $9$, and $9^2=-1\bmod41$. The common residue is $9^3=-9=32$. The gcd of the two differences from $j_{-11}$ is $7\cdot13\cdot41$. The coincidence of the three values alone would still allow 13 among the primes under consideration.
+\pg{8\quad Proof by a complete list of differences}
+Use the following integer input, shown compactly beside $|D|$.
+\begingroup\small
+\begin{center}
+\begin{tabular}{rr@{\hspace{10mm}}rr}
+\toprule
+$|D|$&$j_D$&$|D|$&$j_D$\\
+\midrule
+3&0&4&1728\\
+7&$-15^3$&8&$20^3$\\
+11&$-32^3$&12&54000\\
+16&$66^3$&19&$-96^3$\\
+27&$-12288000$&28&$255^3$\\
+43&$-960^3$&67&$-5280^3$\\
+163&$-640320^3$&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+\endgroup
+For each of the 78 pairs take the absolute difference. Trial division up to the square root of the remaining integer finds every prime divisor. Insert $(p,j)$ only once. We get 80 pairs at 48 primes $p\ge13$, the largest prime being 997. Exactly 70 pairs have $j\ne0,1728$.
+
+For each of these compute in $\ffp[h]/(h^2-(j-1728)/(729j))$. This tests both roots at once. In $[X^k]F_h^d$ sum
+\[
+ \binom d a\binom{d-a}b 4^a(-3)^{-b}h^{d-a-b},
+ \qquad b=k-3a\ge0,\quad 0\le a\le d-b .
+\]
+All 70 first coefficients vanish at $k=p-1$. The second at $k=p-2$, divided by three and squared, gives 12 precisely once. The test $j^2=-1$ leaves $(13,5),(41,32),(61,50)$, with $h^2=9,15,12$ respectively. Only 15 at 41 is nonsquare. This proves the classification by the finite calculation in \file{cm_pairs.py}.
+\pg{9\quad A trace projector with a unitary lift}
+The real and complex interpretation uses the \old{cube/cube.pdf\#page=14}{marked cover constructed earlier}. Set
+\[
+ D=16 C_3-41I,\qquad
+ G=\begin{pmatrix}9009&117\\117&2\end{pmatrix},\qquad
+ \mathsf H=D/\sqrt{481}.
+\]
+One checks $D^2=481I$, $GD=D^\top G$ and $\det G=4329>0$. Thus $\mathsf H$ is self-adjoint for the $G$ metric with eigenvalues $1,-1$. Choose a $G$-orthonormal eigenbasis and take its normalized sum and difference. In the latter basis $\mathsf H$ is the Pauli matrix $\sigma_x$.
+
+With $\delta=\ii\sqrt{1443}$, in the original basis we have
+\[
+  \mathsf Z=\exp(-2\pi\ii\mathsf H/3)
+   =\frac{-I+3D/\delta}{2},\qquad
+  \mathsf Z^2+\mathsf Z+I=0 .
+\]
+Reduce at the place with $\delta\mapsto19$ modulo 41. Then $3\cdot16/19=9$, so $\mathsf Z$ reduces to $Z$ on page 6. For every integer $\ell$,
+\[
+       \frac{1+\tr(\mathsf Z^\ell)}3=\ind_{3\mid\ell},
+       \qquad
+       \frac{1+\tr(Z^\ell)}3=\ind_{3\mid\ell}\quad\text{in }\F_{41}.
+\]
+This is orthogonality on a cyclic group, with the missing constant mode restored by the 1. It is the lift $\mathsf Z$ that describes a unitary two-state operation. In the basis just chosen, the transition probability after one operation is $3/4$. There is no absolute-square probability assignment to entries of the finite field matrix.
+\pg{10\quad Four meanings of a coincidence}
+\smh{The denominator}In characteristic zero $192\tr C_3=984$. For $p\ge5$, the vanishing of this trace modulo $p$ singles out 41. The second Fourier coefficient is $574488\equiv37\bmod41$. This explains the index choice in \old{thirteenth/trace.md}{Note XIII}. Index one still has a limit with a loss of one digit at 41, as shown in \old{fourteenth/fourier41.md}{Note XIV}.
+
+\smh{The marked basis}The identity on page 6 compares specific matrices after reduction. It cannot lift as written to modulus $41^2$ with the same traceless matrix on the left and the same unit scale, since $\tr C_3=41/8$ has valuation one.
+
+\smh{The local elliptic invariant}The last pair of pole energies gives $j=32$. The square lattice has $j=1728\equiv6$ at 41. These are distinct even over the algebraic closure. In particular, the supersingular cubic in the pole calculation is not the square lattice curve. The choice $i=9$ links their formulas.
+
+\smh{The scope of the CM test}The coincidence condition is a restriction to reductions shared by two rational singular moduli. The table classifies that set. It gives no uniqueness statement for arbitrary CM discriminants or for all primes at which some energy has $\lambda_h^2=12$.
+
+\boxline{The comparison has three inputs that can be checked separately. The earlier determinant fixes $C_3$. The poles of the equation of motion supply a Frobenius plane. The list of rational CM values gives an independent finite test of the local normalization.}
+\newpage\chapnav{3}{03   All the poles at infinite time}%
+\hd{11\quad A finite system from the Hamiltonian}
+Put $s=1/u$ and work over $k=\overline{\F}_p$, $p\ge13$. The Hamiltonian and its derivation on the time, position and velocity variables are
+\[
+ \mathcal H=\frac{v^2}2-\rho^2+\frac23 u\rho^3,\qquad
+ \dd=\partial_u+v\partial_\rho+(2\rho-2u\rho^2)\partial_v .
+\]
+Our series is determined at infinity by
+\[
+ \rho=s\sum_{n\ge0}c_ns^{2n},\quad c_0=1,\qquad
+ c_n=-n(2n-1)c_{n-1}-\sum_{0<i<n}c_i c_{n-i}.
+\]
+It satisfies $\rho'=v,\ v'=2\rho-2u\rho^2$, where $' =d/du$. Since $(d/du)^p=0$ on $k((s))$, this series solves the finite system
+\[
+                           \dd^p\rho=\dd^{p+1}\rho=0.      \tag{1}
+\]
+\begin{theorem}
+Over an algebraic closure of $k((s))$ there are exactly
+\[
+                       2+p\lfloor(p-1)/6\rfloor
+\]
+distinct solutions of (1). Two have integral $(u\rho,uv)$ and lie over the base field. For each root $h$ of $H$ there is one more point of the normalized reduced cover, of ramification degree $p$. Its $p$ determinations account for one set of $p$ solutions.
+\end{theorem}
+Here we count points without scheme multiplicities. The theorem concerns all components of (1). A separate argument is needed to locate the original series among them.
+\pg{12\quad What the earlier pole estimates give}
+For any solution of (1), choose a complete finite extension containing its coordinates. Use the Taylor algebra with $\epsilon^p=0$, time $u+\epsilon$ and derivative $d/d\epsilon$. The truncated expansions with coefficients $\dd^j/j!$ solve both equations of motion there. Conversely the coefficients through index $p-1$ are forced by the two initial values, and the last two derivative conditions are exactly (1).
+
+Set $a=u\rho,\ b=uv$ at the initial point. If both are integral, \ncv{13} gives reductions $(0,0)$ or $(1,0)$. In these variables (1) is equivalent to $\dd^p a=\dd^p b=0$ since $\dd^p$ is a derivation annihilating $u$. At either stationary residue $(a_0,0)$ the Jacobian is
+\[
+                 \begin{pmatrix}0&1\\2-4a_0&0\end{pmatrix}^{p}.
+\]
+It is invertible, so the zero and distinguished solutions exhaust these cases.
+
+Otherwise the estimates in \Prev{14}{Cusp, pp.\ 14--18},
+\Prev{26}{26} and \Prev{41}{41--44} supply a nonzero centre $c$ of positive valuation. Put
+\[
+ t=\epsilon+c,\quad w=c^p,\quad q=(s^{-1}-c)^{-1},\qquad
+ A=\rho/q,\quad U=t^2A .
+\]
+Here $\rho$ denotes its Taylor expansion. Then $U$ is integral in the basis $1,t,\ldots,t^{p-1}$ and has residue of the form
+\[
+              -3+t^2/2-t^4/20+(3h/28)t^6+\cdots .
+\]
+These estimates apply to any solution. Their only inputs after the Taylor step are the equations of motion with $\epsilon^p=0$ and the failure of integrality of the initial pair. No transitivity of a global covering is used.
+\pg{13\quad Fixing the centre}
+We impose $[t^{p-1}]U=0$. To do so translate $c$ to $c'=c+\alpha w$, with $\alpha$ integral. Write $t'=\epsilon+c'$ and $q'=(s^{-1}-c')^{-1}$. In the new basis
+\[
+ U_{\rm new}=\frac q{q'}(1-\alpha w/t')^{-2}U(t'-\alpha w).
+\]
+Indeed $(t')^p=w'=w+\alpha^p w^p$. Thus $w/t'$ is integral and reduces to $(t')^{p-1}$. The last coefficient changes on reduction by $-6\alpha$, while the others stay fixed. The expressions converge in the valuation ring and simple-root lifting fixes that coefficient exactly.
+
+\hd{Uniqueness even among different initial centres}
+At the initial point $t=c$ we have
+\[
+      u\rho\sim-3/c^2,\qquad uv\sim6/c^3 .
+\]
+Here $\sim$ means that the quotient has residue one, as follows from $U(0)\equiv-3$ and $q/s\equiv1$. Any other centre satisfying the same integral normalization must have $c'/c\equiv1$ by these two relations.
+
+Rescale $\epsilon=c z$ and set $C=c'/c$. The normalized expression to expand in $z+C$ is
+\[
+      \frac{q}{q'}\frac{(z+C)^2}{(z+1)^2}\,U(c(z+1)).
+\]
+It has integral coefficients for $C$ near 1 since $(z+1)^p=1$. Its coefficient at $(z+C)^{p-1}$ vanishes precisely when the new centre meets the normalization. At $C=1$ the derivative of this coefficient reduces to $-6$, by expanding $(1-(C-1)/(z+C))^{-2}$. This gives uniqueness by the same lifting lemma. In particular the label $h$ is intrinsic to the point once the time scale is fixed.
+\pg{14\quad The missing equation at index $p-1$}
+For the construction now take $q,w$ independent in $R=k[[q,w]]$. In $R[t]/(t^p-w)$ use $\theta=t\,d/dt$. The equation of motion becomes
+\[
+        (\theta-2)(\theta-3)U-2t^2U+2(1+qt)U^2=0.       \tag{2}
+\]
+Set $U_{p-1}=0$ and leave $U_6=3h/28$ variable. At $q=w=0$ solve the rows other than $6,p-1$, starting with $U_0=-3$. Their diagonal entries are $(j-6)(j+1)$. Row 6 holds identically there by substitution of the preceding coefficients.
+
+\hd{A necessary condition, also over dual numbers}
+Put $X=(1/2-U/t^2)/3$ as a Laurent polynomial at $q=w=0$. If row $p-1$ holds, then
+\[
+ X''=6X^2-1/6+O(t^{p-4}),\qquad
+ (X')^2=F_h(X)+O(t^{p-6}).
+\]
+The first estimate is immediate from (2). For the second, differentiate the energy and use the coefficient at $t^4$ of $X$ for the constant. No other exponent below $p-6$ is lost. Taking $Y^2=F_h(X)$ with $Y\sim-2t^{-3}$ gives $dX/Y=(1+O(t^p))\,dt$.
+
+Compare the terms in $t^{-2p-1}dt$ of $F_h^d dX=Y^p dX/Y$. On the left only $X^{p-1}dX$ can contribute, as all the other monomials are exact. On the right the coefficient vanishes. Hence $-2H(h)=0$. All divisions in this argument are by units, so it works also when $h$ is varied over the dual numbers.
+\pg{15\quad Sufficiency and a simple Jacobian}
+If $H(h)=0$, integrate $F_h^d$ term by term to a polynomial $P$. Its degree is $3d+1$. Then $d(P/Y^p)=dX/Y$. With $X=z^{-2}$ and $Y\sim-2z^{-3}$, $P/Y^p=z+O(z^2)$. Invert this series to obtain an exact Laurent solution $X(t)$ with
+\[
+  X=t^{-2}+t^2/60-(h/28)t^4+\cdots,\qquad (X')^2=F_h(X).
+\]
+In $t^2(1/2-3X)$ the coefficient at $p-1$ may be set to zero in the reduction of (2), as its multiplier vanishes and no earlier row changes.
+
+\hd{All the roots of $H$ are simple}
+Use $g=-1/6$ and $T_j=[X^{p-1}]X^j F_h^{d-1}$. From the derivatives of $X^a F_h^d$ for $a=0,1,2$ we get
+\[
+ T_2=-gT_0/6,\quad H=4gT_1+3hT_0,\quad
+ J=-4gT_2-3hT_1,\quad H'=d T_0 .
+\]
+By \ncv{12} the cubic is smooth at a zero of $H$ and $J\ne0$. Thus $H=H'=0$ is impossible. Expansion by the multinomial theorem gives degree $\lfloor(p-1)/6\rfloor$ in $h$ with nonzero leading term.
+
+If the obstruction at $p-1$ had zero derivative at such a root, the triangular solution would satisfy it over a nontrivial dual number variation of $h$, contradicting page 14. Hence the equations except row 6 have a unique formal solution in $q,w$ for each root. This follows by eliminating the triangular variables first and using the remaining unit derivative for $U_6$.
+\pg{16\quad The moving energy determines the slope}
+The remaining equation takes the form
+\[
+        A''-2A+2(1+qt)A^2=B t^2,\qquad B\in R .
+\]
+Allow $w^{-1}$ and write $\Jc(f)=w[t^{p-1}] f$ in the standard basis. This functional kills derivatives. On $t^{-j}R[t]/(t^p-w)$ for $1\le j\le p$ it is integral and extracts the coefficient at $j-1$ of $t^jf$.
+
+The derivative of $E=(A')^2-2A^2+\tfrac43(1+qt)A^3$ gives
+\[
+              2B\Jc(t^2 A')+\tfrac43q\Jc(A^3)=0 .
+\]
+The first functional has constant 6 and the second zero. Hence $B\in(q,w)^2$. For $q\ne0$, the last equation $B=0$ is equivalent to $\Jc(A^3)=0$.
+
+\hd{First-order terms}
+Below $\equiv$ means modulo $(q,w)^2$. Use the equation for $A''$ and $\Jc(E)=-\Jc(t E')$ to obtain
+\[
+ \Jc(A)=\Jc(A^2)+q\Jc(tA^2),\qquad
+ \Jc(A^2)\equiv\tfrac56\Jc(A^3)+\tfrac76q\Jc(tA^3).
+\]
+The first identity is exact as $\Jc(t^2)=0$. The constants of $\Jc(tA^2)$ and $\Jc(tA^3)$ are $-3$ and $-18/5$ from the three initial terms on page 12. Thus
+\[
+                        \tfrac56\Jc(A^3)\equiv\Jc(A)+36q/5 .
+\]
+There is no division by a series of unknown order. This is why the two independent variables $q,w$ are useful.
+\pg{17\quad Each root gives one point}
+We compute $\Jc(A)=U_1$. At $w=0$ row 1 gives $U_1=9q/5$. At $q=0$ the term linear in $w$ in this row comes from degree $p+1$ in (2). The terms involving $U_0$ at index 1 are already in its diagonal. The remaining terms with a wrap use only positive indices at most $p-1$. The possible interaction with index $p-1$ has multiplier $4U_2-2=0$. Thus the linear coefficient equals $[t^{p+1}]U$ in the unwrapped autonomous recurrence. Here a putative term $U_p$ would be multiplied by $U_1=0$ in the reduction. By \ncv{18}, $[t^{p-1}]X=J(h)$ in that recurrence.
+
+Consequently $\tfrac56\Jc(A^3)\equiv9q-3J(h)w$. The last equation has the unique solution
+\[
+                 q=q_h(w)=\lambda_h w+O(w^3),\qquad \lambda_h=J(h)/3 .
+\]
+Reflection $(q,w,t)\mapsto(-q,-w,-t)$ and uniqueness give oddness. The formal series descend to $\ffp(h)$ by uniqueness.
+
+\hd{Return to time}
+At the initial point use $t=c$ as uniformizer. Then
+\[
+               s=\frac{q_h(t^p)}{1+tq_h(t^p)},\qquad
+               \frac{ds}{dt}=-s^2 .
+\]
+The extension $k((t))/k((s))$ has degree $p$ by the leading order, and is separable by the derivative. Since $u\rho$ has order $-2$ in $t$, it generates this extension. Conversely substitution gives (2) and hence a solution of (1). The uniqueness on page 13 separates the roots. This proves the theorem on page 11, with different exponent $2p$ at every ramified point.
+\newpage\chapnav{4}{04   The elliptic coefficient}%
+\hd{18\quad A fourth root of unity from the second coefficient}
+In this section $H(h)=0$ and $J=J(h)$. On the cubic $E_h:Y^2=F_h(X)$ take
+\[
+    \omega=dX/Y,\qquad \eta=X\omega,\qquad z=1/\sqrt X
+\]
+near the identity $O$, with $Y=-2z^{-3}+\cdots$. The variables of this section are local coordinates on the cubic. They do not include $u$ or the deformation parameter.
+
+\begin{theorem}
+In a coordinate with differential $\omega$ and initial term $z$, multiplication by $p$ starts with
+\[
+                 [p](y)=-J^{p-1}y^{p^2}+\text{higher terms}.
+\]
+In particular,
+\[
+         \boxed{\quad J^{4(p-1)}=1,\qquad
+                       h^{p^2}=J^{2(p-1)}h .\quad}
+\]
+\end{theorem}
+This refines the statement that $j_h\in\F_{p^2}$ by keeping the scale of the short Weierstrass equation. The same identities hold with $J$ replaced by $\lambda_h$ in the displayed powers, since $3\in\ffp^\times$.
+
+\hd{A coefficient of $\eta$}
+In any parameter $y$ starting with $z$, the coefficient of $y^{p-1}dy$ in $\eta$ is $J$. Indeed compare $y^{-2p-1}dy$ in
+\[
+                        X F_h^d dX=Y^p\eta.
+\]
+The two sides give $-2J$ and $-2[y^{p-1}](\eta/dy)$. A term of $Y^p$ at exponent $-2p$ could only couple with a residue of $\eta$, which is zero. All higher terms miss the target since $\eta$ has pole order two.
+\pg{19\quad A primitive with one pole}
+Start with $P'=F_h^d$ on page 15. For the three roots $b$ of the smooth cubic choose a polynomial $B$ of degree at most two interpolating $B(b)^p=P(b)$. Then
+\[
+                         R=\frac{P(X)-B(X)^p}{Y^p}
+\]
+has differential $\omega$ and its only possible pole is at $O$. Indeed $P-P(b)$ has order at least $d+1$ at $b$ in the $X$ coordinate, and $B^p-B(b)^p$ has order at least $p$. Since $X-b$ has order two on the curve, division by $Y^p$ is regular there.
+
+At infinity $P/Y^p$ has order one, while the possible pole from $B^p/Y^p$ has order at most $p$. The function is odd under $Y\mapsto-Y$. In the coordinate $z$ the differential has no pole. Thus
+\[
+                 R=c z^{-p}+\psi(z),\qquad
+                 \psi=z+O(z^2),\qquad d\psi=\omega .
+\]
+The only possible negative exponent killed by the derivative is $-p$.
+
+\hd{Determining $c$}
+The differential $R\eta$ has no poles except possibly at $O$. Its residue is zero by the residue theorem. Page 18 gives
+\[
+                      0=\res_O R\eta=cJ+1 .
+\]
+In particular $c=-1/J$. Put $y=\psi(z)$ for the rest of the calculation. In this coordinate $\eta=X(y)dy$ and $[y^{p-1}]X(y)=J$.
+
+\boxline{The pole coefficient is fixed by the ordinary residue of a differential of the second kind multiplied by a primitive. It measures the adjacent coefficient $J$, even though the time form has vanishing Hasse invariant.}
+\pg{20\quad The addition formula in this coordinate}
+For variable points $P_1,P_2$ write $z_i=z(P_i)$ and $P_3=P_1+P_2$. Set
+\[
+        \ell=\frac{Y_1-Y_2}{2(X_1-X_2)} .
+\]
+We claim
+\[
+                R(P_3)-R(P_1)-R(P_2)=c\,\ell^p .            \tag{3}
+\]
+Fix a generic $P_2$ and view this as an identity in $P_1$. At $O$ the principal part of $\ell$ is $-1/z_1$. At $-P_2$ it is $1/z_3$, since $dX=Y\omega$ and translation preserves $\omega$. At $P_2$ there is no pole. These principal parts give exactly those of the left side of (3) after taking the $p$th power and multiplying by $c$. The remainder is constant and its limit at $O$ is zero, using $\ell=-1/z_1+O(z_1)$. This proves (3).
+
+\hd{A regular function of two points}
+Use $y_1,y_2$ as local variables. Then
+\[
+            f=\ell+1/z_1+1/z_2-1/z_3
+\]
+is regular at the origin and vanishes on both axes. Indeed the same principal parts cancel on all three possible pole divisors, and the divided difference also extends across the ordinary diagonal. The completed local ring is a power series ring, so cancellation along the irreducible divisors gives regularity. Taking the limit as one variable goes to zero gives the assertion on the axes.
+
+In these coordinates, (3) becomes
+\[
+                 y(P_1+P_2)=y_1+y_2+c\,f(y_1,y_2)^p .
+\]
+The first correction has total degree at least $2p$.
+\pg{21\quad Extracting multiplication by $p$}
+With $y_1=y$, the coefficient linear in $y_2$ of $f$ is
+\[
+                        -X(y)+\frac{z'(y)}{z(y)^2}.
+\]
+Indeed $\ell=-1/z_2-X_1 z_2+O(z_2^2)$ and the derivative of the sum coordinate with respect to $y_2$ at zero is one. The second term above is a derivative and has zero coefficient at $y^{p-1}$. Therefore
+\[
+                       [y_1^{p-1}y_2] f=-J .
+\]
+
+\hd{The finite sum}
+Iterate the addition law on page 20. This gives
+\[
+          [p](y)=c\left(\sum_{a=1}^{p-1} f([a](y),y)\right)^p .
+\]
+Through total degree $p$ inside the parentheses we may replace $[a](y)$ by $ay$, since the error has order at least $2p$. The sum of $a^i$ over the units is zero unless $p-1$ divides $i$, when it is $-1$ in $k$. Both exponents of each monomial of $f$ are positive. Thus at degree at most $p$ only $y_1^{p-1}y_2$ survives.
+\[
+                     [p](y)=cJ^p y^{p^2}+O(y^{p^2+p}).
+\]
+Using $c=-1/J$ proves the leading term on page 18.
+
+\hd{Why the scaling matters}
+Both $\omega=dX/Y$ and the factor 2 in the denominator of $\ell$ used the leading coefficient 4 of $F_h$. A change of Weierstrass model without transporting the parameter may preserve $j$ but change the leading coefficient just computed.
+\pg{22\quad The scale in the Frobenius square}
+Multiplication by $p$ on an elliptic curve has degree $p^2$. Its local degree at $O$ is already $p^2$ by page 21. By translations it has that local degree at every geometric point. Thus its separable degree is one. Equivalently it is the second relative Frobenius followed by a pointed isomorphism
+\[
+                       E_{h^{p^2}}\longrightarrow E_h .
+\]
+For clarity, a purely inseparable extension of degree $p^2$ of curve function fields over $k$ contains the $p^2$th powers of the upper field in the lower one. Those powers already have index $p^2$, by a separating parameter. This proves the indicated factorization.
+
+A pointed isomorphism between the short equations has the form $(X,Y)\mapsto (b^2X,b^3Y)$. Comparing the linear and constant coefficients gives
+\[
+                 b^4=1,\qquad b^6 h^{p^2}=h.
+\]
+Its linear term in the chosen parameter is $b^{-1}$. Consequently $b^{-1}=-J^{p-1}$ and the two identities on page 18 follow. When $h=0$ the second identity holds without division by $h$.
+
+\hd{References for the elliptic curve facts}
+The degree formula for multiplication is recalled in
+\href{https://math.mit.edu/classes/18.783/2023/LectureSlides5.pdf\#page=18}{Sutherland, 18.783, Lecture 5}. For supersingular curves and inseparable maps see
+\href{https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/6b139f926bbbe94db322ea23300b0246_MIT18_783S21_notes13.pdf\#page=2}{Lecture 13, Ordinary and supersingular curves}. We have supplied the calculation of the scalar here, including its sign.
+\pg{23\quad What the second coefficient remembers}
+Write $v_h=\lambda_h$ on this page and set $\xi_h=v_h^{p-1}$. The identity $\xi_h^4=1$ implies
+\[
+        v_h^p=\xi_h v_h,\qquad
+        h^{p^2}=\xi_h^2 h,\qquad
+        v_h^{p^2}=\xi_h^{p+1}v_h .
+\]
+Thus $h\in\F_{p^4}$ and its square belongs to $\F_{p^2}$. The ratios of the conjugate slopes are especially restricted.
+
+\hd{A rational invariant, with its two possible energies}
+If $j_h\in\ffp$ and $j_h\ne0,1728$, then $h^2\in\ffp^\times$. The two values of $h$ are rational or are interchanged by Frobenius. From
+\[
+               F_{-h}(-X)=-F_h(X)
+\]
+we obtain $H(-h)=(-1)^dH(h)$ and $J(-h)=(-1)^{d+1}J(h)$. When $p\equiv1\bmod4$ and the energies are exchanged, their slopes are also exchanged and have sum zero. The square of Frobenius on their coefficient plane is $-v_h^2 I$.
+
+For $p\equiv3\bmod4$, $J$ is even. In this case the two signs of a given energy have the same slope, even when the energies are distinct. The wild actions can coincide. We will count dimensions over the prime field, not simply count energies.
+
+\boxline{The CM classification on pages 7--8 has a local interpretation. Among its nonexceptional $j$ values, the only exchanged pair with $p\equiv1\bmod4$ and Frobenius square $-12I$ is the pair at 41.}
+\newpage\chapnav{5}{05   The wild action}%
+\hd{24\quad From a pole to an additive equation}
+Write $n=(p-1)/2$. Fix a set of labels $h$ and pass from $k((s))$ to $k((\mu))$ with $\mu^n=s$. This base change has degree prime to $p$. Let
+\[
+          \gamma_h^{p-1}=\lambda_h,\qquad
+          \Vect=\sum_h\ffp\gamma_h\subset k .
+\]
+\begin{theorem}
+Over $k((\mu))$ the splitting field of the chosen local points is generated by solutions of
+\[
+             y_h^p-y_h=\gamma_h\mu^{-(n+1)} .
+\]
+Its Galois group is naturally $\Hom_{\ffp}(\Vect,\ffp)$. If the set is nonempty, the splitting field over $k((s))$ contains $k((\mu))$ and has degree $n p^{\dim\Vect}$.
+\end{theorem}
+The $\gamma_h$ need not be independent. A relation between them gives exactly the matching relation between translations of the additive equations.
+
+\hd{Expansion}
+Page 17 gives, with $t$ at the point under consideration,
+\[
+       t^p=q_h^{-1}\left(\frac{s}{1-st}\right)
+               =\lambda_h^{-1}(s+s^2 t)+O(s^3).
+\]
+The inverse denotes composition. The omitted terms have valuation at least three in $s$, since $t$ has positive valuation and $q_h$ is odd. This is the step where excluding a quadratic term in $q_h$ is convenient. All coefficients descend to $\ffp(h)$ once the time coordinate has been fixed.
+\pg{25\quad Removing an integral error}
+Set $Y=\gamma_h t/\mu$. As $p=2n+1$, multiplication of the preceding equation by $\gamma_h^p/\mu^p$ gives
+\[
+       Y^p-Y=\gamma_h\mu^{-(n+1)}+O(\mu^{n-1}).
+\]
+The map $b\mapsto b^p-b$ is bijective on the maximal ideal of a complete valuation ring of characteristic $p$. For an error $e$ there, the inverse is $-\sum_{j\ge0}e^{p^j}$. Hence we can remove the last term inside the field already generated by $t,\mu$ and the constants.
+
+The corrected root generates a degree $p$ extension over $k((\mu))$. In fact a nonzero pole order of $b^p-b$ is divisible by $p$, whereas $p\nmid n+1$. The translations between roots lie in $\ffp$, so a nontrivial extension here has degree $p$. The field of $t$ after base change still has degree $p$ by coprimality. Thus the two fields coincide.
+
+\hd{Simultaneous translations}
+Choose a basis $\alpha_i$ of $\Vect$ among the $\gamma_h$, and a root $y_i$ for each basis element. Every other equation has a root obtained by the same linear combination of the $y_i$. Automorphisms translate the $y_i$ and so inject into $\Hom(\Vect,\ffp)$. If the image were proper, some nonzero linear combination of these $y_i$ would be fixed. Its equation would have a nonzero right side of pole order $n+1$ in the base field, a contradiction.
+
+This also proves that the same degree is obtained over any finite field of constants containing the coefficients and all required $\gamma_h$.
+\pg{26\quad Descent through the tame extension}
+For $\zeta^n=1$, the automorphism $\mu\mapsto\zeta\mu$ lifts to $y_i\mapsto\zeta^{-1}y_i$ since $\zeta\in\ffp$ and $\zeta^{-(n+1)}=\zeta^{-1}$. Conjugation on the translation group is by the corresponding scalar. In particular this action is faithful as soon as one label is present.
+
+Let $M$ denote this explicit Galois extension over $k((s))$ and $N$ the splitting field of the chosen points. The constructed extension over $k((\mu))$ is normal, and its compositum description on page 25 gives
+\[
+                        N\,k((\mu))=M .
+\]
+To see the inclusions, $M$ contains the coordinates of every one of the chosen points and all their determinations. Conversely, adjoining $\mu$ to $N$ yields each field of $t$ by page 17, and hence each additive equation.
+
+Now $\Ga(M/N)$ is normal and intersects the translation subgroup trivially. The commutator with every translation therefore lies in this trivial intersection. The faithful action just proved implies $\Ga(M/N)=1$. This proves the theorem.
+
+\hd{Different and inertia}
+The original degree $p$ point has different exponent $2p$ by $ds/dt=-s^2$. After base change each additive equation has the same pole order $n+1$. Although the tame degree is $n$, the wild order can be as large as $p^{\lfloor(p-1)/6\rfloor}$. Section 6 proves that it attains that value at 41.
+
+\boxline{The local Galois group acts on the $p$ determinations of each point by translations and scalings. The rank counts how many translations can be prescribed independently.}
+\pg{27\quad Computing the rank without extracting roots}
+For the full set of labels, $\Vect$ is stable under $\Frob:z\mapsto z^p$. For a single label the column for the $a$th power of this operator is described by
+\[
+          \frac{\Frob^a\gamma_h}{\gamma_h}
+                 =\lambda_h^{1+p+\cdots+p^{a-1}} .
+\]
+Thus work in $\A=k_0[h]/H$ for $k_0=\ffp$, and form
+\[
+                v_0=1,\qquad v_{a+1}=(J/3)v_a^p .
+\]
+A linear relation over $\ffp$ on the $v_a$ is equivalent to an annihilating polynomial for $\Frob$ on $\Vect$. This uses the simplicity of $H$, so checking all its roots is sufficient.
+
+If a monic polynomial in $\Frob$ of degree $b$ kills $\Vect$, its additive polynomial in $z$ has degree $p^b$ and vanishes on all $p^{\dim\Vect}$ elements. Thus $b\ge\dim\Vect$. By Cayley--Hamilton, the first monic dependence gives the characteristic polynomial and its degree is the required dimension. The same argument works on any Frobenius-stable subset using the product over its roots in place of $H$.
+
+\hd{A second rank for comparison}
+The first dependence on $1,\lambda,\lambda^2,\ldots$ in the same algebra instead gives the number of distinct slopes. Equal slopes certainly give the same line. In general distinct slopes need not give independent lines. The next two pages explain exactly when the simpler count works.
+\pg{28\quad The case $p\equiv1\bmod4$}
+Here $\xi=\lambda^{p-1}$ is in $\ffp$ by page 23. Its order $l$ is one, two or four. A slope $\lambda$ has orbit
+\[
+                      \lambda,\xi\lambda,\ldots,\xi^{l-1}\lambda .
+\]
+On its lines $\Frob^l$ is multiplication by $a=\prod_{j=0}^{l-1}\lambda^{p^j}$. The polynomial $X^l-a$ is irreducible over $\ffp$. Indeed for $l=2,4$, $a=-\lambda^l$ and
+\[
+            a^{(p-1)/2}=\xi^{l/2}=-1.
+\]
+For $l=2$ this suffices. For $l=4$ a square root $b$ of $a$ belongs to the quadratic field and has norm $-a$, a nonsquare. Hence $b$ is still nonsquare there, proving degree four.
+
+No two distinct orbits give the same irreducible polynomial. Equality would force the same $l$ and the same $l$th power of $\lambda$. Multiplication by all $l$th roots of unity already occurs in the orbit. Therefore the first relation for the whole space is the product of these coprime orbit polynomials.
+\[
+ \boxed{\quad \dim_{\ffp}\Vect=\#\{\lambda_h\}\qquad(p\equiv1\bmod4).\quad}
+\]
+This holds for any Frobenius-stable family of labels. Even here different energies can have the same slope. At $p=73$ the twelve labels of the full family give eight distinct slopes.
+
+\hd{Reading the norm on the plane}
+In the exchanged pair of page 6, $l=2$ and $a=-12$. A square root of the negative of this norm, divided by two, gives the eigenvalue $\pm\Omega$ seen by the bracket matrix.
+\pg{29\quad The case $p\equiv3\bmod4$}
+Here $\xi^{p+1}=1$. Every slope lies in $\F_{p^2}$. A rational slope gives the polynomial $X-\lambda$. For an exchanged pair the two lines are distinct and $\Frob^2$ is multiplication by $\lambda^{p+1}$. Consequently the first polynomial is $X^2-\lambda^{p+1}$, which may split.
+
+Take the least common multiple of all these polynomials. Its degree is the rank by page 27. This reasoning allows a rational line to be in the span of an exchanged pair. It also handles two different orbits giving the same norm.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$p$ & $\deg H$ & Different slopes & Wild rank\\
+\midrule
+13&2&2&2\\
+19&3&2&2\\
+31&5&3&3\\
+41&6&6&6\\
+73&12&8&8\\
+151&25&13&12\\
+179&29&15&14\\
+193&32&22&22\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts refer to all pole points of (1). The computation in \file{span.py} uses both recurrences on page 27 and checks the fourth-power and Frobenius-square identities over the full quotient algebra through $p=199$.
+
+\boxline{For the distinguished trajectory only the labels on its component count. The table gives upper bounds there. To identify an entry for the trajectory itself, one needs a component argument such as the one for 41 below.}
+\pg{30\quad Arithmetic descent at 41}
+Here $\Frob$ on $\Vect$ has characteristic polynomial
+\[
+             (X^2-25)(X^2-31)(X^2+12)
+                 =X^6+38X^4+21X^2+34 .
+\]
+Its order is 80 and no smaller positive power is scalar. On the plane its square is $29I$ with 29 of order 40. On the other lines the eigenvalues are $\pm5,\pm20$. For a scalar power $2b$ one needs $29^b=25^b$. The quotient $29/25$ has order 40, so $40\mid b$. The power 80 is the identity.
+
+\hd{The field of constants}
+Use constants $\F_{41^{80}}$ and $\mu^{20}=s$. These constants contain all six $\gamma_h$ and both energy conjugates. The additive equations over this base give a Galois extension of $\F_{41}((s))$. Lift Frobenius on constants by sending $y_\alpha$ to $y_{\alpha^{41}}$ with $\mu$ fixed, where the roots are chosen linearly on $\Vect$. This construction respects all relations by page 25. It commutes with the lift of the tame action.
+
+The two actions on the translation group are dual to the actions on the equations, with a scalar for the tame part. Their joint action is faithful since no smaller power of $\Frob$ is scalar. The normal-subgroup argument on page 26 applies verbatim with the constant extension included. Over the enlarged base the additive extension is totally ramified, since the degree remains unchanged over algebraically closed constants.
+
+Thus the local splitting field of the six points over $\F_{41}((s))$ has
+\[
+          \boxed{\quad e=20\cdot41^6,\qquad f=80 .\quad}
+\]
+Here $e$ is the ramification index and $f$ the residue degree. Frobenius in the matrix comparison acts on the equation coefficients. On the translation group the action is contragredient.
+\newpage\chapnav{6}{06   Two projections of one curve}%
+\hd{31\quad Primitivity of the distinguished cover}
+Write $L=k(u,\rho,v)$ for the distinguished component. It is finite separable over $k(u)$ by the simple Jacobian at infinity. Indeed the two relative differentials of the coordinates vanish by that Jacobian. Equivalently the two affine equations give an isolated simple solution over the function field. The derivative with respect to $u$ extends uniquely to $k(u,\rho)$, so $v\in k(u,\rho)$.
+
+At infinity the point with zero coordinates is on the separate zero component, and no conjugate of the nonzero $\rho$ can be zero. The remaining integral point has coordinates in $k((s))$. Every other local point on the component has degree $p$ by page 17. Thus
+\[
+            [L:k(u)]=1+pb,\qquad 0\le b\le\lfloor(p-1)/6\rfloor.
+\]
+For $p\ne37,79$ one has $b>0$ by the rational pole count of \ncv{8}.
+
+\begin{prop}
+If $b>0$, the geometric permutation group is primitive.
+\end{prop}
+The local translation group fixes the distinguished point and is transitive on the $p$ determinations of each of the other points. The block containing its fixed point is stable under this subgroup, so its size is $1+pa$. The number of blocks is also one modulo $p$, since the product is $1+pb$. Two nontrivial factors would give degree at least $(p+1)^2$, impossible.
+
+Here the local permutation group acts inside the global one by restricting automorphisms to the roots of the global equation inside a completed algebraic closure. In particular its action can be used without any global irreducibility assumption on the whole of (1).
+\pg{32\quad Eliminating velocity at 41}
+Use $R,V$ for position and velocity before substituting the series. In $\F_{41}[R,V,u]$ set $f=\dd^{41}R,\ g=\dd^{42}R$ and compute the ordinary resultant in $V$. We obtain
+\[
+       \res_V(f,g)=c\,R\,u^{14}P(R,u),\qquad c\in\F_{41}^\times .
+\]
+The sparse polynomial $P$ has 23,261 terms, degree $247$ in $R$, degree $353$ in $u$ and coefficient one at $R^{247}u^{353}$. It has content one as a polynomial in $R$, and only terms $R^i u^j$ with $i+j$ even. These statements are certified on pages 47--48.
+
+\hd{Degree bounds for a second method}
+For a term $R^iV^ju^a$ in $\dd^l R$, induction using each of the four monomial actions gives
+\[
+                  2i+3j\le l+2,\qquad 2a+j\le l .
+\]
+Both inputs have actual degree 13 in $V$. In the Sylvester determinant each term takes 13 coefficients from each polynomial and the sum of their $V$ indices is $13^2$. This last statement also follows by scaling $V$. Thus the resultant has degrees at most
+\[
+    \left\lfloor\frac{13(43+44)-3\cdot169}{2}\right\rfloor=312,\quad
+    \left\lfloor\frac{13(41+42)-169}{2}\right\rfloor=455
+\]
+in $R,u$ respectively. This proves that interpolation at $313$ by $456$ distinct nodes suffices. We use the quadratic extension already fixed by $\Omega^2=3$ to obtain enough nodes.
+\pg{33\quad Irreducibility from two times}
+The following two fibers have full degree, are squarefree, and give the indicated lists of irreducible factor degrees over $\F_{41}$.
+\begin{center}
+\begin{tabular}{rl}
+\toprule
+Time & Degrees for $P(R,u)$ in $R$\\
+\midrule
+$u=3$ & $1,\ 36,\ 210$\\
+$u=5$ & $2,\ 3,\ 55,\ 187$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A factor over $\F_{41}(u)$ would give by primitivity a polynomial factor. Neither specialization could decrease its degree in $R$, as the total degree is preserved. A proper degree would therefore be a nontrivial subset sum of each row. The intersection of the two sets of subset sums is exactly $\{0,247\}$. This proves irreducibility over $\F_{41}(u)$ and also separability.
+
+\hd{Why the curve is geometrically irreducible}
+The distinguished solution satisfies $P(\rho,u)=0$ since the two omitted factors in the resultant are nonzero there. Its field $\F_{41}(u,\rho)$ embeds in $\F_{41}((s))$. Thus it has no new algebraic constants. More explicitly a basis of each finite constant extension remains linearly independent over the series field, by taking coefficients. Passing through their union proves that $P$ stays irreducible over $k(u)$.
+
+Consequently $b=6$ in the formula on page 31. There is room for exactly the six ramified points found from $H$. The local Galois calculation on page 30 now applies to this very trajectory.
+
+\boxline{This proof does not infer irreducibility from the leading term at infinity. It uses full degree in two good fibers and a rational series embedding.}
+\pg{34\quad The global group in the time variable}
+At a rational parameter with full squarefree fiber, lift all the roots as formal series in the displacement from that parameter. This is possible by simple-root lifting. Applying coefficient Frobenius permutes these series in cycles of the indicated factor degrees, since each residue root has a unique lift. Restrict to the global splitting field. This produces an element of the arithmetic group with the same cycle type.
+
+\begin{theorem}
+At $p=41$ the arithmetic and geometric groups on the $247$ determinations of position over time are both $S_{247}$.
+\end{theorem}
+At $u=5$ the type is $(2,3,55,187)$. Raise it to the odd power $3\cdot55\cdot187$. A single transposition remains. The arithmetic group is primitive since it contains the primitive geometric group. The edge graph of the conjugates of a transposition is connected, as its components would be a block system. Swaps along a connected graph generate the full symmetric group.
+
+The geometric subgroup is normal with cyclic quotient, coming from an extension of finite constants. It therefore contains the commutator subgroup $A_{247}$. The two rational fibers on page 33 have opposite parity. Their Frobenius elements act identically on the field of constants, so their quotient lies in the geometric subgroup and is odd. This proves the assertion.
+
+\hd{A separate check of primitivity}
+The only possible proper block sizes are 13 and 19. The orbit of blocks covered by the 187-cycle would need respectively 17 or 11 blocks, by divisibility and size. The spare positions in those blocks number 34 or 22. Neither total can be filled by a subset of $2,3,55$. Thus even the arithmetic group argument is independent of the classification at infinity.
+\pg{35\quad Position as the independent variable}
+The polynomial $P$ is irreducible in $k[R,u]$ by its content and geometric irreducibility over $k(u)$. Gauss's lemma in the other variable now gives
+\[
+                   [k(u,\rho):k(\rho)]=353 .
+\]
+This extension is separable since the degree is prime to 41. The involution $\iota:(\rho,u)\mapsto(-\rho,-u)$ exists by parity of the equation. Put
+\[
+                    x=\rho^2,\qquad a=u\rho .
+\]
+We have $k(u,\rho)^{\langle\iota\rangle}=k(x,a)$ since adjoining $\rho$ suffices to recover $u$ and $\iota$ negates $\rho$. The same tower with $[k(\rho):k(x)]=2$ gives
+\[
+                        [k(x,a):k(x)]=353 .
+\]
+The new polynomial can be written without square roots as
+\[
+            Q(a,x)=\sum_{i,j}P_{ij}a^j x^{59+(i-j)/2}.
+\]
+The minimum of $(i-j)/2$ on the support is $-59$ and the maximum is $82$. Thus $Q$ has degree 141 in $x$ and 353 in $a$. We have $Q(a,x)=0$ on the trajectory, so the degree proves minimality up to a factor in $k(x)^\times$.
+
+\hd{Why the powers change}
+The degree 247 counts possible positions above a fixed time. The odd symmetry used here is simultaneous negation of position and time. Passing to the invariant field over squared position keeps the other degree, 353. It does not divide 247 by two or count the poles a second time.
+\pg{36\quad The field generated by $W$}
+As in \ncv{5}, take the integral series specified by
+\[
+      W=x+W^2 W'-2xW(WW')',\qquad W=x+O(x^2).
+\]
+Here the derivative is with respect to $x$. Coefficients are determined successively. With $x=\rho^2$ the even series $-v$ in $s$ is a series in $x$, since $x=s^2+O(s^4)$. Along the orbit
+\[
+          W=-v,\qquad WW'=1-u\rho=1-a .
+\]
+Indeed $d/dx=(2\rho v)^{-1}d/du$ gives the second equality for $W=-v$, and substitution gives its differential equation.
+
+The involution of page 35 fixes $v$ since it negates both position and time. Thus $W\in k(x,a)$. The reverse inclusion follows from $a=1-WW'$ because the separable algebraic extension $k(x,W)$ is closed under $d/dx$ by implicit differentiation. Hence
+\[
+                   k(x,W)=k(x,a).
+\]
+Moreover $K=W^3/x^2$ already generates this same field. Indeed adjoining $W$ to $k(x,K)$ has degree at most three, and the degree of the total extension is the prime 353. This also holds over $\F_{41}$ before extending constants. All three generators have the same normal closure, with the same permutation action after identifying their embeddings.
+
+\boxline{In the operator for $L_m$ the multiplication series is $K$. Its algebraic degree modulo 41 is exactly 353. This refers to the entire formal series, not to a truncation or to a recurrence fitted to finitely many coefficients.}
+\pg{37\quad The second permutation group}
+At two rational values of squared position, $Q$ has full squarefree fibers of the following types.
+\begin{center}
+\begin{tabular}{rl}
+\toprule
+Parameter & Degrees for $Q(a,x)$ in $a$\\
+\midrule
+$x=4$ & $11,\ 29,\ 40,\ 123,\ 150$\\
+$x=38$ & $1,\ 352$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{theorem}
+Over $\F_{41}(x)$ and over $k(x)$ the groups on $a$, $W$ or $K$ are $S_{353}$.
+\end{theorem}
+Irreducibility gives transitivity. The 352-cycle makes the stabilizer of its fixed point transitive on the others, hence the arithmetic group is doubly transitive. From the first row, raising to $29\cdot40\cdot123\cdot150$ isolates an 11-cycle. Fix a point on that cycle. Under a uniformly chosen group element fixing this point, the expected intersection of the cycle support with its image has size
+\[
+                           1+10^2/352<2 .
+\]
+Thus two conjugate 11-cycles can be chosen with only that point in common. Their commutator is a 3-cycle, as is immediate by tracing the common point and its two successors.
+
+A primitive group containing a 3-cycle contains the alternating group. Page 38 gives the short proof in this case. The element of type $(1,352)$ is odd. Therefore the arithmetic group is the symmetric group. The two rows again have opposite signs, so the geometric group is also symmetric by page 34.
+\pg{38\quad The three-cycle argument}
+Take the hypergraph of the supports of all conjugates of a given 3-cycle. It is connected by primitivity. Each orientation of any of its cycles is available by inversion.
+
+Start with the alternating group on the first triple. Assume the group already contains the alternating group on a set $S$ of size at least three. If an available triple meets $S$ in two points, conjugation by $A_S$ and inversion give all triples using the new point and two points of $S$. This uses transitivity on unordered pairs, true also for $|S|=3$. Thus the alternating group on the larger set is generated.
+
+If the triple meets $S$ only in one point, conjugate it by an element of $A_S$ moving that point. The two triples share the two outside points. Together they give the alternating group on their four points by the preceding paragraph, starting with one of the triples. We now have a triple with two points of $S$ and one new point. Add that point and then the other. Connectivity finishes the induction.
+
+\hd{A consequence for expressions by radicals}
+In particular the extensions just computed have nonsolvable geometric normal closures. The argument also gives a conditional test at other primes. Suppose the chosen component contains at least two pole points and their $\gamma_h$ are all independent. A translation can then rotate exactly one $p$-set and fix the rest. The geometric group is primitive by page 31 and contains $A_{1+pb}$ by \href{https://arxiv.org/abs/1209.5169}{Jordan's theorem, as stated by Jones, Theorem 1.1}, since at least three letters are fixed.
+
+We do not assume that the distinguished component contains every pole at every prime. The two exceptional rational trajectories are already a reason for caution.
+\newpage\chapnav{7}{07   Reading the trajectory from its determinant}%
+\hd{39\quad A determinant of size $p$}
+Return to arbitrary $p\ge13$. In characteristic zero the coefficient model for the bracket uses
+\[
+ \begin{aligned}
+  D&=x\,d/dx,\qquad K=W^3/x^2,\qquad P=D+2(D+1)K D^2,\\
+  B&=(W\,d/dx)^3 W,\qquad
+  L_m=4^{m-1}[x^m]\prod_{j=1}^{m-1}(P-j)B .
+ \end{aligned}
+\]
+Here $P$ is an operator, distinct from the curve equation on page 32. After reduction, $x$ has order two in $s$, so its powers with exponents $0,\ldots,p-1$ are a basis over $k((s^p))$. For constant $r\in k$ take
+\[
+                  \Detp(r)=\det\nolimits_{k((s^p))}(r-P).
+\]
+It belongs to $k[[x^p]]$ on the distinguished branch by splitting the exponents of each power series output according to their residues. Its constant term is $r^p-r$.
+
+\begin{theorem}
+At every pole with label $h$ the leading formula in $w$ is
+\[
+  q^{p-3}\Detp(r)\equiv
+      -\frac{3J(h)}{2(1/3+9h)}r(r+1)(6r+1)\pmod{w}.
+\]
+For a pole on another component we interpret the determinant by the time operator of page 40. If $r(r+1)(6r+1)\ne0$, the function $\Detp(r)$ generates the distinguished trajectory field over $k(u)$. At $41$ it also generates the field of $W$ over $k(x)$.
+\end{theorem}
+\pg{40\quad A matrix in the Taylor algebra}
+Set $\partial=d/du$. The time formula on \ncv{6}, by substituting $D=\rho\partial/(2v)$, is
+\[
+   4\rho(r-P)=
+   \partial^3+(v/\rho)\partial^2+(2-(v/\rho)^2)\partial+4r\rho=:\Lc_r .
+\]
+After scalar extension, the Taylor map $g\mapsto\sum_{j<p}(\partial^jg)\epsilon^j/j!$ is an isomorphism onto the algebra on page 12. It takes $u$ to $u+\epsilon$ and intertwines $\partial$ with $d/d\epsilon$. Thus the determinant belongs to $L$ by expressing all derivatives in the initial values. On any nonzero solution of (1) use the same matrix for $\Lc_r/(4\rho)$, with $1/(4\rho)$ acting on the left.
+
+At a pole write $\rho=qA,\ U=t^2A,\ B=tA'/A$ with $'=d/dt$. Then
+\[
+ \begin{aligned}
+ M=t^3\Lc_r={}&\theta(\theta-1)(\theta-2)
+             +B\theta(\theta-1)+(2t^2-B^2)\theta\\
+             &+4rq\,t U,\qquad \theta=t\,d/dt .
+ \end{aligned}
+\]
+All coefficients are integral in $k[[w]][t]/(t^p-w)$. The determinant of multiplication by a scalar element $g$ of the Taylor algebra is $g^p$, as one sees after translating to $\epsilon$ over the algebraic closure. Therefore
+\[
+                  \det M=4q^p w U^p\Detp(r),\qquad
+                         U^p\equiv-3\bmod w .
+\]
+The determinant of the time operator can thus be studied by integral elimination followed by a single division.
+\pg{41\quad The long coefficient, including its value}
+Modulo $w$, the diagonal on $t^j$ in the matrix of $M$ is
+\[
+                    d_j=j^2(j-5).
+\]
+Delete the exceptional rows and columns $0,5$. The remaining square matrix is invertible over $k[[w]]$ and has determinant congruent to
+\[
+             \prod_{j\ne0,5}d_j=\frac1{125} .
+\]
+This follows from the product of nonzero residues being $-1$. Eliminate this block. Denote by $S$ the remaining matrix, ordered by $0,5$. Its first row is divisible by $w$ since a positive input degree must pass $p$ to reach zero and the parameter term retains a factor $t$.
+
+To compute $[w]S_{0,5}$ solve the autonomous problem at $q=w=0$ with ordinary Laurent series before reducing at $t^p=w$. Let $a=1/2-3X(t)$ be the exact autonomous solution of page 15. Starting at $F=t^5+O(t^6)$ cancel the outputs at $6,\ldots,p-1$. Then
+\[
+      F'''+(a'/a)F''+(2-(a'/a)^2)F'
+            =\ell\, t^{p-3}+O(t^{p-2}).
+\]
+This coefficient $\ell$ is $[w]S_{0,5}$, since a single return from a degree at least five to zero uses only the reduced coefficients through shift $p-5$. The normalization at $p-1$ cannot affect them.
+
+\boxline{Instead of testing only whether the long coefficient vanishes, we compute it. The adjacent elliptic coefficient $J(h)$ reappears, now divided by the value of the energy cubic at a critical point.}
+\pg{42\quad A Wronskian evaluates the coefficient}
+Put $g=a-1,\ Y=aF',\ Z=Y'/a$. Then $g''+2ag=0$ and
+\[
+  Z'+2Y=\ell\,t^{p-3}+O(t^{p-2}),\qquad
+  Z''+2aZ=-3\ell\,t^{p-4}+O(t^{p-3}).
+\]
+As $Z=10t^3+O(t^4)$ and $g=-3t^{-2}+O(1)$, the Wronskian satisfies
+\[
+             gZ'-g'Z=-150-\tfrac95\ell\,t^{p-5}+O(t^{p-4}).
+\]
+Indeed its derivative is $9\ell t^{p-6}+O(t^{p-5})$, with no intervening multiple of $p$ in the integration. The coefficient of $t^{p-1}$ in $(Z/g)'$ is zero. Since $1/g^2=t^4/9+\cdots$, this gives
+\[
+                    0=-150[t^{p-1}]g^{-2}-\ell/5 .
+\]
+
+\hd{The energy cubic}
+From $(a')^2=9F_h((1/2-a)/3)$ obtain
+\[
+       (a')^2=P_1-2g^2-\tfrac43g^3,\quad P_1=\tfrac13+9h,
+       \qquad
+       (a'/g)'=-\tfrac23 g-P_1/g^2 .
+\]
+Here $P_1\ne0$ by smoothness. Apply $[t^{p-1}]$ and use $[t^{p-1}]X=J(h)$ from page 18 in the autonomous time coordinate. This proves
+\[
+               [t^{p-1}]g^{-2}=2J(h)/P_1,\qquad
+               \boxed{\ \ell=-1500J(h)/P_1\ne0.\ }
+\]
+\pg{43\quad Solve the matrix except for one output}
+Divide row zero by $w$. By pages 41--42, deleting column zero and row five now gives a unit minor. Solve for the unique input $F$ with constant coefficient 1 and all outputs except row five zero. The nonconstant part is divisible by $rq$, because the scaled constant column is divisible by $rq$.
+Write
+\[
+       F=1+rq\phi,\quad [t^0]\phi=0,\qquad
+       \Lc_0\phi=-4A(1+rq\phi)+B_* t^2=:H_* .
+\]
+This can be done for formal $r$ by solving the equation after division. In particular $B_*$ is integral. The remaining output of $M$ is $rqB_*$ at row five.
+
+Put $Y=A\phi',\ Z=Y'/A$. Then
+\[
+         Z'+2(1+qt)Y=H_*,\qquad
+         Z''+2(1+qt)A Z=H_*'-2qY .
+\]
+By integration by parts in the functional $\Jc$ on page 16,
+\[
+ \Jc(A'H_*)=
+   \Jc\!\left(\left((A''/A)'+2(1+qt)A'\right)Y\right)
+        =-2q\Jc(A Y).
+\]
+Using the expression for $H_*$ instead gives
+\[
+                 B_*\,\Jc(t^2 A')=-2q(r+1)\Jc(A Y).         \tag{4}
+\]
+The factor on the left reduces to 6. The Laurent orders involved are bounded by five in absolute pole order, so the functionals on the right are integral. Thus $B_*$ is initially divisible by $q$.
+
+Reduction through row three using $t^2 A=-3+t^2/2+O(t^4)$ gives $\bar\phi=-3t+O(t^4)$. Indeed the first three diagonal entries are $-4,-12,-18$ and the forcing through degree three is $12t-2t^3$.
+\pg{44\quad A first-order moving-energy calculation}
+Let $g=A-1$. We have
+\[
+           (tg)''+2(1+qt)A(tg)=2A'-2q t^2 A .
+\]
+Pair this identity with $Z$ using $\Jc$, and move the second derivative to $Z$. Insert the equations on page 43 and $AZ=Y'$. The result is
+\[
+        2\Jc(A Y)=
+        \Jc(AH_*+\tfrac12t g H_*')-q\Jc(t(3A+1)Y).
+\]
+In detail, first use $2\Jc(A' Z)=\Jc(tg(H_*'-2qY))+2q\Jc(t^2 A Z)$, then insert this into the first equation paired with $A$.
+Writing out $H_*$ gives
+\[
+ \begin{aligned}
+ 2\Jc(A Y)&=-5\Jc(A)+q\Jc(B_0)
+                   +B_*\Jc(t^2(2A-1)),\\
+ B_0&=3tA^2-4r A^2\phi-2r t(A-1)(A\phi)'\\
+    &\hspace{13mm}-t(3A+1)A\phi' .
+ \end{aligned}
+\]
+For the terms free of $rq$ and $B_*$ use
+$\Jc(-4A^2-2t(A-1)A')=\Jc(-3A^2-2A)$ and page 16.
+
+The last functional in the first line vanishes modulo $w$ since $t^2 A$ is integral. On our solution $q$ is a uniformizer in $k[[w]]$. Also $\Jc(A)$ is divisible by $q$. Thus $\Jc(A Y)$ is divisible by $q$, and (4) improves the estimate to $B_*\in q^2k[[w]]$ for fixed $r$.
+\pg{45\quad The complete initial form}
+By pages 16--17 on the exact branch, $\Jc(A)/q\equiv-36/5\bmod w$. To find $\Jc(B_0)$ modulo $w$ we need only
+\[
+                a=-3t^{-2}+1/2-t^2/20+O(t^4),
+                \qquad\bar\phi=-3t+O(t^4).
+\]
+In the order displayed on page 44 the residues are $-9,-36r,-18r,-36$. For instance $a\bar\phi=9/t-3t/2+O(t^2)$, giving two equal terms in the third residue. Therefore
+\[
+   2\Jc(A Y)/q\equiv -9(6r+1),\qquad
+   B_*/q^2\equiv\tfrac32(r+1)(6r+1) \pmod w .
+\]
+
+\hd{Returning to the determinant}
+After the elimination of page 41, add a multiple of the second column to the first to implement page 43. The first column of the remaining two by two matrix becomes $(0,rq B_*)^\top$. Its upper right entry is $w(\ell+O(w))$. Hence
+\[
+            \frac{\det M}{w q^3}
+              \equiv-\frac{3\ell}{250}r(r+1)(6r+1)
+              =\frac{18J(h)}{P_1}r(r+1)(6r+1)\pmod w .
+\]
+Division by $4U^p\equiv-12$ gives the precise coefficient on page 39.
+
+\boxline{For $r\ne0,-1,-1/6$ the pole order of $\Detp(r)$ in the uniformizer $t$ is exactly $p(p-3)$. The formula gives no conclusion from this order alone at $-1/6$.}
+\pg{46\quad Generation of both fields}
+Fix $r(r+1)(6r+1)\ne0$. At the distinguished point $\Detp(r)$ is integral. At any other point of the component over infinite time it has a pole by page 45. Thus, unless the component already has degree one, $\Detp(r)$ cannot be a rational function of $u$. Primitivity on page 31 excludes any proper intermediate field. We conclude that
+\[
+                    k(u,\Detp(r))=k(u,\rho,v).
+\]
+Here we use the standard block correspondence. The embeddings agreeing on an intermediate field form a block containing the identity embedding. This follows at once by composing with automorphisms of a normal closure.
+
+\hd{Over squared position}
+At 41 the involution on page 35 fixes $\Detp(r)$ since its distinguished series belongs to $k[[x^p]]$ and the involution acts by $s\mapsto-s$. Thus it belongs to $k(x,a)$. The distinguished point lies over $x=0$. At each of the other points above infinite time,
+\[
+                      \ord_t x=2(p-2)>0 .
+\]
+Consequently these poles also lie over $x=0$. A rational function of $x$ cannot be integral at one of them and have a pole at another. The degree 353 is prime, so
+\[
+                   k(x,\Detp(r))=k(x,W).
+\]
+The two permutation groups computed above therefore occur for the very same determinant with two different base variables.
+
+The local calculation also gives a general lower bound when $b>0$. The ratio of pole order to $\ord_t x$ is $p(p-3)/(2(p-2))$, with reduced denominator $p-2$. Thus a point of $k(x,\Detp(r))$ over zero has ramification divisible by $p-2$, and another point is needed for the integral value. The degree is at least $p-1$.
+\newpage\chapnav{8}{08   Exact certificates}%
+\hd{47\quad Reconstructing the equation}
+The default command in the \file{negative-cycles} directory is
+\begin{center}\file{python -B check.py --branches}\end{center}
+Use assertions and a C++17 compiler. The individual programs can also run from this paper's directory. The equation certificate has two independent entry points.
+
+\hd{First route}
+\file{surface.cpp} starts with the monomial $R$ and applies the derivation of page 11 to sparse monomial lists. The coefficients at $V^{13}$ in the two inputs are, respectively,
+\[
+        11u^{12}+19u^{10}+33u^8,\qquad
+        27u^{11}+37u^9+13u^7 .
+\]
+These are independent of position. Choose 456 different nonzero times in the quadratic field avoiding their roots, and 313 distinct positions. Compute each numerical resultant by Euclidean remainders with its leading factors and signs. Recover each polynomial by Newton interpolation along the two axes. The bounds on page 32 prove exact recovery throughout the rectangle.
+
+\hd{Second route}
+Run \file{python -B equation.py --flint} with \file{python-flint}. The alternative derivation uses $J_i=\dd^iR$ and
+\[
+  S_i=\sum_{j=0}^i\binom ij J_j J_{i-j},\qquad
+  J_{i+2}=2(J_i-u S_i-i S_{i-1}),
+\]
+where $S_{-1}=0$. This routine asks for a multivariate resultant without grid evaluation by the calling program. The switch \file{--compare FILE} compares all coefficients with the raw standard output of the C++ program. This cross-check was made using \file{python-flint} version 0.9.0.
+\pg{48\quad The factorization certificate}
+After removing the two factors on page 32 and normalizing the corner, write the 248 by 354 coefficient array with the position index as the outer loop. The SHA-256 digest for the 87,792 bytes in this array, zero coefficients included, is
+\begin{center}
+\texttt{5dc2349518f93890fd68581c297f706e}\\[-1pt]
+\texttt{16d6b70d90a7b810d49d64e09c1f8753}.
+\end{center}
+The digest is only an identifier. Both routes compute the full coefficients. \file{equation.py} verifies the content by a gcd, the parity, the support bounds and the two projections.
+
+\hd{Four small univariate inputs}
+For each full-degree specialization $f$ we check squarefreeness with $f'$. If $d_l$ is the number of irreducible factors of degree $l$, then
+\[
+          \deg\gcd(f,X^{41^j}-X)=\sum_{l\mid j}l d_l .
+\]
+For every requested degree test all its positive divisors in increasing order. The resulting factors account for the full degree, leaving no untested factor. The lists appear on pages 33 and 37. The optional route checks them again by factorization in FLINT.
+
+\hd{An implementation detail}
+The pure Python check packs the coefficients of each column $X^{41j}\bmod f$ into three-byte slots. A linear combination in a Frobenius step has entry at most $353\cdot40^2<2^{24}$ before reduction, so no carry can affect another entry. The arithmetic certificate does not rely on estimates for roots or approximate factor recognition.
+\pg{49\quad Direct tests of the local calculation}
+The program \file{poles.py} builds $U$ through order $5p-1$ in $t$. It uses $w=t^p$, an unknown $q=v w+d w^3$, and coefficients
+\[
+             U_6=3h/28+c w^2+e w^4,\qquad U_{p-1}=0 .
+\]
+Here the subscripts use the basis over power series in $w$. The reflection on page 17 explains the parities. The test recovers $v$ from the row at 6 by trying two values for its quadratic term with zero constant, then solves successively for $c,d,e$. Every row of (2) through this precision is checked again. In particular $v$ is obtained before testing $v=J(h)/3$.
+
+The program eliminates all rows except $0,5$ directly in $M$. It tests the coefficient $\ell$ on page 42 and verifies the first five coefficients of the determinant of the remaining two by two matrix. There are 40 rational labels across the primes from 13 to 73 and six trial values of $r$ for each. The initial form for indeterminate $r$ follows from the proof on pages 40--45.
+
+\hd{Three further checks}
+\begin{itemize}
+\item \file{action.py} expands the cubic in two variables at 41. It checks the matrix, the trace projector, and the least power acting by a scalar.
+\item \file{cm_pairs.py} lists the entire set on page 8, including the excluded invariants. The inputs $j_D$ are the known values in the cited table.
+\item \file{span.py} checks the Frobenius identities and the dimensions in the algebra of page 27, including nonrational labels.
+\end{itemize}
+Each maintained program has a matching plain-text output. The tests use integer arithmetic. They neither construct a giant spin Hamiltonian nor approximate its eigenvalues.
+\pg{50\quad What remains open}
+\smh{All integer depths}The generating theorem says that the determinant can distinguish all conjugates when the initial cubic factor is nonzero. In the integer problem this supplies a regular residue for analytic interpolation. A regular residue can still contain a finite number of integer zeros. The earlier \Prev{50}{uniform interval bound} remains applicable without deciding their existence.
+
+\smh{The third residue}When $r=-1/6$ the leading formula cancels. A higher-order term or the analysis of a different place is needed. At 7 the third root really does occur, as recorded in \ncv{45}. The present paper starts at 13.
+
+\smh{The component problem}For general $p$ we have the full set of local solutions, but the integer $b$ counting the labels on the distinguished component may be smaller than $\deg H$. A component criterion at varying primes would turn conditional statements on wild rank into statements for the original series.
+
+\hd{Origin of the questions}
+Yuta Shibahara (corcondor) proposed looking for complex multiplication after seeing $L_3=1728$, comparing the cubic $R(X)$ with elliptic curves and Ising self-consistency, using both marked elliptic curves to explain the cubic difference $-6912$ and seek modular expressions at higher depths, and asking whether the choice at 41 is connected to imaginary quadratic fields. The present development and checks are joint work by Yuta Shibahara and AI. The \href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/b74870aaa7f06e19a74f9a8c0a49b3ccff428b75/research/fiber-rectangle/negative-cycles/ORIGINS.md}{research history} records the separate questions and the stages of the work.
+
+\boxline{The finite-prime comparison is exact with the indicated basis and scales. It does not identify the complex ground-state dynamics with Frobenius, or establish independence of real multiple zeta values. This draft has not been peer reviewed or formalized in Lean.}
+\end{document}

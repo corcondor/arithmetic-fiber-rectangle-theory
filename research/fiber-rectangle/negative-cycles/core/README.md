@@ -6,6 +6,7 @@
 
 | 読みたいところ | 英文原稿 | ソース |
 | --- | --- | --- |
+| [六つの極と 41](finite/branches/README.md) | [共役な二つの極と反復括弧](finite/branches/branches.pdf) | [TeX](finite/branches/branches.tex) |
 | [反復括弧の零点数](finite/cusp/README.md) | [超特異曲線と区間定理](finite/cusp/cusp.pdf) | [TeX](finite/cusp/cusp.tex) |
 | [三乗写像と 41](finite/cube/README.md) | [三つの軌道とヤコビ多様体の積分解](finite/cube/cube.pdf) | [TeX](finite/cube/cube.tex) |
 | [反復括弧と桁和](finite/fluctuations/README.md) | [付値の同時極限と行列式](finite/fluctuations/fluctuations.pdf) | [TeX](finite/fluctuations/fluctuations.tex) |
