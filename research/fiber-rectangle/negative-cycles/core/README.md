@@ -6,6 +6,7 @@
 
 | 読みたいところ | 英文原稿 | ソース |
 | --- | --- | --- |
+| [41 と 1728 を固有値から読む](spectrum/fields.md) | [虚数乗法と固有値の分解体](spectrum/fields.pdf) | [TeX](spectrum/fields.tex) |
 | [非実固有値とフーリエ解析](spectrum/fourier.md) | [減衰曲線から全次数のトレースを復元する](spectrum/fourier.pdf) | [TeX](spectrum/fourier.tex) |
 | [閉歩道とエネルギーのモーメント](spectrum/moments.md) | [47 次と 48 次で変わる平方の符号](spectrum/moments.pdf) | [TeX](spectrum/moments.tex) |
 | [最少 48 辺の有向グラフ](spectrum/README.md) | [第 16 稿の行列式と非実固有値](spectrum/spectrum.pdf) | [TeX](spectrum/spectrum.tex) |

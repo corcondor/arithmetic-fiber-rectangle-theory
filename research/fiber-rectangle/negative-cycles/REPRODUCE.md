@@ -13,6 +13,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[41 と 1728 を固有値から読む](core/spectrum/fields.md)は `python -B check.py --spectral-fields` で類群、分母、素数密度、分岐の別証を、`python -B check.py --cpp fields` で分解型、判別式の階数と 14 区間の篩を照合します。C++ の篩は長時間かかります。
+
 [非実固有値とフーリエ解析](core/spectrum/fourier.md)は `python -B check.py --spectrum --spectral-fourier` で検算します。全 4,897 件の実根数の上界、七つの符号、減衰率の分離、四次の平方の符号を整数区間と有理数で確認します。
 
 [閉歩道とエネルギーのモーメント](core/spectrum/moments.md)は `python -B check.py --spectrum --trace-moments` で検算します。五つの開始長、混合比の上下限と最高準位の最小値を整数と有理数で調べます。

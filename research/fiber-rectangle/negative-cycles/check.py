@@ -71,6 +71,7 @@ def cpp(tmp, group, flags):
               "pentagons": [(HAM, "pentagons")],
               "lattice": [(HAM, "tour_lattice")],
               "bits": [(RESIDUES, "block_excess")],
+              "fields": [(CORE / "spectrum", "cycles"), (CORE / "spectrum", "wheel")],
               "ordering": [(CORE / "ordering", "sign")],
               "totals": [(HAM, "totals"), (HAM, "total_ext")],
               "paths": [(HAM, "transitions")],
@@ -88,6 +89,8 @@ def cpp(tmp, group, flags):
             print("Compiling", stem, flush=True)
             subprocess.run(command, cwd=d, check=True)
             args = [str(ATLAS / "results")] if stem in ("response", "separation", "shortlist", "scalar") else []
+            if stem == "wheel":
+                args = ["223", "7168"]
             if stem == "total_ext":
                 args = ["0", "4"]
             compare(d, stem, [str(exe), *args])
@@ -154,6 +157,7 @@ def main():
     parser.add_argument("--spectrum", action="store_true", help="Part XVI determinant, directed graphs and primitive orbits")
     parser.add_argument("--trace-moments", action="store_true", help="Energy moments, Hankel determinants and length mixtures")
     parser.add_argument("--spectral-fourier", action="store_true", help="Nonreal count, cosine coefficients and decay rates")
+    parser.add_argument("--spectral-fields", action="store_true", help="CM class sums and prime densities")
     parser.add_argument("--density", action="store_true", help="11-adic zero count and two finite layers")
     parser.add_argument("--finite", action="store_true", help="Pair law, spin inversion and finite particle corrections")
     parser.add_argument("--core", action="store_true", help="Packing thresholds, exact spin gaps and the soliton correspondence")
@@ -175,12 +179,12 @@ def main():
     parser.add_argument("--spin", action="store_true", help="spin, tails and invariant checks")
     parser.add_argument("--page", action="store_true", help="test the HTML logic with Node.js and the embedded intervals with Python")
     parser.add_argument("--numeric", action="store_true", help="regenerate the numeric CSVs (NumPy)")
-    parser.add_argument("--cpp", nargs="?", const="all", choices=("counts", "hosts", "trees", "invariants", "tours", "dirac", "flux", "critical", "pentagons", "lattice", "paths", "turns", "bits", "totals", "ordering", "all"))
+    parser.add_argument("--cpp", nargs="?", const="all", choices=("counts", "hosts", "trees", "invariants", "tours", "dirac", "flux", "critical", "pentagons", "lattice", "paths", "turns", "bits", "totals", "ordering", "fields", "all"))
     parser.add_argument("--cxxflag", action="append", default=[], help="repeat for each compiler option")
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
     opt = parser.parse_args()
-    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.reversals, opt.splitting, opt.finite_levels, opt.coherence, opt.marginals, opt.cm_modes, opt.ordering, opt.cm_orbits, opt.spectrum, opt.trace_moments, opt.spectral_fourier, opt.density, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
+    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.reversals, opt.splitting, opt.finite_levels, opt.coherence, opt.marginals, opt.cm_modes, opt.ordering, opt.cm_orbits, opt.spectrum, opt.trace_moments, opt.spectral_fourier, opt.spectral_fields, opt.density, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
     if opt.hashes or defaults or opt.all:
         hashes(ROOT)
         hashes(ATLAS)
@@ -224,6 +228,9 @@ def main():
         compare(CORE / "spectrum", "moments", PY + ["moments.py"])
     if opt.spectral_fourier or opt.all:
         compare(CORE / "spectrum", "fourier", PY + ["fourier.py"])
+    if opt.spectral_fields or opt.all:
+        compare(CORE / "spectrum", "fields", PY + ["fields.py"])
+        compare(CORE / "spectrum", "ramified", PY + ["ramified.py"])
     if opt.density or opt.all:
         for name in ("jets", "layers"):
             compare(CORE / "finite" / "density", name, PY + [name + ".py"])

@@ -4,6 +4,8 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**Can singular moduli recover an eigenvalue?** [Class invariants and the spectrum](core/spectrum/fields.md) · [Proof](core/spectrum/fields.pdf). At order three a pair at discriminant −1924 is optimal at 41. At orders 4–257 all eigenvalues retain their full degrees over the compositum of imaginary quadratic ring class fields. Includes prime densities and a necessary local condition for norm presentations at every order.
+
 **How many eigenvalues leave the real axis?** [Fourier profiles and closed walks](core/spectrum/fourier.md) · [Proof](core/spectrum/fourier.pdf). At least half the square root of the matrix size from order five on. The limiting profile recovers all fixed-length traces, with one correction. Its slowest rate is simple. It fails a positive-measure test for imaginary-time correlations.
 
 **When do closed walks give energy moments?** [Exact thresholds by starting length](core/spectrum/moments.md) · [Proof](core/spectrum/moments.pdf). Orthogonalization of a quadratic fails at order 48 for lengths 3 through 7. One polynomial separates two thresholds. A rank-one term explains the closing interval for mixtures. Consecutive minors extract the second spectral limit from single zeta values.

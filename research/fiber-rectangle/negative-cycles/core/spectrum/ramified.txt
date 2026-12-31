@@ -1,0 +1,4 @@
+Two-term survivor 191 1237 third residue 506
+Three coefficients clear all 110 orders
+radicand 6 order 5 inert prime 13 simple root 4
+radicand 11 order 11 inert prime 29 simple root 3

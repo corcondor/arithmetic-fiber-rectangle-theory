@@ -1,0 +1,1136 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Class invariants and eigenvalues}
+\newcommand{\longtitle}{Class invariants and the eigenvalues of the bracket}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={Class invariants and the eigenvalues of the bracket},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS AND NUMBER FIELDS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.112}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\uu}{u_{\rm A}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\atanh}{arctanh}
+\DeclareMathOperator{\sign}{sgn}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dg}{\delta}
+\newcommand{\dd}{\Delta}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\ts}{\tau}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\bk}[1]{\langle#1\rangle}
+\newcommand{\ex}{\mathrm e}
+\newcommand{\id}{\mathbf1}
+\newcommand{\ch}{\mathcal E}
+\newcommand{\op}{\mathcal O}
+\newcommand{\herm}{\mathrm h}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\iii}{\mathrm i}
+\newcommand{\pmom}{\mathcal M}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\wh}{\widehat}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\mK}{\mathfrak k}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\logg}{\operatorname{log}}
+\newcommand{\tco}{\mathcal T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\rw}{\mathcal W}
+\newcommand{\vS}{V_{\square}}
+\newcommand{\vT}{V_{\triangle}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\HHr}{\mathcal H_r}
+\newcommand{\rR}{\mathcal R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\qh}{q_{\rm H}}
+\newcommand{\bh}{\beta_{\rm H}}
+\newcommand{\Te}{\mathcal E}
+\newcommand{\OQ}{\mathscr O}
+\newcommand{\Delt}{\Delta}
+\newcommand{\hX}{\mathsf X}
+\newcommand{\az}{\mathsf A}
+\newcommand{\Ps}{\Psi}
+\newcommand{\Jp}{\mathrm J}
+\newcommand{\Gm}{\mathrm G}
+\newcommand{\ssq}{{\square}}
+\newcommand{\str}{{\triangle}}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\avp}{\overline p}
+\newcommand{\Et}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\tg}{\mathsf T}
+\newcommand{\ttg}{\mathsf T'}
+\newcommand{\Jg}{\mathcal J}
+\newcommand{\pv}{P_{\rm m}}
+\newcommand{\clg}{\operatorname{Cl}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pr}{\mathfrak p}
+\newcommand{\Ff}{\mathbb F}
+\newcommand{\nm}{\operatorname{N}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Oo}{\mathcal O}
+\newcommand{\vp}{\nu_p}
+\newcommand{\pfrac}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\Dg}{\mathsf{D}}
+\newcommand{\gp}{\mathsf{G}}
+\newcommand{\Tt}{\mathsf{T}}
+\newcommand{\Jcal}{\mathcal J}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\Impart}{\operatorname{Im}}
+\newcommand{\trr}{\operatorname{Tr}}
+\newcommand{\VS}{\mathcal V}
+\newcommand{\bd}{\mathsf b}
+\newcommand{\ppref}{P}
+\newcommand{\uj}{\mathsf u}
+\newcommand{\Sc}{\mathsf S}
+\newcommand{\lp}{d}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\at}{\varrho}
+\newcommand{\nmA}{\mathcal A}
+\newcommand{\lpct}{\ell}
+\newcommand{\qf}{\mathcal F}
+\newcommand{\ro}{\mathcal R}
+\newcommand{\negat}{\mathrm{neg}}
+\newcommand{\ule}{\mathsf u}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\mreal}{N_{\rm nr}}
+\newcommand{\dmu}{\mathrm d}
+\newcommand{\yker}{\mathcal V}
+\newcommand{\sneg}{\operatorname{neg}}
+\newcommand{\wt}{\mathsf w}
+\newcommand{\ac}{\mathcal C}
+\newcommand{\ti}{\mathbf t}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\disc}{disc}
+\newcommand{\sh}{\mathfrak s}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\hab}{\mathfrak a}
+\newcommand{\bs}{\mathfrak b}
+\newcommand{\sfs}{\mathfrak S}
+\begin{document}
+
+\chapnav{1}{01   The first quadratic spectrum}%
+\intro{At order three, two singular moduli suffice to recover the eigenvalues with the least possible power of 41 in a polynomial denominator. A single modulus of the same discriminant costs five powers. At orders 4 through 257, arithmetic with any collection of singular moduli cannot produce even one eigenvalue.}
+{\sffamily\small\color{dimc}Original questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+
+\hd{1\quad Why study the field of an eigenvalue?}
+In Part XVI the nonvanishing problem for a single repeated bracket became a spectral question. It asks if 1 can occur as an eigenvalue of a certain rational matrix. An irreducible characteristic polynomial of degree greater than one excludes every rational number at once.
+
+Here we determine the splitting fields through order 257 in the sense of their joint permutation group. We also give a necessary local condition at every order for a norm representation over a number field. No finite list of these computations rules out a rational eigenvalue at all larger orders.
+
+The quadratic field at order three has a second interpretation. We combine an integer obtained from the motion of a weak-field energy crossing with a sign count in the original table. This gives a discriminant, and hence a problem about complex multiplication (CM).
+
+\hd{Guide to the proofs}
+\begin{tabular}{@{}ll@{}}
+\chapgo{2}{2--4\quad Matrix and spin system}&\chapgo{5}{5--9\quad Selecting a CM field}\\
+\chapgo{10}{10--14\quad Class sums and 41}&\chapgo{15}{15--20\quad How many values suffice?}\\
+\chapgo{21}{21--25\quad Galois certificates}&\chapgo{26}{26--30\quad Consequences}\\
+\chapgo{31}{31--34\quad Prime densities}&\chapgo{35}{35--39\quad Local norms}\\
+\chapgo{40}{40--42\quad Checks and references}&
+\end{tabular}
+\newpage\chapnav{2}{02   Matrix and spin system}%
+\hd{2\quad The order and the matrix}
+
+Use formal series over $\Q$, with $\partial=d/dx$ and $D=x\partial$. Fix the original normalizations
+\[
+ \begin{aligned}
+ W&=x+W^2W'-2xW(WW')',\qquad W_t=W(tx)/t,\\
+ B_t&=(W_t\partial)^3W_t,\qquad
+ P_t=D+2\partial(W_t^3\partial D),\\
+ L_m(t)&=4^{m-1}[x^m]\prod_{j=1}^{m-1}(P_t-j)B_t.
+ \end{aligned}
+\]
+The deformation is polynomial at $t=0$. The order $m$ is the depth of the chosen bracket in this calculation. For $m\ge2$ set $n=m-1$ and
+\[
+ a=(x/W)^3,\quad F=x\big((W')^2/W+2W''\big),\quad
+ d_j=\frac{m-j}{2(j+1)j^2}.
+\]
+Subscripts on $a,F$ denote coefficients of $x$, zero for negative indices. Part XVI gives the signed matrix
+\[
+ (C_m)_{ij}=d_j\big(a_{i+1-j}-\id_{j=1}F_i\big),\qquad 1\le i,j\le n.
+\]
+The determinant formula from Part XVI is
+\[
+ \boxed{\frac{L_m(t)}{L_m(0)}=\det(I-tC_m)},\qquad
+ L_m(0)=8^n(n!)^2(m+1)!/2 .
+\]
+The proof using the diagonal entries of $P_t$ is also given in the companion paper on directed graphs, pages 6--7. We use two independent ways of evaluating the polynomial on pages 21--22.
+
+In particular $L_m=L_m(1)$ corresponds to the point $t=1$. Eigenvalues and zeros of the polynomial are reciprocals. Our notation for the splitting field of the characteristic polynomial is $K_m$. For $m=1$ the bracket is 1. At $m=2$ the sole eigenvalue is $5/2$.
+\pg{3\quad The graph at order three}
+At $m=3$ the matrix and the smallest integral directed graph realizing its spectrum up to scale are
+\[
+ C_3=\begin{pmatrix}5&1/24\\ -195/2&1/8\end{pmatrix},
+ \qquad A=\begin{pmatrix}10&2\\5&31\end{pmatrix}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,thick]
+\node[draw=jade,fill=pale,circle,minimum size=13mm] (a) at (0,0) {$1$};
+\node[draw=jade,fill=pale,circle,minimum size=13mm] (b) at (5,0) {$2$};
+\draw[->,ink] (a) to[bend left=23] node[above] {$2$} (b);
+\draw[->,ink] (b) to[bend left=23] node[below] {$5$} (a);
+\draw[->,jade] (a) to[loop left,looseness=6] node[left] {$10$} (a);
+\draw[->,jade] (b) to[loop right,looseness=6] node[right] {$31$} (b);
+\end{tikzpicture}
+
+{\small\color{dimc}Numbers are edge multiplicities. The two directions contribute seven edges.}
+\end{center}
+
+The 41 loops and seven other edges give 48 in total. Since $\det A=300$ and $\tr A=41$,
+\[
+ L_3(t)=48\det(8I-tA),\qquad
+ \lambda_\pm=\frac{41\pm\sqrt{481}}{16},\qquad 481=13\cdot37 .
+\]
+Thus $K_3=\Q(\sqrt{481})$. The number $L_3(1)=48\cdot36=1728$ also equals $j(\ii)$ with the normalization of Part X. Evaluating the polynomial here loses the field of the two separate eigenvalues.
+
+\hd{An auxiliary two-level system}
+Conjugating $A$ by $\diag(1,\sqrt{5/2})$, with the inverse on the left, makes the off-diagonal entries $\sqrt{10}$. Divide by 8 to get a real symmetric Hamiltonian. Its traceless part squares to $481I/256$. With $\hbar=1$ the transition probability between the coordinate vectors at time $s$ is
+\[
+ \frac{40}{481}\sin^2\!\left(\frac{\sqrt{481}}{16}s\right).
+\]
+This exact realization is auxiliary. The original spin system has many more states and different energy scales.
+\pg{4\quad The numerator of a spin response}
+Take four active spins and $N=8k+1$ block spins, $k\ge1$. Put $P(N)=(N^2+1)/2$. One sign table has $k$ copies of every positive-product column of height four, the other $k$ copies of every negative-product column. Add one all-minus column to each. In units of the common within-group coupling use
+\[
+ K=\sum_{i<i'}Z_i Z_{i'}-\sum_{l<l'} Z_l Z_{l'}
+       -\eta\sum_{i,l}T_{il}Z_iZ_l-g\sum_v X_v .
+\]
+Here $i$ labels active spins, $l$ the block, and $v$ all sites. The companion paper on energy ordering gives the ratio at which the ground energies of the two magnets agree as $g\downarrow0$,
+\[
+ \eta_0=1+\alpha_N g^2+O(g^3),\qquad
+ \alpha_N=\frac{N^2+1}{4(N^2-1)}=\frac{P(N)}{4(P(N)-1)} .
+\]
+The first excited energies of the two systems give the same $\alpha_N$. Since $P(N)$ is odd, the last fraction is reduced.
+
+\hd{A second integer from the sign table}
+Each row sums to $-1$, so its number of positive signs is
+\[
+               T=4k=(N-1)/2 .
+\]
+Given $P$ and a prescribed trace $T$, form the quadratic $z^2-Tz+P$ and the order of discriminant $D=T^2-4P$ when $D<0$. For the row count we get
+\[
+      D=-4E(k),\qquad E(k)=28k^2+8k+1 .
+\]
+Choosing the trace is an arithmetic construction. The perturbation calculation supplies the norm, and counting signs supplies one possible trace. Neither a CM parameter nor a measurement of $\lambda_\pm$ is implicit in that perturbation calculation.
+\newpage\chapnav{5}{03   Selecting the imaginary quadratic order}%
+\hd{5\quad A field test for a list of singular moduli}
+For a negative quadratic discriminant $D$ use $j_D$ for any singular modulus of that discriminant. Let $R_D$ be the ring class field over $\Q(\sqrt D)$. It is Galois over $\Q$, unramified outside the primes of $D$, and generated over $\Q(\sqrt D)$ by $j_D$.
+
+\begin{theorem}
+For a finite nonempty collection of negative discriminants $D_i$,
+\[
+    \sqrt{481}\in\Q(j_{D_1},\ldots,j_{D_s})
+       \quad\Longleftrightarrow\quad
+                481\mid\prod_i D_i .
+\]
+The choices of conjugates are arbitrary.
+\end{theorem}
+\begin{proof}
+Both primes 13 and 37 ramify in $\Q(\sqrt{481})$. A compositum of fields unramified at a given prime remains unramified there. This proves necessity.
+
+Let $\ell\equiv1\bmod4$ be a prime dividing $D$. Except for the finitely many primes of $2D$, every rational prime $q$ splitting completely in $R_D$ is represented by the principal form, so $4q=u^2-Dv^2$. Thus $q$ splits in $\Q(\sqrt\ell)$ by quadratic reciprocity. Chebotarev applied to the compositum shows $\sqrt\ell\in R_D$. Indeed an element fixing $R_D$ but negating $\sqrt\ell$ would contradict this test.
+
+The principal singular modulus is real and has degree the class number. Its field is therefore the fixed field in $R_D$ of complex conjugation. It contains $\sqrt\ell$, and the same holds in every conjugate since the quadratic field is normal. Apply this to 13 and 37 and multiply.
+\end{proof}
+
+An expression using arbitrarily many available moduli still involves only finitely many of them if the permitted operations are field operations.
+\pg{6\quad The first size is 33}
+The trace-one rule of the earlier orbit paper gives discriminant $-2N^2-1$. This integer is prime to both 13 and 37 for all $N$, since $-2$ is a nonsquare at these primes. Thus no collection of those moduli gives even one of $\lambda_\pm$. The discriminant $-32231=-167\cdot193$ of Part XV can also be adjoined without changing this conclusion.
+
+\hd{The positive entries in one row}
+With the choice on page 4 the complete test for a single modulus is
+\[
+ \begin{array}{ccl}
+ 13\mid E(k)&\iff& k\equiv4,5\bmod13,\\
+ 37\mid E(k)&\iff& k\equiv1,4\bmod37,\\
+ 481\mid E(k)&\iff&k\equiv4,186,226,408\bmod481 .
+ \end{array}
+\]
+Reduce the quadratic or use $7E(k)=(14k+2)^2+3$. This last expression also shows $41\nmid E(k)$, since $-3$ is a nonsquare at 41.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$k$&$N$&$P(N)$&$T$&$E(k)$\\
+\midrule
+1&9&41&4&37\\
+2&17&145&8&129\\
+3&25&313&12&277\\
+4&33&545&16&481\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Even a collection from $N<33$ misses 13. At $N=33$, hence 37 spins in total, we have
+\[
+       \theta=8+\sqrt{-481},\qquad
+       \theta\bar\theta=8^2+481=545,\qquad D=-1924 .
+\]
+The real part 8 equals the least integral scale on page 3. Here $\Q(j_{-1924})$ contains both eigenvalues, while $\Q(\theta)$ is imaginary quadratic. These are two different fields.
+\pg{7\quad When does the imaginary field itself repeat?}
+
+The field of the order on page 6 agrees with $\Q(\sqrt{-481})$ precisely when $E(k)=481y^2$ for an integer $y>0$. The equality uses squarefreeness of 481. Then $D=-1924y^2$ and $y$ is the conductor.
+
+\begin{theorem}
+Put $d=3367$ and $\eta=9996473852+172276197\sqrt d$. All solutions with $k\ge1$ are given exactly once by
+\[
+          14k+2+y\sqrt d=(58+\sqrt d)\eta^{2j},\qquad j\ge0 .
+\]
+The first two block sizes are $33$ and $13250748098710141691601$.
+\end{theorem}
+\begin{proof}
+Write $x=14k+2$. Then $x^2-dy^2=-3$. Direct multiplication gives $\eta\bar\eta=1$, so multiplication by any integral power preserves integral coordinates. Multiply $x+y\sqrt d$ by a power putting it in
+\[
+                 \sqrt{3/\eta}\le z<\sqrt{3\eta}.
+\]
+Its new second coordinate is $(z+3/z)/(2\sqrt d)$, a positive integer at most
+\[
+       \left\lfloor\sqrt{6(9996473852+1)/(4d)}\right\rfloor=2110 .
+\]
+For each such integer $b$ test whether $\lfloor\sqrt{db^2-3}\rfloor^2=db^2-3$. Only $b=1$ passes, with first coordinate $\pm58$.
+
+Multiplication by $\eta$ preserves $x\bmod7$ and swaps $x,y$ modulo 2. Thus $x\equiv2\bmod14$ requires the positive seed and an even power. Since $(58+\sqrt d)/\eta<\sqrt3$, negative powers have negative first coordinate. The admissible coordinates increase strictly.
+\end{proof}
+This proof uses a unit of norm one. It requires no assertion of minimality for that unit.
+\pg{8\quad Minimal discriminants for a single value}
+
+The test on page 5 distinguishes three questions. We may choose any CM order, prescribe the norm from the spin calculation but vary the trace, or prescribe both.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+One singular modulus&Least $|D|$&Least block size\\
+\midrule
+Unrestricted order&1443&---\\
+Norm $P(N)$ and integral trace&1924&33\\
+Norm $P(N)$ and positive sign count&1924&33\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here and on page 9 the quantity to be recovered is $\sqrt{481}$ by field operations. Separate columns give separate minima.
+
+For a single value, $481\mid D$. A negative quadratic discriminant is 0 or 1 modulo 4. The first two possibilities in absolute value are 1443 and 1924, both realized by fundamental discriminants. With prescribed norm the first would give
+\[
+                  T^2-2N^2=-1441=-11\cdot131.
+\]
+Modulo 11, the nonsquare 2 forces both $N$ and $T$ to be multiples of 11. This contradicts the valuation on the right. Thus $|D|\ge1924$. Since $|D|\le2(N^2+1)$, the first permitted size $N=8k+1$ is 33. Page 6 attains both minima simultaneously.
+
+\hd{Two or more unrestricted values}
+Allow a collection and minimize its largest $|D|$. At least one discriminant must be divisible by 37. Its least possible absolute value is 111 by the same congruence. The pair $-39=-3\cdot13$ and $-111=-3\cdot37$ attains the bound. On page 11 we give their signed class sums.
+
+\boxline{Using a single field at the minimal unrestricted discriminant avoids the 41 in a denominator that will be forced at $-1924$.}
+\pg{9\quad Collections with the spin norm}
+Allow a different integral trace at each size and retain $P(N)$. The following minima are attained by different pairs.
+\[
+\begin{array}{lcr}
+ \text{Quantity minimized}&\text{Witnesses }(N,T)&\text{Minimum}\\
+ \hline
+ \max N &(9,4),(25,28)&25\\
+ \max |D| &(9,4),(33,42)&416
+\end{array}
+\]
+For the first row the discriminants are $-148,-468$. For the second they are $-148,-416$. The residues $2(N^2+1)$ at 13 are nonsquares for both $N=9,17$, so the first bound is necessary.
+
+For the second row seek $D=-d$ divisible by 13 with $0<d\le416$. Then
+\[
+        2N^2-T^2=d-2,\qquad N\equiv1\bmod8 .
+\]
+Take $T\ge0$. If $T>N$, multiplication of $T+N\sqrt2$ by $3-2\sqrt2$ gives $0<3N-2T<N$ and the same norm. Replace the first coordinate by its absolute value and continue. Eventually $|T|\le N$, so $N^2\le d-2$. To reverse the descent, allow both signs of the initial $T$ and both directions of the unit action. Negating the first component conjugates one direction to the other.
+
+\hd{The small enumeration}
+For $13\mid d$, $d\equiv0,3\bmod4$, and $1\le n\le\lfloor\sqrt{d-2}\rfloor$, try the two integer roots of $t^2=2n^2-d+2$ if they exist. The operation
+\[
+                   (t,n)\longmapsto(3t+4n,2t+3n)
+\]
+has fourth power the identity modulo 8. Test four consecutive states. The only seeds that can give $N\equiv1\bmod8$ have $d=416$, $n=15$ and $t=\pm6$. The test allows all sizes including those much greater than 33.
+\newpage\chapnav{10}{04   Signed sums and the denominator at 41}%
+\hd{10\quad Separating two genus factors}
+Consider the fundamental discriminants
+\[
+      D=-d_0 r,\qquad
+ (d_0,r)\in\{(3,13),(3,37),(3,481),(4,37),(4,481)\}.
+\]
+For a reduced positive definite form $Q=[a,b,c]$ of discriminant $D$ put
+\[
+    j_Q=j\left(\frac{-b+\ii\sqrt{|D|}}{2a}\right),\qquad
+    u=\begin{cases} a&\gcd(a,d_0)=1,\\ c&\text{otherwise}.\end{cases}
+\]
+Take $\chi(Q)=1$ if $u\equiv1\bmod d_0$ and $-1$ otherwise. Here $u$ is always prime to $d_0$. In the case $d_0=3$, divisibility of both $a,c$ by 3 would force $3\mid b$ and $9\mid D$. For $d_0=4$ the parity assertion follows from primitivity.
+
+\hd{Why this character picks out the right square root}
+By page 5 the field $R_D$ contains $\sqrt r$, hence also $\sqrt{-d_0}$. The Artin action over $\Q(\sqrt D)$ on $\sqrt r$ is the action on $\sqrt{-d_0}$. Use an integral ideal in the class or inverse class of norm $u$, swapping the ends of the form when needed. On this last quadratic field Frobenius acts by the quadratic character of discriminant $-3$ or $-4$ evaluated at $u$, which is exactly $\chi$. This also proves independence of the choices.
+
+The two products
+\[
+       F_\pm(X)=\prod_{\chi(Q)=\pm1}(X-j_Q)
+\]
+are fixed under the character kernel and complex conjugation, and exchanged under any class with character $-1$. Their coefficients are conjugate algebraic integers in $\Q(\sqrt r)$.
+\pg{11\quad Recovering a square root}
+Write
+\[
+       A_0=F_++F_-,\qquad B_0=(F_+-F_-)/\sqrt r .
+\]
+Both have integer coefficients, since the difference of an integer of $\Q(\sqrt r)$ and its conjugate belongs to $\sqrt r\,\zz$. Their common zero set is empty. Thus for the principal value $j_1$,
+\[
+                         \sqrt r=-A_0(j_1)/B_0(j_1).
+\]
+For a value of opposite character the sign reverses. The rational expression is exact, including at $D=-1924$.
+
+Let $s_D=-1$ at $d_0=3$ and $s_D=1$ at $d_0=4$. Define $h_D$ by
+\[
+                   s_D\sum_Q\chi(Q)j_Q=h_D\sqrt r .
+\]
+The coefficient next to the leading term of $B_0$ is $-s_D h_D$. We use $h_D$ for a multiplier, with the number of classes given separately.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$D$&Classes&$h_D\bmod41^2$&$\nu_{41}(h_D)$\\
+\midrule
+$-39$ & 4&446&0\\
+$-111$ & 8&1423&0\\
+$-1443$ & 8&612&0\\
+$-148$ & 2&1395&0\\
+$-1924$ & 16&1230&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two multipliers are $91951146$ and $38948971203675$. The last, grouped here for readability, is
+{\small\[
+ 31999\,744462\,888359\,165382\,572064\,476327\,238295\,284235\,085378\,551808 .
+\]}
+For the integer bounds certifying this table and the full polynomials see page 40 and \file{fields.txt}.
+\pg{12\quad A necessary factor in a polynomial denominator}
+Write $\zz_{(41)}$ for the rational numbers with denominator prime to 41. For a target $\xi$ and algebraic integers $z_i$ use the least $e\ge0$ with $41^e\xi\in\zz_{(41)}[z_i]$, when such an $e$ exists.
+
+\begin{theorem}
+For any collection of singular moduli with CM field $\Q(\sqrt{-481})$, polynomial recovery of $\sqrt{481}$ or of either $\lambda_\pm$ requires $e\ge1$. For the sixteen values of discriminant $-1924$ this is sharp.
+\end{theorem}
+\begin{proof}
+At 41 the field is inert, as $-1$ is a square and $481\equiv30$ a nonsquare. The CM reduction theorem of Deuring gives supersingular reduction at every place over 41. A curve with an integral singular modulus has potentially good reduction, and the reduction of its invariant is independent of the chosen good model. For the orders arising on page 7 one also has $41\nmid y$.
+
+All supersingular $j$-values in this characteristic belong to $\Ff_{41}$, as checked below. Every polynomial over $\zz_{(41)}$ in these values therefore reduces into $\Ff_{41}$, whereas a root of $X^2-481$ cannot. The two eigenvalues are obtained by affine maps with unit slope at 41. Finally $1230=30\cdot41$ on page 11 proves sharpness.
+\end{proof}
+
+\hd{Why the residue field is small}
+For $y^2=x^3+a x+b$, the Hasse invariant is the coefficient of $x^{40}$ in $(x^3+a x+b)^{20}$. It is
+\[
+ a(10a^9+3a^6b^2+30a^3b^4+5b^6)\pmod {41}.
+\]
+Hence at most four distinct $j$ occur over the algebraic closure. Direct substitution in $1728\cdot4a^3/(4a^3+27b^2)$ gives all four, $0,3,28,32$.
+\pg{13\quad The least exponent for one input}
+Let $z$ be an algebraic integer generating a field containing $\sqrt r$, with $r$ as on page 10. Form the two monic polynomials $F_\pm$ of its distinct conjugates classified by the image of $\sqrt r$. Use $A_0,B_0$ as on page 11. The minimal polynomial of $z$ is
+\[
+                  H=F_+F_-=(A_0^2-r B_0^2)/4.
+\]
+There is a unique rational polynomial $U$ of degree less than $\deg H$ such that
+\[
+                       B_0 U\equiv-A_0\pmod H .
+\]
+It exists by coprimality. It gives $U(z)=\sqrt r$ for the positive marking and $-\sqrt r$ for the opposite marking. Since $H$ is monic integral, reducing any polynomial modulo $H$ preserves integrality at 41. Thus the maximum exponent in the denominators of $U$ is exactly the optimum among polynomials of \emph{all} degrees.
+
+\hd{Applying this to a single singular modulus}
+For each $D$, compute $U$ by solving a rational linear system whose column $j$ is $X^jB_0\bmod H$, starting at $j=0$. The first column of exponents below uses a single $j_Q$, the second allows all values of that discriminant.
+\begin{center}
+\renewcommand{\arraystretch}{1.04}\small
+\begin{tabular}{rrr}
+\toprule
+$D$&One value&All values\\
+\midrule
+$-39$ &0&0\\
+$-111$ &2&0\\
+$-1443$ &0&0\\
+$-148$ &0&0\\
+$-1924$ &5&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $-1924$ the sixteen individual exponents, constant term first, are
+\[
+                (0,3,5,5,5,5,5,5,5,4,5,5,5,5,5,5).
+\]
+A rational function with a nonunit denominator at its argument is not constrained by this polynomial minimum.
+\pg{14\quad A test using the two factors}
+
+\begin{lemma}
+Assume $41\mid B_0$ coefficientwise and $41\nmid r$. For the marking on page 13 the minimum is one precisely when
+\[
+          \gcd\big(A_0\bmod41,\ (B_0/41)\bmod41\big)=1 .
+\]
+\end{lemma}
+\begin{proof}
+Use $p=41$, $R=\zz_{(p)}[\sqrt r]$. For $e\ge0$ the two congruences prescribing a polynomial with values $\pm p^e\sqrt r$ at the two sets of roots are solvable over $R$ precisely when
+\[
+       2p^e\sqrt r\in(F_+,F_-)=(A_0,B_0)\subset R[X].
+\]
+Indeed the difference of the two target constants must be a sum of multiples of the moduli, and such a sum gives a solution. Conjugating the coefficients interchanges the two congruences and the targets. Average a solution and its conjugate to descend to $\zz_{(p)}$.
+
+Modulo $A_0$ we work in a free module since its leading coefficient is 2. As $2\sqrt r$ is a unit we need $p^e$ in the ideal of $B_0$. Here $A_0$ has positive degree, so $e=0$ is impossible. For $e=1$ cancel $p$ in this torsion-free quotient. Multiplication by $B_0/p$ has an inverse if and only if its determinant is a unit. Its reduction is invertible precisely under the displayed gcd condition.
+\end{proof}
+
+At $D=-1924$ and $z=j_1$ the two genus polynomials reduce to
+\[
+                 X(X-3)^2(X-28)^2(X-32)^3 .
+\]
+Equal residues of distinct conjugates are a reason to try a second input. One can calculate \emph{all} exponents by the linear system on page 13. The test above only needs the first two digits of $B_0$ for the optimum one.
+\newpage\chapnav{15}{05   Minimizing the number of CM inputs}%
+\hd{15\quad A lower bound for a linear combination}
+For $D=-1924$ let $G$ be the ideal class group. Label the sixteen values $j_c$ by $c\in G$ so translation is the class action. The principal one, $j_1$, is real.
+
+\begin{lemma}
+The sixteen $j_c$ are linearly independent over $\Q$.
+\end{lemma}
+\begin{proof}
+One has $j_1>16\max_{c\ne1}|j_c|$. This follows from the bounds on page 40, since the leading exponential at the principal form is $\exp(\pi\sqrt{1924})$ and the others have exponent at most half as large. The verifier also checks the inequality using complex intervals. In a rational dependence, translate a largest nonzero coefficient in absolute value to the principal position. Its term then dominates the sum of all others in absolute value.
+\end{proof}
+
+\begin{theorem}
+For a combination $z=\sum a_c j_c$ with exactly $k\ge1$ nonzero rational coefficients,
+\[
+                  k[\Q(z):\Q]\ \ge\ 16.
+\]
+Equality holds exactly for a nonzero constant times the sum over one coset of a subgroup of $G$.
+\end{theorem}
+\begin{proof}
+The translation stabilizer $H$ of $z$ stabilizes its coefficient vector by the lemma. The support is a union of cosets of $H$, giving $k\ge |H|$. The translation orbit already has $16/|H|$ elements. Equality forces one coset and equal coefficients there. Conversely inversion acts on cosets of a subgroup by inversion in the quotient. Complex conjugation therefore adds no new elements to that orbit.
+\end{proof}
+This is an orbit bound for a rational linear combination. For a nonlinear expression in several inputs the same bound need not hold.
+\pg{16\quad A class group with three involutions}
+For this discriminant let $b$ be the class of the ramified ideal above 2, and let $a$ be the split class above 7 selected by middle coefficient $1\bmod7$. Direct reduction gives
+\[
+ G=\langle a\rangle\times\langle b\rangle\simeq C_8\times C_2,\qquad
+       \chi(a)=-1,\quad\chi(b)=1 .
+\]
+Here $C_k$ in a group decomposition denotes a cyclic group. We label $a^i b^j$ by $2i+j$ for $0\le i<8$, $0\le j<2$.
+
+\begin{center}
+\begin{tabular}{lcrl}
+\toprule
+Ideal norm&Class&Label&Reduced form\\
+\midrule
+2 &$b$&1&$[2,2,241]$\\
+13 &$a^4b$&9&$[13,0,37]$\\
+26 &$a^4$&8&$[25,24,25]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The ideals above 13 and 37 have equal class since their product is principal. For 26 take the product of the classes for 2 and 13.
+
+\hd{Reproducing the action}
+Start with a form $[u,v,w]$ with $p\nmid u$ for $p=2,7,13,37$. If necessary swap the ends and negate $v$ or use the first column $(1,1)$ in a unimodular change of variables. Take $v'=v+2u n$ with $v'^2\equiv D\bmod4up$ and the selected root modulo $p$. Reduce
+\[
+                      [up,v',(v'^2-D)/(4up)].
+\]
+This is ideal multiplication because the ideals of coprime norms $u,p$ have intersection their product, with common generator $(\sqrt D-v')/2$ modulo $up$. The norm-seven permutation has order eight. Its orbit of the principal form and the translate by $b$ exhaust the list.
+\pg{17\quad Subgroup sums attain the lower bound}
+
+For $H\le G$ put $z_H=\sum_{c\in H}j_c$. Its field contains $\sqrt{481}$ exactly when $H\le\ker\chi$. In fact the stabilizer in the full ring class group extension is generated by translations by $H$ and complex conjugation. The character of $\sqrt{481}$ on conjugation is positive.
+
+The following table gives every subgroup inside $\ker\chi\simeq C_4\times C_2$, with the class labels of page 16. The last column is the least exponent for a polynomial in $z_H$ recovering $\sqrt{481}$. It is also the least exponent for either eigenvalue. Cosets give the same exponents.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$H$&Terms&Field degree&Exponent\\
+\midrule
+$\{0\}$&1&16&5\\
+$\{0,1\}$&2&8&3\\
+$\{0,9\}$&2&8&1\\
+$\{0,8\}$&2&8&1\\
+$\{0,1,8,9\}$&4&4&1\\
+$\{0,4,8,12\}$&4&4&1\\
+$\{0,5,8,13\}$&4&4&1\\
+$\ker\chi$&8&2&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row form $F_\pm$ using one sum per coset, separated by $\chi$. Compute $A_0,B_0$ and solve as on page 13. The reduced degree solution has degree $[\Q(z_H):\Q]-1$ in each row. See page 40 for the exact reconstruction of its inputs.
+
+\boxline{For polynomial recovery from any number of values at this discriminant the best exponent is one. For one input the minimum is five. Thus two inputs suffice and are necessary to attain the optimum. The pair $[1,0,481]$ and $[13,0,37]$ works with both weights one.}
+\pg{18\quad Changing the relative weight}
+Let $g$ be one of the three involutions in $G$. Fix a rational $u\in\zz_{(41)}$ and use a single argument
+\[
+                          z_g(u)=j_1+u j_g .
+\]
+We ask when $41\sqrt{481}\in\zz_{(41)}[z_g(u)]$. The normalization of the first weight matters for the question about denominators. It is unchanged by multiplying the argument by a rational unit at 41.
+
+\begin{theorem}
+For the first two involutions on page 16, the answer is never for $b$, and exactly $u=1$ for $a^4 b$. For $a^4$ the answer is $u=1$ or
+\[
+ \begin{split}
+ u\bmod41\in\{&2,3,5,6,7,9,10,13,14,16,18,19,20,\\
+               &21,22,26,28,30,32,33,34,35,37,39,40\}.
+ \end{split}
+\]
+In particular, equality of the two weights in $\Q$ must be tested separately from congruence of those weights modulo 41.
+\end{theorem}
+
+\hd{Proof of the degree assertion}
+For $u\ne1$ translation has trivial stabilizer. This follows from independence on page 15, including at $u=0$ and $u=-1$. Since inversion fixes $1$ and $g$, the argument has degree sixteen and its field contains $\sqrt{481}$. For $u=1$ it is a subgroup sum of degree eight, already covered by page 17.
+
+Replacing the principal pair by any simultaneous class translate preserves the conclusion. The translate can negate $\sqrt{481}$, but this has no effect on the optimum.
+\pg{19\quad Nine specializations prove the classification}
+
+Use an indeterminate $U$ and set
+\[
+   F_\pm(X,U)=\prod_{\chi(c)=\pm1}
+                 (X-j_c-Uj_{gc}).
+\]
+The two polynomials have degree at most eight in $U$. Inversion preserves each product, since $g$ is an involution. Thus $A_0=F_++F_-$ and $B_0=(F_+-F_-)/\sqrt{481}$ have integral coefficients in both variables. The specialization at $U=1$ here has the coset factors twice.
+
+For $U=0,1,\ldots,8$, compute $A_0$ and $B_0$ with certified integers. Each coefficient of $B_0$ in $X$ is divisible by 41 at all nine arguments. The Vandermonde determinant is a unit modulo 41, so the entire polynomial $B_0$ is divisible by 41.
+
+\hd{Testing all residues}
+Interpolate $A_0$ and $B_0/41$ modulo 41. At each $t\in\Ff_{41}$, use the weights
+\[
+       w_j(t)=\prod_{\substack{0\le i\le8\\i\ne j}}\frac{t-i}{j-i}
+             \qquad (0\le j\le8)
+\]
+to reconstruct both values in $\Ff_{41}[X]$. Test whether their monic gcd is 1. The three lists have respectively $0,0,25$ elements, exactly those on page 18 when $u\ne1$. This proves the theorem by page 14.
+
+For instance at $g=a^4$ and $t=2$ the eight roots of $A_0$ modulo 41 are
+\[
+                6,\ 10,\ 18,\ 23,\ 26,\ 32,\ 34,\ 38.
+\]
+None is a root of $B_0/41$. This also gives a degree-sixteen example with optimum one. The full rational computation on page 13 gives the same answer.
+\pg{20\quad Constructing the polynomial from a pair}
+For a concrete expression with just eight coefficients take
+\[
+ j_1=j(\ii\sqrt{481}),\qquad j_g=j(\ii\sqrt{481}/13),
+ \qquad z=j_1+j_g .
+\]
+These are the forms with leading coefficients 1 and 13 from page 17. Write $A_0=F_++F_-$, $B_1=(F_+-F_-)/(41\sqrt{481})$ for this coset calculation. Here $F_\pm$ have degree four. In the ring $\zz_{(41)}[X]/(A_0)$ take $V=B_1^{-1}$ of degree less than four. The gcd test on page 14 guarantees existence. Define
+\[
+              U=\frac{1-B_1 V}{A_0}\in\zz_{(41)}[X].
+\]
+Since $A_0(z)=-41\sqrt{481}\,B_1(z)$, the Bézout relation gives
+\[
+ \boxed{41\sqrt{481}
+   =-V(z) A_0(z)-41^2\cdot481\,U(z) B_1(z)} .
+\]
+The right side has degree at most seven. One exact computation of $A_0$ and $B_1$ suffices, and the long integers are recorded in \file{fields.txt}. Substituting either sign of this square root in $(41\pm\sqrt{481})/16$ finishes the recovery.
+
+\hd{What the prime 41 measures}
+The trace of $8C_3$ is 41. The first Fourier coefficient $984=24\cdot41$ in the earlier calculation controls a different divisibility. Here one factor of 41 comes from inert reduction into a field in which every supersingular invariant is rational. Extra powers depend on the choice of generator for an order, even within the same number field. For example $j_1$ and $j_1+2j_{a^4}$ generate the same degree-sixteen field by their stabilizers. Their optimal exponents are five and one.
+\newpage\chapnav{21}{06   Certifying the joint Galois group}%
+\hd{21\quad Two ways to evaluate an order}
+
+For $m\ge2$ put $n=m-1$ and $f_m(t)=L_m(t)$. To compute without huge integers we use reductions modulo primes $q>m+1$. The series for $W$ is integral. Indeed if $V=WW'$,
+\[
+    W=x+W(V-2xV').
+\]
+Thus $[x^i]W$ for $i>1$ uses only earlier entries of $W,V$, and we then form $[x^i]V$. In particular $(-1)^{i-1}[x^i]W>0$ by induction and the same inequality for $V$ follows by convolution.
+
+Set $K_j=[x^j](W^3/x^2)$ for $j\ge1$. To evaluate many orders at once put
+\[
+ a^{(r)}_d=t^{-d}[x^{r+d}]\prod_{i=1}^{r-1}(P_t-i)B_t,\qquad d\ge0 .
+\]
+At $r=1$ these are the constants $[x^{d+1}]B_1$. Applying $P_t-r$ gives
+\[
+ \begin{split}
+ a_d^{(r+1)}={}&(d+1)t\,a_{d+1}^{(r)}\\
+       &+2(r+d+2)\sum_{i=0}^d (r+i)^2 K_{d-i+1} a_i^{(r)} .
+ \end{split}
+\]
+Indeed $D-r$ supplies the first term and the two differentiations on either side of $W_t^3$ supply the factors $r+i$ and $r+d+2$, in addition to the factor from $D$.
+
+Compute to $r+d\le257$. Each $a_d^{(r)}$ is a polynomial of degree at most $r-1$ by induction, and
+\[
+                       f_m=4^{m-1}a_0^{(m)} .
+\]
+The discriminants on page 25 are computed from this recursion. The factor degrees use the next evaluation instead.
+\pg{22\quad Working with the principal minors}
+The site weights are $d_j=(m-j)/(2(j+1)j^2)$ from page 2. Define
+\[
+  R_l=(-1)^l K_{l+1},\qquad
+  R_l^*=\frac{2(-1)^l}{l+2}[x^{l+1}]B_1\quad(l\ge0).
+\]
+Both are strictly positive by page 21 and the action of $W\partial$ on alternating series beginning in degree one. In a set of sites, give each maximal run of consecutive integers of length $l$ weight $R_l$, replaced by $R_l^*$ if it starts at site 1.
+
+The principal minor of $C_m$ indexed by the set is the product of its site and run weights. A missing site splits the matrix into diagonal blocks of a block lower triangular matrix. Removing the site weights, first-column expansion in an interior block gives a generating series for the determinants equal to $1/a(-x)$, with $a$ as on page 2. For the block starting at 1 this is $F(-x)/a(-x)$. To see the last generating function gives the claimed coefficients, use
+\[
+       (W^2V'-V^2/2)'=B_1,\qquad
+       (2W^2V'-V^2)/x^2=F/a.
+\]
+
+\hd{A final run of length $l$}
+Let $D_j$ denote the determinant of $I-tC_m$ on its first $j$ sites, with $D_0=D_{-1}=1$. Distinguish the last run to find
+\[
+ D_j=D_{j-1}+\sum_{l=1}^j(-t)^lD_{j-l-1}
+      \prod_{i=j-l+1}^j d_i\,
+      \begin{cases}R_l&l<j,\\ R_l^*& l=j.\end{cases}
+\]
+In particular $D_n=f_m/f_m(0)$ has degree exactly $n$, with alternating coefficients. The trace of $C_m$ is positive. At every prime in the rank calculation we check one full polynomial independently by comparing pages 21 and 22.
+\pg{23\quad A test that forces the symmetric group}
+
+For each fixed order collect factorizations modulo primes with no degree drop and no repeated factors. In each row record the multiset of irreducible degrees, a partition of $n$. We require three properties across these rows.
+\begin{enumerate}
+\item The intersection of the subset-sum sets of the partitions is exactly $\{0,n\}$.
+\item A partition has a prime part $\ell$ with $n/2<\ell<n$.
+\item A partition contains a 2 and all its other parts are odd.
+\end{enumerate}
+
+\begin{lemma}
+These properties imply that the Galois group in its action on the roots is $S_n$.
+\end{lemma}
+\begin{proof}
+A rational factor would give its degree as a subset sum in each row, by Gauss's lemma and preservation of degree. Thus the first test gives irreducibility and transitivity.
+
+The Frobenius cycle theorem gives elements with the listed cycle types. One may pass locally to the monic polynomial by dividing by a unit. In the second test all other lengths are less than $\ell$, so a power leaves an $\ell$-cycle by itself. Any nontrivial block system would have both block size and number of blocks at most $n/2$. A permutation of order $\ell$ cannot act nontrivially on the blocks or within them. Hence the group is primitive.
+
+In the third test raising to the least common multiple of the odd parts gives a transposition. Make a graph with the roots as vertices, joining two if their transposition lies in the group. Its components are permuted by the group. Primitivity and existence of an edge imply connectedness. Edge transpositions of a connected graph generate $S_n$.
+\end{proof}
+
+Different tests may use different primes, or the same partition may do several jobs. No bound on the distribution of auxiliary primes enters this certificate.
+\pg{24\quad The cycle certificates}
+\begin{theorem}
+For every $4\le m\le257$, the polynomial $L_m(t)$ has degree $m-1$ and Galois group $S_{m-1}$. In particular every eigenvalue of $C_m$ has degree $m-1$.
+\end{theorem}
+\begin{proof}
+Use page 22 for the degree. The file \file{cycles.dat} has 1229 rows, with 111 distinct primes and largest prime 1373. Each row begins with $m,q$ followed by the parts of a proposed partition. The verifier \file{cycles.cpp} checks primality, $q>m+1$, the degree and nonzero discriminant, and the following equalities in $\Ff_q[X]$, with $f=f_m/f_m(0)$:
+\[
+    \deg\gcd(f,X^{q^d}-X)
+       =\sum_{\substack{l\ \text{in partition}\\l\mid d}} l
+\]
+for every divisor $d$ of every proposed part. Multiplicities are included in the sum. These equalities determine the multiplicities successively in increasing degree. The proposed degrees sum to the full degree, so none can be missing. Testing the resulting partitions gives the three properties on page 23 at every one of the 254 orders.
+\end{proof}
+
+\hd{An example at degree 256}
+\begin{center}
+\begin{tabular}{rl}
+\toprule
+$q$&Degrees at $m=257$\\
+\midrule
+263&$8,9,239$\\
+271&$11,13,73,159$\\
+337&$1,2,3,101,149$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows already have no common proper positive subset sum. The first has a prime cycle of length 239, and the last isolates a transposition. This proves $S_{256}$ with three small primes.
+
+The verification determines a group over $\Q$. The primes used as witnesses here will be distinct in purpose from the varying prime of the density calculation.
+\pg{25\quad A binary matrix of discriminant characters}
+
+For $4\le m\le257$ use $\Delta_m=\disc L_m$. The square class is unchanged by multiplication by a nonzero rational scalar or by passing to the reciprocal polynomial. Include 56 additional classes, namely $-1$ and the 55 primes at most 257.
+
+\begin{lemma}
+These $254+56=310$ classes are independent in $\Q^\times/\Q^{\times2}$.
+\end{lemma}
+\begin{proof}
+For primes $q=263,\ldots,3673$ evaluate the Legendre symbols of all 310 integers. Ignore a row whenever a leading coefficient or discriminant vanishes. Replace $+1,-1$ by $0,1$ respectively. Among 311 accepted rows the rank over $\Ff_2$ is 310. Every rational square relation would give a dependence in these columns, proving the assertion.
+
+Here are details of the computation in \file{cycles.cpp}. Use the triangular recurrence of page 21. For $f$ of degree $n$ with leading coefficient $a$ compute
+\[
+       \disc f=(-1)^{n(n-1)/2}a^{-1}\res(f,f').
+\]
+For $\deg u=n,\deg v=k$, nonzero remainder $w=u\bmod v$ of degree $l$, and leading coefficient $b$ of $v$, the resultant update is
+\[
+              \res(u,v)=(-1)^{nk}b^{n-l}\res(v,w).
+\]
+Use the constant rule or return zero if a nonconstant common factor occurs. Each row is reduced against the previously stored rows, using its first nonzero bit as pivot.
+\end{proof}
+
+The extra columns matter. For example $\Delta_3$ has square class 481, already given by 13 and 37. Including that class in place of the small primes would give a weaker statement. At every tested prime we also compare the quadratic discriminant character with that of 481.
+\newpage\chapnav{26}{07   Consequences of independence}%
+\hd{26\quad The simultaneous permutation group}
+Put $K=K_4\cdots K_{257}$. We can now pass from individual groups to their full direct product.
+
+\begin{theorem}
+Restriction gives
+\[
+                \Gal(K/\Q)=\prod_{n=3}^{256}S_n.
+\]
+Moreover $K$ is linearly disjoint from every finite Galois extension of $\Q$ unramified at all finite primes greater than 257.
+\end{theorem}
+\begin{proof}
+Every nontrivial quotient of $S_n$ for $n\ge3$ has a quotient of order two. For $n=3,4$ use solvability and the sign abelianization. For $n\ge5$ the only proper nontrivial normal subgroup is $A_n$.
+
+Induct on the factors. A nontrivial intersection of a new splitting field with the preceding compositum would be Galois and would contain a quadratic field. In the new field this is its discriminant field. In the preceding product every quadratic character is a product of signs, so the field would be obtained by taking the square root of a product of earlier discriminants. Page 25 rules this out.
+
+Every nontrivial quotient of the resulting product also has a quadratic quotient. In fact if some $S_n$, $n\ge5$, maps injectively, its image is centreless and the other images commute with it, giving a direct factor. Otherwise the image is solvable and its nonzero abelianization has exponent two. Consequently a nontrivial Galois intersection as in the second assertion would give a quadratic subfield with square class supported on $-1$ and the small primes. Again apply page 25.
+\end{proof}
+In particular we may add $K_3$ independently. The conclusion about ramification applies to ring class fields of the fundamental discriminants on page 10 as well.
+\pg{27\quad Enlarging the base by all singular moduli}
+
+Let $\mathcal R$ be the compositum of all imaginary quadratic ring class fields, with no bound on the discriminants. Let $\mathcal J$ be the field generated over $\Q$ by all singular moduli. Clearly $\mathcal J\subseteq\mathcal R$.
+
+\begin{theorem}
+Over $\mathcal R$ the joint group on the roots for $4\le m\le257$ is
+\[
+                A_3\times V_4\times\prod_{n=5}^{256} A_n ,
+\]
+where $V_4\subset S_4$ is the group of double transpositions and the identity. In particular all these polynomials remain irreducible even over $\mathcal R$.
+\end{theorem}
+
+\hd{Lower bound}
+Write $M=K\cap\mathcal R$. This finite Galois field lies in a finite compositum of ring class fields. In each such field complex conjugation $c$ acts by inversion on the abelian class group. Hence on every such compositum the commutator subgroup is abelian and conjugation inverts it. The assertion descends to $M$ by restriction.
+
+The kernel of the map from page 26 to $\Gal(M/\Q)$ therefore contains the second derived subgroup. This supplies every $A_n$ for $n\ge5$, and $V_4$ for $n=4$. At $m=4$ the cubic after removing its content is
+\[
+                -4315t^3+8302t^2-4488t+576.
+\]
+Its discriminant is positive, so all three roots are real. Complex conjugation acts trivially on this $S_3$ factor. Its image must both centralize and invert the image of $A_3$. Thus $A_3$ is in the kernel as well.
+
+All displayed subgroups act transitively. This already proves the irreducibility conclusion over both $\mathcal R$ and $\mathcal J$, independently of the upper bound on the next page.
+\pg{28\quad The exact group and the quartic exception}
+Every quadratic field lies in $\mathcal R$. This is immediate for imaginary quadratic fields. For real ones multiply the corresponding imaginary square root by $\ii$. Thus the individual sign characters become trivial, giving the required upper bound except in degree four.
+
+The primitive quartic at $m=5$ is
+\[
+       83035t^4-234748t^3+224818t^2-80464t+7680 .
+\]
+Its discriminant is negative. Both discriminant signs here and on page 27 can be checked by the resultant formula on page 25. The field fixed by $V_4$ has group $S_3$ over $\Q$. It is cyclic of degree three over the imaginary discriminant field $E$, and conjugation acts by inversion on this cyclic group.
+
+\begin{lemma}
+Such an $S_3$ field over $\Q$ is contained in a ring class field of $E$.
+\end{lemma}
+\begin{proof}
+Choose a positive integer $f$ with $f\Oo_E$ divisible by the relative conductor. Artin reciprocity gives the cyclic quotient of the ray class group for this modulus. The class of any ideal generated by a rational integer prime to $f$ has image fixed by conjugation and hence equal to its inverse. Its image is trivial since the quotient has odd order.
+
+The map thus kills all principal ideals generated by elements congruent to a rational unit modulo $f\Oo_E$ in the local sense. This is the defining subgroup for the ring class field of conductor $f$, proving containment.
+\end{proof}
+
+Consequently the quartic action over $\mathcal R$ is contained in $V_4$. This completes the proof of the group formula.
+
+\boxline{For $m\ge6$ in the certified range even adjoining radicals to $\mathcal R$ cannot yield a root. A root over a solvable tower would have solvable normal closure, whereas the normal closure has nonabelian simple group $A_{m-1}$.}
+\pg{29\quad One eigenvalue from each order}
+
+Choose an arbitrary eigenvalue $\mu_m$ of $C_m$ at each $m$ in a subset $I\subseteq\{4,\ldots,257\}$. By pages 26--28 the roots may be moved independently even after adjoining all the ring class fields. Thus
+\[
+         [\mathcal J(\mu_m:m\in I):\mathcal J]
+          =[\mathcal R(\mu_m:m\in I):\mathcal R]
+          =\prod_{m\in I}(m-1).
+\]
+Consequently no eigenvalue in this range can be obtained using field operations on finitely many singular moduli. Adjoining any number of the other orders in the certified range leaves this obstruction in place. This concerns algebraic field operations. It places no restriction on the use of Taylor coefficients of modular forms in Part XI.
+
+\hd{Norm presentations of smallest degree}
+Let $E$ be a number field of degree $d>1$. Suppose
+\[
+      L_m(t)=c\,\Nm_{E(t)/\Q(t)}h(t),\qquad
+               c\in\Q^\times,\quad h\in E(t)^\times .
+\]
+Taking orders at infinity gives $d\mid n$. If $L_m$ stays irreducible over $E$, all conjugates of $h$ have the same order at the irreducible polynomial over $\Q$ after taking the norm, giving order a multiple of $d$. Equivalently the single prime above the polynomial has residue degree $d$. Its multiplicity one rules this out.
+
+Over $E$ the group on roots is $\Gal(K_m/(K_m\cap E))$, a subgroup of index at most $d$. Intransitivity gives an orbit of size $j\le n/2$, forcing index at least $\binom nj\ge n$. Thus $d=n$ and the subgroup is a point stabilizer. This forces $E$ to be a root field. Conversely each root field works by $\Nm(1-\mu_m t)$. In particular no nontrivial Galois field works in this range.
+\pg{30\quad A consequence for phase evolution}
+Fix $4\le m\le257$. Over $\Q$ all $n$ eigenvalues of $C_m$ are linearly independent. Indeed a rational relation and its image under any transposition would give
+\[
+                 (a_i-a_j)(\lambda_i-\lambda_j)=0 .
+\]
+The roots are distinct. Equal coefficients then vanish by the positive trace on page 22. In particular the real parts chosen once per complex conjugation orbit are independent over $\Q$. Expand a relation by replacing a nonreal root's real part by half the sum of that pair.
+
+\hd{An auxiliary Hermitian experiment}
+Give an $n$-dimensional space the diagonal Hamiltonian $H$ whose diagonal entries are $\Real\lambda_i$. Write $\psi=n^{-1/2}(1,\ldots,1)$, and let $r$ be the number of real eigenvalues. The uniform-state return probability has mean
+\[
+ \lim_{T\to\infty}\frac1T\int_0^T
+     |\langle\psi,\ex^{-\ii sH}\psi\rangle|^2\,\dmu s
+       =\frac{r+4(n-r)/2}{n^2}=\frac{2n-r}{n^2}.
+\]
+Only ordered pairs with equal real parts survive the time average. Independence proves that exactly the forced pairs occur. More generally, after identifying each conjugate pair, the phases are uniformly distributed on the full torus for continuous time. Every nonconstant Fourier character has nonzero frequency, hence integral average zero, and trigonometric approximation gives the assertion.
+
+By the companion Fourier estimate $n-r\ge\sqrt n/2$ for $m\ge5$. In this range the displayed mean is at least $1/n+1/(2n^{3/2})$.
+
+\boxline{This Hamiltonian is defined using the real parts of the roots. It gives a mathematically exact phase model. Neither Hermiticity of $C_m$ nor a return probability for the original Ising system is asserted.}
+\newpage\chapnav{31}{08   Densities over the rational primes}%
+\hd{31\quad An experiment with the prime varying}
+Fix orders in $3\le m\le257$, then let a rational prime $q$ vary. Discard the finite set where a polynomial drops in degree or has a repeated factor modulo $q$. For a fixed $e>1$ ask if $f_m=L_m(t)$ reduced modulo $q$ is a norm of a polynomial over $\Ff_{q^e}$, with $t$ fixed.
+
+\begin{lemma}
+The condition is that every irreducible degree is divisible by $e$.
+\end{lemma}
+\begin{proof}
+An irreducible over $\Ff_q$ of degree $l$ has $\gcd(l,e)$ factors in the extension. The orbit norm of one factor gives the original irreducible with multiplicity $e/\gcd(l,e)$. Each factor of $f_m$ has multiplicity one. The leading scalar is unrestricted since finite-field norms on nonzero elements are onto.
+\end{proof}
+
+\hd{The density}
+For $n=m-1$ write $p_e(n)$ for the natural density \emph{among primes}. By the joint group and the Chebotarev density theorem this is the probability that all cycles of a uniform permutation of $n$ letters have lengths divisible by $e$. Counting cycles gives
+\[
+ \sum_{n\ge0}p_e(n)z^n
+   =\prod_{j\ge1}\sum_{b\ge0}\frac{z^{ejb}}{(ej)^b b!}
+   =\exp\left(\sum_{j\ge1}\frac{z^{ej}}{ej}\right)
+   =(1-z^e)^{-1/e},
+\]
+where for $n>256$ the coefficients refer only to the permutation model. Hence the density vanishes unless $n=ed$, in which case
+\[
+                        p_e(ed)=\frac{\prod_{j=0}^{d-1}(1/e+j)}{d!} .
+\]
+The formula at $m=3$ uses the independent quadratic factor of page 26.
+\pg{32\quad Independence, including congruence restrictions}
+
+\begin{theorem}
+For distinct orders $3\le m\le257$, the finite-field norm events on page 31 are independent in prime density. One may choose a different extension degree $e_m$ at each order. For $m\ge4$ their joint probabilities are unchanged by conditioning on any positive-density Frobenius condition in a finite Galois extension unramified outside primes at most 257.
+\end{theorem}
+\begin{proof}
+The joint set of allowed conjugacy classes is a Cartesian product in the direct product of page 26, as is the joint set including the auxiliary condition. Chebotarev gives the corresponding product of relative sizes. Specifying the complementary event at any subset of orders gives the same calculation.
+\end{proof}
+
+For example one may specify an invertible residue modulo any integer all of whose prime factors are at most 257. The relevant cyclotomic field ramifies only at such primes. At order three the condition in the quadratic case is instead $\leg{481}{q}=-1$. Fixing $q\equiv41\bmod481$ forces this event by quadratic reciprocity. All remaining orders keep their original probabilities.
+
+\hd{A useful extension}
+For a squarefree reduction let $I_m(q)$ be the gcd of its irreducible degrees. The integer $I_m(q)$ divides $n=m-1$. For any $d\mid n$, inclusion and exclusion gives
+\[
+        \Prob(I_m=d)=\sum_{d\mid l\mid n}\mu(l/d)\,p_l(n),
+        \qquad p_1(n)=1 .
+\]
+Here $\mu$ is the Möbius function. These full gcd distributions are also independent across distinct orders.
+
+\boxline{Events at the same order for different extension degrees need not be independent. Their intersection is the event for the least common multiple.}
+\pg{33\quad How often do four orders pass?}
+Take $e=2$ and the odd orders $m=2d+1$ for $1\le d\le D\le128$. Write $S_D$ for the number of positive answers. With $c_d=4^{-d}\binom{2d}d$ we have the exact prime-density identities
+\[
+ \E u^{S_D}=\prod_{d=1}^D(1-c_d+c_d u),\qquad
+ \E S_D=(2D+1)c_D-1,\qquad
+ \var S_D=\sum_{d=1}^D c_d(1-c_d).
+\]
+The mean follows by induction from $2dc_d=(2d-1)c_{d-1}$. The other assertions follow by independence.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$D$&Last order&Mean&Variance\\
+\midrule
+19&39&4.014827504783&2.998937676696\\
+128&257&11.803511253588&10.190925445098\\
+\bottomrule
+\end{tabular}
+\end{center}
+Decimals on this page are truncated. For $D=19$ the proportion with exactly four successes is
+\[
+                  [u^4]\prod_{d=1}^{19}(1-c_d+c_d u)
+                         =0.22613544513878\ldots .
+\]
+For exactly the four orders $3,9,27,39$, put $A=\{1,4,13,19\}$. The density is instead
+\[
+     \prod_{d\in A}c_d\prod_{d\in[1,19]\setminus A}(1-c_d)
+               =0.00009542954654\ldots .
+\]
+The second event specifies every success and failure. The four orders were selected by the prime 41. Consequently this latter density is not a test of statistical significance for that prime. The first density treats all sets of four alike.
+\pg{34\quad The actual calculation at 41}
+At the particular prime 41 one must allow bad reduction. For an irreducible of odd degree over $\Ff_{41}$ its multiplicity must be even for a quadratic norm. Even degrees carry no such restriction. This follows from the orbit calculation on page 31 without the squarefree assumption.
+
+The verifier computes $f_m$ from the differential equation for odd $3\le m\le39$. To group factors of degree $j$, intersect the remaining polynomial with $X^{41^j}-X$ after removing all smaller degrees. Repeated division and gcd then separate the multiplicities. The results are
+\[
+ \begin{array}{ll}
+ \text{Quadratic norm}&m=3,9,27,39,\\
+ \text{Degree drop or repeated factor}&m=17,21 .
+ \end{array}
+\]
+Even orders in this range cannot contribute if the degree remains $m-1$; Part XVI gives the full list, including the constant case $m=1$.
+
+\hd{Three different questions}
+\begin{itemize}
+\item With $q=41$ fixed, Part XVI classifies orders in the unbounded sequence, including progressions modulo 82.
+\item With the orders fixed, pages 31--33 calculate natural densities as $q$ ranges over the rational primes. These are theorems for the stated finite family.
+\item If the largest order varies with $q$, the finite group theorem supplies no uniform error estimate. It gives no limiting law for a growing number of orders.
+\end{itemize}
+
+The classification of primes by extra zeros of integer values of the original bracket is a separate question. A factorization restriction concerns the entire polynomial $L_m(t)$, while a zero test at $t=1$ examines a single evaluation. In particular the densities above do not justify a Poisson hypothesis for those zeros.
+\newpage\chapnav{35}{09   A local requirement at every order}%
+\hd{35\quad Local degrees of a possible norm field}
+Assume $m\ge2$ and $L_m(t)=c\,\Nm_{E(t)/\Q(t)}h(t)$ for a number field $E$, a nonzero rational $c$ and a nonzero rational function $h$ over $E$. The variable is fixed. Put
+\[
+            g_p=\gcd_{\pr\mid p}[E_\pr:\Q_p].
+\]
+\begin{theorem}
+For every prime $5\le p\le m$, $p\ne11$, one has $g_p=1$. In particular every such prime must split completely when $E/\Q$ is Galois.
+\end{theorem}
+This extends the quadratic test of Part XVI. We give the proof through page 39. The Galois qualification matters because local degrees can have gcd one without any of them being one.
+
+\hd{What to read off an initial polynomial}
+For $s\ge0$ scale $t=p^sX$. Divide the result by the largest common power of $p$ and reduce modulo $p$. For every irreducible factor of degree $d$ and multiplicity $b$ in this initial polynomial, $g_p\mid db$. Also $g_p$ divides the degree of that polynomial and $m-1$.
+
+Indeed write the global norm locally as a product. In one completion of ramification index $e$ and residue degree $f$, normalize numerator and denominator separately to have minimum valuation zero using local uniformizers. The omitted factors are scalars. On reduction the $ef$ conjugates give each of the $f$ residue conjugates exactly $e$ times, by reduction of the embeddings in a normal closure. The resulting rational function has order at the factor divisible by $ef/\gcd(d,f)$, by the orbit computation on page 31. The same argument at infinity gives the degree condition. Take the gcd over completions. The last assertion about $m-1$ follows already from the order at infinity in characteristic zero.
+\pg{36\quad Initial polynomials from adjacent columns}
+
+We recall the scale computation of Part XVI with $p\ne11$, $p\ge5$. Write $C_m=A'\diag(d_j)$ as on page 2. The unweighted matrix is integral. Consecutive blocks away from site 1 of length two are
+\[
+              \begin{pmatrix}3&1\\ -24&3\end{pmatrix},
+                  \qquad\det=33 .
+\]
+For $s>0$ let $h_j=-\nu_p(d_j)$. Multiply column $j$ of $I-p^s X C_m$ by $p^{\max(h_j-s,0)}$. On reduction we distinguish
+\[
+ \begin{array}{ll}
+ h_j<s &\text{only the identity column},\\
+ h_j=s &\text{both terms, called free},\\
+ h_j>s &\text{only the term containing }X .
+ \end{array}
+\]
+Delete identity columns with the corresponding rows. Only pairs $l-1,l$ for $p\mid l$ can remain, allowing the left singleton $l=m$. Different pairs are separated by gaps, so the matrix is block lower triangular.
+
+The least power of $X$ takes $X$ only at the compulsory sites. Its coefficient is nonzero because both 3 and 33 are units. Thus the reduction really does compute the initial polynomial up to a scalar. Ignoring powers of $X$ and nonzero scalars, the possibilities for a free column with $u=p^s d_j\bmod p$ are
+\[
+       1-3uX,\quad 1-11uX,\quad
+       1-3(u+v)X+33uvX^2 .
+\]
+Use the first expression with a missing or deleted neighbour, the second with a compulsory neighbour, and the third once per pair with two free columns of weights $u,v$. In particular a simple nonzero linear root at any scale proves $g_p=1$.
+
+All subsequent computations use the actual scaled polynomial, including the last singleton when $p\mid m$.
+\pg{37\quad More than one relevant digit}
+Write $l=p^h b$ with $h\ge1$, $p\nmid b$. First let $r=m\bmod p$ be in $[1,p-2]$, and put $H=\lfloor\log_p m\rfloor$, $b_0=\lfloor m/p^H\rfloor$. The left and right pole orders are $h,2h$. At $s=2H$ only the right sites of height $H$ are free, giving
+\[
+            1-\frac{3rX}{2b^2},\qquad 1\le b\le b_0 .
+\]
+If $b_0<p-1$ then $b=1$ gives a simple root. Otherwise take $s=H$. The free left sites give all $p-1$ different factors $1-11(r+1)X/(2b)$. Free right sites, if present, have $2h=H$, so cover at most half the nonzero roots. A simple root survives.
+
+\hd{When $p$ divides $m$ or $m+1$}
+Write $m=p^N z-\epsilon$, $N\ge1$, $p\nmid z$, $\epsilon=0,1$. The pole orders now are
+\[
+\begin{array}{ccc}
+ \epsilon&l-1&l\\
+ 1&h-\nu_p(p^Nz-l)&2h\\
+ 0&h&2h-\nu_p(p^Nz-l).
+\end{array}
+\]
+Use the right entry only where that site exists. Suppose $H=\lfloor\log_p z\rfloor\ge1$, $b_0=\lfloor z/p^H\rfloor$. At the largest pole order, respectively $2(N+H)$ and $N+2H$ in table order, the argument above applies with $r$ replaced by $-1$ and $z$ respectively. Only right sites at height $N+H$ occur. For $b_0=p-1$ use $s=H$ and $s=N+H$ respectively. Free left sites at height $N+H$ give all distinct factors with $r+1$ replaced by $z$ and 1 respectively. Other free sites are right sites with $2h=H$ or $2h=N+s$ respectively, covering at most half. This proves the result in these cases.
+\pg{38\quad The last digit and a cubic in the site label}
+Suppose $1\le z<p$. If $\epsilon=1$ and $z>1$, take $s=2N$, giving right factors with $r=-1$, $1\le b<z$, hence a simple root. If $z=1$ then $N\ge2$ since $p\le m$. At $s=2(N-1)$ all $p-1$ such factors occur in opposite pairs, so $g_p\mid2$. But $m-1=p^N-2$ is odd.
+
+Let $\epsilon=0$ and $s=N$. Both sites at height $N$ are free with weights $1/(2b)$ and $(z-b)/(2b^2)$ for $1\le b<z$. Only the left site occurs at $b=z$. There are no compulsory sites. The initial polynomial is proportional to
+\[
+ P_z(X)=(2z-3X)\prod_{b=1}^{z-1}
+                 \big(4b^3-6zbX+33(z-b)X^2\big).
+\]
+In particular $g_p\mid 2z-1$. Suppose $g_p>1$. If a quadratic is irreducible it occurs once. Indeed two equal factors after constant normalization have labels $b,\pm b$ by their linear terms, and the quadratic terms exclude $-b$. Page 35 would give $g_p\mid2$. Thus every factor splits.
+
+\hd{Bounding a multiplicity}
+At a fixed nonzero root $X$ the possible labels, including $b=z$, solve
+\[
+                  4b^3-(6zX+33X^2)b+33zX^2=0 .
+\]
+There are at most three labels. At a double root in $X$ one has $X=4b^2/(3z)$ and $3z^2-44zb+44b^2=0$ by the discriminant. Hence at most one label is doubled, since opposite nonzero labels cannot both satisfy this last equation. Every multiplicity is at most four. The odd divisor $g_p>1$ must be 3 and every root must be triple.
+\pg{39\quad Why only a small check is needed}
+For $p\ge47$ the discriminants force
+\[
+           12(3z^2-44zb+44b^2)
+\]
+to be a square or zero for all $0\le b\le z$, including both endpoints. A nondegenerate quadratic over $\Ff_p$ has at most $(p+3)/2$ such arguments. Indeed after completing the square the character sum is $\pm1$, by counting the $p-1$ solutions of $u^2-v^2=a\ne0$, and at most two arguments give zero. Thus $2z\le p+1$.
+
+There are $(2z-1)/3$ triples. At most two involve a repeated label, by the quadratic discriminant condition. All other triples have label sum zero modulo $p$ by the missing quadratic term of the cubic on page 38. Their positive integer sums are at least $p$. The sum over all triples is $2\sum_{b<z}b+z=z^2$, with $b$ starting at 1. Therefore
+\[
+          3z^2\ge p(2z-7),\qquad (p-3)z\le14p.
+\]
+
+The triple through $X=2z/3$ has distinct labels. Indeed a doubled one would require $t=b/z$ to satisfy
+\[
+                 25t=22,\qquad 3t^2+3t-11=0 .
+\]
+Substitution and multiplication by $25^2$ give $-3773=-7^3\cdot11$, impossible. Thus $3z-3\ge p$ by summing three distinct labels at most $z$. Together these inequalities give $p^2-9\le42p$, impossible for $p\ge47$.
+
+For $5\le p<47$, $p\ne11$, the verifier evaluates the $2z-1$ degree polynomial as a product at $1,\ldots,p-1$. A vanishing quadratic counts twice if its derivative also vanishes. The gcd of all multiplicities with $2z-1$ is one in every one of the 254 pairs $(p,z)$. This completes the proof on page 35.
+\newpage\chapnav{40}{10   Verification and references}%
+\hd{40\quad Certification of the class values}
+Use the integer enclosure arithmetic of \file{../ordering/orbits.py}, detailed on pages 23--24 of the orbit paper. For each reduced form of a discriminant on page 10 put $q=\exp(-\pi(\sqrt{|D|}+\ii b)/a)$. We enclose
+\[
+ qj(q)=E_4(q)^3\prod_{l\ge1}(1-q^l)^{-24}.
+\]
+On $|q|=1/8$ the right side is bounded by $10^9$ using the absolutely convergent series for $E_4$ and the logarithm of the product. Verify $|q|\le 1/200$ for the arguments in use. Cauchy's estimate bounds the tail after degree 400 by
+\[
+                   10^9\,25^{-401}/(1-1/25).
+\]
+The program encloses the real and imaginary coordinates jointly in the sum norm, with units of $10^{-550}$. To compute the exponential, divide the argument by 2048, check the resulting norm below $1/5$, evaluate through order 321 and square eleven times, including rounding and tail errors. The scaled value of $\pi$ uses the two alternating series in Machin's formula.
+
+Products for $F_\pm$ are formed by multiplying their linear factors. The integral coefficients of $A_0$ and of $\sqrt r(F_+-F_-)=rB_0$ are recovered only after checking containment of the proposed integer and radius less than $1/2$. Check exact division by $r$. The multipliers on page 11 are also checked by squaring the signed sums, recovering an integer and checking the sign separately.
+
+The proof of integrality precedes the numerical step. The argument on page 10 applies unchanged to full translated orbits, with cosets used to count each distinct value once. The symbolic product on page 19 intentionally retains repetitions at the special weight. All rational solves on page 13 are checked by multiplication modulo $H$.
+\pg{41\quad A uniform discriminant bound}
+
+\begin{cor}
+For a quadratic field $E$ of absolute discriminant less than
+\[
+                          1\,394\,053\,423\,759\,360
+\]
+and $m\ge2$, the only case of a scalar times a rational function norm is $m=3$, $E=\Q(\sqrt{481})$.
+\end{cor}
+\begin{proof}
+For $m=2$ use the order at infinity and for $m=3$ irreducibility and the explicit norm on page 3. For $4\le m\le257$ use page 29. For greater $m$, the sign theorem on page 14 of the directed graph paper gives $L_m(1/m)<0<L_m(0)$, excluding imaginary quadratic fields.
+
+For any positive fundamental discriminant $D$ the test on page 35 requires $D$ to be a nonzero square modulo every prime from 5 through 223 other than 11. The integer sieve in \file{wheel.cpp} verifies that all positive survivors below the displayed bound are themselves squares.
+
+Specifically let $M=3038795305$ be the product of the first eight tested primes. Enumerate $0\le a<M$ one prime at a time by adjoining the possible next digits in the product of the preceding primes. This leaves $5987520$ residues. Test $a+M j$ for $0\le j<64\cdot7168$ in intervals of $64\cdot512$ consecutive indices. The upper endpoint is exactly $64\cdot7168 M$. For each of the next twelve primes $p$ a word records the allowed 64 consecutive entries. Shifting the word index by $a(64M)^{-1}\bmod p$ translates a mask for multiples of $M$ to the progression with offset $a$. Intersect the masks and test the other primes directly. Compare each remaining integer with the square of its integer square root.
+\end{proof}
+
+No bound on $m$ is needed for this corollary. The unbounded-discriminant case at orders beyond 257 is left open.
+\pg{42\quad Reproduction and sources}
+Run in \file{core/spectrum} with assertions enabled. The checks require Python 3.10 or later and a C++17 compiler. Compare with the logs named in \file{fields.md}.
+\begin{verbatim}
+python -B fields.py
+c++ -O3 -std=c++17 cycles.cpp -o cycles
+./cycles
+c++ -O3 -std=c++17 wheel.cpp -o wheel
+./wheel 223 7168
+\end{verbatim}
+The sieve can be split into pieces with arguments \file{223 N J} for $N$ words starting at word $J$. The binary matrix and cycle checks use only integer operations. In the matrix products at most 257 products of integers below 4000 enter a single unsigned 32-bit sum. The verifier checks the sharper bound at each prime and uses wider arithmetic for the larger intermediate expressions.
+
+\hd{Classical inputs}
+\reference{https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec_s_21.pdf}{A. Sutherland, MIT 18.783, Lecture 21, ring class fields and singular moduli.}
+\reference{https://math.mit.edu/classes/18.785/2019fa/LectureNotes22.pdf}{A. Sutherland, MIT 18.785, Lecture 22, Artin reciprocity and conductors.}
+\reference{https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf}{A. Sutherland, MIT 18.785, Lecture 28, Chebotarev density.}
+\reference{https://arxiv.org/abs/1209.5207}{A. Zaytsev, Generalization of Deuring Reduction Theorem, introduction.}
+\reference{https://luisfinotti.org/math/papers/sspol.pdf}{L. Finotti, A formula for the supersingular polynomial, Hasse invariant.}
+\reference{https://kconrad.math.uconn.edu/blurbs/gradnumthy/galois-Q-factor-mod-p.pdf}{K. Conrad, Galois groups over the rationals and factorizations modulo primes.}
+
+\hd{Contributions and scope}
+For Yuta Shibahara's original questions see \file{../../ORIGINS.md}. For the crossing, bracket and reduction arguments see \file{../ordering/}, Parts X, XI, XVI and the companion \file{spectrum.pdf}. Joint research by Yuta Shibahara and AI. These results are unrefereed and have not been formally verified.
+\end{document}
