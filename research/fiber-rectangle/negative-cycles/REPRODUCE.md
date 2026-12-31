@@ -99,6 +99,8 @@ python -B check.py --finite
 
 [有限サイズでの符号交替](core/finite/alternation/README.md)は同ディレクトリで `sh check.sh` を実行します。Python 3.10 以上、64 ビット long の C++17、GMP と C++ ヘッダ、diff を使い、円周の有理数評価、864 件の有限検査、列数一様の下界、8207 スピンまでの先頭係数と楕円曲線の恒等式を照合します。
 
+[共通列と複数コピー](core/finite/background/README.md)のディレクトリで `sh check.sh quick` は既存の係数を使う検算、`sh check.sh` は 6〜12 行の一様評価、16 行・32,785 スピンの 36 次までの係数、5 進 500 桁の再計算を含みます。Python 3.10 以上、python-flint、GMP、OpenMP 対応 g++、diff を使います。
+
 [元の反復括弧の零点](core/finite/density/README.md)は `python -B check.py --density` で照合します。Python 3.11 以上の標準ライブラリを使います。`jets.py` が二変数多項式の割り算と二つの周期を検査し、`layers.py` が120通りの初期値を別々の方法で検算します。英文稿は `core/finite/density` で `xelatex -no-shell-escape density.tex` を2回実行します。
 
 [全偶数行への拡張](core/finite/support/README.md)は二次方程式への直接代入、出発点の検査、先頭係数による独立計算の順に実行します。最後の計算には SymPy と前稿のコードを使います。[係数表](core/finite/support/grid.txt)の行は $s$ の昇べき、各行の先頭は指数で、以降は $r$ の昇べきの係数です。
