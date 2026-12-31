@@ -4,6 +4,8 @@
 
 [独立した英文3稿](papers/README.md)　[研究概要・3頁](papers/From_cycle_counts_to_tunnelling.pdf) ｜ [負閉路ベクトルの改訂稿 v9・17頁](papers/ncv_preview_v9.pdf) ｜ [Zaslavsky の問6.1と6.3・10頁](papers/Hamiltonian_signs_and_positive_cycles.pdf)。v9 付録の Lean 形式化は同稿の結果に限ります。問6.3の正閉路については位数と最小次数の仮定を明記しました。単一反復括弧の全次数非消滅予想は未解決です。
 
+[ゼータ値を含む一次変分と単一反復括弧の7進根](core/finite/zetabridge/README.md) では、$\zeta(3),\zeta(5)$ の係数列から全ての $m$ で $L_m(t)$ を復元し、二根での厳密な付値公式と結びました。$7\mid m$ または $49\mid m+1$ の内部の8種類の部分系列で、任意の深さ $h\ge4$ に対する[非零項の一様な個数下限](core/finite/zetabridge/branching.md)を示しました。二系列全体の非消滅と二根の非負整数性の排除は未解決です。[英文研究ノート 33 頁](core/finite/zetabridge/Zeta_variation_and_seven.pdf)
+
 [単一反復括弧の複素作用と符号変化](core/finite/oscillation/README.md) では、無限に多くの区間 $[N,2N]$ で、公差 $d\le\gamma N^{2/3}$ の全剰余類に同時に $\gg N^{1/3}$ 回の符号変化があることを示しました。複素経路上の分枝を指定し、算術条件、局所補正の楕円周期、補間の変分に出るゼータ値を調べました。大域的な主要項の決定と全正整数での非消滅は未解決です。[前稿 12 頁](core/finite/oscillation/Bracket_sign_intervals.pdf) ｜ [検証と拡張 39 頁](core/finite/oscillation/Actions_and_sign_changes.pdf)
 
 [元の作用素の一次依存性と局所加法群](core/finite/kernel/affine.md) では、$11\nmid m$ の全ての正整数で共鳴多項式の二次までに非零項があることを示しました。[双対積の微分](core/finite/kernel/pairnew/README.md) と [超越的な形式解の構成](core/finite/kernel/parama/README.md) を収録しています。元の $G_m$ の全次数非消滅は未証明です。

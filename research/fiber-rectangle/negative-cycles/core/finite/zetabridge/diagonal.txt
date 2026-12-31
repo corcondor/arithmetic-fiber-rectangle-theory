@@ -1,0 +1,7 @@
+m = 1 shifts 0 through 2 constant terms and exact top differences verified
+m = 3 shifts 0 through 2 constant terms and exact top differences verified
+m = 4 shifts 0 through 3 constant terms and exact top differences verified
+m = 7 shifts 0 through 2 constant terms and exact top differences verified
+m = 13 shifts 0 through 2 constant terms and exact top differences verified
+m = 29 shifts 0 through 2 constant terms and exact top differences verified
+m = 48 shifts 0 through 2 constant terms and exact top differences verified

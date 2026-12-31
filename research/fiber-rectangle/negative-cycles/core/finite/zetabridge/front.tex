@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=20mm,right=20mm,top=23mm,bottom=23mm,headheight=15pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{192F42}
+\definecolor{sea}{HTML}{00655F}
+\definecolor{muted}{HTML}{485F72}
+\usepackage[unicode,colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={Zeta coefficients and the 7-adic roots of a single iterated bracket}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}SINGLE ITERATED BRACKETS\quad\textcolor{muted}{/}\quad ZETA COEFFICIENTS AND 7-ADIC ROOTS}
+\fancyhead[R]{\small\sffamily\color{muted}31 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Computer-assisted arguments\quad$\cdot$\quad AI-assisted research draft\quad$\cdot$\quad Unrefereed}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength{\emergencystretch}{1em}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex plus -.5ex minus -.2ex}{.5ex}{\large\sffamily\bfseries\color{sea}}}
+\makeatother
+\raggedbottom
+\linespread{1.045}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}\color{ink}
+{\color{sea}\sffamily\bfseries RESEARCH NOTES\quad / \quad SINGLE BRACKETS}\par
+\vspace{9pt}
+{\fontsize{24}{28}\selectfont\bfseries\raggedright Zeta coefficients and the 7-adic roots\\of a single iterated bracket\par}
+\vspace{6pt}
+{\small\color{muted}Yuta Shibahara (corcondor) posed the nonvanishing problem and proposed connecting the first variation to the 7-adic roots. ChatGPT developed the arguments and verification scripts in this draft.}\par
+\subsection{The question}
+For $G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$, must the arithmetic evaluation $L_m=L_{G_m}$ be nonzero for every positive integer $m$?
+\subsection{The connection}
+Write $V_2,V_4$ for the negatives of the rational coefficients of $\zeta(3),\zeta(5)$ in the normalized first variation, degree by degree. A cubic obtained from two singular columns gives the formal identity
+\[
+  2 V_4(t)\,\det(I-tC_m)=V_2(t)^2 .
+\]
+Finite division recovers the integer polynomial $L_m(t)$ before specialization at $t=1$. Its values and derivatives obey the two 7-adic root formulas. On each of eight classes, every fixed depth $h\ge4$ gives at least $3\cdot4^{d-1}$ certified nonzero terms in the index interval $[7^d,17\cdot 7^d)$ for $d\ge1$. We also derive necessary conditions at other primes.
+\subsection{What remains open}
+The new tests prove nonvanishing on infinite subfamilies. Neither of the two full divisibility families is settled. We do not exclude a nonnegative integer among the two remaining 7-adic roots. The all-orders conjecture is open.
+\subsection{Contents}

@@ -1,0 +1,13 @@
+t 0 U moments [31, 31, 22, 40, 40, 0, 31]
+t 0 seed moments [35, 18, 0, 14, 31, 0, 35]
+t -1 U moments [28, 25, 46, 18, 21, 0, 28]
+t -1 seed moments [22, 46, 48, 26, 2, 0, 22]
+t 0 e 29 R(0) 4 degree 11 pole at 2
+t 0 e 37 R(0) 1 degree 12 pole at 2
+t 0 e 38 R(0) 2 degree 11 pole at 2
+t 0 e 39 R(0) 1 degree 10 pole at 2
+t 0 e 43 R(0) 1 degree 13 pole at 2
+t -1 e 4 R(0) 4 deg M,N 4 8 gcd z
+t -1 e 5 R(0) 5 deg M,N 4 8 gcd z
+t -1 e 6 R(0) 1 deg M,N 5 10 gcd z
+T_{7^h} mod 49 for h >= 4 equals 7
