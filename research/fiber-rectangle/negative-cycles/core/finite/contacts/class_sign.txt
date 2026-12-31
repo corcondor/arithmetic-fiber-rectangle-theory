@@ -1,0 +1,22 @@
+p  h(-p)   third-sum  resultant-unit  discriminant-unit
+19 1 2 -1 -1
+23 3 3 1 -1
+31 3 6 -1 1
+43 1 2 -1 -1
+47 5 5 -1 1
+59 3 3 -1 -1
+67 1 2 -1 -1
+71 7 7 1 -1
+79 5 10 -1 1
+83 3 3 -1 -1
+103 5 10 -1 1
+107 3 3 -1 -1
+131 5 5 1 1
+167 11 11 1 -1
+limit 20000 prime count 2257
+p mod 12 1 sign 1 count 555
+p mod 12 5 sign 1 count 569
+p mod 12 7 sign -1 count 287
+p mod 12 7 sign 1 count 281
+p mod 12 11 sign -1 count 291
+p mod 12 11 sign 1 count 274

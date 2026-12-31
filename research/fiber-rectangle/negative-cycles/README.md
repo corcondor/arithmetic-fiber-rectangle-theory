@@ -28,6 +28,12 @@
 
 **何が見え、何が消えるか。** 各辺に正負を付け、単純閉路をその符号積で二つに分けます。負の本数を長さ別に並べると、どの長さの成分も独立に取り出せます。一方、異なる配置で全成分が一致することもあります。一つの頂点や辺を通る本数、二つの閉路が共有する頂点、摂動係数を使って、どこで違いが現れるかを調べました。
 
+## 素数 41 で終結式の位数が 1728 になる理由
+
+[日本語解説](core/finite/contacts/README.md) ｜ [英文証明 31 頁](core/finite/contacts/contacts.pdf) ｜ [直接計算](core/finite/contacts/confirm.txt) ｜ [類数の検算](core/finite/contacts/class_sign.txt)
+
+$p\ge13$ の時間方程式で、極を無限遠に取った終結式の原点での位数が 1728 となる素数は 41 だけです。内訳は正規化した写像の微分から 366、枝の交点から 1356、最高次係数から 6 です。$p\equiv11\pmod{12}$ では、判別式から虚二次体の類数を法 4 で読み取れます。
+
 ## 分裂係数の余り 209 個から曲線の点数を復元する
 
 [日本語解説](core/finite/jacobian/README.md) ｜ [英文証明 42 頁](core/finite/jacobian/jacobian.pdf) ｜ [入力と出力](core/finite/jacobian/pencil.txt) ｜ [拡大体での検査](core/finite/jacobian/factors.txt)

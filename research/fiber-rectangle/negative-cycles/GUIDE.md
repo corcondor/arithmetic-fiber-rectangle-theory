@@ -4,6 +4,8 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**A resultant of order 1728 at 41.** [Notes](core/finite/contacts/README.md) · [Proof](core/finite/contacts/contacts.pdf) · [Elimination](core/finite/contacts/confirm.txt). Among primes at least 13 the pole-marked resultant has order 1728 only at 41. The proof separates the different, pairwise contacts and the mark. For primes 11 modulo 12 the local discriminant character gives the class number of the field of discriminant $-p$ modulo four.
+
 **From 209 bracket digits to point counts.** [Notes](core/finite/jacobian/README.md) · [Proof](core/finite/jacobian/jacobian.pdf) · [The 209 digits](core/finite/jacobian/pencil.txt). A filter and two Hankel matrices recover the zeta numerator modulo 41. The Jacobian has 41-rank 78. Over the algebraic closure there is an absolutely simple factor of 41-rank at least 31 and no ordinary elliptic factor. An explicit class first admits division by 41 over the extension of degree 205.
 
 **A translation at prime powers.** [Japanese notes](core/finite/sections/README.md) · [Proof](core/finite/sections/sections.pdf) · [Periods](core/finite/sections/powers.txt). At powers of 41 a normalized coefficient from the tunnelling calculation cycles through all 41 digits at a fixed spacing. A regular differential and a residue account for the shift. The first exceptional multiplier is 92. For the integer zero problem we prove the simultaneous condition at nine primes.

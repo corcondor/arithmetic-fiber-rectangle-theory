@@ -6,6 +6,7 @@
 
 | 読みたいところ | 英文原稿 | ソース |
 | --- | --- | --- |
+| [41 での終結式の位数 1728](finite/contacts/README.md) | [極の接触と虚二次体の類数](finite/contacts/contacts.pdf) | [TeX](finite/contacts/contacts.tex) |
 | [209 個の余りから曲線の点数へ](finite/jacobian/README.md) | [ヤコビアンの 41 ランクと因子](finite/jacobian/jacobian.pdf) | [TeX](finite/jacobian/jacobian.tex) |
 | [トンネル分裂と 41 個の余り](finite/sections/README.md) | [カルティエ作用と素数べき](finite/sections/sections.pdf) | [TeX](finite/sections/sections.tex) |
 | [四つの楕円曲線と反復括弧](finite/marked/README.md) | [素数上の分布と判別](finite/marked/marked.pdf) | [TeX](finite/marked/marked.tex) |

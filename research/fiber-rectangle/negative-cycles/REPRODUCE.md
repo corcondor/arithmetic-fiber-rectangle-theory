@@ -25,6 +25,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[終結式と虚二次体の類数](core/finite/contacts/README.md)は `python -B check.py --contacts` で 3 本、`--contacts-full` で python-flint を使う 2 本を加えた全 5 本を照合します。`core/finite/contacts` で `python -B confirm.py --rebuild` とすると C++17 を使って 8 素数で全係数を再計算します。
+
 [曲線の点数とヤコビアン](core/finite/jacobian/README.md)は `python -B check.py --jacobian` で 3 本を照合します。`--jacobian-full` では python-flint による 4 本を加え、全 7 本を実行します。隣の sections に保存した入力を使います。
 
 [素数べきの周期と 9 素数での補間](core/finite/sections/README.md)は `python -B check.py --sections` で 6 本を照合します。`--sections-full` では python-flint を使った 2 本を加えます。C++17 と GMP による大きな証明書の再構築方法は[個別の手順](core/finite/sections/README.md)を参照してください。
