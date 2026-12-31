@@ -15,6 +15,8 @@ python -B check.py --python
 
 [モンスター群の作用と反復括弧の整数零点](core/finite/theta/extension/README.md)は `python3 -B core/finite/theta/extension/run.py` で7本を照合します。Python 3.10以上、標準ライブラリのみ。局所表との照合コマンドはリンク先にあります。
 
+[任意の添字に対する同時条件と曲率の極](core/finite/theta/extension/uniform/README.md)は `python3 -B core/finite/theta/extension/uniform/run.py` で4本の結果を照合します。64ビット版の Python 3.10 以上と python-flint 0.9.0 を使用します。
+
 ## テーマを選んで実行する
 
 [六つの極と 41](core/finite/branches/README.md)は `python -B check.py --branches` で有理 CM 値の分類、フロベニウス作用、極の展開、終結式と二つの置換群の証明書を確認します。Python 3.10 以降の標準ライブラリと C++17 のコンパイラを使います。任意の別計算には `python-flint` を使います。

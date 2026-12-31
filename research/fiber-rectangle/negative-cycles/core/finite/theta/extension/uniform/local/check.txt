@@ -1,0 +1,5 @@
+supports [positive,negative] [3, 7] [5, 5]
+Newton coefficients [276, 96, 421, 0, 0]
+p,h 7 5 all four shifts PASS
+p,h 17 3 all four shifts PASS
+p,h 23 4 all four shifts PASS
