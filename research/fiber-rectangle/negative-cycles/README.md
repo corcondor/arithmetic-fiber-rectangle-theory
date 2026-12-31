@@ -2,6 +2,8 @@
 
 2026年12月31日　柴原勇太（Yuta Shibahara）の研究記録。未査読、Lean 未形式化です。各主張に対応する証明、検算用の入力、プログラム、出力をまとめました。[English guide](GUIDE.md) ｜ [発想と帰属](ORIGINS.md) ｜ [再現手順](REPRODUCE.md) ｜ [研究全体の要約 PDF](atlas/output/pdf/summary.pdf) ｜ [先行公開稿](https://doi.org/10.5281/zenodo.25634127)
 
+[反復 Ihara 括弧の算術評価の核](core/finite/kernel/README.md)を、ある深さで消える場合と以後も消え続ける場合に分けて分類しました。$H_m=\{E,G_{m-4}\}$ は全ての $m\ge5$ で評価が非零です。元の $G_m$ は値と指定した一次変分が同時には消えません。値だけの全次数非消滅は未解決です。
+
 [有限サイズでのトンネル分裂の符号交替](core/finite/alternation/README.md)では、各列型を指定した積ごとに一度ずつ用い、共通の定数列を足す族で、全偶数行・全許容列数の符号を計算機援用で証明しました。12 行と 14 行をともに 8207 スピンまで比較し、二重括弧の母関数を楕円曲線の $j$ 不変量で表しました。[図解 8 頁](core/finite/alternation/notes.pdf)
 
 [共通列と複数コピーの符号交替](core/finite/background/README.md)では行和を保つ任意の共通列に拡張し、制約を外した場合の 15 スピン反例を示しました。[16 行・32,785 スピン](core/finite/background/number16.md)、[深さ 3 以上の多重ゼータ値と楕円曲線](core/finite/background/tower.md)、[元の反復括弧の 5 進非消滅](core/finite/background/rays.md)も扱います。

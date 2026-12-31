@@ -1,0 +1,4 @@
+H seed and differentiated seven-step data OK
+r = [1, 8, 15, 22, 29, 36, 43] T_r mod 49 = [25, 19, 36, 25, 28, 30, 41]
+r = [6, 13, 20, 27, 34, 41] T_r mod 49 = [32, 7, 43, 2, 3, 20]
+Artin-Hasse coefficients and first differences OK

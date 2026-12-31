@@ -1,0 +1,6 @@
+word (2,) roots (2,) cutoff 8
+word (2, 2) roots (2,) cutoff 24
+word (2, 4, 6) roots (6,) cutoff 96
+word (6, 2, 4, 2) roots (2,) cutoff 160
+word (2, 2, 2, 2, 2, 2, 2, 2, 2) roots (2,) cutoff 720
+Both w=16 directions vanish for every positive even d.
