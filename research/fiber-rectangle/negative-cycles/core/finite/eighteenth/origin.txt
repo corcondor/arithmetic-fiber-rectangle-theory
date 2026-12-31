@@ -1,0 +1,3 @@
+counts 88 672 2512 disjoint pairs 340 det 2048 linear 22/7 quadratic -214/147
+counts 88 672 2512 disjoint pairs 356 det 2304 linear 22/7 quadratic -1126/735
+quadratic difference 8/105

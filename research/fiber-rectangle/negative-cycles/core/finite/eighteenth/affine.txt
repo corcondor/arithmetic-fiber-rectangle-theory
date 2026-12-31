@@ -1,0 +1,10 @@
+L_1 to L_8 1 -36 1728 144000 35500032 4090576896 -37650421776384 -187894830012825600
+p r 5 3 delta 0 0 returns 0 0 C_r 1 pole >2p-r or absent
+p r 7 1 delta 0 0 returns 0 0 C_r 4 pole >2p-r or absent
+p r 11 6 delta 0 6 returns 0 10 C_r 8 pole 16
+p r 13 5 delta 0 0 returns 0 0 C_r 1 pole >2p-r or absent
+p r 17 1 delta 6 1 returns 7 13 C_r 9 pole 16
+p r 17 2 delta 5 10 returns 1 16 C_r 14 pole 15
+p r 41 1 delta 26 1 returns 22 1 C_r 21 pole 40
+curvature and return tests 297 unit rows 287
+pole p-r / 2p-r / no solution within bound 273 11 3

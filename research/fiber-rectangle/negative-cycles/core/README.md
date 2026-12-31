@@ -153,6 +153,8 @@ $$
 
 [固有値 1 と整数零点](finite/seventeenth/README.md) では元の反復括弧で $10^{1153}$ まで非消滅を証明し、零点数の上界の指数を $3/7$ から $1/3$ に下げた。全次数で支配的な固有値を一つ分離した。固有値 1 の完全な排除は未解決。
 
+[長方形から閉路差、トンネル分裂、楕円曲線と曲率へ](finite/eighteenth/README.md) では、二系の交点の間隔から反復括弧の評価を取り出し、非消滅を極の次数の問題に移した。格子関数の代数次数は全ての深さで $2^r$。元の一つの係数の全次数非消滅は未解決。[図解ゼミ 16 頁](finite/eighteenth/notes.pdf) ｜ [8192 配置の検証](finite/eighteenth/direct.md)
+
 [元の反復括弧の零点](finite/density/README.md)は、長さ $X$ のどの区間でも $O(X^{3/4}(\log(2X))^{1/4})$ 個以下です。零点の上バナッハ密度はゼロで、$121\nmid n(n+1)$ なら正整数全体で高々10個です。素数の分布予想を仮定しません。全次数での非消滅は未解決です。[英文証明](finite/density/density.pdf) ｜ [法121の検算](finite/density/layers.txt)
 
 [全偶数行への拡張](finite/support/README.md)では $h=4r+2s$、$s\ge0$ の範囲を一つの方法で扱います。深さ9で先頭の評価が消える元を使い、一次変分で深さを9ずつ上げます。例外は $(r,h)=(2,8),(3,12)$ のみです。[英文証明](finite/support/support.pdf) ｜ [16行での比較](finite/support/support.pdf#page=10)
