@@ -1,0 +1,10 @@
+n  cofactor  minimized expression (a,b)  residue of a/b
+1 11 (19, 1) 19
+2 3 (120, 2) 60
+3 11 (1741, 1) 1741
+4 1 (1438, 80) 70662
+5 11 (-44059, 1479) 42457077
+6 3 (-29160, 6238) 3402286906
+7 11 (1194059, 70359) 188656352305
+8 1 (-3583678, 115040) 188656352305
+independent lattice minima and rotation lift through 41^256 OK

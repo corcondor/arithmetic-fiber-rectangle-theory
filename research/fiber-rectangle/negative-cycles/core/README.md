@@ -6,6 +6,7 @@
 
 | 読みたいところ | 英文原稿 | ソース |
 | --- | --- | --- |
+| [三乗写像と 41](finite/cube/README.md) | [三つの軌道とヤコビ多様体の積分解](finite/cube/cube.pdf) | [TeX](finite/cube/cube.tex) |
 | [反復括弧と桁和](finite/fluctuations/README.md) | [付値の同時極限と行列式](finite/fluctuations/fluctuations.pdf) | [TeX](finite/fluctuations/fluctuations.tex) |
 | [反復括弧の零点数と三次式](finite/ternary/README.md) | [5 進整数点と三つの極](finite/ternary/ternary.pdf) | [TeX](finite/ternary/ternary.tex) |
 | [素数 37 と 79 で変わる極限](finite/rational/README.md) | [有理関数になる運動と 79 進の局所根](finite/rational/trajectory.pdf) | [TeX](finite/rational/trajectory.tex) |

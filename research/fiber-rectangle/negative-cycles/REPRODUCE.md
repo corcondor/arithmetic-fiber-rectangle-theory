@@ -13,6 +13,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[三乗写像と 41](core/finite/cube/README.md)は `python -B check.py --cube` で行列の還元、イデアルの最小ノルム、点数と軌道、貼り合わせを照合します。Python 3.10 以降の標準ライブラリを使います。
+
 [反復括弧と桁和](core/finite/fluctuations/README.md)は `python -B check.py --fluctuations` で行列式、部分分数と桁の個数を照合します。64 ビット Python 3.10 以降と python-flint を使います。前稿の表の再生成は次の項目にあります。
 
 [反復括弧の零点数](core/finite/ternary/README.md)は `python -B check.py --ternary` で五つの出力を、`python -B check.py --ternary-jets` で階数検査に使った入力表を照合します。64 ビット Python 3.10 以降と python-flint が必要です。表の再生成には時間がかかります。

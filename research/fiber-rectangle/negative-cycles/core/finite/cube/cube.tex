@@ -1,0 +1,1111 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{A marked cube and its two CM modes}
+\newcommand{\longtitle}{The three orbits at 41}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={The three orbits at 41},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}THE THREE ORBITS AT 41}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.16}
+\AtBeginDocument{\fontsize{12.8}{16.1}\selectfont}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Lmb}{\Lambda}
+\newcommand{\vp}{\nu_p}
+\newcommand{\dlog}{\,d\log}
+\newcommand{\teich}[1]{[#1]}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\ffp}{\F_p}
+\newcommand{\lbar}{\overline L}
+\newcommand{\tht}{\theta}
+\newcommand{\al}{\alpha}
+\newcommand{\sg}{\sigma}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\ffrac}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\argg}{\mathcal R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\prm}{\mathfrak p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\hl}[1]{\textcolor{jade}{\textbf{#1}}}
+\newcommand{\ul}[1]{\underline{#1}}
+\newcommand{\pt}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\eql}[1]{\quad\mathrm{(#1)}}
+\newcommand{\vfive}{\nu_5}
+\newcommand{\bm}{\mathbf b}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\op}{\mathsf P}
+\newcommand{\Del}{\mathcal N}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\FF}{\mathbb F_5}
+\newcommand{\ZZ}{\mathbb Z_5}
+\newcommand{\QQ}{\mathbb Q_5}
+\newcommand{\degm}{\mathfrak d}
+\newcommand{\RK}{30}
+\newcommand{\RP}{31}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sn}{s}
+\newcommand{\fr}{\mathcal F}
+\newcommand{\n}{\nu}
+\newcommand{\bmt}{\mathsf W}
+\newcommand{\tvl}{\mathcal V}
+\newcommand{\COV}{\begin{pmatrix}3/8&1/4\\1/4&1/4\end{pmatrix}}
+\newcommand{\Prev}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/b9062f1c5b1a1914d4363d3e79aa81889c8354ec/research/fiber-rectangle/negative-cycles/core/finite/ternary/ternary.pdf\#page=#1}{#2}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\bas}{\boldsymbol{\omega}}
+\newcommand{\Hdg}{\mathsf H}
+\newcommand{\Pry}{\mathcal P}
+\newcommand{\four}{\mathsf U}
+\newcommand{\GP}{\mathsf G}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Cx}{\mathbb C}
+\newcommand{\frc}[1]{\mathfrak{#1}}
+\newcommand{\co}{\mathrel{:=}}
+\newcommand{\tref}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/b9062f1c5b1a1914d4363d3e79aa81889c8354ec/research/fiber-rectangle/negative-cycles/core/#1}{#2}}
+\begin{document}
+
+\chapnav{1}{01   Three labels and one field}%
+\intro{A matrix from a repeated bracket singles out a twist of a genus-three curve. Its rational points give exactly the three slopes of a quartic phase collision over one finite field. That field has 41 elements.}
+{\sffamily\small\color{dimc}Original research questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+\hd{1\quad The point test}
+Write $d=481$. On the smooth complete curve
+\[
+  C_d:\quad T^2=R^3+3R,\qquad dH^2=R^2+4
+\]
+use the function
+\[
+                  B=\frac{(R^2+1)H}{T^2}:C_d\longrightarrow\PP^1.
+\]
+The factor $d$ in the equation fixes the scale of $H$ up to sign.
+\begin{theorem}
+Let $q$ be a prime power of characteristic prime to $6d$. In $\PP^1(\overline{\F}_q)$ one has
+\[
+ \boxed{\quad B(C_d(\F_q))=\{b:b^3+b=0\}
+                   \quad\Longleftrightarrow\quad q=41 .\quad}
+\]
+On the right of the set equality all three geometric roots are included. At 41 the fibres over $0,9,-9$ each consist of one orbit of length twelve.
+\end{theorem}
+For the phase difference $x^4-y^4$ off the diagonal, $b=(x+y)/(x-y)$ gives precisely this cubic. The point count alone would allow 17 as well as 41. The proof uses the degree of $B$, the Hasse--Weil bound and five small tables.
+
+\boxline{The scale matters. The test is a property of a curve with a specified function. The curves alone cannot distinguish the two examples by their point counts.}
+\pg{2\quad How the field enters}
+The matrix in the third deformation of the repeated bracket is
+\[
+ A=C_3=\begin{pmatrix}5&1/24\\-195/2&1/8\end{pmatrix},
+ \qquad D=16A-41I,\qquad D^2=481I.
+\]
+We use $C_s$ for curves with twist parameter $s$ below, and only $A$ for this matrix. Fix $\sqrt d>0$ and $\delta=i\sqrt{3d}$ over $\Cx$.
+\begin{theorem}
+Within the family $C_s$, matching the trace-free line of $A$ over $\Q$ with the line defined by the order-three action on two differentials forces the square class of $s$ to be that of $d$. In the basis on page 14 with $s=d$, the action is
+\[
+                 Z=\frac{-I+3D/\delta}{2}.
+\]
+The least field of definition of this automorphism is $K=\Q(\sqrt{-1443})$. The connected surface $P$ complementary to the degree-three quotient becomes a product of elliptic curves over a number field $F$ if and only if $K\subset F$. This statement concerns an isomorphism of abelian varieties with no polarization specified.
+\end{theorem}
+Up to isogeny the surface already splits over $\Q$. Over $K$ the induced polarization has Gram matrix
+\[
+                             \begin{pmatrix}2&-1\\-1&2\end{pmatrix}.
+\]
+The input matrix and the marked cover determine the square class. We retain the actual integer $D^2/I=481$ for the coordinate on page 1. We separately test what happens when this last choice is changed.
+\pg{3\quad Reading the argument}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small\sffamily,align=center,text=ink},n/.style={draw=jade!60,rounded corners=1.5pt,minimum width=5.5cm,minimum height=1.15cm,fill=pale}]
+\node[n] (a) at (0,0) {Bracket at depth three\\$D^2=481 I$};
+\node[n] (b) at (6.2,0) {Marked cubic\\$x=z^3$};
+\node[n] (c) at (3.1,-2) {Twisted cover $C_{481}$\\of a curve with $j=1728$};
+\node[n] (d) at (0,-4) {Mod $41$\\three free orbits};
+\node[n] (f) at (6.2,-4) {Characteristic zero\\$\Q(\sqrt{-1443})$};
+\foreach \x/\y in {a/c,b/c,c/d,c/f}{\draw[ink,->,thick] (\x)--(\y);}
+\end{tikzpicture}
+\end{center}
+
+\tagline{Two short ways through the proof}
+For the point test read pages 4--11. The matrix calculation and the two-mode evolution follow on pages 12--21. For the splitting field of the surface, use the quotient maps on pages 22--24 and the integral argument that follows.
+
+\tagline{Attribution}
+Yuta Shibahara asked whether $L_3=1728$ reflects complex multiplication and whether the exceptional choice $m_{41}=2$ in a Fourier limit is linked to an imaginary quadratic field. He also proposed comparing the moment cubic with elliptic curves and the Ising mean field, and using both marked curves to explain the cubic discrepancy $-6912$ and higher brackets. The constructions, proofs and tests here are joint work with AI.
+
+The elliptic curve for the three phase slopes is different from the moment cubic with roots $1,3,4$. The symbol $R$ here denotes a coordinate.
+\newpage\chapnav{2}{02   The cubic and the point test}%
+\hd{4\quad Which cover is being used?}
+In \Prev{20}{the first digit calculation} on the shifted branch $n=m+1$, the parameter $v$ in characteristic 5 satisfies
+\[
+ n=\frac{v(v^2-2)}{4-3v^2},
+ \qquad
+ \frac{n+1}{n-1}=\left(\frac{v-1}{v+1}\right)^3 .
+\]
+The second equation provides a marked lift to characteristic zero.
+Writing $z=(v-1)/(v+1)$ and $x=(n+1)/(n-1)$ gives
+\[
+ x=z^3,\qquad n=-\frac{v(v^2+3)}{3v^2+1}.
+\]
+Here $v=1,-1$ are totally ramified over $n=-1,1$, and $v=0$ maps to $n=0$. These conditions determine the lift in degree three. Indeed the ratio $x/z^3$ has trivial divisor and its value at $v=0$ is one.
+
+\tagline{Choice of the elliptic curve}
+The earlier \Prev{19}{constant cubic at $n=0$} was $s^3-4s$. Its curve over $\Cx$ has $j=1728$. We take the rational model
+\[
+           E_{-1}:\quad y^2=x^3-x,\qquad E_a:\ y^2=x^3+ax.
+\]
+This is the square-lattice curve of the \tref{finite/tenth/bridge.md}{depth-three calculation}. The two models with linear coefficients $-4$ and $-1$ are quadratic twists over $\Q$. We specify $-1$.
+
+\boxline{We combine the marked cube with the square-lattice model by using $x$ as its coordinate. This is a choice of pullback. The marked cube lifts a first-digit relation, not the full analytic solution of the nonlinear equation.}
+\pg{5\quad Normalization and a twist}
+Substitution gives $y^2=z^9-z^3$. Removing the square factor gives the smooth completion of
+\[
+ C_1:\quad Y^2=z^7-z,\qquad x=z^3,\qquad y=zY.
+\]
+There are seven simple finite branch points and the point at infinity for the double cover of the $z$-line. Thus the genus is three. All computations of curves here are in characteristic zero or away from $2,3$ and divisors of the twist.
+
+Put
+\[
+       R=z-z^{-1},\qquad H_0=z+z^{-1},\qquad T=Y/z^2 .
+\]
+Then $T^2=z^3-z^{-3}=R^3+3R$, $H_0^2=R^2+4$. The involution
+\[
+             \sigma(z,Y)=(-1/z,Y/z^4)
+\]
+fixes $R,T$ and negates $H_0$. For $s\ne0$ use $H_0=\sqrt{s}\,H$ to define
+\[
+             C_s:\quad T^2=R^3+3R,\qquad s H^2=R^2+4.
+\]
+The inverse is $z=(R+\sqrt{s}\,H)/2$ and $Y=z^2T$. Thus the $C_s$ are twists by $\sigma$. This is different from twisting by the hyperelliptic involution.
+
+\tagline{The two missing points}
+The affine chart is smooth. The two polynomials in $R$ have simple, disjoint zeros. The points missing over an algebraic closure are $z=0,\infty$. They are exchanged by $\sigma$. They are both rational over a finite field exactly when $s$ is square, since the ratio $H/R$ tends to $\pm1/\sqrt{s}$.
+\pg{6\quad Three rotations}
+Choose $\delta_s=\sqrt{-3s}$ and $\zeta=(-1+\delta_s/\sqrt{s})/2$. On the original chart consider
+\[
+ \rho(z,Y)=(\zeta z,\zeta^{-1}Y),\qquad
+ \tau(z,Y)=(-z,iY).
+\]
+These preserve the equation. They commute and have orders three and four. Thus $\gamma=\tau\rho$ has order twelve, with
+$\gamma^4=\rho$ and $\gamma^9=\tau$. The deck group for $(x,y)=(z^3,zY)$ is generated by $\rho$. On the twist the formulas are
+\[
+ \begin{aligned}
+ \rho(R,H,T)&=\left(\frac{-R+\delta_s H}{2},
+             \frac{-H+\delta_s R/s}{2}, T\right),\\
+ \tau(R,H,T)&=(-R,-H,iT).
+ \end{aligned}
+\]
+Consequently $\rho$ is defined over $\Q(\delta_s)$ and $\tau$ over $\Q(i)$. The fields are minimal, since the coordinate functions recover $\delta_s$ and $i$. The order-three subgroup as a set descends to $\Q$, since changing the sign of $\delta_s$ inverts $\rho$.
+
+\tagline{Two invariants}
+The function $W=(R^2+1)H$ satisfies
+\[
+           \sqrt{s}\,W=z^3+z^{-3},\qquad sW^2=T^4+4 .
+\]
+It is fixed by $\rho$, and $\tau$ sends $(T,W)$ to $(iT,-W)$. The quartic model on the right is the quotient by $\rho$. Indeed $T,W$ recover $z^3=(T^2+\sqrt s\,W)/2$ over the splitting field. There are exactly three generic choices of $z$. This also proves the assertion by function fields over the base.
+\pg{7\quad A quotient of degree twelve}
+Define $B=W/T^2$, invariant under both actions. The equations give
+\[
+                (s B^2-1)T^4=4,\qquad W=BT^2.
+\]
+The extension from the $B$-line to the quartic has degree at most four and that from the quartic to $C_s$ has degree three. There are twelve distinct automorphisms fixing $B$ over the algebraic closure, so the degree is exactly twelve. The generic fibre is a single orbit.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={text=ink,align=center}]
+\node (c) at (0,0) {$C_s$};
+\node (a) at (5,0) {$sW^2=T^4+4$};
+\node (b) at (10.4,0) {$\PP^1_B$};
+\draw[->,thick,jade] (c) -- node[above] {$3$} node[below] {\small $\rho$} (a);
+\draw[->,thick,jade] (a) -- node[above] {$4$} node[below] {\small $\tau$} (b);
+\end{tikzpicture}
+\end{center}
+
+\tagline{Special fibres}
+The two missing points of page 5 map to the two values satisfying $sB^2=1$, with no other preimages there. Each has ramification index twelve. At $T=0$ one has $W\ne0$ and six simple zeros of $T$ on $C_s$. Each contributes a double pole of $B$. The total ramification is $22+6=28$, in agreement with Riemann--Hurwitz for a degree-twelve map from a genus-three curve.
+
+On any other fibre $T$ is nonzero and finite. A group element fixing the point must have trivial $\tau$ exponent. A nontrivial $\rho$ power fixes only $z=0,\infty$. Thus all such geometric orbits have size twelve.
+\pg{8\quad Reducing all fields to five}
+We now put $s=d=481$ and prove Theorem 1. If all three roots occur and no other value occurs, then $-1$ is a square, hence $q\equiv1\bmod4$. Also $d$ must be nonsquare. Otherwise $R=T=0,\ H=\pm 2/\sqrt d$ gives a rational pole.
+Conversely if $d$ is nonsquare, both points at infinity are absent and so are all points with $T=0$. Indeed $R^2+4$ there is $4$ or $1$.
+
+\tagline{An absolute upper bound}
+A degree-twelve map has at most twelve geometric points in a fibre. Consequently the proposed equality implies
+\[
+          q+1-6\sqrt q\ \le\ \#C_d(\F_q)\ \le\ 36
+\]
+by Hasse--Weil. This yields $\sqrt q\le3+\sqrt{44}$ and $q\le92$. For example $(q-35)^2-36q$ is positive and increasing from $q=93$ onwards.
+
+Nonsquareness of the fixed scalar in a prime-power field forces the extension degree to be odd. An odd degree at least three is impossible since $5^3>92$. Thus only primes remain. Filtering for $p\equiv1\bmod4$ and $p\nmid6d$ gives
+\[
+                5,17,29,41,53,61,73,89 .
+\]
+The residues of $d$ are respectively $1,5,17,30,4,54,43,36$. The square residues in this list, taken at the indicated primes, occur at $5,53,89$.
+
+\boxline{No density assumption or unbounded search enters the calculation. The bound uses the degree of the function, even over fields where the order-twelve action is not rational.}
+\pg{9\quad Completing the test}
+For a prime in the list, run $R=0,\ldots,p-1$. For each square root $h$ of $(R^2+4)/481$ and each square root $t$ of $R^3+3R$, record $(1+R^2)h/t^2$. Count a zero square root once.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrl}\toprule
+$p$ & points & values & $i^2=-1$ & image or extra witness\\\midrule
+17&36&3&4&$0,8,9$\\
+29&12&1&12&$0$\\
+41&36&3&9&$0,9,32$\\
+61&52&13&11&$6$\\
+73&68&17&27&$10$\\\bottomrule
+\end{tabular}
+\end{center}
+
+These are complete images for the first three rows. For each of the last two rows the displayed witness suffices to reject the field. The direct computation in \file{orbits.py} only needs the two equations on page 1.
+
+\tagline{At 41}
+Choose $i=9,\ \delta=19$. Then each of
+\[
+\begin{array}{c|ccc}
+B&0&9&32\\\hline
+(R,H,T)&(9,18,10)&(3,16,6)&(3,25,6)
+\end{array}
+\]
+is a rational point on its indicated fibre. By page 7 it generates twelve rational points under $\gamma$. The count shows there are no others. This proves Theorem 1. \hfill$\square$
+
+\boxline{At 17 even the three multiplicities are the same. But $8^2=13\bmod17$ and $13\ne-1\bmod17$. The choice of marked coordinate is detectable.}
+\pg{10\quad From orbit labels to phase collisions}
+For $x\ne y$ put $b=(x+y)/(x-y)$ and $u=(x-y)/2$. Then
+\[
+         x=u(b+1),\qquad y=u(b-1),\qquad
+         x^4-y^4=8u^4(b^3+b).
+\]
+Every root of $b^3+b=0$ gives $q-1$ off-diagonal pairs. This is the phase comparison used in the \tref{spectrum/phases.pdf\#page=44}{two Fourier measurements}. The roots also give the three nonidentity points of $E_1[2]$.
+
+\begin{cor}
+Over $\F_{41}$ the slope induces canonical bijections in these coordinates
+\[
+ \begin{aligned}
+ C_d(\F_{41})/\langle\gamma\rangle
+ &\longleftrightarrow E_1[2]\setminus\{O\}\\
+ &\longleftrightarrow
+ \{(x,y):x^4=y^4,\ x\ne y\}/\F_{41}^{\times},
+ \end{aligned}
+\]
+where the multiplicative group scales both entries. They send the orbit with label $b$ to $(b,0)$ and to $[b+1:b-1]$ respectively.
+\end{cor}
+There are $120$ off-diagonal pairs and $41$ diagonal pairs. Thus among $41^2$ ordered pairs exactly $161$ have zero phase difference for any nonzero common phase coefficient. A bijection between the unquotiented sets would have the wrong cardinality.
+
+The Fourier sum compares two labels of a single finite state. A collision here means equality of quartic phases. It is distinct from equality of two measured intensities and from a zero of the repeated bracket.
+\pg{11\quad How much does the scale matter?}
+Over $\F_{41}$ replace $d$ by $a^2d$, $a\ne0$, and identify the curves by keeping $R,T$ and replacing $H$ by $H/a$. Then $B$ becomes $B/a$. The new image is
+\[
+                      \{0,9/a,-9/a\}.
+\]
+It agrees with the original root set exactly when $a=\pm1$. The choice $d=481$ uses the actual square of $16A-41I$, with 16 the denominator of the two algebraic eigenvalues in the formula on page 12. This fixes more than the field $\Q(\sqrt d)$.
+
+\tagline{A sharper finite comparison}
+At 17 one can force a match by changing the scale. Here $\{0,\pm8\}$ becomes $\{0,\pm4\}$ on division by 2. If one permits arbitrary rescaling within the same square class in each field, the complete answer to the modified test is $17$ or $41$. Indeed the degree, square-class and cardinality arguments still apply, and the other three candidates have different image sizes.
+
+\tagline{What is intrinsic?}
+The order of the deck group, the field of definition of a chosen generator, the real trace-free line up to rational similarity and the field over which the complementary abelian surface is a product are invariant under replacing $d$ by $a^2d$ for rational nonzero $a$. The equality of the two named three-point sets in one fixed coordinate is more restrictive.
+
+\boxline{Both 17 and 41 occur in the classification. The normalization is part of the theorem's input. This distinction prevents inferring a coordinate-free cause of an exceptional Fourier denominator from the point test.}
+\newpage\chapnav{3}{03   The matrix and the metric}%
+\hd{12\quad Recovering the input}
+In the \tref{finite/sixteenth/README.md}{sixteenth note}, set $\partial=d/dx$, $D_x=x\partial$ and
+\[
+ \begin{aligned}
+ W_t&=x+t\{W_t^2W_t'-2xW_t(W_tW_t')'\},\\
+ P_t&=D_x+2\partial W_t^3\partial D_x,\qquad U_t=(W_t\partial)^3W_t,\\
+ L_m(t)&=4^{m-1}[x^m]\prod_{j=1}^{m-1}(P_t-j)U_t .
+ \end{aligned}
+\]
+This is the normalization for the single word $\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$. Write $W=W_1$, $a=(x/W)^3$, $F=x((W')^2/W+2W'')$. Direct expansion gives
+\[
+ \begin{aligned}
+ W_t&=x-tx^2+10t^2x^3+O(x^4),\\
+ U_t&=x-15tx^2+450t^2x^3+O(x^4),\\
+ (P_t-1)U_t&=(6-15t)x^2+(-504t+900t^2)x^3+O(x^4).
+ \end{aligned}
+\]
+Thus $L_3(t)=16(192-984t+900t^2)$, and $L_3(1)=1728$. Using $(a_1,a_2)=(3,-24)$ and $(F_1,F_2)=(-7,171)$ gives
+\[
+ A=\begin{pmatrix}
+ (a_1-F_1)/2&1/24\\ (a_2-F_2)/2&a_1/24
+ \end{pmatrix},
+ \qquad \frac{L_3(t)}{3072}=\det(I-tA).
+\]
+The eigenvalues are $(41\pm\sqrt{481})/16$. We keep the coordinates in which the displayed $A$ was computed.
+\pg{13\quad What selects the square class?}
+On $C_1$ write $\omega_j=z^j dz/Y$, $0\le j\le2$, a basis of holomorphic differentials. The three automorphisms act by
+\[
+ \rho^*\omega_j=\zeta^{j+2}\omega_j,\quad
+ \tau^*\omega_j=(-1)^j i\omega_j,\quad
+ \sigma^*\omega_j=(-1)^j\omega_{2-j}.
+\]
+The fixed line of $\rho$ is spanned by $\omega_1$. For the twist $C_s$ a rational basis of the other two modes is
+\[
+ e=\omega_0+\omega_2=\frac{dR}{T},\qquad
+ f_s=\frac{\omega_0-\omega_2}{\sqrt s}=-\frac{R\,dR}{sHT}.
+\]
+Indeed $dR=H_0\,dz/z$. The fixed line has rational generator $\omega_1/\sqrt s$. In the ordered basis $e,f_s$, using columns for images, we get
+\[
+ \rho^*-(\rho^*)^{-1}
+   =\frac{3}{\delta_s}J_s,\qquad
+       J_s=\begin{pmatrix}0&1\\s&0\end{pmatrix}.
+\]
+For example the left side sends $e$ to $-\delta_s f_s$.
+
+The trace-free lines agree up to rational similarity precisely if $D$ is rationally similar to $c J_s$ for some $c\in\Q^\times$. Squaring gives $d=c^2s$. Conversely this equality suffices, since two nonscalar rational matrices with the same quadratic characteristic polynomial are similar. This proves the square-class assertion of Theorem 2. The line has rational direction even when $\rho$ is defined only over a quadratic extension.
+\pg{14\quad Fixing the two columns}
+The equation on page 13 determines the square class. To identify actual matrices we also mark a vector. Set $s=d$, $f=f_d$ and send $f$ to $v=(0,1)^t$ and $e$ to $Dv$. This gives the rational change of coordinates
+\[
+ P_0=(Dv,v)=\begin{pmatrix}2/3&0\\-39&1\end{pmatrix},
+ \qquad D P_0=P_0 J_d .
+\]
+It is unique under the conditions $P_0 f=v$ and $D P_0=P_0 J_d$. Since $\rho^*+(\rho^*)^{-1}=-I$ on the two modes, its matrix in the marked coordinates is
+\[
+       Z=\frac{-I+3V}{2},\qquad V=\frac{D}{\delta},\qquad 3V^2=-I.
+\]
+This gives a second reading of $Z$,
+\[
+ Z=(V-I)(V+I)^{-1},\quad Z^2+Z+I=0.
+\]
+Indeed $Z(V+I)=V-I$. It is the fractional coordinate $z$ of page 4 applied to the two finite poles $3v^2+1=0$ of the marked lift.
+
+\tagline{The unique affine match}
+Let $V=aA+bI$ over a characteristic-zero field, with $a\ne0$. A nonscalar $2$ by $2$ matrix satisfying $3V^2+I=0$ has trace zero. Therefore
+\[
+           b/a=-41/16,\qquad V=\pm D/\delta .
+\]
+Both solutions generate $K$. This shows why a scalar shift is present in the exact formula. Only the orientation changes when the square root changes sign.
+\pg{15\quad The natural inner product}
+Over $\Cx$ give the holomorphic differentials their positive inner product $(i/2)\int \alpha\wedge\overline\beta$. A holomorphic automorphism preserves it by change of variables. The different characters of $\rho$ make $\omega_0,\omega_2$ orthogonal and $\sigma$ exchanges them, so their norms agree.
+
+The Gram matrix of $e,f$ is proportional to $\diag(d,1)$. In the marked coordinates the following normalization is integral and primitive:
+\[
+ \GP=2P_0^{-t}\begin{pmatrix}d&0\\0&1\end{pmatrix}P_0^{-1}
+      =\begin{pmatrix}9009&117\\117&2\end{pmatrix}.
+\]
+Its determinant is $4329=9d$ and $\GP A=A^t\GP$. In particular $\Hdg=D/\sqrt d$ is self-adjoint for this metric and $\Hdg^2=I$.
+
+\tagline{Orthonormal coordinates}
+The two columns of $S=P_0\diag(1/\sqrt{2d},1/\sqrt2)$ are orthonormal. They give
+\[
+ S^{-1}\Hdg S=X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ S^{-1}A S=\frac{41}{16}I+\frac{\sqrt{481}}{16} X .
+\]
+Thus the nonorthogonal coefficient basis of the original calculation carries a positive, explicitly computed metric. Many matrices with two distinct real eigenvalues can be made self-adjoint by choosing an inner product. Here the specified change of variables transports the metric on differentials and fixes it up to overall scale.
+\pg{16\quad Two levels and a third direction}
+In units $\hbar=1$ take the dimensionless two-level Hamiltonian $\Hdg$. With the indicated complex embedding,
+\[
+  Z=-\frac12 I-i\frac{\sqrt3}{2}\Hdg
+    =\exp(-2\pi i\Hdg/3).
+\]
+In the orthonormal basis of page 15 the amplitude for a transition from the second state to the first at time $t$ is $-i\sin t$. The survival probability is $\cos^2t$, so one deck step gives probabilities $3/4$ and $1/4$. If the Hamiltonian is instead $A$, time $32\pi/(3\sqrt d)$ gives the same two-state unitary up to a common phase.
+
+\tagline{The complete orthogonality relation}
+Adjoining the fixed direction of $\rho$ gives the three characters $1,\zeta,\zeta^{-1}$. For every integer $\ell$,
+\[
+ \frac13\tr\left((\rho^*)^\ell\mid H^0(C_d,\Omega^1)\right)
+               =\mathbf1_{3\mid\ell}.
+\]
+The orthogonal projector for the character $\zeta^j$ is
+\[
+            \frac13\sum_{\ell=0}^2\zeta^{-j\ell}(\rho^*)^\ell.
+\]
+Shibahara's proposal to extract a Kronecker delta by orthogonality applies directly. Choosing a basis on the two nontrivial modes then gives the elementary spin matrix $X$.
+
+\boxline{This is an auxiliary two-level system on differentials. Its time is the angle of a unitary evolution. The derivation makes no identification of $t$ with the transverse field or the physical time of the thirteen-spin Hamiltonian.}
+\pg{17\quad A sum of inverse rotations}
+The order-twelve map also realizes a real action by addition of endomorphisms. On the Jacobian take
+\[
+        M=-\gamma^*-(\gamma^*)^{-1}
+          =-\tau^*\big(\rho^*-(\rho^*)^{-1}\big).
+\]
+Here a curve pullback is viewed on cohomology, or we use the corresponding pushforward on the Jacobian so that its cotangent action is the displayed pullback. The symmetric sum is unchanged by inversion. The equality uses $(\tau^*)^2=-I$. Its square is
+\[
+             M^2=3I-\big(I+\rho^*+(\rho^*)^2\big).
+\]
+Thus $M^3=3M$. It kills the fixed line. On the complementary pair its two eigenvalues are $\pm\sqrt3$, and in the marked basis
+\[
+             M=-\frac{3}{\sqrt{1443}}D=-\sqrt3\,\Hdg.
+\]
+The number $\sqrt{1443}=\delta/i$ is taken positive here. The least field of definition of $M$ is $\Q(\sqrt{1443})$. The formula gives necessity on the cotangent space. For sufficiency, simultaneous conjugation of $i$ and $\delta$ inverts both actions and fixes the sum. Descent also follows by faithfulness on differentials in characteristic zero.
+
+The surface therefore admits an action of $\zz[\sqrt3]$ over this real field. The imaginary field $K$ defines the deck generator, whereas the elliptic factors all have complex multiplication over $\Cx$ by the square lattice. These are three different assertions about the endomorphisms.
+\pg{18\quad A reduction to the original matrix}
+Take a place above 41 with $i=9$ and $\delta=19$ in the residue field. These choices satisfy $9^2=-1$ and $19^2=-1443$ there. Since $\delta/i\equiv-7$,
+\[
+     M=-3D/(\delta/i)\equiv(3/7)\,16A=A\pmod{41}
+\]
+on the two-dimensional space in the marked basis. Equivalently
+\[
+  V\equiv3A,\qquad Z\equiv\frac{-I+9A}{2}
+       =\begin{pmatrix}22&13\\2&18\end{pmatrix}\pmod{41}.
+\]
+Here $A^2\equiv3I$. Its eigenvalues are the two square roots of 3 in $\F_{41^2}$. They are $\pm\Omega$ with the convention for the alternating class sum in the \tref{finite/fifteenth/README.md}{fifteenth note}, which gives $\Omega^2=3$. Identifying the unordered pair uses only that equation.
+
+\begin{prop}
+Among primes $p>3$ of good reduction for the marked model, a place where $M$ agrees with $A$ on this pair exists exactly at 41. Even similarity over an algebraic closure forces 41.
+\end{prop}
+Indeed $M$ has trace zero on the pair and $\tr A=41/8$. Conversely we have exhibited the equality. The choice of signs of the two square roots can also give $-A$.
+
+\boxline{Over $\Cx$ the two operators have different traces. The equality here is on reductions of their matrices on differentials. It does not identify the characteristic-zero Jacobian endomorphism with a real matrix of trace $41/8$.}
+\pg{19\quad Where the match breaks}
+There is a version that requires no choice of place. For $p\ge5$ the matrix $A$ is nonscalar because of its upper right entry. Hence
+\[
+ 3(kA)^2+I=0,\quad k\in\overline{\F}_p
+   \quad\Longleftrightarrow\quad p=41,\quad k=3\ \text{or}\ -3 .
+\]
+The same trace argument gives necessity, and $3k^2\cdot3=-1$ gives the two solutions. The exact identity
+\[
+                 27A^2+I=\frac{41}{16}(54A-49I)
+\]
+shows the first-order obstruction. In fact for any scalar unit $k$ modulo $41^2$ the upper right entry of $3k^2 A^2+I$ has valuation exactly one by Cayley--Hamilton. A new scalar cannot repair the agreement.
+
+\tagline{An affine correction at every precision}
+Let $u^2=-1443$ in $\zz_{41}$ with $u=19\bmod41$. A simple-root lift gives $u=60\bmod41^2$. Then $V=D/u$ satisfies the quadratic equation at every precision. The shift relative to the slope in $V=(16/u)A-(41/u)I$ is $-41/16$, exactly of valuation one.
+
+The equality to $M$ also fails at precision two by the trace. The deck operator still satisfies $Z^3=I$. The first two matrices from \file{matrix.py} are
+\[
+       Z\bmod41=\begin{pmatrix}22&13\\2&18\end{pmatrix},\qquad
+       Z\bmod41^2=\begin{pmatrix}883&1653\\1642&797\end{pmatrix}.
+\]
+\pg{20\quad The first lift and an ideal of order four}
+The integer $-1443=-3\cdot13\cdot37$ is squarefree and is $1\bmod4$. Hence the field discriminant of $K=\Q(\delta)$ is $-1443$ and $\oo_K=\zz[(1+\delta)/2]$. Let
+\[
+   \prm=(41,\delta-19),\qquad
+   \frc r=(3,\delta).
+\]
+The first ideal is one of the two primes above 41 and $\frc r^2=(3)$. The lift on page 19 satisfies
+\[
+   N(60-\delta)=60^2+1443=3\cdot41^2,\qquad
+             (60-\delta)=\frc r\,\prm^2 .
+\]
+Indeed the conjugate prime cannot divide $60-\delta$ since $60+19\not\equiv0\bmod41$. There is no element of norm 3. The equation $a^2+1443 b^2=12$ forces $b=0$ and has no integral solution. Thus $[\frc r]$ has order two and $[\prm]$ has order exactly four.
+In particular
+\[
+     \eta=\frac{(60-\delta)^2}{3}=719-40\delta,\qquad
+                    (\eta)=\prm^4 .
+\]
+
+\tagline{All the ideal classes}
+The reduced primitive positive forms of this discriminant are
+\[
+ \begin{gathered}
+ [1,1,361],\ [3,3,121],\ [11,\pm3,33],\ [13,13,31],\\
+          [17,\pm11,23],\ [19,1,19].
+ \end{gathered}
+\]
+The enumeration uses $|b|\le a\le c$, with $b\ge0$ on either boundary, and $3a^2\le1443$. Four classes are fixed by inversion. Thus the group is $C_4\times C_2$. The order-four calculation above is independent of this enumeration.
+\pg{21\quad The smallest norm at every precision}
+\begin{theorem}
+For $n=4k+j\ge0$ with $0\le j<4$, let $\mu_n$ be the minimum norm of a nonzero element of $\prm^n$. Then
+\[
+       \mu_n=41^n c_j,\qquad(c_0,c_1,c_2,c_3)=(1,11,3,11).
+\]
+Up to sign the unique minimizer is $\eta^k\alpha_j$, where
+\[
+     \alpha_0=1,\quad\alpha_1=\frac{19-\delta}2,\quad
+     \alpha_2=60-\delta,\quad\alpha_3=\frac{1741-\delta}2 .
+\]
+\end{theorem}
+Indeed $\alpha_3=\eta\overline{\alpha_1}/41$. These identities or direct norms show that $(\alpha_j)=\prm^j\frc b_j$ with $\frc b_j$ of norm $c_j$. The two ideals of norm 11 here are conjugate. Every other nonzero element gives an integral cofactor ideal in class $[\prm]^{-j}$. The primes 2, 5 and 7 are inert and 3 is ramified. Hence every ideal of norm below 11 has class of order at most two. For $j=2$ norm one is impossible and there is no ideal of norm two. The two choices above 11 have inverse, distinct order-four classes. This proves minimality and uniqueness since the only units are $\pm1$.
+
+For $n\ge1$ write a minimizer as $(a-b\delta)/2$. The conjugate prime does not divide it, so $41\nmid b$. Thus $a/b$ represents the same root as $u$ modulo $41^n$. This is an exact smallest-norm lift, in the specified ring. At the fourth step the fraction is $719/40$.
+\newpage\chapnav{4}{04   Three elliptic maps}%
+\hd{22\quad Maps to three square-lattice curves}
+We give the integral details behind the splitting assertion. Over $\Q$ use the following maps from $C_1$:
+\[
+\begin{array}{c|cc}
+\text{target}&X&Y_{\rm target}\\\hline
+E_{-1} & z^3 & zY\\[2pt]
+E_3 & R & T\\[2pt]
+E_{27} & R^3/H_0^2 & R(R^2+12)T/H_0^3
+\end{array}
+\]
+Denote the maps by $p_1,p_2,p_3$. An identity for $p_3$ is
+\[
+       (R^2+12)^2(R^2+3)=R^6+27(R^2+4)^2 .
+\]
+The formulas extend on smooth projective models. Their degrees are $3,2,6$. In fact the first is the quotient by $\rho$, the second by $\sigma$, and the last $X$ has degree three as a function of $R$, which has degree four on $C_1$. The $X$-coordinate on each elliptic curve has degree two.
+
+\tagline{The differential test}
+Pulling back $dX/Y_{\rm target}$ gives
+\[
+            3\omega_1,\qquad \omega_0+\omega_2,\qquad
+                   \omega_2-\omega_0 .
+\]
+For the last calculation $dX=R^2(R^2+12)dR/H_0^4$. The three forms are independent. Consequently the sum of the three pullbacks gives an isogeny onto the Jacobian. We use duality to compute its degree and we show why the last elliptic map, despite degree six, is primitive.
+\pg{23\quad Descent to the twisted curve}
+Write $E_a^{(s)}$ for $sY^2=X^3+aX$. The involution $\sigma$ acts on $p_2$ trivially and on $p_3$ by negation. For the first map it induces
+\[
+                 (X,Y)\longmapsto(-1/X,-Y/X^2).
+\]
+This is negation followed by translation by $(0,0)$ on $E_{-1}$. Translation has trivial action on $\operatorname{Pic}^0$. Therefore the three homomorphisms on Jacobians descend with elliptic factors
+\[
+       A_s=E_{-1}^{(s)},\qquad E=E_3,\qquad F_s=E_{27}^{(s)}.
+\]
+This deals with a possible absence of a rational base point on a quotient curve. In the first factor we identify the Jacobian of the quartic quotient with $A_s$, without asserting a pointed isomorphism of the curves over $\Q$.
+
+In what follows take $s=1$ or $d$. Write $J=\Jac(C_s)$, $j_a$ for the three descended embeddings up to isogeny, and $q_a$ for their transposes for the principal polarizations. We use the standard Jacobian identities
+\[
+     (p^*)^\vee=p_*,\qquad p_*p^*=[\deg p].
+\]
+The second follows by pullback and pushforward of degree-zero divisors with multiplicities. For the first one can integrate the pulled back one-forms along cycles. Pullback and pushforward are adjoint for the intersection forms by Poincaré duality, which realizes the canonical principal polarizations over $\Cx$.
+
+The next pages first work over $\Q$. Statements that a homomorphism is an embedding or a kernel is connected are geometric.
+\pg{24\quad Three pairwise different factors over the rationals}
+At $5$ the twist parameter $481$ reduces to $1$. The three models have good reduction and give
+\[
+ \begin{array}{c|rrr}
+        & A_s&E&F_s\\\hline
+ \#(\F_5)&8&10&2\\
+ \tr(\operatorname{Frob}_5)&-2&-4&4
+ \end{array}
+\]
+by enumeration of the five $X$-coordinates and the point at infinity. Isogenous elliptic curves over $\Q$ have the same trace at a common prime of good reduction. Hence the cross homomorphisms between the three factors over $\Q$ vanish, in particular $q_a j_b=0$ for $a\ne b$. These zero identities remain true after extending scalars.
+
+Let $j=(j_1,j_2,j_3)$ denote the sum from the product and let $q$ collect the three transposes. Then
+\[
+   qj=\diag([3],[2],[6]),\qquad \deg j=\deg q=3\cdot2\cdot6=36 .
+\]
+Indeed the degree of $[n]$ on an elliptic curve is $n^2$ and an isogeny and its dual have equal degree.
+
+\tagline{Rational projectors}
+Put $n_a=3,2,6$ respectively and
+\[
+                e_a=j_a q_a/n_a\quad\text{in }\End^0_{\Q}J.
+\]
+These are pairwise orthogonal idempotents summing to one, as is seen by composing with the surjection $j$. In particular $e_1=(1+\rho+\rho^2)/3$ and $e_2=(1+\sigma)/2$ on the Jacobian, by the pull-push formulas for the two quotient maps.
+\pg{25\quad An integral denominator}
+For an elliptic embedding $j_0:E_0\hookrightarrow J$ let $q_0$ be its transpose and $q_0 j_0=[n]$. The projector $e=j_0 q_0/n$ has denominator exactly $n$ in $\End J$. Here the denominator means the least $k>0$ for which $ke$ is integral.
+
+To see this, $q_0$ has connected kernel by duality of the inclusion and quotient. It takes $J[n]$ onto $E_0[n]$ over an algebraic closure. Indeed lift a torsion point arbitrarily and correct the lift in the kernel using the surjectivity of multiplication by $n$ there. If $ke$ is integral then $n(ke)$ kills $J[n]$. Thus $k j_0 q_0$ kills $J[n]$, which forces $n\mid k$. The reverse implication is immediate.
+
+\tagline{The first two maps}
+A map $p$ of prime degree from a genus-three curve to an elliptic curve induces an embedding by pullback. Otherwise $p_*$ factors through a nontrivial isogeny on the target by first dividing the Jacobian by the identity component of the kernel. Composing with an Abel map shows the same factorization of $p$ up to translation. Prime degree forces the remaining map of curves to have degree one, impossible for these genera.
+
+Apply this to $p_1,p_2$. The denominators of $e_1,e_2$ are therefore exactly $3,2$. The argument can be made over an algebraic closure, so it also applies to the twists.
+\pg{26\quad Degree six is primitive}
+Since $e_3=1-e_1-e_2$, the denominator of $e_3$ divides six. If $ke_3$ is integral, then $2ke_1$ and $3ke_2$ are integral as well. The preceding denominators imply $3\mid k$ and $2\mid k$. Thus the denominator is six.
+
+Were $j_3$ to factor as an isogeny of degree $h>1$ followed by the inclusion of its image, the induced polarization on this image would have degree parameter $6/h$. Indeed the degree of a line bundle on an elliptic curve multiplies by $h$ under pullback. The orthogonal projector of the image would then have denominator $6/h$, a contradiction. Consequently $j_3$ is an embedding. This also shows that $p_3$ has no nontrivial isogeny factor.
+
+\tagline{A minimal degree over $\Q$}
+Any isogeny from three elliptic curves over $\Q$ to $J$ factors through $j$ after permuting the sources. Each source has nonzero image in exactly one isogeny class by page 24, and surjectivity needs all three classes. The connected image of a single source lies in the corresponding embedded elliptic curve. For example after applying $6e_a$ the image lies there, and multiplication by six on the source is surjective. The embedding identifies the image with that particular curve over $\Q$. Thus
+\[
+         36\mid \deg(\text{any such isogeny over }\Q).
+\]
+Equality occurs for $j$. Duality gives the same lower bound in the other direction. This argument is specific to the field of definition because new cross homomorphisms can appear after base change.
+\pg{27\quad The rational endomorphism order}
+Over $\Q$ each elliptic factor has only integer endomorphisms. Over $\Cx$ the square lattice gives $\zz[i]$ and complex conjugation fixes only $\zz$. Thus
+\[
+ \End^0_{\Q}J=\Q^3,\qquad
+ \End_{\Q}J=\{(a,b,c)\in\zz^3:
+               a\equiv c\bmod3,\ b\equiv c\bmod2\}.
+\]
+Indeed an integral endomorphism preserves each embedded factor and acts there by an integer. Subtract $cI$ to obtain $(a-c)e_1+(b-c)e_2$. Multiplication by two isolates the condition at three, and multiplication by three isolates the one at two. The same denominators prove sufficiency. The index in $\zz^3$ is six. In particular the order has no nontrivial idempotents.
+
+\tagline{The complementary surface}
+Put $P=\ker q_1$, which is connected. It is the image of $E\times F_s$ under $j_{23}=j_2+j_3$. Its intersection with the first elliptic curve is
+\[
+                  j_1(A_s)\cap P=j_1(A_s[3]).
+\]
+This has order nine by $q_1j_1=[3]$. Hence addition $A_s\times P\to J$ has degree nine, and
+\[
+                              \deg j_{23}=36/9=4.
+\]
+In the next calculation the distinction between a degree-four isogeny and a product is essential. We shall compute its kernel on the curve, retaining the labels of the points of order two.
+\newpage\chapnav{5}{05   The splitting field}%
+\hd{28\quad The two-torsion is glued with a sign}
+Work first on $C_1$ over an algebraic closure. Write $D_r$ for the two points over the finite value $R=r$ when $r^3+3r=0$, as a sum of points. Write $D_\infty$ for the two points at infinity. They are the fibres of $p_2$ over $(r,0)$ and $O$. A general fibre of $R$ is linearly equivalent to $2D_\infty$.
+
+For $p_3$, the preimage of $O$ is $D_\infty$ plus the four points with $H_0=0$. These four points form the zero divisor of $H_0$, with pole divisor $2D_\infty$. Thus $p_3^*O\sim3D_\infty$. The pullback of $(0,0)$ is $3D_0$, since $X=R^3/(R^2+4)$ and $R$ has double zeros there.
+
+For $r^2=-3$, factor
+\[
+           R^3+3r(R^2+4)=(R-r)(R+2r)^2 .
+\]
+The pullback of $(-3r,0)$ on $E_{27}$ consists of $D_r$ and the complete fibre over $-2r$ of $R$. The latter has four distinct points. The double zero in $X+3r$ there is cancelled by the double zero of that function at the target point. Hence
+\[
+     p_3^*\big((-3r,0)-O\big)\sim D_r-D_\infty .
+\]
+The same identity holds for $r=0$ in the degree-zero class group since $D_0-D_\infty$ is killed by two.
+
+Twisting does not change the $X$-labels of the two-torsion. Thus the comparison also holds on $C_s$ under the descended embeddings.
+\pg{29\quad When the gluing becomes an isomorphism}
+From now on $s=d$ and $F_d$ has equation $dY^2=X^3+27X$. With $L=\Q(\sqrt{3d})$ the maps
+\[
+ \begin{aligned}
+ \psi:E&\longrightarrow F_d,\quad(x,y)\longmapsto
+              (3x,\,9y/\sqrt{3d}),\\
+ \phi:E&\longrightarrow F_d,\quad(x,y)\longmapsto
+              (-3x,\,9y/\delta)
+ \end{aligned}
+\]
+are isomorphisms over $L$ and $K$ respectively. The sign of $y$ is immaterial on $E[2]$. The labels on page 28 give exactly
+\[
+      \ker j_{23}=\{(u,\phi u):u\in E[2]\}.
+\]
+Indeed four points have been exhibited and the degree is four. When $F_d$ is identified with $E$ by $\psi$, the second label acts as multiplication by $i$ on $E[2]$. This fixes the root zero and interchanges the other two.
+
+Over $K$, use $\phi$ for the identification. The graph becomes the diagonal on $E[2]$, which is the kernel of
+\[
+        B_0:E^2\to E^2,\qquad
+                  B_0=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+It follows by taking quotients that $P_K$ is isomorphic to $E^2_K$. Here and below the group origins are preserved. The induced polarization has matrix $H_2$ in the new coordinates, where
+\[
+ B_0^t H_2 B_0=\diag(2,6),\qquad
+ H_2=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.
+\]
+Its type is $(1,3)$. This is the Gram matrix of the root lattice $A_2$.
+\pg{30\quad The obstruction over a smaller field}
+Let $F$ be a number field inside $\Cx$ with $K\not\subset F$. We prove that $P_F$ has no nontrivial integral idempotent. Such an idempotent would be the projection onto a factor of any product decomposition.
+
+\tagline{First case. Neither $L$ nor $K$ is present}
+Over $\overline\Q$, every homomorphism from $E$ to $F_d$ has the form $\psi(a+bi)$ with $a,b\in\zz$, since $\End_{\overline\Q} E=\zz[i]$. The two rational directions $\psi$ and $\psi i$ transform by the quadratic characters of $L$ and $K$. Neither is fixed over $F$. Even if their restrictions agree, a sum of two nontrivial characters with no trivial summand has no invariant vector.
+
+Thus the rational endomorphism algebra over $F$ is a product of two fields. Its only possible nontrivial idempotents are the two diagonal projections. Neither preserves the gluing. More explicitly, the relation $j_2(u)+j_3(\phi u)=0$ for nonzero $u\in E[2]$ would give $j_2(u)=0$ after the first projection, contradicting injectivity. The second projection fails in the same way.
+
+\tagline{Second case. $L$ is present}
+Now $i\notin F$, since otherwise $K\subset F$. The rational endomorphism algebra is $M_2(\Q)$ using $\psi$. Rational idempotents exist in abundance. Their integrality must be decided on the lattice after passing to the quotient. The next page does this without assuming that a rational projection descends through an isogeny.
+\pg{31\quad An order with even trace}
+Use $\psi$ to write both factors over $\Cx$ with period lattice $\Lambda=\zz[i]$, up to a common complex scale. The graph on two-torsion becomes multiplication by $i$. The lattice of the quotient, multiplied by 2, is
+\[
+   \Lambda'=\{(x,y)\in\zz[i]^2:y\equiv ix\bmod 2\}.
+\]
+For a rational matrix $M_0=\left(\begin{smallmatrix}a&b\\c&h\end{smallmatrix}\right)$ to preserve $\Lambda'$, the image $(a+bi,c+hi)$ of $(1,i)$ must have Gaussian integer entries. Thus $a,b,c,h$ are integers. The congruence becomes
+\[
+                         c\equiv b,\qquad h\equiv a\pmod2 .
+\]
+These conditions suffice as well by substitution of $y=ix+2z$. The lattice test gives the integral order over $F$ since the rational matrix is defined over $F$ up to isogeny and the resulting homomorphism is fixed by descent. Equivalently, for integral entries the congruences say exactly that the map preserves the graph.
+
+Every matrix in this order has even trace. A nontrivial idempotent in $M_2(\Q)$ has rank and trace one. This contradiction finishes the proof of Theorem 2. \hfill$\square$
+
+\boxline{The imaginary field occurs twice. It is the field of definition of a deck generator. It is also exactly what is required to turn this quotient of two elliptic curves into an actual product. The second statement needs integral information that is lost on replacing an isomorphism by an isogeny.}
+\pg{32\quad A rotation on the product}
+On $P$ the differentials pulled back by $q_2,q_3$ correspond to $e,-d f$ respectively. The second identity uses the twisted target with $Y_{\rm target}$ divided by $\sqrt d$. The isomorphism $\phi$ multiplies the target differential by $-\delta/3$. Write $\lambda=j_{23}\circ(1,\phi)$ from $E^2$ to $P$, and denote by $u,v$ the two copies of $dx/y$ on $E^2$. Then
+\[
+             \lambda^*e=2u,\qquad \lambda^*(-df)=-2\delta v .
+\]
+The factors 2 and $6(-\delta/3)$ come from $q_a j_a=[n_a]$. Using $\rho^*e=(-e-\delta f)/2$ and $\rho^*f=(-f+3e/\delta)/2$ gives, before passing to the quotient, the cotangent matrix with columns
+\[
+                     \frac12\begin{pmatrix}-1&-1\\3&-1\end{pmatrix}.
+\]
+For the homomorphism on the product take its transpose. Transport by $B_0$ on page 29:
+\[
+     Q_0=B_0\,\frac12\begin{pmatrix}-1&3\\-1&-1\end{pmatrix}B_0^{-1}
+         =\begin{pmatrix}0&-1\\1&-1\end{pmatrix}.
+\]
+Now $Q_0^3=I$ and $Q_0^tH_2Q_0=H_2$. This is an integral order-three rotation of the $A_2$ lattice. The factors coming from the degrees of the maps are essential. Omitting them in the differential calculation changes the transported matrix and fails the polarization test.
+\newpage\chapnav{6}{06   When all three factors separate}%
+\hd{33\quad A second condition at three}
+Return to $J=\Jac(C_d)$, keep $A_d=E_{-1}^{(d)}$, $E=E_3$ and $K=\Q(\sqrt{-3d})$, and now ask for a product of three elliptic curves up to isomorphism. Again the given principal polarization need not be a product polarization.
+\begin{theorem}
+For a number field $F\subset\Cx$ the following condition is necessary and sufficient:
+\[
+ \boxed{K\subset F\qquad\text{and}\qquad
+              w^4=d^2/12\quad\text{for some }w\in F.}
+\]
+There are two minimal fields, conjugate of degree eight. Over $\F_{41^e}$ the reduced Jacobian is a product of elliptic curves if and only if $4\mid e$.
+\end{theorem}
+The number-field proof uses two separate integral obstructions. At two one must rule out the possibility that the extra elliptic curve could repair the obstruction on the surface. At three the graph relating $A_d$ to the surface is symplectic and conjugates the two actions of $i$. A degree-two map changes its determinant modulo three, allowing the graph to be diagonalized.
+
+\tagline{Scope}
+Over $\Q$ there is already an isogeny from an elliptic product. With the original principal polarization a smooth connected curve's Jacobian in genus three is geometrically indecomposable as a principally polarized variety. The assertion concerns the intermediate question of a product isomorphism of algebraic groups.
+\pg{34\quad Why the extra factor cannot repair two}
+Suppose $J$ is a product over $F$, with elliptic projections $g_1,g_2,g_3$ as integral endomorphisms summing to one. Compress each to $P$:
+\[
+               U_j=(3I-j_1q_1)g_j\big|_P .
+\]
+Here $j_1$ is the embedding of $A_d$. Each $U_j$ is integral, takes values in $P$, has image dimension at most one and $\sum U_j=3I_P$. Assume $K\not\subset F$.
+
+If also $L\not\subset F$, the $U_j$ are diagonal up to isogeny by page 30. Each diagonal entry is integral on the corresponding embedded factor. At least one entry in each pair is zero, and the graph on page 29 forces the other to kill all two-torsion. Their sum cannot be multiplication by three.
+
+If $L\subset F$, use the order on page 31. The $U_j$ are integral two-by-two matrices of rank at most one and their reductions have the shape
+\[
+                 \begin{pmatrix}a&b\\ b&a\end{pmatrix},\qquad
+                        a^2-b^2=0 \quad\text{in }\F_2.
+\]
+Thus each reduction is zero or the all-ones matrix. They cannot sum to $I$. This rules out the second case.
+
+\boxline{Consequently a full product over $F$ forces $K\subset F$ even if one does not require the direct factors to be the three curves used to produce the original isogeny. The compression argument is needed because a subvariety of a product need not itself be a product.}
+\pg{35\quad The graph at three}
+Work over a field containing $K$, so $P=E^2$ with polarization $H_2$. The addition map $A_d\times E^2\to J$ has kernel of order nine. Since $j_1$ and the surface inclusion are embeddings, the kernel projects isomorphically onto $A_d[3]$ and onto $\ker H_2$. This last assertion follows also by restricting the pullback polarization to the kernel. Now
+\[
+     \ker H_2=\{(u,-u):u\in E[3]\}.
+\]
+Consequently the kernel is the graph
+\[
+     \Gamma=\{(x,gx,-gx):x\in A_d[3]\}
+\]
+for a Galois-equivariant isomorphism $g:A_d[3]\to E[3]$.
+
+\tagline{Its determinant}
+The pullback of the principal polarization has matrix $[3]\oplus H_2$. On the direction $(u,-u)$ the form $H_2$ restricts to $[6]$. The graph is isotropic, so the Weil pairings obey
+\[
+       e_{3,A_d}(x,y)\,e_{3,E}(gx,gy)^2=1 .
+\]
+In detail, choose integral period bases and lifts of $x,y,gx,gy$ divided by three. The alternating form is integral on the larger lattice of $J$. The two contributions modulo integers are the integral symplectic pairings of the numerators multiplied by $3/9$ and $6/9$. This proves the equality over $\Cx$. It is also the commutator-pairing identity for the kernel of the pulled back polarization. In symplectic bases the equality gives $\det g=1$ in $\F_3$.
+\pg{36\quad Complex multiplication reverses the graph}
+The action of $\tau$ on the $A_d$ differential is $-i$ and on the $E^2$ pair it is $i$. This follows on the original curve from the formula for $\omega_j$. The inclusions of the factors respect these actions by the eigenlines. Preservation of the kernel forces
+\[
+                      g(ix)=-i\,g(x)
+\]
+on geometric three-torsion, including when $\tau$ is only defined over an extension. In the following calculations identify a copy of $E[3]$ with $\F_9$ as an $\F_3[i]$-module. This is possible since $X^2+1$ is irreducible modulo three.
+
+Replace the last two coordinates of the product by $(y,y+z)$. This integral change turns the graph into $(x,gx,0)$. In particular, already over $K$,
+\[
+             J \simeq E\times((A_d\times E)/\Gamma_g).
+\]
+
+\tagline{A necessary isogeny}
+If $A_d$ and $E$ are not isogenous over $F$, the rational endomorphism algebra splits into separate blocks for them. Under any full product decomposition, one factor must belong to the $A_d$ class and the other two to the $E$ class. The projector onto the former would act as identity on $A_d$ and zero on the two $E$'s. This contradicts the graph relation and injectivity of $j_1$. Hence $\Hom_F(A_d,E)\ne0$ is necessary.
+
+This is an integral obstruction. Just counting traces of the elliptic components can prove necessity of an isogeny but does not supply the required product map.
+\pg{37\quad Isomorphism or degree two}
+The equation of $A_d$ can be written $y^2=x^3-d^2x$ by rescaling. Take $v^4=-d^2/3$ over an algebraic closure. Then $(x,y)\mapsto(v^2x,v^3y)$ identifies $E$ with $A_d$. Its pullback on invariant differentials is multiplication by $1/v$. A nonzero $F$-homomorphism $E\to A_d$ must therefore have differential $c/v\in F$ for some $c\in\zz[i]\setminus\{0\}$.
+
+If $i\in F$, then $v\in F$ and $w=v/(1+i)$ gives $w^4=d^2/12$. Suppose $i\notin F$. Since $v^4$ and $c/v$ lie in $F$, $c^4\in\Q(i)\cap F=\Q$. This means $c/\overline c$ is a fourth root of unity. Hence $c$ is an integer times a unit or an integer times a unit times $1+i$. Accordingly, either the curves are isomorphic over $F$, or a fourth root $w$ of $d^2/12$ lies in $F$.
+
+\tagline{Constructing the degree-two map}
+In the second situation the map
+\[
+         (x,y)\longmapsto\big(x+3/x,\ y(1-3/x^2)\big)
+\]
+takes $E$ to $E_{-12}$. Substitution proves the equation and the degree is two. Its kernel consists of $O$ and $(0,0)$. Scaling on the target by $w^2,w^3$ gives $A_d$. The dual is a degree-two map $\lambda:A_d\to E$ over $F$.
+These maps commute with complex multiplication by $i$ over an algebraic closure, as is also immediate from the formulas.
+\pg{38\quad Why an isomorphism alone fails}
+Suppose $i\notin F$ and $A_d\simeq E$ over $F$. Under that identification the graph on page 36 is given by a map $g$ on $\F_9$ with
+\[
+       g(x)=c\overline x,\qquad \det g=-N(c)=1 .
+\]
+Here the bar means cubing. Conjugation has determinant $-1$ on $1,i$. Thus $g^2=-I$, with no eigenline over $\F_3$.
+
+Write $\Lambda=\zz[i]$ and scale the period lattice of the quotient by three. The resulting lattice is
+\[
+        \Lambda''=\{u\in\Lambda^3:u\bmod3\in W\},\qquad
+        W=\{(x,gx,0):x\in\F_9\}.
+\]
+The space $W$ meets every $\F_9$-line generated by a vector in $\F_3^3$ only at zero. Otherwise $gx$ is an $\F_3$-multiple of a nonzero $x$.
+
+Since $\End_F^0 E=\Q$, all endomorphisms of the quotient are represented up to isogeny by rational matrices. An integral one preserves $\Lambda''\cap\Q^3=3\zz^3$, so its entries are integers. Its reduction preserves $W$. For a rank-one matrix this reduction has image in one of the lines just described, or is zero. It must annihilate $W$.
+
+The projections for an elliptic product would be three such rank-one matrices summing to the identity, a contradiction. Together with pages 34--37 this proves the necessity of both field conditions in the number-field assertion.
+\pg{39\quad A product isomorphism}
+Suppose now $K\subset F$ and $w^4=d^2/12$ with $w\in F$. Let $\lambda$ be as on page 37 and put $r=\lambda^{-1}g$ on three-torsion. The inverse exists there. Since $\lambda$ multiplies the Weil pairing by the degree in the exponent, $\det r=1/2=-1\bmod3$. The map $r$ anticommutes with $i$. It has form $c\overline x$, so $r^2=I$ and its trace is zero. There are two Galois-stable eigenlines $V_+,V_-$ in $A_d[3]$.
+
+On $A_d\times E$ use the automorphism
+\[
+        N=\begin{pmatrix}1&-\lambda^\vee\\
+                          \lambda&-1\end{pmatrix},
+                   \qquad N^2=-I .
+\]
+For $v\in V_+$ it sends $(v,0)$ to $(v,gv)$. For $v\in V_-$ it sends $(0,\lambda v)$ to $(-2v,-\lambda v)=(v,gv)$ on three-torsion. Therefore
+\[
+      \Gamma_g=N(V_+\times\lambda V_-).
+\]
+Taking quotients and restoring the last factor gives the promised isomorphism
+\[
+      \boxed{\displaystyle
+        J_F\simeq E\times(A_d/V_+)\times(E/\lambda V_-).}
+\]
+The two elliptic quotients exist over $F$ because each subgroup is stable as a set. There is no need to make its individual nonzero points rational.
+
+This construction also explains the change from page 38. The degree-two isogeny reverses the sign of the determinant modulo three. The graph that admitted no rational direction now admits two.
+\pg{40\quad There are two minimal fields}
+Let $w>0$ be the real fourth root of $d^2/12$. Then $w^2=d/(2\sqrt3)$ generates $\Q(\sqrt3)$. This element cannot be a square there, since the conjugate embedding gives a negative value. Thus $[\Q(w):\Q]=4$. The field is real and has an embedding taking $w$ to $iw$. In particular it is nonnormal. Its only quadratic subfield is $\Q(\sqrt3)$ since two different quadratic subfields would make it biquadratic.
+
+Consequently $K(w)$ has degree eight. It does not contain $i$. Otherwise it would contain $\sqrt{3d}=\delta/i$ in its real subfield $\Q(w)$, contradicting uniqueness of the quadratic subfield. Sending $w$ to $iw$ produces the conjugate field $K(iw)$ of the same degree. They are distinct since containing both roots would give $i$.
+
+The necessary and sufficient condition is therefore that $F$ contain at least one of
+\[
+                K(w),\qquad K(iw).
+\]
+Both are minimal, and their intersection is $K(\sqrt3)$. Indeed each is quadratic over this common subfield and they are distinct.
+
+\boxline{There is one least field for the surface but no single least number field for a product structure on the complete Jacobian. The distinction comes from the graph at three.}
+\newpage\chapnav{7}{07   Finite fields and the phases}%
+\hd{41\quad What survives at 41}
+The maps, the graph and the polarizations used above have good reduction at 41. More explicitly the curve charts on page 5 have distinct branch points and the elliptic discriminants are units there. The maps on the Jacobians extend by good reduction. The kernel relations have orders supported at 2 and 3, so the finite subgroups are étale and their identities persist on reduction. In particular the degree-four and degree-nine quotient descriptions remain valid. Equivalently, all the explicit graph and quotient maps can be reduced after a finite local extension at 41.
+
+Because $\delta\equiv19$ is available at this place, $P\simeq E^2$ and the graph $\Gamma_g$ on page 36 is defined over $\F_{41}$. Its symplectic and conjugation identities persist. In characteristic 41 the degree-two construction on pages 37 and 39 uses only these identities, separable maps and the ability to choose $w$.
+
+\tagline{A sufficient extension}
+The element $d^2/12$ is nonsquare in $\F_{41}$ since $3$ is nonsquare. In the cyclic group of $\F_{41^e}^{\times}$ it is a fourth power precisely when
+\[
+        4\mid 1+41+\cdots+41^{e-1},\qquad\text{that is, }4\mid e .
+\]
+Indeed a generator of the prime-field group is an odd power of the norm of a generator upstairs. This supplies the desired product whenever $4\mid e$. Necessity in positive characteristic needs an independent argument because the geometric endomorphism ring can change on reduction.
+\pg{42\quad Why the extension degree must be divisible by four}
+Point counts on $A_d$ and $E$ at 41 give traces $-10$ and $8$. Their Frobenius pairs can be written
+\[
+      u=-5+4i,\quad \overline u,\qquad
+      v=4+5i=-iu,\quad\overline v .
+\]
+The corresponding traces over degree $e$ are equal if and only if $4\mid e$. Indeed equality of the traces and equal norms would make the unordered pairs of powers equal. Either $u^e=v^e$, forcing $4\mid e$, or $u^e=\overline v^{\,e}$. The latter would make $u/\overline u$ a root of unity in $\Q(i)$, impossible since it is none of $\pm1,\pm i$.
+
+When the traces differ the two classes are nonisogenous over that field. The graph argument on page 36 then rules out a full product. This completes the proof of the finite-field assertion of Theorem 3. \hfill$\square$
+
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$e$&$\tr(A_d)$&$\tr(E)$&full product\\\midrule
+1&$-10$&8&no\\
+2&18&$-18$&no\\
+3&230&$-472$&no\\
+4&$-3038$&$-3038$&yes\\
+5&20950&$-4952$&no\\
+6&$-84942$&84942&no\\
+7&$-9530$&882568&no\\
+8&3577922&3577922&yes\\\bottomrule
+\end{tabular}
+\end{center}
+Over the prime field the order-twelve symmetry and the product structure of the surface are already present. The full product first appears at degree four.
+\pg{43\quad An independent point-count identity}
+For an odd finite field of characteristic away from $3s$, write $\chi$ for the quadratic character extended by zero. Let $a,b,c$ be the traces of $E_{-1},E_3,E_{27}$ in the given field. The trace $c$ is $\chi(3)b$ by twisting. Writing $t_s=q+1-\#C_s(\F_q)$, the isogeny gives
+\[
+    \boxed{\displaystyle t_s=\chi(s)a+(1+\chi(3s))b.}
+\]
+This follows for any nonzero $s$ in the field by the descended homomorphisms of pages 22--23. The quotient maps have degrees prime to the characteristic and independent pulled back differentials. An isogeny suffices for the trace formula. Pairwise nonisogeny in the finite field is unnecessary.
+
+There is also a direct count, including the points missing from the affine model:
+\[
+ \#C_s(\F_q)=1+\chi(s)
+   +\sum_R\big(1+\chi(R^3+3R)\big)\big(1+\chi(s)\chi(R^2+4)\big).
+\]
+If $\chi(s)=-1$ this yields
+\[
+             \#C_1(\F_q)+\#C_s(\F_q)=2\#E_3(\F_q).
+\]
+This is a sum over the same values of $R$ on two charts, so the extraction of the $E_3$ count here can be verified without a Jacobian computation.
+
+\boxline{At 41 the four counts are $\#C_1=32$, $\#C_d=36$, $\#E_{-1}=32$ and $\#E_3=34$. The pair of genus-three counts has restored the contribution hidden by cancellation in the untwisted count.}
+\pg{44\quad Reading the two traces}
+At 41 the traces of $E_{-1},E_3,E_{27}$ are respectively $10,8,-8$. One sees the first equality $\#C_1=\#E_{-1}$ directly because cubing permutes $\F_{41}$ and $y=zY$ is invertible away from zero. Both curves have a single point at zero and one at infinity. Thus
+\[
+ \begin{aligned}
+ a&=42-\#C_1=10,\\
+ b&=42-\frac{\#C_1+\#C_d}{2}=8 .
+ \end{aligned}
+\]
+The phase measurements instead give $E_1$ and $E_{12}$. The ratios of the linear coefficients are $-1$ and $4$, fourth powers in $\F_{41}$ since $3^4=-1$ and $17^4=4$ there. These are consequently the same two elliptic isomorphism classes in the specified order.
+
+\tagline{Extension fields with the curves fixed}
+Write $a_e=2\operatorname{Re}(5-4i)^e$ and $b_e=2\operatorname{Re}(4+5i)^e$. The traces of $C_1,C_d$ in degree $e$ are
+\[
+         a_e+(1+(-1)^e)b_e,\qquad (-1)^e a_e+2b_e .
+\]
+For even $e$ one has $b_e=(-1)^{e/2}a_e$. The two genus-three curves then have the same count, as also follows from $d$ becoming square. The trace of $C_1$ is $a_e$ for odd $e$, $-a_e$ at $e=2\bmod4$ and $3a_e$ at $e=0\bmod4$.
+
+In the earlier phase experiment a quartic character was held fixed by varying a coefficient with the field. Here the curves are kept fixed. For example $b_2=-18$, whereas the second reading with the new coefficient is $80$.
+\pg{45\quad Why these two readings are physical probabilities}
+In an ideal register of $p=41$ orthogonal labels take equal input amplitudes, apply $|x\rangle\mapsto e_p(ax^4)|x\rangle$ and then a unitary Fourier transform. Here $e_p(t)=\exp(2\pi i t/p)$ and $S(a)=\sum_x e_p(ax^4)$. The zero-frequency probability is $|S(a)|^2/p^2$.
+
+With the two coefficients $a$ and $aD'$ controlled by an equal-amplitude auxiliary bit, measure this bit in the plus/minus basis. The difference of joint probabilities with frequency zero is
+\[
+      \frac{|S(a)+S(aD')|^2-|S(a)-S(aD')|^2}{4p^2}
+      =\frac{\operatorname{Re}(S(a)\overline{S(aD')})}{p^2}.
+\]
+Write $I_{D'}$ for the mean of this difference over $a=37,5$. The case $D'=1$ simply gives the mean of the ordinary probabilities. In the earlier \tref{spectrum/phases.pdf\#page=4}{symmetric branch calculation} $37\equiv27+7\cdot19$ was the quartic coefficient, and $5\equiv37\cdot3^2$ is the second setting obtained with the nonsquare $3$.
+
+\tagline{Two exact histograms}
+Pool both settings and count $a(x^4-D'y^4)$ over all ordered pairs. The last two columns give multiplicity per nonzero bin.
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$D'$&zero&square&nonsquare\\\midrule
+1&322&56&96\\
+3&2&68&100\\\bottomrule
+\end{tabular}
+\end{center}
+The first entry $322=2(41+3\cdot40)$ is precisely the collision count of page 10, doubled for the two settings.
+\pg{46\quad The measured trace pair}
+The additive character sums over the squares and nonsquares are $(-1+\sqrt{41})/2$ and $(-1-\sqrt{41})/2$. This is the quadratic Gauss sum with positive square root. Therefore an entry $(z,s,n)$ in the preceding table gives
+\[
+              41^2 I_{D'}=\frac{2z-s-n}{4}+\frac{s-n}{4}\sqrt{41}.
+\]
+In particular one obtains exactly
+\[
+ \boxed{\begin{aligned}
+        41^2 I_1 &=123-\big(42-\#C_1\big)\sqrt{41},\\
+        41^2 I_3 &=-41-\left(42-\frac{\#C_1+\#C_d}{2}\right)\sqrt{41}.
+ \end{aligned}}
+\]
+These equalities follow from the two finite enumerations alone. They reproduce the readings in the \tref{spectrum/phases.pdf\#page=44}{earlier Fourier calculation}. With the same convention for orientation, the two traces give
+\[
+                   (a-ib)/2=5-4i,\qquad |5-4i|^2=41 .
+\]
+Reversing the convention conjugates the displayed Gaussian integer. The two measured real numbers alone do not fix a convention for a complex square root of $-1$.
+
+\boxline{The phase difference in one register identifies the three off-diagonal directions. The interference of two arms with a relative coefficient of three recovers the second trace. The experiment was evaluated by exact summation. There is no claim that a thirteen-spin spectrum has been measured.}
+\pg{47\quad A unitary realization on the 36 points}
+For the three free orbits choose one origin $P_b$ in each, for instance the representatives on page 9. With $\xi=\exp(2\pi i/12)$, let the permutation $U$ send the basis ket of $P$ to the ket of $\gamma P$. An orthonormal eigenbasis is
+\[
+      |b,k\rangle=\frac1{\sqrt{12}}\sum_{\ell=0}^{11}
+                  \xi^{-k\ell}|\gamma^\ell P_b\rangle,\quad
+      U|b,k\rangle=\xi^k|b,k\rangle .
+\]
+Orthogonality on each orbit is exactly the sum of the twelfth roots of unity. A change of origin multiplies each vector by a phase.
+
+The characters of $\gamma^*$ on $\omega_0,\omega_1,\omega_2$ are $\xi^{11},\xi^9,\xi^7$, with matching choices of $i,\zeta$. For each $b$ retain these three frequencies. There is a unitary intertwiner taking the normalized differentials in that order to the three kets. In particular
+\[
+         -U-U^\dagger
+          \quad\text{has eigenvalues}\quad -\sqrt3,\ 0,\ \sqrt3
+\]
+on that subspace, matching the operator $M$ of page 17. The pair $k=11,7$ gives the two modes used for $A$. The cube action is $U^4$ and its three characters are all distinct.
+
+\boxline{Each orbit carries a copy of the same representation. Keeping three frequencies is an explicit choice of subspace in a permutation model. This representation comparison does not equate finite-field coordinates with complex probability amplitudes.}
+\pg{48\quad Orthogonality as a measurement}
+The projections for the permutation register are
+\[
+          \Pi_k=\frac1{12}\sum_{\ell=0}^{11}\xi^{-k\ell}U^\ell.
+\]
+They satisfy $\Pi_j\Pi_k=\mathbf1_{j=k}\Pi_k$ and $\sum_k\Pi_k=I$. The phase register on page 45 and this orbit register have different dimensions. The connection is the label of an off-diagonal collision, which is constant on each orbit of the second register.
+
+\tagline{An exact three-dimensional extraction}
+Use the normalized state $|h\rangle=(|b,11\rangle+|b,9\rangle+|b,7\rangle)/\sqrt3$ at any one label. Then
+\[
+               \langle h|U^{4j}|h\rangle=\mathbf1_{3\mid j}.
+\]
+The three states $|h\rangle,U^4|h\rangle,U^8|h\rangle$ form an orthonormal basis. In the two nontrivial modes take
+\[
+        |\pm\rangle=(|b,11\rangle\pm |b,7\rangle)/\sqrt2 .
+\]
+Measuring in this basis after applying $U^4$ to $|+\rangle$ gives probabilities $1/4,3/4$. This independently realizes the page 16 calculation. It also exhibits the role of the basis. In the character basis the action is diagonal and each population stays fixed.
+
+\tagline{What this use of a Hamiltonian entails}
+The Hermitian sum $-U-U^\dagger$ is the hopping Hamiltonian on three disjoint cycles of length twelve with unit hopping strength. The two-mode evolution is obtained by restricting and rescaling it. None of these constructions requires the interaction graph of the original signed spins to be a union of cycles.
+\newpage\chapnav{8}{08   Provenance and checks}%
+\hd{49\quad The exceptional Fourier coefficient}
+The question about $m_{41}=2$ in the \tref{finite/thirteenth/trace.md}{level-one trace} concerns a multiplier for a subsequence of Fourier coefficients. Put $\Theta=q\,d/dq$. For the level-one invariant $j=q^{-1}+744+196884q+\cdots$ write
+\[
+      V=-\Theta\log(j-1728)=1+\sum_{n>0}v_n q^n.
+\]
+Taking the first terms gives
+\[
+       v_1=984=24\cdot41=192\tr A,\qquad
+       v_2=574488\equiv37\bmod41.
+\]
+The integer product expansion $q(j-1728)=\prod_{\ell\ge1}(1-q^\ell)^{c_\ell}$ follows by killing coefficients in order. Thus $v_n=\sum_{\ell\mid n}\ell c_\ell$ and $v_{mp^a}\equiv v_m\bmod p$. For primes above three the first subsequence has a unit denominator except at 41. Taking the multiplier two restores the unit there.
+
+\tagline{Three equivalent tests for a prime}
+For $p\nmid6d$ these conditions all single out $p=41$:
+\begin{itemize}
+\item $v_1\equiv0\bmod p$.
+\item The symmetric order-twelve action of page 18 reduces to $A$ on the indicated pair for a suitable choice of place.
+\item The rational image in Theorem 1 equals the three geometric roots.
+\end{itemize}
+The first two share a trace calculation. The last uses the global bound and the chosen scale. Logical equivalence of these tests gives no causality assertion about the Fourier denominator.
+\pg{50\quad Reproducing the computations}
+The five programs use only the Python standard library. Use Python 3.10 or later, with assertions turned on. The text files with the same stems give the complete expected output. The source directory is \file{core/finite/cube}.
+
+\tagline{\file{matrix.py} and \file{minima.py}}
+The former checks the metric, the congruences, twenty steps of the simple-root lift and the reduced forms of discriminant $-1443$. The latter independently minimizes the norm using the two-dimensional lattice with basis
+\[
+ (2m,0),\qquad (u+m((1-u)\bmod2),1),\quad m=41^n .
+\]
+It contains exactly the pairs $a\equiv b\bmod2,\ a\equiv ub\bmod m$. Its quadratic form is $a^2+1443b^2$. The subtract-and-swap reduction ends with vectors $v,w$ satisfying $\|v\|\le\|w\|$ and $2|\langle v,w\rangle|\le\|v\|^2$. For integers $a,b$, the squared length of $av+bw$ is then at least $(a^2-|ab|+b^2)\|v\|^2$. Hence $v$ is shortest. These tests extend through $n=256$.
+
+\tagline{\file{orbits.py} and \file{counts.py}}
+The first enumerates the complete remaining fields of page 9 and prints the three orbits of $\gamma$. The second compares the two independent formulas for point counts through prime 1000, checks the cubic quotient over 41 and counts every pair in the phase histograms.
+
+\tagline{\file{gluing.py}}
+This script checks the product rotation, all compressed reductions modulo two, sixteen possible pairs of matrices on three-torsion, and the extension-field trace tests through degree 256.
+\pg{51\quad Mathematical context}
+\tagline{Prior work on related curves}
+\reference{https://doi.org/10.1016/j.ffa.2009.02.002}{T. Kodama, J. Top and T. Washio, Maximal hyperelliptic curves of genus three, Finite Fields and Their Applications (2009), especially Section 4.}
+Their treatment includes the related model $Y^2=z^7+z$. The sign, the descent and the field of definition matter in comparing rational factors. A change of variables over an algebraic closure alone cannot decide the product questions here.
+
+\tagline{Background used in the proofs}
+\reference{https://www.math.canterbury.ac.nz/~f.voloch/Pdfs/algff.pdf\#page=19}{The Hasse--Weil estimate for a smooth projective curve, used on page 8.}
+\reference{https://jmilne.org/math/CourseNotes/AV.pdf}{J. S. Milne, Abelian Varieties, including Chapter III on Jacobians, the Albanese property, duality and correspondences.}
+\reference{https://www.math.ru.nl/~bmoonen/BookAV/PolWp.pdf}{B. Moonen, Polarizations and Weil pairings, Chapter XI of the notes on abelian varieties.}
+\reference{https://www.math.uni-hamburg.de/personen/charlton/teaching/primes_17/primes.pdf\#page=36}{Reduction of positive definite binary quadratic forms and ideal classes, Chapter 5.}
+
+\tagline{Relations within the research series}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/b9062f1c5b1a1914d4363d3e79aa81889c8354ec/research/fiber-rectangle/negative-cycles/ORIGINS.md}{Research questions and attribution in the project archive.}
+See the \tref{finite/tenth/bridge.md}{square-lattice identity}, the \tref{finite/sixteenth/README.md}{determinant model}, \Prev{25}{the first-digit cube} and the \tref{spectrum/phases.pdf\#page=44}{quartic phase measurements}. The point test and product arguments here can be checked independently of the general asymptotic claims of the earlier notes.
+\pg{52\quad Which question is answered?}
+\tagline{One rational matrix, several fields}
+The square of the centered matrix picks the real quadratic field $\Q(\sqrt{481})$. The marked cube supplies $\sqrt{-3}$. Their product determines the quadratic character of the order-three generator on the twist. The integral gluing calculation gives a second reason for exactly that field $K$. Adding the action of the square-lattice automorphism produces the real action over $\Q(\sqrt{1443})$.
+
+\begin{center}
+\small
+\begin{tabular}{ll}\toprule
+Quantity & role of 41\\\midrule
+$192\tr A$ & first positive Fourier coefficient\\
+$\prm\subset\oo_K$ & order four in the ideal class group\\
+$C_d(\F_{41})$ & three free orbits of length twelve\\
+$J$ over $\F_{41^e}$ & product of elliptic curves exactly at $4\mid e$\\
+$M\bmod41$ & original matrix on the chosen pair\\\bottomrule
+\end{tabular}
+\end{center}
+
+The order four of the ideal class and the degree-four splitting over a finite field have separate proofs. We have not inferred one from the other. The CM field of the elliptic factors remains $\Q(i)$. A field defining an automorphism of the cover need not be the CM field of its elliptic quotients.
+
+\tagline{Limits}
+The analysis is specific to the marked lift, the depth-three matrix and the given coordinate. It yields neither a general nonvanishing theorem for the single repeated bracket nor an infinitude theorem for good primes. The spin and hopping operators on pages 16 and 47 are auxiliary systems. The finite probabilities are theoretical predictions in the models specified here.
+
+\boxline{Research draft by Yuta Shibahara and AI. The original questions are due to Yuta Shibahara. The proofs have not undergone peer review or Lean formalization.}
+\end{document}

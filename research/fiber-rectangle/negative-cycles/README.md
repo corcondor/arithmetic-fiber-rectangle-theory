@@ -4,6 +4,12 @@
 
 **何が見え、何が消えるか。** 各辺に正負を付け、単純閉路をその符号積で二つに分けます。負の本数を長さ別に並べると、どの長さの成分も独立に取り出せます。一方、異なる配置で全成分が一致することもあります。一つの頂点や辺を通る本数、二つの閉路が共有する頂点、摂動係数を使って、どこで違いが現れるかを調べました。
 
+## 三つの軌道から 41 を判定する
+
+[日本語解説](core/finite/cube/README.md) ｜ [英文証明 52 頁](core/finite/cube/cube.pdf) ｜ [三つの軌道](core/finite/cube/orbits.txt)
+
+第 XVI 稿の三次行列から $481$ を固定すると、種数 3 の曲線上の座標が四次位相の三方向をちょうど尽くす有限体は $\mathbb F_{41}$ だけです。尺度を自由に選ぶと 17 も加わります。曲面が楕円曲線の積になる最小の体は $\mathbb Q(\sqrt{-1443})$ です。
+
 ## 同じ反復括弧から二つの揺らぎを読む
 
 [日本語解説](core/finite/fluctuations/README.md) ｜ [英文証明 36 頁](core/finite/fluctuations/fluctuations.pdf) ｜ [行列式の検算](core/finite/fluctuations/matrix.txt)
