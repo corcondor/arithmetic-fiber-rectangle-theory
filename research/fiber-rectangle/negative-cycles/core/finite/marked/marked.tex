@@ -1,0 +1,1302 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Four curves and one visible bit}
+\newcommand{\longtitle}{Four curves and one visible bit at 41}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={Four curves and one visible bit at 41},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}PRIME DEPTHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.16}
+\AtBeginDocument{\fontsize{12.8}{16.1}\selectfont}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Lmb}{\Lambda}
+\newcommand{\vp}{\nu_p}
+\newcommand{\dlog}{\,d\log}
+\newcommand{\teich}[1]{[#1]}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\ffp}{\F_p}
+\newcommand{\lbar}{\overline L}
+\newcommand{\tht}{\theta}
+\newcommand{\al}{\alpha}
+\newcommand{\sg}{\sigma}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\ffrac}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\argg}{\mathcal R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\prm}{\mathfrak p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\hl}[1]{\textcolor{jade}{\textbf{#1}}}
+\newcommand{\ul}[1]{\underline{#1}}
+\newcommand{\pt}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\eql}[1]{\quad\mathrm{(#1)}}
+\newcommand{\vfive}{\nu_5}
+\newcommand{\bm}{\mathbf b}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\op}{\mathsf P}
+\newcommand{\Del}{\mathcal N}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\FF}{\mathbb F_5}
+\newcommand{\ZZ}{\mathbb Z_5}
+\newcommand{\QQ}{\mathbb Q_5}
+\newcommand{\degm}{\mathfrak d}
+\newcommand{\RK}{30}
+\newcommand{\RP}{31}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sn}{s}
+\newcommand{\fr}{\mathcal F}
+\newcommand{\n}{\nu}
+\newcommand{\bmt}{\mathsf W}
+\newcommand{\tvl}{\mathcal V}
+\newcommand{\COV}{\begin{pmatrix}3/8&1/4\\1/4&1/4\end{pmatrix}}
+\newcommand{\Prev}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/80213fb4bc77914cd584d0e88d0ad1d6839d8198/research/fiber-rectangle/negative-cycles/core/finite/cusp/cusp.pdf\#page=#1}{#2}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\bas}{\boldsymbol{\omega}}
+\newcommand{\Hdg}{\mathsf H}
+\newcommand{\Pry}{\mathcal P}
+\newcommand{\four}{\mathsf U}
+\newcommand{\GP}{\mathsf G}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Cx}{\mathbb C}
+\newcommand{\frc}[1]{\mathfrak{#1}}
+\newcommand{\co}{\mathrel{:=}}
+\newcommand{\tref}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/80213fb4bc77914cd584d0e88d0ad1d6839d8198/research/fiber-rectangle/negative-cycles/core/#1}{#2}}
+\newcommand{\Zer}{\mathcal Z}
+\newcommand{\ru}{\mathfrak m}
+\newcommand{\ph}{\varphi}
+\newcommand{\Hd}{\mathcal H}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\SE}{\mathsf E}
+\newcommand{\bkr}[1]{\left(#1\right)}
+\newcommand{\old}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/80213fb4bc77914cd584d0e88d0ad1d6839d8198/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\ncv}[1]{\Prev{#1}{Cusp, p.\,#1}}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Frob}{\mathsf F}
+\newcommand{\ssg}{\mathsf S}
+\newcommand{\vpole}{\lambda}
+\newcommand{\Detp}{\Delta_p}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\fg}{\mathsf L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\Vect}{\mathcal V}
+\newcommand{\bx}[1]{\old{branches/branches.pdf\#page=#1}{Six poles, p.\,#1}}
+\newcommand{\cl}{\operatorname{Cl}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\red}{\operatorname{red}}
+\newcommand{\Mlat}{\mathcal M}
+\newcommand{\ptwo}{\mathfrak r}
+\newcommand{\pirel}{\varpi}
+\newcommand{\om}{\Omega}
+\newcommand{\ddif}{\partial}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\by}[1]{\old{trace41/trace41.pdf\#page=#1}{Three CM orders, p.\,#1}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\ta}{\tau}
+\newcommand{\kkp}{\mathbb Z_{41}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\LLL}{\mathcal S}
+\newcommand{\Ui}{\mathcal U}
+\newcommand{\Om}{\Omega}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\frobp}{\pi}
+\newcommand{\pK}{\varpi}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\rrat}{\mathsf r}
+\newcommand{\vvv}{\mathsf v}
+\newcommand{\Un}{\mathsf U}
+\newcommand{\leg}[1]{\left(\frac{#1}{41}\right)}
+\newcommand{\epsm}{\mathsf e}
+\newcommand{\narrow}[1]{\begingroup\small #1\par\endgroup}
+\begin{document}
+
+\chapnav{1}{01   The question and the answer}%
+\intro{Can one read an elliptic curve from a coefficient of the original bracket? At prime depths, every fixed number of base-41 digits has the same limiting law on four different curves. One bit of a finer marking changes the law. We compute how much it changes.}
+{\sffamily\small\color{dimc}Original research questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+\hd{1\quad Four prime sets}
+For each $j=32,28,0,3$ let $\LL_j$ be the odd primes that occur as degrees of endomorphisms on the indicated model over $\F_{41}$ which reverse Frobenius and act as the identity on two-torsion. The models and the two integral quadratic forms for this test are specified on page 4.
+
+\begin{theorem}
+The four sets are disjoint, each of natural density $1/16$ among the primes. Their union is given by
+\[
+                   \ell\equiv3\bmod4,\qquad \leg{\ell}=-1 .
+\]
+In each set the integers $L_\ell$ of the single bracket have the same limiting distribution $\mu$ on $\kkp$. Its atom at zero has mass $1/10$. The remaining mass is absolutely continuous and supported on units.
+\end{theorem}
+A residue tending to zero at all fixed precisions need never vanish as an integer. In fact at most two primes in the union can be integer zeros.
+
+\boxline{A lift of a nonrational two-torsion point to a line of order four detects a difference between primes $3$ and $7$ modulo eight. Specifying the image of that line to any higher power of two introduces no further change in this limiting law.}
+\pg{2\quad What is measured?}
+We take $\ell$ uniformly among the primes in the specified set up to $X$ and let $X$ tend to infinity first. A measurement of $k$ digits returns $L_\ell\bmod41^k$. In the resulting probability model let $Y,Y'$ be independent with law $\mu$.
+
+\begin{theorem}
+For every $k\ge3$,
+\[
+  \boxed{\quad\Pr(Y\equiv Y'\bmod41^k)
+                    =\frac1{100}+\frac{527+352k}{640\cdot41^k}.\quad}
+\]
+The topological support of $\mu$ has normalized Haar volume
+$89825/141204$ in $\kkp$.
+\end{theorem}
+
+\hd{How much about the line can be inferred?}
+Suppose the curve is known. There are two equiprobable possibilities at order four. The chosen line stays fixed or it goes to the other lift of its point. The best success rate from one observation of $L_\ell$, taking the limit of finer precisions after the prime limit, is
+\[
+                            \boxed{\frac{86593}{137760}} .
+\]
+We give the exact answer at every finite precision as well. With four equiprobable curves and no auxiliary information, the best success rate for the curve itself stays $1/4$.
+
+\hd{The original physical question}
+In the normalization of the \old{eighteenth/cross.md}{two crossing levels}, a chosen motivic lift of the finite-size coefficient pairs with
+$G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ to give $-16m\,m!L_m/(m+1)$ at $4m+2$ rows. We study the integer after removing this factor. Neither the raw gap nor a real multizeta value is reduced modulo 41.
+\pg{3\quad Two paths to the distribution}
+\begin{center}
+\begin{tikzpicture}[every node/.style={align=center,font=\sffamily\small,text=ink},
+box/.style={draw=jade,rounded corners=3pt,fill=pale,minimum height=1.33cm,text width=5.6cm},
+arr/.style={->,draw=dimc,thick}]
+\node[box] (a) at (-3.16,0) {A degree and a mark\\on an elliptic curve};
+\node[box] (b) at (3.16,0) {The integer $L_m$\\from the formal dynamics};
+\node[box] (c) at (-3.16,-1.97) {A ring class\\and a norm condition};
+\node[box] (d) at (3.16,-1.97) {An analytic function on\\each regular progression};
+\node[box,text width=11.92cm] (e) at (0,-3.94) {A prime limit with 160 equally likely choices\\16 tend to zero, 8 give a uniform ball, 136 give translated squares};
+\node[box,text width=11.92cm] (f) at (0,-5.91) {The Fourier amplitudes, collision probabilities\\and optimal decision with one observation};
+\draw[arr] (a)--(c);\draw[arr] (b)--(d);
+\draw[arr] (c.south)--(c.south|-e.north);
+\draw[arr] (d.south)--(d.south|-e.north);
+\draw[arr] (e)--(f);
+\end{tikzpicture}
+\end{center}
+\begin{tabular}{@{}ll@{}}
+\pt{2}{4--8}&The four prime sets and the ring of conductor two\\
+\pt{3}{9--16}&The signed cycle, theta series and a two-state system\\
+\pt{4}{17--24}&Lifts of lines, ring classes and prime distributions\\
+\pt{5}{25--33}&A normal form over the whole 41-adic ball\\
+\pt{6}{34--36}&The two residues which tend to zero\\
+\pt{7}{37--42}&Support, Fourier amplitudes and collisions\\
+\pt{8}{43--46}&The bit, optimal inference and the four curve states\\
+\pt{9}{47 onward}&Verification, references and scope
+\end{tabular}
+
+The two-state system on pages 14--16 comes from averaging over primes. The amplitudes on pages 40 and 46 come from a diagonal phase experiment. We define both independently of spin dynamics.
+\newpage\chapnav{2}{02   The four marked prime sets}%
+\hd{4\quad The two integral lattices}
+Use $Y^2=4X^3+AX+B$ over $\F_{41}$, write $\pi$ for Frobenius, and take geometric endomorphisms. The degree on
+\[
+            \Mlat(E)=\{z\in\End(E):z\pi=-\pi z\}
+\]
+is a positive integral binary form. A mark on an odd degree $z$ means $z|_{E[2]}=1$, equivalently $(1+z)/2$ is integral. This $\pi$ is distinct from the circle constant $\pi_{\rm circ}$. In bases given in \by{9} through page 12 of that note, the data are
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$j$&$A$&$B$&$u$&mark for odd degree\\
+\midrule
+$32$&8&10&7&$b$ odd\\
+$28$&27&16&7&$b$ even\\
+$0$&0&37&3&$b$ even\\
+$3$&27&14&3&$b$ odd\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the same form is used twice,
+\[
+       Q_u(a,b)=ua^2+2ab+(42/u)b^2,\qquad
+                  uQ_u=(ua+b)^2+41b^2.
+\]
+Odd degree requires $a$ odd. These data give an elementary definition of the four sets even without endomorphism theory.
+
+\hd{Why allow twists?}
+All four models have trace zero. The quadratic twist negates Frobenius under a geometric identification, preserving the lattice and the mark. At $j=0$ the sixth powers in $\F_{41}^\times$ are exactly the squares, and twisting by a nonsquare changes the square class of $B$. Thus even there the two rational classes are covered. All later tests involving a line are made on the chosen model, transporting that line if a twist is used.
+\pg{5\quad The ideal class at conductor one}
+Write $\pK=\sqrt{-41}$, $K_0=\Q(\pK)$, $\oo=\zz[\pK]$. Its only units are $\pm1$. We use the ideals
+\[
+ I=(11,6+\pK),\quad J=(3,1+\pK),\quad
+                  K_7=(7,-1+\pK).
+\]
+Each is prime of the norm given by its first generator. As in \by{14}, the class group has order eight, generated by $I$. For clarity, the reduced forms of discriminant $-164$ are
+\[
+ (1,0,41),\ (2,2,21),\ (3,\pm2,14),\
+               (5,\pm4,9),\ (6,\pm2,7).
+\]
+They can be listed with $1\le A\le\sqrt{164/3}$ and $|B|\le A\le C$, using $B\ge0$ on equality. The only elements of norm $11^4$ are $\pm121$, as testing $0\le |y|\le18$ in $x^2+41y^2=11^4$ shows. Neither generates $I^4$.
+
+\hd{Four principal ideals}
+\[
+\begin{aligned}
+ I^8&=(14600+171\pK), & J^8&=(40-11\pK),\\
+ I K_7&=(6+\pK), & I^3\overline J&=(37+8\pK).
+\end{aligned}
+\]
+For each product check the norm on the right. At a split prime the designated factor divides the displayed generator and its conjugate prime does not. The norms then give the exponents. This also supplies a short way of checking the ideal arithmetic without computing a class polynomial.
+
+In the ordinary class group $[J]=[I]^3$ and $[\overline K_7]=[I]$. The latter identity will change when principal ideals must respect the mark.
+\pg{6\quad One more bit in the ideal class}
+For $a\ge1$ let $G_a$ be the group of fractional ideals prime to two modulo principal ideals whose generator is congruent to an odd rational integer modulo $2^a$ locally at two. This is the ring class group of conductor $2^a$. Only this ideal definition will be needed.
+
+\begin{lemma}
+There is an exact sequence
+\[
+  1\longrightarrow
+  \frac{(\oo/2^a\oo)^\times}{(\zz/2^a\zz)^\times}
+       \longrightarrow G_a\longrightarrow\cl(\oo)\longrightarrow1 .
+\]
+In particular $|G_a|=8\cdot2^a$.
+\end{lemma}
+\begin{proof}
+Send a unit residue to the class of its principal ideal. Its kernel consists of the scalar residues since all global units are rational. These principal ideals form exactly the kernel on passing to ordinary classes. All ordinary classes have representatives prime to two by page 5. The local units are $x+y\pK$ with $x+y$ odd. Counting them and dividing by the number of odd scalars gives $2^a$.
+\end{proof}
+
+\hd{At conductor two}
+Here the ring and ray conditions are identical. The two local units modulo two are $1,\pK$. From page 5 the class of $I^8$ in $G_1$ is the nontrivial kernel element. Therefore
+\[
+  G_1=\langle [I]\rangle\simeq\zz/16,\qquad
+       [J]=[I]^3,\quad [K_7]=[I]^7,\quad
+       [\overline K_7]=[I]^9 .
+\]
+Indeed $6+\pK$ is nontrivial locally and $37+8\pK$ is trivial. Conjugation negates exponents since a product with the conjugate is generated by a rational number. We use additive exponents modulo 16 from now on.
+\pg{7\quad From representations to marked ideals}
+Write $J_u=(u,1+\pK)$ for $u=3,7$. An integral pair representing $n$ by $Q_u$ gives the integral ideal
+\[
+         \mathfrak a=(ua+(1+\pK)b)J_u^{-1},\qquad
+                              \Nm\mathfrak a=n.
+\]
+Conversely the ideal gives a pair up to simultaneous sign whenever its class is the required one. Indeed $\mathfrak a J_u$ is then principal with generator in $J_u$. Its generators differ only by sign. For odd $n$ the residue of the generator is $1$ when $b$ is even and $\pK$ when $b$ is odd. Thus its class exponent is $0$ or $8$.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$j$&$u$&$b$& exponent of $\mathfrak a$& pair for primes\\
+\midrule
+$32$&7&odd&$8-9=-1$&$\pm1$\\
+$28$&7&even&$-9=7\bmod16$&$\pm7$\\
+$0$&3&even&$-3$&$\pm3$\\
+$3$&3&odd&$8-3=5$&$\pm5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a split prime the ideals above it are conjugate. Exactly one is in the prescribed class if the pair matches, since odd classes are distinct from their inverses. Hence a prime in the set has exactly one pair of marked elements $\{z,-z\}$.
+
+\hd{The two exceptional rational primes}
+The degree two is excluded. The prime 41 cannot occur because $Q_u(a,b)$ is $3\bmod4$ whenever it is odd. For $b$ even this follows at once, and for $b$ odd the cross term and last term are both $2\bmod4$. There is no extra prime from ramification.
+\pg{8\quad Natural density and the union}
+By the prime theorem for ray classes, prime ideals are equally distributed over $G_1$ in natural density. We use the number field version, with the natural-density qualification in \href{https://math.mit.edu/classes/18.785/2019fa/LectureNotes28.pdf\#page=8}{Sutherland, Remark 28.12}. Higher residue degrees contribute $O(\sqrt X)$ prime ideals of norm at most $X$. For an odd exponent $k$, a rational prime with pair $\{\pm k\}$ contributes exactly one ideal in class $k$. The total prime ideal count is asymptotic to the rational prime count by the prime ideal theorem. This gives $1/16$ for each pair.
+
+\hd{An elementary criterion for the union}
+For odd $\ell\ne41$, quadratic reciprocity gives
+\[
+                \left(\frac{-41}{\ell}\right)
+                         =(-1)^{(\ell-1)/2}\leg{\ell}.
+\]
+The norm of a principal ideal prime to two is $1\bmod4$ since $x+y$ is odd in $x^2+41y^2$ after removing odd denominators. Hence any ideal prime to two of class $[I]^k$ has norm $11^k\bmod4$. Among split primes the odd classes are exactly the ones $3\bmod4$. This proves the union and disjointness assertions on page 1.
+
+\hd{Small examples}
+The first primes in the four sets, computed directly with the quadratic forms, are
+\[
+\begin{array}{r|rrrrr}
+ j=32&11&67&167&191&199\\
+ j=28&7&179&211&311&331\\
+ j=0&3&71&151&227&263\\
+ j=3&19&47&79&239&347 .
+\end{array}
+\]
+These labels come from degree and action on two-torsion. The distinct test of extra congruence zeros at a prime does not enter the classification.
+\newpage\chapnav{3}{03   An eight-cycle and a Hadamard matrix}%
+\hd{9\quad The directed walk}
+Starting from $E_0$ of invariant 28, at every step quotient by the three rational points of order dividing three. Normalize the differential to one. We use the explicit maps of \by{18}. The eight curves, listed before returning to the very same equation, are
+\begin{center}
+\begin{tabular}{r|rrrrrrrr}
+$i$&0&1&2&3&4&5&6&7\\
+\midrule
+$A_i$&27&18&19&7&2&38&0&0\\
+$B_i$&16&38&28&23&9&22&1&14\\
+$j_i$&28&32&3&3&32&28&0&0\\
+$k_i$&7&1&11&5&15&9&3&13
+\end{tabular}
+\end{center}
+The last row is $7-6i\bmod16$. Its unordered pairs $\{\pm k_i\}$ give exactly the prime sets on page 7. We prove the directed rule below. The return $\Psi_8$ and Frobenius satisfy
+\[
+                        \Psi_8=-40-11\pi .
+\]
+
+\hd{A half-return}
+Let $\phi$ be the rational two-isogeny $E_0\to E_*=(8,10)$ with differential one. Let $\Phi_4$ be the first four steps. The scaling $X'=X/c^2,\ Y'=Y/c^3$ with $c=26$ identifies $E_4$ with $E_*$. Denote this isomorphism by $s$. Then
+\[
+          g=\widehat\phi\,s\,\Phi_4=11+\pi,\qquad
+                               g^2=-2\Psi_8 .
+\]
+Indeed $g=x+y\pi$, $x^2+41y^2=162$, and $x\equiv2c=11\bmod41$ by the differential. Thus $x=11$, $y=\pm1$. The rational three-torsion is killed, so $x+y\equiv0\bmod3$. Squaring proves the second identity.
+\pg{10\quad How a quotient moves the lattice}
+Give the rational space of anti-commuting elements its left $K_0$-action by $\pK z=\pi z$. This is a one-dimensional space over $K_0$ by \by{6}. In a fixed coordinate its integral lattice is a fractional $\oo$-ideal $\Lambda$. An element is represented by its coordinate $w\in\Lambda$.
+
+Let $\varphi:E\to E'$ be a rational isogeny of odd split prime degree $d\ne41$ with kernel the $\pi$-eigenline of eigenvalue $c$ in $E[d]$. Identify the target space with the source by $z'\mapsto\varphi^{-1}z'\varphi$. Write $\Lambda'$ for the target lattice in that coordinate and put
+\[
+               \prm=(d,\pK-c),\qquad c^2=-41\bmod d.
+\]
+\begin{lemma}
+\[
+      \Lambda\cap\Lambda'=\overline\prm\,\Lambda=\prm\,\Lambda',
+      \qquad \Lambda'=\overline\prm\,\prm^{-1}\Lambda.
+\]
+\end{lemma}
+\begin{proof}
+A source endomorphism descends exactly when it preserves the kernel. On $d$-torsion it interchanges the two eigenlines, so this condition says it kills the $c$ line. The map from $\Lambda/d\Lambda$ to the two-dimensional space of off-diagonal matrices is an isomorphism. It is injective because a map killing all $d$-torsion factors through $[d]$, with the quotient still anti-commuting. Both spaces have dimension two.
+
+Killing the $c$ line annihilates the output component of eigenvalue $-c$. This cuts out $\overline\prm\,\Lambda$ under the left action. The dual kernel has eigenvalue $-c$, and the same argument in reverse gives $\prm\,\Lambda'$. The identifications by the dual and by the inverse agree since a scalar cancels in conjugation.
+\end{proof}
+\pg{11\quad Why the step is six}
+To $w\in\Lambda$ of odd degree attach the class of $(w)\Lambda^{-1}$ in $G_1$. Its norm is the degree of the element. This was checked in the ideal coordinates on page 7 and is unaffected by scaling the coordinate or by conjugating it. At a fixed curve all marked $w$ give the same class. They agree modulo $2\Lambda$ because a map killing two-torsion is divisible by two.
+
+Call the resulting class exponent $k(E)$, with the orientation from actual Frobenius. An isogeny of odd degree preserves the local condition at two. For example, multiply the conjugate of a marked element by the degree to clear denominators. This gives another marked element, since the degree is odd. Therefore page 10 gives
+\[
+    [I]^{k(E')}=[I]^{k(E)}[\prm]^2 .
+\]
+For our quotient $d=3$, $c=1$, so $\prm=\overline J$ has exponent $-3$. This proves the step $-6$. Since $k(E_0)=\pm7$ and $k(E_1)=\pm1$, the starting exponent is 7. No sign choices are left.
+
+\hd{Two different symmetries}
+Let $S$ act on functions of the vertex by $(Sf)(i)=f(i+1)$ modulo eight. Then
+\[
+     k_{i+4}=k_i+8,\qquad k_{5-i}=-k_i\pmod{16}.
+\]
+The first shift reverses the mark within each pair of curves. The reflection represents conjugation. These two rules give a real two-dimensional space
+\[
+                V=\{f:f(i+4)=-f(i),\ f(5-i)=f(i)\}.
+\]
+We shall recover its operator $-(S+S^{-1})$ from an ordinary Hecke operator on Fourier series. The rule uses both directions of the cycle.
+\pg{12\quad The marked theta differences}
+Let $q=\exp(2\pi_{\rm circ}i\tau)$, $\Im\tau>0$. Define
+\[
+ U_k=\sum_{[\mathfrak a]=[I]^k}q^{\Nm\mathfrak a},\qquad
+                         D_k=U_k-U_{k+8},
+\]
+where integral nonzero ideals prime to two are used, in the group $G_1$. Conjugation gives $D_{-k}=D_k$ and $D_{k+8}=-D_k$. In particular $D_4=0$. Write $\Theta_{A,B,C}=\sum_{x,y\in\zz}q^{Ax^2+Bxy+Cy^2}$. Then
+\[
+\begin{aligned}
+ 2D_1&=\Theta_{11,-20,24}-\Theta_{7,4,24},\\
+ 2D_3&=\Theta_{3,4,56}-\Theta_{15,-52,56}.
+\end{aligned}
+\]
+Substitute $b=2y$ or $2y-x$ and $a=x$ in $Q_u$. The contributions of even $x$ cancel by reindexing $y$. For odd $x$ every ideal has exactly two generators in the count of page 7. This gives both the signs and the factor of two.
+
+\hd{The prime coefficients}
+\begin{center}
+\begin{tabular}{r|rrrr}
+$j$&$32$&$28$&$0$&$3$\\
+\midrule
+$[q^\ell]D_1$&1&$-1$&0&0\\
+$[q^\ell]D_3$&0&0&1&$-1$
+\end{tabular}
+\end{center}
+Other prime coefficients vanish. Composite coefficients need not follow the same rule. For instance both forms have a term at 15. The statements on distributions below are for prime depths only.
+
+The four positive binary forms above all have discriminant $-656$. The transition from $-164$ to $-656$ is the effect of imposing parity before taking the difference.
+\pg{13\quad Weight one and the cusps}
+Let $\zeta=\exp(2\pi_{\rm circ}i/16)$ and let $f_t$ be the ideal theta series of the character taking $[I]$ to $\zeta^t$. Orthogonality gives
+\[
+ D_k=\frac18\sum_{\substack{t\bmod16\\ t\ {\rm odd}}}
+                   \zeta^{-tk}f_t .
+\]
+By the \href{https://www.math.mcgill.ca/goren/GS/Thetas.pdf\#page=11}{Hecke theta theorem} these are modular of weight one on $\Gamma_0(656)$ with character $\chi_{-164}$, the Kronecker character. Indeed the modulus is $(2)$ of norm four, and the characters are trivial on odd rational generators.
+
+\hd{A direct proof of cuspidality for $D_1,D_3$}
+For each pair on page 12 the forms are isometric modulo every positive integer. At odd primes the two substitutions for $b$ are invertible. At two, on $Q_u$ use
+\[
+         (a,b)\longmapsto 41^{-1/2}(-a-(42/u)b,\ ua+b).
+\]
+This is multiplication by $\pK/\sqrt{41}$ in the ideal coordinate. A square root exists in $\zz_2$ since $41\equiv1\bmod8$. The map preserves the norm and carries $b$ even to $b\equiv a\bmod2$, bijectively between those sublattices. In their integral coordinates it is an isometry over $\zz_2$. Combine the local maps by the Chinese remainder theorem.
+
+At a rational $a/c$, split a theta sum by the vector modulo $c$. Multiplication by $y$ and passage to $\tau=a/c+iy$ as $y\downarrow0$ give equal Gaussian integrals divided by $c^2$ in each residue, times its phase. This is the two-dimensional Riemann sum, and the determinants agree. The finite phase sums coincide by the isometries. Thus the limit for the difference is zero, which kills its weight-one constant term at that cusp. At infinity the constants cancel directly.
+\pg{14\quad A Hecke operator from the cycle}
+For a split prime $d\nmid656$ choose a prime above it of exponent $e$ in $G_1$. The Hecke action in weight one is
+\[
+     [q^n]T_d f=[q^{dn}]f+[q^{n/d}]f,\qquad
+                 T_dD_k=D_{k+e}+D_{k-e}.
+\]
+The second coefficient means zero when $d\nmid n$. Indeed, ideals of norm $dn$ can be divided by either prime above $d$ when that prime divides the ideal. Those divisible by both are counted twice, giving the correction term at $n/d$. All displayed series have zero constant coefficient.
+
+For $d=3$ this gives
+\[
+ \begin{aligned}
+ T_3D_1&=D_2, & T_3D_3&=D_0-D_2,\\
+ T_3D_2&=D_1-D_3, & T_3D_0&=2D_3 .
+ \end{aligned}
+\]
+Consequently in the ordered basis $(D_1,D_3)$,
+\[
+   [T_3^2]=\mat{1}{-1}{-1}{3},\qquad
+   \boxed{\quad\HH=\frac{2I-T_3^2}{\sqrt2}
+                =\frac1{\sqrt2}\mat{1}{1}{1}{-1}.\quad}
+\]
+The space is invariant under the square, although $T_3$ itself leaves it. On this space
+\[
+            T_3^4-4T_3^2+2I=0,\qquad
+            T_3^2+T_{11}^2=4I .
+\]
+Also $T_7=-T_{11}$ on these differences since $7=8-1$ in the exponent group. These statements concern Hecke operators on the full series, including composite indices.
+\pg{15\quad The metric is fixed by the prime average}
+For $f,g$ in the complex span of $D_1,D_3$ put
+\[
+ \langle f,g\rangle_{\rm pr}=
+   \lim_{X\to\infty}\frac8{\pi_{\rm pr}(X)}
+          \sum_{\ell\le X,\ \ell\ {\rm prime}}
+              \overline{[q^\ell]f}\,[q^\ell]g ,
+\]
+where $\pi_{\rm pr}$ counts rational primes. The support table on page 12 and the densities on page 8 give the identity Gram matrix. In particular $\HH$ is the Hadamard matrix in a basis which is already orthonormal for this metric.
+
+On the eight-cycle send $D_1,D_3$ to the two rows of prime coefficients evaluated at $j_i$,
+\[
+ \begin{aligned}
+   d_1&=(-1,1,0,0,1,-1,0,0),\\
+   d_3&=(0,0,-1,-1,0,0,1,1).
+ \end{aligned}
+\]
+These form a basis of $V$ with Gram matrix $I$ for $\frac14\sum_{i=0}^7\overline{f(i)}g(i)$. By the step $-6$, or by direct addition,
+\[
+   -(S+S^{-1})(d_1,d_3)=(d_1,d_3)\mat{1}{1}{1}{-1}.
+\]
+Thus the identification is an isometry intertwining the normalized negative adjacency and $\HH$. The second power of the Hecke operator records one step of the curve walk because the ideal acts twice on the anti-commuting lattice.
+
+\hd{A two-mode evolution}
+With Planck's constant and the energy scale set to one, use $\HH$ as Hamiltonian. Since $\HH^2=I$, a state initially in mode $D_1$ is found in $D_3$ with probability $\frac12\sin^2 t$. At $t=\pi_{\rm circ}/2$ the unitary is $-i\HH$. This dynamics is defined by the walk itself.
+\pg{16\quad Which primes give this mixing angle?}
+For a split prime of odd exponent $e$ in $G_1$ form
+\[
+                       H_d=(2I-T_d^2)/\sqrt2 .
+\]
+The doubled exponent is $\pm6$ or $\pm2$. The shift sum for $\pm2$ is the negative of that for $\pm6$ because $D_{k+8}=-D_k$. Thus
+\[
+             H_d=\begin{cases}
+                 \HH&d\in\LL_0\cup\LL_3,\\
+                 -\HH&d\in\LL_{32}\cup\LL_{28}.
+             \end{cases}
+\]
+Every prime in the four sets therefore gives the same transition probability in this experiment. The sign is visible in an interference measurement with a common phase reference. When the exponent is even, the doubled shift is $0,4$ or $8$ up to sign. The corresponding sum is $2I,0,-2I$ and produces no mixing.
+
+\hd{What is lost when the mark is forgotten?}
+Let $\psi$ be the ordinary class character taking $I$ to $\exp(2\pi_{\rm circ}i/8)$ and let $f_\psi,f_{\psi^3}$ now include all integral ideals. Then
+\[
+       \Theta_{7,2,6}-\Theta_{3,2,14}
+                         =\frac{f_\psi-f_{\psi^3}}{\sqrt2}.
+\]
+In fact the ordinary classes of the ideals on page 7 are $\pm1$ and $\pm3$ up to orientation. Counting generators supplies the factor two. Pairing opposite exponents in $f_\psi-f_{\psi^3}$ yields $2\sqrt2$ on the first class series and $-2\sqrt2$ on the other. The even terms in the exponent group cancel.
+
+The unmarked difference recognizes the two pairs, which explains exactly the sign classification of $H_d$. Its level from the theta construction is 164. Distinguishing the members within a pair required level 656 in our construction.
+\newpage\chapnav{4}{04   Lifting a line}%
+\hd{17\quad The eight-step walk lifts to sixteen steps}
+On each $E_i$ choose one of the two nonrational points of order two and transport it along the degree-three maps. At the eighth step the curve returns. The point is acted on by $-40-11\pi$, hence by $\pi$ on two-torsion. This exchanges the two choices. Thus all sixteen marked curves form one cycle.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\sffamily\small,align=center},
+arr/.style={draw=dimc,thick,->,shorten >=3pt,shorten <=3pt}]
+\foreach \i/\jj in {0/28,1/32,2/3,3/3,4/32,5/28,6/0,7/0}{
+ \node[ink] at (1.47*\i,0.78) {$j=\jj$};
+ \node[draw=jade,fill=pale,circle,inner sep=2.3pt,minimum size=.72cm] (a\i) at (1.47*\i,0) {$\i$};
+ \node[draw=jade,fill=pale,circle,inner sep=2.3pt,minimum size=.72cm] (b\i) at (1.47*\i,-2) {\pgfmathparse{int(\i+8)}\pgfmathresult};
+}
+\foreach \i/\k in {0/1,1/2,2/3,3/4,4/5,5/6,6/7}{
+ \draw[arr] (a\i)--(a\k);\draw[arr] (b\i)--(b\k);}
+\draw[arr,draw=rust] (a7.east) .. controls +(1.3,0) and +(1.6,0) .. (5.15,-.83)
+ .. controls +(-1.6,0) and +(-1.5,0) .. (b0.west);
+\draw[arr,draw=jade] (b7.east) .. controls +(1.3,0) and +(1.6,0) .. (5.15,-1.17)
+ .. controls +(-1.6,0) and +(-1.5,0) .. (a0.west);
+\end{tikzpicture}
+\end{center}
+For example on $E_0$ the two abscissas are $19\pm4\Omega$, $\Omega^2=3$. The first step takes $19+4\Omega$ to $16-3\Omega$. The table in \file{lift.txt} follows both points on all eight equations.
+
+\hd{Two uses of the number sixteen}
+Indexing step $i$ by $-3i\bmod16$ identifies this directed cycle with translation by $[\overline J]$ on $G_1$. The lattice class at the same step has exponent $7+2(-3i)$. The point remembers the second circuit. The lattice exponent has already returned after eight steps.
+
+Below, a line of order $2^a$ means a cyclic subgroup of geometric $2^a$-torsion whose subgroup of order two is one of the nonrational points together with the origin.
+\pg{18\quad Coordinates on the lifted points}
+Fix $E$ and a compatible choice of generators $v$ lifting a nonrational point of order two. At each level $v,\pi v$ give a basis of $E[2^a]$ over $\zz/2^a$ because their reductions modulo two are independent. We use the coordinate
+\[
+        \oo/2^a\oo \longrightarrow E[2^a],\qquad
+                   x+y\pK\longmapsto xv+y\pi v .
+\]
+Those points reducing to either nonrational one correspond exactly to units. The admissible lines form a torsor under
+\[
+                  B_a=(\oo/2^a\oo)^\times/(\zz/2^a)^\times .
+\]
+The class $[u]$ denotes the line generated by $uv$. There are $2^a$ choices, half reducing to each of the two points.
+
+\hd{Evaluation of the anti-commuting lattice}
+For $z\in\Mlat(E)$ put $zv=t_zv$. By anti-commutation,
+\[
+                  z(uv)=t_z\overline u v,\qquad
+                      t_z\overline t_z\equiv-Q(z)\bmod 2^a.
+\]
+The norm equality uses $z^2=-Q(z)$, since these elements have trace zero. It holds exactly in $\oo\otimes\zz_2$ on passing to the compatible limit. The map
+\[
+                 \Mlat(E)/2^a\Mlat(E)\longrightarrow\oo/2^a\oo,
+                       \qquad z\longmapsto t_z
+\]
+is an isomorphism of left modules. Its kernel is zero, because killing $v$ also kills $\pi v$, and division by $[2^a]$ preserves anti-commutation. The orders of the two groups agree.
+
+In the projective unit group conjugation is inversion. For odd degree, the induced action on lines is therefore $[u]\mapsto[t_z][u]^{-1}$. Fixing two-torsion is precisely $t_z\equiv1\bmod2$.
+\pg{19\quad The first lift decides fixed lines}
+For all $a\ge1$,
+\[
+ B_a=\langle[\pK]\rangle\times\langle[1+2\pK]\rangle
+                   \simeq C_2\times C_{2^{a-1}} .
+\]
+Indeed a unit reducing to one has an odd real coordinate and can be written projectively as $1+b\pK$ with $b$ even. There are $2^{a-1}$ such classes. In $(1+2\pK)^{2^k}$ the real coefficient is odd and the imaginary coefficient has 2-adic valuation $k+1$, by squaring. Multiplication by $\pK$ gives the other half.
+
+\begin{theorem}
+Suppose $z$ is marked of prime degree $\ell$. For $a\ge2$ there are exactly four fixed lines if $\ell\equiv7\bmod8$ and none if $\ell\equiv3\bmod8$. In the first case all lines are fixed modulo four. In the second case each pair of lifts modulo four is exchanged.
+\end{theorem}
+\begin{proof}
+Write $t_z=x+y\pK$ with $x$ odd and $y$ even. The exact norm on page 18 gives
+\[
+ -\ell=x^2+41y^2\equiv
+       \begin{cases}1&y\equiv0\bmod4,\\5&y\equiv2\bmod4\end{cases}
+                         \pmod8 .
+\]
+A line is fixed just when $[u]^2=[t_z]$. In $B_a$ the squares are the classes of $1+b\pK$ with $4\mid b$, each with four square roots. This proves the count and the action modulo four.
+\end{proof}
+The number four need not count compatible infinite lifts. In the inverse limit the square map has kernel of size two. In the first case exactly two compatible fixed lines persist through all levels.
+\pg{20\quad The class for a prescribed image}
+Fix a source line $M$ of order $2^a$ and a target $M'$ reducing to the same point. In the coordinates based on a generator of $M$, write $M'=[t]$ with $t\equiv1\bmod2$. A marked degree $\ell$ maps $M$ to $M'$ exactly when $[t_z]=[t]$.
+
+\begin{lemma}
+This event is a pair of inverse classes in $G_a$. Each pair corresponds to a set of rational primes of natural density $1/(8\cdot2^a)$. For a fixed $M$ the $2^{a-1}$ possible targets give a disjoint partition of $\LL_j$.
+\end{lemma}
+\begin{proof}
+Use the fractional ideal $\Lambda$ of page 10. By page 18 choose $w_0\in\Lambda$ with $t_{w_0}=t$ modulo $2^a$. This element has odd norm as a lattice vector. The class to prescribe is
+\[
+                            [(w_0)\Lambda^{-1}]\in G_a .
+\]
+Indeed $w_0$ generates $\Lambda$ locally at two. The evaluation map on page 18 is linear for left multiplication, so any other $w$ with the prescribed projective image has $w/w_0$ a scalar unit modulo $2^a$. The converse follows by multiplying an ideal of the prescribed class by $\Lambda$ and taking a generator.
+
+This class specializes to the fixed oriented odd class on page 7, so is distinct from its inverse. Distinct targets give distinct classes, even after allowing inversion. Each pair has the stated density by the ray prime theorem applied before quotienting by scalar units. Uniqueness of $\{\pm z\}$ also gives the partition directly.
+\end{proof}
+
+For $a\ge2$ the image of $M$ agrees with $M$ at level four exactly in the case $\ell\equiv7\bmod8$. This is the local bit we shall try to infer.
+\pg{21\quad Return periods at every level}
+The eight-step map acts on every line by the projective unit of $-40-11\pK$. This order can be computed without enumerating points of high order.
+
+\begin{prop}
+On the eight curves with a chosen line of order $2^a$, every period of the directed walk is
+\[
+                            2^{\max(4,a)} .
+\]
+The number of cycles is $2^{\min(a-1,3)}$.
+\end{prop}
+\begin{proof}
+There is no return before a multiple of eight. The class of $40+11\pK$ is nontrivial modulo two. Its square has odd real coefficient and imaginary coefficient of valuation four. Each further squaring increases that valuation by one. The order in the finite 2-group $B_a$ is therefore $2^{\max(1,a-3)}$. Its action is free up to that order because lines form a torsor. Multiplying by eight gives the period. Divide the $8\cdot2^a$ marked curves by this period for the count.
+\end{proof}
+
+The same calculation for $14600+171\pK$ and $40-11\pK$ gives the orders of $[I]$ and $[J]$ in $G_a$, both $2^{\max(4,a)}$. Here each ordinary class has order eight and the displayed numbers generate the eighth powers.
+
+\begin{center}
+\begin{tabular}{r|rrrrrr}
+$a$&1&2&3&4&5&6\\
+\midrule
+$|G_a|$&16&32&64&128&256&512\\
+period&16&16&16&16&32&64\\
+cycles&1&2&4&8&8&8
+\end{tabular}
+\end{center}
+
+The directed walk explores just one of these cycles at a time. The prime distribution on page 20 samples the prescribed ideal class among all primes. These are different ways of sampling the same local data.
+\pg{22\quad Which congruences remain after the mark?}
+Fix a class $g$ of page 20 and an integer $b\ge1$. We now condition on the primes in that class, using the unique orientation there. We need the relative frequencies of norms modulo
+\[
+                                d_b=40\cdot41^b.
+\]
+Use the ray class group for the ideal generated by $\operatorname{lcm}(2^a,d_b)$. On this group both the projection to $G_a$ and the norm modulo $d_b$ are well defined. The first map is onto, since every class has representatives avoiding the finitely many excluded primes, for example by the ray prime theorem.
+
+\begin{prop}
+The rational primes belonging to $g$ are equidistributed over the following residues $n\bmod d_b$,
+\[
+        n\equiv3\bmod4,\qquad n\not\equiv0\bmod5,\qquad
+                              \leg{n}=-1 .
+\]
+For $a\ge2$ impose also $n\equiv7\bmod8$ if $M'=M$ at level four, and $n\equiv3\bmod8$ otherwise.
+\end{prop}
+
+\begin{proof}
+Each fiber of the projection is a coset of the kernel. Hence its norm image is a coset, and all attained residues have the same number of preimages. By the natural-density form of the ray prime theorem they have equal frequencies. Prime ideals of higher residue degree have zero relative density. The oriented prime ideal and the rational prime determine each other. It remains to compute that image.
+
+The kernel consists of principal ideals with a generator congruent to a scalar unit modulo $2^a$. The generator may be fractional and is a local unit at $2,5,41$. We compute its possible norms separately at these primes.
+
+\pg{23\quad The norm image of the kernel}
+At two, a scalar modulo two has the form $x+y\pK$ with $x$ odd and $y$ even. Its norm modulo eight is $1$ or $5$. Both are attained using $1$ and $1+2\pK$. For $a\ge2$ the norm is always $1$ modulo eight.
+
+At five the polynomial $X^2+41$ splits with distinct roots, so the norm from $\oo/5$ is the product of two coordinates. All units occur.
+
+At 41 a unit norm reduces to a square. Every unit square modulo 41 lifts to any prescribed unit over it modulo $41^b$ by lifting a square root, and rational integers already attain these norms.
+
+By the Chinese remainder theorem these choices are independent. An integral generator with the specified residues gives an ideal in the kernel. This proves that the local conditions exhaust its norm image. Starting from one prime ideal of the required class, pages 8 and 19 now identify its norm coset with the residues on page 22.
+\end{proof}
+
+\hd{Why there is just one bit}
+Before a line of order four is specified, both $3$ and $7$ modulo eight occur equally often. Specifying an image at level four fixes one of them. At all higher levels the norm of the kernel, measured by the same $d_b$, stays unchanged. No finer choice can alter a probability computed only from those norm residues.
+
+\boxline{This statement depends on the observable. If one recorded the prime itself modulo sixteen, or observed another modulus in addition to powers of 41, the argument must be made with the corresponding norm map.}
+We next show why $d_b$ is sufficient here as $b$ increases.
+\pg{24\quad The 160 inputs}
+Write $p=41$. For a prime in the union put
+\[
+       \ell=r+pq,\qquad 1\le r\le39,\qquad s=q\bmod40 .
+\]
+There are twenty admissible $r$, the nonsquares modulo 41. In particular $-1$ does not occur. By pages 22--23, before any lift the pair $(r,s)$ is uniform on the 160 choices with
+\[
+             r+s\equiv3\bmod4,\qquad r+s\not\equiv0\bmod5 .
+\]
+Indeed $41\equiv1\bmod40$ and there are eight choices of $s$ per $r$. For a given bit impose $r+s\equiv3$ or $7\bmod8$, leaving 80 choices, four per $r$.
+
+\begin{cor}
+Conditional on each such pair, $q$ tends in law to normalized Haar measure on $\kkp$. The same holds with the image of a line specified at any fixed higher level, provided the bit matches.
+\end{cor}
+\begin{proof}
+For any $k\ge1$ we can specify $q\bmod p^k$ by a unique lift of $r$ modulo $p^{k+1}$. All are compatible with $q\equiv s\bmod40$ and all are equally frequent by the proposition with $b=k+1$. Residue balls determine the law on $\kkp$.
+\end{proof}
+
+We will use $s$ as a phase exponent and $q$ as an analytic variable. Although the integer $q$ determines $s$, the two limiting variables are independent conditional on $r$. This is simply equidistribution for coprime moduli. When the law of a function of $q$ is used below, the limiting operation is justified by continuity on $\kkp$, or directly by finite residue tests.
+\newpage\chapnav{5}{05   The regular progressions}%
+\hd{25\quad Which integer do we observe?}
+Use $D=x\,d/dx$ and the integral solution $W=x+O(x^2)$ of
+\[
+                       W=x+W^2W'-2xW(WW')'.
+\]
+The equation determines successive coefficients in $\zz$. Our convention for the single bracket is the operator representation in \ncv{5},
+\[
+ \begin{aligned}
+  K&=W^3/x^2,& B&=(W\,d/dx)^3W,\\
+  P&=D+2(D+1)K D^2,&
+  L_m&=4^{m-1}[x^m]\prod_{1\le i<m}(P-i) B .
+ \end{aligned}
+\]
+Here a series acts by multiplication. The first three integers are $1,-36,1728$. We use $L_m=L_m(1)$ in the parameter convention of the \old{sixteenth/README.md}{determinant note}.
+
+\hd{A row for the last eigenvalue}
+Set $V=WW'$, $\beta=(W^2 V'-V^2/2)/x$, $f(u)=2u^2(u+1)$. Then $(D+1)\beta=B$. Define $Z=1+O(x)$ by
+\[
+                 DZ=f(m-D)(K Z).
+\]
+In the basis $x,\ldots,x^m$ truncated at degree $m$ the row
+\[
+                    \left(\frac{m+1}{i+1}[x^{m-i}] Z\right)_{i=1}^m
+\]
+is a left eigenvector of $P$ of eigenvalue $m$. This follows upon substituting the equation for $Z$ at degree $m-i$. The row has final entry one. The product in $L_m$ kills all entries below degree $m$, by triangularity and the diagonal entries $1,\ldots,m$. Hence
+\[
+            L_m=4^{m-1}(m-1)!(m+1)[x^m]\beta Z .
+\]
+\pg{26\quad Integral coefficients before exponentiation}
+Write $\phi_m(d)=(f(m-d)-f(m))/d$ and set
+\[
+        y=Z-\phi_m(D)(K Z),\qquad G=Z/y,\qquad U=K G .
+\]
+Then $Dy=f(m)K Z$. Conjugation of $D$ by multiplication by $y$ gives
+\[
+ \begin{aligned}
+       G&=1+\phi_m(D+f(m)U) U,\\
+       N_i(m)&=f(m)[x^i]U,\\
+       Z&=G\exp\left(\sum_{i\ge1} N_i(m)x^i/i\right).
+ \end{aligned}
+\]
+Since $K$ starts in degree one, the first equation gives the coefficients of $G$ successively in $\zz[m]$. Those of $U$ and all $N_i$ are integral polynomials too. This is the factorization in \ncv{32}.
+
+\hd{Separating the two exceptional residues}
+At $m=r$ put $\delta_j=[x^{jp}]U-[x^j]U$ modulo $p=41$. For $1\le r\le39$ we find
+\[
+\begin{array}{c|ccc}
+r& f(r)&\delta_1&\delta_2\\
+\midrule
+22&1&0&27\\
+38&5&0&17
+\end{array}
+\]
+All other 37 residues have $f(r)\delta_1\ne0$. A finite check needs the first 82 coefficients only. The recurrence in \file{offset.py} uses
+\[
+                \phi_m(d)=-6m^2-4m+(6m+2)d-2d^2.
+\]
+The two exceptional residues will give the atom of the limiting law. First we examine a regular residue, meaning one of the other 37.
+\pg{27\quad Isolating the exponential at degree 41}
+Fix regular $r$ and put $m=r+pq$. Use the ring $\kkp\langle q\rangle$ of restricted power series, those with integral coefficients tending to zero $p$-adically. Throughout, a valuation bound on such series or on their scalar multiples holds for every coefficient, including the constant.
+
+Use the Artin--Hasse series and a fixed product
+\[
+ \begin{aligned}
+  \mathcal E(x)&=\exp\left(\sum_{j\ge0}x^{p^j}/p^j\right)
+       =\prod_{p\nmid d}(1-x^d)^{-\mu_{\rm M}(d)/d},\\
+  C&=\prod_{i=1}^{p-1}\mathcal E(x^i)^{N_i(r)/i}.
+ \end{aligned}
+\]
+Here $\mu_{\rm M}$ is the M\"obius function. The identity follows by logarithms and the divisor sum of $\mu_{\rm M}$. Binomial coefficients of $p$-adic integers are integral by continuity, proving integrality of $C$.
+
+Write $h_i=[x^i](DC/C)$ and $e_i=(N_i(m)-h_i)/i$. Then $h_i=N_i(r)$ below $p$ and $h_p=N_1(r)$. Consequently
+\[
+           \sigma(q)=p e_p\equiv f(r)\delta_1\not\equiv0\pmod p
+\]
+is a unit of the restricted series ring. Put
+\[
+      R=\beta G(m) C\exp\left(\sum_{i\ne p}e_i x^i\right),
+                       \qquad R_n=[x^n]R .
+\]
+We have removed the one factor $\exp(\sigma x^p/p)$ which would have the largest loss of precision. This lets us control the other coefficients uniformly over the whole ball of $q$.
+\pg{28\quad An integral function, quadratic modulo the next digit}
+With $q_{\ul j}=q(q-1)\cdots(q-j+1)$ define
+\[
+              \mathcal F(q)=\sum_{j\ge0}p^j q_{\ul j}\sigma^{-j}R_{r+pj}.
+\]
+\begin{lemma}
+This belongs to $\kkp\langle q\rangle$. Its reduction modulo $p$ is constant, and modulo $p^2$ it is a polynomial of degree at most two.
+\end{lemma}
+\begin{proof}
+For $i<p$, $e_i$ is divisible by $p$. For $i>p$, $\vp(e_i)\ge-\vp(i)$. By $\vp(n!)\le n/40$, the cost per degree of an exponential factor above $p$ is bounded by
+\[
+                 \frac{\vp(i)+1/40}{i}\le \frac{41}{80p}.
+\]
+For a multiple of $p$ of valuation one use $i\ge2p$. For valuation $v\ge2$ use $i\ge p^v$. Thus $\vp(R_n)\ge-41n/(80p)$. The summand has valuation at least $j-41(j+r/p)/80$, tending to infinity and strictly above one for $j\ge4$.
+
+For $j\le3$ all degrees are below $4p$. After removing the factors below $p$, which are integral, the only possible losses are one digit at $2p$ or $3p$. At most one occurs in a product. Thus $j=3$ disappears modulo $p^2$. At $j=2$ only $p e_{2p}\bmod p$ and integral factors of degree at most $r$ matter. All are constant in $q$ modulo $p$. At $j=1$, $R_{r+p}$ is integral and constant modulo $p$. At $j=0$, $R_r$ is affine modulo $p^2$ by $m=r+pq$ and $p\mid e_i$ for $i<p$. The factors $q_{\ul j}$ now give the claim.
+\end{proof}
+\pg{29\quad The stripped factorial}
+At a nonnegative integer $q$, restoring the removed exponential and reversing the finite sum on page 28 gives
+\[
+        L_m=4^{m-1}(m+1)\frac{(m-1)!}{p^q q!}\,\sigma(q)^q\mathcal F(q).
+\]
+Splitting the factorial into blocks yields
+\[
+\begin{aligned}
+ \frac{(m-1)!}{p^q q!}
+    &=(-1)^q(r-1)!\prod_{i=1}^{r-1}(1+pq/i)\prod_{b=0}^{q-1}A(b),\\
+ A(b)&=-(p-1)!\prod_{i=1}^{p-1}(1+pb/i).
+\end{aligned}
+\]
+
+\begin{lemma}
+The last block product extends to a restricted integral function, constant one modulo $p$ and affine modulo $p^2$.
+\end{lemma}
+\begin{proof}
+By Wilson's theorem the constant in $A$ belongs to $1+p\kkp$. Sum logarithms of all factors using the series for $\log(1+x)$. For degree $j\ge1$ in $b$ the sum over $0\le b<q$ is a polynomial with denominator loss at most $\lfloor\log_p(j+1)\rfloor$. Indeed expand $b^j$ over the integers in falling factorials, whose sums are $q_{\ul{d+1}}/(d+1)$.
+
+For $j\ge2$ the resulting valuation is at least
+$j-\vp(j)-\lfloor\log_p(j+1)\rfloor\ge2$ and tends to infinity. For $j=1$ use $\sum_{i=1}^{p-1}1/i\equiv0\bmod p$. Hence the summed log is restricted and equals $q\log(-(p-1)!)$ modulo $p^2$. Exponentiation preserves this precision and gives the lemma.
+\end{proof}
+\pg{30\quad Removing the phase}
+Write
+\[
+  \eta_r=-4^p f(r)\delta_1\bmod p,\qquad
+  \omega_r\equiv\eta_r\bmod p,\qquad\omega_r^{40}=1
+\]
+for the unit multiplier and its unique Teichm\"uller lift. For nonnegative integers $q$ define
+\[
+                           U_r(q)=\omega_r^{-q} L_{r+pq}.
+\]
+The subscript distinguishes this function of $q$ from the formal series $U$ in $x$ on page 26.
+
+\begin{theorem}
+$U_r$ extends to a restricted integral series on $\kkp$. Its value modulo $p$ is the constant $L_r$. For some $a_r,b_r\in\ffp$ one has a coefficientwise congruence
+\[
+        U_r(q)\equiv L_r+p(a_r q^2+b_r q)\pmod{p^2}.
+\]
+\end{theorem}
+\begin{proof}
+In the formulas of page 29, absorb the block sign and all powers indexed by $q$ into
+\[
+        \exp\!\left(q\log\left(-4^p\sigma(q)/\omega_r\right)\right).
+\]
+The log argument lies in $1+p\kkp\langle q\rangle$ and is affine modulo $p^2$ because $N_p$ is an integral polynomial evaluated at $r+pq$. The exponential is therefore constant one modulo $p$ and quadratic at most modulo $p^2$. All remaining factors have constant reduction and degree at most two modulo $p^2$ by pages 28--29 and the displayed finite products. Products preserve these properties, proving the result.
+\end{proof}
+
+In particular the ordinary values at $q=0,1,2$ determine both coefficients by differences. For every regular $r$, $L_r\bmod p$ is a unit by the finite computation on the next page and in \file{eigen.txt}.
+\pg{31\quad Table for the eighteen regular nonsquares}
+Below, $L_r,\eta_r,a_r,b_r$ are given modulo $p$. For $a_r\ne0$, $w_r$ is the unique zero of $U_r'$ in $\kkp$ and $V_r$ denotes $U_r(w_r)$. We list $w_r\bmod p$ and $V_r\bmod p^2$. The derivative equation after division by $p$ has the simple reduction $2a_r q+b_r=0$.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$r$&$L_r$&$\eta_r$&$a_r$&$b_r$&$w_r$&$V_r$\\
+\midrule
+3&6&4&16&2&23&990\\
+6&8&32&18&11&35&1566\\
+7&12&32&27&24&36&176\\
+11&2&18&23&23&20&371\\
+12&5&6&7&33&24&661\\
+13&29&25&11&35&4&808\\
+14&20&28&23&11&6&1209\\
+15&38&23&8&3&28&1227\\
+17&36&10&29&4&7&897\\
+19&25&22&38&34&33&1296\\
+24&28&27&29&20&35&192\\
+26&7&1&0&39&-&-\\
+27&29&3&35&36&3&767\\
+28&9&20&10&9&18&337\\
+29&28&5&28&3&8&1176\\
+30&37&24&30&16&38&324\\
+34&13&6&15&28&10&1161\\
+35&24&30&2&15&27&311\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example $r=3$ gives $U_3(0),U_3(1),U_3(2)$ congruent to $47,785,1154$ modulo 1681. Thus $a_3=16$, $b_3=2$, $w_3\equiv23$ and $V_3\equiv990$. On $r=26$ there is no critical point, and the phase is one.
+
+The full 39-row table uses $\eta_r=L_{r+p}/L_r\bmod p$ when regular, by page 30. For the two exceptional rows it records the zero multiplier separately. The phase modulo $p^2$ can be obtained by raising any lift of the multiplier to the power $p$.
+\pg{32\quad A quadratic normal form on the whole ball}
+Let $g=(U_r-U_r(0))/p$. This is integral and restricted, with reduction $a_r q^2+b_r q$.
+
+\begin{theorem}
+If $a_r\ne0$, there is exactly one critical point $w_r\in\kkp$. There is a surjective isometry $\psi_r$ of $\kkp$ such that
+\[
+         U_r(q)=V_r+p c_r\psi_r(q)^2,\qquad
+         V_r=U_r(w_r),\quad c_r\equiv a_r\bmod p .
+\]
+If $a_r=0$ then $r=26$ and $g$ itself is a surjective isometry.
+\end{theorem}
+\begin{proof}
+An integral restricted series is 1-Lipschitz. If its reduction is an affine polynomial with unit slope, its divided difference everywhere has that nonzero reduction. Thus it is an isometry, onto by bijectivity on every finite quotient. This applies to $g$ on the linear row, and to $g'$ on each quadratic row, proving the critical point assertion.
+
+Translate by $w_r$ and factor
+\[
+           g(w_r+t)-g(w_r)=t^2 H(t).
+\]
+Translation preserves restricted integral series by polynomial approximation. We have $H(t)\equiv a_r\bmod p$ coefficientwise. Set $c_r=H(0)$, and take the binomial square root $A=(H/c_r)^{1/2}$ in $1+p\kkp\langle t\rangle$. The integral binomial coefficients and the factors $p^j$ ensure convergence. Now $\psi_r(w_r+t)=t A(t)$ has unit linear reduction. This proves the claim.
+\end{proof}
+
+Each isometry preserves Haar measure, as can be checked on the finite quotients. The law of $c_r X^2$ for Haar $X$ depends only on the square class of $a_r$ by lifting unit square roots.
+\pg{33\quad Computing a center to arbitrary precision}
+The normal form specifies $V_r$ by a root of a convergent equation. There is also a procedure using only the original integer recursion. Let $\Delta$ denote the forward difference on integers. For any integral restricted series $g$,
+\[
+       \Delta^n g(0)\in n!\kkp,\qquad
+       g(q)=\sum_{n\ge0}\Delta^n g(0)\binom qn .
+\]
+Indeed the divisibility on monomials follows from their expansion into falling factorials and extends by continuity. The series converges uniformly on $\kkp$ since the binomial polynomials are integer-valued there. Finite difference inversion on the nonnegative integers proves equality by density.
+
+To evaluate $U_r$ modulo $p^k$ at integral arguments it suffices to use $n<pk$ since $p^k\mid n!$ for $n\ge pk$. This is a uniform approximation of values. For a direct root computation, the difference
+\[
+            \frac{g(q+p^j)-g(q)}{p^j}\equiv g'(q)\pmod{p^j}
+\]
+holds for $j\ge1$ by the binomial theorem on monomials. Hence sufficiently many integer evaluations determine the derivative to any fixed precision. Its unit linear reduction after normalization gives successive digits of $w_r$ uniquely.
+
+\hd{The short calculation actually needed}
+For $V_r\bmod p^3$ a single representative $w$ of $w_r\bmod p$ suffices since $U_r(w)-V_r$ is divisible by $p^3$ by page 32. Thus we only need the original coefficient
+\[
+                        V_r\equiv\omega_r^{-w}L_{r+pw}\pmod{p^3}.
+\]
+Only two rows will require this extra digit to separate their translated centers. All other center data in these counting formulas use two digits or fewer.
+\newpage\chapnav{6}{06   The two exceptional progressions}%
+\hd{34\quad When the first multiplier vanishes}
+For $r=22,38$ use $e=0,1$ and
+\[
+       m_0=r+pe,\qquad m=m_0+2pT .
+\]
+We give the required special case of the \old{thirteenth/slopes.md}{slope calculation}. Form $C$ as on page 27 with the product instead over $1\le i<2p$ and exponents
+\[
+              (N_i(m_0)-N_{i/p}(m_0))/i,
+\]
+where nonintegral subscripts contribute zero. These are integral since $\delta_1=0$. With $h_i=[x^i](DC/C)$ we have $h_i=N_i(m_0)$ for $i<2p$, $h_{2p}=N_2(m_0)$. Put
+\[
+ \begin{aligned}
+ e_i&=(N_i(m)-h_i)/i,& \sigma&=p e_{2p}\equiv f(r)\delta_2/2,\\
+ R&=\beta G(m) C\exp\left(\sum_{i\ne2p}e_i x^i\right),&
+ F_e(T)&=\sum_{j\ge0}p^j T_{\ul j}\sigma^{-j}R_{m_0+2pj}.
+ \end{aligned}
+\]
+Here $R_n=[x^n]R$ as before. In particular $\sigma$ is a unit. For each nonnegative integer $T$ we have exactly
+\[
+            L_m=4^{m-1}(m+1)\frac{(m-1)!}{p^T T!}\,\sigma^T F_e(T).
+\]
+The only low-degree change in the integrality estimates is that $e_p$ is integral with possibly nonzero reduction, affine in $T$. All other $e_i$ below $2p$ still vanish modulo $p$.
+\pg{35\quad Two linear reductions, two possible roots}
+For $i>2p$ the maximum cost per degree is at most $(1+1/40)/(3p)$ by page 28 with the first possible multiple now $3p$. At $i=p$ the cost is at most $1/(40p)$. Thus the $j$th summand of $F_e$ has valuation at least
+\[
+                       j-\frac{41}{120p}(m_0+2pj).
+\]
+This tends to infinity, is strictly above $-1$, and is positive from $j=3$. Hence $F_e$ is restricted integral.
+
+For $j\le2$ all degrees are below $6p$. Exponential factors with indices at least $p$ have multiplicity below $p$. Each loss costs one digit and uses at least $3p$ degrees. For a contribution modulo $p$ there must be $j$ losses. They leave degree at most $r+(e-j)p$, so $j\le e$. Each further power of $T$ from $e_p$ uses degree $p$, and the costly factors after scaling by $p$ are constant modulo $p$. Thus $F_e\bmod p$ has degree at most $e$.
+
+\begin{center}
+\begin{tabular}{r|rrr|rr}
+$r$&$\sigma\bmod p$&$F_0$&$F_1$&$T_*\bmod p$&$T_*\bmod p^2$\\
+\midrule
+22&34&29&$7+19T$&32&155\\
+38&22&1&$26+10T$&22&1621
+\end{tabular}
+\end{center}
+The reductions follow by evaluating page 34 at $T=0,1$ with the stripped factorial. For the last column evaluate again at the first root digit and use the unit slope. Only $\sigma\bmod p$ is needed after dividing out one more $p$. The file \file{offset.py} implements these operations.
+
+The function $F_0$ has no zero, and $F_1$ is a surjective isometry with a unique zero $T_*$ in $\kkp$ on each row.
+\pg{36\quad A valuation law and a warning about zero}
+For $m=r+p(2T+e)$ on either exceptional row put $\nu=\nu_{41}$. The exact formula is
+\[
+ \boxed{\nu(L_m)=T+e+\nu((2T+e)!)-\nu(T!)+
+     \begin{cases}0&e=0,\\ \nu(T-T_*)&e=1.\end{cases}}
+\]
+Indeed $(m-1)!$ contains $2T+e$ multiples of $p$, and page 35 gives the last term by isometry. At zero the valuation is infinite. The critical issue for an integer zero is whether $T_*$ is a nonnegative integer. A finite string of its digits does not answer that question.
+
+For primes in our sets $r$ is even on these two rows, hence $e=1$. There are at most two possible integer zeros in the union, since the other eighteen rows are units. By page 24 the variable $T=(q-1)/2$ is asymptotically Haar on either row even with a prescribed lift. For each fixed integer $b\ge0$ the limiting probability of excess valuation at least $b$ is $p^{-b}$.
+
+\hd{Two limits}
+As the prime tends to infinity on these rows $L_\ell$ tends to zero in $\kkp$, by the deterministic lower bound $T$. Thus the limiting atom has mass $2/20$.
+
+Legendre's factorial formula gives the deterministic part as $pT/(p-1)+O(\log(2T+2))$. Divide by $\ell=r+p(2T+1)$. The excess divided by $\ell$ tends to zero in probability, by first bounding its tail at fixed $b$ and then letting $b$ increase. Therefore
+\[
+       \frac{\nu_{41}(L_\ell)}{\ell}
+          \ \Longrightarrow\ \frac9{10}\delta_0+\frac1{10}\delta_{1/80}.
+\]
+One may omit the at most two zeros when taking this real-valued limit.
+\newpage\chapnav{7}{07   Support and Fourier coefficients}%
+\hd{37\quad The probability measure}
+Let $X$ be Haar on $\kkp$. The following recipe gives $\mu$ on every one of the four prime sets. Choose $(r,s)$ as on page 24, independently of $X$, and use
+\[
+   Y=
+   \begin{cases}
+     0 &r=22,38,\\
+     7+pX&r=26,\\
+     \omega_r^s(V_r+p c_r X^2)&\text{otherwise}.
+   \end{cases}
+\]
+The proof is pages 24, 30, 32 and 36. A quadratic component is absolutely continuous since $X\ne0$ almost surely and squaring on each nonzero valuation shell is locally a scaled isometry. More explicitly, conditional on $\nu(X)=v$, $X^2/p^{2v}$ is uniform on the square units, by the two equal inverse branches modulo each power of $p$.
+
+\hd{Combining repeated phases}
+Write $C_i=\omega_r^s V_r$, $A_i=\omega_r^s c_r$, $\chi_i=\leg{A_i}$ using the residue in the last expression. Combine identical pairs $(r,\omega_r^s)$ with multiplicity $n_i$. Here are the exact counts from the table on page 31, by enumerating the eight allowed $s$ per row.
+\begin{center}
+\begin{tabular}{r|rrrr|r}
+multiplicity $n_i$&1&2&4&8&total\\
+\midrule
+centers&48&28&4&2&82\\
+inputs&48&56&16&16&136\\
+squared weights&48&112&64&128&352
+\end{tabular}
+\end{center}
+The remaining 24 inputs comprise sixteen copies of the atom and eight copies of the uniform ball. The first-digit support consists of all residues except $5,8,9,21,38$. The full table is in \file{mass.txt}.
+\pg{38\quad Why three digits separate all 82 centers}
+Reducing the 82 centers modulo $p^2$ gives 81 distinct residues. The sole coincidence is the following pair, where the indicated $s$ is one representative of its phase.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$r$&$s$&$\omega_r^s\bmod p^2$&$n_i$&$\chi_i$&$C_i\bmod p^2$&$C_i\bmod p^3$\\
+\midrule
+15&12&857&2&$+1$&914&2595\\
+27&4&1680&4&$-1$&914&39577\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $s$ enters only through the phase. Both rows have allowed representatives giving these phases. The integers on page 33 required for the final column are $L_{1163},L_{150}$ respectively, using $w=28,3$. Both recursions on page 48 give the last column. Thus no centers coincide modulo $p^3$. This statement is an exact finite calculation with the recurrence on page 25.
+
+\hd{A whole ball or a scaled copy of the squares}
+For one component $C+p A X^2$ the possible residues modulo $p^2$ at a unit $X$ are
+\[
+               C+pi,\qquad i\ne0,\quad\leg{i}=\leg{A}.
+\]
+Each such residue has probability $2/p$ and its whole ball has uniform conditional measure. The remaining residue $C$ has probability $1/p$ and conditional law $C+p^3 A X^2$ with fresh Haar $X$.
+
+Call the first contributions regular and the second one critical. A critical copy inside any regular ball adds no support there. Among critical copies in the same residue modulo $p^2$, the pair at 914 lies in disjoint balls modulo $p^3$ by the table. In fact their unit branches cover disjoint sets of second digits too.
+\pg{39\quad The support at every precision}
+Include the whole uniform ball at 7. The rule on page 38 gives 1069 filled residues modulo $p^2$. Twenty-nine critical copies remain outside these, in 28 different residues. All these counts follow by the loop in \file{mass.py} over the center, its unit character and the twenty allowed nonzero residues. The atom at zero is separate.
+
+Let $S_d$ be the number of squares modulo $p^d$, including zero. Then
+\[
+ S_d=1+\frac{p-1}{2}\sum_{0\le2j<d}p^{d-2j-1},\qquad
+          \lim_{d\to\infty}\frac{S_d}{p^d}=\frac{p}{2(p+1)}.
+\]
+This follows by counting the residues with each possible even valuation, and holds with $S_0=1$. By disjointness of the visible copies the exact support count at level $k$ is
+\[
+ \boxed{\ \#\operatorname{supp}(\mu\bmod p^k)=
+  \begin{cases}
+    36&k=1,\\
+    1098&k=2,\\
+    1+1069\,p^{k-2}+29\,S_{k-3}&k\ge3.
+  \end{cases}\ }
+\]
+In particular there are 43859 residues at level three. Taking the limit after division by $p^k$ gives the normalized Haar volume
+\[
+             \frac{1069}{p^2}+\frac{29}{p^3}\frac{p}{2(p+1)}
+                         =\frac{89825}{141204}.
+\]
+The limiting argument uses continuity of measure from above for the nested unions of occupied balls. Their intersection is exactly the topological support because residue balls form a neighborhood basis. The atom contributes to every count but has Haar volume zero.
+\pg{40\quad Primitive Fourier amplitudes}
+Write $\epsm_d(x)=\exp(2\pi_{\rm circ}i x/p^d)$ using any integral representative, and $\widehat\mu_k(t)=\E\,\epsm_k(tY)$. A primitive frequency means $p\nmid t$. At $k\ge2$, $d=k-1$, the uniform ball contributes zero and
+\[
+   \boxed{\widehat\mu_k(t)=\frac1{10}+
+       \frac{g_d}{160p^{d/2}}\sum_i n_i\,
+               \epsm_k(tC_i)\leg{t A_i}^{\,d}.}
+\]
+Here $g_d=1$ for even $d$ and a common complex number of modulus one for odd $d$.
+
+\begin{proof}
+Put $G_d(u)=p^{-d}\sum_{x\bmod p^d}\epsm_d(u x^2)$ for a unit $u$. For $d\ge2$, summing over the last digit first forces $p\mid x$ and gives $G_d(u)=p^{-1}G_{d-2}(u)$ with $G_0=1$. At $d=1$ the count of square roots gives $G_1(u)=\leg{u}G_1(1)$. In the squared absolute value, the change from $x,y$ to $x-y,x+y$ is invertible because $p$ is odd. Summing the product phase therefore gives $|G_1(1)|^2=1/p$. Take $g_d=\sqrt p\,G_1(1)$ at odd $d$ and apply these identities to page 37.
+\end{proof}
+
+The atom is the only surviving term as the conductor grows. The rest satisfies the uniform bound
+\[
+                |\widehat\mu_k(t)-1/10|
+                          \le\frac{17}{20}p^{-(k-1)/2}.
+\]
+We can also compute its exact mean squared size, including the constant.
+\pg{41\quad Orthogonality removes the off-diagonal terms}
+For $k\ge4$ average over primitive $t\bmod p^k$. At a fixed nonzero residue $t_0\bmod p$ write $t=t_0+pu$. In the squared amplitude on page 40 the character factors are constant as $u$ varies. Meanwhile
+\[
+ \frac1{p^{k-1}}\sum_{u\bmod p^{k-1}}\epsm_k(pu(C_i-C_j))
+                  =\ind_{C_i\equiv C_j\bmod p^{k-1}}=\delta_{ij}.
+\]
+The last equality is the separation on page 38. The cross terms with the atom vanish as well since the centers are units. Thus
+\[
+           \E_{t\ {\rm primitive}}|\widehat\mu_k(t)|^2
+                 =\frac1{100}+\frac{11}{800p^{k-1}},
+             \qquad \frac{11}{800}=\frac{352}{160^2}.
+\]
+
+\hd{A collision probability}
+Write $P_k=\Pr(Y=Y'\bmod p^k)$ for independent samples. Finite Fourier inversion gives $P_k=p^{-k}\sum_t|\widehat\mu_k(t)|^2$. The multiples of $p$ recover level $k-1$, so
+\[
+          P_k=\frac{P_{k-1}}p+
+                 \left(1-\frac1p\right)
+                 \left(\frac1{100}+\frac{11}{800p^{k-1}}\right)
+\]
+for $k\ge4$. By page 42, $P_3=2213387/220547200$. Solving yields
+\[
+                P_k=\frac1{100}+\frac{527+352k}{640p^k}
+                        \qquad(k\ge3).
+\]
+For the continuous part the factor linear in $k$ comes from the squared multiplicities of the translated square laws. It is the cumulative effect of equal scaled contributions from each new Fourier level.
+\pg{42\quad Counting collisions directly}
+Here is a second derivation valid from $k=3$. Put $d=k-1$. For two samples in the same quadratic component, the collision is $p^d\mid(X-Y)(X+Y)$ for independent Haar variables. The factors are independent Haar by the invertible linear change. Counting valuations of the first gives probability
+\[
+                           p^{-d}(1+d(1-1/p)).
+\]
+For separate centers agreeing only modulo $p$, solve $A_i x^2-A_j y^2=u$ modulo $p^d$ with $u$ a unit. There are $p-\chi_i\chi_j$ solutions modulo $p$. Indeed the elementary sum of $\leg{y^2-v}$ over $y$ equals $-1$ for $v\ne0$ by counting $(y-z)(y+z)=v$, and $-1$ is a square. Each solution has $p$ lifts at each step by a unit partial derivative.
+
+The pair at 914 never collides at $k\ge3$ by page 38. Different first digits cannot collide. A pair involving the uniform ball with matching first digit has probability $p^{-d}$. Counting ordered input pairs gives
+\begin{center}
+\begin{tabular}{lr}
+same center&352\\
+uniform at least once&128\\
+different second digit, opposite characters&140\\
+different second digit, same character&240
+\end{tabular}
+\end{center}
+Thus $160^2p^d(P_k-1/100)$ equals
+\[
+       352(1+d(1-1/p))+128+140(1+1/p)+240(1-1/p).
+\]
+This agrees with page 41. Directly at levels one and two the values are $283/6400$ and $59949/5379200$. The file \file{mass.py} also enumerates the distribution through three digits. For an isolated critical center any third digit gives the same collision count since it only permutes a uniform background there.
+\newpage\chapnav{8}{08   One bit and two different experiments}%
+\hd{43\quad Conditioning on the action modulo four}
+Write $\mu_3,\mu_7$ for the laws conditional on the two prime classes modulo eight. By pages 19 and 24 these correspond to exchanging the two lifts and fixing them, with equal prior probabilities. They also apply to any finer prescribed image with the given bit. Each law uses 80 inputs. Both have the same atom and the same uniform part.
+
+For each center of page 37 let $u_i,v_i$ count the inputs on the two sides. Filtering the same phase list by $r+s\bmod8$ gives
+\begin{center}
+\begin{tabular}{c|rrrrrr}
+$(u_i,v_i)$&$(1,0)$&$(0,1)$&$(4,0)$&$(0,4)$&$(1,1)$&$(4,4)$\\
+\midrule
+centers&24&24&2&2&28&2
+\end{tabular}
+\end{center}
+Hence $\sum u_i^2=\sum v_i^2=116$ and $\sum u_iv_i=60$. The difference $d_i=u_i-v_i$ has 52 nonzero entries and $\sum d_i^2=112$. Their centers are already distinct modulo $p^2$ because the entry for $r=15$ at 914 cancels.
+
+\begin{cor}
+For $k\ge3$,
+\[
+      \E_{t\ {\rm primitive}}
+        |\widehat\mu_{3,k}(t)-\widehat\mu_{7,k}(t)|^2
+                             =\frac7{400p^{k-1}} .
+\]
+\end{cor}
+\begin{proof}
+Subtract the formulas on page 40 with weights $u_i/80,v_i/80$. Now the orthogonality calculation on page 41 applies one digit earlier. The constant is $112/80^2$.
+\end{proof}
+
+These intensities give a quadratic measure of the difference. Optimal discrimination with one observation instead uses absolute differences of probabilities.
+\pg{44\quad Counting the absolute difference}
+For a residue $c\bmod p^2$ measure signed masses in units $1/(80p)$. In $\mu_3-\mu_7$ write $H_c$ for the regular background and $B_c$ for the critical mass. Initialize both at zero. For each surviving center on page 43 perform
+\[
+ \begin{aligned}
+    B_{C_i}&\ \gets B_{C_i}+d_i,\\
+    H_{C_i+pj}&\ \gets H_{C_i+pj}+2d_i
+             \qquad(1\le j<p,\ \leg{j}=\chi_i).
+ \end{aligned}
+\]
+Every subscript is reduced modulo $p^2$. This gives the finite counts in \file{split.txt},
+\[
+ \sum_c(|H_c|+|B_c|)=1688,\qquad
+     \max_c|H_c|=8,\qquad\sum_c |H_c+B_c|=1648.
+\]
+Exactly twenty cells have opposing signs. In eighteen of them $|H_c|=2$, in two it is 4. Their absolute background thus sums to 44.
+
+\hd{Inside one cell at precision $k\ge3$}
+When $B_c\ne0$ there is a single surviving critical law $C_i+p^3 A_i X^2$. Among the $p^{k-2}$ subcells it hits exactly $S_{k-3}$, and its conditional mass in each hit is at least $p^{-(k-3)}$. This lower bound follows from a single preimage modulo $p^{k-3}$. The background is uniform throughout. Therefore wherever the critical law is present, its absolute contribution dominates the background since $p|B_c|>|H_c|$.
+
+In opposing cells we must subtract twice the background on the occupied fraction from the sum of absolute values. In cells with matching signs or with one contribution zero there is nothing to subtract.
+\pg{45\quad The best decision at any precision}
+Let $D_k^{\rm TV}$ denote total variation of the two reductions, half the sum of absolute differences. The count on page 44 gives
+\[
+ D_k^{\rm TV}=
+ \begin{cases}
+   3/20&k=1,\\
+   103/410&k=2,\\
+   \displaystyle\frac{1688-88S_{k-3}/p^{k-2}}{160p}&k\ge3 .
+ \end{cases}
+\]
+The first line uses the first-digit counts in \file{split.txt}. Their absolute difference sums to 24 out of 80 before halving. By page 39 the occupied fraction tends to $1/(2(p+1))=1/84$. The limit of these variations is $17713/68880$. This is also variation on $\kkp$, since clopen residue unions approximate measurable sets in the sum of the two finite measures.
+
+\hd{One observation with equal prior probabilities}
+On observing the residue, choose the side giving it more mass. This rule is optimal separately at each outcome. Its success probability is half the sum of the two pointwise maxima, namely $(1+D_k^{\rm TV})/2$. Thus
+\[
+      \Pr(\text{correct bit})\ \longrightarrow\ \frac{86593}{137760}.
+\]
+For example one digit already gives $23/40$. Knowing more digits gives diminishing gains. The exact loss follows from $S_{k-3}$.
+
+If the task is to name the curve among four equally likely choices then all four conditional distributions coincide. The maximum success probability is exactly $1/4$ in each limiting experiment. This remains true conditional on the common bit. Likewise at order $2^a$, $a\ge2$, a specified source has $2^{a-2}$ equiprobable targets per bit. The optimal success for naming the full image is $(1+D_k^{\rm TV})/2^{a-1}$. No within-bit distinction is available.
+\pg{46\quad A diagonal phase experiment}
+For a finite cutoff $X$ give the rational primes up to $X$ orthonormal states $|\ell\rangle$. For each curve form the normalized uniform state $|j;X\rangle$ on its prime set up to $X$. Assume each is nonempty. They are orthogonal by disjointness. At fixed $k,t$ define the unitary
+\[
+             U_{k,t}|\ell\rangle=\epsm_k(tL_\ell)|\ell\rangle .
+\]
+Its compression to the four prepared states has the limit
+\[
+         \lim_{X\to\infty}\langle j;X|U_{k,t}|j';X\rangle
+                            =\delta_{jj'}\widehat\mu_k(t).
+\]
+The off-diagonal entries vanish even at finite cutoff. A diagonal entry is exactly the empirical mean of the phase. The limiting compression can have modulus less than one because there is no assertion that this four-dimensional space is invariant.
+
+Preparing uniform states for the two line outcomes instead gives the corresponding amplitudes $\widehat\mu_{3,k}$ and $\widehat\mu_{7,k}$. Using all $t$ recovers the residue probabilities by Fourier inversion. Averaging the squared amplitude over all $t$ measures the collision probability on page 41.
+
+\hd{Scope of this interpretation}
+The equal states here refer to amplitudes of the primes in each superposition. A measurement revealing the prime label would of course name the curve. The inference question on page 45 allows only $L_\ell\bmod p^k$. It does not bound general state discrimination on the whole Hilbert space.
+
+The Hadamard operator on page 15 and this diagonal phase have distinct definitions. The connection to the spin coefficient is the specified arithmetic pairing on page 2. Neither experiment requires equating a curve endomorphism with the physical Hamiltonian of the original thirteen spins.
+\newpage\chapnav{9}{09   Reproducibility and scope}%
+\hd{47\quad Checking the curve side}
+From the negative-cycles directory run
+
+\begin{center}\file{python -B check.py --marked}\end{center}
+
+This compares each program's output with the accompanying text file. Use Python 3.10 or newer with assertions enabled. The calculations use only the standard library. Keep the adjacent \file{trace41} directory for the explicit quotient map.
+
+\smh{Ideal classes}\file{ray.py} enumerates reduced binary forms, checks the generator norms and the split prime factors on page 5, and verifies the local unit images. The power tests extend through 64 squarings. The infinite order pattern uses the induction on page 21.
+
+\smh{Two-torsion}\file{lift.py} evaluates the rational quotient maps on the two nonrational points using $x+y\Omega$ in $\F_{41^2}$. It reports all sixteen states, the lattice exponent, the Gram matrix and the action of negative adjacency.
+
+\smh{Lines}\file{lines.py} uses projective units at two. It checks the generator, the square classes and the period counts through order $8192$. The calculation on lines concerns the group action proved on page 18.
+
+\smh{Theta series}\file{marked_theta.py} computes the forms by completing the square and using integer square roots for both summation bounds. It checks the rules for all 21392 primes through 242000. The four counts in the order $32,28,0,3$ are $1353,1324,1331,1358$. The shortest of the four Hecke checks reaches coefficient 2000, since the $T_{11}^2$ test uses coefficients up to $121$ times the target index.
+
+These checks are separate from the density and modularity arguments. The sample counts alone cannot prove an equidistribution theorem.
+\pg{48\quad Checking the arithmetic side}
+\smh{Two coefficient algorithms}\file{eigen.py} uses the defining product on page 25 and a reversed row for the same triangular matrix. To see the latter, put $z_i=i![x^i]Z$. Then
+\[
+     z_i=f(m-i)\sum_{j=0}^{i-1}
+              \frac{(i-1)!}{j!}\,z_j K_{i-j},\qquad z_0=1.
+\]
+Use this for $i<m$. At $i=m$ replace $K$ in the sum by $\beta$ and multiply the sum by $4^{m-1}(m+1)$ instead of $f(0)$. This gives $L_m$ with no division by $p$. Each factorial ratio is a short product, and once it vanishes modulo the precision all smaller $j$ may be skipped.
+
+The two recursions are compared for $1\le m\le123$ modulo $p^2$. The reversed computation supplies the extra digit for the two centers on page 38. The function \file{segments} computes every row of page 31 from the three evaluations of $U_r$.
+
+\smh{Exceptional rows}\file{offset.py} checks the 39 first differences and the two second ones on page 26, then the normalized values and both root digits. It uses moduli up to $41^{36}$ and index 2687. This does not require an approximation to a real period.
+
+\smh{Counting}\file{mass.py} sorts the 160 inputs by phase, calculates occupied balls, checks collisions and enumerates the first three levels. \file{split.py} repeats the count with the two bit values separated. It computes the signed backgrounds, all opposing cells and finite-precision success rates through the variation formula.
+
+\smh{Without the square law}\file{direct.py} applies the defining product through depth 1680 modulo $p^3$. For each regular row it uses
+\[
+     U_r(j+pt)\equiv U_r(j)+p^2t(2a_rj+b_r)\pmod{p^3}
+\]
+from page 30, with the slope obtained by centered differences of $(U_r-L_r)/p$ modulo $p$. It counts all residue bins directly, using the limiting atom on the other two rows. It checks the support, collisions and variation without the critical point formula.
+\pg{49\quad Sources and dependencies}
+\smh{Number fields}For the ray group and its order see
+
+\reference{https://math.mit.edu/classes/18.785/2019fa/LectureNotes21.pdf\#page=5}{A. V. Sutherland, MIT 18.785 (2019), Lecture 21, Theorem 21.8.}
+
+We use the prime ideal theorem in ray classes in natural density. It follows by applying Chebotarev to the ray class field and using the prime ideal theorem. In particular we need natural density, because the experiment uses a sharp prime cutoff.
+
+\reference{https://math.mit.edu/classes/18.785/2019fa/LectureNotes28.pdf\#page=6}{A. V. Sutherland, Lecture 28, Theorem 28.9 and Remark 28.12.}
+
+\smh{Weight one}For the theta series of finite order characters of an imaginary quadratic field we use
+
+\reference{https://www.math.mcgill.ca/goren/GS/Thetas.pdf\#page=11}{N. Simard, notes on theta series, Theorem 5.}
+
+The proof of vanishing at each cusp on page 13 is included to show the role of the parity mark.
+
+\hd{Earlier steps in this research}
+The integral anti-commuting bases and the quotient maps were constructed in \by{9} and \by{18}. The current argument starts from these four lattices and explicit maps. The same sets can be studied directly using the two binary forms and their parity conditions.
+
+For the original operator, the \old{eleventh/layers.md}{integral exponent}, the \old{thirteenth/slopes.md}{slope argument} and the \old{eighteenth/cross.md}{spin pairing} see the linked notes. We have supplied the local argument for the distribution at 41, including the whole-ball change of variable, in pages 25--36. Nothing about the absence of zeros outside the indicated prime sets is needed here.
+\pg{50\quad Questions separated by this calculation}
+\smh{A visible action}The parity mark separates four prime sets using ideal classes. A normalized degree-three operator on the marked theta differences gives a two-state system. Its inner product is recovered from prime coefficients.
+
+\smh{A limit with one bit}The distribution of the given bracket at prime depth is insensitive to the curve. It detects part of the action on the lifts of a two-torsion point. The preceding pages quantify this for every fixed number of digits taken after the prime limit. We have no estimate here uniform in growing conductor or precision.
+
+\smh{Integer nonvanishing}Two particular $41$-adic numbers remain relevant even after restricting to the union of the four sets. To exclude a prime zero on either row one would need, for example, to exclude a nonnegative integer root giving a prime in that set. Neither the atom nor the Fourier estimates settle this. The all-index spectral question in the \old{sixteenth/README.md}{sixteenth note} remains open.
+
+\hd{Original questions and credit}
+Yuta Shibahara (corcondor) suggested relating $L_3=1728$ to the $j$-invariant and complex multiplication, comparing the cubic $R(X)$ with elliptic curves and the Ising mean-field equation, investigating the discrepancy $-6912$ via the two curves and seeking modular formulas for higher $L_r$, and testing an imaginary quadratic origin for the exceptional $m_{41}=2$. He also proposed using orthogonality and extracting a basis from it.
+
+The derivations, checks and interpretations here are joint work by Yuta Shibahara and AI. See the \href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/80213fb4bc77914cd584d0e88d0ad1d6839d8198/research/fiber-rectangle/negative-cycles/ORIGINS.md}{record of research questions}.
+
+\boxline{This research draft is unreviewed and has no Lean formalization. The examples of quantum evolution are mathematical models. No physical experiment is reported.}
+\end{document}

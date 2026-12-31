@@ -1,0 +1,7 @@
+forward operator to 1680 modulo 68921
+coincident center at r, q, m, value: 15 28 1163 2595
+coincident center at r, q, m, value: 27 3 150 39577
+digits support collision variation contrast: 1 36 283/6400 3/20 9/800
+digits support collision variation contrast: 2 1098 59949/5379200 103/410 927/1344800
+digits support collision variation contrast: 3 43859 2213387/220547200 432/1681 1487/55136800
+primitive contrast at level three: 7/672400

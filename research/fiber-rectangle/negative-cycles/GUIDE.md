@@ -4,6 +4,8 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**Four curves and one visible bit at 41.** [Japanese notes](core/finite/marked/README.md) · [Proof](core/finite/marked/marked.pdf) · [Independent check](core/finite/marked/direct.txt). A marked theta pair gives the same Hadamard operator as an eight-cycle. The bracket at prime depth has a common 41-adic law on four disjoint prime sets. The image of an order-four subgroup changes that law. We compute support, collisions and optimal discrimination with one observation.
+
 **An energy and a tangent action.** [Japanese notes](core/finite/trace41/README.md) · [Proof](core/finite/trace41/trace41.pdf). At 41 the energy and slope come from the same CM generator. Two tests on rational singular moduli run over all eligible primes. The product of two CM actions and an eight-step return give a comparison with a marked two-state probability.
 
 **Six poles at 41.** [Japanese notes](core/finite/branches/README.md) · [Proof](core/finite/branches/branches.pdf). Two conjugate poles recover the matrix of Note XVI. A finite test distinguishes 41 among all coincidences of rational singular moduli in the stated range. The same trajectory has symmetric groups of degrees 247 and 353 over two base fields. Its determinant generates both extensions away from three residues.

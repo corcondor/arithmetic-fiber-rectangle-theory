@@ -21,6 +21,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[四つの楕円曲線と反復括弧](core/finite/marked/README.md)は `python -B check.py --marked` で環類、写像、位数、テータ級数、係数、根、分布、条件別の判別、前向きの独立計算の 9 本を照合します。Python 3.10 以降の標準ライブラリを使います。
+
 [三つの CM 作用](core/finite/trace41/README.md)は `python -B check.py --trace41` で二つの格子、商写像、CM 値に対する二つの検査、計量と遷移確率の 5 本の結果を照合します。Python 3.10 以降の標準ライブラリを使います。
 
 [六つの極と 41](core/finite/branches/README.md)は `python -B check.py --branches` で有理 CM 値の分類、フロベニウス作用、極の展開、終結式と二つの置換群の証明書を確認します。Python 3.10 以降の標準ライブラリと C++17 のコンパイラを使います。任意の別計算には `python-flint` を使います。
