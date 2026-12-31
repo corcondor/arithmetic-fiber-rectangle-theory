@@ -2,6 +2,8 @@
 
 2026年12月31日　柴原勇太（Yuta Shibahara）の研究記録。未査読、Lean 未形式化です。各主張に対応する証明、検算用の入力、プログラム、出力をまとめました。[English guide](GUIDE.md) ｜ [発想と帰属](ORIGINS.md) ｜ [再現手順](REPRODUCE.md) ｜ [研究全体の要約 PDF](atlas/output/pdf/summary.pdf) ｜ [先行公開稿](https://doi.org/10.5281/zenodo.25634127)
 
+[独立した英文3稿](papers/README.md)　[研究概要・3頁](papers/From_cycle_counts_to_tunnelling.pdf) ｜ [負閉路ベクトルの改訂稿 v9・17頁](papers/ncv_preview_v9.pdf) ｜ [Zaslavsky の問6.1と6.3・10頁](papers/Hamiltonian_signs_and_positive_cycles.pdf)。v9 付録の Lean 形式化は同稿の結果に限ります。問6.3の正閉路については位数と最小次数の仮定を明記しました。単一反復括弧の全次数非消滅予想は未解決です。
+
 [元の作用素の一次依存性と局所加法群](core/finite/kernel/affine.md) では、$11\nmid m$ の全ての正整数で共鳴多項式の二次までに非零項があることを示しました。[双対積の微分](core/finite/kernel/pairnew/README.md) と [超越的な形式解の構成](core/finite/kernel/parama/README.md) を収録しています。元の $G_m$ の全次数非消滅は未証明です。
 
 [正整数での共鳴方程式](core/finite/kernel/formal.md)では、$11\mid m+1$ で付値の20層ごとに整数零点を高々33個に抑え、[8種類の層で非消滅](core/finite/kernel/eleven/README.md)を示しました。[双対性と微分ガロア群](core/finite/kernel/galois/README.md)、[曲率の第2差](core/finite/kernel/symbolp/README.md)も収録しています。元の $G_m$ の全次数非消滅は未証明です。
