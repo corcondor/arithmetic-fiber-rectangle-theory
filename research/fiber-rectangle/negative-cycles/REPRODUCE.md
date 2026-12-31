@@ -91,6 +91,8 @@ python -B check.py --finite
 
 [長方形から閉路差、トンネル分裂、楕円曲線と曲率へ](core/finite/eighteenth/README.md) は同ディレクトリで `sh reproduce.sh` を実行します。Python 3.10 以上の標準ライブラリと diff を使い、交換模型、交点の独立計算、格子と曲率の七つの出力を照合します。
 
+[13 スピンを越えて、偶数と奇数の両方へ](core/finite/sizes/README.md) は同ディレクトリで `sh reproduce.sh` を実行します。Python 3.10 以上の標準ライブラリと GCC の C++17 を使い、12〜29 スピンの固有値、10 行の経路和、閉路の個数を照合します。
+
 [元の反復括弧の零点](core/finite/density/README.md)は `python -B check.py --density` で照合します。Python 3.11 以上の標準ライブラリを使います。`jets.py` が二変数多項式の割り算と二つの周期を検査し、`layers.py` が120通りの初期値を別々の方法で検算します。英文稿は `core/finite/density` で `xelatex -no-shell-escape density.tex` を2回実行します。
 
 [全偶数行への拡張](core/finite/support/README.md)は二次方程式への直接代入、出発点の検査、先頭係数による独立計算の順に実行します。最後の計算には SymPy と前稿のコードを使います。[係数表](core/finite/support/grid.txt)の行は $s$ の昇べき、各行の先頭は指数で、以降は $r$ の昇べきの係数です。
