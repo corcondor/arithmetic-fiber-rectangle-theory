@@ -1,0 +1,4 @@
+13 s mod 7 4 three affine values [1, 2, 6]
+29 s mod 7 6 three affine values [4, 1, 1]
+29 N_7, N_49 mod 49 [(32, 25), (4, 46)]
+29 T(1+7z) mod 7 [0, 5, 3, 3, 2, 6, 2]
