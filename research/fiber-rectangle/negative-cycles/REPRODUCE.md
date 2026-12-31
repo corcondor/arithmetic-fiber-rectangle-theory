@@ -13,6 +13,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[反復括弧と桁和](core/finite/fluctuations/README.md)は `python -B check.py --fluctuations` で行列式、部分分数と桁の個数を照合します。64 ビット Python 3.10 以降と python-flint を使います。前稿の表の再生成は次の項目にあります。
+
 [反復括弧の零点数](core/finite/ternary/README.md)は `python -B check.py --ternary` で五つの出力を、`python -B check.py --ternary-jets` で階数検査に使った入力表を照合します。64 ビット Python 3.10 以降と python-flint が必要です。表の再生成には時間がかかります。
 
 [素数 37 と 79 で変わる極限](core/finite/rational/README.md)は `python -B check.py --rational` で六つの出力を照合します。64 ビットの Python 3.10 以降と python-flint が必要です。最後は元の経路で八つの値を別に計算するため、実行に時間がかかります。

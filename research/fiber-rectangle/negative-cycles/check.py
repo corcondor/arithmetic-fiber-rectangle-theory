@@ -162,6 +162,7 @@ def main():
     parser.add_argument("--rational", action="store_true", help="Rational trajectories, valuation tables and local roots at 79")
     parser.add_argument("--ternary", action="store_true", help="5-adic lines, three poles and Taylor rank")
     parser.add_argument("--ternary-jets", action="store_true", help="Rebuild the 5-adic Taylor coefficient table (slow)")
+    parser.add_argument("--fluctuations", action="store_true", help="three digit sums, residues and determinant checks")
     parser.add_argument("--density", action="store_true", help="11-adic zero count and two finite layers")
     parser.add_argument("--finite", action="store_true", help="Pair law, spin inversion and finite particle corrections")
     parser.add_argument("--core", action="store_true", help="Packing thresholds, exact spin gaps and the soliton correspondence")
@@ -188,7 +189,7 @@ def main():
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
     opt = parser.parse_args()
-    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.reversals, opt.splitting, opt.finite_levels, opt.coherence, opt.marginals, opt.cm_modes, opt.ordering, opt.cm_orbits, opt.spectrum, opt.trace_moments, opt.spectral_fourier, opt.spectral_fields, opt.spectral_phases, opt.rational, opt.ternary, opt.ternary_jets, opt.density, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
+    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.reversals, opt.splitting, opt.finite_levels, opt.coherence, opt.marginals, opt.cm_modes, opt.ordering, opt.cm_orbits, opt.spectrum, opt.trace_moments, opt.spectral_fourier, opt.spectral_fields, opt.spectral_phases, opt.rational, opt.ternary, opt.ternary_jets, opt.fluctuations, opt.density, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
     if opt.hashes or defaults or opt.all:
         hashes(ROOT)
         hashes(ATLAS)
@@ -246,6 +247,9 @@ def main():
             compare(CORE / "finite" / "ternary", name, PY + [name + ".py"])
     if opt.ternary_jets or opt.all:
         compare(CORE / "finite" / "ternary", "jets", PY + ["jets.py"])
+    if opt.fluctuations or opt.all:
+        for name in ("matrix", "residues", "digits"):
+            compare(CORE / "finite" / "fluctuations", name, PY + [name + ".py"])
     if opt.density or opt.all:
         for name in ("jets", "layers"):
             compare(CORE / "finite" / "density", name, PY + [name + ".py"])

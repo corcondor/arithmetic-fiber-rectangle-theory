@@ -1,0 +1,15 @@
+p 5 r 1 base 1 step 4
+p 5 r 2 base see L2 step 1
+p 11 r 1 base 1 step 2
+m 3 nu(S,L,det) 0 0 0
+m 4 nu(S,L,det) 3 3 2
+m 5 nu(S,L,det) 0 0 -1
+m 15 nu(S,L,det) 0 2 -5
+m 23 nu(S,L,det) 0 4 -8
+m 29 nu(S,L,det) 3 9 -10
+m 40 nu(S,L,det) 0 8 -17
+exact determinants through 40
+borrow equation all pairs through four digits
+cov 3/8 1/4 5/8
+cov 1/4 1/4 1/4
+cov 5/8 1/4 11/8

@@ -4,6 +4,12 @@
 
 **何が見え、何が消えるか。** 各辺に正負を付け、単純閉路をその符号積で二つに分けます。負の本数を長さ別に並べると、どの長さの成分も独立に取り出せます。一方、異なる配置で全成分が一致することもあります。一つの頂点や辺を通る本数、二つの閉路が共有する頂点、摂動係数を使って、どこで違いが現れるかを調べました。
 
+## 同じ反復括弧から二つの揺らぎを読む
+
+[日本語解説](core/finite/fluctuations/README.md) ｜ [英文証明 36 頁](core/finite/fluctuations/fluctuations.pdf) ｜ [行列式の検算](core/finite/fluctuations/matrix.txt)
+
+深さ $m$ を $0,-1,-2\bmod5$ の一つから一様に選びます。階乗を除いた値と元の整数の 5 進付値は、中心を引いて桁数の平方根で割ると、相関係数 $\sqrt{2/3}$ の二変量正規分布に収束します。第 XVI 稿の行列式では極限分散が $11/8$ です。
+
 ## 元の反復括弧の零点数と三次式
 
 [日本語解説](core/finite/ternary/README.md) ｜ [英文証明 48 頁](core/finite/ternary/ternary.pdf) ｜ [階数の証明書](core/finite/ternary/rank.txt)

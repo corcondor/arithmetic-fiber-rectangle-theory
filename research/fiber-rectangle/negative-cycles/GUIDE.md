@@ -4,6 +4,8 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**How does the valuation fluctuate?** [Digit sums and a random correction](core/finite/fluctuations/README.md) · [Proof](core/finite/fluctuations/fluctuations.pdf). On three residue classes, the original integer and its factorial normalization have joint Brownian fluctuations along prefixes. Their limiting correlation is $\sqrt{2/3}$. The comparison with the central binomial has an almost surely stable valuation difference and a sharp negative tail.
+
 **How many sizes can have eigenvalue one?** [The 5-adic lines](core/finite/ternary/README.md) · [Proof](core/finite/ternary/ternary.pdf) · [Rank certificate](core/finite/ternary/rank.txt). The number of zeros of the original word through $X$ is $O_\varepsilon(X^{1/31+\varepsilon})$. Independently of the rank test its lower growth exponent is zero. See pages 41–46 for the role of the three distinct poles.
 
 **Why do the limits split at 79?** [Rational trajectories](core/finite/rational/README.md) · [Proof](core/finite/rational/trajectory.pdf) · [All three quadratic tests](core/finite/rational/exceptions.txt). Only 5, 37 and 79 among primes at least 5 give a rational trajectory with the prescribed expansion. At 79 the two parity limits differ at all 78 one-digit indices. The 5,656 local roots through height two bound the number of integer zeros there.
