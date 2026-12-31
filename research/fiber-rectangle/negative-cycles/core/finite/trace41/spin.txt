@@ -1,0 +1,6 @@
+matrix: 0 -12 1 0
+matrix: 117 2 -4680 -117
+metric: 9009 117 117 2
+one-step loss for initial first marked vector: 1200/5929
+one-step loss for initial second marked vector: 3/4
+(p, norm, absolute half-trace, |pi coefficient|): [(41, 77, 40, 11)]

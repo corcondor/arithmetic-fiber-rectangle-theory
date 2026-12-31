@@ -166,6 +166,7 @@ def main():
     parser.add_argument("--cube", action="store_true", help="order-twelve orbits, elliptic products and phase histograms")
     parser.add_argument("--cusp", action="store_true", help="constant roots at a pole and a uniform interval bound")
     parser.add_argument("--branches", action="store_true", help="six poles, rational CM values, the determinant and two permutation groups")
+    parser.add_argument("--trace41", action="store_true", help="CM actions at 41, quotient maps, the trace tests and the two marked states")
     parser.add_argument("--density", action="store_true", help="11-adic zero count and two finite layers")
     parser.add_argument("--finite", action="store_true", help="Pair law, spin inversion and finite particle corrections")
     parser.add_argument("--core", action="store_true", help="Packing thresholds, exact spin gaps and the soliton correspondence")
@@ -192,7 +193,7 @@ def main():
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
     opt = parser.parse_args()
-    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.reversals, opt.splitting, opt.finite_levels, opt.coherence, opt.marginals, opt.cm_modes, opt.ordering, opt.cm_orbits, opt.spectrum, opt.trace_moments, opt.spectral_fourier, opt.spectral_fields, opt.spectral_phases, opt.rational, opt.ternary, opt.ternary_jets, opt.fluctuations, opt.cube, opt.cusp, opt.branches, opt.density, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
+    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.reversals, opt.splitting, opt.finite_levels, opt.coherence, opt.marginals, opt.cm_modes, opt.ordering, opt.cm_orbits, opt.spectrum, opt.trace_moments, opt.spectral_fourier, opt.spectral_fields, opt.spectral_phases, opt.rational, opt.ternary, opt.ternary_jets, opt.fluctuations, opt.cube, opt.cusp, opt.branches, opt.trace41, opt.density, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
     if opt.hashes or defaults or opt.all:
         hashes(ROOT)
         hashes(ATLAS)
@@ -263,6 +264,9 @@ def main():
         for name in ("cm_pairs", "action", "span", "poles", "equation"):
             flags = ["--cxxflag=" + x for x in opt.cxxflag] if name == "equation" else []
             compare(CORE / "finite" / "branches", name, PY + [name + ".py"] + flags)
+    if opt.trace41 or opt.all:
+        for name in ("lattices", "cycle", "single", "joint", "spin"):
+            compare(CORE / "finite" / "trace41", name, PY + [name + ".py"])
     if opt.density or opt.all:
         for name in ("jets", "layers"):
             compare(CORE / "finite" / "density", name, PY + [name + ".py"])

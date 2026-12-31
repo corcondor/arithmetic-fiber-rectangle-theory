@@ -19,6 +19,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[三つの CM 作用](core/finite/trace41/README.md)は `python -B check.py --trace41` で二つの格子、商写像、CM 値に対する二つの検査、計量と遷移確率の 5 本の結果を照合します。Python 3.10 以降の標準ライブラリを使います。
+
 [六つの極と 41](core/finite/branches/README.md)は `python -B check.py --branches` で有理 CM 値の分類、フロベニウス作用、極の展開、終結式と二つの置換群の証明書を確認します。Python 3.10 以降の標準ライブラリと C++17 のコンパイラを使います。任意の別計算には `python-flint` を使います。
 
 [超特異曲線と区間定理](core/finite/cusp/README.md)は `python -B check.py --cusp` で例外候補、降下法の初期範囲、三次曲線の隣接係数、極の展開と補間の付値差を検査します。Python 3.10 以降の標準ライブラリを使います。

@@ -1,0 +1,13 @@
+index | A B | j lambda | 3-root 2-root | 2-target A B j
+0 | 27 16 | 28 20 | 28 3 | 8 10 32
+1 | 18 38 | 32 19 | 19 9 | 29 29 28
+2 | 19 28 | 3 16 | 27 18 | 0 33 0
+3 | 7 23 | 3 7 | 7 28 | 0 11 0
+4 | 2 9 | 32 21 | 13 3 | 26 36 28
+5 | 38 22 | 28 22 | 14 9 | 31 24 32
+6 | 0 1 | 0 25 | 0 18 | 35 22 3
+7 | 0 14 | 0 34 | 3 28 | 28 21 3
+trace-zero short models: 160 in 8 classes
+c^4, c^6/Omega, c^42/Omega: 17 36 34
+h/Omega=13, lambda/Omega=2, lambda^2=12
+eight-step return x+y*pi: (-40, -11)
