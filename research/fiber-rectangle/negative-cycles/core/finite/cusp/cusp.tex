@@ -1,0 +1,1415 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{The singular orbit of the Hamiltonian}
+\newcommand{\longtitle}{A logarithmic bound for the repeated bracket}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={A logarithmic bound for the repeated bracket},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}ORIGINAL BRACKET}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.16}
+\AtBeginDocument{\fontsize{12.8}{16.1}\selectfont}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Lmb}{\Lambda}
+\newcommand{\vp}{\nu_p}
+\newcommand{\dlog}{\,d\log}
+\newcommand{\teich}[1]{[#1]}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\ffp}{\F_p}
+\newcommand{\lbar}{\overline L}
+\newcommand{\tht}{\theta}
+\newcommand{\al}{\alpha}
+\newcommand{\sg}{\sigma}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\ffrac}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\argg}{\mathcal R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\prm}{\mathfrak p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\hl}[1]{\textcolor{jade}{\textbf{#1}}}
+\newcommand{\ul}[1]{\underline{#1}}
+\newcommand{\pt}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\eql}[1]{\quad\mathrm{(#1)}}
+\newcommand{\vfive}{\nu_5}
+\newcommand{\bm}{\mathbf b}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\op}{\mathsf P}
+\newcommand{\Del}{\mathcal N}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\FF}{\mathbb F_5}
+\newcommand{\ZZ}{\mathbb Z_5}
+\newcommand{\QQ}{\mathbb Q_5}
+\newcommand{\degm}{\mathfrak d}
+\newcommand{\RK}{30}
+\newcommand{\RP}{31}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sn}{s}
+\newcommand{\fr}{\mathcal F}
+\newcommand{\n}{\nu}
+\newcommand{\bmt}{\mathsf W}
+\newcommand{\tvl}{\mathcal V}
+\newcommand{\COV}{\begin{pmatrix}3/8&1/4\\1/4&1/4\end{pmatrix}}
+\newcommand{\Prev}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/b9062f1c5b1a1914d4363d3e79aa81889c8354ec/research/fiber-rectangle/negative-cycles/core/finite/ternary/ternary.pdf\#page=#1}{#2}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\bas}{\boldsymbol{\omega}}
+\newcommand{\Hdg}{\mathsf H}
+\newcommand{\Pry}{\mathcal P}
+\newcommand{\four}{\mathsf U}
+\newcommand{\GP}{\mathsf G}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Cx}{\mathbb C}
+\newcommand{\frc}[1]{\mathfrak{#1}}
+\newcommand{\co}{\mathrel{:=}}
+\newcommand{\tref}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/b9062f1c5b1a1914d4363d3e79aa81889c8354ec/research/fiber-rectangle/negative-cycles/core/#1}{#2}}
+\newcommand{\Zer}{\mathcal Z}
+\newcommand{\ru}{\mathfrak m}
+\newcommand{\ph}{\varphi}
+\newcommand{\Hd}{\mathcal H}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\SE}{\mathsf E}
+\newcommand{\bkr}[1]{\left(#1\right)}
+\newcommand{\old}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/b9062f1c5b1a1914d4363d3e79aa81889c8354ec/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\begin{document}
+
+\chapnav{1}{01   A logarithmic bound}%
+\intro{A second branch of a formal Hamiltonian trajectory has a pole. Its reduction passes through a cusp and then a smooth cubic. The two geometries constrain the integer depths missed by a fixed test for a tunnelling coefficient.}
+{\sffamily\small\color{dimc}Original research questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+\hd{1\quad A bound for the original word}
+Let $L_m=L_m(1)$ be the integer for
+\[
+                G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5 .
+\]
+We use the coefficient definition on page 5. Put $Z(X)=\#\{1\le m\le X:L_m=0\}$.
+\begin{theorem}
+Uniformly for $X\ge2$ and $M\ge0$,
+\[
+                 \boxed{ Z(M+X)-Z(M)\ll(\log(2X))^9\log\log(3X) . }
+\]
+\end{theorem}
+In particular $Z(X)=O_\epsilon(X^\epsilon)$ for every $\epsilon>0$. The bound above applies also to intervals of length $X$ arbitrarily far along the sequence. No distribution conjecture is used.
+
+\hd{The local theorem}
+For every prime $p\ge7$, the set of constant roots of the characteristic polynomial on page 6 satisfies
+\[
+         \boxed{\quad\{0,-1\}\subseteq\Zer_p
+                           \subseteq\{0,-1,-1/6\}.\quad}
+\]
+In particular, at any such fixed prime only finitely many zeros have $p\nmid m(m+1)(6m+1)$. The third candidate comes from integration by parts in the original time-dependent system.
+
+\boxline{Whether $L_m$ is nonzero for every positive integer $m$ remains open. Even finiteness of the full zero set does not follow from this estimate.}
+\pg{2\quad Which physical coefficient is tested?}
+Use the signed two-block model from \href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/ecc3b3b288966683c49d1b7ddd5885f1953b7fd5/research/fiber-rectangle/negative-cycles/core/finite/eighteenth/cross.md}{the crossing calculation}. For $h=2a$ rows take one copy of each column of the chosen parity, a common all-minus column and common pairs of opposite constant columns. The column count $N$ is odd with $N>2h$. The two tables agree after any one row is omitted. The first differing cycle count has length $3a$.
+
+Use the transverse field $g$ in units of the block coupling. For $i=0,1$ let $\eta_i(g)$ be the two-system crossing of level $i$ near equal coupling. With $\bar\Omega$ the mean gap, take the weak-field limit first,
+\[
+ X_{h,N}=\lim_{g\downarrow0}
+ \frac{g(\eta_0(g)-\eta_1(g))}{\sqrt{a(a+1)}\,N\,\bar\Omega(1,g)}.
+\]
+The subsequent expansion is at fixed $h$ in $\varepsilon=1/N$. For the specified motivic lift modulo products and lower depth, the earlier selection formula gives
+\[
+ \left\langle G_m,[\varepsilon^m]X^{\mathfrak m}_{4m+2,N}\right\rangle
+                    =-\frac{16m\,m!}{m+1}L_m .
+\]
+Thus the theorem counts exceptions to this single test as the depth varies. A zero could leave other tests nonzero.
+
+\hd{Limits of this interpretation}
+Our counting proof starts with the integer recurrence. It uses neither independence of real periods nor a measurement. The auxiliary Hamiltonian below evolves in a formal time $u$. Its position and velocity are used to study the test, and its singularities do not represent a real-time singularity of the spins.
+\pg{3\quad Two uses of one determinant}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={align=center,font=\small\sffamily,text=ink},
+box/.style={draw=jade,rounded corners=3pt,fill=pale,minimum height=1.18cm},
+arr/.style={->,thick,draw=dimc}]
+\node[box,text width=11.7cm] (a) at (0,0) {The same determinant on two algebraic branches};
+\node[box,text width=5.4cm] (b) at (-3.15,-1.9) {At the pole\\a singular cubic};
+\node[box,text width=5.4cm] (c) at (3.15,-1.9) {At the regular starting point\\a discrepancy of order $O(p^2)$};
+\node[box,text width=5.4cm] (d) at (-3.15,-3.8) {A smooth cubic and\\a moving energy identity};
+\node[box,text width=5.4cm] (e) at (3.15,-3.8) {A gap between rates and\\an integral interpolation};
+\node[box,text width=5.4cm] (f) at (-3.15,-5.7) {At most three exceptional\\residues, all explicit};
+\node[box,text width=5.4cm] (g) at (3.15,-5.7) {One nonzero sample\\on each progression};
+\node[box,text width=11.7cm] (h) at (0,-7.6) {Share the sizes of the samples across primes};
+\foreach \s/\t in {a/b,a/c,b/d,c/e,d/f,e/g,f/h,g/h} \draw[arr] (\s.south)--(\t.north);
+\end{tikzpicture}
+\end{center}
+
+\tagline{Reading paths}
+\pt{2}{The operator and the second branch, page 5}\\
+\pt{3}{The cubic test, page 10}\qquad
+\pt{4}{The moving pole, page 15}\\
+\pt{5}{The two paths in the determinant, page 19}\\
+\pt{7}{The third residue, page 26}\quad
+\pt{8}{The integer count, page 31}\\
+\pt{9}{All primes, page 41}\qquad
+\pt{10}{Descent and intervals, page 46}
+
+The singular branch restricts the constant roots. The distinguished branch supplies a bound on the first nonzero term when the determinant does not vanish identically. Confusing these two uses would replace a finite exceptional set of integers by a statement about every integer in a residue class.
+\pg{4\quad Which question has changed?}
+For a fixed prime $p$ a discrepancy is a difference between coefficients at indices $p j$ and $j$ in a series attached to $m\bmod p$. Earlier calculations controlled the number of integer zeros whenever some discrepancy was nonzero. What was missing for a logarithmic bound was control of the residues where \emph{all} discrepancies vanish.
+
+The theorem on page 1 does not ask how often the first discrepancy vanishes. It allows simultaneous vanishing at many early indices. It bounds the number of residues in which the entire series can vanish. One can then count the integers on all other residues with a prime-dependent bound and use primes of size comparable to $\log X$.
+
+\hd{Two roles of elliptic curves}
+The earlier appearance of $j=1728$ was through the shape of neighbouring triples on a quadratic lattice. Here a different cubic enters through a first integral of a limiting differential equation. At a pole the shape is forced to be cuspidal on one scale and smooth supersingular on another. The coefficient of a differential on the smooth cubic is the nonzero pivot needed on page 25.
+
+\hd{Attribution and scope}
+Yuta Shibahara suggested investigating the value $L_3=1728$ through the $j$ invariant and complex multiplication. He also proposed comparing the moment cubic with elliptic curves and the Ising mean-field equation, using both adjacent curves to explain the discrepancy $-6912$ and represent higher coefficients, and looking for an imaginary quadratic field at the exceptional Fourier choice $m_{41}=2$.
+
+The construction and verification here are joint research by Yuta Shibahara and AI. The logarithmic estimate uses the moving cubic and prime weights, without a hypothesis on the special role of 41. It is separate from the exceptional Fourier choice.
+\newpage\chapnav{2}{02   An algebraic trajectory}%
+\hd{5\quad The operator in characteristic zero}
+Use $D=x\,d/dx$, $K=W^3/x^2$ and
+\[
+ \begin{aligned}
+ W&=x+W^2 W'-2xW(WW')',& W(0)&=0,\\
+ P&=D+2(D+1)K D^2,& B&=(W\,d/dx)^3 W.
+ \end{aligned}
+\]
+Here and below an intervening function acts by multiplication. Put
+\[
+ L_m=4^{m-1}[x^m]\prod_{i=1}^{m-1}(P-i)B,\quad m\ge1 .
+\]
+This is the coefficient model of the original single bracket. Its first three values are $1,-36,1728$. The series $W$ is integral by triangular recursion and $K=x+O(x^2)$. The operator $P$ raises no term to a lower degree and has diagonal entry $i$ at $x^i$.
+
+\hd{An auxiliary dynamical system}
+With $\partial=d/du$ and $s=1/u$ use the Hamiltonian
+\[
+ \hh=\frac{v^2}{2}-\rho^2+\frac{2u\rho^3}{3},
+ \qquad\partial\rho=v,\qquad\partial v=2\rho-2u\rho^2.
+\]
+The trajectory at infinity is specified by $\rho=sa(s^2)$, $a(0)=1$. With $a=\sum c_n(s^2)^n$, its equation gives
+\[
+ c_n=-n(2n-1)c_{n-1}-\sum_{0<i<n} c_i c_{n-i}\quad(n\ge1).
+\]
+This integral series is used formally, without a convergence assumption. Put $x=\rho^2$. Then $W=-v$ and $WW'=1-u\rho$. Indeed $d/dx=(2\rho v)^{-1}\partial$, and differentiating the second identity yields the equation for $W$.
+\pg{6\quad A determinant and its constant roots}
+Work over $k=\overline{\F}_p$. We take $p\ge13$ for now. The field $k((s))$ has dimension $p$ over $k((s^p))$ with basis $1,x,\ldots,x^{p-1}$, by the distinct leading orders $2i\bmod p$. Reduction of $P$ acts linearly over this smaller field. For $r\in k$ write
+\[
+ \Delta_p(r)=\det\nolimits_{k((s^p))}(r-P),\quad
+ \Zer_p=\{r\in k:\Delta_p(r)=0\}.
+\]
+The determinant reduced at $x^p=0$ on the power series lattice is $r^p-r$, hence all constant roots belong to $\ffp$. Two are immediate. Indeed
+\[
+ \det(r-P)=\det(r-D-K f(D)),\qquad f(D)=2D^2(D+1).
+\]
+To see this, factor $r-D$ with $r$ indeterminate, move $D+1$ around the determinant by $\det(I-AB)=\det(I-BA)$ and specialize. The columns with $D$-eigenvalues $0,-1$ give the two roots.
+
+\hd{Passage to time}
+A useful identity, also valid at the two roots, is
+\[
+ 4\rho(r-P)=
+ \partial^3+\frac v\rho\partial^2+
+ \left(2-\frac{v^2}{\rho^2}\right)\partial+4r\rho=:\Lc_r .
+\]
+For a direct check substitute $D=\rho\partial/(2v)$. The coefficient of $\partial$ before simplification is
+\[
+ 2(\partial v)/\rho-v^2/\rho^2-(\partial^2 v+2\rho^2)/v .
+\]
+Use $\partial^2v=(2-4u\rho)v-2\rho^2$. Thus $\Delta_p(r)=0$ exactly when this third order operator is singular over the constants.
+\pg{7\quad Why a different branch is available}
+Use $a=\rho/s$ and $b=v/s$. The polynomial derivation on the three variables is
+\[
+ \dd=-s^2\partial_s+(b+sa)\partial_a+(2a-2a^2+sb)\partial_b .
+\]
+Along our trajectory $\dd=\partial$, so both polynomials
+\[
+                       \dd^p a,\qquad\dd^p b
+\]
+vanish, since $\partial^p=0$ on Laurent series. At $s=0$ and either $(a,b)=(A,0)$, $A=0,1$, the Jacobian in $a,b$ of this pair is
+\[
+                         \begin{pmatrix}0&1\\2-4A&0\end{pmatrix}^p.
+\]
+Indeed $s=0$ is invariant, and linearizing repeated derivatives at a stationary point iterates the linear matrix. These Jacobians are invertible.
+
+Consequently $k(s,a,b)/k(s)$ is finite separable. For instance the relative differentials of both generators vanish by the Jacobian, which for a finitely generated field extension implies separable algebraicity. Over any complete valued extension at $s=0$ an integral solution with either indicated residue is unique, by the simple-root lifting lemma. These two solutions are the zero trajectory and the distinguished one.
+
+\hd{A short reason for nonrationality}
+For this argument it suffices to exclude finitely many primes. We recall the short pole calculation from the \old{rational/trajectory.pdf\#page=6}{rational trajectory note}. We include it so that the local argument will require no irreducibility conjecture about the equations of motion. If $a$ is rational in $s$, it is rational in $s^2$ by evenness. Then $\rho(u)$ is odd rational, vanishes at infinity and has leading terms $1/u-1/u^3$.
+\pg{8\quad Rational pole count}
+At a nonzero pole $\alpha$ the order must be two, by balancing $\partial^2\rho=2\rho-2u\rho^2$. At zero it can only be three, and the principal part there is $-6/u^3+6/(11u)$. For $\alpha\ne0$ put $t=\alpha^2$ and expand
+\[
+ \rho=\sum_{j\ge0} A_j (u-\alpha)^{j-2}/\alpha^{j+1},\quad A_0=-3.
+\]
+Comparing terms gives, with negative indices omitted,
+\[
+ (j-2)(j-3)A_j-2t A_{j-2}
+ +2\sum_{i+l=j}A_i A_l+2\sum_{i+l=j-1}A_i A_l=0 .
+\]
+For $j=1,\ldots,5$ the multiplier of $A_j$ is $(j-6)(j+1)$. Thus $A_1=9/5$. At $j=6$ substitution of the first five terms gives
+\[
+ -3(1250t^2-9375t+14553)/3125=0.
+\]
+There are at most two pairs. Each pair gives the principal fractions
+\[
+ -12u/(u^2-t)^2+18u/(5t(u^2-t)),
+\]
+with coefficient $-42/5$ at $u^{-3}$. Thus $5=30e+42n$ in $k$, with $e=0,1$ and $0\le n\le2$. For $p\ge13$ this leaves only $37,67,79,109$. At 67 the residue at infinity forces $t=198/25$, which fails the quadratic. At 109 the sum $9375/14553$ of the two reciprocal roots differs from the required $25/198$.
+
+Hence for $p\ne37,79$ we have a nontrivial conjugate in a finite extension of $k((s))$. From now on choose such a conjugate.
+\pg{9\quad Transporting a zero without a section}
+Let $K_0$ be a complete finite extension of $k((s))$ containing the chosen conjugate, with valuation $\nu(s)=1$ and residue field $k$. We may further extend it finitely as needed. Use the algebra
+\[
+              \A=K_0[\epsilon]/(\epsilon^p),\qquad e=d/d\epsilon .
+\]
+The letter $s$ in its scalar field stays fixed under $e$.
+
+First use the distinguished branch. After extension from $k((s^p))$ to $K_0$, the Taylor map
+\[
+         g\longmapsto\widehat g=\sum_{i=0}^{p-1}
+                       \frac{\partial^i g}{i!}\epsilon^i
+\]
+on the Laurent series factor is an algebra isomorphism onto $\A$. The product rule gives multiplicativity, and $u\mapsto u+\epsilon$ gives a triangular basis change on $1,u,\ldots,u^{p-1}$. It intertwines $\partial$ with $e$ because $\partial^p=0$.
+
+In these coordinates $\Lc_r$ is a $p$ by $p$ matrix over $K_0$ with entries in $k(s,a,b)$. This follows from the polynomial derivation on page 7 and division by the nonzero $\rho$. Conjugating its entries thus preserves any determinant equality to zero for $r\in k$. The Taylor images after conjugation still satisfy the same differential equations in $\A$.
+
+\boxline{From this point we use the conjugate Taylor trajectory. If $r\in\Zer_p$, its operator $\Lc_r$ on $\A$ is singular. No horizontal section has to belong to the algebraic function field.}
+
+Write $\rho,v$ for the conjugate Taylor elements, omitting hats. Thus $e\rho=v$ and $ev=2\rho-2(s^{-1}+\epsilon)\rho^2$. The coefficients of these elements may have poles in $s$.
+\newpage\chapnav{3}{03   A moving cubic}%
+\hd{10\quad Put the quadratic force in normal form}
+In $\A$ use
+\[
+ l=1+s\epsilon,\qquad
+ \xi=\frac{5}{7s}(l^{7/5}-1),\qquad e\xi=l^{2/5}=:\mu .
+\]
+Powers with denominator five use the unique fifth root congruent to one modulo $\epsilon$. Differentiation is legitimate on the quotient since $e(\epsilon^p)=0$. In particular $\xi$ is another generator, $e=\mu\,d/d\xi$, and $(d/d\xi)^p=0$. Primes now mean $d/d\xi$.
+Set
+\[
+ U=l^{1/5}\rho/s,\qquad
+ B=l^{-4/5}\left(1-\frac{3s^2}{25l^2}\right).
+\]
+Direct differentiation gives
+\[
+ e^2\rho=sl^{-1/5}
+             \left(l^{4/5}U''+\frac{6s^2}{25l^2}U\right),
+ \qquad U''=2BU-2U^2 .
+\]
+After the translation $U=B/2-3Y$ this becomes
+\[
+ \boxed{\quad Y''=6Y^2+G,\qquad G=(B''-B^2)/6.\quad}
+\]
+In particular the varying energy satisfies
+\[
+ H=(Y')^2-4Y^3-2GY,\qquad H'=-2G'Y .
+\]
+The coefficients $[\xi^j]G$ have valuation at least $j$ for $0\le j<p$ since $l=(1+7s\xi/5)^{5/7}$. Also
+\[
+ G\equiv-1/6,\qquad G'/s\equiv4/15
+\]
+after reduction of coefficients modulo the maximal ideal. The second, nonzero constant is the first effect of the explicit time dependence.
+\pg{11\quad A coefficient test for the autonomous cubic}
+Over $k$, put
+\[
+ F(X)=4X^3+2gX+h,\quad V^2=F(X),\qquad
+ D X=V,\quad D V=6X^2+g.
+\]
+Use $d=(p-1)/2$ and $F(X)^d=\sum_j c_j X^j$. Even when the cubic is singular, the following identities hold in its coordinate ring:
+\[
+       D^p=c_{p-1}D,\qquad D^{p-1}X=c_{p-1}X-c_{p-2}.
+\]
+Here $c_j$ denotes a polynomial coefficient local to this cubic.
+
+\hd{Direct proof}
+The polynomial of odd degree is not a square in $k(X)$. Work in the function field. Since $D^p$ is a derivation, it is $\lambda D$ with $\lambda=D^p X/V$. The operator $D^{p-1}-\lambda$ kills the image of $D$ and is linear over $p$th powers. Denote by $[X^{p-1}]_*$ projection relative to the basis $1,X,\ldots,X^{p-1}$ over $p$th powers. Indeed $V=V^p/F^d$ and $D X\ne0$.
+
+For any $f$ one has
+\[
+          (D^{p-1}-\lambda)f=-V^p[X^{p-1}]_*(f/V).
+\]
+To see this, extend scalars to the function field and write the variable as $X+\eta$, $\eta^p=0$. Then $D$ acts as the varying $V$ times $d/d\eta$. It suffices to test $f=V\eta^j$. The cases $j<p-1$ are exact derivatives. At $j=p-1$ evaluation at the base point gives $(p-1)!\,V^p=-V^p$, and translation preserves the top coefficient of $f/V$.
+
+Use $f=1,X$ and $1/V=F^d/V^p$. Since $3d+1<2p-1$, only the indicated ordinary coefficients enter. This proves both identities.
+\pg{12\quad Two adjacent coefficients cannot vanish}
+Suppose $F$ has three distinct roots. The equations $c_{p-1}=c_{p-2}=0$ cannot hold together. Write $C=F^d$. The identity
+\[
+                          F C'-dF'C=0
+\]
+at degree $j-1$ gives
+\[
+ 4(j-3-3d)c_{j-3}+2g(j-1-d)c_{j-1}+hjc_j=0.
+\]
+Starting at $j=p$ and descending to $d+3$, the first multiplier is nonzero in $k$. At the first step the last multiplier vanishes. Hence $c_d,\ldots,c_{p-1}$ all vanish.
+
+Split $C=C_0+X^p C_1$ with $\deg C_0<d$ and $\deg C_1\le3d-p<d$. Both pieces $C_i$ must solve the same differential equation, by the degree bound and $(X^p)'=0$. At any simple root of $F$ a nonzero polynomial solution has order congruent to $d$ modulo $p$, by its lowest coefficient. This is impossible in degree below $d$.
+
+\hd{Two limiting geometries}
+A nodal cubic has $c_{p-1}\ne0$. Translate its double root to zero and read the coefficient in $4^d X^{2d}(X-\alpha)^d$ with $\alpha\ne0$. Translation preserves this coefficient for degrees below $2p-1$ since the intervening binomial coefficients vanish modulo $p$.
+
+If $g=0$ and $h\ne0$, then for $p\equiv1\bmod6$,
+\[
+            c_{p-1}=\binom d{(p-1)/3}\,4^{(p-1)/3}h^{(p-1)/6}\ne0 .
+\]
+Thus among the cubics with $g=0$ only the cuspidal one can have $c_{p-1}=0$ at such primes. This is where the congruence condition on $p$ will enter.
+\pg{13\quad An integral branch must be stationary at the limit}
+Suppose the two initial values $a,b$ of the conjugate are integral. Then all Taylor coefficients and the new coefficients of $Y$ are integral. At $s=0$ we obtain $X''=6X^2-1/6$ in $k[\xi]/\xi^p$. The energy is constant in this algebra, so page 11 applies with $V=X'$, $g=-1/6$ and some $h\in k$.
+
+Since the $p$th derivative is zero, at a nonstationary initial point the first identity forces $c_{p-1}=0$. In detail, evaluate $D^p$ on both $X$ and $V$ since one of their derivatives is a unit. There is a second condition:
+\[
+       0=H^{(p)}/s=-2(d/d\xi)^{p-1}\big((G'/s)Y\big).
+\]
+Reduction and page 10 give $D^{p-1}X=0$. Hence $c_{p-2}=0$. These two equations contradict page 12 since $g\ne0$ excludes a cusp.
+
+Therefore the initial point is stationary, so $X(0)=\pm1/6$ and $X'(0)=0$. This gives $(a,b)\equiv(0,0)$ or $(1,0)$. Page 7 excludes both possibilities for a different conjugate. The zero branch in particular cannot be an image of a nonzero element of a field.
+
+\boxline{The derivative of the moving energy is essential. For a frozen smooth cubic, vanishing of $c_{p-1}$ alone can allow a nonstationary solution in the truncated algebra.}
+
+The transformations on initial position and velocity are invertible integral affine maps with unit determinant up to a constant. Consequently at least one of $Y(0),Y'(0)$ has negative valuation.
+\pg{14\quad At another scale the cubic has a cusp}
+Assume for now $p\equiv1\bmod6$. Let
+\[
+ J=\max\{-\nu(Y(0))/2,-\nu(Y'(0))/3\}>0,\qquad
+ \nu(\lambda)=J .
+\]
+Work in $K_0[z]/z^p$ with $X(z)=\lambda^2Y(\lambda z)$. Its first two coefficients are integral with at least one a unit. The equation
+\[
+               X''=6X^2+\lambda^4G(\lambda z)
+\]
+gives integrality of every coefficient, by comparing the powers through $z^{p-3}$. Reduction gives $X''=6X^2$, with the only stationary point $(0,0)$ excluded. The energy gives a cubic $V^2=4X^3+h$.
+
+By pages 11--12 its coefficient $c_{p-1}$ vanishes, and $h$ must be zero. Both starting coordinates on the cusp are then nonzero. For $C_0=-2X(0)/X'(0)$ in the residue field, the truncated solution is
+\[
+                            X(z)=(z+C_0)^{-2}.
+\]
+Indeed its initial values agree and the recurrence through degree $p-1$ is unique. All inverses here are taken at the base point $z=0$, where $C_0\ne0$.
+
+\hd{Why two scales are necessary}
+At the scale of the original Taylor algebra the conjugate escapes to infinity. After this rescaling its reduction is the elementary pole above. The next step is to return to the original scale while moving the pole to a formal origin. The equation there has a free coefficient at index six. We must show that this coefficient remains bounded before reducing the third order operator.
+
+We keep track of the wrap from the $p$th power of the new variable to a small scalar. Ignoring it in the determinant would give zero for every value of the parameter.
+\newpage\chapnav{4}{04   An integral expansion at a pole}%
+\hd{15\quad Choosing the centre exactly}
+Choose a unit $C$ lifting $C_0$ and put
+\[
+ c=\lambda C,\qquad T=\xi+c,\qquad w=c^p=T^p .
+\]
+Since $w\ne0$, any consecutive $p$ powers of $T$ form a basis. Write
+\[
+               Y=\sum_{j=-1}^{p-2} y_j T^{j-2}.
+\]
+We can choose $C$ to have $y_{-1}=0$ exactly. Indeed in the scaled variable $R=z+C$ the coefficients are $\lambda^j y_j$ in the basis $R^{-3},\ldots,R^{p-4}$. They depend integrally on $C,C^{-1}$ near $C_0$ since $R^p=C^p$ and this is a unit.
+
+At reduction $X=(R-C+C_0)^{-2}$. Vary $C$ by a first order infinitesimal at $C_0$. The coefficient of $R^{-3}$ varies by twice that infinitesimal, with $R^p=C^p$ unchanged to first order. Thus the derivative is $2$, and simple-root lifting gives the centre. In particular
+\[
+ \lambda^j y_j\ \text{are integral},\qquad
+ \overline{\lambda^j y_j}=\ind_{j=0}.
+\]
+
+Write $G=\sum_{i=0}^{p-1}G_iT^i$. Translation by $c$ preserves $\nu(G_i)\ge i$ and $\overline{G_0}=-1/6$. With $Y_*=T^2Y$ and $\theta=T\,d/dT$, the equation at this centre is
+\[
+          (\theta-2)(\theta-3)Y_*=6Y_*^2+T^4G.
+\]
+The coefficient $[T^{p-1}]Y_*$ is zero because $y_{-1}=0$. Throughout this equation we use $T^p=w$.
+\pg{16\quad Bounding the free coefficient}
+Put $h_*=y_6$. If it is integral, put $\ell=1$. Otherwise choose $\nu(\ell)=-\nu(h_*)/6$, strictly between $0$ and $J$ by page 15. Use $T=\ell t$, $Y_*(\ell t)=\sum d_j t^j$. Thus
+\[
+ d_j=\ell^j y_j,\quad
+ t^p=w/\ell^p,\quad
+ \widetilde G_i=\ell^{4+i}G_i,\qquad d_6\text{ is integral}.
+\]
+The wrap scalar has positive valuation. Solve the equations on page 15 for $0\le j\le p-2$, $j\ne6$, keeping $d_6$ fixed and omitting the equation at $p-1$. These equations have an integral solution with $d_0\equiv1$. Modulo the maximal ideal they are triangular. The first equation is $6d_0=6d_0^2$, and the subsequent diagonal entries are
+\[
+                    (j-2)(j-3)-12=(j-6)(j+1)\ne0 .
+\]
+The Jacobian at this solution is invertible, so the integral lift exists.
+
+\hd{Comparison with the given trajectory}
+We cannot yet assume the actual $d_j$ are integral. Rescale the solution just constructed further by $\lambda/\ell$ of positive valuation. In the resulting equations the wrap is $C^p$, a unit. The rescaled candidate and the actual solution both reduce to the constant $1$ in $Y_*$, and have the same fixed coefficient at $6$.
+
+At that reduction the linearization of the square is multiplication by $2$, irrespective of the wrap, so the Jacobian on the retained indices is diagonal with nonzero entries. Simple-root uniqueness identifies the two solutions. Thus the actual $d_j$ are integral and, in particular, also solve the two equations we omitted.
+\pg{17\quad The time form at the pole}
+In a new formal Laurent series ring over $k$ put
+\[
+ X(t)=\sum_{j=0}^{p-2}\overline d_j\,t^{j-2},\qquad
+ g=\overline{\ell^4G_0}.
+\]
+Because all equations through index $p-1$ hold and the wrap now vanishes,
+\[
+ X''=6X^2+g+O(t^{p-4}),\qquad
+ X=t^{-2}-g t^2/10+\overline d_6\,t^4+O(t^5).
+\]
+The derivative of $(X')^2-4X^3-2gX$ is $O(t^{p-7})$. Below degree $p-6$ its only undetected term is the constant. Comparing at degree zero gives $h=-28\overline d_6$. Define $F(X)=4X^3+2gX+h$ and choose $V=\sqrt{F(X(t))}$ with leading term $-2t^{-3}$. Then
+\[
+                dX/V=(1+O(t^p))\,dt .
+\]
+Indeed $(X')^2-F(X)=O(t^{p-6})$ and $V^2$ has order $-6$.
+
+Consider the coefficient of $t^{-2p-1}dt$ in
+\[
+                          F(X)^d\,dX=V^p\,dX/V,\qquad d=(p-1)/2 .
+\]
+It vanishes on the right, since $V^p$ has only exponents divisible by $p$, starting at $-3p$. On the left all terms $X^j dX$ are exact differentials except at $j=p-1$, by the degree. Exact differentials do not contribute at this exponent. The remaining coefficient is $-2c_{p-1}$, since $X$ starts with $t^{-2}$. We have proved
+\[
+                                  c_{p-1}=0.
+\]
+\pg{18\quad Returning to the original scale}
+If $\nu(\ell)>0$ then $g=0$ and $h=-28\overline d_6\ne0$. This contradicts pages 12 and 17. Thus all $y_j$ are integral at the original scale. We have $g=-1/6$ and
+\[
+             F(X)=4X^3-X/3+h,\quad c_{p-1}=0,\quad c_{p-2}\ne0.
+\]
+The cubic is smooth by page 12. This is a supersingular reduction at the pole. We only use the two coefficient tests proved above.
+
+\hd{One more nonzero coefficient}
+Extend the Laurent series $X(t)$ on page 17 by solving the autonomous recurrence for $j=p,\ldots,p+3$. All multipliers $(j-6)(j+1)$ are invertible. Thus the residual in $X''-6X^2-g$ is $O(t^p)$. The energy error is $O(t^{p-2})$ because its derivative is $O(t^{p-3})$ and all exponents between $0$ and $p-2$ are below $p$. Hence
+\[
+                    dX/V=(1+O(t^{p+4}))\,dt.
+\]
+Compare $t^{-2p-1}dt$ in $XF(X)^d\,dX=V^pX\,dX/V$. On the left the result is $-2c_{p-2}$. On the right $V^p$ starts with $-2t^{-3p}$ and the next possible term is at $t^p$ since $X=t^{-2}+O(t^2)$. We obtain
+\[
+                       [t^{p-1}]X=c_{p-2}\ne0.
+\]
+This extended coefficient need not be present in the truncated Taylor algebra. It belongs to an auxiliary Laurent polynomial used to evaluate the obstruction between two exponents. Only the coefficients on page 17 will enter the matrix itself.
+\newpage\chapnav{5}{05   The determinant near the pole}%
+\hd{19\quad An integral operator with a free parameter}
+Use $\oo$ for the valuation ring, $\ru$ for its maximal ideal. Return to $T=\xi+c$, $T^p=w$. Inside $\A$ take
+\[
+                    \B=\oo[T]/(T^p-w),\qquad\theta=T\,d/dT .
+\]
+This ring is stable under $\theta$. The elements $l,\mu$ of page 10 are units congruent to one modulo $\ru$. Put
+\[
+          A=T^2 l^{4/5}(B/2-3Y),\qquad \rho=s l^{-1}A/T^2.
+\]
+Then $A$ is a unit in $\B$, since it has constant coefficient $-3$ modulo $\ru$ and $T^p=0$ after reduction. In particular
+\[
+        T\,v/\rho=\mu(\theta A/A-2)-sT/l
+\]
+belongs to $\B$. We use $\Lc_r$ on page 6 with $e=\mu\,d/dT$ in the Taylor algebra. Replace $rs$ by a free parameter $z$ in
+\[
+                 \mathsf M(z)=\frac{T^3}{\mu^3}\Lc_r .
+\]
+It is a polynomial in $\theta$ with coefficients on the left in $\B[z]$. Indeed $T^j e^j$ has that property by induction using $T e=\mu\theta$. Its only parameter term is multiplication by
+\[
+                            4z\,T A/(l\mu^3).
+\]
+Multiplication by $T^3/\mu^3$ is invertible over $K_0$ since $w\ne0$. Thus $r\in\Zer_p$ implies that $\det\mathsf M(rs)=0$.
+
+The two appearances of $s$ have different roles. The scalar $s$ controls the valuation of the coefficients. The variable $z$ will be specialized to $rs$ only after we have found a unit coefficient.
+\pg{20\quad Separating the wrap}
+Write the operator with all coefficients on the left. Use representatives of degree below $p$ for the terms with a derivative, and the convention below for the parameter term. Only now replace $T^p=w$ by $T^p=U$, with $U$ independent. On the basis $1,T,\ldots,T^{p-1}$ let $D(U,z)$ denote the new determinant in $\oo[U,z]$.
+
+At $U=0$ the matrix is triangular. In the constant column the terms with a derivative on the right all vanish. The remaining term must be lifted so that it also gives no constant coefficient.
+
+\hd{A small detail about the parameter term}
+In reducing the product $T A/(l\mu^3)$ to its canonical representative a multiple of $w$ could enter the constant coefficient. To retain the zero diagonal, choose the representative of $A/(l\mu^3)$ first and retain the exterior $T$ on that term. It has degree at most $p$, and gives exactly the original operator at $U=w$. All other coefficients can be taken in degrees below $p$.
+
+With this convention $D(0,z)=0$ identically. Define
+\[
+            f(z)=\left.(D(U,z)/U)\right|_{U=w}\in\oo[z].
+\]
+At $U=w$ we have the original determinant, so
+\[
+                   r\in\Zer_p\quad\Longrightarrow\quad f(rs)=0 .
+\]
+As $\nu(w)>0$, reduction of $f(z)$ equals $[U]D(U,z)$ computed with all coefficients reduced modulo $\ru$. Thus we can work in the autonomous system of page 18.
+
+\boxline{The auxiliary variable separates the first wrap from all higher wraps. The division here is by a nonzero scalar in the original algebra. It is not a division by a nilpotent element after reduction.}
+\pg{21\quad Two obstructions in one circuit}
+Use the variable $t$ for reduced coefficients, and put
+\[
+ a=\tfrac12-3X,\qquad B=t a'/a,\qquad C=2t^2-B^2 .
+\]
+Here $X$ is the extended Laurent solution on page 18. In degrees $0$ through $p-2$ the reduced operator is
+\[
+ \mathsf M_0=\theta(\theta-1)(\theta-2)+B\theta(\theta-1)
+                     +C\theta+4z t^3 a,\qquad \theta=t\,d/dt.
+\]
+Indeed $\mu,l$ reduce to one, and the logarithmic derivative uses only the unit $t^2a$. With $B(0)=-2$ the diagonal at $j$ is
+\[
+                 d_j=j(j-1)(j-2)-2j(j-1)-4j=j^2(j-5).
+\]
+It vanishes just at $0$ and $5$.
+
+For $(i,j)=(0,5)$ or $(5,p)$ start at $t^i$ and add terms of degrees $i+1,\ldots,j-1$ successively to cancel the output there, dividing by the nonzero $d_l$. Denote the output coefficient at $j$ by $R_{i,j}(z)$. This uses shifts only through $5$ or $p-5$, so all required coefficients are available.
+
+\begin{lemma}
+For a constant $u\in k^\times$ one has
+\[
+                    \overline{f(z)}=u\,R_{0,5}(z) R_{5,p}(z).
+\]
+\end{lemma}
+To check the lemma one can either eliminate the invertible diagonal entries or follow the terms of the determinant. The latter argument identifies which coefficients of the lift can enter.
+\pg{22\quad Proof by following one permutation}
+A term in the matrix with column $j$ and shift $h\ge0$ has row $j+h\bmod p$, with one factor $U$ for each wrap. Thus any nonzero determinant contribution to $[U]$ has the sum of its shifts equal to $p$. A nonconstant circuit in its permutation requires at least $p$ total shift by itself.
+
+The diagonal entries at $0$ and $5$ vanish at shift zero. There must therefore be one circuit through both, all other columns being fixed at zero shift. Beginning at zero it runs along two strictly increasing paths
+\[
+                 0\longrightarrow5\longrightarrow p .
+\]
+A single step of size $p$ cannot occur. The final return to $0$ is denoted by $p$ here. This proves in particular that no shift greater than $p-5$ is needed, since $p\ge13$.
+
+\hd{Weights}
+Write $M_{j,i}$ for the coefficient of $t^j$ in $\mathsf M_0 t^i$, including the case $j=p$. For each increasing path from $i$ to $j$, multiply the step weights $M_{v,u}$ and the factors $-1/d_l$ at its internal vertices $l$. Summing over these paths gives $R_{i,j}$ by exactly the cancellations in its definition.
+
+In the determinant, each internal vertex replaces one diagonal factor by the corresponding step. A circuit with $a$ internal vertices in the two paths has sign $(-1)^{a+1}$. We can factor out
+\[
+                         u=-\prod_{1\le l<p,\ l\ne5}d_l\ne0.
+\]
+The two path sums that remain are independent, proving the lemma.
+
+The parameter $z$ occurs only with positive shift in this argument. In particular $R_{i,j}$ has degree at most $j-i$. We next determine the order in $z$ of the two factors.
+\newpage\chapnav{6}{06   A nonzero cubic coefficient}%
+\hd{23\quad The short path}
+We have
+\[
+ \begin{aligned}
+       a&=-3t^{-2}+\tfrac12-t^2/20+O(t^4),\\
+       B&=-2-t^2/3+t^4/90+O(t^6),\\
+       C&=-4+2t^2/3-t^4/15+O(t^6).
+ \end{aligned}
+\]
+For the first obstruction the cancelling input through degree four is
+\[
+ 1-3zt+3z^2t^2-2z^3t^3+
+                   (\tfrac32 z^4-\tfrac14 z^2)t^4 .
+\]
+Indeed the shift-two multiplier on $t^j$ is $-j(j-1)/3+2j/3$, and shift four gives $j(j-1)/90-j/15$. The odd shifts up to five are $-12z,2z,-z/5$. At five we get
+\[
+                          R_{0,5}=9z^3-18z^5 .
+\]
+In particular the first path starts at exactly degree three in the parameter.
+
+\hd{The long path}
+It suffices to show $R_{5,p}(0)\ne0$. Suppose instead that it vanishes. The second cancellation would provide a polynomial $F=t^5+O(t^6)$ with
+\[
+ F'''+(a'/a)F''+(2-(a'/a)^2)F'=O(t^{p-2}).
+\]
+Here the precision follows by dividing $\mathsf M_0 F=O(t^{p+1})$ by $t^3$ at $z=0$. The next calculation uses the first integral of the autonomous equation. We check the precision since a derivative loses a degree and a missing $t^{p-1}$ is decisive in positive characteristic.
+\pg{24\quad A Wronskian at the pole}
+From page 18, $a''=2a-2a^2+O(t^p)$. Set
+\[
+       Y_0=aF',\qquad Z=Y_0'/a,\qquad g_1=a-1.
+\]
+Then
+\[
+ \begin{aligned}
+        Z'+2Y_0&=O(t^{p-2}),\\
+        Z''+2a Z&=O(t^{p-3}),\qquad
+        g_1''+2a g_1=O(t^p).
+ \end{aligned}
+\]
+The first identity follows by writing $Z=F''+(a'/a)F'$ and using $a''/a=2-2a+O(t^{p+2})$. The second follows by differentiation. Since $Z=10t^3+O(t^4)$ and $g_1=-3t^{-2}+O(1)$, the Wronskian satisfies
+\[
+       g_1 Z'-g_1'Z=-150+O(t^{p-4}).
+\]
+Indeed its derivative is $O(t^{p-5})$ and the terms to integrate are of degree below $p-1$. Consequently
+\[
+                      (Z/g_1)'=-150/g_1^2+O(t^p).
+\]
+The derivative of any Laurent series has coefficient zero at $t^{p-1}$. As $p\ge13$, the nonzero leading constant forces
+\[
+                              [t^{p-1}]\,g_1^{-2}=0 .
+\]
+We show this is impossible by evaluating the same coefficient by a different derivative.
+
+\boxline{The two paths see different geometry. Only five shifts enter the short one. The long one detects the second coefficient of the cubic test on page 11.}
+\pg{25\quad The long path cannot vanish}
+Write $b=a'$ and let $P_a(A)$ be the polynomial obtained by substituting $X=(1/2-A)/3$ in $9(4X^3-X/3+h)$ using the constant of page 18. Then
+\[
+ \begin{aligned}
+       b^2&=P_a(a)+O(t^{p-2}),\\
+       P_a(A)&=2A^2-4A^3/3+\text{constant},\\
+       P_a(1)&\ne0 .
+ \end{aligned}
+\]
+The last assertion follows from smoothness and $P_a'(1)=0$. In the coordinate $g_1=a-1$ the cubic is $P_a(1)-2g_1^2-4g_1^3/3$. Thus
+\[
+           (b/g_1)'=-\tfrac23 g_1-P_a(1)/g_1^2+O(t^{p+2}).
+\]
+Taking $[t^{p-1}]$ and using page 18 gives
+\[
+                P_a(1)[t^{p-1}]\,g_1^{-2}
+                         =2[t^{p-1}] X=2c_{p-2}\ne0 .
+\]
+This contradicts page 24. Therefore $R_{5,p}(0)\ne0$.
+
+\hd{Conclusion of the local argument}
+The polynomial $f(z)\in\oo[z]$ satisfies
+\[
+                       [z^3]\overline f=9uR_{5,p}(0)\ne0 .
+\]
+In $f(rs)$ the cubic coefficient has valuation exactly $3$ and all higher coefficients have strictly greater valuation. Divide by a coefficient of least valuation and reduce. The result is a nonzero polynomial of degree at most three in $r$. It must vanish at all points of $\Zer_p$, so
+\[
+                \boxed{\quad 2\le\#\Zer_p\le3.\quad}
+\]
+In particular there is at most one nonstructural residue whose determinant vanishes identically.
+\newpage\chapnav{7}{07   Identifying the third candidate}%
+\hd{26\quad A residue in the original time}
+We now determine which third residue is possible. In the original time $\epsilon$ of page 9 take
+\[
+           t=\epsilon+c_*,\qquad q=(s^{-1}-c_*)^{-1}
+\]
+so that $T=\xi+c=tD(t)$ with $D$ integral and congruent to $1$ modulo $\ru$. Indeed take the degree below $p$ representative of $\xi$ as a polynomial in $\epsilon$. At $\epsilon=-c_*$ its value should be $-c$. This determines $c_*$ by simple-root lifting, with $c_*/c\equiv1$. Polynomial division now gives $D(t)$.
+
+Write $w_*=c_*^p$. The integral algebra in $t$ is the same $\B$ as before. In fact the change $T=tD(t)$ reduces to the identity on the residue algebra, so its basis matrix is invertible over $\oo$. Primes denote $e=d/dt$ in this coordinate. Put
+\[
+                 A=\rho/q,\qquad A''=2A-2(1+qt)A^2 .
+\]
+Thus $t^2 A$ is a unit of $\B$ reducing to $t^2a$ of page 21, with all the same coefficients through degree $p-2$.
+
+For $H$ in the Taylor algebra define the scalar functional
+\[
+                   J(H)=w_*[t^{p-1}]H,\qquad t^p=w_* .
+\]
+We take $[t^{p-1}]$ in degrees $0,\ldots,p-1$. Equivalently $J$ selects the coefficient of $t^{-1}$ in degrees $-1,\ldots,p-2$. It annihilates every derivative. For $H\in t^{-d}\B$, $1\le d\le p$, its value is integral and reduces to the ordinary residue of the truncated Laurent expression, since the needed coefficient of $t^dH$ is at $d-1$.
+\pg{27\quad Normalizing a possible kernel vector}
+Suppose $r\in\Zer_p$ and $r\ne0,-1$. The operator
+\[
+ M=t^3\Lc_r,\quad
+ \Lc_r F=F'''+(A'/A)F''+
+             (2-(A'/A)^2)F'+4rq A F
+\]
+preserves $\B$. We claim there is a kernel element
+\[
+                        F=1+rq\phi,\qquad
+                   \phi\in\B,\quad [t^0]\phi=0 .
+\]
+To see this, divide the row at degree zero of $M$ by $w_*$. All entries there are integral after division. For a positive input degree this follows since $M$ is a polynomial in $t\,d/dt$ with coefficients in $\B$, so a return to the constant term needs a wrap. For the constant input it follows from $4rq\,t(t^2A)$.
+
+Delete the row at $5$ and the column at $0$. The remaining square minor is a unit. Indeed after reduction, rows $1$ through $4$ solve successively with nonzero diagonal. The remaining inputs start at degree $5$. Rows $6$ through $p-1$ then give the long cancellation of page 21, and the divided row at zero gives its last coefficient at degree $p$. This pivot is $R_{5,p}(0)\ne0$ by page 25.
+
+Consequently a kernel vector must have nonzero constant term. Set it to one. The constant column of the row-scaled matrix is divisible by $rq$, which proves the claim by the unit minor.
+
+\hd{Only three coefficients are needed}
+After division by $rq$, the equation for $\phi$ is
+\[
+ (\phi'''+(A'/A)\phi''+(2-(A'/A)^2)\phi')=-4A(1+rq\phi).
+\]
+Rows one to three after multiplication by $t^3$ give $\overline\phi=-3t+O(t^4)$, also visible on page 23.
+\pg{28\quad A second exact identity from the two roots}
+For the normalized solution put
+\[
+                  Y=A\phi',\qquad Z=Y'/A,\qquad
+                  h=-4A(1+rq\phi).
+\]
+Then
+\[
+     Z'+2(1+qt)Y=h,\qquad
+     Z''+2(1+qt)A Z=h'-2qY.
+\]
+Multiplying the first by $A'$ and integrating by parts gives
+\[
+ \begin{aligned}
+ J(A'h)
+   &=J\!\left(\left((A''/A)'+2(1+qt)A'\right)Y\right)\\
+   &=-2qJ(A Y).
+ \end{aligned}
+\]
+On the other hand $A'h=-4A'A(1+rq\phi)$ gives $J(A'h)=2rqJ(A Y)$. Therefore
+\[
+                      (r+1)J(A Y)=0 .
+\]
+Our assumption forces $J(A Y)=0$.
+
+\hd{A consequence of the moving energy}
+In these coordinates the energy
+\[
+           E=(A')^2-2A^2+\tfrac43(1+qt)A^3
+\]
+has derivative $E'=4q A^3/3$. Thus $J(A^3)=0$ and $J(E)=-4qJ(tA^3)/3$ by integration by parts against $t$. Substituting $J((A')^2)=-J(A A'')$ in $J(E)$ gives
+\[
+                  J(A^2)=\tfrac76 qJ(t A^3).
+\]
+Since $J(A'')=0$ this also implies
+\[
+           \boxed{\quad J(A)=q J(t A^2+\tfrac76 t A^3).\quad}
+\]
+These equalities are exact before reduction. In particular the right hand side is divisible by $q$ in $\oo$, even if the relative sizes of $q$ and $w_*$ have not been determined.
+\pg{29\quad Keeping the first effect of the moving potential}
+Let $g=A-1$. Direct differentiation gives
+\[
+        (t g)''+2(1+qt)A(tg)=2A'-2q t^2 A.
+\]
+Pair with $Z$ in $J$, shifting both derivatives. By page 28,
+\[
+             2J(A'Z)=J(tg(h'-2qY))+2q J(t^2 A Z).
+\]
+Also $2J(A Y)=J(Ah)+J(A'Z)-2qJ(t A Y)$. Inserting the preceding formula and using $A Z=Y'$ gives
+\[
+ 2J(A Y)=
+ J\!\left(Ah+\tfrac12 t g h'\right)-q J(t(3A+1)Y).
+\]
+For the terms of $h$ without the explicit factor $rq$, we have
+\[
+ J(-4A^2-2t(A-1)A')=J(-3A^2-2A).
+\]
+Use $J(A^2)=J(A)-qJ(tA^2)$ to obtain
+\[
+ \begin{aligned}
+ 2J(A Y)&=-5J(A)+q J(H),\\
+ H&=3t A^2-4r A^2\phi-2r t(A-1)(A\phi)'\\
+  &\hspace{18mm}-t(3A+1)A\phi' .
+ \end{aligned}
+\]
+All the terms paired with $J$ in $H$ have poles of order at most three in the sense of page 26. Thus after division by $q$ their residues can be calculated from the reduced coefficients alone. The other term $J(A)/q$ is covered by the moving energy identity.
+
+\boxline{This step uses the original nonautonomous equation. Freezing its coefficient before integrating would lose the terms that distinguish the third candidate.}
+\pg{30\quad A linear constraint on the remaining residue}
+To evaluate $J(A)/q$ use $a=-3t^{-2}+1/2-t^2/20+O(t^4)$. By page 28 its reduction is
+\[
+            [t^{-2}]\big(a^2+\tfrac76 a^3\big)
+                      =-3+\tfrac76(-18/5)=-36/5 .
+\]
+For $J(H)$ we need only the terms of $\overline\phi=-3t+O(t^4)$ given on page 27. Taking $[t^{-1}]$ gives
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Term & Residue\\
+\midrule
+$3t A^2$ & $-9$\\
+$-4r A^2\phi$ & $-36r$\\
+$-2r t(A-1)(A\phi)'$ & $-18r$\\
+$-t(3A+1)A\phi'$ & $-36$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example $a\overline\phi=9/t-3t/2+O(t^2)$, so the third line is $-2r(9/2+9/2)$. Combining pages 28--29 yields
+\[
+           0=\overline{2J(A Y)/q}=36-45-54r=-9(6r+1).
+\]
+We have proved, for $p\equiv1\bmod6$, $p\ge13$, $p\ne37,79$,
+\[
+             \boxed{\quad\{0,-1\}\subseteq\Zer_p
+                          \subseteq\{0,-1,-1/6\}.\quad}
+\]
+The candidate $-1/6$ need not give a zero. For instance at 13 it is $2$ and the first discrepancy at $2$ is already nonzero.
+
+In fact the long path and the integral identity alone suffice for this sharper inclusion. The cubic calculation on pages 19--25 provides an independent check of the count before locating the candidate.
+\newpage\chapnav{8}{08   From curvature to integer counts}%
+\hd{31\quad From one residue to a bound in every interval}
+Call $m$ regular at $p$ if $r=m\bmod p$ does not belong to $\Zer_p$. In particular $p\nmid m(m+1)$. By pages 30 and 41--45, at any prime $p\ge7$ a sufficient condition is
+\[
+                         p\nmid m(m+1)(6m+1).
+\]
+This concerns a polynomial identity in a series variable. It does not say $p\nmid L_m$.
+
+\hd{Two steps to a uniform estimate}
+Let $N_p$ count all positive integer zeros regular at $p$, without restricting their size. We first give a direct route to
+\[
+                   \sum_{Y<p\le 2Y}N_p\log p\ll Y^{10}\log Y .
+\]
+We prove a stronger version with the lower endpoint fixed. We use two digits for interpolation, a descent on the step of an arithmetic progression, and the fact that a single sample integer has only one logarithmic height to spend over all primes.
+
+Then take an interval containing $n$ distinct zeros. For primes in a suitable range, either a substantial fraction of these zeros are regular, or many pairs agree modulo those primes. The latter possibility is controlled by the differences of the indices. This removes dependence on the position of the interval.
+
+\hd{Logical order}
+Pages 32--39 construct the interpolation. Page 40 deduces the weighted bound from the sample lemma on pages 46--49. That lemma uses only pages 1--30, the local extension on pages 41--45, and pages 32--39. Its proof is independent of the weighted bound. Pages 50--51 complete the argument and give a consequence for progressions.
+\pg{32\quad Integral series for a varying index}
+We give details of the interpolation and state exactly where we use earlier bounds. Keep $D,K,B,P$ from page 5, and set
+\[
+ \begin{aligned}
+  f(n)&=2n^2(n+1),&
+  \phi_n(Z)&=(f(n-Z)-f(n))/Z,\\
+  \beta&=(W^2V'-V^2/2)/x,& V&=WW'.
+ \end{aligned}
+\]
+Then $(D+1)\beta=B$ and $\beta$ is integral at every odd prime. For a positive index $m$ define $z=1+O(x)$ by
+\[
+              D z=f(m-D)(K z).
+\]
+The triangular eigenprojection gives
+\[
+       \frac{L_m}{4^{m-1}(m-1)!(m+1)}=[x^m]\beta z .
+\]
+Indeed the row with entry $(m+1)[x^{m-i}]z/(i+1)$ at $x^i$ for $1\le i\le m$ is a left eigenvector of $P$ at $m$ by the equation for $z$. Its last entry is one. Applying this row to $\prod_{j<m,\ j\ge1}(P-j)B$ gives the formula since its terms below degree $m$ vanish.
+
+Put $y=z-\phi_m(D)(K z)$, $G=z/y$, $U=K G$. Then $D y=f(m)K z$. Conjugating by $y$ gives
+\[
+ \begin{aligned}
+ G&=1+\phi_m(D+f(m)U)U,\quad N_i(m)=f(m)[x^i]U,\\
+ z&=G\exp\left(\sum_{i\ge1}N_i(m)x^i/i\right).
+ \end{aligned}
+\]
+Since $K$ starts in degree one, the recurrence for $U$ is triangular. All coefficients of $U,G$ are in $\zz[m]$. This is the \old{eleventh/layers.md}{integral exponent construction}.
+\pg{33\quad What the curvature bound supplies}
+Suppose $r$ is regular at $p$. From \old{thirteenth/curvature.md}{the rank-three curvature estimate}, with $U=U(x;r)$ as on page 32,
+\[
+ k=\min\{j\ge1:[x^{jp}]U\ne[x^j]U\bmod p\}
+ \ \le\ \left\lfloor\frac{5(p+2)(p+3)-6}{12}\right\rfloor .
+\]
+We recall the inputs to this estimate. On the $x^p$ lattice the determinant at $r$ is a unit times
+\[
+ f(r)\sum_{j\ge1}([x^{jp}]U-[x^j]U)x^{jp}.
+\]
+This follows by right division by $D-f(r)U$ in the equation for $z$ and the characteristic-$p$ product rule. In time coordinates a polynomial representative of the determinant is $a^p(4\rho)^p\Delta_p(r)$ and has weighted degree at most $5p$ in $(s,a,b)$ of weights $(1,2,3)$. The other two polynomial equations on page 7 have degrees at most $p+2,p+3$. The local intersection bound in the cited proof gives $6(2k+1)p\le5p(p+2)(p+3)$.
+
+Only this finite side of the criterion is used. For the analytic argument below take $p\ge1009$, so
+\[
+                               k<0.42p^2.
+\]
+The precise lower threshold has no effect on the asymptotic theorem.
+
+\hd{Preparing one residue class}
+For each $m_0$ with $1\le m_0<p^3$ reducing to $r$, put $N_{i/p}=0$ when $p\nmid i$. Let $i_0$ be the first index at which
+\[
+                    (N_i(m_0)-N_{i/p}(m_0))/i
+\]
+fails to be integral at $p$. This happens by $kp$ since $p\nmid f(r)$. Thus $i_0=j_0p$ with $1\le j_0\le k$.
+\pg{34\quad Removing the integral initial segment}
+Write $\nu=\nu_p$ in the remainder of this argument and set $c=1/(p-1)$. Use the Artin--Hasse exponential
+\[
+ \mathcal E(x)=\exp\left(\sum_{j\ge0}x^{p^j}/p^j\right)
+           =\prod_{p\nmid d}(1-x^d)^{-\mu(d)/d},
+\]
+where $\mu$ is the M\"obius function. The product follows by taking logarithms and summing the divisor function $\mu$. Powers by $p$-adic integers preserve integrality by the binomial theorem and continuity. Thus the fixed product
+\[
+ C=\prod_{1\le i<i_0}\mathcal E(x^i)^{(N_i(m_0)-N_{i/p}(m_0))/i}
+\]
+is integral, with constant coefficient one. Write $h_i=[x^i]D C/C$ where the coefficient is taken after division. By telescoping, $h_i=N_i(m_0)$ for $i<i_0$ and $h_{i_0}=N_{i_0/p}(m_0)$.
+
+Put $e_i=(N_i(m_0)-h_i)/i$. Then $e_i=0$ below $i_0$ and $\nu(e_{i_0})\le-1$. For the subsequent exponential terms the relevant rate of valuation loss is
+\[
+            \lambda_i=(c-\nu(e_i))p/i,\qquad \nu(0)=+\infty .
+\]
+The first rate at $i_0$ is at least $(1+c)/j_0$. Integral coefficients or indices prime to $p$ have rate at most $c/j_0$.
+
+A positive weight $w_i=-\nu(e_i)$ requires $i=pj$ and satisfies $w_i\le1+\nu(j)$. Its rate is $(w_i+c)/j$. We need a separation estimate after multiplying all rates by the winning index divided by $p$.
+\pg{35\quad A gap on the scale of two digits}
+Call a weight $w\ge1$ at $j$ competitive if
+\[
+             \lambda_{pj}=(w+c)/j\ge 2/p^2.
+\]
+Such indices include a maximum since the first rate is greater than $2.38/p^2$. For $j\ge p^3$ use $(1+\nu(j)+c)/j\le(4+c)/p^3$. Otherwise $w\le3$. Thus
+\[
+ \begin{array}{c|c|c}
+ w & \text{range} & \text{extra condition}\\ \hline
+ 1 & j<0.501p^2 & \\
+ 2 & j<1.001p^2 & p\mid j\\
+ 3 & j<1.501p^2 & j=p^2
+ \end{array}
+\]
+All competing $j$ are at least $j_0$. Noncompetitive rates at most $2/p^2$ and rates at integral coefficients cannot threaten a gap of $1/(200p^2)$ after multiplication by the maximizing $j_*$.
+
+\begin{lemma}
+There is a unique maximizing index $a=pj_*$ of weight $w$. For every $i\ne a$,
+\[
+                    j_*\,\lambda_i\le w+c-1/(200p^2).
+\]
+\end{lemma}
+For equal weights at distinct indices the scaled gap is at least $1/(1.501p^2)$. For different weights $v,u$ at $i,j$ in the table, put $A_v=v(p-1)+1$. The absolute rate difference after multiplication by either of the two indices is at least
+\[
+                  \frac{|A_v j-A_u i|}{(p-1)\max(i,j)} .
+\]
+The next page proves the required arithmetic separation. In particular we must check near coincidences in which the numerator is small compared with $p$.
+\pg{36\quad Three possible pairs of weights}
+\smh{Weights 2 and 3.}
+The numerator is a multiple of $p$. It cannot vanish since the weight-three index is $p^2$ and $3p-2$ is coprime to both $2p-1$ and $p$. This suffices.
+
+\smh{Weights 1 and 3.}
+With $i$ the weight-one index the numerator is $|p^3-(3p-2)i|$. Modulo $3p-2$, its signed value multiplied by $27$ is congruent to $8$. It cannot be $8$ itself because it is divisible by $27$. Hence the absolute numerator is at least $(3p-10)/27>p/10$.
+
+\smh{Weights 1 and 2.}
+Index $j$ at weight two is divisible by $p$. Put
+\[
+                         n=pj-(2p-1)i .
+\]
+If $|n|\ge p/100$ the required bound follows immediately. Otherwise $i\equiv(1+2p)n\bmod p^2$ because $(1-2p)(1+2p)\equiv1\bmod p^2$. As $0<i<0.501p^2$ and $|(1+2p)n|<0.021p^2$, this forces $n>0$ and $i=(1+2p)n$. Then $j=4pn$ and the scaled gap is at least $1/(4p(p-1))$.
+
+\hd{Why this changes the exponent}
+A bound using only an integral cross product gives separation on the scale $p^{-3}$ in this table. The extra factor of $p$ allows us to vary an exponential multiplicity by $p^2$ times the analytic parameter. Throughout, constants such as $1/200$ are chosen for transparent inequalities.
+\pg{37\quad Analytic interpolation with two digits}
+For each $m_0$ on page 33 split the class into $j_*$ progressions,
+\[
+ \begin{aligned}
+  m&=m_0+p^3(b+j_* T)=r'+a q,\\
+  0&\le b<j_*,\qquad 0<r'<a,\qquad q=q_0+p^2T .
+ \end{aligned}
+\]
+Here $r'$ is the residue at $T=0$ and $q_0\ge0$ is its quotient. Since $a$ is divisible by $p$ and $p\nmid m$ this residue is nonzero. The progression step $B=p^3j_*$ is less than $2p^5$, and its initial term is between one and $B$.
+
+Use the weighted valuation
+\[
+             v_*(H)=\inf_n\{\nu([T^n]H)-\eta n\},\qquad
+                      \eta=1/1000.
+\]
+Replace $e_i$ by $(N_i(m)-h_i)/i$ with $h_i$ still fixed. The change in $N_i$ has $v_*$ at least $3-\eta$, by polynomial integrality. For $i<i_0<p^3$ this gives $v_*(e_i)\ge1-\eta>c$. For $i=pj$ with $j<p^3$ it preserves all negative initial valuations and can lower integral ones at worst to $-\eta$.
+
+\hd{Uniform rates}
+For an initially integral term $i\ge i_0$, the loss rate using $v_*$ is at most $(c+\eta)/j_0$. This is separated from the maximum by at least $(1-\eta)/j_0$. The tail with $j\ge p^3$ still obeys the crude bound on page 35. Hence for $i\ge i_0$, $i\ne a$,
+\[
+       (c-v_*(e_i))a/i\le\Theta=w+c-1/(200p^2).
+\]
+Also $\sigma=p^w e_a$ has unit constant term, with all higher terms of positive weighted valuation, so $v_*(\sigma^{\pm1})=0$.
+\pg{38\quad A convergent interpolation}
+Set
+\[
+ R=\beta G(m) C\exp\left(\sum_{i\ne a}e_i x^i\right).
+\]
+Using $\nu(l!)\le cl$ in each factor gives
+\[
+                       v_*([x^n]R)\ge-\Theta n/a.
+\]
+Indeed the factors below $i_0$ have nonnegative weighted valuation by page 37, and the others obey the displayed rate there. With $q_{\underline l}=\prod_{j=0}^{l-1}(q-j)$ form
+\[
+ \mathcal F(T)=\sum_{l\ge0} p^{wl}q_{\underline l}\sigma^{-l}
+                                  [x^{r'+al}]R .
+\]
+As $q=q_0+p^2T$, each factor in the falling factorial has $v_*$ at least $\min(\nu(q_0-j),2-\eta)$. We obtain
+\[
+ \begin{aligned}
+  v_*(q_{\underline l})&\ge\lfloor l/p\rfloor+(1-\eta)\lfloor l/p^2\rfloor\\
+              &\ge (c-(c+\eta)/p^2)l-2 .
+ \end{aligned}
+\]
+The $l$th summand therefore has valuation at least
+\[
+                 (1/200-c-\eta)l/p^2-2-\Theta r'/a.
+\]
+The slope is positive for $p\ge1009$. This proves convergence and $v_*(\mathcal F)\ge-6$.
+
+\hd{Recovering integer values}
+At a nonnegative integer $T$ the series stops at $q$. Restoring $\exp(e_a x^a)$ and using $r'<a$, we find
+\[
+ \mathcal F(T)=p^{wq}q!\,\sigma^{-q}
+               \frac{L_m}{4^{m-1}(m-1)!(m+1)} .
+\]
+All variables in this equality are evaluated at that integer. This implies exact equivalence of its zeros with the desired integer zeros on the progression.
+\pg{39\quad Counting roots by a single integer}
+If an integral sample $T_*$ gives $\mathcal F(T_*)\ne0$, then the number of distinct $\zz_p$ roots is at most
+\[
+                 \eta^{-1}(6+\nu(\mathcal F(T_*))).
+\]
+Indeed division by $T-u$ for a root $u\in\zz_p$ increases the lower weighted bound by $\eta$. The coefficients of the quotient of $\sum c_n T^n$ are $\sum_{j\ge0} c_{i+j+1}u^j$ at degree $i$. They retain convergence on $\zz_p$, and the other distinct roots persist. Evaluation at $T_*$ gives the assertion.
+
+At a nonzero sample with index $m_*$ we have the useful sharper estimate
+\[
+                       \nu(\mathcal F(T_*))\le\nu_p(L_{m_*}).
+\]
+In fact $m_*-1\ge pj_* q$ and $j_*\ge w$, so
+\[
+       \nu((m_*-1)!)\ge j_* q+\nu((j_* q)!)\ge wq+\nu(q!).
+\]
+The remaining factors in the formula on page 38 are units.
+
+\hd{Heights}
+For $L_n\ne0$ we will use the elementary bound
+\[
+                       \log |L_n|\le100 n\log(2n).
+\]
+To see this directly in the operator definition on page 5, the coefficient of $x^n$ in $W$ expands into ordered ternary trees with $2n-1$ leaves. Indeed an internal vertex with child degrees $i,j,k\ge1$ gives degree $i+j+k-1$. Thus a tree with $d$ internal vertices has $2d+1$ leaves and degree $d+1$. The leaf positions in preorder specify the tree.
+
+We give the bounds with these degrees on page 47. To choose a sample one would like to take the first term in each progression. The sample lemma on page 46 allows a short search when the first term is zero.
+\pg{40\quad Sharing sample heights among primes}
+Fix large $Y$. Take $1009\le p\le Y$ and put $B_0=2Y^5$. At a given prime the progressions on page 37 are disjoint, so there are at most $B_0$ of them. By the sample lemma proved below, each has a nonzero sample with index $O(B_0\log^{16}(2B_0))$. By page 39, even counting each such sample at full height gives
+\[
+      N_p\ll B_0^2\log^{17}(2B_0)\ll Y^{11}.
+\]
+This already implies $Z(X)\ll(\log(2X))^{11}$. Indeed take $Y=30\log(2X)$ for large $X$. By the elementary prime weight bound on page 47, the primes in our range have total logarithmic weight at least $Y/4$. A zero $m\le X$ is regular except possibly at divisors of $m(m+1)(6m+1)$, of total weight at most $3\log X+O(1)$. Thus each zero is regular at some prime in this range and in fact at primes of weight $\gg Y$. Summing the bound for $N_p$ with these weights gives the claim.
+
+\hd{Reuse the initial terms}
+At fixed $p$ at most $Z(B_0)\ll\log^{11}(2B_0)$ progressions require a replacement. By the same sample lemma they contribute $O(Y^6)$ roots in total. All other initial terms are distinct at fixed $p$. Therefore
+\[
+                 N_p\ll Y^6+\sum_{\substack{n\le B_0\\ L_n\ne0}}\nu_p(L_n).
+\]
+A given nonzero integer contributes at most its logarithmic height across all primes. Consequently
+\[
+ \boxed{\displaystyle
+ \sum_{1009\le p\le Y}N_p\log p
+        \ll Y^7+\sum_{\substack{n\le B_0\\L_n\ne0}}\log|L_n|
+        \ll Y^{10}\log Y .}
+\]
+The same choice of $Y$ gives the global claim for $M=0$. The interval proof on page 50 uses a different choice of prime weights.
+\newpage\chapnav{9}{09   Removing the congruence restriction}%
+\hd{41\quad What changes at the other primes?}
+The local theorem extends to all primes $p\ge13$ apart from the two rational exceptions on page 8, which can be tested directly. We give the extra argument since the Hasse coefficient for $4X^3+h$ with $h\ne0$ now vanishes identically when $p\equiv5\bmod6$.
+
+\hd{The first scale}
+At the scale $\nu(\lambda)=J$ of page 14 let $X=\lambda^2Y(\lambda z)$. Its moving energy is
+\[
+ H_X=(X')^2-4X^3-2\lambda^4G(\lambda z)X,\qquad
+ H_X'=-2\lambda^5G'(\lambda z)X .
+\]
+Divide $H_X^{(p)}=0$ by $\lambda^5 s$ before reduction. Since $G'(\lambda z)/s$ reduces to $4/15$, we obtain $D^{p-1}X=0$ on the limiting orbit. It is nonstationary, so page 11 also gives $c_{p-1}=0$. By page 12 the limit is singular. This proves that $h=0$ for either congruence class and the rest of page 14 applies.
+
+\hd{The second scale}
+It remains to prove that $\nu(\ell)>0$ on page 16 is impossible. In this case $d_6$ is a unit, $W=w/\ell^p$ has positive valuation and all the scaled forcing coefficients $G_i^*=\ell^{4+i}G_i$ are divisible by $\ell^4$. Moreover
+\[
+                G_0^*/\ell^4\equiv-1/6,\qquad
+                G_i^*/\ell^4\equiv0\quad(i>0)
+\]
+in the residue field. We will divide the residual equation at $p-1$ by $\ell^4$. This requires an exact identity at zero forcing for \emph{every} small wrap $W$.
+\pg{42\quad A formal solution at zero forcing}
+Let $p\equiv5\bmod6$. Keep the coefficient $d_6$ a unit. With zero forcing first seek an ordinary Laurent solution over $k$ of
+\[
+   X''=6X^2,\qquad (X')^2=F(X)=4X^3+H,\qquad H\ne0.
+\]
+Write $V^2=F(X)$ and choose a parameter $v$ with $X=v^{-2}$ and $V=-2v^{-3}+O(v^3)$. Since $c_{p-1}=0$ for $F^d=\sum c_j X^j$, $d=(p-1)/2$, the polynomial $F^d$ has an antiderivative $P$ in $X$ by integrating each monomial. Take zero integration constant. Then
+\[
+                     d(P(X)/V^p)=dX/V .
+\]
+Indeed $V^{p-1}=F^d$. The function $P(X)/V^p$ is regular at $v=0$ with order one, since $3p-2(3d+1)=1$, and begins with $v$ by the differential. Invert this series to take $t=P(X)/V^p$ as parameter. This gives
+\[
+                X_H(t)=t^{-2}-(H/28)t^4+\cdots
+\]
+with the stated equations to all orders. The coefficients depend regularly on the energy parameter near any nonzero $H$. The construction uses division by units and formal inversion of a series of linear coefficient one. Thus $H$ can also vary in that neighbourhood over a complete valuation ring.
+
+\hd{Why this solution is useful}
+The Laurent solution is stronger than a solution through the first $p$ terms. It lets us change the centre while keeping a small nonzero wrap. We will use one parameter for the centre and one for the coefficient at index six.
+\pg{43\quad Exact vanishing with wrap}
+At $t^p=W$ use the shifted solution
+\[
+                         t^2 X_H(t+\alpha W).
+\]
+It belongs to the integral algebra in $t$. Indeed the leading term is $(1+\alpha t^{p-1})^{-2}$, and all remaining terms converge since $t$ is topologically nilpotent. Its reduction at $W=0$ has coefficients
+\[
+ \begin{array}{c|l}
+ \text{power} & \text{coefficient}\\ \hline
+ 0 & 1\\
+ 6 & -H/28\\
+ p-1 & [t^{p-1}](t^2X_H(t))-2\alpha .
+ \end{array}
+\]
+Here the last line retains the effect of the translated pole even though $W$ reduces to zero. In the differential equation $\alpha W$ is constant under $d/dt$.
+
+Lift $H,\alpha$ so that the coefficients at $6,p-1$ are exactly $d_6,0$. The displayed triangular Jacobian is invertible. This is ordinary formal implicit lifting, as all terms in the shifted expression are power series in $W$ with locally regular coefficients. The result solves all the equations on page 16 at zero forcing. By uniqueness in the retained equations it is the same solution as the one obtained there.
+
+\hd{The residual function}
+Solve the retained equations for the vector of forcing coefficients $\mathbf g$ near zero, keeping $W,d_6$ fixed. Let $R(W,d_6,\mathbf g)$ be the left side minus the right side at index $p-1$ in the equation of page 15. The retained Jacobian is a unit, so this is an integral power series locally in the parameters. We have proved
+\[
+                        R(W,d_6,\mathbf 0)=0 .
+\]
+In particular no term containing only the wrap and the chosen unit can compete with the first-order effect of the forcing.
+\pg{44\quad A first-order obstruction in the forcing}
+We show that $\partial R/\partial g_0$ at $(0,\overline d_6,\mathbf0)$ is nonzero. Otherwise, over the dual numbers $k[\epsilon]/\epsilon^2$ we could solve through index $p-1$ with constant forcing $g_0=\epsilon$ and wrap zero. The other missing equation at $6$ holds automatically. Indeed the first coefficients are $1,0,0,0,-\epsilon/10,0,\overline d_6$ and the multiplier at $6$ vanishes.
+
+Apply the time form calculation of page 17 over this ring. All its divisions are by units, and the exact differential argument is unchanged. It would force the coefficient of $X^{p-1}$ in
+\[
+                      (4X^3+2\epsilon X+H)^d,\qquad
+                     H=-28\overline d_6\ne0
+\]
+to vanish. But with $i=(p-2)/3$ this coefficient is
+\[
+                      2\epsilon d\binom{d-1}{i}
+                                   4^i H^{d-1-i}\ne0 .
+\]
+The zero-order term is zero by $p\equiv5\bmod6$, and the indicated coefficient of $\epsilon$ is nonzero since all factorial arguments are below $p$.
+
+For the actual forcing on page 41 divide $R(W,d_6,\mathbf G^*)$ by $\ell^4$ and reduce. The constant term in the forcing vanishes by page 43, all nonlinear terms disappear and the only surviving term is
+\[
+            -\tfrac16\,(\partial R/\partial g_0)(0,\overline d_6,\mathbf0).
+\]
+It is nonzero, contradicting the actual equation. Thus $\nu(\ell)>0$ is impossible. Pages 18--30 now apply to this congruence class as well.
+
+\boxline{The second use of the smooth cubic is infinitesimal. At $j=0$ the Hasse coefficient vanishes at these primes, but its derivative in the linear term is a unit.}
+\pg{45\quad The four outstanding primes}
+It remains to check $7,11,37,79$. In checking $7$ and $11$ we use the determinant and discrepancy formulas of pages 5--6 and 32--33, which hold for all primes at least five. Write $\delta_j=[x^{jp}]U-[x^j]U$ at $m=r$. The finite calculations in \file{small.py} give the following table. Counts are over $1\le r\le p-2$.
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$p$ & $k=1$ & $k=2$ & $k=\infty$ & $(r,\delta_2)$ at $k=2$\\
+\midrule
+7 & 4 & 0 & 1 & \\
+11 & 8 & 1 & 0 & $(6,6)$\\
+37 & 33 & 2 & 0 & $(10,11),(26,19)$\\
+79 & 77 & 0 & 0 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+At $7$ the residue $1=-1/6$ has all discrepancies zero through the decision bound $37$. Thus the third candidate really can occur. At $5$ the residue $3$ has all discrepancies zero through its bound $22$, while $-1/6$ coincides with $-1$. The threshold $7$ cannot be lowered.
+
+The table can be reproduced by computing $W$ with $A=(W^2)'/2$ and $W=x+W(A-2DA)$. For each $r$ put $U=KG$ and recursively form
+\[
+ \begin{aligned}
+  v&=(D+f(r)U)U,& w&=(D+f(r)U)v,\\
+  G&=1-(6r^2+4r)U+(6r+2)v-2w .
+ \end{aligned}
+\]
+Since $K$ starts in degree one, $U_n$ requires only $G_0,\ldots,G_{n-1}$. A separate check solves the homogeneous equation for $D+K f(D)-r$ starting at $x^r$, testing each resonance at $r+jp$.
+
+\boxline{For every $p\ge7$, a residue at which the entire determinant vanishes is $0$, $-1$ or the unique solution of $6r+1=0$.}
+\newpage\chapnav{10}{10   A sample by descent, and arbitrary intervals}%
+\hd{46\quad Small samples on progressions}
+Here we give a direct argument which avoids invoking any earlier upper bound for $Z(X)$. It uses the integral series on page 32 and one short calculation at small primes.
+\begin{lemma}
+On any progression $b+Bj$, $1\le b\le B$, $j\ge0$, the number of consecutive zero values starting at $j=0$ is $O((\log(2B))^{16})$ with an absolute constant.
+\end{lemma}
+\hd{The finite base}
+For $5\le p\le401$, $p$ prime and $p\ne7$, the first discrepancy at $r=1$ is nonzero. This is a finite test of 76 rows in \file{seed.py} using both recursions on page 45. The product of these primes is greater than $10^{110}$.
+
+At every prime with this property,
+\[
+                        L_{1+pj}\equiv(-16\delta_1)^j\bmod p.
+\]
+We give the verification for arbitrary $j$. Use page 34 with $m=1+pj$, taking the initial product through $p-1$. Then $p e_p\equiv4\delta_1$. The remaining exponential terms with $i>p$ have valuation loss rate $(c-\nu(e_i))p/i$ at most $5/8$, since $(1+c)/2\le5/8$ and $(a+c)/p^{a-1}\le5/8$ for $a\ge2$. Integral terms obey the same bound.
+
+Remove $\exp(e_p x^p)$. The residual coefficient at $x^{1+lp}$ has valuation at least $-(5/8)(l+1/p)>-l$ for $l\ge1$. In the product restored at $x^{1+pj}$ only $l=0$ can survive multiplication by $(pj)!$ modulo $p$. The residual coefficient at degree one is $1/2$. Use page 32 with $(pj)!/(p^j j!)\equiv(-1)^j$ to obtain the formula.
+
+If $B\le10^{110}$, one of the tested primes is coprime to $B$, so one of the first $401$ terms has nonzero value.
+\pg{47\quad Two elementary size estimates}
+\smh{Integer heights.}
+For the tree on page 39 there are $3i-2$ vertices for coefficient $W_i$. Each internal multiplier has absolute value at most $4n^2$ at degrees through $n$. Thus for $1\le i\le n$,
+\[
+                    |W_i|\le2^{3i}(4n^2)^{i-1}\le(2n)^{5i}.
+\]
+In $B=(W\,d/dx)^3 W$ a term at degree $j\le n$ uses four positive indices summing to $j+3$, each at most $j$. There are at most $n^3$ choices, with derivative factors at most $n^3$ in product. Hence $|B_j|\le(2n)^{26n}$.
+
+For $1\le d\le n$ the analogous bound for $K_d=[x^{d+2}]W^3$ is $(2n)^{17d}$. In $\prod_{i<n}4(P-i)$ each step of positive shift $d$ costs at most $(2n)^6 |K_d|$ and a diagonal step costs at most $(2n)^6$. Since the sum of shifts is below $n$ and there are at most $n^n$ paths, the claimed $100n\log(2n)$ bound follows.
+
+\hd{Prime weights}
+Write $\vartheta(y)=\sum_{p\le y}\log p$. For real $y\ge1009$,
+\[
+                         y/3\le\vartheta(y)\le4y .
+\]
+The upper bound follows by adding the inequalities
+$\vartheta(2n)-\vartheta(n)\le2n\log 2$ at powers of two, rounding $y$ up to such a power. For $n=\lfloor y/2\rfloor$ use
+\[
+ 2n\log2-\log(2n+1)\le\log\binom{2n}{n}
+                       \le\vartheta(y)+\sqrt y\log y.
+\]
+Indeed each prime power contributes at most one copy of $\log p$ by the factorial formula. Each prime below $\sqrt y$ costs at most $\log y$ even with its higher powers. The lower bound follows using $2n>y-2$ and the decreasing ratios $\log(y+1)/y$ and $\log y/\sqrt y$.
+\pg{48\quad A smaller progression tests the given one}
+Let $T(b,B)$ count the initial zeros on page 46, allowing infinity for now. We claim
+\[
+                           T(b,B)\le1000B.
+\]
+Use strong induction on $B$. Page 46 supplies the base. Take $B>10^{110}$ and let $p$ be the least prime at least $1009$ not dividing $B$. Since every smaller prime in that range divides $B$, page 47 gives
+\[
+            p/3\le\vartheta(p)\le7000+\log B+\log p.
+\]
+Here $\log(1008!)<7000$. Using $\log p<p/12$ we have
+\[
+                      p\le4(7000+\log B),\qquad 2p^5<B .
+\]
+The last inequality holds at $10^{110}$ and the ratio of the bound to $B$ decreases thereafter.
+
+\hd{Force the residue one}
+Every $p$ successive terms in the given progression include an index $m\equiv1\bmod p$. All these indices are regular by the local theorem, since $p>7$. Split the entire regular set at $p$ as on page 37. The disjoint progressions have steps $B'<2p^5$ and hence at most $2p^5$ distinct first terms. By induction each has a nonzero sample at
+\[
+                    n\le1001(B')^2\le4004p^{10}.
+\]
+Thus $\log(2n)\le12\log p$ and the interpolation on this smaller progression has at most
+\[
+               1000(6+100 n\log(2n)/\log p)<10^{10}p^{10}
+\]
+integer zeros by pages 39 and 47.
+
+The smaller progressions test the whole set of regular indices at the auxiliary prime. They do not have to be subprogressions of the given progression. This is why it is enough to require $p\nmid B$.
+\pg{49\quad Closing the descent}
+By page 48, $N_p\le2\cdot10^{10}p^{15}$. Counting just the terms congruent to one gives
+\[
+ \begin{aligned}
+            T(b,B)&\le p(N_p+1)\\
+              &\le3\cdot10^{10}\{4(7000+\log B)\}^{16}
+                   <1000B .
+ \end{aligned}
+\]
+The last inequality follows at $B=10^{110}$ already using $4(7000+\log B)<30000$ there, and the ratio to $B$ decreases. This completes the induction. The same display gives the logarithmic bound of the lemma. This proof used no sample bound for the current or a larger step.
+
+\hd{Finiteness at a fixed prime below the cutoff}
+For completeness the assertion about each fixed prime in the local theorem also covers $7\le p<1009$. The same interpolation works with more digits. For a regular residue $k<p^2$ on page 33. Use $m_0\bmod p^5$, and $q=q_0+p^4T$. With $j_0\le k$ the maximum comes from some $j<p^3$, since
+\[
+                (1+c)/(p^2-1)>(4+c)/p^3.
+\]
+Two distinct weights cannot tie there. For instance a tie of $1,2$ forces the first index divisible by $p^2$ and cannot win. The ratios for $1,3$ and $2,3$ are $p:(3p-2)$ and $(2p-1):(3p-2)$, respectively. The condition $p^2\mid j_3$ excludes these ties.
+
+The scaled separation is at least $c/(p^3-1)$ by the integral cross product for $j<p^3$, with greater separation in the tail and at integral terms. Use $\eta=1/2$ and three full floors in the falling factorial. The loss $c/p^3$ is strictly smaller than the separation. Thus the series converges with a finite weighted lower bound, as in the \old{seventeenth/extended.md}{earlier interpolation}. Page 46 supplies a nonzero sample on each of the finitely many progressions.
+\pg{50\quad Differences remove the starting point}
+Take $n\ge16$ distinct positive zero indices $m_1,\ldots,m_n$ and put
+\[
+     A=\binom n2^{-1}\sum_{i<j}\log\operatorname{rad}|m_i-m_j|,
+     \qquad \operatorname{rad}(d)=\prod_{p\mid d}p .
+\]
+Use $\operatorname{rad}(1)=1$. We prove a bound in terms of $A$ alone.
+
+Call a prime $p\ge1009$ sparse here if $N_p<n/4$. At a sparse prime at least $3n/4$ of the indices lie in the three exceptional classes. If there are $k$ of them, the number of unordered congruent pairs is at least
+\[
+               \tfrac12(k^2/3-k)\ge n^2/16.
+\]
+This is the sum-of-squares inequality on the three class sizes. Count such pairs with weight $\log p$. Each pair can contribute at most the logarithm of the radical of its difference. Hence
+\[
+                    \sum_{p\ \mathrm{sparse}}\log p\le8A .
+\]
+In particular the argument charges a prime just once per difference, however high the valuation may be.
+
+Choose $Y=128(A+1009)$. By page 47, primes between $1009$ and $Y$ have total weight at least $Y/3-7000$. After removal of sparse primes, we still have weight at least $Y/6$. Since every remaining prime satisfies $N_p\ge n/4$, page 40 gives
+\[
+                nY/24\le\sum_{1009\le p\le Y} N_p\log p
+                           \ll Y^{10}\log Y .
+\]
+Consequently, for any $n\ge2$ after enlarging the constant,
+\[
+                \boxed{\quad n\ll (1+A)^9\log(2+A).\quad}
+\]
+In an interval of length $X\ge2$ we have $A\le\log X$. This proves the assertion on page 1.
+\pg{51\quad Progressions, spacing and what is left}
+A block of $H\ge2$ terms in an arithmetic progression of positive indices with step $d$ contains at most
+\[
+     O\big((\log(2H\operatorname{rad}d))^9
+                     \log\log(3H\operatorname{rad}d)\big)
+\]
+zeros, uniformly in its starting value. Indeed each difference divides a product of $d$ and a positive integer less than $H$. In particular the estimate is uniform in the exponents of all primes in a fixed finite set supporting $d$.
+
+If $n$ distinct zero indices exist, their diameter $D$ must satisfy for some absolute $c>0$ and all sufficiently large $n$
+\[
+               D\ge\exp\left(c\left(\frac n{\log n}\right)^{1/9}\right).
+\]
+This follows from page 50, separating $\log D>n$ if necessary. Also for $s>9$,
+\[
+               \sum_{m\ge1\,:\,L_m=0}(\log(2m))^{-s}<\infty .
+\]
+For the latter assertion group the indices with $2^j\le\log(2m)<2^{j+1}$ and use page 1.
+
+\hd{A restriction on any infinite sequence of zeros}
+For each fixed $p\ge7$, all but finitely many such indices satisfy $p\mid m(m+1)(6m+1)$. In the absence of the third constant root at $p$, one may drop $6m+1$. In particular this is true for every prime from $11$ through $103$ by \file{small.py}.
+
+These restrictions do not exclude isolated integer zeros. Nor do they prove finiteness. Congruences at any fixed finite set of primes allow arbitrarily large solutions, for instance multiples of their product. A proof ruling out an integer zero would need additional information about the values along these classes or an effective relation between a prime and the index under test.
+\newpage\chapnav{11}{11   Finite decision bound and checks}%
+\hd{52\quad Appendix. Recovering the order of the determinant}
+For independence from earlier zero estimates we include the argument from the \old{thirteenth/curvature.md}{curvature note} used on page 33. Fix $r\in\ffp$ with $f(r)\ne0$. Work on the $x^p$ lattice with $D=x\,d/dx$. The operator $\mathcal R=D-f(r-D)K$ has determinant $\Delta_p(r)$. Indeed conjugate by $x^r$ after inverting $x^p$, then take the adjoint for the coefficient of $1$ in a product in the basis $1,x,\ldots,x^{p-1}$. As $D^*=-D$ and multiplication is self-adjoint, this gives $r-D-K f(D)$ of page 6.
+
+Put $M=f(r)U$. In the ring of differential operators,
+\[
+                \mathcal R\circ G=Q\circ(D-M)
+\]
+where $Q$ is the identity plus terms strictly raising order. In right division by $D-M$, the remainder of $D^i\circ H$ is $(D+M)^i H$ for a multiplier $H$, by induction. Thus the remainder on the left is
+\[
+       (D+M)G-f(r-D-M)U=(D+M)1-M=0
+\]
+by page 32. All derivative coefficients except the initial $D$ have positive order, giving the assertion on $Q$. Its determinant and that of $G$ are units at $x^p=0$.
+
+Finally $T=D-M$ satisfies
+\[
+       T^p-T=M-D^{p-1}M-M^p=f(r)\sum_{j\ge1}\delta_j x^{jp}.
+\]
+Indeed $D^p=D$ and the product rule reduces $T^p-D^p$ to multiplication by $T^p(1)$. The latter expands over set partitions with block factors $-D^{i-1}M$ at size $i$. Cycling the $p$ labels cancels all except the two invariant partitions, corresponding to the two subgroups of $\zz/p$. Conjugation by $x$ shifts $T$ by one, so the monic characteristic polynomial is $z^p-z$ plus a constant. Thus $\det T=T^p-T$ as a scalar. This proves the claimed order.
+\pg{53\quad A polynomial in three variables}
+In the polynomial variables $s,a,b$ on page 7 use the hat notation of page 9 with the polynomial derivation $\dd$ before evaluation on the branch. Let $F_3$ be the determinant on three copies of the truncated algebra of
+\[
+                \begin{pmatrix}
+                 \widehat a\,e&-1&0\\
+                 0&e-\widehat s&-\widehat a\\
+                 4r\widehat{sa}&2&e
+                \end{pmatrix},\qquad e=d/d\epsilon.
+\]
+On the branch eliminate the two auxiliary variables $Y,Z$ via $Y=a F'$, $Z=(Y'-sY)/a=F''+(v/\rho)F'$. The last component is then $\Lc_r F$ of page 6. The pivot determinant is $a^p$, since multiplication by a Taylor unit is triangular with constant diagonal. Thus on the branch
+\[
+                     F_3=a^p(4\rho)^p\Delta_p(r).
+\]
+In particular, if $k$ is finite its order in $s$ is $M=(2k+1)p$ by page 52, as $x=s^2a^2$ and $a(0)=1$.
+
+\hd{A weighted degree bound}
+Use weights $1,2,3$ for $s,a,b$. Each $\dd$ raises the weighted degree by at most one. Assign row offsets $(3,4,3)$ and column offsets $(0,3,2)$ to the displayed blocks. Every entry from $\epsilon^j$ to $\epsilon^i$ has weighted degree at most
+\[
+                       \text{row offset}-\text{column offset}+i-j
+\]
+when nonzero. This follows by reading the derivatives as shift $-1$, and the coefficient of degree $l$ in a hat as adding at most $l$ to the weight. In a determinant contribution all the $i-j$ cancel. Thus $F_3$ has weighted degree at most $5p$.
+
+The other two polynomials are $F_1=\dd^p a$ and $F_2=\dd^p b$, vanishing on the branch. Their weighted degrees are at most $p+2$ and $p+3$. We only require their Jacobian at the starting point of that branch.
+\pg{54\quad A local intersection estimate}
+Make the substitution $a=A^2$, $b=B^3-1$. Now the degrees of the three polynomials in $(s,A,B)$ are at most
+\[
+                     d_1=p+2,\quad d_2=p+3,\quad d_3=5p .
+\]
+There are six preimages of $(0,1,0)$ over $k$. At each the Jacobian of the first two polynomials in $A,B$ is invertible, by page 7. Their local solution therefore has parameter $s$, and the last polynomial has order $M$ on it.
+
+Write $(x_1,x_2,x_3)=(s,A,B)$ and deform the new polynomials to $F_i+\epsilon x_i^{d_i}$ with a fresh formal parameter $\epsilon$. At each point solve the first two equations in $s,\epsilon$ using the same Jacobian. The remaining equation $H(s,\epsilon)$ reduces at $\epsilon=0$ to $s^M$ times a unit. Thus its completed local quotient over $k[[\epsilon]]$ is free on $1,s,\ldots,s^{M-1}$. For a direct proof divide at $\epsilon=0$ with remainder of degree below $M$, subtract the lifted quotient times $H$ and the remainder, and repeat after division of the error by $\epsilon$. This also gives uniqueness.
+
+The polynomial ring maps onto the sum of the six quotients. Modulo $\epsilon$ this follows by the Chinese remainder theorem at the six distinct points, using powers of maximal ideals. Lifting preimages of a basis gives a matrix of unit determinant. Hence over $k((\epsilon))$ the deformed polynomial quotient has dimension at least $6M$.
+
+For the opposite bound set $z=1/\epsilon$. In each total degree filtration piece, for every monomial $x^e$ with some $e_i\ge d_i$ replace it by
+\[
+                        x^e+z x^e F_i/x_i^{d_i}.
+\]
+These replacements preserve the filtration and vanish in the quotient. The basis change has determinant polynomial in $z$ with constant coefficient one. Thus monomials with all $e_i<d_i$ suffice. We get $6M\le d_1d_2d_3$, exactly the bound on page 33.
+\pg{55\quad Which numerical checks matter?}
+The proof uses two finite tables. The first is the four rows on page 45. The second is the list of primes with the first discrepancy nonzero at residue one on page 46. For the second we only need their product to exceed $10^{110}$. Both tables are verified twice by the recurrences on page 45. In the eigenfunction check, the first nonzero resonant obstruction gives the order of $\Delta_p$ because the minor on all the other degrees has invertible triangular reduction. The row at $r$ is obtained by solving the other rows, with the component at $r$ held fixed.
+
+\hd{Diagnostics on the smooth cubic}
+The following samples check the two adjacent coefficients, the Wronskian computation and the long path independently of the original sequence. We take $g=-1/6$ and the first $h\in\{0,\ldots,p-1\}$ with $c_{p-1}=0$ when there is one. Put $b_*=[t^{p-1}](a-1)^{-2}$. The column headed $R$ is the long path at zero. The last column tests the separate forcing derivative of page 44 at $H=1$.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$p$ & $h$ & $c_{p-2}$ & $b_*$ & $R$ & derivative\\
+\midrule
+13 & 3 & 6 & 9 & 10 & \\
+17 & & & & & 14\\
+19 & 0 & 8 & 10 & 5 & \\
+29 & 3 & 22 & 20 & 22 & 22\\
+41 & 14 & 26 & 32 & 26 & 22\\
+71 & 0 & 64 & 29 & 47 & 70\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $17$ no value of $h$ in the prime field passes the first test. The proof works in an algebraic closure. Requiring a point in the prime field would lose some of the branches. None of the sample cubics has to be selected in advance by the distinguished trajectory.
+\pg{56\quad Sources, reproducibility and open questions}
+\smh{Reproduction.} With standard Python 3.10 or later, run these files in this directory with assertions enabled. Each prints the text in its corresponding output file.
+\begin{itemize}
+\item \file{small.py} and \file{seed.py} give the finite checks on pages 45--46. The latter imports the former and also checks the prime-step formula at the first two steps through $43$.
+\item \file{curves.py} tests every $h$ in the prime field for $13\le p\le131$ and the dual-number calculation at $p\equiv5\bmod6$.
+\item \file{poles.py} checks the rational pole obstruction, short path and three residues over $\Q$. \file{rates.py} tests the gap on the full grid of candidate rates at selected primes.
+\end{itemize}
+\hd{Reading the earlier arguments}
+The \old{eighth/method.md}{triangular operator} and \old{eleventh/layers.md}{integral exponent} connect the repeated bracket to page 5. We use the pole count of the \old{rational/trajectory.pdf}{rational trajectory note}, the \old{thirteenth/curvature.md}{finite decision bound} and the ideas of the \old{seventeenth/extended.md}{ordinary interpolation}. The present proof gives its own samples and counting estimate. The previous \old{ternary/ternary.pdf}{cubic counting argument} uses different structural layers.
+
+For the conventional supersingularity terminology see L.\ R.\ A.\ Finotti, \href{https://luisfinotti.org/math/papers/sspol.pdf\#page=3}{\emph{A formula for the supersingular polynomial}, Theorem 2.1}. We prove the coefficient identities needed here directly. The spin interpretation uses the specified motivic construction on page 2. Our integer estimate uses only page 5 as its definition of $L_m$.
+
+\boxline{Is $7$ the only prime $p\ge7$ with a third constant root? Is even one positive integer zero possible? These are different questions. This research draft has not been peer reviewed or formalized in Lean.}
+\end{document}

@@ -13,6 +13,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[超特異曲線と区間定理](core/finite/cusp/README.md)は `python -B check.py --cusp` で例外候補、降下法の初期範囲、三次曲線の隣接係数、極の展開と補間の付値差を検査します。Python 3.10 以降の標準ライブラリを使います。
+
 [三乗写像と 41](core/finite/cube/README.md)は `python -B check.py --cube` で行列の還元、イデアルの最小ノルム、点数と軌道、貼り合わせを照合します。Python 3.10 以降の標準ライブラリを使います。
 
 [反復括弧と桁和](core/finite/fluctuations/README.md)は `python -B check.py --fluctuations` で行列式、部分分数と桁の個数を照合します。64 ビット Python 3.10 以降と python-flint を使います。前稿の表の再生成は次の項目にあります。

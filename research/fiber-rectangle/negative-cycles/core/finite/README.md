@@ -46,6 +46,8 @@
 
 [二つの CM 点と理想気体](cm_modes/README.md)では、41 のフーリエ係数と 31 の対を調べる。正の振動子数を作って元の反復括弧を熱平均と素数べきから読み取る。観測差の増加率を二つの楕円点で決定し、72 歩と 41 歩の比較をランダムウォークと分枝過程で説明した。[証明 87 頁](cm_modes/cm_modes.pdf)
 
+[超特異曲線と区間定理](cusp/README.md)では、各素数での三つの例外候補から、任意の区間での $L_m=0$ の個数を対数の九乗と二重対数の積で押さえました。[英文証明](cusp/cusp.pdf) ｜ [小さい素数の判定表](cusp/small.txt)
+
 [三乗写像と 41](cube/README.md)では、種数 3 の曲線の三軌道と四次の位相測定を結び、虚二次体が積分解に必要な理由を示しました。[英文証明](cube/cube.pdf) ｜ [全軌道](cube/orbits.txt)
 
 [反復括弧と桁和](fluctuations/README.md)では、5 進付値の二変量正規極限とブラウン運動、行列式の極限分散、部分分数の補正を計算しました。[英文証明](fluctuations/fluctuations.pdf) ｜ [部分分数](fluctuations/residues.txt)

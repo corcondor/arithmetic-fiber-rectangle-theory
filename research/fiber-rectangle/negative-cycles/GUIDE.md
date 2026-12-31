@@ -4,6 +4,8 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**How far apart must the exceptional depths be?** [Interval bound](core/finite/cusp/README.md) · [Proof](core/finite/cusp/cusp.pdf). A moving Hamiltonian trajectory leads to a supersingular cubic at a pole. Every prime from seven onward has at most three exceptional residues. Prime weights on pairs of indices yield a polylogarithmic bound on the number of zeros in every interval, uniformly in its starting point.
+
 **Sign alternation at finite size.** For one copy of each column of prescribed parity with common constant padding, the difference of the leading tunnelling coefficients has sign $(-1)^{h/2}$ for every even row count $h$ and every admissible block size. [Theorem](core/finite/alternation/README.md) · [Brownian estimate](core/finite/alternation/tail.md) · [Uniform bounds](core/finite/alternation/slab.md) · [Checks up to 8,207 spins](core/finite/alternation/contract.md).
 
 **Why does 41 occur?** [The marked cubic](core/finite/cube/README.md) · [Proof](core/finite/cube/cube.pdf). The trace-free part of the depth-three matrix selects a twist. For the given scale, exactly one finite field has all three quartic collision slopes as its complete image. We classify product decompositions of the surface and the Jacobian and recover two interference measurements.
