@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>位相と虚数乗法を測る　41 元のフーリエ測定</title>
+<style>
+:root{color-scheme:light dark;--teal:light-dark(#036e67,#6cddd1);--brown:light-dark(#984921,#ffc198);--fg:var(--foreground,light-dark(#193447,#e0e7ef));--mut:var(--muted-foreground,light-dark(#506274,#b4bfcb));--bd:var(--border,light-dark(#c5d2d6,#526168));--wash:color-mix(in srgb,var(--teal),transparent 91%);--line:color-mix(in srgb,var(--fg),transparent 80%)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{color:var(--fg);font:14px/1.65 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+main{max-width:780px;margin:auto} h2,h3,p{margin:0} h2{font-size:17px;font-weight:650;line-height:1.55}h3{font-size:14px}p+*,h2+*{margin-top:8px}button,select{cursor:pointer;color:var(--fg);font:inherit;background:transparent;border-radius:6px;border:1px solid var(--bd);padding:4px 11px;min-height:36px}option{color:var(--fg);background:var(--background,Canvas)}button[aria-pressed=true]{background:var(--wash);color:var(--teal);border-color:var(--teal);font-weight:650}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+nav,.flex,.twists{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--bd);padding-bottom:10px;margin-bottom:14px}nav button{flex:1;white-space:nowrap;padding-inline:6px}
+small,.sub,.axis{font-size:12px;color:var(--mut)}.key{color:var(--teal)}.second{color:var(--brown)}
+.sub{margin-top:5px}section[hidden]{display:none}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:18px;align-items:center;margin-top:9px}
+.dat{background:var(--wash);border-radius:var(--radius,10px);padding:16px;margin:12px 0 10px}.dat strong{font-weight:670;font-size:20px;color:var(--teal)}
+.formula{font-size:16px;font-weight:540;line-height:1.6}
+.field{width:100%;height:225px;display:block}.plane{height:230px;width:100%;display:block}
+svg text{font:11px var(--font-sans,system-ui,sans-serif);fill:var(--mut)}
+.twists{margin:10px 0}.twists span{margin-right:4px}
+span.dot{background:currentColor;display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+input[type=range]{accent-color:var(--teal);min-width:90px;flex:1}
+dl{margin:0}dl div{display:flex;align-items:baseline;gap:8px;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}dd{margin:0;font-weight:600}
+.values{font-family:var(--font-mono,monospace)}footer{border-top:1px solid var(--bd);margin-top:14px;padding-top:8px;color:var(--mut);font-size:12px}
+.points{margin-top:5px}#bars{height:164px;position:relative;margin:6px 0 24px;display:grid;grid-template-columns:repeat(11,1fr);gap:6px;align-items:end;border-bottom:1px solid var(--bd);background:linear-gradient(transparent 49.6%,var(--line) 49.6%,var(--line) 50%,transparent 50%)}
+#bars>div{position:relative;min-width:0;background:var(--line);border-radius:3px 3px 0 0}#bars .chosen{background:var(--teal)}#bars span{position:absolute;text-align:center;top:calc(100% + 2px);width:100%;font-size:11px}
+@media(max-width:550px){.grid{grid-template-columns:1fr;gap:5px}.field{height:194px}.plane{height:210px}.twists button{min-width:42px}.dat strong{font-size:18px}nav{gap:4px}nav button{font-size:13px}.dat{padding:16px}dl div{padding:4px 0}}
+</style></head><body>
+<main>
+<nav aria-label="測定を選択"><button aria-pressed="true" data-panel="point">曲線の点数</button><button data-panel="power" aria-pressed="false">拡大体と環</button><button data-panel="digit" aria-pressed="false">一桁の復元</button></nav>
+<section id="point">
+<h2>四乗差から曲線のトレースを読む</h2>
+<p>41 個の入力で、二つの腕の位相を <i>Ax</i>⁴ と <i>Adx</i>⁴ にします。<i>d</i> を替えると、同じ <i>j</i> = 1728 のまま曲線の点数が変わります。</p>
+<div class="twists"><span>係数 <i>d</i></span><button aria-pressed="true" data-d="1">1</button><button aria-pressed="false" data-d="3">3</button><button aria-pressed="false" data-d="9">9</button><button aria-pressed="false" data-d="27">27</button></div>
+<div class="grid">
+<div><svg class="field" id="field" viewBox="0 0 270 234" role="img" aria-label="法41の曲線上の有限点"></svg><p class="axis" style="text-align:center" id="affine"></p></div>
+<div><div class="formula" id="curve"></div><dl><div><dt>無限遠点を含む点数</dt><dd id="N"></dd></div><div><dt>42 − 点数</dt><dd class="key" id="trace"></dd></div><div><dt><i>A</i> = 37 の読み</dt><dd id="a37"></dd></div><div><dt><i>A</i> = 5 の読み</dt><dd id="a5"></dd></div></dl>
+<p class="sub">読みは周波数ゼロで補助ビットが ＋ と − になる同時確率の差です。<i>d</i> = 1 では零周波数の確率になります。</p></div></div>
+<div class="dat" aria-live="polite"><small>二つの読みの平均 × 41²</small><br><strong id="exact"></strong><p id="phasemean"></p></div>
+<p>最初の二つのトレースから (10 − 8<i>i</i>) / 2 = <b>5 − 4<i>i</i></b> が得られ、その絶対値の二乗は 41 です。</p>
+</section>
+<section id="power" hidden>
+<h2>同じ 41 のべき、異なる二つの計算</h2>
+<p>拡大体では 5 − 4<i>i</i> を繰り返し掛けます。巡回群では精度を 4 桁上げると、同じトレースをもう一度読めます。</p>
+<div class="flex"><label for="order">次数・精度</label><input type="range" id="order" min="1" max="12" value="4"><output id="pval"></output></div>
+<div class="grid"><svg class="plane" id="plane" viewBox="0 0 264 230" role="img" aria-label="長さを1にそろえたガウス整数の累乗"></svg>
+<div><h3 class="key">拡大体での読み</h3><div id="powvalue" class="formula"></div><dl><div><dt>第1トレース</dt><dd id="traceA"></dd></div><div><dt>第2トレース</dt><dd id="traceB"></dd></div></dl>
+<p class="sub">図は長さを 1 にそろえた各累乗です。第2曲線の係数は指標の向きがそろうように選び直します。</p></div></div>
+<div class="dat"><small>巡回群での衝突確率差 × 41<sup>n+2</sup></small><br><strong id="cyc"></strong><p id="expc"></p></div>
+</section>
+<section id="digit" hidden>
+<h2>二つの設定で次の一桁を区別する</h2>
+<p>重み 19 の中心の桁を選び、最初の試し値を動かせます。横軸は、試し値と求める桁の差の四乗を 41 で割った余りです。</p>
+<div class="flex"><label for="pos">読む位置</label><select id="pos"><option value="0">1 桁目</option><option value="1" selected>2 桁目</option><option value="2">3 桁目</option><option value="3">4 桁目</option><option value="4">5 桁目</option></select><span id="level" class="sub"></span></div>
+<div class="flex" style="margin:12px 0"><label for="probe">試し値</label><input id="probe" type="range" min="0" max="40" value="0"><output id="pv"></output></div>
+<div class="axis">零周波数の確率　上端 18%</div><div id="bars" role="img" aria-label="四乗の剰余別の零周波数の確率"></div>
+<div class="dat" aria-live="polite"><p id="prob1"></p><p id="prob2"></p><strong id="readout"></strong></div>
+<p class="sub">各棒は 41 項の複素和から再計算しています。正確な確率を読む理想化を使っています。実際には各設定で複数回の測定が必要です。</p>
+</section>
+<footer>研究の原案・着想　柴原勇太（corcondor）<br>共同研究　柴原勇太 × AI　｜　未査読。数式による模型計算です。</footer></main><script>
+"use strict";
+const $=id=>document.getElementById(id),show=(id,s)=>{$(id).textContent=s};
+const all=Array.from({length:41},(_,i)=>i),mod=n=>(n%41+41)%41;
+const textAt=(x,y,s,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+const line=(x,y,w,h)=>'<path d="M '+x+' '+y+' L '+w+' '+h+'" stroke="var(--line)"/>';
+const circ=(x,y,r,color)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>';
+const S=(a,b=0)=>all.reduce(([u,v],x)=>{let phi=2*Math.PI*mod(a*x**4+b*x*x)/41;return [u+Math.cos(phi),v+Math.sin(phi)]},[0,0]);
+function D(a,d){
+  let [x,y]=S(a),[u,v]=S(a*d);
+  return (x*u+y*v)/1681;
+}
+function dots(d){
+  let count=1,pts='',grid='',N=0;
+  for(let t=0;t<=40;t+=10){
+    grid+=line(35+4.8*t,12,35+4.8*t,204)+line(35,204-4.8*t,227,204-4.8*t);
+    grid+=textAt(35+4.8*t,222,t)+textAt(25,208-4.8*t,t,'end');
+  }
+  for(let x of all){
+    if(!mod(x**4-d))N++;
+    for(let y of all){
+      if(mod(y*y-x*x*x-4*d*x))continue;
+      count++;
+      pts+=circ(35+4.8*x,204-4.8*y,2.65,'var(--teal)');
+    }
+  }
+  $('field').innerHTML=grid+textAt(245,209,'U')+textAt(35,9,'V')+pts;
+  show('affine','有限点 '+(count-1)+' 個 と 無限遠点 1 個');
+  show('curve','V² = U³ + '+mod(4*d)+'U　(mod 41)');
+  const a=42-count,base=41*(N-1);
+  const x=D(37,d),y=D(5,d);
+  show('N',count);show('trace',a);show('a37',x.toFixed(8));show('a5',y.toFixed(8));
+  show('exact',base+(a<0?' + ':' − ')+Math.abs(a)+'√41');
+  show('phasemean','位相から '+(1681*(x+y)/2).toFixed(8)+'　点数から '+(base-a*Math.sqrt(41)).toFixed(8));
+  if(Math.abs(1681*(x+y)/2-base+a*Math.sqrt(41))>1e-7) throw Error("trace");
+}
+function powers(){
+  let n=Number($("order").value),a=1,b=0;
+  show('pval',n);
+  let svg=line(23,114,240,114)+line(131,8,131,218)+'<circle cx="131" cy="114" r="89" fill="none" stroke="var(--bd)"/>'+textAt(233,108,'実')+textAt(146,17,'虚');
+  for(let j=1;j<=n;j++){
+    [a,b]=[5*a+4*b,5*b-4*a];
+    let u=131+89*a/Math.hypot(a,b),v=114-89*b/Math.hypot(a,b);
+    if(j===n)svg+=line(131,114,u,v)+circ(u,v,5.5,'var(--teal)');
+    else svg+=circ(u,v,3,'var(--mut)');
+    if(j===n)svg+=textAt(131+(u-131)*.81,117+(v-114)*.81,j);
+  }
+  $('plane').innerHTML=svg;
+  const fmt=x=>x.toLocaleString("ja-JP");
+  show('powvalue',fmt(a)+(b<0?' − ':' + ')+fmt(Math.abs(b))+'i');
+  show('traceA',fmt(2*a));show('traceB',fmt(-2*b));
+  show('cyc',n%4?'0':'−20√41');
+  show('expc',n%4?'次に点数を読める精度は '+(n+4-n%4)+' です。':'精度が 4 の倍数です。平方と非平方の平均差にトレース 10 が残ります。');
+}
+const fourth=x=>mod(x**4),probs={};
+for(let d of all){let [a,b]=S(74,228*d);probs[fourth(d)]=(a*a+b*b)/1681;}
+function digit(){
+  const s=Number($('pos').value),t=[13,5,18,32,8][s],v=Number($('probe').value);
+  show('pv',v);show('level','必要な精度　'+(s+3+2*Math.floor(s/2)));
+  const k=fourth(v-t);
+  const cand=all.filter(z=>fourth(v-z)===k);
+  $('bars').innerHTML=Object.entries(probs).sort((a,b)=>a[1]-b[1]).map(([d,f])=>'<div class="'+(Number(d)===k?'chosen':'')+'" style="height:'+100*f/.18+'%" title="'+(100*f).toFixed(5)+'%"><span>'+d+'</span></div>').join('');
+  show('prob1','初回　'+(100*probs[k]).toFixed(6)+'%　候補 '+cand.join('、'));
+  const v2=mod(v+2*(cand[0]-v)),k2=fourth(v2-t);
+  const keep=cand.filter(z=>fourth(v2-z)===k2);
+  if(keep.length!==1||keep[0]!==t)throw Error("digit");
+  show('prob2',cand.length===1?'初回で決まります。':'次の試し値 '+v2+'　確率 '+(100*probs[k2]).toFixed(6)+'%');
+  show('readout',(s+1)+' 桁目は '+keep[0]);
+}
+document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-d]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+  dots(Number(b.dataset.d));
+}));
+document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-panel]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+  document.querySelectorAll('section').forEach(t=>t.hidden=t.id!==b.dataset.panel);
+}));
+$('order').addEventListener('input',powers);$('pos').addEventListener('change',digit);$('probe').addEventListener('input',digit);
+dots(1);powers();digit();
+</script>
+</body></html>

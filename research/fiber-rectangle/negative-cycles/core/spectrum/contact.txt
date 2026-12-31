@@ -1,0 +1,3 @@
+analytic monomials and higher terms 40 including two prime factors of the degree
+tied cases without/with two nonzero critical points 11 13
+direct sum by valuation through the first distinguishing level passed

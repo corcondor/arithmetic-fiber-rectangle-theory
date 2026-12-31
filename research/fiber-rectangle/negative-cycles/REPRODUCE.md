@@ -13,6 +13,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[41 元のフーリエ測定と虚数乗法](core/spectrum/phases.md)は `python -B check.py --spectral-phases` で五つの出力を照合します。NumPy を使います。枝の係数、拡大体の点数、停留点と一次の差、8,405 例の桁の復元は整数・有理数、元の位相配列のフーリエ変換は浮動小数点による照合です。実行には数分かかります。
+
 [41 と 1728 を固有値から読む](core/spectrum/fields.md)は `python -B check.py --spectral-fields` で類群、分母、素数密度、分岐の別証を、`python -B check.py --cpp fields` で分解型、判別式の階数と 14 区間の篩を照合します。C++ の篩は長時間かかります。
 
 [非実固有値とフーリエ解析](core/spectrum/fourier.md)は `python -B check.py --spectrum --spectral-fourier` で検算します。全 4,897 件の実根数の上界、七つの符号、減衰率の分離、四次の平方の符号を整数区間と有理数で確認します。

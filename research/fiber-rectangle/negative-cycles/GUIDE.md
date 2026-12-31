@@ -4,6 +4,8 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**What can a Fourier measurement at 41 recover?** [Two analytic branches and a CM curve](core/spectrum/phases.md) · [Proof](core/spectrum/phases.pdf) · [Interactive figures](core/spectrum/readout.html). The paired quartic and an interference measurement recover both coordinates of $5-4i$. A collision sequence detects the first nonconstant even degree at a specified center. The readout distinguishes supplied copies from coherent control of the inputs.
+
 **Can singular moduli recover an eigenvalue?** [Class invariants and the spectrum](core/spectrum/fields.md) · [Proof](core/spectrum/fields.pdf). At order three a pair at discriminant −1924 is optimal at 41. At orders 4–257 all eigenvalues retain their full degrees over the compositum of imaginary quadratic ring class fields. Includes prime densities and a necessary local condition for norm presentations at every order.
 
 **How many eigenvalues leave the real axis?** [Fourier profiles and closed walks](core/spectrum/fourier.md) · [Proof](core/spectrum/fourier.pdf). At least half the square root of the matrix size from order five on. The limiting profile recovers all fixed-length traces, with one correction. Its slowest rate is simple. It fails a positive-measure test for imaginary-time correlations.
