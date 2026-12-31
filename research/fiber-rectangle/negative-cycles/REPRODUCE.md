@@ -11,6 +11,8 @@ python -B check.py --python
 
 引数なしでも上の二つを順に実行します。`--hashes` はこのディレクトリの [SHA256SUMS](SHA256SUMS) と、そこに固定した [atlas/SHA256SUMS](atlas/SHA256SUMS) の全行を検査します。ハッシュは配布時のバイト列を対象にしています。Git での改行変換を防ぐ設定はこの研究フォルダだけに適用しています。
 
+[テータ関数と負閉路](core/finite/theta/README.md)は `python3 -B core/finite/theta/run.py` で 7 本の結果を照合します。追加の依存関係は mpmath 1.3.0、sympy 1.14.0、python-flint 0.9.0 です。
+
 ## テーマを選んで実行する
 
 [六つの極と 41](core/finite/branches/README.md)は `python -B check.py --branches` で有理 CM 値の分類、フロベニウス作用、極の展開、終結式と二つの置換群の証明書を確認します。Python 3.10 以降の標準ライブラリと C++17 のコンパイラを使います。任意の別計算には `python-flint` を使います。
