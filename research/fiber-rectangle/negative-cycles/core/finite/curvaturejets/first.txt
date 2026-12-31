@@ -1,0 +1,3 @@
+plus shallow retained: [0, 1, 2, 3, 4, 5, 6]
+plus deep retained: [0, 1, 2, 3, 4, 5, 6]
+minus retained: [0, 1, 2, 3]

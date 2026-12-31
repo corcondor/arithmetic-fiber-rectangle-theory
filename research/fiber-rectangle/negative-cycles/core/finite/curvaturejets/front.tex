@@ -1,0 +1,36 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=20mm,right=20mm,top=23mm,bottom=23mm,headheight=15pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{192F42}
+\definecolor{sea}{HTML}{00655F}
+\definecolor{muted}{HTML}{485F72}
+\usepackage[unicode,colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={Cubic contact, curvature and the two 7-adic roots}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}SINGLE ITERATED BRACKETS\quad\textcolor{muted}{/}\quad CUBIC CONTACT AND CURVATURE}
+\fancyhead[R]{\small\sffamily\color{muted}31 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Computer-assisted arguments\quad$\cdot$\quad AI-assisted research draft\quad$\cdot$\quad Unrefereed}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength{\emergencystretch}{1em}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex plus -.5ex minus -.2ex}{.5ex}{\large\sffamily\bfseries\color{sea}}}
+\makeatother
+\raggedbottom
+\linespread{1.045}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}\color{ink}
+{\color{sea}\sffamily\bfseries RESEARCH NOTES\quad / \quad SINGLE BRACKETS}\par
+\vspace{9pt}
+{\fontsize{24}{28}\selectfont\bfseries\raggedright Cubic contact, curvature and the\\two 7-adic roots\par}
+\vspace{6pt}
+{\small\color{muted}Yuta Shibahara (corcondor) posed the conjecture and proposed combining the cubic and the valuations of its elliptic invariant with simultaneous curvature tests. ChatGPT developed the arguments and verification scripts in this draft.}\par
+\subsection{One question, four cases}
+For $G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$, can $L_m=L_{G_m}$ vanish at a positive integer? The surviving cases are $7\mid m$, $49\mid m+1$, and two isolated 7-adic candidates $13+49\kappa_{13}$ and $29+49\kappa_{29}$.
+\subsection{What a zero would require}
+The first nonzero curvature difference at an ordinary residue determines the exact order of contact with 1728. Using the earlier project tables, a single zero forces simultaneous contact conditions at fourteen distinct primes, with order at least eleven at one of them. For every fixed $k\ge1$ the total number of exponents $h\ge1$ with $L_{k7^h}L_{k7^h-1}=0$ is polynomially bounded in $2k$.
+\subsection{What remains open}
+The count does not exclude an isolated cancellation. Both divisibility families and the nonnegative integrality of the two roots remain unresolved. This draft gives no proof of all-orders nonvanishing.
+\subsection{Contents}
