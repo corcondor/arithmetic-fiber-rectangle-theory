@@ -19,7 +19,9 @@ python -B check.py --python
 
 [任意の添字に対する同時条件と曲率の極](core/finite/theta/extension/uniform/README.md)は `python3 -B core/finite/theta/extension/uniform/run.py` で4本の結果を照合します。64ビット版の Python 3.10 以上と python-flint 0.9.0 を使用します。
 
-[予想6.1、問6.2と問6.3](hamilton/all_lengths/README.md)の検算は、`hamilton/all_lengths` 内で `python3 -B core/check.py` と `python3 -B hard/check.py` を実行し、同じ場所にある各 `check.txt` と照合します。Python 3.10 以上の標準ライブラリを使います。
+[問6.1と問6.3の同時削除定理の検算](hamilton/all_lengths/deletion/simultaneous/README.md#再現方法)には C++17 と Python 3.10 以上を使います。6〜8頂点で二元行列の行の奇数本の従属関係を確認し、三つのハミルトン閉路の例では全符号付けの個数を調べます。
+
+[全長の定理と判定の難しさ](hamilton/all_lengths/README.md)の検算は、`hamilton/all_lengths` 内で `python3 -B core/check.py` と `python3 -B hard/check.py` を実行し、同じ場所にある各 `check.txt` と照合します。Python 3.10 以上の標準ライブラリを使います。
 
 ## テーマを選んで実行する
 
