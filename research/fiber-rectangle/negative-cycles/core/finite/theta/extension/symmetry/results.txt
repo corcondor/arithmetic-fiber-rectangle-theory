@@ -1,0 +1,25 @@
+Index of 2.B 97239461142009186000
+All 13 spins 8192 common field bound 184756
+spins 37 largest common multiplicity 169884
+spins 39 largest common multiplicity 572572
+core copy 13 1 1 1
+core copy 17 2 1 2
+core copy 21 5 2 10
+core copy 25 14 5 70
+core copy 29 42 14 588
+core copy 33 132 42 5544
+core copy 37 429 132 56628
+core copy 41 1430 429 613470
+sign, row permutations, max column count, energy bins, classical ground 1 24 2 16 -38
+sign, row permutations, max column count, energy bins, classical ground -1 24 1 18 -38
+[x^6]W 3345 3441 delta b6 48
+L,d,n,dimension,capacity 1 7 41 196885 613470
+L,d,n,dimension,capacity 2 9 49 21690645 81662152
+L,d,n,dimension,capacity 3 10 53 885990615 987369656
+L,d,n,dimension,capacity 4 12 61 21131846871 154532114800
+L,d,n,dimension,capacity 5 13 65 354334487471 1986841476000
+L,d,n,dimension,capacity 10 17 81 26194587777893522 61923368957373000
+L,d,n,dimension,capacity 20 23 105 251762199498330519358645 442514018426504121372600
+L,d,n,dimension,capacity 50 35 153 24842716955941253126356911342200036547 37270146231872686094137997457183906904
+L,d,n,dimension,capacity 100 49 209 180111722758315850151744170582686946931442301063448080 1008027669262403020923988782072982074041207876292236832
+PASS

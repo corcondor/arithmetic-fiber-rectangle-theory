@@ -1,0 +1,9 @@
+row 1 [2, 0, 0, 0]
+row 2 [0, 48, 304, 876]
+row 3 [0, 0, 1658880, 375736320]
+row 4 [0, 0, 0, 451480780800000]
+supports per graph 1 10
+supports per graph 2 1287
+p,r,D,recovery,roots 13 5 [2, 0] [12, 1, 0] [1]
+p,r,D,recovery,roots 509 56 [192, 357] [276, 96, 421] [293, 358]
+L_1 through L_120 all nonzero. PASS

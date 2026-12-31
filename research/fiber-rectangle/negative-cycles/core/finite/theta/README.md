@@ -1,6 +1,6 @@
 # 負閉路と量子トンネルを結ぶテータ関数
 
-[研究の索引](../../../README.md) ｜ [研究概要 PDF](NCV_theta_ja.pdf)
+[研究の索引](../../../README.md) ｜ [研究概要 PDF](NCV_theta_ja.pdf) ｜ [続編　モンスター群の作用と反復括弧の非消滅](extension/README.md)
 
 2026年12月31日、柴原勇太（corcondor）原案に基づく AI 共同研究、未査読。先行研究上の優先権は主張しない。元の [第III部](https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/c135cc50bd30e02ea2ea50900a29c4c464f92fc2/research/fiber-rectangle/negative-cycles/core/soliton.tex) の閉路公式と弱磁場の経路和を入力とする。各節は単独で読めるように書いた。節ごとに記号を定義し直している。13スピンは正積側から負積側を引く。別例の二部グラフの符号順はその節に従う。
 

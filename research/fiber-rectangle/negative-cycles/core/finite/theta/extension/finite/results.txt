@@ -1,0 +1,5 @@
+Inert primes from 5 to 200000: 8973
+Candidate rows before parity filter: 2430
+parity=0, exponent=1218, K=20, degree=28, no root mod 5, Taylor checks=13891, digits(Q)=83411, digits(bound)=83404, floor(Q/bound)=14523919
+parity=1, exponent=1224, K=20, degree=28, no root mod 5, Taylor checks=13659, digits(Q)=83366, digits(bound)=83360, floor(Q/bound)=773526
+Verified through 10^1218
