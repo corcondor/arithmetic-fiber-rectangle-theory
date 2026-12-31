@@ -4,6 +4,12 @@
 
 **何が見え、何が消えるか。** 各辺に正負を付け、単純閉路をその符号積で二つに分けます。負の本数を長さ別に並べると、どの長さの成分も独立に取り出せます。一方、異なる配置で全成分が一致することもあります。一つの頂点や辺を通る本数、二つの閉路が共有する頂点、摂動係数を使って、どこで違いが現れるかを調べました。
 
+## 元の反復括弧の零点数と三次式
+
+[日本語解説](core/finite/ternary/README.md) ｜ [英文証明 48 頁](core/finite/ternary/ternary.pdf) ｜ [階数の証明書](core/finite/ternary/rank.txt)
+
+深さ $m\le X$ で $L_m=0$ となる個数は、どの $\varepsilon>0$ に対しても $O_\varepsilon(X^{1/31+\varepsilon})$ です。さらに小さい正の指数でも同じ評価が続く区間がいくらでも先に現れます。すべての $m$ での非消滅は未解決です。
+
 ## 素数 37 では一つ、79 では二つになる極限
 
 [日本語解説](core/finite/rational/README.md) ｜ [英文証明 47 頁](core/finite/rational/trajectory.pdf) ｜ [桁の検算](core/finite/rational/limits.txt)

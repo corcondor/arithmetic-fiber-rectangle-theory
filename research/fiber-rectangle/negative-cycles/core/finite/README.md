@@ -40,6 +40,8 @@
 
 [二つの CM 点と理想気体](cm_modes/README.md)では、41 のフーリエ係数と 31 の対を調べる。正の振動子数を作って元の反復括弧を熱平均と素数べきから読み取る。観測差の増加率を二つの楕円点で決定し、72 歩と 41 歩の比較をランダムウォークと分枝過程で説明した。[証明 87 頁](cm_modes/cm_modes.pdf)
 
+[元の括弧の零点数と三次式](ternary/README.md)では $Z(X)\ll_\varepsilon X^{1/31+\varepsilon}$ を導き、さらに下極限について三つの極を使って評価しました。[英文証明](ternary/ternary.pdf) ｜ [階数の計算](ternary/rank.txt)
+
 [素数 37 と 79 で変わる極限](rational/README.md)では、補助ハミルトニアンの運動が有限体上で有理関数になる素数を分類し、偶数と奇数の極限が分かれる条件を調べました。[英文証明](rational/trajectory.pdf) ｜ [付値](rational/limits.txt) ｜ [79 進根](rational/exceptions.txt)
 
 [元の反復括弧の零点の密度](density/README.md)では、どの位置から区間を取っても、区間長を大きくすると零点の割合が一様にゼロに近づくことを証明した。$121\nmid n(n+1)$ なら零点は正整数全体で高々10個。[英文証明](density/density.pdf) ｜ [二つの周期](density/jets.txt) ｜ [10個の候補の内訳](density/layers.txt)

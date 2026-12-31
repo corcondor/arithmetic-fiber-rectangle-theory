@@ -4,6 +4,8 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**How many sizes can have eigenvalue one?** [The 5-adic lines](core/finite/ternary/README.md) · [Proof](core/finite/ternary/ternary.pdf) · [Rank certificate](core/finite/ternary/rank.txt). The number of zeros of the original word through $X$ is $O_\varepsilon(X^{1/31+\varepsilon})$. Independently of the rank test its lower growth exponent is zero. See pages 41–46 for the role of the three distinct poles.
+
 **Why do the limits split at 79?** [Rational trajectories](core/finite/rational/README.md) · [Proof](core/finite/rational/trajectory.pdf) · [All three quadratic tests](core/finite/rational/exceptions.txt). Only 5, 37 and 79 among primes at least 5 give a rational trajectory with the prescribed expansion. At 79 the two parity limits differ at all 78 one-digit indices. The 5,656 local roots through height two bound the number of integer zeros there.
 
 **What can a Fourier measurement at 41 recover?** [Two analytic branches and a CM curve](core/spectrum/phases.md) · [Proof](core/spectrum/phases.pdf) · [Interactive figures](core/spectrum/readout.html). The paired quartic and an interference measurement recover both coordinates of $5-4i$. A collision sequence detects the first nonconstant even degree at a specified center. The readout distinguishes supplied copies from coherent control of the inputs.
