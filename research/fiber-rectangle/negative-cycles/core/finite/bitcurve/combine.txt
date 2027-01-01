@@ -1,0 +1,6 @@
+bits 16 gap at least 37 nonempty sign cases 51 integers before odd tests 33554433
+bits 64 gap at least 85 nonempty sign cases 49 integers before odd tests 33554431
+bits 8191 gap at least 8212 nonempty sign cases 50 integers before odd tests 33554432
+R and R' match the 2051-bit calculation of hamming/words
+b=9: 10,240 odd multipliers, largest v<12, lifts excluded by at least one odd prime 11 [10545, 11471, 12593, 13519, 14641, 15567, 16689, 17615, 18737, 19663]
+wide window 20..40: first unexcluded lower bound, sign, cases, count (8212, 0, 56, 167772160)

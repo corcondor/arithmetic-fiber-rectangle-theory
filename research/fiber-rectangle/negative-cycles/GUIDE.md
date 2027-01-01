@@ -6,6 +6,8 @@
 
 [Rectangles and equal-weight specialization](core/finite/rectangleperiods/README.md) · [Revised Japanese note](core/finite/rectangleperiods/NCV_rectangles_and_periods_ja.pdf) · [2-adic row criterion](core/finite/rectangleperiods/rows/README.md) · [Extension by binary carries](core/finite/rectangleperiods/rows/carry.md). A uniform large-weight estimate reduces each depth to finitely many pairs. The remaining region is certified through depth 16. All depths at the fixed pair $(3,5)$ remain open as a whole.
 
+[Cancellation at two binary scales](core/finite/bitcurve/README.md) · [Local residue equations](core/finite/bitcurve/germ.md) · [Spacing and finite certificates](core/finite/bitcurve/certificate.md) · [An arithmetic alternative](core/finite/bitcurve/subspace.md). In the digit-swap family any two zeros of the single $(3,5)$ word require a gap of at least 8,212 in the exponents. The even and odd bounds have explicit multiplier restrictions.
+
 [Signs at equal weights](core/finite/resonance/README.md) · [The logarithmic range](core/finite/resonance/logarithmic.md) · [Exhaustive certificate](core/finite/resonance/finite.md). All distinct odd weights $a,b\ge3$ for $m\le1024$ or $m\le2a+1$. The number of unresolved pairs at depth $m$ is at most $O(m\log m)$.
 
 [Equal weights, periods and recovery](core/finite/weightflow/README.md) · [Two weight bounds](core/finite/weightflow/localized.md) · [Single-loop reconstruction](core/finite/weightflow/onepath.md) · [Separation at every depth from three](core/finite/weightflow/dual.md). The equal-weight nonvanishing bounds concern the original lattice. The independent observations use a different map. The fixed pair $(3,5)$ remains open in unbounded depth.

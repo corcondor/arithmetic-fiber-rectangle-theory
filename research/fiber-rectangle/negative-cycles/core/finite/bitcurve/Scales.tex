@@ -1,0 +1,428 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{%
+ \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf,Scale=.95]
+ \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf,Scale=.96]
+}{%
+ \setmainfont{Noto Serif CJK JP}[Scale=.95]
+ \setsansfont{Noto Sans CJK JP}[Scale=.96]
+}
+\setmonofont{Latin Modern Mono}[Scale=.95]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .35pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={反復括弧の相殺と二つの二進尺度},pdfauthor={柴原勇太とAIの共同研究},pdfsubject={反復括弧の相殺と二つの二進尺度}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 反復括弧と二進尺度　／　整数加算後の相殺}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太と AI の共同研究　　2027 年 1 月 2 日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.44pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.35}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\LARGE #1\hspace{.65em}#3}\par\vspace{3pt}\nopagebreak}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\boldj}[1]{{\sffamily\bfseries #1}}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .5pt\vspace{5pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\cut}{\mathcal D}
+\newcommand{\lam}{\Lambda}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\sg}{\sigma}
+\newcommand{\0}{\boldsymbol0}
+\newcommand{\bt}[1]{\text{\sffamily #1}}
+\newcommand{\capj}[2]{\par\vspace{1pt}{\small\boldj{図 #1}\quad #2}\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\linkto}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\lbl}[1]{\hfill{\footnotesize\sffamily #1}}
+\newcommand{\src}[1]{\par\vfill\hrule height .3pt\vspace{4pt}\noindent{\footnotesize\raggedright #1\par}}
+\tikzset{every node/.style={font=\small},arr/.style={-{Stealth[length=2.4mm]},line width=.67pt},box/.style={draw,line width=.6pt,inner sep=5pt,align=center},heavy/.style={line width=1.05pt}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fil}{\mathop{\rm Fil}}
+\newcommand{\row}[2]{\boldj{#1}\quad #2\par}
+\newcommand{\bkt}[2]{[#1,#2]_0}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\vnu}{\nu_2}
+\newcommand{\kk}{\mathbb F_2}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\oo}{\mathrm o}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\dG}{\nu_{\rm G}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\sref}[2]{\linkto{bitcurve/#1}{#2}}
+\newcommand{\nd}[1]{[\,#1\,]}
+\newcommand{\uK}{U_k}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\ey}{\mathrm e}
+\newcommand{\sgtwo}{s_2}
+
+\newcommand{\Pa}{\mathsf P}
+\newcommand{\LL}{L_m^{(a,b)}}
+\newcommand{\mi}{\operatorname{sgn}}
+\newcommand{\Wf}{\mathcal W}
+\newcommand{\arc}{\operatorname{arcsin}}
+
+\newcommand{\bpage}[2]{\pg{#1}{#2}{#2}}
+\newcommand{\vt}{\nu_2}
+\newcommand{\Se}{S_m}
+\newcommand{\Hh}{h_m}
+\newcommand{\Mhit}{\min\{2b-2,b+8190\}}
+\newcommand{\Gk}{G_{\rm gap}}
+\newcommand{\hit}{\mathsf{H}}
+\begin{document}
+\markboth{主結果}{}\pdfbookmark[1]{反復括弧の相殺と二つの二進尺度}{intro}
+{\sffamily\small 算術繊維長方形理論　／　負閉路と量子トンネル分裂}\par\vspace{4pt}
+{\sffamily\bfseries\LARGE 反復括弧の相殺と二つの二進尺度}\par
+{\small 柴原勇太（corcondor）と AI の共同研究　\quad 2027 年 1 月 2 日}\par
+\topr
+単一の反復 Ihara 括弧 $G_m=\ad_{\sigma_3}^{m-1}\sigma_5$ を、従来の二次格子に等重みで代入した整数を $L_m$ と書く。問うのはすべての $m\ge1$ で $L_m\ne0$ かどうかである。正規化した値が二進的に 0 に近づくとき、二つの深さの間に必要な間隔を調べる。
+
+\sect{先頭の二桁を交換する族}
+$D=2^b,\ b\ge9$ とし、奇数 $1\le r<4D$ を動かす。深さ $m=20D^2+rD$ で
+\[
+ \hit(b,r):\quad \vt(h_m)\ge\Mhit,\qquad h_m=\frac{mL_m}{8^{m-1}} .
+\]
+\boldj{定理 A}\quad $b\le8192$ に該当例はない。該当する二つの異なる組があれば
+\[
+ \boxed{\ |b-b'|\ge8185\ } .
+\]
+間隔の主張に $b$ の上限はない。零点は必ず条件を満たす。さらに両方が整数零点なら、奇素数の条件を重ねて下界を \boldj{8,212} にできる。
+\sect{桁の交換を仮定しない二つの範囲}
+\boldj{定理 B}\quad 以下のどちらでも $L_m\ne0$ である。乗数 $k,J$ は正の奇数。
+\[
+\begin{array}{ll}
+m=k2^b,\ 10\le b\le8192 & m<2^{\min(3b-4,2b+14)},\\
+m=J2^b-1,\ 10\le b\le4096 & J^2<2^{b+12}.
+\end{array}
+\]
+\boldj{定理 C（\linkto{hamming/words/README.md}{二進語の稿}にも既出）}\quad 交換族に無限に多くの零点があれば、元の微分方程式で定まる二進留数 $R(0),R'(0)$ の少なくとも一方は超越数である。
+
+\topr
+\boldj{証明の考え方}\quad 符号をそろえた二つの点を同じ二進曲線に載せる。点の差を取ると定数項が消え、傾きだけで指数差に制約がかかる。さらに奇素数ごとに、二つの点で同じ指数を使えるかを調べる。
+\src{全深さ非消滅は未解決。定理 A, B は整数計算による証明案、定理 C は部分空間定理を用いる含意である。以下、$v=\nu_2,\ v(0)=+\infty$ とする。}
+
+\bpage{02}{桁の移動と判定式}
+先行稿では $m_1=12D^2+rD$ から $m=20D^2+rD$ に一つの桁を移した。二つの深さでハミング重みと最低付値を取る二項の場所は一致する。それでも前者では $v(h_{m_1})=0$ で、後者の値は任意に大きくできる。
+
+\begin{center}\begin{tikzpicture}[x=.63cm,y=.76cm]
+\foreach \y/\t/\u in {1/0/1,0/1/0}{
+ \foreach \i/\s in {0/\t,1/\u,2/1,3/0,4/0,5/1,6/0,7/0,8/1,9/1,10/0,11/0,12/0,13/1,14/0,15/0,16/0,17/0,18/0,19/0,20/0,21/0,22/0}{
+ \ifnum\i<2\fill[black!17] (\i,\y) rectangle ++(1,.78);\fi
+ \draw[black!64] (\i,\y) rectangle ++(1,.78); \node at (\i+.5,\y+.39){\s};}}
+\node[anchor=east] at (-.2,1.39){$m_1$}; \node[anchor=east] at (-.2,.39){$m$};
+\draw[heavy] (3.03,-.24)--(13.97,-.24)node[midway,below]{$r$ の 11 桁};
+\draw[heavy] (14.03,-.24)--(22.97,-.24)node[midway,below]{末尾の 9 桁};
+\end{tikzpicture}\end{center}
+\capj{1}{$b=9,\ r=305$。左端の二桁だけが入れ替わる。交換後の $v(h_m)$ は 12。}
+
+\sect{使う二進定理}
+$s(m)$ を二進桁和とし、$S_m=L_m/(4^{m-1}(m-1)!)$ とする。
+\[
+ v(h_m)=v(S_m)+1-s(m),\qquad
+ \Lambda(m)=2m^2(m+1)R(m).
+\]
+前稿の留数 $R(x)=\sum r_j x^j$ の定義を第 8 頁で再掲する。$j>0$ で $8v(r_j)\ge7j+18$。$b=v(m(m+1))\ge7$ とし
+\[
+ B_m=\binom{2m-1-\Lambda(m)}{m-1},\qquad T_b=b-2+2^b/20.
+\]
+既報の二項係数判定の証明から、両辺を $T_b$ で切れば
+\[
+ \min(v(S_m),T_b)=\min(v(B_m),T_b).
+\]
+誤差の各項の付値は $v(B_m)$ より大きいか、$T_b$ 以上である。従って $v(B_m)<T_b$ なら非消滅が従う。
+\src{\linkto{hamming/bits/README.md}{先行稿のビット交換}　／　\linkto{hamming/dyadic.md}{二項係数判定 §4}　／　\linkto{binaryresidue/radius.md}{留数の収束半径 §1}}
+
+\bpage{03}{一つの二進曲線に載せる}
+交換後の深さに対し $m=Dk,\ k=20D+r$ とし、
+\[
+ P(x)=\frac{(1+x)R(x)}4=\sum p_j x^j,\qquad \Lambda(m)=8D^2 k^2P(m).
+\]
+低次の計算で $r_0\equiv20\bmod32,\ v(r_1)=6,\ v(r_2)=5$。従って $p_0\equiv5\bmod8,\ p_1$ は奇数、$v(p_2)=3$。全係数は二進整数である。
+
+\sect{なぜ定数 5 を引くか}
+$B_m$ の分子で、移動前に $8D^2$ の倍数となるのは $3,4,5$ 倍の三つ。これより浅い桁の可除性は変わらない。三つの倍率から $u=k^2P(m)\equiv5\bmod8$ を引くと付値の和は $2$ から $1+v(5-u)$ へ移る。移動前の二項係数の付値は $s(m)-1$。$s(m)-1\le b+3$ と $3b+3<T_b$ により
+\[
+ \min(v(h_m),2b)=\min(v(k^2P(m)-5)-1,2b).
+\]
+
+\sect{正負の枝の向きをそろえる}
+$\epsilon=\pm1$ を $Y=\epsilon k\equiv1\bmod4$ で決め、$X=\epsilon D$ とする。$c^2=5/p_0,\ c\equiv1\bmod4$ とおく。次の形式級数は一意である。
+\[
+ \psi(X)=c\big(P(X\psi(X))/p_0\big)^{-1/2},\qquad
+ \psi(X)^2P(X\psi(X))=5 .
+\]
+定数項から順に解ける。二項係数 $\binom{-1/2}{n}=(-1)^n\binom{2n}{n}/4^n$ より $\psi(4X)$ は整係数である。$Y+\psi(X)$ の付値は 1。一方 $P$ の引数を変えた差の付値は $b+v(Y-\psi(X))$ 以上。従って
+\[
+ \boxed{\min(v(h_m),2b)=\min(v(Y-\psi(X)),2b)} .
+\]
+\src{\sref{scales.md}{二進曲線と評価式 §1–2}　／　\sref{jets.py}{低次の独立計算}}
+
+\bpage{04}{一致した後の桁を読む}
+二次まで展開すると
+\[
+ \psi(X)=c+\tfrac U2 X+\psi_2 X^2+\cdots,\qquad U=-5p_1/p_0^2 ,
+\quad
+ \psi_2=c^3\left(\frac{5p_1^2}{8p_0^2}-\frac{p_2}{2p_0}\right).
+\]
+$U\equiv15\bmod64,\ v(\psi_2)=-3$。三次以上は各項の付値が $3b-6$ 以上である。$[x]_M$ で最小非負剰余を表す。
+
+\sect{一つの符号に一つの基準語}
+$v(h_m)\ge b+2$ に届く $r$ は、前稿で求めた
+\[
+ r_\epsilon=[\epsilon c+UD/2]_{4D}=[\epsilon c-D/2]_{4D}
+\]
+に限る。この二つの $k$ の和は $43D$ または $47D$。対応する目標値の和は $\psi(D)-\psi(-D)$ で、$UD$ との差は $2^{3b-6}$ の倍数になる。$43-U,47-U$ の付値は順に 2 と 5。従って両方で $b+6$ 桁以上の一致は起こらない。
+
+\sect{基準語の上にある連続した $g+1$ ビットの検査}
+$2\le g\le b-3$ に対し $N_b=\lfloor [c]_{2^{b+g}}/2^{b-1}\rfloor$ とする。正の枝の基準語では
+\[
+ \boxed{v(h_m)\ge b+g\quad\Longleftrightarrow\quad
+ N_b\in\{40-U,\ldots,47-U\}\pmod{2^{g+1}}}.
+\]
+負の枝では $N_b$ を $-1-N_b$ に換える。実際、$k$ は $D/2$ の 40 倍と 48 倍の間にあり、$k\equiv\epsilon c+UD/2\bmod 2^{b+g}$ が必要十分。$c$ は奇数なので下位の $b-1$ 桁がすべて消えることはない。
+\par
+もし $c$ が二進正規なら、両枝を別々に数えたときの条件の極限頻度は $2^{2-g}$ である。正規性は仮定であり、以下の間隔の証明には不要である。
+\src{\linkto{hamming/escape/README.md}{前稿の平方根と三点分離}　／　\sref{scales.md}{基準語を超える桁の証明 §3}}
+
+\bpage{05}{二つの尺度で同時に起こる条件}
+$b_1=b,\ b_2=b+t,\ t\ge1$ とする。どちらの組でも $v(h_{m_i})\ge b_i+g$ を仮定する。$g\ge2$、$N=\min(b-2,g+1)$ とする。
+\[
+ Q=\frac{X_2}{X_1}=\pm2^t,\qquad A=Y_2-QY_1,\qquad B=\frac{2(Y_2-Y_1)}{X_1}.
+\]
+$Y_i=c+UX_i/2$ の誤差の付値は $\min(2b_i-3,b_i+g)$ 以上。差を取ると $B$ は整数であり、従って
+\[
+ \boxed{B\equiv(Q-1)U\pmod{2^N},\qquad l<B<h}
+\]
+\[
+ l=\min(40Q,48Q)-48,\quad h=\max(40Q,48Q)-40 .
+\]
+不等式は実数としての $20<Y_i/X_i<24$ から出る。
+
+\sect{大きな尺度を有限個の整数検査で押さえる}
+第 11 頁の計算で $b\le8192$ に $\hit$ がないと分かる。より大きな二尺度なら $g=8190,\ N=8191$ を使える。各符号と指数差 $t$ について調べる最初の整数は
+\[
+ B_0=l+1+[(Q-1)U-l-1]_{2^N}.
+\]
+$B_0\ge h$ なら候補がない。$U$ の必要な桁を第 8--10 頁の方法で求め、$1\le t\le8184$ の両符号でこの不等式を確かめた。
+
+\begin{center}
+\begin{tabular}{lrrrrrrr}\toprule
+使用桁数 $N$ & 64&128&256&512&1024&4096&8191\\
+\midrule
+初めて残る $t$ &60&122&251&507&1019&4092&8185\\
+\bottomrule\end{tabular}
+\end{center}
+初めて残る $t$ は必要条件を満たすだけであり、零点の例ではない。等しい尺度の二例は第 4 頁で除いた。これで定理 A の二進部分を得る。
+\src{\sref{gap.py}{開区間と二進剰余の共通部分}　／　\sref{gap.txt}{全出力}　／　\sref{certificate.md}{整数証明書 §1}}
+
+\bpage{06}{奇素数の検査を同時に課す}
+前稿では、13 個の奇素数すべてで非零を確認できない基準語を調べ、32 以上の尺度差を得た。ここでは第 5 頁の二進検査も通る二例を考える。
+\[
+ m_2-Qm_1=X_2(Y_2-Y_1)=4^b(Q/2)B.
+\]
+素数 $p$ について、$L_{p+j}\equiv0\bmod p$ となる剰余 $j$ に 0 を加えた集合を $D_p$ とする。両方とも $p$ より大きい深さなので、前稿の等比則により、両方で検出を逃れるには
+\[
+ 4^b(Q/2)B\equiv y-Qx\pmod p,\qquad x,y\in D_p
+\]
+が必要である。$x,y$ を素数ごとに独立に選ぶことを許してもよい。
+
+\sect{同じ指数 $b$ が存在するか}
+$1\le t\le8211$ とし、各符号で $B=B_0+2^{8191}j$ を $j\ge0,\ B<h$ の範囲で調べる。空でない組は 50 通りあり、合計 $33{,}554{,}432$ 個の整数候補になる。
+\begin{enumerate}
+ \item $e=1680,936,1320,432,180$ のそれぞれについて、$4$ の法 $p$ での位数が $e$ を割る素数を集める。
+ \item $j\bmod p$ ごとに $b\bmod e$ の許される集合を作る。同じ群に属する各素数で、その集合に共通部分が必要である。
+ \item はじめの群の一部で中国剰余定理を使い、共通部分が空になった枝を捨てる。残った各剰余を区間内で漏れなく調べる。
+\end{enumerate}
+検査を通る候補はなかった。従って二例とも $\hit$ を満たして13 素数の検査を逃れるなら $t\ge8212$。特に二つの整数零点にはこの間隔が必要になる。
+\src{\linkto{hamming/escape/separation.py}{前稿の剰余表の生成}　／　\sref{combine.py}{同時検査}　／　\sref{certificate.md}{証明書 §5}。群間の独立性は仮定しない。}
+
+\bpage{07}{無限に多く残る場合の必要条件}
+ここではさらに $v(h_m)\ge2b-2$ を強い一致と呼ぶ。第 4 頁より
+\[
+ v(Y-c-UX/2)=2b-3.
+\]
+二次項の付値がこれに等しく、後の項はすべて付値が大きい。二例で誤差の付値が異なるので、差を取っても等号が残る。
+\[
+ \boxed{v(A-(1-Q)c)=2b+t-3,\qquad v(B-(Q-1)U)=b-2.}
+\]
+$Q$ を固定すると、$B$ の通常の絶対値は有界である。二式目から可能な $b$ は有限個しかない。よって強い一致が無限にあれば隣り合う指数差は無限大に向かう。
+
+\sect{二進部分空間定理の適用}
+$c,U$ がともに代数的と仮定する。整数の三つ組 $(1,X,Y)$ を使い、実数では座標をそのまま、二進側では第 3 座標だけを $Y-c-UX/2$ にする。各場所で三形式は一次独立。六つの絶対値の積は
+\[
+ 24\cdot 2^{2b}\cdot 2^{-b}\cdot 2^{-2b+3}=192\cdot2^{-b}
+\]
+以下で、高さの固定負べきより小さくなる。Schlickewei の定理により無限に点があれば一つの非自明な有理一次関係が無限回成り立つ。二進極限は $(1,0,c)$。$c$ が無理数なら $X$ 以外の係数はともに 0 であり、$X\ne0$ に反する。
+\par
+$c=a/d$ が既約有理数なら、非零整数 $dA-(1-Q)a$ の二進付値は $2b+t-3$。絶対値は $(4d+2|a|)2^{b+t}$ 未満なので、後続のある $b$ は有界である。よって $c,U$ がともに代数的なら強い一致は有限。$c,U$ の定義から定理 C が従う。
+\src{\href{https://www.numdam.org/item/AST_2008__317__1_0.pdf\#page=5}{Bilu, Séminaire Bourbaki 967, Thm.\ 2.3}　／　\sref{subspace.md}{一方だけを仮定した場合と制限付き無理数度}}
+
+\bpage{08}{微分方程式から定数を得る}
+元の反復括弧を生成する微分方程式は $W=x+W^2W'-2xW(WW')'$。深さを二進変数 $m$ として、前稿の補助式を用いる。$D_x=x\partial_x$、$f=2m^2(m+1)$ とする。
+\[
+ \begin{aligned}
+ \mathcal U_m&=\frac{W^3}{x^2}\,\mathcal G_m,\qquad E_m=D_x+f\mathcal U_m,\\
+ \mathcal G_m&=1-2\{3m^2+2m-(3m+1)E_m+E_m^2\}\mathcal U_m,\\
+ R(m)&=\res\, \mathcal U_m\,\mathrm d\log x .
+ \end{aligned}
+\]
+$\mathcal G_m$ は補助級数である。作用素の二乗は合成を表す。
+
+\sect{同じ $x=0$ に二つの枝がある}
+$u=W,\ \partial_xW=v_*(u),\ x=u(1-u a(u)),\ \delta=u\partial_u$ とおく。逆級数の定理から
+\[
+ v_*^{-1}=1-u(2+\delta)a,\quad T=v_*(v_*+\delta v_*),\quad
+ a=v_*-2T+2uaT.
+\]
+$a,v_*$ の第 $n$ 係数は付値 $3n/4$ 以上なので単数で評価できる。留数を取る枝は $x=y(1-y),\ y=0$ で $u\equiv1-y\bmod2$ の側である。逆関数の微分は単数ゆえ、$W(0)$ は $\omega a(\omega)=1$ の奇数解 $\omega$ に決まる。
+
+\sect{枝上のテイラー係数}
+$t=1/W,\ Q_0(x)=t^3,\ V=WW'$ と置くと $t(0)=1/\omega,\ V(0)=1$、
+\[
+ [x^n]V=\frac{[x^{n-1}]t}{2n-1}\quad(n>0),\qquad t'=-Q_0 V .
+\]
+$x=y+O(y^2)$ なので、この側の Laurent 級数の定数項が $R(m)$ になる。各精度で負方向は有限である。以下 $Q_0$ を $Q$ と略す。
+\src{\linkto{binaryresidue/inverse.md}{逆級数の評価}　／　\sref{germ.md}{枝の決定と局所方程式 §1}。第 5 頁の符号付き比はここでは用いない。}
+
+\bpage{09}{負べきの係数から導関数を求める}
+$A=Q+2\partial_x^2$ と置く。$f(0)=f'(0)=0$ なので
+\[
+ A\mathcal U_0=x^{-2},\qquad
+ A(\partial_m\mathcal U_m|_0)=x^{-2}(6D_x-4)\mathcal U_0.
+\]
+$A$ は留数 $\res FG\,\mathrm dx$ に関して自己随伴である。逆は $Q^{-1}$ から逐次近似して得る。$i=0,1$ に対し $F_i=A^{-1}x^{-i-1}=P_i+Z_i$ と書き、極部分を $P_i=\sum_{n\ge0}p_{i,n}x^{-n-1}$、正則部分を $Z_i$ とする。
+\[
+ \sum_{j\ge0}[x^j]Q\cdot p_{i,n+j}+2n(n-1)p_{i,n-2}=\one_{n=i}.
+\]
+負添字は 0。$w(n)=\lfloor n/2\rfloor+v(n!)$ とすると $v(p_{i,n})\ge w(n)$。正則級数を掛けても極の次数は増えず、二階微分の項が必要な付値差をちょうど補うからである。
+
+\sect{正則部分の初期値}
+$A Z_i=-[QP_i]_{\ge0}$ に自己随伴性を使うと $j=0,1$ について
+\[
+ [x^j]Z_i=-\res P_j Q P_i\,\mathrm dx .
+\]
+以後はこの二階方程式を前進させる。$f_j=[x^j]Z_0,\ g_j=[x^j]Z_1$ とすると $R(0)=g_0$ であり、次の式が導関数を与える。
+\[
+\begin{aligned}
+ R'(0)&=\res F_0 x^{-2}(6D_x-4)F_1\,\mathrm dx\\
+ &=2f_0g_1-4f_1g_0\\
+ &\quad+\sum_{n\ge0}\big((6n+8)p_{0,n}g_{n+2}-(6n+10)p_{1,n}f_{n+2}\big).
+\end{aligned}
+\]
+この式では、負べきの係数の付値の増加が、前進計算で割り算から生じる精度の損失を補う。
+\src{\sref{germ.md}{精度保証 §2–3}　／　\sref{jet0.py}{導関数の計算}　／　\sref{blockjet.py}{整数の畳み込み}}
+
+\bpage{10}{奇数の深さに対応するもう一つの値}
+$m=-1$ では $f=0$。$H=x\mathcal U_{-1}$ とおくと
+\[
+ B=Q+2\partial_x^2+\frac2x\partial_x,\qquad BH=x^{-1},\qquad
+ R(-1)=[x^1]H.
+\]
+極部分 $P=\sum_{n\ge0}p_nx^{-n-1}$ を $p_0=1$ で規格化し、
+\[
+ \sum_{j\ge0}[x^j]Q\cdot p_{n+j}+2(n-1)^2p_{n-2}=0\quad(n\ge1)
+\]
+で定める。$Q$ は単数で、微分項は偶数を係数に持つ。逐次近似による一意性が成り立ち、添字を二つ増すには一桁以上必要なので $v(p_n)\ge\lceil n/2\rceil$ である。
+
+\sect{一次係数を二つの和から計算する}
+$H=dP+Z$ と極部分と正則部分に分ける。次の二つの単数を使う。
+\[
+ \kappa=\sum_{j\ge0}p_j[x^j]Q,\qquad
+ S=\sum_{i,j\ge0}p_ip_j[x^{i+j}]Q .
+\]
+$xBZ=1-d\kappa-dx[QP]_{\ge0}$ の定数項から $2R(-1)=1-d\kappa$ が分かる。$xB=xQ+2\partial_x x\partial_x$ は自己随伴で $xBP$ は正則。よって $P$ を掛けて留数を取れば $0=1-dS$。以上から
+\[
+ \boxed{R(-1)=\frac{S-\kappa}{2S}} .
+\]
+$H_0$ 桁を得るには $B_0=H_0+1$ とし $p_n$ を $2B_0$ まで残す。すべての極の方程式を $2B_0+2$ まで法 $2^{B_0}$ で確認する。それ以降は付値の下界で消える。前頁と異なる微分作用素を使うことが重要である。
+\src{\sref{germ.md}{奇数側の精度保証 §4}　／　\sref{oddgerm.py}{二進留数の生成}　／　\sref{jets.txt}{低い桁の照合}}
+
+\bpage{11}{偶数の深さの全候補を圧縮する}
+一般の偶数 $m=Dk$ に戻り、$k$ は正の奇数、$10\le b\le8192$、
+$C_b=\min(2^{14},D/16)$、$m<C_bD^2$ とする。二項係数の分子では、各精度で分母より余分に現れる倍数は高々一つ。従って
+\[
+ v(B_m)\le\max_{m<i<2m}v(i-\Lambda(m)).
+\]
+判定に失敗するなら $v(i-\Lambda)\ge T_b$ が必要である。$k^2P(m)\equiv5\bmod8$ より
+\[
+ i=dD^2,\quad 0<d<2C_b,\quad d\equiv40\bmod64,\quad
+ dD/2<k<\min(C_b,d)D .
+\]
+$\ell=d/8$ で第 3 頁の定数 5 を置き換える。$c_\ell^2=\ell/p_0$、$c_\ell\equiv1\bmod4$、$U_\ell=-\ell p_1/p_0^2$ とする。$n=b+\min(b-3,23)$ とおくと $T_b\ge2b+3+n+1$ なので
+\[
+ k\equiv\pm c_\ell+U_\ell D/2\pmod{2^n}
+\]
+が必要。$k$ の上限は $2^n$ 以下で、符号ごとに高々一例が残る。
+\begin{center}
+\begin{tabular}{lr}\toprule
+符号を区別して検査した合同条件 & $8{,}372{,}220$\\
+上の開区間に解が入った条件 & $4{,}476$\\
+一次までで桁が決まらず高次項を調べた例 & $11$\\
+閾値 $T_b$ に達した例 & $0$\\ \bottomrule
+\end{tabular}
+\end{center}
+$w=k^2P(m)-\ell$ を $\min(2b+3,b+44)$ 桁まで調べ、決まらないときは 93 桁まで計算した。全件で $2b+3+v(w)<T_b$。特に $v(S_m)\le3b+40$ を得る。
+\par
+交換族については $9\le b\le8192$ の基準語 $16{,}368$ 個も直接調べ、全件で $v(h_m)<2b-2$。最大の $v(h_m)-b$ は 14 で、$b=4064$ の負の枝に限る。
+\src{\sref{even.py}{偶数側の整数検査}　／　\sref{even.txt}{高次項まで使った 11 例}　／　\sref{certificate.md}{証明書 §1–2}}
+
+\bpage{12}{奇数の深さを格子点として検査する}
+$m=DJ-1$ で $J$ は正の奇数、$10\le b\le4096$、$J^2<2^{b+12}$ とする。
+\[
+ P_-(x)=(x-1)^2R(x-1)/4=A+Bx+\cdots,\quad
+ A=R(-1)/4,\quad v(B)=1 .
+\]
+全係数は二進整数。$\Lambda=8DJP_-(DJ)$ なので、$v(i-\Lambda)\ge T_b$ となる候補は
+\[
+ i=8D\ell,\qquad J\le8\ell<2J,\qquad \ell\equiv AJ\pmod{2^{b+1}} .
+\]
+$V=16\ell-3J$ とおけば $-J\le V<J$ が範囲を表す。
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[black!8] (0,0)--(1.55,1.55)--(1.55,-1.55)--cycle;
+\draw[arr] (-.32,0)--(2.56,0)node[below]{$J$};
+\draw[arr] (0,-1.65)--(0,1.8)node[left]{$V$};
+\draw[heavy] (0,0)--(1.55,-1.55);
+\draw[thick,dashed] (0,0)--(1.55,1.55)--(1.55,-1.55);
+\node[below] at (1.55,-1.55) {$2^{b/2+6}$};
+\node[anchor=west,align=left,text width=10cm] at (3.1,0){\boldj{図 2}\quad 検査領域の模式図。実線の下辺は含め、破線の上辺と右辺は含めない。\\[6pt]$(J,V)$ は指数 $16\cdot2^{b+1}$ の格子上にある。合同条件を一桁追加するたびに基底の行列式が倍になる。};
+\end{tikzpicture}\end{center}
+格子基底 $p,q$ をガウス簡約し、$a=p\cdot p,\ e=p\cdot q,\ d=|\det(p,q)|$ とする。
+\[
+ a\|jp+kq\|^2=(aj+ek)^2+(dk)^2<2a\cdot 2^{b+12}.
+\]
+整数平方根から得た範囲で $k$、次に $j$ をすべて列挙した。条件を満たす $280{,}450$ 件で $z=\ell-JP_-(DJ)$ の付値は一次までの計算で決まった。すべて $20(v(z)+5)<D$。従って $v(S_m)=v(B_m)\le 2b+23$ であり、定理 B が従う。
+\src{\sref{odd.py}{ガウス簡約と区間の全検査}　／　\sref{odd.txt}{付値の最大例}　／　\sref{certificate.md}{証明書 §3}}
+
+\bpage{13}{検算と研究の位置付け}
+\sect{二通りの方法で桁を照合する}
+局所方程式から $R(0),R'(0)$ を 8256 桁、$R(-1)$ を 4160 桁計算した。各数の下位 95 桁を、元の二変数演算から得た 105 点のニュートン補間と比較した。下表は十六進表示である。
+\begin{center}\begin{tabular}{ll}\toprule
+$R(0)$ & \code{67daa97ff0b97bb5c3fa8494}\\
+$R'(0)$ & \code{6a0a13e720996cbe05926b40}\\
+$R(-1)$ & \code{271726cda6ee1ddcdaad8e74}\\ \bottomrule
+\end{tabular}\end{center}
+$R(0),R'(0)$ は \linkto{hamming/words/README.md}{二進語の稿} とも 2051 桁一致した。同稿は $b\ge9,\ m<52D^2$ において、零点の間隔 2026 と定理 C を与えた。今回この広い領域で $b\ge8193$ が必要と分かった。さらに第 6 頁の検査を 167,772,160 候補に拡張すると、間隔は \boldj{8212 以上}となる。\sref{certificate.md}{証明書 §6} に詳細を記した。
+
+\sect{物理量との接点}
+$4m+2$ 行の符号表を使う既報の交差量では、積と低い深さを除いたモチーフ版で次の選択則を使える。
+\[
+ \left\langle G_m,[\varepsilon^m]X_{4m+2,N}^{\mathfrak m}\right\rangle
+ =-\frac{16m\,m!}{m+1}L_m .
+\]
+従って定理 B の範囲では、この一つの括弧で成分が読める。実数周期の独立性、有限系の実験結果、全深さ非消滅はいずれも結論に含めない。
+
+\sect{着想と分担}
+柴原勇太（corcondor）が単一反復括弧の非消滅問題、ハミング距離と桁上がりを追う発想、奇素数を重ねる方針と分野横断の問いを提案した。本稿の二尺度の近似式、自己随伴な局所方程式、格子点の計算と証明の文章化は AI が担当した。未査読、Lean 未形式化。
+\src{\sref{README.md}{再現手順と全資料}　／　\linkto{eighteenth/cross.md}{交差量と括弧の選択則}　／　\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/ORIGINS.md}{研究の起源}}
+\end{document}

@@ -12,6 +12,8 @@
 
 [長方形と反復括弧、等重みへの特殊化](rectangleperiods/README.md)（2027年1月1日）　[日本語改訂稿・17頁](rectangleperiods/NCV_rectangles_and_periods_ja.pdf) ｜ [全深さで有効な重みの範囲](rectangleperiods/specialization/region.md) ｜ [行数と二進付値](rectangleperiods/rows/carry.md) ｜ [復元時の相殺](rectangleperiods/specialization/return.md)。深さ2〜16では異なる全奇数対で非零。固定した $(3,5)$ の全次数非消滅は未解決。
 
+[反復括弧の相殺と二つの二進尺度](bitcurve/README.md)（2027年1月2日）　[日本語論文・13頁](bitcurve/Scales.pdf) ｜ [有限検査の証明](bitcurve/certificate.md) ｜ [部分空間定理による帰結](bitcurve/subspace.md)。$(3,5)$ の桁交換族で二つの零点があれば、指数差は少なくとも 8,212。偶数側は指数 8,192、奇数側は 4,096 まで、指定した乗数の範囲で非消滅。全深さは未解決。
+
 [等重みで残る反復括弧の符号](resonance/README.md)（2027年1月2日）　[日本語論文・16頁](resonance/Signs.pdf) ｜ [対数の条件](resonance/logarithmic.md) ｜ [有限範囲の検算](resonance/finite.md)。相異なる奇数 $a,b\ge3$ について $m\le1024$ または $m\le2a+1$ で非消滅。深さごとに可能性の残る順序対は $O(m\log m)$ 個以下。固定対 $(3,5)$ の全深さは未解決。
 
 [等重みの非消滅と復元](weightflow/README.md)（2027年1月2日）　[日本語稿・20頁](weightflow/RecoveryMap.pdf) ｜ [末尾の重み](weightflow/terminal.md) ｜ [外側の重み](weightflow/localized.md) ｜ [一閉路](weightflow/onepath.md) ｜ [全順序対](weightflow/dual.md)。$b-a\ge12m$ の非消滅と、$m\ge512$ で例外となる倍数を明記した $a-1\ge4m/\log m$ の判定。分岐点を動かして周期から任意の素数べきで格子を復元する。$(3,5)$ の全深さ非消滅は未解決。

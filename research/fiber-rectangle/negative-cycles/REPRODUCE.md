@@ -4,6 +4,8 @@
 
 [長方形と反復括弧](core/finite/rectangleperiods/README.md)は `bash core/finite/rectangleperiods/verify.sh` で16本の出力を照合します。Python 3.10 以上、SymPy 1.14.0、mpmath 1.3.0、Bash と g++（C++17）を使用します。[有限領域を検査すれば十分な理由](core/finite/rectangleperiods/specialization/region.md) と [二進係数の周期の証明](core/finite/rectangleperiods/rows/README.md) を併記しています。
 
+[反復括弧と二進尺度](core/finite/bitcurve/README.md)は `python -B -X utf8 check.py --bitcurve` で5本の出力を照合する。二つの大きな桁表を生成し直す場合は `python -B -X utf8 core/finite/bitcurve/reproduce.py --large`。多倍長演算に gmpy2 2.3.1 を推奨する。
+
 [等重みで残る符号](core/finite/resonance/README.md)は `python -B -X utf8 check.py --resonance` で3本の出力を照合する。球演算に python-flint 0.9.0 を使用。19素数の検査は保存ログの照合と最後の二組の直接計算を含む。11億組を二つの C++17 実装で再実行するには[全件検算の手順](core/finite/resonance/finite.md)を使う。
 
 [グラフと交換](core/finite/crossings/README.md)と[等重みと周期](core/finite/weightflow/README.md)は `python -B -X utf8 check.py --crossings --weightflow` で13本と14本の出力を順に検証できる。Python 3.12 と SymPy、mpmath を使用。前半は標準ライブラリだけで動く。別途実施した二つの C++17 の計算には [plantri 5.8 とコマンド](core/finite/crossings/splitting.md)が必要。有限列挙と帰納証明の範囲は各稿に明記した。
