@@ -1,0 +1,9 @@
+depth 5 = 12317184*B**2 + 10450944*B - 10948608*C + 20072448
+J2 = [1728, 0, 5184, 31104*B - 20736, 46656*B**2 - 165888*B + 72576*C + 71424]
+Jminus = [1728, 0, 5184, 0, -10368*B + 10368*C + 9216]
+lambda mod 7 2 order 2
+lambda mod 7 3 order 3
+lambda mod 7 4 order 2
+lambda mod 7 5 order 3
+lambda mod 7 6 order 2
+grid, two triples and exact vanishing perturbation passed

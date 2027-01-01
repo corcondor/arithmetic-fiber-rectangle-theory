@@ -1,0 +1,197 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\setmainfont{Noto Serif CJK JP}[Scale=.95]
+\setsansfont{Noto Sans CJK JP}[Scale=.94]
+\setmonofont{DejaVu Sans Mono}[Scale=.85]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .45pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={七進で失う一桁と反復括弧の復元},pdfauthor={柴原勇太の研究に基づくAI共同研究ノート}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily 単一反復括弧の非消滅予想}
+\fancyhead[R]{\small\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太（corcondor）　／　AI 共同研究ノート　　2027年1月1日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}\linespread{1.30}\raggedbottom
+\newcommand{\pg}[2]{\clearpage\markboth{#1}{}\pdfbookmark[1]{#1}{pg\thepage}{\sffamily\bfseries\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\st}[1]{{\sffamily\bfseries #1}}
+\newcommand{\old}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/92c2eeb4840a36ac5f025b3c21ddd1214cea4b7c/research/fiber-rectangle/negative-cycles/core/finite/#1}{\underline{#2}}}
+\newcommand{\oai}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/#1}{\underline{#2}}}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+
+
+\newcommand{\vp}{\nu_p}
+\newcommand{\xpt}{\mathcal{L}}
+\newcommand{\sectline}[1]{\par\vspace{6pt}{\sffamily\bfseries #1}\hfill\par\vspace{-2pt}}
+\pg{01　結果と規格化}{七進で失う一桁と反復括弧の復元}
+\small 研究主導・情報理論と楕円曲線による問題設定　柴原勇太　／　導出・検算　ChatGPT\normalsize
+
+等間隔の点を格子 $f(t)=t+t^2+Bt^3+Ct^4+\cdots$ に写す。$Y_i=f(it)/t$ とし、二つの違いを調べる。一つは三点の位置を入れ替えたときの楕円曲線の変化、もう一つは深さを上げたときの評価の変化である。
+\[
+ J_c(t)=g(Y_c/Y_1),\qquad
+ g(x)=256\frac{(1-x+x^2)^3}{x^2(1-x)^2},\qquad
+ L_m^{(a,b)}=[t^{m-1}](\operatorname{ad}_{\sigma_a}^{m-1}\sigma_b)(Y_0,\ldots,Y_m).
+\]
+$a,b\ge3$ は異なる奇数。重みを省くと $(3,5)$。元の格子は $f-f^2=t$ である。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\c/\r in {1.42/2/{U=[t^3]J_2},0/-1/{V=[t^4]J_{-1}}}{
+\draw[gray] (0,\y)--(8.6,\y);
+\node[anchor=east] at (-.08,\y) {$c=\c$};
+\node[anchor=west] at (9,\y) {$\r$};
+\foreach \i in {-1,0,1,2}{
+\pgfmathsetmacro{\p}{2.85+2.25*\i}
+\draw[gray] (\p,\y-.08)--(\p,\y+.08);
+\ifnum\i=0\fill (\p,\y) circle(2.7pt);\else\ifnum\i=1\fill (\p,\y) circle(2.7pt);\else\ifnum\i=\c\draw[thick,fill=white] (\p,\y) circle(3.1pt);\fi\fi\fi
+\node[below] at (\p,\y-.06) {\small $Y_{\i}$};
+}}
+\end{tikzpicture}
+
+{\small 図1　点は変形前の順で示す。黒丸を共通にし、白丸を替える。第4分岐点は無限遠。}
+\end{center}
+
+\sect{深さ5で成り立つ恒等式}
+\[
+ \boxed{\displaystyle L_5=\frac{11}{864}U^2+512U+34947072-1056V .}
+\]
+実際、分数を展開し、Ihara 括弧を4回挿入して次数4を取ると
+\[
+ \begin{aligned}
+ U&=31104B-20736,\qquad V=10368(C-B)+9216,\\
+ L_5&=12317184B^2+10450944B-10948608C+20072448 .
+ \end{aligned}
+\]
+最後の式は付属の \texttt{recovery.py} で $[t^5]f$ までを独立変数として検証した。元の格子では $(B,C)=(2,5)$、$(U,V)=(41472,40320)$、$L_5=35500032$ である。
+
+\sect{なぜ左の点を追加するのか}
+$\widetilde f=f(1+u t^3)$ とする。$Y_2/Y_1$ は $(1+8ut^3)/(1+ut^3)$ 倍になる。従って $u\in\Z_7$ なら $J_2$ は全係数で法7一致する。一方、$V$ は $10368u$ だけ変わる。元の格子に $u=107/33$ を選ぶと $L_5$ は厳密に零になる。逆関数の四次係数は $-107/33$ となるため、原予想の反例にはならない。
+
+\pg{02　全深さでの復元}{一つの係数で補えることの証明}
+
+\st{定理1}\quad $q\ge1$。$\Z_7$ 上の二つの格子 $f,\widetilde f$ の一次・二次係数をともに1とする。$J_2$ が法 $7^q$ で全係数一致すると仮定する。次の四条件は同値である。
+\[
+ \begin{aligned}
+ &\Delta C\equiv0\quad\Longleftrightarrow\quad \Delta V\equiv0
+ \quad\Longleftrightarrow\quad\Delta L_5\equiv0\\
+ &\qquad\quad\Longleftrightarrow\quad
+ \Delta L_m^{(a,b)}\equiv0\quad\text{（全ての深さと重み対）}\pmod{7^q}.
+ \end{aligned}
+\]
+第1頁の式で $31104,10368,1056$ は全て七進単元だから初めの三条件は同値。最後の条件から三番目も明らかである。以下、逆を示す。
+
+\sect{格子の係数と階乗}
+$R=\widetilde f/f=1+\sum_{n\ge2} r_nt^n$ と置く。任意の素数 $p$ に対し、二つの格子を $\Z_p$ 上に取ると次が成り立つ。
+\[
+ \forall n\ge2,\quad\vp(r_n)+\vp((n+1)!)\ge q
+ \quad\Longrightarrow\quad
+ \Delta L_m^{(a,b)}\in p^q\Z_p\quad(\forall m,a,b).
+\]
+実際、$v=f'\circ f^{-1}$ と書けば、評価は $v^{(j)}(0)$ の整数係数多項式である。これは先頭記号 $\exp(\xi v)$ に通常のポアソン括弧と微分を繰り返し $\xi=0$ とするためである。$\partial_\xi^k\exp(\xi v)|_{\xi=0}=v^k$ には分母がない。
+
+$f$ の $t^{n+1}$ 係数を $\epsilon$ 動かすと、$v^{(n)}(0)$ の変化は $(n+1)!\epsilon$、より高い $j$ では $j!\epsilon$ の整倍である。低次の微分は変わらない。$f/t$ は整で階乗の付値は単調だから、$R$ の上の条件は $\widetilde f-f$ の各 $t^{n+1}$ 係数にも移る。これで十分条件を得る。
+
+\sect{七進で不足するのは三次の比だけ}
+$\lambda=f(2t)/f(t)=2+2t+\cdots$ とする。$g(2+z)=1728+1296z^2+\cdots$ より、$g$ の $\lambda,\widetilde\lambda$ での差商は $t$ と整な単元の積である。従って全係数の合同は
+\[
+ J_2(\widetilde f)\equiv J_2(f)
+ \quad\Longleftrightarrow\quad R(2t)\equiv R(t)
+ \quad\Longleftrightarrow\quad (2^n-1)r_n\equiv0\quad(\forall n\ge2)
+\]
+と同値である。$3\nmid n$ なら損失はない。$3\mid n$ では $\nu_7(2^n-1)=1+\nu_7n$。$n\ge6$ なら $(n+1)!$ がこの付値を補う。$n=3$ だけ一桁足りないが $\Delta C=r_3+r_2$ である。よって $\Delta C\equiv0$ なら上の十分条件が成立する。\hfill$\square$
+
+\small 法7では $J_2$ の六次までと $V$ だけで足りる。一般の $q$ では $\nu_7((N+1)!)\ge q$ となる $N$ を選び、$J_2$ の $N$ 次までと $V$ を使う。\normalsize
+
+\pg{03　二次逆関数と相殺}{二進で何桁消えるか、七進で何が残るか}
+
+原格子に戻り $H_i=[t^i](J_2-1728)/64$ とする。$m\ge5$ では、低次の係数から決まる $Q_m$ を用いて
+\[
+ L_m=Q_m-D_m H_{m-1},\qquad D_m=
+ \frac{12(3m-4)(m+1)((m-1)!)^3}{162(2^{m-2}-1)} .
+\]
+$H^*_{m-1}=Q_m/D_m$ は、下の段を変えずに評価を零にするただ一つの値である。
+\[
+ A_p(m)=\nu_p(L_m)-\nu_p(D_mH_{m-1})
+       =\nu_p(H^*_{m-1}/H_{m-1}-1).
+\]
+正なら引き算で消える桁数、負なら二項の付値が異なる。零点では $+\infty$ とする。
+
+\sect{二次逆関数から求める対角項}
+$u=\sqrt{1-4t},\ v=\sqrt{1-8t}$ とし、定数項1を選ぶ。$f=(1-u)/2$ より
+\[
+ 4t^2\frac{J_2-1728}{64}
+ =-(6t+1)uv+(14t-1)u+(28t-7)v+44t^2-72t+9 .
+\]
+ここで $s_2$ は二進の1の個数。カタラン数の畳み込みを整理すると、全 $m\ge3$ で
+\[
+ \nu_2 H_{m-1}=
+ \begin{cases}
+ s_2(m+1)-1 & m\ \text{奇数},\\
+ s_2(m)+1+\nu_2(m-2)&m\ \text{偶数}.
+ \end{cases}
+\]
+詳細は \texttt{jdigits.md} 第2節。$m=2^a,\ a\ge4$ で既稿の繰り上がり評価を代入すると、$A_2(m)=2a-6$。相殺の長さに全深さ共通の定数上界はない。
+
+\begin{center}
+\begin{tikzpicture}[x=.224cm,y=.51cm]
+\draw (0,.6)--(0,5.7);
+\foreach \x in {-24,-18,-12,-6,0,6}{\draw (\x,.6)--(\x,.42) node[below]{\small$\x$};}
+\draw (-29,.6)--(8,.6);
+\foreach \a/\b/\n/\m in {2/-6/5/16,4/-11/4/32,3/-11/3/49,6/-21/2/64,-5/-27/1/98}{
+\node[anchor=east] at (-30,\n){$m=\m$};
+\draw[thick] (\b,\n)--(\a,\n);
+\fill (\a,\n) circle(2.4pt);
+\draw[thick,fill=white] (\b,\n) circle(2.4pt);}
+\fill (11,4) circle(2.4pt) node[right=5pt]{\small $A_2$};
+\draw[thick,fill=white] (11,3) circle(2.4pt) node[right=5pt]{\small $A_7$};
+\end{tikzpicture}
+
+{\small 図2　同じ減算の付値差。$m=49$ は二進で3桁消え、七進では付値差が $-11$。}
+\end{center}
+
+\sect{最後の係数を動かしても零にできない場合}
+$H_{m-1}$ は整数だから、$\nu_7L_m<\nu_7D_m$ と $H^*_{m-1}\notin\Z_7$ は同値。この条件下では最後の係数をどの七進整数に変えても、評価は元と同じ付値を持つ。
+
+\pg{04　証明の範囲}{7を使う理由と、残った二つの問い}
+
+\sect{元の単一括弧での乗数}
+$F_m=L_m/4^{m-1}$ とする。整数漸化式を法 $p$ で追うと、$F_{m+p}\equiv\lambda_{m\bmod p}F_m$ を得る。表の左列は深さ1から、右列は剰余0から並べた。
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+$p$ & $F_1,\ldots,F_p$ & $\lambda_0,\ldots,\lambda_{p-1}$\\
+\midrule
+$3$ & $1,0,0$ & $0,0,0$\\
+$5$ & $1,1,3,0,2$ & $0,4,1,0,0$\\
+$7$ & $1,5,3,3,2,0,3$ & $0,0,6,6,3,6,0$\\
+$11$ & $1,2,9,6,6,10,3,10,8,0,0$ & $0,2,7,7,10,6,0,7,3,2,0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+従って $p\ge5$ のうち $2\le m\bmod p\le p-2$ の全項を検出できる最小の素数が7である。法7では $g'(x)$ も $x=2,3,4,5,6$ の全てで零になる。一方、どの素数 $p\ge5$ でも、点の位置 $c$ を法 $p^2$ の原始根に取れば、一つの $J_c$ から同じ精度で全評価を復元できる。証明は \texttt{recovery.md} 第6節にある。
+
+\sect{二つの素数を同じ深さで使う}
+$N=7^d,\ n=\lceil\log_2 N\rceil$ とする。$h\ge\max(2,d)$、$m=7^hk$、$1\le k<N$ とし、$k$ の七進最下位桁を1から6のいずれかに固定する。各条件で、十分大きい $d$ に対して少なくとも定数倍の $6.392531^d$ 個の倍率が
+\[
+ n/3<A_2(m)<\infty,\qquad
+ \nu_7 H_{m-1}\ge d/200-1,\qquad H^*_{m-1}\notin\Z_7
+\]
+を同時に満たす。これは \texttt{joint.md} の定理3であり、全ての倍率を含む主張ではない。
+
+\sect{一般化した重みの符号定理}
+等重み、元の二次格子で、任意の異なる奇数 $a,b\ge3$ と全ての $m\ge2$ について
+\[
+ \boxed{\displaystyle a>m\quad\Longrightarrow\quad
+ \operatorname{sgn}L_m^{(a,b)}
+ =\begin{cases}1& b-a<m,\\(-1)^{m-1}& b-a\ge m.\end{cases}}
+\]
+末尾 $b$ に上限はない。証明は \texttt{specialization/all-depths.md} を参照。$m\ge3000$ は解析的な不等式、小さい深さは不等式と整数・有理数による有限検査を併用した。
+
+\sect{未解決}
+元の対では $7\mid m$、$49\mid m+1$ の各系列に未判定の添字があり、二つの七進根が非負整数になる可能性も残る。一般の対では $a\le m$ の全域を覆っていない。有限精度での復元と、各深さで有限桁のうちに非零を検出することは別の問題である。
+\end{document}

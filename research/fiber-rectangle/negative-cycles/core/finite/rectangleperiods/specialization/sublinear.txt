@@ -1,0 +1,3 @@
+Exact recurrence, path decomposition and (1): 159
+Individual partial fractions including the quotient: 70
+Finite beta identities on the exceptional lines: 17

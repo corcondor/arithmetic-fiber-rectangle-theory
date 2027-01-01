@@ -1,0 +1,4 @@
+Large T, m = 2..80, all d >= max(m,34)
+Negative T, d = 34..199
+Small positive T, d = 70..89
+Uniform bounds, d = 90..35999, blocks: 118

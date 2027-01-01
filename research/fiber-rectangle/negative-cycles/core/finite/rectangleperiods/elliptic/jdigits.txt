@@ -1,0 +1,10 @@
+(3, 5) 1728 576 1
+(3, 7) 60288 14976 157/117
+(5, 3) 29568 5760 77/45
+(5, 7) 263808 63360 229/165
+Catalan j, finite sum, exact 2-adic order and mod 7 digit tests PASS
+m = 8 v2(T) = 18 v2(L) = 18
+m = 16 v2(T) = 39 v2(L) = 41
+m = 32 v2(T) = 84 v2(L) = 88
+m = 64 v2(T) = 177 v2(L) = 183
+Section test modulo 7, 49, 343 and mixed digit words PASS
