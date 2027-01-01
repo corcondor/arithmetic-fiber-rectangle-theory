@@ -1,0 +1,4 @@
+Newton shifts through 24 R degrees 0 to 99
+d c_1,2l = c_1,2l+1 for 13 values
+d^2 b even/odd 0x80008088 0x80008088
+PASS

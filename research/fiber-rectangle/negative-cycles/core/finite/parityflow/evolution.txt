@@ -1,0 +1,7 @@
+prime 257 pi 60 sites 13 max displacement 12 jet 8
+passed 41 mixed input through depth 9
+passed 41 initial shift through depth 9
+passed 1728 mixed input through depth 9
+passed 1728 initial shift through depth 9
+passed 6912 mixed input through depth 9
+passed 6912 initial shift through depth 9

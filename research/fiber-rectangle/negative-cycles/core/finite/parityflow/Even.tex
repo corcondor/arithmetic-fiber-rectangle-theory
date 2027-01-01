@@ -1,0 +1,389 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{%
+ \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf,Scale=.95]
+ \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf,Scale=.96]
+}{%
+ \setmainfont{Noto Serif CJK JP}[Scale=.95]
+ \setsansfont{Noto Sans CJK JP}[Scale=.96]
+}
+\setmonofont{Latin Modern Mono}[Scale=.95]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .35pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={単一反復括弧の偶奇分解と検出次数},pdfauthor={柴原勇太とAIの共同研究},pdfsubject={Even displacements and a graded 2-adic reduction}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 単一反復括弧　／　二進係数と正の相関}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太と AI の共同研究　　2027 年 1 月 1 日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.44pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.32}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\LARGE #1\hspace{.65em}#3}\par\vspace{3pt}\nopagebreak}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\boldj}[1]{{\sffamily\bfseries #1}}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .5pt\vspace{5pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\cut}{\mathcal D}
+\newcommand{\lam}{\Lambda}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\sg}{\sigma}
+\newcommand{\0}{\boldsymbol0}
+\newcommand{\bt}[1]{\text{\sffamily #1}}
+\newcommand{\capj}[2]{\par\vspace{1pt}{\small\boldj{図 #1}\quad #2}\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\linkto}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\lbl}[1]{\hfill{\footnotesize\sffamily #1}}
+\newcommand{\src}[1]{\par\vfill\hrule height .3pt\vspace{4pt}\noindent{\footnotesize\raggedright #1\par}}
+\tikzset{every node/.style={font=\small},arr/.style={-{Stealth[length=2.4mm]},line width=.67pt},box/.style={draw,line width=.6pt,inner sep=5pt,align=center},heavy/.style={line width=1.05pt}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fil}{\mathop{\rm Fil}}
+\newcommand{\row}[2]{\boldj{#1}\quad #2\par}
+\newcommand{\bkt}[2]{[#1,#2]_0}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\vnu}{\nu_2}
+\newcommand{\kk}{\mathbb F_2}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\oo}{\mathrm o}
+\begin{document}
+
+
+\markboth{結果と例}{}
+\pdfbookmark[1]{結果と例}{summary}
+{\sffamily\bfseries\fontsize{22}{31}\selectfont 単一反復括弧の偶奇分解と検出次数\par}
+\vspace{4pt}
+{\sffamily\large 正のモーメントのどこに等重みの信号が残るか\par}
+\vspace{5pt}
+{\sffamily 原案・着想　柴原勇太（corcondor）\hfill 柴原勇太と AI の共同研究}
+\topr
+
+深さ $m$ を固定し、モチーフ版多重ゼータ値に作用する
+$G_m=\ad_{\sigma_3}^{m-1}\sigma_5$ を使う。全ての重みを1にした経験母関数の正のモーメントのうち、この括弧による射影が初めて消えなくなる次数を $j_*$ と書く。これが常に $4m+2$ となるのが柴原の予想である。
+
+\sect{定理　最初の検出次数}
+元の括弧と等重みをともに固定すると
+\[
+ \boxed{\quad 4m+2\ \le j_*\le
+  \begin{cases}
+ 5m-1 &m\ge3\ \text{が奇数},\\
+ 5m-2\vnu(m) &m\ge6\ \text{が偶数}
+  \end{cases}\quad}
+\]
+となる。$m=1,2,4$ では $j_*=4m+2$。ここで $\vnu$ は二進付値。前稿は $m\ge3$ で $6m-2-2\vnu(m)$ までだった。今回の上界は偶数次数に限って読む。
+
+\begin{center}
+\begin{tikzpicture}[x=.71cm,y=.66cm]
+\foreach \i in {0,...,7}{\pgfmathtruncatemacro{\lab}{38+2*\i}
+\node at (2*\i,-.6) {$\lab$};
+\draw[black!22] (2*\i,0)--(2*\i,3.15);}
+\foreach \y/\l/\s in {2.85/7/前稿,1.6/3/今回,.35/0/直接計算}{
+\node[anchor=east,font=\sffamily\small] at (-.48,\y) {\s};
+\draw[line width=.8pt] (0,\y)--(2*\l,\y);
+\foreach \i in {0,...,\l}{\draw[fill=white] (2*\i,\y) circle (2.6pt);}}
+\fill (0,.35) circle (2.6pt);
+\node[anchor=west] at (14.6,-.6) {$j$};
+\end{tikzpicture}
+\end{center}
+\capj{1}{深さ9。上の二段は一般論の残す候補、下段は $L_9$ の直接計算。候補の全てで射影が非零となるとは主張しない。}
+
+\sect{使った制約}
+反復のたびに現れる移動量を偶数と奇数に分けると、偶数どうしの交換子には余分な因子2がある。この因子を次の反復に渡す。深さが4の倍数のときは、初めて残る二進の層を級数全体について決定できる。
+\src{未査読、Lean 未形式化。\linkto{parityflow/README.md}{証明・検算の索引}。1～3節が定理を使うための説明、4～9節が二進評価、10節が検算と限界。}
+
+\pg{1}{元の予想}{何を固定し、何を動かすのか}
+$N>1$ 個の点の順序を一様に決め、順位 $i$ における位置を
+\[
+ X_{\pi(i)}=\sum_{t=i}^{N-1}\frac{E_t}{t}
+        -\sum_{t=1}^{i-1}\frac{E_t}{N-t}
+\]
+とする。$E_t$ は独立で平均1の指数変数。各間隔の平均は $N/(t(N-t))$ である。$t(N-t)$ は全結合スピンのうち $t$ 個を反転したときの切断辺数でもある。全座標の和は零である。
+
+\sect{正値性}
+$U(z)=N^{-1}\sum_i(e^{zX_i}-1)$ とおく。Taylor の積分剰余より
+\[
+ U(z)=z^2\,\frac1N\sum_i X_i^2\int_0^1(1-s)e^{szX_i}\dd s.
+\]
+従って $k=m+1$ とすると、偶数 $j\ge2k$ では
+$B_{j,k}=[z^j]\E U(z)^k>0$。積分を $k$ 個かけ、$\sum s_i X_{a_i}$ の偶数乗を取り出せば分かる。次数が変わっても、この観測量の種類、粒子数の変数、重みは変えない。
+
+\sect{同じ括弧での射影}
+$\eps=1/N$ とおき、前稿の順位表示で漸近級数をモチーフ版に持ち上げる。$\G_m$ は重み $3m+2$ で $G_m$ による評価を取る。正の重みの積と低い深さを消す。実数の独立性は仮定しない。射影後の形式級数が非零である最小の $j$ を $j_*$ とする。
+\[
+   \G_m B_{4m+2,m+1}
+   =(-1)^{m+1}8m\,m!\,L_m\,\eps^m .
+\]
+従って左端での検出と $L_m\ne0$ は同値である。無条件の正値性は射影前にある。符号の異なる射影を持つ正の観測量の例があるため、正値性だけで右辺の非消滅は従わない。
+\src{\linkto{rankflow/powers.md}{経験母関数のべき}、\linkto{rankflow/cut.md}{射影の規約}、\linkto{rankflow/one.md}{一つの正測度での符号の変化}。可変列一対の三角形相関と上の経験モーメントは別々に定義する。}
+
+\pg{2}{二つの端}{元の格子と交互の格子}
+$t=m-1$ とする。以下の変数 $R$ はモーメントの母変数と区別する。$z_0=R(1-R)$ とおき、
+\[
+ Y_i=\frac{1-\sqrt{1-4iz_0}}2,\qquad
+ Q_{ij}=\left(\frac{Y_j-Y_i}{R}\right)^2 .
+\]
+根号は $R=0$ で定数項1を選ぶ。巡回順序を保った列 $I$ で、点 $i$ の直前と直後を $i^-,i^+$ と書く。二点から出発して
+\[
+ H(i,j)=Q_{ij}^2,\qquad
+ H(I)=\sum_{i\in I}(Q_{i^-i}-Q_{ii^+})H(I\setminus i),\quad
+ f_m=H(0,1,\ldots,m)
+\]
+とする。これが反復括弧の削除漸化式である。
+
+\sect{前稿から使う三つの等式}
+$R=0$ での位数を $d_m$ と書く。二次格子
+$A_i+xA_i(k-A_i)=i$ に $z_0=x/(1+kx)^2$ を用いて移ると、最初の次数は
+\[
+    d_m\ge t,\qquad [R^t]f_m=L_m,\qquad j_*=3m+3+d_m .
+\]
+一方この級数は二進で $R=1$ にも収束し、そこで根号の値は $(-1)^i$ になる。$m\ge2$ では
+\[
+  f_m=a_m(1-R)^t+O((1-R)^{t+1}),\qquad
+  \vnu(a_m)=3t-\vnu(m)=:e .
+\]
+実際、$i=a+2u$, $a=0,1$ とおくと
+\[
+ Y_i=aR+(1-2aR)\,
+   C\left(\frac{2uR(1-R)}{(1-2aR)^2}\right),
+ \qquad C(X)=\frac{1-\sqrt{1-4X}}2 .
+\]
+この式は両端を一度に扱う。交互の枝の係数 $a_m$ の評価には前稿の三角関数解を使う。
+\src{\linkto{rankflow/detection.md}{格子と検出次数}、\linkto{rankflow/binary.md}{二進閉円板上での比較}、\linkto{rankflow/alternating.md}{交互の格子の係数}。}
+
+\pg{3}{次数の上界}{両端での零の位数を足す}
+$\Aa=\{\sum a_n R^n:\vnu(a_n)\ge n/2\}$ とする。第4～7節の評価は
+\[
+   f_m\in2^{q_m}\Aa,\qquad
+   q_m=t+\lfloor t/2\rfloor+\one_{\text{$m$ が奇数}},\qquad m\ge2 .
+\]
+$\vnu(0)=\infty$ と約束する。第2節の $e$ に対し、法 $2^{e+1}$ で残るのは
+\[
+                    n\le 2(e-q_m)=:N_m
+\]
+までである。得られる多項式は $R^{d_m}$ と $(1-R)^t$ で割り切れ、後者の次数 $t$ の係数が零でない。二つの因子は互いに素で、積の最高次係数は単元なので、法が素数べきでも
+\[
+  d_m+t\le N_m,\qquad
+  j_*\le
+  \begin{cases}
+     5m-1 &m\ \text{奇数},\\
+     5m+2-2\vnu(m)&m\ \text{偶数}.
+  \end{cases}
+\]
+
+\sect{偶数深さでさらに二つ下がる理由}
+$m\ge6$ が偶数なら $N_m=3m-2-2\vnu(m)$。第8～9節で、$2^{-q_m}f_m$ を $\Aa/2\Aa$ に移すと次のようになることを示す。
+\begin{itemize}
+\item $m\equiv2\bmod4$ なら全ての係数が消える。
+\item $m\equiv0\bmod4$, $m\ge8$ なら最初の非零項は $R$ の次数 $4m-13$ である。これは $N_m$ より大きい。
+\end{itemize}
+従って必要な範囲 $0\le n\le N_m$ では、上の付値の下界に1を加えられる。打ち切り次数が2下がり、表紙の上界になる。$m=2,4$ は上の不等式だけで両側が一致し、$m=1$ は定義から従う。
+\src{\linkto{parityflow/even.md}{係数評価の証明}、\linkto{parityflow/reduction.md}{法2での級数全体の計算}。位数 $d_m$ の一意性と上界は、$L_m$ の非消滅を仮定していない。}
+
+
+\pg{4}{移動量と有限差分}{移動量を偶数と奇数に分ける}
+係数 $b$ は斉次次数を追跡するための変数である。$\gamma_i=(Y_{i+1}-Y_i)/R$、$\sigma_i=1-2Y_i$ とおく。$\Aa[b]$ に作用する
+\[
+ T_i U=U(R\gamma_i/\sigma_i,b\gamma_i^2)
+\]
+は $T_i=T^i$、$T=T_1\equiv1\bmod2$ を満たす。さらに $T_i(bQ_{0j})=bQ_{i,i+j}$。移動量を $p$ の指数に記録し、
+\[
+       (u p^i)(v p^j)=uT_i(v)p^{i+j},\qquad
+       A(u p^i)=bQ_{0i}\,u p^i
+\]
+とする。全体では交換子を2で、偶数移動量の部分では4で割れる。後者は $T^2\equiv1\bmod4$ による。
+\[
+           \{U,V\}=(UV-VU)/2,\qquad
+            [U,V]_0=(UV-VU)/4\quad(\text{偶数部分}).
+\]
+
+\sect{対角作用の有限差分}
+$q_a(j)=bQ_{0,a+2j}$、$a=0,1$ とする。$X_a=2R(1-R)/(1-2aR)^2$ を用いると
+\[
+  q_a(j)=ba+\frac b{R^2}\big((1-2aR)C(jX_a)-2jR(1-R)\big).
+\]
+前進差分 $\Delta$ に対し
+\[
+            c_{a,l}=2^{-l}\Delta^l q_a(0)\in\Aa[b].
+\]
+実際、$s(n)$ を二進桁和とすると $[X^n]C(X)$ の付値は $s(n)-1$。$\Delta^l j^n|_{j=0}$ は $l$ 個の正数 $n_i$ に $n$ を分けた多項係数の和で、その各項の付値は $\sum_i s(n_i)-s(n)\ge l-s(n)$。$R^{-2}$ は付値から次数の半分を引いた量を1増やすため、合計で $l$ 以上になる。一次項の減算は同じ評価を満たし、極は相殺する。
+\src{\linkto{parityflow/even.md}{有限差分の評価}。以下では $p$ の次数を任意の有限範囲で打ち切れる。\linkto{parityflow/newton.py}{係数ごとの独立検算}。}
+
+\pg{5}{生成式の変形}{偶数部分だけで繰り返す}
+時間微分 $\partial U=\{AU,U\}$ を考え、$U=V+Z$ を偶数部分と奇数部分に分ける。$V$ の定数項は零、$Z=p+O(p^3)$ とする。$Z$ は Laurent 級数で可逆である。$H_l$ は移動量 $2i+a$ に $\binom il$ を掛ける作用とする。
+\[
+ \begin{gathered}
+  W=Z^2,\qquad B_l=2^l(H_l Z)Z^{-1},\qquad
+  \delta Y=(ZYZ^{-1}-Y)/2,\qquad\Lambda Y=Y+2\delta Y,\\
+  B Y=A(Y)/2,\quad A_o Y=A(YZ)Z^{-1},\quad
+  \alpha=A_o1,\quad M Y=(A_o Y-\alpha Y)/2 .
+ \end{gathered}
+\]
+$Y$ は偶数部分である。$B_0=1$。Newton 展開で
+\[
+ BY=\sum_{l\ge1}2^{l-1}c_{0,l}H_lY,\qquad
+ A_oY=\sum_{l\ge0}c_{1,l}\sum_{i=0}^{l}2^i(H_iY)B_{l-i}.
+\]
+$M$ は $i=0$ から来る交換子も2で割れる。$B_l$ を独立な式として扱ったまま、整数性が保たれる。
+
+\sect{半段ずつの規格化}
+$\pi_0^2=2$ として $x=\pi_0 V,\ D=\partial/\pi_0,\ j=\pi_0(\partial Z)Z^{-1}$ と書く。積の微分で
+\[
+\begin{aligned}
+ j&=\alpha\delta x+2\big([\,\alpha,x\,]_0-\delta Bx\big),\\
+ D x&=2[Bx,x]_0-(\delta\alpha)W,\qquad DW=(j+\delta j)W,\\
+ D B_l&=\sum_{i=1}^l2^{i-1}(H_i j)B_{l-i}+2[j,B_l]_0,\\
+ D(\delta Y)&=\delta(DY)+[j,\Lambda Y]_0.
+\end{aligned}
+\]
+従って $D$ を繰り返しても、$x,W,B_l$ と偶数の積、$H_i,[\, ,\,]_0,\delta$ で書かれた式の係数に新たな分母は現れない。
+\src{\linkto{parityflow/even.md}{英文証明第3・4節}。位置の順位を表した置換 $\pi$ と、ここで導入した形式的な平方根 $\pi_0$ は異なる。}
+
+\pg{6}{勾配の漸化式}{元のスカラーを保つ}
+前稿のトレース微分で、交換子の規格化を第4節に合わせると
+\[
+ \begin{aligned}
+ C_1&=A^2U,\qquad
+ C_{n+1}=\partial C_n-A\{C_n,U\}+\{C_n,AU\},\\
+ C_m(p)&=2^{1-m}b^{m+1} f_m p^m .
+ \end{aligned}
+\]
+この勾配を追うことで、各移動量での値を取り出せる。
+$C_n=\pi_0^{n-1}(E/\pi_0+O Z)$ と書く。以下の $O$ は奇数部分に対応する変数。$E_1=4B^2x,\ O_1=A_o\alpha$。一回進めた値を添字 $+$ で表す。
+\[
+\begin{aligned}
+ E_+={}&DE-2B\big([E,x]_0-(\delta O)W\big)+2[E,Bx]_0\\
+       &\qquad+(2[O,\alpha]_0+O\delta\alpha-\alpha\delta O)W,\\
+ O_+={}&DO+M(\delta E-O\delta x)-A_o([O,x]_0)+[E,\alpha]_0\\
+       &\qquad+2[O,Bx]_0+O[\alpha,x]_0+2[O,\alpha]_0\delta x .
+\end{aligned}
+\]
+両辺を積の順序を保って展開して得る。例えば $2(O_+-DO)$ に含まれる $O j$ に第5節の式を代入すると、$\alpha$ を左から掛ける項と $A_o$ の差から $M$ が生じる。
+
+\sect{ここまでの評価}
+$U=p$ を入れると $x=0,W=p^2,B_{l>0}=0$、$\delta$ は係数上の $(T-1)/2$ となる。この時点で $E,O$ の式には $\pi_0$ が残らない。従って
+\[
+ f_m\in 2^{t+\lfloor t/2\rfloor}\Aa .
+\]
+実際、$m$ が偶数のとき $\pi_0^{m-2}E$、奇数のとき $\pi_0^{m-1}O Z$ を採用し、さらに $C_m(p)$ の式で $2^t$ を掛けた。
+\src{\linkto{parityflow/even.md}{英文証明第5節}。係数の符号を確認するため、\linkto{parityflow/evolution.py}{奇標数での検算}で規格化の前後を比較した。}
+
+\pg{7}{法2で二段進める}{奇数深さでさらに2で割れる}
+ここからは第6節の式の係数を法2で読む。$H=H_1$、
+$\beta=\sum_{l\ge0}c_{1,l+1}B_l$ とすると $M Y=\beta H Y$。
+$H,\delta,D$ は通常の積の微分になり、平方を消す。
+\[
+ \begin{aligned}
+ D x&=F=(\delta\alpha)W,\qquad j=\alpha\delta x,\\
+ E_+&=D E+W\delta(\alpha O),\\
+ O_+&=D O+\beta H(\delta E+O\delta x)+[E,\alpha]_0+[\alpha O,x]_0 .
+ \end{aligned}
+\]
+$x$ に関する正次数の式をまとめて $I$ とする。これは $x$ を補助変数倍して得る次数で定める。$I$ を保つのは $S=D^2$ である。$D^2 x=DF$ の各項は $j$ を含む。$\delta$ に対しては $[S,\delta]_{\rm op}Y=[D j,Y]_0$ なので、$Y\in I$ から出る項も $I$ に入る。
+
+\sect{二段の伝播}
+二成分の更新を $D+\mathsf M$ と書くと、二乗は $S+[D,\mathsf M]_{\rm op}+\mathsf M^2$ である。対角成分は $I$ を保ち、非対角成分は全ての入力を $I$ に送る。実際、非対角作用の係数を微分すれば $j$ が入り、$\mathsf M$ の対角は $x=0$ で消える。
+\[
+ E_2=\alpha^2 F,\qquad O_2=\alpha^2(\beta H\delta x+[\alpha,x]_0).
+\]
+$O_3$ の $x=0$ で残り得る項は
+\[
+ \alpha^2(\beta H\delta F+[\alpha,F]_0)
+ +\alpha^2(\beta H\delta F+[F,\alpha]_0)=0 .
+\]
+従って $m\ge3$ が奇数なら $O_m\in I$ となる。この1因子によって、第3節の $q_m$ が得られた。
+\src{\linkto{parityflow/even.md}{英文証明第6節}。$x=0$ は微分した後で代入する。最初に $x$ を消すと、$Dx$ の項が失われる。}
+
+
+\pg{8}{深さを四つ進める}{偶数深さで最初に残る層}
+$x=0$ に制限しても $S$ は使える。$a=\delta\alpha$、$h=\alpha\delta F=W\alpha\delta^2\alpha$、$\alpha_i=\sum_{l\ge0}c_{1,l+i}B_l$ とおく。$\delta W=0$ である。第5、7節を二回適用すると
+\[
+\begin{aligned}
+ SW&=(h+\delta h)W,\qquad S\alpha_i=(Hh)\alpha_{i+1},\\
+ [S,\delta]_{\rm op}&=[h,\,\cdot\,]_0,\qquad
+ E_{n+2}=(S+\Psi)E_n,\\
+ \Psi Y&=W\delta\big(\alpha(\beta H\delta Y+[Y,\alpha]_0)\big).
+\end{aligned}
+\]
+$E_n$ の式では $n$ を偶数とする。$u=p^2$、$\ev$ を $U=p$ での評価とし、分割べき $s^{[i]}s^{[j]}=\binom{i+j}{i}s^{[i+j]}$ で
+\[
+             \rho Y=\sum_{j\ge0}\ev(S^{2j}Y)s^{[j]}
+\]
+を作る。$S^2$ は標数2で微分なので $\rho$ は積と括弧を保ち、$\rho S^2=\partial_s\rho$ となる。
+
+\sect{消える項を判別する}
+ここでの偶奇は $u$ の指数で測る。$H=u\partial_u$ は偶数部分を消す。$d=(T-1)/2\bmod2$ とすると、$\rho$ を通した $\delta$ は偶数部分で $d$ となり、$\Psi$ は奇数を偶数に送り偶数を消す。$[S,\Psi]_{\rm op}$ も $\rho$ の下で偶数入力を消す。残り得る二項が $\beta H[h,Y]_0+[Y,\beta H h]_0=0$ と打ち消すためである。
+\[
+ \rho E_4=(\rho\alpha)^2(\rho W)^2(\rho a)^3,\qquad
+ \rho S E_4=0 .
+\]
+この初期値から $\rho E_{4r}=\partial_s^{r-1}\rho E_4,\ \rho E_{4r+2}=0$ が従う。全ての微分を取った後の初期値が必要なため、分割べきを使った。
+\src{この節は証明の要点。\linkto{parityflow/reduction.md}{英文証明第2～4節}に $\rho\delta$ の交換子、$\rho S E_4$ の全項、帰納条件を記した。}
+
+\pg{9}{級数の明示形}{どの次数から非零となるか}
+係数の付値を差し引いた環を
+\[
+ \Aa/2\Aa=\kk[[X]][y]/(y^2),\qquad X=2R^2,\quad y=2R
+\]
+で表す。$R^n$ の係数を $2^{\lceil n/2\rceil}$ で割ってから法2で読む。$\eta=X+X^2+X^4+\cdots$ とすれば $\eta+\eta^2=X$。第4節の多項係数で等号になるのは $n_i$ が全て2のべきのときである。これから $l\ge1$ で
+\[
+  c_{1,l}=\frac bX\big((1+y)(\eta+y)^l+\one_{l=1}(X+y)\big).
+\]
+移動式を使うと $d c_{1,2l}=c_{1,2l+1}$、$db/b=(\eta+y)/(1+\eta)$、
+$d^2 b/b=(1+y)\eta^3/(1+\eta)$ を得る。前節で平方因子の微分が零になることを使うと
+\[
+  \ev E_{4r}=b^2u^2(db)^2(d c_{1,2r-2})(u b d^2 b)^{2r-2}.
+\]
+$b^{4r+1}u^{2r}$ を外せば、次の級数全体の等式になる。
+\[
+\boxed{
+\begin{aligned}
+ 2^{-(6r-2)} f_{4r}&=
+ \begin{cases}
+ \eta^2(\eta+y)/(1+\eta)^3 & r=1,\\
+ (1+y)(\eta+y)\eta^{8r-7}/(1+\eta)^{2r+1}&r\ge2 ,
+ \end{cases}\\
+ 2^{-(6r+1)} f_{4r+2}&=0 \qquad(r\ge1).
+\end{aligned}}
+\]
+
+\sect{深さ8の例}
+このとき $q_8=10$。上の還元の最初の項は $yX^9$、最初の偶数次は $X^{10}$ である。すなわち $R^{19},R^{20}$ の係数の二進付値はともに20である。$L_8$ は $R^7$ の係数なのでここには現れない。一方、法 $2^{19}$ では $N_8=16$ が14に下がり、$d_8=7$ が決まる。
+\src{\linkto{parityflow/reduction.md}{法2での計算第5節}。$r\ge2$ で最初の奇数次は $4m-13$、最初の偶数次は $4m-12$ である。}
+
+\pg{10}{検算と限界}{既知の係数と予想の係数}
+深さ $4r$、$r\ge2$ で $[R^{4m-12}]f_m$ の付値は $7m/2-8$ である。右端の値を使わずに元の枝で一つの非零係数を指定できた。対して $[R^{m-1}]f_m$ の全深さでの非消滅は残る。
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$m$ & $\vnu(L_m)$ & $\vnu(a_m)$ & $4m+2$ & 今回の上界\\
+\midrule
+ 6 &14 &14 &26 &28\\
+ 8 &18 &18 &34 &34\\
+ 9 &26 &24 &38 &44\\
+12 &31 &31 &50 &56\\
+16 &41 &41 &66 &72\\
+20 &55 &55 &82 &96\\
+24 &66 &66 &98 &114\\
+\bottomrule
+\end{tabular}
+\end{center}
+深さ9で、交互の枝の先頭係数を検出する法 $2^{25}$ では、元の枝の先頭係数は消える。二つの端での非消滅を全て同じ有限精度で判定する論証には、この問題がある。
+
+\sect{再現計算}
+\row{\code{interval.py}}{区間の両端から生成した係数を、深さ9までは部分集合の直接削除と照合した。拡張検算は深さ24まで、各96係数を法 $2^{87}$ で計算した。}
+\row{\code{newton.py}}{有限差分24階までを計算し、$R^{99}$ までの還元と移動式を確認した。}
+\row{\code{evolution.py}}{法257で $\pi_0=60$ とし、移動量の混じった入力を含む6通りで、規格化前後の生成式を深さ9まで照合した。}
+これらは有限計算であり、一般次数の根拠は代数的な導出にある。量子スピンの物理実験や実数としての多重ゼータ値の独立性は含まない。
+\src{原案と研究課題は柴原勇太。ChatGPT が偶奇分解と付値評価の導出、検算と原稿作成を担当。\linkto{parityflow/README.md}{証明、再現方法と出力}。}
+\end{document}
