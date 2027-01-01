@@ -2,6 +2,8 @@
 
 2026年12月31日　柴原勇太（Yuta Shibahara）の研究記録。未査読、Lean 未形式化です。各主張に対応する証明、検算用の入力、プログラム、出力をまとめました。[English guide](GUIDE.md) ｜ [発想と帰属](ORIGINS.md) ｜ [再現手順](REPRODUCE.md) ｜ [研究全体の要約 PDF](atlas/output/pdf/summary.pdf) ｜ [先行公開稿](https://doi.org/10.5281/zenodo.25634127)
 
+[反復 Lie 括弧の完全相殺が強制する二進語](core/finite/hamming/words/README.md)（2027年1月2日）　[日本語稿・17頁](core/finite/hamming/words/Bit_windows.pdf) ｜ [二進展開と検算表](core/finite/hamming/words/windows.txt) ｜ [再現](core/finite/hamming/words/reproduce.py)。柴原勇太の情報理論的着想から、平方根と一次変分が指定する最初の不一致桁を求めた。元の二枝では任意の連続2026指数（開始指数9以上）の4052臨界点中、少なくとも4051点が非零。正規性と全次数非消滅は未証明。
+
 [反復 Lie 括弧の二進臨界点と奇素数による非消滅判定](core/finite/hamming/escape/README.md)（2027年1月2日）　[日本語稿・13頁](core/finite/hamming/escape/Critical_words.pdf) ｜ [検算の一括実行](core/finite/hamming/escape/reproduce.py)。柴原勇太の提案に基づき、二つの基準語を一つの二進平方根から求めた。指数9以降の任意の連続32指数にある64臨界点のうち少なくとも63点を、固定した13素数で検出する。全点の有限被覆には平方根に出現するビット列の種類数に制約が必要となる。
 
 [ハミング距離と反復 Lie 括弧の相殺を決めるビット](core/finite/hamming/bits/README.md)（2027年1月2日）　[日本語稿・15頁](core/finite/hamming/bits/Hamming_bits.pdf) ｜ [補遺・8頁](core/finite/hamming/bits/rows.pdf) ｜ [桁の構成](core/finite/hamming/bits/first_bit.py)。柴原勇太の情報理論による着眼から、隣接する二桁の交換で最低付値の二項の位置を保ちながら、規格化した和の付値の差を任意に指定できることを示した。第7の符号反転も二経路で検算した。全次数非消滅は未解決。
