@@ -1,0 +1,7 @@
+m, first node, number of weights, cancellation digits: 2 18 1 0
+m, first node, number of weights, cancellation digits: 3 38 4 1
+m, first node, number of weights, cancellation digits: 4 50 8 97
+m, first node, number of weights, cancellation digits: 5 82 13 173
+m, first node, number of weights, cancellation digits: 9 184 43 916
+m=9: S_2, valuation, lower bound: -934900909442334720000 26 724
+Exact principal-sum and error checks: 55

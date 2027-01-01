@@ -1,0 +1,11 @@
+Ordinary gap words and all positions of the exceptional exponent: 93 PASS
+Symbolic identities J_2 to J_5, V_4, V_5, N, Hessians at 5,6 PASS
+Mixed coefficient formula and loss of the quadratic factor at depth 7 PASS
+m, L_m, slope per y(t)+eps*t^(m-1): 4 144000 0
+m, L_m, slope per y(t)+eps*t^(m-1): 5 35500032 -10948608
+m, L_m, slope per y(t)+eps*t^(m-1): 6 4090576896 -2032128000
+m, L_m, slope per y(t)+eps*t^(m-1): 7 -37650421776384 -609140736000
+m, L_m, slope per y(t)+eps*t^(m-1): 8 -187894830012825600 -276531978240000
+m, L_m, slope per y(t)+eps*t^(m-1): 9 -934900909442334720000 -180913365319680000
+m, L_m, slope per y(t)+eps*t^(m-1): 10 -5406335728185456501719040 -163997179082440704000
+Direct equal-grid jets PASS

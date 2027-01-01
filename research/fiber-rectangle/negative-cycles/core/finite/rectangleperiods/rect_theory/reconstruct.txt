@@ -1,0 +1,4 @@
+Signed face expansion: 1134
+Recovered edges: 1260
+Oriented rectangles: 720
+PASS

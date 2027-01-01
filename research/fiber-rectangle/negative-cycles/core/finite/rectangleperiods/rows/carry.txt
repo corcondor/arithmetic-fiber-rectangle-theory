@@ -1,0 +1,11 @@
+A = 1 passed
+A = 3 passed
+A = 5 passed
+A = 7 passed
+A = 9 passed
+A = 11 passed
+A = 13 passed
+A = 15 passed
+A = 17 passed
+702 eligible combinations in the carry test
+225 beyond the basic row-count criterion

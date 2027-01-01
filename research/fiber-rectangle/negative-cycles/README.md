@@ -4,6 +4,8 @@
 
 [独立した英文3稿](papers/README.md)　[研究概要・3頁](papers/From_cycle_counts_to_tunnelling.pdf) ｜ [負閉路ベクトルの改訂稿 v9・17頁](papers/ncv_preview_v9.pdf) ｜ [Zaslavsky の問6.1と6.3・10頁](papers/Hamiltonian_signs_and_positive_cycles.pdf)。v9 付録の Lean 形式化は同稿の結果に限ります。問6.3の正閉路については位数と最小次数の仮定を明記しました。単一反復括弧の全次数非消滅予想は未解決です。
 
+[長方形と反復括弧、等重みへの特殊化](core/finite/rectangleperiods/README.md)（2027年1月1日）　[日本語改訂稿・17頁](core/finite/rectangleperiods/NCV_rectangles_and_periods_ja.pdf) ｜ [全深さで有効な重みの範囲](core/finite/rectangleperiods/specialization/region.md) ｜ [行数と二進付値](core/finite/rectangleperiods/rows/carry.md) ｜ [復元時の相殺](core/finite/rectangleperiods/specialization/return.md)。深さ2〜16では異なる全奇数対で非零。固定した $(3,5)$ の全次数非消滅は未解決。
+
 [単一反復括弧の二進付値と相殺の分布](core/finite/binaryresidue/README.md)（2027年1月1日）　[日本語稿](core/finite/binaryresidue/Residues.pdf) ｜ [長い相殺の個数](core/finite/binaryresidue/near.md) ｜ [指定桁の表](core/finite/binaryresidue/packet.md) ｜ [付値差の分布](core/finite/binaryresidue/law.md)。整数加算後の二進付値が二項係数の予測と一致する深さの自然密度は約95.1283%。長い相殺が残る深さを数える指数は、従来と同じ明示的な桁数なら $8/45$、閾値の定数を調整すれば任意の $\epsilon>0$ に対し $1/13+\epsilon$ とした。個々の整数零点の排除は未解決。
 
 [ハミング符号と反復括弧の繰上がり](core/finite/hamming/syndromes/README.md)（2027年1月1日）　[日本語稿・10頁](core/finite/hamming/syndromes/Syndromes_JA.pdf) ｜ [引用論文・原典](core/finite/hamming/syndromes/sources.md) ｜ [検算コード](core/finite/hamming/syndromes/verify.py)。柴原勇太の情報理論による着眼から、各項の高次検査と整数加算後の非消滅を区別した。続編では[全深さでの最小項付値](core/finite/hamming/syndromes/branch.md)、[繰上がりが伝播する符号語の構成](core/finite/hamming/syndromes/transfer.md)、[和の指定桁の公式と検出に必要な桁数](core/finite/hamming/syndromes/window.md)を扱う。全次数の予想は未解決。

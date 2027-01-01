@@ -1,0 +1,148 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\setmainfont{Noto Serif CJK JP}[Scale=.95]
+\setsansfont{Noto Sans CJK JP}[Scale=.94]
+\setmonofont{DejaVu Sans Mono}[Scale=.85]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .45pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={単一反復括弧の二つの重みを動かす},pdfauthor={柴原勇太の研究に基づくAI共同研究ノート}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily 単一反復括弧の非消滅予想}
+\fancyhead[R]{\small\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太（corcondor）　／　AI 共同研究ノート　　2027年1月1日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}\linespread{1.30}\raggedbottom
+\newcommand{\pg}[2]{\clearpage\markboth{#1}{}\pdfbookmark[1]{#1}{pg\thepage}{\sffamily\bfseries\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\st}[1]{{\sffamily\bfseries #1}}
+\newcommand{\old}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/92c2eeb4840a36ac5f025b3c21ddd1214cea4b7c/research/fiber-rectangle/negative-cycles/core/finite/#1}{\underline{#2}}}
+\newcommand{\oai}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/#1}{\underline{#2}}}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\pg{01　行数と重み}{なぜ $\sigma_3$ と $\sigma_5$ が選ばれるのか}
+柴原勇太（corcondor）の問題提起に基づく研究ノート\hfill 導出・検算　ChatGPT
+
+\sect{行数を固定したときの一意性}
+深さ1の奇数生成元の重みを $a_i=3+2j_i$、$j_i\ge0$ とする。柴原の\old{fourth/fourth.tex}{第4稿、式 (2)} で、標準模型の $N^{-m}$ の指定されたモチーフ版射影が、重み $w$、深さ $m$ の検査に寄与するための行スピン数は $h=w+m$ である。従って生成元を $m$ 個使うと
+\[
+ h=\sum_{i=1}^m(a_i+1)=4m+2\sum_{i=1}^m j_i .
+\]
+$m\ge2$ で $h=4m$ とすると、端の葉まで全て $\sigma_3$ になり、どの括弧付けでも零になる。次の $h=4m+2$ では、ちょうど一つが $\sigma_5$ で残りが $\sigma_3$ である。しかも $\sigma_5$ を含まない部分木が二葉以上あれば零になるので、非零の可能性がある木は、左右交換による符号を除いて一つしかない。
+\[
+ \boxed{G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5 .}
+\]
+これは深さ1の奇数生成元だけを使った場合の一意性である。深さ4、重み12の例外元 $E$ を許すと、$4m$ 行での検出も可能になる。第4稿は $m\ge4$ でこの検出を与える。\old{fifth/fifth.tex}{第5稿} は $4m+2$ 行で $G_m$ と別の検査を組み合わせている。
+
+\sect{二つの重みを動かす}
+奇数 $a,b\ge3$ に対し $G_m^{(a,b)}=\operatorname{ad}_{\sigma_a}^{m-1}\sigma_b$、$L_m^{(a,b)}=L_{G_m^{(a,b)}}$ と置く。重みは $(m-1)a+b$、行数は $(a+1)m+b-a$ となる。行数は選択則を満たすための条件で、評価が非零かどうかはさらに調べる必要がある。
+
+\begin{center}\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}crrrr@{}}\toprule
+$(a,b)$ & 行数 $h$ & $L_2$ & $L_3$ & $L_4$\\\midrule
+$(3,5)$ & $4m+2$ & $-36$ & $1\,728$ & $144\,000$\\
+$(3,7)$ & $4m+4$ & $-216$ & $60\,288$ & $-13\,409\,280$\\
+$(5,3)$ & $6m-2$ & $36$ & $29\,568$ & $145\,232\,640$\\
+$(7,5)$ & $8m-2$ & $324$ & $4\,049\,856$ & $507\,085\,971\,840$\\
+\bottomrule\end{tabular}\end{center}
+
+深さ3では $(3,7)$ と $(5,3)$ がともに16行、重み13となる。この二つを $F=G_3^{(3,7)},\ G=G_3^{(5,3)}$ と置く。$L$ と、格子を離れた点 $(0,1,2,4)$ での多項式評価は
+\[
+ \begin{pmatrix}L_F&L_G\\ P_F(1,2,4)&P_G(1,2,4)\end{pmatrix}
+ =\begin{pmatrix}60\,288&29\,568\\40\,320&18\,000\end{pmatrix}.
+\]
+従って $77F-157G$ は $L$ の核に入り、下段では $278\,640$ なので零元ではない。この二次元空間では核がこの直線に確定する。表は格子評価で、物理量には別に規格化が掛かる。
+
+\pg{02　共通の漸化式}{一般の奇数対に対する導出}
+$d=a-1,\ e=b-1,\ s=d+2$ と置く。記号は\old{fourth/intervals.md}{区間漸化式}と第4稿5頁に従う。普通の交換子を角括弧、Ihara 括弧を波括弧で書く。$\partial F=[F,T]$、$\sigma_a=\partial^d U$、$\sigma_b=\partial^e U$ と規格化する。$\mathcal D_F T=0,\ \mathcal D_F U=[F,U]$ とすると
+\[
+ \{F,G\}=\mathcal D_FG-\mathcal D_GF+[G,F].
+\]
+$T$ を $y(t)/\lambda$ 倍、$p$ を $t\mapsto t+\lambda$ のシフトとし、$y-y^2=t,\ y(0)=0,\ v=y'=(1-4t)^{-1/2}$ と置く。$U=\sum_{i\ge1}u_i v^{s(i-1)}p^i$ とする。$\partial$ の先頭作用は $iv$ 倍。$v'=2v^3$ より、交換子で $\lambda$ を一つ除いた係数は
+\[
+ [v^{si+q}p^i,v^{sl+q'}p^l]_{\rm lead}
+ =2(iq'-lq)v^{s(i+l)+q+q'+2}p^{i+l}.
+\]
+$U,\sigma_a,G_n^{(a,b)}$ の指数のずれ $q$ は順に $-s,-2,e-s$。実際、深さ $n$ の後者は $(n-1)d+e$ 回の $\partial$ と $n-1$ 個の交換子を持つ。$\mathcal D_{\sigma_a}$ は $U$ のずれを保つ。
+
+\sect{流れに沿って評価する}
+$U=p$ から $\partial_\tau U=[\partial^d U,U]$ で動かし、各周波数 $i$ を $z^i$ に対応させる。$U$ の周波数 $i$ の先頭次数は $\lambda^{i-1}$ 以上で、係数は $\tau^{i-1}$ に比例する。後者は流れの一回ごとに葉が一つ増すためである。同様に $G_n$ では $\tau^{i-n}$ を持つ。$\tau=1$ において $v$ と $\lambda$ の指定冪を除いた係数の級数を $X,F_n$、$D=z\partial_z$ と書けば
+\[
+ (D-1)X=4(D^d X)(DX)-2sX D^{d+1}X,\quad X=z+O(z^2),\quad F_1=D^eX .
+\]
+$\mathcal D_{\sigma_a}G_n$ が $(D-n)F_n$ を与える。残り二項は $-\partial^d[G_n,U]+[G_n,\partial^d U]$ である。従って
+\[
+\begin{aligned}
+ F_{n+1}={}&(D-n)F_n+2sD^d(XDF_n)-4(D^d X)DF_n\\
+           &+2(e-s)\{D^d(F_n DX)-F_nD^{d+1}X\}.
+\end{aligned}
+\]
+周波数 $m$ の $G_m$ には流れの寄与がなく、$t=0$ で元の格子 $Y_i=y(i\lambda)/\lambda$ を得る。第4稿の格子への変換は各座標に共通の $1+O(\lambda)$ 倍と $\lambda\mapsto\lambda+O(\lambda^2)$ なので先頭係数を保つ。よって $L_m^{(a,b)}=[z^m]F_m$。ここでは $2\lambda$ ではなく $\lambda$ の冪を除いた。
+
+\pg{03　微分作用素と二進付値}{外側の重みが作用素の階数を決める}
+$x=4X,\ W=4DX,\ V=W\partial_x,\ D_x=x\partial_x,\ C=(a+1)/2,\ E_0=(b-a-2)/2$ と置く。前頁の二式を $x$ に書き直すと $D=V$ であり、
+\[
+ \boxed{W=x+W V^{d-1}W-CxV^dW,\qquad
+ \mathcal A(f)=V^d(Wf)-(V^dW)f .}
+\]
+$W=x+O(x^2)$ が整数係数で一意に定まる。実際、$x^j$ の補正項には $W$ の第 $j-1$ 次までしか現れない。$A_n=4F_n$ とすると
+\[
+\begin{aligned}
+ P_{a,b}&=D_x+\mathcal A\circ(CD_x+E_0),\quad A_1=V^e x,\\
+ A_{n+1}&=(P_{a,b}-n)A_n,\qquad L_m^{(a,b)}=4^{m-1}[x^m]A_m .
+\end{aligned}
+\]
+最後の式は $x=4z+O(z^2)$ と $F_m=O(z^m)$ による。$P_{a,b}$ の階数は $d+1=a$。$a=3$ で $\mathcal A=\partial_x W^3\partial_x$、$b=5$ でさらに $E_0=0$ となる。
+
+\sect{二つの重みを同時に動かせる非消滅定理}
+$a\equiv3,\ b\equiv1\pmod4$、$m=2^u,\ u\ge0$ なら
+\[
+ \boxed{\nu_2(L_m^{(a,b)})=3(m-1)-u .}
+\]
+実際 $C,E_0$ は偶数。法2で $Z=\sum_{j\ge0} x^{2^j}$ は $Z'=1$、$Z=x+Z^2$ を満たし、$(Z\partial_x)^k Z=Z$。よって上記方程式の一意性から $W\equiv Z$、さらに $A_1\equiv Z$ となる。
+
+$P_{a,b}x^k=kx^k+\sum_{r>k}p_{rk}x^r$ と書く。ライプニッツ則により $\mathcal A(x^k)$ の各項は $V^j x^k$（$j\ge1$）を含むので $k$ で割れる。従って $2k\mid p_{rk}$。$\beta_m=1$ として
+\[
+ (m-k)\beta_k=\sum_{r=k+1}^m p_{rk}\beta_r\qquad(1\le k<m)
+\]
+と置く。$\nu_2(m-k)=\nu_2(k)$ より降順帰納で $\beta_k\in2\Z_{(2)}$。$\ell(x^k)=\beta_k$ とすれば $x^{m+1}$ を法として $\ell P_{a,b}=m\ell$。従って
+\[
+ [x^m]A_m=\ell(A_m)=(m-1)!\,\ell(A_1),\qquad \ell(A_1)\equiv1\pmod2.
+\]
+$\nu_2((m-1)!)=m-1-u$ を代入すればよい。$m=1$ も含む。
+
+\pg{04　重み方向の零点}{深さを固定すると例外の重みは有限個}
+\sect{定理}
+奇数 $a\ge3$ と深さ $m\ge2$ を固定する。このとき次の一様な上界が成り立つ。
+\[
+ \boxed{\#\{ b\ge3:\ b\text{ は奇数},\ b\ne a,\ L_m^{(a,b)}=0\}
+       \ \le\ \tfrac{m(m+1)}2-3 .}
+\]
+\st{証明。} 2頁の $X$ は $b$ に依存しない。$X_i=[z^i]X$ と置くと $X_1=1$ で、
+\[
+ (k-1)X_k=\sum_{i+l=k,\ i,l\ge1}
+ \{2(li^d+il^d)-s(i^{d+1}+l^{d+1})\}X_iX_l .
+\]
+$(i-l)(i^d-l^d)\ge0$ と $s>2$ により中括弧は負で、帰納的に $(-1)^{k-1}X_k>0$。
+
+$F_1=\sum X_j j^e z^j$ において実変数 $e=b-1$ を許す。$F_n\mapsto F_{n+1}$ で次数を保つ項は $D-n$ のみ。他の項は次数を少なくとも1上げ、係数は $e$ の一次以下である。よって
+\[
+ L_m^{(a,b)}=\sum_{j=1}^{m}Q_j(e)j^e,\qquad
+ \deg Q_j\le m-j,\quad Q_m=(m-1)!X_m\ne0 .
+\]
+これは実変数への補間であり、非整数重みのリー元を使わない。
+
+$(\partial_e-\log j)$ を $j=1,\ldots,m-1$ の順にそれぞれ $m-j+1$ 回作用させる。最後に非零定数倍の $m^e$ だけが残る。各作用は $j^e\partial_e(j^{-e}\,\cdot\,)$ なのでロルの定理により、元の異なる実零点の個数は作用回数 $\tfrac{m(m+1)}2-1$ 以下である。$e=d$ は同じ生成元の括弧、$e=0$ は $\{F,U\}=0$ に対応し、どちらも零になる。この2点を除けば上界を得る。\hfill$\square$
+
+\sect{双対性と限界}
+$\alpha=E_0/C$ とし、$P_\alpha=D_x+C\mathcal A(D_x+\alpha)$ と書く。$dx$ に関する形式随伴で $V^*=-W^{-1}VW$、$d$ は偶数なので $\mathcal A^*=\mathcal A$。よって
+\[
+ (D_x+1-\alpha)P_{1-\alpha}=(-P_\alpha^*-1)(D_x+1-\alpha).
+\]
+これは $b\leftrightarrow3a+5-b$ に対応する。両側が許される重みでも初期値は異なる。評価の一致や固定した $(a,b)$ での全深さ非消滅は導かれない。
+
+{\footnotesize 参照　F. Brown, \href{https://www.ihes.fr/~brown/Depth.pdf}{\underline{Depth-graded motivic multiple zeta values}}, §§1--2, 8。柴原の第4・5稿は1頁のリンク参照。独立検算は同梱の \texttt{check.py}。符号は第4稿の規格化である。}
+\end{document}

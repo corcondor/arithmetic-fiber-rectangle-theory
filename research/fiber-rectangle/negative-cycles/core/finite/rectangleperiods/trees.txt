@@ -1,0 +1,6 @@
+Cayley and Stirling congruences (nontrivial modulus): 651
+Prime simultaneous nonvanishing examples PASS
+R mod 41 first 8: [6, 9, 24, 29, 5, 5, 8, 6]
+p, cardinality of y^2=x^3-x, trace: 17 16 2
+p, cardinality of y^2=x^3-x, trace: 41 32 10
+p, cardinality of y^2=x^3-x, trace: 769 720 50

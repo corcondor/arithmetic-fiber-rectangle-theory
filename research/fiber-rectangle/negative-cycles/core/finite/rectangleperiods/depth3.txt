@@ -1,0 +1,8 @@
+Two-variable polynomial identity and affine remainder PASS
+Exact specialization checks including diagonal: 729
+d mod 40, X mod 41, no root / one root / always zero: 8 10 21 19 1
+d mod 40, X mod 41, no root / one root / always zero: 16 18 21 19 1
+d mod 40, X mod 41, no root / one root / always zero: 24 16 21 19 1
+d mod 40, X mod 41, no root / one root / always zero: 32 37 20 20 1
+d mod 40, X mod 41, no root / one root / always zero: 0 1 40 0 1
+All 205 classes and 20 terminal shifts PASS

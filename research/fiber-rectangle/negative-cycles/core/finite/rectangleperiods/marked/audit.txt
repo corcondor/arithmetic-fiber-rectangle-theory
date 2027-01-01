@@ -1,0 +1,20 @@
+Independent two-endpoint vs symbol checks: 360
+Full mod-two identities, diagonal, derivative and degree checks: 150
+Nonintegral 2-adic specialization checks: 162
+Residue classes 0 through 6 of marked exponents. 1 means odd.
+3 1110111
+4 1101010
+5 1000100
+6 1100011
+7 0000110
+8 1101111
+9 0110011
+10 0001001
+11 1000010
+12 0001100
+13 0110101
+14 1100110
+15 1110001
+16 0000101
+16-row kernel. Interpolation, top mixed moment, double zero, and mod 11 all pass.
+PASS

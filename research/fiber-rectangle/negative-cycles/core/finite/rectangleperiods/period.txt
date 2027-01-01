@@ -1,0 +1,7 @@
+432 MZV word pairings from deletion PASS
+135 noncommutative log identities and signs PASS
+Finite logarithmic derivative and odd harmonic sums PASS
+illustration only, C(3,5,2) 0.08347673199011495
+illustration only, C(3,5,3) -0.01144726598789254
+1728*C(3,5,3) -19.78087562707831
+Barnes ratio at z=1/4 (numerical) 1.0451884978097345
