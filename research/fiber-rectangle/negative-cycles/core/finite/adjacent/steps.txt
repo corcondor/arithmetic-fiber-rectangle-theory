@@ -1,0 +1,125 @@
+1 1 3 0
+2 -9 -24 -30
+3 108 279 522
+4 2250 10233 15336
+5 138672 1253376 1997424
+6 3994704 248392764 471913776
+7 -9191997504 55118821032 126998986320
+8 -11468190308400 -7387457511960 -19038028803840
+seed a h lambda A J 1 1 5 0 606011 20306
+seed a h lambda A J 2 5 65 6 635446 0000623
+seed a h lambda A J 3 3 354 6 363011 5533364
+seed a h lambda A J 4 3 053 3 63466 2441213
+seed a h lambda A J 5 2 5333 6 052653 64301
+seed a h lambda A J 6 0 4003 0 052653 0
+seed a h lambda A J 7 3 00046 0 06666 0
+zero branch 6 h 4003 ord multiplier 1
+zero branch 8 h 405045 ord multiplier 0
+zero branch 14 h 000034441 ord multiplier 1
+r 1 (a, D0, D3, P2, Z)
+1 4 4 3 0
+0 3 1 6 3
+0 4 6 0 5
+0 3 1 0 2
+preperiod, period 2 2
+r 2 (a, D0, D3, P2, Z)
+5 6 5 4 5
+2 1 6 1 4
+5 6 3 6 3
+2 1 5 1 4
+5 6 6 6 3
+2 1 3 1 4
+5 6 5 6 3
+preperiod, period 1 6
+r 3 (a, D0, D3, P2, Z)
+3 2 0 6 4
+4 6 0 2 5
+3 4 0 6 3
+4 5 0 2 2
+3 1 0 6 1
+4 3 0 2 3
+preperiod, period 0 6
+r 4 (a, D0, D3, P2, Z)
+3 5 5 6 6
+2 2 2 6 5
+6 5 5 6 3
+4 2 2 6 3
+5 5 5 6 4
+1 2 2 6 6
+preperiod, period 0 6
+r 5 (a, D0, D3, P2, Z)
+2 4 6 5 2
+5 0 1 6 6
+2 0 6 3 6
+5 0 1 5 0
+2 0 6 6 3
+5 0 1 3 2
+2 0 6 5 4
+preperiod, period 1 6
+r 6 (a, D0, D3, P2, Z)
+0 3 6 4 5
+0 0 1 2 5
+0 0 6 1 6
+0 0 1 4 3
+0 0 6 2 5
+0 0 1 1 6
+0 0 6 4 3
+preperiod, period 1 6
+r 7 (a, D0, D3, P2, Z)
+3 0 1 2 3
+0 0 6 2 5
+0 0 1 1 6
+0 0 6 4 3
+0 0 1 2 5
+0 0 6 1 6
+0 0 1 4 3
+preperiod, period 1 6
+central residue start 13
+D3 pair, det4, det2, detB 1 1 5 4 4
+D3 pair, det4, det2, detB 6 6 1 5 5
+D3 pair, det4, det2, detB 1 1 3 1 1
+D3 pair, det4, det2, detB 6 6 2 3 3
+D3 pair, det4, det2, detB 1 1 6 2 2
+D3 pair, det4, det2, detB 6 6 4 6 6
+preperiod, period 0 6
+central residue start 14
+D3 pair, det4, det2, detB 1 6 2 0 3
+D3 pair, det4, det2, detB 6 1 6 0 2
+D3 pair, det4, det2, detB 1 6 4 0 6
+D3 pair, det4, det2, detB 6 1 5 0 4
+D3 pair, det4, det2, detB 1 6 1 0 5
+D3 pair, det4, det2, detB 6 1 3 0 1
+preperiod, period 0 6
+central residue start 15
+D3 pair, det4, det2, detB 6 6 5 3 5
+D3 pair, det4, det2, detB 1 1 1 2 1
+D3 pair, det4, det2, detB 6 6 3 6 3
+D3 pair, det4, det2, detB 1 1 2 4 2
+D3 pair, det4, det2, detB 6 6 6 5 6
+D3 pair, det4, det2, detB 1 1 4 1 4
+preperiod, period 0 6
+physical marks 13 det3 in V sign
+2
+2
+2
+2
+2
+2
+preperiod, period 0 6
+physical marks 14 det3 in V sign
+2
+3
+1
+5
+4
+6
+preperiod, period 0 6
+physical marks 15 det3 in V sign
+6
+3
+5
+6
+3
+5
+preperiod, period 0 6
+PASS

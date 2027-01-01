@@ -1,0 +1,370 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=24mm,headheight=16pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec}
+\setmainfont{Noto Serif CJK JP}[Scale=.93]
+\setsansfont{Noto Sans CJK JP}[Scale=.94]
+\newfontfamily\western{DejaVu Serif}[Scale=.91]
+\setmonofont{DejaVu Sans Mono}[Scale=.82]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .45pt
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={反復括弧の深さと重みを結ぶ二つの式},pdfauthor={柴原勇太の研究に基づく AI 共同研究ノート},pdfsubject={Depth and weight in a single iterated Lie bracket}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 反復括弧の深さと重みを結ぶ二つの式}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太　／　AI 共同研究ノート　　2027年1月1日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.42pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.4pt}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.40}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\Large #1\hspace{.65em}#3}\par\vspace{3pt}}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\renewcommand{\strong}[1]{{\sffamily\bfseries #1}}
+\newcommand{\prf}{\strong{証明}\quad}
+\newcommand{\qed}{\unskip\nobreak\hfill\hskip.3em$\square$}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/33c6eb8c94279371282ed409ba5dc0f6b292472b/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\capn}[2]{\par\vspace{1pt}\begingroup\small\strong{図 #1}\quad #2\par\endgroup}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .45pt\vspace{6pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\vt}{\nu_2}
+\newcommand{\vth}{\nu_3}
+\newcommand{\wt}{\operatorname{wt}_2}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\mm}{\mathfrak m}
+\tikzset{every picture/.style={line width=.68pt,line cap=round,line join=round,font=\small},
+ dot/.style={circle,fill=black,inner sep=0pt,minimum size=5.6pt},
+ op/.style={circle,draw,fill=white,inner sep=0pt,minimum size=6.2pt},
+ arr/.style={-{Stealth[length=2.05mm,width=1.6mm]}},
+ tag/.style={font=\footnotesize\sffamily\bfseries},
+ colv/.style={draw,fill=white,minimum size=4.5mm,inner sep=.2pt}}
+\begin{document}
+\newcommand{\vs}{\nu_7}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Ff}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\srcnote}[1]{\par\vfill\hrule\vspace{3pt}{\footnotesize\sffamily #1\par}}
+\newcommand{\di}{\displaystyle}
+\markboth{研究の結論}{}
+\newcommand{\Bf}{\mathcal B}
+\newcommand{\Pf}{\mathcal P}
+\newcommand{\ev}{\varepsilon}
+\pdfbookmark[1]{1　研究の結論}{sec1}
+{\sffamily\small 負閉路の多体相関から生じる算術評価　／　研究補遺}\par
+{\sffamily\bfseries\LARGE 反復括弧の深さと重みを結ぶ二つの式}\par
+{\sffamily 柴原勇太（corcondor）の研究に基づく共同研究ノート}\par
+\topr
+\strong{問い}\quad $G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ の整数評価を $L_m$ とする。正整数のある深さで $L_m=0$ が起きるとき、前後の深さに矛盾は生じるか。
+
+符号をそろえた重み多項式 $P_m(c)=(-1)^{m+1}V_m(c)$ と $a_m=L_m/4^{m-1}$ は
+\[
+ P_m(1)=a_m,\qquad (m+1)P'_m(1)=2m a_m
+\]
+を満たす。従って $a_m=0$ と、$c=1$ が重複度2以上の根であることは同値である。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\a in {0/{a_{m-1}},5/{a_m},10/{a_{m+1}}}
+ {\node[draw,minimum width=20mm,minimum height=9mm] at (\x,0) {$\a$};}
+\foreach \x/\j in {0/{m-1},5/{m}}{
+ \draw[arr] (\x+1,0)--(\x+3.93,0);
+ \node at (\x+2.5,.43) {$D_{\j}(0)$};
+ \node at (\x+2.5,-1.15) {$P_{\j}(2)+Z_{\j}$};
+ \draw[arr] (\x+2.5,-.82)--(\x+2.5,-.08);}
+\node[tag] at (5,1.03) {零を仮定};
+\draw (4.68,.68)--(5.32,.68);
+\end{tikzpicture}
+\end{center}
+\capn{1}{深さを進める各段階には、重みを2にする操作と、変分の方向を変える補正 $Z_i$ が入る。中央を変えると二つの式が同時に変わる。}
+\sect{何が決まったか}
+\begin{tabular}{@{}p{.19\linewidth}p{.70\linewidth}r@{}}
+\toprule
+\strong{生成式} & 補正を独立に求める恒等式と、前稿の比較で生じる二つのずれを導く。 & 2--4\\
+\strong{必要十分条件} & 二段の式と反射対称性を保つ変更を分類する。深さ13と14には二重根を持つ比較例がある。 & 4--5\\
+\strong{元の列} & 隣接行列の非退化と、$7n$ の両隣の付値の小さい方がちょうど $n$ になることを示す。 & 6--8\\
+\bottomrule
+\end{tabular}
+\srcnote{全次数の非消滅は未解決。計算に依存する有限の部分と任意の深さへの延長を分けた。個別の証明、検算と分担は9頁参照。}
+
+\pg{2}{生成式}{同じ周波数に二つの挿入がある}
+記号 $e(c,q)=p^c v^{2q}$ の積では添字を足す。微分と交換子を
+\[
+ \partial e(c,q)=c\,e(c,q+1/2),\qquad
+ [e(c,q),e(j,r)]=(cr-jq)e(c+j,q+r+1)
+\]
+で定める。$A(U)=\partial^2 U$、$G_1(U)=\partial^4U$ として、井原括弧を展開すると
+\[
+ G_{i+1}(U)=G_i'(U)\big[[A(U),U]\big]
+             +[G_i(U),A(U)]-\partial^2[G_i(U),U].
+\]
+プライムは入力の方向微分である。$G_i(p)=a_i e(i,2i)$ とし、挿入の係数を
+\[
+ G_i'(p)[e(c,q)]=g_i(c,b)e(i-1+c,2i+q),\qquad q=2(c-1)+b
+\]
+と書く。次頁で示す因数分解により
+\[
+ g_i(c,b)=ia_i+(c-1)(c+i)H_i(c,b),\qquad H_i\in\Z[c,b].
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[anchor=west] at (0,1) {重みの変更};
+\node[anchor=west] at (0,0) {括弧による挿入};
+\foreach \y/\term/\q/\off in {1/{p^2}/{0}/{-2},0/{p^2v^4}/{2}/{0}}{
+\node[draw,minimum width=19mm,minimum height=7mm] at (4.25,\y){$\term$};
+\draw[arr] (5.3,\y)--(6.2,\y);
+\node at (7.85,\y) {$c=2,\ q=\q$};
+\node at (11,\y) {$b=\off$};}
+\draw (9.55,-.45)--(9.55,1.45);
+\end{tikzpicture}
+\end{center}
+\capn{2}{$[A(p),p]=-p^2v^4$ の負号は生成式で処理する。$v=1$ を先に代入すると、方向微分が検出する差が消えてしまう。}
+\sect{定理1　深さを一つ進める式}
+$p_i=P_i(2)$ と置く。前稿の重みの公式から $H_i(2,-2)=2p_i-a_i$ である。
+\[
+ Z_i=\frac{H_i(2,0)-H_i(2,-2)}2\in\Z,\qquad D_i(b)=2i^2a_i-H_i(2,b).
+\]
+\[
+ \boxed{\quad \frac{a_{i+1}}{i+2}=D_i(0)=(2i^2+1)a_i-2p_i-2Z_i.\quad} \tag{1}
+\]
+\prf 上の生成式の三項は順に $-g_i(2,0),-ia_i,2i(i+1)^2a_i$ を与える。和を因数分解すればよい。$Z_i$ の整数性は整数係数多項式の差から従う。\qed
+\srcnote{\src{momenttransfer/Positive_moments.pdf}{混合モーメント稿の式 (7)、(8)} と \src{equalmark/weighted3.md}{二変数の一次変分} を使用。ここでは交換子ごとに係数2を取り除いた。}
+
+\pg{3}{反射対称性}{一次変分を反射して二方向を結ぶ}
+\strong{補題}\quad $c'=1-i-c$ と置く。すべての深さで
+\[
+ g_i(c,b)=g_i(c',3-b),\qquad g_i(1,b)=g_i(-i,b)=ia_i .
+\]
+\prf $\tau$ を $e(0,1)$ の係数、$\langle F,G\rangle=\tau(FG)$ とする。$\tau\partial=0$、$\tau[F,G]=0$ は記号の添字から従う。従って $\partial$ は反自己随伴、括弧は $\langle[F,G],U\rangle=\langle F,[G,U]\rangle$ を満たす。
+
+$F',G'$ が自己随伴のとき、$\langle G,[F,U]\rangle$ の方向微分は、方向と井原括弧 $\{F,G\}$ との対になる。二階微分の対称性から $\{F,G\}'$ も自己随伴である。$\partial^2,\partial^4$ からの帰納により $G_i'$ に適用できる。挿入を $e(c',1-2i-q)$ と対にすると反射式を得る。
+
+さらに $\eta^2=0$ として記号 $e(j,r)$ を $e(j,r)(1+j\eta v^{2q})$ に移すと、微分、積、交換子を保つ。これを $G_i(p)$ に施すと $g_i(1,b)=ia_i$ となり、反射で他端も従う。モニックな二因子を順に除けば2頁の $H_i$ を得る。\qed
+
+\sect{実際の変分では何が消えないか}
+$Z_i$ は $a_{i+1}$ を使わず、次の一方向を直接挿入して求められる。
+\[
+ 2(i+2)Z_i=\left.G_i'(p)[p^2(v^4-1)]\right|_{p=v=1}.
+\]
+例えば $(a_2,p_2,Z_2)=(-9,-24,-30)$ から
+\[
+ a_3=4(-81+48+60)=108,\qquad L_3=16a_3=1728.
+\]
+補正を省けば $a_3=-132$ となる。7頁では零点候補の全域で $7\nmid Z_m$ を示す。
+
+\sect{二重根が隣に要求する値}
+$a_m=0$ と仮定した (1) は厳密に次の二式になる。
+\[
+ \boxed{\begin{aligned}
+ 2(p_{m-1}+Z_{m-1})&=(2(m-1)^2+1)a_{m-1},\\
+ 2(p_m+Z_m)&=-a_{m+1}/(m+2).
+ \end{aligned}} \tag{2}
+\]
+両方の右辺が消えると仮定する根拠はない。ここが隣接行列を使うときの注意点である。
+\srcnote{反射の詳細は \texttt{reflection.md}。$i\ge5$ での $[b^{i-2}]D_i=(9i-12)(i-1)!\,i!/2$ と、これより高い項の消滅は \texttt{steps.md} 第3節で証明する。}
+
+\pg{4}{二段の変更}{どの変更なら隣り合う式を保てるか}
+\strong{定理2}\quad $m\ge6$、$u\in\Z$ とする。重み多項式の列で $P_m$ だけを
+\[
+ \widetilde P_m(c)=P_m(c)-u(1+mc^2)
+\]
+に替える。補正 $Z$ を固定すると、(1) の右辺から左端を引いた差は $i=m-1,m$ で順に $u,\,(1+7m-2m^2(m+1))u$ だけ変わる。どちらも $u\ne0$ なら零でない。
+
+\strong{変更を許す条件}\quad $e_i=\lfloor(i-1)/3\rfloor$、$d_i=2i-1$ とし、次の制約の下で二行の $K_i(c,q)=H_i(c,q-2(c-1))$ を動かす。$a_i$ は各行の $P_i(1)$ に更新する。
+\[
+\begin{aligned}
+ K_i&\in3^{e_i}\Z[c,q],\qquad K_i(c,q)=K_i(1-i-c,-d_i-q),\\
+ K_i(c,0)&=\Psi_i(c):=\frac{cP_i(c)-a_i}{c-1},\qquad
+ K_i(2,2)=2i^2 a_i-\frac{a_{i+1}}{i+2}.
+\end{aligned}\tag{3}
+\]
+元の変分は (3) を満たす。$b$ の最高次項も固定する。これらを満たす変更が存在する必要十分条件は
+\[
+ \boxed{\quad 2(4m^2-1)3^{\lfloor(m-2)/3\rfloor}\ \mid\ u .\quad} \tag{4}
+\]
+
+\prf 反射された二直線での剰余を取る。$c'=1-i-c$ として
+\[
+ K_i=\Psi_i+qR_i+q(q+d_i)S_i,\qquad
+ R_i(c)=\frac{\Psi_i(c)-\Psi_i(c')}{d_i}. \tag{5}
+\]
+モニック除法より各係数は $3^{e_i}$ の倍数。商 $S_i$ は反射で不変である。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[arr] (0,0)--(11.8,0) node[right]{$q$};
+\foreach \x/\a/\b in {1.5/{-d_i}/{\Psi_i(c')},7/0/{\Psi_i(c)},10/2/{K_i(c,2)}}{
+\node[dot] at (\x,0){};\node[below] at (\x,-.07){$\a$};\node[above] at (\x,.16){$\b$};}
+\draw[dashed] (4.25,-.6)--(4.25,.85);
+\end{tikzpicture}
+\end{center}
+\capn{3}{左の二点で一次の剰余が決まる。右端の $q=2$ における商の寄与には、必ず $2(2i+1)$ が掛かる。}
+\srcnote{三進整除性の証明は \texttt{alloffset.md}、定理2の計算は \texttt{repair.md}。ここで保存するのは (3) と最高次項である。入力全体に作用する2頁の漸化式は、さらに強い条件を課す。}
+
+\pg{5}{必要性と十分性}{両側の因子と、条件を通る二重根}
+$i=m-1$ では重み多項式が動かないので、(5) の剰余は固定される。$K_{m-1}(2,2)$ の増分は $u$ であり、$e=e_{m-1}$ として
+\[
+ u=2(2m-1)3^e z,\quad z\in\Z
+\]
+が必要である。逆に $S_{m-1}$ を定数 $3^e z$ だけ増やせばよい。
+
+$i=m$ では剰余の変化は次の通りである。
+\[
+ \delta\Psi_m=-u(1+m+mc+mc^2),\quad
+ \delta R_m=-\frac{um(2-m)(2c+m-1)}{2m-1}.
+\]
+$\ev=e_m-e$ と置く。$\ev=1$ は $m\equiv1\bmod3$ のときに限る。二つの変化が係数ごとに $3^{e_m}$ の倍数である条件は $3^\ev\mid z$。式 (3) に戻すと
+\[
+ \delta S_m(2,2)=3^e\frac{X(m)z}{2m+1},\qquad
+ X(m)=-4m^4-4m^3+14m^2+7m-1.
+\]
+$4X(m)\equiv-3\bmod(2m+1)$ より $\gcd(X(m),2m+1)=3^\ev$。$z=3^\ev w$ を代入すれば、必要十分条件は $2m+1\mid z$ となる。商の変更はこの値を定数として加えれば実現できる。変更の $q$ 次数は高々2で、$i-2\ge3$ の最高次項は保たれる。\qed
+
+\sect{具体例　変更した列と元の列}
+$u=a_m/(m+1)$ を代入すると $\widetilde P_m(1)=\widetilde P'_m(1)=0$。以下の二例は (4) を満たし、二次の係数も直接計算できる。
+\begin{center}
+\begin{tabular}{@{}crcc@{}}
+\toprule
+深さ & (4) の除数 & 元の $a_m$ の符号 & 変更後の $[x^2]\widetilde P_m(1+x)$\\
+\midrule
+13 & 36\,450 & 負 & 負、非零\\
+14 & 126\,846 & 正 & 負、非零\\
+\bottomrule
+\end{tabular}
+\end{center}
+元の列の両項は非零である。比較例の根はちょうど二重であり、(3) と最高次項だけから矛盾を出すことはできない。
+
+反対に $m\equiv6,7\bmod13$ では、13段の漸化式で $13\nmid a_m$ を得る。$13\mid4m^2-1$ なので、同じ変更は (4) を通らない。
+\srcnote{計算の全整数値は \texttt{repair.txt} に収録。前稿の任意の固定精度の比較条件と法13の制約を同時に課す方法は \texttt{repair.md} 第4節参照。}
+
+\pg{6}{多変数の制約}{一つの重みからは見えない違い}
+$m+1$ 個の変数に戻す。混合モーメントを $\prod_j c_j^2$ と規格化定数で割った対称斉次式を $\Pf_m$ とし、$\Pf_m(c,1,\ldots,1)=P_m(c)$ とする。$C=\sum c_j$ と置く。混合モーメント稿の式 (8) で $C\Pf_m$ は、各項が少なくとも一変数を欠く和になる。従って
+\[
+ \boxed{\partial_{c_1}\cdots\partial_{c_{m+1}}(C\Pf_m)=0.} \tag{6}
+\]
+\strong{定理3}\quad $m\ge2$ のとき、変数ごとの次数が2以下で、全次数 $2m$ の対称斉次式を加えて (6) を保てるのは、零を加える場合に限る。
+
+\prf 指数の型は $(0,2^m)$ と $(1,1,2^{m-1})$ のみである。上付きは反復数を表す。$C$ を掛けた後の型 $(1,1,3,2^{m-2})$ の係数から後者が零となり、さらに型 $(1,2^m)$ から前者も零となる。\qed
+
+\sect{個別次数を3にすると何が変わるか}
+$m\ge6$ とし、$M_j$ を型 $(3^{2j},2^{m-3j},0^{j+1})$ の相異なる単項式の平均とする。
+\begin{center}
+\begin{tikzpicture}[x=.94cm,y=.92cm]
+\foreach \j/\seq in {0/{2,2,2,2,2,2,0},1/{3,3,2,2,2,0,0},2/{3,3,3,3,0,0,0}}{
+ \node[left] at (-.75,-\j) {$M_{\j}$};
+ \foreach \a [count=\x from 0] in \seq {
+  \ifnum\a=0 \draw[dashed] (\x-.32,-\j-.32) rectangle (\x+.32,-\j+.32);
+  \else \draw (\x-.32,-\j-.32) rectangle (\x+.32,-\j+.32);\fi
+  \node at (\x,-\j) {$\a$};}}
+\node[anchor=west] at (7,0) {欠ける変数が一つ};
+\node[anchor=west] at (7,-1) {二つ};
+\node[anchor=west] at (7,-2) {三つ};
+\end{tikzpicture}
+\end{center}
+\capn{4}{$m=6$ の指数の型。破線の枠は、変数が現れない位置を表す。下二段では $C$ を掛けても少なくとも一変数が欠ける。}
+\[
+ (m+1)M_j(c,1,\ldots,1)=1+j+(m-3j)c^2+2jc^3 .
+\]
+右辺が $j$ の一次式なので $(m+1)(2M_1-M_2)$ と $(m+1)M_0$ はどちらも $1+mc^2$ に特殊化される。前者は (6) を満たし、前稿が使った後者は満たさない。同じ一変数の比較にも、異なる多変数の実現がある。
+\srcnote{この構成は (6) の強さを測る。平均に由来する分母は元のモーメントの規格化に戻せば消える。全入力での反復括弧との一致までは含まない。}
+
+\pg{7}{法7での反復}{零点候補で補正が消えないことの証明}
+$h_i(b)=H_i(2,b)\bmod7$ とする。$i\bmod7$ ごとに固定した $\lambda,A,J$ があり、
+\[
+ a_{i+7}=\lambda a_i,\qquad h_{i+7}=A(b)h_i+J(b)a_i\quad\text{（法7）}. \tag{7}
+\]
+\prf 入力で使ったラベル数を法7で記録し、印の個数を0または1とする。2頁の生成式を $\mathcal D+M$ と書く。$\mathcal D$ は入力を $[A,U]$ の方向に動かす導分、$M$ は残る二項の行列である。標数7では Leibniz 則により $(\mathcal D+M)^7-\mathcal D^7$ は行列で、$\mathcal D^7$ は導分になる。
+
+単位入力で前者はラベル数を法7で保ち、印の個数に関して三角形になる。後者は同じラベル数、同じ印の個数を持つ各項に同じ係数を掛ける。従って $(a_i,g_i)$ に三角形の漸化式が成立する。$(c-1)(c+i)$ を多項式として消去してから $c=2$ を代入すれば (7) を得る。\qed
+
+\sect{定理4　候補の三系列に共通する非退化性}
+初めの12項は非零であり、(7) のスカラー成分から残る候補は $m=r+7j$、$r=13,14,15$、$j\ge0$ に限る。すべての候補で $Z_m$ は7進単元であり
+\[
+ \Bf_m=\begin{pmatrix}
+ p_{m-1}&D_{m-1}(3)\\
+ p_m&D_m(3)
+ \end{pmatrix},\qquad \det\Bf_m\in\Z_7^\times .
+\]
+\begin{center}
+\begin{tabular}{@{}c cc c@{}}
+\toprule
+$r$ & $p_{m-1}:p_m$ & $D_{m-1}(3):D_m(3)$ & $\det\Bf_m$、$j=0,\ldots,5$\\
+\midrule
+13 & $3:1$ & $1:1$ & $4,\ 5,\ 1,\ 3,\ 2,\ 6$\\
+14 & $1:1$ & $-1:1$ & $3,\ 2,\ 6,\ 4,\ 5,\ 1$\\
+15 & $1:0$ & $1:1$ & $5,\ 1,\ 3,\ 2,\ 6,\ 4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\prf (7) を $b=0,-2,3$ に適用する。$a_i$ と三つの $h_i$ の値を同時に追えば、各候補で前後の行を含む状態は6回で初期値に戻る。表はその一周期である。$Z_m=(h_m(0)-h_m(-2))/2$ も全状態で非零である。\qed
+\srcnote{\texttt{steps.md} 第4、5節に全初期多項式を、\texttt{steps.py} に状態の再帰と周期検証を収録。$c+i$ が法7で消える行があるため、多項式除法の順序が重要である。}
+
+\pg{8}{隣り合う値}{両隣の付値と中央の値を分ける}
+\strong{定理5}\quad $\vs(0)=+\infty$ とする。任意の整数 $n\ge1$ に対して
+\[
+ \boxed{\min\{\vs(L_{7n-1}),\vs(L_{7n+1})\}=n.} \tag{8}
+\]
+$n=7k+r$、$0\le r<7$ とする。表の黒丸は付値がちょうど $n$、白丸は $n$ より大きいことを表す。
+
+\begin{center}
+\begin{tikzpicture}[x=1.22cm,y=.95cm]
+\node[anchor=east] at (-.72,0) {$n\bmod 7$};
+\node[anchor=east] at (-.72,-.84) {$7n-1$};
+\node[anchor=east] at (-.72,-1.68) {$7n+1$};
+\draw (-2.7,-.38)--(6.6,-.38);
+\foreach \r in {0,...,6}{
+ \node at (\r,0) {$\r$};
+ \draw[black!45] (\r,-.84)--(\r,-1.68);}
+\foreach \r in {0,2}{\node[op] at (\r,-.84){};}
+\foreach \r in {1,3,4,5,6}{\node[dot] at (\r,-.84){};}
+\foreach \r in {0,1,2,3,5,6}{\node[dot] at (\r,-1.68){};}
+\node[op] at (4,-1.68){};
+\end{tikzpicture}
+\end{center}
+\capn{5}{各列に必ず黒丸がある。例えば $7\mid n$ なら右隣が非零である。白丸の値が零かどうかは表からは判定できない。}
+
+\prf $u=(-1)^{n+k}r!$ とし、二つの配列を第0成分から順に書く。
+\[
+ l=(0,32,7,43,2,3,20),\qquad h=(25,19,36,25,28,30,41).
+\]
+既存の7進補間を添字 $7r\pm1+49k$ に適用し、階乗の7の倍数を二度取り除くと
+\[
+ 7^{-n}a_{7n-1}\equiv-u\,l_r(2r)^k,\qquad
+ 7^{-n}a_{7n+1}\equiv2u\,h_r6^k\pmod7 .
+\]
+左側で $r=0$ の場合は $T_i=a_i/((i-1)!(i+1))$ の整性から
+$\vs(a_{7n-1})\ge n+\vs((n-1)!)+\vs(n)>n$ を使った。両側の零剰余は重ならず、$4$ は7進単元なので (8) が従う。\qed
+
+\sect{中央が見えなくなる精度}
+$m=7n$、$n\ge15$ では、同じ整性から $\vs(a_m)\ge n-1+\vs((n-1)!)\ge n+1$。従って $f_i=2(p_i+Z_i)$ と置くと、(1) により
+\[
+ 7^{-n}(f_{m-1},f_m)\equiv7^{-n}(3a_{m-1},-a_{m+1}/2)\pmod7 .
+\]
+左辺の二成分の少なくとも一方は単元である。この主張は $a_m=0$ とも両立する。
+\srcnote{\src{kernel/slopes/README.md}{核の傾きの定理} と \src{kernel/residual.md}{二系列の整性} を使用。階乗の符号と補正の付値は \texttt{steps.md} 第6節参照。}
+
+\pg{9}{残る問題と再現性}{中心の根について残る問い}
+\strong{二重根と単純根の関係}\quad $m=13+7j$、$j\ge0$ の全域で、(7) から $D_{m-1}(0)\equiv0$、$D'_{m-1}(0)\not\equiv0\bmod7$ を得る。従って $D_{m-1}$ は $7\Z_7$ に唯一の単純根 $\xi_m$ を持つ。この円板では差商が単元なので
+\[
+ \vs(D_{m-1}(b))=\vs(b-\xi_m),\qquad
+ \vs(\xi_m)=\vs(a_m)-\vs(m+1).
+\]
+したがって $P_m$ に等重みの二重根があれば、$D_{m-1}$ の原点はちょうど単純根になる。二つの根は異なる変数の多項式に属し、重複度の違いは矛盾を生まない。
+
+\sect{隣り合う深さに対する補足結果}
+$49\mid N$ なら $V_{N-1}$ と $V_N$ は $0<\vs(c-1)\le1$ に共通根を持たない。さらに $1\le s<\vs(N)$ の開環帯 $s<\vs(c-1)<s+1$ に $V_{N-1}$ の根はない。中心 $c=1$ はいずれの領域にも含まれない。
+
+二進では $A\ge16$ を固定する。$2^A\mid m$、$0<m\le2^{83A/9+15}$ を満たす整数のうち、$m-1,m$ の両方で二項係数による付値公式が破れるものは高々82個である。連続する二つの零点もこの上限に従う。証明は二つの解析関数を同じ84次の行列で評価する。
+
+\sect{未解決の箇所}
+元の予想の証明には、実際の $G_i'$ が生む商 $S_i$ に対し、(2) の同時成立を排除する必要がある。残る範囲は $7\mid m$、$49\mid m+1$ の未処理部分と、二つの7進数 $13+49\kappa_{13}$、$29+49\kappa_{29}$ が正整数になり得るかである。
+
+\topr
+{\small
+\strong{証明と検算}\quad \texttt{steps.md}、\texttt{repair.md} が本文の詳細を与える。7進環帯は \texttt{adjacent7.md}、二進の同時評価は \texttt{edges.md}、\texttt{joint.md} を参照。リポジトリ内で \texttt{sh check.sh} を実行すると9本の検算結果を保存記録と照合できる。
+
+\strong{分担}\quad 研究を主導した柴原勇太が、ハミング距離による相関の解釈と、深さ・重みを同時に扱い比較多項式を検査する方針を提案した。ChatGPT が本補遺の導出、証明案、検算コード、図と組版を作成した。未査読、形式検証なし。}
+\end{document}

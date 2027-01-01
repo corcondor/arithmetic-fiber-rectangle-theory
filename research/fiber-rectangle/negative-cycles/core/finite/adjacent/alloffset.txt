@@ -1,0 +1,10 @@
+Ternary jet gauge and off-diagonal operator identities PASS
+m= 2 derivative degree  5 leading residue 1
+m= 5 derivative degree 11 leading residue 2
+m= 8 derivative degree 15 leading residue 2
+m=11 derivative degree 21 leading residue 2
+m=14 derivative degree 27 leading residue 1
+m=17 derivative degree 31 leading residue 1
+m=20 derivative degree 37 leading residue 1
+m=23 derivative degree 43 leading residue 2
+m=26 derivative degree 47 leading residue 2

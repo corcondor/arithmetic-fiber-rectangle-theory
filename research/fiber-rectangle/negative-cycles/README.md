@@ -4,6 +4,8 @@
 
 [独立した英文3稿](papers/README.md)　[研究概要・3頁](papers/From_cycle_counts_to_tunnelling.pdf) ｜ [負閉路ベクトルの改訂稿 v9・17頁](papers/ncv_preview_v9.pdf) ｜ [Zaslavsky の問6.1と6.3・10頁](papers/Hamiltonian_signs_and_positive_cycles.pdf)。v9 付録の Lean 形式化は同稿の結果に限ります。問6.3の正閉路については位数と最小次数の仮定を明記しました。単一反復括弧の全次数非消滅予想は未解決です。
 
+[反復括弧の深さと重みを結ぶ二つの式](core/finite/adjacent/README.md)（2027年1月1日）。柴原勇太の提案に沿って挿入の補正項を導き、二段の式と反射対称性を保つ比較の必要十分条件を示した。任意の $n\ge1$ で $L_{7n-1},L_{7n+1}$ の7進付値の小さい方は $n$。中央の全次数非消滅は未解決。[日本語9頁](core/finite/adjacent/Neighbors.pdf) ｜ [比較の限界と証明](core/finite/adjacent/repair.md)
+
 [等重みの二重根と反復括弧の非消滅](core/finite/equalmark/README.md)（2027年1月1日）。柴原勇太が提案した二進・7進と一次変分の併用から、残る候補で49ステップの多項式漸化式を導いた。二つの孤立候補で三重以上の根を排除し、三進で等重みの非消滅を示す無限族を広げた。二重根の全深さでの排除は未解決。[白黒9頁](core/finite/equalmark/Equal_weight.pdf)と検算を収録。
 
 [ハミング距離とモチーフ版の混合モーメント](core/finite/momenttransfer/README.md)（2027年1月1日）。柴原勇太の情報理論による着想から、$4m+2$ 行を $2m+2,2,\ldots,2$ に分けると元の $G_m$ が全深さで検出する正の混合モーメントを得た。一つの重みの既約分母が偶数の場合にも全深さで非零となる。射影は正値性を保たず、等重みの非消滅予想は未解決。白黒の論文15頁と検算を収録。

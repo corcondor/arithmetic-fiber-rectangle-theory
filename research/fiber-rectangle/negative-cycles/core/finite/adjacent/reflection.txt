@@ -1,0 +1,4 @@
+m=1, E=[2, 1], T=[0]
+m=2, E=[-15, -1, 1], T=[-2, -1]
+m=3, E=[300, 67, 10, 3], T=[-6, -5, -2]
+Reflection, leading terms, derivatives and congruences PASS

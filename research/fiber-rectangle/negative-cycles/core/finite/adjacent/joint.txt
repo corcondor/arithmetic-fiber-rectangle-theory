@@ -1,0 +1,4 @@
+PASS integral tail solutions, indices 84 through 121
+pivots 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4 4 8 8 11 12 13 13 13 13 15 17 17 19 20 20 21 24 25 26 26 28 28 30 32 32 32 32 34 35 36 37 39 40 40 42 44 44 45 46 47 48 49 50 51 51 52 52 56 56 57 58 60 60 62 63 64 64 66 67 68 68 69 70 77
+dimension 84 valuation 2510 maximum 77
+extra Vandermonde valuation 3234
