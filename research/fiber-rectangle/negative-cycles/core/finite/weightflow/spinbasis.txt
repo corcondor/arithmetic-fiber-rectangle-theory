@@ -1,0 +1,9 @@
+m 3 h 38 p [6, 10] marks [6] ordered [] v2(det) 2
+Normalized spin and negative ordered columns: [[4643005095900, 154615520979], [5268780828, 581796396]]
+m 3 h 74 p [6, 10] marks [6] ordered [22] v2(det) 2
+Normalized spin and negative ordered columns: [[706519294512420387607501035636, 2908215198140630399922033189, 0], [4494036416762522308275333540, 18554572245046448266912890, 0], [59624658013034398068, -539098758385640727, 275]]
+m 3 h 62 p [10, 14, 18] marks [6, 10] ordered [] v2(det) 2
+m 4 h 66 p [10, 14] marks [10] ordered [] v2(det) 1
+m 5 h 82 p [10, 14] marks [11] ordered [] v2(det) 4
+m 6 h 74 p [6, 10] marks [7] ordered [] v2(det) 4
+Truncated binary spin matrices and extra column conditions: 490 PASS

@@ -4,6 +4,8 @@
 
 [長方形と反復括弧](core/finite/rectangleperiods/README.md)は `bash core/finite/rectangleperiods/verify.sh` で16本の出力を照合します。Python 3.10 以上、SymPy 1.14.0、mpmath 1.3.0、Bash と g++（C++17）を使用します。[有限領域を検査すれば十分な理由](core/finite/rectangleperiods/specialization/region.md) と [二進係数の周期の証明](core/finite/rectangleperiods/rows/README.md) を併記しています。
 
+[グラフと交換](core/finite/crossings/README.md)と[等重みと周期](core/finite/weightflow/README.md)は `python -B -X utf8 check.py --crossings --weightflow` で13本と14本の出力を順に検証できる。Python 3.12 と SymPy、mpmath を使用。前半は標準ライブラリだけで動く。別途実施した二つの C++17 の計算には [plantri 5.8 とコマンド](core/finite/crossings/splitting.md)が必要。有限列挙と帰納証明の範囲は各稿に明記した。
+
 [条件付き局所極限と下位桁の情報量](core/finite/carrylaw/README.md)は `python -B -X utf8 check.py --carry-law` で3本を実行する。Python 3.10 以上の標準ライブラリと前稿の二進級数、保存済み補間標本を使う。[有限計算の範囲](core/finite/carrylaw/census.md)に各数値の精度と独立検算の範囲を記した。
 
 [二進付値と相殺の分布](core/finite/binaryresidue/README.md)は `python -B -X utf8 check.py --binary-residue` で9本の出力を照合します。Python 3.10 以上の標準ライブラリを使います。[有限精度と丸めの説明](core/finite/binaryresidue/precision.md)、[近似行列式の証明書](core/finite/binaryresidue/near.md)も参照してください。

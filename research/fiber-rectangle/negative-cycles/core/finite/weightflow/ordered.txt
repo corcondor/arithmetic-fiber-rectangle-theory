@@ -1,0 +1,9 @@
+Literal cut entries: 2177 PASS
+Depth 2, D=10: determinant zero
+All outer weights with a<b at each (m,D), 3<=m<=32, 2m<D<=430
+Full rank: 5925/5925 (1570 by modular elimination, rest by gaps)
+D=512 depth 3 odd determinant of size 85
+D=512 depth 5 odd determinant of size 51
+D=512 depth 7 odd determinant of size 36
+D=512 depth 9 odd determinant of size 28
+D=512 depth 11 odd determinant of size 23

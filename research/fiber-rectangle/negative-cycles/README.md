@@ -6,6 +6,10 @@
 
 [長方形と反復括弧、等重みへの特殊化](core/finite/rectangleperiods/README.md)（2027年1月1日）　[日本語改訂稿・17頁](core/finite/rectangleperiods/NCV_rectangles_and_periods_ja.pdf) ｜ [全深さで有効な重みの範囲](core/finite/rectangleperiods/specialization/region.md) ｜ [行数と二進付値](core/finite/rectangleperiods/rows/carry.md) ｜ [復元時の相殺](core/finite/rectangleperiods/specialization/return.md)。深さ2〜16では異なる全奇数対で非零。固定した $(3,5)$ の全次数非消滅は未解決。
 
+[等重みの非消滅と復元](core/finite/weightflow/README.md)（2027年1月2日）　[日本語稿・20頁](core/finite/weightflow/RecoveryMap.pdf) ｜ [末尾の重み](core/finite/weightflow/terminal.md) ｜ [外側の重み](core/finite/weightflow/localized.md) ｜ [一閉路](core/finite/weightflow/onepath.md) ｜ [全順序対](core/finite/weightflow/dual.md)。$b-a\ge12m$ の非消滅と、$m\ge512$ で例外となる倍数を明記した $a-1\ge4m/\log m$ の判定。分岐点を動かして周期から任意の素数べきで格子を復元する。$(3,5)$ の全深さ非消滅は未解決。
+
+[閉路と量子交換の検出次数](core/finite/crossings/README.md)（2027年1月2日）　[日本語稿・16頁](core/finite/crossings/Sectors.pdf) ｜ [OpenAI の原稿と周辺文献](core/finite/crossings/sources.md) ｜ [計算例](core/finite/crossings/observations.html)。対状態の周辺分布、ハミルトン閉路の符号、$T$ 結合と中心化交換の三倍則、時間を二つ使った閉路数の合同式を扱う。
+
 [下位桁の情報量と付値の局所極限](core/finite/carrylaw/README.md)（2027年1月1日）　[日本語稿・15頁](core/finite/carrylaw/Digits.pdf) ｜ [一点の頻度](core/finite/carrylaw/local.md) ｜ [条件付き予測](core/finite/carrylaw/entropy.md) ｜ [全数集計](core/finite/carrylaw/census.txt)。元の整数の付値が $3(m-1)$ となる深さは $X$ 以下に漸近的に $X/\sqrt{\pi\log_2 X}$ 個ある。下位半分の桁から得られるずれの情報は極限で 0.5 ビット。長い相殺の例外数を同じ桁数で $O_\epsilon(X^{1/13+\epsilon})$ に抑えた。全次数非消滅は未解決。
 
 [単一反復括弧の二進付値と相殺の分布](core/finite/binaryresidue/README.md)（2027年1月1日）　[日本語稿](core/finite/binaryresidue/Residues.pdf) ｜ [長い相殺の個数](core/finite/binaryresidue/near.md) ｜ [指定桁の表](core/finite/binaryresidue/packet.md) ｜ [付値差の分布](core/finite/binaryresidue/law.md)。整数加算後の二進付値が二項係数の予測と一致する深さの自然密度は約95.1283%。長い相殺が残る深さを数える指数は、従来と同じ明示的な桁数なら $8/45$、閾値の定数を調整すれば任意の $\epsilon>0$ に対し $1/13+\epsilon$ とした。個々の整数零点の排除は未解決。

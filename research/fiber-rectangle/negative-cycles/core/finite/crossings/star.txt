@@ -1,0 +1,11 @@
+trace of ninth power, normalized by 84 N^4: 160 -120 y -72 y^2 +35 y^3 -3 y^4
+SU2 power 13 coefficients for 733 and 553 3833856 -3833856
+spectral power sums through 16 (1, 1, 1) OK
+spectral power sums through 16 (1, 1, -1) OK
+SU2 star 1 1 1 degree 13 0
+SU2 star 1 1 2 degree 13 1/2956800
+SU2 star 1 2 3 degree 13 7/140800
+SU2 star 2 3 4 degree 13 109/15400
+cubic multiplicities N 2 simultaneous 0 ordered -1/512
+cubic multiplicities N 3 simultaneous -23/2125764 ordered -512/531441
+cubic multiplicities N 4 simultaneous -17/262144 ordered -125/262144

@@ -1,0 +1,660 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{%
+ \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf,Scale=.95]
+ \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf,Scale=.96]
+}{%
+ \setmainfont{Noto Serif CJK JP}[Scale=.95]
+ \setsansfont{Noto Sans CJK JP}[Scale=.96]
+}
+\setmonofont{Latin Modern Mono}[Scale=.95]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .35pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={反復括弧をどの観測で区別できるか},pdfauthor={柴原勇太とAIの共同研究},pdfsubject={反復括弧をどの観測で区別できるか}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 単一反復括弧　／　重みと周期}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太と AI の共同研究　　2027 年 1 月 2 日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.44pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.35}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\LARGE #1\hspace{.65em}#3}\par\vspace{3pt}\nopagebreak}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\boldj}[1]{{\sffamily\bfseries #1}}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .5pt\vspace{5pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\cut}{\mathcal D}
+\newcommand{\lam}{\Lambda}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\sg}{\sigma}
+\newcommand{\0}{\boldsymbol0}
+\newcommand{\bt}[1]{\text{\sffamily #1}}
+\newcommand{\capj}[2]{\par\vspace{1pt}{\small\boldj{図 #1}\quad #2}\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\linkto}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\lbl}[1]{\hfill{\footnotesize\sffamily #1}}
+\newcommand{\src}[1]{\par\vfill\hrule height .3pt\vspace{4pt}\noindent{\footnotesize\raggedright #1\par}}
+\tikzset{every node/.style={font=\small},arr/.style={-{Stealth[length=2.4mm]},line width=.67pt},box/.style={draw,line width=.6pt,inner sep=5pt,align=center},heavy/.style={line width=1.05pt}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fil}{\mathop{\rm Fil}}
+\newcommand{\row}[2]{\boldj{#1}\quad #2\par}
+\newcommand{\bkt}[2]{[#1,#2]_0}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\vnu}{\nu_2}
+\newcommand{\kk}{\mathbb F_2}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\oo}{\mathrm o}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\dG}{\nu_{\rm G}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\sref}[2]{\linkto{weightflow/#1}{#2}}
+\newcommand{\nd}[1]{[\,#1\,]}
+\newcommand{\uK}{U_k}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\ey}{\mathrm e}
+\newcommand{\sgtwo}{s_2}
+
+\newcommand{\Pa}{\mathsf P}
+\newcommand{\LL}{L_m^{(a,b)}}
+\newcommand{\mi}{\operatorname{sgn}}
+\newcommand{\Wf}{\mathcal W}
+\newcommand{\arc}{\operatorname{arcsin}}
+\begin{document}
+\markboth{研究の見取り図}{}
+\pdfbookmark[1]{反復括弧をどの観測で区別できるか}{title}
+{\sffamily\small 算術繊維長方形理論\quad 研究ノート\qquad 2027 年 1 月 2 日}\\[8pt]
+{\sffamily\bfseries\LARGE 反復括弧をどの観測で区別できるか}\\[6pt]
+{\large 等重みの符号、順序付き多重ゼータ値、楕円曲線の周期}\\[6pt]
+\boldj{柴原勇太（corcondor）と AI の共同研究}
+\topr
+柴原の予想は、同じ二つの生成元を固定して、深さだけを変える。
+\[
+ G_m=\ad_{\sg_3}^{\,m-1}\sg_5,\qquad
+ \boxed{\quad L_m^{(3,5)}\ne0\quad(m\ge1)\ ?\quad}
+\]
+この予想は未解決である。本稿では、どこまで重みを下げて符号を支配できるか、相殺で失う情報を別の観測から復元できるかを調べる。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[box,text width=12.7cm] (g) at (0,0) {反復括弧と二次格子\quad $G_m^{(a,b)}=\ad_{\sg_a}^{m-1}\sg_b$};
+\foreach \i/\x/\v/\z in {1/-4.65/{等重みの整数}/{符号と付値},2/0/{順序を保つ積}/{独立な成分},3/4.65/{格子の分岐点}/{周期からの復元}}{
+\node[box,text width=3.75cm] (b\i) at (\x,-1.8) {\v\\[3pt]\textbf{\z}};
+\draw[arr] (\x,-.41)--(b\i.north);}
+\end{tikzpicture}
+\capj{1}{三つの読み方。中央や右のデータが非零でも、左の整数が非零とは限らない。}
+\end{center}
+\row{02--06　等重み}{末尾の差に関する十分条件を $12m$ に下げる。外側の重みでは例外となる整数倍を明示する。奇素数の検査で使える桁を一つ増やす。}
+\row{07--11　順序と観測数}{同じ深さ・重みにある全ての順序対を、重み 3 の切断位置を動かして区別する。数値周期に移すための外部入力を明記する。}
+\row{12--20　楕円曲線}{二つの 1728、磁化の周期、格子の整数復元、二進桁、正測度と相殺を順に扱う。}
+\src{研究主導・予想・直交性と基底・量子論・1728 と虚数乗法・左右の曲線・情報理論による着想は柴原勇太。新しい計算、導出、証明案の記述と検算は AI が担当。未査読・未形式化。各頁下に証明と検算へのリンクを置く。}
+
+\pg{02}{定義と既稿の確認}{等重みが測っているもの}
+異なる奇数 $a,b\ge3$ と $m\ge2$ をとり、以下を共通の記号とする。
+\[
+ d=a-1,\quad e=b-1,\quad s=d+2,\quad r=m-1,\quad T=b-a.
+\]
+格子 $y(t)=t+t^2+2t^3+\cdots$ は $y-y^2=t$ を満たす。点
+$v_i=y(it)/t$ を用いる。まず $\Phi_1(v_0,v_1)=(v_1-v_0)^e$ とおく。点が $j+1$ 個あれば、$u_0=(v_j-v_0)^d$、$u_i=(v_i-v_{i-1})^d$、$u_{j+1}=u_0$ として
+\[
+ \Phi_j=\sum_{i=0}^j(u_i-u_{i+1})\,\Phi_{j-1}(v_0,\ldots,\widehat v_i,\ldots,v_j).
+\]
+この削除式で、等重みの整数は $\LL=[t^{m-1}]\Phi_m$ である。格子を変えた場合は $\ell_m$ と書く。以後、対を省略した $L_m$ は $(3,5)$ の値。
+\sect{二つの境界値が果たす役割}
+$S_n=L_m^{(a,2n+1)}$、$R_n=S_n-2S_{n+1}+S_{n+2}$ とする。定数を末尾に置くと削除係数の総和が消え、同じ生成元の括弧も消える。従って $u=(a-1)/2$ として $S_0=S_u=0$。有理数上では
+\[
+ S_n=nS_1+\sum_{0\le j\le n-2}(n-1-j)R_j,\qquad
+ S_1=-\frac1u\sum_{j=0}^{u-2}(u-1-j)R_j .
+\]
+特に $a=3$ では $S_1=0$ なので $L_m=R_0$。差分を使っても、この一成分の非消滅を示す課題は残る。
+\sect{規格化の照合}
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+$m$ &1&2&3&4&5&6\\\midrule
+$L_m$ &1&$-36$&1728&144000&35500032&4090576896\\\bottomrule
+\end{tabular}\end{center}
+$L_7<0$ であり、正のモーメント列として直読する議論は使えない。
+\src{\linkto{rectangleperiods/NCV_rectangles_and_periods_ja.tex}{既稿の長方形・境界値}　／　\linkto{rectangleperiods/check.py}{整数漸化式}　／　\sref{reciprocal.py}{削除式による独立計算}}
+
+\pg{03}{等重みの符号}{末尾の重みの対数因子を除く}
+\boldj{定理 1}\quad $m\ge2$ で
+\[
+ \boxed{\quad b-a\ge12m\ \Longrightarrow\ (-1)^{m-1}\LL>0 .\quad}
+\]
+旧条件 $2m\log(4m)$ と小さい方を選べる。大きな $m$ では新条件が効く。既稿の $a>m$ の定理と合わせると、固定深さの零点候補は
+$3\le a\le m,\ 3\le b<a+12m$ に限られる。
+\sect{増分を記録してから対数を取る}
+漸化式の第 1 列は
+\[
+ g_1=1,\qquad g_M=2\sum_{i+l=M}\binom{M-2}{l-1}i^d(2l-si)g_i g_l.
+\]
+$g_M$ の符号は $(-1)^{M-1}$。整数の発展を $M^e g_M$ で割り、添字を $l$ 減らす項に $u^l$ を掛ける。厳密に
+\[
+ X_1=1,\quad X_{n+1}(M)=X_n(M)-\sum_{l=1}^{M-n}u^lK_{n,l}(M)X_n(M-l)
+\]
+となる。求める符号は $X_m(m,1)>0$ と同値。誤差を一段ずつ足すだけでは、段数が増すと符号を失う。
+\sect{正の近似に対する誤差}
+$m\ge100$ で総減少量を $J=\lfloor m/20\rfloor$ まで残す。この範囲で $g_M$ の規格化比を解析関数で置換し、対数の漸化式に係数ごとの上界を入れる。切った対数を $D$ とすると
+\[
+ \begin{aligned}
+ Z(1)&=\exp D(1)\ge \exp(-m/800),\\
+ |X_m(m,1)-Z(1)|&\le 2\ee^{-0.09m}+\tfrac{20}{19}m\,2^{-J}q(1-q)^{-m-1}
+ <\ee^{-m/800}.
+ \end{aligned}
+\]
+$q=1/5000$ は一段の移動量に対する幾何上界の比である。第 1 項は二つの級数の尾、第 2 項は比の置換誤差。$m\le100$ は既稿の条件に含まれる。
+\src{\sref{terminal.md}{証明の全式・解析的な係数上界}　／　\sref{terminal.txt}{有理数検算}　／　\linkto{rectangleperiods/specialization/all-depths.md}{既稿の外側条件}}
+
+\pg{04}{等重みの符号}{外側の重みと例外の整数倍}
+\boldj{定理 2}\quad $m\ge512$ とし、$u=\log m,\ \kappa=\log(5+2\sqrt6)$ とおく。
+\[
+ D(m)=\max\left\{\frac{u^2+20u+30}{\log 2},
+                   \ \frac{\kappa m+u^2+14u+21}{u-\log 5}\right\}
+       <\frac{4m}{\log m}.
+\]
+$d=a-1\ge D(m)$ とする。正の $T$ について $K=\lceil T/s\rceil$ と書けば
+\[
+ \mi\LL=\begin{cases}
+ +1 & T<0,\\
+ (-1)^r & T\ge r+K,\\
+ (-1)^{K-1} & 0<T< r+K,\quad T/s\notin\mathbb Z.
+ \end{cases}
+\]
+この三つから外れるのは $T=ks,\ k\ge1,\ k(d+1)<r$ に限られる。
+\sect{差分のどこで整数倍が効くか}
+主項は $P=\sum_{j=1}^m(-1)^{j-1}\binom r{j-1}j^TG_j$。正の $T$ では
+$\delta=T/s,\ \alpha=2/s$ としてベータ積分から
+\[
+ G_j=\frac1{\mathrm B(1-\alpha,\delta)}
+       \sum_{k\ge0}\frac{(1-\delta)_k}{k!}\frac1{j+k-\alpha}.
+\]
+小さい正の側では除算した多項式部分が差分と係数の和で消える。$\delta$ が整数になるとこの級数が途中で切れ、同じ下界を使えない。
+\sect{誤差を一括せず移動した位置ごとに抑える}
+$\beta_M=\max(2,M-1)$ とすると、正の規格化因子を入れた主項に対する誤差の比は
+\[
+ \le \ee^{u^2+13u+20}\!
+ \sum_{M=1}^m 2^M\binom{m-1}{M-1}\binom{m+M}{M}\beta_M^{-d}<1.
+\]
+$M\ge m/4$ では二項係数と $2^M$ の積の対数を最大化すると $\kappa m$ が得られる。小さい $M$ には別の端点評価を使う。
+\src{\sref{localized.md}{全証明・整数倍を除く理由}　／　\sref{localized.txt}{検算}　／　\linkto{rectangleperiods/specialization/sublinear.md}{既稿の $96m/\log m$ の評価}}
+
+\pg{05}{奇素数の検査}{付値を一桁先まで決める}
+$a=2A+1,\ b=2B+1,\ C=A+1,\ n=m-1$ とし
+\[
+ \rho=Cn+B,\qquad c_m=\frac{\LL}{4^n n!}.
+\]
+奇素数 $p$ を選び $2A=k(p-1)$ と仮定する。$u=\nu_p(\rho)$ として
+\[
+ m=pM+j,\quad 2B-1=q(p-1)+r_0,\quad 0\le j<p,\quad 0\le r_0<p-1 .
+\]
+\boldj{定理 3}\quad $m\le p^{u+1}$ なら $c_m$ は $p$ 進整数で、
+\[
+ \boxed{\quad c_m\equiv(-A)^n
+         \left\{\begin{matrix}j+r_0\\ j\end{matrix}\right\}
+         \binom{kn+M+q}{M}\pmod p.\quad}
+\]
+波括弧は第二種スターリング数。したがって $p\nmid A$ で、この小さな分割数が非零であり、$M$ と $kn+q$ を $p$ 進表示で加えたとき繰り上がらなければ、$\nu_p(\LL)=\nu_p(n!)$ となる。
+\sect{なぜ条件を $p^u$ から $p^{u+1}$ に広げられるか}
+既稿の左固有ベクトルを単位三角変換して $\gamma$ とすると、
+\[
+ \gamma_m=1,\qquad(m-i)\gamma_i=\rho\sum_{l>i}\gamma_l K_{li}.
+\]
+作用素の標数 $p$ での形は $Kg=-U^{pk}[xg]_0$。$U=1-AxU^{pk+1}$、
+$[\,]_0$ は次数が $p$ の倍数の項だけを取る。従って $K_{li}$ は
+$i\equiv-1,\ l\equiv0$ でしか残らない。
+$u\ge1$ なら $\nu_p(m-i)\le u$。等号になる場合は $m\equiv i$ なので
+$K_{mi}$ が消える。上から帰納すると $i<m$ の全てで $\gamma_i$ が消える。
+$u=0$ の末端 $m=p$ は入力側の消滅を別に確かめる。
+\src{\sref{odd.md}{行検査の証明・端点の処理}　／　\linkto{rectangleperiods/rows/odd_extension.md}{前稿の任意の末尾重みへの拡張}。階乗で割ってから還元する。法 $p$ の階乗を直接逆転しない。}
+
+\pg{06}{奇素数の検査}{11 進で固定対の無限族を読む}
+$v\ge0$ は整数とし、$(a,b)=(31+80v,\,5+10v)$ とする。
+\[
+ D=2s+\epsilon\ge1,\quad \epsilon\in\{0,1\},\quad P=11^D,\quad R=1+2\epsilon,
+\qquad m=1+\frac{RP-1}{8}+lP
+\]
+とおく。$0\le l\le10$ とすれば $\rho=(2+5v)(R+8l)P$ となり前頁の範囲に入る。
+\[
+ \boxed{\ \nu_{11}(\LL)=\nu_{11}((m-1)!)
+   \quad\Longleftrightarrow\quad
+   v\not\equiv1\pmod{11}\ \ \text{かつ}\ \ l\le6+3\epsilon.\ }
+\]
+\begin{center}
+\begin{tikzpicture}[x=.87cm,y=.75cm]
+\foreach \x in {0,...,10}{\node at (\x,.78) {$\x$};}
+\node[anchor=east] at (-.6,.78) {$l$};
+\foreach \y/\s/\m in {0/{偶数}/6,-1/{奇数}/9}{
+\node[anchor=east] at (-.6,\y) {$D$ が\s};
+\foreach \x in {0,...,10}{\ifnum\x>\m \draw[thin] (\x,\y) circle (2.75pt);\else \fill (\x,\y) circle (2.85pt);\fi}}
+\end{tikzpicture}
+\capj{2}{$v\not\equiv1$ の場合。黒丸では付値が確定し、白丸では階乗の付値より大きい。}
+\end{center}
+\sect{桁の寄与を掛け合わせる}
+$11$ で割った余りは $j=5,\ r_0=3$。分割数は $\left\{\begin{smallmatrix}8\\5\end{smallmatrix}\right\}=1050\equiv5$。
+$(RP-1)/8$ の下位桁は $4,1,4,1,\ldots$ と交互に現れる。ルーカスの定理を使えば
+\[
+ c_m\equiv(-A)^n\cdot5\cdot2^s4^{s+\epsilon-1}
+                   \binom{4R+l}{l}\pmod{11}.
+\]
+特に $v=l=0$ とすれば、対 $(31,5)$ を固定して深さ $5,16,500,1831,60395,\ldots$ で非消滅が従う。
+\sect{元の対には何が残るか}
+$(3,5)$ で $p-1\mid a-1$ となる奇素数は $3$ だけである。この例の $11$ 進の桁列を移すことはできない。剰余が零でも整数の零は結論できない。
+\src{\sref{odd.md}{桁の全分類}　／　\sref{odd.py}{整数漸化式と作用素の検算}　／　\sref{odd.txt}{出力}}
+
+\pg{07}{順序の情報}{全ての異なる奇数対を検出する}
+非可換変数 $X,Y$ を使い、添字の大きい順に掛ける。
+\[
+ C_m^{(a,b)}=[X^{m-1}Y]\log\prod_{j=\infty,\ldots,1}
+                         \exp(X/j^a+Y/j^b).
+\]
+有限積の各係数を取り、絶対収束を使って極限を取る。同じ添字をまとめた多重ゼータ値の式をモチーフ版に持ち上げる。
+\sect{定理 4　異なる末尾を同時に扱う}
+$m\ge3$、全ての異なる奇数 $a,b\ge3$ を対象とする。各組ごとに
+\[
+ C_m^{(a,b),\mf m}\qquad\text{または}\qquad
+ \zeta^{\mf m}(\underbrace{a,\ldots,a}_{m-1},b)
+\]
+のどちらか一個を選ぶ。これらは積と低い深さを除いた各重み・深さの空間で一次独立である。全てを合わせても単一のモチーフ版ゼータ値が生成する体上で代数的独立になる。
+\sect{最高深さの列が一致する理由}
+$\log(1+Z)$ の二次以上の項は正重みの積になる。一次項のうち一つの指数関数から複数の文字を選べば、異なる添字数が減り、深さが下がる。残るのは
+\[
+ \sum_{n_1>\cdots>n_m\ge1}
+ \frac1{n_1^a\cdots n_{m-1}^a n_m^b}.
+\]
+これが二つの選択肢の共通の列である。さらに $Z_i=\zeta^{\mf m}(\{a\}^{r-i},b,\{a\}^i)$ とおく。$\zeta^{\mf m}(a)$ との調和積で挿入位置を数えると、同じ商で $(r-i)Z_i+(i+1)Z_{i+1}=0$。従って
+\[
+ \sum_i v_i Z_i=(-1)^r(\Delta^r v)_0 Z_0 .
+\]
+位置の $r$ 階差分の非消滅が必要十分条件になる。
+\sect{深さ 2 を除く理由}
+$C_2^{(a,b)}=\big(\zeta(a,b)-\zeta(b,a)\big)/2$ であり、$a,b$ を交換すると符号が逆になる。従って、両方向を同時に採る主張は深さ 2 では偽である。実数への移行は 11 頁で外部入力を分けて行う。
+\src{\sref{dual.md}{全順序対の定理}　／　\sref{ordered.md}{元の反復括弧での検査}　／　\href{https://arxiv.org/abs/1301.3053}{Brown の深さ次数付き構成}}
+
+\pg{08}{順序の情報}{重み 3 の切断を二つの位置に置く}
+重みを $w$ に固定し、$D=w-m$、$s_i=\sg_{i+1}$ とする。正の偶数
+$d$ で $e=D-rd\ge2,\ e\ne d$ となるものを昇順に並べる。$q=e+d-2$ として
+\[
+ \begin{split}
+ A_d&=[s_2,\ad_{s_d}^{r-1}s_q],\qquad
+ B_d=\ad_{s_d}^{r-1}[s_2,s_q],\\
+ F_2&=A_2,\qquad F_d=A_d-B_d\quad(d>2).
+ \end{split}
+\]
+元の一つの反復括弧で全てを測る条件を緩め、各列を区別する検査を設計した。
+\sect{上三角部分が消える理由}
+対象の指数を逆順に $(E,j,\ldots,j)$ と書く。切断 $u$ のたびに先頭は
+$E+j-u$ となり、係数は $\binom uj-\binom uE+\one_{u=E}$。先頭が零になるときは係数が零。$j>2$ なら最後以外の切断 $2$ は寄与しない。
+$A_d-B_d$ では末尾が $(q,2)$ の項も相殺される。
+残る末尾 $(d,2)$ の直前は $(d+2-j,j)$ でなければならない。$j>d$ だと先頭が正にならない。$d=2$ も余分の切断 $2$ があるため同じ結論になる。
+\sect{対角は消えない}
+$X=1-\binom de,\ Y=1-\binom d2$ と書く。対角は
+\[
+ P_{22}=1-\binom e2,\qquad
+ P_{dd}=\left(\binom qd-\binom qe\right)
+         \bigl(X^{r-1}-(X-Y)^{r-1}\bigr)\quad(d>2).
+\]
+$e>d$ なら $X=1,\ X-Y>1$、$e<d$ なら $X\le Y<0$。どちらでも二つの絶対値は異なる。二項係数の対称性と単峰性から最初の因子も非零。
+モチーフ版多重ゼータ代数の多項式構造により、積を除いた空間での独立性を生成元の独立性に移せる。
+\src{\sref{dual.md}{切断式の証明}　／　\sref{dual.py}{切断の直接計算}　／　\sref{dual.txt}{対角 2202 件、上三角 6741 件}。元の検査行列の全行列式が非零であるとは主張しない。}
+
+\pg{09}{複数の観測量}{追加の検査は最少で何個必要か}
+例えば深さ 3、重み 23 で前頁の行列を計算する。列は
+$(3,17),(5,13),(7,9),(9,5)$ の 4 組。検査結果は
+\[
+ \begin{pmatrix}
+ -119&0&0&0\\
+ 455&-4550&0&0\\
+ 924&0&-6006&0\\
+ 1215&8820&-6930&4455
+ \end{pmatrix}.
+\]
+同じ重みで、末尾の小さい向きも区別できる。次にスピンの混合モーメントで、等重みから失ったランクを回復する。
+\sect{任意の $m\ge3$ と $n\ge1$ での構成}
+$k=\lfloor m/2\rfloor,\ u=\lceil m/2\rceil,\ S=4\cdot 2^{\nu_2(k)}$ とし
+\[
+ p_j=S(n-1)+2+4j,\quad q_j=D-rp_j,\quad H_j=\ad_{\sg_{p_j+1}}^r\sg_{q_j+1}
+\]
+とおく。$0\le j<n$、$D>mp_{n-1}$、$2^{\max(2,\lfloor\log_2m\rfloor)}\mid D+2r$ とする。$h=D+2m$ とし、既稿の射影を使う。
+\[
+ Q_j(t)=\frac{\Pi_{H_j}\E(tX_1+X_2+\cdots+X_{m+1})^h}{h!},
+ \quad N_m=2^{2m-1}(h-2)m!.
+\]
+各行を $Q_j(1)$ と $[t^{u+Si}]Q_j\ (1\le i<n)$ で作り、全成分を $N_m$ で割った行列を $A$ とすると
+\[
+ \boxed{\ \nu_2(\det A)=m-1-\nu_2(m).\ }
+\]
+第 1 列の共通の二のべきを除くと、法 2 で行は $B(t)U(t)^j$ の指定次数の係数になる。$B(0)=1,\ \ord_t(U-1)=S$ なので前進差分で対角が全て 1。等重み以外に必要な $n-1$ 個は次元からも最小である。
+\src{\sref{spinbasis.md}{対象となる族・点評価への置換}　／　\sref{spinbasis.txt}{490 個の二進行列}。任意の既存の $n$ 元についての主張ではない。}
+
+\pg{10}{曲線の周期}{一つの閉路から多重ゼータ値を復元する}
+多重ゼータ積分の端点 $0,1$ は特異点である。外部の近似定理が許す通常の経路に移すため、基点を $1/2$ に置く。$0$ を正に一周する正方形を一つ使えばよい。
+\begin{center}
+\begin{tikzpicture}[x=3.25cm,y=3.25cm]
+\draw[gray,->](-.77,0)--(1.75,0)node[right]{$\Re z$};
+\draw[gray,->](0,-.62)--(0,.67);
+\draw[heavy] (.5,0)--(.5,.5)--(-.5,.5)--(-.5,-.5)--(.5,-.5)--cycle;
+\draw[arr] (.35,.5)--(-.23,.5);
+\draw[gray,dashed] (.5,.5)--(1.5,.5)--(1.5,-.5)--(.5,-.5);
+\foreach \x/\v in {0/0,1/1}{\draw[fill=white] (\x,0) circle (2pt) node[below right]{$\v$};}
+\fill (.5,0) circle (1.9pt) node[above right]{$1/2$};
+\node[anchor=west] at (1.76,.28){実線を計算};
+\node[anchor=west] at (1.76,-.21){破線は $z\mapsto1-z$};
+\end{tikzpicture}
+\capj{3}{正方形に端点は乗らない。二つ目の輸送は、微分形式の文字を交換して復元する。}
+\end{center}
+文字 $e_0,e_1$ に形式 $\dd z/z,\ \dd z/(z-1)$ を対応させる。閉路の輸送を $M$ とすると
+\[
+ D=\frac{\log M}{M_{e_0}}=g_0 e_0g_0^{-1},\qquad M_{e_0}=2\pi i .
+\]
+$g_0$ は 0 で規格化した解の基点での値。$Dg=g e_0$ を、定数 1、正の長さの純粋な $e_0$ 語が 0 という条件で解く。$ve_0$ の係数を比べると、先頭の $e_0$ を後方へ送る項と、短い語だけが残る。
+\[
+ \iota(g)^{-1}g=(1/2)^{e_1}\,(g_1^{-1}g_0)\,(1/2)^{-e_0}.
+\]
+収束語では両端の因子の寄与が消える。従って、重み $w$ の復元には同一閉路で長さ $w+1$ まであればよい。$\pi$ や $\log 2$ を別途入力する必要もない。
+\src{\sref{onepath.md}{一閉路の証明}　／　\sref{onepath.txt}{2111 語の区間計算}　／　\sref{onepath.py}{再現コード}。添字が降順の和を用いる。}
+
+\pg{11}{数値への移行}{OpenAI の結果が必要なのはどこか}
+\sect{モチーフから数値への入力 H}
+OpenAI の公開稿と対応する定理文から、空語を含み重みをまたぐ数値 Hoffman 語の $\overline{\mathbb Q}$ 上の一次独立性を入力 H とする。Brown のモチーフ版基底を経由すると、7 頁の多項式関係の検査を実数に移せる。
+\sect{近似の指数への入力 S}
+曲線周期の体に実係数を持つ部分空間定理を S とする。10 頁の閉路から、対象の数値がこの体に属することが分かる。実無理数 $\xi$ に対し
+\[
+       |q|\,|q\xi-p|\le \|(q,p)\|^{-\epsilon}
+\]
+を満たす整数組は、有限個の真の有理部分空間に入る。近似のよい組では $\|(q,p)\|$ と $q$ は定数倍の範囲で一致し、各直線にある既約分数は一個以下。ディリクレの下界と合わせれば無理数度は 2。
+\sect{これで何が言えるか}
+H と S を採用すると、7 頁で選んだ数値の有限個について、基礎体
+$\overline{\mathbb Q}(\pi,\zeta(3),\zeta(5),\ldots)$ の実部分に係数を持つ非定数有理関数は超越数で、無理数度は 2。例えば深さ 3 では、重み $(3,5)$ の三つの位置の寄与は $(1,-2,1)$ の比。$\zeta(5,3,3)$ を $\zeta(3,3,5)$ の代わりに採用できる。
+\begin{center}\small\begin{tabular}{lr}\toprule
+閉路積分で照合した数値 & 先頭の桁\\\midrule
+$\zeta(5,3)$ & $0.0377076729848475440\ldots$\\
+$\zeta(5,3,3)$ & $0.0007892098017131954\ldots$\\
+$\zeta(8,2,1,1)$ & $0.0000013259254565995\ldots$\\\bottomrule
+\end{tabular}\end{center}
+S の有限素点の係数は代数的である。未知の二進根 $\alpha$ をそこに代入して $\alpha$ が正整数でないと結論することはできない。
+\src{\linkto{crossings/periods.md}{H・S の正確な入力と公開 Lean 文書}　／　\sref{dual.md}{適用の範囲}。外部結果を用いる帰結。ここでの系は Lean で検証していない。}
+
+\pg{12}{楕円曲線と磁化}{二つの 1728 と三次式を同じ格子で読む}
+ここから $t$ は格子の変数。$Y_j=y(jt)/t$ とする。$0,Y_1,Y_2,\infty$ が分岐点であり、左右の標識を区別して
+\[
+ d=1-2Y_1/Y_2,\quad \lambda_\pm=(1\pm d)/2,\quad
+ J=64\frac{(3+d^2)^3}{(1-d^2)^2}.
+\]
+$J$ は標識に依存しない。$y(1-y)=t$ より
+\[
+ d=\frac{\sqrt{1-4t}-\sqrt{1-8t}}{1+\sqrt{1-4t}},\qquad
+ t=\frac{d(1-d^2)}{(1+2d-d^2)^2}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[arr] (-.5,0)--(13,0)node[right]{$d$};
+\foreach \x/\v/\u/\w in {0/{0}/{0}/{1728},8.33/{1/3}/{6/49}/{21952/9},10.36/{\sqrt2-1}/{1/8}/{2432+384\sqrt2}}{
+\fill (\x,0) circle (2.1pt);
+\node[above] at (\x,.14) {$\v$};
+\node[below] at (\x,-.1) {$t=\u$};}
+\node[below] at (0,-.82) {虚数乗法};
+\node[below] at (8.33,-.82) {$R(X)$};
+\node[below] at (10.58,-.82) {格子の分岐};
+\end{tikzpicture}
+\capj{4}{横軸は $d$。右端は格子の変数の分岐であり、楕円曲線は非特異。}
+\end{center}
+\sect{格子の展開と曲線の展開}
+一般に $f=t+\alpha t^2+\beta t^3+\cdots$ として同じ構成をすれば、既稿より
+\[
+ \ell_3=576(\alpha^2+\beta)
+      =\frac{J''(0)}6-576[t^3]f^{-1}(t).
+\]
+$\alpha=1,\ f^{-1}=t-t^2$ なら $\ell_3=J(0)=1728$。$J(0)$ だけで
+$\ell_3$ は決まらない。規格化を固定するのはこのためである。
+\sect{三次式 $R(X)=(X-1)(X-3)(X-4)$}
+$t=6/49$ で $Y_1=7/6,\ Y_2=7/2$。$X=4-6Y/7$ とすると
+\[
+ R(X)=(-6/7)^3\,Y(Y-7/6)(Y-7/2).
+\]
+この負の因子は実数上で曲線のねじれを与える。ここでは分岐点の変換を明示した。
+\src{\linkto{tenth/bridge.md}{1728 の元の証明}　／　\sref{curve.md}{標識の経路}。既稿改訂版の $(5,7)$ の値は $L_3=263808,\ K=63360$。\linkto{rectangleperiods/elliptic/jdigits.md}{数表の監査}}
+
+\pg{13}{楕円曲線と磁化}{物理の時間と格子の変数を分ける}
+集団スピンの古典極限で、初期条件を全上向き、横磁場を $\Gamma$ とする。$x=4\Gamma^2\in(0,1)$ とすれば磁化の運動は
+\[
+ (\partial_\tau m_z)^2=(1-m_z^2)(m_z^2-1+x).
+\]
+$\tau$ が無次元の時間である。片道で $m_z=\sqrt{1-x\sin^2\theta}$ とおくと
+\[
+ T(\Gamma)=2K(x),\qquad
+ K(x)=\int_0^{\pi/2}\frac{\dd\theta}{\sqrt{1-x\sin^2\theta}} .
+\]
+ここで $x$ は楕円積分の母数で、法は $\sqrt{x}$。$P_\pm=K(\lambda_\pm)$ とすれば、
+磁場 $\sqrt{\lambda_\pm}/2$ に対する往復の周期が $2P_\pm$ となる。
+\sect{同じ不変量に二つの実周期がある}
+$t=6/49$ では $\lambda_+=2/3,\ \lambda_-=1/3$。前者では $\Gamma=1/\sqrt6$ と
+$X=4-3m_z^2$ により $(\partial_\tau X)^2=4R(X)/3$ を得る。後者は
+$\Gamma=1/(2\sqrt3)$ で、周期は異なる。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[box,text width=2.6cm] (t) at (0,0) {格子の指定\\ $t=6/49$};
+\node[box,text width=2.5cm] (p) at (4.5,.81) {$\lambda_+=2/3$};
+\node[box,text width=2.5cm] (m) at (4.5,-.81) {$\lambda_-=1/3$};
+\node[box,text width=3.2cm] (a) at (9.35,.81) {$2K(2/3)$};
+\node[box,text width=3.2cm] (b) at (9.35,-.81) {$2K(1/3)$};
+\draw[arr] (t)--(p);\draw[arr] (t)--(m);\draw[arr] (p)--(a);\draw[arr] (m)--(b);
+\end{tikzpicture}
+\capj{5}{磁場を決めて各軌道を別に測る。格子に沿って磁場が時間変化する計算ではない。}
+\end{center}
+\sect{左右を交換する厳密な変換}
+$1/t-4=(1+d^2)^2/(d(1-d^2))$ が $d$ の奇関数なので
+\[
+ d\left(\frac{t}{8t-1}\right)=-d(t),\qquad
+ P_+\left(\frac{t}{8t-1}\right)=P_-(t).
+\]
+これは平均場模型の等式である。有限スピンのトンネル分裂のエネルギーとは観測する量が違う。
+\src{\linkto{ninth/ising.md}{平均場模型と時間の単位}　／　\sref{curve.md}{左右反射と偶数深さの再構成}　／　\href{https://dlmf.nist.gov/19.2}{DLMF の母数と法}}
+
+\pg{14}{周期の算術}{有限階の全係数と極限で何が変わるか}
+$a_{\pm,n}=[t^n]P_\pm(t)$、$\Omega=K(1/2)$、$\Psi=\pi/(4\Omega)$ とおく。
+$F(u)=K((1+u)/2)$ の微分方程式は
+\[
+ (1-u^2)F''-2uF'-F/4=0,\qquad
+ F_{j+2}=\frac{(j+1/2)^2}{(j+1)(j+2)}F_j .
+\]
+従って有限階では $a_{\pm,n}=A_n\Omega\pm B_n\Psi$。$A_n,B_n$ は非負有理数で $n\ge2$ なら共に正。ところが $x_*=1/\sqrt2$ とすれば
+\[
+ \lim_{n\to\infty}-\frac{a_{-,n}}{a_{+,n}}
+      =\frac{K'(1-x_*)}{K'(x_*)}=0.382402086609\ldots .
+\]
+$t=1/8$ で $\lambda_\pm$ の平方根項の大きさが等しく、符号が逆であることから従う。
+\sect{極限で到達する曲線には虚数乗法がない}
+$j(x_*)=2432+384\sqrt2$ は代数的整数なので、分母だけの判定では足りない。17 の上の二通りの還元は $x_*=3,14$。フロベニウスの跡は $-6,2$、判別式は $-32,-64$。通常還元で得られる二次体が異なるため、元の曲線に虚数乗法はない。
+\sect{外部入力 O を用いた帰結}
+$\mathcal Z$ を全ての通常の多重ゼータ値と代数的数が生成する体とする。
+$x=(p+1)/(2p)$（$p$ は奇素数）と $3/4,x_*$ から相異なる $s$ 点を取る。
+OpenAI 公開稿の周期軌道定理 O を適用すると、$\mathcal Z$ に $\Omega$ と各点の
+$K(x),K(1-x),K'(x),K'(1-x)$ を加えた体の超越次数は $1+3s$。
+各点にルジャンドル関係が一つある。特に上の極限は、全ての有限階の係数と多重ゼータ値が生成する体上で超越的となる。入力 S も加えると無理数度は 2。
+\src{\sref{edge.md}{極限と一次補正}　／　\sref{orbit.md}{O の定理文・非同種性と軌道の証明}　／　\sref{jets.txt}{検算}。数値周期への主張は記載した外部入力を採用した場合。}
+
+\pg{15}{復元のための観測}{七進で失う一桁を分岐点の移動で回復}
+一般の格子 $f(t)=tF(t)$、$F(t)=1+\sum_{i\ge1}A_i t^i$ を考える。既稿では
+$f(t)$ と $f(2t)$ を比べた。ここでは第 3 の点を $f(ct^2)$ に移す。
+\[
+ \lambda=\frac{f(ct^2)}{f(t)}=ctG(t),\qquad G=\frac{F(ct^2)}{F(t)}.
+\]
+$t\to0$ で $\lambda\to0$。ここでの $j$ は極を持つ。前頁までの $j=1728$ での展開と区別する。
+\sect{定理 5　整数上で可逆な周期係数}
+$c=16$ とおく。平均場で $\Gamma=\sqrt\lambda/2$ とした周期 $T=2K(\lambda)$ を使い、
+\[
+ P_f(t)=\frac{T/\pi-1}{4t}=\sum_{k\ge1}
+       \left(\frac{\binom{2k}k}{2}\right)^2 t^{k-1}G(t)^k .
+\]
+$P_n=[t^n]P_f$ とする。$k=1$ の項の $t^n$ 係数のうち新しく現れる項が $-A_n$。
+$k\ge2$ では $A_n$ は現れない。従って
+\[
+ \boxed{\ P_n=-A_n+\mathbb Z[A_1,\ldots,A_{n-1}]\text{ の元}\quad(n\ge1).\ }
+\]
+一段ずつ引き戻せば、任意の法で全ての $A_n$ を復元できる。一般の $c$ で
+$(T/\pi-1)/(ct/4)$ の一次係数は $9c/16-A_1$。全格子で整数係数を保証する最小の正整数 $c$ は 16 である。
+\sect{元の二次格子に代入する}
+$P_n$ は $1,8,97,1186,15673,211043,\ldots$。$A_1=1$ のとき
+\[
+ \ell_3=576(100-P_2),\qquad
+ \ell_m=\frac{12(3m-4)((m-1)!)^2(m+1)!}{m}P_{m-2}+\cdots
+ \quad(m\ge5).
+\]
+省略項はそれ以前の係数の整数多項式で符号は混在する。磁場を決める式自体に $f$ が入るため、未知の系を固定した実験から同定したわけではない。
+\src{\sref{moving.md}{両方向の整数変換}　／　\sref{moving.txt}{法を動かした 520 件の往復検算}　／　\href{https://dlmf.nist.gov/19.5.E1}{完全楕円積分の展開}}
+
+\pg{16}{復元のための観測}{楕円曲線の不変量だけを記録する場合}
+$c=2$ を選ぶ。$V=1/G,\ W=V-t$ として
+\[
+ \begin{aligned}
+ \mathcal J_f&=\frac{t^2}{64}j(\lambda)=
+       \frac{(W^2+3t^2)^3}{(W^2-t^2)^2}\\
+ &=W^2+11t^2+\frac{48t^4}{W^2-t^2}+\frac{64t^6}{(W^2-t^2)^2}.
+ \end{aligned}
+\]
+$K_i=[t^i]\mathcal J_f$ はこの頁だけの記号で楕円積分とは区別する。
+\sect{定理 6　階乗を掛けた座標での逆変換}
+$i\ge1$ に対し $U_i=i!A_i,\ X_i=i!K_i/2$ とおく。$X_i$ は $U_i$ にそれ以前の $U_j$ の整数多項式を加えたもの。従って任意の法で多項式の逆が存在する。
+\[
+ i![t^i](AB)=\sum_{k=0}^i\binom ik
+           (k![t^k]A)((i-k)![t^{i-k}]B).
+\]
+この式で $W^2$ の係数を見ると、対称な二項は二度現れ、中央でも $\binom{2k}k$ が偶数。そのため二で割ったあとも整数性が残る。
+\sect{前稿の七進の例}
+$f=t+t^2+Bt^3+Ct^4+\cdots$ なら
+\[
+ K_2=7+2B,\quad K_3=2C-4,\quad P_2=99-B,\quad P_3=1223-16B-C.
+\]
+旧観測で区別できなかった $f$ と $f(t)\cdot(1+7^{q-1}t^3)$ を比較する。後者は級数の積を表す。差は $\Delta K_3=2\cdot7^{q-1}$、$\Delta P_3=-7^{q-1}$ で、どちらも法 $7^q$ で非零。
+\sect{一つの法について必要な長さ}
+$N(M)=\min\{N\ge2:M\mid N!/2\}$ とすると、整数格子では $i\ge N(M)$ の $X_i$ は法 $M$ で消える。このため $i<N(M)$ の情報があれば全深さの値を法 $M$ で復元できる。整数の零を一様に決める法は得ていない。
+\src{\sref{moving.md}{分母の処理と必要な桁数}　／　\linkto{rectangleperiods/elliptic/recovery.md}{前稿の固定倍率での例}}
+
+\pg{17}{周期係数の正値性}{正測度が存在する境界を決める}
+ここでは再び $y-y^2=t$。実数 $c>0$ で
+\[
+ \sum_{n\ge0}p_n(c)t^n
+   =\frac{2K(y(ct^2)/y(t))/\pi-1}{ct/4}.
+\]
+\boldj{定理 7}\quad $p_n(c)$ が実直線上の正測度のモーメント列であるための必要十分条件は $c\ge4$。このとき確率測度は一意で、台は $[-2\sqrt c,c]$ に一致する。
+\sect{コーシー変換で確認する}
+独立な二つのアークサイン分布 $B_1,B_2$ を $(0,1)$ 上にとる。
+$S=cB_1B_2$ の分布に $4S/c$ を掛けて確率測度 $\sg$ を作ると
+\[
+ \begin{aligned}
+ \sum_{n\ge0}\frac{p_n(c)}{z^{n+1}}
+ &=\int_0^c\frac{\dd\sg(s)}{U(z)-s},\\
+ U(z)&=\frac{(z-\sqrt{z(z-4)})(z+\sqrt{z^2-4c})}4 .
+ \end{aligned}
+\]
+二つの平方根は無限遠で $z$ に漸近する枝。$c\ge4$ なら二つ目の切断が一つ目を含む。$0<x<4$ では
+\[
+ \Im U(x+i0)=\frac x4\left(\sqrt{4c-x^2}-\sqrt{x(4-x)}\right)>0.
+\]
+この境界値から $U$ が上半平面を保つことが従う。逆に $c<4$ なら $4$ のすぐ左で $\Im U<0$ となり、正測度のコーシー変換に反する。
+\sect{整数観測の $c=16$ で分かること}
+$c\ge16$ では全係数が正で、連続する係数比は $9c/16-1$ から $c$ に狭義単調増加する。台に負の部分もあるため、奇数次の対数凸性には追加の評価が要る。実際 $c=16$ で $(p_{i+j+1})_{0\le i,j<3}$ の行列式は $-10587359$。全てのずらした行列が正定値になるわけではない。
+\src{\sref{period_law.md}{正測度と端点、奇数次の証明}　／　\sref{period_law.py}{有理係数の多項式証明書}　／　\sref{period_law.txt}{結果}}
+
+\pg{18}{周期係数の二進桁}{ハミング重みで読める部分}
+$P_n=p_n(16)$、$a_M=P_{M-1}$ と書き、$s_2(M)$ を二進展開中の 1 の数とする。
+\[
+ \boxed{\quad a_M\text{ は奇数}\quad\Longleftrightarrow\quad
+       M=1\quad\text{または}\quad s_2(M)=2.\quad}
+\]
+例えば $M=1,3,5,6,9,10,12,\ldots$。$a_2=8$ で、$j\ge2$ のとき
+$\nu_2(a_{2^j})=1$ となる。
+\sect{下界に達するかを桁の論理積で判定する}
+全ての $M$ で $\nu_2(a_M)\ge s_2(M)-2$。等号は
+\[
+ 1\le k\le M/2,\qquad k\mathbin{\&}M=k,\qquad
+ (2(M-2k))\mathbin{\&}(k-1)=0
+\]
+を満たす $k$ の個数が奇数のとき、かつそのときに限る。記号 $\&$ は各桁での論理積である。$h_l$ を $1\le M<2^l$ での等号の個数とすると
+\[
+ \sum_{l\ge0}h_l z^l=\frac{z^2(1+z^2+z^3)}
+                  {(1-z)(1-2z+z^3-z^4-z^5)}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=1cm]
+\draw[->] (.7,0)--(13,0)node[right]{$l$};
+\foreach \x/\v in {1/0,2/1,3/3,4/8,5/18,6/37,7/73,8/142,9/276,10/537,11/1045,12/2032}{
+\pgfmathsetmacro\hoog{5*\v/(2^\x)}
+\fill[black!72](\x-.26,0)rectangle(\x+.26,\hoog);
+\node[below] at (\x,0){\scriptsize $\x$};
+}
+\draw[thin,dashed](.7,2.5)--(12.64,2.5);
+\node[anchor=east] at (.7,2.5){\small $1/2$};
+\end{tikzpicture}
+\capj{6}{下界に達する割合 $h_l/2^l$。$l=12$ で 2032 件。奇数となる 67 件とは異なる。}
+\end{center}
+直接計算は $M=4096$ まで。母関数は桁を下から読む有限状態の更新式で証明する。これらは周期係数の情報であり、符号の異なる項を足した後の $L_m$ の付値ではない。
+\src{\sref{period_bits.md}{桁判定と母関数の証明}　／　\sref{period_bits.py}{状態生成と検算}　／　\sref{period_bits.txt}{各長さの個数}}
+
+\pg{19}{規格化の独立検算}{復元した整数から円周率の逆数へ}
+$H(x)=2K(x)/\pi,\ x(t)=y(16t^2)/y(t)$ とおく。
+\[
+ H(x(t))^2=(1+4tP(t))^2=\sum_{n\ge0}D_n t^n,\qquad
+ D_0=1,\quad0<D_n\le16^{n-1}(n+7)\quad(n\ge1).
+\]
+深さ $3,5,6,\ldots,11$ の八つの $L_m$ から、15 頁の三角変換を逆に使う。具体的には最後の未知係数を零とした削除式との差を取る。これにより $y/t$ の係数 $1,1,2,5,\ldots,4862$、次いで $D_0$ から $D_{10}$ を得る。
+\sect{古典的なランデン変換と組み合わせる}
+$x_0=x$ として $s_j=\sqrt{1-x_j}$ とおくと
+\[
+ x_{j+1}=\left(\frac{1-s_j}{1+s_j}\right)^2,\qquad
+ A_r=\prod_{j<r}\frac2{1+s_j},\qquad H(x)=A_rH(x_r).
+\]
+$x(t_r)=x_r$ となる原点近くの $t_r$ を取る。ルジャンドルの関係式から
+$\frac14(H^2)'(1/2)=1/\pi$。上の恒等式を初期値 $x$ で微分し、$x=1/2$ とすれば
+\[
+ \boxed{\quad
+ \frac1\pi=\sum_{n\ge0}D_n\left(\frac{A_r A_r'}2
+               +\frac{A_r^2 x_r'}{4x'(t_r)}\frac n{t_r}\right)t_r^n .\quad}
+\]
+全ての重みは代数的。$z=16t_r<1$ で、上の係数評価から尾を幾何級数とその微分で抑えられる。
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+ランデン変換の回数 $r$ &1&2&3&4\\\midrule
+$D_{10}$ までで保証した小数桁数 &13&42&103&223\\\bottomrule
+\end{tabular}\end{center}
+計算は分母 $2^{1250}$ の区間で行った。変換自体が急速に収束し、$r$ を増やすと $D_0$ の項だけでも極限に近づく。八つの整数が 223 桁を単独で符号化したという意味はない。
+\src{\sref{reciprocal.md}{級数と剰余の証明}　／　\sref{reciprocal.py}{円周率を入力しない計算}　／　\sref{reciprocal.txt}{独立照合}　／　\href{https://dlmf.nist.gov/19.8.E12}{DLMF 19.8.12}}
+
+\pg{20}{元の予想へ}{完全相殺にはどの値が必要か}
+ここでは 12 頁の固定倍率の $J$ に戻る。整数格子 $y=tF$ と $J_i=[t^i]J$ に対し
+\[
+ \mathcal M(x^n)=\frac{J_{n+2}-4J_{n+1}}{5184},\qquad
+ c_n=\mathcal M\left(T_n\left(\frac{x-4}4\right)\right)
+\]
+とおく。$T_n$ は第一種チェビシェフ多項式。この頁で $c_n$ はフーリエ係数を表す。
+\sect{定理 8　格子の逆定理}
+$\mathcal M$ が区間 $[0,8]$ の確率測度による期待値であることと $y-y^2=t$ は同値。実際、正方向は $J$ の切断の境界値から従う。逆方向では $\mathcal M(1)=1$ から $F_1=\pm1$。$F_{n+1}$ を $k$ 増やすと
+\[
+       \Delta c_n=F_1(2-2^{-n})k\qquad(n\ge1)
+\]
+なので、正の向きでは最初のずれが $|c_n|\le1$ を破る。負の向きでは二つの二乗多項式の検査が矛盾を与える。係数の整数性が必要である。
+\sect{零点の候補を、一個の実数として表す}
+$m\ge5,\ n=m-3$ とする。元の格子の $F_n$ までを固定し、次だけ実数で変える。
+\[
+ \Delta\ell_m=-H_m\,\Delta c_n,\qquad
+ H_m=\frac{6(3m-4)((m-1)!)^2(m+1)!}{m(1-2^{2-m})}.
+\]
+相殺に必要な値は $c_n^*=c_n+L_m/H_m$。未知係数を仮に零としても同じ値を得る。$|c_n^*|>1$ を示せば、この区間の正測度では相殺できない。
+\[
+ c_2^*=559/99,\quad c_3^*=1321/350,\quad
+ \min_{5\le m\le160}|c_{m-3}^*|=1321/350>1 .
+\]
+\boldj{残る問題}\quad この不等式を全深さに広げられるか。逆定理だけでは解けない。正測度の存在が格子を一つに絞った後も、その格子での符号付き和を抑える必要がある。
+\src{\sref{corridor.md}{逆定理・相殺条件・整数性を外した反例}　／　\sref{corridor.txt}{有理数の検査結果}　／　\sref{README.md}{全プログラムへの案内}}
+\end{document}

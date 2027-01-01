@@ -1,0 +1,19 @@
+p=17 traces: lambda=3,14,12,5: -6 2 6 2
+200 rational lattice specializations PASS
+J and period reflection coefficients through 160 PASS
+Interval inequalities: 25440 and two families of shifted minors PASS
+m 5 n 2 v 502/27 zero target 10016/297
+m 6 n 3 v 856/9 zero target 173578/1575
+Inside the coarse Chebyshev distance window (m=5..160): [5, 6]
+All m=7..160 clear the larger 36*(m!)^3 threshold.
+Numerical check only. Four limits via elliptic derivatives
+-0.442970560257854 -0.1683891813757152
+0.1693928665490924 -0.04008416375660047
+limit of ratios 0.3824020866092964 first correction 0.3537815403001813
+n 16 R_n 0.4074330652396226 n*(R_n-R) 0.4004956580852195
+n 32 R_n 0.3940909287009577 n*(R_n-R) 0.3740429469331605
+n 64 R_n 0.3880798829394183 n*(R_n-R) 0.3633789651278027
+n 128 R_n 0.3852025762798708 n*(R_n-R) 0.358462677833516
+n 160 R_n 0.3846365145737133 n*(R_n-R) 0.3575084743067042
+Quench periods 3.708149354602744 4.05791820549763 3.46783377051587 4.313031294999286
+PASS

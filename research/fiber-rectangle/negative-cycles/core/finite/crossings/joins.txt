@@ -1,0 +1,16 @@
+order invariant 2 3 2
+order invariant 3 4 1
+order invariant 3 3 -1
+order invariant 4 4 0
+order invariant 4 6 -6
+order invariant 3 6 4
+cut inequalities K4 (1, 1, 1, 1, 1, 1) tight multiplicities 17
+cut inequalities K4 (2, 6, 2, 7, 3, 5) tight multiplicities 8
+cut inequalities K4 (1, 2, 1, 2, 1, 2) tight multiplicities 17
+K4 full beta^6, monomials 10 all strengths 1 7/64 disorder mean 3/16 256/2187 768/15625
+prescribed parity and caps 4096 exhaustive instances passed
+dimer map 2 1 all boundaries and scales passed
+dimer map 3 3 all boundaries and scales passed
+dimer map 4 3 all boundaries and scales passed
+dimer map 4 6 all boundaries and scales passed
+all checks passed

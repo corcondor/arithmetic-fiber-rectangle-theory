@@ -1,0 +1,6 @@
+selector path tests, every subset for d=1..9: OK
+n 4 cubic sites 40 single-copy projections 3 gradient and Hessian OK
+n 6 cubic sites 108 single-copy projections 15 gradient and Hessian OK
+n 8 cubic sites 208 single-copy projections 105 gradient and Hessian OK
+coherent uniform masks k=1..14: OK
+boundary and target checks 11664

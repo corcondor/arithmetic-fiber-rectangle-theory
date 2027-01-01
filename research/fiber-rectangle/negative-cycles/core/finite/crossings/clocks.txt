@@ -1,0 +1,13 @@
+even cycle valuations 2..100 OK
+direct clocks h,copies,expectation after scaling 2 1 4/3
+direct clocks h,copies,expectation after scaling 2 2 8/3
+direct clocks h,copies,expectation after scaling 4 1 4/27
+K4 F(z) coeffs 3 H 3 no-carry 3 double W(1) 1/675
+theta F(z) coeffs 3 H 3 no-carry 3 double W(1) 1/3
+K33 F(z) coeffs 6 H 6 no-carry 6 double W(1) 8/297675
+Petersen F(z) coeffs 0 H 0 no-carry 0 double W(1) 0
+prism3 F(z) coeffs 3 H 3 no-carry 3 double W(1) 4/297675
+cube F(z) coeffs 6 3 H 6 no-carry 6 double W(1) 67/66976875
+prism5 F(z) coeffs 5 5 H 5 no-carry 5 double W(1) 584/43762690125
+prism6 F(z) coeffs 8 10 2 H 8 no-carry 14 double W(1) 200301944/407698691540765625
+all Hamilton, Tait and residue checks passed

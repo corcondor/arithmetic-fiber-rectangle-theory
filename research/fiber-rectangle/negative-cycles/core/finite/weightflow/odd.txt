@@ -1,0 +1,21 @@
+{'total': 11012, 'extra': 10141, 'units': 4642, 'multiple units': 0, 'extended units': 4320, 'extended units above p': 253, 'new terminal units': 3133}
+u 1 digits in depth 1 c mod 11 4
+u 2 digits in depth 2 c mod 11 1
+u 3 digits in depth 3 c mod 11 1
+u 4 digits in depth 4 c mod 11 3
+u 6 digits in depth 6 c mod 11 9
+u 7 digits in depth 7 c mod 11 9
+u 8 digits in depth 8 c mod 11 5
+u 20 digits in depth 20 c mod 11 4
+u 49 digits in depth 51 c mod 11 5
+u 142 digits in depth 147 c mod 11 1
+u 399 digits in depth 416 c mod 11 5
+u 600 digits in depth 624 c mod 11 4
+1452 Lucas tests, 39 direct recurrences, PASS
+beyond: p m a b 3 4 3 5 formula 1 actual 0
+beyond: p m a b 3 10 3 7 formula 2 actual 0
+beyond: p m a b 5 6 5 3 formula 3 actual 4
+beyond: p m a b 5 26 5 11 formula 3 actual 4
+beyond: p m a b 7 8 7 3 formula 4 actual 5
+beyond: p m a b 7 50 7 15 formula 4 actual 5
+beyond: p m a b 11 12 11 3 formula 6 actual 7

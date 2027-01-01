@@ -1,0 +1,13 @@
+Pairs of modular jet round-trips: 520
+General divided-power inputs: 17
+Catalan period code: 1 8 97 1186 15673 211043 2926056 41187826 588711855 8505606287 124072222472
+Normalized j (c=2): 1 0 11 6 60 56 281 366 1800 4136 19918
+Divided j code: 0 0 11 18 720 3360 101160 922320 36288000 750435840 36139219200
+Independent checks of the two Lie identities: 6
+q 1 old congruent to order 15 new first difference -1
+q 2 old congruent to order 15 new first difference -7
+q 3 old congruent to order 15 new first difference -49
+q 4 old congruent to order 15 new first difference -343
+q 5 old congruent to order 15 new first difference -2401
+q 6 old congruent to order 15 new first difference -16807
+PASS
