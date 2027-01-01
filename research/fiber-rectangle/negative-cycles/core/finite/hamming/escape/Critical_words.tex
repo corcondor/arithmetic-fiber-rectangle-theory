@@ -1,0 +1,436 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\setmainfont{Noto Serif CJK JP}[Scale=.95]
+\setsansfont{Noto Sans CJK JP}[Scale=.94]
+\setmonofont{DejaVu Sans Mono}[Scale=.85]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .45pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={反復 Lie 括弧の二進臨界点と奇素数による非消滅判定},pdfauthor={柴原勇太の研究に基づくAI共同研究ノート}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily 二進臨界点と奇素数}
+\fancyhead[R]{\small\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太（corcondor）　／　AI 共同研究ノート　　2027年1月2日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}\linespread{1.33}\raggedbottom
+\newcommand{\pg}[2]{\clearpage\markboth{#1}{}\pdfbookmark[1]{#1}{pg\thepage}{\sffamily\bfseries\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\st}[1]{{\sffamily\bfseries #1}}
+\newcommand{\old}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/7d8fc801f269f5a3915fbdb25105176bff75e5cc/research/fiber-rectangle/negative-cycles/core/finite/#1}{\underline{#2}}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tb}{\widetilde\beta}
+\newcommand{\dn}{\old{hamming/dyadic.md}{二進解析の既稿}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bit}{\operatorname{bit}}
+\newcommand{\hm}{\mathcal H}
+\newcommand{\X}{\mathsf X}
+\newcommand{\Y}{\mathsf Y}
+\newcommand{\ra}{\varrho}
+\newcommand{\dd}{\Delta}
+\newcommand{\bx}{\mathbin{\&}}
+\newcommand{\norma}{\mathcal A}
+\newcommand{\subt}[1]{\par{\small #1}\par}
+
+\newcommand{\prev}{\old{hamming/bits/Hamming_bits.pdf}{ビット判定の前稿}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\begin{document}
+\pg{01　問題と結論}{反復 Lie 括弧の二進臨界点と奇素数による非消滅判定}
+{\sffamily 柴原勇太（corcondor）　研究主導・問題設定・情報理論からの着想}\\
+{\small ChatGPT　証明案、独立計算、図と原稿の作成　\hfill 共同研究稿　2027年1月2日}
+\par\smallskip\hrule\smallskip
+\st{要旨}\quad 反復括弧 $G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ の格子評価を $L_m$ とする。二進の判定で最後に残る二つの語を、固定した平方根とその負の切断から求める。13個の奇素数により、任意の連続32指数の64点のうち少なくとも63点の非消滅を保証する。さらに深い相殺が起きる点の個数を、二進解析関数の二次係数から抑える。
+\par\smallskip\hrule
+\sect{1　対象とする深さ}
+$v=\nu_2$、$v(0)=+\infty$ とし、$s$ は二進桁和とする。以下で $b\ge9$ は整数である。
+\[
+ D=2^b,\quad 1\le r<4D,\quad r\text{ 奇数},\qquad
+ m=20D^2+rD,\qquad h_m=\frac{mL_m}{8^{m-1}} .
+\]
+\prev{} 第9節では、$r$ を下位から読んで初めて基準語と異なる位置が $v(h_m)$ を与えた。各 $b$ で二つだけ、全桁が一致する $r_1^*(b),r_3^*(b)$ がある。添字は法4の剰余とする。ここではこの二つを臨界点と呼ぶ。$v(h_m)\ge b+2$ が判明している。
+
+\sect{主な結果}
+\begin{itemize}
+\item 第2、3節で剰余ごとの等比則の別証明と法23での因数分解を与える。係数の初期値の消失と乗数の消失を区別する。
+\item 第4、5節で両方の基準語を一つの二進数から求める。法127だけで同じ指数の二点を同時に見逃すことはない。第6節で異なる指数の間隔を扱う。
+\item 第7、8節で $v(h_m)\ge2b$ となる異なる三点の指数を $b_1\le b_2\le b_3$ とすると
+\[
+ \boxed{b_3\ge 2b_1-5}
+\]
+を示す。従って $b\le B$ でのこのような点の個数は $O(\log B)$ である。
+\item 第9節で有限被覆が平方根の桁列の複雑さを制限することを示す。正規性を仮定したときの見逃し率も求める。
+\end{itemize}
+
+\st{射程。} 臨界点の全てが有限個の素数で検出できるか、一般の素数で生存率が1に近づくか、全ての正整数で $L_m\ne0$ かは未解決である。
+
+\pg{02　等比則の別証明}{2　微分作用素と剰余類ごとの等比則}
+$x\partial_x=\mathcal D$, $W=x+O(x^2)$、$K=W^3/x^2$ とする。\old{fifth/fifth.tex}{第5稿}と\old{eighth/method.md}{第8稿}の規格化を用いる。
+\[
+ W=x+W^2 W'-2xW(WW')',\quad f=(W\partial_x)^3 W,\quad
+ P=\mathcal D+2(\mathcal D+1)K\mathcal D^2 .
+\]
+\[
+ L_m=4^{m-1}[x^m]\prod_{i=1}^{m-1}(P-i)f .
+\]
+$W$ は整数係数の三角漸化式で決まる。以下は\old{fifth/scalar.md}{既存の合同式}に対する、今回共有された行列による証明を整理したものである。
+
+\sect{命題1}
+$p$ は奇素数、$y=x^p$ とする。$P$ は $\F_p[[y]]$ 上で線形。基底 $1,x,\ldots,x^{p-1}$ での行列を $M$ とする。$M(0)$ は下三角で対角に $\F_p$ の各元が一度ずつ現れる。よって
+\[
+ M^p-M=yQ,\qquad [Q,M]=0 .
+\]
+$M(0)$ の固有値 $j$ に対応する固有線は $x^j$ から始まる。$Q(0)$ は各線上でスカラー $\mu_j$ であり、元の基底でも下三角で対角成分は $\mu_j$。従って $P^p-P$ は $x^n$ を $\mu_{n\bmod p}x^{n+p}+O(x^{n+p+1})$ に送る。積に $p$ 個の因子を付け足すと $P^p-P$ になる。元の積は $f$ の次数を少なくとも $m$ まで上げるから
+\[
+ \boxed{L_{m+p}\equiv4\mu_{m\bmod p}L_m\pmod p\qquad(m\ge1).}             \tag{1}
+\]
+これは $4^p\equiv4$ を含む。$1\le j<p$ なら $L_{qp+j}\equiv(4\mu_j)^q L_j$。$L_j=0\bmod p$ のときも固有線から乗数が定まる。等比数列の値だけではこの場合に乗数は復元できない。
+
+\sect{端点の注意}
+$P(1)=0$ より $\mu_0=0$。よって $L_{kp}\equiv0$ は $k\ge2$ で成立する。最初の $L_p$ は例外となり得る。実際 $L_5\equiv2\bmod5$。また $L_3\equiv3\bmod5$ でも $\mu_3=0$ で、$L_{5q+3}$ が法5で消えるのは $q\ge1$ からである。$p-1$ の行では $P$ の非対角部が消え、$f=(\mathcal D+1)((W^2(WW')'-(WW')^2/2)/x)$ より $L_{p-1}\equiv0$。
+\sect{円周を一周する閉路による明示式}
+$\mathcal M_p(X)=-[y]\det(XI-M)$、$K_d=[x^d]K$ とする。円周上の $0,1,\ldots,p-1$ において、$d_S(i)$ は $i\in S$ から次の $S$ の点への正の距離とする。単点の場合は $p$ とする。
+\[
+ \boxed{\displaystyle
+ \mathcal M_p(X)=
+ \sum_{\varnothing\ne S\subseteq\{1,\ldots,p-2\}}
+ \Big(\prod_{i\in S}2i^2(i+1)K_{d_S(i)}\Big)
+ \prod_{j\in\F_p\setminus S}(X-j) .}
+\]
+実際、行列式で $X-j$ を使わない列の集合を $S$ とする。残る置換の各辺 $i\to j$ は正の歩幅 $d\equiv j-i\bmod p$ を持ち、重みは $-2i^2(j+1)K_d$ である。各閉路の歩幅の和は正の $p$ の倍数で、商が $y$ の次数を与える。一次項には一周する単一閉路だけが現れ、頂点は円周順になる。置換符号と辺の符号の積は $-1$。頂点 $0,-1$ があれば重みは消える。次頁の式から $\mu_j$ に寄与するのは $j$ を通る閉路に限ることも分かる。
+
+\pg{03　法23の構造}{3　乗数を決める多項式}
+\sect{対角化と漸化式}
+$M$ の各単純固有値は $y^2=0$ の下で $j+d_jy$ に持ち上がる。実際、定数項を対角化した後の一次の非対角成分は相異なる固有値の差で割って消せる。従って $\mu_j=-d_j$。$\prod_{i\ne j}(j-i)=-1$ より
+\[
+ \mu_j=\mathcal M_p(j),\qquad
+ \mathcal M_p(X)=-[y]\det(XI-M).
+\]
+$K_d=[x^d]K$ とし、$a_0=1$ から
+\[
+ a_n=-\frac{2(j+n+1)}{n}\sum_{i<n}(j+i)^2K_{n-i}a_i\quad(1\le n<p)
+\]
+とすれば、分母が初めて消える位置で
+\[
+ \boxed{\mu_j=-2(j+1)\sum_{i<p}(j+i)^2 K_{p-i}a_i .}                  \tag{2}
+\]
+実際 $v_j=x^j\sum_{i<p}a_ix^i$ に対し $(P-j)v_j$ は $x^{j+p}$ 以上の次数を持つ。さらに一度作用させると先頭が消える。$(P-j)^p-(P-j)=P^p-P$ の先頭を比較すればよい。特に $\mu_{-1}=0$。また \old{thirteenth/curvature.md}{第13稿} の式 (3) によれば $p\ge5,\ 1\le j\le p-2$ では $\mu_j=-2j^2(j+1)\delta_1(p,j)$。\old{eighteenth/eigen.md}{階数3の接続の曲率}とはこの差を介して結び付く。
+
+\sect{なぜ23で全ての内部剰余が残るか}
+$X=0,-1$ 以外の根の有無を調べる。\texttt{factor.py} は (2) と次の多項式を23点で比較し、右の非一次因子の既約性も検査する。左の次数は行列式から高々22である。\old{sixth/sixth.pdf}{第6稿}第3頁のトレース法は一般に上限 $p-\ceil{(p-1)/3}$ を与え、法23では15となる。
+\[
+\begin{aligned}
+ \mathcal M_{23}(X)={}&-3X(X+1)(X^2+9X+11)\\
+ &{}\cdot(X^4-6X^3-3X^2-X+1)\\
+ &{}\cdot(X^7+5X^6+4X^5-5X^4-4X^3+4X^2-10X+7).
+\end{aligned}
+\]
+$\F_{23}$ で $\prod_{j=1}^{21}\mu_j=1$、$\prod_{j=1}^{21}L_j=2$。従って21列とも全項が残る。法17では乗数の内部零点はないが $L_{15}\equiv0$ になる。初期値の検査も必要である。
+
+\pg{04　有限篩と密度}{3.1　被覆率と素数ごとの極限}
+$p\ge5$ で $S(p)=\#\{1\le j\le p-2:L_j\mu_j\ne0\bmod p\}$ とする。表の中央二列は内部の剰余に限る。空欄は空集合である。
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{rcccr}
+\toprule
+$p$ & $L_j=0$ & $\mu_j=0$ & $S(p)$ & $L_p\bmod p$\\\midrule
+5  & & 3 &2 &2\\
+7  & & 1 &4 &3\\
+11 & & 6 &8 &0\\
+13 & & 5,9 &9 &9\\
+17 & 15 & &14 &16\\
+19 & 8 &8 &16 &14\\
+23 & & &21 &0\\
+29 & 14,25 & &25 &3\\
+31 & 25 &6,8,9,24 &24 &15\\\bottomrule
+\end{tabular}
+\end{center}
+\subt{表1　\texttt{verify.py} による初期値と乗数の独立計算。$p=19$ では重なる剰余を一度だけ数える。}
+中国剰余定理から、9素数のいずれかで無限列全体が保証される深さの自然密度は
+\[
+ 1-\prod_p\frac{p-S(p)}p=1-\frac{7776}{4775249765}
+ =99.99983716035\ldots\%.
+\]
+残りはこの検査で保証されない深さである。\old{density/README.md}{零点密度の既稿}は別の議論で非消滅集合の密度1を得ている。
+
+\sect{素数に沿う極限の十分条件}
+$E_p=p-2-S(p)$ と置く。$E_p\ge0$ なので一つの項は和で抑えられる。従って
+\[
+ \sum_{5\le p\le X} E_p=o(X)\quad\Longrightarrow\quad
+ \frac{S(p)}p\longrightarrow1 .
+\]
+素数個数の標準的な上界 $\pi(X)=O(X/\log X)$ より、$E_p$ の素数平均が $o(\log X)$ なら十分である。\old{sixth/README.md}{第6稿} の予想のうち第一モーメントの収束だけでも足りる。これは未証明の仮定であり、極限1だけでは $E_p=0$ となる素数の無限性は従わない。\old{eighth/count.txt}{第8稿の集計}では $p\le10000$ の1227素数で $E_p$ の合計は2439、最大は7である。
+
+\pg{05　二つの臨界点の極限}{4　基準語を生む一つの二進平方根}
+\dn{} の第3、6節の留数を $R$ とする。$K=W^3/x^2$、$x=z(1-z)$、$Y=1-z$ とし、$w=W/z$、$U=KG$、$a=2m^2(m+1)$ と置く。
+\[
+ \begin{aligned}
+ T&=\mathcal D+aU,\qquad
+ G=1-2\{(3m^2+2m)U-(3m+1)TU+T^2 U\},\\
+ H&=-(1-2z)w^3 GY^{-2},\qquad R(m)=[Y^0]H .
+ \end{aligned}
+\]
+$R$ は $\Z_2$ 上の制限冪級数で正次数係数は偶数。後者は $G$ の式で $m$ を含む項に必ず2が掛かることから従う。\texttt{critical.py} と既稿の計算により
+\[
+ R(0)\equiv33940,\quad R(256)\equiv50324\bmod 2^{16},
+ \quad R'(0)\equiv64\bmod256.
+\]
+最後は Taylor 展開による。$c=R(0)/4\equiv5\bmod8$ とし、$g^2=5/c$ を満たす $g\equiv1\bmod4$ を取る。第 $j$ 桁 ($j\ge2$) の変更で平方の第 $j+1$ 桁だけが下位 $j+2$ 桁の範囲で反転するので、この根は一意に構成できる。
+
+\sect{定理1　切断公式}
+$[w]_M$ は $0,\ldots,M-1$ に取る剰余とし、$\sigma_1=1,\ \sigma_3=-1$ とする。
+\[
+ \boxed{ r_a^*(b)=[\sigma_a g-D/2]_{4D}\quad(a=1,3). }               \tag{3}
+\]
+\st{証明。} $k=20D+r$ とする。前稿の基準語を定める式は $u_b(r)=k^2(1+m)R(m)/4\equiv5\bmod8D$。$b\ge5$ なら Taylor 展開で $R(m)/4\equiv c\bmod8D$。$k^2\equiv r^2\bmod8D$ および $r^3\equiv r\bmod8$ から
+\[
+ u_b(r)\equiv c(r^2+Dr^3)\equiv c(r+D/2)^2\bmod8D .
+\]
+各法4の枝で平方は法 $4D$ から法 $8D$ へ単射であり、(3) が従う。\hfill$\square$
+
+特に $v(r_a^*(b)-\sigma_a g)=b-1$。小さい指数で下位桁が変化することも、この収束と両立する。$h_m$ 自体が1-Lipschitz であることを要しない。
+
+\begin{center}
+\begin{tikzpicture}[x=.66cm,y=.54cm,font=\small]
+\foreach \i in {0,...,11} {\node[font=\scriptsize] at (-\i,3.05) {\i};}
+\foreach \num/\lab/\y/\endx in {2609/{[g]_{4096}}/2/11,2097/{r_1^*(10)}/1/11,305/{r_1^*(9)}/0/10}{
+  \node[anchor=east] at (-11.8,\y) {$\lab$};
+  \node[anchor=west] at (.9,\y) {$=\num$};
+  \foreach \i in {0,...,\endx}{
+   \pgfmathtruncatemacro{\val}{mod(floor(\num/(2^\i)),2)}
+   \draw[black!40] (-\i-.47,\y-.44) rectangle (-\i+.47,\y+.44);
+   \node at (-\i,\y) {\val};
+  }
+}
+\foreach \i/\y/\dig in {9/1/0,8/0/1}{
+  \fill[black] (-\i-.47,\y-.44) rectangle (-\i+.47,\y+.44);
+  \node[white] at (-\i,\y) {\dig};
+}
+\end{tikzpicture}
+\end{center}
+\subt{図1　正の枝と共通の平方根。右端を第0桁とし、下位から見た最初の不一致を黒で示した。$b=9$ では第8桁、$b=10$ では第9桁が変わる。}
+
+\pg{06　同時消滅の排除}{5　法127で二点を同時に調べる}
+\st{定理2。} $b\ge9$ ごとに臨界点二つのうち、少なくとも一つで $127\nmid L_m$。
+
+\st{証明。} (3) から $r_1^*+r_3^*\equiv-D\bmod4D$。各語は正で $4D$ 未満だから、和は $3D$ または $7D$ である。二点の深さを $m_+,m_-$ と置くと
+\[
+ m_++m_-\in\{43\cdot4^b,47\cdot4^b\}.
+\]
+法127では $\prod_{j=1}^{125}L_j=99$、$\prod_{j=1}^{125}\mu_j=116$ である（\texttt{branches.py}）。両方とも見逃すには (1) から和が $0,-1,-2$ のいずれかでなければならない。$4$ の位数は7であり次の表と矛盾する。\hfill$\square$
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lrrrrrrr}
+\toprule
+$b\bmod7$&0&1&2&3&4&5&6\\\midrule
+$43\cdot4^b\bmod127$&43&45&53&85&86&90&106\\
+$47\cdot4^b\bmod127$&47&61&117&87&94&122&107\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sect{前稿の例と実際の臨界点}
+$b=9$ の $207$ は $1231$ の第10桁を反転した値で、$b=10$ の $49$ は $2097$ の第11桁を反転した値である。これらは相殺の長さを指定した例で、基準語は次の四つである。
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$b$ & $r_a^*$ & $m$ & $v(h_m)$ & $p$ & $L_m\bmod p$\\\midrule
+9&305&5\,399\,040&12&7&1\\
+9&1231&5\,873\,152&11&5&4\\
+10&975&21\,969\,920&14&11&4\\
+10&2097&23\,118\,848&12&7&6\\\bottomrule
+\end{tabular}
+\end{center}
+\subt{表2　付値は\prev{} 第9.2節、右二列は本稿の (1) で計算した。}
+\sect{小さい指数}
+$b=3$ の $r=3,21$ は $v(h_m)=5,6$。最低二項だけの和の付値は順に $1,0$。$b=4$ の $r=9,39$ は $9,6$ である。また $b=3$ で $r=1,17$ の和全体 $h_m$ は法16で $4,12$ であり、入力の差の付値4に対し出力の差の付値は3にとどまる。これらの再計算には第10節の係数抽出を用いた。
+
+\pg{07　異なる指数の間隔}{6　連続する32指数の64点を一度に調べる}
+\st{定理3。} 次の13素数を固定する。
+\[
+ \mathcal P=\{73,97,109,127,151,181,193,211,241,257,313,331,397\}.
+\]
+任意の $b_0\ge9$ について $b=b_0,\ldots,b_0+31$ の64臨界点中、少なくとも63点で、ある $p\in\mathcal P$ により $L_m\not\equiv0\bmod p$ が成立する。
+
+\sect{二つの見逃しが課す条件}
+各 $p$ で $B_p=\{0\}\cup\{1\le j<p:L_{p+j}\equiv0\bmod p\}$ とする。全ての $p$ で $m\bmod p\in B_p$ となる点を見逃しと呼ぶ。同じ指数の二点は定理2で処理済みである。指数差 $1\le h\le31$、$t=2^h$ と置き、指数 $b,b+h$ の語を $r,r'$ と書く。(3) によりある $\sigma=\pm1$ と整数 $i$ があり
+\[
+ r'+tD/2=\sigma(r+D/2)+4Di .
+\]
+$0<r<4D$、$0<r'<4tD$ から
+\[
+ t-\sigma-8\max(\sigma,0)<8i<9t-\sigma-8\min(\sigma,0).
+\]
+従って二つが見逃しなら、全ての $p\in\mathcal P$ に対して
+\[
+ \boxed{\quad m'-\sigma t m
+ =4^b\frac t2\{39(t-\sigma)+8i\}\ \in B_p-\sigma tB_p\pmod p .\quad}       \tag{4}
+\]
+
+\sect{有限検査による証明}
+\texttt{separation.py} で各 $B_p$ を $2p-1$ 次までの順方向の漸化式で復元した。$h,\sigma$ を固定し、各 $i\bmod p$ に対し (4) が許す $b\bmod\ord_p(4)$ の集合を計算する。次の各 $d$ について、位数が $d$ を割る全ての素数の集合を法 $d$ に引き戻して交差させる。
+\[
+ d=1680,\ 936,\ 1320,\ 432,\ 180 .
+\]
+法1680の検査を先に行い、中国剰余定理で $i$ の候補をまとめて絞る。各 $d$ で共通の $b$ が存在する必要がある。異なる $d$ の結果同士には整合性さえ要求しない。この緩めた条件でも全62通りの $(h,\sigma)$ について残る $i$ は空である。これで定理3が従う。\hfill$\square$
+
+\subt{この検査で制限するのは二指数の差である。開始指数 $b_0$ に上限はない。}
+
+\pg{08　基準語の先の桁}{7　さらに深い相殺を支配する解析関数}
+\sect{符号付き座標}
+$A(X)=(1+X)R(X)/4$。$r\equiv1\bmod4$ のとき $\sigma=1$、$r\equiv3\bmod4$ のとき $\sigma=-1$ とし、
+\[
+ T=\sigma D,\qquad k=\sigma(20D+r),\qquad m=Tk,\qquad k\equiv1\bmod4.
+\]
+$u_b(r)=k^2 A(Tk)$ が両方の枝を同じ式で表す。$A_0=c$ と $A_1$ は奇数、$j\ge2$ で $v(A_j)\ge-1$。次の二変数級数を考える。
+\[
+ \mathcal F(S,Z)=\frac{(g+2Z)^2 A\big(4S(g+2Z)\big)-5}{4}.
+\]
+定数部分と $S$ の一次、二次以上を分けると、全係数が二進整である。特に
+\[
+ \mathcal F(S,Z)\equiv Z+Z^2+S\pmod2.
+\]
+原点で $Z$ に関する偏微分は単数。逐次係数比較で $\mathcal F(S,Z(S))=0$ を満たす $Z(S)\in S\Z_2[[S]]$ が一意に存在する。法2の解は $\sum_{j\ge0}S^{2^j}$ である。
+
+\sect{二次係数}
+$\Gamma(T)=g+2Z(T/4)=\sum \gamma_j T^j$ と置く。$v(T)\ge9$ で収束し、$\Gamma(T)^2A(T\Gamma(T))=5$。さらに
+\[
+ v(\gamma_j)\ge1-2j\quad(j\ge1),\qquad
+ \boxed{v(\gamma_2)=-3.}                                             \tag{5}
+\]
+$k,\Gamma(T)\equiv1\bmod4$ より $v(k+\Gamma(T))=1$。一方 $A(Tk)-A(T\Gamma(T))$ の付値は $b+v(k-\Gamma(T))-2$ 以上である。このため
+\[
+ v(5-u_b(r))=1+v(k-\Gamma(T)).
+\]
+両辺が無限大の場合も含む。
+
+\st{意味。} 固定した平方根 $g$ だけでは決まらない上の桁に、$T$ に依存する補正が入る。次頁ではこの補正の二次係数を用いる。一つの $b$ における曖昧さを、異なる $b$ における同時近似の制約に変換する。
+\pg{09　二進近似と行列式}{8　三つの深い相殺はどれだけ離れるか}
+$\rho=4D^2+rD$、$c_m=L_m/(4^{m-1}(m-1)!)$、$\lambda=8D^2 u_b(r)$ と置く。$s(m)=s(\rho)+1$ より $v(h_m)=v(c_m)-s(\rho)$。\dn{} 第4節の証明および\prev{} 第9.1節から
+\[
+ C_0=\binom{2m-1-\lambda}{m-1},\qquad
+ T_b=b-2+\frac{2^{b-1}}{10},\qquad
+ \min\{v(c_m),\ceil{T_b}\}=\min\{v(C_0),\ceil{T_b}\}.
+\]
+これは短いずらしの全補正が $2C_0\Z_2$ に入り、残りの項は全て付値 $T_b$ 以上であることによる。分子区間で $8D^2$ の倍数は $3,4,5$ 倍だけなので $v(C_0)=s(\rho)+v(5-u_b(r))-1$。$u_b\equiv5\bmod8$ より、各倍数で元の分子からの付値増分は順に $1,-2,v(5-u_b)$ である。従って $H_b=\ceil{T_b}-s(\rho)>2b$ とすると
+\[
+ \boxed{\min\{v(h_m),H_b\}=\min\{v(k-\Gamma(T)),H_b\}.}                \tag{6}
+\]
+最後の不等式は $s(\rho)\le b+3$ と $3b+3<T_b$ から従う。
+
+\sect{定理4　三点の間隔}
+$v(h_m)\ge2b$ の三つの異なる組 $(b_i,r_i)$ を $b_1\le b_2\le b_3$ と並べる。$T_i,k_i$ は前頁に従う。$v(k_i-\Gamma(T_i))\ge2b_i$。同じ $T_i$ が二度出ると $k_i$ の差は $2^{2b_i}$ の倍数で、絶対値が $4D_i$ 未満だから同一の組となる。従って $T_i$ は相異なる。指数に重複があれば $\delta=1$、なければ $\delta=0$ とする。$D_i=2^{b_i}$。
+
+$\Delta=\det(1,T_i,k_i)_{i=1}^3$ の最終列を $\Gamma(T_i)$ に置換する。差の付値は余因子展開で $2b_1+b_2$ 以上。置換後は Vandermonde 積 $\prod_{i<j}(T_j-T_i)$ と二階差商の積である。前者の付値は $2b_1+b_2+\delta$。後者で $T^j$ の差商は $j\ge2$ で次数 $j-2$ の完全斉次対称式である。(5) より $j\ge3$ の寄与は $1-2j+(j-2)b_1\ge4$ の付値を持つ。二次だけが残るので
+\[
+ \boxed{v(\Delta)=2b_1+b_2-3+\delta .}                              \tag{7}
+\]
+特に $\Delta$ は零でない整数である。
+
+\pg{10　零点候補と残る条件}{8.1　実数での上界と残る例外}
+$w_i=r_i/D_i\in(0,4)$ なら $k_i=T_i(20+w_i)$。最終列から第2列の20倍を引くと
+\[
+ 2^{2b_1+b_2-3+\delta}\le|\Delta|
+ \le D_2D_3\sum_{i<j}|w_i-w_j|
+ =2D_2D_3(\max_i w_i-\min_i w_i)<8D_2D_3 .
+\]
+従って
+\[
+ \boxed{\quad b_3\ge 2b_1-5+\delta.\quad}                           \tag{8}
+\]
+これで定理4を得る。\hfill$\square$
+
+\sect{系　指数の区間における個数}
+$9\le b\le B$、$1\le r<4D$ 奇数で $v(h_m)\ge2b$ となる組の個数は、$B\ge9$ で
+\[
+ \boxed{\ 2\left(1+\left\lfloor\log_2\frac{B-5}{4}\right\rfloor\right)\ \text{以下。}\ }
+\]
+実際、重複を含めた指数の昇順列で $b_{i+2}-5\ge2(b_i-5)$。奇数番目と偶数番目を分ければよい。真の零点は必ずこの条件を満たす。さらに定理3を使うと、零点候補のうち13素数で検出できないものは $b_{i+1}-b_i\ge32$ をも満たす。
+
+\sect{有限個の奇素数で閉じるために必要な情報}
+(3) の $g$ の有限個の下位桁だけを知るとする。どの奇素数の有限集合を選んでも、その積 $P_0$ と $2^n$ は互いに素である。$n$ 桁の情報を固定し、$b>n+1$ を十分大きくすれば
+\[
+ r\equiv g\bmod2^n,\qquad r\equiv-20D\bmod P_0,\qquad 1\le r<4D
+\]
+を同時に満たせる。$n\ge2$ とすれば $r\equiv1\bmod4$ である。$g'\equiv r+D/2\bmod4D$ を新たな切断とすれば、既知の $n$ 桁を保ったまま全ての素数に対して深さが $0\bmod p$ となる。この延長を繰り返すと、無限回見逃す仮想的な二進数を作れる。
+
+この議論は実際の $g$ を置き換えている。$g^2=20/R(0)$ の全ての桁には適用していない。従って有限素数による完全被覆の不可能性は主張しない。実際の $g$ の上位桁の制約、または (6) の精度より先の項の制御が残る。
+
+\pg{11　有限被覆とビット列}{9　有限被覆なら現れないビット列がある}
+有限個の奇素数の集合 $\mathcal Q\ne\varnothing$ を任意に固定し、$P_0=\prod_{p\in\mathcal Q}p$ とする。$g$ の二進展開を下位から読み、長さ $N$ の連続部分列として現れる語の種類数を $p_g(N)$ と書く。ここでの「検出」はある $p\in\mathcal Q$ で $L_m\not\equiv0\bmod p$ となることを指す。
+
+\sect{定理5　有限被覆が要求する語の種類数}
+十分大きい全ての $b$ に対して正符号の枝が検出されるなら、
+\[
+ \ell=1+\ceil{\log_2 P_0},\qquad
+ \boxed{\quad\limsup_{N\to\infty}\frac{\log_2 p_g(N)}{N}
+ \le\frac{\log_2(2^\ell-1)}{\ell}<1 .\quad}                        \tag{9}
+\]
+特に全ての有限二進語が $g$ に出現するだけで、どの有限集合でも無限回、検出に失敗する。
+
+\sect{証明}
+$n=b+2$、$G_n=[g]_{2^n}$ とし、次の $1$ ビットを $d_n$ とする。有限状態 $q_n$ を
+\[
+ q_n=2^{-n}G_n\bmod P_0,\qquad q_{n+1}=(q_n+d_n)/2\bmod P_0
+\]
+と取る。$G_n$ の最上位桁が1なら、(3) の正符号の枝で $r=G_n-2^{n-3}$。従って
+\[
+ m\equiv D^2(39/2+4q_n)\pmod{P_0}.
+\]
+特に $q_n=-39/8\bmod P_0$ では全ての $p\in\mathcal Q$ が $m$ を割る。$m\ge2\max\mathcal Q$ なら (1) により全てが検出に失敗する。
+
+どの状態 $q$ からも、次の $\ell$ 桁を下位から整数 $w$ として読むと、到達状態は $(q+w)/2^\ell$ である。$2^{\ell-1}\le w<2^\ell$ の範囲には全剰余類があるので、最上位を1に固定して目標状態に到達できる。従って各状態から許される次の $\ell$ 桁の選択は高々 $2^\ell-1$ 通り。$N=j\ell+t,\ 0\le t<\ell$ とすれば十分後から始まる語は高々
+\[
+ P_0(2^\ell-1)^j2^t
+\]
+種類であり、初期位置の有限個の例外を足しても (9) を得る。\hfill$\square$
+
+\subt{これは具体的な $g$ の語の種類数に対する必要条件である。全ての語が出現するという仮定は、出現頻度を指定する次頁の正規性より弱い。いずれもこの $g$ について未証明である。}
+
+\pg{12　条件付きの見逃し率}{9.1　二進正規性を仮定したときの頻度}
+\st{定理6。} $g$ が下位から読んで二進正規、すなわち任意の長さ $L$ の各語の出現頻度が $2^{-L}$ であると仮定する。固定した枝ごとに、$\mathcal Q$ が検出に失敗する指数 $b$ の自然密度は
+\[
+ \boxed{\quad \delta_{\mathcal Q}=\prod_{p\in\mathcal Q}\frac{|B_p|}{p}>0 .\quad}
+\]
+ここで $B_p$ は第6節と同様に定める。$m\ge2\max\mathcal Q$ なら (1) により見逃しと $m\bmod p\in B_p$ が全ての $p$ について成立することは同値である。
+
+\sect{証明}
+$m\bmod P_0$ は、前頁の $q_n$、$2^n\bmod P_0$、$G_n$ の上位3桁で決まる。実際 $r=[\sigma G_n-2^{n-3}]_{2^n}$ の剰余を取る際にいくつ $2^n$ を加えるかは、その3桁で決まる。境界との一致は $G_n$ が奇数なので起こらない。これらを組にした有限状態を使う。
+
+最初に任意の実現可能な状態を固定し、次の $t$ 桁だけを独立一様に選ぶ。$n$ 桁を読んだ状態なら、$r$ の次の切断 $[\sigma G_{n+t}-2^{n+t-3}]_{2^{n+t}}$ は、法 $2^n$ で一定な範囲内の $2^t$ 個の整数を一様に走る。対応する深さは公差 $2^{n+t-2}2^n$ の等差数列をなす。公差は $P_0$ と互いに素だから、中国剰余定理により、見逃しの指標 $I_t$ はどの初期状態でも
+\[
+ \big|\mathbb E I_t-\delta_{\mathcal Q}\big|\le P_0\,2^{-t}
+\]
+を満たす。途中の状態にも適用して $i<j$ に対し
+$|\mathbb E[(I_i-\delta_{\mathcal Q})(I_j-\delta_{\mathcal Q})]|\le P_0\,2^{i-j}$。
+従って $L$ 桁での見逃し回数と $\delta_{\mathcal Q} L$ の差の二乗平均は $O_{\mathcal Q}(L)$ である。
+
+各長さ $L$ の語についてこの差の絶対値を全初期状態で最大化する。状態数は固定なのでその一様平均は $O_{\mathcal Q}(\sqrt L)$。正規性から実際の列の全開始位置での平均も同じ値に収束する。長さ $L$ の窓を一桁ずつ動かして平均すると端を除く各位置を $L$ 回ずつ数える。ゆえに頻度の極限誤差は $O_{\mathcal Q}(1/\sqrt L)$ 以内で、$L\to\infty$ として結論を得る。\hfill$\square$
+
+\subt{定理3の13素数なら $\delta_{\mathcal P}=829440/277928512947671346218971303493$。見逃した点で $L_m=0$ とは言えない。定理1から5は正規性に依存しない。}
+
+\pg{13　再現と検算}{10　再現手順と検算の根拠}
+\sect{小さい指数の二進検算}
+\texttt{critical.py} は $b=2,3,4$ の全56組について $c_m$ を法 $2^{18}$ で計算する。第4節の記号を用いて
+\[
+ I=\sum_{j\ne0}[Y^j]H\,\frac{Y^j-1}{j},\quad
+ C+2\partial_x(W^3\partial_x C)=f,\qquad
+ B=(1-2m(m+1)U)\exp(aI).
+\]
+\dn{} 第2節の係数式は $c_m=[x^m]CBY^\lambda$。$x=z(1-z)$ の形式留数変換で
+\[
+ [x^n]P_0(Y)Y^\lambda=\sum_j[Y^j]\big((1-2z)P_0(Y)\big)\binom{2n-\lambda-j}{n}.
+\]
+ここで $P_0$ は Laurent 級数で、法を固定すれば有限和となる。$H$ は法 $2^{23}$ で計算した。$[Y^j]H$ の付値が $l$ なら $|j|\le5l+2$ なので、$l\ge23$ では $l+1-\lfloor\log_2(5l+2)\rfloor\ge18$。従って $2I$ の精度は足りる。二項係数の上段は法 $2^{18+\lfloor\log_2 n\rfloor}$ まででよい。これは Vandermonde の畳み込みと $v\binom{2^s}{i}\ge s-v(i)$ による。
+
+最低二項には\old{hamming/bits/rows.pdf}{補遺} 第3頁の $Z=G\exp(aI)Y^\lambda$ を使い、$\beta_{m,k}=(m+1)[x^{m-k}]Z/(k+1)$ と $f_k$ を個別に求めた。$h_m=c_m m!/2^{m-1}$ への変換では階乗の奇数部も保持する。
+
+\sect{奇素数側の独立検算}
+\texttt{verify.py} は整数の順方向の漸化式と (2) を比較し、$p=3,5,7,11,13,17$ では閉路和とも照合する。\texttt{factor.py} は法23の各次数 $d$ の因子について $X^{23^j}-X$ との最大公約数を $1\le j\le\lfloor d/2\rfloor$ で調べる。\texttt{separation.py} は係数を64ビットずつに詰めて積を取る。$n=2p-1$ について $(n+1)^2p^3<2^{64}$ を逐次確認し、係数間の繰り上がりを防ぐ。
+
+\st{帰属と範囲。} 柴原勇太はハミング距離による着眼から、相殺を決めるビットを追い、二進の臨界点と奇素数による検出を組み合わせる問いを提示した。共有された行列証明と数値表を出発点に、ChatGPT が検証、切断公式、二種類の間隔評価、執筆を行った。本文の下線は固定版の先行稿へのリンクである。全証明の形式化、独立査読は行っていない。
+\end{document}

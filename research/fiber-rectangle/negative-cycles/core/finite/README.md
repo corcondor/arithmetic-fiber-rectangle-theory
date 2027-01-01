@@ -2,6 +2,8 @@
 
 [第III部](../soliton.pdf) の補遺　｜　[英文証明 9頁](correction.pdf)　｜　[TeX](correction.tex)　｜　[比較図](correction.pdf#page=8)　｜　[経路和](finite_dp.txt)　｜　[母関数の検算](cumulants.txt)
 
+[反復 Lie 括弧の二進臨界点と奇素数による非消滅判定](hamming/escape/README.md)（2027年1月2日）　[日本語稿・13頁](hamming/escape/Critical_words.pdf) ｜ [検算の一括実行](hamming/escape/reproduce.py)。柴原勇太の提案に基づき、二つの基準語を一つの二進平方根から求めた。指数9以降の任意の連続32指数にある64臨界点のうち少なくとも63点を、固定した13素数で検出する。全点の有限被覆には平方根に出現するビット列の種類数に制約が必要となる。
+
 [ハミング距離と反復 Lie 括弧の相殺を決めるビット](hamming/bits/README.md)（2027年1月2日）　[日本語稿・15頁](hamming/bits/Hamming_bits.pdf) ｜ [補遺・8頁](hamming/bits/rows.pdf) ｜ [桁の構成](hamming/bits/first_bit.py)。柴原勇太の情報理論による着眼から、隣接する二桁の交換で最低付値の二項の位置を保ちながら、規格化した和の付値の差を任意に指定できることを示した。第7の符号反転も二経路で検算した。全次数非消滅は未解決。
 
 2026年12月30日。柴原勇太の第III部に基づく、AI と共同で検討した未査読の研究記録。以下の証明は第III部の閉路差と反転経路和を出発点にする。Lean 未形式化。数値は理想模型の計算で、実験の測定値は含まない。
