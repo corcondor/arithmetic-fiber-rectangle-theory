@@ -1,0 +1,6 @@
+E and companion: ordinary Lie expansions verified, 142 304 words
+E: partial degree <=8 (11 surviving choices before symmetrization)
+E: C = 2, T(q) = -111-45*q, equal = -430
+All a>=1: step, exceptional start, and determinant verified
+a=0: step, start, and determinant verified, n=4 bracket [E,E] vanishes
+PASS

@@ -2,6 +2,12 @@
 
 柴原勇太（Yuta Shibahara、GitHub [corcondor](https://github.com/corcondor)）の研究記録。2026年12月29日。以下は本人が説明した発想の順序と、照合できる公開稿の所在を分けて残したものです。数学上の優先権や独立査読についての認定は行っていません。
 
+## 正測度から元の反復括弧を読めるか
+
+2027年1月1日。柴原勇太（corcondor）が、負三角形の同時観測を奇数次数の森で捉えた研究を踏まえ、可変列一対から得られる正測度と、標準模型のモチーフ版多重ゼータ値への射影を結ぶ恒等式を探すよう提案した。特に、積分の符号を制御して単一反復括弧の非消滅を示せるか、という問いが出発点である。
+
+[今回の共同研究](core/finite/squareprobe/README.md)では、ChatGPT が二つの測度の比較、補集合のマッチングによる復元、背景の分布を変える方法の導出・検算と原稿の作成を担当した。列対の個数の一次係数から復元する発想は[先行する補論の第4節](core/finite/momenttransfer/centered.md)にある。射影が正値性を一般に保存しないため、等重みの全次数非消滅は結論していない。
+
 ## ハミング距離と三角形の辺共有による多体相関の強化
 
 2027年1月1日、柴原勇太（corcondor）本人の説明に基づく記録です。**電荷をハミング距離で捉え、三角形どうしの辺共有を許して多体相関の次数を広げるという情報理論に基づく着想は、柴原勇太が本研究で提案したものです。**
@@ -329,6 +335,8 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 この二稿の分類、二次係数の導出、構成、漸近展開、有限の証明と検算には AI が参加しました。問7.1と問7.2への部分的な回答であり、一般の台グラフで実現する全ての本数や、完全グラフでの第5.5節の比は残っています。
 
 ## Provenance in English
+
+**A question about positive measures.** On 1 January 2027, Yuta Shibahara asked whether an identity could transfer the positive T-join moments of the variable pair to the standard motivic projection and thus prove nonvanishing of the single iterated bracket. In this [joint work with AI](core/finite/squareprobe/README.md), ChatGPT developed the measure comparison, complementary matching identity, and randomized backgrounds, and drafted the proofs and checks. The [derivative in the pair count](core/finite/momenttransfer/centered.md) predates these extensions. The all-depth nonvanishing conjecture remains open.
 
 **Hamming distance and shared triangle edges.** On 1 January 2027, Yuta Shibahara (corcondor) described his information-theoretic idea for this project. He interpreted the charge $q_j=h-2d_H(s,T_j)$ through Hamming distance and proposed allowing triangles at a common column vertex to share row–column edges. On 14 rows, seven disjoint row pairs give one minimal family, while a star gives a family of thirteen triangles whose every proper subfamily has identical joint laws in the two tables. Varying the family realizes every order $2m+1\le r\le4m+1$ when $h=4m+2$. Shibahara led this line of research. ChatGPT assisted in formalizing the odd-degree forest criterion using the classical minimal $T$-join property, checking examples, and preparing the [figures and manuscript](core/finite/hamming/Odd_forests_and_brackets.pdf).
 

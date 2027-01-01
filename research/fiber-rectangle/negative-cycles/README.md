@@ -4,6 +4,8 @@
 
 [独立した英文3稿](papers/README.md)　[研究概要・3頁](papers/From_cycle_counts_to_tunnelling.pdf) ｜ [負閉路ベクトルの改訂稿 v9・17頁](papers/ncv_preview_v9.pdf) ｜ [Zaslavsky の問6.1と6.3・10頁](papers/Hamiltonian_signs_and_positive_cycles.pdf)。v9 付録の Lean 形式化は同稿の結果に限ります。問6.3の正閉路については位数と最小次数の仮定を明記しました。単一反復括弧の全次数非消滅予想は未解決です。
 
+[正の三角形相関から反復括弧をどう取り出すか](core/finite/squareprobe/README.md)（2027年1月1日、[日本語26頁](core/finite/squareprobe/Positive.pdf)）。可変列一対の二つの測度を比べ、標準模型の分裂係数の差を有限サイズで復元した。測度差は十分大きなサイズで正になり、指定した射影には多項式の定数項だけが残る。補集合を使うと空でないマッチングの正の重み付き和で $L_m$ を読める。射影後には全深さで両符号が現れ、単一反復括弧の全次数非消滅は未解決である。[5進の近似条件を満たす整数対の別稿](core/finite/subpower/README.md)も収録。
+
 [反復括弧の深さと重みを結ぶ二つの式](core/finite/adjacent/README.md)（2027年1月1日）。柴原勇太の提案に沿って挿入の補正項を導き、二段の式と反射対称性を保つ比較の必要十分条件を示した。任意の $n\ge1$ で $L_{7n-1},L_{7n+1}$ の7進付値の小さい方は $n$。中央の全次数非消滅は未解決。[日本語9頁](core/finite/adjacent/Neighbors.pdf) ｜ [比較の限界と証明](core/finite/adjacent/repair.md)
 
 [等重みの二重根と反復括弧の非消滅](core/finite/equalmark/README.md)（2027年1月1日）。柴原勇太が提案した二進・7進と一次変分の併用から、残る候補で49ステップの多項式漸化式を導いた。二つの孤立候補で三重以上の根を排除し、三進で等重みの非消滅を示す無限族を広げた。二重根の全深さでの排除は未解決。[白黒9頁](core/finite/equalmark/Equal_weight.pdf)と検算を収録。

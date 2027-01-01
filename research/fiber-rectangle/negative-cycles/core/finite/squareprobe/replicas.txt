@@ -1,0 +1,13 @@
+m 2 Q_b/(sigma*D*h!) -36 -72 L -36
+m 3 Q_b/(sigma*D*h!) -132 -360 0 L 1728
+m 4 Q_b/(sigma*D*h!) 50112 250992 234720 L 144000
+m 5 Q_b/(sigma*D*h!) 1305072/5 -32614272/5 -34221312 -30481920 L 35500032
+m 6 Q_b/(sigma*D*h!) -3372973056/5 -4718168064 -7704970560 -3556248192 L 4090576896
+m 7 Q_b/(sigma*D*h!) -18165840192/5 4280202169344/7 4732402351104 9253692979200 5232993583104 L -37650421776384
+formal depth 8 coordinates 201
+formal depth 9 coordinates 340
+formal depth 10 coordinates 560
+formal depth 11 coordinates 905
+formal depth 12 coordinates 1436
+All one-pair shell identities for the indicated h passed
+PASS

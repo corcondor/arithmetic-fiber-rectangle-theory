@@ -1,0 +1,21 @@
+h 4 N 11 positive responses 2 path states 704
+h 6 N 35 positive responses 3 path states 250868
+formal depth 2 orbits 4
+formal depth 3 orbits 9
+formal depth 4 orbits 18
+formal depth 5 orbits 35
+formal depth 6 orbits 65
+formal depth 7 orbits 116
+formal depth 8 orbits 201
+formal depth 9 orbits 340
+formal depth 10 orbits 560
+formal depth 11 orbits 905
+formal depth 12 orbits 1436
+formal depth 13 orbits 2241
+m 2 normalized coefficients 3 -4 -7 11 0 triangle sum -3 L -36
+m 3 normalized coefficients -27 -46/3 365/3 -84 16/3 -11/3 triangle sum 27 L 1728
+m 4 normalized coefficients -450 4749/2 -1223/2 -1933 111 185/2 5/2 triangle sum 450 L 144000
+m 5 normalized coefficients -23112 660 -3567849/10 2223651/5 -321993/10 228483/10 -2127 -513/10 triangle sum 23112 L 35500032
+m 6 normalized coefficients -570672 -398726 85864368/5 23876/5 -85847767/5 -2588545 -1066574/5 -15787/5 115 triangle sum 570672 L 4090576896
+m 7 normalized coefficients 1148999688 -10383101424/7 24598398060/7 -48129329988/7 26373220371/7 -405557352 2316725595/7 -4936419/7 -5155758/7 -20061/7 triangle sum -1148999688 L -37650421776384
+PASS

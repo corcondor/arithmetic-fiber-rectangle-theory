@@ -1,0 +1,8 @@
+m 2 coordinates 15 squares 150 146 common factor 1/15508013120
+balanced masks, row deletion, conditional increments positive
+m 3 coordinates 84 squares 1106 1097 common factor 729/20703708903630143488
+balanced masks, row deletion, conditional increments positive
+m 4 coordinates 495 squares 8640 8624 common factor 1/141559123333580401515260
+balanced masks, row deletion, conditional increments positive
+m 5 coordinates 3003 squares 83919 83894 common factor 48828125/77504244745979083810283883545636110336
+PASS

@@ -1,0 +1,13 @@
+h 8 formal ranks n=3..5 1 2 3
+mixed rows, k=3..3 observed ranks 1 1 1 dimension mod p 1
+h 10 formal ranks n=3..7 1 3 5 6 7
+mixed rows, k=3..3 observed ranks 1 2 2 2 2 dimension mod p 2
+h 12 formal ranks n=3..9 2 5 8 11 13 14 15
+mixed rows, k=3..4 observed ranks 2 5 7 7 7 7 7 dimension mod p 7
+h 14 formal ranks n=3..11 2 6 11 16 20 23 25 26 27
+mixed rows, k=3..4 observed ranks 2 6 9 9 9 9 9 9 9 dimension mod p 9
+h 16 formal ranks n=3..13 2 8 15 23 30 36 40 43 45 46 47
+mixed rows, k=3..5 observed ranks 2 8 13 20 21 21 21 21 21 21 21 dimension mod p 21
+h 18 formal ranks n=3..15 3 10 20 33 44 54 62 68 72 75 77 78 79
+mixed rows, k=3..5 observed ranks 3 10 18 29 30 30 30 30 30 30 30 30 30 dimension mod p 30
+PASS
