@@ -1,0 +1,2 @@
+R(0), R(256), R(-1), R(63) mod 2^16 = 33940 50324 36468 28276
+First possible odd cofactor from the mod 2^14 test = 485

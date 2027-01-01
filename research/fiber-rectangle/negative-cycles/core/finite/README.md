@@ -4,6 +4,8 @@
 
 2026年12月30日。柴原勇太の第III部に基づく、AI と共同で検討した未査読の研究記録。以下の証明は第III部の閉路差と反転経路和を出発点にする。Lean 未形式化。数値は理想模型の計算で、実験の測定値は含まない。
 
+[負三角形の同時分布と単一反復括弧](hamming/README.md)（2027年1月1日）では、極小の観測を全頂点が奇数次数の森に分類し、星による電荷の復元と複数の列対に対する分裂係数の符号を示しました。元の $L_m$ は二進表示の 1 が12個以下なら非零です。[桁和の証明](hamming/fold/README.md) ｜ [二進](hamming/dyadic.md)・[三進](hamming/rays.md) の零点の分離 ｜ [白黒論文・14頁](hamming/Odd_forests_and_brackets.pdf)。全次数の非消滅は未証明です。
+
 [三次式の接触次数と単一反復括弧の7進根](curvaturejets/README.md) では、任意の整数零点が存在すれば[異なる14素数で第1差が消え、少なくとも1素数で第4差まで消える](curvaturejets/anchors.md)ことを示しました。また[任意の固定倍率 $k$](curvaturejets/rays.md) で $L_{7^hk}L_{7^hk-1}=0$ となる正整数 $h$ は有限個です。二系列の完全相殺と二つの7進根の非負整数性は排除できていません。[英文研究ノート 35頁](curvaturejets/Cubic_contacts_and_seven.pdf)
 
 [ゼータ値を含む一次変分と単一反復括弧の7進根](zetabridge/README.md) では、$\zeta(3),\zeta(5)$ の係数列から全ての $m$ で $L_m(t)$ を復元し、二根での厳密な付値公式と結びました。$7\mid m$ または $49\mid m+1$ の内部の8種類の部分系列で、任意の深さ $h\ge4$ に対する[非零項の一様な個数下限](zetabridge/branching.md)を示しました。二系列全体の非消滅と二根の非負整数性の排除は未解決です。[英文研究ノート 33 頁](zetabridge/Zeta_variation_and_seven.pdf)

@@ -1,0 +1,38 @@
+period 52 modulus 4503599627370495 allowed 8640
+prime 5 allowed residues 0 3 4
+prime 53 allowed residues 0 23 52
+prime 157 allowed residues 0 49 88 115 156
+prime 1613 allowed residues 0 148 674 1612
+prime 2731 allowed residues 0 835 1744 2730
+prime 8191 allowed residues 0 6691 7489 8190
+prime 7 allowed residues 0 1 6
+prime 13 allowed residues 0 5 9 12
+prime 79 allowed residues 0 24 78
+prime 313 allowed residues 0 312
+prime 1249 allowed residues 0 1168 1248
+prime 3121 allowed residues 0 789 1772 3020 3120
+family 1 0 t=0: outside m>0
+period 52 minimum positive t 167825209905 minimum binary weight 13 witness 150119954024584
+period 156 minimum binary weight 13 witness 22306191045953951743035482794815064402563073
+family 7 0 t=0: outside m>0
+period 52 minimum positive t 1067509392900 minimum binary weight 12 witness 214354033116672
+period 156 minimum binary weight 12 witness 10710498773243488166669104533864480
+family 49 -1 t=0: outside m>0
+period 52 minimum positive t 362515329865 minimum binary weight 13 witness 600479950316066
+period 156 minimum binary weight 13 witness 44612382091907903486070965589630128805126146
+family 49 13 t=0: excluded
+period 52 minimum positive t 240323229723 minimum binary weight 10 witness 2271092808876864
+weight 10 patterns 1 partial lifts 0 survivors 0
+weight 11 patterns 10 partial lifts 6 survivors 0
+weight 12 patterns 52 partial lifts 146 survivors 0
+weight 13 patterns 199 partial lifts 2116 survivors 0
+weight 14 patterns 653 partial lifts 26846 survivors 0
+weight 15 patterns 1981 partial lifts 302022 survivors 0
+period 156 minimum binary weight 16 witness 47479428515479090745252306788313690334593024
+family 49 29 t=0: excluded
+period 52 minimum positive t 216287241531 minimum binary weight 12 witness 3519846033784969
+weight 12 patterns 1 partial lifts 8 survivors 0
+weight 13 patterns 12 partial lifts 312 survivors 0
+weight 14 patterns 81 partial lifts 6022 survivors 0
+weight 15 patterns 430 partial lifts 94147 survivors 0
+period 156 minimum binary weight 16 witness 48526421638402617946229853663424215122953928704

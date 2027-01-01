@@ -1,0 +1,3 @@
+Verified Laurent identities modulo 81
+residue R = 66, derivative = 48, negative sum = 9
+alpha = 34, derivative = 6
