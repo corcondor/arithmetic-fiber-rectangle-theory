@@ -1,0 +1,4 @@
+Odd slopes mod 64 and initial states verified
+L=6, min productive children 5, max weights [33, 51]
+b=1, n0=[4, 2, 6, 2, 4, 2, 7, 2], e=[6, 5, 9, 5, 6, 5, 7, 5]
+b=2, n0=[3, 3, 5, 5, 3, 3, 4, 4, 3, 3, 6, 8, 3, 3, 4, 4], e=[5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]

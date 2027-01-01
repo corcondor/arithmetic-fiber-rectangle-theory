@@ -1,0 +1,4 @@
+b=3, boundary cases=16
+b=4, boundary cases=32
+b=5, boundary cases=64
+All boundary inequalities passed.

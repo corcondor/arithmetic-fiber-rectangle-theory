@@ -2,6 +2,8 @@
 
 [第III部](../soliton.pdf) の補遺　｜　[英文証明 9頁](correction.pdf)　｜　[TeX](correction.tex)　｜　[比較図](correction.pdf#page=8)　｜　[経路和](finite_dp.txt)　｜　[母関数の検算](cumulants.txt)
 
+[ハミング距離と反復 Lie 括弧の相殺を決めるビット](hamming/bits/README.md)（2027年1月2日）　[日本語稿・15頁](hamming/bits/Hamming_bits.pdf) ｜ [補遺・8頁](hamming/bits/rows.pdf) ｜ [桁の構成](hamming/bits/first_bit.py)。柴原勇太の情報理論による着眼から、隣接する二桁の交換で最低付値の二項の位置を保ちながら、規格化した和の付値の差を任意に指定できることを示した。第7の符号反転も二経路で検算した。全次数非消滅は未解決。
+
 2026年12月30日。柴原勇太の第III部に基づく、AI と共同で検討した未査読の研究記録。以下の証明は第III部の閉路差と反転経路和を出発点にする。Lean 未形式化。数値は理想模型の計算で、実験の測定値は含まない。
 
 [長方形と反復括弧、等重みへの特殊化](rectangleperiods/README.md)（2027年1月1日）　[日本語改訂稿・17頁](rectangleperiods/NCV_rectangles_and_periods_ja.pdf) ｜ [全深さで有効な重みの範囲](rectangleperiods/specialization/region.md) ｜ [行数と二進付値](rectangleperiods/rows/carry.md) ｜ [復元時の相殺](rectangleperiods/specialization/return.md)。深さ2〜16では異なる全奇数対で非零。固定した $(3,5)$ の全次数非消滅は未解決。

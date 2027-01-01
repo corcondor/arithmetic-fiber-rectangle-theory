@@ -2,6 +2,8 @@
 
 2027年1月1日。研究主導・原案　柴原勇太（corcondor）。未査読、未形式化。
 
+[ハミング距離と反復 Lie 括弧の相殺を決めるビット](bits/README.md)（2027年1月2日）　[日本語稿・15頁](bits/Hamming_bits.pdf) ｜ [補遺・8頁](bits/rows.pdf) ｜ [桁の構成](bits/first_bit.py)。柴原勇太の情報理論による着眼から、隣接する二桁の交換で最低付値の二項の位置を保ちながら、規格化した和の付値の差を任意に指定できることを示した。第7の符号反転も二経路で検算した。全次数非消滅は未解決。
+
 [ハミング符号と反復括弧の繰上がり](syndromes/README.md)（2027年1月1日）　[日本語稿・10頁](syndromes/Syndromes_JA.pdf) ｜ [引用論文・原典](syndromes/sources.md) ｜ [検算コード](syndromes/verify.py)。柴原勇太の情報理論による着眼から、各項の高次検査と整数加算後の非消滅を区別した。続編では[全深さでの最小項付値](syndromes/branch.md)、[繰上がりが伝播する符号語の構成](syndromes/transfer.md)、[和の指定桁の公式と検出に必要な桁数](syndromes/window.md)を扱う。全次数の予想は未解決。
 
 [前稿の再検証](syndromes/review.md) ｜ [固定留数と指定桁の短縮](syndromes/sharp.md) ｜ [相殺が長引く二種類の深さ](syndromes/disks.md) ｜ [完全相殺の有限判定](syndromes/height.md)。全ての深さで $q$ 桁を高々 $8q+23$ 個のずらした二項係数から求める。二進円板による停止桁の上界には例外が残る。
