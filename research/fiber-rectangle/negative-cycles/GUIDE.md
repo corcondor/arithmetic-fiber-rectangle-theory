@@ -4,7 +4,7 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
-[Hamming checks and integer carries](core/finite/hamming/syndromes/README.md) · [Sources and code](core/finite/hamming/syndromes/sources.md). Yuta Shibahara (corcondor) led this research and proposed using Hamming distance, Hamming checks and higher Reed–Muller checks with the differential recurrence. ChatGPT developed the proof drafts, computations and illustrations. Recovery of the summands holds at every depth. Nonvanishing of their sum at every depth remains conjectural.
+[Hamming checks and integer carries](core/finite/hamming/syndromes/README.md) · [Sources and code](core/finite/hamming/syndromes/sources.md). Yuta Shibahara (corcondor) led this research and proposed using Hamming distance, Hamming checks and higher Reed–Muller checks with the differential recurrence. ChatGPT developed the proof drafts, computations and illustrations. The [adjoint calculation](core/finite/hamming/syndromes/branch.md) gives the minimum summand valuation and the next digit test at every depth. See also [the distribution proof](core/finite/hamming/syndromes/tight.md) and [the finite decoder](core/finite/hamming/syndromes/decoder.md). Nonvanishing of their sum at every depth remains conjectural.
 
 **Even shifts in the same recursion.** The [integral gradient equations](core/finite/parityflow/even.md) and the [graded series at even depths](core/finite/parityflow/reduction.md) improve the upper bound for first detection to $5m-1$ at odd depths $m\ge3$ and $5m-2\nu_2(m)$ at even depths $m\ge6$. The lower bound $4m+2$ remains conjecturally exact.
 

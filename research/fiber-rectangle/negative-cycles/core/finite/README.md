@@ -4,7 +4,7 @@
 
 2026年12月30日。柴原勇太の第III部に基づく、AI と共同で検討した未査読の研究記録。以下の証明は第III部の閉路差と反転経路和を出発点にする。Lean 未形式化。数値は理想模型の計算で、実験の測定値は含まない。
 
-[ハミング符号と反復括弧の繰上がり](hamming/syndromes/README.md)（2027年1月1日）　[日本語稿・10頁](hamming/syndromes/Syndromes_JA.pdf) ｜ [引用論文・原典](hamming/syndromes/sources.md) ｜ [検算コード](hamming/syndromes/verify.py)。柴原勇太の情報理論による着眼から、各項の高次検査と整数加算後の非消滅を区別した。全次数の予想は未解決。
+[ハミング符号と反復括弧の繰上がり](hamming/syndromes/README.md)（2027年1月1日）　[日本語稿・10頁](hamming/syndromes/Syndromes_JA.pdf) ｜ [引用論文・原典](hamming/syndromes/sources.md) ｜ [検算コード](hamming/syndromes/verify.py)。柴原勇太の情報理論による着眼から、各項の高次検査と整数加算後の非消滅を区別した。続編では[全深さでの最小項付値](hamming/syndromes/branch.md)、[繰上がりが伝播する符号語の構成](hamming/syndromes/transfer.md)、[和の指定桁の公式と検出に必要な桁数](hamming/syndromes/window.md)を扱う。全次数の予想は未解決。
 
 [単一反復括弧の偶奇分解と検出次数](parityflow/README.md)（2027年1月1日、[日本語稿](parityflow/Even.pdf)）。等重み、同じ括弧での最初の検出次数は、奇数 $m\ge3$ で $5m-1$ 以下、偶数 $m\ge6$ で $5m-2\nu_2(m)$ 以下。深さが4の倍数のとき、係数の二進付値を考慮した法2での級数を決定した。左端 $4m+2$ が常に最初かどうかは未解決。
 

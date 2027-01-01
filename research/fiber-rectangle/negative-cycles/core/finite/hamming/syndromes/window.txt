@@ -1,0 +1,8 @@
+Position checks, rational sum and normalized window agree
+u word m g h v(c): 9 7 79574335497 4 18 12
+u word m g h v(c): 9 127 12868124681 6 19 13
+u word m g h v(c): 41 7 75279368233 3 6 7
+u word m g h v(c): 41 127 75145150505 6 15 16
+u word m g h v(c): 89 7 73131884633 4 8 8
+u word m g h v(c): 89 127 4278190169 8 16 16
+Systematic Hamming extensions PASS

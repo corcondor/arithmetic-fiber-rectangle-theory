@@ -6,7 +6,7 @@
 
 2027年1月1日。**電荷をハミング距離として読み、負三角形の多体相関からハミング符号へ進み、リード・マラー符号の高次検査を元の微分作用素の漸化式と組み合わせるという情報理論上の着眼と研究方針は、研究を主導した柴原勇太（corcondor）本人による。** 柴原が提起したのは、各項の位置を検出できても整数の和では完全に消える可能性をどう排除するか、という問いである。
 
-[検査式と繰上がりの研究記録](core/finite/hamming/syndromes/README.md)では、ChatGPT がこの方針に沿って双対行の復元と付値評価の証明案を導出し、検算、作図、原稿作成を担当した。[参照論文と既存の導出](core/finite/hamming/syndromes/sources.md)を区別して記録した。全正整数での非消滅は未解決。
+[検査式と繰上がりの研究記録](core/finite/hamming/syndromes/README.md)では、ChatGPT がこの方針に沿って双対行の復元と付値評価の証明案を導出し、検算、作図、原稿作成を担当した。続編では、[各項を復元した後に生じる繰上がりを制御する構成](core/finite/hamming/syndromes/transfer.md) と [和の指定桁を直接求める公式](core/finite/hamming/syndromes/window.md) を導き、異なる経路から照合した。[参照論文と既存の導出](core/finite/hamming/syndromes/sources.md)を区別して記録した。全正整数での非消滅は未解決。
 
 ## 同じ括弧が正のモーメントに残る次数
 
