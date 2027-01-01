@@ -1,0 +1,16 @@
+depth 6 ord at 1 mod 2 3 initial degrees 2 3
+depth 8 ord at 1 mod 2 4 initial degrees 0 2 4
+depth 10 ord at 1 mod 2 5 initial degrees 3 5
+depth 12 ord at 1 mod 2 6 initial degrees 3 4 5 6
+depth 14 ord at 1 mod 2 7 initial degrees 4 5 6 7
+depth 16 ord at 1 mod 2 8 initial degrees 4 8
+depth 18 ord at 1 mod 2 9 initial degrees 5 9
+depth 20 ord at 1 mod 2 10 initial degrees 5 6 9 10
+depth 22 ord at 1 mod 2 11 initial degrees 6 7 10 11
+depth 24 ord at 1 mod 2 12 initial degrees 6 8 10 12
+depth 26 ord at 1 mod 2 13 initial degrees 7 9 11 13
+depth 28 ord at 1 mod 2 14 initial degrees 7 8 9 10 11 12 13 14
+depth 30 ord at 1 mod 2 15 initial degrees 8 9 10 11 12 13 14 15
+depth 32 ord at 1 mod 2 16 initial degrees 8 16
+depth 34 ord at 1 mod 2 17 initial degrees 9 17
+PASS path and Leibniz recurrences, low polynomials and reductions

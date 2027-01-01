@@ -1,0 +1,22 @@
+F3[z,t] marked seed and six operator columns PASS
+m 1 V(1) 1 normalized mod 3 order at 1 0
+m 2 V(1) 9 normalized mod 3 order at 1 3
+m 3 V(1) 108 normalized mod 3 order at 1 3
+m 4 V(1) -2250 normalized mod 3 order at 1 3
+m 5 V(1) 138672 normalized mod 3 order at 1 9
+m 6 V(1) -3994704 normalized mod 3 order at 1 3
+m 7 V(1) -9191997504 normalized mod 3 order at 1 3
+m 8 V(1) 11468190308400 normalized mod 3 order at 1 9
+m 9 V(1) -14265455771520000 normalized mod 3 order at 1 3
+m 10 V(1) 20623534119359804160 normalized mod 3 order at 1 3
+m 11 V(1) -34635561090650739293184 normalized mod 3 order at 1 9
+m 12 V(1) 63295021996145281679860224 normalized mod 3 order at 1 4
+m 13 V(1) -99372477638415564402682060800 normalized mod 3 order at 1 5
+m 14 V(1) -95750686159474365677185113600000 normalized mod 3 order at 1 15
+m 15 V(1) 3151216989928746348620307141570969600 normalized mod 3 order at 1 4
+m 16 V(1) -35411143749445453977433546922413476440064 normalized mod 3 order at 1 5
+m 17 V(1) 369298475584093631923906174870440173488275456 normalized mod 3 order at 1 15
+m 18 V(1) -4025012420338155663944198189737535366768640000000 normalized mod 3 order at 1 4
+m 19 V(1) 47314572236489672628167861535611498563599040512000000 normalized mod 3 order at 1 5
+Initial polynomials and all nine multipliers PASS
+At frequency 5, m=2, d for b=0 vs b=-8 -65790 8130
