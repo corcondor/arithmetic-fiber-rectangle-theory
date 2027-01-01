@@ -1,0 +1,5 @@
+jet of scaled Y, known degrees through 106
+nonzero exponents 21 37 69 85
+two reduced cubic identities through degree 4096
+orders at zero and infinity (-3, 2) (-15, -6)
+parametrization after clearing t^63 OK

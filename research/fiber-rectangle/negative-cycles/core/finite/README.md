@@ -4,6 +4,8 @@
 
 2026年12月30日。柴原勇太の第III部に基づく、AI と共同で検討した未査読の研究記録。以下の証明は第III部の閉路差と反転経路和を出発点にする。Lean 未形式化。数値は理想模型の計算で、実験の測定値は含まない。
 
+[単一反復括弧の二進付値と相殺の分布](binaryresidue/README.md)（2027年1月1日）　[日本語稿](binaryresidue/Residues.pdf) ｜ [長い相殺の個数](binaryresidue/near.md) ｜ [指定桁の表](binaryresidue/packet.md) ｜ [付値差の分布](binaryresidue/law.md)。整数加算後の二進付値が二項係数の予測と一致する深さの自然密度は約95.1283%。長い相殺が残る深さを数える指数は、従来と同じ明示的な桁数なら $8/45$、閾値の定数を調整すれば任意の $\epsilon>0$ に対し $1/13+\epsilon$ とした。個々の整数零点の排除は未解決。
+
 [ハミング符号と反復括弧の繰上がり](hamming/syndromes/README.md)（2027年1月1日）　[日本語稿・10頁](hamming/syndromes/Syndromes_JA.pdf) ｜ [引用論文・原典](hamming/syndromes/sources.md) ｜ [検算コード](hamming/syndromes/verify.py)。柴原勇太の情報理論による着眼から、各項の高次検査と整数加算後の非消滅を区別した。続編では[全深さでの最小項付値](hamming/syndromes/branch.md)、[繰上がりが伝播する符号語の構成](hamming/syndromes/transfer.md)、[和の指定桁の公式と検出に必要な桁数](hamming/syndromes/window.md)を扱う。全次数の予想は未解決。
 
 [前稿の再検証](hamming/syndromes/review.md) ｜ [固定留数と指定桁の短縮](hamming/syndromes/sharp.md) ｜ [相殺が長引く二種類の深さ](hamming/syndromes/disks.md) ｜ [完全相殺の有限判定](hamming/syndromes/height.md)。全ての深さで $q$ 桁を高々 $8q+23$ 個のずらした二項係数から求める。二進円板による停止桁の上界には例外が残る。

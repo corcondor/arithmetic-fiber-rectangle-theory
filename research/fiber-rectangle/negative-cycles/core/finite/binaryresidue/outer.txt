@@ -1,0 +1,4 @@
+delta(d) mod 16 matched: 25 monomials
+fixed factor mod 4 matched: 9 monomials
+direct inverse check through degree 80
+d_0 {0: 1, 4: 3, 8: 2, 12: 2} nonnegative part of (d^2 L)_3 {3: 3, 7: 2}

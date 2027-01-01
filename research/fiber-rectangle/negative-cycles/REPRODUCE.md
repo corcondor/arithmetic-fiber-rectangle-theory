@@ -2,6 +2,8 @@
 
 [研究の索引](README.md) ｜ [発想と出典](ORIGINS.md) ｜ [検査プログラム](check.py)
 
+[二進付値と相殺の分布](core/finite/binaryresidue/README.md)は `python -B -X utf8 check.py --binary-residue` で9本の出力を照合します。Python 3.10 以上の標準ライブラリを使います。[有限精度と丸めの説明](core/finite/binaryresidue/precision.md)、[近似行列式の証明書](core/finite/binaryresidue/near.md)も参照してください。
+
 [ハミング符号と反復括弧の繰上がり](core/finite/hamming/syndromes/README.md)は `python -B check.py --syndromes` で前稿と続編の9本の保存結果を照合します。Python 3.10 以上の標準ライブラリを使い、アサーションを有効にします。
 
 [反復 Ihara 括弧の核](core/finite/kernel/README.md)は `python -B core/finite/kernel/run.py` で23組の保存結果を照合します。Python 3.10 以上と SymPy 1.14.0 を使用しました。
