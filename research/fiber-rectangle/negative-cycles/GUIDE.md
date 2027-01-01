@@ -4,6 +4,8 @@
 
 [Japanese index](README.md) · [Provenance](ORIGINS.md#provenance-in-english) · [Reproducibility](REPRODUCE.md) · [Source questions, §§6–7](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#page=13)
 
+**Hamming distance and higher-order triangle correlations.** Yuta Shibahara proposed the information-theoretic approach of reading charge through Hamming distance and allowing triangles to share edges. On 14 rows the choice of family gives every minimal correlation order from 7 through 13. [Provenance](ORIGINS.md#provenance-in-english) · [Monochrome paper](core/finite/hamming/Odd_forests_and_brackets.pdf) · [Checks](core/finite/hamming/README.md).
+
 **A resultant of order 1728 at 41.** [Notes](core/finite/contacts/README.md) · [Proof](core/finite/contacts/contacts.pdf) · [Elimination](core/finite/contacts/confirm.txt). Among primes at least 13 the pole-marked resultant has order 1728 only at 41. The proof separates the different, pairwise contacts and the mark. For primes 11 modulo 12 the local discriminant character gives the class number of the field of discriminant $-p$ modulo four.
 
 **From 209 bracket digits to point counts.** [Notes](core/finite/jacobian/README.md) · [Proof](core/finite/jacobian/jacobian.pdf) · [The 209 digits](core/finite/jacobian/pencil.txt). A filter and two Hankel matrices recover the zeta numerator modulo 41. The Jacobian has 41-rank 78. Over the algebraic closure there is an absolutely simple factor of 41-rank at least 31 and no ordinary elliptic factor. An explicit class first admits division by 41 over the extension of degree 205.

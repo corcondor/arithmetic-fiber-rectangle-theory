@@ -2,6 +2,24 @@
 
 柴原勇太（Yuta Shibahara、GitHub [corcondor](https://github.com/corcondor)）の研究記録。2026年12月29日。以下は本人が説明した発想の順序と、照合できる公開稿の所在を分けて残したものです。数学上の優先権や独立査読についての認定は行っていません。
 
+## ハミング距離と三角形の辺共有による多体相関の強化
+
+2027年1月1日、柴原勇太（corcondor）本人の説明に基づく記録です。**電荷をハミング距離で捉え、三角形どうしの辺共有を許して多体相関の次数を広げるという情報理論に基づく着想は、柴原勇太が本研究で提案したものです。**
+
+柴原は、スピン配置 $s$ と符号列 $T_j$ を二つの符号語とみなし、電荷 $q_j=h-2d_H(s,T_j)$ を、どの座標を観測すれば二表の違いを読み取れるかという問いに結び付けました。どの一行を消しても列の多重集合が一致する二表では、向きを選んで
+
+$$
+\Delta\sum_j z^{d_H(s,T_j)}=k\left(\prod_i s_i\right)(1-z)^h
+$$
+
+となります。14行の平衡配置で各列型を一本ずつ使うと、距離 $d$ の列数差は $(-1)^{d+1}\binom{14}{d}$ です。距離の13次以下の多項式では差が消え、14次のモーメントで初めて差が出ます。
+
+さらに柴原は、同じ列頂点を使う三角形の選び方を、行を二つずつ別々の対にする構成から、一つの行と列を結ぶ辺を複数の三角形で共有する構成へ広げました。14行では7対の構成に加えて、中心の行と他の13行を結ぶ星で13体相関を観測できます。星の13個からどれか一つでも外すと二表の同時分布は一致します。ここで数えているのは指定した三角形の個数であり、上の距離モーメントの次数とは区別します。
+
+この着想をもとに、同時分布の差が選んだ集合全体で初めて現れる必要十分条件を、行対のグラフが「全頂点の次数が奇数の森」となることとして定式化しました。既稿の選択則 $h=4m+2$ を使うと、観測を選び分けて $2m+1\le r\le4m+1$ の各整数を実現できます。極小 $T$-join の既知の性質を用いた証明の整理、検算コード、作図と組版には ChatGPT が協力しました。
+
+[論文 §§1–3 と図1](core/finite/hamming/Odd_forests_and_brackets.pdf) ｜ [検算と証明の範囲](core/finite/hamming/README.md)
+
 ## 1728、三次式、左右の楕円曲線、素数41についての四つの着想
 
 2026年12月31日に柴原勇太（corcondor）が説明した発想の経緯を記録します。以下の四つの問いは、いずれも**柴原勇太が提案しました**。各稿での定式化、証明の検討、計算と文章化は**柴原勇太 × AI の共同研究**です。
@@ -311,6 +329,8 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 この二稿の分類、二次係数の導出、構成、漸近展開、有限の証明と検算には AI が参加しました。問7.1と問7.2への部分的な回答であり、一般の台グラフで実現する全ての本数や、完全グラフでの第5.5節の比は残っています。
 
 ## Provenance in English
+
+**Hamming distance and shared triangle edges.** On 1 January 2027, Yuta Shibahara (corcondor) described his information-theoretic idea for this project. He interpreted the charge $q_j=h-2d_H(s,T_j)$ through Hamming distance and proposed allowing triangles at a common column vertex to share row–column edges. On 14 rows, seven disjoint row pairs give one minimal family, while a star gives a family of thirteen triangles whose every proper subfamily has identical joint laws in the two tables. Varying the family realizes every order $2m+1\le r\le4m+1$ when $h=4m+2$. Shibahara led this line of research. ChatGPT assisted in formalizing the odd-degree forest criterion using the classical minimal $T$-join property, checking examples, and preparing the [figures and manuscript](core/finite/hamming/Odd_forests_and_brackets.pdf).
 
 On 31 December 2026 Yuta Shibahara (corcondor) identified the following four questions as his original proposals in this project. He suggested investigating $L_3=1728$ through the elliptic $j$-invariant and complex multiplication, and asking whether the moment cubic $R$ relates both to elliptic curves and to the Ising mean-field self-consistency equation. He then proposed explaining the cubic discrepancy $-6912$ and using both adjacent curves to express $L_4,L_5$ and general $L_r$ by modular forms. Finally, seeing that the Fourier limit in [Part XIII](core/finite/thirteenth/trace.md) uses $m_p=1$ except for $m_{41}=2$, he suggested exploring the link between 41 and imaginary quadratic fields. The derivations, checks and exposition form part of the joint research by Yuta Shibahara and AI. The attribution concerns the research questions and does not imply that a proposed explanation is true.
 

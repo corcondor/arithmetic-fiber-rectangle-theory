@@ -4,7 +4,7 @@
 
 [独立した英文3稿](papers/README.md)　[研究概要・3頁](papers/From_cycle_counts_to_tunnelling.pdf) ｜ [負閉路ベクトルの改訂稿 v9・17頁](papers/ncv_preview_v9.pdf) ｜ [Zaslavsky の問6.1と6.3・10頁](papers/Hamiltonian_signs_and_positive_cycles.pdf)。v9 付録の Lean 形式化は同稿の結果に限ります。問6.3の正閉路については位数と最小次数の仮定を明記しました。単一反復括弧の全次数非消滅予想は未解決です。
 
-[負三角形の同時分布と単一反復括弧](core/finite/hamming/README.md)（2027年1月1日）では、極小の観測を全頂点が奇数次数の森に分類し、星による電荷の復元と複数の列対に対する分裂係数の符号を示しました。元の $L_m$ は二進表示の 1 が12個以下なら非零です。[桁和の証明](core/finite/hamming/fold/README.md) ｜ [二進](core/finite/hamming/dyadic.md)・[三進](core/finite/hamming/rays.md) の零点の分離 ｜ [白黒論文・14頁](core/finite/hamming/Odd_forests_and_brackets.pdf)。全次数の非消滅は未証明です。
+[負三角形の同時分布と単一反復括弧](core/finite/hamming/README.md)（2027年1月1日）では、**柴原勇太の情報理論に基づく着想**から、電荷をハミング距離で捉え、三角形の辺共有によって14行での観測を7体から13体まで広げました。極小の観測を全頂点が奇数次数の森に分類し、星による電荷の復元と複数の列対に対する分裂係数の符号を示しました。元の $L_m$ は二進表示の 1 が12個以下なら非零です。[桁和の証明](core/finite/hamming/fold/README.md) ｜ [二進](core/finite/hamming/dyadic.md)・[三進](core/finite/hamming/rays.md) の零点の分離 ｜ [白黒論文・14頁](core/finite/hamming/Odd_forests_and_brackets.pdf)。全次数の非消滅は未証明です。
 
 [三次式の接触次数と単一反復括弧の7進根](core/finite/curvaturejets/README.md) では、任意の整数零点が存在すれば[異なる14素数で第1差が消え、少なくとも1素数で第4差まで消える](core/finite/curvaturejets/anchors.md)ことを示しました。また[任意の固定倍率 $k$](core/finite/curvaturejets/rays.md) で $L_{7^hk}L_{7^hk-1}=0$ となる正整数 $h$ は有限個です。二系列の完全相殺と二つの7進根の非負整数性は排除できていません。[英文研究ノート 35頁](core/finite/curvaturejets/Cubic_contacts_and_seven.pdf)
 
