@@ -6,6 +6,8 @@
 
 [ハミング符号と反復括弧の繰上がり](hamming/syndromes/README.md)（2027年1月1日）　[日本語稿・10頁](hamming/syndromes/Syndromes_JA.pdf) ｜ [引用論文・原典](hamming/syndromes/sources.md) ｜ [検算コード](hamming/syndromes/verify.py)。柴原勇太の情報理論による着眼から、各項の高次検査と整数加算後の非消滅を区別した。続編では[全深さでの最小項付値](hamming/syndromes/branch.md)、[繰上がりが伝播する符号語の構成](hamming/syndromes/transfer.md)、[和の指定桁の公式と検出に必要な桁数](hamming/syndromes/window.md)を扱う。全次数の予想は未解決。
 
+[前稿の再検証](hamming/syndromes/review.md) ｜ [固定留数と指定桁の短縮](hamming/syndromes/sharp.md) ｜ [相殺が長引く二種類の深さ](hamming/syndromes/disks.md) ｜ [完全相殺の有限判定](hamming/syndromes/height.md)。全ての深さで $q$ 桁を高々 $8q+23$ 個のずらした二項係数から求める。二進円板による停止桁の上界には例外が残る。
+
 [単一反復括弧の偶奇分解と検出次数](parityflow/README.md)（2027年1月1日、[日本語稿](parityflow/Even.pdf)）。等重み、同じ括弧での最初の検出次数は、奇数 $m\ge3$ で $5m-1$ 以下、偶数 $m\ge6$ で $5m-2\nu_2(m)$ 以下。深さが4の倍数のとき、係数の二進付値を考慮した法2での級数を決定した。左端 $4m+2$ が常に最初かどうかは未解決。
 
 [正の相関が単一反復括弧を検出する次数](rankflow/README.md)（2027年1月1日、[日本語18頁](rankflow/Selection.pdf)）。可変列一対の正測度を一つ固定し、三つのモーメントで $L_m$ を取り出した。等重みの内部位置の経験母関数では、同じ括弧を検出する最初の次数が $m\ge3$ で $4m+2$ 以上 $6m-2-2\nu_2(m)$ 以下となる。常に左端で検出されるかは未解決。[混合モーメント稿の旧補題を訂正](momenttransfer/README.md)。

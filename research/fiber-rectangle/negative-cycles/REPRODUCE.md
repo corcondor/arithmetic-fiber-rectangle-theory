@@ -2,7 +2,7 @@
 
 [研究の索引](README.md) ｜ [発想と出典](ORIGINS.md) ｜ [検査プログラム](check.py)
 
-[ハミング符号と反復括弧の繰上がり](core/finite/hamming/syndromes/README.md)は `python -B check.py --syndromes` で前稿と続編の6本の保存結果を照合します。Python 3.10 以上の標準ライブラリを使い、アサーションを有効にします。
+[ハミング符号と反復括弧の繰上がり](core/finite/hamming/syndromes/README.md)は `python -B check.py --syndromes` で前稿と続編の9本の保存結果を照合します。Python 3.10 以上の標準ライブラリを使い、アサーションを有効にします。
 
 [反復 Ihara 括弧の核](core/finite/kernel/README.md)は `python -B core/finite/kernel/run.py` で23組の保存結果を照合します。Python 3.10 以上と SymPy 1.14.0 を使用しました。
 

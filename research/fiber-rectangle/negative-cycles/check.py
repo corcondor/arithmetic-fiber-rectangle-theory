@@ -258,7 +258,7 @@ def main():
         for name in ("branches", "limits", "local", "plus", "exceptions", "direct"):
             compare(CORE / "finite" / "rational", name, PY + [name + ".py"])
     if opt.syndromes or opt.all:
-        for name in ("verify", "transfer", "branch", "jet_certificate", "check_decoder", "window"):
+        for name in ("verify", "transfer", "branch", "jet_certificate", "check_decoder", "window", "poles", "sharp", "disks"):
             compare(CORE / "finite" / "hamming" / "syndromes", name, PY + [name + ".py"])
     if opt.parity_flow or opt.all:
         for name in ("evolution", "newton", "interval"):

@@ -1,6 +1,6 @@
 """Compute (c_m / 2**g) mod 2**q without a bound on h or pole exclusions.
 
-See window.md for the truncation and precision proofs. Python >=3.10.
+See sharp.md for the cutoff and window.md for precision. Python >=3.10.
 The unit-factorial table uses memory exponential in q. For short examples
 the ordinary integer binomial coefficient is used instead.
 """
@@ -39,7 +39,7 @@ def binomial(n, r, q):
     if n < r:
         return None
     v = r.bit_count() + (n-r).bit_count() - n.bit_count()
-    if r < 500:
+    if r < 500 or r <= q:
         return v, sign * (comb(n, r) >> v) % (1 << q)
     mod = 1 << q
     d = odd_part_factorial(r, q) * odd_part_factorial(n-r, q)
@@ -53,12 +53,12 @@ def window(m, q):
     lam, p, M = coeff(m, 2*ell + q)
     T = (m - lam) % (1 << p)
     g = (r & T).bit_count()
-    cutoff = 60*(q+10)
+    cutoff = 4*q + 16
     target = q + g
     assert p >= ell + target
     total = 0
     for i, a in M.items():
-        if abs(i) >= cutoff or val(a) >= target:
+        if i <= -4*q-8 or i >= cutoff or val(a) >= target:
             continue
         b = binomial(r+T-i, r, q + cutoff.bit_length())
         if b is None:

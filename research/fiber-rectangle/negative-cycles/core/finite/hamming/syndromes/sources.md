@@ -31,3 +31,13 @@
 - [和の指定桁と典型的な相殺の長さ](window.md) ｜ [整数加算との比較](window.py) ｜ [保存出力](window.txt)
 - [分布の証明](tight.md) ｜ [有限ラベルによる検査](decoder.md) ｜ [係数と商の計算](check_decoder.py) ｜ [保存出力](check_decoder.txt)
 - [深い相殺を数える行列式](global.md) ｜ [係数の有限証明書](jet_certificate.py) ｜ [保存出力](jet_certificate.txt) ｜ [既稿の零点数の区間定理](../../cusp/README.md)
+
+## 正方向の項、二進円板と有限判定
+
+[原稿と随伴の監査](audit.md) と [移行定理の訂正・分布の監査](review.md) はこのディレクトリの前稿の再検証である。以下の補遺では、検査符号に関する原論文から整数和の非消滅を仮定していない。
+
+- [正方向の多項式分解](poles.md) ｜ [分母零と固定留数の検算](poles.py) ｜ [出力](poles.txt)
+- [正方向の係数評価と指定桁](sharp.md) ｜ [最初の7個の固定留数](sharp.py) ｜ [出力](sharp.txt)
+- [二進円板での分類](disks.md) ｜ [局所補間による別証](localized.md) ｜ [零判定の明示精度](height.md) ｜ [元の漸化式と短縮公式の照合](disks.py) ｜ [出力](disks.txt)
+
+二つの留数の表は $N-(2a-1)=2(S-a)$ によって対応する。二進円板上の次数評価と高さ評価は各稿の中で導出した。例外数に使う行列式補題の出所は [global.md §2](global.md) である。

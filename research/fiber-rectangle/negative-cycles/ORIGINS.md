@@ -8,6 +8,8 @@
 
 [検査式と繰上がりの研究記録](core/finite/hamming/syndromes/README.md)では、ChatGPT がこの方針に沿って双対行の復元と付値評価の証明案を導出し、検算、作図、原稿作成を担当した。続編では、[各項を復元した後に生じる繰上がりを制御する構成](core/finite/hamming/syndromes/transfer.md) と [和の指定桁を直接求める公式](core/finite/hamming/syndromes/window.md) を導き、異なる経路から照合した。[参照論文と既存の導出](core/finite/hamming/syndromes/sources.md)を区別して記録した。全正整数での非消滅は未解決。
 
+柴原が続いて提案したのは、正方向のローラン項と整数加算後の指定桁の公式を組み合わせ、検出が全深さで有限桁以内に起きるかを問うことだった。ChatGPT は[前稿を再検証](core/finite/hamming/syndromes/review.md)し、[留数の分離](core/finite/hamming/syndromes/sharp.md)、[二進円板での例外の分類](core/finite/hamming/syndromes/disks.md)、[零と長い相殺を区別する高さ評価](core/finite/hamming/syndromes/height.md)の証明案と検算コードを作成した。残る例外では正整数と二進根の一致などを排除できていない。
+
 ## 同じ括弧が正のモーメントに残る次数
 
 2027年1月1日。柴原勇太（corcondor）は、奇数次数の森による三角形観測の正測度と、単一反復括弧によるモチーフ版の検査を結ぶ恒等式を求めた。さらに、局所合同式を保存してしまう比較多項式を踏まえ、リー括弧の生成規則に由来する制約を調べる方針を提起した。
