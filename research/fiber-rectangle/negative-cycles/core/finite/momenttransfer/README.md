@@ -6,6 +6,8 @@
 
 **元の全次数非消滅予想は未解決。** 元の単一反復括弧を保ち、どの行の情報を一緒に読み出すかを変えた観測について、全深さの非消滅と正値性の限界を証明する。
 
+**訂正（2027年1月1日）**　旧版10頁の「間隔多項式は各間隔で割れる」という補題には $F_3(1,0,2)=360$ という反例がある。10頁では記号への移行後に一つのラベルに関する総次数を帰納法で抑え、12頁では零のラベルが中心に入ることから必要な二乗の因子を得た。最終式と表の値は変わらない。[反例と修正後の検算](../rankflow/degree.py) ｜ [次稿](../rankflow/README.md)
+
 ## 14行の例
 
 14行全体の距離だけを見る代わりに、8行、2行、2行、2行の四組で距離を記録する。各組で電荷を「組の大きさから距離の2倍を引いた量」とし、内部位置を別々に割り当てる。全14ビットの積で符号付き平均を取ると
@@ -82,7 +84,7 @@ sh check.sh
 sh check.sh --regenerate
 ~~~
 
-PDF の再生成には XeLaTeX、Noto Serif CJK JP、Noto Sans CJK JP、DejaVu の各フォントを使用する。
+PDF の再生成には XeLaTeX、Noto Serif CJK JP、Noto Sans CJK JP、Latin Modern の各フォントを使用する。
 
 ~~~sh
 xelatex -no-shell-escape -halt-on-error Positive_moments.tex

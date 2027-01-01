@@ -1,0 +1,13 @@
+gap counterexample -120 360
+depth 1 others () vanishing checks 0 C 24
+depth 2 others ((1, 0),) vanishing checks 8 C 1440
+depth 2 others ((-2, 3),) vanishing checks 8 C -11520
+depth 3 others ((1, 0), (1, 0)) vanishing checks 21 C 967680
+depth 3 others ((-2, 3), (1, 1)) vanishing checks 21 C -23143680
+depth 4 others ((1, 0), (1, 0), (1, 0)) vanishing checks 39 C 2612736000
+depth 4 others ((-2, 3), (1, 1), (1, 1)) vanishing checks 39 C -110170368000
+depth 5 others ((1, 0), (1, 0), (1, 0), (1, 0)) vanishing checks 62 C 19313344512000
+depth 5 others ((-2, 3), (1, 1), (1, 1), (1, 1)) vanishing checks 62 C -1168405610803200
+depth 6 others ((1, 0), (1, 0), (1, 0), (1, 0), (1, 0)) vanishing checks 90 C 316352583106560000
+depth 6 others ((-2, 3), (1, 1), (1, 1), (1, 1), (1, 1)) vanishing checks 90 C -24626416617234432000
+PASS

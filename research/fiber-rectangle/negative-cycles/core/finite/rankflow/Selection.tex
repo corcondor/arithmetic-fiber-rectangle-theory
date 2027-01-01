@@ -1,0 +1,619 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{%
+ \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf,Scale=.95]
+ \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf,Scale=.96]
+}{%
+ \setmainfont{Noto Serif CJK JP}[Scale=.95]
+ \setsansfont{Noto Sans CJK JP}[Scale=.96]
+}
+\setmonofont{Latin Modern Mono}[Scale=.95]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .35pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={正の相関が単一反復括弧を検出する次数},pdfauthor={柴原勇太とAIの共同研究},pdfsubject={Positive empirical moments, a Lie projection, and two 2-adic branches}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 反復括弧を検出する次数　／　符号グラフと多体相関}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太と AI の共同研究　　2027 年 1 月 1 日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.44pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.32}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\LARGE #1\hspace{.65em}#3}\par\vspace{3pt}\nopagebreak}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\boldj}[1]{{\sffamily\bfseries #1}}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .5pt\vspace{5pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\cut}{\mathcal D}
+\newcommand{\lam}{\Lambda}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\sg}{\sigma}
+\newcommand{\0}{\boldsymbol0}
+\newcommand{\bt}[1]{\text{\sffamily #1}}
+\newcommand{\capj}[2]{\par\vspace{1pt}{\small\boldj{図 #1}\quad #2}\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\linkto}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\lbl}[1]{\hfill{\footnotesize\sffamily #1}}
+\newcommand{\src}[1]{\par\vfill\hrule height .3pt\vspace{4pt}\noindent{\footnotesize\raggedright #1\par}}
+\tikzset{every node/.style={font=\small},arr/.style={-{Stealth[length=2.4mm]},line width=.67pt},box/.style={draw,line width=.6pt,inner sep=5pt,align=center},heavy/.style={line width=1.05pt}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fil}{\mathop{\rm Fil}}
+\newcommand{\row}[2]{\boldj{#1}\quad #2\par}
+\begin{document}
+
+\markboth{要旨と読み方}{}
+\pdfbookmark[1]{要旨と読み方}{summary}
+{\sffamily\bfseries\fontsize{21}{30}\selectfont 正の相関が単一反復括弧を検出する次数\par}
+\vspace{4pt}
+{\sffamily\large 一つの正測度、順位の母関数、二進円板上の二つの枝\par}
+\topr
+\boldj{研究の原案・着想}\quad 柴原勇太（corcondor）\hfill 柴原勇太と AI の共同研究
+
+\row{問い}{負三角形の同時観測から得た正測度を使い、柴原の予想
+\[
+ G_m=\ad_{\sigma_3}^{m-1}\sigma_5,\qquad L_m=L_{G_m}\ne0
+ \quad (m\ge1)
+\]
+を証明できるか。有限系の正値性を保ったまま、指定の括弧が残る次数を調べた。}
+
+\sect{二つの結果}
+\row{一つの測度から $L_m$ を取り出す。}{既稿の可変列一対の正測度を一つ選ぶ。三つのモーメントだけを使う多項式 $p_v\ge 3/4$ があり、射影後の値を $L_m$ の既知の非零倍にできる。一方、同じ正の多項式族で射影値は任意の有理数になる。正値性から射影の符号を決めることはできない。}
+\row{等重みで、同じ括弧を検出する。}{$N$ 個の中心化した内部位置 $X_i$ に対して
+\[
+ U(z)=N^{-1}\sum_i(e^{zX_i}-1),\qquad B_{j,k}=[z^j]\E U(z)^k,
+ \qquad k=m+1
+\]
+とおく。$B_{j,k}>0$ は偶数 $j\ge 2k$ で成立する。指定のモチーフ版の検査で最初に非零となる次数 $j_*$ は、$m\ge3$ で
+\[
+   \boxed{4m+2\ \le\ j_* \ \le\ 6m-2-2\nu_2(m)}.
+\]
+しかも左端での検出と $L_m\ne0$ は同値である。深さ1と2では直接左端となる。}
+\row{残る差}{全次数でどこかに検出がある。毎回左端であることは未解決である。}
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=.7cm]
+\node[anchor=west] at (-.55,1.55) {\boldj{例　深さ9で検出が保証される範囲}};
+\draw (0,0)--(7,0);
+\foreach \j in {0,...,7}{\draw[fill=white] (\j,0) circle(2pt);
+  \node[below] at (\j,-.14) {$\the\numexpr38+2*\j\relax$};}
+\fill (0,0) circle(3pt);
+\draw[arr] (0,1)--(0,.16);
+\node[anchor=west] at (.13,.79) {実際の最初の検出};
+\node[right] at (7.4,-.46) {$j$};
+\end{tikzpicture}
+\end{center}
+\src{1～4節は正測度、5～9節は順位による証明、10～16節は二進解析。長い導出の詳細と独立検算は各節末から参照できる。末尾に検算の範囲と訂正を記した。}
+
+\pg{1}{一対の模型}{三角形から正測度へ}
+行数 $h=4m+2=2d$ を固定する。行の集合を $V$ とし、符号列 $w$ に対して行対 $e=\{u,v\}$ の量 $X_e(w)=w_u w_v$ を取る。行間の辺が負なら、$X_e=1$ は対応する三角形が負であることを表す。行対の集合 $A$ の中で、奇数次数の頂点全体を $\partial A$ と書く。
+\[
+      \prod_{e\in A}X_e(w)=\prod_{i\in\partial A}w_i.
+\]
+二表の列数差が $\Delta n(w)=\kappa\prod_{i\in V}w_i$ のとき、指標の直交性から
+\[
+       \Delta\sum_j\prod_{e\in A}X_e(w_j)
+                =2^h\kappa\,\one_{\partial A=V}.
+\]
+$\partial A=V$ は $V$-join の条件である。これを満たす包含極小な辺集合は全頂点が奇数次数の森である。辺数を最小にする場合は完全マッチングになる。
+
+\sect{可変列を一対だけ入れる}
+釣り合った行スピンで行の符号を吸収した後、背景の符号配置 $i=E,O$ はそれぞれ負号の数が偶数、奇数の全列を一度ずつ含む。全負列と $t$ 組の定数列対を足してもその電荷はゼロである。可変対を含めて $N=2^{h-1}+3+2t$ とする。非零電荷のリストを $q$ とし、可変列対 $(w,-w)$ に位置 $X_+,X_-$ を割り当てる。以下の $X_j$ は三角形の添字とは区別して、中心化した実数の内部座標である。
+\[
+ y=(X_+-X_-)/N,\quad x=\tanh^2 y,\qquad
+ \int p\,\dd\mu_i=\E\!\left[
+ e^{-N^{-1}\sum q_jX_j}\cosh^h y\,p(x)\right].
+\]
+この表示は既稿の順位模型を用いた無次元の正測度である。$|\partial A|=2r$ のとき、可変列対の分裂係数比の三角形相関は
+\[
+     (-1)^r \frac{\binom d r}{\binom h{2r}}\int x^r\dd\mu_i.
+\]
+したがって空の観測と、辺数が異なる二つのマッチングを使えば、次節の三つのモーメントが読み取れる。
+\src{\linkto{hamming/Odd_forests_and_brackets.pdf}{負三角形の同時分布と単一反復括弧}（定理1、4）。背景名、符号、追加列および基準係数の規約は \linkto{squareprobe/fixed.md}{一対による復元}。}
+
+\pg{2}{正測度の切り取り}{最後まで残るマッチング}
+$m\ge2$ とする。$\eps=1/N$、$k=m+1$、$w=3m+2$。$\G_m$ は重み $w$ の指定した原始リー元で、形式漸近展開の係数を検査する。$[\eps^{h+m}]\G_m$ を $\D_m$ と書く。有限の実数に直接作用させる操作は用いない。
+\[
+   \ell_i(p)=\D_m\int p(x)\dd\mu_i,\qquad
+   s=\begin{cases}3&m=2,\\m+2&m\ge3.\end{cases}
+\]
+\row{定理1}{どちらの背景でも、$r>s$ なら $\ell_i(x^r)=0$ となる。$\ell_i(x^s)$ は両背景で等しく、$m=2$ では負、$m\ge3$ では正である。}
+\sect{計算の仕組み}
+$c=(-q_1,\ldots,-q_b,t,-t)$ と置く。$H_m$ を第7節で定義する $k$ 変数の斉次多項式、$c_T$ を添字集合 $T$ の成分列とする。第8節の式で最初のサイズ次数を読むと
+\[
+ J_i(t)=\sum_{|T|=k}H_m(c_T),\qquad
+ \ell_i(p)=\sum_{j=0}^d(2j)![y^{2j}]\!\left(\cosh^h y\ p(\tanh^2 y)\right)
+                       [t^{2j}]J_i(t).
+\]
+実際、電荷の総次数を $l$ とすると、指数の展開で $\eps^l$ が付く。第6節の二つの制約は $l\ge h,\ h+m-l\ge m$ を課すので、$l=h$ しか残らない。
+\[
+ H_m(c)=(-1)^{m+1} D_m\bigg(\prod_j c_j^2\bigg)\mathcal P_m(c),
+ \qquad D_m=2^{2m+1}m^2(m-1)!,\qquad \deg\mathcal P_m=2m.
+\]
+従って $t$ の次数は高々 $2m+4$。両方の可変電荷を使う場合だけ、この上端に届く。$m\ge3$ では最後の値が
+\[
+   (2m+4)!(-1)^{m+1}D_m\,\mathcal P_m(1,-1,0^{m-1})
+                                 e_{m-1}(q_1^2,\ldots,q_b^2)>0
+\]
+となる。最後の因子は基本対称式であり、電荷の $h$ 次未満のべき和は両背景で共通である。符号には既稿の二電荷の計算を使った。
+\src{\linkto{rankflow/one.md}{定理1の証明}、\linkto{squareprobe/pairs.md}{二電荷の符号}、\linkto{squareprobe/kernel.md}{斉次多項式の規格化}。}
+
+\pg{3}{一測度での復元}{正の多項式がすべての射影値を取る}
+$m=2$ では $\mathcal P_2(1,-1,u)=u^4-10u^2$ だから、直前の $t^8$ の項が消える。$p_j=\sum q_\nu^j$ と書くと
+\[
+ \ell_i(x^3)=-6!\,D_2(p_2^2-11p_4)<0,\qquad
+ (p_2,p_4)=(5120,143360).
+\]
+これで全ての $m\ge2$ について最後の非零項が決まった。
+
+\sect{組合せを決める}
+背景から同じ非零電荷 $q$ を $k$ 個取り出せば、$H_m$ の斉次性により $q^h H_m(\one)$ が現れる。重複度を $n_i(q)$ として
+\[
+ A_i=\sum_{q\ne0}\binom{n_i(q)}k q^h>0,\qquad
+ \ell_i(1)=A_iH_m(\one)+B_i.
+\]
+$B_i$ は前節の $j=0$ で相異なる値を含む組の和と、$j\ge1$ の項の和である。後者は $t$ を不定元としたまま求める。どちらも $H_m(\one)$ を入力に使わない。次の多項式族を取る。
+\[
+  p_v(x)=1+v x^s+v^2 x^{s+1}
+  =1-\tfrac14 x^{s-1}+x^{s-1}(vx+\tfrac12)^2
+  \ \ge\ \tfrac34\qquad(0\le x\le1).
+\]
+第2節の消滅により $\ell_i(p_v)=\ell_i(1)+v\ell_i(x^s)$。従って
+\[
+   \boxed{\displaystyle v_i=-B_i/\ell_i(x^s),\qquad
+     \D_m\int p_{v_i}\dd\mu_i=(-1)^{m+1}8m\,m!\,A_i L_m.}
+\]
+$s+1\le d$ なので、必要な指数 $0,s,s+1$ は元の三角形相関の範囲内にある。
+
+\sect{なぜここで証明が終わらないか}
+$v$ を有理数全体で動かすと、正の下限を保ったまま射影値が有理数全体を動く。特に射影が零の正の多項式もある。$v_i$ での零を除くには、括弧から $B_i$ がどう作られるかまで使う必要がある。
+\src{\linkto{rankflow/one.md}{係数と証明}、\linkto{rankflow/one.py}{独立検算}、\linkto{rankflow/one.txt}{深さ2、3、4での両背景の復元}。}
+
+\pg{4}{正の経験モーメント}{何個の因子を掛けると残るか}
+各順位について独立な平均1の指数変数 $U_t$ と一様ランダムな順列 $\pi$ を取り、
+\[
+ X_{\pi(i)}=\sum_{t=i}^{N-1}\frac{U_t}{t}
+            -\sum_{t=1}^{i-1}\frac{U_t}{N-t}.
+\]
+各標本で $\sum_iX_i=0$ となる。経験母関数から定数を引くと、積分剰余によって
+\[
+ \begin{split}
+ U(z)&=N^{-1}\sum_i(e^{zX_i}-1)=z^2\int e^{zu}\dd\nu_X(u),\\
+ \int g\dd\nu_X&= N^{-1}\sum_i X_i^2\int_0^1(1-v)g(vX_i)\dd v .
+ \end{split}
+\]
+標本を固定して同じ $\nu_X$ を畳み込む。$N>1$、偶数 $j\ge2l$ では
+\[
+ B_{j,l}(N)=\frac{\E\int u^{j-2l}\dd\nu_X^{*l}(u)}{(j-2l)!}>0.
+\]
+実際、確率1で少なくとも一つの $X_i$ が零と異なり、測度は区間に広がる。
+
+\sect{定理2　因子数とサイズ次数の同時選択}
+順位の漸近展開を第5、6節の規約でモチーフ版に持ち上げる。このとき
+\[
+   \boxed{\displaystyle
+    \G_m B_{4m+2,l}=\one_{l=m+1} N^{-m}(-1)^{m+1}8m\,m!\,L_m .}
+\]
+$l$ が多すぎても少なすぎても全次数で消える。$l=m+1$ のときも $\eps^m$ 以外の項が全て消える。以下の図は深さ3の例で、いずれの $B_{14,l}$ も正である。
+
+\begin{center}
+\begin{tikzpicture}[x=1.54cm,y=.64cm]
+\foreach \l in {1,2,3,4,5,6,7}{
+  \draw (\l,0) circle(.21);
+  \node at (\l,.98) {$\l$};
+  \ifnum\l=4 \fill (\l,0) circle(.13); \node[below] at (\l,-.46) {$248832\,N^{-3}$};
+  \else \node[below] at (\l,-.46) {$0$};\fi
+}
+\node[left] at (.43,.98) {$l$}; \node[left] at (.43,-.13) {$\G_3$};
+\end{tikzpicture}
+\end{center}
+\src{\linkto{rankflow/powers.md}{積モーメントの証明とポアソン重みへの応用}。$N^{-m}$ の係数と $l\le k$ の全次数は以前の持ち上げとも一致する。}
+
+\pg{5}{有限順位の扱い}{有限積から有理微分方程式へ}
+$b$ 個のラベルを固定し、電荷を $c_i$、総和を $S$ とする。$x_i^2=0$ の可換変数で $x_I=\prod_{i\in I}x_i$、$G=\sum_i c_i x_i$ と書く。
+\[
+ D_c=\sum_i c_i x_i\partial_{x_i},\quad D=\sum_i x_i\partial_{x_i},\quad
+ A=z(D_c-\eps GD),\quad C=z(G-S),\quad
+ \lambda x_I=\frac{N^{|I|}}{(N)_{\underline{|I|}}}.
+\]
+下線は下降階乗である。次の有限積では $t=1$ から順に右のベクトルに作用させる。
+\[
+ f_0=1,\quad
+ f_t=\left(1-\frac At-\frac{A+C}{N-t}\right)^{-1}f_{t-1},\quad
+ \E e^{z\sum_i c_i X_i}=\lambda f_{N-1}.
+\]
+第 $t$ 順位で $x_I$ を $N^{|I|}\one_{\{I\subset S_t\}}/(t)_{\underline{|I|}}$ と読む。$S_t$ はそれまでに現れたラベル集合である。$S_t$ を知ったときの $S_{t-1}$ は、一つの位置を一様に除いた集合である。この逆向きの条件付き平均でこの基底が保たれ、指数変数 $U_t$ を積分すると上の幾何級数が出る。$|I|=t$ で次への係数は零となる。
+
+\sect{展開を定義する}
+$u=t/N$、$H=A/u+(A+C)/(1-u)$ とし、$f(u-\eps)=(1-\eps H)f(u)$ を展開する。$f'=Kf$ と書けば
+\[
+ K=H+\sum_{s\ge2}\frac{(-1)^s\eps^{s-1}}{s!}K_s,\qquad
+ K_1=K,\quad K_{s+1}=K_s'+K_sK .
+\]
+各次数の有理行列の極は $0,1$ に限られ、$K-H=O(u^{-2})$ が無限遠で成り立つ。両端から独立に展開して中央で合わせる。左の列は $A1=0$、右の行は $\lambda(A+C)=0$ によりそれぞれの端で正則である。$z$ の固定次数までの区間積は調和和の固定べきで抑えられる。従って各段の残差を足し、必要な次数より一段深く計算すれば、$\eps^n$ で打ち切る誤差は $O(\eps^{n+1})$ となる。
+\src{\linkto{rankflow/rank.md}{有限積、両端の誤差評価、形式的な微分方程式}。$b$ と $z$ の打切り次数は固定する。\linkto{rankflow/finite.py}{順位を直接数えた有限の検算}。}
+
+\pg{6}{反復積分と次数}{三つの特異点と二つの次数制約}
+無限遠で恒等となる有理行列の形式級数 $V=1+O(\eps)$ を取り
+\[
+ KV=V'+V\left(\frac{\bar A}{u}+\frac{\bar A+C}{1-u}\right).
+\]
+$\eps,z$ の順に係数を決める。零での留数を $\bar A$ の補正とし、それを $u(1-u)$ で割った項を引けば、両方の留数が消えて有理関数として積分できる。正則な境界値を両端に掛けた反復積分をモチーフ版に置き換える。これをここでの順位による持ち上げと呼ぶ。
+
+\sect{変数を替えると、文字が一つ多く必要になる}
+$X,Y$ を自由な二文字、$Z=-X-Y$ とする。重み3、5の生成元とその井原括弧 $\psi_m$ は
+\[
+      [Y,\psi_m(X,Y)]+[Z,\psi_m(X,Z)]=0
+\]
+を満たす。生成元での展開と、$Y,Z$ を交換する操作と導分の可換性から従う。$\psi_m(X,C)$ の $C$ は少なくとも $m$ 個であるから、
+\[
+ [X+C,\psi_m(X,-X-C)]=[C,\psi_m(X,C)]
+\]
+の右辺には $m+1$ 個必要である。$X$ と可換な高重みのリー元は零なので、左の $\psi_m$ 自体にも $C$ が $m+1$ 個以上現れる。
+
+\sect{なぜ $4m+2$ 次と $N^{-m}$ なのか}
+微分作用素の階数は二乗零の商を取る前に数える。$\bar A$ の $z^j$ 項は階数高々 $j$、$\eps^n$ 項は高々 $n+1$。後者には指数関数による基底変換で交換子ごとに階数が一つ落ちることを使う。$C$ は掛け算である。重み $w$ のリー語に $C$ が $q\ge m+1$ 個あると、$z^j\eps^n$ 項の階数は
+\[
+       \min\{j-q-(w-1),\,n+1-q\}
+\]
+以下である。負なら零なので、$j\ge4m+2$ と $n\ge m$ が独立に必要となる。
+\src{\linkto{rankflow/rank.md}{階数の証明}、\linkto{rankflow/cut.md}{リー元の規約と符号}、\href{https://arxiv.org/pdf/1301.3053}{Brown, arXiv:1301.3053}。}
+
+\pg{7}{二次格子}{反復括弧と格子を明示する}
+$F_1(a)=a^4$。$a=(a_1,\ldots,a_{n+1})$、$s=\sum a_i$ とし、$a^{(i)}$ は隣接二項を和にまとめた列とする。
+\[
+\begin{split}
+ F_{n+1}(a)&=\sum_{i=1}^n(a_i^2-a_{i+1}^2)F_n(a^{(i)})\\
+ &\quad+(a_{n+1}^2-s^2)F_n(a_1,\ldots,a_n)
+          +(s^2-a_1^2)F_n(a_2,\ldots,a_{n+1}).
+\end{split}
+\]
+これが $G_m$ の間隔多項式である。$k=m+1$ のとき
+\[
+ K_m(a)=\frac{F_m(a_1,\ldots,a_m)-F_m(a_2,\ldots,a_k)}{\sum a_i}.
+\]
+分子の中央の間隔を固定して全和を零とすると、最後の間隔は最初の点に戻る辺になる。両項は第10節の同じ巡回リストだから分子が消え、、割り算は多項式として成立する。前節の交換子の式で $C$ がちょうど $k$ 個の部分を取ると、この商が現れる。
+
+\sect{最高階の記号}
+第6節の最小次数で残るのは最高階の記号だけである。$A$ の記号を $p$ とし、交換する文字として微分方程式の対数を取る。微分項の留数は消え、$\bar A$ の最高階の記号は
+\[
+  -\eps^{-1}\operatorname{res}_0
+    \log\left(1-\frac{\eps p}{u(1-u)}\right)
+             =\frac{1-\sqrt{1-4\eps p}}{2\eps}.
+\]
+線形項 $z s$ を加えた式 $T+\eps T(zs-T)=A$ でも最高階は変わらない。$a$ を $k$ 個の電荷として、順序 $\pi$ ごとに
+\[
+ Y_i+xY_i(s-Y_i)=\sum_{l\le i}a_{\pi(l)},\qquad
+ x=\eps z,\quad \delta_i=Y_i-Y_{i-1},\qquad Y_0=0
+\]
+の正則な解を用いる。第2節の多項式は
+\[
+ \boxed{H_m(a)=(-1)^m\left(\prod_i a_i\right)
+                      [x^m]\sum_{\pi\in S_k}K_m(\delta_1,\ldots,\delta_k).}
+\]
+\src{\linkto{rankflow/cut.md}{文字の順序と多項式の導出}。\linkto{rankflow/lie.py}{小さい重みでの非可換恒等式}。}
+
+\pg{8}{同じ位置の重複}{分割の反転で因子数を固定する}
+$b$ 個の位置を相異なるように取った母関数を $M_N(c)$ とする。第5節の作用素を $y_i=x_i/(1-\eps\sum x_j)$ に移すと、
+\[
+ A y_I=z\bigg(\sum_{i\in I}c_i\bigg)y_I,\qquad
+ G=\sum_{I\ne\varnothing}(-\eps)^{|I|-1}(|I|-1)!
+                   \bigg(\sum_{i\in I}c_i\bigg)y_I.
+\]
+$y_i^2=0$ なので、最小次数に現れる $k$ 回の掛け算は互いに交わらない $k$ 組を選ぶ。$c(B)=\sum_{i\in B}c_i$ とおく。$T$ 上の分割を $\pi$ とし、
+$\mu(\pi)=\prod_{B\in\pi}(-1)^{|B|-1}(|B|-1)!$ と書く。
+\[
+ \begin{split}
+ (N)_{\underline b}\G_m[z^h]M_N(c)=
+ N\sum_{T\subseteq[b]}(N)_{\underline{b-|T|}}\!
+ \sum_{\substack{\pi\vdash T\\|\pi|=k}}\mu(\pi)
+                   H_m\big((c(B))_{B\in\pi}\big).
+ \end{split}
+\]
+ここで終端の係数 $\lambda y_T=N^{|T|}(N-b)!/(N-b+|T|)!$ を用いた。
+
+\sect{経験母関数に戻す}
+$V(c)=\sum_i e^{zcX_i}=N+N U(cz)$ と書く。同じ位置を重ねて選ぶ場合を除く恒等式は各標本で
+\[
+  \sum_{\substack{i_1,\ldots,i_b\\\text{distinct}}}
+        \exp\!\left(z\sum_s c_s X_{i_s}\right)
+    = \sum_{\pi\vdash[b]}\mu(\pi)\prod_{B\in\pi} V(c(B)).
+\]
+右辺の積で $k$ 個だけ $V-N$ を採用し、射影値を $NH_m$ と置くと、残る分割の和は下降階乗になり上式を再現する。分割の変換は対角係数1の三角行列だから、その値しかあり得ない。ゆえに
+\[
+ \G_m[z^h]\E\prod_{i=1}^l U(a_i z)=
+ \begin{cases}N^{-m} H_m(a)& l=k,\\0&l\ne k.\end{cases}
+\]
+等重みの値は次節で決まる。有限系で位置の重複を除いたままにすると、この相殺は一般に起きない。
+\src{\linkto{rankflow/cut.md}{分割を用いる式（11）}、\linkto{rankflow/powers.md}{反転の一意性}、\linkto{rankflow/cut.py}{分割の独立検算}。}
+
+\pg{9}{等重みの最初の次数}{先頭の差が消えても次を追う}
+$a_1=\cdots=a_k=1$ として第7節の格子で
+\[
+ \Phi_m(x)=F_m(\delta_1,\ldots,\delta_m),\quad
+ d_m=\ord_0\Phi_m,\quad D_m^*=[x^{d_m}]\Phi_m .
+\]
+$[x^{m-1}]\Phi_m=L_m$ で、それ以前は全て零である。$d_m$ が有限であることは第10節以降でも分かる。
+
+\sect{全次数を残した等式}
+$\mathcal R_N(0)=1$ とし、$Z=kz$ で
+\[
+ \mathcal R_N(Z)=(1-\eps^2 Z^2)
+  \sum_{s\ge0}\frac{(-1)^s Z^{\overline s}Z_{\underline s}}{s!(N+1)^{\overline s}} .
+\]
+上線は上昇階乗である。$k$ 個のラベルでは $C$ の掛け算で一度に一つしか増やせず、前後の基底変換は対角成分だけになる。この端の積が $\mathcal R_N$ である。重複により位置が $k$ 個未満になる項も消える。従って
+\[
+ \G_m\E U(z)^k=(-1)^m m!\,z^w\mathcal R_N(kz)
+       \left(\Phi_m(x)-(-1)^{m-1}\Phi_m(-x)\right).
+\]
+$u=(1+kx)^2/(4x)$、$J_m(u)=F_m((\sqrt{u-i+1}-\sqrt{u-i})_{i=1}^m)$ とすると、括弧内は $x^{-k}(J_m(u)-J_m(u-1))$ に等しい。
+\[
+ J_m(u)=D_m^*(4u)^{-k-d_m}+O(u^{-k-d_m-1}).
+\]
+差を取ると先頭は $-4(k+d_m)D_m^*x^{d_m+1}$ となる。従って
+\[
+ \boxed{\displaystyle j_*=3m+3+d_m,\qquad
+  \G_m B_{j_*,k}=(-1)^{m+1}4m!(k+d_m)D_m^* N^{-d_m-1}.}
+\]
+$d_m=m-1$ なら第4節の係数となり、$d_m>m-1$ なら $L_m=0$ で第4節でも零となる。これで定理2が従う。
+\src{\linkto{rankflow/overlap.md}{旧稿の位置順による展開との照合}、\linkto{rankflow/detection.md}{差分の証明と拡大次数 $2^m$ の保存}。}
+
+\pg{10}{二つの枝}{二次格子の二つの端を一つにする}
+以降の $z$ は順位の母関数の変数から切り替え、$z=x/(1+kx)^2$ とする。
+\[
+ z=R(1-R),\qquad \sigma_i=\sqrt{1-4iz},\qquad Y_i=(1-\sigma_i)/2.
+\]
+$R=0$ で $\sigma_i=1$ とする。$a=i\bmod2$ を0または1、$C(t)=(1-\sqrt{1-4t})/2$ とおくと
+\[
+  Y_i=aR+(1-2aR)C\left(\frac{(i-a)R(1-R)}{(1-2aR)^2}\right).
+\]
+$C$ は整数係数である。$i-a$ が偶数なので二進の閉単位円板で収束し、$R=1$ のとき $\sigma_i=(-1)^i$ となる。複素平面上の経路は選ばない。
+
+\sect{巡回して一つずつ消す}
+対称な重み $q_{ij}$ に対し、順序付きリスト $I$ から頂点を消す。直前と直後は端をつないで $j^-,j^+$ と書く。
+\[
+ H(i,j;q)=q_{ij}^2,\qquad
+ H(I;q)=\sum_{j\in I}(q_{j^-j}-q_{jj^+})H(I\setminus j;q).
+\]
+$q_{ij}$ が二点の差の二乗なら第7節の $F_m$ そのものである。両端の項は最初と最後の点を消す場合に対応する。$Q_{ij}=((Y_j-Y_i)/R)^2$ とし、$f_m(R)=H(0,\ldots,m;Q)$ と置く。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[heavy] (0,0)--(10,0);
+\fill (0,0) circle(2.5pt); \fill (10,0) circle(2.5pt);
+\node[above] at (0,.09) {$R=0$};
+\node[above] at (10,.09) {$R=1$};
+\node[above] at (5,.09) {$z=R(1-R)$};
+\node[below,align=center] at (0,-.08) {$+,+,+,+,\ldots$\\元の枝};
+\node[below,align=center] at (10,-.08) {$+,-,+,-,\ldots$\\交互の枝};
+\node[below,align=center] at (5,-.08) {同じ二進級数の二つの展開};
+\end{tikzpicture}
+\end{center}
+
+$R=0$ では $f_m=D_m^* R^{d_m}+O(R^{d_m+1})$。ここで $d_m$ が分からなくても $[R^{m-1}]f_m=L_m$ は成立する。右端の消え方を次に決める。
+\src{\linkto{rankflow/binary.md}{二進円板での二つの展開}。図の線は同じ級数の使用を表し、実区間での正則性を意味しない。}
+
+\pg{11}{交互の枝}{端の係数を求める漸化式}
+$m\ge2$ とする。今度は $R=1$ の近くで符号 $s_i=(-1)^i$ とし、
+\[
+ q_{ij}=\tfrac14(s_i\sqrt{1-4iz}-s_j\sqrt{1-4jz})^2,\qquad
+ P_m^-=H(0,\ldots,m;q).
+\]
+ここで根号自体の定数は全て1である。$\chi_l=l\bmod2$ とすれば
+$q_{a,a+l}=\chi_l(1-2(2a+l)z)+O(z^2)$。
+
+\sect{区間を二つに分ける}
+内部だけの削除を $G_M^a$、両端も含めた区間漸化式の補助量を $H_{n,p}^a$ とする。$a$ は開始位置、$M=n+p$ は区間の長さである。$G_1^a=1$、$H_{1,p}^a=q_{a,a+p+1}^2G_{p+1}^a$。内部だけでは
+\[
+ G_M^a=\sum_{i+l=M}\binom{M-2}{i-1}
+          (q_{a,a+i}-q_{a+i,a+M})G_i^a G_l^{a+i}.
+\]
+先頭で二つの向きの寄与が相殺する。区間を $a$ ずらすと $z$ は $z/(1-4az)$ に移り、斉次性により $G,H$ に $(1-4az)^{M-1},(1-4az)^{M+1}$ がそれぞれ掛かる。帰納的に次数 $M-1$ 未満が消え、$z^{M-1}$ の係数を $4^{M-1}g_M,4^{M-1}h_{n,p}$ と書ける。
+
+\sect{整数だけの計算}
+$g_1=1$。下の最終行では $M=n+p+1$、$i=n+j,\ l=p+1-j$ と置く。
+\[
+\begin{split}
+ g_M&=\sum_{i+l=M}\binom{M-2}{i-1}\chi_i l g_i g_l,\qquad h_{1,p}=\chi_{p+1}g_{p+1},\\
+ h_{n+1,p}&=h_{n,p+1}+
+ \sum_{j=0}^p\binom pj\big((2l-i)\chi_l-2l\chi_M\big)h_{n,j}g_l.
+\end{split}
+\]
+両端を含む式では、重みの一次項から $-4i\chi_l$、右にずれた区間から $8l(\chi_l-\chi_M)$ が出る。結局 $a_m=4^{m-1}h_{m,0}$ とすれば $P_m^-=a_m z^{m-1}+O(z^m)$。次に $a_m$ が零でないことまで示す。
+\src{\linkto{rankflow/alternating.md}{区間の完全な二式と次数の帰納法}、\linkto{fourth/intervals.md}{第4稿での区間漸化式}。}
+
+\pg{12}{交互の枝}{三角関数が現れる理由}
+母関数 $G(t)=\sum_{m\ge1}g_m t^m/(m-1)!$ の偶部を $E$、奇部を $O$ とし、$D=t\partial_t$ とする。第11節の漸化式の第一式は
+\[
+      (1-O)DG=G,\qquad DE=E+O\,DO,\qquad DO=O+O\,DE .
+\]
+そこで $u^2=O^2-E^2,\ u=t+O(t^3)$ を満たす変数と、$O=u\cosh\theta,\ E=u\sinh\theta$ を満たす $\theta$ を取る。
+\[
+   Du=\frac{u}{1-O^2},\quad
+   \frac{\dd\theta}{\dd u}=\cosh\theta,\quad
+   e^\theta=\sec u+\tan u,\quad
+   O=u\sec u,\quad E=u\tan u,\quad t=O e^{-E}.
+\]
+ここでは全て形式級数である。変数変換は $u=t$ に一次で接する。
+
+\sect{偶部と奇部に分けて線形化する}
+$W_n=\sum_{p\ge0}h_{n,p}t^{n+p}/p!$ とおく。$W_1=O$ で
+\[
+   W_{n+1}=(P-n)W_n,\qquad
+ P f=(1-O)D f+2(DO)f-2\,{\rm odd}\!\left((DG)f\right).
+\]
+偶部、奇部の順で列ベクトルにすると
+\[
+ M P=u\partial_u+B,\quad M=\begin{pmatrix}1&O\\O&1\end{pmatrix},
+ \qquad B=\begin{pmatrix}0&2O\\0&-2E\end{pmatrix}.
+\]
+$DO-O\,DE=O$ と $DE-O\,DO=E$ を用いた。ここで次数 $m$ の係数を読み取る行ベクトルを探す。$v=(v_1,v_2)$ に対し
+\[
+ \Lambda(f)=[u^m]vM(f_{\rm even},f_{\rm odd})^{\mathsf T}
+\]
+と置く。$u\partial_u v=v(B+mI-mM)$ なら、係数ごとの積の微分から $\Lambda(Pf)=m\Lambda(f)$。$v$ の定数項を $m$ と同じ偶奇の側で1に取れば $h_{m,0}=\Lambda(W_m)=(m-1)!\Lambda(O)$ となる。
+\src{\linkto{rankflow/alternating.md}{母関数と左固有汎関数}。この固有値は級数に作用する演算子のもので、物理的なエネルギー準位ではない。}
+
+\pg{13}{交互の枝}{全深さの非零係数と二進付値}
+$\theta$ を変数としたとき、前節の行ベクトルは
+\[
+ \frac{\dd v_1}{\dd\theta}=-mv_2,\qquad
+ \frac{\dd v_2}{\dd\theta}=-(m-2)v_1-2\tanh\theta\,v_2
+\]
+を満たす。$K=\cosh((m-1)\theta)$ を偶数 $m$ で、$K=-m\sinh((m-1)\theta)/(m-1)$ を奇数 $m$ で取る。解は $v_1=\cos u\,K$、$v_2=\cos u(\sin u\,K-K')/m$。これを $\Lambda(O)$ に代入し、偶奇に合う成分だけを残すと
+\[
+ C_m=(m-1)![u^{m-1}]\cos u\,(\sec u+\tan u)^m,\qquad
+ \boxed{a_m=4^{m-1}C_m
+ \begin{cases}1/m&m\ {\rm even},\\-1/(m-1)&m\ {\rm odd}.\end{cases}}
+\]
+\sect{最小付値の項は一つだけ}
+$t=\tan u$ とする。$m=2l$ の奇部、$m=2l+1$ の偶部はそれぞれ
+\[
+ 2\sum_{j=0}^{l-1}4^j\binom{l+j}{2j+1}t^{2j+1},\qquad
+ \sum_{j=0}^{l}4^j\binom{l+j}{2j}t^{2j}.
+\]
+従って $C_m>0$。$s(b)$ を二進桁和、$v=\nu_2$ と書く。
+$v([u^{2b-1}]\tan u)=s(b)-1$ と、多重集合ごとに等しい積をまとめる方法で
+\[
+  v(n![u^n]t^a)\ge n-s(n)+s((n+a)/2)-s(a)
+       \quad(n\equiv a\bmod2).
+\]
+実際、$\sum b_i=(n+a)/2$、$d_j=\#\{i:b_i=j\}$ とすると、
+$\sum_i s(b_i)-s(\sum b_i)\ge\sum_j(d_j-s(d_j))$ となる。これは二進の積と和の桁上がりを無視すれば分かる。$a!/\prod_j d_j!$ を掛けると表示の下界になる。
+
+これを用いると、上の左では $j=0$ の付値が $2l-1$、右では $j=1$ の付値が $2l+1+v(l)$ で、それ以外は全てより大きい。従って
+\[
+      \boxed{(-1)^m a_m>0,\qquad \nu_2(a_m)=3m-3-\nu_2(m).}
+\]
+$R=1$ で $z=R(1-R)$ なので、$[ (1-R)^{m-1}] f_m=a_m$ と読める。
+\src{\linkto{rankflow/alternating.md}{桁和不等式の証明と規格化}、\linkto{rankflow/alternating.txt}{直接削除と120次までの漸化式照合}。}
+
+\pg{14}{二進の整除性}{平行移動が保つ係数環}
+$R$ の級数全体を次の環で扱う。
+\[
+  \Aa=\left\{\sum_{j\ge0}c_j R^j:\ \nu_2(c_j)\ge j/2\right\},
+  \qquad v_*(f)=\inf_j\big(\nu_2(c_j)-j/2\big).
+\]
+$\pi^2=2,\ W=\pi R$ とすると、$W$ の奇数べきの係数は $\pi\mathbb Z_2$、偶数べきは $\mathbb Z_2$ に入る。第10節の $Y_i$ の表示で $v_*(z)=-1$ を使うと
+\[
+   v_*\big(Y_i/R-(i\bmod2)\big)\ge1/2,\qquad
+        Q_{ij}\equiv j-i\pmod{2\Aa}.
+\]
+実際、二乗すると交差項に2が掛かる。
+
+\sect{開始点を動かす}
+$a\ge0$ に対して $\gamma_a=(Y_{a+1}-Y_a)/R,\ R_a=R\gamma_a/\sigma_a$ と置く。
+\[
+ R_a(1-R_a)=\frac{z}{1-4az},\qquad
+ T_a F(R,b)=F(R_a,b\gamma_a^2).
+\]
+$b$ は一様な尺度を表す不定元である。平方根を $\sigma_a$ で割って相対化すると
+\[
+           T_a(bQ_{ij})=bQ_{i+a,j+a},\qquad T_a=T_1^a
+\]
+となる。
+
+\sect{ここで一因子の2を得る}
+$\gamma_a^2-1$ の $v_*$ は1以上、$W_a-W=\pi R_a-W$ の $v_*$ は $1/2$ 以上である。$W$ の偶数べきでは二項展開の一次項にさらに2が掛かる。奇数べきでは係数自体に $\pi$ がある。従って $T_a$ は $\Aa[b]$ を保ち、
+\[
+                 T_a F-F\in 2\Aa[b].
+\]
+$F p^i$ と $G p^j$ の積を $F(T_iG)p^{i+j}$ とする。これは区間を続けてつなぐ演算で、結合的である。法2で積が可換になるので、任意の交換子が2で割れる。この性質は終端の一変数多項式を見ただけでは分からない。
+\src{\linkto{rankflow/binary.md}{二進の係数環と開始点の移動}。$\pi$ はこの節では2の平方根を表す。}
+
+\pg{15}{生成規則の効果}{三段目からもう一つの2が出る}
+前節の積の交換子を2で割ったものを $\{f,g\}$ と置き、$A(Fp^i)=bQ_{0i}Fp^i$ とする。$U$ の多項式写像を
+\[
+ \begin{split}
+ C_1(U)&=A^2(U),\\
+ C_{n+1}(U)&=C_n'(U)\{A(U),U\}
+                    -A(\{C_n(U),U\})+\{C_n(U),A(U)\}
+ \end{split}
+\]
+で作る。$C_n'(U)$ はその右の方向への微分である。最初の項は内部の頂点、後ろの二項は両端の削除を表す。ゆえに
+\[
+   C_m(p)=2^{1-m}b^{m+1}f_m(R)p^m .
+\]
+\sect{法2の式で種を使う}
+$\delta=(T_1-1)/2\bmod2$ は係数上の導分である。$\delta p=0$ とし、$E=p\partial_p$ と書く。この環では $E$ は奇数べきへの射影となり
+\[
+ \{f,g\}=Ef\,\delta g+\delta f\,Eg,\quad A(U)=bEU,\quad A^2(U)=b^2 EU.
+\]
+$U=V+Z$ を偶部と奇部に分けると、$\{A(U),U\}$ の偶部と奇部は
+\[
+        (\delta b)Z^2,\qquad bZ\delta V .
+\]
+$C_2$ の初めの二項は両方とも $b^3 Z\delta V$ で打ち消し合う。よって $C_2=b^2(\delta b)Z^2$。これは偶部だけで、標数2では方向微分が零である。従って $C_3$ の残る二項はともに $bZ\delta C_2$ となり、和が消える。代入前の恒等式なので、その後の全ての $C_m$ も法2で零となる。
+\[
+ \boxed{\displaystyle
+  \nu_2([R^n]f_m)\ge\lceil n/2\rceil+m-1+\one_{m\ge3}.}
+\]
+これは元の生成漸化式に由来する制約である。$L_m$ 単独に関する有限精度の条件だけを仮定したものではない。
+\src{\linkto{rankflow/binary.md}{区間作用素と評価の証明}、\linkto{rankflow/flow.md}{巡回削除と行列の勾配が一致する理由}。}
+
+\pg{16}{検出次数の上界}{二つの端の位数を足す}
+$m\ge3$、$e=3m-3-\nu_2(m)$ とする。第15節により、$f_m$ を法 $2^{e+1}$ に落とすと次数が高々 $2(e-m)$ の多項式になる。第13節により $R=1$ での $(1-R)^{m-1}$ の係数はこの法で零ではない。
+\[
+   \begin{array}{c|c|c}
+     & R=0 & R=1\\ \hline
+     \text{消える次数} &0,\ldots,d_m-1&0,\ldots,m-2\\
+     \text{最初の係数} &D_m^*&a_m
+   \end{array}
+\]
+左端の係数 $D_m^*$ は還元でさらに消えてもよい。両端で割り切れることと、多項式全体が零でないことだけを使う。
+
+\sect{定理3　元の等重みと同じ括弧での検出}
+$R$ と $1-R$ は互いに素なので、法が素数べきでも $R^{d_m}(1-R)^{m-1}$ で割り切れる。最高次係数は単元である。従って
+\[
+ d_m+m-1\le 2(e-m),\qquad
+ \boxed{ 4m+2\le j_*=3m+3+d_m\le6m-2-2\nu_2(m).}
+\]
+第9節の $j_*$ は偶数である。$m=4$ では上下界がともに18となり、この論証だけで $L_4\ne0$ が従う。特にこの証明で $L_4$ の数値を仮定する必要はない。
+
+\sect{深さ9で何が異なるか}
+\[
+    L_9=-934900909442334720000,\quad a_9=-478234542080,
+    \qquad \nu_2(L_9)=26,\quad\nu_2(a_9)=24 .
+\]
+右端を使う法 $2^{25}$ では左端の最初の係数が零になる。従ってこの証明は $38,40,\ldots,52$ 次のどこかでの検出を保証する。実際には38次で検出されることが別途分かる。
+\src{\linkto{rankflow/binary.txt}{深さ2～12を二つの端で検算}。別法として、\linkto{rankflow/linear.md}{法3の四枝}と\linkto{rankflow/flow.md}{周期3の連立微分方程式}も、やや大きな一次上界を与える。}
+
+\pg{17}{検証と未解決点}{再現できること、残ること}
+\sect{検算の範囲}
+負閉路研究のディレクトリに移り、Python 3.10 以上と SymPy を用意して次を実行する。
+\begin{center}\code{python -B -X utf8 check.py --rank-flow}\end{center}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\boldj{プログラム} &\boldj{独立に確認した対象}\\
+\midrule
+\code{finite.py}, \code{lie.py} & 順位の有限積と自由リー代数の式\\
+\code{cut.py}, \code{degree.py} & 分割と記号の次数、旧補題の反例\\
+\code{one.py} & 正測度を一つだけ用いた復元\\
+\code{detection.py} & 等重みの格子と最初の検出次数\\
+\code{linear.py} & 周期3の根号の符号と四つの枝\\
+\code{alternating.py} & 交互の枝の削除、漸化式、三角関数\\
+\code{binary.py} & 二進級数の両端と係数の整除性\\
+\bottomrule
+\end{tabular}
+\end{center}
+数学的な証明案に有限範囲の検算を添えた。実験測定、巨大な行列の対角化、実数の多重ゼータ値の独立性、Lean による形式証明は含まない。
+
+\sect{混合モーメント稿の訂正}
+以前の間隔多項式の可除性には反例 $F_3(1,0,2)=360$ がある。旧稿の10、12頁では、記号への移行後に一つのラベルの二変数で総次数を抑え、零ラベルの中心性を使う証明に直した。今回の第15節も、各間隔での可除性を仮定しない。
+
+\sect{残る問い}
+$U_m=f_m/(R(1-R))^{m-1}$ は二進の閉単位円板で収束する。
+$U_m(1)=a_m\ne0$ は全深さで証明した。$U_m(0)=L_m$ に零があるかは残る。第16節で次数の余地がある場合、その余地を埋めるにはさらに係数どうしを結ぶ制約が必要になる。
+\src{原案・研究の着想は柴原勇太。AI は式の導出、検算、原稿作成を担当した。\linkto{rankflow/README.md}{証明と検算の索引}、\linkto{momenttransfer/Positive_moments.pdf}{訂正した混合モーメント稿}。}
+\end{document}

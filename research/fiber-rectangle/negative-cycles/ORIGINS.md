@@ -2,6 +2,12 @@
 
 柴原勇太（Yuta Shibahara、GitHub [corcondor](https://github.com/corcondor)）の研究記録。2026年12月29日。以下は本人が説明した発想の順序と、照合できる公開稿の所在を分けて残したものです。数学上の優先権や独立査読についての認定は行っていません。
 
+## 同じ括弧が正のモーメントに残る次数
+
+2027年1月1日。柴原勇太（corcondor）は、奇数次数の森による三角形観測の正測度と、単一反復括弧によるモチーフ版の検査を結ぶ恒等式を求めた。さらに、局所合同式を保存してしまう比較多項式を踏まえ、リー括弧の生成規則に由来する制約を調べる方針を提起した。
+
+[続編](core/finite/rankflow/README.md)は柴原勇太と AI の共同研究である。ChatGPT が、一つの測度に対する三つのモーメントによる復元、順位の差分方程式による検査、交互の根号の枝と元の枝を二進円板で比べる方法の導出、検算と原稿作成を担当した。元の全次数非消滅予想は未解決である。
+
 ## 正測度から元の反復括弧を読めるか
 
 2027年1月1日。柴原勇太（corcondor）が、負三角形の同時観測を奇数次数の森で捉えた研究を踏まえ、可変列一対から得られる正測度と、標準模型のモチーフ版多重ゼータ値への射影を結ぶ恒等式を探すよう提案した。特に、積分の符号を制御して単一反復括弧の非消滅を示せるか、という問いが出発点である。
@@ -335,6 +341,8 @@ $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方�
 この二稿の分類、二次係数の導出、構成、漸近展開、有限の証明と検算には AI が参加しました。問7.1と問7.2への部分的な回答であり、一般の台グラフで実現する全ての本数や、完全グラフでの第5.5節の比は残っています。
 
 ## Provenance in English
+
+**First detection at equal marks.** Yuta Shibahara asked for a positive-measure identity and constraints specific to the bracket recursion. The [follow-up](core/finite/rankflow/README.md) is joint work with AI. ChatGPT developed the three-moment calibration, rank transport, comparison of two 2-adic branches, checks and manuscript. The first-degree bound leaves the original all-depth conjecture open.
 
 **A question about positive measures.** On 1 January 2027, Yuta Shibahara asked whether an identity could transfer the positive T-join moments of the variable pair to the standard motivic projection and thus prove nonvanishing of the single iterated bracket. In this [joint work with AI](core/finite/squareprobe/README.md), ChatGPT developed the measure comparison, complementary matching identity, and randomized backgrounds, and drafted the proofs and checks. The [derivative in the pair count](core/finite/momenttransfer/centered.md) predates these extensions. The all-depth nonvanishing conjecture remains open.
 

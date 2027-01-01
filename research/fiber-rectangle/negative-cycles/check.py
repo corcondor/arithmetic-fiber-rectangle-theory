@@ -160,6 +160,7 @@ def main():
     parser.add_argument("--spectral-fields", action="store_true", help="CM class sums and prime densities")
     parser.add_argument("--spectral-phases", action="store_true", help="Branch phases, CM traces, contact order and readout")
     parser.add_argument("--rational", action="store_true", help="Rational trajectories, valuation tables and local roots at 79")
+    parser.add_argument("--rank-flow", action="store_true", help="Rank moments, a single positive measure and both radical branches")
     parser.add_argument("--square-probes", action="store_true", help="Positive T-join projections, unequal grids and 5-adic curves")
     parser.add_argument("--ternary", action="store_true", help="5-adic lines, three poles and Taylor rank")
     parser.add_argument("--ternary-jets", action="store_true", help="Rebuild the 5-adic Taylor coefficient table (slow)")
@@ -201,7 +202,7 @@ def main():
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
     opt = parser.parse_args()
-    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.reversals, opt.splitting, opt.finite_levels, opt.coherence, opt.marginals, opt.cm_modes, opt.ordering, opt.cm_orbits, opt.spectrum, opt.trace_moments, opt.spectral_fourier, opt.spectral_fields, opt.spectral_phases, opt.rational, opt.square_probes, opt.ternary, opt.ternary_jets, opt.fluctuations, opt.cube, opt.cusp, opt.branches, opt.trace41, opt.marked, opt.sections_full, opt.sections, opt.jacobian_full, opt.jacobian, opt.contacts_full, opt.contacts, opt.density, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
+    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.reversals, opt.splitting, opt.finite_levels, opt.coherence, opt.marginals, opt.cm_modes, opt.ordering, opt.cm_orbits, opt.spectrum, opt.trace_moments, opt.spectral_fourier, opt.spectral_fields, opt.spectral_phases, opt.rational, opt.rank_flow, opt.square_probes, opt.ternary, opt.ternary_jets, opt.fluctuations, opt.cube, opt.cusp, opt.branches, opt.trace41, opt.marked, opt.sections_full, opt.sections, opt.jacobian_full, opt.jacobian, opt.contacts_full, opt.contacts, opt.density, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
     if opt.hashes or defaults or opt.all:
         hashes(ROOT)
         hashes(ATLAS)
@@ -254,6 +255,10 @@ def main():
     if opt.rational or opt.all:
         for name in ("branches", "limits", "local", "plus", "exceptions", "direct"):
             compare(CORE / "finite" / "rational", name, PY + [name + ".py"])
+    if opt.rank_flow or opt.all:
+        for name in ("finite", "lie", "cut", "degree", "one", "detection",
+                     "linear", "alternating", "binary"):
+            compare(CORE / "finite" / "rankflow", name, PY + [name + ".py"])
     if opt.square_probes or opt.all:
         for name in ("grid_check", "spin_check", "opposite", "symbols", "two_grids",
                      "label_rank", "hooks", "cone_check", "design14", "recover14",

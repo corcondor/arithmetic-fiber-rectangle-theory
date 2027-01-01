@@ -25,6 +25,8 @@ python -B check.py --python
 
 ## テーマを選んで実行する
 
+[一つの正測度と最初の検出次数](core/finite/rankflow/README.md)は `python -B -X utf8 check.py --rank-flow` で9本を保存出力と照合します。Python 3.10 以上と SymPy を使います。有限順位の積、モチーフ版で使う多項式、混合モーメント稿の旧補題の反例、二つの枝の展開を含みます。原稿は Noto Serif CJK JP、Noto Sans CJK JP、Latin Modern を用い、各ディレクトリで `xelatex -no-shell-escape -halt-on-error Selection.tex` または `xelatex -no-shell-escape -halt-on-error Positive_moments.tex` を2回実行します。
+
 [正の三角形相関と反復括弧](core/finite/squareprobe/README.md)の検算は `python -B -X utf8 check.py --square-probes` を使います。Python 3.10 以上と SymPy を用意し、この索引のある場所で実行してください。全区間の有限証明、小さい符号表での反転経路、14行での復元、二つの重みの計算など16本と、[5進の近似条件](core/finite/subpower/README.md)の1本を保存出力と照合します。大きな系の直接対角化や、無限族の証明全体の形式検証は含みません。
 
 [終結式と虚二次体の類数](core/finite/contacts/README.md)は `python -B check.py --contacts` で 3 本、`--contacts-full` で python-flint を使う 2 本を加えた全 5 本を照合します。`core/finite/contacts` で `python -B confirm.py --rebuild` とすると C++17 を使って 8 素数で全係数を再計算します。

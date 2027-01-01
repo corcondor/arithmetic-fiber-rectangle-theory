@@ -1,10 +1,15 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[left=22mm,right=22mm,top=23mm,bottom=24mm,headheight=16pt,headsep=10pt,footskip=24pt]{geometry}
 \usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec}
-\setmainfont{Noto Serif CJK JP}[Scale=.93]
-\setsansfont{Noto Sans CJK JP}[Scale=.94]
-\newfontfamily\western{DejaVu Serif}[Scale=.91]
-\setmonofont{DejaVu Sans Mono}[Scale=.82]
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{%
+ \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf,Scale=.93]
+ \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf,Scale=.94]
+}{%
+ \setmainfont{Noto Serif CJK JP}[Scale=.93]
+ \setsansfont{Noto Sans CJK JP}[Scale=.94]
+}
+\setmonofont{Latin Modern Mono}[Scale=.93]
+\newfontfamily\western{Latin Modern Roman}[Scale=.91]
 \XeTeXlinebreaklocale "ja"
 \XeTeXlinebreakskip=0pt plus .45pt
 \usepackage{tikz}
@@ -345,18 +350,20 @@ $\lambda=x/(1+Cx)^2$ と置くと $Y_i=y(\lambda\sum_{j\le i}c_j)/(\lambda(1+Cx)
 
 \pg{9}{最高次の項}{一つの重みを大きくしたときに残る項}
 一つのラベルの周波数を $j$、その補助指数を $s$、残りは任意の固定周波数とする。まず、全ての補助指数を任意に固定しても $\deg_j\FF_m\le 2m+2$ であることを示す。
-\sect{各間隔が少なくとも一回現れる}
-$F_m=G_m$ の間隔多項式は各 $x_i$ で割り切れる。$F_1=x_1^4$。$A=\sigma_3$ とし、$X=(x_1,\ldots,x_{m+1})$、$S=\sum x_i$、$X^{(i)}$ は隣接する第 $i,i+1$ 成分を和にまとめたものとする。Ihara 括弧の定義を展開すると
-\[
- \begin{aligned}
- F_{m+1}(X)={}&\sum_{i=1}^m(x_i^2-x_{i+1}^2)F_m(X^{(i)})\\
- &+(x_{m+1}^2-S^2)F_m(x_1,\ldots,x_m)\\
- &+(S^2-x_1^2)F_m(x_2,\ldots,x_{m+1}).
- \end{aligned}
-\]
-任意の一成分がゼロなら、その成分を消す二項が相殺し、残りは帰納法で消える。従って出現する文字 $\partial^a U$ は全て $a\ge1$ である。通常のリー展開も同じ文字だけで取れる。実際、自由な文字の代数で $U=\partial^0U$ をゼロに送る射影を括弧展開に施せばよい。
+\sect{記号に移してから次数を抑える}
+間隔多項式では $F_2(1,2)=-120$ から $F_3(1,0,2)=360$ となり、旧版の各間隔での可除性は成り立たない。(7) の記号には $\deg_{j,s}\FF_m\le2m+2$ が成り立つ。
 \par
-各語で $\sum a=2m+2$ なので、一文字の最大指数は $m+3$。$m-1$ 個の交換子は (7) により各々 $j$ の次数を高々一つ上げる。これが必要な上界である。
+$m=1$ は $j^4$。$m$ での上界を仮定し、$A=\partial^2U$ として
+$F_{m+1}=D_AF_m-\partial^2[F_m,U]+[F_m,A]$ を展開する。固定ラベルを $(a,b)$ とし、これを除く $m-1$ 個の固定ラベルを省略して $R(j,s)=\FF_m(j,s;\ldots)$ と書く。省略したラベルの周波数の和を $p$、指数の和を $q$ とする。
+\par
+次数 $2m+5$ に届き得るのは、(7) による次の二項だけである。
+\[
+\begin{aligned}
+ &j^2\{jb-a(s+2)\}\,R(j+a,s+b+4),\\
+ &-(j+p+a)^2\{(j+p)b-a(s+q+4m)\}\,R(j,s).
+\end{aligned}
+\]
+第一項は $[A,U]$ の $A$ に大きなラベルが入る場合、第二項は $[F_m,U]$ の $U$ が $(a,b)$ の場合である。最高次斉次部は平行移動で変わらず、両項は次数 $2m+5$ で相殺する。他の項は $R$ に高々一次式を掛けるか、固定入力に作用するか、大きなラベルが外側に一つだけ入り高々三次になる。従って上界は $2m+4$ である。
 \sect{最高次の係数}
 他の補助指数をここからゼロに固定する。$a_1,\ldots,a_{m-1}$ を他の周波数とすると
 \[
@@ -407,7 +414,7 @@ $P(X)=X_1^{2m+2}\prod_{i=2}^{m+1}X_i^2$、$r=(2m+2,2,\ldots,2)$ とする。全�
 \]
 $P$ と $J-P$ の双方が非負であり、これらを含む錐上で $\PiG$ はどちらの符号でも正の線形汎関数にはならない。定理1の行列と異なり、ここでは $L_m\ne0$ を仮定する必要がない。
 \sect{系2　一つだけ重みを変える}
-$R_m(t)=Q_m(t,1,\ldots,1)/t^2$ と置く。(8) によれば $Q_m$ は整数係数である。さらに $c_i=0$ とすると、$\FF_m$ は対応するラベルの $\partial^a U$ が全て $a\ge1$ なので消える。このため (8) の第二式の右辺は各 $c_i$ で割れ、$C$ はどの $c_i$ とも互いに素である。従って $Q_m$ は $\prod c_i^2$ で割り切れる。(10) より
+$R_m(t)=Q_m(t,1,\ldots,1)/t^2$ と置く。(8) によれば $Q_m$ は整数係数である。さらに $c_i=0$ とすると、補助指数もゼロのラベルは (7) で定数 $1$ になる。これは微分で消え、全ての記号と可換なので、そのラベルを含む $\FF_m$ は消える。このため (8) の第二式の右辺は各 $c_i$ で割れ、$C$ はどの $c_i$ とも互いに素である。従って $Q_m$ は $\prod c_i^2$ で割り切れる。(10) より
 \[
  R_m(t)\in\mathbb Z[t],\quad \deg R_m=2m,\quad
  [t^{2m}]R_m=(-1)^{m+1}2^{m+2}m^2(2m-2)! .

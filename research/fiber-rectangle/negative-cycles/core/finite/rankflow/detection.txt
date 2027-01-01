@@ -1,0 +1,16 @@
+depth 1 d 0 degree 6 projected 8 next radical coefficient 0
+depth 2 d 1 degree 10 projected 1152 next radical coefficient -2400
+paired support 2
+depth 3 d 2 degree 14 projected 248832 next radical coefficient 1138688
+paired support 3
+depth 4 d 3 degree 18 projected -110592000 next radical coefficient -172928000
+paired support 4
+depth 5 d 4 degree 22 projected 170400153600 next radical coefficient -72436285440
+paired support 5
+depth 6 d 5 degree 26 projected -141370337525760 next radical coefficient -110397649453056
+paired support 6
+depth 7 d 6 degree 30 projected -10626455042166620160 next radical coefficient -274861603046817792
+paired support 7
+depth 8 d 7 degree 34 projected 484858850951496204288000 next radical coefficient -996768292512284540928
+depth 9 d 8 degree 38 projected -24426492625327278469939200000 next radical coefficient -4965070416631881007104000
+PASS

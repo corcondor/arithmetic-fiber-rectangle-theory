@@ -1,0 +1,11 @@
+depth 2 coefficient 4 v2 2
+depth 3 coefficient -64 v2 6
+depth 4 coefficient 896 v2 7
+depth 5 coefficient -36864 v2 12
+depth 6 coefficient 1327104 v2 14
+depth 7 coefficient -88342528 v2 18
+depth 8 coefficient 5234229248 v2 18
+depth 9 coefficient -478234542080 v2 24
+depth 10 coefficient 39674693287936 v2 26
+literal deletion to 10, interval and tangent to 120
+PASS
