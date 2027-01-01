@@ -1,0 +1,12 @@
+Kummer, joint digits and the two uniform grids 1024 OK
+pair model 4 16 times covariance per digit 7.371094 3.875 3.0625 3.875 3.0 2.0 3.0625 2.0 4.0
+pair model 32 16 times covariance per digit 11.375 4.0 3.875 4.0 3.0 2.0 3.875 2.0 4.0
+pair model 256 16 times covariance per digit 11.921875 4.0 3.984375 4.0 3.0 2.0 3.984375 2.0 4.0
+pair model 1024 16 times covariance per digit 11.980469 4.0 3.996094 4.0 3.0 2.0 3.996094 2.0 4.0
+stationary Hessian times 16 12 4 4 4 3 2 4 2 4
+maximum number of reduced classes per critical fiber 1 1 2 2 2 2 2 2 2 2 2 2 2 2
+complete sums modulus 256 300 primitive pairs, nonzero 10
+complete sums modulus 1024 300 primitive pairs, nonzero 3
+complete sums modulus 4096 300 primitive pairs, nonzero 2
+complete sums modulus 16384 300 primitive pairs, nonzero 1
+all moment checks passed

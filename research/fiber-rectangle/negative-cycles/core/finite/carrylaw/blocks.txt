@@ -1,0 +1,7 @@
+high affine expansion k,n 8 8 points 65536 distinct slopes 7
+high affine expansion k,n 11 7 points 262144 distinct slopes 4
+end carry identity 16384 maximum extra 13
+divided differences 170154
+complex transform and resonance 7 3072 checks within 1e-10
+smoothed intervals 51 within 1e-10
+all block checks passed

@@ -4,6 +4,8 @@
 
 [長方形と反復括弧](core/finite/rectangleperiods/README.md)は `bash core/finite/rectangleperiods/verify.sh` で16本の出力を照合します。Python 3.10 以上、SymPy 1.14.0、mpmath 1.3.0、Bash と g++（C++17）を使用します。[有限領域を検査すれば十分な理由](core/finite/rectangleperiods/specialization/region.md) と [二進係数の周期の証明](core/finite/rectangleperiods/rows/README.md) を併記しています。
 
+[条件付き局所極限と下位桁の情報量](core/finite/carrylaw/README.md)は `python -B -X utf8 check.py --carry-law` で3本を実行する。Python 3.10 以上の標準ライブラリと前稿の二進級数、保存済み補間標本を使う。[有限計算の範囲](core/finite/carrylaw/census.md)に各数値の精度と独立検算の範囲を記した。
+
 [二進付値と相殺の分布](core/finite/binaryresidue/README.md)は `python -B -X utf8 check.py --binary-residue` で9本の出力を照合します。Python 3.10 以上の標準ライブラリを使います。[有限精度と丸めの説明](core/finite/binaryresidue/precision.md)、[近似行列式の証明書](core/finite/binaryresidue/near.md)も参照してください。
 
 [ハミング符号と反復括弧の繰上がり](core/finite/hamming/syndromes/README.md)は `python -B check.py --syndromes` で前稿と続編の9本の保存結果を照合します。Python 3.10 以上の標準ライブラリを使い、アサーションを有効にします。
