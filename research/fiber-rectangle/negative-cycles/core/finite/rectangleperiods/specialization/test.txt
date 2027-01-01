@@ -1,0 +1,2 @@
+Branches T<0, 0<T<=r, T>r: [33, 21, 73] total 127
+Large terminal weight: 44

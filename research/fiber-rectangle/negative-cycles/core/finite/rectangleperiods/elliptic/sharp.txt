@@ -1,0 +1,6 @@
+Identity (3), T=2, d=2 and T=4: PASS
+Weight pairs: 552 direct deformed grid checks: 150
+Deformed grid with a zero at depth 5: PASS
+m = 5 admissible candidates [3, 4, 5] brackets 57397248 46448640 35500032
+m = 6 admissible candidates [5, 6, 7] brackets 17356308480 15324180480 13292052480
+m = 7 admissible candidates [8, 9, 10] brackets -26220218351616 -26829359087616 -27438499823616
