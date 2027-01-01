@@ -8,6 +8,8 @@
 
 [長方形と反復括弧、等重みへの特殊化](core/finite/rectangleperiods/README.md)（2027年1月1日）　[日本語改訂稿・17頁](core/finite/rectangleperiods/NCV_rectangles_and_periods_ja.pdf) ｜ [全深さで有効な重みの範囲](core/finite/rectangleperiods/specialization/region.md) ｜ [行数と二進付値](core/finite/rectangleperiods/rows/carry.md) ｜ [復元時の相殺](core/finite/rectangleperiods/specialization/return.md)。深さ2〜16では異なる全奇数対で非零。固定した $(3,5)$ の全次数非消滅は未解決。
 
+[等重みで残る反復括弧の符号](core/finite/resonance/README.md)（2027年1月2日）　[日本語論文・16頁](core/finite/resonance/Signs.pdf) ｜ [対数の条件](core/finite/resonance/logarithmic.md) ｜ [有限範囲の検算](core/finite/resonance/finite.md)。相異なる奇数 $a,b\ge3$ について $m\le1024$ または $m\le2a+1$ で非消滅。深さごとに可能性の残る順序対は $O(m\log m)$ 個以下。固定対 $(3,5)$ の全深さは未解決。
+
 [等重みの非消滅と復元](core/finite/weightflow/README.md)（2027年1月2日）　[日本語稿・20頁](core/finite/weightflow/RecoveryMap.pdf) ｜ [末尾の重み](core/finite/weightflow/terminal.md) ｜ [外側の重み](core/finite/weightflow/localized.md) ｜ [一閉路](core/finite/weightflow/onepath.md) ｜ [全順序対](core/finite/weightflow/dual.md)。$b-a\ge12m$ の非消滅と、$m\ge512$ で例外となる倍数を明記した $a-1\ge4m/\log m$ の判定。分岐点を動かして周期から任意の素数べきで格子を復元する。$(3,5)$ の全深さ非消滅は未解決。
 
 [閉路と量子交換の検出次数](core/finite/crossings/README.md)（2027年1月2日）　[日本語稿・16頁](core/finite/crossings/Sectors.pdf) ｜ [OpenAI の原稿と周辺文献](core/finite/crossings/sources.md) ｜ [計算例](core/finite/crossings/observations.html)。対状態の周辺分布、ハミルトン閉路の符号、$T$ 結合と中心化交換の三倍則、時間を二つ使った閉路数の合同式を扱う。

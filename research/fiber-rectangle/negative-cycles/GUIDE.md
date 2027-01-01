@@ -6,6 +6,8 @@
 
 [Rectangles and equal-weight specialization](core/finite/rectangleperiods/README.md) · [Revised Japanese note](core/finite/rectangleperiods/NCV_rectangles_and_periods_ja.pdf) · [2-adic row criterion](core/finite/rectangleperiods/rows/README.md) · [Extension by binary carries](core/finite/rectangleperiods/rows/carry.md). A uniform large-weight estimate reduces each depth to finitely many pairs. The remaining region is certified through depth 16. All depths at the fixed pair $(3,5)$ remain open as a whole.
 
+[Signs at equal weights](core/finite/resonance/README.md) · [The logarithmic range](core/finite/resonance/logarithmic.md) · [Exhaustive certificate](core/finite/resonance/finite.md). All distinct odd weights $a,b\ge3$ for $m\le1024$ or $m\le2a+1$. The number of unresolved pairs at depth $m$ is at most $O(m\log m)$.
+
 [Equal weights, periods and recovery](core/finite/weightflow/README.md) · [Two weight bounds](core/finite/weightflow/localized.md) · [Single-loop reconstruction](core/finite/weightflow/onepath.md) · [Separation at every depth from three](core/finite/weightflow/dual.md). The equal-weight nonvanishing bounds concern the original lattice. The independent observations use a different map. The fixed pair $(3,5)$ remains open in unbounded depth.
 
 [Graph and exchange measurements](core/finite/crossings/README.md) · [Paired states](core/finite/crossings/pairs.md) · [Integer span certificates](core/finite/crossings/splitting.md) · [Centered exchange](core/finite/crossings/exchange.md) · [Hamilton counts](core/finite/crossings/clocks.md) · [Research sources and assumptions](core/finite/crossings/sources.md).
