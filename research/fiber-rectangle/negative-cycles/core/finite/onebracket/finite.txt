@@ -1,0 +1,7 @@
+Exceptional depths under rough comparison 132 1870
+After exact divisibility inequality 24 [4, 6, 8, 10, 12, 14, 16, 18, 22, 24, 28, 30, 40, 42, 48, 54, 70, 78, 88, 168, 180, 198, 208, 238]
+Residue tests 778
+survivors 2 [(4, 4), (6, 6)]
+r E L forced and actual v2 4 4 144000 8 6
+r E L forced and actual v2 6 6 -536293933056 16 4
+Remaining cases 0

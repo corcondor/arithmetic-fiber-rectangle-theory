@@ -1,0 +1,11 @@
+tested 32896 pairs up to 515 exceptional 235 mismatches 0
+graph vs digits 261 16 primes 268320 tested 1219 finite
+a,b,p,height 41 1681 41 19
+a,b,p,height 21 25 5 1
+a,b,p,height 25 3 5 2
+a,b,p,height 27 45 3 inf
+a,b,p,height 31 9 2 2
+a,b,p,height 3 11 2 1
+a,b,p,height 49 343 7 2
+41,1681 prime 41 through depth 121 0000000000000000000000000000000000000000111111111111111111110000000000000000000011111111111111111111000000000000000000001
+full tensors 152 nonzero entries 9715 exact valuations 1976

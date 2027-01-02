@@ -1,0 +1,629 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{%
+ \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf,Scale=.95]
+ \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf,Scale=.96]
+}{%
+ \setmainfont{Noto Serif CJK JP}[Scale=.95]
+ \setsansfont{Noto Sans CJK JP}[Scale=.96]
+}
+\setmonofont{Latin Modern Mono}[Scale=.95]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .35pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={多重ゼータ値の二進桁とグラフ上の歩道},pdfauthor={柴原勇太とAIの共同研究},pdfsubject={多重ゼータ値の二進桁とグラフ上の歩道}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 多重ゼータ値　／　二進桁・隣接交換・歩道}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太と AI の共同研究　　2027 年 1 月 2 日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.44pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.35}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\LARGE #1\hspace{.65em}#3}\par\vspace{3pt}\nopagebreak}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\boldj}[1]{{\sffamily\bfseries #1}}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .5pt\vspace{5pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\cut}{\mathcal D}
+\newcommand{\lam}{\Lambda}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\sg}{\sigma}
+\newcommand{\0}{\boldsymbol0}
+\newcommand{\bt}[1]{\text{\sffamily #1}}
+\newcommand{\capj}[2]{\par\vspace{1pt}{\small\boldj{図 #1}\quad #2}\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\linkto}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\lbl}[1]{\hfill{\footnotesize\sffamily #1}}
+\newcommand{\src}[1]{\par\vfill\hrule height .3pt\vspace{4pt}\noindent{\footnotesize\raggedright #1\par}}
+\tikzset{every node/.style={font=\small},arr/.style={-{Stealth[length=2.4mm]},line width=.67pt},box/.style={draw,line width=.6pt,inner sep=5pt,align=center},heavy/.style={line width=1.05pt}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fil}{\mathop{\rm Fil}}
+\newcommand{\row}[2]{\boldj{#1}\quad #2\par}
+\newcommand{\bkt}[2]{[#1,#2]_0}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\vnu}{\nu_2}
+\newcommand{\kk}{\mathbb F_2}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\oo}{\mathrm o}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\dG}{\nu_{\rm G}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\sref}[2]{\linkto{chord/#1}{#2}}
+\newcommand{\nd}[1]{[\,#1\,]}
+\newcommand{\uK}{U_k}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\ey}{\mathrm e}
+\newcommand{\sgtwo}{s_2}
+
+\newcommand{\Pa}{\mathsf P}
+\newcommand{\LL}{L_m^{(a,b)}}
+\newcommand{\mi}{\operatorname{sgn}}
+\newcommand{\Wf}{\mathcal W}
+\newcommand{\arc}{\operatorname{arcsin}}
+
+\newcommand{\bpage}[2]{\pg{#1}{#2}{#2}}
+\newcommand{\vt}{\nu_2}
+\newcommand{\Se}{S_m}
+\newcommand{\Hh}{h_m}
+\newcommand{\Mhit}{\min\{2b-2,b+8190\}}
+\newcommand{\Gk}{G_{\rm gap}}
+\newcommand{\hit}{\mathsf{H}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\mt}{^{\mathfrak m}}
+\newcommand{\ui}{^{\mathfrak u}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ddg}{\operatorname{gr}}
+\newcommand{\sfp}{\mathfrak p}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\bin}{\binom}
+\newcommand{\cl}[1]{\left\lceil#1\right\rceil}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\thedisplay}{\textstyle}
+\newcommand{\headtitle}[3]{\markboth{#1}{}\pdfbookmark[1]{#1}{first}
+{\sffamily \small \bfseries 算術繊維長方形理論　／　負閉路と多体相関}\par\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{32}\selectfont #2}\par
+{\sffamily\large #3}\par\vspace{3pt}
+{\sffamily 柴原勇太（corcondor）と AI の共同研究}\par\topr}
+\begin{document}
+
+\newcommand{\Zt}{\Z_{(2)}}
+\newcommand{\bit}[1]{s_2(#1)}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\binand}{\mathbin{\&}}
+\newcommand{\swt}[1]{t^{[#1]}}
+\newcommand{\MM}{\mathcal M}
+\headtitle{多重ゼータ値の二進桁とグラフ上の歩道}
+ {多重ゼータ値の二進桁とグラフ上の歩道}
+ {どの深さで、演算の順序を変えた効果が残るか}
+
+二つの語 $XXYY$ と $XYXY$ は、文字数も $Y$ の個数も等しい。重み 4 では、この二つは以下で定義する二進桁で区別できない。重み 6 に延ばすと、一度の交換で値の変わる例が現れる。
+
+\begin{center}
+\begin{tikzpicture}[x=1.10cm,y=1cm,>=Stealth]
+\foreach \i/\a/\b in {0/X/X,1/X/Y,2/Y/X,3/X/X,4/Y/Y,5/Y/Y}{
+\node[draw,minimum size=8mm] (n\i) at (\i,1.55) {\(\a\)};
+\node[draw,minimum size=8mm] (m\i) at (\i,0) {\(\b\)};}
+\draw[arr] (n1.south)--(m2.north);
+\draw[arr] (n2.south)--(m1.north);
+\node[anchor=west] at (6,1.55) {\(\hh=1\)};
+\node[anchor=west] at (6,0) {\(\hh=0\)};
+\draw[densely dashed] (1.5,2.2)--(1.5,1.06);
+\node[anchor=east] at (-.8,1.55) {交換前};
+\node[anchor=east] at (-.8,0) {交換後};
+\end{tikzpicture}
+\end{center}
+\capj{1}{重み 6 の中で 2 文字目と 3 文字目を交換する。交換前の語を破線で二つに切ると、二つの短い語の桁から変化を計算できる。}
+\[
+ \boxed{\hh(UXYV)+\hh(UYXV)
+  =\binom{w}{i}\hh(UY)\hh(XV)\pmod 2}
+\]
+$w$ は長さ、$i=|U|+1$。二項係数は、切った長さを足し直すときの二進の繰り上がりを検査する。
+
+\sect{扱う量}
+対象はモチーフ版の多重ゼータ値を、決めた方法で二進体へ写したあとの桁である。実数を二進展開した数字や、スピン模型で指定した $L_m$ の桁とは区別する。
+
+\src{原案、研究主導、ハミング重みと整数加算後の桁を調べる着想は柴原勇太。AI が本稿の導出、検算、作図、執筆を担当した。未査読・Lean 未形式化。本文の証明全文と再現コードは \sref{README.md}{研究ノート} に収録した。}
+
+\bpage{1}{一つの桁をどう定義するか}
+
+$X=\mathrm dz/z,\ Y=\mathrm dz/(z-1)$ とし、最後に積分した文字を左に置く。始点 0 と終点 1 には内向き単位接ベクトルを使う。収束する語
+\[
+ W=X^{a_1-1}Y\cdots X^{a_d-1}Y,\quad a_1\ge2,\quad a_i\ge1
+\]
+は、符号 $(-1)^d$ を除き $\zeta\mt(a_1,\ldots,a_d)$ を表す。ここで総和の添字は狭義の降順である。重み $w=|W|$、深さ $d=|W|_Y$ と置く。
+
+\sect{ガロア作用で座標を選ぶ}
+円分指標が 5 となるガロア元 $g$ を固定する。道の長さによるフィルトレーションの次数 $j$ では $g$ は $5^j$ 倍として作用する。長さ $w$ で打ち切り、
+\[
+               \prod_{j=0}^{w-1}\frac{g-5^j}{5^w-5^j}
+\]
+により最上次数を取り出す。各長さでこの操作を行うと、道を表す非可換級数 $H$ が得られる。これは積と両立し、モチーフ版の関係式を保つ。構成は別稿『一本の線分で読む多重ゼータ値』と付属の証明を参照されたい。
+
+\sect{文字数で決まる分母の上限}
+\[
+ \nu_2([W]H)\ge-\nu_2(w!)-2\min(d,w-d).
+\]
+よって $\hh(W)=4^d w![W]H\bmod2$ は常に定義でき、$d>w/2$ なら零。重みが同じで深さが $d$ 以下の和を共通の $4^d w!$ で規格化すると、深さ $d$ 未満の項は消える。
+
+\src{\sref{optimal.md}{ガロア作用による射影と文字ごとの分母評価}　／　\sref{tate.md}{道の比較}。以下の桁は $g$ の選択に依存しないことも証明する。}
+
+\bpage{2}{分母を払うと微分方程式が残る}
+
+$H$ の満たす式を、閉路の差を変数とする二進整数係数の級数 $f$ を使って書く。
+\[
+ H(5X,5Y)=H f(e^X-1,H^{-1}(e^Y-1)H).
+\]
+両端の接ベクトルでの単位が一致するので、閉路の可換化は零であり、$f-1$ の各語は二変数 $U,V$ の両方を含む。
+
+\sect{新たに加わる $Y$ は一文字}
+$H$ を引いて重み $w$ で $5^w-1$ で割る。必要な付値は $2+\nu_2(w)$。$Y$ の指数関数の項から来る総文字数を $B$、その一塊の長さを $b>0$ とする。共通の $4^dw!$ を掛け、一塊を選んだ多項係数を用いると、分子の付値は少なくとも
+\[
+          2B+\nu_2(w)-\nu_2(b).
+\]
+$B\ge2$ では余りが偶数になる。$B=1$ なら $4w/(5^w-1)$ は二進単数となる。
+
+\sect{残る三つの語}
+$(e^X-1)^i$ の長さ $k$ の係数に $k!$ を掛けると第二種スターリング数の $i!$ 倍となる。従って $i\ge2$ は消える。残るのは $UV,VU,UVU$。最初の二つの係数は $\zeta\mt(2)$ の公式から奇数である。最後の一つは次頁で扱う。
+
+\src{\sref{unbalanced.md}{一文字の抽出}　／　\sref{balanced.md}{中央のハミング層だけを使う別証明}。元の整数漸化式についてのスターリング数の合同式とは、ここでの規格化が異なる。}
+
+\bpage{3}{二進体の選択が消える理由}
+
+閉路の語を第二の閉路について一次の部分まで読む。第 1 の閉路の総指数が零なら、各歩の寄与は
+\[
+                   \pm(1+U)^k V(1+U)^{-k}
+\]
+の形になる。$UV$ と $UVU$ の係数は符号を除いて $k,-k^2$。二進の最初の桁は等しい。有限の語で近似するときも、総指数が二進的に零へ近づくので結論は変わらない。
+
+\sect{階乗を組み込んだ積}
+$\kk=\mathbb F_2$ の上で分割冪を使う。記号 $\swt j$ は
+\[
+       \swt j\swt k=\binom{j+k}{j}\swt{j+k},\qquad
+                 (\swt{j+1})'=\swt j
+\]
+を満たす。$F=\sum_W\hh(W)W\swt{|W|}$、
+$E=\sum_{k\ge0}X^k\swt k$ と置く。すると $E^2=1$ である。
+\[
+  \boxed{\quad F'=A Y F E+YF,\quad
+                     A=FEF^{-1},\quad F(0)=1.\quad}
+\]
+前頁の三つの語の和がこの式の右辺である。微分は係数を一つずらすだけなので、初期値から任意の次数が一意に定まる。もう $g$ は現れない。
+
+\sect{簡単な帰結}
+$w-1$ が 2 の冪なら、積の $w-1$ 次に二つ以上の正次数を割り振れない。$F$ の $w$ 次には $X^{w-1}Y+YX^{w-1}$ だけが残る。例えば重み 17 では深さ 2 以上の全ての語で桁が消える。
+
+\src{\sref{unbalanced.md}{非可換級数の証明}。ここから先は有限体上の計算だけで検証できる。}
+
+\bpage{4}{高さ 1 の語は集合分割を数える}
+
+$T(w,d)$ を、ラベルの付いた $w$ 個の要素を、大きさ 2 以上の $d$ 組に分ける方法の数とする。次の三つの値が法 2 で等しい。
+\[
+       \boxed{\hh(X^{w-d}Y^d)=\hh(Y^dX^{w-d})=T(w,d)\bmod 2.}
+\]
+
+\sect{指定した要素と一緒に入る要素}
+最初の語では、微分方程式に明示された $Y$ は最後に来る。$A=1+F(E-1)F^{-1}$ の $E-1$ から初めの $l$ 文字を取り出す。道の反転は法 2 では単に文字を逆順にする。逆順の語に対しても同じ計算を末尾で行える。共通の漸化式は
+\[
+            T(w,d)=\sum_{l=1}^{w-d}
+                \binom{w-1}{l}T(w-1-l,d-1).
+\]
+空の分割を 1 と数える。これは指定した要素を含む組を先に決めた式である。
+
+\sect{二項係数による表示}
+最後の要素を既存の組に挿入するか、一人と組にするかで
+$T(w,d)=dT(w-1,d)+(w-1)T(w-2,d-1)$。
+従って法 2 で、$n\ge d$ のとき
+\[
+ T(2n,d)=\binom{n-d+\cl{d/2}-1}{\cl{d/2}-1},\quad
+ T(2n+1,d)=d\,T(2n,d).
+\]
+例えば $T(6,3)=15$ は完全マッチングの個数である。
+
+\src{\sref{unbalanced.md}{高さ 1 の証明}　／　\sref{cyclic.py}{集合分割と語からの独立計算}。左辺の二つ目は接ベクトルで正則化した語である。}
+
+
+\bpage{5}{順序の情報を残す行列方程式}
+
+全ての積を展開せずに、途中で必要な項を選ぶ方法を考える。可換な文字 $z$ を一つ追加し、
+\[
+     P=FXF^{-1},\qquad B=AYA
+\]
+と置く。$Y+B$ と $A$ は可換である。微分方程式から
+\[
+ F'=(Y+B)F,\quad A'=PA,\quad
+ P'=[Y+B,P],\qquad B'=[P,B].
+\]
+ここで $[U,V]=UV-VU$ であり、標数 2 では減算が加算に等しい。
+\[
+ \begin{aligned}
+ L&=P+(1+z)B+(1+z^{-1})Y,\\
+ M&=Y+zB,\qquad L_0=X+(z+z^{-1})Y.
+ \end{aligned}
+\]
+直接代入すると $L'=[M,L],\ L(0,z)=L_0$ という Lax 方程式になる。
+
+\sect{正と負のべきを分ける}
+$T'=MT,\ T(0,z)=1$ とする。$LT=TL_0$ は両辺の微分と初期値から従う。さらに
+\[
+ \boxed{ A\,T(t,z^{-1})=T(t,z)\sum_{m\ge0} L_0^m\swt m. }
+\]
+実際、両辺を微分すると左から $P+B+z^{-1}Y$ を掛けた式が得られる。左辺には $z$ の正のべきが現れない。一方、求めたい値は $T(t,1)=F$ である。この性質を使って右辺の係数を順に決定する。
+
+\src{\sref{walks.md}{式の照合と背景文献}。古典的な可積分系の因数分解法を、二進の一桁を読むために用いた。元の量子ハミルトニアンの可積分性を仮定したり、証明したりはしていない。}
+
+\bpage{6}{一つの語から有向グラフを作る}
+
+$i\preceq w$ を、$i$ の 1 の桁が全て $w$ の 1 の桁に含まれることとする。$y_i$ は語 $W$ の先頭 $i$ 文字の $Y$ の数。$W$ の先頭を $X$、末尾を $Y$ とする。
+
+\sect{歩道の数え方}
+頂点は $(i,j)$ で $i\preceq w,\ 0\le j\le y_i$。辺は
+\[
+  (k,l)\longrightarrow(i,j)
+  \quad\Longleftrightarrow\quad
+    k\prec i,\qquad j-l\in\{1,2,4,8,\ldots\}.
+\]
+$\prec$ は等号を含まない。このとき
+\[
+ \boxed{\hh(W)=\#\{(0,0)\text{ から }(w,d)\text{ への歩道}\}\bmod2.}
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=2.15cm,y=.95cm,>=Stealth]
+\foreach \x/\n in {0/0,1/2,2/4,3/6}
+  \node[below] at (\x,-.18) {$i=\n$};
+\foreach \y in {0,1,2,3}
+ \node[left] at (-.25,\y) {$j=\y$};
+\foreach \x/\y in {0/0,1/0,2/0,3/0,2/1,3/1,3/2,3/3}
+ \fill(\x,\y)circle(1.85pt);
+\draw[arr,shorten >=3pt] (0,0)--(2,1);
+\draw[arr,shorten >=3pt] (2,1)--(3,3);
+\draw[dashed,arr,shorten >=4pt] (0,0)--(1,1);
+\draw[dashed,arr,shorten >=3pt] (1,1)--(3,3);
+\draw (1,1) circle(3.9pt);
+\node[right] at (3.28,3) {終点};
+\end{tikzpicture}
+\end{center}
+\capj{2}{$XXYXYY$ の始点から終点に達する歩道は実線の一本。$XYXXYY$ に替えると白い頂点とそれを通る破線が加わり、歩道数は偶数。$2$ と $4$ はビットの包含関係を持たないので直接には結べない。終点に届かない辺は省いた。}
+
+\src{\sref{walks.py}{グラフの実装と語からの照合}。この例では $w=6=4+2$、選べる桁の集合は四通りである。}
+
+\bpage{7}{グラフの公式の証明}
+
+$T_i$ を $T$ の中で $W$ の先頭 $i$ 文字に掛かる $z$ の多項式とする。$\lambda=z+z^{-1}$、$[\,]_{>0}$ を正のべきだけ残す操作とする。$T(t,0)$ は $Y$ だけから成るため、前々頁の因数分解より
+\[
+            T_0=1,\qquad
+            T_i=\left[\sum_{k\prec i}T_k\lambda^{y_i-y_k}\right]_{>0}.
+\]
+和の範囲はちょうど $\binom ik$ が奇数となる $k<i$ である。
+
+\sect{高さの増分は二の冪}
+$m\ge1$ では、次の二つの和を $2\le q\le m$ の二の冪について取る。
+\[
+ \begin{aligned}
+ {}[\lambda^m]_{>0}&=z\lambda^{m-1}+\sum_q\lambda^{m-q},\\
+ {}[z\lambda^m]_{>0}&=z\lambda^m+\lambda^{m-1}+\sum_q z\lambda^{m-q}.
+ \end{aligned}
+\]
+第一式は $\lambda$ を順に掛け、定数項を消せばよい。$m\ge2$ で消す係数が奇数なのは $m$ が二の冪のときに限る。第二式には $z^2=1+z\lambda$ を使う。
+
+\sect{余分な辺を消す}
+各項を $z^{j\bmod2}\lambda^{y_i-j}$ と記録すると、奇数の高さだけ増分零の辺が余分に出来る。真部分集合に関する和を $D$ とすれば、間に入る集合の個数は偶数なので $D^2=0$。高さ $j$ の経路数ベクトルを $a_j$ とすると、余分な項は $D a_j$。もう一度 $D$ を掛ければ消え、$D a_j$ は低い高さから同じ値に決まる。最後の高さは終点しか許さないので、そこでの余分な項も零である。
+
+\src{\sref{walks.md}{歩道公式の完全な帰納法}。終点では $z=1$ とし、$\lambda=0$ になるので高さ $d$ だけが残る。}
+
+\bpage{8}{隣接交換とハミング層の分類}
+
+$UXYV$ を $UYXV$ に替えると、$i=|U|+1$ においてだけ $y_i$ が 1 増える。$i\preceq w$ なら一点が加わる。この点の前後に分け、後半の添字から $i$ を引けば、二つの小さいグラフになる。従って冒頭の積の公式を得る。
+
+\sect{どこか一つの語で桁が 1 になる条件}
+重み $w$ で、その条件を満たす深さ全体を $D(w)$ とする。先頭と末尾を保つ隣接交換で、同じ深さの語を互いに移せる。よって
+\[
+ D(w)=\{d:T(w,d)\text{ が奇数}\}
+           \ \cup\bigcup_{\substack{w=u+v,\ u,v\ge2\\ u\binand v=0}}
+              (D(u)+D(v)).
+\]
+$\binand$ はビットごとの論理積。右辺の二つ目の集合から出発すれば、一方が 1、他方が 0 となる隣接語を実際に構成できる。
+
+\sect{定理}
+$N=\lfloor w/2\rfloor=B_1+\cdots+B_k,\quad d=q_1+\cdots+q_l$ を、いずれも大きい順の異なる二の冪の和とし、$s_2$ を 1 の個数とする。$d\in D(w)$ の必要十分条件は
+\[
+ \boxed{\begin{aligned}
+ l&\le k,\quad q_i\le B_i\quad(1\le i\le l),\\
+ s_2(d-1)&\le
+  \begin{cases}s_2(N-1)&w\ \text{偶数},\\
+                s_2(N)-1&w\ \text{奇数}.\end{cases}
+ \end{aligned}}
+\]
+例えば $D(16)=\{1,2,4,8\}$、$D(17)=\{1\}$、$D(18)=\{1,2,3,5,9\}$ となる。
+
+\src{\sref{support.md}{証明全文}　／　\sref{walks.txt}{全列挙による検算}。桁が消えるときに深さの低下を結論することは出来ない。}
+
+\bpage{9}{二進の桁に割り当てる証明}
+
+$w$ が二の冪ならグラフは途中の桁を持たず、深さに $w/2$ 以下の任意の二の冪を選べる。その他の $w$ について、前頁の漸化式の最初の集合は $\{1\}$ まで縮められる。
+
+\sect{分割が奇数ならば分けられる}
+$T(w,d)$ が奇数で $d\ge2$ とする。$N=P+u$ で $P=B_1$、$d=q+t$ で $q$ は $d$ より真に小さい最大の二の冪とする。$q=1$ なら $w$ は偶数で $u\ge1$。$q\ge2$ では
+\[
+            (N-d)\binand\fl{(d-1)/2}=0.
+\]
+$u<t$ とすれば、法 $q$ での両者の最小非負剰余の和は $q-1$ 以下。従って $q/2+u\le\lfloor t/2\rfloor$。すると $u=0,\ t=q$ となり、除外した二の冪の場合である。よって $u\ge t$。下位の桁に同じ条件が残り、$T(w-2P,t)$ は奇数である。従って $2P$ と $w-2P$ に分けられる。
+
+\sect{大きい桁から決める}
+各 $B_i$ は、それ以下の二の冪を一つ受け持つ。余った桁や奇数の $w$ の末尾の 1 は、深さ 1 を受け持つ項へ付ける。残る深さより真に小さい最大の二の冪を順に取ればよい。実際、任意の可能な配分を降順に並べると、この冪に達するまで途中で飛び越せない。従って先頭の和をまとめられる。
+
+最後の $q_l=2^t$ に対し、必要な場所を埋めるごとに半分に割る。奇数の $w$ では $t\le k-l$、偶数では $t\le k-l+\nu_2(N)$ が必要十分となる。これは前頁の桁数の不等式に等しい。
+
+\src{\sref{support.md}{最後の割当てと余った桁の扱い}。途中で割当てをまとめたため空いた場所は、残りを二つに割ることで補える。}
+
+
+\bpage{10}{一箇所の重みを替えたとき}
+
+異なる奇数 $a,b\ge3$ とし、$n\ge1$ とする。一箇所だけが $b$ である多重ゼータ値を、反復括弧の展開と同じ係数で足す。
+\[
+ Z_{a,b,n}=\sum_{i=0}^n(-1)^i\binom ni
+                  \zeta\mt(\{a\}^i,b,\{a\}^{n-i}).
+\]
+$a$ より真に大きい最小の二の冪を $A$ とする。すると
+\[
+ \boxed{\begin{gathered}
+ \hh(Z_{a,b,n})=1\\
+ \Updownarrow\\
+ n=2^{\nu_2(b-a)},\qquad
+              \frac{b-a}{n}\equiv-a\pmod {A/2}.
+ \end{gathered}}
+\]
+従って、指定した順序対についてこの桁が残る深さは高々一つ。$a=3$ のときは必ず一つ残る。
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+外側の重み $a$ & 一箇所の重み $b$ & 桁が残る深さ $n+1$\\\midrule
+3&5&3\\
+3&7&5\\
+3&35&33\\
+5&3&3\\
+5&7&なし\\
+9&5&5\\
+41&1681&なし\\\bottomrule
+\end{tabular}
+\end{center}
+
+$\hh=1$ のとき、分母が奇数の有理係数だけを使って、同じ重みで深さが真に小さいモチーフ版多重ゼータ値の和にすることは出来ない。一方、係数に偶数の分母を許すと、この結論は保証されない。
+
+\src{\sref{terminal.md}{全奇数対についての定理と証明}　／　\sref{cyclic.md}{外側の重み 3 の別証明}。ここで動かすのは多重ゼータ値の添字である。次々頁以降で切断の順序との違いを示す。}
+
+\bpage{11}{階数 1 の行列で例外位置を読む}
+
+最初の添字が $b$ の場合を計算する。$h_i(n)$ を、前頁の $i$ 番目の語の、二項係数を掛ける前の桁とする。$x=b-1,\ c=A-a$ と置く。
+\[
+ \begin{gathered}
+  T_l=\fl{\frac{x-(l-1)c}{A}},\quad
+  V_j=\binom{T_{2j}+j-1}{j},\\
+  h_0(2j)=V_j,\qquad
+  h_0(2j+1)=\one_{a\binand(x+2ja)=0}\,V_j \pmod2.
+ \end{gathered}
+\]
+上の二項係数には負の上添字に対する一般化を含める。
+
+\sect{証明の構成}
+添字 $0,\ldots,a-1$ の上で上隣に 1 を置くシフトを $S$ とする。$v=(1,e_{a-1})^t,\ R=(0,e_0^t)$ とし、
+\[
+ X=\operatorname{diag}(z,S),\quad Y=vR,\quad
+                     RX^jv=\one_{j=a-1}.
+\]
+$F$ の右上の行の最初の成分で $z^x\swt{x+1+an}$ を読むと、$X^xY$ のあと $X^{a-1}Y$ を $n$ 周する語だけが選ばれる。
+
+$s=\swt{a-1}$ とし、二つのスカラー級数
+$p'=s q,\ q'=u q+s p,\ p(0,u)=q(0,u)=1$
+を使う。このとき
+\[
+                   F^{-1}v=p(t,X)v,\qquad RF=R p(t,X)
+\]
+が成り立つ。両辺の初期値と微分を比較すればよい。$u^j\swt{j+al}$ の係数は二の冪 $A$ ごとの和になり、二項係数で書ける。
+
+\src{\sref{terminal.md}{行列から合同類への計算、式 (4)～(9)}。式の $v$ は先頭のスカラーと列 $e_{a-1}$ を縦に並べたもの。次頁では合同類に集める操作を説明する。}
+
+\bpage{12}{加算を終えてから一桁を取り出す}
+
+前頁の行列で一周分の係数を集める計算の鍵は、$L\ge A$ のとき、標数 2 で
+\[
+       \sum_{i=0}^{L-1}\binom{b_0+i}i(1+U)^i
+         \equiv U^{-b_0-1}\pmod{1+U^A}
+\]
+となる点にある。ここで $b_0$ は非負整数。$1+U^A=(1+U)^A$ だから、左辺は二項級数を十分先まで取った式である。合同類ごとに加算すると、一つの類しか残らない。これを先ほどの行の再帰に使うと、$V_j$ の式を得る。
+
+\sect{例外位置を動かす}
+同じ $a$ を $j$ 個並べた語と、最初だけ $b$ の語との調和積を取る。二つの添字を合体させる項は桁に寄与しない。同じ $a$ の反復だけの語は添字が二つ以上あると桁が零となる。二項変換を逆にたどると、$1\le i\le n$ に対し
+\[
+ h_i(n)=\binom ni h_0(n)+
+          \binom{n-1}{i-1}\binom{an+b}a h_0(n-1).
+\]
+前々頁の係数で足すと $\binom{2n}n$ は偶数なので、残りは
+\[
+ \hh(Z_{a,b,n})=\binom{2n-1}{n-1}\binom{an+b}a h_0(n-1).
+\]
+第一因子により $n$ は二の冪であり、$n=1$ は第二因子で消える。$x-(n-2)c=A k+t,\ 0\le t<A$ と書くと、残る二因子は $t=c-1,\ k\equiv1\bmod n/2$ を要求する。すなわち $b-a\equiv nc\bmod nA/2$ となり、定理を得る。
+
+\src{\sref{terminal.md}{合同式と逆向きの証明}　／　\sref{terminal.py}{再現計算}。調和積を使う根拠は Furusho の定理とガロア作用に関する結合子の構成にある。}
+
+\bpage{13}{元の反復括弧と独立な情報}
+
+$w=3r+2$、深さ $r$ 以下の収束する語の整数係数の和を考える。重み 3 の切断を $r-1$ 回、重み 5 の切断を一回使い、5 を作用させる位置を動かした $r$ 個の値を $v$ とする。規約と整数上の逆公式は前稿に従う。
+
+\sect{二つの観測を同時に行う定理}
+$r\ge2$ について
+\[
+ \boxed{\operatorname{im}(v,\hh)=
+     \begin{cases}
+       \Z^r\times\mathbb F_2&r\in D(3r+2),\\
+       \Z^r\times\{0\}&r\notin D(3r+2).
+     \end{cases}}
+\]
+$Z_j=\zeta\mt(\{3\}^j,5,\{3\}^{n-j})$、$n=r-1$ と置く。$v$ は整数上で全射で、$Z_0,\ldots,Z_n$ の列は $-5e_0,\ldots,-5e_{n-1}$ と $(6,\ldots,6,1)^t$ になる。任意の観測 $W$ の像を $V$ とすれば
+\[
+  \widetilde W=5W+\sum_{j<n}(V_j-6V_n)Z_j-5V_n Z_n
+\]
+の全切断が消える。しかも $r\ge4$ なら、前頁より $\hh(Z_j)=0$ が全位置で成り立ち、$\hh(\widetilde W)=\hh(W)$。$r=2,3$ はそれぞれ $W=\zeta\mt(7,1),\ \zeta\mt(9,1,1)$ を使えばよい。
+
+\sect{一例}
+$r=4$ で $W=\zeta\mt(7,2,4,1)$ を取ると、
+$5W+52Z_0+32Z_1+42Z_2+50Z_3$
+は全切断が零で桁は 1 となる。$r=5$ ではこのような例は存在しない。
+
+\src{\sref{support.md}{同時像の証明}　／　\sref{valuation.md}{反復括弧との関係}。これは、任意の入力で切断値が零かどうかをこの一桁だけで判定する方法を排除する。指定された入力の追加条件は用いていない。}
+
+\bpage{14}{観測を追加できる深さの数}
+
+\[
+ B(X)=\#\{1\le r<X:r\in D(3r+2)\}.
+\]
+$B(X)$ は前頁で独立な桁を追加できる深さを数える。深さ 1 のみ二つの観測が重なるが、この数には含める。対数の底は 2 とする。
+\[
+ \boxed{\displaystyle
+ \liminf_{X\to\infty}\frac{B(X)\sqrt{\log_2 X}}X=\frac4{\sqrt{6\pi}},
+ \qquad
+ \limsup_{X\to\infty}\frac{B(X)\sqrt{\log_2 X}}X=\frac6{\sqrt{6\pi}}.}
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=.51cm,y=.57cm]
+\foreach \a in {0,...,7}{\foreach \b in {0,...,7}{
+\pgfmathtruncatemacro{\num}{8*\a+\b+1}
+\node[draw=black!35,minimum width=8mm,minimum height=5.5mm,font=\small] at (1.58*\b,-\a) {\num};}}
+\foreach \n in {1,2,3,4,6,7,9,14,15,17,18,19,20,30,31,33,34,35,36,37,38,39,40,41,62,63}{
+\pgfmathtruncatemacro{\co}{mod(\n-1,8)}
+\pgfmathtruncatemacro{\ro}{floor((\n-1)/8)}
+\node[fill=black,text=white,minimum width=8mm,minimum height=5.5mm,font=\small\bfseries] at (1.58*\co,-\ro) {\n};}
+\node[anchor=west] at (13,-1){黒は桁が残る深さ};
+\node[anchor=west] at (13,-3){$B(32)=15$};
+\node[anchor=west] at (13,-4){$B(64)=26$};
+\node[anchor=west] at (13,-5){$B(128)=47$};
+\end{tikzpicture}
+\end{center}
+
+\capj{3}{深さ 1 から 64。黒の割合は大きい範囲でゆっくり零に近づく。深さ 42 から 61 のように、二の冪の手前で長い空白が現れる。}
+
+\sect{どこで揺れるか}
+$X=2^k$ で下極限、$X=(2/3)2^k$ で上極限を取る。実際、$k\ge2$、$3r+2\ge2^{k+1}$、$r<2^k$ の範囲で成功するのは $2^k-2,\ 2^k-1$ の二つだけである。
+
+\src{\sref{frequency.md}{個数と極限定数}　／　\sref{frequency.py}{桁条件、逆向きの繰り上がり、母関数の検算}。この個数は $L_r$ の零点を数えたものではない。}
+
+
+\bpage{15}{繰り上がりを上から逆に読む}
+
+$r$ を $k$ 桁 $x_i$ で表し、$3r+2$ の下位 $k$ 桁を $y_i$ とする。
+\[
+  3x_i+c_i=2c_{i+1}+y_i,\qquad c_0=2,
+       \qquad c_i\in\{0,1,2\}.
+\]
+上位から読むと $c_{i+1},y_i$ が $x_i,c_i$ を決定する。高さ $h$ は、読んだ $3r+2$ の 1 の数から、読んだ $r$ の 1 の数を引いたもの。最初は $s_2(c_k)$ である。第 8 節の第一条件は、各段で $h\ge x_i$ であることに等しい。
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+いまの $c$ & $y_i=0$ & $y_i=1$\\
+\midrule
+0 & $(0,0,0)$ & $(1,1,0)$\\
+1 & $(2,0,0)$ & $(0,0,1)$\\
+2 & $(1,-1,1)$ & $(2,0,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+各欄は順に、次の繰り上がり、高さの増分、$x_i$ を表す。
+
+\sect{下位の桁でだけ行う検査}
+$r$ が奇数なら最後は $2\to2$、$\nu_2(r)=1$ なら $2\to1\to2$ である。いずれも正の高さから始める。$t=\nu_2(r)\ge2$ のときは第 8 節の第二条件により、最後の高さが $t$ 以上でなければならない。最後の 1 の所で $1\to0$ と移り、0 で $t-2$ 周、最後は $0\to1\to2$ と進む。
+
+\sect{最上桁が 2 なら}
+高さは初め 1 である。2 を離れた途端に 1 で高さが零になる。その先は最後の $1\to2$ しか使えない。よって前頁の二つしか残らない。
+
+\src{\sref{frequency.md}{繰り上がり表の導出}。大きな深さに一様な検査が出来る理由は、読んだ桁の履歴がこの表と一つの高さにまとめられることにある。}
+
+\bpage{16}{二の冪で打ち切ったときの母関数}
+
+$C_k=B(2^k)$ とする。1 に戻るまでには 0 か 2 に寄り、任意の周回後に高さが 1 上がるか下がる。いずれもステップ数の母関数は $u=z^2/(1-z)$ である。$\rho=u(1+\rho^2)$ の定数項零の解を取る。繰り上がり 1、高さ $h\ge1$ で終わる途中経路の母関数 $U_h$ は、零の境界条件で
+\[
+ U_h=\frac{\one_{h=1}}{1-z}+u(U_{h-1}+U_{h+1}),
+ \qquad U_h=\frac{\rho^h}{z^2}\quad(h\ge1).
+\]
+最後の正の高さ $h$ からの終わり方は、前頁の三通りを合わせて $(z^2+2z^3-z^{3+h})/(1-z)$ である。最上桁が 2 の場合も加えると
+\[
+ \boxed{(1-z)\sum_{k\ge1} C_k z^k=
+   z+z^2+(1+2z)\frac{\rho}{1-\rho}
+           -z\frac{z\rho}{1-z\rho}.}
+\]
+
+\sect{平方根の特異点}
+絶対値が $1/2$ 以下で $|u|=1/2$ なのは $z=1/2$ だけである。そこで
+\[
+ \rho=\frac{1-\sqrt{1-4u^2}}{2u},\qquad
+ 1-\rho=\sqrt{6(1-2z)}+O(1-2z).
+\]
+母関数の主部は $4/\sqrt{6(1-2z)}$ であり、定数を除く残りは平方根の大きさ。従って
+\[
+             C_k=\frac{4\,2^k}{\sqrt{6\pi k}}\big(1+O(k^{-1})\big).
+\]
+
+\src{\sref{frequency.md}{特異点解析の仮定と出典}　／　\sref{frequency.txt}{320 桁までの母関数の係数}。$C_{20}=212\,894$ は $r<2^{20}$ の直接計算とも一致した。}
+
+\bpage{17}{上限を動かしたときの特異な分布}
+
+成功した $r<2^k$ を、実数 $(3r+2)/2^k$ の位置に等確率で置く。整数部と小数の先頭 $j$ 桁を指定し、表の検査を通るとき、そこでの状態を $(c,h)$ とする。この小区間が持つ確率の極限は
+\[
+     2^{-j-1}H(c,h),\qquad H(c,h)=\max(0,h+1-c).
+\]
+検査に失敗する区間は零である。
+
+\sect{係数が高さに比例する理由}
+繰り上がり 1 で高さ $h>0$ から始めたとき、正の高さ $l$ への母関数は
+\[
+             \frac{\rho^{|h-l|}-\rho^{h+l}}{\sqrt{1-4u^2}}.
+\]
+$l\ge h$ では高さ 1 からの場合との比が $\rho\to1$ で $h$ へ近づく。有限個の低い $l$ は主項に影響しない。0 と 2 から初めて 1 に入るときの高さの変化はそれぞれ $+1,-1$ であり、これが $H$ を与える。
+
+\sect{連続だが長さに対して特異}
+小区間の最大確率は $(j+2)2^{-j-1}$ 以下なので、極限の累積分布 $G$ は連続であり、収束は一様。一方、公平な二進桁を順に選ぶと、繰り上がり 1 に戻るごとに高さは等確率で上下する。高さ 0 に着く前に $b$ に達する確率は $h/b$。従って長さの意味でほとんど全ての点が、極限確率零の小区間に入る。
+
+\src{\sref{frequency.md}{固定した先頭部分の計算と一様収束}。特異な分布を作っているのは、桁の和に課した条件である。}
+
+\bpage{18}{上極限が下極限の 1.5 倍になる理由}
+
+$1/2\le\theta\le1$ にわたって一様に
+\[
+        B(\theta 2^k)=\frac{4\,2^k}{\sqrt{6\pi k}}
+                      \big(G(3\theta)+o(1)\big).
+\]
+繰り上がり 0 と 1 からの寄与は各 $1/2$、2 は零。$[1,3/2)$ への最初の一歩は $(2,1)$ に着き、ここで $H=0$ となる。従って $G(3/2)=1/2,\ G(2)=1$。
+
+\sect{その間の評価}
+各小区間の左半分に入る確率は、親の確率の半分以下である。二進の小区間について帰納法を使うと、条件付きの累積分布は一様分布の場合を超えない。
+
+$[3/2,2)$ から左端をたどる限り、それぞれの質量は長さに等しい。$[3/2,y]$ に入る最大のこのような区間の長さは $(y-3/2)/2$ 以上。従って $3/2\le y\le2$ で
+\[
+ \frac y3\le\frac12+\frac{y-3/2}{2}
+        \le G(y)\le y-1\le\frac y2.
+\]
+$2\le y\le3$ では $G(y)=1$。従って $1\le G(3\theta)/\theta\le3/2$ であり、両端は実現される。連続性により中間の値も全て部分列の極限となる。
+
+\sect{反復括弧への含意}
+二進の一桁を取り出す操作と、反復切断の最上成分を取り出す操作は、しばしば同じ入力で同時に指定できる。従って整数の完全相殺の問題に戻るには、入力を固定した後で成立する関係式が要る。全ての語に一様に使える一次の関係だけでは、この隔たりは埋まらない。
+
+\src{\sref{README.md}{証明とコードの一覧}　／　\sref{Chord.pdf}{一本の線分で読む多重ゼータ値}　／　\linkto{raising/README.md}{モチーフ版反復括弧の構成}。柴原の固定した単一反復括弧の非消滅予想は未解決である。}
+\end{document}

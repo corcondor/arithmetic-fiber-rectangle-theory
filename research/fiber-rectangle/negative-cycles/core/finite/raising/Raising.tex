@@ -1,0 +1,643 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{%
+ \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf,Scale=.95]
+ \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf,Scale=.96]
+}{%
+ \setmainfont{Noto Serif CJK JP}[Scale=.95]
+ \setsansfont{Noto Sans CJK JP}[Scale=.96]
+}
+\setmonofont{Latin Modern Mono}[Scale=.95]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .35pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={等重みの反復括弧と深さを九つ上げる操作},pdfauthor={柴原勇太とAIの共同研究},pdfsubject={等重みの反復括弧と深さを九つ上げる操作}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 等重みの反復括弧　／　量子補正と多重ゼータ値}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太と AI の共同研究　　2027 年 1 月 2 日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.44pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.35}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\LARGE #1\hspace{.65em}#3}\par\vspace{3pt}\nopagebreak}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\boldj}[1]{{\sffamily\bfseries #1}}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .5pt\vspace{5pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\cut}{\mathcal D}
+\newcommand{\lam}{\Lambda}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\sg}{\sigma}
+\newcommand{\0}{\boldsymbol0}
+\newcommand{\bt}[1]{\text{\sffamily #1}}
+\newcommand{\capj}[2]{\par\vspace{1pt}{\small\boldj{図 #1}\quad #2}\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\linkto}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\lbl}[1]{\hfill{\footnotesize\sffamily #1}}
+\newcommand{\src}[1]{\par\vfill\hrule height .3pt\vspace{4pt}\noindent{\footnotesize\raggedright #1\par}}
+\tikzset{every node/.style={font=\small},arr/.style={-{Stealth[length=2.4mm]},line width=.67pt},box/.style={draw,line width=.6pt,inner sep=5pt,align=center},heavy/.style={line width=1.05pt}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fil}{\mathop{\rm Fil}}
+\newcommand{\row}[2]{\boldj{#1}\quad #2\par}
+\newcommand{\bkt}[2]{[#1,#2]_0}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\vnu}{\nu_2}
+\newcommand{\kk}{\mathbb F_2}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\oo}{\mathrm o}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\dG}{\nu_{\rm G}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\sref}[2]{\linkto{raising/#1}{#2}}
+\newcommand{\nd}[1]{[\,#1\,]}
+\newcommand{\uK}{U_k}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\ey}{\mathrm e}
+\newcommand{\sgtwo}{s_2}
+
+\newcommand{\Pa}{\mathsf P}
+\newcommand{\LL}{L_m^{(a,b)}}
+\newcommand{\mi}{\operatorname{sgn}}
+\newcommand{\Wf}{\mathcal W}
+\newcommand{\arc}{\operatorname{arcsin}}
+
+\newcommand{\bpage}[2]{\pg{#1}{#2}{#2}}
+\newcommand{\vt}{\nu_2}
+\newcommand{\Se}{S_m}
+\newcommand{\Hh}{h_m}
+\newcommand{\Mhit}{\min\{2b-2,b+8190\}}
+\newcommand{\Gk}{G_{\rm gap}}
+\newcommand{\hit}{\mathsf{H}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\mt}{^{\mathfrak m}}
+\newcommand{\ui}{^{\mathfrak u}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ddg}{\operatorname{gr}}
+\newcommand{\sfp}{\mathfrak p}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\bin}{\binom}
+\newcommand{\cl}[1]{\left\lceil#1\right\rceil}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\thedisplay}{\textstyle}
+\newcommand{\headtitle}[3]{\markboth{#1}{}\pdfbookmark[1]{#1}{first}
+{\sffamily \small \bfseries 算術繊維長方形理論　／　負閉路と多体相関}\par\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{32}\selectfont #2}\par
+{\sffamily\large #3}\par\vspace{3pt}
+{\sffamily 柴原勇太（corcondor）と AI の共同研究}\par\topr}
+\begin{document}
+
+\newcommand{\odepth}{\mathcal O}
+\newcommand{\Lt}{L_{\{G,\odepth\}}}
+\newcommand{\Op}{\mathcal S}
+\newcommand{\lh}{\mathcal H}
+\newcommand{\Qi}{\mathcal I}
+\newcommand{\Nn}{\mathcal K}
+\newcommand{\sFo}{\operatorname{ad}}
+\newcommand{\ra}[2]{\linkto{raising/#1}{#2}}
+\newcommand{\cprod}{\mathcal P}
+\headtitle{深さを九つ上げる操作}
+{等重みの反復括弧と深さを九つ上げる操作}
+{値が消える元を使って、消えない成分を全ての深さに移す}
+
+一つの量を測って零になったとき、その情報を捨ててもよいだろうか。符号付きグラフから導いた二次格子に対しては、反復括弧を取る前に捨てると、非零の結果を失う場合がある。以下で $\{\, ,\,\}$ は Ihara 括弧、$L$ は格子上の等重みの値を表す。
+
+\begin{center}
+\begin{tikzpicture}
+\node[box,minimum width=35mm] (a) at (-3.3,2) {深さ $s$\\入力 $G$};
+\node[box,minimum width=35mm] (b) at (3.3,2) {深さ $s+9$\\$\{G,\odepth\}$};
+\node[box,minimum width=35mm] (c) at (-3.3,0) {$L_G$};
+\node[box,minimum width=35mm] (d) at (3.3,0) {$L_{\{G,\odepth\}}$};
+\draw[arr](a)--node[above]{$L_{\odepth}=0$}(b);
+\draw[arr](a)--(c);\draw[arr](b)--(d);
+\draw[arr](c)--node[above]{$\times\,K(s,d)$}(d);
+\end{tikzpicture}
+\end{center}
+\capj{1}{横方向の操作は、左側の元に右から同じ元 $\odepth$ を括ること。重み $w$ と深さ $s$ の差 $d=w-3s$ が非負の偶数なら、下の倍率 $K(s,d)$ は零にならない。}
+
+\sect{示すこと}
+$h$ 行の符号表から来た量子トンネル分裂の $N^{-r}$ 次補正は、偶数 $h\ge4r$ で $(h,r)=(8,2),(12,3)$ を除き、指定したモチーフ版で一斉に代数的独立になる。入力の位置ごとに別の重みを付ける必要はない。
+
+\sect{残ること}
+これは適切なリー元が存在するという主張を使う。最初から指定された
+$\sFo_{\sigma_3}^{r-1}\sigma_5$ が全ての深さで非零の値を持つかは未解決である。
+
+\src{原案、研究主導、等重みと複数観測を比較する着想は柴原勇太。AI が本稿の構成、証明案、検算、執筆を担当した。未査読・Lean 未形式化。\ra{README.md}{全証明と実行手順}}
+
+\bpage{1}{二次格子と反復括弧の規約}
+
+$T=e_0,\ U=e_1,\ \partial V=[V,T]$ とする。角括弧は通常の交換子。$U_j=\partial^jU$ を文字とし、文字列 $U_{j_1}\cdots U_{j_s}$ の深さを $s$、重みを $w=\sum_i(j_i+1)$ とする。対応する多項式は
+\[
+              \prod_{i=1}^s(y_i-y_{i-1})^{j_i},\qquad y_0=0 .
+\]
+線形に拡張して $G$ の多項式を $P_G$ と書く。各次数で $s,w$ を固定して考える。
+
+\sect{二種類の括弧}
+$D_G T=0,\ D_G U=[G,U]$ と置いて微分として延長し、
+\[
+             \{G,H\}=D_G H-D_H G+[H,G],\qquad
+             \ad_G H=\{G,H\}.
+\]
+深さ 1 の $\sigma_{3+d}$ は、ここでの規約では $U_{2+d}$ となる。初めの二つを $A=\sigma_3$、$B=\sigma_5$ とする。
+
+\sect{評価を固定する}
+\[
+ \boxed{\begin{aligned}
+   A_i+x A_i(s+1-A_i)&=i,\qquad A_i(0)=i,\\
+         L_G&=[x^{s-1}]P_G(A_1,\ldots,A_s).
+ \end{aligned}}
+\]
+$A_i$ は格子の座標で、生成元 $A$ と区別する。\par
+この規約では $L_B=1,\ L_{\{A,B\}}=-36,\ L_{\{A,\{A,B\}\}}=1728$。
+$d=w-3s$ は、深さ一つ当たりの基準を 3 としたときの重みの超過分である。
+
+\src{\ra{operation.md}{規格化と置換の定義}　／　\linkto{rectangleperiods/elliptic/bridge.md}{深さ 3 の値と楕円曲線}。$1728$ と $j$ 不変量との関係に着目したのは柴原である。}
+
+\bpage{2}{消える元をどのように選んだか}
+
+重み 12、深さ 4 の Brown の例外元を $E$ とする。次の式が規格化を定める。
+\[
+ P_E=\sum_{\rm cyc}\bigl(uv(v^2-u^2)^3-
+                         (a-b)cu(c-u)^2(c+u)^3\bigr).
+\]
+$(0,y_1,y_2,y_3,y_4)$ を巡回させた列を $(a,b,l,j,e)$、$u=e-j,\ v=l-b,\ c=l-j$ と置く。$[y_3y_4^7]P_E=1$ である。ここで必要なのは重み 12 の例であり、全ての例外元についての予想は使わない。
+
+\sect{同じ重みと深さの二つを合わせる}
+\[
+       X=\ad_A^5E,\qquad Y=\{E,\{A,E\}\}.
+\]
+どちらも深さ 9、重み 27。このとき
+\[
+ \begin{aligned}
+           2^{-8}L_X&=-72\,109\,583\,224\,012\,800,\\
+           2^{-8}L_Y&=-29\,505\,266\,243\,174\,400 .
+ \end{aligned}
+\]
+最大公約数は $2\,457\,600$。従って
+\[
+ \boxed{\odepth=12\,005\,723\,569 X-29\,341\,464\,528 Y}
+\]
+とすれば $L_{\odepth}=0$ になる。二つの比を使うだけならここまでで終わる。重要なのは、$U$ の変化への一次の応答が、零とならないことを全ての $s,d$ で示す点にある。
+
+\src{\ra{operation.md}{第一変分と格子の計算}　／　\href{https://arxiv.org/pdf/1301.3053\#page=24}{Brown、第 8 節、例 8.4}。ここで全ての $s,d$ とは $s\ge1$、$d$ が非負の偶数となる範囲を指す。}
+
+\bpage{3}{二次格子を平行移動で表す}
+
+$y(t)=(1-\sqrt{1-4t})/2$、$v=y'$ と置き、$p$ を $\lambda$ だけずらす演算とする。$T$ を $y(t)/\lambda$ 倍、$U$ を $p$ で表す。$t=0$ では
+\[
+        Y_i=y(i\lambda)/\lambda,\qquad
+        A_i=\frac{Y_i}{1+(s+1)x},\qquad
+        \lambda=\frac{x}{(1+(s+1)x)^2}.
+\]
+$Y_i$ と $A_i$ は最初に寄与できる次数 $s-1$ の係数を共有する。
+
+\sect{最初の係数を計算する二つの規則}
+周波数 $m$ の項に対して、$p^m$ が掛ける関数を $m\lambda$ だけずらす。$\partial$ の先頭の係数と、通常の交換子で $2\lambda$ を一つ除いた係数はそれぞれ
+\[
+ \begin{aligned}
+ \partial(v^{4m+a}p^m)&\ \leadsto\ m v^{4m+a+1}p^m,\\
+ [v^{4m+a}p^m,v^{4n+b}p^n]&\
+   \leadsto\ (mb-na)v^{4(m+n)+a+b+2}p^{m+n}.
+ \end{aligned}
+\]
+後者は零次が消え、$v'=2v^3$ となることによる。係数が零なら同じ式で零を返す。
+
+\sect{深さに応じて取り除く因子}
+深さ $s$ の文字列を通常のリー多項式として展開すると、$s-1$ 個の交換子を含む。従って $(2\lambda)^{s-1}$ を取り除いた先頭で $G$ は
+\[
+             f_G v^{4s+d-2}p^s,\qquad f_G=2^{1-s}L_G
+\]
+となる。消える場合には $t$ の関数として同じ次数が消える。
+
+\src{\ra{operation.md}{平行移動による計算}。入力を一般化する場合は $v^{4m-4+q}p^m$ の有限和を用いる。}
+
+\bpage{4}{消える元が非零の倍率を生む仕組み}
+
+$I(s,d)$ を、前頁の二つの規則で $\odepth$ の先頭を計算する際に、
+\[
+                   U=p+\eta v^{4s+d}p^{s+1}
+\]
+とした一次の係数のスカラー部分とする。
+
+\sect{三項のうち一項しか残らない}
+$[G,U]$ の先頭は $(2\lambda)^s$ を除いて
+$-(4s+d-2)f_Gv^{4s+d}p^{s+1}$ だから、
+\[
+            f_{D_G\odepth}=-(4s+d-2)f_G I(s,d).
+\]
+一方、$D_{\odepth}G$ と $[\odepth,G]$ は、どちらも $\odepth$ そのものの先頭を使うので零になる。この消去により、$G$ の評価が一つ分かればよい。
+
+\sect{定理}
+次頁で決定する整数係数多項式 $P$ について
+\[
+ \boxed{\begin{aligned}
+ I(s,d)&=-288\,s(s+10)P(s,d),\\
+ \Lt&=147456\,s(s+10)(4s+d-2)P(s,d)L_G .
+ \end{aligned}}
+\]
+定数 $147456=2^9\cdot288$ は深さを九つ増やした規格化を含む。$s\ge1,\ d=0,2,4,\ldots$ で $P(s,d)$ は零にならない。$(s,d)=(1,0),(2,0)$ の場合だけ負となる。
+
+\sect{核がイデアルにならない}
+$L_{\odepth}=0$ でも、$L_{\{B,\odepth\}}\ne0$。従って各重みと深さの核を集めても Ihara イデアルにならない。ブラケットを取る前に値が零の元を全て取り除く計算は、後の評価を変えてしまう。
+
+\src{\ra{polynomial.csv}{多項式の整数係数}　／　\ra{grid.py}{直接代入}　／　\ra{symbol.py}{先頭の二つの規則を使う方法}。}
+
+\bpage{5}{有限個の整数で全ての入力を証明する}
+
+$P$ は $s,d$ に関する次数がそれぞれ $16,8$ である。元の格子からこの式を決め、記号計算を独立に行う。
+
+\sect{方法一　格子のうち一つの間隔を変える}
+$\lambda^9$ で打ち切り、
+\[
+ Y_l=\sum_{j=0}^8\frac{\binom{2j}j}{j+1}l^{j+1}\lambda^j .
+\]
+$i=0,\ldots,8$ について $l$ を $l+s\one_{l>i}$ に置き換える。順番に $\odepth$ を計算し、各結果に $(1-4i\lambda)^{-(4s+d)/2}$ を掛けて足す。$\lambda^8$ の係数を $2^8$ で割ると $I(s,d)$ である。
+
+間隔の総次数は $18$。次数 $j$ までに余分な $s$ は高々 $j$ 回、最後の因子も次数 $j$ で総次数が高々 $j$ である。従って $\deg_s I\le26,\ \deg_d I\le8$。$0\le s\le26,\ 0\le d\le8$ の $243$ 点で補間すれば、整数範囲を越えて多項式が決まる。
+
+\sect{方法二　記号の係数を整数で比較する}
+例外元を四つの間隔で書き、通常のリー括弧に展開し、二つの先頭規則で $s,d$ のまま計算する。どちらも同じ $116$ 個の非零係数を与えた。
+
+\sect{符号の証明}
+$P(3+u,d)$ の非零係数は $117$ 個で、最小は $6\,289\,055\,474\,767$、定数項も正。$s=1,2$ は $P(s,2+d)$ の係数が全て正で、$P(s,0)<0$。主張した範囲に零点は残らない。
+
+\src{\ra{grid.txt}{補間の結果}　／　\ra{symbol.txt}{記号の結果}。補間には $s,d$ の偶奇と関係なく全ての格子点を使った。}
+
+\bpage{6}{九つの深さから全ての深さへ}
+
+$d$ を正の偶数として固定し、$r=s+9k$、$1\le s\le9$ と書く。次のように元を作る。
+\[
+ H_0=\ad_A^{s-1}\sigma_{3+d},\qquad
+ H_{i+1}=\{H_i,\odepth\}\quad(0\le i<k).
+\]
+$H_k$ は重み $3r+d$、深さ $r$ を持つ。各段階の倍率は正なので、最初に非零なら最後も同じ符号である。
+
+\begin{center}
+\begin{tikzpicture}[x=2.2cm,y=.79cm]
+\foreach \s in {1,2,3,4,5,6,7,8,9}{
+\pgfmathtruncatemacro{\sa}{\s+9}
+\pgfmathtruncatemacro{\sb}{\s+18}
+\pgfmathtruncatemacro{\sc}{\s+27}
+\foreach \c/\i in {0/\s,1/\sa,2/\sb,3/\sc}{
+\node[draw,minimum width=10mm,minimum height=6mm,inner sep=1pt] (n\c-\s) at (\c,-\s) {$\i$};}
+\foreach\c/\i in {0/1,1/2,2/3}{\draw[arr](n\c-\s)--(n\i-\s);}
+\draw[arr](n3-\s)--(3.72,-\s);\node at (3.95,-\s) {$\cdots$};}
+\foreach \c in {0,1,2,3}{\node at (\c,0) {$H_{\c}$};}
+\end{tikzpicture}
+\end{center}
+\capj{2}{各箱の数字は深さを表す。各行を右にたどると、同じ $d$ を保ったまま任意に大きい深さへ到達する。}
+
+$d=0$ のときは $4\le s\le12$ から始め、$H_0=\ad_A^{s-4}E$ とする。別に $r=1$ は $A$ が使える。重み 6 と 9 には、それぞれ深さ $2,3$ の新しい方向がない。
+
+\src{\ra{initial.md}{初期値の全証明}。例えば $r=10,\ d=2$ の出力は $\{B,\odepth\}$ であり、$\ad_A^9 B$ と同一視していない。}
+
+\bpage{7}{無限個の末尾重みを有限計算にする}
+
+変化させるのは $d$ で、最初の深さ $s$ は九つだけ。$2^{1-s}L_{H_0}$ は指数多項式となる。
+\[
+   s^2 g_s\,s^d+\sum_{\substack{1\le j<s\\0\le i<s}}
+                          a_{ji}j^d d^i ,
+\]
+\[
+ g_1=1,\qquad
+ g_s=-s\sum_{\substack{i+j=s\\i,j\ge1}}\binom{s-2}{i-1}
+                       (ij+2(i-j)^2)g_i g_j .
+\]
+全ての $g_s$ は符号が $(-1)^{s-1}$。上の指数多項式は、$U$ の変分を繰り返すとき、末尾の $U_{2+d}$ が受け取る周波数 $j$ ごとにまとめると得られる。
+
+\sect{残りの全ての $d$ を保証する}
+次の $D$ で、$j<s$ の項の絶対値の和が先頭項の絶対値より小さい。また、$s>1$ で $(s-1)(D+1)^{s-1}<sD^{s-1}$。よって $d$ を 1 増やすと、各項の先頭項に対する比の絶対値は減少する。
+\begin{center}
+\begin{tabular}{c|rrrrrrrrr}
+\toprule
+$s$ &1&2&3&4&5&6&7&8&9\\
+\midrule
+$D$ &2&2&6&10&18&28&40&52&68\\
+$d=2$ の符号 &$+$&$-$&$+$&$+$&$+$&$+$&$-$&$-$&$-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$2\le d<D$ の偶数だけを直接評価すると全て非零。$d=0$ は前頁の別の九つの初期値を直接確認する。例えば深さ 4 は $-27520$、深さ 5 は $589824$ となる。
+
+\src{\ra{initial.py}{指数多項式の漸化式}　／　\ra{initial.txt}{途中の符号と全ての上界}。初期値は有理数上の計算だけで確かめられる。}
+
+\bpage{8}{量子トンネル分裂のどの係数を見るか}
+
+偶数 $h=2a$ 行で列の符号積が一定の表を二つ作り、両方に全負列と共通の正負定数列対を加える。行の間を負、列の間を正とし、交差辺を表の符号とする。$N$ は列数。横磁場の小さい側で、先に分裂幅 $\Delta E/J$ の $g^N$ の係数 $\gamma_N$ を固定した $N$ で取り出す。
+
+次に $h$ を固定し、奇数 $N$ を大きくする。二つの量
+\[
+ \frac{N^h\Delta\gamma_N}{A_N\Delta b_{3a}},\qquad
+ \frac{N^h\Delta\gamma_N}{\bar\gamma_N\Delta b_{3a}},
+ \qquad A_N=\frac{N}{2^{N-1}(N-1)!}
+\]
+のどちらか一方について、$N^{-r}$ の係数の所定のモチーフ版を $S_{h,r}$ と書く。バーは算術平均。差は正の表から負の表を引く。
+
+\sect{重みと深さを指定した切り出し}
+$F$ は重み $w$、深さ $r$。$M(z)=\pi z/\sin(\pi z)$、
+$Q_k=M(kz)/M(z)^k$、$c_h=(-1)^a 2h/(a-1)!$ と置くと
+\[
+ \boxed{\displaystyle
+ \partial_F S_{h,r}=
+ -c_h\,\frac{2r!}{r+1}(w+r-2)L_F
+       [z^{h-w-r}]Q_{r+1}(z) .}
+\]
+$\partial_F$ は深さの小さい元と $T=6\zeta\mt(2)$ を消し、重み $w$ の新しい成分を読む導分である。$\pi^2$ はモチーフ版では $T$ と読む。$Q_k(0)=1$ だから $w=h-r$ のとき、係数は $L_F$ の非零有理数倍となる。
+
+\src{\linkto{pathlength/transfer.md}{前稿の移行公式と証明}　／　\linkto{pathlength/Paths.pdf}{日本語の解説}。この頁から $T$ は Tate 成分の変数を表す。}
+
+\bpage{9}{どの行数で新しい情報が残るか}
+
+$h$ は偶数、$r$ は正整数とし、次の領域に含まれる組を全て用いる。
+\[
+           \Qi=\{(h,r):h\ge4r\}\setminus\{(8,2),(12,3)\}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=.725cm,y=.83cm]
+\foreach\i in {2,...,14}{\pgfmathtruncatemacro{\hh}{2*\i}
+\node[font=\footnotesize] at (\i,0) {$\hh$};}
+\foreach\r in {1,...,7}{\node at (.8,-\r){$\r$};
+\foreach\i in {2,...,14}{
+\draw[black!28] (\i-.45,-\r-.43) rectangle (\i+.45,-\r+.43);
+\ifnum\i<\numexpr2*\r\relax
+\else
+\ifnum\i=\numexpr2*\r\relax
+\ifnum\r=2 \draw[heavy](\i-.15,-\r-.15)--(\i+.15,-\r+.15) (\i-.15,-\r+.15)--(\i+.15,-\r-.15);
+\else\ifnum\r=3 \draw[heavy](\i-.15,-\r-.15)--(\i+.15,-\r+.15) (\i-.15,-\r+.15)--(\i+.15,-\r-.15);
+\else\fill (\i,-\r) circle(5pt);\fi\fi
+\else\fill (\i,-\r) circle(5pt);\fi
+\fi}}
+\node at (.8,0) {$r$};\node at (15,0){$h$};
+\end{tikzpicture}
+\end{center}
+\capj{3}{黒丸の全てが同時に独立な変数として選べる。十字に当たる二点には指定された深さの方向がない。白い領域にはこの議論で新しい方向が存在するとも、しないとも言っていない。}
+
+\sect{定理}
+$\{S_{h,r}:(h,r)\in\Qi\}$ は $\Q(T)$ 上で代数的独立である。これはモチーフ版の主張で、任意の有限部分集合に対して成り立つ。各点で選ぶ規格化は一つに限る。
+
+\sect{何個あるか}
+$h\le H$、$M=\fl{H/2},\ u=\fl{H/4}$ とすると、その個数は
+\[
+       u(M-u)-\one_{H\ge8}-\one_{H\ge12}=H^2/16+O(H).
+\]
+$H=16$ で 14 個、$H=100$ で 623 個ある。
+
+\src{\ra{family.md}{行数と補正次数に関する同時独立性}。有限の $N$ で得たエネルギー値の独立性は主張していない。}
+
+\bpage{10}{独立性の証明と実数値への条件}
+
+$(h,r)\in\Qi$ なら $w=h-r$ と置くと $d=w-3r=h-4r$ は非負の偶数。九つの初期値と右からの括弧により、この重みと深さには $L_F\ne0$ を満たすモチーフのリー元 $F$ がある。移行公式により
+\[
+ \partial_F S_{h,r}=-c_h\,\frac{2r!}{r+1}(h-2)L_F\ne0 .
+\]
+同じ深さで重みが $w$ より大きい方向は、係数抽出の指数が負なので現れない。
+
+\sect{三角形の形をした変数変換}
+モチーフ多重ゼータ値の多項式生成元を、深さを優先し、その中で重みの順に選ぶ。深さ $r$ で初めて現れる部分は、$T$ と低い深さの代数上で新しい変数の一次式になる。重み $w$ の部分は有理数係数の非零の線形形式なので、これを一つの変数とする。
+
+これを $S_{h,r}$ で置き換えると、違いは低い深さか、同じ深さで低い重みの項から作られる。先に選んだ変数を使えば、順次元に戻せる。異なる $(h,r)$ は異なる $(w,r)$ を指定するので競合しない。
+
+\sect{OpenAI の曲線周期の原稿を使う場所}
+前稿に明記した仮定 O と D を採用すれば、実際の数でも $\overline{\Q}(2\pi i)$ 上の同時独立性が従う。また低い深さの全ての値と $2\pi i$ を既知にすると、$S_{h,r}$ の代数的復元に必要な通常の反復積分の最長の長さは、開いた道で $h-r$、閉路で $h-r+1$ となる。
+
+\src{\linkto{pathlength/theorem.md}{仮定 O と D、曲線周期の体の定理}　／　\linkto{pathlength/budgets.md}{深さごとの生成元}。実数についての下界は上記の外部仮定に依存する。}
+
+\bpage{11}{順序を保った積と重ねて読む}
+
+$a,b\ge3$ は異なる奇数。非可換文字 $X,Y$ を使って、柴原の長方形理論の順序付きの量を置く。
+\[
+    C_r^{a,b}=[X^{r-1}Y]\log
+        \prod_{j=\infty,\ldots,1}\exp(X/j^a+Y/j^b).
+\]
+ここでは和を展開したモチーフ版を使う。$T$ と深さ $r$ 未満の全てのモチーフ多重ゼータ値が生成する代数を $\cprod_{<r}$ と書く。積で二つ以上の因子に分かれた項や、添字が一致している項はこの代数に入る。よって
+\[
+       C_r^{a,b}\equiv\zeta\mt(\{a\}^{r-1},b)
+                                 \pmod{\cprod_{<r}}.
+\]
+
+\sect{奇数だけを読んでも残るもの}
+$P_F$ を平行移動不変な $r+1$ 変数の多項式に戻し、全ての指数が偶数の単項式の係数が全て零になる元を考える。Brown のいう uneven な元である。これは、全ての添字が奇数の同じ深さの多重ゼータ値と組み合わせると零を与える。
+
+Brown の補題と命題から、$E$ はこの条件を満たし、そのような元の空間は Ihara イデアルである。実際、挿入で二因子が共有する累積変数は一つである。共有されない指数が全て偶数なら、各因子の総次数も偶数なので共有変数の各指数も偶数になる。
+
+\sect{右からの操作の効用}
+$\odepth$ は $E$ のイデアルに入る。従って一度でも右からの操作を通れば、全奇数添字の読み出しを消し、等重みの値を残す方向ができる。
+
+\src{\ra{uneven.md}{奇数だけを読んだ後の独立性}　／　\href{https://arxiv.org/pdf/1301.3053\#page=32}{Brown、命題 11.3 と系 11.4}。}
+
+\bpage{12}{残る五つの深さを埋める}
+
+$d=0$、$r\ge4$ の初期値から作った元には $E$ が入る。$d>0$ のときも $r\ge10$ なら必ず右からの操作を使う。従って $r=5,\ldots,9$、$d=2,4,\ldots$ が残る。
+
+$s=r-1$ とし $G_s=\ad_A^{s-4}E$ を使う。$F=\{\sigma_{3+d},G_s\}$ と取れば $E$ のイデアルに属し、
+\[
+       2^{-s}L_F=a_s(s+1)^d+q_s(d),\qquad
+       a_s=(4s-2)(s+1)^2\,2^{1-s}L_{G_s}.
+\]
+$q_s$ は次数が高々 $s$ の多項式。$\sigma_{3+d}$ に $G_s$ を入れると周波数 $s+1$ が生じる。他の項は $d$ に関して多項式なので、指数関数の項だけが十分大きな $d$ で残る。
+
+\begin{center}
+\begin{tabular}{c|rrrrr}
+\toprule
+$r$ &5&6&7&8&9\\
+\midrule
+指数項が支配する $d$ の始点&2&4&4&4&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+表の始点からは指数項の絶対値が多項式の各項の絶対値の和を上回る。$4$ から始まる場合は $d=2$ も個別に非零を確かめる。
+
+\sect{結論}
+各 $r\ge5$ を固定する。$\cprod_{<r}$ に同じ深さの奇数添字だけからなる全ての多重ゼータ値を加えた分数体上で
+\[
+                 S_{4r,r},\ S_{4r+2,r},\ S_{4r+4,r},\ \ldots
+\]
+は代数的独立である。$r=4$ でも $S_{16,4}$ 一つには同じ結論が成り立つ。
+
+\src{\ra{contrast.py}{五つの多項式を計算する}　／　\ra{contrast.txt}{支配の判定と例外の値}。この主張は、先に任意の深さの全奇数添字を全て与える場合を扱わない。}
+
+\bpage{13}{どの二つの観測が同じ情報を含むか}
+
+深さ $r\ge3$ の全ての $C_r^{a,b}$ と一緒に、なお独立に追加できる行数を示す。基礎体は $T$ と深さ 2 以下の全てのモチーフ多重ゼータ値が生成する体である。
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+補正次数 & 追加する行数 $h$（偶数）\\\midrule
+$3$ & $18$ 以上の全て\\
+$4$ & $16$ と $18$ の片方、および $20$ 以上の全て\\
+$5$ 以上 & $4r$ 以上の全て\\
+\bottomrule
+\end{tabular}
+\end{center}
+低い二つの深さでは、順序付きの成分に等重みの列を足した行列を使う。重みが大きい場合は指数多項式の行列式で、低い重みでは有理数上の階数で一列増えることを確かめる。
+
+\sect{重なる場合の係数}
+以下の合同は各行の $\cprod_{<r}$ を法とした、加法的な同値である。
+\[
+\begin{aligned}
+ S_{12,3}&\equiv0,\\
+ S_{14,3}&\equiv-\frac{12096}{25}C_3^{3,5},\\
+ S_{16,3}&\equiv\frac{27648}{175}T C_3^{3,5}
+              +\frac{40192}{35}C_3^{3,7}-\frac{1481728}{875}C_3^{5,3},\\
+ S_{18,4}+\frac{15}{32}T S_{16,4}&\equiv-\frac{27648}{7}C_4^{3,5}.
+\end{aligned}
+\]
+最後の係数は $c_{18}/c_{16}=-9/64$ と $[z^2]Q_5=10T/3$ の積に由来する。低い深さの値が既知のとき、$16$ と $18$ 行の両方を測っても新しい座標は一つしか増えない。
+
+\src{\ra{joint.md}{同時独立性と依存式}　／　\ra{small.md}{深さ 3 と 4 の行列式}　／　\ra{verify_columns.txt}{直接計算}。低次の依存式では各深さより低い値を全て既知とした。}
+
+\bpage{14}{等重みで値が消えた後に何回試すか}
+
+$F$ は重み $w$、深さ $r$。$L_F=0$ のとき、既知のリー元 $G$ を選んで $F$ を $\{G,F\}$ に置き換え、再び等重みで評価する。この操作で非零を得るための最少回数を $\kappa(F)$ とする。何度行っても零なら無限大とする。
+
+\sect{必要回数の公式}
+$b_{n,q}=v^{4n-4+q}p^n$ の有限和を入力 $U$ に取り、先頭の規則で計算した多項式写像を $\Op_F(U)$ とする。$e=b_{1,0}$ の近くの最初の非零次数を $\nu_e$ と置けば
+\[
+       \boxed{\kappa(F)=\nu_e(\Op_F)\in\{0,\ldots,r-1,\infty\}} .
+\]
+先頭における $[G,U]$ を $V_G$ と書くと
+\[
+ \Op_{\{G,F\}}
+     =\dd\Op_F[V_G]-\dd\Op_G[V_F]+[\Op_F,\Op_G]_0 .
+\]
+最後の括弧は通常の交換子の最初の規則である。最初の項だけが零点の次数を一つ減らせる。従って最初に非零になり得る段階 $k$ では、$k$ 回の操作は $\Op_F$ の $k$ 階微分を $V_{G_i}(e)$ に適用することに等しい。そこまでは試す順番を変えてもよい。
+
+\sect{なぜ有限のリストで足りるか}
+偏極すると周波数の総次数は $w-1$、$q$ の総次数は高々 $r-1$。同時変換 $q_i\mapsto q_i+c n_i$ と周波数の斉次性により一つを $(1,0)$ に固定できる。他を $n=2,\ldots,w+1$、$q=2,4,\ldots,2r$ に限っても補間できる。必要な方向は九つの初期値から得られる。
+
+\src{\ra{probes.md}{必要十分条件と偏極の証明}。$\kappa(\odepth)=1$。ここで数えるのは括弧を取る回数で、深さの合計や測定の費用は含めない。}
+
+\bpage{15}{失われた順序を復元する}
+
+$\kappa(F)=\infty$ なら、先頭だけを調べる計算では情報は戻らない。そこで、平行移動の途中で捨てていた高次の項を残す。入力を区別する標識を付け、各項に周波数 $n_i$ と変数 $c_i$ を持たせる。$F$ の間隔での多項式を $F_{\rm gap}$ とする。
+
+\[
+ \Psi_F=\sum_{\pi\in S_r} F_{\rm gap}(n_{\pi_1},\ldots,n_{\pi_r})
+         \exp\left(\lambda\sum_{a<b} n_{\pi_a}c_{\pi_b}\right).
+\]
+これは $\exp(n_i\xi+c_it)$ を使い、左の周波数 $n_i$ が右の引数を $n_i\lambda$ だけずらす積から生じる。
+
+\sect{一つの順列だけを残す}
+$\pi$ で標識 $i$ より先に現れる周波数の和を $u_i^\pi$ と置く。$\lambda$ の $\ell$ 乗の係数から $u^\pi$ の総次数 $\ell$ の全てのモーメントが得られる。狙う順列を $\sigma$ として
+\[
+       B_\sigma(u)=\prod_{a=1}^{r-1}\prod_{b>a}
+                 \left(u_{\sigma_b}-\sum_{l<a}n_{\sigma_l}\right).
+\]
+別の順列なら最初に異なる位置 $a$ で、次の標識は $\sigma_b$、$b>a$ になる。この因子が零となる。$\pi=\sigma$ なら全ての周波数を正にしたので全因子は正である。
+
+\sect{必要な次数の上界}
+$B_\sigma$ の次数は $\binom r2$ である。ここまでで指定した順列の値を読める。各 $n_i$ を $1,\ldots,w-r+1$ に動かせば、元の間隔多項式が補間できる。
+
+\src{\ra{orders.md}{平行移動の積と順列の選択}。周波数が重なっても $c_i$ を個別に記録すれば順列を区別できる。}
+
+\bpage{16}{格子を一つに固定して復元する}
+
+前頁の式から、全ての順列に共通な指数因子
+$\exp((\lambda/2)\sum_{i\ne j}n_i c_j)$ を除く。順列を逆にすると残る指数の符号が変わり、リー多項式の係数には $(-1)^{r-1}$ が掛かる。従って指数は $r-1,\ r+1,\ldots$ だけを見ればよい。
+
+\sect{元の二次格子で行う検査}
+各段階で $F$ に既知のリー元を左から括る。出来上がった $H$ の深さを $R$ として
+\[
+        b_j(H)=[x^{R-1+2j}]P_H(A_1,\ldots,A_R)
+\]
+を読む。ここで格子も深さ $R$ に合うものにする。$b_0$ が元の $L$ である。
+
+\[
+  \boxed{\displaystyle
+       0\le j\le J_r=\fl{\frac{(r-1)(r-2)}4},\qquad
+       \text{括弧を取る回数}\ \le r-1 .}
+\]
+この範囲の検査を全て行うと共通の核は零になる。各 $j$ で使う元は、深さ $1,\ldots,w+2j$、超過分 $2,4,\ldots,2(r+2j)$ の範囲から選べる。
+
+\sect{証明の考え方}
+低次の普遍的な係数が既に消えているとき、次の係数の先頭だけを取る写像に対して第 14 節の偏極と補間を繰り返す。局所座標を $t$ から $y(t)$ に替えると、平行移動で得られる任意の有限次数の微分を検査できる。最後に $r-1+2J_r$ は、$\binom r2$ を越えずに読める必要な最大の次数になる。
+
+\src{\ra{higher.md}{同じ格子での高次の検査}。ここでの $j$ は格子をずらす変数の追加次数を表す。スピンの $1/N$ 補正ではない。}
+
+\bpage{17}{先頭には現れず次の次数で現れる実例}
+
+最後に通常の自由リー代数を使い、先頭だけの検査が失敗する場合を示す。ここで使う角括弧は通常の交換子である。$U_i=\partial^iU$ とし、
+\[
+ F_7=\sum_{\pi\in S_{\{0,\ldots,6\}}}\mi(\pi)
+       [U_{\pi(0)},[U_{\pi(1)},\ldots,[U_{\pi(6)},U_7]\cdots]].
+\]
+深さは 8、重みは 36。七つの入力を交代させている。
+
+\sect{なぜ先頭の検査が失敗するか}
+先頭の通常の交換子は二次元の Poisson 括弧になる。独立な指数関数に作用させると、周波数の組について総次数が 14 の多項式を得る。交代させる七つには、相異なる正次数の単項式が必要になる。最低でも一次が二つ、二次が三つ、三次が二つなので、これだけで次数は 14 になる。最後の一つにも正の次数が必要だから全体は零である。
+
+\sect{実際に残るもの}
+$G_i=\ad_A^{i-1}B$、$i=1,2,3$ と置く。三つを試して
+\[
+ H=\{G_3,\{G_2,\{G_1,F_7\}\}\},\qquad R=14
+\]
+とすると
+\[
+      [x^{15}]P_H=22\,019\,180\,617\,090\,537\,095\,168 .
+\]
+深さ $14$ の先頭 $x^{13}$ は依然として消える。この観測には、二つ上の係数で三つの操作が必要十分である。
+
+\src{\ra{words.md}{交代和の証明と関連する先行研究}　／　\ra{marks.txt}{整数計算}。この交代和がモチーフのリー元に属するとは仮定しない。}
+
+\bpage{18}{必要な次数はどの程度まで下げられるか}
+
+各重み $w$ で全ての深さを合わせたモチーフのリー方向の数を $D_w$ とする。Brown の自由リー代数の記述と PBW 定理から
+\[
+ \prod_{j\ge3}(1-z^j)^{D_j}=\frac{1-z^2-z^3}{1-z^2},\qquad
+ D_w\sim \rho^w/w,\quad \rho>1,\quad\rho^3=\rho+1 .
+\]
+
+\sect{一つずつ任意の格子を選べる場合}
+$f(z)=z+\sum_{j\ge2}a_j z^j$ として $f(ih)/h$ を使う。括弧による追加の検査はしない。必要な次数を $k_w$ とすると、$h^i$ の係数は $a_j$ に重み $j-1$ を付けた次数 $i$ の式なので、分割数 $p(i)$ を使って
+\[
+            D_w\le\fl{w/2}\sum_{i=0}^{k_w}p(i).
+\]
+分割数の指数上界と、次数 $r$ の格子での補間を合わせると $k_w=\Theta(w^2)$ となる。
+
+\sect{二次格子で括弧を使う場合}
+全ての深さを復元するのに必要な最大の $j$ を $j_w$ とすると、標識を忘れた二変数の単項式の数から
+\[
+        \liminf_{w\to\infty}\frac{j_w}{w^{3/2}}
+        \ge\frac{(2\log\rho/3)^{3/2}}{6\sqrt{\zeta(3)}}.
+\]
+上界は $O(w^2)$。この間の最適な増え方は未解決である。重み $1024$ では $j_w\ge25$、$1536$ では $j_w\ge170$ が従う。
+
+\src{\ra{dimension.md}{次元の不等式}　／　\ra{counts.txt}{厳密な整数の比較}。数えているのはテイラー展開の次数であり、実行時間は含まない。}
+
+\bpage{19}{単一の反復括弧の予想に戻る}
+
+最初の問題には三つの異なる問いが含まれている。
+\begin{center}
+\begin{tabular}{p{89mm}l}
+\toprule
+知りたいこと & 本稿の答え\\\midrule
+指定された深さと重みのどこかに等重みの分裂係数を検出する方向があるか & 第 9 節の範囲で存在\\[3pt]
+全奇数添字の値が分かっているときに、同じ深さの等重みの観測が新しい座標を含むか & 第 12 節の範囲で含む\\[3pt]
+$L_{\ad_{\sigma_3}^{r-1}\sigma_5}$ そのものはどの深さでも零にならないか & 未解決\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{一つの例で区別する}
+$r=10,\ h=42$ では $\{B,\odepth\}$ が等重みの分裂係数の新しい成分を検出する。一方で、この方向は $E$ のイデアルに入るので、$\zeta\mt(\{3\}^9,5)$ とは組み合わせても零になる。同じ重みと深さで、何を読むかによって結果が異なる。
+
+\sect{次に必要な制約}
+単一の反復括弧を $G$ として右から $\odepth$ を括っても、その値は $L_G$ の非零倍にとどまる。$L_G=0$ が仮に起これば、右から何度この操作を繰り返しても零が続く。従ってこれだけでは予想を決められない。新しい元を選べることと、指定した元で非零であることは区別する必要がある。
+
+\src{\ra{README.md}{対応する研究ノート}　／　\linkto{resonance/Signs.pdf}{単一の反復括弧の部分結果}　／　\linkto{bitcurve/Scales.pdf}{二進付値の局所解析}。全て未査読の研究稿である。}
+\end{document}

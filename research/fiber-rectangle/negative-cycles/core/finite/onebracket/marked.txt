@@ -1,0 +1,17 @@
+r E L leading in y at s=1 4 4 144000 82944
+r E L leading in y at s=1 5 4 35500032 -665280
+D E max depth 2 4 16
+r E L leading in y at s=1 6 6 -536293933056 6784819200
+D E max depth 2 6 12
+r E L leading in y at s=1 8 8 55006921021171433472 2208817465344000
+D E max depth 2 8 11
+r E L leading in y at s=1 10 10 -165839521804862485731590799360 2522890359789649920000
+D E max depth 2 10 11
+r E L leading in y at s=1 12 12 1587696086032800450534276363619349299200 8334324640207400872181760000
+D E max depth 2 12 13
+D E max depth 4 2 8
+D E max depth 4 8 8
+D E max depth 4 10 8
+D E max depth 6 4 7
+D E max depth 8 2 6
+All homogeneous and vertical leading coefficients agree.

@@ -1,0 +1,6 @@
+depth, weight, cut matrix, spin, factor, coordinates 2 14 [[-44, -165], [-22, -69]] [-4032, -1800] -16/135 -1856/495 -256/135
+depth, weight, cut matrix, spin, factor, coordinates 3 11 [[-5]] [1728] 7/5 -12096/25
+depth, weight, cut matrix, spin, factor, coordinates 3 13 [[-14, 0], [-30, -25]] [60288, -29568] -4/15 40192/35 -1481728/875
+depth, weight, cut matrix, spin, factor, coordinates 4 14 [[-5]] [144000] 24/175 -27648/7
+Extra comparisons by coefficient extraction at depth 3 33
+Extra comparisons by coefficient extraction at depth 4 8

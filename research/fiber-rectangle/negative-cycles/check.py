@@ -162,6 +162,11 @@ def main():
     parser.add_argument("--rational", action="store_true", help="Rational trajectories, valuation tables and local roots at 79")
     parser.add_argument("--syndromes", action="store_true", help="Hamming and Reed-Muller checks with integer carries")
     parser.add_argument("--resonance", action="store_true", help="Equal-weight signs, adjoint identities and prime certificates")
+    parser.add_argument("--pathlength", action="store_true", help="Ordinary paths, period transfer and reconstruction")
+    parser.add_argument("--pathlength-full", action="store_true", help="Long weight-eleven path integration (optional)")
+    parser.add_argument("--raising", action="store_true", help="Raising depth by nine and equal-weight independence")
+    parser.add_argument("--chord", action="store_true", help="Ordinary chord bases, rational constants and binary tests")
+    parser.add_argument("--onebracket", action="store_true", help="First variation and equal-weight recovery")
     parser.add_argument("--bitcurve", action="store_true", help="Two-scale spacing and even and odd depth certificates")
     parser.add_argument("--crossings", action="store_true", help="Hamilton signs, exchange traces and period windows")
     parser.add_argument("--weightflow", action="store_true", help="Specializations, ordered periods and elliptic recovery")
@@ -210,7 +215,7 @@ def main():
     parser.add_argument("--atlas", action="store_true", help="recheck all archived tables and witnesses")
     parser.add_argument("--all", action="store_true", help="all of the above, including slower checks")
     opt = parser.parse_args()
-    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.reversals, opt.splitting, opt.finite_levels, opt.coherence, opt.marginals, opt.cm_modes, opt.ordering, opt.cm_orbits, opt.spectrum, opt.trace_moments, opt.spectral_fourier, opt.spectral_fields, opt.spectral_phases, opt.rational, opt.rank_flow, opt.parity_flow, opt.resonance, opt.bitcurve, opt.crossings, opt.weightflow, opt.carry_law, opt.binary_residue, opt.syndromes, opt.square_probes, opt.ternary, opt.ternary_jets, opt.fluctuations, opt.cube, opt.cusp, opt.branches, opt.trace41, opt.marked, opt.sections_full, opt.sections, opt.jacobian_full, opt.jacobian, opt.contacts_full, opt.contacts, opt.density, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
+    defaults = not any([opt.hashes, opt.flux, opt.critical, opt.hosts, opt.probes, opt.probe_levels, opt.reversals, opt.splitting, opt.finite_levels, opt.coherence, opt.marginals, opt.cm_modes, opt.ordering, opt.cm_orbits, opt.spectrum, opt.trace_moments, opt.spectral_fourier, opt.spectral_fields, opt.spectral_phases, opt.rational, opt.rank_flow, opt.parity_flow, opt.resonance, opt.pathlength, opt.pathlength_full, opt.raising, opt.chord, opt.onebracket, opt.bitcurve, opt.crossings, opt.weightflow, opt.carry_law, opt.binary_residue, opt.syndromes, opt.square_probes, opt.ternary, opt.ternary_jets, opt.fluctuations, opt.cube, opt.cusp, opt.branches, opt.trace41, opt.marked, opt.sections_full, opt.sections, opt.jacobian_full, opt.jacobian, opt.contacts_full, opt.contacts, opt.density, opt.finite, opt.core, opt.five, opt.queries, opt.python, opt.orbits, opt.exceptions, opt.conditioned, opt.odd_total, opt.matching, opt.long_cycles, opt.response, opt.sparse, opt.spin, opt.readout, opt.higher, opt.locality, opt.page, opt.numeric, opt.cpp, opt.atlas, opt.all])
     if opt.hashes or defaults or opt.all:
         hashes(ROOT)
         hashes(ATLAS)
@@ -269,6 +274,21 @@ def main():
     if opt.resonance or opt.all:
         for name in ("identity", "balls", "verify"):
             compare(CORE / "finite" / "resonance", name, PY + [name + ".py"])
+    if opt.pathlength or opt.all:
+        for name in ("alphabet", "check_second", "confirm", "ordinary", "patterns", "plan", "projectors", "readout", "transfer"):
+            compare(CORE / "finite" / "pathlength", name, PY + [name + ".py"])
+    if opt.pathlength_full:
+        for name in ("depth3",):
+            compare(CORE / "finite" / "pathlength", name, PY + [name + ".py"])
+    if opt.raising or opt.all:
+        for name in ("contrast", "counts", "grid", "initial", "marks", "small", "symbol", "verify_columns", "words"):
+            compare(CORE / "finite" / "raising", name, PY + [name + ".py"])
+    if opt.chord or opt.all:
+        for name in ("balanced", "chord", "cyclic", "denominator", "double", "flags", "frequency", "optimal", "smith", "tate", "terminal", "twocuts", "valuation", "walks"):
+            compare(CORE / "finite" / "chord", name, PY + [name + ".py"])
+    if opt.onebracket or opt.all:
+        for name in ("marked", "grid", "finite", "reflection"):
+            compare(CORE / "finite" / "onebracket", name, PY + [name + ".py"])
     if opt.bitcurve or opt.all:
         for name in ("jets", "gap", "combine", "even", "odd"):
             compare(CORE / "finite" / "bitcurve", name, PY + [name + ".py"])

@@ -1,0 +1,11 @@
+depth patterns    P    I    S    C    B   SHA-256 of ordered proof
+    1        1    1    0    0    0    0 95ed0db922a2c6067b122607a23b9911df59b1e9490b3a779accae0a80dd2dce
+    2        2    2    0    0    0    0 d1d1f9f420509d151519f2b8ee9abbc52bbb1198a9a7c609e05faa6f4403428c
+    3        5    4    1    0    0    0 60d59e8ecfc71dc3977e2b968ac2183998cde7bdf500bf3715a3779d5a7c61e1
+    4       15    8    6    1    0    0 82b25f74a8bd662a131a464bfd3baae66194b56345f916a728500f899ace78e0
+    5       52   18   28    6    0    0 208699dd12d7d7a95cd9253095952ae415f94e491dc42598db99b13ea6c3fd8d
+    6      203   40  126   37    0    0 cc2bdf957892a0807cfabc3a222f143729d7a01e5860cc707e4e1c8c2502fa4b
+    7      877  101  582  182   12    0 cc656eecbaace6791b3bb46916f97ad99943f191f1039a2e284db4116fe220c1
+    8     4140  250 2729 1061   98    2 43517ac8b387f5fd22acbb6a926b182ed5106076981c25a6ccc56b5e81ad237a
+  two-subsequence shuffle: 00012221 second mask 8
+  two-subsequence shuffle: 01110222 second mask 16

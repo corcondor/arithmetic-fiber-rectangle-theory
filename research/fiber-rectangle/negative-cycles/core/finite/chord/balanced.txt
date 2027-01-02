@@ -1,0 +1,15 @@
+d   ones  layer  admissible-ones  admissible-total
+1 2 2 1 1
+2 6 6 2 2
+3 16 20 4 6
+4 70 70 20 20
+5 180 252 40 70
+6 688 924 168 252
+7 2244 3432 512 924
+8 12870 12870 3432 3432
+9 32604 48620 6864 12870
+10 121308 184756 27984 48620
+window checks 250952 stretches 360
+exact formal recursion through length 10, nonzero coefficients 1760
+exact formal recursion through length 10, nonzero coefficients 1760
+weight 6: XXXYYY XXYYXY 1 0

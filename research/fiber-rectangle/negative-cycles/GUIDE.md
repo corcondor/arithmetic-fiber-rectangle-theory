@@ -6,6 +6,12 @@
 
 [Rectangles and equal-weight specialization](core/finite/rectangleperiods/README.md) · [Revised Japanese note](core/finite/rectangleperiods/NCV_rectangles_and_periods_ja.pdf) · [2-adic row criterion](core/finite/rectangleperiods/rows/README.md) · [Extension by binary carries](core/finite/rectangleperiods/rows/carry.md). A uniform large-weight estimate reduces each depth to finitely many pairs. The remaining region is certified through depth 16. All depths at the fixed pair $(3,5)$ remain open as a whole.
 
+[One additional bracket](core/finite/onebracket/README.md) · [The 16-row recovery identity](core/finite/onebracket/readout.md) · [An arithmetic bound on missed probes](core/finite/onebracket/zeros.md). Any list of $r-1$ distinct additional odd weights works for the $(3,5)$ word of depth $r\ge4$. Nonvanishing at the first weight alone remains open.
+
+[Ordinary chords and binary digits](core/finite/chord/README.md) · [Exact Tate constants](core/finite/chord/tate.md) · [Order and integral images](core/finite/chord/smith.md) · [Counting supported depths](core/finite/chord/frequency.md).
+
+[Raising depth by nine](core/finite/raising/README.md) · [Independent motivic spin coefficients](core/finite/raising/family.md) · [Open and closed paths](core/finite/pathlength/README.md) · [Conditional lower bounds](core/finite/pathlength/theorem.md). The numerical independence and minimality claims assume the specified inputs O and D from two OpenAI preprints.
+
 [Cancellation at two binary scales](core/finite/bitcurve/README.md) · [Local residue equations](core/finite/bitcurve/germ.md) · [Spacing and finite certificates](core/finite/bitcurve/certificate.md) · [An arithmetic alternative](core/finite/bitcurve/subspace.md). In the digit-swap family any two zeros of the single $(3,5)$ word require a gap of at least 8,212 in the exponents. The even and odd bounds have explicit multiplier restrictions.
 
 [Signs at equal weights](core/finite/resonance/README.md) · [The logarithmic range](core/finite/resonance/logarithmic.md) · [Exhaustive certificate](core/finite/resonance/finite.md). All distinct odd weights $a,b\ge3$ for $m\le1024$ or $m\le2a+1$. The number of unresolved pairs at depth $m$ is at most $O(m\log m)$.

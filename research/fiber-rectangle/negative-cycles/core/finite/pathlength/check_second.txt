@@ -1,0 +1,11 @@
+2 0
+4 0
+6 0
+8 0
+10 -64
+12 384*pi**2/25
+14 -3136*pi**4/1125
+16 207104*pi**6/496125
+18 -14776*pi**8/275625
+20 127088*pi**10/21049875
+Matched complete row correction after applying its normalization.

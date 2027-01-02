@@ -1,0 +1,36 @@
+r 3 base 32 degrees [17, 16, 15] sign 1
+dominance begins at 76
+r 3 base 34 degrees [17, 16, 15] sign -1
+dominance begins at 74
+r 4 base 32 degrees [5, 4, 3, 2] sign -1
+dominance begins at 32
+early 3 2 added rank 0
+early 3 4 added rank 0
+early 3 6 added rank 1
+early 3 8 added rank 1
+early 3 10 added rank 1
+early 3 12 added rank 1
+early 3 14 added rank 1
+early 3 16 added rank 1
+early 3 18 added rank 1
+early 3 20 added rank 1
+early 3 22 added rank 1
+early 3 24 added rank 1
+early 3 26 added rank 1
+early 3 28 added rank 1
+early 3 30 added rank 1
+early 4 2 added rank 0
+early 4 4 added rank 1
+early 4 6 added rank 1
+early 4 8 added rank 1
+early 4 10 added rank 1
+early 4 12 added rank 1
+early 4 14 added rank 1
+early 4 16 added rank 1
+early 4 18 added rank 1
+early 4 20 added rank 1
+early 4 22 added rank 1
+early 4 24 added rank 1
+early 4 26 added rank 1
+early 4 28 added rank 1
+early 4 30 added rank 1

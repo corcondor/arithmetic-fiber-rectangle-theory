@@ -1,0 +1,18 @@
+R in 16 slots, starting rows [0, 3, 4, 7, 8, 11] [0, 2, 4, 6, 10] [0, 2, 3, 4, 6, 7, 12, 15]
+inverse, equation and terminal derivative verified
+rational identity orders 0.. 144 over F2[z] passed
+height one, recurrence of partitions and binomial 8385
+terminal slots from full words 2448
+b 5 detected depth 3
+b 7 detected depth 5
+b 9 detected depth 3
+b 11 detected depth 9
+b 13 detected depth 3
+b 19 detected depth 17
+b 41 detected depth 3
+b 67 detected depth 65
+b 5 r 1 slots 1
+b 5 r 2 slots 11
+b 5 r 3 slots 011
+b 5 r 4 slots 0000
+b 5 r 5 slots 00000

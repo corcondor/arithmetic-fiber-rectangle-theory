@@ -12,6 +12,14 @@
 
 [長方形と反復括弧、等重みへの特殊化](core/finite/rectangleperiods/README.md)（2027年1月1日）　[日本語改訂稿・17頁](core/finite/rectangleperiods/NCV_rectangles_and_periods_ja.pdf) ｜ [全深さで有効な重みの範囲](core/finite/rectangleperiods/specialization/region.md) ｜ [行数と二進付値](core/finite/rectangleperiods/rows/carry.md) ｜ [復元時の相殺](core/finite/rectangleperiods/specialization/return.md)。深さ2〜16では異なる全奇数対で非零。固定した $(3,5)$ の全次数非消滅は未解決。
 
+[等重みのまま混合モーメントを読む](core/finite/onebracket/README.md)（2027 年 1 月 2 日）　[日本語稿 16 頁](core/finite/onebracket/Track.pdf) ｜ [16 行の復元式](core/finite/onebracket/readout.md) ｜ [整数零点の上界](core/finite/onebracket/zeros.md)。位置を一つ動かした値 477453312 を等重みの三つの括弧から再現する。$(3,5)$ では深さ $r\ge4$ の語に任意の異なる $r-1$ 個の奇数生成元を一つずつ追加すると、少なくとも一つは非零。最初の一つを指定する予想は未解決。
+
+[一本の弦と整数の分母](core/finite/chord/README.md)　[日本語稿 23 頁](core/finite/chord/Chord.pdf) ｜ [加算後の一桁 19 頁](core/finite/chord/Binary.pdf) ｜ [切断順の Smith 標準形](core/finite/chord/smith.md)。特異点を避ける二文字での多重ゼータ値、$\zeta(5,3)$ の有理定数、二進の一桁に残る深さを扱う。
+
+[等重みで深さを九つ上げる](core/finite/raising/README.md)　[日本語稿 20 頁](core/finite/raising/Raising.pdf) ｜ [奇数添字の全データとの比較](core/finite/raising/uneven.md)。行数 $h$ と補正次数 $r$ を動かすモチーフ版の独立性。指定した一語の非消滅も周期写像の単射性も仮定しない。
+
+[経路を閉じる費用](core/finite/pathlength/README.md)　[日本語稿 20 頁](core/finite/pathlength/Paths.pdf) ｜ [曲線上の最小経路長](core/finite/pathlength/theorem.md) ｜ [負閉路からの移行](core/finite/pathlength/transfer.md)。通常点での開いた経路と閉路による復元。数値としての最小性・代数的独立性は OpenAI の二原稿の指定した結果 O、D を仮定する。
+
 [反復括弧の相殺と二つの二進尺度](core/finite/bitcurve/README.md)（2027年1月2日）　[日本語論文・13頁](core/finite/bitcurve/Scales.pdf) ｜ [有限検査の証明](core/finite/bitcurve/certificate.md) ｜ [部分空間定理による帰結](core/finite/bitcurve/subspace.md)。$(3,5)$ の桁交換族で二つの零点があれば、指数差は少なくとも 8,212。偶数側は指数 8,192、奇数側は 4,096 まで、指定した乗数の範囲で非消滅。全深さは未解決。
 
 [等重みで残る反復括弧の符号](core/finite/resonance/README.md)（2027年1月2日）　[日本語論文・16頁](core/finite/resonance/Signs.pdf) ｜ [対数の条件](core/finite/resonance/logarithmic.md) ｜ [有限範囲の検算](core/finite/resonance/finite.md)。相異なる奇数 $a,b\ge3$ について $m\le1024$ または $m\le2a+1$ で非消滅。深さごとに可能性の残る順序対は $O(m\log m)$ 個以下。固定対 $(3,5)$ の全深さは未解決。

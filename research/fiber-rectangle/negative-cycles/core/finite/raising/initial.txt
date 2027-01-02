@@ -1,0 +1,10 @@
+depth 1 dominance from 2 tail sign + first value 1 earlier signs empty
+depth 2 dominance from 2 tail sign - first value -36 earlier signs empty
+depth 3 dominance from 6 tail sign + first value 1728 earlier signs ++
+depth 4 dominance from 10 tail sign - first value 144000 earlier signs +---
+depth 5 dominance from 18 tail sign + first value 35500032 earlier signs +-++++++
+depth 6 dominance from 28 tail sign - first value 4090576896 earlier signs +------------
+depth 7 dominance from 40 tail sign + first value -37650421776384 earlier signs ---++++++++++++++++
+depth 8 dominance from 52 tail sign - first value -187894830012825600 earlier signs -++----------------------
+depth 9 dominance from 68 tail sign + first value -934900909442334720000 earlier signs -++-+++++++++++++++++++++++++++++
+All positive even excesses covered at depths 1 to 9.
