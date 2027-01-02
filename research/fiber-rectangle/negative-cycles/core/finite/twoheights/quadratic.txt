@@ -1,0 +1,2 @@
+m, covered N, intervals, certified lower sum numerator over 2^24 4 (4, 307327) 5 108822576
+m, covered N, intervals, certified lower sum numerator over 2^24 3 (3, 318800) 8 114295175

@@ -4,6 +4,8 @@
 
 [長方形と反復括弧](core/finite/rectangleperiods/README.md)は `bash core/finite/rectangleperiods/verify.sh` で16本の出力を照合します。Python 3.10 以上、SymPy 1.14.0、mpmath 1.3.0、Bash と g++（C++17）を使用します。[有限領域を検査すれば十分な理由](core/finite/rectangleperiods/specialization/region.md) と [二進係数の周期の証明](core/finite/rectangleperiods/rows/README.md) を併記しています。
 
+[二係数定理と復元](core/finite/twoheights/README.md)は、負閉路研究のルートで `python -B -X utf8 check.py --twoheights` として 10 本の保存出力を照合する。日本語稿は原稿のあるフォルダで `xelatex -no-shell-escape Heights.tex` を 2 回実行する。
+
 [等重みでの復元](core/finite/onebracket/README.md)、[二文字と一桁](core/finite/chord/README.md)、[深さを上げる操作](core/finite/raising/README.md)、[曲線と経路](core/finite/pathlength/README.md)は `python -B -X utf8 check.py --onebracket --chord --raising --pathlength` で 36 本を照合する。Python 3.12.10、python-flint 0.9.0、SymPy 1.14.0 で検算。長時間の [重さ 11 の積分](core/finite/pathlength/depth3.py)は別に `python -B -X utf8 check.py --pathlength-full` を指定する。PDF は各フォルダで対応する TeX 原稿に `xelatex -no-shell-escape` を 2 回適用する。
 
 [反復括弧と二進尺度](core/finite/bitcurve/README.md)は `python -B -X utf8 check.py --bitcurve` で5本の出力を照合する。二つの大きな桁表を生成し直す場合は `python -B -X utf8 core/finite/bitcurve/reproduce.py --large`。多倍長演算に gmpy2 2.3.1 を推奨する。

@@ -1,0 +1,11 @@
+D E rmax drops 2 4 10 7
+D E rmax drops 2 8 9 2
+D E rmax drops 4 2 8 0
+D E rmax drops 4 6 8 0
+D E rmax drops 4 8 9 4
+D E rmax drops 4 12 10 1
+D E rmax drops 6 4 7 0
+D E rmax drops 6 12 9 2
+D E rmax drops 8 6 7 0
+D E rmax drops 8 16 10 1
+two-coefficient checks, including drops 77 17

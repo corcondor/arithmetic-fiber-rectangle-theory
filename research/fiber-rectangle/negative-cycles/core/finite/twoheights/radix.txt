@@ -1,0 +1,10 @@
+depth 3 terms [(1, 2, 4)] ell 20 x 1099511627776 modulus bits 161
+L 1728 digits low first [-5184, -33120, -20880, -5760]
+depth 7 terms [(1, 2, 4)] ell 40 x 1329227995784915872903807060280344576 modulus bits 961
+L -37650421776384 digits low first [16472059527168, -228723977650176, -183528758845440, -58104462716928, 37119326976000, 2942663344128, 106599628800, 0]
+nonzero residues of single words 49 of 49
+largest modulus in bits 2540
+ordinary rounding comparisons 147
+depth 3 terms [(77, 2, 6), (-157, 4, 2)] ell 27 x 18014398509481984 modulus bits 217
+L 0 digits low first [0, 24318000, 25641360, -2229120]
+All comparisons passed.

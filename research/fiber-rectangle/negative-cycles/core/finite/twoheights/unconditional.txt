@@ -1,0 +1,7 @@
+exact triples 2970 top zero 439 top nonzero 2531
+raw grid divided differences 288
+k,D,E 128 6 4 v(C),v(B),v(B-goal),beta 127 0 121 49
+k,D,E 256 4 6 v(C),v(B),v(B-goal),beta 191 -1 184 109
+k,D,E 1024 2 4 v(C),v(B),v(B-goal),beta inf 0 inf 491
+k,D,E 1025 4 2 v(C),v(B),v(B-goal),beta 766 0 757 499
+All comparisons passed.

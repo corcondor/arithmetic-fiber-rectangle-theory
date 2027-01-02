@@ -1,0 +1,11 @@
+valuation exceptions (k,D,E,num,den,actual,principal) [(3, 2, 4, 48, 5, 4, 2)]
+rational rechecks of the final modular cases 165
+small comparisons and second-coefficient checks 1040 80
+k,D,E = 4 2 4 v2(real), v2(remainder), bound, v2(total) = 0 inf -3 0
+k,D,E = 5 4 8 v2(real), v2(remainder), bound, v2(total) = 1 4 -3 1
+k,D,E = 8 6 12 v2(real), v2(remainder), bound, v2(total) = 0 14 -3 0
+k,D,E = 9 8 16 v2(real), v2(remainder), bound, v2(total) = 1 11 -4 1
+k,D,E = 34 16 48 v2(real), v2(remainder), bound, v2(total) = 0 25 3 0
+k,D,E = 49 32 64 v2(real), v2(remainder), bound, v2(total) = 1 37 9 1
+k,D,E = 128 4 8 v2(real), v2(remainder), bound, v2(total) = 0 96 47 0
+k,D,E = 256 2 4 v2(real), v2(remainder), bound, v2(total) = 0 inf 111 0

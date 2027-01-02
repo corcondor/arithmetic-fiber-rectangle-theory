@@ -12,6 +12,8 @@
 
 [長方形と反復括弧、等重みへの特殊化](rectangleperiods/README.md)（2027年1月1日）　[日本語改訂稿・17頁](rectangleperiods/NCV_rectangles_and_periods_ja.pdf) ｜ [全深さで有効な重みの範囲](rectangleperiods/specialization/region.md) ｜ [行数と二進付値](rectangleperiods/rows/carry.md) ｜ [復元時の相殺](rectangleperiods/specialization/return.md)。深さ2〜16では異なる全奇数対で非零。固定した $(3,5)$ の全次数非消滅は未解決。
 
+[一つの括弧から相殺の中身を復元する](twoheights/README.md)（2027 年 1 月 2 日）　[日本語稿 20 頁](twoheights/Heights.pdf) ｜ [全奇数対の二係数定理](twoheights/proof.md) ｜ [二進の桁](twoheights/unconditional.md) ｜ [混合モーメントの復元](twoheights/decode.md)。16 行の例は、元の値が零と分かっていれば、20 行の追加一回で 477453312 を復元できる。
+
 [等重みのまま混合モーメントを読む](onebracket/README.md)（2027 年 1 月 2 日）　[日本語稿 16 頁](onebracket/Track.pdf) ｜ [16 行の復元式](onebracket/readout.md) ｜ [整数零点の上界](onebracket/zeros.md)。位置を一つ動かした値 477453312 を等重みの三つの括弧から再現する。$(3,5)$ では深さ $r\ge4$ の語に任意の異なる $r-1$ 個の奇数生成元を一つずつ追加すると、少なくとも一つは非零。最初の一つを指定する予想は未解決。
 
 [一本の弦と整数の分母](chord/README.md)　[日本語稿 23 頁](chord/Chord.pdf) ｜ [加算後の一桁 19 頁](chord/Binary.pdf) ｜ [切断順の Smith 標準形](chord/smith.md)。特異点を避ける二文字での多重ゼータ値、$\zeta(5,3)$ の有理定数、二進の一桁に残る深さを扱う。

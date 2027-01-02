@@ -1,0 +1,5 @@
+L supplied? False x -> W(x-1) {1: 381841920, 2: 1066947840} L recovered 0 Q(2) 477453312
+L supplied? True x -> W(x-1) {1: 381841920} L recovered 0 Q(2) 477453312
+top two powers (-17832960, 205130880) lowest coefficient 194544000
+word inputs: 64 distinct probe slots per input summed: 700
+reconstructions: 256 W values compared: 2800

@@ -1,0 +1,7 @@
+k=2..255, all remaining ordered triples 26904061
+real poles separated 26891387
+first coefficient certified modulo 1000000007 12509
+second coefficient certified modulo 1000000007 165
+largest k requiring modular coefficients 48
+second without polynomial ratio []
+No simultaneous zeros.

@@ -1,0 +1,635 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{%
+ \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf,Scale=.95]
+ \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf,Scale=.96]
+}{%
+ \setmainfont{Noto Serif CJK JP}[Scale=.95]
+ \setsansfont{Noto Sans CJK JP}[Scale=.96]
+}
+\setmonofont{Latin Modern Mono}[Scale=.95]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .35pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={一つの括弧から相殺の中身を復元する},pdfauthor={柴原勇太とAIの共同研究},pdfsubject={一つの括弧から相殺の中身を復元する}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 算術繊維長方形理論　／　相殺と一次変分}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太と AI の共同研究　　2027 年 1 月 2 日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.44pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.35}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\LARGE #1\hspace{.65em}#3}\par\vspace{3pt}\nopagebreak}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\boldj}[1]{{\sffamily\bfseries #1}}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .5pt\vspace{5pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\cut}{\mathcal D}
+\newcommand{\lam}{\Lambda}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\sg}{\sigma}
+\newcommand{\0}{\boldsymbol0}
+\newcommand{\bt}[1]{\text{\sffamily #1}}
+\newcommand{\capj}[2]{\par\vspace{1pt}{\small\boldj{図 #1}\quad #2}\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\linkto}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\lbl}[1]{\hfill{\footnotesize\sffamily #1}}
+\newcommand{\src}[1]{\par\vfill\hrule height .3pt\vspace{4pt}\noindent{\footnotesize\raggedright #1\par}}
+\tikzset{every node/.style={font=\small},arr/.style={-{Stealth[length=2.4mm]},line width=.67pt},box/.style={draw,line width=.6pt,inner sep=5pt,align=center},heavy/.style={line width=1.05pt}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fil}{\mathop{\rm Fil}}
+\newcommand{\row}[2]{\boldj{#1}\quad #2\par}
+\newcommand{\bkt}[2]{[#1,#2]_0}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\vnu}{\nu_2}
+\newcommand{\kk}{\mathbb F_2}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\oo}{\mathrm o}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\dG}{\nu_{\rm G}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\sref}[2]{\linkto{twoheights/#1}{#2}}
+\newcommand{\nd}[1]{[\,#1\,]}
+\newcommand{\uK}{U_k}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\ey}{\mathrm e}
+\newcommand{\sgtwo}{s_2}
+
+\newcommand{\Pa}{\mathsf P}
+\newcommand{\LL}{L_m^{(a,b)}}
+\newcommand{\mi}{\operatorname{sgn}}
+\newcommand{\Wf}{\mathcal W}
+\newcommand{\arc}{\operatorname{arcsin}}
+
+\newcommand{\bpage}[2]{\pg{#1}{#2}{#2}}
+\newcommand{\vt}{\nu_2}
+\newcommand{\Se}{S_m}
+\newcommand{\Hh}{h_m}
+\newcommand{\Mhit}{\min\{2b-2,b+8190\}}
+\newcommand{\Gk}{G_{\rm gap}}
+\newcommand{\hit}{\mathsf{H}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\mt}{^{\mathfrak m}}
+\newcommand{\ui}{^{\mathfrak u}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ddg}{\operatorname{gr}}
+\newcommand{\sfp}{\mathfrak p}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\bin}{\binom}
+\newcommand{\cl}[1]{\left\lceil#1\right\rceil}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\thedisplay}{\textstyle}
+\newcommand{\headtitle}[3]{\markboth{#1}{}\pdfbookmark[1]{#1}{first}
+{\sffamily \small \bfseries 算術繊維長方形理論　／　負閉路と多体相関}\par\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{32}\selectfont #2}\par
+{\sffamily\large #3}\par\vspace{3pt}
+{\sffamily 柴原勇太（corcondor）と AI の共同研究}\par\topr}
+\begin{document}
+
+\newcommand{\Symb}{\mathcal S}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\ssr}[2]{\linkto{twoheights/#1}{#2}}
+\newcommand{\Xx}{\mathcal M}
+\headtitle{問いと結論}{一つの括弧から相殺の中身を復元する}{等重みで消える値、消えない一次変分、整数の桁}
+\sect{問い}
+行スピンを組に分けて観測すると、全ての位置に同じ重みを与えたときには見えなかった相関が現れることがある。位置の重みを全て 1 に保ち、観測する Lie 語を少しだけ変えて、その情報を復元できるだろうか。
+
+相異なる奇数 $a,b\ge3$、深さ $r\ge2$ を固定する。以下の括弧は Ihara 括弧である。
+\[
+ F=\ad_{\sigma_a}^{r-1}\sigma_b,\qquad
+ Z(x)=L_{\{\sigma_{2x+1},F\}},\qquad x=1,2,\ldots
+\]
+$L$ は同じ規則の二次格子評価である。$Z(x)$ では外側に一文字加える。
+
+\sect{三つの答え}
+\row{消えた情報を検出する。}{$L_F=0$ だと仮定する。このとき相異なる正整数 $x$ を任意に $r-1$ 個選んでも、少なくとも一つの $Z(x)$ は非零である。}
+
+\row{値を復元する。}{語の重みと係数を与えると、任意の $r-1$ 個の $Z(x)$ から、$L_F$ と一か所を 2 倍にした混合モーメントを復元できる。同じ重さと深さの反復括弧の既知の線形結合にも使える。}
+
+\row{一度だけ測る。}{元の最小行数 $h$ に対し $x\ge h$ なら、$Z(x)$ の丸めで $L_F$ が分かる。さらに大きい $x$ と法を指定すると、一次変分の係数を全て一つの剰余から読み出せる。}
+
+\topr
+\boldj{未解決の点}\quad $(a,b)=(3,5)$ で $Z(1)$ を単独で指定したときの全深さ非消滅は、まだ従わない。
+\src{研究の原案、ハミング距離、複数の検査、整数加算後の桁、等重みで何が残るかという問いは柴原勇太。今回の導出、検算、原稿作成は AI が担当した。未査読、Lean 未形式化。}
+
+\bpage{1}{16 行で失った数を取り戻す}
+一つの測定が失敗する例から始める。深さ 3、重さ 13 で
+\[
+ F=77\,\ad_{\sigma_3}^2\sigma_7-157\,\ad_{\sigma_5}^2\sigma_3 .
+\]
+等重みで $L_F=77\cdot60288-157\cdot29568=0$ になる。一か所の重みを 2 倍にしたモーメント $Q_F(2)$ は $477453312$ であった。ここでは 2 倍にする計算を使わずに再現する。
+
+\begin{center}
+\begin{tikzpicture}
+\node[box,minimum width=4.55cm,minimum height=1.26cm] (a) at (0,0) {16 行、等重み\\$L_F=0$};
+\node[box,minimum width=5.35cm,minimum height=1.26cm] (b) at (8,0) {20 行、等重み\\$Z(1)=381841920$};
+\draw[arr] (a)--node[above]{$\sigma_3$ を追加}(b);
+\node[box,minimum width=4.55cm,minimum height=1.26cm] (c) at (0,-2.4) {重みから計算\\$B=205130880$};
+\node[box,minimum width=5.35cm,minimum height=1.26cm] (d) at (8,-2.4) {多項式を負の点へ延長\\$Z(-1)=28419840$};
+\draw[arr] (c)--node[above]{$2B-Z(1)$}(d);
+\draw[arr] (b)--(d);
+\end{tikzpicture}
+\end{center}
+\capj{1}{外側に一文字だけ足す。$Z(-1)$ は多項式の値で、負の重みの生成元を導入してはいない。}
+
+$L_F=0$ なので $Z$ は定数項のない三次以下の多項式になる。二次係数 $B$ さえ分かれば、$Z(1)+Z(-1)=2B$。そこで
+\[
+ \boxed{Q_F(2)=\frac{84}{5}(2B-Z(1))=477453312.}
+\]
+$B$ は重みからの有限和で決まる。$L_F=0$ を初めに知らせない場合も、さらに $Z(2)=1066947840$ を加えると両方が分かる。
+\src{\ssr{decode.md}{復元式の証明}　／　\ssr{decode.txt}{独立検算}　／　\linkto{onebracket/readout.md}{従来の三回の復元}。行数は指定したモチーフ版での表現に要する行数。}
+
+\bpage{2}{二次格子で何を測るか}
+$d$ 次の語を累積位置の多項式として書く。深さ一の文字 $\sigma_a$ は一つの間隔の $a-1$ 乗を表す。ここで $d$ は文字の個数を数え、生成元の重さとは別に扱う。
+
+\sect{等重みの格子}
+$A_i(0)=i$ を満たす形式級数を
+\[
+ A_i+\lambda A_i(d+1-A_i)=i\qquad(0\le i\le d)
+\]
+で定める。各間隔を $A_i-A_{i-1}$ に置き換え、$\lambda^{d-1}$ の係数を読むのが $L$ である。$\sigma_{2x+1}$ を足した後には $d=r+1$ の格子を使う。
+\[
+ \begin{gathered}
+ D=a-1,\quad E=b-1,\quad k=r-1,\quad T=E-D,\\
+ K=kD+E,\qquad h=K+2r,\qquad M=h-2,\qquad R=r+1 .
+ \end{gathered}
+\]
+多項式の総次数は $K$、Lie 語の重さは $K+r$、最小行数は $h$ である。重みは奇数、差 $D,E$ は偶数である。
+
+\sect{先頭に現れ得る項だけを計算する}
+$p=\exp(\xi),\ v=\exp(z)$ とする。記号 $\Symb_F$ は間隔演算と通常の交換子をそれぞれ
+\[
+ \partial=v\partial_\xi,\qquad
+ [f,g]_0=v^2(f_\xi g_z-f_z g_\xi)
+\]
+に置き換えて得る。$\Symb_F(p)=f_F v^M p^r$ と書けば
+\[
+                    L_F=2^{r-1}f_F,\qquad f_F\in\Z .
+\]
+各交換子が $2\lambda$ を一つ出す。低い次数からの寄与がないので、指定した係数が零のときもこの規則は成立する。
+\src{\linkto{raising/operation.md}{格子と記号の対応、括弧の符号規約}　／　\linkto{onebracket/variation.md}{一般の生成元への適用}。}
+
+\bpage{3}{一次変分の二つの変数}
+一つの入力を動かす。$\eta^2=0$ として $U=p+\eta v^q p^n$ と置く。一次の係数を
+\[
+ d\Symb_F(p)[v^q p^n]=J_r(n,q)v^{M+q}p^{n+r-1}
+\]
+で定める。$n$ は位置の倍率、$q$ は追加する指数そのもの。本文の $J_r$ は楕円曲線の $j$ 不変量と区別する。
+
+\sect{なぜ外側の一文字で $n=2$ が現れるか}
+$V_A(U)=[\Symb_A(U),U]_0$ とすると、Ihara 括弧の二つの導分と通常の交換子は
+\[
+ \Symb_{\{A,F\}}=d\Symb_F[V_A]-d\Symb_A[V_F]+[\Symb_F,\Symb_A]_0
+\]
+になる。$A=\sigma_{2x+1}$ なら $V_A(p)=-2x v^{2x+2}p^2$ である。従って $I(n,q)=J_r(n,q)-r f_F$ とすると
+\[
+ \boxed{Z(x)=2M(R^{2x}-1)L_F-2^{r+1}x I(2,2x+2).} \tag{1}
+\]
+右辺は指数関数と $r$ 次以下の多項式の和になる。$Z(0)=0$ は与えられた境界値で、合法な観測を一つも使わずに分かる。
+
+\sect{二つの非消滅を区別する}
+$L_F=0$ のときも $J_r(2,q)$ が零多項式でなければ、外側の文字を変えると非零の出力がある。一方、$J_r(2,q)$ が零多項式でないことから、特定の $q$ での非零は従わない。式 (1) の二項が打ち消す場合も考慮する必要がある。
+\src{\linkto{onebracket/variation.md}{変分恒等式}　／　\ssr{proof.md}{二係数定理と次数の上界}。以下、各ページ末尾から詳細な証明・検算に進める。}
+
+\bpage{4}{最高次とその次は同時に消えない}
+全ての相異なる奇数対と全ての深さ $r\ge2$ について
+\[
+             \boxed{r-2\le\deg_q J_r(2,q)\le r-1.} \tag{2}
+\]
+この下界は先頭の係数が消える場合に等号となる。そこで第一段階でその係数を取り出し、消えたときに何が残るかを第二段階で調べる。
+
+\sect{一段のずれを有限差分にする}
+\[
+ A(t)=t^D-1,\quad P_r(t)=\prod_{j=0}^{r-1} A(t+j),\quad
+ R_0(t)=\frac{t^E-1}{t^D-1}.
+\]
+差分は $\nabla g(t)=g(t)-g(t+1)$ の向きで取る。高い次数を比較すると
+\[
+ [q^k]J_r(n,q)=P_r(n)\,\nabla^k R_0(n),\qquad n\ge2 .
+\]
+外側の導分で一つ進めるごとに、左右の作用の差が $R_0$ の差分を一つ増やす。分母を含む各項のずれが、共通積 $P_r$ でそろう。
+
+\sect{次数が落ちる最初の例}
+$(a,b)=(3,5)$ なら $R_0(t)=1+t^2$。$\nabla^3 R_0$ は恒等的に零なので $r\ge4$ では最高次が必ず消える。ところが (2) によって
+\[
+              \deg_q J_r(2,q)=r-2\quad(r\ge4)
+\]
+と、その次の項までは残る。これは $L_F$ の符号が変わっても使える。
+\src{\ssr{proof.md}{第一節と第二節}　／　\ssr{symbolic.py}{全変分から計算}　／　\ssr{direct.py}{格子から直接計算}。$A(t)$ はここから用いる多項式で、格子点 $A_i$ とは別の量。}
+
+\bpage{5}{上位二項を重みだけから計算する}
+$I(n,q)=a_n q^k+b_n q^{k-1}+\cdots$ と書く。線形化した $-dV_F$ から共通の単項式を除いた分子は
+\[
+  (q+M)I(n,q)+M(r+n)f_F
+    =P_r(n)\big(C_r(n)q^r+B_r(n)q^{r-1}+\cdots\big).
+\]
+従って $a_n=P_r(n)C_r(n)$、$b_n=P_r(n)(B_r(n)-M C_r(n))$ となる。$I$ から始めたため、深さ 2 にも同じ式が使える。
+
+\sect{計算に必要なのは $n$ から $n+k$ の値}
+$C_r=\nabla^k R_0$ とし、$X=2^D,\ Y=2^E$ とする。以下の $t$ は整数であり、$\nabla u=p_0$ は任意の初期値から計算する。
+\[
+ \begin{aligned}
+ p_0(t)&=\frac{2(t^D-X)}{A(t)A(t+1)},&
+ p_1(t)&=\frac{2(t^E-Y)}{A(t)A(t+1)},\\
+ H(t)&=D\frac{t^D+t}{A(t)}+D u(t),&
+ B_1(t)&=E\frac{t^E+t}{A(t)},\\
+ S&=p_1-p_0R_0+u\nabla R_0 .
+ \end{aligned}
+\]
+挿入の前後でずれを比較し、印を置く場所を足すと
+\[
+\begin{aligned}
+ B_r(n)={}&\left(\sum_{i=0}^{r-1}H(n+i)+(D+2)\binom r2\right)C_r(n)\\
+ &+\nabla^k(B_1-HR_0)(n)+E\nabla^{k-1}p_0(n)\\
+ &+k\nabla^{k-1}(TR_0-DS)(n).
+\end{aligned}
+\]
+この有限和は $L_F$ を使わない。複数の語を足すときは、各語の $P_r$ を掛けた後に足す。
+\src{\ssr{proof.md}{作用素のずれと Jacobi 恒等式による導出、式 (4) と (5)}　／　\ssr{decode.py}{有理演算による実装}。}
+
+\bpage{6}{四つの極を分離する}
+$C_r(2)=0$ と仮定する。$k=1$ では $R_0$ の狭義単調性から起こらない。$k\ge2$ ならば $R_0$ の $2,\ldots,k+2$ における値が次数 $k-1$ 以下の多項式 $R_*$ に乗る。通常より一点多く一致する。
+
+\sect{補間で余分な原始関数を消す}
+$\mathcal L g(t)=(t-2)(g(t)-g(t-1))$ は下降階乗 $(t-2)_{\underline i}$ に固有値 $i$ で作用する。そこで
+\[
+ V=(1-\mathcal L/k)^{-1}(1+\mathcal L)R_*,\qquad U=k\nabla R_*+V .
+\]
+次数が $k$ 未満なので逆が存在する。$t=2$ で
+\[
+ \nabla^k(uR_0)+k\nabla^{k-1}(u\nabla R_0)=\nabla^{k-1}(p_0 U).
+\]
+両辺で各 $u(2+i)$ の係数を比較すればよい。これで初期値に依存しない有理関数だけが残る。
+
+\sect{実数の極を先に加える}
+分母 $A(t)A(t+1)$ のうち、実数の根は $1,0,-1,-2$ である。四つの単純分数の寄与を加えた主要部分は
+\[
+\boxed{\begin{gathered}
+ \mathcal B=kD(Y-1)-((k+1)E-D)(X-1),\\
+ b_*=-\frac{2\mathcal B}{D(k+1)(k+2)}.
+\end{gathered}}
+\]
+補間誤差と実根以外の寄与はこの後に評価する。個別の項の付値の最小値を取るだけでは、加算後の相殺を見落とす。
+\src{\ssr{proof.md}{各極の留数と誤差項の式 (6)〜(9)}　／　\ssr{rational.py}{留数の和を有理数で独立に確認}。}
+
+\bpage{7}{加算後の二進精度}
+$\nu_2$ を 2 進付値とし、$\nu_2(0)=+\infty$ とする。$l=\fl{\log_2 k}$、$e=\nu_2(D)-1$ と置く。四つの極を除いた部分には
+\[
+ C_D(t)=\frac{t^D-1}{t^2-1}
+\]
+とその平行移動が現れる。$D=2^{e+1}d$、$d$ が奇数なら
+\[
+ C_D(t)=\left(\sum_{j=0}^{d-1}t^{2^{e+1}j}\right)
+                   \prod_{i=1}^{e}(1+t^{2^i}) .
+\]
+最初の因子は奇数。積の各因子の付値は偶数の点で 0、奇数の点で 1 になる。
+
+\sect{分割差分を使う理由}
+整数係数多項式の分割差分は、相異なる整数を節点とすれば整数である。逆数の分割差分では節点での値の積を掛ければ整数になる。さらに積に対する Leibniz 則を使うと、連続節点で $1/C_D$ の $j$ 階の付値は $-e-j/2$ 以上で済む。各因子に $j$ 階全ての損失を重ねる必要がない。
+
+最後に通常の差分へ戻すと階乗の付値を得る。結論は
+\[
+ \boxed{\begin{aligned}
+  \nu_2(B_r(2)-b_*)&\ge\beta,\\
+  \beta&=\nu_2((k-1)!)-l-2e-\fl{k/2}.
+ \end{aligned}}\tag{3}
+\]
+$\beta$ が $\nu_2(b_*)$ を超えると加算後の付値が確定する。まだ $C_r(2)=0$ という仮定の下で説明している。
+\src{\ssr{proof.md}{分割差分と誤差の評価}。$e$ の寄与が $ej/2$ にならないことが、大きな $D$ を一緒に扱う鍵となる。}
+
+\bpage{8}{有限部分と一つの例外}
+$C_r(2)$ が消える可能性は次の範囲に限られる。
+\[
+              D<6k,\qquad D-3k<E<D+k .
+\]
+多項式部が大きい場合にはその差分が支配し、負の冪が主な場合にはガンマ積分で下から評価する。この範囲では $k\ge256$ で $\beta>\nu_2(b_*)$ を示せる。
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+$2\le k<256$ での整数検査 & 組数\\
+\midrule
+調べる範囲全体 & 26\,904\,061\\
+二進の誤差上界で分離 & 26\,891\,387\\
+残りのうち、最高次係数の剰余が非零 & 12\,509\\
+その次の係数が非零、有理演算でも照合 & 165\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{付値がずれる一例}
+最高次係数が消えたとき、$P=P_r(2)$ とすると
+\[
+ \nu_2([q^{k-1}]J_r(2,q))=\nu_2(P)+\nu_2(b_*)
+       +2\,\one_{(k,D,E)=(3,2,4)}.
+\]
+最後の例外は深さ 4 の元の対 $(3,5)$。この場合
+\[
+ b_*=-12/5,\qquad B_4(2)=48/5 .
+\]
+二つの付値は 2 と 4 で異なるが、係数は残る。これで全範囲について二つの係数の同時消滅を排除した。
+\src{\ssr{finite.py}{有限部分のプログラム}　／　\ssr{finite.txt}{集計}　／　\ssr{rational.txt}{有理演算}。有限部分は証明に含まれる。}
+
+\bpage{9}{最高次係数が消えなくても使える式}
+今度は $C=C_r(2)$ を零と仮定しない。$R_*$ を最初の $k$ 点だけで決めると、最後の一点で
+\[
+                   R_0(k+2)-R_*(k+2)=(-1)^k C
+\]
+だけ食い違う。この差を落とすと、前の証明をそのまま使うことはできない。
+
+\sect{どこを直すか}
+第 6 節の補間式の両辺で最後の値を変える。左辺の増加は $(u(k+2)+ku(k+1))C$、右辺は $k p_0(k+1)C$。両者の差は $(k+1)u(k+2)C$ になる。従って加えるべき量は
+\[
+ C\left((D+2)\binom r2+\sum_{j=2}^{k+2}D\frac{j^D+j}{j^D-1}
+             +D\sum_{j=2}^{k+1}(j-1)p_0(j)\right).
+\]
+括弧内の付値は $-l$ 以上である。一方、分割差分から
+\[
+             \nu_2(C)\ge\beta+l+e+\nu_2(k).
+\]
+追加項を含めても式 (3) の精度は落ちない。
+
+\sect{指数が大きくてもよい}
+$k\ge1024$、$\max(D,E)\le 2^{k/32}$ なら、$b_*\ne0$ かつ
+\[
+               \beta-\nu_2(b_*)\ge\cl{k/4}.
+\]
+三項からなる $\mathcal B$ の二の冪の間隔を使って評価した。この条件は、既稿の十分条件でまだ非消滅を保証できない全ての組を含む。
+\src{\ssr{unconditional.md}{仮定を外す証明}　／　\ssr{unconditional.txt}{2,970 組と大きな深さでの検算}。}
+
+\bpage{10}{消えた値を任意の検査で検出する}
+$Z^\circ(x)=Z(x)-2M(R^{2x}-1)L_F$ と置く。式 (1) から
+\[
+ Z^\circ(x)=A x^r+B x^{r-1}+\cdots,\qquad
+ \begin{cases}
+ A=-2^{2r}a_2,\\
+ B=-2^{2r-1}(b_2+2k a_2).
+ \end{cases}
+\]
+相異なる $r$ 個の非負整数 $t_0,\ldots,t_k$ での分割差分は
+\[
+  [t_0,\ldots,t_k]Z^\circ=B+A\sum_i t_i .
+\]
+次数が一つ違う二項を、ここでも整数として加算する。第 9 節末の条件で $\Omega=-2^{2r-1}P b_*$ とすると
+\[
+ \boxed{\frac{[t_0,\ldots,t_k]Z^\circ}{\Omega}
+       \in 1+2^{\cl{k/4}}\Z_2.} \tag{4}
+\]
+左辺は零にならない。節点が二進的にどれほど近接しても同じである。
+
+\sect{もとの整数に零があったとしたら}
+これまでの非消滅定理から $r>1024,\ D\le r-1,\ E<D+12r$ が必要であり、第 9 節末の条件を満たす。$L_F=0$ なら $Z^\circ=Z$。指定した正整数 $r-1$ 個と境界点 $0$ で $Z$ が全て零になれば式 (4) に反する。
+
+従って \boldj{もし元の評価が零なら、外側の文字を任意に $r-1$ 個選んだうち少なくとも一つは非零}である。線形結合全体への主張ではない。
+\src{\ssr{unconditional.md}{分割差分の定理}　／　\linkto{resonance/finite.md}{深さ 1024 までの証明}　／　\linkto{rectangleperiods/specialization/all-depths.md}{外側の重み}　／　\linkto{weightflow/terminal.md}{末尾の重み}。}
+
+\bpage{11}{間隔を自由にした高次差分}
+$L_F$ を知らないときには、式 (1) から指数項を取り除く必要がある。正整数 $u$ を選び、二つの観測を組み合わせる。
+\[
+         Y_u(x)=Z(x+u)-R^{2u}Z(x).
+\]
+最高次の二つの係数は、変数の平行移動に対して閉じている。$R_1=R^2$ と書けば、$k$ 階の分割差分に現れるのは
+\[
+ \frac{[t_0,\ldots,t_k]Y_u}{1-R_1^u}
+     = B+\left(\sum_i t_i+\frac{r u}{1-R_1^u}\right) A .
+\]
+$r$ が奇数なら分母は奇数。$r$ が偶数なら $R_1\equiv1\bmod8$ なので
+\[
+ \nu_2\!\left(\frac{2r u}{1-R_1^u}\right)=1-\nu_2(r+2)\ge-l .
+\]
+従って第 9 節末の条件で、右辺を $\Omega$ で割った値は式 (4) と同じ精度で 1 に一致する。
+
+\sect{具体的な観測法}
+$t_i=iu$ とする。$Z(0)=0$ なので必要な正の点は $u,2u,\ldots,ru$ のみ。$\Delta_u g(x)=g(x+u)-g(x)$ とすると
+\[
+ \begin{aligned}
+ \nu_2(\Delta_u^k Y_u(0))={}&\nu_2(\Omega)+\nu_2(k!)\\
+            &+k\nu_2(u)+\nu_2(1-R_1^u).
+ \end{aligned}
+\]
+有限な値なので完全な相殺は起こらない。$L_F$ の検査を先に行わなくても、この $r$ 個の点で少なくとも一つが非零である。
+\src{\ssr{unconditional.md}{任意の間隔での証明}。$(3,5)$ には \linkto{onebracket/zeros.md}{任意の $r-1$ 個でよい先行結果}がある。こちらは両方の重みを同時に動かせる。}
+
+\bpage{12}{元の整数と混合モーメントの復元}
+第 10 節の $A,B$ を重みから計算済みとする。相異なる任意の正整数 $t_1,\ldots,t_{r-1}$ および $t_0=0$ を使う。$U(x)=Z(x)-Ax^r-Bx^{r-1}$ と置くと
+\[
+ U(x)=2M R^{2x}L_F+\text{次数が $r-2$ 以下の多項式}.
+\]
+分割差分が最後の項を消すから、
+\[
+ \boxed{L_F=
+ \frac{[t_0,\ldots,t_{r-1}]U}{2M[t_0,\ldots,t_{r-1}]R^{2x}}.}
+\]
+分母は正である。実変数の関数 $R^{2x}$ の全階の導関数が正なので、分割差分の平均値定理を使えばよい。この復元には大規模な計算機援用証明を必要としない。
+
+\sect{一か所を 2 倍にする}
+$U(x)-2M R^{2x}L_F$ を境界と $r-2$ 個の正の点で補間する。式 (1) に戻すと $J_r(2,q)$ が全て分かる。特に
+\[
+ \begin{aligned}
+ Q_F(2)={}&(-1)^{r+1}\frac{r!M}{r+2}\\
+        &\ \cdot\left(Z(-1)+2L_F\left(2r+M+4-\frac{M}{R^2}\right)\right).
+ \end{aligned}
+\]
+$L_F$ が既知なら初めの分割差分は不要で、$r-2$ 個だけでよい。最低の重みから使えば必要な行数は $K+4r$、既知の場合は $r\ge3$ で $K+4r-2$ となる。
+\src{\ssr{decode.md}{導出と既知情報}　／　\linkto{onebracket/readout.md}{混合モーメントの規格化}　／　\ssr{decode.txt}{256 回の復元と 2,800 個の予測値の確認}。}
+
+\bpage{13}{大きな文字一つで丸めて読む}
+一つの反復括弧を扱う。整数 $f=2^{1-r}L_F$ に対して
+\[
+ \begin{aligned}
+ 2^{-r} Z(x)&=M R^{2x}f+V(x),\\
+ V(x)&=-Mf+2x(rf-J_r(2,2x+2))\in\Z[x].
+ \end{aligned}
+\]
+$x$ を増やすと指数項が優位になる。どこから丸めてよいかは格子で一様に決められる。
+
+\sect{カタラン数を用いた上界}
+$Y_j=(1-\sqrt{1-4j\lambda})/(2\lambda)$ を使った格子に移る。$0\le j\le R$ の各間隔を $\lambda=1/(20R)$ で評価すると $16R/15$ 以下である。括弧を展開した項数の上界は $2^k R!/2$。一か所の印は $(1-4j\lambda)^{-x-1}$ を掛けるので、
+\[
+ \begin{gathered}
+ H=20^k(16/15)^K R^M,\qquad |f|\le H,\\
+ \sum_i |[x^i]J_r(2,2x+2)|\,x^i\le r H(5/4)^{x+1}\quad(x\ge0).
+ \end{gathered}
+\]
+従って全ての $x\ge h$ で
+\[
+ \frac{2|V(x)|}{MR^{2x}}\le\frac{40}{9}20^{r-1}(4/9)^{4r+2}<1 .
+\]
+最近接整数を $\operatorname{nint}$ とすれば、境界の同点もなく
+\[
+ \boxed{L_F=2^k\operatorname{nint}
+   \left(\frac{Z(x)}{2^r M R^{2x}}\right)\quad(x\ge h).}
+\]
+$L_F\ne0$ なら、以降の全ての $Z(x)$ の符号も一致する。
+\src{\ssr{radix.md}{絶対値評価と係数の証明}　／　\ssr{radix.txt}{147 回の丸めの照合}。$x=h$ なら増やした後の最小行数は $3h+2$ である。}
+
+\bpage{14}{一つの整数の中で全係数を分ける}
+今度は指数項を消す。$b_0=R^\ell>8MH$ となる最小の整数 $\ell\ge1$ を使い、$x=b_0$ に固定する。$2b_0\ge(r+1)\ell$ だから
+\[
+        2^{-r} Z(b_0)\equiv V(b_0)\pmod {b_0^{r+1}}.
+\]
+一方、前節の $x=1$ の評価から $\sum_i |[x^i]V|<4MH$ である。各係数の絶対値は $b_0/2$ 未満。そこで剰余を零の周りに選び、引いてから $b_0$ で割る操作を繰り返す。符号付きの各桁が係数そのものになる。
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \i/\n in {0/{-5184},1/{-33120},2/{-20880},3/{-5760}}{
+\node[box,minimum width=3.03cm,minimum height=9mm] at (3.15*\i,0) {$\n$};
+\node at (3.15*\i,.9) {$[x^\i]V$};}
+\draw[arr] (0,-.5)--(0,-1.18);
+\node at (0,-1.52) {$f=432$};
+\draw[arr] (3.15,-.5)--(3.15,-.9)--(6.3,-.9)--(6.3,-1.18);
+\draw (9.45,-.5)--(9.45,-.9)--(6.3,-.9);
+\draw (6.3,-.5)--(6.3,-.9);
+\node at (6.3,-1.52) {$J_3(2,q)=3f-\dfrac{V(x)-V(0)}{2x}$};
+\end{tikzpicture}
+\end{center}
+\capj{2}{$(a,b,r)=(3,5,3)$ では $b_0=2^{40}$。$q=2x+2$ として復元する。最下位桁から $L_3=4\cdot432=1728$。}
+
+もし全ての桁が零なら $f=0$ かつ $J_r(2,q)\equiv0$ になる。これは二係数定理に反する。従ってこの一文字を指定すれば必ず非零となる。
+
+文字の重みは非常に大きい。一方、必要な剰余は $O(rh\log(r+1))$ ビットで済む。全ての巨大な整数を計算する必要はない。
+\src{\ssr{radix.py}{格子を打ち切り、繰返し二乗法を使うコード}　／　\ssr{radix.txt}{49 個の単一語と 16 行の例}。1728 の復元に虚数乗法の仮定を用いていない。}
+
+\bpage{15}{どの重みで次数が落ちるか}
+二係数定理は次数が落ちてもよいという形で全ての対を扱う。さらに外側の五文字については、いつ落ちるかを全て決定できる。
+\[
+ \boxed{\begin{gathered}
+ a\in\{3,5,7,9,13\},\qquad b\ge3\text{ は }a\text{ と異なる奇数},\\
+ \deg_q J_r(2,q)=r-2
+ \iff D\mid E\ \text{かつ}\ k>E-D .
+ \end{gathered}}
+\]
+$D\mid E$ なら $R_0$ は非負の係数を持つ次数 $E-D$ の多項式である。$D\nmid E$ で $k\le E-D$ のときは多項式部が残り、真分数部の上界を超える。残るのは $s=E\bmod D>0$ の場合の真分数部である。
+
+\sect{一つの座標への射影}
+$C_D(X)=(X^D-1)/(X^2-1)$ で割った剰余を考える。
+\[
+ \begin{aligned}
+ H_s(k)&=\frac{1}{k!}\left.\nabla^k\frac{t^s-1}{t^D-1}\right|_{t=2}\\
+       &=[X^{D-s-1}]\prod_{j=2}^{k+2}(j-X)^{-1}\pmod{C_D(X)} .
+ \end{aligned}
+\]
+最後の記号は分数の値を法で落とす操作ではなく、多項式の剰余の一つの係数を選ぶ意味である。実際 $0\le i<D-2$ に対して
+\[
+ \frac1D\sum_{\rho^D=1}\rho(\rho^s-1)\rho^i=\one_{i=D-s-1}.
+\]
+柴原の指標の直交性から標準基底を取り出す考え方が、ここでは有理関数の有限差分にも働く。
+\src{\ssr{tail.md}{部分分数から一つの座標へ}　／　\ssr{quadratic.md}{外側 5、7 の別証明}。$H_s$ は最高次の変分を調べる量で、$L_F$ と同一ではない。}
+
+\bpage{16}{分母に一度だけ現れる素数を探す}
+$N=k+2$ とする。次の二つの場合には候補となる分母を少数にできる。
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+条件 & $u$ & $Q(j)$\\
+\midrule
+$4\mid D,\ 4\nmid E$ & 0 & $j^2+1$\\
+$3\mid D,\ 3\nmid E$ & 1 & $j^2+j+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+ここで $D$ の素因数は $2,3$ と高々もう一つの素数に限る。十分大きな $N$ では、次を満たす節点 $2\le j\le N$ と素数 $p$ を選ぶ。
+\[
+ p\mid Q(j),\qquad p>N+j+u,\qquad \gcd(p-1,D)=4+2u .
+\]
+$u=1$ ではさらに $2j\ne N+1$ を要求する。
+
+\sect{他の項が同じ分母を持てない理由}
+$u=0$ で $p$ を分母に持つ節点は $j$ だけ。もう一つの根 $p-j$ は範囲外にある。$u=1$ では $j,j+1$ の高々二点になる。二項が相殺するための条件は $E\bmod6$ に応じて $N\equiv-1-j\bmod p$ または $2j=N+1$ となり、ともに除いてある。
+
+\sect{必要な素数の存在}
+$3\le N\le11$ は 1,089 件の有理数計算。$12\le N\le2^{40}$ は 13 区間で、素数を二つずつ用意する。一つ追加された素因数があっても両方が同時には使えなくならない。さらに大きい範囲では等差数列上の素数の明示的な下界と上界に、使えない根の個数の評価を組み合わせる。
+\src{\ssr{short.md}{使えない素数の個数の証明、Bennett らと Montgomery・Vaughan の文献}　／　\ssr{short.py}{区間の証明書}　／　\ssr{short.txt}{出力}。}
+
+\bpage{17}{四次式に残る三つの負の基点}
+$D=8,\ E\equiv4\bmod8$ では $1/(t^4+1)$ が残る。$X^4=-1$ の下で
+\[
+ A(k)=[X^3]V(k),\qquad V(k)=\prod_{j=2}^{k+2}(j-X)^{-1}
+\]
+と置く。法 5 で連続する五つの分母の積は $2X$、その八乗は 1 である。$4\mid k$ の十種類の値は全て非零となる。
+
+\sect{残りは 64 通りに分ける}
+$-3\le c\le60$ として $k=c+64t$ と書き、奇数の分母の個数を補正する。
+\[
+ u(t)=2^{\cl{\fl{(c+1)/2}/4}+8t}A(c+64t).
+\]
+$X-1$ の付値は $1/4$、一段の積の定数部は法 4 で 1 となる。従って $u$ の $j$ 階前進差分 $d_j$ は $\nu_2(d_j)\ge2j$。最初の 16 項を法 $2^{40}$ で調べれば残りの項が支配できないことが分かる。
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+代表 $c$ & $\nu_2 u(t)$\\
+\midrule
+非負で $4\nmid c$ の 45 通り & $\nu_2 u(0)\le6$\\
+$-3,-2,-1$ の三通り、$t\ge1$ & 順に $7,5,6$ に $\nu_2(t)$ を加える\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+三つの負の基点では、漸化式を逆にして $V(-1)=1$、$V(-2)=1-X$、$V(-3)=-X(1-X)$。三次係数が実際に零になる。この既知の零点が各等差数列の可能な零点を使い切るため、正整数での零を除外できる。
+\src{\ssr{quartic.md}{二進補間と負の基点の証明}　／　\ssr{quartic.py}{係数検算}　／　\ssr{quartic.txt}{各剰余類の出力}。}
+
+\bpage{18}{任意の外側の重みでは何が分かるか}
+$D\ge4$ を固定して $D\nmid E$ とする。最高次の変分が消える $k$ は、全ての $E$ を合わせても有限個しかない。その上界を調べるのに、実数と素数の両方を使う。
+
+\sect{実数では符号が変わり続ける}
+$\xi=\exp(2\pi i/D)$、$c=\Re\xi$、$\omega=\Im\xi$ と書く。実部が最大の二つの極から、ある $b\ne0$ に対して
+\[
+ \frac{\Gamma(k+3)}{k^c}H_s(k)
+    =2|b|\cos(\omega\log k+\arg b)+o(1).
+\]
+従ってどの等差数列でも恒等的には消えない。正の項の対数密度は $1/2$ だが、$P_+(N)$ を正の項の個数として
+\[
+ \liminf\frac{P_+(N)}N=\frac1{1+A},\qquad
+ \limsup\frac{P_+(N)}N=\frac A{1+A},\qquad A=\exp(\pi/\omega).
+\]
+この振動を示すのは $J_r$ の最高次係数である。$L_r$ の符号の分布を求めたことにはならない。
+
+\sect{素数を使って有限性を示す}
+$p\equiv-1\bmod D$ を選ぶと、使う極は法 $p$ で有理点にならず、各分母が単数になる。積をまとめると各等差数列で $p$ 進解析的に補間できる。実数の議論が恒等的な消滅を排除したので、Strassmann の定理により零点数は有限。$s$ は有限通りなので、元の主張が従う。
+
+零点数の上界が分かっても最大の零点まで分かるとは限らない。元の予想の二進根にも同じ注意が必要である。
+\src{\ssr{tail.md}{ガンマ比・密度と補間}。B. Poonen の反復写像の補間法を積のブロックに適用した。}
+
+\bpage{19}{何が証明に残っているか}
+\sect{復元に必要な観測の数}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+知りたい量 & 与える情報 & 追加する文字の数\\
+\midrule
+$L_F$ と $Q_F(2)$ & 重みと係数 & 任意の $r-1$ 個\\
+$Q_F(2)$ & 上に加えて $L_F$ & 任意の $r-2$ 個\\
+$L_F$ & 単一の反復括弧 & $x=h$ の一つ\\
+$L_F$ と $J_r(2,q)$ & 単一の反復括弧 & $x=b_0$ の一つ\\
+\bottomrule
+\end{tabular}
+\end{center}
+上二行で重みから上位二係数を計算する費用と、下二行で追加の重みが増える費用を、それぞれ明示した。検査数だけで計算量の優劣は決まらない。
+
+\sect{物理数学と整数論の境界}
+スピン模型への解釈は、横磁場展開の最低次を先に取り、次に行数を固定して有限粒子数の補正を読む規約に従う。一つの指定したモチーフ版係数への複数の導分を使う。実験で測った一個のエネルギー差にそのままこの操作を施せるという主張はしていない。
+
+\sect{一つの添字を指定する問題}
+元の対では $Z(1)=L_{r+1}^{(3,5)}$ である。最高次が残ること、指定した遠い文字が必ず成功すること、複数の検査が同時に失敗しないことのいずれからも、$Z(1)\ne0$ は直ちには言えない。柴原の単一反復括弧非消滅予想はこの指定を含んでいる。
+
+\topr
+\boldj{証明と検証}\quad 各節のリンク先に証明、プログラム、保存出力を置く。有理数と整数の議論には、数値周期の独立性に関する外部原稿を仮定しない。
+\src{\ssr{README.md}{全ファイルと再現手順}　／　\linkto{pathlength/transfer.md}{量子トンネル分裂への移行}　／　\linkto{crossings/sources.md}{OpenAI などの文献と適用条件}。}
+\end{document}
