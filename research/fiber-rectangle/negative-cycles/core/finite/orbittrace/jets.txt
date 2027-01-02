@@ -1,0 +1,11 @@
+finite: row 6 = -3*(1250*z**2 - 9375*z + 14553)/3125
+finite: row 5 = -(2250*z - 9137)/2160
+zero: eigenvalue discriminant = 97
+reflection: centre RHS difference through order 2 = -54*Q**2
+reflection: sum = 246
+conditional classes: [(61, 155, 89), (325, 71, 155), (565, 77, 53), (877, 149, 191)]
+no finite nonzero pole: delta 0 p mod 66 [37, 61]
+no finite nonzero pole: delta 1 p mod 66 [13, 25]
+mixed volume = p*(p**2 + p - 5)/3
+p mod 6 1 gap to new integer bound (p + 5)/(6*p)
+p mod 6 5 gap to new integer bound (5*p + 1)/(6*p)

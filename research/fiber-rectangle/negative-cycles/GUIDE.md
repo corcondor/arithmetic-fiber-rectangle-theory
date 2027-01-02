@@ -6,6 +6,8 @@
 
 [Rectangles and equal-weight specialization](core/finite/rectangleperiods/README.md) · [Revised Japanese note](core/finite/rectangleperiods/NCV_rectangles_and_periods_ja.pdf) · [2-adic row criterion](core/finite/rectangleperiods/rows/README.md) · [Extension by binary carries](core/finite/rectangleperiods/rows/carry.md). A uniform large-weight estimate reduces each depth to finitely many pairs. The remaining region is certified through depth 16. All depths at the fixed pair $(3,5)$ remain open as a whole.
 
+[Recovering a component by global residues](core/finite/orbittrace/README.md) · [Bounds on discrepancies](core/finite/orbittrace/height.md) · [Residue profiles](core/finite/orbittrace/global.md) · [Proving full symmetric groups](core/finite/orbittrace/groups.md).
+
 [Two leading coefficients and a recovery formula](core/finite/twoheights/README.md) · [Proof for all pairs of odd weights](core/finite/twoheights/proof.md) · [Decoding a single integer](core/finite/twoheights/radix.md) · [Primes and finite differences](core/finite/twoheights/short.md).
 
 [One additional bracket](core/finite/onebracket/README.md) · [The 16-row recovery identity](core/finite/onebracket/readout.md) · [An arithmetic bound on missed probes](core/finite/onebracket/zeros.md). Any list of $r-1$ distinct additional odd weights works for the $(3,5)$ word of depth $r\ge4$. Nonvanishing at the first weight alone remains open.
