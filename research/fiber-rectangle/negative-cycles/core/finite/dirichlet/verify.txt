@@ -1,0 +1,28 @@
+[0] Computed exact L_1..L_330 in 28.7s; L_1..L_7 verified.
+    n=6: A=-62208, B=4090639104, v3=(5,3)->3; n=30: v3_terms=[9, 7, 7, 9, 7]->17
+[1] Mirroring theorems verified on ALL 136/136 squarefree composites <= 330:
+    v2(B_L)=v2(A_L)+v2(k-1), v2(kappa_L)=v2(A_L)+v2((k-1)!),
+    v3(B_L)=v3(A_L)-2 (if 6|n or 10|n) else v3(A_L)+v3(k-1),
+    v3(kappa_L)=v3(A_L)-2+v3((k-2)!) (if 6|n or 10|n) else v3(A_L)+v3((k-1)!).
+[2] Drift-stripped Ltilde_n verified integral for 1 <= n <= 330.
+    Raw L_n    (n<= 60): total=34, any=12, proper(d<n)=6, p in {2,3} any=2 prop=0, p>=5 prop=6
+    Ltilde_n   (n<= 60): total=34, any=31, proper(d<n)=21, p in {2,3} any=31 prop=16, p>=5 prop=8
+    Raw L_n    (n<=330): total=246, any=110, proper(d<n)=62, p in {2,3} any=2 prop=0, p>=5 prop=62
+    Ltilde_n   (n<=330): total=246, any=197, proper(d<n)=116, p in {2,3} any=181 prop=74, p>=5 prop=58
+    Squarefree semiprimes p*q <= 330 (99 total) on Ltilde at p=2: v2(Lt)=v2(A) [A unique min]=20, v2(Lt)<v2(A) [B unique min]=42, v2(Lt)>v2(A) [tie]=37.
+[3-4] Teichmueller periodicity & p^M-adic correlation vanishing verified:
+      p=5 (M=1,2,3; n<=520): ALL exact; q=251 (==1 mod 250) -> v5(B_L(502))=3; q=101 -> v5(B_L(202))=2.
+      p=7 (M=1,2,3; n<=360): ALL exact across r in {2,3,4,5}.
+      All non-W_p classes mod p^2 for p in {5,7,11,13,17,19} verified, incl. U_p \ W_p: [(17, 15, 7, 170, 34)].
+[5] Divisible-prime reduction B_L(p^a m) == (-1)^(a-1) L_p^a (A^-1(m)-B(m)) mod p: 281/281 exact.
+    Shifted sequence M_n = L_{n-1}: p | B_M(n) for every p>=5 dividing composite n: 298/298 exact.
+[6] Spectral-measure master formula on G_p = (Z / Q_p Z)^*:
+    p= 5: Q_p= 10, |G_p|= 4, S_init=[3, 5], checked= 61 sqf composites (0 errors), spectral rank=3/4.
+    p= 7: Q_p= 42, |G_p|=12, S_init=[1, 7], checked=111 sqf composites (0 errors), spectral rank=12/12.
+    p=11: Q_p=110, |G_p|=40, S_init=[6, 11], checked=105 sqf composites (0 errors), spectral rank=38/40.
+    p=13: Q_p=156, |G_p|=48, S_init=[5, 9, 13], checked= 92 sqf composites (0 errors), spectral rank=44/48.
+    Closed-form Gaussian-integer formula & parity criterion for B_L(n) mod 5: 331/331 exact (n <= 3000).
+[7] All-primes Fuselier-Eichler-Selberg identity via Shibahara's E_gamma & E^(eta)_gamma:
+    Verified 100% EXACT for ALL 27/27 primes 5 <= p <= 109 (all residue classes mod 12)
+    in BOTH weight 12 (tau(p)) and weight 16 (Delta*E_4), with gamma=0 absorbing j=1728 automatically.
+ALL CHECKS PASSED in 80.6s.
