@@ -1,0 +1,8 @@
+Riccati residual through lam^-5: 0
+p_1: not a total derivative   = (q + 3*a(q))/9
+p_2: not a total derivative   = (-b(q) + Derivative(a(q), q))/3
+p_3: total derivative   = (2*Derivative(a(q), (q, 2)) - 3*Derivative(b(q), q))/9
+p_4: not a total derivative   (6 terms)
+p_5: not a total derivative   (14 terms)
+p_6: total derivative   (17 terms)
+p_7: not a total derivative   (35 terms)

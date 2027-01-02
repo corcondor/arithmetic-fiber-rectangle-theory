@@ -213,6 +213,45 @@ python -B horizon.py
 python -B sheet.py
 python -B singularities.py
 python -B elliptic.py
+python -B -X utf8 riccati.py
 ```
 
 `far.py` の二行目は $g_1,\dots,g_{2198}$ の計算に約 6 分、五つの深さに合わせて約 40 分かかる。`fitcorr.py` と `horizon.py` は `samples.txt` を読む。
+
+## 9　全次数の形式展開と、$\lambda^{-3k}$ の項の局所性
+
+2 節の展開を全次数に延ばす。以下は $\lambda^{-1}$ の形式的べき級数についての主張で、その範囲では証明がある。収束や一様性は主張しない。
+
+### 定理 6（漸化式）
+
+$y'''+(q/3+a)\,y'+(\lambda^3+\tfrac13+b)\,y=0$ に $y=\exp\int p\,dq$、$p=-\lambda+\sum_{k\ge1}p_k\lambda^{-k}$ を代入すると、$p_1=q/9+a/3$、$p_2=(a'-b)/3$ であり、$n\ge1$ に対して
+
+$$p_{n+2}=p_{n+1}'+\sum_{i+j=n+1}p_ip_j-\frac13\Bigl[p_n''+3\sum_{i+j=n}p_ip_j'+\sum_{i+j+k=n}p_ip_jp_k+\Bigl(\frac q3+a\Bigr)p_n\Bigr]$$
+
+が成り立つ（和の添字はすべて $1$ 以上）。各 $p_k$ は $q,a,b$ と $a,b$ の導関数の多項式である。
+
+証明は $p''+3pp'+p^3+(q/3+a)p+\lambda^3+\tfrac13+b=0$ の $\lambda^{-n}$ の係数を読むだけである。[riccati.py](riccati.py) が $\lambda^{-5}$ まで残差 $0$ を確かめる。たとえば $p_3=(2a''-3b')/9$ で、$p_1^2$ の項は打ち消し合って残らない。
+
+### 定理 7（$3\mid k$ の項は全微分である）
+
+すべての $k\ge1$ について、$p_{3k}$ は $q,a,b$ と $a,b$ の導関数の多項式の $q$ 微分である。
+
+証明。方程式は $\lambda$ を $\lambda^3$ の形でしか含まない。$\zeta=e^{2\pi i/3}$ として $p^{(j)}(\lambda)=p(\zeta^j\lambda)$、$j=0,1,2$ と置くと、$y_j=\exp\int p^{(j)}dq$ は三つの形式解である。方程式に $y''$ の項が無いので、ロンスキアンは $q$ によらない。ロンスキアンは
+
+$$W=y_0y_1y_2\,\Delta,\qquad \Delta=\det\begin{pmatrix}1&p^{(j)}&p^{(j)\prime}+(p^{(j)})^2\end{pmatrix}_{j=0,1,2}$$
+
+と書けるから、$p^{(0)}+p^{(1)}+p^{(2)}=-(\log\Delta)'$ である。左辺では $1+\zeta+\zeta^2=0$ により $3\nmid k$ の項と $-\lambda$ が消え、$3\sum_kp_{3k}\lambda^{-3k}$ が残る。$\Delta$ の主項は $\lambda^3$ の零でない定数倍なので、$\log\Delta$ の $\lambda^{-3k}$ の係数は $q,a,b$ と導関数の多項式である。$\blacksquare$
+
+[riccati.py](riccati.py) は $k\le7$ について変分導関数で判定する（[riccati.txt](riccati.txt)）。$p_3,p_6$ は全微分で、$p_1,p_2,p_4,p_5,p_7$ は全微分でない。定理と合う。
+
+### 数列への帰結（形式的な水準）
+
+$y_m$ の指数は $-\lambda q-\sum_{k\ge1}\lambda^{-k}\int_q^\infty p_k\,dq'$ である。2 節と同じ手順を各次数で行うと、$R_m$ の指数部分は
+
+$$q_*\lambda-\sum_{k\ge1,\ 3\nmid k}\frac{\gamma_k}{\lambda^k}$$
+
+の形になる。$\gamma_k$ は $\int p_k\,dq$ を $+\infty$ から $u_*$ まで軌道に沿って積分したときの有限部分に、$H_m$ の既知の寄与を足したもので、$\gamma_1$ が 2 節の値である。$3\mid k$ の次数では、積分は端点での局所的な式の値になる。それは特異点の局所の形がすでに含むので、新しい大域的な定数は現れない。
+
+つまり、軌道の全体に依存する定数は $\gamma_1,\gamma_2,\gamma_4,\gamma_5,\gamma_7,\dots$ だけであり、どれも定理 6 の $p_k$ を一本の道に沿って積分すれば求まる。4 節で見た半整数べきの項は、これとは別に特異点の局所展開から来る。
+
+これは「$O$ を使わない全次数の式」の形式的な版である。証明が残るのは、この形式級数が $R_m$ の漸近展開であること（一様性）と、(H) である。$\gamma_2$ 以降の数値はまだ計算していない。
