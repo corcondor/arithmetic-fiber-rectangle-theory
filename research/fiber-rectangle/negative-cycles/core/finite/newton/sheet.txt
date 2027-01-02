@@ -1,0 +1,7 @@
+rho(6) = 0.162532532244, rho'(6) = -0.025842562763, Q(6) = 7.8970398719
+first real pole of rho: u_0 = -1.48231563 (rho ~ -3/(u_0 (u-u_0)^2): check v'^2 = 0.494105, -u_0/3 = 0.494105)
+action at the pole: q_0 = -6.158749     (for comparison Re q* = -1.608029)
+180 lines, Im q = 0.025 .. 8.975, followed to Re q = -9.0
+   between Im q = 0.025 and 0.075 near Re q = -5.750: line ends at the real pole (u = (-1.482+0j) just before)
+   between Im q = 6.225 and 6.275 near Re q = -1.750: neighbouring lines split (u = (-4.018+1.29j) just before)
+   (9 lines with Im q < 0.5 end near the real pole: |rho| > 1e7)

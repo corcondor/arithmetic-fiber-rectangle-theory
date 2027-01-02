@@ -1,0 +1,8 @@
+g_1..g_1156 in 29 s; L_1..L_7 reproduced
+predicted 418: 416:- 417:- 418:+ 419:+ 420:+  -> sign change at [418]  (6 s)
+predicted 508: 506:+ 507:+ 508:- 509:- 510:-  -> sign change at [508]  (9 s)
+predicted 610: 608:- 609:- 610:+ 611:+ 612:+  -> sign change at [610]  (22 s)
+predicted 725: 723:+ 724:+ 725:- 726:- 727:-  -> sign change at [725]  (19 s)
+predicted 853: 851:- 852:- 853:+ 854:+ 855:+  -> sign change at [853]  (49 s)
+predicted 996: 994:+ 995:+ 996:- 997:- 998:-  -> sign change at [996]  (50 s)
+predicted 1154: 1152:- 1153:- 1154:+ 1155:+ 1156:+  -> sign change at [1154]  (105 s)

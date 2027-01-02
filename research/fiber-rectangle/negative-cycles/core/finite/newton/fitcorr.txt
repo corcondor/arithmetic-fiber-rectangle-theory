@@ -1,0 +1,31 @@
+143 exact values, m = 8 .. 1191
+1. free fit  D = Re[e^{i omega lam} sum_p c_p lam^-p];  theory: c_0 = 2b* = -0.2281+0.9844i, c_1/c_0 = -gamma_1 = 2.448+0.835i
+   powers (0, 1, 2)                    lam >= 4: c_0 = -0.2473+0.9755i (|c_0| 1.0064, arg 1.8191), c_1/c_0 = 2.553+0.378i, rms 4.4e-04
+   powers (0, 1, 2)                    lam >= 5: c_0 = -0.2396+0.9807i (|c_0| 1.0096, arg 1.8104), c_1/c_0 = 2.493+0.530i, rms 6.9e-05
+   powers (0, 1, 2)                    lam >= 6: c_0 = -0.2363+0.9816i (|c_0| 1.0096, arg 1.8071), c_1/c_0 = 2.490+0.592i, rms 2.8e-05
+   powers (0, 1, 1.5, 2)               lam >= 4: c_0 = -0.1888+1.0100i (|c_0| 1.0274, arg 1.7556), c_1/c_0 = 1.563+3.004i, rms 1.8e-04
+   powers (0, 1, 1.5, 2)               lam >= 5: c_0 = -0.2173+0.9876i (|c_0| 1.0112, arg 1.7873), c_1/c_0 = 2.385+1.599i, rms 1.3e-05
+   powers (0, 1, 1.5, 2)               lam >= 6: c_0 = -0.2162+0.9895i (|c_0| 1.0128, arg 1.7859), c_1/c_0 = 2.300+1.664i, rms 4.3e-06
+   powers (0, 1, 1.5, 2, 2.5)          lam >= 4: c_0 = -0.3435+0.9261i (|c_0| 0.9877, arg 1.9259), c_1/c_0 = 3.880-8.895i, rms 9.2e-05
+   powers (0, 1, 1.5, 2, 2.5)          lam >= 5: c_0 = -0.1980+0.9931i (|c_0| 1.0127, arg 1.7676), c_1/c_0 = 2.222+3.089i, rms 1.1e-05
+   powers (0, 1, 1.5, 2, 2.5)          lam >= 6: c_0 = -0.2484+0.9724i (|c_0| 1.0036, arg 1.8209), c_1/c_0 = 3.077-1.248i, rms 1.4e-06
+   powers (0, 1, 1.5, 2, 2.25, 2.5, 3) lam >= 4: c_0 = -1.5390+4.2207i (|c_0| 4.4926, arg 1.9204), c_1/c_0 = -141.993-10.099i, rms 3.6e-05
+   powers (0, 1, 1.5, 2, 2.25, 2.5, 3) lam >= 5: c_0 = 0.4539-1.2689i (|c_0| 1.3476, arg -1.2273), c_1/c_0 = -356.536+7.579i, rms 4.3e-06
+   powers (0, 1, 1.5, 2, 2.25, 2.5, 3) lam >= 6: c_0 = -0.5436+2.6405i (|c_0| 2.6959, arg 1.7738), c_1/c_0 = -136.832-0.642i, rms 4.2e-07
+2. leading term and first correction fixed by theory:  D = Re[2b* e^{i omega lam - gamma_1/lam} (1 + sum_p d_p lam^-p)]
+   powers (1.5,)                 lam >= 4: d_1.5 = -0.060+0.246i (|d| 0.253), rms 2.6e-03
+   powers (1.5,)                 lam >= 5: d_1.5 = -0.042+0.222i (|d| 0.226), rms 1.5e-03
+   powers (1.5,)                 lam >= 6: d_1.5 = -0.031+0.204i (|d| 0.207), rms 9.8e-04
+   powers (1.5, 2)               lam >= 4: d_1.5 = 0.128-0.036i (|d| 0.133), d_2 = -0.43+0.66i, rms 2.0e-04
+   powers (1.5, 2)               lam >= 5: d_1.5 = 0.117-0.036i (|d| 0.122), d_2 = -0.40+0.66i, rms 7.7e-05
+   powers (1.5, 2)               lam >= 6: d_1.5 = 0.120-0.051i (|d| 0.130), d_2 = -0.41+0.70i, rms 3.2e-05
+   powers (1.5, 2, 2.5)          lam >= 4: d_1.5 = 0.077-0.001i (|d| 0.077), d_2 = -0.19+0.48i, rms 2.0e-04
+   powers (1.5, 2, 2.5)          lam >= 5: d_1.5 = 0.142-0.180i (|d| 0.229), d_2 = -0.54+1.42i, rms 1.8e-05
+   powers (1.5, 2, 2.5)          lam >= 6: d_1.5 = 0.129-0.173i (|d| 0.215), d_2 = -0.46+1.38i, rms 5.4e-06
+   powers (1.5, 2, 2.25, 2.5, 3) lam >= 4: d_1.5 = 2.577+13.843i (|d| 14.081), d_2 = -52.10-330.09i, rms 6.8e-05
+   powers (1.5, 2, 2.25, 2.5, 3) lam >= 5: d_1.5 = -0.895-6.748i (|d| 6.808), d_2 = 23.18+161.68i, rms 9.0e-06
+   powers (1.5, 2, 2.25, 2.5, 3) lam >= 6: d_1.5 = -0.142+3.099i (|d| 3.102), d_2 = 7.11-85.86i, rms 1.1e-06
+lam in [3, 5): rms of D - leading = 0.6966;  rms of D - (leading with gamma_1) = 0.0548;  the latter times lam^1.5 = 0.400
+lam in [5, 7): rms of D - leading = 0.3931;  rms of D - (leading with gamma_1) = 0.0182;  the latter times lam^1.5 = 0.257
+lam in [7, 9): rms of D - leading = 0.2774;  rms of D - (leading with gamma_1) = 0.0086;  the latter times lam^1.5 = 0.191
+lam in [9, 11): rms of D - leading = 0.2180;  rms of D - (leading with gamma_1) = 0.0052;  the latter times lam^1.5 = 0.159

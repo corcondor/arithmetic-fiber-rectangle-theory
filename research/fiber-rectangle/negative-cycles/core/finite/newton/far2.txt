@@ -1,0 +1,6 @@
+g_1..g_2198 in 387 s; L_1..L_7 reproduced
+predicted 1328: 1327:+ 1328:- 1329:-  -> sign change at [1328]  (163 s)
+predicted 1519: 1518:- 1519:+ 1520:+  -> sign change at [1519]  (366 s)
+predicted 1726: 1725:+ 1726:- 1727:-  -> sign change at [1726]  (501 s)
+predicted 1952: 1951:- 1952:+ 1953:+  -> sign change at [1952]  (443 s)
+predicted 2197: 2196:+ 2197:- 2198:-  -> sign change at [2197]  (776 s)
