@@ -1,0 +1,695 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{The first observable difference}
+\newcommand{\longtitle}{Reading a signed magnet in real time}
+\hypersetup{pdftitle={Reading a signed magnet in real time. Local delays, parity readout and the first unequal cycle count},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED ISING DYNAMICS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.112}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\uu}{u_{\rm A}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\atanh}{arctanh}
+\DeclareMathOperator{\sign}{sgn}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dg}{\delta}
+\newcommand{\dd}{\Delta}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\ts}{\tau}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\bk}[1]{\langle#1\rangle}
+\newcommand{\ex}{\mathrm e}
+\newcommand{\id}{\mathbf1}
+\newcommand{\ch}{\mathcal E}
+\newcommand{\op}{\mathcal O}
+\newcommand{\herm}{\mathrm h}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\iii}{\mathrm i}
+\newcommand{\pmom}{\mathcal M}
+\begin{document}
+\intro{Two complete signed graphs agree through all short negative cycle counts. In an Ising experiment their difference can be entirely invisible to every proper group of the active spins, yet visible to a parity measurement. Turning on a transverse field gives an exact first Taylor order for every group size.}
+{\sffamily\small\color{dimc}Original idea by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+
+\hd{1\quad What can a single spin tell us?}
+Prepare the thirteen spins of the example on page 2 along $+X$. Observe only four specified spins. Set $\tau=Jt/\hbar$ and use the same transverse field $gJ$ at every site. Compare the first table with the second. The first differences of some Pauli expectations for $g>0$ are
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Spins read & Product & First nonzero term\\
+\midrule
+4 & $YYYY$ & $-512\,\tau^4$\\
+3 & $XZZ$ & $-(256/5)g\,\tau^6$\\
+2 & $YZ$ & $-2048(g/20+g^2/126)\tau^7$\\
+1 & $X$ & $4096(g/20+g^2/42)\tau^8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+No other measurement on the same number of active spins gives an earlier difference. For $g=0$ all three proper groups agree for all times.
+
+\boxline{At $\tau=\pi/8$ and $g=0$, the two four-spin density matrices have ranks 12 and 16. With equally likely tables the best single-use success is $5/8$ with product inputs. A superposition of two opposite balanced configurations attains $3/4$, optimal even allowing an external reference.}
+
+\hd{Scope}
+Pages 2--9 give the graph and the short-time theorem. Pages 10--14 treat reconstruction from one time and optimal channel discrimination. Pages 15--25 treat measurement choices, entanglement and robustness. The calculation is unitary, at finite size, with an inaccessible block of spins. It concerns a prepared initial state. It makes no ground-state preparation or laboratory claim.
+\pg{2\quad Two sign tables and one missing character}
+Write $h=2a\ge4$ and use $N$ block spins. In a complete signed graph all pairs of active vertices are negative and all block pairs positive. The cross edges have signs $T_{ij}\in\{\pm1\}$. Write $\dd$ for the first table minus the second. Assume the two column multisets agree after restriction to each proper subset of rows. Put
+\[
+   \chi(v)=\prod_{i=1}^h v_i,\qquad
+   \dg=\dd\sum_{j=1}^N\chi(T_{\cdot j})\ne0 .
+\]
+Order the tables so $\dg>0$. If $m_T(v)$ counts occurrences of $v$, orthogonality of the characters gives
+\[
+ \dd m(v)=d\chi(v),\qquad d=2^{-h}\dg\in\mathbb Z_{>0}.
+\]
+In fact all coefficients but the last vanish by hypothesis. The two multisets therefore consist of common columns and $d$ copies of the columns of product $+1$ or $-1$, respectively. Call one copy a packet. Each packet has $M=2^{h-1}$ columns. No choice of labels on the block matters.
+
+\hd{The smallest example considered here}
+Take $h=4$, $d=1$, and a single common column with all entries $-1$. Thus $N=9$. The rows sum to $-1$. The counts of simple unoriented negative cycles in the two complete graphs are
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Table&$b_3$&$b_4$&$b_5$&$b_6$\\
+\midrule
+$T_+$&114&944&7260&50320\\
+$T_-$&114&944&7260&50272\\
+\bottomrule
+\end{tabular}
+\end{center}
+We will often allow $c\ge1$ common constant columns, each all positive or all negative. Their signs can be chosen to keep the row sums $-1$ when $c$ is odd. The time evolution below allows even $c$ as well. Neither the row sums nor a lower bound on $N$ beyond the packet size enter the short-time result.
+\pg{3\quad Why the graph first changes at length $3a$}
+For completeness we recover the cycle identity used in the earlier work. In the signed sum of embedded cycles, first fix the active vertices and the block positions. The sum over distinct block labels is an injective sum of functions of columns. Expand distinctness by the partition lattice. A part $B$ contributes the sum over one column of the product of the cross signs incident to positions in $B$, with multiplicity. Its coefficient within the product is $(-1)^{|B|-1}(|B|-1)!$.
+
+To see a difference, one part must give the full character. Each active vertex then has exactly one neighbour in that part. There are $h$ such incidences and a block vertex can account for at most two, so length at least $h+a$ is needed. At equality all $a$ block positions are in one part. They are isolated from one another in the cycle. The remaining edges form an active perfect matching.
+
+\hd{Counting the extremal tours}
+Orient the active cycle temporarily and choose a starting point before an active edge. There are $h!$ orderings of the active vertices. Each unoriented tour is described $2a$ times, since it has $a$ possible initial active edges with two orientations. The signed change is therefore
+\[
+     (h-1)!\,(-1)^a(-1)^{a-1}(a-1)!\,\dg .
+\]
+Total counts of cycles are independent of signs. A negative cycle contributes $-1$ to the signed sum, so the change in negative counts is minus half this answer.
+\[
+ \boxed{\dd b_j=0\ (j<3a),\qquad
+        \dd b_{3a}=\frac{(h-1)!(a-1)!}{2}\,\dg .} \tag{1}
+\]
+In the thirteen-spin example $\dg=16$ and $\dd b_6=48$. All time coefficients that are linear in $\dg$ below can be stated solely in terms of this graph difference. Distinctness of the block labels is important in (1). In the dynamical calculation the same block site may be used repeatedly.
+\pg{4\quad Preparation and the delay theorem}
+Use Pauli operators $X,Y,Z$ and put
+\[
+ \frac{H_T}{J}=\sum_{i<i'}Z_iZ_{i'}-\sum_{j<j'}Z'_jZ'_{j'}
+  -\sum_{i,j}T_{ij}Z_i Z'_j-u\sum_i X_i-v\sum_j X'_j .
+ \tag{2}
+\]
+Primes on operators mark the block. Here $J>0$, $u\ge0$ and $v\ge0$. Start every spin in $\ket{+_X}=(\ket0+\ket1)/\sqrt2$. For $S$ a set of $k$ active spins, write $\rho_S$ for the reduced state at time $\tau$ after conjugation by $\exp(-\iii\tau H_T/J)$. The same preparation and the same site sets are used for both signs. A statement of order in $\tau$ is at fixed sizes and couplings.
+
+\begin{theorem}[First differences]\label{delay}
+For $k=h$, put $\kappa_h=h![z^h]\log\cosh z$. Then
+\[
+       \dd\rho_{\A}=\dg\kappa_h \tau^h Y^{\otimes h}+O(\tau^{h+1}),
+       \qquad \A=\{1,\ldots,h\}.                         \tag{3}
+\]
+For $1\le k<h$, write $l=h-k$ and $r=h+l+1$. Then
+\[
+                     \dd\rho_S=O(\tau^r).
+\]
+To attain this order, label one site in $S$ by 1. Measure $O_S$ equal to $X_1$ for odd $k$ or $Y_1$ for even $k$, multiplied by $Z$ at every other site of $S$. The result is
+\[
+ \boxed{\dd\bk{O_S}=(-1)^{a+\lceil l/2\rceil}\,2^r\dg\,
+                 C_{h,l}(u,v)\,\tau^r+O(\tau^{r+2}).}     \tag{4}
+\]
+The coefficient $C_{h,l}$ is strictly positive for $v>0$, including $u=0$. Its formula is given on the next page.
+\end{theorem}
+If $u=v=0$ every proper marginal agrees exactly for all $\tau$. The proof on page 10 also allows arbitrary active inputs in that case.
+\pg{5\quad A positive coefficient with three descriptions}
+The coefficient in (4) has a finite formula. Choose $t$ between $0$ and $\lfloor l/2\rfloor$. Sum over $d_0\ge0$ and odd $d_1,\ldots,d_t\ge1$ with $d_0+\cdots+d_t=l-t$. Set $D=h+l+1-d_0$. Then
+\[
+ C_{h,l}(u,v)=v\sum_t\frac{u^t l!}{t!}
+ \sum_{d_0,\ldots,d_t}
+     \frac{1}{d_0!\,D(D-1)\prod_{j=1}^t(d_j+2)!}.         \tag{5}
+\]
+The $t=0$ term is $v/(h(h+1))$. In particular there is no cancellation at nonnegative active field. To compute all coefficients at once use
+\[
+ C_{h,l}=v l![z^l]\int_0^1(1-x)x^{h-1}
+     \exp\left(z+u\left(\frac{\sinh(xz)}{xz}-1\right)\right)\,dx .
+ \tag{6}
+\]
+Indeed, the exponential of $z$ supplies $d_0$ and the hyperbolic sine supplies $d_j+1$ for $j\ge1$. The integral of $(1-x)x^{D-2}$ is $1/(D(D-1))$.
+
+\hd{A probabilistic reading}
+Let $B$ have density $h(h+1)x^{h-1}(1-x)$ on $[0,1]$. Independently let $P$ have Poisson mean $u$ and let the $U_j$ be independent uniform variables on $[-1,1]$, independent of $B,P$. Then
+\[
+ \boxed{C_{h,l}=\frac v{h(h+1)}
+               \E\left(1+B\sum_{j=1}^P U_j\right)^l .}     \tag{7}
+\]
+This follows by conditioning on $B,P$ in the exponential moment. The Poisson variable counts terms in this representation. In particular $u=2$ produces the same mean used in our separate study of extra zeros at primes. Equation (7) gives no distributional assertion about those zeros.
+\pg{6\quad What every contributing word must do}
+Expand a Heisenberg expectation with $r$ successive operations $\iii[H_T/J,\,\cdot\,]$, divided by $r!$. At each step choose one Pauli term of (2). A commuting term kills the word. An anticommuting term acts by left multiplication with $2\iii$ times that term. A final Pauli string gives zero unless every site carries $I$ or $X$, up to an overall scalar.
+
+\hd{The column constraint}
+Group words by their choice of sites on the active side and their pattern of equalities among block labels, summing over all choices of the distinct block labels. If one active row is missing from the cross edges, proper projection agreement permits a relabelling of the block for the remaining rows. The initial state and the other block operations are invariant under this permutation. Such a group contributes no difference. There must therefore be at least $h$ cross edges.
+
+\hd{The cost of an unobserved active site}
+A Pauli string at a site has two bits, recording the exponents of $X$ and $Z$ up to phase. A site starting at $I$ must receive an even number of $ZZ$ incidences to finish at $I$ or $X$. Call an unobserved active site untouched by the field if it has no transverse $X$ operation. Its local factor can only be $I$ or $Z$ throughout. Two such sites cannot be joined by an active edge in a surviving word, since the edge would commute.
+
+Suppose $m$ of the $l$ unobserved sites are untouched by the field. Each requires a second cross edge or an active edge, in addition to its first cross edge. These $m$ charges are distinct by the preceding paragraph. The other $l-m$ sites each need a field operation. In the presence of a block field operation the cost is thus at least $h+l+1$.
+
+Without any block field operation the block factors always lie in $\{I,Z\}$ up to phase. Each unobserved active site must acquire an $X$ bit to allow its first cross edge, so all $l$ incur field costs. At least one further edge is needed to supply even incidence if $l>0$. This proves the lower bound for every Pauli product and hence for the whole marginal.
+\pg{7\quad Equality forces one block site}
+Take the observable of (4) and $1\le k<h$. Call site 1 the root. At equality without any block field, each hidden active site would have one field operation and there would be only one extra edge. It can supply at most two hidden sites. For $l\ge3$ this is impossible. For $l\le2$, the assumption $h\ge4$ leaves a visible $Z$ site. Its cross edge would commute since neither that site nor the block site can have an $X$ bit. Thus one block field operation is compulsory.
+
+All the charges of page 6 must now be exact. There is just one block field, at a site $b$. No block pair or visible field can occur. Every active edge has an endpoint at an untouched hidden site. Each field-touched hidden site has one field operation, one cross edge and at least one active edge.
+
+\hd{How an $X$ bit can spread}
+Initially only the root has an $X$ bit. The first incidence of a field-touched hidden site cannot be an active edge, since its other endpoint would be an untouched site. It cannot be the field itself, which commutes with $I$. Its cross edge must therefore precede its field and must use the block site $b$ after the field there. All cross edges at visible $Z$ sites and untouched sites must likewise use this same block site.
+
+The unique root cross edge must first create a $Z$ there so that the block field can act. Consequently every cross edge uses $b$. A duplicate at an untouched site would give $T_{ib}^2=1$. After summing over $b$ the sign product then omits a row and gives no difference. Only the words with exactly $h$ cross edges remain. Their sign sum changes by $\dg$.
+
+\hd{What remains to count}
+Each untouched site joins the root or a field-touched hidden site by exactly one active edge. A touched hidden site must have an odd positive number of these neighbours. The untouched sites may be assigned independently subject to those parities. This is the origin of the odd indices in (5).
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,
+  op/.style={draw=ink!50,rounded corners=3pt,inner sep=4pt,fill=white},
+  fed/.style={op,fill=pale,draw=jade,text=jade}]
+\node[op] (c) at (0,0) {$Z_1 Z'_b$};
+\node[fed] (b) at (2,0) {$X'_b$};
+\node[op] (w) at (4,1) {$Z_2 Z'_b$};
+\node[op] (t) at (4,0) {$Z_3 Z'_b$};
+\node[op] (l) at (4,-1) {$Z_4 Z'_b$};
+\node[fed] (f) at (6,0) {$X_3$};
+\node[op] (a) at (8,0) {$Z_3 Z_4$};
+\foreach \i/\j in {c/b,b/t,b/l,b/w,t/f,f/a} \draw[->,ink,thick] (\i)--(\j);
+\node[anchor=west,dimc] at (5,1) {another visible site};
+\node[anchor=west,dimc] at (5,-1) {an untouched leaf};
+\end{tikzpicture}
+
+\small A seven-operation contribution for $O=Y_1 Z_2$ and $h=4$. Arrows require precedence. The branch involving both fields contributes to $uv$.
+\end{center}
+\pg{8\quad The order of the operations and their sign}
+Select the $t$ field-touched hidden sites and order them by label. Attach $d_0$ untouched leaves to the root and $d_j$ to touched site $j$. The number of choices is
+\[
+    \binom lt \binom{l-t}{d_0,d_1,\ldots,d_t}
+       =\frac{l!}{t!\,d_0!\prod_{j=1}^t d_j!}.
+\]
+The root cross edge precedes the block field, which precedes every other cross edge. At each touched site its cross edge precedes its field and its field precedes all its active edges. The root's active edges are unrestricted. These conditions suffice. Each edge meets precisely one site with an $X$ bit when used, and each field meets a $Z$ at that step.
+
+The number of orders of these $r$ distinct operations is
+\[
+         \frac{r!}{D(D-1)\prod_{j=1}^t(d_j+2)(d_j+1)} .
+\]
+To see this, among the $D=r-d_0$ constrained operations the first two are fixed. Each touched branch has $d_j+2$ operations, of which the first two in that branch are fixed. The relative orders of disjoint branches in a uniform ordering are independent. Multiplication by the preceding count and division by $r!$ give the terms of (5).
+
+\hd{Phase check}
+The $h$ cross minus signs cancel. The block factor ends as $Z^{h-1}XZ=-X$, cancelling the sign of its field. Each touched site ends as $Z^{d_j}XZ=-X$ and cancels the corresponding sign. The $l-t$ untouched leaves have two $Z$ factors each. The visible $Z$ sites likewise end at the identity.
+
+Since $d_0\equiv l\pmod2$, the root ends at $X$ for odd $l$, and at $ZY=-\iii X$ for even $l$. Together with $\iii^r$ this gives $(-1)^{a+\lceil l/2\rceil}$. The total scalar has magnitude $2^r v u^t$ per sign product. Complex conjugation reverses time and contributes one minus sign for a single $Y$, so the next possible order is $r+2$. This proves (4).
+\pg{9\quad Reading all the active spins}
+For an order-$h$ difference every term must consist of $h$ cross edges. The diagonal cross part alone therefore determines it. With a uniform $Z$-basis block spin $\epsilon_j=\pm1$ at each site define $q_i=\sum_j T_{ij}\epsilon_j$. The state for a fixed choice of signs is a product of
+\[
+   \frac12\left(I+\cos(2\tau q_i)X_i-\sin(2\tau q_i)Y_i\right).
+\]
+Any term missing one $q_i$ cancels in the comparison. At order $h$ the only surviving term is $\tau^h\prod_i q_i$ times the full $Y$ string, since $h$ is even. Now
+\[
+ \log\E\exp\!\left(\sum_i z_i q_i\right)
+       =\sum_j\log\cosh\!\left(\sum_i z_i T_{ij}\right).
+\]
+In the full square-free coefficient of the exponential of this log, all products of proper moments agree. Hence $\dd\E\prod_i q_i=\kappa_h\dg$. Nonvanishing follows from the strictly positive odd coefficients of $\tan z$, by $y'=1+y^2$, and $\log\cosh z=\log\cos(\iii z)$. This proves (3).
+
+\hd{The optimal leading coefficient}
+The trace distance of two states is half the trace norm of their difference. At fixed fields, (3) gives
+\[
+ \tfrac12\|\dd\rho_{\A}\|_1
+      =2^{h-1}|\kappa_h\dg|\,|\tau|^h+O(|\tau|^{h+1}).
+\]
+Measuring the local $Y$'s and taking their product attains this leading coefficient, since the observable is the sign of the leading matrix up to an overall sign. For four rows, $\kappa_4=-2$, $\dg=16$, and the product expectation starts at $-512\tau^4=-(32/3)\dd b_6\,\tau^4$.
+
+The measurement orders in (3) and (4) concern active spins. A labelled block site with differing signs can convey information earlier if also observed. Our observation restriction is essential.
+\pg{10\quad The zero-field channel at every time}
+Now set $u=v=0$. Allow an arbitrary active input with an optional reference, independent of the block, which stays initially in $\ket{+_X}^{\otimes N}$. For $s,s'\in\{\pm1\}^h$ the output block of the active density matrix at $(s,s')$ is the input block multiplied by
+\[
+ \ex^{-\iii\tau(E(s)-E(s'))}
+ \prod_{j=1}^N\cos\!\left(\tau\sum_i (s_i-s'_i)T_{ij}\right),
+ \qquad E(s)=\sum_{i<i'}s_i s_{i'} .
+ \tag{8}
+\]
+Tracing the block is equivalent to averaging over independent uniform computational signs. The internal block energy cancels because the same block label occurs in the ket and bra.
+
+When $s'\ne-s$ the product involves a proper subset of rows, so it is identical for the two tables. For $s'=-s$ the active phase is one. Thus the channel difference acts only on coherences of opposite configurations. Any proper partial trace sets these entries to zero, even retaining a reference. This proves the all-time assertion on page 4.
+
+Set
+\[
+ \begin{split}
+ P_\pm(\tau)&=\prod_{\chi(w)=\pm1}\cos(2\tau\textstyle\sum_i w_i),\\
+ W_s(\tau)&=\prod_{w\ \text{common}}\cos(2\tau\textstyle\sum_i s_iw_i),\\
+ D(\tau)&=P_+(\tau)^d-P_-(\tau)^d .
+ \end{split}
+\]
+Common columns occur with multiplicity. Componentwise multiplication by $s$ maps the two packets according to $\chi(s)$. If $\ch_T$ denotes the channel in (8), then
+\[
+ \boxed{\big(\dd\ch(\rho)\big)_{s,-s}
+             =\chi(s)\,D(\tau)\,W_s(\tau)\,\rho_{s,-s}.}       \tag{9}
+\]
+For even $h$, every packet is invariant under $w\mapsto-w$, so $0\le P_\pm\le1$. The common factors need not have either sign.
+\pg{11\quad Reconstructing the columns at a single time}
+The following converse allows any $h\ge1$ and removes the projection assumption. Prepare all spins along $+X$. Suppose $0<\tau<\pi/(4h)$ and use exact density-matrix entries. Put
+\[
+    L(s)=\log(2^h\rho_{s,-s}),\qquad
+    f(s)=\log\cos(2\tau\textstyle\sum_i s_i).
+\]
+The log is real and unambiguous. By (8), $L(s)=\sum_j f(sT_{\cdot j})$, with entrywise multiplication. For $I\subseteq\A$ write
+\[
+        \chi_I(s)=\prod_{i\in I}s_i,\quad
+        \widehat f(I)=2^{-h}\sum_s f(s)\chi_I(s),\quad
+        M_I=\sum_j\chi_I(T_{\cdot j}).
+\]
+Then
+\[
+        \boxed{\widehat L(I)=\widehat f(I) M_I.}           \tag{10}
+\]
+The multiplier vanishes for odd $|I|$. It is strictly negative for even $|I|$. Indeed all nonconstant coefficients of $-\log\cos z$ in even powers are positive. In $(\sum_i s_i)^{2n}$ the character coefficient counts words of length $2n$ with odd counts exactly on $I$. For $|I|=2n>0$ there are $(2n)!$ such words. Thus for positive even $k=|I|$
+\[
+                 |\widehat f(I)|\ge|\kappa_k|(2\tau)^k .
+\]
+The constant term is also strictly negative by averaging.
+
+Fourier inversion of the even coefficients determines every $m_T(w)+m_T(-w)$. No experiment using only this zero-field channel can distinguish a column from its negative by (8). Consequently the data identify exactly the multiset of columns up to individual signs. This is an exact-data result. When the products of cosines are very small, estimating their logarithms can be costly.
+\pg{12\quad Smaller marginals and the role of the basis}
+Keep $0<\tau<\pi/(4h)$. For the all-$+X$ input, tracing out the active sites outside $S$ gives
+\[
+  2^{|S|}(\rho_S)_{s,-s}
+   =\cos(2\tau\textstyle\sum_{i\in S}s_i)^{h-|S|}
+         \prod_j\cos(2\tau\textstyle\sum_{i\in S}s_iT_{ij}) .
+\]
+The first factor comes from the omitted active sites and is positive and known. Removing it gives (10) in $|S|$ variables.
+
+\begin{cor}
+All marginals on at most $k$ active sites determine exactly the even moments $M_I$ of orders at most $k$. In particular if $h$ is odd, equality of all proper marginals here implies equality of the full zero-field channels for all times.
+\end{cor}
+For sufficiency, those moments determine the projected column counts up to sign on every such $S$. Use (8) on the sites where the bra and ket differ. For necessity apply the preceding formula to $S=I$. When $h$ is odd, every even subset is proper.
+
+\hd{One pair of entries for the tables of page 2}
+For those two tables a single known $s$ is enough to recover the missing character from a ratio. For the two all-$+X$ preparations,
+\[
+ \log\frac{(\rho_+)_{s,-s}}{(\rho_-)_{s,-s}}
+       =\chi(s)d\log(P_+/P_-)=\chi(s)\dg\,\widehat f(\A).
+\]
+The last multiplier is strictly negative. Thus (1) gives the precise cycle difference from the two coherences, with no fitting of derivatives.
+
+The characters in (10) give an explicit orthonormal basis under uniform averaging. The Kronecker delta $\E_s\chi_I(s)\chi_J(s)=\mathbf1_{I=J}$ separates the measured coefficients. This is an application of the orthogonality and choice of basis proposed by Shibahara. It is distinct from assuming orthogonality of the energy histories.
+\pg{13\quad A biased block recovers even the orientations}
+Instead prepare each block spin with probability $p$ of $Z=+1$, using a pure state or a diagonal mixture. Take rational $0<p<1$, $p\ne1/2$. Only the diagonal of the product input enters (8). The single-site moment log near zero becomes
+\[
+     K(z)=\log(p\ex^z+(1-p)\ex^{-z}),\qquad b_j=K^{(j)}(0).
+\]
+Every $b_j$ for $j\ge1$ is nonzero. For $j=1$ this is $2p-1$. For $j\ge2$ set $x=p/(1-p)$. Differentiating $-z+\log(1+x\ex^{2z})$ gives
+\[
+        b_j=2^j x\,A_{j-1}(-x)/(1+x)^j.
+\]
+Here $A_1(y)=1$ and $A_{m+1}(y)=(1+my)A_m(y)+y(1-y)A_m'(y)$. This recurrence gives monic integer polynomials with constant term one. The only possible negative rational root is $-1$, excluded by the choice of $p$.
+
+\hd{An explicit single-time condition}
+Set $r=4\tau h$. Choose $0<r<1/(4N)$ and
+\[
+          4r^2(2h)^j<|b_j|\qquad(1\le j\le h).
+\]
+On $|z|\le1/2$, the argument of the log in $K$ is within $\ex^{1/2}-1<2/3$ of one. The series for the log gives $|K(z)|<2$. Cauchy's estimate bounds its degree-$m$ term at $2\iii\tau\sum s_i$ by $2r^m$. The sum of $N$ logs has modulus less than $4Nr<1$ and agrees with the principal log of the product.
+
+Replace $f$ in (10) by $K(2\iii\tau\sum s_i)$. At order $j=|I|>0$ its leading Fourier coefficient is $(2\iii\tau)^j b_j$. By parity, the tail begins at $j+2$ and is bounded by $4r^{j+2}$. The stated inequalities ensure nonvanishing. With $N$ known, inversion now recovers the full oriented column multiset.
+\pg{14\quad The best input, including a reference}
+Let $D_{\rm all}$ denote the maximum output trace distance at fixed time with an arbitrary input and reference. For equal prior probabilities optimal success is $(1+D_{\rm all})/2$. For product inputs across the active sites, with a joint measurement still allowed, write $D_{\rm prod}$. Then
+\[
+ \boxed{\begin{aligned}
+   D_{\rm all} &=\tfrac12 |D|\max_s |W_s|,\\
+   D_{\rm prod}&=\tfrac12 |D|\,2^{-h}\sum_s |W_s|.
+ \end{aligned}}                                                \tag{11}
+\]
+The first value is also half the diamond norm of the difference of the channels. To prove it, purify the input and write it as $\sum_s\ket{s}\ket{a_s}$, $\sum_s\|a_s\|^2=1$. The opposite pairs in (9) give disjoint two-by-two off-diagonal blocks. The contribution of an unordered pair to trace distance is
+\[
+                |D\,W_s|\,\|a_s\|\,\|a_{-s}\|.
+\]
+Summation and the arithmetic-geometric mean bound give the first line, attained by $(\ket{s}+\ket{-s})/\sqrt2$ at a maximizing pair. A product input gives the same $\|a_s\|\,\|a_{-s}\|$ for every pair, at most $2^{-h}$. All $+X$ attains equality. Convexity covers mixtures of product inputs.
+
+\hd{A time that is optimal for arbitrary inputs}
+Take $c\ge1$ constant common columns. A balanced $s$ has $W_s=1$. At $\tau=\pi/8$ a factor for a sign vector of weight $j$ (number of minuses) is $\cos((a-j)\pi/2)$. One packet gives one by opposite pairing and the other gives zero. Exactly half the $s$ have $|W_s|=1$. Thus
+\[
+                D_{\rm all}=\tfrac12,\qquad D_{\rm prod}=\tfrac14 .
+\]
+The first is the global maximum, since $0\le P_\pm\le1$. The balanced superposition has perfect coherence for the positive packet and zero coherence for the negative one. Measuring the product $X^{\otimes h}$ suffices for this input.
+\pg{15\quad When each spin is measured separately}
+Take product input and allow any separable measurement. Each effect is a sum of positive product effects. This includes adaptive local measurements with classical communication. Write $D_{\rm loc}$ for the maximum classical total variation distance of the outcomes. Let $S_c$ be a sum of $c$ independent fair signs. Then
+\[
+ \boxed{ D_{\rm loc}=\frac{|D|}{2}\max_{\phi\in\R}
+           \E\sin^h(\phi+2\tau S_c). }                  \tag{12}
+\]
+Thus a single axis at every site suffices, followed by the parity of the local outcomes.
+
+\hd{Upper bound}
+For a pure product input the opposite entry is $w\exp(\iii\sum\alpha_i s_i)$ with $0\le w\le2^{-h}$. For a positive product effect $E=\bigotimes_i E_i$, its opposite entry is of the same form with modulus at most $2^{-h}\tr E$ by positivity of the two-by-two factors. Since $W_s=\E\exp(2\iii\tau S_c\sum_i s_i)$, summing over the signs with the character in (9) gives a product of sines. The absolute change in this outcome probability is at most
+\[
+  |D|\,2^{-h}\tr E
+     \max_{\phi_i}\left|\E\prod_{i=1}^h\sin(\phi_i+2\tau S_c)\right| .
+\]
+H\"older's inequality bounds the last factor by the maximum in (12) since $h$ is even. Sum over the positive product terms, then over the outcomes, using $\sum\tr E=2^h$. Divide by two for total variation. Convexity handles separable mixtures.
+
+\hd{Attainment}
+Prepare all sites along $+X$ and measure $X\cos\phi+Y\sin\phi$ at each. The product has expectation difference $(-1)^a D\,\E\sin^h(\phi+2\tau S_c)$. Its two possible values give exactly (12). At $\pi/8$ choose $\phi=\pi/4$ for odd $c$ or $\phi=\pi/2$ for even $c$. The average is then $1/2$.
+\pg{16\quad A sharp bound uniform over time}
+For all $h=2a\ge4$, $d\ge1$, $c\ge1$ constant common columns,
+\[
+  \boxed{D_{\rm loc}\le1/4.}                                      \tag{13}
+\]
+The same holds for $D_{\rm prod}$ as soon as $c\ge2$. Equality is possible at $\tau=\pi/8$. To prove these bounds put $x=|\cos4\tau|$ and $\theta=\arccos x\in[0,\pi/2]$. Packet magnitudes depend on factors $|\cos(j\theta)|$, $j=a-\#\{\text{minuses}\}$.
+
+\hd{First estimate on the packets}
+If $x\ge1/2$, we claim $|D|\le1/2$. For $0\le\theta\le2\pi/(3h)$ every $|j|\theta\le\pi/3$. There
+\[
+      y^2/2\le-\log\cos y\le y^2 .
+\]
+Integrate $y\le\tan y\le2y$ for $0\le y\le\pi/3$. The second moments $\sum j^2=Mh/4$ are equal on both packets since every pair of coordinates is uniform. The smaller packet product to power $d$ is at least the square of the larger. Their difference is at most $1/4$.
+
+For $2\pi/(3h)\le\theta\le\pi/3$ use $|\cos y|\le\exp(-\sin^2 y/2)$. Averaging $\exp(2\iii j\theta)$ by parity gives $\cos^h\theta\pm(-1)^a\sin^h\theta$. Each negative log of a packet product is thus at least
+\[
+    2^{h-3}(1-\cos^h\theta-\sin^h\theta)
+        \ge2^{h-4}\sin^2(2\theta)
+        \ge2^{h-4}\,12/h^2\ge3/4 .
+\]
+For the penultimate inequality the sine is smallest at an endpoint. Use its chord on $[0,\pi/3]$ at $4\pi/(3h)$ and use $\sin(2\pi/3)=\sqrt3/2$. Both products are less than $1/2$. The same bounds apply after raising them to positive integer powers.
+\pg{17\quad Optimizing the axis and the number of columns}
+For $0\le x\le1/2$, one packet contains the two opposite factors with $|j|=2$, the other two with $|j|=1$. Since $x\le1-2x^2$,
+\[
+               |D|\le\max(P_+^d,P_-^d)\le(1-2x^2)^2 .
+\]
+Conditioning on the last $c-1$ signs in (12) can only decrease the maximum over $\phi$. Replacing $h$ by four increases the bound. For one sign the average of the fourth powers is
+\[
+   \frac{3-4\cos(4\tau)\cos(2\phi)+\cos(8\tau)\cos(4\phi)}8.
+\]
+On the indicated interval the quadratic in $\cos(2\phi)$ is concave and its maximum equals
+\[
+                 \frac12\left(1+\frac{x^4}{1-2x^2}\right).
+\]
+Multiplying by $(1-2x^2)^2$ gives at most $1/2$ since $(1-2x^2)(1-x^2)^2\le1$. Together with page 16 and (12), this proves (13).
+
+\hd{When does a joint measurement help?}
+For at least two constant common columns the mean of $|W_s|$ is bounded by the mean square of one cosine. Averaging over independent signs gives the upper bound $(1+x^h)/2$. On $0\le x\le1/2$,
+\[
+              (1+x^h)(1-2x^2)^2\le1.
+\]
+For $x\ge1/2$ page 16 suffices. This proves $D_{\rm prod}\le1/4$ when $c\ge2$.
+
+With exactly one common column, $D_{\rm prod}$ can exceed $1/4$ even though $D_{\rm loc}$ cannot. The joint readout can use the orthogonal pairs $\{\ket{s},\ket{-s}\}$. Measure the pair label by the commuting $Z_1 Z_i$, then measure the commuting product of all $X$'s. Choose the interpretation of that parity according to the sign in (9). This realizes (11) for the $+X$ product input.
+\pg{18\quad A unique optimal time in the folded interval}
+Suppose $c=1$. Write $\eta=\pi/2-\theta$, so $x=\sin\eta$. At $\eta=0$ the even-$j$ packet product $P_{\rm e}$ is one and the odd-$j$ product $P_{\rm o}$ is zero. With $\E_{\rm e}$ and $\E_{\rm o}$ denoting the two uniform packet averages, put
+\[
+    B_h=\E_{\rm o}|j|=\frac{h}{2^{h-1}}\binom{h-2}{h/2-1},
+    \qquad A=d h 2^{h-4}.
+\]
+The formula follows by telescoping $j\binom h{a-j}=a(\binom{h-1}{a-j}-\binom{h-1}{a-j-1})$ over positive odd $j$ and using the alternating binomial sum.
+
+For $0\le\eta\le2\pi/(3h)$ the packet factors have respective absolute values $\cos(j\eta)$ and $\sin(|j|\eta)$. The mean of $|W_s|$ is
+\[
+                 L(\eta)=\tfrac12\left(\E_{\rm e}\cos(j\eta)
+                               +\E_{\rm o}\sin(|j|\eta)\right).
+\]
+Its right derivative at zero is $B_h/2>0$. Both packet products have zero derivative there. Thus $D_{\rm prod}$ increases above $1/4$.
+
+\hd{Localization}
+At any maximum, $|D|>1/2$ by (11). Therefore $\eta<\pi/6$. If $\eta\ge2\pi/(3h)$, the even packet has negative log at least $3/4$ by the second estimate on page 16 applied at angle $\eta$. The odd packet is bounded by $\sin^2\eta\le1/4$. This is impossible. In the remaining interval the even packet dominates at any maximum, so
+\[
+    4D_{\rm prod}
+       \le \exp(-A\eta^2)(1+B_h\eta),\qquad
+                     0<\eta<B_h/A .                         \tag{14}
+\]
+Here $A$ is half $d$ times the even-packet sum of $j^2$.
+\pg{19\quad Why the gain is small at many rows}
+On $0<\eta<2\pi/(3h)$ the function $L$ is positive concave. The even power $P_{\rm e}^d$ is strictly log-concave and its reciprocal increasing convex. The odd power $Q=P_{\rm o}^d$ is increasing convex. Indeed, it is a product of $m=dM\ge8$ sines. With $c_0=\pi/(3\sqrt3)$, on $0<y\le\pi/3$ one has $y\cot y\ge c_0$ and $y/\sin y\le 2c_0$. Consequently
+\[
+    Q''/Q=(\log Q)'^2+(\log Q)''
+           \ge m(m-4)c_0^2/\eta^2>0 .
+\]
+The ratio $Q/P_{\rm e}^d$ is increasing convex. Wherever it is below one, the logarithm of one minus that ratio is concave. Hence $L(P_{\rm e}^d-Q)$ is strictly log-concave on the interval containing every possible maximizer. This proves uniqueness in the folded interval.
+
+\hd{The optimized gain}
+As $d2^h\to\infty$ with $h\ge4$ even, the unique optimum satisfies
+\[
+     \eta_* \sim\frac{B_h}{2A},\qquad
+     \max D_{\rm prod}-\frac14\sim\frac{B_h^2}{16A}.
+\]
+To verify this use $B_h\asymp\sqrt h$ by the central binomial estimate. Uniformly on $0\le\eta\le B_h/A$, $h\eta=o(1)$ and
+\[
+ \begin{aligned}
+       2L &=1+B_h\eta+O(h\eta^2),\\
+       d\log P_{\rm e}&=-A\eta^2+O(Ah^2\eta^4),\qquad
+       Q\le\eta^2 .
+ \end{aligned}
+\]
+Thus $4D_{\rm prod}=1+B_h\eta-A\eta^2+o(B_h^2/A)$ there. Rescaling by $A/B_h$ yields a strictly maximizing quadratic at $1/2$. For $h\to\infty$, the distance gain is asymptotic to $1/(2\pi d2^h)$. The gain in success probability is half as large.
+\pg{20\quad Exact time dependence for thirteen spins}
+Take $h=4$, $d=c=1$, $x=|\cos4\tau|$, $y=2x^2-1$. The even packet contains both extreme sums $\pm4$ and six zero sums. The odd packet has eight sums $\pm2$. Thus
+\[
+ D=y^2-x^8=(1-x^2)^2(1-2x^2-x^4).
+\]
+The entire channel difference vanishes at $x=1$ and also at $x^2=\sqrt2-1$. These are all its zeros. The possible common-column magnitudes are $|y|,x,1$ with counts $2,8,6$. The three optimal distances at each fixed time are
+\[
+\begin{aligned}
+   D_{\rm all}&=|D|/2,\\
+   D_{\rm prod}&=|D|(6+8x+2|y|)/32,\\
+   D_{\rm loc}&=\tfrac12|D|\begin{cases}
+       \tfrac12(1+x^4/(1-2x^2)),&0\le x\le1/2,\\
+       (1+x)^2/4,&1/2\le x\le1 .
+   \end{cases}
+\end{aligned}
+\]
+The last line uses the vertex or the endpoint of the quadratic on page 17. In $0<x<1/2$ the unique product-input maximum with joint readout solves
+\[
+          \frac{d}{dx}\big[(2+2x-x^2)((1-2x^2)^2-x^8)\big]=0.
+\]
+By bisection with rational arithmetic the coordinate is
+\[
+           x_* =0.10055420915372136893792448356365\ldots .
+\]
+The optimal equal-prior success over time is
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Input & Readout & Probability\\
+\midrule
+Product & Separate & $0.625$\\
+Product & Joint & $0.63145495228556772272906276092794\ldots$\\
+Arbitrary & Joint & $0.75$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three lines assume that the block is initially uniform in the $Z$ basis and inaccessible at the output.
+\begin{center}
+\begin{tikzpicture}[x=11.5cm,y=9cm,font=\sffamily\scriptsize]
+\foreach \s/\l in {0/50,.125/62.5,.25/75}{
+  \draw[dimc!24] (0,\s)--(1,\s);
+  \node[left,dimc] at (0,\s) {\l\%};}
+\foreach \x/\l in {0/0,0.25/{\pi/16},0.5/{\pi/8},.75/{3\pi/16},1/{\pi/4}}{
+  \draw[dimc!25] (\x,0)--(\x,.25);
+  \node[below,dimc] at (\x,0) {$\l$};}
+\draw[jade,line width=1.25pt] plot coordinates {(0.00000,0.00000) (0.00625,0.00000) (0.01250,0.00000) (0.01875,0.00001) (0.02500,0.00002) (0.03125,0.00005) (0.03750,0.00009) (0.04375,0.00017) (0.05000,0.00028) (0.05625,0.00045) (0.06250,0.00067) (0.06875,0.00096) (0.07500,0.00133) (0.08125,0.00178) (0.08750,0.00232) (0.09375,0.00296) (0.10000,0.00371) (0.10625,0.00456) (0.11250,0.00551) (0.11875,0.00656) (0.12500,0.00770) (0.13125,0.00892) (0.13750,0.01021) (0.14375,0.01156) (0.15000,0.01294) (0.15625,0.01433) (0.16250,0.01570) (0.16875,0.01704) (0.17500,0.01831) (0.18125,0.01947) (0.18750,0.02050) (0.19375,0.02135) (0.20000,0.02200) (0.20625,0.02241) (0.21250,0.02254) (0.21875,0.02236) (0.22500,0.02183) (0.23125,0.02092) (0.23750,0.01960) (0.24375,0.01784) (0.25000,0.01563) (0.25625,0.01293) (0.26250,0.00973) (0.26875,0.00602) (0.27500,0.00179) (0.28125,0.00296) (0.28750,0.00823) (0.29375,0.01402) (0.30000,0.02031) (0.30625,0.02709) (0.31250,0.03434) (0.31875,0.04203) (0.32500,0.05014) (0.33125,0.05862) (0.33750,0.06744) (0.34375,0.07655) (0.35000,0.08592) (0.35625,0.09549) (0.36250,0.10521) (0.36875,0.11503) (0.37500,0.12489) (0.38125,0.13473) (0.38750,0.14450) (0.39375,0.15415) (0.40000,0.16361) (0.40625,0.17282) (0.41250,0.18174) (0.41875,0.19031) (0.42500,0.19847) (0.43125,0.20618) (0.43750,0.21339) (0.44375,0.22005) (0.45000,0.22613) (0.45625,0.23158) (0.46250,0.23638) (0.46875,0.24048) (0.47500,0.24388) (0.48125,0.24655) (0.48750,0.24846) (0.49375,0.24961) (0.50000,0.25000) (0.50625,0.24961) (0.51250,0.24846) (0.51875,0.24655) (0.52500,0.24388) (0.53125,0.24048) (0.53750,0.23638) (0.54375,0.23158) (0.55000,0.22613) (0.55625,0.22005) (0.56250,0.21339) (0.56875,0.20618) (0.57500,0.19847) (0.58125,0.19031) (0.58750,0.18174) (0.59375,0.17282) (0.60000,0.16361) (0.60625,0.15415) (0.61250,0.14450) (0.61875,0.13473) (0.62500,0.12489) (0.63125,0.11503) (0.63750,0.10521) (0.64375,0.09549) (0.65000,0.08592) (0.65625,0.07655) (0.66250,0.06744) (0.66875,0.05862) (0.67500,0.05014) (0.68125,0.04203) (0.68750,0.03434) (0.69375,0.02709) (0.70000,0.02031) (0.70625,0.01402) (0.71250,0.00823) (0.71875,0.00296) (0.72500,0.00179) (0.73125,0.00602) (0.73750,0.00973) (0.74375,0.01293) (0.75000,0.01563) (0.75625,0.01784) (0.76250,0.01960) (0.76875,0.02092) (0.77500,0.02183) (0.78125,0.02236) (0.78750,0.02254) (0.79375,0.02241) (0.80000,0.02200) (0.80625,0.02135) (0.81250,0.02050) (0.81875,0.01947) (0.82500,0.01831) (0.83125,0.01704) (0.83750,0.01570) (0.84375,0.01433) (0.85000,0.01294) (0.85625,0.01156) (0.86250,0.01021) (0.86875,0.00892) (0.87500,0.00770) (0.88125,0.00656) (0.88750,0.00551) (0.89375,0.00456) (0.90000,0.00371) (0.90625,0.00296) (0.91250,0.00232) (0.91875,0.00178) (0.92500,0.00133) (0.93125,0.00096) (0.93750,0.00067) (0.94375,0.00045) (0.95000,0.00028) (0.95625,0.00017) (0.96250,0.00009) (0.96875,0.00005) (0.97500,0.00002) (0.98125,0.00001) (0.98750,0.00000) (0.99375,0.00000) (1.00000,0.00000)};
+\draw[rust,line width=1.4pt] plot coordinates {(0.00000,0.00000) (0.00625,0.00000) (0.01250,0.00000) (0.01875,0.00001) (0.02500,0.00002) (0.03125,0.00005) (0.03750,0.00009) (0.04375,0.00017) (0.05000,0.00028) (0.05625,0.00044) (0.06250,0.00066) (0.06875,0.00094) (0.07500,0.00129) (0.08125,0.00172) (0.08750,0.00224) (0.09375,0.00284) (0.10000,0.00353) (0.10625,0.00431) (0.11250,0.00517) (0.11875,0.00611) (0.12500,0.00712) (0.13125,0.00819) (0.13750,0.00930) (0.14375,0.01043) (0.15000,0.01156) (0.15625,0.01268) (0.16250,0.01377) (0.16875,0.01478) (0.17500,0.01571) (0.18125,0.01652) (0.18750,0.01719) (0.19375,0.01769) (0.20000,0.01800) (0.20625,0.01810) (0.21250,0.01796) (0.21875,0.01757) (0.22500,0.01691) (0.23125,0.01597) (0.23750,0.01474) (0.24375,0.01321) (0.25000,0.01138) (0.25625,0.00939) (0.26250,0.00705) (0.26875,0.00435) (0.27500,0.00129) (0.28125,0.00212) (0.28750,0.00587) (0.29375,0.00996) (0.30000,0.01437) (0.30625,0.01908) (0.31250,0.02406) (0.31875,0.02929) (0.32500,0.03475) (0.33125,0.04038) (0.33750,0.04617) (0.34375,0.05207) (0.35000,0.05804) (0.35625,0.06404) (0.36250,0.07002) (0.36875,0.07594) (0.37500,0.08177) (0.38125,0.08744) (0.38750,0.09293) (0.39375,0.09819) (0.40000,0.10318) (0.40625,0.10785) (0.41250,0.11219) (0.41875,0.11615) (0.42500,0.11970) (0.43125,0.12282) (0.43750,0.12548) (0.44375,0.12767) (0.45000,0.12937) (0.45625,0.13057) (0.46250,0.13126) (0.46875,0.13145) (0.47500,0.13113) (0.48125,0.13032) (0.48750,0.12901) (0.49375,0.12723) (0.50000,0.12500) (0.50625,0.12723) (0.51250,0.12901) (0.51875,0.13032) (0.52500,0.13113) (0.53125,0.13145) (0.53750,0.13126) (0.54375,0.13057) (0.55000,0.12937) (0.55625,0.12767) (0.56250,0.12548) (0.56875,0.12282) (0.57500,0.11970) (0.58125,0.11615) (0.58750,0.11219) (0.59375,0.10785) (0.60000,0.10318) (0.60625,0.09819) (0.61250,0.09293) (0.61875,0.08744) (0.62500,0.08177) (0.63125,0.07594) (0.63750,0.07002) (0.64375,0.06404) (0.65000,0.05804) (0.65625,0.05207) (0.66250,0.04617) (0.66875,0.04038) (0.67500,0.03475) (0.68125,0.02929) (0.68750,0.02406) (0.69375,0.01908) (0.70000,0.01437) (0.70625,0.00996) (0.71250,0.00587) (0.71875,0.00212) (0.72500,0.00129) (0.73125,0.00435) (0.73750,0.00705) (0.74375,0.00939) (0.75000,0.01138) (0.75625,0.01321) (0.76250,0.01474) (0.76875,0.01597) (0.77500,0.01691) (0.78125,0.01757) (0.78750,0.01796) (0.79375,0.01810) (0.80000,0.01800) (0.80625,0.01769) (0.81250,0.01719) (0.81875,0.01652) (0.82500,0.01571) (0.83125,0.01478) (0.83750,0.01377) (0.84375,0.01268) (0.85000,0.01156) (0.85625,0.01043) (0.86250,0.00930) (0.86875,0.00819) (0.87500,0.00712) (0.88125,0.00611) (0.88750,0.00517) (0.89375,0.00431) (0.90000,0.00353) (0.90625,0.00284) (0.91250,0.00224) (0.91875,0.00172) (0.92500,0.00129) (0.93125,0.00094) (0.93750,0.00066) (0.94375,0.00044) (0.95000,0.00028) (0.95625,0.00017) (0.96250,0.00009) (0.96875,0.00005) (0.97500,0.00002) (0.98125,0.00001) (0.98750,0.00000) (0.99375,0.00000) (1.00000,0.00000)};
+\draw[ink,line width=.95pt,dash pattern=on 2pt off 2pt] plot coordinates {(0.00000,0.00000) (0.00625,0.00000) (0.01250,0.00000) (0.01875,0.00001) (0.02500,0.00002) (0.03125,0.00005) (0.03750,0.00009) (0.04375,0.00017) (0.05000,0.00028) (0.05625,0.00044) (0.06250,0.00066) (0.06875,0.00094) (0.07500,0.00129) (0.08125,0.00172) (0.08750,0.00224) (0.09375,0.00284) (0.10000,0.00353) (0.10625,0.00431) (0.11250,0.00517) (0.11875,0.00611) (0.12500,0.00712) (0.13125,0.00819) (0.13750,0.00930) (0.14375,0.01043) (0.15000,0.01156) (0.15625,0.01268) (0.16250,0.01377) (0.16875,0.01478) (0.17500,0.01571) (0.18125,0.01652) (0.18750,0.01719) (0.19375,0.01769) (0.20000,0.01800) (0.20625,0.01810) (0.21250,0.01796) (0.21875,0.01757) (0.22500,0.01691) (0.23125,0.01597) (0.23750,0.01474) (0.24375,0.01321) (0.25000,0.01138) (0.25625,0.00926) (0.26250,0.00686) (0.26875,0.00417) (0.27500,0.00122) (0.28125,0.00197) (0.28750,0.00539) (0.29375,0.00901) (0.30000,0.01280) (0.30625,0.01673) (0.31250,0.02078) (0.31875,0.02489) (0.32500,0.02906) (0.33125,0.03322) (0.33750,0.03740) (0.34375,0.04168) (0.35000,0.04607) (0.35625,0.05054) (0.36250,0.05509) (0.36875,0.05970) (0.37500,0.06434) (0.38125,0.06898) (0.38750,0.07362) (0.39375,0.07820) (0.40000,0.08273) (0.40625,0.08715) (0.41250,0.09145) (0.41875,0.09560) (0.42500,0.09957) (0.43125,0.10333) (0.43750,0.10686) (0.44375,0.11014) (0.45000,0.11313) (0.45625,0.11583) (0.46250,0.11821) (0.46875,0.12025) (0.47500,0.12195) (0.48125,0.12327) (0.48750,0.12423) (0.49375,0.12481) (0.50000,0.12500) (0.50625,0.12481) (0.51250,0.12423) (0.51875,0.12327) (0.52500,0.12195) (0.53125,0.12025) (0.53750,0.11821) (0.54375,0.11583) (0.55000,0.11313) (0.55625,0.11014) (0.56250,0.10686) (0.56875,0.10333) (0.57500,0.09957) (0.58125,0.09560) (0.58750,0.09145) (0.59375,0.08715) (0.60000,0.08273) (0.60625,0.07820) (0.61250,0.07362) (0.61875,0.06898) (0.62500,0.06434) (0.63125,0.05970) (0.63750,0.05509) (0.64375,0.05054) (0.65000,0.04607) (0.65625,0.04168) (0.66250,0.03740) (0.66875,0.03322) (0.67500,0.02906) (0.68125,0.02489) (0.68750,0.02078) (0.69375,0.01673) (0.70000,0.01280) (0.70625,0.00901) (0.71250,0.00539) (0.71875,0.00197) (0.72500,0.00122) (0.73125,0.00417) (0.73750,0.00686) (0.74375,0.00926) (0.75000,0.01138) (0.75625,0.01321) (0.76250,0.01474) (0.76875,0.01597) (0.77500,0.01691) (0.78125,0.01757) (0.78750,0.01796) (0.79375,0.01810) (0.80000,0.01800) (0.80625,0.01769) (0.81250,0.01719) (0.81875,0.01652) (0.82500,0.01571) (0.83125,0.01478) (0.83750,0.01377) (0.84375,0.01268) (0.85000,0.01156) (0.85625,0.01043) (0.86250,0.00930) (0.86875,0.00819) (0.87500,0.00712) (0.88125,0.00611) (0.88750,0.00517) (0.89375,0.00431) (0.90000,0.00353) (0.90625,0.00284) (0.91250,0.00224) (0.91875,0.00172) (0.92500,0.00129) (0.93125,0.00094) (0.93750,0.00066) (0.94375,0.00044) (0.95000,0.00028) (0.95625,0.00017) (0.96250,0.00009) (0.96875,0.00005) (0.97500,0.00002) (0.98125,0.00001) (0.98750,0.00000) (0.99375,0.00000) (1.00000,0.00000)};
+\node[jade] at (.13,.22) {arbitrary input};
+\node[rust] at (.13,.16) {product, joint};
+\node[ink] at (.13,.105) {product, separate};
+\end{tikzpicture}
+\end{center}
+\pg{21\quad A rectangle identity for the purity}
+Use the product input along $+X$. Let $\Psi_T(s,w)$ be the final wave amplitude in the computational basis of the active spins and block. Write $F_T(s,w)=\sum_{ij}s_i T_{ij} w_j$. The purity is
+\[
+ \begin{aligned}
+ \tr\rho_{\A}^2&=\sum_{s,s',w,w'}
+       \Psi_T(s,w)\overline{\Psi_T(s',w)}\Psi_T(s',w')
+                         \overline{\Psi_T(s,w')}\\
+   &=\E\exp\!\left(\iii\tau\,(s-s')^{\mathsf T}T(w-w')\right).
+ \end{aligned}
+\]
+All four sign vectors in the expectation are independent uniform. In the first line the active and block energies cancel on the four corners. The remaining phase is the mixed difference of $F_T$ on a rectangle. This connects the observed purity to the original rectangle construction.
+
+Suppose the common columns are constant and $c\ge1$. In the difference of purities only complementary entries can contribute. Their squared moduli give
+\[
+ \boxed{\dd\tr\rho_{\A}^2
+   = 2^{-h}(-1)^a (P_+^{2d}-P_-^{2d})\,
+                  \E\sin^h(2\tau S_{2c}).}              \tag{15}
+\]
+Indeed the remaining character average is $2^{-h}\sum_s\chi(s)W_s^2=\E(\iii\sin(2\tau S_{2c}))^h$, using two independent copies of the common-column signs.
+
+For four rows and one packet with one common column (15) reads
+\[
+       \dd\tr\rho_{\A}^2
+         =\frac{(y^4-x^{16})\sin^4(4\tau)}{32}
+         =-8192\tau^8+O(\tau^{10}).
+\]
+At $\pi/8$ the change is $1/32$ with opposite sign to its initial change. The four-spin state already differs to fourth order. With no common columns the purity difference is identically zero although the two channels can still differ.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small]
+\draw[ink,thick] (0,0) rectangle (5,2.05);
+\foreach \x/\y/\lab in {0/2.05/{F_T(s,w)},5/0/{F_T(s',w')}}{
+   \node[rounded corners,draw=jade,fill=pale,inner sep=6pt,text=jade] at (\x,\y) {$+\lab$};}
+\foreach \x/\y/\lab in {5/2.05/{F_T(s',w)},0/0/{F_T(s,w')}}{
+   \node[rounded corners,draw=ink,fill=white,inner sep=6pt,text=ink] at (\x,\y) {$-\lab$};}
+\node[dimc] at (2.5,1.025) {mixed difference};
+\end{tikzpicture}
+\end{center}
+\pg{22\quad The reduced spectrum at $\pi/8$}
+Assume $c\ge1$ odd. Drop the same known diagonal active unitary from both outputs. Group the $M=2^{h-1}$ sign vectors with $j_s=\sum_i s_i/2$ even in $G$, and the other $M$ in $O$. Put $\alpha=2^{-N/2}$. The Schur matrices in (8), also equal to $2^h$ times the respective reduced states for all $+X$, are
+\[
+     K_+=\begin{pmatrix}I+C&B\\B^{\mathsf T}&I\end{pmatrix},
+       \qquad K_-=\begin{pmatrix}I&B\\B^{\mathsf T}&I\end{pmatrix}.
+\]
+Here $C_{s,-s}=(-1)^{j_s/2}$ on $G$, zero elsewhere in its block. For $s\in G,t\in O$,
+\[
+                     B_{st}=\alpha\sqrt2\cos((j_s-j_t)\pi/4).
+\]
+For a proper, nonempty even set of differing sites the projected packet contains a zero cosine. For an odd set all magnitudes are $1/\sqrt2$, and opposite restricted columns pair their signs. The odd number of common columns supplies the displayed sign. The complementary entries follow from (9) and the packet values separately.
+
+\hd{Two singular values}
+On $G$ the vectors $\cos(\pi j_s/4)$ and $\sin(\pi j_s/4)$ have disjoint supports of sizes
+\[
+          L_\pm=M/2\pm 2^{a-1}.
+\]
+Their difference of squared norms is $\Real((1+\iii)^h\ex^{-\iii a\pi/2})$, equal to $2^a$ by the binomial theorem. On $O$ the two vectors are orthogonal by reflection and each has squared norm $M/2$. Thus $CB=B$, and the singular values of $B$ are
+\[
+                 \sigma_\pm=\alpha\sqrt{ML_\pm},\qquad
+                 \sigma_\pm^2\le3/32 .
+\]
+For $h=4$ the larger bound follows from $M=8,N\ge9,L_+=6$. For $h\ge6$ use $M^2/2^{M+1}$.
+\pg{23\quad More entanglement despite equal proper marginals}
+The reflection $C$ is an involution with no fixed points, so its two eigenspaces have dimension $M/2$. The columns of $B$ lie in the positive eigenspace. In a singular vector basis there are two coupled blocks, with the upper-left diagonal entry $2$ for $K_+$ and $1$ for $K_-$. The other diagonal entry is $1$. This gives the complete lists before division by $2^h$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Matrix & For each $\sigma\in\{\sigma_+,\sigma_-\}$ & Remaining eigenvalues (multiplicity)\\
+\midrule
+$K_+$ & $(3\pm\sqrt{1+4\sigma^2})/2$
+      & $0\ (M/2),\,2\ (M/2-2),\,1\ (M-2)$\\
+$K_-$ & $1\pm\sigma$ & $1\ (2M-4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the ranks are $3M/2$ and $2M$. For the thirteen-spin example $\sigma_\pm^2$ are $3/32$ and $1/32$, and the purities are
+\[
+                      97/1024,\qquad 65/1024.
+\]
+
+\hd{Ordering the entanglement entropies}
+Pair each coupled block of $K_+$ with an unused zero and its counterpart of $K_-$ with a one. The first triple majorizes the second. They have sum three, the first maximum exceeds two, and its minimum is zero. The residual pairs $(2,0)$ majorize $(1,1)$, leaving identical ones. Hence the normalized positive-packet spectrum strictly majorizes the negative-packet spectrum. Equivalently, for any strictly concave entropy sum the negative packet gives the larger entropy.
+
+For the pure joint input and unitary flow, the active entropy is the entanglement entropy with the block. As $h$ grows, the von Neumann entropy difference $S(\rho_-)-S(\rho_+)$ tends to half a bit. In base two use $S=h-2^{-h}\sum\lambda\log_2\lambda$ for the displayed unscaled eigenvalues. Only the $M/2-2$ copies of two contribute in the limit.
+\pg{24\quad Repeating the experiment with a fresh block}
+At $\tau=\pi/8$ with odd $c\ge1$, one can choose new inputs adaptively and keep a quantum memory. The block is freshly prepared and discarded at each call. The table is fixed but unknown, with equal prior probabilities. Then for $m\ge1$ calls,
+\[
+                  \boxed{p_{\rm success}=1-2^{-m-1}.}     \tag{16}
+\]
+In particular the entangled active inputs of page 14 already attain the adaptive optimum without entanglement between trials.
+
+\hd{Proof by splitting off a common channel}
+Put $P=(I+C)/2$ on $G$. Consider the matrix
+\[
+           K_0=\begin{pmatrix}P&B\\B^{\mathsf T}&I/2\end{pmatrix}.
+\]
+Its diagonal is $1/2$. It is positive semidefinite by $PB=B$ and $2BB^{\mathsf T}\le P$, which follows from page 22. Also $K_+-K_0=\diag(P,I/2)$ and $K_--K_0=\diag(I-P,I/2)$ are positive semidefinite with the same diagonal.
+
+Any positive semidefinite matrix with unit diagonal defines a channel by entrywise multiplication. Indeed a Gram factorization gives diagonal Kraus operators with $\sum K_i^\dagger K_i=I$. Thus both channels contain, with probability $1/2$, exactly the same channel defined by $2K_0$. The known active diagonal unitary can be restored in every branch.
+
+Even with adaptive operations, the history in which all $m$ calls use this common component occurs with probability $2^{-m}$ and gives identical output states. The error there is at least half. Conversely, on the balanced pair of page 14 the positive table always returns the original superposition. The negative table gives the equal mixture of the pair. Test each trial in the two opposite superpositions and guess positive exactly when every trial returns the original one. This has error $2^{-m-1}$.
+
+This argument concerns a specified interaction time and fresh block states. A coherent sequence reusing a single block has a different channel.
+\pg{25\quad Precision in the interaction time}
+A fixed optimal success probability does not guarantee a wide interval of useful times. Let $A=d h2^{h-4}$ as on page 18. With $c\ge1$ fixed, take
+\[
+              \tau=\frac{\pi}{8}+\frac{y}{4\sqrt A}
+\]
+for bounded real $y$ and let $d2^h$ tend to infinity. Then uniformly on compact $y$ intervals,
+\[
+  D_{\rm all}\longrightarrow \tfrac12\ex^{-y^2},\qquad
+  D_{\rm prod},D_{\rm loc}\longrightarrow \tfrac14\ex^{-y^2}.    \tag{17}
+\]
+Indeed $h/\sqrt A\to0$. Expanding the even packet gives $d\log P_{\rm e}=-y^2+O(h^2/A)$, while the odd packet is bounded by $\sin^2(y/\sqrt A)$ using the opposite factors with $|j|=1$. The average $|W_s|$ tends uniformly to $1/2$ by splitting the two parities. The axes of page 15 at the central time give the same limit for the local measurement, by the finite support of $S_c$. Use (11) and (12).
+
+\hd{What a small Hamiltonian error costs}
+Suppose each dimensionless Hamiltonian differs by an operator of norm at most $\epsilon$ from its intended value. Integrating the derivative of the product of the two propagators gives operator norm error at most $|\tau|\epsilon$. For a fixed pure input, trace distance of the two output states is bounded by their vector norm difference. Purification and partial trace give the same estimate for mixed inputs and restricted readout.
+
+A fixed protocol's average success thus changes by at most $|\tau|\epsilon$, also an upper bound on the change of the optimum when the estimate is uniform over inputs. For omitted fields one may take $\epsilon=h|u|+N|v|$. This worst-case estimate can be weak. Neither this bound nor (17) accounts for experimental preparation and sampling costs.
+\pg{26\quad Independent checks and reproducibility}
+Run the following in the directory holding this source. The two scripts use integer and rational operations in the Python standard library.
+\begin{verbatim}
+python -B coherence.py
+python -B onset.py
+\end{verbatim}
+\hd{Full thirteen-spin dynamics}
+The first script computes each diagonal energy from the 78 bonds in the graph. For all 256 ordered pairs of active strings it groups the 512 block strings by their energy differences. This gives integer Laurent polynomials for the density entries. Exactly 240 agree at every time. The 16 differing ones are checked against the cosine products as formal polynomials. The order-four coefficient is checked separately.
+
+At $\pi/8$ the difference of two energies is a multiple of four. Its phase is in $\{1,-1,\iii,-\iii\}$. The script computes the real and imaginary integer matrices for $8192\rho$, then compares all sixteen Newton power sums with page 23. This checks the full spectrum, including zeros. Finally it uses 260 rational bisections with the uniqueness proof of page 19 to enclose the optimizer and the success probability of page 20.
+
+\hd{With a transverse field}
+The second script applies powers of (2) to the uniform input on all 8192 states. It groups equivalent active entries using row permutations and checks the Pauli support orders and first coefficients. Each order through eight is polynomial of degree at most eight in $g=u=v$, so tests at $0,\ldots,8$ suffice for these identities. In addition to page 1 it finds the three-site coefficient $-12032g/15$ for $XYY$.
+
+The same script separately takes a single column and sums its highest character against the Taylor coefficients. For proper supports the proof on pages 6--8 forces this column at leading order. The program checks 189 such coefficients across even $h=4,\ldots,16$ and $(u,v)=(0,1),(1,1),(2,3)$. This last test checks the single-column part. It does not evolve a full packet of $2^{15}$ spins.
+\pg{27\quad Context, assumptions and sources}
+\hd{What is supplied by the signed graph}
+Proper row agreement leaves a single Walsh character. Equation (1) fixes its scale by the first different negative-cycle count. Equations (3)--(7) give the earliest active observations at positive block field. At zero field the same character restricts the channel difference to complementary coherences. These statements concern this family of sign tables. They do not assert that the list of negative-cycle counts reconstructs an arbitrary signed graph.
+
+\hd{Related methods}
+\reference{https://arxiv.org/abs/quant-ph/0508184}{F. M. Cucchietti, J. P. Paz and W. H. Zurek. Decoherence from spin environments. Product formulas for coherence in spin baths.}
+\reference{https://arxiv.org/abs/1306.0172}{M. Foss-Feig, K. R. A. Hazzard, J. J. Bollinger, A. M. Rey and C. W. Clark. Dynamical quantum correlations of Ising models on an arbitrary lattice and their resilience to decoherence. Exact dynamics without a transverse field.}
+\reference{https://cs.uwaterloo.ca/~watrous/TQI/}{J. Watrous. The Theory of Quantum Information, Chapter 3. Trace distance, measurement and channel discrimination.}
+\reference{https://arxiv.org/abs/0707.4428}{S. N. Walck and D. W. Lyons. Only n-Qubit Greenberger--Horne--Zeilinger States Are Undetermined by their Reduced Density Matrices. A related problem for pure states. The active outputs here are generally mixed.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/soliton.pdf}{Y. Shibahara and AI. Signed cycles and the tunnelling coefficient. The sign-table construction and the weak-field normalization.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/hamilton/path_lifts.tex}{Y. Shibahara and AI. Earlier rectangle calculation for the purity of a diagonal phase state.}
+
+\medskip
+{\sffamily\small\color{dimc}The original proposal to study the signed graphs through orthogonality, a chosen basis and physics is due to Yuta Shibahara. This draft was developed jointly by Yuta Shibahara and AI. Unrefereed. No proof-assistant or experimental verification.}
+\end{document}

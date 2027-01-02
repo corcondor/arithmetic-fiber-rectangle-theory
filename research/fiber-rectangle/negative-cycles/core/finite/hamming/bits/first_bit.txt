@@ -1,0 +1,8 @@
+b 9 branch 1 {'reference': 305, 'r': 1329, 'depths': (3826176, 5923328), 'minimum_indices': (680448, 1729024), 'normalized_valuations': (0, 10)}
+matched word 305 v(h2) 12
+b 9 branch 3 {'reference': 1231, 'r': 207, 'depths': (3251712, 5348864), 'minimum_indices': (105984, 1154560), 'normalized_valuations': (0, 10)}
+matched word 1231 v(h2) 11
+b 10 branch 1 {'reference': 2097, 'r': 49, 'depths': (12633088, 21021696), 'minimum_indices': (50176, 4244480), 'normalized_valuations': (0, 11)}
+matched word 2097 v(h2) 12
+b 10 branch 3 {'reference': 975, 'r': 3023, 'depths': (15678464, 24067072), 'minimum_indices': (3095552, 7289856), 'normalized_valuations': (0, 11)}
+matched word 975 v(h2) 14

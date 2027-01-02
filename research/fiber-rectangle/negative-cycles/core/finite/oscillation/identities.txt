@@ -1,0 +1,4 @@
+P in u and cubic pole identity: exact
+Conjugated operator: exact
+Second Puiseux coefficient recurrence and particular solution: exact
+Map to V^2=X^3+X and pullback of differential: exact

@@ -1,0 +1,11 @@
+odd 5 tested pairs 30 edge swaps 300 triangle flips 300
+odd 7 tested pairs 30 edge swaps 630 triangle flips 1050
+odd 9 tested pairs 30 edge swaps 1080 triangle flips 2520
+odd 11 tested pairs 30 edge swaps 1650 triangle flips 4950
+odd 13 tested pairs 30 edge swaps 2340 triangle flips 8580
+even 6 tested pairs 1000 Q_D(p_i)=0 for all i 46
+even 8 tested pairs 1000 Q_D(p_i)=0 for all i 12
+even 10 tested pairs 1000 Q_D(p_i)=0 for all i 1
+even 12 tested pairs 1000 Q_D(p_i)=0 for all i 0
+even 14 tested pairs 1000 Q_D(p_i)=0 for all i 0
+PASS

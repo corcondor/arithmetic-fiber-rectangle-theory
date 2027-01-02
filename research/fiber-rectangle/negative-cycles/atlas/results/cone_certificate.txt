@@ -1,0 +1,5 @@
+Near-uniform bottom: 8 residues OK
+Other lower bounds: 21 orthants, 24930 positive coefficients, no negative ones
+Projection, signs, pure upper bounds: 12 residues, 48 pure families OK
+Exact small cases 4..10 OK
+Relaxed upper bounds for n>=11: 3024 base grids OK

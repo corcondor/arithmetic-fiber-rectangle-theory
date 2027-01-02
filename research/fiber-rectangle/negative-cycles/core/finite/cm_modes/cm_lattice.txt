@@ -1,0 +1,15 @@
+Niebur, coordinate and small prime identities through 128
+Degree bounds for weights p-1 through p=1999 OK
+Finite integrality test for 288, 576, 800, 1600 OK
+Three points: denominator 3225600 accepted, multiples by 2,3,5,7 rejected
+Three-point direction, n=2..8 210 1049440 5711279175 33034638419328 198992115490169890 1232902625121208981440 7797869514298632884610600
+First prefix with gcd one 7
+m, y, c1, c2, c3, c4, leading shape when y>0
+-167 16814 1 0 5623855041 31878238388662 1201/25600
+-1 99 1 1 33153121 187706749231 99/358400
+1 2 1 7308 2310721 4618106074 1/179200
+3 1 1 21335 5050401 4290396517 1/358400
+5 0 1 35362 7790081 3962686960 square
+5 3 1 35572 8839521 9673966135 3/358400
+4016 spectra checked through 144 and 210/210 second count residues
+All lattice checks passed.

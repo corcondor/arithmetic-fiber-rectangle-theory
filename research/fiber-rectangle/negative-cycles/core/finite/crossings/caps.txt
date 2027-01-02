@@ -1,0 +1,16 @@
+n tours edge tests
+sample 6 6 12
+sample 11 20 27
+sample 14 48 36
+sample 17 112 45
+sample 13 28 33
+sample 14 44 36
+ring 8 8 18
+ring 11 20 27
+ring 14 48 36
+ring 17 112 45
+ring 20 256 54
+ring 23 576 63
+ring 26 1280 72
+ring 29 2816 81
+PASS: integral spans and all ten local prescriptions

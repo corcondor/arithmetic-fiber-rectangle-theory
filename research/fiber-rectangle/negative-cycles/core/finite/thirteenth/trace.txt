@@ -1,0 +1,14 @@
+r, 4(K+1), d, L_r, strict absolute-error exponents at n=224,256
+5 68 5 35500032 411 486
+6 108 9 4090576896 346 417
+7 152 12 -37650421776384 273 340
+8 208 17 -187894830012825600 200 265
+9 268 22 -934900909442334720000 112 173
+10 340 28 -5406335728185456501719040 28 86
+All Fourier coefficients from -d to 256 and sampled prime-power tests OK
+s=0 direct Hecke comparisons 212
+p, m, first five discrepancies, transformed first five when first two vanish
+3 1 [0, 0, 0, 0, 0] [0, 0, 0, 0, 0]
+5 3 [0, 0, 0, 0, 0] [0, 0, 0, 0, 0]
+7 1 [0, 0, 0, 0, 0] [0, 0, 0, 0, 0]
+13 5 [0, 0, 5, 3, 10] [0, 0, 5, 1, 8]

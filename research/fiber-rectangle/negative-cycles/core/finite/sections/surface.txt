@@ -1,0 +1,9 @@
+p 11 degrees 7 12 R exponent 1 least i-j -1 initial Y-1
+p 13 degrees 15 27 R exponent 1 least i-j -11 initial Y-1
+p 17 degrees 23 35 R exponent 1 least i-j -11 initial Y-1
+p 19 degrees 31 58 R exponent 1 least i-j -29 initial Y-1
+p 23 degrees 43 70 R exponent 1 least i-j -29 initial Y-1
+p 29 degrees 70 117 R exponent 1 least i-j -55 initial Y-1
+p 31 degrees 82 156 R exponent 1 least i-j -89 initial Y-1
+p 41 degrees 141 247 R exponent 1 least i-j -131 initial Y-1
+p 43 degrees 157 302 R exponent 1 least i-j -181 initial Y-1

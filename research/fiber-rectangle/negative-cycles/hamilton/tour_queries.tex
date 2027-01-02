@@ -1,0 +1,494 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Reading Hamilton signs}
+\newcommand{\longtitle}{How many tour phases suffice?}
+\hypersetup{pdftitle={Hamilton sign queries, Fourier support, and regular completions},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{19.5}{24}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+\newcommand{\ET}{\mathcal E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\oo}{\mathsf O}
+\newcommand{\sq}{\mathbin{\triangle}}
+\newcommand{\af}{Q_{\rm aff}}
+\newcommand{\qp}{Q_{\rm ph}}
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+
+
+\begin{document}
+\intro{A phase query multiplies each Hamilton cycle by its unknown sign. The exact cost of deciding whether both signs occur is a sumset radius. For dense regular graphs the degree and a pair of separated odd cycles determine this cost.}
+
+\hd{1. Main results}
+Let $G$ be a known finite simple graph of order $n$ with $m$ edges and at least one undirected Hamilton cycle, called a \emph{tour}. The input is a hidden signing. We ask the sign question of Zaslavsky [1, Section 6] on this fixed host. One coherent call applies
+\[
+                  \oo_f|T\rangle=(-1)^{|f\cap T|}|T\rangle ,
+\]
+where $f$ is the set of negative edges and $T$ runs over the tours. Write $\qp(G)$ for the minimum number of such calls for a decision with zero error. Computation independent of $f$ is free in this model.
+
+\begin{theorem}\label{dense}
+For each fixed $\epsilon>0$ and all sufficiently large $n$, every $d$-regular $G$ with $d\ge(1/2+\epsilon)n$ satisfies
+\[
+ \boxed{\qp(G)=\left\lceil d/2\right\rceil+
+ \ind_{\{d\ {\rm even\ and\ two\ separated\ odd\ cycles\ exist}\}} .}
+\]
+Two cycles are separated if they are vertex-disjoint and no edge joins their vertex sets. In particular $\qp(K_n)=\lfloor n/2\rfloor$ for all sufficiently large $n$.
+\end{theorem}
+
+The proof uses a Hamilton decomposition theorem for robust multigraphs [2]. We give no numerical threshold. For every $n\ge6$ a different construction gives a short explicit procedure on $K_n$ using ordinary Walsh transforms. Within the restricted model of Section 10 its exact cost is $n-1$ for even $n$ and $n-2$ for odd $n$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Host & Single signs & Affine Walsh calls & General phase calls\\
+\midrule
+$K_8$ &20&7&4\\
+$K_{20}$&170&19&$10$ to $19$\\
+$K_{21}$&190&19&$10$ to $19$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each column counts exact decisions. The first uses deterministic queries of individual absolute signs. The last two use coherent phases. None of these numbers counts edge queries or physical gates. Sections 2--9 prove the first theorem and give finite checks. Sections 10--15 construct and analyze the restricted procedure. Sections 16--18 give background, checks and sources.
+
+\pg{2. The observed Fourier frequencies}
+Write edge sets as vectors over $\ff$ and let $\chi_L(f)=(-1)^{|L\cap f|}$. Let $\hh$ be the set of tours, $h=|\hh|$ and $b_n(f)$ the number of negative tours. Our starting observable is
+\[
+     F(f)=h-2b_n(f)=\sum_{T\in\hh}\chi_T(f).
+\]
+It can be read from a single formal energy branch. Let $S_f$ be the signed adjacency matrix, $X=\operatorname{diag}(x_1,\ldots,x_n)$ and $E_v$ the eigenvalue issuing from 1 of $|v\rangle\langle v|+gX^{1/2}S_fX^{1/2}$. Then
+\[
+                F(f)=\tfrac12[g^n x_1\cdots x_n]E_v.
+\]
+Indeed the Schur complement at $v$ expands in first returns. Each contains $x_v$, so feedback of the shift $E_v-1$ repeats $x_v$. The squarefree term records one visit to every vertex and counts the two orientations. See [3, Section 2]. A triangle first appears at order three in $g$. The power $t$ below counts factors of the extracted coefficient, a separate index.
+
+\smh{An anchor removes the common phase.}
+Choose any $T_0\in\hh$, and put
+\[
+  \A=\{T+T_0:T\in\hh\},\qquad
+  \D=\langle\A\rangle,\quad a=\dim\D,\qquad
+  P(f)=\chi_{T_0}(f)F(f).
+\]
+Write $t\A$ for sums of exactly $t$ members with repetition, including $0\A=\{0\}$. As $0\in\A$, the sets increase. For every $L$ character orthogonality gives
+\[
+  2^{-m}\sum_f\chi_L(f)P(f)^t
+   =\#\{(U_1,\ldots,U_t)\in\A^t:\ \textstyle\sum U_i=L\}.
+\]
+Thus no observed frequency cancels. The support of the unanchored power $F^t$ is the translate $tT_0+t\A$, where $tT_0$ uses parity. At power two one obtains all pair differences.
+
+All tours have a common sign exactly on $\K=\D^\perp$. For independent fair signs this event has probability $2^{-a}$. Recovering the relative phases amounts to recovering the linear functional $L\mapsto\langle f,L\rangle$ on $\D$. At a single fixed signing the scalar $F(f)$ does not give these Fourier coefficients.
+
+\pg{3. Exact decision costs as much as identification}
+\begin{theorem}\label{radius}
+For every host with a tour, the exact phase-query cost of deciding whether all tour signs coincide equals that of learning all their relative signs. Both are
+\[
+       \rho=\min\{t:t\A=\D\}.
+\]
+The first full support of $P^t$ occurs at this same power.
+\end{theorem}
+
+\smh{Necessity.}
+A call may be multiplied by the global phase $\chi_{T_0}(f)$. Thus the query eigenvalues are the characters indexed by $\A$. With pure initial state, induction on the number of calls shows that every final amplitude is a linear combination of characters from $t\A$. Input-independent unitaries only take linear combinations. A query adds one index. Intermediate measurements can be recorded coherently and shorter branches padded by querying $T_0$.
+
+Restrict inputs to a linear complement $W$ of $\K$ in $\ff^m$. Characters from $\D$ restrict to all characters of $W$ without repetitions. Only the input $0$ in $W$ has constant sign. For an exact decision, the final state $|\psi_0\rangle$ is orthogonal to every $|\psi_f\rangle$ for $0\ne f\in W$, because they give opposite certain outcomes. Hence
+\[
+   \langle\psi_0|\psi_f\rangle=\ind_{\{0\}}(f)
+           =2^{-a}\sum_{L\in\D}\chi_L(f)\quad(f\in W).
+\]
+The left side has support in $t\A$. Uniqueness of the Fourier expansion forces full support. This uses an amplitude, avoiding the factor of two lost by working with probabilities.
+
+\smh{Sufficiency.}
+Choose one representation of each $L\in\D$ by $t$ translated tours. Prepare a uniform superposition of the $a$ coordinates of $L$ in a fixed basis, compute the representing tours reversibly, query them and uncompute them. Up to a global phase the state is now
+\[
+                 2^{-a/2}\sum_{L\in\D}\chi_L(f)|L\rangle.
+\]
+The binary Fourier transform gives precisely the $a$ relative-sign bits. This includes $a=0$. The representations may be costly to find or store. Section 10 gives a different model with explicit compact families.
+
+\smh{Context.}
+The identification part fits the theory of symmetric group-oracle problems [4]. Here the all-equal decision already forces the full identification radius. The proof above is self-contained.
+
+\pg{4. Prescribing a frequency by prescribing edge parity}
+Fix $\epsilon>0$ throughout Sections 4--8 and let $d\ge(1/2+\epsilon)n$ be the common degree. All assertions there hold for sufficiently large $n$. A set of edges is \emph{Eulerian} when all vertex degrees in it are even. It may be disconnected. Put
+\[
+  \ET_t=\{L\subseteq E(G):L\text{ is Eulerian},\ |L|\equiv tn\bmod 2\}.
+\]
+Every sum of $t$ tours belongs to $\ET_t$. Also $\ET_t=tT_0+\ET_0$.
+
+\begin{lemma}\label{lift}
+Let $L\in\ET_t$, $s=2t=d+b$. A sum of $t$ tours equal to $L$ exists in each of the following cases.
+\begin{enumerate}
+\item $d$ is even, $b=0$, and $G$ has no two separated odd cycles.
+\item $d$ is odd and $b=1$.
+\item $d$ is even and $b=2$.
+\end{enumerate}
+\end{lemma}
+
+\smh{Why this suffices for the upper bound.}
+Any one of these conclusions for every $L\in\ET_t$ gives $t\A=\ET_0$. Thus $\D=\ET_0$ without using the prior classification. This also recovers $a=m-n$, since the cycle space has dimension $m-n+1$ and $G$ has a triangle. The annihilator consists of cuts and their all-ones translate. These are the balanced and antibalanced signings. Consequently, with independent fair edges the exact probability of both signs is $1-2^{-(m-n)}$.
+
+\smh{A multigraph with the required parity.}
+To realize $L$, we will form an $s$-regular loopless multigraph
+\[
+                         M=L+2X
+\]
+supported on $G$. Here addition counts copies over the integers, and $X$ may repeat edges. The target degrees of $X$ are $(d+b-\deg_L(v))/2$. If $M$ decomposes into Hamilton cycles, reducing their multiplicities modulo two gives exactly $L$.
+
+The difficulty is to hit all these degrees without losing expansion. We choose the two matchings of a rectangle with equal probability. Each choice gives the same degrees and preserves the target parity in $M$. The remaining graph is sparse enough for a separate parity correction.
+
+\pg{5. Independent choices on rectangles}
+In $B=E(G)\setminus L$, greedily remove the four edges of a square as long as one exists. A square need not be induced. Call the remainder $R_0$. Since any two vertices in $R_0$ have at most one common neighbour,
+\[
+           \sum_x\binom{\deg_{R_0}(x)}2\le\binom n2 .
+\]
+Cauchy--Schwarz gives $|R_0|=O(n^{3/2})$ uniformly over the prescribed $L$. Every degree in $R_0$ has the parity of $d$.
+
+For each removed square choose one of its two perfect matchings independently and fairly. Put it in $X$. This gives each vertex half its degree in the packed squares. Flipping a choice changes $X$ by one rectangle difference and leaves every degree unchanged. In the multiplicity matrix of $M$, one matching receives two copies and the other receives none.
+
+\begin{center}
+\begin{tikzpicture}[thick]
+\foreach \x in {0,5.7}{
+\draw[dimc,dashed] (\x,0) rectangle ++(3.2,1.55);
+}
+\draw[jade,very thick] (0,0)--(3.2,0) (0,1.55)--(3.2,1.55);
+\draw[jade,very thick] (5.7,0)--(5.7,1.55) (8.9,0)--(8.9,1.55);
+\foreach \x in {0,3.2,5.7,8.9}{\foreach \y in {0,1.55}{\fill[ink] (\x,\y) circle(2.5pt);}}
+\node[dimc] at (4.45,.78) {or};
+\node[dimc,font=\small] at (1.6,-.6) {probability $1/2$};
+\node[dimc,font=\small] at (7.3,-.6) {probability $1/2$};
+\end{tikzpicture}
+\end{center}
+
+\smh{Auxiliary edges for the remaining degrees.}
+Add to $R_0$ a $b$-regular multiset $J$ of edges of $G$, retaining any parallel copies, and write $R=R_0+J$. For $b=0$ take $J$ empty. For $b=2$ use a tour, which exists by Dirac's theorem. For $b=1$ use a perfect matching making $R$ connected, constructed in Section 6. Then all degrees of $R$ are even and
+\[
+       |R|=tn-|L|-4\,(\text{number of squares})
+\]
+is even. We need to contribute exactly $\deg_R(v)/2$ more edges at each vertex of $X$. Connectivity when $b>0$ guarantees just one Euler circuit. For $b=0$, connected components with odd numbers of edges require care.
+
+\pg{6. The residual parity correction}
+\smh{A matching that connects the components when $b=1$.}
+Now $d$ is odd, $n$ is even, and every degree of $R_0$ is odd. Its components therefore all have even order. Inside each component pair up its vertices arbitrarily. These $N=n/2$ pairs are auxiliary and need not be edges. Orient the pairs independently and fairly, writing $(x_i,y_i)$. On the $N$ indices put an arc $i\to j$ when $i\ne j$ and $y_i x_j\in G$.
+
+Conditional on the orientation of pair $i$, the outdegree of $i$ is a sum of independent indicators with mean at least $(d-1)/2$. Only a possible neighbour inside its own pair was discarded. The same estimate holds for the indegree. Both means are at least $N/2+\epsilon N-1/2$. Hoeffding's inequality and a union bound over $2N$ degrees give an orientation with every semidegree at least $N/2$. Ghouila-Houri's theorem [5] gives a directed Hamilton cycle. Use the corresponding $y_i x_j$ as $J$. The auxiliary pairs together with $J$ form one spanning cycle. Replacing auxiliary pairs by paths in their respective components proves connectivity of $R_0+J$.
+
+\smh{Halving an Euler circuit.}
+In each component with an even number of edges, take alternate edges of an Euler circuit. They give precisely half the incident copies at every vertex. Isolated vertices require no action.
+
+An odd-edge component can occur only when $b=0$. Each such component contains an odd cycle, since a closed odd walk contains one. Pair the odd-edge components arbitrarily. For each pair choose an edge of $G$ between the two chosen odd cycles, possible by the hypothesis of case 1. In each component start its Euler circuit at the corresponding endpoint. Take the even-numbered edges, starting the numbering at one. This leaves a deficit of one at the start vertex only. Adding the joining edge to $X$ fills both deficits.
+
+\smh{Checking multiplicities.}
+The degrees in $L+2X$ are now exactly $d+b$. If $b>0$, the chosen edges of $X$ are a submultiset of $B+J$, with $B,J$ simple and $B$ disjoint from $L$. If $b=0$, only the added matching of joining edges can add a second copy in $X$. Thus $M$ has multiplicity at most four in all cases. The correction never removes an edge chosen on a square.
+
+\pg{7. Why the lift has a Hamilton decomposition}
+We use Pfenninger's multigraph theorem [2, Theorem 4]. For fixed multiplicity bound and fixed positive linear lower bound on the even regular degree, it suffices, at sufficiently large order, that the underlying simple graph be a robust $(\nu,\tau)$-expander. Choose $\tau$ sufficiently small for multiplicity four and degree at least $n/3$, then choose $\nu$ sufficiently small for $\tau,\epsilon$, in particular $\nu<\epsilon\tau/100$. Take $n$ sufficiently large after these choices.
+
+Let $U$ be the simple subgraph consisting only of $L$ and the selected square matchings. Write $e_H(S,T)$ for the number of ordered adjacent pairs from $S$ to $T$ in a graph $H$, allowing overlap. For every $S,T$,
+\[
+    \mathbb E\,e_U(S,T)\ge
+    \tfrac12\bigl(e_G(S,T)-e_{R_0}(S,T)\bigr).
+\]
+Each independent summand from a square takes values between 0 and 4. There are at most $n^2/8$ squares. For any fixed $\eta>0$, Hoeffding's inequality bounds a downward deviation by $\eta n^2$ by $\exp(-c_\eta n^2)$, or by zero if there are no random summands. There are at most $4^n$ ordered pairs $S,T$. Taking $\eta=\epsilon\tau/64$ and using Section 5, we can fix the matchings so that simultaneously
+\[
+           e_U(S,T)\ge \tfrac12 e_G(S,T)-\epsilon\tau n^2/32.
+\]
+
+For $\tau n\le |S|\le(1-\tau)n$ let $W$ be the vertices with at least $\nu n$ neighbours in $S$ in $U$. If $|W|<|S|+\nu n$, set $T=V\setminus W$. The smaller of $S,T$ has at least $\tau n/2$ vertices. The larger has at least $(1-\nu)n/2$. Each vertex of the smaller set has at least $\epsilon n/2$ neighbours in the larger set in $G$. Hence
+\[
+  e_G(S,T)\ge \epsilon\tau n^2/4,\qquad
+  e_U(S,T)>\nu n^2.
+\]
+But every vertex of $T$ has fewer than $\nu n$ neighbours in $S$ in $U$. This proves $|W|\ge |S|+\nu n$, the required robust expansion.
+
+The support of $M$ contains $U$, so it inherits the same expansion. The cited theorem decomposes $M$ into $s/2=t$ Hamilton cycles. This proves Lemma~\ref{lift}. The random choices establish existence for each prescribed frequency. There is no requirement that the same packing work for every frequency.
+
+\pg{8. Lower bounds and the separated-cycle obstruction}
+The upper bounds already give $\D=\ET_0$. Thus to exclude $t$ calls it suffices to exhibit a member of $\ET_t$ which is not a sum of $t$ tours. The anchored supports increase, so it suffices to rule out one call fewer than the proposed value.
+
+\smh{Even $d$.}
+For $t=d/2-1$ take all edges of $G$ if $n$ is even, or remove one triangle if $n$ is odd. The result has even degrees and the required edge-count parity. A vertex outside the triangle still has degree $d>2t$.
+
+If $A,B$ are separated odd cycles, let $L$ be the edge set of $G$ with the edges of these two cycles removed. Then $L\in\ET_{d/2}$. A realization by $d/2$ tours has multiplicities $L+2X$ with $X$ nonnegative. The degrees leave $X$ equal to a perfect matching on $V(A)\cup V(B)$ with no other vertices involved. Such a matching cannot join the two odd sets. This proves the additional lower bound.
+
+\smh{Odd $d$.}
+Here $n$ is even. Set $t=(d-1)/2$. To make a frequency that cannot occur, fix a vertex $v$ and write $S=N(v)$ and $W=V\setminus(S\cup\{v\})$. Delete the star of $v$. The vertices of $W$ are precisely the odd-degree vertices left. Their number $w=n-1-d$ is even.
+
+Pair them and for each pair choose a path of length at most two in $G-v$. Nonadjacent vertices have at least $2d-(n-2)$ common neighbours in $G$. Delete the symmetric difference $J$ of the paths. This is a subset of the remaining edges with odd-degree set $W$ and size at most $w$. The total incidence loss in $S$ is at most $2|J|-w\le w$. If necessary toggle a triangle avoiding $v$ to make the edge count even. Such a triangle exists by the degree bound. This costs at most six more incidences in $S$ and keeps the vertex degrees even.
+
+The resulting $L$ belongs to $\ET_t$. In any realization, all $d-1$ incidences of $v$ would have to be supplied by added copies leading into $S$. Yet the total capacity of $S$ above $L$ is at most $w+6<d-1$ for large $n$. This contradiction proves Theorem~\ref{dense}. \hfill$\square$
+
+\pg{9. Same dimension, different first powers}
+Take $n$ divisible by 12. Compare the complements of disjoint unions of $K_4$ and of $K_{3,3}$. In both cases the regular degree is $d=n-4$. In the first complement no two odd cycles can be separated, since the missing edges would contain a $K_{3,3}$. In the second complement the two triples of any one missing $K_{3,3}$ are separated triangles.
+
+For all sufficiently large such $n$, the difference rank in both cases is $a=n(n-6)/2$. Thus the probability of a common sign for independent fair bits is the same. Nevertheless the respective exact phase costs are
+\[
+                        (n-4)/2,\qquad (n-2)/2 .
+\]
+The frequency support detects a distinction lost by the dimension.
+
+\smh{A finite example not using the asymptotic theorem.}
+At $n=12$ number vertices from 0. Use consecutive blocks of four for the first complement, and consecutive blocks of six split into two consecutive triples for the second. In each host let $L$ be all edges except those on two triangles.
+\begin{center}
+\small
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+Deleted from $K_{12}$ & First triangle & Second triangle & $a$ & First $t$\\
+\midrule
+$3K_4$ & $0,4,8$ & $1,5,9$ &36&4\\
+$2K_{3,3}$ & $0,1,2$ & $3,4,5$ &36&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $t$ is the least power for which $\mathbb E_f[\chi_L(f)F(f)^t]$ is nonzero. The frequency has 42 edges, so three tours cannot suffice. In the second host the obstruction of Section 8 excludes four. The file \file{query_modes.py} gives the four and five tours explicitly, checks their edge parities and verifies 36 independent differences in each host.
+
+\begin{center}
+\begin{tikzpicture}[thick,scale=.87]
+\foreach \offset in {0,7}{
+\begin{scope}[xshift=\offset cm]
+\draw[jade] (0,0)--(1.45,0)--(.72,1.25)--cycle (3,0)--(4.45,0)--(3.72,1.25)--cycle;
+\ifnum\offset=0
+\draw[rust,dashed] (1.45,0)--(3,0);
+\fi
+\foreach \x/\y in {0/0,1.45/0,.72/1.25,3/0,4.45/0,3.72/1.25}{\fill[ink] (\x,\y) circle(2.5pt);}
+\end{scope}}
+\node[dimc,font=\small] at (2.22,-.56) {a joining edge exists};
+\node[dimc,font=\small] at (9.22,-.56) {no joining edge};
+\end{tikzpicture}
+\end{center}
+These are first powers for particular unanchored frequencies, not a computation of both unrestricted query costs at order 12.
+
+\pg{10. Reading an affine family in a single call}
+We now restrict a call to an affine family of distinct tours
+\[
+      T(x)=T_*+\sum_{j=1}^b x_j L_j,\qquad x\in\ff^b.
+\]
+The family must give a tour at every setting. The call returns the relative-sign bits on its $b$ directions by a Walsh transform. Between calls the algorithm may choose the next family as a function of earlier readouts. It receives no absolute phase. Write $\af$ for the minimum worst-case number of such calls.
+
+\smh{Why the readout is exact.}
+Prepare a uniform register of settings and compute the tour coherently. After a call and uncomputation its amplitudes are $2^{-b/2}\chi_{T_*}(f)(-1)^{x\cdot z}$, where $z_j=\langle f,L_j\rangle$. The normalized binary Fourier transform gives at $y$
+\[
+          \chi_{T_*}(f)\,2^{-b}\sum_x(-1)^{x\cdot(z+y)}
+                        =\chi_{T_*}(f)\,\delta_{y,z}.
+\]
+The global factor is unobserved. This is the Bernstein--Vazirani calculation [6]. Equivalently the restricted oracle is, up to phase, $\prod_j Z_j^{z_j}$ and Hadamard conjugation changes these $Z$ operators to $X$ operators. One reads a standard basis vector.
+
+Following the branch with all zero answers shows that the selected directions must span $\D$. Otherwise some nonconstant signing gives identical answers. Conversely any spanning list of families works. In particular adaptivity cannot improve this cost. The general phase model of Section 3 allows interference between different families.
+
+\begin{theorem}\label{affine}
+The exact number of affine Walsh calls for $K_n$ is
+\[
+ \af(K_n)=
+ \begin{cases}
+    0,2,4 & n=3,4,5,\ \text{respectively},\\
+    n-1 & n\ge6\text{ even},\\
+    n-2 & n\ge7\text{ odd}.
+ \end{cases}
+\]
+All families have polynomial-size descriptions.
+\end{theorem}
+We give both bounds. The dimension $a=n(n-3)/2$ can be obtained from the earlier sign classification [3]. Sections 12--14 also prove this dimension directly from the families.
+
+\pg{11. Limits on the number of controls}
+On an affine family each varying edge has a nonzero linear part $\lambda$ as a function of $x$. Group the edges by these linear parts. In a group colour the edges present at $x=0$ red and the others blue. The numbers of red and blue edges in each group at each vertex agree. Indeed the incident degree is the constant two, so in its real character expansion the coefficient of each nontrivial $(-1)^{\lambda(x)}$ vanishes.
+
+Each nonempty group therefore uses at least two red edges, by simplicity. The linear parts span the dual of the control space, as all settings give distinct tours. Thus $b\le\lfloor n/2\rfloor$.
+
+\smh{Even order saves one more.}
+If $n=2k$ and $b=k$, all tour edges are paired, two red edges per group, with independent controls after a change of coordinates. The two red edges in one group are disjoint by the red-blue degree condition. Toggling a pair must reverse one intervening segment of the tour. Of the two reconnections other than the original, only one yields a tour.
+
+Mark the red edges as points in cyclic order and draw a chord between paired points. Two chords cannot cross. Indeed toggling the first reverses the orientation of exactly one red edge of the second in the new tour. The fixed reconnection for the second would now produce two cycles. But a noncrossing perfect matching of cyclic points has a pair of consecutive points, as seen by taking a shortest intervening arc. Consecutive tour edges meet. This contradiction gives $b\le k-1$.
+
+\smh{Counting calls.}
+Divide $a$ by this capacity and round up. At $n=2k\ge6$ the result is $2k-1$, and at $n=2k+1\ge7$ it is $2k-1$ as well. For $K_4$ two calls are necessary. For $K_5$ a two-control family has two groups. If it has an unused red edge, the other four are paired noncrossingly and one pair must again be consecutive. Thus every red edge varies, and toggling both groups yields the complementary tour. The full edge set is a common direction of all two-control families. Modulo it, each call contributes at most one dimension, so four calls are needed. The lists in \file{tour_queries.py} attain the bounds on $K_4,K_5$. On $K_3$ there is nothing to test.
+
+\pg{12. A ladder of simultaneous switches}
+Arrange disjoint pairs of vertices as columns. Between successive columns choose either the two straight edges or the two crossed edges. Join the two vertices of each end column by a cap. The rails form two disjoint paths from the first column to the last, so every setting gives one tour. With one extra vertex, insert it into either cap, giving one more control. Every choice is affine on edge sets. A rail change toggles a rectangle, and moving the extra vertex toggles the two cap triangles together.
+
+\begin{center}
+\begin{tikzpicture}[thick]
+\draw[ink,very thick] (0,0)--(0,1.65)--(2,1.65)--(4,0)--(6,0)--(8,1.65)--(9,.825)--(8,0)--(6,1.65)--(4,1.65)--(2,0)--(0,0);
+\draw[rust,dashed] (2,0)--(4,0) (2,1.65)--(4,1.65);
+\foreach \x in {0,2,4,6,8}{\foreach \y in {0,1.65}{\fill[jade] (\x,\y) circle(2.6pt);}}
+\fill[rust] (9,.825) circle(2.8pt);
+\node[dimc,font=\small] at (3,-.56) {a rail control};
+\node[dimc,font=\small] at (8,-.56) {a movable cap};
+\end{tikzpicture}
+\end{center}
+
+Write $n=m_0+1$ in the even case and $n=m_0+2$ in the odd case, where $m_0=2l+1\ge5$. Use a ring of vertices $\zz/m_0\zz$ and extra vertex $A$ or extra vertices $A,B$. We construct $m_0$ calls.
+
+\smh{The first $m_0-1$ calls.}
+For each $r\ne0$ take the consecutive columns
+\[
+          (r,A),\ (r-1,r+1),\ (r-2,r+2),\ldots,(r-l,r+l).
+\]
+At odd order $B$ is the movable cap vertex. If $3\mid m_0$ and the order is odd, exchange $A,B$ just for $r=-1$. The ring columns are unchanged.
+
+\smh{The last call.}
+Choose a shift $s$ and a permutation $w_0,\ldots,w_{l-1}$ of $0,\ldots,l-1$ whose adjacent absolute differences run through $1,\ldots,l-1$ once each. Take $(s,A)$ followed by
+\[
+          (s+2w_i+1,\ s+2w_i+2),\quad 0\le i<l.
+\]
+At odd order $B$ is the cap. Section 14 chooses the shift and final index. At even order take $s=0$ and the reverse of $0,l-1,1,l-2,\ldots$.
+
+\pg{13. What vanishing readouts force on the ring}
+Suppose all the measured bits are zero. Vertex switching and adding the same label to all edges preserve every comparison. Normalize the labels on consecutive ring edges to zero. The ring has odd length, so one global addition can make its sum zero and vertex switching then removes all its labels.
+
+Two consecutive ring columns at radii $i,i+1$ in a call centred at $r$ give
+\[
+ f(r-i,r+i+1)=f(r-i-1,r+i),\qquad 1\le i<l .
+\]
+The other two sides of the rectangle are consecutive edges. For each $i$ the two displayed edges have directed difference $2i+1$ and are one translate apart. The equations for $r\ne0$ leave just one adjacency out of a cycle of translations. Consequently all edges of that difference have a common label. Every unordered distance is represented exactly once by the odd differences $1,3,\ldots,2l-1$. Write these labels as $c_1,c_3,\ldots,c_{2l-1}$ with $c_1=0$.
+
+Two successive ring columns of the last call with index difference of absolute value $j$ have two sides of equal distance $2j$ and two of odd differences $2j-1,2j+1$. The first two cancel. Thus
+\[
+                         c_{2j-1}=c_{2j+1}\qquad(1\le j<l).
+\]
+All labels within the ring vanish. In particular any dependence of the final call on the shift $s$ has disappeared from these equations.
+
+\smh{The first extra vertex.}
+Write $u_r=f(A,r)$. The first rail in each ordinary centred call gives $u_{r-1}=u_{r+1}$. Step two traverses a single cycle on the odd ring. Omitting $r=0$ leaves it connected. If $r=-1$ was exchanged as well, the remaining components are the odd and even representatives in $0,\ldots,m_0-1$. In that case take $s=0$. The first rail of the last call joins these components because its first ring column consists of consecutive integers between 1 and $m_0-1$. Thus $u$ is constant in either case. Switch $A$ to set it to zero.
+
+For even $n$ this proves the spanning assertion. For odd $n$ only the edges at $B$ remain. Their normalization and the divisibility condition are the last step.
+
+\pg{14. The extra bit at odd order}
+Put $e_r=f(B,r)+f(B,A)$. Switching $B$ leaves $e$ unchanged. From every ordinary centred cap we get
+\[
+                          e_{r-l}+e_r+e_{r+l}=0 .
+\]
+Indeed moving the cap adds two triangles, and all labels on the ring and from $A$ into it have vanished. The last cap gives $e_s+e_{s+2j+1}+e_{s+2j+2}=0$ with $j=w_{l-1}$.
+
+\smh{If $3\nmid m_0$.}
+Only the centred equation at 0 is missing. In the ordering $r=i l\bmod m_0$ the recurrence repeats $a,b,a+b$. Closing the sequence forces $b=a$ if $m_0\equiv1\bmod3$ and $b=0$ otherwise. There is only one candidate nonzero sequence, obtained with $a=1$. Its total sum is one, by summing the left sides of the centred equations including the failed equation at 0. Use the reverse of $0,l-1,1,l-2,\ldots$, so $j=0$. Choose $s$ with $e_s+e_{s+1}+e_{s+2}=1$ on that candidate. Such a shift exists by summing over all shifts. The last call excludes the candidate. This choice uses only the size of the ring.
+
+\smh{If $3\mid m_0$.}
+Here $l\equiv1\bmod3$ and $l\ge4$. Set $s=0$. At $p=-1$ the exchanged first rail gives $e_{p-1}=e_{p+1}$ and the exchanged cap gives $e_p=0$. The centred equations at $p\pm l$ are available. As $2l=-1$ on the ring, these imply $e_{p-l}=e_{p+l}$, restoring the equation at $p$. The sequence in step $l$ now repeats with period three, which fits the ring. Since $l\equiv1\bmod3$, ordinary residues $0,1,2$ have values $a,a,0$. End the permutation at an index $j\equiv1\bmod3$. Then $2j+1,2j+2$ have residues $0,1$, and the last cap forces $a=0$.
+
+\smh{The required permutation.}
+For even $l$, replace every entry $x$ of $0,l-1,1,l-2,\ldots$ by $l-1-x$. It ends at $l/2-1\equiv1\bmod3$. For odd $l=6h+1$, reverse each consecutive triple in the first $l-4$ positions of the original order. With $c=(l-3)/2$, append $c+2,c+1,c+3,c$ and reverse the whole list. Inside each triple the two differences exchange places. The links between triples keep their lengths, the last link has length four and the final four entries before reversal use $1,2,3$. The result ends at 1. This finishes Theorem~\ref{affine}.
+
+\pg{15. Small complete graphs without the affine restriction}
+The complete graph provides a direct finite check on the radius formula. For every $n\ge4$ we have
+\[
+       \lfloor n/2\rfloor\le\qp(K_n)\le\af(K_n).
+\]
+Indeed Sections 11--14 or direct calculation give $\D=\ET_0$. At odd $n\ge5$ the lower bound follows by removing a triangle as in Section 8. At even $n\ge10$ isolate a vertex in the complete graph and toggle an optional triangle to make the edge count even. The capacity comparison is $6<n-2$. Smaller even orders follow from the table below.
+
+\smh{Computing the supports.}
+An even-degree subgraph of $K_n$ is determined by the edges off vertex 0. The deleted star has even size, so on $\ET_0$ one further bit is fixed by parity. Dropping the star and one more bit therefore identifies $\D$ with $\ff^{n(n-3)/2}$. Enumerate the tours and translate them by the first one in these coordinates. The following are the sizes of the successive sumsets $t\A$.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $t=0$ & $t=1$ & $t=2$ & $t=3$ & $t=4$ & $\qp$\\
+\midrule
+3&1& & & & &0\\
+4&1&3&4& & &2\\
+5&1&12&32& & &2\\
+6&1&60&496&512& &3\\
+7&1&360&12\,751&16\,384& &3\\
+8&1&2\,520&459\,201&1\,048\,408&1\,048\,576&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last entry on each row of supports is $2^a$. In particular at $n=8$, three phase calls miss 168 of the required frequencies. At $n=5$ two general phase calls suffice even though four affine calls are necessary.
+
+The program \file{tour_diameter.py} computes the next support by convolution of two indicators, one on the current support and one on $\A$. It applies the unnormalized Walsh transform twice with pointwise multiplication between transforms. It checks nonnegativity, divisibility by $2^a$ and the total sum before replacing each positive entry by one. All arithmetic uses integers. Through order seven the program also forms the sumsets directly.
+
+Theorem~\ref{dense} gives equality with $\lfloor n/2\rfloor$ eventually. This table and the asymptotic proof do not settle every intermediate order.
+
+\pg{16. What changes when a call returns one sign?}
+With absolute sign queries, any two queried tours allow one comparison. Follow a deterministic exact decision procedure on the all-positive input. The linear span of its queried tours must contain $\D$, or an input annihilating those tours could violate a different comparison. For $a>0$, if an all-negative-tour signing exists then every tour lies outside $\D$, giving a lower bound of $a+1$. Otherwise the tour space equals $\D$ and the lower bound is $a$. Both are attained by an affine basis of tours or a linear basis selected from it [3, Section 20]. A fixed list exhibiting both signs whenever they occur needs $a+1$.
+
+\smh{A phase procedure can also name witnesses.}
+Knowing the relative bits determines which tours agree with an anchor. Within a ladder with a nonzero readout, choose a nonzero coordinate and take the settings $0$ and the corresponding unit vector. The resulting tours have opposite signs. Labeling which one is negative can require an absolute reference, since each phase call is unchanged as a physical operation by an overall sign. No such label is required to decide whether both signs exist.
+
+\smh{The role of the access assumption.}
+In a formal model with edge terms, write $N_e|T\rangle=\ind_{\{e\in T\}}|T\rangle$. The commuting evolution
+\[
+   \exp\left(-i\pi\sum_{e\in f} N_e\right)
+\]
+realizes the phase action. If one must query every needed edge to implement it, those costs have to be accounted for separately. The unit of cost in this paper is the entire evolution. A single aggregate energy reading, the marked-vertex expansion of Section 2 and a coherent register of individual tours are distinct forms of information.
+
+\smh{Example.}
+On $K_{20}$ there are $19!/2$ tours. The list from [3] uses 171 of them to exhibit both signs, and a sublist of 170 absolute products decides existence. The 19 ladders of Section 12 each use nine controls, giving 171 comparison bits of rank 170. A single ladder can be built from the control bits by prefix parities and controlled swaps, without storing its 512 tours. At $K_{21}$ the moving cap adds one control, giving 190 bits of rank 189. In both cases the descriptions and tour assembly are polynomial in $n$. Neither circuit depth nor running time on a device is estimated here.
+
+\pg{17. Verification and scope}
+All computations in the files below use Python integers with no third-party packages. Run them in the directory containing this note. Assertions must remain enabled.
+
+\smh{Affine calls.}
+\file{tour_queries.py} constructs the families and supplies the vertex order at any setting. For each tested $n$, \file{query_checks.py} forms the direction vectors and checks their independence within each call and total rank across calls. The saved regression run covers $3\le n\le64$. It also verifies the special permutations through length 1099.
+
+For $3\le n\le21$ every setting is converted independently into its cycle edge set. The program checks its affine description. Across the families there are 52\,232 settings, including 9\,728 at $K_{20}$ and 19\,456 at $K_{21}$. The phase vector of actual tours is transformed using integer sums and differences. At orders up to five every signing is tested. At larger orders the program uses constant and sampled signs. It checks that exactly one output amplitude is nonzero, with the correct global sign and magnitude.
+
+\smh{General phase calls.}
+\file{tour_diameter.py} produces the exact small-order table of Section 15. The computation is exponential in $a$ and is intended only as a finite check.
+
+\smh{Parity lifts.}
+\file{query_modes.py} tests the arithmetic of the construction on every target frequency at the proposed number of calls on $K_4,K_5,K_6,K_7$. It also checks the two explicit order-12 frequency witnesses of Section 9, and sampled regular completions on 12, 24 and 36 vertices. It checks degrees, allowed edges, multiplicity and prescribed parity. These finite completion tests do not invoke a decomposition theorem at small orders.
+
+\smh{Reproduction.}
+From the parent directory run \file{python -B check.py --queries} to compare all three outputs with the saved text files. Use \file{python -B check.py --critical} for the companion sign classification and absolute-query lists, and \file{python -B check.py --cpp critical} for its finite rank calculation. The large-order proof in Sections 4--8 is independent of that calculation.
+
+\smh{Open boundary.}
+The regular assumption and the fixed surplus $\epsilon n$ are used in the completion argument. A uniform threshold for every finite order or a formula for arbitrary irregular hosts does not follow from it.
+
+\pg{18. Interpretation and sources}
+\smh{Conjecture 6.1.}
+The original problem [1] asks when a signed graph with a Hamilton cycle has tours of both signs. The word \emph{most} requires a sampling rule. On a fixed host under independent fair edge signs, $a$ alone determines the probability. The order at which all relative frequencies occur can vary even with $n,d,a$ fixed. Section 9 gives two infinite families where it does. The decision question and the effort required to certify its answer are thus separate.
+
+\smh{Origin of the argument.}
+Yuta Shibahara proposed using character orthogonality to obtain the Kronecker delta, extracting the standard basis, and investigating the links between quantum perturbation theory, arithmetic and Conjecture 6.1. The corresponding projection here appears first on the powers of a coefficient and again on a register of simultaneous comparisons. AI assisted with the graph constructions, proofs, computations and writing. The Fourier query primitive and the robust multigraph theorem are existing results. We make no priority claim. This draft has not been peer reviewed or formally verified.
+
+\smh{References.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf}{[1] T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v31i4p49/pdf}{[2] V. Pfenninger, A note on Hamilton decompositions of even-regular multigraphs, Electronic Journal of Combinatorics 31 (2024), P4.49, Theorem 4.}
+\reference{https://arxiv.org/abs/2312.09873}{The corresponding preprint numbers the robust multigraph result Theorem 1.4.}
+{\small [3] Companion note \file{critical.pdf}, especially Sections 2, 3 and 20--23. The odd-order construction is in \file{odd_lift.md}.\par}
+\reference{https://doi.org/10.22331/q-2021-03-07-403}{[4] D. Copeland and J. Pommersheim, Quantum query complexity of symmetric oracle problems, Quantum 5 (2021), 403.}
+\reference{https://arxiv.org/abs/1308.0269}{[5] Ghouila-Houri's directed Hamilton cycle theorem, in the minimum semidegree formulation recalled in the introduction of Semi-degree threshold for anti-directed Hamiltonian cycles.}
+\reference{https://people.eecs.berkeley.edu/~vazirani/pubs/bv.pdf}{[6] E. Bernstein and U. Vazirani, Quantum complexity theory, SIAM Journal on Computing 26 (1997), 1411--1473.}
+\end{document}

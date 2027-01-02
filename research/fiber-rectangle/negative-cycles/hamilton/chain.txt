@@ -1,0 +1,20 @@
+graph, enumerated tours and rational biases 45
+48 vertices bias 1/4 difference 16581375/274877906944
+48 vertices g=1 lower and upper in 1e-12 -19632235989 -19632235988
+spin matrices by rational component ratios 45 largest dimension 512
+rectangle 1 coefficient in g -1 in lambda -4
+rectangle 2 coefficient in g -1/2 in lambda -8
+rectangle 3 coefficient in g -3/8 in lambda -24
+rectangle 4 coefficient in g -5/16 in lambda -80
+rectangle 5 coefficient in g -35/128 in lambda -280
+rectangle 6 coefficient in g -63/256 in lambda -1008
+rectangle 7 coefficient in g -231/1024 in lambda -3696
+rectangle 8 coefficient in g -429/2048 in lambda -13728
+rectangle 9 coefficient in g -6435/32768 in lambda -51480
+rectangle 10 coefficient in g -12155/65536 in lambda -194480
+unique probability crossing p in (0.12908749, 0.12908750)
+signed cosine moments through k=299 (zero,negative,positive) 3 268 29
+unique energy crossing below one g in (0.73479578, 0.73479579)
+114 vertices g=1 lower and upper in 1e-12 392704518 392704519
+partitions through total 30 28628 four rational ratios and g=1
+numerical integral comparisons with tolerance 2e-8 28

@@ -1,0 +1,531 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=24mm,headheight=16pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec}
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{%
+ \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf,Scale=.93]
+ \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf,Scale=.94]
+}{%
+ \setmainfont{Noto Serif CJK JP}[Scale=.93]
+ \setsansfont{Noto Sans CJK JP}[Scale=.94]
+}
+\setmonofont{Latin Modern Mono}[Scale=.93]
+\newfontfamily\western{Latin Modern Roman}[Scale=.91]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .45pt
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={ハミング距離とモチーフ版の混合モーメント},pdfauthor={柴原勇太の研究に基づく AI 共同研究ノート},pdfsubject={Polarization of the single iterated bracket in the finite spin model}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily ハミング距離とモチーフ版の混合モーメント}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太　／　AI 共同研究ノート　　2027年1月1日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.42pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.4pt}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.34}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\Large #1\hspace{.65em}#3}\par\vspace{3pt}}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\renewcommand{\strong}[1]{{\sffamily\bfseries #1}}
+\newcommand{\prf}{\strong{証明}\quad}
+\newcommand{\qed}{\unskip\nobreak\hfill\hskip.3em$\square$}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/3eac4b965f68df26921342be705a76ecc78ff103/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\capn}[2]{\par\vspace{1pt}\begingroup\small\strong{図 #1}\quad #2\par\endgroup}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .45pt\vspace{6pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\vt}{\nu_2}
+\newcommand{\vth}{\nu_3}
+\newcommand{\wt}{\operatorname{wt}_2}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\mm}{\mathfrak m}
+\tikzset{every picture/.style={line width=.68pt,line cap=round,line join=round,font=\small},
+ dot/.style={circle,fill=black,inner sep=0pt,minimum size=5.6pt},
+ op/.style={circle,draw,fill=white,inner sep=0pt,minimum size=6.2pt},
+ arr/.style={-{Stealth[length=2.05mm,width=1.6mm]}},
+ tag/.style={font=\footnotesize\sffamily\bfseries},
+ colv/.style={draw,fill=white,minimum size=4.5mm,inner sep=.2pt}}
+\begin{document}
+
+\newcommand{\PiG}{\Pi_m}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ci}{\boldsymbol c}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\ra}[2]{#1^{\overline{#2}}}
+\newcommand{\fa}[2]{#1^{\underline{#2}}}
+\markboth{研究概要}{}
+\pdfbookmark[0]{ハミング距離とモチーフ版の混合モーメント}{title}
+{\sffamily\small 算術繊維長方形理論　　符号付きグラフと量子スピン系}\par
+\vspace{2mm}
+{\sffamily\bfseries\fontsize{20}{26}\selectfont ハミング距離とモチーフ版の混合モーメント}\par
+{\sffamily\large 単一反復括弧が全深さで検出する相関と、等しい重みに戻すときの問題}\par
+{\small 研究の主導・情報理論による着想　柴原勇太（corcondor）　　証明案・検算・図版　ChatGPT}
+\topr
+\strong{要旨}\quad
+量子トンネル分裂の標準模型で、各行がハミング距離に与える寄与をどこまで区別しておく必要があるか。内部位置 $X_i$ を用い、$4m+2$ 行を $m+1$ 組に分ける。第3稿の規約で重み $3m+2$、深さ $m$ の係数を $G_m=\ad_{\sigma_3}^{m-1}\sigma_5$ で検査する作用を $\PiG$ とする。全ての $m\ge2$ に対し
+\[
+ \boxed{\displaystyle
+ \PiG\,\E\!\left[X_1^{2m+2}X_2^2\cdots X_{m+1}^2\right]
+ =(-1)^{m+1}2^{2m+2}m^2(2m-2)!(2m+2)!\ne0.}
+\]
+一方、全ての重みを等しくした $\PiG\,\E(X_1+\cdots+X_{m+1})^{4m+2}$ は柴原の予想の整数 $L_m$ に比例する。正測度からこの総和の非消滅を推論できるかを、平方多項式の上で判定する。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \j/\x/\n in {1/0/8,2/64/2,3/91/2,4/118/2}{
+ \pgfmathsetmacro{\w}{7*\n+3}
+ \draw (\x,1) rectangle ++(\w,10);
+ \foreach \i in {1,...,\n}{\node[dot] at (\x+7*\i-2,6) {};}
+ \draw[arr] (\x+\w/2,.6)--++(0,-6);
+ \node at (\x+\w/2,-10){$X_{\j}^{\n}$};
+}
+\node[anchor=west,tag] at (0,16){14 行の分割};
+\draw (0,-17)--(135,-17);
+\foreach \i in {1,...,14}{\node[dot] at (9.5*\i-3.75,-29){};}
+\draw (0,-34) rectangle (135,-24);
+\node[anchor=west,tag] at (0,-21){14 行に同じ和を使用};
+\node at (67.5,-40){$(X_1+X_2+X_3+X_4)^{14}$};
+\end{tikzpicture}
+\end{center}
+\capn{1}{深さ3。点は行、枠は同じ線形形式を使う行の集合。上の積は下の展開に含まれる一項である。下の検査値は全ての多項係数を付けた総和で決まる。}
+\sect{結論の範囲}
+全深さで検出できる混合項がある。一つの重みの既約分母が偶数なら、同じ重みが全深さで使える。例えば $1+2^{-100}$ でよい。等重みそのものについては $L_m\ne0$ が未解決であり、本稿の結果はその完全証明に至っていない。
+
+\pg{1}{設定と選択則}{何を固定して、何を取り出すか}
+\strong{有限系}\quad
+$N$ 個のラベルを一様なランダム順列 $\pi$ で並べる。これと独立な平均1の指数変数 $U_t$ を互いに独立に取り、中心化した内部位置を
+\[
+ X_{\pi(i)}=\sum_{t=i}^{N-1}\frac{U_t}{t}
+       -\sum_{t=1}^{i-1}\frac{U_t}{N-t},\qquad
+ \sum_{i=1}^N X_i=0
+\]
+と置く。第2稿の標準模型の位置である。$m\ge2$ を固定し、以下を一貫して使う。
+\[
+ h=4m+2,\quad d=h/2=2m+1,\quad k=m+1,\quad w=3m+2,\quad \eps=1/N.
+\]
+平衡配置 $s\in\{\pm1\}^h$ と列 $u$ に対し $q=s\cdot u=h-2d_H(s,u)$。偶奇二表を各一組、全負列一本と定数列の対で補う。$N$ は十分大きな奇数とする。規格化した分裂係数はラベル位置と平衡配置について $\exp(-\eps\sum_i q_iX_i)$ を平均したものになる。定数列の電荷はゼロである。向きは $\Delta\sum q_i^h=-2^h h!$ とする。
+\sect{抽出の規約}
+任意の固定数のラベルに対して $\E\exp(\sum z_i X_i)$ の係数を使う。第3稿の順序領域ごとの展開、調和正則化からシャッフル正則化への変換、モチーフ版への持ち上げを固定する。積、深さ $m$ 未満、$\zeta^\mm(2)$ を除いた重み $w$ の商で
+\[
+ \PiG D=\left\langle G_m,[\eps^m]D^\mm\right\rangle,\qquad
+ A_m=\left\langle G_m,[\eps^{h+m}]
+       \left(\log\frac{\gamma^+}{\gamma^-}\right)^\mm\right\rangle.
+\]
+$\PiG$ は実数の大小から決まる写像ではない。各係数の指定された表示に作用させる。実周期写像の単射性は仮定しない。
+\sect{既稿から使う二つの事実}
+次数 $\eps^a$ の連結項に必要なラベルは高々 $a+1$ 個。$b$ 個のラベルでは平行移動を除くと独立な間隔は $b-1$ 個である。従って積を除いた深さは高々 $\min(a,b-1)$。また $S_b=X_1+\cdots+X_b$ と置くと、第4稿の選択則は
+\[
+ \PiG [z^n b]\log\E e^{z S_b}
+ =-\one_{n=h}\,\frac{2\cdot m!}{m+1}(h-2)L_m. \tag{1}
+\]
+$[b]$ はラベル数を多項式補間したときの一次係数である。$L_m$ は第4稿の二次格子評価で $L_1=1,\ L_2=-36,\ L_3=1728$。本稿の新しい議論は不等重みの計算を含む。
+
+\pg{2}{正測度と選択則}{正のモーメントが射影後に満たす等式}
+\strong{定理1}\quad
+任意の固定した非負整数 $b$ と $P\in\mathbb Q[y]$ に対して
+\[
+ \boxed{\PiG\,\E P(S_b^2)=B_m(b)[y^d]P,\quad
+ B_m(b)=(-1)^{m+1}8m\,h!\,m!\binom{b}{k}L_m.} \tag{2}
+\]
+特に $b=k$ とすると、元の標準模型との間に
+\[
+ A_m=\frac{(-1)^{m+1}2^h}{m+1}B_m(k) \tag{3}
+\]
+が成り立つ。ここでの印は内部位置から選んだラベルを指す。列対を物理系に加える場合は第3節で別に扱う。
+\par\prf
+$Q_n(b)=\PiG[z^n]\log\E e^{zS_b}$ は連結性から次数高々 $k$。$0\le b\le m$ では間隔が足りずゼロ。よって $Q_n(b)=\binom bk Q_n(k)$ である。対数を外してもこの値は変わらない。正の重み同士の積は消え、有理数の正次数項を掛けると残る深さが足りない。次数ゼロの独立な変換 $(\pi z/\sin\pi z)^b$ の非定数項は全て $\pi^2$ の倍数である。
+\par
+$[b]\binom bk=(-1)^m/k$ と (1) により、$n=h$ 以外は消え、$h![z^h]$ を取れば (2) を得る。標準模型では最初の電荷べき和差 $-2^h h!$ が (1) に掛かる。他の電荷因子にはこの次数で深さ $m$ に達する余地がない。これが (3) である。\qed
+\sect{正値性を判定する最小の行列}
+$B=B_m(b)$ と略す。$Y=S_b^2$ の射影モーメント行列の、添字 $m,m+1$ の部分は
+\[
+ \begin{pmatrix}
+ \PiG\E Y^{2m} &\PiG\E Y^{2m+1}\\
+ \PiG\E Y^{2m+1}&\PiG\E Y^{2m+2}
+ \end{pmatrix}=\begin{pmatrix}0&B\\B&0\end{pmatrix}.
+\]
+すなわち $\PiG\E(Y^m\pm Y^{m+1})^2=\pm2B$。$B\ne0$ ならどちらの向きでも正測度は存在しない。$B=0$ なら全てゼロで、正測度は零測度に限る。添字 $0,\ldots,d$ の行列全体は $B$ 倍の反転行列であり、非零時には正負の固有値が各 $m+1$ 個ある。
+\par
+この判定は固定した $m$ で測度のモーメントを全て射影した場合を扱う。符号付き和を計算し直して別の積分を得る可能性までは否定しない。
+
+\begin{center}
+\begin{tikzpicture}[x=4.8mm,y=4.8mm]
+\foreach \i in {0,...,5}{
+ \node[font=\scriptsize] at (-.5,-\i-.5) {$\i$};
+ \node[font=\scriptsize] at (\i+.5,.5) {$\i$};
+ \fill[black!13] (\i,\i-6) rectangle ++(1,1);
+ \node at (\i+.5,\i-5.5) {$B$};}
+\draw[step=4.8mm,black!45,line width=.32pt] (0,-6) grid (6,0);
+\draw[line width=1pt] (2,-4) rectangle (4,-2);
+\draw[arr] (4,-3)--(8,-3);
+\node[anchor=west] at (8,-2) {$\Pi_2\E(Y^2+Y^3)^2=2B$};
+\node[anchor=west] at (8,-4) {$\Pi_2\E(Y^2-Y^3)^2=-2B$};
+\end{tikzpicture}
+\end{center}
+\capn{2}{深さ2、$d=5$。空白はゼロ。太枠の二次形式は $B\ne0$ なら不定である。}
+
+\pg{3}{ハミング距離}{距離をどの単位で記録するか}
+行を大きさ $r_1,\ldots,r_b$ の偶数個ずつの組 $I_i$ に分ける。$\sum r_i=h$ とし、$V_i$ は内部位置の固定線形形式とする。$\chi(u)=\prod_{\ell=1}^h u_\ell$、$q_i=r_i-2d_H(s|_{I_i},u|_{I_i})$ とする。
+\[
+ \frac{(-1)^d}{2^h}\sum_{u\in\{\pm1\}^h}\chi(u)\,
+  \E\exp\!\left(t\sum_i q_iV_i\right)
+ =\E\prod_i\sinh^{r_i}(tV_i). \tag{4}
+\]
+一行ずつ和を取ると $\sum_{u=\pm1}u e^{tsuV}/2=s\sinh(tV)$ となる。平衡配置では $\prod s_\ell=(-1)^d$ なので (4) が従う。全頂点の次数が奇数である行グラフでは、辺ごとの $u_i u_j$ の積が常に同じ $\chi$ を与える。
+\sect{有限系にある正測度}
+右辺は、各 $V_i$ がほとんど確実に非零なら十分小さい実数 $t\ne0$ で正である。$\prod_i\cosh^{r_i}(tV_i)$ を密度として、$(\tanh^2(tV_i))_{i=1}^b$ に移せば、単位立方体上の正測度の多重モーメントになる。$t^h$ の係数は $\E\prod_i V_i^{r_i}$。$t=\eps$ で $\eps^{h+m}$ を検査すると、後続項は内部展開に $m$ 次未満しか残さず消える。
+\par
+固定個数の位置についてこの置換は有限次数で正当化できる。順位 $i$ を固定した $X$ の対数母関数は $|z|\le1/2$ で $z(H_{N-i}-H_{i-1})+O(z^2)$ となる。$H_j$ は調和数で、誤差は逆二乗和により一様である。順位平均は両端で逆平方根の積分により有界となり、Hölder の不等式から固定線形形式にも一様な指数モーメントがある。
+\sect{一対の列で起こること}
+定数列の一対を $(u,-u)$ に交換すると、(4) で一組、$V_1=X_1-X_2$ に対応する。固定背景から来る指数因子の正次数項も深さ不足で消える。従って、有限系で厳密に正のこの観測が残す値は
+\[
+ \PiG\,\E (X_1-X_2)^h=0\quad(m\ge2).
+\]
+二つのラベルには独立な間隔が一つしかないためである。同じ列対を $b$ 回使う場合の復元公式を付録 A に示す。以下は標準模型の内部位置を使う別の観測で、実際の列交換と同一視しない。
+
+\sect{列対を増やす場合の注意}
+同じ $u$ を $b$ 対に共有させ、$T_m(b)=\PiG\E(\sum_{i=1}^b(X_{2i-1}-X_{2i}))^h$ と置く。$2b\le m$ で $T_m(b)=0$。異なる符号のラベル数を別々に補間してから同じ $b$ にすれば、一次項は二つの軸上の一次項の和になる。$h$ は偶数だから両者は等しく、(1) より
+\[
+ A_m=-2^{h-1}[b]T_m(b)=
+ 2^{h-1}\sum_{b=\lfloor m/2\rfloor+1}^{m+1}
+       \frac{(-1)^b}{b}\binom{m+1}b T_m(b).
+\]
+最後の等式は次数高々 $m+1$ の多項式の補間である。係数は符号を交替させる。
+
+\pg{4}{順序ごとの収縮}{不等な重みに対する収縮和の因数分解}
+第3稿の式 (7) の前にある収縮和を、ラベルの重みが全て異なっても計算できる形にする。順序を一つ固定し、$z_i$ をその順の印の変数とする。$Z=\sum z_i$ として
+\[
+ \alpha_i+\eps \alpha_i(Z-\alpha_i)=\sum_{j\le i}z_j,\qquad
+ \alpha_i\big|_{\eps=0}=\sum_{j\le i}z_j,\qquad d_i=\alpha_i-\alpha_{i-1}.
+\]
+$\alpha_0=0,\ \alpha_k=Z$ であり、$s_i=\sum_{j>i}d_j-\sum_{j<i}d_j$ と書けば $z_i=d_i(1+s_i/N)$。上線は上昇階乗、下線は下降階乗とする。
+\par
+$L$ は $[k]$ 上の長さ $\ell$ の有向辺リストで、ループと重複を許す。$a_i,b_i$ を出次数と入次数、$\sigma_i$ を逆向きの辺 $u\to v$（$u>v$）だけの出次数から入次数を引いた値とする。次の式は $\eps$ の形式級数として扱い、任意の有限次数で打ち切れる。
+\[
+ \mathcal B=(1-Z^2/N^2)\sum_{\ell\ge0}
+ \frac{(-1)^\ell}{\ell!\,\ra{(N+1)}{\ell}}
+ \sum_L\prod_{i=1}^k \ra{d_i}{a_i}\fa{d_i}{b_i}(d_i+\sigma_i).
+\]
+\strong{定理2}\quad $g_N(Z)=\sum_{\ell\ge0}
+ (-1)^\ell\ra Z\ell\fa Z\ell/(\ell!\ra{(N+1)}\ell)$ と置くと
+\[
+ \boxed{\displaystyle
+ \mathcal B=(1-Z^2/N^2)g_N(Z)\frac{N^k}{\fa N k}\prod_{i=1}^k z_i.} \tag{5}
+\]
+従って、順序の影響はこの因子には残らない。$Z$ が非負整数なら
+$g_N(Z)=\fa N Z/\ra{(N+1)}Z$。右辺は $N$ が大きいときに使う。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \x/\i in {0/1,28/2,56/3,84/4,112/5}{
+ \node[op] (\i) at (\x,0) {};
+ \node[below] at (\x,-2){$\i$};
+}
+\draw[arr] (1) to[bend left=29] node[above] {$1$} (3);
+\draw[arr,very thick] (5) to[bend right=30] node[above] {$1+y_5-y_3-y_5y_3$} (3);
+\draw[arr,very thick] (4) to[bend left=39] node[below,yshift=-2pt] {$1+y_4-y_2-y_4y_2$} (2);
+\end{tikzpicture}
+\end{center}
+\capn{3}{前向きの辺は重み1。逆向きの辺では、端点を選ぶ項と選ばない項に分ける。$y_i^2=0$ により一つの端点を二度選ぶと寄与は消える。}
+
+\pg{5}{収縮和の証明}{逆向きの辺だけを残す}
+\prf
+可換な $y_i^2=0$ の環で $[y_*]=[y_1\cdots y_k]$ と書く。
+$\prod_i(d_i+\sigma_i)$ は $e^{\sum d_i y_i}$ に各逆向きの辺の $e^{y_u-y_v}$ を掛けた式の $[y_*]$ である。各辺の因子を $1+(e^{y_u-y_v}-1)$ に分け、後項を選んだ辺を指定する。その数 $r$ は高々 $k$。指定辺リストの次数を $a_i',b_i'$ とする。
+\sect{指定しなかった辺の和}
+残りの $n$ 辺は任意の両端を取れる。始点と終点を別々に多項展開すると、追加の階乗は $\ra{(Z+r)}n\fa{(Z-r)}n$ となる。指定位置の選び方を入れると $1/(r!n!)$ が残る。ここで
+\[
+ \sum_{n\ge0}\frac{(-1)^n\ra{(Z+r)}n\fa{(Z-r)}n}
+ {n!\ra{(N+1+r)}n}
+ =g_N(Z)\frac{\ra{(N+1)}r}{\fa N r}. \tag{6}
+\]
+実際、整数 $Z\ge r$ では左辺は $M=Z-r$ として
+$\sum_n(-1)^n\binom Mn \ra{(Z+r)}n/\ra{(N+1+r)}n$。
+ベータ分布のパラメータ $Z+r,N+1-Z$ で $(1-t)^M$ を積分すると $\ra{(N+1-Z)}M/\ra{(N+1+r)}M$ を得る。$Z=r=0$ は直接従う。$r=0$ の値と比較すれば (6) である。両辺の $N^{-1}$ の各係数は $Z$ の多項式なので、これで一般に成立する。
+\sect{残る有限和を表す形式的な平均}
+変数 $p_1,\ldots,p_k$ の単項式に対し
+\[
+ \mathcal D\!\left(\prod p_i^{b_i}\right)
+   =\frac{\prod_i\ra{(-d_i)}{b_i}}{\ra{(-N)}{\sum b_i}}
+\]
+と定める。ディリクレ積分の公式を有理式として用いる。負のパラメータに確率分布を仮定しない。(6) で共通因子をくくると、残る指定辺の重みは
+\[
+ \frac{1}{r!}\prod_i\ra{d_i}{a_i'}\,\mathcal D\!\left(\prod_i p_i^{b_i'}\right)
+           \prod_{u\to v\ \text{指定}}\!\!-(e^{y_u-y_v}-1).
+\]
+確かに $\mathcal D$ は下降階乗の積を $\fa N r$ で割ったものを返す。指定辺は全て逆向きなので、始点ごとに負の二項展開を使える。次頁でこの和を評価する。
+
+\pg{6}{収縮和の証明}{一つのラベルを消去する漸化式}
+前頁の指定辺を始点ごとにまとめる。$e^{\sum d_i y_i}$ と合わせた各始点の因子は
+\[
+ e^{d_i y_i}\left(1+\sum_{j<i}p_j(e^{y_i-y_j}-1)\right)^{-d_i}
+ =(1-L_i)^{-d_i},\quad
+ L_i=\left(1-\sum_{j<i}p_j\right)y_i+\sum_{j<i}p_jy_j .
+\]
+従って $\mathcal B=(1-Z^2/N^2)g_N(Z)R_k(N;d_1,\ldots,d_k)$ であり、
+\[
+ R_k=[y_*]\mathcal D\prod_{i=1}^k(1-L_i)^{-d_i}.
+\]
+\sect{最初の変数の係数}
+$p=p_1$、$p'_j=p_j/(1-p)$ とし、$i>1$ では $L_i=p y_1+(1-p)L_i'$ と分ける。$L_i'$ は残ったラベルについての同じ規則である。$[y_1]$ を取ると
+\[
+ \prod_{i>1}(1-(1-p)L_i')^{-d_i}
+ \left(d_1+p\sum_{i>1}\frac{d_i}{1-(1-p)L_i'}\right).
+\]
+ここで $q=1-p$ を一時的に独立変数とする。括弧中の和は積に作用する
+$\sum_{i>1}d_i+q\partial_q$ と同じである。$y_2\cdots y_k$ の係数は $q$ について $k-1$ 次の単項式となる。従って最初の変数に関する平均は
+\[
+ \begin{aligned}
+ &\mathcal D\!\left[(1-p)^{k-1}
+ \left(d_1+p(Z-d_1+k-1)\right)\right]\\
+ &\hspace{12mm}=\frac{\fa{(N-d_1)}{k-1}}{\fa N k}\,d_1(N+Z-d_1).
+ \end{aligned}
+\]
+実際 $p$ は形式上のベータパラメータ $(-d_1,-N+d_1)$、残りの $p'_j$ は総パラメータ $-N+d_1$ で独立に計算できる。この分解は正のパラメータで変数変換した後、各多項式モーメントを有理式として延長すればよい。
+\sect{反復}
+上の係数に $R_{k-1}(N-d_1;d_2,\ldots,d_k)$ が掛かる。$R_0=1$ から反復し、分母の下降階乗を消去すれば
+\[
+ R_k=\frac{\prod_i d_i(N+s_i)}{\fa N k}
+     =\frac{N^k}{\fa N k}\prod_i z_i
+\]
+となる。これで (5) を得た。\qed
+
+\pg{7}{不等重みの射影}{二つの端点を一つのリー元にまとめる}
+通常の交換子 $[F,H]=FH-HF$ と $\partial F=[F,T]$ を使う。$\partial^a U$ を一つの文字と見ると、これらの積は左から順に間隔変数の $a$ 乗に対応する。$F=G_m$ の間隔多項式も $F$ と書き、
+\[
+ K_F(x_1,\ldots,x_k)=
+ \frac{F(x_1,\ldots,x_m)-F(x_2,\ldots,x_k)}{x_1+\cdots+x_k}.
+\]
+これは通常のリー元で $\partial K_F=[F,U]$。実際、$D_F T=0,\ D_F U=[F,U]$ と延長し、$\{F,H\}=D_FH-D_HF+[H,F]$ とすると
+\[
+ \begin{split}
+ K_{\sigma_3}&=[\partial U,U],\qquad
+ K_{\sigma_5}=[\partial^3U,U]-[\partial^2U,\partial U],\\
+ K_{\{F,H\}}&=D_FK_H-D_HK_F
+ \end{split}
+\]
+である。これは $\partial$ と各 $D$ の可換性及び Jacobi 恒等式で確かめられる。
+\sect{端点の向きと正規化}
+$z_i=zc_i$、$C=\sum_i c_i$、$x=\eps z$ とする。各順序で $Y_i=\alpha_i/z$、
+$\delta_i=Y_i-Y_{i-1}$ と置く。$Y_i+xY_i(C-Y_i)=\sum_{j\le i}c_j$ である。
+\par
+第3稿の式 (2) で深さ $m$ が残るのは、接触項も同順位もない両端の厳密な鎖だけである。最後の端点では分母の変位が $zY_i$、符号が $(-1)^m$。最初の端点では逆順に $-z(C-Y_i)$。総次数 $w-m=2m+2$ は偶数で、通常のリー語の逆順は $(-1)^{m-1}$ 倍になる。従って二項は共通の極 $1/(zC)$ を含めて
+\[
+ (-1)^m z^{w-m-1} K_F(\delta_1,\ldots,\delta_k)
+\]
+となる。$C=0$ でも除算前に多項式として約分する。順序平均の $1/k!$ は各領域の密度 $k!$ と相殺される。これに (5) を掛け全順列を足す。ラベルの重みが等しい場合も順列を重複込みで数える。
+\par
+重要なのは (5) が順序ごとに共通なことである。次頁で示すように、$K_F$ の順列和は $x^m$ から始まる。よって (5) からは $\eps$ の定数項 $z^k\prod_i c_i$ だけが残る。
+
+\sect{重みを等しくする前に和を取る理由}
+例えば $m=2$ なら $Y_1,Y_2$ の定数項は $c_1,c_1+c_2$ となる。$c_1,c_2,c_3$ が異なると、一つの順序での $K_F$ の定数項は一般にゼロではない。ところが最初の二つを取る全順列の和と最後の二つを取る全順列の和は同じであり、差はゼロになる。より高い次数で同じ相殺を証明するのが (7) の役割である。もし収縮因子が順序ごとに異なれば、先にこの差を取ることはできない。
+
+\pg{8}{先頭係数}{ラベルを区別したまま計算する}
+$y(t)=(1-\sqrt{1-4t})/2$、$v=y'=(1-4t)^{-1/2}$、$p^a$ は $t\mapsto t+a\lambda$ のシフトとする。$T$ を $y(t)/\lambda$ の乗算、$U$ を
+\[
+ U=\sum_i u_i v^{s_i}p^{c_i}
+\]
+で表す。本節以降の $s_i$ は補助指数である。各 $u_i$ は可換な独立変数。長さ $r$ の通常のリー語に含まれる文字間の交換子 $r-1$ 個から $2\lambda$ ずつを除いた先頭係数を使う。その規則は
+\[
+ \partial(v^a p^c)\ \leadsto\ c v^{a+1}p^c,\qquad
+ [v^a p^c,v^b p^e]\ \leadsto\ (cb-ea)v^{a+b+2}p^{c+e}. \tag{7}
+\]
+実際、$v'=2v^3$ とシフト積の一次展開から従い、交換子は必ず $\lambda$ の次数を一つ上げる。$[u_1\cdots u_r]$ を取り $t=0$ でシフトを1に置いた整数係数多項式を、$F$ では $\FF_m$、$K_F$ では $\KK_m$ と書く。特記しない限り $s_i=0$。
+\sect{定理3　多変数の抽出公式}
+\[
+ \boxed{\begin{aligned}
+ Q_m(\ci)&:=\frac{1}{h!}\PiG\E\left(\sum_{i=1}^k c_i X_i\right)^h
+      =(-1)^m 2^m \left(\prod_i c_i\right)\KK_m(\ci),\\
+ C\KK_m(\ci)&=-4m\sum_{i=1}^k c_i\FF_m(\ci_{\widehat i}).
+ \end{aligned}} \tag{8}
+\]
+$\ci_{\widehat i}$ は $i$ 番目を除いた列である。
+\par\prf
+$\lambda=x/(1+Cx)^2$ と置くと $Y_i=y(\lambda\sum_{j\le i}c_j)/(\lambda(1+Cx))$。従って $K_F$ の順列和は上のシフト表示における全ラベルの係数に、間隔の総次数に応じた $(1+Cx)^{-(2m+1)}$ を掛けたもの。長さ $m+1$ のため $x^m$ 未満は消え、$x^m$ の係数は $2^m\KK_m$。前頁の極と (5) から $z$ の次数は $w-m-1+k+m=h$ となり第一式を得る。$F$ の $v$ 指数は $2m+2+2(m-1)=4m$ である。$\partial K_F=[F,U]$ に (7) を使うと第二式になる。\qed
+\par
+特に $\FF_m(1,\ldots,1)=m!L_m/2^{m-1}$ を戻せば $Q_m(\mathbf1)=(-1)^{m+1}8m\,m!L_m$ となり、(2) と符号も含めて一致する。
+
+\pg{9}{最高次の項}{一つの重みを大きくしたときに残る項}
+一つのラベルの周波数を $j$、その補助指数を $s$、残りは任意の固定周波数とする。まず、全ての補助指数を任意に固定しても $\deg_j\FF_m\le 2m+2$ であることを示す。
+\sect{記号に移してから次数を抑える}
+間隔多項式では $F_2(1,2)=-120$ から $F_3(1,0,2)=360$ となり、旧版の各間隔での可除性は成り立たない。(7) の記号には $\deg_{j,s}\FF_m\le2m+2$ が成り立つ。
+\par
+$m=1$ は $j^4$。$m$ での上界を仮定し、$A=\partial^2U$ として
+$F_{m+1}=D_AF_m-\partial^2[F_m,U]+[F_m,A]$ を展開する。固定ラベルを $(a,b)$ とし、これを除く $m-1$ 個の固定ラベルを省略して $R(j,s)=\FF_m(j,s;\ldots)$ と書く。省略したラベルの周波数の和を $p$、指数の和を $q$ とする。
+\par
+次数 $2m+5$ に届き得るのは、(7) による次の二項だけである。
+\[
+\begin{aligned}
+ &j^2\{jb-a(s+2)\}\,R(j+a,s+b+4),\\
+ &-(j+p+a)^2\{(j+p)b-a(s+q+4m)\}\,R(j,s).
+\end{aligned}
+\]
+第一項は $[A,U]$ の $A$ に大きなラベルが入る場合、第二項は $[F_m,U]$ の $U$ が $(a,b)$ の場合である。最高次斉次部は平行移動で変わらず、両項は次数 $2m+5$ で相殺する。他の項は $R$ に高々一次式を掛けるか、固定入力に作用するか、大きなラベルが外側に一つだけ入り高々三次になる。従って上界は $2m+4$ である。
+\sect{最高次の係数}
+他の補助指数をここからゼロに固定する。$a_1,\ldots,a_{m-1}$ を他の周波数とすると
+\[
+ [j^{2m+2}]\FF_m(j,a_1,\ldots,a_{m-1};s,0,\ldots,0)
+ =(m-1)!\,C_m(s)\prod_{\ell=1}^{m-1}a_\ell. \tag{9}
+\]
+初期値は $C_1=1$ で、空積は1とする。次頁で帰納法により
+\[
+ C_{m+1}(s)=(s+4m)C_m(s)-(s+2)C_m(s+4)
+\]
+を証明する。大きい周波数を含む文字がどの段階で挿入されるかが、この二項の符号を決める。
+
+\pg{10}{非消滅の証明}{全深さで残る混合モーメント}
+\prf
+$F_{m+1}=D_AF_m-D_{F_m}A+[F_m,A]$ の各項から $j^{2m+4}$ を取り出す。$a$ は小さい方の周波数の一つとする。$D$ は $\partial$ と可換なので、$D_A$ は入力 $U$ 一個に $[A,U]$ を挿入する。
+\begin{itemize}
+\item $D_AF_m$ で、周波数 $j$ が挿入先の $A$ に入ると、(7) により $-a(s+2)j^2$ が掛かり、新しい周波数と指数は $j+a,s+4$ になる。挿入先の裸の $U$ に入ると係数は $j$ の高々一次。両方が小さいときは前頁の任意指数での上界により届かない。
+\item $-D_{F_m}A=-\partial^2[F_m,U]$ では、$F_m$ に大きな周波数が入ると、相手が指数ゼロなので $a(s+4m)$ が掛かる。$\partial^2$ の最高項は $j^2$。裸の $U$ が大きい場合は高々三次である。
+\item $[F_m,A]$ は高々 $2m+3$ 次なので寄与しない。
+\end{itemize}
+どちらの寄与でも小さいラベルを選ぶ方法が $m$ 通りある。従って (9) とその漸化式が従う。帰納的に $C_m(s)$ は $s$ に依存せず
+\[
+ C_m=\prod_{\ell=1}^{m-1}(4\ell-2)=\frac{(2m-2)!}{(m-1)!}
+\]
+となる。\qed
+\sect{定理4　非零となる一項}
+(8) の第二式で大きなラベルを除く項は高々一次。残る $m$ 項に (9) を適用し、$C=j+\sum a_i$ で割る。第一式から
+\[
+ [j^{2m+2}] Q_m(j,a_1,\ldots,a_m)
+ =(-1)^{m+1}2^{m+2}m^2(2m-2)!\prod_{i=1}^m a_i^2. \tag{10}
+\]
+左辺の $a_1^2\cdots a_m^2$ の係数に $(2m+2)!(2!)^m$ を掛け戻すと
+\[
+ \boxed{\PiG\,\E X_1^{2m+2}\prod_{i=2}^{m+1}X_i^2
+ =(-1)^{m+1}2^{2m+2}m^2(2m-2)!(2m+2)!.} \tag{11}
+\]
+(4) に $V_i=X_i$ を使えば、この値は行を $2m+2,2,\ldots,2$ に分けたときの最高パリティに現れる。作用させた括弧は全て元の $G_m$ である。
+
+\pg{11}{等重みの問題}{正値性の限界と等重みに残る一点}
+\strong{系1　同じ次数でも正値性は失われる。}\quad
+$P(X)=X_1^{2m+2}\prod_{i=2}^{m+1}X_i^2$、$r=(2m+2,2,\ldots,2)$ とする。全ての実数入力で
+\[
+ 0\le P(X)\le J(X):=\sum_{i=1}^{k}(r_i/h)X_i^h
+\]
+が重み付き相加相乗平均から従う。$\PiG\E J=0$ は一ラベルの深さ上界による。従って
+\[
+ \PiG\E(J-P)=-\PiG\E P\ne0 .
+\]
+$P$ と $J-P$ の双方が非負であり、これらを含む錐上で $\PiG$ はどちらの符号でも正の線形汎関数にはならない。定理1の行列と異なり、ここでは $L_m\ne0$ を仮定する必要がない。
+\sect{系2　一つだけ重みを変える}
+$R_m(t)=Q_m(t,1,\ldots,1)/t^2$ と置く。(8) によれば $Q_m$ は整数係数である。さらに $c_i=0$ とすると、補助指数もゼロのラベルは (7) で定数 $1$ になる。これは微分で消え、全ての記号と可換なので、そのラベルを含む $\FF_m$ は消える。このため (8) の第二式の右辺は各 $c_i$ で割れ、$C$ はどの $c_i$ とも互いに素である。従って $Q_m$ は $\prod c_i^2$ で割り切れる。(10) より
+\[
+ R_m(t)\in\mathbb Z[t],\quad \deg R_m=2m,\quad
+ [t^{2m}]R_m=(-1)^{m+1}2^{m+2}m^2(2m-2)! .
+\]
+有理根定理から、全ての素数 $p>2m$ に対し
+\[
+ Q_m(1\pm1/p,1,\ldots,1)\ne0. \tag{12}
+\]
+同じ結論は既約分母にこのような素因数が一つでも含まれれば成り立つ。
+\sect{等重みはどう違うか}
+$Q_m$ は対称な $h$ 次斉次式である。Euler の恒等式により
+\[
+ R_m(1)=(-1)^{m+1}8m\,m!L_m,\qquad
+ R'_m(1)=(h/k-2)R_m(1).
+\]
+従って $L_m=0$ と $(t-1)^2\mid R_m(t)$ は同値である。正の有理重みでの非消滅をいくら近くまで示しても、この二重根の可能性は排除できない。
+
+\pg{12}{二進付値}{全深さに同じ重みを使う}
+\strong{定理5}\quad
+$t=a/b$ は既約で $b>0$ が偶数とする。$t$ を固定したまま全ての $m\ge2$ について
+\[
+ \boxed{Q_m(t,1,\ldots,1)\ne0,\qquad
+ \vt Q_m(t,1,\ldots,1)=\vt D_m-(2m+2)\vt b,} \tag{13}
+\]
+\[
+ D_m=2^{2m+1}m^2(m-1)!.
+\]
+特に $t=1/2$、あるいはどの正整数 $n$ についても $t=1\pm 2^{-n}$ でよい。
+\par\prf
+$\FF_m(t,1,\ldots,1)$ の $m-1$ 個の等しい周波数についてラベルを置換すると、同じ項が $(m-1)!$ 回現れる。これは単一の変数にまとめた $[u^{m-1}v_0]$ の係数を、別々のラベルに戻す多項定理からも従う。全周波数が1なら $m!$ が因子となる。
+\par
+さらに $G_m$ は、$U$、$\partial^2$ と通常の交換子だけを使い、整数係数で構成できる。$\sigma_5=(\partial^2)^2U$ であり、$D$ は $\partial^2$ と可換なので、挿入によってもこの性質は保たれる。(7) により全ての中間式の $v$ 指数は偶数であり、各交換子は必ず係数に2を一つ与える。通常の交換子は $m-1$ 個である。よって
+\[
+ f_m=\frac{\FF_m(1,\ldots,1)}{2^{m-1}m!}\in\mathbb Z,\quad
+ g_m(t)=\frac{\FF_m(t,1,\ldots,1)}{2^{m-1}(m-1)!}\in\mathbb Z[t].
+\]
+(8) の第二式で項を分けると
+\[
+ \frac{R_m(t)}{D_m}=(-1)^{m+1}
+         \frac{t f_m+g_m(t)}{t(t+m)}=:V_m(t).
+\]
+右辺は既に有理係数多項式であり、分母はモニックなので $V_m\in\mathbb Z[t]$。(10) から最高次係数は
+\[
+ [t^{2m}]V_m=(-1)^{m+1}\frac{(2m-2)!}{2^{m-1}(m-1)!}
+             =(-1)^{m+1}(2m-3)!! .
+\]
+これは奇数。従って $b^{2m}V_m(a/b)$ も奇数である。$Q_m=t^2D_m V_m$ より (13) が従う。\qed
+\par
+特に $V_m(1)=(-1)^{m+1}L_m/4^{m-1}$。$t=1$ では上の一意な最低付値の議論が使えなくなる。
+
+\sect{元の行数で観測する方法}
+(4) で全行を一組にし、$V_1=aX_1+b(X_2+\cdots+X_k)$ を使えば、$b^h h! Q_m(a/b,1,\ldots,1)$ を抽出できる。$b$ はここでは整数重みである。たとえば重みを $(1,2,\ldots,2)$ にすれば、どの深さでも抽出値が非零となる。これは既存の内部変数から作る統計量であり、そのような重みを標準ハミルトニアン自身が生成するとは主張しない。
+
+\pg{13}{具体例と相殺}{深さ2では正の重みで実際にゼロになる}
+$G_2$ の間隔多項式は
+\[
+ F_2(x,y)=(x^2-y^2)(x+y)^4+(y^2-(x+y)^2)x^4+((x+y)^2-x^2)y^4.
+\]
+(7) の交換子規則を適用して (8) に代入すると
+\[
+ Q_2(t,1,1)=128\,t^2 V_2(t),\qquad V_2(t)=4-2t+6t^2+2t^3-t^4.
+\]
+有限系で $\E(tX_1+X_2+X_3)^{10}$ は $N>3$ で厳密に正である。しかし射影後には $V_2(3)=25,\ V_2(4)=-36$ となるので、開区間 $(3,4)$ に実代数的な零点を持つ。ここでの実数代入は、先に有理係数多項式を求めてから行う。
+\begin{center}
+\begin{tikzpicture}[x=28mm,y=.95mm]
+ \foreach \y in {-30,-15,15,30}{
+  \draw[black!35,line width=.28pt] (0,\y)--(4,\y);
+  \node[left,font=\footnotesize] at (0,\y){$\y$};}
+ \draw[arr] (0,-37)--(0,36) node[above] {$V_2(t)$};
+ \draw[arr] (0,0)--(4.36,0) node[right] {$t$};
+ \foreach \x in {1,2,3,4}{
+  \draw (\x,1.5)--(\x,-1.5) node[below,font=\footnotesize] {$\x$};}
+ \node[below left] at (0,0){$0$};
+ \draw[line width=1pt] plot[domain=0:4,samples=100] (\x,{4-2*\x+6*\x*\x+2*\x*\x*\x-\x*\x*\x*\x});
+ \draw[dashed] (1,0)--(1,9);
+ \node[dot] at (1,9){}; \node[above left] at (1,9){$9$};
+ \node[dot] at (3,25){};\node[above right] at (3,25){$25$};
+ \node[dot] at (4,-36){};\node[left] at (4,-36){$-36$};
+\end{tikzpicture}
+\end{center}
+\capn{4}{黒点は厳密値。破線の $t=1$ が予想の点で、$Q_2(1,1,1)=1152$。右側の符号変化は、有限系の厳密な正値性と射影後の完全相殺が両立する具体例である。}
+\sect{深さ3での符号の確認}
+同じ手順で $V_3(t)=-23+41t+139t^2-28t^3-29t^4+5t^5+3t^6$。$V_3(1)=108$ なので $Q_3(\mathbf1)=248832$。これに対して (11) の混合モーメントの値は $2229534720$ である。前者は $14!$ で割った値、後者は多項係数を含まない値である。付属コードは順序ごとの二次格子と (7) の再帰を別々に実装している。
+
+\pg{14}{残る問題と出典}{同じ交代二項係数が現れるもう一つの場所}
+和の添字を降順に記す。重み $3m+2$、深さ $m$ で全ての添字が3以上の奇数なら、5が一つ、残りは3である。$U_i=(3^{m-i},5,3^{i-1})$ とし、肩の数は反復回数を示す。付録 B では次式を導く。
+\[
+ c_i=\left\langle G_m,\zeta^\mm(U_i)\right\rangle
+    =5(-1)^i\binom{m-1}{i-1}.
+\]
+第3稿の切断公式で $c_m=5(-1)^m$。一つの3を挿入する線形化された調和積の関係 $(m-i)c_i+i c_{i+1}=0$ を使えば全ての値が決まる。$c_i$ は $m-1$ ビットの距離分布に符号と定数倍を付けたものである。任意の重み $a_i$ で
+\[
+ \sum_{i=1}^m c_i a_i=-5\sum_{\delta\in\{\pm1\}^{m-1}}
+       \left(\prod_j\delta_j\right)a_{1+d_H(\delta,\mathbf1)} .
+\]
+これは行の距離を測った (4) と同じ最高パリティの演算を、今度は語中の5の位置に施している。
+\par
+第3稿の厳密な鎖の表示を固定し、この語だけを残すと、二つの端点と収縮因子を含めても和は全深さで非零である。一方、収縮が一つと二つの部分では補集合の語が寄与をそれぞれ打ち消す。語の選別は関係式で割る前に行う。特定の語の寄与がモチーフ版の商で独立に定義されるとは仮定しない。
+\sect{元の予想に対する算術的な制限}
+付録 C では前稿の二進二項係数の判定法と補間行列式を用いる。各 $s=0,-1$ と全整数 $A\ge80$ に対して
+\[
+ \#\{m\ge1:L_m=0,\quad 2^A\mid m-s,\quad m-s\le 2^{21A/4+2}\}\le76.
+\]
+これは倍率を固定せずに零点の個数を制限する計算機援用の上界である。残る問題は全ての $m$ で $V_m(1)\ne0$ を示すこと。定理5で $t$ を1に近づけるだけでは足りない。
+\sect{根拠と再現用資料}
+{\small
+\src{second/second.pdf}{第2稿 3頁}　内部位置。
+\src{third/third.pdf}{第3稿 3--6、8--10頁}、\src{third/depth.md}{展開と剰余の証明}　順序領域、深さ上界、正則化。
+\src{fourth/fourth.pdf}{第4稿 2--6頁}　選択則、随伴するリー元、先頭係数。
+\src{alternation/elliptic.md}{標準模型}　対数差。
+\src{hamming/README.md}{前稿}　柴原勇太によるハミング距離と辺共有の着想、奇数次数の森。
+\href{https://arxiv.org/abs/1301.3053}{F. Brown, {\western Depth-graded motivic multiple zeta values}, arXiv:1301.3053}　深さ次数と線形化された関係式。\par
+同じディレクトリの付録 A は \texttt{centered.md}、B は \texttt{odd\_words.md}、C は \texttt{dyadic\_window/README.md}。収縮和は \texttt{scalar.py}、不等重みは \texttt{polar.py} で検算できる。既稿の結果に依存する未査読の研究ノートである。}
+\end{document}

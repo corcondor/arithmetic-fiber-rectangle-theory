@@ -1,0 +1,26 @@
+primes 1226 rows 2437 higher digits 445
+[(0, 3), (1, 1214), (2, 1220)]
+skipped [(13, 5), (19, 8), (509, 56)]
+zero index slope [(37, 33, 19), (43, 3, 33), (109, 34, 39)]
+zero parameter slope [(83, 65), (5113, 3788)]
+parity -1 capacity frequencies [(0, 153), (1, 348), (2, 340), (3, 205), (4, 118), (5, 44), (6, 10), (7, 5)]
+spacing same parity d(d²-1) 178
+double root, first digit only 2144
+parity 0 capacity frequencies [(0, 257), (1, 426), (2, 309), (3, 157), (4, 59), (5, 13), (6, 1), (7, 1)]
+spacing same parity d(d²-1) 299
+double root, first digit only 2144
+parity 1 capacity frequencies [(0, 251), (1, 451), (2, 302), (3, 135), (4, 70), (5, 11), (6, 2), (7, 1)]
+spacing same parity d(d²-1) 296
+double root, first digit only 2145
+all usable primes 1223 structural only 2147
+s, initial, arbitrary interval, even initial, odd initial
+4 1114 382 1350 1358
+5 1300 578 1504 1511
+10 1720 1206 1825 1828
+20 1933 1643 1986 1987
+50 2061 1938 2082 2083
+100 2104 2041 2115 2115
+aux 0 0 degree 9 mod 5 checks 4449 digits Q, bound 25207 25196 through 10^ 1153
+aux 1 0 degree 9 mod 3 checks 4368 digits Q, bound 25137 25128 through 10^ 1159
+aux 1 1 degree 14 mod 2 checks 4687 digits Q, bound 25667 25661 through 10^ 1413
+independent polynomial evaluations 124

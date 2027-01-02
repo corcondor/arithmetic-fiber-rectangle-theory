@@ -1,0 +1,3 @@
+m=39: independent 82630; ordinary evaluation kernel 82629; persistent kernel >=8820
+gap projection: symbolic seeds and 9 words OK
+first variation: 28 companion checks, 12 direct dual-number checks OK

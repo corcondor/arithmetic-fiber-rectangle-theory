@@ -1,0 +1,8 @@
+All 16 parameter classes: R mod 8, M_i at positive indices mod 16 PASS
+Polynomial partial fractions, including singular specializations PASS
+d, center mod 32768, residue mod 32768, valuation: 1 2057 13376 6
+d, center mod 32768, residue mod 32768, valuation: 3 5874 128 7
+d, center mod 32768, residue mod 32768, valuation: 5 11667 24576 13
+d, center mod 32768, residue mod 32768, valuation: 7 30276 20480 12
+d, center mod 32768, residue mod 32768, valuation: 9 22621 14336 11
+d, center mod 32768, residue mod 32768, valuation: 11 21430 16384 14

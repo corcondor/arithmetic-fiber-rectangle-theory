@@ -1,0 +1,11 @@
+same h 4 affine ranks 2 3 mono 1/4 1/8
+same h 8 affine ranks 3 7 mono 1/8 1/128
+same h 16 affine ranks 4 15 mono 1/16 1/32768
+same h 32 affine ranks 5 31 mono 1/32 1/2147483648
+both four-cut reconnections on 8..20 vertices: PASS
+two-cut multiplicities and disjoint array coverage on 4..79 vertices: PASS
+n 3 Hamiltonian hosts 1 conditional mono (all/unbalanced/neither) for both laws 1 1 - 1 1 -
+n 4 Hamiltonian hosts 10 conditional mono (all/unbalanced/neither) for both laws 16/19 11/14 5/7 37/40 49/55 6/7
+n 5 Hamiltonian hosts 218 conditional mono (all/unbalanced/neither) for both laws 289/522 469/935 180/413 5265/6976 285/403 3000/4711
+n 6 Hamiltonian hosts 10078 conditional mono (all/unbalanced/neither) for both laws 48683/164604 43644/159565 38775/154696 2958235/5159936 5200235/9603637 2286480/4488181
+PASS

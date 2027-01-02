@@ -1,0 +1,17 @@
+square root series and short rings through order 40
+orders 2, 4, 5 signed second differences 75, adjacent comparisons 72
+first negative normalized curvature, orders 6 to 16 1 1 1 1 2 1 2 2 3 2 1
+opposite direction on the long chord, orders 17 to 50
+48 vertices derivative 0 bounds in units of 1e-9 -19632236 -19632235
+48 vertices derivative 1 bounds in units of 1e-9 -9816118 -9816117
+48 vertices derivative 2 bounds in units of 1e-9 -76191636 -76191635
+48 vertices derivative 3 bounds in units of 1e-9 114287453 114287454
+48 vertices derivative 4 bounds in units of 1e-9 4568810342 4568810343
+48 vertices derivative 5 bounds in units of 1e-9 -35408952105 -35408952104
+48 vertices derivative 6 bounds in units of 1e-9 -136522266926 -136522266925
+extremal step derivative 4 bounds in units of 1e-9 2056980515 2056980516
+extremal step derivative 5 bounds in units of 1e-9 -16714150430 -16714150429
+cyclotomic Fourier sums and paired primitive terms 192
+spin determinants over exact fields through order 12 dimensions 1 2 2 4 4 8
+exact ranks in Q(zeta_240) with and without total, orders 0 to 16 lengths 1 2 3 4 5 6 10 12 15 20 30 60
+distinct within each total up to 30, partitions 28628 orders 0 to 16, intervals 486676

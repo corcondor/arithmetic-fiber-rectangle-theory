@@ -1,0 +1,13 @@
+degree 3 types 1 by retained vertices [(1, 1)]
+degree 4 types 1 by retained vertices [(1, 1)]
+degree 5 types 1 by retained vertices [(1, 1)]
+degree 6 types 2 by retained vertices [(1, 2)]
+degree 7 types 3 by retained vertices [(1, 2), (2, 1)]
+degree 8 types 5 by retained vertices [(1, 3), (2, 2)]
+degree 9 types 9 by retained vertices [(1, 4), (2, 4), (3, 1)]
+degree 10 types 19 by retained vertices [(1, 5), (2, 9), (3, 3), (4, 1), (5, 1)]
+degree 11 types 37 by retained vertices [(1, 6), (2, 17), (3, 10), (4, 3), (5, 1)]
+degree 12 types 86 by retained vertices [(1, 9), (2, 30), (3, 28), (4, 14), (5, 4), (6, 1)]
+degree 13 types 183 by retained vertices [(1, 10), (2, 50), (3, 65), (4, 41), (5, 15), (6, 2)]
+records 347
+PASS

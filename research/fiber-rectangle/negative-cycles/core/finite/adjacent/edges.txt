@@ -1,0 +1,10 @@
+R(0), R(-1), R(63) mod 65536 33940 36468 28276
+a >= 7 ends 1 1 rho 3 bits 10 min 31 pair 31 7
+a >= 7 ends 1 2 rho 4 bits 11 min 63 pair 5 63
+a >= 7 ends 2 1 rho 2 bits 9 min 31 pair 9 31
+a >= 7 ends 2 2 rho 2 bits 9 min 31 pair 31 19
+a >= 13 ends 1 1 rho 3 bits 16 min 1069 pair 53 1069
+a >= 13 ends 1 2 rho 4 bits 16 min 371 pair 257 371
+a >= 13 ends 2 1 rho 2 bits 15 min 873 pair 815 873
+a >= 13 ends 2 2 rho 2 bits 15 min 561 pair 53 561
+PASS

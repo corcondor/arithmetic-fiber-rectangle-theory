@@ -1,0 +1,6 @@
+F 5 prefix A suffix - outputs 431243124312431243124312 full state 4=24, support 493
+F 6 prefix - suffix AA outputs 213421342134213421342134 full state 4=24, support 486
+F 7 prefix - suffix AAA outputs 232323232323232323232323 full state 4=24, support 510
+F 8 prefix A suffix AAA outputs 431243124312431243124312 full state 4=24, support 510
+K 29 prefix A suffix AAAEAAAEAAAEAAA outputs 243124312431243124312431 full state 4=24, support 479
+All five orbits and the initial checks passed.

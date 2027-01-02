@@ -1,0 +1,16 @@
+complete K, q 4 all normalized sign patterns 8
+complete K, q 8 all normalized sign patterns 128
+q 16, Walsh distributions 14
+q 16, c 2, equal h, A B (72, 20) (56, 28)
+K65, equal h, unequal edge profiles, I 14097055744 13090422784 atlas delta b15 -39258685440
+K129, equal profiles, quadratic and cubic 0x963c5af066ccaa00 0x16bcda70e64c2a80
+hidden clique 2 tours at ell 1..3 [1, 2, 6]
+hidden clique 3 tours at ell 1..3 [6, 12, 36]
+hidden clique 4 tours at ell 1..3 [72, 144, 432]
+hidden clique 5 tours at ell 1..3 [1440, 2880, 8640]
+order 7, signed weights -231/16 -43/4 21/32
+q 4, ell 1 swap at 1, D 11 delta T -132 delta e6 -2772 delta e7 -75963
+host 18 vertices, tours 7315660800
+q 4, ell 2 swap at 1, D 12 delta T -144 delta e6 -3024 delta e7 -89196
+host 19 vertices, tours 14631321600
+PASS

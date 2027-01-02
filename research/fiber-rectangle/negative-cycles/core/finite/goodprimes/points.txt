@@ -1,0 +1,9 @@
+1739 primes 50..14983, 183 values of c
+rational  W_p: largest counts c=-1/5: 4 (expected 0.86), c=5/9: 4 (expected 0.86), c=12: 4 (expected 0.86)
+          all c together: p=1 mod 6 78 hits (expected 76.1), p=5 mod 6 79 hits (expected 80.3)
+rational  U_p: largest counts c=-3/7: 4 (expected 0.86), c=-1/11: 4 (expected 0.86), c=3/10: 4 (expected 0.86)
+          all c together: p=1 mod 6 61 hits (expected 76.1), p=5 mod 6 81 hits (expected 80.3)
+quadratic W_p: largest counts c=4/9: 4 (expected 0.85), c=-12: 4 (expected 1.73), c=-3/4: 4 (expected 1.73)
+          all c together: p=1 mod 6 94 hits (expected 78.1), p=5 mod 6 76 hits (expected 81.1); c=1 (cube roots of unity): 0 (expected 0.84)
+quadratic U_p: largest counts c=4/7: 5 (expected 0.85), c=-7/6: 4 (expected 0.78), c=-5/3: 3 (expected 0.83)
+          all c together: p=1 mod 6 60 hits (expected 78.1), p=5 mod 6 78 hits (expected 81.1); c=1 (cube roots of unity): 0 (expected 0.84)

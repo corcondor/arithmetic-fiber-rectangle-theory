@@ -1,0 +1,11 @@
+N 32 .. 127 D 20 J 0 R 0 cases 96
+ h 6 minimum lower bound (floor x 10^9) 2073322927 at N=127
+N 128 .. 511 D 24 J 0 R 0 cases 384
+ h 6 minimum lower bound (floor x 10^9) 2045249338 at N=511
+ h 8 minimum lower bound (floor x 10^9) 2022283088 at N=511
+N 512 + D 26 J 148 R 9 cases 2
+ h 6 minimum lower bound (floor x 10^9) 2034684897 at parity 0
+ h 8 minimum lower bound (floor x 10^9) 2007825576 at parity 0
+ h 10 minimum lower bound (floor x 10^9) 1165654595 at parity 0
+N 2048 + D 30 J 160 R 9 cases 2
+ h 12 minimum lower bound (floor x 10^9) 1957841444 at parity 0

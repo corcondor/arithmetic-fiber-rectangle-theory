@@ -1,0 +1,9 @@
+4 maximum complement degree 0 hosts 1
+5 maximum complement degree 1 hosts 3
+6 maximum complement degree 1 hosts 4
+7 maximum complement degree 2 hosts 29
+8 maximum complement degree 2 hosts 46
+9 maximum complement degree 3 hosts 1165
+10 maximum complement degree 3 hosts 3547
+11 maximum complement degree 4 hosts 868311
+hosts 873106 host and length pairs from length 5 6105566

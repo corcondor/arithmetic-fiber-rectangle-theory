@@ -1,0 +1,13 @@
+Both identities for F checked as polynomials modulo 27.
+n 8 normalized path residue 18 mod 27
+n 17 normalized path residue 9 mod 27
+n 26 normalized path residue 18 mod 27
+n 53 normalized path residue 9 mod 27
+n 80 normalized path residue 18 mod 27
+n 161 normalized path residue 9 mod 27
+n 242 normalized path residue 18 mod 27
+n 485 normalized path residue 9 mod 27
+n 728 normalized path residue 18 mod 27
+n 1457 normalized path residue 9 mod 27
+n 2186 normalized path residue 18 mod 27
+n 4373 normalized path residue 9 mod 27

@@ -1,0 +1,11 @@
+pair 5 7 bits 32863 gcd bits 32863
+pair 5 9 bits 39841 gcd bits 2621
+pair 5 minor(5,7) bits 40269 gcd bits 172
+factor 2 67
+factor 3 9
+factor 7 4
+factor 11 12
+factor 19 1
+factor 61 3
+factor 241 2
+remaining gcd bit length 1

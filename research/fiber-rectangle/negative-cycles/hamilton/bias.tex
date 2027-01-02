@@ -1,0 +1,196 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Biased edge signs}
+\newcommand{\longtitle}{When are both Hamiltonian signs typical under biased sampling?}
+\hypersetup{pdftitle={When are both Hamiltonian signs typical under biased sampling?},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\begin{document}
+\intro{For independent fair edge signs, the signs of the Hamilton cycles are mixed with probability tending to one exactly when their number tends to infinity. Increasingly biased signs give a different criterion. The full interval of possible limits is attained by graphs of maximum degree three whose orders, degrees, numbers of tours and dimensions agree at each step.}
+
+\hd{1. Comparisons of edges}
+Let $\A$ be a nonempty family of distinct edge sets on a ground set of $m$ edges. The application to Zaslavsky's Conjecture 6.1 takes all Hamilton cycles of a fixed finite simple graph. Let $\cm$ be the event that all members have the same product of edge signs. Over $\F$, fix $C_0\in\A$ and put
+\[
+ W=\operatorname{span}\{C+C_0:C\in\A\},\qquad a=\dim W,\qquad K=W^\perp.
+\]
+The negative edge set $x$ gives the event $\cm$ exactly when $x\in K$. The space $W$ is independent of the choice of $C_0$. Under fair signs $\Prb(\cm)=2^{-a}$ and $|\A|\le 2^a\le 2^{|\A|-1}$.
+
+Take a basis of $W$ as the rows of a matrix. An edge $e$ is \emph{active} if its column $v_e$ is nonzero. Group active edges with equal columns. These definitions are independent of the basis. An inactive edge occurs in every tour or in none. Two active edges have equal columns when their membership indicators on the tours are identical or complementary.
+
+Initially take independent negative probabilities $p_e\in[0,1/2]$. For each nonzero column value sum the $p_e$ over its class. List these masses as $w_1\ge w_2\ge\cdots$, padding by zeros, and write $R_k=\sum_{i>k}w_i$.
+
+\begin{theorem}[Biased signs]\label{criterion}
+For any sequence of such families,
+\[
+ \boxed{\displaystyle
+   \Prb(\cm)\longrightarrow0\quad\Longleftrightarrow\quad
+   R_k\longrightarrow\infty\text{ for every fixed }k\ge0.}
+\]
+For a common negative probability $p\le1/2$ and class sizes $l_1\ge l_2\ge\cdots$, the condition is $p\sum_{i>k}l_i\to\infty$ for every fixed $k$. No control of higher linear dependencies of the columns is required for this zero-limit criterion.
+\end{theorem}
+\begin{proof}
+Require even parity in the first $k$ classes, and only positive signs on active edges outside them. This implies $\cm$. The chance of even parity in one class is $(1+\prod(1-2p_e))/2\ge1/2$. Independence and $\log(1-p)\ge-2p$ on $[0,1/2]$ give
+$\Prb(\cm)\ge 2^{-k}\exp(-2R_k)$, proving necessity.
+
+Write $B_i=u\cdot v_i$ for the binary value of the $i$th distinct nonzero column at uniform $u\in\F^a$. Each $B_i$ is fair and every pair is independent, by character orthogonality. Averaging the indicator that all comparisons vanish gives
+\[
+ \Prb(\cm)
+ =\E_{z\in W}\prod_{e:z_e=1}(1-2p_e)
+ \le \E\exp\left(-2\sum_i w_i B_i\right).                   \tag{1}
+\]
+If $R=R_k>0$ and $w_{k+1}\ge\sqrt R$, all of the first $k+1$ tests must vanish to avoid a factor at most $e^{-2\sqrt R}$. Their span contains at least $k+2$ vectors including zero, so (1) is at most $1/(k+2)+e^{-2\sqrt R}$.
+
+Otherwise $X=\sum_{i>k}w_iB_i$ has mean $R/2$ and variance $\sum_{i>k}w_i^2/4\le R^{3/2}/4$. Thus $\Prb(X<R/4)\le4/\sqrt R$ and (1) is at most $4/\sqrt R+e^{-R/2}$. Take an upper limit for each fixed $k$ and then let $k$ increase.
+\end{proof}
+
+\smh{Arbitrary directions of bias.}
+Now let the negative probabilities be arbitrary $p_e\in[0,1]$. Let $x_0$ record the more likely signs, breaking ties arbitrarily. Form the masses and tails using $q_e=\min(p_e,1-p_e)$ instead of $p_e$. Let $s=\sum_{e\in x_0}v_e$ be the column sum that must be canceled. For $c>0$ let $U_c$ be the span of column values having mass at least $c$.
+
+\begin{prop}\label{shift}
+The probabilities $\Prb(\cm)$ fail to tend to zero exactly when there exist $k\ge0$, $C<\infty$, $c>0$ and an infinite subsequence on which $R_k\le C$ and $s\in U_c$.
+\end{prop}
+\begin{proof}
+Write $Y_i$ for the parity of flips away from the chosen signs in class $i$, and $S=\sum_iY_i v_i$. We need $S=s$. For $\pi_i=\Prb(Y_i=1)$ one has $(1-e^{-2w_i})/2\le\pi_i\le\min(w_i,1/2)$. If $s\notin U_c$ then some class of mass less than $c$ must have odd parity. Flipping the parity of one such class gives
+\[
+ \Prb(S=s)\le\sum_{i:w_i<c}\frac{\pi_i}{1-\pi_i}\Prb(S=s+v_i)
+ \le2c.
+\]
+The last inequality uses distinct column values. Moreover (1) remains an upper bound after taking absolute values of the additional character signs. Thus on a subsequence with probability at least $\delta>0$, $s\in U_{\delta/4}$, and the two explicit bounds following (1) give a bounded $R_k$ for some fixed $k$ with $1/(k+2)<\delta$.
+
+Conversely, choose a representation of $s$ using only columns of mass at least $c$. Prescribe that parity pattern on their union with the first $k$ classes, using zeros on unused classes. There are at most $k+C/c$ such classes and each prescribed parity has probability at least $(1-e^{-2c})/2$. No individual flip on remaining active edges costs a probability factor at least $e^{-2C}$. This gives a positive lower bound.
+\end{proof}
+
+If all $p_e\in[\epsilon,1-\epsilon]$ for some fixed $\epsilon>0$, the original cardinality criterion still holds. Choose $a$ independent pivot columns. Given the remaining signs, the required pivot values are uniquely determined. Hence $\epsilon^a\le\Prb(\cm)\le(1-\epsilon)^a$.
+
+\hd{2. A sharp range of limits}
+Now take $p_e=p\le1/2$ and let $L=\sum_i l_i$ be the total number of active edges. For a uniform element $z$ of $W$ put $D=|z|$. The same orthogonality gives
+\[
+ \Prb(\cm)=\E(1-2p)^D,\qquad
+ \E D=L/2,\qquad \operatorname{Var}D=\tfrac14\sum_i l_i^2 .
+                                                               \tag{2}
+\]
+The first identity is the binary weight-enumerator transform. At $p=1/2$ use $0^0=1$.
+
+\begin{theorem}\label{interval}
+Suppose $p\to0$ and $pL\to\lambda\in[0,\infty]$. All possible limits of $\Prb(\cm)$ lie in
+\[
+             \left[e^{-\lambda},\frac{1+e^{-2\lambda}}2\right],
+                    \qquad e^{-\infty}=0 .
+\]
+For $0<\lambda<\infty$ the lower endpoint occurs exactly when $l_1/L\to0$ and the upper endpoint exactly when $l_1/L\to1$. Every point of each interval is attained by Hamilton cycles on graphs of maximum degree three. For each $\lambda$ the graphs realizing different limits can have the same order, size, degree sequence, number of tours, rank $a$, active count $L$ and common $p$ at each step.
+\end{theorem}
+\begin{proof}[Bounds and equality conditions]
+Use the secant line for the convex function $(1-2p)^x$ on $[0,L]$ and $\E D=L/2$. For a lower bound, require no negative active edge. Thus
+\[
+           (1-p)^L\le\Prb(\cm)\le\tfrac12(1+(1-2p)^L).
+\]
+At $L=0$ the answer is one. These bounds have the asserted limits. For $0<\lambda<\infty$, put $Y=D/L$. The functions $(1-2p)^{Ly}$ converge uniformly to $f(y)=e^{-2\lambda y}$ on $[0,1]$. Its second derivative is bounded above and below by positive constants. By Taylor's formula the Jensen gap is comparable to $\operatorname{Var}Y$, and the secant gap to $\E Y(1-Y)=1/4-\operatorname{Var}Y$. Since
+\[
+ (l_1/L)^2\le4\operatorname{Var}Y=\sum_i(l_i/L)^2\le l_1/L,
+\]
+both equality criteria follow.
+\end{proof}
+
+\hd{3. Keeping the graph parameters fixed}
+Take $k\ge2$ pieces with odd parameters $t_i\ge3$ and put $T=\sum_i t_i$. For a piece with parameter $t$ use the cyclic rim $\mathbb Z/(2t)$. For $j=1,\ldots,t-1$ join $j$ to $j+t$ by a two-edge path through a new vertex. Its terminals are $0,t$. In a cyclic list of pieces join terminal $t_i$ of piece $i$ to terminal $0$ of the next piece by one link. This is simple even for $k=2$.
+
+\begin{prop}\label{ring}
+These Hamiltonian graphs have $3T-k$ vertices, $4T-k$ edges, $2T$ vertices of degree three and $T-k$ vertices of degree two. Their $2^k$ tours form an affine space of dimension $k$. The active classes are precisely their rims and
+\[
+ L=2T,\qquad
+ \Prb(\cm)=\prod_{i=1}^k\frac{1+(1-2p)^{2t_i}}2.         \tag{3}
+\]
+\end{prop}
+\begin{proof}
+A spanning cycle must use both links at each piece. Every added degree-two vertex forces both of its edges. Each rim vertex now needs exactly one further edge, so the rim contributes either of its perfect matchings. Both work. Temporarily close the path with a single edge from $0$ to $t$ and suppress the degree-two vertices. Follow a rim matching edge from an even index and then an antipodal edge. On the even indices this advances by $t+1$ or $t-1$ modulo $2t$. The corresponding step $(t\pm1)/2$ is coprime to $t$. The alternating cycle spans the piece, and deleting the temporary edge leaves a spanning terminal path. All choices combine freely. Changing one choice toggles the full rim of that piece. These disjoint rims are a basis of $W$, proving the counts and (3).
+\end{proof}
+
+For example, $(3,7)$ and $(5,5)$ each give 28 vertices, 38 edges, four tours, rank two and 20 active edges. Under fair signs the exceptional probability is $1/4$ for both. At $p=1/10$ the two probabilities are approximately $0.3294134200$ and $0.3065693950$.
+
+\begin{proof}[Attainment in Theorem~\ref{interval}]
+Fix $T=k(2k+1)$ and let $k$ grow. There are $k(k-1)$ units of size two to distribute after starting all $t_i$ at three. For finite $\lambda>0$ put $p=\lambda/(2T)$ for sufficiently large $k$. Give a fraction $\theta\in[0,1]$ of the units, rounded down, to the first piece and distribute the rest among the other $k-1$ pieces as evenly as possible. Then $t_1/T\to\theta$ while $\max_{i\ge2}t_i/T\to0$. The contribution of the small pieces tends to $e^{-\lambda(1-\theta)}$ by expanding (3), since $p^2\sum_{i\ge2}t_i^2=o(1)$. Consequently
+\[
+          \Prb(\cm)\to e^{-\lambda}\cosh(\lambda\theta).
+\]
+This is the whole interval. The case $\lambda=0$ follows already from the bounds.
+
+For $\lambda=\infty$ take $p=k^{-3/2}$. Equal parameters $2k+1$ give limit zero by Theorem~\ref{criterion}. For any fixed $b\ge0$, take $t_2,\ldots,t_k$ equal to an odd integer at least three within a bounded distance of $b\sqrt k/2$, assigning the remainder to $t_1$. Parity ensures $t_1$ is odd. Then $2p\sum_{i\ge2}t_i\to b$, $p\max_{i\ge2}t_i\to0$ and $pt_1\to\infty$. Formula (3) tends to $e^{-b}/2$. This realizes every strictly positive point up to $1/2$.
+\end{proof}
+
+\hd{4. Conditioning on a nontrivial signing}
+Write $\mathcal B$ for balance (all cycle products positive) and $\mathcal T$ for antibalance (a cycle of length $j$ has product $(-1)^j$). Both imply $\cm$ for Hamilton cycles.
+
+\begin{cor}
+For the matched families of Section 3, conditioning on the complement of $\mathcal B$ or of $\mathcal B\cup\mathcal T$ gives the entire interval
+\[
+             \left[\frac{1}{1+e^\lambda},\frac12\right]
+\]
+for $0<\lambda<\infty$. For $p=k^{-3/2}$ the attainable interval remains $[0,1/2]$. These are conditional statements for the displayed graphs.
+\end{cor}
+\begin{proof}
+To compute $\Prb(\mathcal B)$ use (1)--(2) with the whole binary cycle space in place of $W$. Equivalently take the empty set and all simple cycles as the family. All $m=4T-k$ edges are active. The equal-column classes are the individual rim edges, the pairs on each antipodal path of length two, and one class of $k$ links.
+
+Indeed, in the original rim with all $t$ unsubdivided diameters, every cut of a proper nonempty set has size at least three. There are at least two rim boundary edges. If exactly two, the set is a cyclic interval and some diameter leaves it, as seen using the shorter of the interval and its complement. Therefore any two distinct edges can be separated by a cycle, since deleting one leaves the other on a cycle. Within a piece, a cycle using the missing diameter $0t$ lifts to a cycle by replacing that diameter by a path through the other pieces and the links. A cycle avoiding the missing diameter exists through every internal edge and stays in its own piece. This separates internal edges from other pieces and from the links. The links always occur together because each piece has a two-edge boundary. This proves the class description, including the pairing forced at each subdivision vertex.
+
+The maximum class size for balance is $k=o(m)$. Hence $\Prb(\mathcal B)\to e^{-2\lambda}$ in the finite case by (2), and tends to zero in the infinite case by Theorem~\ref{criterion}. Each piece contains an odd cycle consisting of one two-edge antipodal path and a rim arc. These $k$ cycles are edge-disjoint. For $p\le1/2$ each is negative with probability at most $1/2$, so $\Prb(\mathcal T)\le2^{-k}$. Subtract the excluded probability in both numerator and denominator. In the finite case the map on a limit $u$ is $(u-e^{-2\lambda})/(1-e^{-2\lambda})$. Applying it to the endpoints proves the claim.
+\end{proof}
+
+\hd{5. Reproduction and background}
+The file \file{bias.py} compares the two probability formulas by exact rational arithmetic for all subspaces on one to five coordinates, under three probability assignments. It enumerates tours directly on seven examples, checks the full cycle-space classes, and evaluates the limits in (3) numerically. See \file{bias.txt}. The limiting results use the arguments above.
+
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://sites.math.rutgers.edu/~zeilberg/akherim/RHcoding.pdf\#page=176}{R. Hill, A First Course in Coding Theory, Chapter 13, binary MacWilliams identity.}
+{\small This note develops the researcher's suggestion to apply the Kronecker-delta argument to Conjecture 6.1. The extension to biased signs, constructions, proofs and finite checks were developed with AI assistance. No priority claim is made.}
+
+\end{document}

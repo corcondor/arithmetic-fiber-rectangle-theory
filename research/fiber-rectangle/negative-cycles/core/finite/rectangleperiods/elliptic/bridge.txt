@@ -1,0 +1,7 @@
+Depth-three jet and both j identities verified.
+L_3 = 576*A**2 + 576*B  J_2 = 5184*A**2  J_3 = -20736*A**3 + 31104*A*B
+Finite 4-point j and derivative: 35152/9 -47320/3
+J_0 through J_8, Catalan grid: [1728, 0, 5184, 41472, 289152, 1972224, 13485376, 93027840, 648288896]
+Opposite branch coefficients: [1, -1, -2/3, -25/21, -878/315]
+Highest j-coefficient change verified at depths 5..15.
+Bracket response on actual grids verified at depths 5 and 6.

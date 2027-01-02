@@ -1,0 +1,9 @@
+q = 4 physical coefficients for lengths 6,7,9,10 OK
+q = 8 physical coefficients for lengths 6,7,9,10 OK
+q = 16 physical coefficients for lengths 6,7,9,10 OK
+q = 32 physical coefficients for lengths 6,7,9,10 OK
+q = 64 physical coefficients for lengths 6,7,9,10 OK
+q = 16 f = 0x668 (23, 44, 88, 144) g = 0xac8 (15, 60, 96, 120) b_j(f)-b_j(g), j=3..7 [0, 0, 0, 0, -24576]
+q = 32 f = 0xba6ace6c (76, 548, 2632, 11288) g = 0xcf3c17e4 (76, 548, 2616, 11272) b_j(f)-b_j(g), j=3..9 [0, 0, 0, 0, 0, 0, 368640]
+q = 64 f = 0x19809c2d1a6bf9a0 (320, 4864, 54592, 528832) g = 0x17c04f66346e727a (320, 4864, 54688, 528640) b_j(f)-b_j(g), j=3..10 [0, 0, 0, 0, 0, 0, 0, -188743680]
+Compared 136 complete signings by direct simple-path DP: OK

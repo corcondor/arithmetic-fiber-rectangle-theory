@@ -1,0 +1,1 @@
+Integer recurrence: 1921 weight pairs, 54179 signs.

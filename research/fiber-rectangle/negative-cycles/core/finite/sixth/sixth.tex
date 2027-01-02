@@ -1,0 +1,384 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\usetikzlibrary{plotmarks}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Finite particle corrections for signed graphs}
+\newcommand{\longtitle}{Prime tests and local limits}
+\hypersetup{pdftitle={Prime tests and local limits},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}PART III  /  LOCAL LIMITS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.18}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{24}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\R}{\widehat R}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lh}{\Lambda}
+\newcommand{\pg}[1]{\clearpage\pdfbookmark[1]{#1}{sec\thepage}\hd{#1}}
+\newcommand{\refpaper}{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/26c39f0b0a9a7411196ecca1ef1baba00cd7c10e/research/fiber-rectangle/negative-cycles/core/soliton.pdf}{Part III}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+
+\newcommand{\third}{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/8200b02bfacbc4943b50a37ed4905c7aeffbdfb9/research/fiber-rectangle/negative-cycles/core/finite/third/third.pdf}{the third correction}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\scr}[1]{\texttt{#1}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\ff}{\mathbb F}
+\newcommand{\mz}{\zeta^{\mathfrak m}}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\prev}{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/2c56dca62196df802d53072a49878fa0ffdc576b/research/fiber-rectangle/negative-cycles/core/finite/fourth/fourth.pdf}{the fourth note}}
+\newcommand{\ord}{\nu}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\prior}{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/ba99b937a5bb59edb4c59d032307e29b97fd0b19/research/fiber-rectangle/negative-cycles/core/finite/fifth/README.md}{the fifth note}}
+\newcommand{\uu}{\mathcal U}
+\newcommand{\co}[1]{[#1]}
+\newcommand{\tr}{\operatorname{Tr}}
+\begin{document}
+\pdfbookmark[0]{Prime tests and local limits}{top}
+\intro{The single repeated bracket passes an exact test through $10^{135}$ and on new infinite families. We give a spectral criterion for primes that leave just $0,-1$, and prove a common limit in each of $\mathbb Q_2$ and $\mathbb Q_3$ with different normalizations. Infinitude of the primes and nonvanishing at every depth remain open.}
+{\small\sffamily\color{dimc}Original idea by Yuta Shibahara. Research developed jointly with AI.}
+
+\hd{1\quad Which coefficient is being tested?}
+For the Ihara bracket take the depth-one seeds $A,B$ of weights 3 and 5 with the signs of \prev. Write $G_n=\ad_A^{n-1}B$ and
+\[
+ L_n=L_{G_n}=[x^{n-1}]P_{G_n}(A_1,\ldots,A_n),\quad
+ A_i+xA_i(n+1-A_i)=i,\quad A_i(0)=i .
+\]
+In the signed-graph calculation at $h=4n+2$ rows, the pairing on the $N^{-n}$ term of the specified motivic lift is
+\[
+ -(-1)^{h/2}\frac{2h}{(h/2-1)!}\frac{2n!(h-2)}{n+1}\,L_n .
+\]
+The quotient removes products, lower depth and $\mz(2)$. This is an arithmetic question about one test of that class. No real-period independence or laboratory measurement follows. The all-depth result for a fixed sum in \prior{} uses an extra Lie element.
+
+\smh{Integer starting point.}For $m\ge2$ and $r\ge1,\ t\ge0$, use
+\[
+\begin{aligned}
+ g_1&=1,\quad
+ g_m=-2m\sum_{i+l=m}\binom{m-2}{i-1}g_i g_l\big(il+2(i-l)^2\big),\\
+ h_{1,t}&=(t+1)^4g_{t+1},\qquad L_r=h_{r,0},\\
+ h_{r+1,t}&=h_{r,t+1}
+ +4\sum_{a=0}^{t}\binom ta (r+a)(2(r+t+1)^2-(t-a+1)^2)\\[-3pt]
+ &\hspace{54mm}{}\cdot h_{r,a}g_{t-a+1}.
+\end{aligned}
+\]
+Here $i,l>0$. The first three values are $1,-36,1728$.
+
+\smh{Route through the proof.}Pages 2--4 give the prime test and a conjecture. Page 5 gives the finite certificate. Pages 6--9 explain the valuation theorems. Detailed proofs and finite certificates accompany this article.
+
+\pg{2\quad A prime step from a triangular operator}
+Fix a prime $p\ge5$ and work over $\F_p$. Put $D=z\partial_z$, $a_l=g_l/(l-1)!$ for $1\le l\le p$, $F=\sum a_l z^l$ and $\gamma=g_{p+1}$. Define
+\[
+ P=D+8F D^3+16(DF)D^2+4(D^2 F)D.
+\]
+In column $i$ the diagonal entry is $i$ and the entry at row $i+l$ is $4i(2(i+l)^2-l^2)a_l$. Let $H_r=\sum_{t=0}^{p-1} h_{r,t}z^{r+t}/t!$. The recurrence gives
+\[
+ H_{r+1}\equiv (P-r)H_r-h_{r,p}z^{r+p}\pmod {z^{r+p+1}}.
+\]
+The minus sign uses $(p-1)!=-1$ at the last coefficient. We recall two identities proved in \scr{../fifth/scalar.md}. First, $h_{r,p}=\gamma rL_r$ in $\F_p$. Indeed the $p$th iterate of the derivation there evaluates to $\gamma\partial_{x_1}$ at the point $x_1=1$, $x_i=0$ otherwise, and the column has degree $r$. Second, $L_{p-1}=0$ by the invariant row $I(v)=\sum_i i x_{-i}v_i$.
+
+Multiplying the $p$ consecutive factors gives $P^p-P$. The correction from the first step is multiplied by $\prod_{l=1}^{p-1}(-l)=-1$ at degree $r+p$. All later corrections start higher. Also $P^p-P$ raises degree by at least $p$, since on any $p$ consecutive powers the diagonal entries are distinct and exhaust the field. Thus, for $j=r\bmod p$,
+\[
+ L_{r+p}=(j\gamma+\rho_j)L_r,\qquad
+ \rho_j=[z^{j+p}](P^p-P)z^j .
+\]
+
+\smh{Computing the obstruction.}Solve $(P-j)Z_j=O(z^{j+p})$ with $Z_j=z^j\sum_{d=0}^{p-1} c_d z^d$ and $c_0=1$. At stage $d$ form
+\[
+ b(d)=4\sum_{l=1}^d(j+d-l)\big(2(j+d)^2-l^2\big)a_l c_{d-l}.
+\]
+Take $c_d=-b(d)/d$ for $d<p$ and $b_j=b(p)$. Since $P^p-P=(P-j)^p-(P-j)$, and the diagonal of $P-j$ at $j+p$ vanishes, $\rho_j=-b_j$.
+\[
+ \boxed{\lambda_p(j)=j\gamma-b_j,\qquad L_{r+p}=\lambda_p(j)L_r.}
+\]
+This determines the same multiplier even on a vanishing initial class. In the cyclic derivation proof take a column supported at $j$ with entry $x_1^r$ to start with constant coefficient one. The same argument applies. In particular $\lambda_p(0)=\lambda_p(-1)=0$ by that proof.
+
+\pg{3\quad Traces and the leading coefficient}
+Introduce $\eta^2=0$ and reduce by $z^p=\eta$. The Euler derivative descends to this free rank-$p$ module. Write
+\[
+ \det(X-P)=X^p-X+\eta V_p(X),\qquad \deg V_p\le p-1.
+\]
+The $Z_j$ of page 2 form a basis by triangularity modulo $\eta$. In this basis the operator has diagonal $j+\eta b_j$ and is triangular. Indeed the terms above degree $j+p$ give only $\eta$ times higher basis vectors or vanish. Evaluation at $X=j$ gives $V_p(j)=b_j$ since $(X^p-X)'=-1$. Thus $\lambda_p(X)=\gamma X-V_p(X)$.
+\begin{theorem}
+Put $m=\lceil(p-1)/3\rceil$ and $d_p=p-m$. Then $\deg\lambda_p\le d_p$. With $H=8F$ and a prime denoting $D$,
+\[
+ [X^{d_p}]\lambda_p=
+ \begin{cases}
+ -[z^p]H^m/m &p\equiv1\pmod3,\\
+ -[z^p]H^{m-1}(1-2H''/3)&p\equiv2\pmod3 .
+ \end{cases}
+\]
+\end{theorem}
+For $1\le s<p$, power sums give
+\[
+ [\eta]\tr(P^s)=s\sum_{j\in\F_p} j^{s-1}V_p(j)=-s[X^{p-s}]V_p .
+\]
+Write $P^s$ with all $D$'s on the right. Only coefficients of $z^p$ contribute and the order is at most $3s$. Thus the trace coefficient vanishes if $3s<p-1$. At $s=m$ only order $p-1$ contributes, with factor $-1$. When $3m=p-1$ this proves the formula.
+
+When $3m=p+1$, the three highest coefficients of $P^m$ in descending order are
+\[
+ H^m,\quad \beta_m H^{m-1}H',\quad
+ mH^{m-1}+T_mH^{m-1}H''+R_mH^{m-2}(H')^2,
+\]
+where $\beta_j=j(3j+1)/2$. Right multiplication by $P$ and the Leibniz rule give $T_0=R_0=0$ and
+\[
+ T_{j+1}-T_j=\binom{3j}2+6j+1/2,\qquad
+ R_{j+1}-R_j=\beta_j(3j+1).
+\]
+Use $[z^p]D(H^{m-1}H')=0$. Summation gives $(T_m-R_m/(m-1))/m=(3m^2+m-6)/8=-2/3$ in the field. This proves the second case. \hfill$\square$
+
+The leading coefficient was nonzero at all 2,760 primes tested below 25,000, starting at 5. This checks the degree alone. For the quadratic check put $Q=F/z$, $r=m$ in the first case and $r=m-1$ in the second. The identity $Q D(Q^r)=rQ^r DQ$ gives the recurrence for $[z^j]Q^r$ in \scr{lead.cpp}, requiring only $j\le p-r<p$.
+
+\pg{4\quad Which primes leave only two classes?}
+Put $U_p=\{1\le j\le p-2:L_j=0\bmod p\}$, $W_p=\{1\le j\le p-2:\lambda_p(j)=0\}$ and $E_p=|U_p\cup W_p|$. A good prime has $E_p=0$. By page 2 the classes left after testing $L_{p+j}$, with zero included, are exactly $\{0,p-1\}\cup U_p\cup W_p$.
+
+\begin{prop}
+On $z\F_p[z]/(z^{p-1})$ let $v=D^4F$ and $K=(v,Pv,\ldots,P^{p-3}v)$. A prime is good precisely when
+\[
+ \det K\ne0,\qquad
+ \gcd\left(\lambda_p(X),\frac{X^p-X}{X(X+1)}\right)=1.
+\]
+\end{prop}
+Replace the column $P^i v$ by $\prod_{j=1}^i(P-j)v$. This monic change preserves the determinant. Page 2 makes the resulting matrix triangular with diagonal $L_1,\ldots,L_{p-2}$. The gcd tests the other set directly. \hfill$\square$
+
+A positive integer zero would force \emph{every} good prime to divide $n(n+1)$. In fact $n\in U_p$ for every $p>n+1$. Thus arbitrarily large primes with $\det K\ne0$ alone would suffice, as would pairs with $\min(p,q)$ arbitrarily large and $U_p\cap U_q=\varnothing$ as sets of integers.
+
+\hd{A conjecture about the extra roots}
+Let $\langle\,\cdot\,\rangle_X$ denote the mean over primes $5\le p\le X$. We conjecture
+\[
+ \lim_{X\to\infty}\left\langle\binom{E_p}j\right\rangle_X=\frac{2^j}{j!}
+ \qquad(j\ge1).
+\]
+Finite alternating inclusion-exclusion through any odd or even order gives lower or upper bounds on the good proportion. Hence all these limits would imply density $e^{-2}$. Just the first five give lower density at least $1/15$.
+
+\smh{A weaker target.}Write $f(x)=(x-1)(x-4)^2$. On positive integers outside $\{1,4\}$ it is at least two, and $f(0)=-16$. Therefore
+\[
+ 16\Pr_X(E_p=0)\ge 2\Pr_X(E_p\notin\{0,1,4\})-\langle f(E_p)\rangle_X.
+\]
+The first three proposed limits give $\langle f\rangle_X\to0$. With them, a positive upper density outside $\{0,1,4\}$ suffices for infinitude. Without dispersion those three moments allow masses $2/3,1/3$ at $1,4$. The moment estimates remain open. In the finite table the cubic sum is $-10$ and 181 primes lie outside $\{0,1,4\}$.
+
+\pg{5\quad The finite certificate}
+\begin{theorem}
+For the unmodified repeated bracket, $L_n\ne0$ for every $1\le n\le10^{135}$. The upper natural density of possible integer zeros is less than $10^{-846}$.
+\end{theorem}
+\smh{Prime data.}The integer programs use finite fields throughout. The complete table for $5\le p\le2500$ has 365 rows. The first 237 unions agree with the earlier direct recurrence, and the two leading-coefficient algorithms agree on all 365 rows.
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Extra roots $E_p$ &0&1&2&3&4&5&6&7\\
+\midrule
+Number of primes&45&102&109&57&37&13&0&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are 124 primes with $U_p$ empty and 140 with $W_p$ empty. The six totals $\sum_p\binom{E_p}j$, starting at $j=0$, are $365,718,674,405,172,55$. Their alternating sum is 33. These are finite counts. By the Chinese remainder theorem the density of the surviving periodic set is exactly $\prod_p (E_p+2)/p<10^{-846}$.
+
+\smh{A bounded search.}Take the 45 good primes and the five largest primes with $E_p=1$. Their product $Q$ exceeds $T=10^{135}$. For each admissible residue $r$ at $p$, put $q=Q/p$ and take
+\[
+ x_p=rq(q^{-1}\bmod p)\bmod Q,\qquad
+ u_p=\lfloor 2^{64}x_p/Q\rfloor .
+\]
+Each candidate is $n=\sum x_p\bmod Q$. With $M=2^{64}$ the rounding errors sum to less than 50. Thus $0\le n\le T$ necessarily implies
+\[
+ 0\le\left(50+\sum u_p\right)\bmod M\le\lfloor MT/Q\rfloor+50<M.
+\]
+The last inequality holds for this $Q$. This filter uses integer division.
+
+Split the first 48 columns alternately into sorted lists of 25,165,824 and 37,748,736 sums modulo $M$. For each choice of the last two residues, reduce their sum plus 50 to a shift $s$. For left and right entries $x,y$, scan $x+y+s$ in the interval above translated by $0,M,2M$. These are the only possible translates. As $x$ decreases the qualifying range of $y$ moves only to the right. This exhausts all 8,549,802,417,586,176 combinations.
+
+There were 11,151 hits including zero and rounding slack. Exact reconstruction left 11,149 in $[2,T]$, then 24 after prime 2473 and zero after 2447. Finally $L_1=1$. See \scr{bound.py}, \scr{scan.cpp} and \scr{bound.txt}. \hfill$\square$
+
+\pg{6\quad From the bracket to descending paths}
+Here the variable $x$ is a new formal coordinate. Put $D_t=t\partial_t$ and
+\[
+ F(t)=\sum_{j\ge1}\frac{g_j t^j}{4^{j-1}(j-1)!},\qquad
+ A_r(t)=\sum_{j\ge r}\frac{h_{r,j-r} t^j}{4^{j-1}(j-r)!}.
+\]
+In the coordinate $x=F(t)$ let $W=D_tF$, $\partial=d/dx$, $D=x\partial$ and $B=(W\partial)^3W$. Substitution in the recurrence gives
+\[
+ W=x+W^2\partial W-2xW\partial(W\partial W),\quad
+ A_1=B,\quad A_{r+1}=(P-r)A_r,\quad P=D+2\partial(W^3\partial D).
+\]
+Indeed $(D_t-1)F=(D_tF)(D_t^2F)-2F D_t^3F$ by symmetrizing the convolution. The chain rule $D_t=W\partial$ gives the first identity. The full calculation is in \scr{next.md}. The left eigenvector for the diagonal entry $n$, normalized to have last entry one, evaluates $B$ to
+\[
+ S_n=\frac{L_n}{4^{n-1}(n-1)!}.
+\]
+Indeed each factor $P-r$ contributes $n-r$ to the pairing while $A_n$ starts with $L_n x^n/4^{n-1}$. Summing over the last edge gives
+\[
+ c_j=[x^j]B+2(j+1)\sum_{i<j}\frac{i^2}{n-i}\,[x^{j-i+2}]W^3\,c_i,
+ \qquad S_n=c_n,\quad i\ge1 .
+\]
+
+\hd{The dyadic normalization}
+Set $T(z)=2W(z/2)$, $\tau=T^3/2$, $b=(T\partial_z)^3 T$. Subscripts on these three series denote coefficients in $z^j/j!$. The rescaled sum
+\[
+ \uu_n=\frac{nL_n}{8^{n-1}}=n!2^{1-n}S_n
+\]
+is a sum over descending paths from $n$ to positive integers. An edge $j\to i$ carries $2i\binom{j+1}{i-1}\tau_{j-i+2}/(n-i)$ and the path ends with $b_i$. This follows by scaling $c_j$ by $j!2^{1-j}$. The empty path contributes $b_n$.
+
+Write $v=v_2$, and $s(i)$ for binary digit sum. The recursion for $T$ gives $T\equiv\cos z+\sin z-1\bmod8$ coefficientwise. In particular all $b_i$ for $i\ge1$ are odd and $\min(v(\tau_{d+2}),3)=\min(v(d),3)$ for $d\ge1$. The edge cost for $d=j-i$ is
+\[
+ 1+v(i)-v(n-i)+s(i-1)+s(d+2)-s(j+1)+v(\tau_{d+2}).
+\]
+
+\pg{7\quad Five intervals for the exact valuation}
+\begin{theorem}
+Let $t=v_2(n)\ge3$, $P_0=4^t$ and $B_0=4P_0$. For $n<5B_0$,
+\[
+ v_2(L_n)=3n-3-t+d_{\lfloor n/B_0\rfloor},\quad
+ (d_0,d_1,d_2,d_3,d_4)=(0,2,-1,0,-1).
+\]
+\end{theorem}
+\begin{center}
+\begin{tikzpicture}[x=2.25cm,y=.60cm, font=\small\sffamily]
+\foreach \y in {-1,0,1,2}{
+\draw[dimc!20] (0,\y)--(5,\y);
+\node[left,dimc] at (0,\y){$\y$};}
+\foreach \x in {0,1,2,3,4,5}{
+\draw[dimc!25,dashed] (\x,-1.2)--(\x,2.35);
+\node[below,dimc] at (\x,-1.2){$\x$};}
+\foreach \x/\y in {0/0,1/2,2/-1,3/0,4/-1}{
+\draw[jade,very thick] (\x,\y)--(\x+1,\y);
+\draw[jade,fill=white] (\x,\y) circle (2pt) (\x+1,\y) circle (2pt);}
+\node[right,ink] at (5.18,-1.55){$n/B_0$};
+\node[above right,ink] at (0,2.2){$v_2(\mathcal U_n)$};
+\end{tikzpicture}
+\end{center}
+The endpoints cannot occur since $v_2(B_0)>t$. Cut paths at visited multiples of $2^t$. For $t\ge4$ a segment ending at $i$ costs at least $e_i=2t+2-v_2(n-i)$ by the binary carry count in \scr{next.md}. In the first interval the empty path alone has cost zero. In the third the minimum is $-1$. Precisely three paths attain it, with decrements
+\[
+ (2,d-2),\quad(d-2,2),\quad(d-1,1),\qquad d=2B_0 .
+\]
+In the second interval cancellation requires more digits. Write $n=NP_0+r$, $0<r<P_0$, $u=\lfloor4r/P_0\rfloor$. The proof in \scr{middle.md} sums all short segments with fixed endpoints by an exponential-series product. Writing $D_z=z\partial_z$, the products are $R_1=\tau$, $R_{m+1}=-\tau\binom{D_z-2m}{2}R_m$. The fifth product vanishes modulo 32. At the relevant vertices $JP_0+r$ the terminal sum equals 5 modulo eight. Each segment to $IP_0+r$ contributes the coefficient below with error of valuation at least $e_i+3$:
+\[
+ y_J=5+\sum_{I=0}^{J-1}\frac{12}{N-I}\binom{4J+u}{4I+u}y_I .
+\]
+With $H_N=\sum_{h=1}^N\max(0,v_2(h)-2)$, the accumulated error has valuation at least $3-H_N$, since each negative cost bound occurs at most once per path. For $N=4,\ldots,7$ this yields $y_N\equiv4\bmod8$. For $12\le N\le15$ and $16\le N\le19$ the error bounds are respectively $2$ and $0$, while $v_2(y_N)$ is $0$ and $-1$. See \scr{outer.md} for these products and the small cases at $t=3$.
+
+\pg{8\quad The first bit at which two values differ}
+\begin{theorem}
+Let $n=k2^t$ with $k$ odd, $b=\lfloor\log_2 k\rfloor$, $t\ge7$ and $b\le t+1$. A single $\Lambda\in\mathbb Z_2^\times$ satisfies
+\[
+ v_2(\uu_n-\Lambda)\ge\min(t+1,t+2-b),
+ \qquad\text{with equality for }b\ge2.
+\]
+In particular $\uu_{k2^t}\to\Lambda$ for each fixed odd $k$.
+\end{theorem}
+For instance, at $t=7$, $k=5$ and $k=9$ the first differing bits have indices 7 and 6, counting from zero. The residues of $\uu_{640}$, $\uu_{1152}$ and $\Lambda$ modulo $4096$ are $3245$, $3053$ and $2605$ respectively.
+ 
+\smh{The fixed series.}Replacing $n-i$ by $-i$ on page 6 gives
+\[
+ C+2\partial(W^3\partial C)=B,\qquad
+ A(z)=(1-2z)C(z(1-z)),\qquad
+ \Lambda=\sum_{j\ge1}[z^j]A(z).
+\]
+The last sum is taken only after collecting powers of $z$. In this coordinate $W\equiv z\bmod2$. Its linearized equation has operator $1+z^2d/dz$ in characteristic two, equal to its own inverse. Lifting the equation one bit at a time gives $\deg A\bmod 2^m\le5m-4$. A short initial check then gives $v_2([z^j]A)\ge1+\lfloor\log_2(j-1)\rfloor$ for $j\ge2$. The first 316 coefficients yield
+\[
+ \Lambda\equiv16575331544787352109\bmod 2^{64}.
+\]
+By coefficient residues, $[x^n]C=\sum_{j=1}^n [z^j]A\binom{2n-j}{n-j}$. For the relevant $j<2^t$ use
+\[
+ n!2^{1-n}\binom{2n-j}{n-j}
+ =(2n-1)!!\prod_{l=1}^{j-1}\frac{n-l}{2n-l}.
+\]
+The odd factorial is one modulo $2^{t+1}$. The coefficient bound absorbs the loss in each product, giving $n!2^{1-n}[x^n]C\equiv\Lambda\bmod 2^{t+1}$.
+
+\smh{The change of denominators.}For paths visiting no further multiple of $2^t$, let $q$ be the maximum valuation at a target. The cost is at least $q+1$, and the two weights have ratio one modulo $2^{t-q}$. The empty path stays unchanged. For paths visiting another multiple, the static cost is at least $t+2$. The moving cost is at least $t+2-b$. For $b\ge1$ the three paths on page 7 with $d=2^{t+b}$ attain this minimum and no others do. Their leading units sum to an odd number. See \scr{unit.md} for all inequalities and the small $q$ cases. Two other limits exist along $M2^a-1$ and $M4^a+J2^a$ for fixed positive odd $M,J$ by \scr{next.md} and \scr{quadratic.md}. Their nonvanishing is not known for every parameter.
+
+\pg{9\quad Ternary carries and a second limit}
+Let $n=k3^a$, $3\nmid k$, $b=\lfloor\log_3 k\rfloor$ and $v=v_3\binom{4k}k$, the number of ternary carries in $k+3k$.
+\begin{theorem}
+If $a\ge v+3+\max(3,b)$, then
+\[
+ v_3(L_n)=v_3((n-1)!)+2+v .
+\]
+For $q=k3^{a-1}$ there is a common $\mathcal C\in\mathbb Z_3$ such that
+\[
+ \lim_{a\to\infty}\frac{S_{k3^a}}{(-1)^k\binom{4q}q}=\mathcal C,\qquad
+ \mathcal C\equiv12545217\pmod{3^{16}} .
+\]
+For the adjacent family $j=k3^a-1$, $k=1,2$ and $a\ge2$,
+\[
+ v_3(L_j)=v_3((j-1)!)+a+2 .
+\]
+\end{theorem}
+\smh{Why the carries enter.}For $m=v+3$ and $0<i<n$,
+\[
+ \frac{i^2}{n-i}=-i-n+\frac{n^2}{n-i}\equiv-i\pmod{3^m}
+\]
+since $v_3(n-i)\le a+b$. Thus $S_n\equiv[x^n]C\bmod 3^m$ for the same fixed series as on page 8. Now set $x=zd$, $d=1+z^3$. Lifting in the basis $1,z,z^2$ over Laurent polynomials in $d$ gives the component $R_m$ of $(1+4z^3)C(zd)/d$ in powers divisible by three. In particular
+\[
+ R_m=\sum_\ell c_\ell d^{-\ell}\equiv9(1-d^{-1}-d^{-2}+d^{-3})\pmod{27}.
+\]
+Changing variable in the residue gives $(-1)^q\sum_\ell c_\ell\binom{4q+\ell-1}q$. After division by $\binom{4q}q$ the individual binomial ratios tend to $1$ for $\ell\ge1$ and $3/4$ otherwise. Since $\sum c_\ell=0$, the compatible residues $\frac14\sum_{\ell\ge1}c_\ell$ give $\mathcal C$, of valuation two. More precisely, $a\ge R+v+\max(b,R+2)$ suffices for agreement to $R\ge3$ ternary digits after normalization.
+
+For example, $8=22_3$ and $24=220_3$. Their sum $1012_3$ involves two carries, which persist after appending any number of zero digits. Thus the first family has $v_3(S_{8\cdot3^a})=4$ for every $a\ge8$.
+ 
+The exact precision estimates are in \scr{ternary.md}, \scr{lift.md} and \scr{constant.md}. At the adjacent index divide the path coefficients by $i+1$ before lifting, as detailed in \scr{minus.md}. Direct computations include $k=8$, $a=8$, $n=52488$, where $S_n\equiv81\bmod243$ and there are two carries.
+
+\pg{10\quad What would settle the two questions?}
+\smh{The original word alone.}The first obstruction is simpler than the whole prime test. Write $u_p=|U_p|$. By inclusion-exclusion the proportion with $u_p=0$ is at least
+\[
+ \left\langle 1-u_p+\binom{u_p}2-\binom{u_p}3\right\rangle_X .
+\]
+At $X=2500$ this is $(365-357+145-32)/365=121/365$. A strictly positive upper limit would prove that $L_n\ne0$ for every $n$. No control of the roots of $\lambda_p$ would be needed.
+
+\smh{Even without empty initial sets.}Suppose two primes are chosen from $(X,2X]$. An actual zero $n\le Y\le X-2$ lies in both sets, while a nonzero $L_n$ can have only $O(n)$ prime divisors in that interval. Indeed the recurrence on page 1 gives $\log |L_n|\le3n\log n+O(n)$ when $L_n\ne0$. Consequently
+\[
+ \underset{p<q}{\operatorname{mean}}\,
+ |U_p\cap U_q\cap[1,Y]| =
+ \#\{n\le Y:L_n=0\}
+ + O\!\left(Y^3(\log X/X)^2\right).
+\]
+The proof in \scr{collisions.md} extends this estimate to any fixed number of primes. For $Y=\lfloor X^{2/3-\epsilon}\rfloor$, $0<\epsilon<2/3$, the error tends to zero. The estimate identifies the unknown count. It supplies no independent upper bound below one on that mean.
+
+\smh{Good primes.}The analogous but stronger problem asks also for $W_p=\varnothing$ at the same primes. The degree bound on page 3 limits the number of roots when $\lambda_p\ne0$. It neither forces $W_p$ to be empty nor makes $U_p$ disjoint from any other set. The finite data motivate page 4's conjecture about averages. No independence assumption enters the theorems.
+
+\begin{center}
+\begin{tikzpicture}[x=1.36cm,y=.0155cm, font=\footnotesize\sffamily]
+\foreach \y in {0,50,100}{
+\draw[dimc!22] (-.48,\y)--(7.46,\y);
+\node[left,dimc] at (-.48,\y){\y};}
+\foreach \x/\y in {0/45,1/102,2/109,3/57,4/37,5/13,6/0,7/2}{
+\fill[jade!72] (\x-.27,0) rectangle (\x+.27,\y);
+\node[below,dimc] at (\x,0){\x};}
+\draw[ink,line width=.85pt] plot[mark=*,mark size=1.5pt] coordinates
+{(0,49.40)(1,98.79)(2,98.79)(3,65.86)(4,32.93)(5,13.17)(6,4.39)(7,1.25)};
+\node[anchor=west,ink] at (7.50,-8){$E_p$};
+\end{tikzpicture}\\
+{\small\sffamily\color{dimc} Counts in 365 primes (bars) and $365e^{-2}2^j/j!$ (dots).}
+\end{center}
+\hd{How to check this note}
+The directory \scr{core/finite/sixth} contains the source, mathematical supplements, integer programs, expected outputs and a reproduction guide in \scr{README.md}. The proofs on pages 6--9 are summarized here, with the full arguments in the linked directory's Markdown files. These research results have not been formally verified. The motivating physics and the order of limits appear in \refpaper. This supplement computes arithmetic coefficients only.
+\end{document}

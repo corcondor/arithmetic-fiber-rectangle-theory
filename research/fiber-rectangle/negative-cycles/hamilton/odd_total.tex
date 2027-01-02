@@ -1,0 +1,395 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{The most negative circles at every odd order}
+\newcommand{\longtitle}{The most negative circles at every odd order}
+\hypersetup{pdftitle={The most negative circles at every odd order},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ext}{\partial}
+\newcommand{\indep}{\alpha_{\rm ind}}
+\newcommand{\ok}{\mathcal P}
+\newcommand{\event}{\mathcal H}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\dd}{\bar d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widehat u}
+\newcommand{\af}{\alpha}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cyc}{\mathcal C}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+
+\newcommand{\K}{\mathcal K}
+\newcommand{\Fan}{\mathcal A}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tri}{\tau}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\V}{\mathcal V}
+\intro{We give a proof of the odd-order conjecture attributed to I. Tomescu. Two alternating matchings put consecutive lengths in the same inner product. A comparison of variances suffices from order 15 on. A four-vertex inequality brings the analytic proof down to order 11. The four smaller orders use a short, independent calculation.}
+
+\hd{1. Statement and reduction}
+
+Write $s_{ij}=s_{ji}\in\{1,-1\}$ on the edges of $K_n$. A circle is a simple undirected cycle with no marked start. Its sign is the product along its edges. Let $b_k$ count the negative ones and put
+\[
+   N_k=\binom nk(k-1)!/2,\qquad p_k=b_k/N_k,\qquad \mu_k=1-2p_k.
+\]
+A switching replaces $s_{ij}$ by $u_i s_{ij} u_j$ with $u_i=\pm1$. This preserves all circle signs. Balanced and antibalanced mean switchable to all positive and all negative, respectively.
+
+\begin{theorem}\label{main}
+For every odd $n\ge3$,
+\[
+                 \sum_{k=3}^n b_k\ \le\ \sum_{\substack{k=3\\k\ {\rm odd}}}^n N_k .
+\]
+Equality holds precisely for the antibalanced signings.
+\end{theorem}
+
+Negate every edge. This exchanges signs at odd lengths and preserves them at even lengths. The loss from the displayed maximum, expressed in the \emph{negated} signing, is therefore
+\[
+            L=\sum_{k\ {\rm odd}} b_k-\sum_{k\ {\rm even}} b_k .
+\]
+From now on we prove $L>0$ for every unbalanced signing. A signing of a complete graph is balanced exactly when $b_3=0$. Indeed, switch the edges at a fixed vertex to positive and read all other edges from the triangles through it.
+
+\smh{Scope.} The conjecture is recorded in T. Zaslavsky's bibliography, entry Popescu 1991a, Chapter 5, Section 5.3, Conjecture 1. This is a secondary attribution. We make no priority claim. The question concerns the sum over lengths. It differs from Conjecture 6.1 on Hamiltonian signs. See page \pageref{refsod} for the sources.
+
+\pg{2. A pair of lengths in one space}{pair}
+Fix an odd $k\ge5$, put $q=k-1$ and choose a uniform $k$-set $U$ and an ordered pair $x\ne y$ uniformly in $U$. On the perfect matchings of $U-x$ use the uniform probability inner product. Define
+\[
+    f(M)=\prod_{ij\in M}s_{ij},\qquad
+    h(M)=s_{xy}\prod_{ij\in (xy)M}s_{ij}.
+\]
+Here $(xy)M$ replaces the vertex $y$ by $x$. Let $P$ average over matchings $N$ for which $M\cup N$ is a single $q$-circle. This is a real symmetric Markov operator. Write $\E$ for the outer random choices.
+\begin{lemma}\label{pairid}
+With the notation above,
+\[
+ \mu_q=\E\ip{f}{P f},\qquad \mu_k=\E\ip{f}{P h},\qquad
+ \mu_3=\E\ip{f}{h}.
+\]
+\end{lemma}
+\begin{proof}
+The first identity splits an even circle into alternating matchings. For the second, in the edge of $N$ at $y$ replace $y$ by $x$ and add $xy$. This inserts one vertex into the circle. For the last identity, if $yz\in M$ then
+\[
+                   f(M)h(M)=s_{xy}s_{xz}s_{yz}.
+\]
+Each output is uniform among circles of its length by invariance under all vertex permutations. The signs only weight the outputs.
+\end{proof}
+
+For a spectral projection $\Pi_\lambda$ of $P$ put
+\[
+ A_\lambda=\E\norm{\Pi_\lambda f}^2,\qquad
+ D_\lambda=\tfrac12\E\norm{\Pi_\lambda(f-h)}^2.
+\]
+The expected squared norms of the projections of $f$ and $h$ agree by relabeling. Hence $\sum A_\lambda=1$, $0\le D_\lambda\le2 A_\lambda$ and
+\[
+               \sum D_\lambda=d,\qquad d=1-\mu_3=2p_3.
+\]
+Crucially, $d$ is the same at every level $k$. The projections here are of functions of a matching. The signs on the host remain fixed.
+
+\pg{3. The spectrum used in the proof}{spectrum}
+Put $q=2m$ and $\rho=1/(q-2)$. We use the full-cycle spherical function formula of Diaconis and Lander as given by Lindzey, Lemma 4.7, with the normalization of a Markov operator. If $\lambda$ now denotes a partition of $m$, the eigenvalue indexed by it is
+\[
+ \theta_\lambda=
+ \frac{\displaystyle\prod_{(i,j)\in\lambda,\ (i,j)\ne(1,1)}
+                    (2(j-1)-(i-1))}
+      {2^{m-1}(m-1)!}.                                      \tag{1}
+\]
+The rows and columns of a diagram start at 1. The associated spaces are indexed by the doubled rows $2\lambda$ in the multiplicity-free matching representation. We detail the estimates to specify precisely what is used.
+
+\begin{lemma}\label{spec}
+The eigenvalue $1$ belongs to constants. All other eigenvalues have absolute value at most $\rho$. The centered span of the edge indicators has eigenvalue $-\rho$. For $q=10,12$ the orthogonal complement of these two spaces has all eigenvalues in $[-1/16,1/16]$.
+\end{lemma}
+\begin{proof}
+The one-row diagram gives 1. A different diagram has $(2,1)$, of factor $-1$. Fill these first two boxes, then add the others in any order respecting rows and columns. At step $t\ge3$ a new column index is at most $t-1$ and a new row index at most $t$. Thus the absolute factor is at most $2(t-2)$. Division gives the asserted bound.
+
+For $e$ an edge, $P\ind_e=(1-\ind_e)/(q-2)$. Indeed all allowed edges at one endpoint are equally likely. The centered span has dimension $q(q-3)/2$, as is also seen from the incidence computation on page \pageref{inc}. This is the dimension of the $(q-2,2)$ space, by the hook length formula. For $m=5,6$, listing (1) except $(m)$ and $(m-1,1)$ gives maximum absolute values $1/16$ and $1/32$ respectively. This also identifies the entire $-\rho$ space in these two cases.
+\end{proof}
+
+In particular, there is no assumption about the existence of perfect one-factorizations. The formula (1) concerns a uniformly sampled pair forming a circle.
+
+\pg{4. Pairing the terms of the loss}{losspair}
+For an even $q$ write $V_q$ for the mean over $q$-sets of the variance of the sign product of a uniform perfect matching on that set. In the notation of page 2,
+\[
+                  V_q=1-A_1=\sum_{\lambda\ne1} A_\lambda .
+\]
+Subscripts on $A,D$ will again mean eigenvalues. Write $D(k)=D_1$ for the contribution of constants at odd level $k$, so $d\le D(k)+2V_{k-1}$.
+
+For odd $k=n-r\ge5$ set
+\[
+ w_r=\frac{N_k}{N_n}=\frac{n}{k\,r!},\qquad
+ \beta_r=\frac{N_{k-1}}{N_k}=\frac{k}{(r+1)(k-1)},\qquad
+ E_r=2(p_k-\beta_r p_{k-1}).
+\]
+Then
+\[
+ \frac{2L}{N_n}=\sum_{r=0,2,\ldots,n-5} w_r E_r+\frac{2b_3}{N_n}.
+\]
+Expanding Lemma \ref{pairid} in the eigenspaces gives the exact identity
+\[
+ E_r=\sum_\lambda
+   \left[(1-\beta_r)(1-\lambda)A_\lambda+\lambda D_\lambda\right].       \tag{2}
+\]
+For each nonconstant term minimize over $0\le D_\lambda\le2A_\lambda$. For $\lambda<0$ the resulting coefficient is $1-\beta_r+(1+\beta_r)\lambda$. For $\lambda\ge0$ it is $(1-\beta_r)(1-\lambda)$. Thus
+\[
+ E_r\ge D(k)+b(r)V_{k-1},\qquad
+ b(r)=1-\rho-\beta_r(1+\rho),\qquad \rho=1/(k-3).                  \tag{3}
+\]
+At $r=0$ the coefficient is negative. For $r\ge2$ it is nonnegative when
+\[
+              (r+1)(k-1)(k-4)\ge k(k-2).
+\]
+This holds for $k\ge7$, and also at $k=5$ if $r\ge4$. We only apply the analytic argument to $n\ge11$. In particular every pair after the first has nonnegative contribution. When $b(r)\ge0$, (3) also gives $E_r\ge b(r)d/2$.
+
+\pg{5. Conditioning on a matching edge}{variance}
+\label{inc}
+On a fixed set of $q\ge4$ vertices, let $T$ send a matching function to its conditional mean given one uniform edge of the matching. Both spaces have uniform probability measure. The adjoint $T^*$ averages an edge function over the edges of the matching. Hence
+\[
+                 TT^*=\frac{2}{q}I+\frac{2}{q(q-3)}K ,
+\]
+where $K_{ef}=1$ if the two edges are disjoint and zero otherwise. For constants, for $u_i+u_j$ with $\sum u_i=0$, and for edge functions with all vertex sums zero, the eigenvalues of $K$ are respectively
+\[
+           \binom{q-2}{2},\qquad -(q-3),\qquad 1 .
+\]
+These follow by subtracting the incident sums from the total, adding back the entry counted twice. The three mutually orthogonal spaces exhaust all edge functions and the last has dimension $\binom q2-q$. Thus on the matching space
+\[
+       T^*T=\Pi_{\rm const}+\alpha_q\Pi_{\rm edge},\qquad
+       \alpha_q=\frac{2(q-2)}{q(q-3)},                             \tag{4}
+\]
+where $\Pi_{\rm edge}$ projects onto centered edge indicators.
+
+\begin{lemma}\label{decr}
+For every signing,
+\[
+       V_{q-2}\ge c_q V_q,\qquad
+       c_q=1-\alpha_q=\frac{(q-4)(q-1)}{q(q-3)} .
+\]
+\end{lemma}
+\begin{proof}
+Given a matching edge, its sign is fixed. The remaining product has the variance of a uniform matching on the remaining vertices. Averaging first over the edge and then over the $q$-set gives $V_{q-2}$. The difference $V_q-V_{q-2}$ is the mean variance of the conditional mean, at most $\alpha_qV_q$ by (4).
+\end{proof}
+This is the step that compares two consecutive pairs of lengths. Treating the signs of individual matching edges as independent would lose this relation.
+
+\pg{6. All odd orders from 15 onward}{large}
+Write $a=-b(0)$ and $B=w_2 b(2)$. From pages 4 and 5 the first four lengths alone give
+\[
+ E_0+w_2E_2\ \ge\ -a V_{n-1}+B V_{n-3}
+       \ \ge\ (B c_{n-1}-a)V_{n-1}.
+\]
+Directly from the definitions,
+\begin{align*}
+ a&=\frac{3n-4}{(n-3)(n-1)},\\
+ B&=\frac{n(2n^2-21n+46)}{6(n-5)(n-3)(n-2)},\\
+ c_{n-1}&=\frac{(n-5)(n-2)}{(n-4)(n-1)} .
+\end{align*}
+Putting $x=n-15$ gives
+\[
+ B c_{n-1}-a
+   =\frac{2x^3+51x^2+322x+9}{6(x+11)(x+12)(x+14)} .
+\]
+In particular this is $1/1232$ at $n=15$ and positive for $x\ge0$. All later pairs are nonnegative by (3), and the unpaired triangles contribute $b_3$. We have proved the stronger inequality
+\[
+ L\ \ge\ b_3+\frac{N_n}{2}(B c_{n-1}-a)V_{n-1}
+       \qquad(n\ge15,\ n\text{ odd}).                              \tag{5}
+\]
+This proves Theorem \ref{main} in this range. The triangle term alone ensures strictness whenever the negated signing is unbalanced.
+
+\smh{Why a refinement is useful.} The coefficient in (5) becomes $-149/2160$ at $n=13$. Bounds on distinct pairs separately charge the same sign discrepancy more than once. We retain its distribution over eigenspaces, transfer its edge part to the next pair, and use that the total discrepancy is the same $d$ throughout. The next three pages avoid an enumeration of signings at both orders 11 and 13.
+
+\pg{7. A local inequality on four vertices}{four}
+Here is the four-point estimate used in the transfer. On a signed $K_4$ with arbitrary real numbers $z_i$, let $\tri_i$ be the sign of the triangle opposite $i$.
+\begin{lemma}\label{small}
+\[
+            \sum_{i:\,\tri_i=-1} z_i^2
+          \ \le\ \sum_{i<j}(z_i-s_{ij}z_j)^2 .                    \tag{6}
+\]
+\end{lemma}
+\begin{proof}
+The product of the four triangle signs is positive. Switch the $z_i$ as well as the edges, leaving both sides unchanged. The triangle signs determine a switching class by anchoring. If all four are negative, use all negative edges. The right side is
+\[
+                        2\sum_i z_i^2+\Big(\sum_i z_i\Big)^2 .
+\]
+If two are negative, take just edge $12$ negative. The left side is $z_3^2+z_4^2$. With $a=(z_1+z_2)/2$, $b=(z_1-z_2)/2$, $c=(z_3+z_4)/2$ and $e=(z_3-z_4)/2$, subtracting this left side from the right gives
+\[
+                     8(a-c/2)^2+4b^2+6e^2 .
+\]
+The remaining case has no negative triangles.
+\end{proof}
+
+For an even vertex set $R$ write $g_R$ for the mean matching sign on $R$. For odd $k\ge7$, choose a uniform $(k-3)$-set $R$ and a disjoint uniform triple $A$. Its sign is $\tri(A)$. Then (6) implies
+\[
+        J=\E\!\left[(1-\tri(A))g_R^2\right]\le6D(k-2).             \tag{7}
+\]
+Indeed choose a uniform $(k-4)$-set $B$ and four more vertices. Put $z_i=g_{B+i}$. The mean of the left side of (6) is $2J$. For $i\ne j$ the pair $B+i+j$ with marked vertices $i,j$ is uniform at level $k-2$. Thus each squared difference has mean $2D(k-2)$ and their sum has mean $12D(k-2)$.
+
+\pg{8. Transferring the edge component}{transfer}
+At odd level $k$ put
+\[
+        D_e(k)=\tfrac12\E\norm{\Pi_{\rm edge}(f-h)}^2 .
+\]
+The functions $f,h$ and the projections are those of pages 2 and 5.
+
+\begin{lemma}\label{trans}
+For $q=k-1$ and $k\ge7$,
+\[
+       D(k)+\alpha_q D_e(k)
+           \le \left(1+\frac{10}{q}\right)D(k-2).                 \tag{8}
+\]
+\end{lemma}
+\begin{proof}
+Condition on a uniform matching edge $e$ in $U-x$. The left side equals $\tfrac12\E\norm{T(f-h)}^2$ by (4). Split according to whether $e$ contains $y$.
+
+If $e$ misses $y$, the two matching products have the same factor $s_e$. Remove the edge and its endpoints. The remaining ordered pair and vertex set are uniform at level $k-2$. The conditional contribution is $D(k-2)$.
+
+If $e=yz$, set $R=U-\{x,y,z\}$. The two conditional means are $s_{yz}g_R$ and $s_{xy}s_{xz}g_R$. Half the squared difference is
+\[
+                    (1-s_{xy}s_{xz}s_{yz})g_R^2 .
+\]
+The conditional contribution is $J$ from (7). The probability that a uniform matching edge contains $y$ is $2/q$. Thus the exact identity and bound are
+\[
+\begin{split}
+ D(k)+\alpha_qD_e(k)
+   &=(1-2/q)D(k-2)+(2/q)J\\
+   &\le (1+10/q)D(k-2). \qedhere
+\end{split}
+\]
+\end{proof}
+
+The factor $6$ in (7) comes from the local quadratic inequality on four vertices. It has a different origin from the count of ordered pairings in the six-circle rectangle formula.
+
+\pg{9. The two remaining analytic orders}{eleven}
+Take $n=11$ or 13, $q=n-1$, $\rho=1/(n-3)$, $\alpha=\alpha_q$, $K=1+10/q$. Write $V=V_q$, $V'=V_{q-2}$, $D'=D(n-2)$,
+\[
+            a_*=\frac{1+\rho}{n-1},\qquad
+            t=\frac{w_4 b(4)}2,\qquad j=\frac1{21}.
+\]
+Because $\beta_0>1$, the $A$ part of (2) is at least $-a_*V$. On the edge space the $D$ coefficient is $-\rho$. On its nonconstant complement it is at least $-1/16$ by Lemma \ref{spec}. Here $1/16\le t+j<\rho$. Including the constant component gives
+\[
+ E_0\ge -a_*V-(t+j)d-(\rho-t-j)D_e(n).
+\]
+Use (8) to bound $D_e(n)\le KD'/\alpha$. Use (3) twice, with $E_2\ge D'+b(2)V'$ and $w_4E_4\ge td$. Finally, $d\le D'+2V'$. Consequently
+\[
+  E_0+w_2E_2+w_4E_4
+  \ge -a_*V+(w_2 b(2)-2j)V'+R_D D',
+  \qquad R_D=w_2-j-\frac{K}{\alpha}(\rho-t-j).
+\]
+Both $R_D$ and $R_V=(w_2 b(2)-2j)(1-\alpha)-a_*$ are positive.
+\[
+\begin{array}{c|cc}
+   n & 11&13\\ \hline
+   \alpha&8/35&5/27\\
+   w_2 b(2)&209/864&481/1760\\
+   t&121/8064&1781/103680\\
+   t+j-1/16&1/8064&1667/725760\\
+   R_D&571/32256&1727771/8870400\\
+   R_V&1/1568&2423/45360
+\end{array}
+\]
+Lemma \ref{decr} now gives a lower bound $R_V V+R_DD'$ for these six lengths. The remaining pairs are nonnegative by (3), so again $L\ge b_3$. This proves the required strictness without a search at either order.
+
+\pg{10. The four finite cases}{smallcases}
+The standalone program \file{odd_small.py} checks $n=3,5,7,9$ by integer arithmetic. It uses the original, unnegated signs. Switch all edges at label $0$ to positive. Reserve a last label $v$ and permute the other $n-2$ labels to an ordinary graph representative of their negative edges. Every choice of signs from $v$ to those $n-2$ labels is then allowed.
+
+\smh{Coverage.} Start with the empty graph. At each step add one vertex with all possible neighborhoods, then identify only graphs that can be relabeled to the same adjacency matrix. For efficiency the canonical order is by increasing degree, trying every permutation within each degree. Deleting the last vertex in any graph proves inductively that the construction covers every isomorphism class. The last row can be permuted with the base graph, since we try every row.
+
+\smh{Counting.} On the old $n-1$ vertices let $Q_{ab}$ be the sum of sign products on all simple paths from $a$ to $b$. For each start $a$ initialize $F(\{a\},a)=1$. Append $c\notin S$ by adding $F(S,b)s_{bc}$ to $F(S+c,c)$. Accumulate end values for $a<b$ to obtain $Q_{ab}$. Closing a path to its least label on at least three labels and dividing by two gives the old signed circle total $C$. For last-row signs $y_a$ with $y_0=1$ the new signed total is exactly
+\[
+                C+\sum_{a<b} Q_{ab}y_a y_b .
+\]
+A Walsh transform evaluates this polynomial at all rows. The minimum signed total maximizes the negative count. A tie with all negative must have every edge away from $0$ negative in this normalization. The program checks the equivalence in both directions.
+\[
+\begin{array}{r|r r|r r r}
+n&\text{bases}&\text{extensions}&\max\sum b_k&\text{hits}&\text{gap}\\ \hline
+3&1&2&1&1&1\\
+5&4&32&22&1&1\\
+7&34&1\,088&647&1&11\\
+9&1\,044&133\,632&34\,716&1&1\,855
+\end{array}
+\]
+The gap is to the next distinct value. The extensions include duplicates up to switching isomorphism. These checks complete the proof of Theorem \ref{main}.
+
+\pg{11. Omitting short circles}{shorter}
+\begin{cor}\label{omit}
+At every odd order $n\ge9$, the same unique switching class maximizes the number of negative circles of length at least four. For odd $n\ge15$ the four longest lengths alone also have this property.
+\end{cor}
+\begin{proof}
+At order 9 the gap in the table exceeds $\binom93=84$. At odd orders from 11 on, the estimates on pages 6 and 9 give $L-b_3>0$ whenever $V_{n-1}>0$. The four-length assertion uses just the first inequality on page 6.
+
+If $V_{n-1}=0$, every pair of perfect matchings on each $(n-1)$-set has the same sign. Changing just two matched pairs shows that every four-circle is positive. Two triangles sharing an edge therefore have identical signs. By connectivity on triples all triangles have the same sign. In the unbalanced case they are all negative, so every odd circle is negative and every even one is positive. The claimed strict inequalities follow also in this case.
+\end{proof}
+
+\smh{A quantitative form.} For the original signing let $a_3$ be its number of positive triangles. At odd orders $n\ge11$ the shortfall from the maximum for all lengths is at least
+\[
+             a_3+\frac{(n-1)!}{4} C_n V_{n-1},
+\]
+where $C_{11}=1/1568$, $C_{13}=2423/45360$ and $C_n=B c_{n-1}-a$ on page 6 thereafter. The variance is unchanged by global negation or switching. Indeed every matching on one fixed set picks up the same sign. If $p_4>0$, one can replace $V_{n-1}$ in this lower bound by $4p_4/3$. On four labels the three matchings either have identical signs or split two to one, giving variance $0$ or $8/9$ and negative four-circle fraction $0$ or $2/3$. Conditioning successively on edges gives $V_{n-1}\ge V_4$.
+
+This yields a certificate using just two short counts. The asymptotic runner-up and the even-order problems in \file{totals.pdf} require different estimates.
+
+\pg{12. Reproduction and sources}{sources}
+\label{refsod}
+\smh{Finite part of the proof.} Run \file{python -B odd_small.py} from this directory using Python 3.10 or newer with assertions enabled. The standard library suffices. Compare against \file{odd_small.txt}. No precomputed enumeration, external packages or graph library are used. The separate atlas-based programs in \file{totals.pdf} agree at these orders and at 11 and 13. Those larger computations are unnecessary for this proof.
+
+\smh{Additional checks.} Run \file{python -B odd_identity.py}. It checks the small partition products, the rational coefficients, the contraction on a matching edge and the sign identity for swapping a missing vertex. It also tests the four-point inequality and pair comparisons. These finite checks supplement the analytic proof. The full list of families is in the program and in \file{odd_identity.txt}.
+
+\smh{Sources.} The attribution of the odd-order problem is taken from the bibliography below, pp. 456--457, entry for D.-R. Popescu, \emph{Cicluri în grafuri semnate} (1991), Chapter 5, Section 5.3, Conjecture 1. The 2007 article gives related bounds. For the spectral input we use the formula in N. Lindzey's preprint, including its identification of the matching spaces. We give the elementary size bound after that formula.
+\reference{https://people.math.binghamton.edu/zaslav/Bsg/bsg.pdf\#page=466}{T. Zaslavsky, A Mathematical Bibliography of Signed and Gain Graphs, entry Popescu 1991a.}
+\reference{https://www.jucs.org/jucs_13_11/balance_in_systems_of/jucs_13_11_1755_1766_popescu.pdf\#page=10}{D.-R. Popescu, Balance in Systems of Finite Sets with Applications, Section 3.2 (2007).}
+\reference{https://arxiv.org/pdf/1409.2057\#page=8}{N. Lindzey, Erd\H os--Ko--Rado for Perfect Matchings, Sections 4--5, especially Lemma 4.7.}
+\reference{https://doi.org/10.5802/alco.104}{M. K. Srinivasan, The perfect matching association scheme (2020).}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Sections 6--7.}
+
+\smh{Credit.} Yuta Shibahara proposed the character orthogonality and basis extraction in the dimension problem, the negative-triangle histogram, and connections to arithmetic, perturbation theory and Hamiltonian signs. The matching argument is a subsequent development with AI assistance in derivation, testing and writing. Thomas Zaslavsky's suggestions concerned the separate tree proof. See \file{../ORIGINS.md}. This manuscript is a research draft with no peer review or Lean verification.
+\end{document}

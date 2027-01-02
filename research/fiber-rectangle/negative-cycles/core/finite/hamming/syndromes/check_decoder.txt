@@ -1,0 +1,5 @@
+9 (9, -6, 3)
+41 (3, 1, 4)
+89 (5, 0, 5)
+4398046511145 (4, 1, 5)
+Direct rational check at depths 9, 41 and 89 PASS

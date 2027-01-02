@@ -1,0 +1,27 @@
+V at multiples of 11: exact polynomial identity OK
+Cartier state 2 repeats after 10 steps
+Cartier state 2 repeats after 20 steps
+ 1  9099566073   3 2:Q9 8:L2
+ 2  6A8745661A   0
+ 3  6733A39558   0
+ 4  68854656A1   0
+ 5  0751A70007   5 1:L8 7:L8 8:Q4 9:L4
+ 6  0A2106789A   3 1:L6 5:Q9
+ 7  294A013163   1 5:L9
+ 8  7996196344   0
+ 9  8102087727   2 3:L2 5:L6
+10  9162914038   1 8:L7
+11  82755332A5   0
+12  0A47091942   2 1:L7 5:L3
+13  7515572A16   0
+14  1822A90101   2 7:L1 9:L1
+15  A90947544A   2 3:Q10
+16  5A9A6A627A  10 second step, odd branch slope 10 times the leading digit
+17  37209177A4   1 4:L10
+18  2988248638   0
+19  7345566463   0
+20  3136237307   1 9:L9
+cap per 20 successive valuations = 33
+Cartier state 2 repeats after 10 steps
+m divisible by 11, layer multiple of 10: discrepancies 0 10 5
+T_21 = 11 mod 121

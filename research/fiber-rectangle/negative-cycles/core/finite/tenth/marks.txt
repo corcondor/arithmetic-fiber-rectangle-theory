@@ -1,0 +1,4 @@
+labelled triples 504
+centered triples 199
+k 3 [x]Phi2 = -36, j = 1728 + 5184 x^2 mod x^3
+k 4 [x]Phi2 = -36, j = 1728 + 5184 x^2 mod x^3

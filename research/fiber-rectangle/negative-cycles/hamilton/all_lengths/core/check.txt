@@ -1,0 +1,5 @@
+added [] uncovered [] classes k=3,...,12 [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+added [(0, 1)] uncovered [(0, 1)] classes k=3,...,12 [4, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+added [(0, 1), (0, 7)] uncovered [] classes k=3,...,12 [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+added [(0, 7)] uncovered [] classes k=3,...,12 [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+PASS

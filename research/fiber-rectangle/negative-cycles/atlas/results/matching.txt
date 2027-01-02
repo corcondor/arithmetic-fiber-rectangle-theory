@@ -1,0 +1,17 @@
+all graphs on 2 vertices, order 3 patterns 2 OK
+all graphs on 4 vertices, order 6 patterns 64 OK
+all graphs on 4 vertices, order 7 patterns 64 OK
+all graphs on 4 vertices, order 8 patterns 64 OK
+all graphs on 6 vertices, order 9 patterns 32768 OK
+path DP 10 3 26 OK
+path DP 12 3 14 OK
+path DP 12 4 24 OK
+path DP 13 4 12 OK
+path DP 15 5 5 OK
+weighted and binary permanent tests OK
+m 2 t 2 digit counts [4, 3] distinct 12
+m 3 t 2 digit counts [12, 13] distinct 156
+m 3 t 3 digit counts [5, 5, 5] distinct 125
+m 4 t 2 digit counts [67, 66] distinct 4422
+m 4 t 3 digit counts [29, 29, 29] distinct 24389
+PASS

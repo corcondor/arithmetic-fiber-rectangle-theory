@@ -1,0 +1,25 @@
+n 1 graphs 1 PF 1 pairs 0 max 1 PF+cycles 1 pairs 0 max 1
+n 2 graphs 2 PF 2 pairs 0 max 1 PF+cycles 2 pairs 0 max 1
+n 3 graphs 4 PF 4 pairs 0 max 1 PF+cycles 4 pairs 0 max 1
+n 4 graphs 11 PF 10 pairs 1 max 2 PF+cycles 11 pairs 0 max 1
+n 5 graphs 34 PF 32 pairs 2 max 2 PF+cycles 34 pairs 0 max 1
+n 6 graphs 156 PF 146 pairs 10 max 2 PF+cycles 156 pairs 0 max 1
+n 7 graphs 1044 PF 1012 pairs 32 max 2 PF+cycles 1044 pairs 0 max 1
+graph 249303570 edges 02 13 17 25 27 34 36 46 47 56 57 67
+graph 257310994 edges 02 13 17 24 26 36 37 45 47 56 57 67
+cycles 4 5 5 3 1 0
+forests 1,1=12 2,1=29 3,1=56 4,1=80 5,1=78 6,1=46 7,1=12 2,2=37 3,2=112 4,2=182 5,2=167 6,2=67 3,3=30 4,3=66 5,3=46 4,4=3
+graph 246247440 edges 07 13 16 25 27 35 36 45 46 47 57 67
+graph 248329728 edges 05 16 17 25 27 34 35 36 46 47 57 67
+cycles 4 4 6 4 1 0
+forests 1,1=12 2,1=30 3,1=56 4,1=83 5,1=82 6,1=41 7,1=4 2,2=36 3,2=116 4,2=182 5,2=143 6,2=33 3,3=24 4,3=50 5,3=24 4,4=1
+graph 251482674 edges 02 07 13 16 17 23 25 27 34 36 45 46 47 56 57 67
+graph 259478290 edges 02 07 13 16 17 24 25 26 34 36 37 45 47 56 57 67
+cycles 9 18 31 37 27 8
+forests 1,1=16 2,1=53 3,1=142 4,1=300 5,1=458 6,1=434 7,1=180 2,2=67 3,2=290 4,2=680 5,2=905 6,2=521 3,3=72 4,3=225 5,3=220 4,4=9
+graph 264073356 edges 03 07 12 14 16 25 27 35 36 37 45 46 47 56 57 67
+graph 266163724 edges 03 05 12 16 17 25 27 34 36 37 45 46 47 56 57 67
+cycles 10 20 29 31 24 9
+forests 1,1=16 2,1=54 3,1=148 4,1=299 5,1=424 6,1=395 7,1=186 2,2=66 3,2=280 4,2=650 5,2=866 6,2=534 3,3=72 4,3=224 5,3=230 4,4=10
+n 8 graphs 12346 PF 12166 pairs 182 max 3 PF+cycles 12342 pairs 4 max 2
+PASS

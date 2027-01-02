@@ -1,0 +1,667 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{When a star and a matching exchange roles}
+\newcommand{\longtitle}{When a star and a matching exchange roles}
+\hypersetup{pdftitle={When a star and a matching exchange roles},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ext}{\partial}
+\newcommand{\indep}{\alpha_{\rm ind}}
+\newcommand{\ok}{\mathcal P}
+\newcommand{\event}{\mathcal H}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\dd}{\bar d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widehat u}
+\newcommand{\af}{\alpha}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cyc}{\mathcal C}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+
+\intro{Two negative edges already reverse the familiar short-circle extremizers at a length just above half the order. We prove a uniform short-length result and an eventual reversal for Hamilton circles. Inside the transition, unions of squares and larger complete bipartite graphs can win. We also identify all limiting fractions at a prescribed linear frustration index.}
+
+\hd{1. Which length is being counted?}
+
+In a signing of $K_n$ let $F$ be the negative graph, $m=|E(F)|$, and $b_k(F)$ the number of negative undirected simple $k$-cycles. Put $N_k=(n)_k/(2k)$ for the total and $\mu_k=1-2b_k/N_k$. Falling factorials have $(a)_0=1$. Write $S_m$ for a star of $m$ edges, $M_m$ for a matching of $m$ edges, with isolated vertices understood.
+
+For the moment fix the actual number of negative edges. At $n=5$, both $S_2$ and $M_2$ also have frustration index two. There are twelve Hamilton circles. Each edge occurs on six, an adjacent pair on two, and a disjoint pair on four. Consequently
+\[
+                 b_5(S_2)=8,\qquad b_5(M_2)=4 .
+\]
+For $n\ge4,\ 4\le k\le n$ set
+\[
+              d=2k-n-3,\qquad P_a=(n-3)_{k-3}.
+\]
+The exact identity behind the example is
+\[
+       \boxed{\quad b_k(S_2)-b_k(M_2)=2P_a\,d/(n-3).\quad}       \tag{1}
+\]
+
+\smh{Scope of the comparison.} Question 7.1 in Zaslavsky's problem collection asks about the possible integer counts. The star-minimum and matching-maximum statement in its Theorem 7.2 cannot apply to all lengths as printed. The published Schaefer--Zaslavsky paper, p. 638, already describes a restriction roughly below half the order. The fixed-length, fixed-edge eventual result of Popescu and Tomescu is consistent with (1). See Section 24 for the sources and exact scope of this note.
+
+\pg{2. Uniform results at the two ends}{ends}
+
+Switching changes the signs across a cut. The frustration index is $\ell(F)=\min |E(F')|$ over switches. We keep global negation separate. For $m<n/2$ every graph of $m$ negative edges has $\ell(F)=m$. At $m=n/2$ the only exception for $n\ge4$ is the star. Indeed a switch decreases the count only if more than half of the cut is negative. A cut with both sides of size at least two has size at least $2(n-2)$. On a singleton cut only the full $m$-edge star at even order can violate the test. This is the cut argument of Lemma 7.3 in the problem collection.
+
+\begin{theorem}\label{uniform}
+Fix $\varepsilon>0$. For all sufficiently large $n$ the following statements hold simultaneously for all integers $2\le m\le n/2$ with exactly $m$ negative edges.
+\begin{itemize}
+\item If $4\le k\le(1/2-\varepsilon)n$, the minimum of $b_k$ is at $S_m$ and the maximum at $M_m$.
+\item If $k=n$, the minimum is at $M_m$ and the maximum at $S_m$.
+\end{itemize}
+The listed shapes are unique up to relabelling, except that at $m=3$ a triangle ties the star for every $k\ge4$.
+\end{theorem}
+
+\begin{cor}\label{frust}
+At fixed frustration index $m$, take representatives with $m$ negative edges. The conclusions are unchanged for $m<n/2$. When $m=n/2$ the matching stays optimal at its end. Replace the star in both conclusions by a star of $m-1$ edges together with one edge joining two of its leaves.
+\end{cor}
+
+For $k=3$ we have the separate exact formula
+\[
+ b_3=m(n-2)-2A+4T,\qquad
+ A=\sum_v\binom{\deg_F v}2,\quad T=\#\{\text{triangles in }F\}.
+\]
+An adjacent pair belongs to at most one triangle, so $3T\le A$. This proves the raw maximum at the matching and minimum at the star, without the triangle tie for $m=3$. All assertions about the transition below concern $k\ge4$.
+
+\pg{3. Counting by prescribed negative edges}{count}
+
+For a set $L$ of $j$ edges let $c_k(L)$ count the simple $k$-circles containing it. Expanding the product of $1-2\ind_{\{e\text{ used}\}}$ gives the exact formula
+\[
+          b_k(F)=\sum_{\varnothing\ne L\subseteq E(F)}
+                              (-2)^{j-1}c_k(L).
+\]
+If $L$ is a $k$-circle then $c_k(L)=1$. Otherwise it must be a forest of paths to contribute. Write $p$ for the number of nontrivial paths. For $j+p\le k$,
+\[
+          c_k(L)=2^{p-1}\binom{n-j-p}{k-j-p}(k-j-1)! .           \tag{2}
+\]
+Indeed the paths use $j+p$ vertices. Choose the remaining labels, contract each path, orient the paths independently in a directed circular order, then divide by two. The formula works also for $k=j+1$ and $p=1$. If $j+p>k$ the count is zero.
+
+The one-edge count is $P_1=(n-2)_{k-2}$. The adjacent and disjoint pair counts are $P_a$ and $P_d$ with
+\[
+             P_d/P_a=\frac{2(k-3)}{n-3}=1+\frac{d}{n-3}.
+\]
+This proves (1). For a forest with $2\le j<k$ we have
+\[
+        \frac{c_k(L)}{P_a}
+            =\frac{2^{p-1}(k-j-1)_{p-1}}{(n-3)_{j+p-3}}
+            \le \frac{2^{j-1}}{(n-3)_{j-2}}                    \tag{3}
+\]
+when $j+p\le n$. A zero numerator covers $j+p>k$. All uses below have $m\le n/2$ unless specified.
+
+Let $D=\binom m2-A$ be the number of disjoint pairs in $F$. A pairwise intersecting family of at least two edges is a star or the edges of a triangle. To see this, fix two edges through a common point. Any other edge avoiding that point has to join the other two endpoints. No fourth edge can then meet all three.
+
+\pg{4. A finite region with strict comparisons}{bound}
+
+\begin{prop}\label{finite}
+For $4\le k\le n,\ 2\le m\le n/2$ and $|d|>14(m-2)$ the raw extrema are the star and matching, with the star minimizing for $d<0$ and maximizing for $d>0$. The only extra tie is the triangle at $m=3$.
+\end{prop}
+
+\begin{proof}
+In units of $P_a$, through degree two we have
+\[
+     b_k(F)-b_k(S_m)\ \leadsto\ -2D\,d/(n-3),\qquad
+     b_k(F)-b_k(M_m)\ \leadsto\  2A\,d/(n-3).
+\]
+For the star comparison, every contributing subset of size $j\ge3$ contains a disjoint pair. For the matching, identify the $m$ edges by any bijection. Only subsets containing an adjacent pair in $F$ can give a difference. At each such subset both forest counts are nonnegative and bounded by (3), so their absolute difference is bounded by that same upper bound. Use zero for a nonforest, dealing with a whole circle separately.
+
+Put $x=(m-2)/(n-3)$. Per specified pair, the sum of the forest errors at $j\ge3$ is at most
+\[
+    \sum_{j\ge3}4^{j-1}\frac{\binom{m-2}{j-2}}{(n-3)_{j-2}}
+                           \le4(\ee^{4x}-1).
+\]
+For whole circles $j=k\ge4$, remove any one of the other $j-2$ edges. The remaining path has at most one completion, so there are at most $\binom{m-2}{j-3}/(j-2)$ circles using the specified pair. Divide by $P_a=(n-3)_{j-3}$ and multiply by $2^{j-1}$. Summing the resulting bounds at $j\ge4$ costs at most $4(\ee^{2x}-1)$ per pair.
+
+For $m>2$ the hypothesis implies $0<x<1/14$. By convexity the total of the two error bounds is less than $28x$ since $4(\ee^{2/7}+\ee^{1/7}-2)<2$. This is less than $2|d|/(n-3)$. For $m=2$ use (1). The cases $D=0$ and $A=0$ give the stated equalities.
+\end{proof}
+
+This explicit region includes sequences $m=o(n)$ at every limiting length ratio different from $1/2$. It leaves a band of $O(m)$ offsets, substantially wider than necessary in many examples.
+
+\pg{5. Comparing with a matching at linear edge density}{match}
+
+For the rest of the proof of Theorem \ref{uniform}, take subsequences with $m/n\to\lambda\in(0,1/2]$ and $k/n\to s\in[0,1]$. Section 4 handled $\lambda=0$ at the required lengths.
+
+\begin{lemma}\label{match}
+If $\Delta(F)=o(n)$ and $A>0$, then
+\[
+            \frac{b_k(F)-b_k(M_m)}{A P_a}
+                      \longrightarrow 2(2s-1)\ee^{-4s\lambda}.
+\]
+\end{lemma}
+
+\begin{proof}
+First assume $s>0$. Use the identification of subsets in Section 4. For fixed $j\ge2$, distinguish an adjacent pair and choose $j-2$ other edges. All but a proportion $o(1)$ of these $A\binom{m-2}{j-2}$ choices consist of that pair and $j-2$ disjoint edges avoiding its vertices. Indeed only $O_j(\Delta)$ choices at any step cause an intersection among the remaining choices or with the pair. A good subset is counted just once.
+
+In a good subset $p=j-1$ instead of $j$ in the matching. For fixed $j,p$, formula (3) gives
+\[
+       n^{j-2}\frac{c_k(L)}{P_a}\longrightarrow(2s)^{p-1}.
+\]
+The bad choices make $o(1)$ normalized contribution at each fixed degree by (3). Hence the limiting contribution of degree $j$ is
+\[
+ \frac{(-2)^{j-1}\lambda^{j-2}}{(j-2)!}
+        \big((2s)^{j-2}-(2s)^{j-1}\big).
+\]
+The factorial bounds of Section 4 allow summation over $j$ since $x\le1/2$, with the possible whole-circle term at $j=k\to\infty$ negligible. The sum is the claimed expression.
+
+If $s=0$, the degree-two term tends to $-2$. For fixed $j\ge3$, good subsets and their matching counterparts have $p\ge2$ and (3) is $o(n^{2-j})$ whenever nonzero. The same bound on bad choices suffices for forests. When $k=j$, every whole circle counted through the specified adjacent pair is a bad choice. The next paragraph handles the different normalization for whole circles.
+\renewcommand{\qedsymbol}{}
+\end{proof}
+
+\pg{6. Lengths small compared with the order}{short}
+
+\begin{proof}[Completion of Lemma \ref{match}]
+If $k=j\ge4$ is fixed, the number of circles through a given adjacent pair in $F$ is at most $\Delta^{j-3}$ by growing the missing path one vertex at a time. This is $o(P_a)$. If $k\to\infty$, use the factorial majorant. This completes the proof.
+\end{proof}
+
+\begin{lemma}\label{zero}
+Suppose $s=0$, with no degree restriction. Then, whenever the denominators are nonzero,
+\[
+       \frac{b_k(F)-b_k(S_m)}{D P_a}\to2,\qquad
+       \frac{b_k(F)-b_k(M_m)}{A P_a}\to-2 .
+\]
+\end{lemma}
+
+\begin{proof}
+For the star comparison, every nonempty contributing subset of size $j\ge3$ contains a disjoint pair. At each fixed $j$, forests with $p\ge2$ have normalized coefficients $o(n^{2-j})$ by (3). For a single path containing the disjoint pair, write the other edges in path order. One edge in the gap between the chosen two is forced once the rest and their orientations are known. Thus the number per pair is $O_j(m^{j-3})$. A whole $j$-circle through the pair has at most $O_j(n^{j-4})$ choices by choosing its other vertices. Both contributions are negligible after normalization. Sum the tails as in Section 4.
+
+For the matching comparison, Lemma \ref{match} applies if $\Delta=o(n)$. Otherwise pass to a subsequence with $\Delta=\Omega(n)$, so $A=\Omega(n^2)$. The same negligible bound for $p\ge2$ applies. All single paths together contribute at most $O_j(D m^{j-3})$ choices, by the previous paragraph. All whole circles together have $O_j(Dn^{j-4})$ choices. Since $D=O(n^2)$ and $A=\Omega(n^2)$ these contributions are again negligible. This proves both limits.
+\end{proof}
+
+For example when $k$ is fixed these comparisons are uniform even when $m$ has order $n$. In contrast the limiting fraction $b_k/N_k$ then tends to zero throughout this range, so the absolute comparison of two limiting fractions would lose the strict inequalities.
+
+\pg{7. Localization at a star or at small degrees}{local}
+
+For $m/n\to\lambda>0$ put $L=2\lambda\in(0,1]$. Sort the degrees decreasingly and pass to limits
+\[
+         2\deg_F(i)/(n-1)\to a_i,\quad 0\le a_i\le1,\quad
+                              \sum_i a_i\le L .
+\]
+For the inequality first sum over any fixed number of labels. Edges internal to this set contribute an extra $O(1)$ before normalization. The possible degree excess by $1/2$ at $m=n/2$ is harmless. For the sign mean it costs $O(1/n)$ to remove one incident edge.
+
+At $s>0$ the sampling result of Sections 13--16 of \file{longcycles.pdf} gives the limit
+\[
+ \Psi(s)=\ee^{-2s(L-\sum a_i)}\prod_i(1-2sa_i+sa_i^2)
+       =\ee^{-2sL}\exp\left(\sum_i f_s(a_i)\right),              \tag{4}
+\]
+where $f_s(a)=\log(1-2sa+sa^2)+2sa$. Use the product when $s=a_i=1$. No assumption on the optimality of the switch is needed for this sampling result. For $0<s<1$,
+\[
+ f_s'(a)=\frac{2sa(1-2s+sa)}{1-2sa+sa^2},\qquad
+ f_s''(a)=\frac{2(\tau-(1-a)^2)}{(\tau+(1-a)^2)^2},
+            \quad \tau=(1-s)/s .
+\]
+
+\smh{Short lengths.} For $0<s\le1/2$, $f_s$ is strictly increasing and strictly convex on $[0,1]$, with $f_s(0)=0$. Thus the greatest limiting mean occurs only for one atom of size $L$, and the least only for no positive atoms.
+
+\smh{Hamilton length.} For $s=1$ we have $f_1(a)=2\log(1-a)+2a$, strictly decreasing and strictly concave for $a<1$. The two conclusions reverse, with zero mean possible at $L=1$ only for an atom of size one.
+
+In either range a competitor at the matching end must therefore have $\Delta=o(n)$ and is separated by Lemma \ref{match} away from $s=1/2$. At the star end a competitor must satisfy $\Delta=m-o(n)$. These statements follow by comparing with the actual matching and star, which realize the indicated limits. If the star is ineligible, a star of size $m-1$ and one extra edge have the same limit.
+
+\pg{8. One center and a sublinear number of other edges}{one}
+
+Choose a vertex of degree $m-t$ with $t=o(n)$ edges away from it. Put $N=n-1$, $x=N-2m\ge-1$, $S=x+2t$, and let $z_v$ be the signs to the center. The star alone, with incident sum $S$, has mean
+\[
+       \gamma(S)=1-k/n+(k/n)(S^2-N)/(N)_2.
+\]
+Given that a specified outside edge $uv$ occurs in the circle, the mean of this star sign for $k\ge4$ is
+\[
+ \eta(w)=\frac{1}{n-2}
+  \left(n-k+\frac{2w(S-2w)}{n-3}
+       +(k-4)\frac{(S-2w)^2-(n-3)}{(n-3)(n-4)}\right),         \tag{5}
+\]
+where $w=(z_u+z_v)/2$. Conditional on the edge, the center is either absent, next to it in two possible positions, or in one of $k-4$ other positions. The other signs have sum $S-2w$. This proves (5) and $\eta(w)=\gamma(S)+O(1/n)$ uniformly for $n\to\infty$.
+
+For $k/n\to s>0$ expand the sign on the $t$ other edges. The terms of degree at least two have total absolute value $O_s((t/n)^2)$. Indeed $j$ prescribed forest edges occur with probability at most $2^j/(k-1)_j$, and $t<k$ eventually. Therefore for $t>0$, writing $z=\lim x/n=1-L$,
+\[
+ \begin{split}
+  \mu_k(F)-\mu_k(S_m)
+     &=\gamma(S)-\gamma(x)-\frac{2kt}{\binom n2}
+                            (\gamma(S)+O(1/n))+O_s((t/n)^2)\\
+     &=\frac{4st}{n}\big(z-(1-s+sz^2)+o(1)\big)\\
+     &=-\frac{4st}{n}\big((1-z)(1-s(1+z))+o(1)\big).
+ \end{split}                                                   \tag{6}
+\]
+This is strictly negative for $0<s\le1/2$ and strictly positive for $s=1$, $z>0$. A separate estimate is needed at $s=1,z=0$. The sign mean and negative count always have opposite order.
+
+\pg{9. The saturated endpoint for tours}{endpoint}
+
+Assume $k=n$, $m/n\to1/2$, so $x=o(n)$. With $t=o(n)$, $t\ge1$, we prove
+\[
+       \mu_n(F)-\mu_n(S_m)
+          =\frac{4t(x+t+1)}{n^2}(1+o(1)).                     \tag{7}
+\]
+Note that $x$ may be $-1$. The factor $x+t+1$ is positive.
+
+The empty subset in the expansion on the $t$ other edges gives
+\[
+           \gamma(S)-\gamma(x)=4t(x+t)/(N)_2.
+\]
+From (5) each single-edge term uses
+$\eta(w)=-1/n+O((1+(x+t)^2)/n^2)$, since $S=x+2t$ and $x\ge-1$. The one-edge contribution to the sign difference is therefore
+\[
+              4t/n^2+O\!\left(t(1+(x+t)^2)/n^3\right).
+\]
+
+For larger subsets of $j$ edges, open the tour at the center and apply the contraction of Section 11 in \file{totals.pdf}. On the $N-j$ units, a singleton contributes $z_v$ and a path contributes the average of the two signs at its ends. The conditional endpoint mean is the average product on two distinct units. Its absolute value is at most
+\[
+                  C\left(1/n+(|S|+2j)^2/n^2\right)
+\]
+because the sum of the unit values differs from $S$ by at most $2j$ and their squared sum is at most $N$. Summing the absolute bound $(Ct/n)^j/j!$ times this estimate at $j\ge2$ costs
+\[
+               O\!\left((t/n)^2(1/n+(1+(x+t)^2)/n^2)\right).
+\]
+Both remainders are $o(t(x+t+1)/n^2)$ since $t\le x+t+1=o(n)$ and $x+t\ge0$. This proves (7).
+
+Sections 4--9 prove Theorem \ref{uniform} by contradiction along subsequences. In particular the threshold in that theorem can be chosen independently of $m$. It is not given numerically. The argument for (7) uses $k=n$ and the estimate does not follow for every $k/n\to1$.
+
+\pg{10. Requiring the number of edges to be minimal under switching}{switch}
+
+\begin{proof}[Proof of Corollary \ref{frust}]
+It remains to treat $m=n/2$ at the star end, where the eligible negative graphs are exactly the nonstars. Use a star of $m-1$ edges with a single exterior edge as the comparison. It has the star limit in (4). At a positive short ratio, (6) with $z=0$ forces $t=1$ for any optimizing sequence, since the nonzero leading loss is proportional to $t$ and the candidate has $t=1$. At Hamilton length (7) with $x=-1$ gives a loss proportional to $t^2$, with the same conclusion.
+
+At $s=0$ use Lemma \ref{zero}. The comparison graph has $D=m+O(1)$, so any optimizer has $D\le(1+o(1))m$. This implies $\Delta=\Omega(m)$ because $A\le m(\Delta-1)$. Each of the $t=m-\Delta$ exterior edges is disjoint from at least $\Delta-2$ center edges. Thus
+\[
+                D\ge t(\Delta-2)=t(m-t-2).
+\]
+It follows first that $t=O(1)$ and then that $t=1$.
+
+At $t=1$ one has $S=1$. The increase in $b_k$ due to the extra edge is $P_1\eta(w)$. Formula (5) gives
+\[
+ \begin{aligned}
+  (n-2)(n-3)(\eta(-1)-\eta(1))&=-4+8(k-4)/(n-4),\\
+  (n-2)(n-3)(\eta(-1)-\eta(0))&=-6+8(k-4)/(n-4).
+ \end{aligned}
+\]
+For $k\le(1/2-\varepsilon)n$ both are negative. At $k=n$ both are positive. Thus $w=-1$ is strictly best for the required objective, namely joining two negative neighbors of the center. This proves the corollary.
+\end{proof}
+
+The distinction at $m=n/2$ is necessary even at the level of which configurations can be compared. The raw star of that size switches to a star of $m-1$ edges. The candidate with a chord also appeared as a runner-up in the unrestricted even-order Hamilton problem of \file{totals.pdf}.
+
+\pg{11. Two coefficients at the transition}{two}
+
+Now hold $m\ge3$ and the integer $d=2k-n-3$ fixed and let $n$ tend to infinity through the appropriate parity. All edge shapes then fit and $k>m$. Define
+\[
+ B=\sum_v\binom{\deg_F v}3+T,\qquad
+ P=\#\{\text{three-edge paths in }F\}.
+\]
+Let $Z$ count the four-edge subsets of $F$ that are not path forests.
+
+Here $B$ counts triples of edges that are a triangle or a three-edge star. The symbol $B$ is local to this paper. All subgraph counts use edge subsets, with no induced condition.
+
+\begin{lemma}\label{coeff}
+Uniformly over all the shapes of $m$ edges,
+\[
+ \frac{(n-3)(b_k(F)-b_k(M_m))}{2P_a}
+  =dA-2B+\frac{2}{n}\big((d-3)B-P+(2-d)(m-2)A+2Z\big)
+           +O_{m,d}(n^{-2}).                                  \tag{8}
+\]
+\end{lemma}
+
+\begin{proof}
+The pair term gives $dA$. For triples divide counts by $P_a/(n-3)$. For $p=1,2,3$, respectively, the resulting factors are
+\[
+          1,\quad u=1+\frac{d-1}{n-4},\quad
+                    v=u\left(1+\frac{d-2}{n-5}\right).
+\]
+These follow from (3). There are $P$ triples with $p=1$ and $R=(m-2)A-3B-2P$ with $p=2$, by distinguishing an adjacent pair. Relative to the matching the triple term in (8) is
+\[
+               2\big(-Bv+P(1-v)+R(u-v)\big).
+\]
+For $j=4$ each forest has ratio $c_k(L)/P_a=n^{-2}(1+O_{m,d}(1/n))$, irrespective of $p$. Thus nonforests contribute $4Z/n$ to (8) and remaining differences at this degree are $O_{m,d}(n^{-2})$. Terms with $j\ge5$ have that same error bound in (8). Expanding $u,v$ gives the result.
+\end{proof}
+
+The leading coefficient no longer depends on the sizes of the path components beyond the obstruction at three edges. At the next order the number of three-edge paths and the obstruction at four edges both matter.
+
+\pg{12. The exact eventual minimum at every length for fixed m}{minimum}
+
+\begin{theorem}\label{minimum}
+Fix $m\ge4$. For all sufficiently large $n$, simultaneously over $4\le k\le n$, the unique minimum of $b_k$ at $m$ negative edges is
+\[
+ \begin{cases}
+      S_m,& d\le 2(m-2)/3,\\
+      M_m,& d>2(m-2)/3.
+ \end{cases}
+\]
+The maximum is uniquely $M_m$ for $d<0$, and uniquely $S_m$ for $d>2(m-2)$.
+\end{theorem}
+
+\begin{proof}
+Section 4 leaves a finite list of offsets for each fixed $m$, so we can use (8) separately at each. Put $U=\binom m3$. Counting an adjacent pair and an additional edge gives $3B\le(m-2)A$. Consequently
+\[
+                   dA-2B\ge(d-2(m-2)/3)A.
+\]
+For negative coefficient on the right, the minimum is attained only at maximum $A$, hence the star. For positive coefficient it is attained only at $A=0$, the matching.
+
+At equality in the threshold, any minimizer of the first term has $3B=(m-2)A$. If it contains two adjacent edges then every third edge must form a star or triangle with them. No triangle with a further fourth edge can satisfy this for all three adjacent pairs of the triangle. Thus only a star or matching is left. Substitution in (8), with $Z=\binom m4$ for the star, gives
+\[
+   (n-3)(b_k(S_m)-b_k(M_m))/P_a
+             =\frac{10U(5-m)}{3n}+O_m(n^{-2}).
+\]
+An integer tie for $m\ge4$ requires $m=5,8,11,\ldots$. At $m=5,d=2$ the exact left side by (2) is
+\[
+          \frac{-8(17n^2-243n+886)}{(n-8)(n-6)(n-5)(n-4)}<0
+\]
+for large $n$. This proves the minimum.
+
+For the maximum, $d<0$ gives strict loss from the matching as soon as $A>0$. Also $U-B\le(m-2)D$ since every triple counted by $U-B$ contains a disjoint pair. Thus the first term for $F$ minus that for the star is at most $(2(m-2)-d)D$. This proves the last assertion.
+\end{proof}
+
+\pg{13. Why four-cycles appear at the maximum}{squares}
+
+\begin{theorem}\label{sq}
+For fixed $m\ge4$ and $d=0$ or $1$, the unique maximizing shape for all sufficiently large admissible $n$ is a disjoint union of $\lfloor m/4\rfloor-1$ four-cycles and one cycle of length $4+(m\bmod 4)$.
+\end{theorem}
+\begin{proof}
+At $d=1$, maximize $A-2B$. An occupied vertex of degree $x$ contributes, per incidence, $(x-1)(1/2-(x-2)/3)$, with an additional global penalty of two per triangle. The contribution is uniquely maximized at $x=2$. Thus all components with edges are cycles of length at least four. Here $A=P=m$, $B=0$ and $Z$ counts four-cycles. The second coefficient in (8) maximizes their number. This forces the asserted partition, including the case that the last cycle is another square.
+
+At $d=0$, first require $B=0$, so components with edges are paths or cycles of length at least four. Write $t$ for the number of path components having an edge. Then $A=m-t$, $P\ge m-2t$, and $Z$ again counts squares. The quantity at the next order is
+\[
+                         2(m-2)A-P+2Z .
+\]
+Compared with the asserted all-cycle construction, a graph with $t\ge1$ loses at least $(2m-6)t$ from its first two terms. It can gain at most two in the last term, since all configurations have at most $\lfloor m/4\rfloor$ squares. For $m=4$ no gain is possible. Thus paths cannot occur and maximizing the number of squares finishes the proof.
+\end{proof}
+
+For $m=8$ this compares $C_4+C_4$ and $C_8$. Both have $A=P=8$ and $B=0$. Only the first has two four-edge subsets that close up. In particular the leading coefficient fails to distinguish them. More precisely at each of $d=0,1$,
+\[
+        b_k(C_4+C_4)-b_k(C_8)\sim 16P_a/n^2 .
+\]
+Here and below $+$ between shapes denotes disjoint union. The occurrence of squares is a property of the negative graph. The four-cycle sign in the rectangle cancellation argument is a different quantity.
+
+\pg{14. A family at every nonnegative offset}{bicliques}
+
+\begin{theorem}\label{bic}
+Fix $d\ge0$ and let $h$ be the integer nearest to $3/2+3d/4$, choosing the larger at a tie. If $m$ is a positive multiple of $h^2$, then for all sufficiently large admissible $n$ the unique maximizing shape for $b_k$ is a disjoint union of $m/h^2$ copies of $K_{h,h}$.
+\end{theorem}
+
+In particular $d=2$ at nine edges gives $K_{3,3}$, and $d=3$ at sixteen edges gives $K_{4,4}$. The result is for fixed parameters, with $k=(n+3+d)/2$.
+
+\begin{proof}
+In $dA-2B$, each incidence at a vertex of degree $x\ge1$ contributes
+\[
+                  (x-1)(d/2-(x-2)/3).
+\]
+The remaining term is $-2T$. This concave quadratic has its real maximum at $3/2+3d/4$. Our example attains the upper bound from the best integral degree and no triangles. Every leading maximizer is therefore triangle-free with all occupied degrees $h$, or possibly $h-1$ as well if $d$ is a multiple of four.
+
+For a triangle-free graph write $C_4(F)$ for its number of squares and $R_4=\sum_v\binom{\deg v}4$. We have
+\[
+ \begin{aligned}
+        Z&=(m-3)B-3R_4+C_4(F),\\
+        P&=\sum_{uv\in F}(\deg u-1)(\deg v-1),\qquad 4C_4(F)\le P .
+ \end{aligned}
+\]
+Indeed the four-edge subsets containing a three-star are counted once unless they are four-stars, counted four times. The remaining obstruction is a square. A path of three edges is counted by its middle edge. It has at most one completion to a square.
+
+With degrees all $h$, maximizing the second term of (8) requires equality $4C_4(F)=P$. Our example attains equality. In a triangle-free graph with this property any two vertices at distance two have identical neighborhoods. To see this, extend their two-edge path by any other edge at either end and close the resulting three-edge path. Hence each connected component with edges is complete bipartite, by looking at one edge and the two neighborhoods at its ends. Regularity gives $K_{h,h}$.
+\renewcommand{\qedsymbol}{}
+\end{proof}
+
+\pg{15. Breaking degree ties and explaining the seven-edge pair}{ties}
+
+\begin{proof}[Completion of Theorem \ref{bic}]
+If two degrees are permitted let $a$ be half the sum of degrees of the degree-$(h-1)$ vertices. Compared to a union of $K_{h,h}$, $A$ falls by $a$, $B$ falls by $da/2$ at equal leading coefficient, and $R_4$ falls by $a(h-2)(h-3)/4$, by summing per incidence.
+
+The change of $P$ from $m(h-1)^2$ is a decrease of at most $2a(h-1)$, by charging each deficient incidence at most $h-1$. The combination $-P+2C_4(F)$ is at most $-P/2$ and equals $-P/2$ in the comparison graph. Thus the bracket of (8) for the comparison graph exceeds the competitor's by at least
+\[
+   a\left[2m-4+(d^2-5d)/2-\tfrac32(h-2)(h-3)-(h-1)\right].
+\]
+For $d=0,\ h=2$ the bracket here is positive for $m\ge4$. For $d=4,8,\ldots$ use $h\ge5,\ m\ge h^2$ and $d^2-5d\ge-4$ to get strict positivity. Thus $a=0$ is necessary and Section 14 applies.
+\end{proof}
+
+\smh{A tie at seven edges.} Let $U$ be $K_{2,3}$ with an edge between its two degree-three vertices, and $V$ be $K_4$ with one pendant vertex. For every $n\ge5$ their vectors differ by exactly $(-4,0,\ldots,0)$ in the order $U-V$. The numbers of nonempty path forests in either graph by $(j,p)$ are
+\[
+ \begin{array}{c|rrrrrr}
+ (j,p)&(1,1)&(2,1)&(2,2)&(3,1)&(3,2)&(4,1)\\ \hline
+ \#&7&15&6&18&6&6
+ \end{array}
+\]
+and both have three squares and no longer circles. Their triangle counts are three and four. Formula (2) with the full-circle terms proves the claim.
+
+This is a lift of the triangle and three-star comparison. On four vertices add one common neighbor to each graph. For a path forest of $j$ edges and $p$ nontrivial paths, new edges may use isolated vertices and path ends, at most two in total, avoiding both ends of the same path. The counts depend only on $j,p$ and order. New circles through that vertex correspond to single paths. This also gives a direct proof of the inventory equality and explains why the long counts agree. See the companion atlas for more general replacements with outside vertices.
+
+\pg{16. A finite decision procedure for every fixed edge count}{poly}
+
+For every fixed $m$ there is a finite algorithm giving all eventual maximizers and minimizers at all lengths, including exact ties and a sufficient starting order. Section 4 handles the exterior offsets. For each remaining integer $d$ the finitely many negative graphs without isolated vertices have at most $2m$ vertices. Put
+\[
+     n_0=\max(2m,4m-3-d,3+d).
+\]
+For admissible $n\ge n_0$ we have $2m\le k\le n$. Only path forests contribute. Let $p_{j,r}(F)$ be the count with $j$ edges in $r$ nontrivial paths. Then
+\[
+ \begin{aligned}
+   R_F(n)&=(n-3)_{2m-3}(b_k(F)-mP_1)/P_a\\
+         &=\sum_{j=2}^m\sum_{r=1}^j(-2)^{j-1}p_{j,r}(F)
+              (n-j-r)_{2m-j-r}
+                  \prod_{i=0}^{r-2}(n+d+1-2j-2i).
+ \end{aligned}                                                  \tag{9}
+\]
+The empty product is one. Equation (9) follows by substituting $2k=n+d+3$ in (3). The coefficients are integers and the scaling is positive.
+
+\smh{Ordering.} Compare coefficient lists in descending degree, padded to degree $2m-3$. Equal lists tie for the entire applicable range. The first unequal entry decides the eventual order. For each difference oriented to be eventually positive, find an integer $b\ge n_0$ such that in $R_{\rm diff}(b+x)$ the constant term is positive and all coefficients are nonnegative. This always terminates because all nonzero derivatives have positive leading coefficients. Increase $b$ by doubling and use integer bisection. The condition persists under a further positive shift.
+
+Only differences from the largest and smallest lists need be checked. Take the largest threshold obtained, then check the smaller admissible $n$ directly by (2) including full circles. This gives every exception, even if the eventual shapes first appear, disappear and then return. It is a proof for an infinite set of lengths using finite integer arithmetic.
+
+The procedure gives the extrema at every fixed $m$. It does not provide a simple shape formula for all intermediate offsets as $m$ varies. The number of graph shapes increases rapidly with $m$.
+
+\pg{17. Complete tables through eight negative edges}{table}
+
+The program \file{lengths.py} implements Section 16. These bounds apply to the raw problem for every $4\le k\le n$ and $n\ge2m$. A threshold applies simultaneously over the lengths. It is the first order from which the eventual lists below remain valid, counting ties. At each threshold except $m=2$ the frustration-index interpretation is identical.
+\[
+\begin{array}{r r r r r r}
+\toprule
+m&\text{shapes}&\text{coefficient bound}&\text{exceptions}&
+             \text{last }(n,k)&\text{threshold}\\\midrule
+2&2&5&0&\text{none}&4\\
+3&5&23&5&(8,5)&9\\
+4&11&41&7&(12,7)&13\\
+5&26&59&10&(16,10)&17\\
+6&68&77&28&(40,22)&41\\
+7&177&95&34&(46,25)&47\\
+8&497&113&44&(56,30)&57\\\bottomrule
+\end{array}
+\]
+For $m=2$ use (1). For $m=3$ the minimum is a star or triangle when $d\le0$, and a matching otherwise. The maximum is a matching for $d<0$, a three-edge path for $d=0,1$, all three shapes of path, star and triangle at $d=2$, and a star or triangle above. For $4\le m\le8$ the minimum is given by Theorem \ref{minimum} throughout the indicated stable range. The maximum for $d<0$ is the matching. At $d\ge0$ use the following lists and Section 18. Commas indicate exact ties.
+
+\[
+\begin{array}{r l l}
+\toprule
+ m &d&\text{maximizers}\\\midrule
+4&0\text{--}3\ /\ 4\ /\ \ge5&C_4\ /\ C_4,\ C_3\text{ with a leaf},\ S_4\ /\ S_4\\
+5&0\text{--}1\ /\ 2\text{--}3&C_5\ /\ C_4\text{ with a leaf}\\
+ &4\text{--}5\ /\ 6\ /\ \ge7&K_4-e\ /\ K_4-e,\ S_5\ /\ S_5\\
+6&0\text{--}1\ /\ 2\text{--}4&C_6\ /\ K_{2,3}\\
+ &5\text{--}7\ /\ 8\ /\ \ge9&K_4\ /\ K_4,\ S_6\ /\ S_6\\
+\bottomrule
+\end{array}
+\]
+
+All 128 exceptional triples $(m,n,k)$ and their actual minimizing and maximizing lists are recorded in \file{lengths.txt}. Here order means total vertices including those isolated in the negative graph.
+
+\pg{18. The two longer lists and how they were checked}{tables}
+
+For seven and eight negative edges use the following stable lists together with the matching at $d<0$. The two graphs $U,V$ are defined in Section 15.
+\[
+\begin{array}{r l l}
+\toprule
+m&d&\text{maximizers}\\\midrule
+7&0,1&C_7\\
+ &2,3&K_{2,3}\text{ with a leaf at a degree-two vertex}\\
+ &4,5&K_{2,3}\text{ with two degree-two vertices joined}\\
+ &6,7,8&U,\ V\\
+ &\ge9&S_7\\\midrule
+8&0,1&C_4+C_4\\
+ &2,3&K_{3,3}-e\\
+ &4&K_{2,4}\\
+ &5,6&K_5\text{ minus two disjoint edges}\\
+ &7,8,9&K_5\text{ minus two adjacent edges}\\
+ &\ge10&S_8\\\bottomrule
+\end{array}
+\]
+For example, at $m=8,\ n=56,\ k=30$ one has $d=1$ and $K_{3,3}-e$ wins. At $m=8,\ n=58,\ k=31$ the same offset gives two squares instead. A limiting calculation alone would not locate this last exception.
+
+\smh{Exhaustion.} Build connected graphs by adding one internal edge or one leaf. Every connected graph with two or more edges admits the reverse move by removing an edge on a circle or pruning a tree. Split vertex cells by their neighbor counts to all cells until stable. Individualize each vertex of a chosen nonsingleton cell in turn and take the smallest resulting edge list recursively. Vertices with identical neighbors outside their pair are interchangeable by transposition, so only one such branch is needed. This is invariant under relabelling and a common final list certifies isomorphism. Assemble multisets of connected components of total edge count $m$. The implementation also checks the first two coefficients in (8) directly for each shape and offset.
+
+In the output $Pj$ denotes a path with $j$ edges and $E$ one edge. A string such as \file{03.12.13.23} lists edges by their two endpoint labels. Numbered endpoints refer to the labels used within the assembled graph. All printed nonstandard shapes in the stable lists fit single-digit labels.
+
+\pg{19. The interval at a prescribed linear frustration index}{interval}
+
+The next result concerns limits, including indices above $n/2$. Take integers $m_n$ with $2m_n/(n-1)\to L<\infty$, $m_n\ge0$, and $k/n\to s\in(0,1]$. For each $n$ prescribe $\ell(F)=m_n$. For large $n$ this is possible by Section 20. Use representatives with exactly $m_n$ negative edges. In this section no global negation is used in minimizing the edge count.
+
+\begin{theorem}\label{interval}
+The attainable limits of $\mu_k$ form a closed interval $[g_{\min},g_{\max}]$. They are exactly the values
+\[
+ g=\ee^{-2s(L-\sum_i a_i)}\prod_i(1-2sa_i+sa_i^2),
+       \qquad 0\le a_i\le1,\quad \sum_i a_i\le L .              \tag{10}
+\]
+Write $L=q+u$ with $q=\lfloor L\rfloor$, $0\le u<1$ and $x_+=\max(x,0)$. For $0<s<1$,
+\[
+ g_{\max}=\exp\{-2sL+q(f_s(1))_+ +(f_s(u))_+\}.
+\]
+For $s\le1/2$, $g_{\min}=\ee^{-2sL}$. For $1/2<s<1$, Section 21 gives a finite calculation for $g_{\min}$. For $s=1$,
+\[
+               g_{\max}=\ee^{-2L},\qquad
+               g_{\min}=(1-L)_+^2 .
+\]
+The interval of negative fractions is $[(1-g_{\max})/2,(1-g_{\min})/2]$.
+\end{theorem}
+
+For example at $m_n\sim n/2$, the Hamilton negative fraction ranges in the limit from $(1-\ee^{-2})/2$ to $1/2$. At $s=1/2$ the same edge budget gives the interval $[1/4,(1-\ee^{-1})/2]$. The label profile decides the answer even at a fixed edge budget. An unrestricted global negation could change the sign at odd length, but it need not preserve the frustration index.
+
+Moreover the finite sets of possible fractions converge to that interval in Hausdorff distance. Indeed any subsequential limit belongs to it, and finitely many approximations to a finite net cover it to arbitrary precision. This does not assert that every lattice point in the corresponding count range is attained.
+
+\pg{20. Realizing the interval without losing the prescribed index}{realize}
+
+A minimizing switch gives $2\deg_F(i)/(n-1)\le1$. The proof in Section 7 applies with arbitrary finite $L$ and gives (10) along subsequences. Conversely, take any nonincreasing positive list in (10), truncating at $K\to\infty$ sufficiently slowly or using a finite list in full. We may arrange $K=o(\sqrt n)$.
+
+\smh{Building the graph.} On the first $K$ labels prescribe negative degrees
+\[
+             b_i=\max(0,\lfloor a_i(n-1)/2-\sqrt n\rfloor).
+\]
+If their sum exceeds $m_n$ reduce them by a total of $\sum b_i-m_n=o(n)$ to fit. No fixed positive limit changes. Join each center only to ordinary labels, with arbitrary overlap of its neighbors with those of other centers. Add the remaining $O(n)$ negative edges among ordinary vertices with bounded degree, by taking successive distance classes of a cyclic order and stopping partway through the last one. Every ordinary degree divided by $n$ tends to zero uniformly since it is at most $K+O(1)$.
+
+All degrees are at most $(n-1)/2-\sqrt n$ for large $n$. A cut on the smaller side of size $r\le2\sqrt n$ has at most $r((n-1)/2-\sqrt n)\le r(n-r)/2$ negative edges. For $2\sqrt n<r\le n/2$ even the total $m_n$ is smaller than $r(n-r)/2$. No switch improves the count. This proves exact realization of the index along the approximating sequence. Equation (10) gives its limit.
+
+\smh{Compactness and continuity.} Sort the lists decreasingly. The tail satisfies $\sum_{i>K}a_i^2\le L^2/(K+1)$. For $s<1$, $f_s(a)=O_s(a^2)$ near zero. For $s=1$ use the continuous factor $(1-a)^2\ee^{2a}$, allowing zeros. Thus (10) is continuous on the compact set of sorted lists with the product topology. This set is path connected, for instance by scaling any list to zero. Its image is a compact interval.
+
+The expression treats the unused mass $L-\sum a_i$ as spread over small degrees. It remains in the exponent. Discarding it would give an incorrect constraint, and forcing $\sum a_i=L$ would exclude the matching limit.
+
+\pg{21. A finite calculation of both endpoints}{roots}
+
+For $s\le1/2$ use the convexity in Section 7. Concentrate mass up to the unit cap for the maximum and use no atoms for the minimum. At $s=1$ use strict concavity and monotone decrease for $L<1$. At $L\ge1$ one full atom gives zero, and the largest product again uses no atoms.
+
+Now let $1/2<s<1$ and put
+\[
+      \tau=(1-s)/s,\qquad \beta=1-\sqrt{\tau},\qquad
+                          \alpha=1-\tau .
+\]
+We have $0<\beta<\alpha<1$. By the derivatives in Section 7, $f_s$ decreases up to $\alpha$, then increases. It is strictly concave below $\beta$ and strictly convex above. For the maximum discard nonpositive terms. Any positive ones lie above $\alpha$. Equivalently $(f_s)_+$ is increasing in the weak sense and convex on the whole interval. Transferring mass to the larger atom until it reaches one or the smaller vanishes maximizes this convex sum. Discard a leftover atom with negative contribution. This gives the claimed maximum by truncation.
+
+\smh{Minimum.} If $L=0$ return 1. Otherwise all mass must be used since an additional sufficiently small atom has strictly negative cost. No atom can exceed $\alpha$ because reducing it frees mass and strictly improves the value. At most one atom lies strictly below $\beta$ by strict concavity and a small transfer between two such atoms. The others lie in the convex part and must be equal. In particular there are finitely many.
+
+Test all equal lists of $j$ copies of $L/j$ with $1\le j\le\max(1,\lfloor L/\beta\rfloor)$, keeping only feasible entries. For one smaller atom $u$ and $p$ equal larger atoms $v$ use $1\le p\le\lfloor L/\beta\rfloor$. The mass constraint and stationarity $f_s'(u)=f_s'(v)$ give, for $x=1-u,\ y=1-v$,
+\[
+                 x+py=p+1-L,\qquad xy=\tau .
+\]
+Indeed $x/(\tau+x^2)=y/(\tau+y^2)$ and $x\ne y$. Solve the quadratic, testing both roots, and retain $0<u<\beta\le v\le\alpha$. A lone small atom is covered by the one-entry list. Evaluating (10) on these candidates and taking the least value completes Theorem \ref{interval}.
+
+\pg{22. Examples and an exact consequence at linear density}{finite2}
+
+At $s=3/4,\ L=1$, one has $\alpha=2/3$, $\beta=1-1/\sqrt3$. Two equal atoms $1/2,1/2$ give the least mean $49/256$. The maximum is $1/4$ from one full atom. Thus the limiting negative fractions run from $3/8$ to $207/512$.
+
+At the same $s$ but $L=7/10$, the minimum requires two different degrees. There is no equal candidate in Section 21, as one atom exceeds $\alpha$ and two equal ones fall below $\beta$. With $p=1$, the two values $x,y$ are the roots of
+\[
+                   X^2-\tfrac{13}{10}X+\tfrac13=0.
+\]
+They give $u\approx0.051392119$ and $v\approx0.648607881$. The least mean is $s^2\tau(x+y)^2=507/1600$, and the greatest is $\ee^{-21/20}$. Equalizing the two positive degrees would miss the endpoint.
+
+\begin{prop}\label{linear}
+Suppose $m/n\to L/2$ with $0<L\le1$, $2\le m\le n/2$ and $k/n\to s\in(0,1)$. For all sufficiently large orders along the sequence the raw minimum of $b_k$ occurs only at the star if $f_s(L)>0$ and only at the matching if $f_s(L)<0$. When $f_s(L)=0$, compare the two actual finite counts. No other shape can minimize.
+\end{prop}
+\begin{proof}
+For $L\le1$, the maximal limit of $\mu_k$ in (10) occurs only with one atom $L$ if $f_s(L)>0$, and without positive atoms if $f_s(L)<0$. At a zero both profiles are allowed. This follows by strict increase and convexity in the region with positive value, and strict negativity before any positive root. For $s\le1/2$ use Section 7.
+
+Whenever the diffuse profile is possible, $s>1/2$ and Lemma \ref{match} excludes any nonmatching near it. Whenever the single atom is possible, $f_s'(L)>0$, so $1-s(2-L)>0$. Thus (6) excludes all nonstars near it. A sequence of exceptions has a subsequence of one of these types, which proves the assertion.
+\end{proof}
+
+At $L=1$ the root condition becomes $\log(1-s)+2s=0$ with the nonzero root between $0.79$ and $0.80$. This transition for the minimum of the negative fraction is distinct from the half-order transition in (1).
+
+\pg{23. Reproduction and scope of the calculation}{tests}
+
+Run \file{python -B lengths.py} and \file{python -B length_limits.py} in the \file{hamilton} directory with Python 3.10 or newer. The programs use the standard library. Outputs are in \file{lengths.txt} and \file{length_limits.txt}. The parent directory provides \file{python -B check.py --long-cycles}.
+
+\smh{Independent finite checks.}
+\begin{itemize}
+\item Enumerate actual circles on three through six labels. Index by edge incidence and take the unnormalized Walsh transform. Its value at a negative set $F$ is exactly $N_k-2b_k(F)$ by the character product. Compare with (2) including whole circles for each nonempty $F$ of at most five edges. This gives $21\,814$ checks. Test (1) at every length from four through the order for $5\le n\le45$.
+\item Compare (5) with a separate forest enumeration in $5\,139$ cases. Compute the inventories of the seven-edge pair and the four statistics of $K_{3,3}$. Verify the exact tie calculation at $m=5$ by substitution as well as polynomial comparison.
+\item The graph and polynomial comparisons of Sections 16--18 use only integer operations. For the exterior range use Section 4. The input bound $14(m-2)$ applies without an implicit large-order assumption. In the output \file{E+E} and \file{P2} denote the matching and the two-edge star, respectively.
+\item The second program tests (10) at 510 choices of $s,L$ against dynamic programming over all lists with mesh $1/100$ and unused mass permitted. It computes the candidates with decimal arithmetic, including both roots. The maximum agrees to the stated tolerance and the gridded minimum is within $0.004$ of the analytic value in these cases. These numerical checks are separate from the interval proof.
+\end{itemize}
+
+\smh{What is still open here.} We have not found all integer counts at a prescribed length for arbitrary $n,m$. Limits of fractions need not decide even a single exact tie. The method for fixed $m$ determines extrema with a finite computation depending on $m$, and the numerical threshold 57 is restricted to at most eight negative edges. The uniform theorem does not assert an order-independent width of the transition.
+
+\pg{24. Reading the sources and assigning credit}{credit}
+
+Zaslavsky asks in Question 7.1 for the possible counts at one length. In the same collection the words referring to every length in Theorem 7.2 conflict with (1) at $n=k=5$. Both examples satisfy its frustration-index condition. This issue concerns that restatement. The cut calculation in Lemma 7.3 is correct and is used in Section 2.
+
+The published version of Schaefer and Zaslavsky on the dimension problem gives a short-length qualification on p. 638. This page is in the journal version. The early arXiv version has different sections. The fixed-parameter qualification for Popescu and Tomescu's Theorem 1 and the bounded-degree asymptotic of their Theorem 3 are also recorded in Zaslavsky's annotated bibliography. We do not attribute an unrestricted all-length theorem to Popescu and Tomescu.
+
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=14}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Question 7.1 and Theorem 7.2.}
+\reference{https://doi.org/10.26493/1855-3974.1605.43F}{A. Schaefer and T. Zaslavsky, The dimension of the negative cycle vectors of signed graphs, Ars Math. Contemp. 16 (2019), 625--639, especially 638.}
+\reference{https://doi.org/10.1016/0166-218X(95)00010-O}{D.-R. Popescu and I. Tomescu, Negative cycles in complete signed graphs, Discrete Appl. Math. 68 (1996), 145--152.}
+\reference{https://people.math.binghamton.edu/zaslav/Bsg/bsg.pdf\#page=466}{T. Zaslavsky, A Mathematical Bibliography of Signed and Gain Graphs, p. 457, entry 1996a for Popescu and Tomescu.}
+
+\smh{Dependencies within this collection.} We use the parity sampling theorem of \file{longcycles.pdf} and the elementary endpoint calculation of \file{totals.pdf}. The fixed-edge coefficient comparisons of Sections 3--4 and 11--18 are independent of the probabilistic limits. The seven-edge tie uses the same principle as earlier path-forest replacements in the companion atlas. No novelty or priority claim is made here.
+
+\smh{Credit.} Yuta Shibahara proposed the Kronecker delta and extraction of a standard basis in the dimension argument, the histogram $h(t)$ of negative triangles at a vertex, the study of quantum perturbation theory and arithmetic differences, and the application to Conjecture 6.1. Thomas Zaslavsky's comments helped shorten the separate proof for two trees. The extensions here, writing and computational checks were developed with AI assistance. See \file{../ORIGINS.md}. This work has not been peer reviewed or formally verified.
+\end{document}

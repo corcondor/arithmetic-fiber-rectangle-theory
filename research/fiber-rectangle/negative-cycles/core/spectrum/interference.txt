@@ -1,0 +1,21 @@
+level 1 u 0 dimension 41 nonzero 1 collision 1.0000000000
+level 1 u 19 dimension 41 nonzero 1 collision 1.0000000000
+level 2 u 0 dimension 1681 nonzero 41 collision 0.0243902439
+level 2 u 19 dimension 1681 nonzero 1 collision 1.0000000000
+level 3 u 0 dimension 68921 nonzero 1681 collision 0.0005948840
+level 3 u 19 dimension 68921 nonzero 40 collision 0.0481856038
+level 4 u 0 dimension 2825761 nonzero 68921 collision 0.0000145094
+level 4 u 19 dimension 2825761 nonzero 861 collision 0.0017556333
+differences 1 level 4 u 0 average 0.001755633
+differences 1 level 4 u 19 average 0.001755633
+differences 1 level 4 u 20 average 0.071400589
+differences 1 level 4 u 2 average 0.001755633
+differences 2 level 4 u 0 average 0.071400589
+differences 2 level 4 u 19 average 0.071400589
+differences 2 level 4 u 20 average 0.071400589
+differences 2 level 4 u 2 average 1.000000000
+symmetry criterion and deficit lower bound at dimension 41 passed
+symmetry criterion and deficit lower bound at dimension 49 passed
+symmetry criterion and deficit lower bound at dimension 125 passed
+signed Wigner rows at level 3 and reduced quintic ensemble at level 5 passed
+All complex Fourier tests passed

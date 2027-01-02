@@ -1,0 +1,8 @@
+finite differences for leading coefficients through n 32
+a_n through n=8 1 -6 48 -440 4368 -45696 496128 -5537664
+p 41 minimal dimension at this truncation at least 14
+p 167 minimal dimension at this truncation at least 56
+p 193 minimal dimension at this truncation at least 65
+p 727 minimal dimension at this truncation at least 243
+p 32009 minimal dimension at this truncation at least 10670
+p 199999 minimal dimension at this truncation at least 66667

@@ -1,0 +1,22 @@
+Unscaled differences and all scaled variances checked for 170 pairs.
+direct 3 1 4 signings: new spacings OK
+direct 4 1 8 signings: new spacings OK
+direct 5 1 16 signings: new spacings OK
+direct 6 1 32 signings: new spacings OK
+direct 6 2 512 signings: new spacings OK
+n k old_log2 refined_log2 entropy_log2
+384 6 0 0 0
+512 9 0 0 0
+768 12 151 217 371
+1024 16 2405 2525 2744
+1536 24 10332 10608 10960
+2048 32 22798 23294 23786
+3072 46 59366 60405 61154
+4096 58 110318 111971 112952
+576 16 0 101 306
+768 20 1264 1458 1727
+1024 26 3995 4320 4688
+1536 36 12954 13588 14130
+2048 46 26370 27409 28131
+3072 63 66421 68374 69418
+4096 81 123214 126471 127863

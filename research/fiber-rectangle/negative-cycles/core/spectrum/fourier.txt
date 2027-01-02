@@ -1,0 +1,21 @@
+Run bounds through 80 and velocity induction OK
+Seven real roots, trace constants and angular bounds OK
+Triangular polynomials, site recurrence and cut evaluation OK
+Fourier constants and both endpoints OK 2.1657042
+Absolute error <0.871, main term >0.884, first rate <1.68, gap through 1.70 OK
+xi 1 1/4 0 3/2
+xi 2 275/8 0 -9 -33/2 9/4
+xi 3 849479/768 0 -38339/64 -1617/32 -81/4 -297/8 27/8
+xi 4 112043747/8640 0 -4546615/576 191123/192 -37043/32 759/16 765/8 -297/4 81/16
+Fourth power 9454759/1080 0 -3200971/576 210923/192 -34019/32 3135/16 657/8 -297/4 81/16
+Truncated walks and error -0.036052340 0.000183106
+Angular quadratic test < -0.035 OK
+R 7/10 N 21 H 46 terms 20 sign -1 U 0.0022644 lower 0.0008785902 V/lower 0.000000028512
+R 29/10 N 32 H 59 terms 24 sign 1 U 0.0041136 lower 0.0002105101 V/lower 0.000000041485
+R 36/5 N 45 H 77 terms 31 sign -1 U 0.0052145 lower 0.0013944292 V/lower 0.000000033993
+R 15 N 68 H 108 terms 46 sign 1 U 0.0047945 lower 0.0012846671 V/lower 0.000000012782
+R 26 N 104 H 155 terms 65 sign -1 U 0.0035712 lower 0.0003749556 V/lower 0.000000003070
+R 42 N 156 H 223 terms 94 sign 1 U 0.0025722 lower 0.0001472940 V/lower 0.000000000713
+R 64 N 228 H 317 terms 134 sign -1 U 0.0018386 lower 0.0000555488 V/lower 0.000000000171
+Descartes bound, frequencies [(2, 3), (4, 2), (6, 3), (8, 2), (10, 2), (12, 3), (14, 2), (16, 2), (18, 2), (20, 3), (22, 2), (24, 2), (26, 2), (28, 2), (30, 2), (32, 3), (34, 2), (36, 4858)]
+All orders 5..4901 OK

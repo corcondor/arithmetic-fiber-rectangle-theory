@@ -1,0 +1,7 @@
+9 groups 22 pairs 22  xor 0 count 22
+stored pairs 22 classes 44 split groups 0 new distinct 22 new singles 0 refined sizes 1:0 2:22 3:0 4:0
+11 groups 2564 pairs 2608  xor 0 count 2608
+stored pairs 2608 classes 5150 split groups 0 new distinct 2564 new singles 0 refined sizes 1:0 2:2542 3:22 4:0
+13 groups 462618 pairs 463808  xor 0 count 385994  xor 64 count 77814
+stored pairs 244714 classes 925796 split groups 77796 new distinct 540414 new singles 155574 refined sizes 1:155574 2:384368 3:402 4:70
+example 64 2 128 1072 7712 51456 308944 1621696 7206304 25944832 70762112 129729536 119751424 20165065468906055,2034 24877632838052431,3016

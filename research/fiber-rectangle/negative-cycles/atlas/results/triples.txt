@@ -1,0 +1,5 @@
+exponent checks 12025 line 29/45 opposite 4/45 equal 1/12
+primitive vectors [('directions', 728), ('lifts', 244944), ('other', 67680)]
+integer cells [('bin pairs', 3471), ('nonzero quotient', 2059)]
+recovery by three shifts [('dependent', 24977), ('independent', 895356), ('nonprimitive', 108669), ('rows', 114472)]
+PASS

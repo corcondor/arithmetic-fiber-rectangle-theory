@@ -1,0 +1,38 @@
+sine quotient and inverse, 2 <= k <= 15, terms through 60
+kernel/grid 2 3 5 10 -36 384
+kernel/grid 2 3 7 12 -216 2880
+kernel/grid 2 3 9 14 -972 15552
+kernel/grid 2 5 3 10 36 -384
+kernel/grid 2 5 7 14 -324 5184
+kernel/grid 3 3 5 14 1728 -62208
+kernel/grid 3 3 7 16 60288 -2532096
+kernel/grid 3 3 9 18 859968 -41278464
+kernel/grid 3 5 3 16 29568 -1241856
+kernel/grid 3 5 7 20 263808 -14245632
+kernel/grid 3 7 3 20 2699136 -145753344
+order 1 first row 4 coefficient of pi^(h-h0) times fixed class
+4 -16
+6 4
+8 -32/45
+10 17/189
+12 -124/14175
+order 2 first row 10 coefficient of pi^(h-h0) times fixed class
+10 -64
+12 384/25
+14 -3136/1125
+16 207104/496125
+18 -14776/275625
+20 127088/21049875
+order 3 first row 14 coefficient of pi^(h-h0) times fixed class
+14 -12096/25
+16 27648/175
+18 -33048/875
+20 16864/2205
+22 -1885048/1378125
+order 4 first row 16 coefficient of pi^(h-h0) times fixed class
+16 352256/15
+18 -11008
+20 11008/3
+22 -132530816/127575
+24 1838490112/7016625
+All propagation and division checks passed.

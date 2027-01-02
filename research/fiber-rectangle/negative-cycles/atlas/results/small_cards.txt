@@ -1,0 +1,36 @@
+n 4 classes 3
+ prefix 3 vectors 3 ties 0
+ boundary 3
+n 5 classes 7
+ prefix 3 vectors 7 ties 0
+ boundary 3
+n 6 classes 16
+ prefix 3 vectors 16 ties 0
+ boundary 3
+n 7 classes 54
+ prefix 3 vectors 48 ties 6
+ prefix 4 vectors 54 ties 0
+ boundary 4 example 10383 425
+n 8 classes 243
+ prefix 3 vectors 225 ties 27
+ prefix 4 vectors 243 ties 0
+ boundary 4 example 45199 51783
+n 9 classes 2038
+ prefix 3 vectors 999 ties 3868
+ prefix 4 vectors 2029 ties 9
+ prefix 5 vectors 2038 ties 0
+ boundary 5 example 69259463 37865543
+n 10 classes 33120
+ prefix 3 vectors 15356 ties 126581
+ prefix 4 vectors 32996 ties 137
+ prefix 5 vectors 33096 ties 24
+ prefix 6 vectors 33100 ties 20
+ prefix 7 vectors 33120 ties 0
+ boundary 7 example 640424063 15073024127
+n 11 classes 1182004
+ prefix 3 vectors 61834 ties 317442384
+ prefix 4 vectors 1168258 ties 15086
+ prefix 5 vectors 1181874 ties 130
+ prefix 6 vectors 1182004 ties 0
+ boundary 6 example 2336799929543 689898095183
+PASS

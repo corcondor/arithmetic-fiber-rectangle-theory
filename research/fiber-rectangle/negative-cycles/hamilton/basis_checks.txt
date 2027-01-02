@@ -1,0 +1,8 @@
+signings checked by direct enumeration 7792
+exact eigenvectors at field 3/8 1600
+order 14, 16 and 18 structural samples 192
+10 pair tours 1728 comparison 18 decision 17 gap 17/81
+14 cut tours 518400 comparison 39 decision 39 gap 152/1521
+14 half tours 1814400 comparison 37 decision 36 gap 144/1369
+20 complete tours 60822550204416000 comparison 171 decision 170 gap 680/29241
+all basis checks passed

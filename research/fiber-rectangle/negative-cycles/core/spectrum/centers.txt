@@ -1,0 +1,26 @@
+quartic 37 min gap 2.1193282480 amplitude gap 0.1093717897
+d^4 23 intensity 1.2010184792 P 0.0007144666
+d^4 40 intensity 6.7489024310 P 0.0040148140
+d^4 18 intensity 19.8615132713 P 0.0118152964
+d^4 37 intensity 27.0250407869 P 0.0160767642
+d^4 16 intensity 43.4911071490 P 0.0258721636
+d^4 4 intensity 54.3436590128 P 0.0323281731
+d^4 10 intensity 92.8131116377 P 0.0552130348
+d^4 25 intensity 94.9324398858 P 0.0564737893
+d^4 0 intensity 113.2538960210 P 0.0673729304
+d^4 31 intensity 168.0032928564 P 0.0999424704
+d^4 1 intensity 293.5164404841 P 0.1746082334
+quartic 5 min gap 0.7139863199 amplitude gap 0.0638676214
+quartic 29 min gap 1.3309182333 amplitude gap 0.0801023784
+quartic 15 min gap 0.9130332440 amplitude gap 0.0373697932
+weight 19 successive digits 13 5 18 32 8 center 24842036 mod 115856201
+weight 306 successive digits 0 38 15 11 1 center 3610665 mod 115856201
+weight 1659 successive digits 9 27 6 9 24 center 68449755 mod 115856201
+translated paired phases, adaptive tests and coherent readouts 8405
+copies 1 optimal success 0.510153802792
+copies 2 optimal success 0.995845675928
+copies 3 optimal success 0.999854884625
+copies 4 optimal success 0.999996501584
+copies 5 optimal success 0.999999913686
+copies 6 optimal success 0.999999997895
+copies 7 optimal success 0.999999999948

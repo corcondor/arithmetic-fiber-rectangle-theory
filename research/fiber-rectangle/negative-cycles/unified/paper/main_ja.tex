@@ -1,0 +1,325 @@
+% Compile with: xelatex main_ja.tex (twice)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=22.5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xeCJK}
+\setmainfont{Latin Modern Roman}
+\setCJKmainfont[BoldFont=Yu Mincho Demibold,ItalicFont=Yu Mincho]{Yu Mincho}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+\renewcommand{\baselinestretch}{1.18}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\abstractname}{要旨}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\newtheorem{conjecture}[theorem]{予想}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\ind}{\mathbf{1}}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\ac}{ac}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Jac}{Jac}
+
+\title{\textbf{符号付きグラフの負閉路数・量子トンネル分裂・\\反復 Ihara 括弧の数論幾何}}
+\author{柴原勇太（東京理科大学）}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+本稿は、符号付きグラフの組合せ論、量子多体系の摂動論、モチーフ多重ゼータ値、正標数数論幾何、および非エルミート・スペクトル解析の 5 分野を横断する統一的枠組みを与える。まず有限群 $\F_2^{E(G)}$ 上のフーリエ双対性により、Zaslavsky の問い 6.1・6.3 の解決構造と負閉路数ベクトルの識別崩壊を整理し、パリティ分離スピン族 $T_\pm$ における電荷モーメントの完全分離を Walsh--Hadamard 直交性による短い証明で確立する。次に $T_\pm$ 上の横磁場イジング模型の弱磁場トンネル分裂 $\gamma^\pm$ から、リーマンゼータ値 $\zeta(h)$ および深さ $m$ のモチーフ多重ゼータ値が現れる機序を明示し、単一の反復 Ihara 括弧 $G_m = \ad_{\sigma_3}^{m-1}\sigma_5$ に対応する整数列 $L_m$ を導く。さらに $L_m$ の算術とスペクトルを、非自励三次ハミルトン系 $\cH(\rho,v;u) = \tfrac{1}{2}v^2 - \rho^2 + \tfrac{2}{3}u\rho^3$ と行列式族 $L_m(t) = L_m(0)\det(I - tC_m)$ の 2 つの内在的対象に統合する。法 $p$ 還元では、移動極での Boutroux スケーリングに現れるワイエルシュトラス三次曲線族と Deuring--Hasse 多項式から、局所剰余排除 $\{0,-1\}\subseteq \cZ_p \subseteq \{0,-1,-1/6\}$、一様区間零点上界 $Z(M+X)-Z(M)\ll (\log 2X)^9\log\log(3X)$、および $\Z/p\Z$ 上のガウス和による類数符号定理 $\chi(\ac\Delta_p) = (-1)^{(h(-p)-1)/2}$（$p \equiv 11 \pmod{12}$）の短い自己完結証明を与える。複素数体上では、$m=3$ の最小 48 辺有向グラフが定める閉歩道オイラー積、$m \ge 5$ での非実固有値下界 $N_{\mathrm{nr}}(m) \ge \tfrac{1}{2}\sqrt{m-1}$、および自己共役 Hilbert--P\'olya 実現に対する厳密な障害を論じる。
+\end{abstract}
+
+\section{序論}
+
+有限単純グラフ $G = (V,E)$ の各辺に符号 $\sigma \colon E \to \{\pm 1\}$ を付したものを符号付きグラフという \cite{Zaslavsky1982}。閉路 $C \subseteq G$ は、辺符号の積 $\prod_{e \in E(C)}\sigma(e)$ が $-1$ のとき\emph{負閉路}、$+1$ のとき\emph{正閉路}と呼ばれる。頂点 $v \in V$ での切替（switching）は $v$ に接続する全辺の符号を反転する操作であり、すべての閉路の符号を保存する。本研究の出発点には、次の 2 つの基本的な問いがある。
+
+\begin{enumerate}
+  \item \emph{個別の符号付き閉路の存在問題}：非平衡な符号付きグラフが、指定符号のハミルトン閉路や高連結性を保つ除去可能閉路をいつ強制するか（Zaslavsky の問い 6.1 および 6.3 \cite{ZaslavskyProblems}）。
+  \item \emph{負閉路数ベクトルによる大域的逆問題}：長さ $j$ の無向単純負閉路の個数 $b_j(\sigma)$ を並べたベクトル $b(\sigma) = (b_3(\sigma), b_4(\sigma), \dots)$ から、切替同型類がどこまで復元できるか。
+\end{enumerate}
+
+第 2 の逆問題は完全グラフ $K_n$ や完全二部グラフ $K_{h,N}$ 上で著しい非単射性を示す。$b(\sigma)$ だけでは見分けられない高次相関を量子ハミルトニアンの摂動係数——まず $K_{4,8}$ 上の交換エネルギー、次いでパリティ分離族 $T_\pm$ 上の横磁場イジング模型のトンネル分裂 $\gamma^\pm$——で測ると、列数 $N \to \infty$ の極限でリーマンゼータ値 $\zeta(h)$ が、さらに $1/N$ 展開の高次項でモチーフ多重ゼータ値が現れる \cite{Brown2012,Brown2021}。深さ $m$ の成分を単一の反復 Ihara 括弧 $G_m = \ad_{\sigma_3}^{m-1}\sigma_5$ \cite{IKZ2006} と対合させることで、次の整数列が得られる：
+\begin{equation}\label{eq:ja-Lm-first}
+  (L_1, L_2, L_3, L_4, L_5, L_6, L_7) = (1, -36, 1728, 144000, 35500032, 4090576896, -37650421776384).
+\end{equation}
+
+\begin{conjecture}[柴原予想]\label{conj:ja-shibahara}
+すべての正整数 $m \ge 1$ に対して $L_m \ne 0$ である。
+\end{conjecture}
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+    box/.style={draw=black, line width=0.6pt, align=center, inner sep=5.5pt, font=\small},
+    arr/.style={-{Stealth[length=2.2mm,width=1.4mm]}, line width=0.65pt},
+    biarr/.style={{Stealth[length=2.2mm,width=1.4mm]}-{Stealth[length=2.2mm,width=1.4mm]}, line width=0.65pt},
+    lbl/.style={font=\footnotesize, align=center}
+  ]
+    \node[box, minimum width=12.6cm] (graph) at (0, 0) {%
+      \textbf{1. 符号付きグラフと $\F_2$ フーリエ解析}（第\ref{sec:ja-fourier}節）\\[2pt]
+      切替商 $\F_2^E/\cB(G)\cong\widehat{\cZ(G)}$、Zaslavsky 問 6.1・6.3、$\F_2^h$ 上のパリティ分離族 $T_\pm$};
+
+    \node[box, minimum width=12.6cm] (phys) at (0, -2.05) {%
+      \textbf{2. 量子多体摂動論}（第\ref{sec:ja-tunnelling}節）\\[2pt]
+      $K_{4,8}$ 交換エネルギー $H_{\mathrm{ex}}$、横磁場イジング模型 $\gamma^\pm$、$1/N$ 展開 $\to \zeta(h), \zeta(k_1,\dots,k_r)$};
+
+    \node[box, minimum width=12.6cm] (mzv) at (0, -4.10) {%
+      \textbf{3. 混成テイト・モチーフと Ihara リー代数}（第\ref{sec:ja-tunnelling}節）\\[2pt]
+      モチーフ余作用 $\langle \ad_{\sigma_3}^{m-1}\sigma_5, [\varepsilon^m] Y_{4m+2,N}^{\mathfrak{m}}\rangle \propto L_m$、作用素 $P_t = D + 2t(D+1)KD^2$};
+
+    \node[box, text width=5.05cm, minimum height=2.0cm] (arith) at (-3.75, -6.95) {%
+      \textbf{4. 正標数数論幾何と $L$-関数}（第\ref{sec:ja-arithmetic}節）\\[2pt]
+      非自励系 $\cH(\rho,v;u)$、三次曲線族 $F_h(X)$、ハッセ $H_p$、ガウス和 $\to h(-p)$、区間上界};
+
+    \node[box, text width=5.05cm, minimum height=2.0cm] (spec) at (3.75, -6.95) {%
+      \textbf{5. 非エルミート・スペクトルと閉歩道ゼータ}（第\ref{sec:ja-spectrum}節）\\[2pt]
+      $L_m(t)=L_m(0)\det(I-tC_m)$、48 辺オイラー積、$N_{\mathrm{nr}}(m)\ge\tfrac{1}{2}\sqrt{m-1}$、Hilbert--P\'olya 障害};
+
+    \draw[arr] (graph.south) -- node[right, lbl, xshift=3pt] {Walsh--Hadamard 直交性（$\Delta\mu = \chi_{[h]}$）} (phys.north);
+    \draw[arr] (phys.south) -- node[right, lbl, xshift=3pt] {モチーフ周期持ち上げ・巡回削除 $\Phi_m$} (mzv.north);
+    \draw[arr] (-3.75, -4.78) -- node[left, lbl, xshift=-3pt] {$x=\rho^2,\,W=-v$\\法 $p$ の $p$-曲率} (arith.north);
+    \draw[arr] (3.75, -4.78) -- node[right, lbl, xshift=3pt] {同伴行列 $C_m$\\$1 \notin \Spec(C_m)$} (spec.north);
+    \draw[biarr, dashed] (arith.east) -- node[above, font=\scriptsize, align=center, yshift=2pt] {フロベニウス\\[-1pt]ガロア群} (spec.west);
+  \end{tikzpicture}
+  \caption{符号付きグラフ、量子多体系、モチーフ周期、正標数三次曲線族、および非エルミート・スペクトルを結ぶ分野横断的構造図。}
+  \label{fig:ja-architecture}
+\end{figure}
+
+図\ref{fig:ja-architecture} に本研究全体の構造を示し、表\ref{tab:ja-dictionary} に 5 分野間の対応辞書を掲げる。本稿を貫く手法上の核心は、\emph{有限アーベル群（$\F_2^h$ および $\Z/p\Z$）上のフーリエ双対性}、\emph{正標数 $p$-曲率幾何}、および\emph{スペクトル余弦変換}によって、従来長大だった組合せ計算や級数計算を短い概念的証明へ圧縮する点にある。特に定理\ref{thm:ja-walsh}（電荷モーメント分離）および定理\ref{thm:ja-class}（局所判別式の類数符号）は、平方剰余の相互法則を有限群上のフーリエ解析・ガウス和から導く古典手法 \cite{IrelandRosen1990} と全く同型の構造を持つ。
+
+\begin{table}[t]
+  \centering
+  \caption{5 分野間の主要不変量の対応辞書。}
+  \label{tab:ja-dictionary}
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    分野 & 主対象 & 他分野との正確な橋渡し \\
+    \midrule
+    符号付きグラフ & 切替類 $[x] \in \F_2^E/\cB(G)$ & 負閉路数 $b_j = \tfrac{1}{2}\sum(1-\chi_C(x))$ \\
+    量子物理学 & トンネル分裂 $\gamma^\pm$、電荷 $q_j(s)$ & 電荷キュムラント $\leftrightarrow$ $\Delta\mu$ の Walsh 係数 \\
+    モチーフ・リー代数 & 括弧 $G_m = \ad_{\sigma_3}^{m-1}\sigma_5$、$L_m$ & $[\varepsilon^m]Y_{4m+2,N}^{\mathfrak{m}}$ との対合が $L_m$ を与える \\
+    数論幾何 & $\cH(\rho,v;u)$、$F_h(X)$、$H_p(h)$ & $p$-曲率 $\cZ_p$、ガウス和 $\to (-1)^{(h(-p)-1)/2}$ \\
+    スペクトル解析 & $L_m(t) = L_m(0)\det(I - tC_m)$ & $L_m \ne 0 \iff 1 \notin \Spec(C_m)$、閉歩道オイラー積 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{有限群上のフーリエ解析による符号付きグラフ理論}\label{sec:ja-fourier}
+
+\subsection{$\F_2^E$ 上のフーリエ双対としての切替同値}
+
+符号付け $\sigma \colon E \to \{\pm 1\}$ を $\sigma(e) = (-1)^{x_e}$ によりベクトル $x \in \F_2^E$ と同一視する。頂点星が張るカット空間を $\cB(G) \subseteq \F_2^E$、その直交補空間であるサイクル空間を $\cZ(G) = \cB(G)^\perp$ と置く。切替は $\cB(G)$ の平行移動として作用するため、任意の閉路 $C \in \cZ(G)$ の指標 $\chi_C(x) \coloneqq (-1)^{\langle C,x\rangle} = \prod_{e \in C}\sigma(e)$ は商群 $\F_2^E/\cB(G) \cong \widehat{\cZ(G)}$ 上の関数に降下し、負閉路数はフーリエ和
+\begin{equation}\label{eq:ja-bj}
+  b_j(\sigma) = \frac{1}{2}\sum_{C \in \mathcal{C}_j(G)} \bigl(1 - \chi_C(x)\bigr)
+\end{equation}
+で与えられる。
+
+\subsection{Zaslavsky の問い 6.1・6.3 と $\F_2$ 階数法則}
+
+\begin{proposition}[Zaslavsky 問 6.1：反例構成と二進階数確率法則]\label{prop:ja-zas61}
+\begin{enumerate}
+  \item $r \in \{3,4\}$ に対し、全負クリーク $K_r$ と全正三角形 $K_3$ を 3 本の頂点素な正辺で結んだグラフ $G_r$ では、すべてのハミルトン閉路の符号が $(-1)^{r-1}$（$r=3$ で全正、$r=4$ で全負）となる。一方、$G_r$ は正負双方の三角形を含み、任意の 1 頂点除去後も負 4 閉路を保つため、平衡・反平衡・平衡ブロックの首飾りのいずれにも属さない。
+  \item 任意のハミルトン・グラフ $G$ において 1 本のハミルトン閉路 $Q$ を固定し、$d \coloneqq \dim_{\F_2}\operatorname{span}_{\F_2}\{Q'\triangle Q : Q'\text{ はハミルトン閉路}\}$ と置く。辺符号が独立一様ランダムなとき、全ハミルトン閉路の符号が一致する必要十分条件は $x \perp \operatorname{span}\{Q'\triangle Q\}$ であり、正負両方のハミルトン閉路が同時に現れる確率は厳密に $1 - 2^{-d}$ である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Zaslavsky 問 6.3：同時除去可能な正閉路と負閉路の反例]\label{prop:ja-zas63}
+Conlon の定理 \cite{Conlon2003} の符号付き拡張として、位数 6 以上・最小次数 4 以上の任意の 3 連結単純グラフ $G$ の任意の符号付けに対し、$G - V(C)$ が非空連結かつ $G - E(C)$ が 2 連結となる\emph{正閉路} $C$ が存在する。対照的に\emph{負閉路}では最小次数がいくら大きくても反例が存在する（2 つの巨大な全正クリークを負辺 1 本・正辺 2 本の 3 辺で結ぶと、すべての負閉路は残りの 1 辺を橋として残す）。
+\end{proposition}
+
+\subsection{識別率の相転移と $K_{4,8}$ 上の交換エネルギー分離}
+
+完全二部グラフ $K_{h,N}$ の切替同型類数を $I(K_{h,N})$、実現する負閉路数ベクトルの個数を $V(K_{h,N})$ とすると、$N \to \infty$ において $2 \le h \le 4$ で $V/I \to 1$、$h \ge 5$ で $V/I \to 0$ という明確な次元転移が起こる。完全グラフ $K_n$（$n \ge 8$）では、単一の負閉路数ベクトルを共有する切替非同型類が少なくとも $2^{\lfloor n/8\rfloor}$ 個存在する。境界の $K_{4,8}$ 上でも、図\ref{fig:ja-signed}(a) の 2 配置 $S_0, S_1$ は同じベクトル $(b_4,b_6,b_8) = (88, 672, 2512)$ を持つが、頂点素な負 4 閉路対の個数 $D$ により分離される。
+
+\begin{proposition}\label{prop:ja-K48}
+任意の $4 \times 8$ 符号行列 $S$ について $\det(SS^{\mathsf T}) = 4b_8 + 16D - 20b_6$ が成り立つ。図\ref{fig:ja-signed}(a) の $S_0, S_1$ は $D(S_0)=340$, $D(S_1)=356$ であり、交換ハミルトニアン $H_{\mathrm{ex}}(g) = I - \psi\psi^* + gQ$ の基底エネルギー $E(g) = Lg + Tg^2 + O(g^3)$ は
+\[
+  L = \frac{2b_4}{(8)_2} = \frac{22}{7},\qquad
+  T = L^2 - 5L + \frac{3b_6}{(8)_3} - \frac{8D}{(8)_4},\qquad
+  T(S_0) - T(S_1) = \frac{8}{105}
+\]
+を満たす。
+\end{proposition}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_signed_fourier.pdf}
+  \caption{(a) 同一の負閉路数ベクトル $(88,672,2512)$ を持ちつつ $D$ と $\det(SS^{\mathsf T})$ で分離される $K_{4,8}$ の 2 配置 $S_0, S_1$。(b) $h=4$ のパリティ分離族 $T_\pm$ における列多重度差 $\Delta\mu$ の Walsh--Hadamard スペクトル：$|S| < 4$ の全 15 指標が恒等的に 0 となり、最高次指標 $\chi_{\{1,2,3,4\}}$ に全重みが集中する。}
+  \label{fig:ja-signed}
+\end{figure}
+
+\subsection{Walsh--Hadamard 変換によるパリティ分離族の電荷モーメント証明}
+
+偶数 $h = 2a \ge 4$ と奇数 $N > 2h$ を固定し、$h$ 行を全負クリーク、$N$ 列を全正クリークとし、交差符号行列 $T_\pm$ を「積が $\pm 1$ となる $\{\pm 1\}^h$ の全列各 1 本＋共通の全負列 1 本＋共通の全正・全負列対」で定める。平衡行スピン $s \in \{\pm 1\}^h$（$\sum s_i = 0$）に対する列電荷を $q_j(s) = \sum_{i=1}^h s_i (T_\pm)_{ij}$ とし、差を $\Delta f = f(T_+) - f(T_-)$ と書く。
+
+\begin{theorem}[Walsh--Hadamard 分離定理]\label{thm:ja-walsh}
+任意の平衡スピン $s$ に対し、次が成り立つ。
+\begin{enumerate}
+  \item $j < 3a$ で $\Delta b_j = 0$、かつ $\Delta b_{3a} = 2^{h-1}(h-1)!(a-1)!$。
+  \item $1 \le k < h$ で $\Delta\sum_{j=1}^N q_j(s)^k = 0$、かつ
+  \begin{equation}\label{eq:ja-charge}
+    \Delta \sum_{j=1}^N q_j(s)^h = (-1)^a 2^h h! = \frac{(-1)^a 2h\,\Delta b_{3a}}{(a-1)!}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+共通列が相殺するため、$\F_2^h \cong \{\pm 1\}^h$ 上の列多重度差は最高次 Walsh 指標そのもの $\Delta\mu(x) = \prod_{i=1}^h x_i = \chi_{[h]}(x)$ となる（図\ref{fig:ja-signed}(b)）。したがってフーリエ変換は $\widehat{\Delta\mu}(S) = 2^h \delta_{S,[h]}$。多項式 $q(x)^k = (\sum s_i x_i)^k$ を多項展開すると $|S| \le k$ の指標しか現れないため、$k < h$ では直交性により即座に 0 となる。$k = h$ では多重線形項 $h!(\prod s_i)\chi_{[h]}(x) = (-1)^a h! \chi_{[h]}(x)$ のみが残り、$\sum_x \chi_{[h]}(x)^2 = 2^h$ より $\Delta\sum q_j^h = (-1)^a 2^h h!$ を得る。閉路数も同様に、任意の 1 行を消去すると $|S| < h$ の射影が一致するため全 $h=2a$ 行と少なくとも $a$ 列を通る必要があり、長さ $3a$ の数え上げから $\Delta b_{3a} = 2^{h-1}(h-1)!(a-1)!$ が従う。
+\end{proof}
+
+\section{量子トンネル分裂・モチーフ多重ゼータ値・反復括弧 $L_m$}\label{sec:ja-tunnelling}
+
+$T_\pm$ 上の横磁場イジング模型 $H_\pm/J = -\sum_{u<v}\sigma_{uv}^\pm Z_u Z_v - g\sum_v X_v$ の弱磁場極限 $\gamma^\pm = \lim_{g\downarrow 0}(E_1^\pm - E_0^\pm)/(Jg^N)$ は、列スピンを一斉反転する順列 $\pi \in S_N$ の経路平均として
+\begin{equation}\label{eq:ja-gamma}
+  \gamma^\pm = \frac{N}{2^{N-1}(N-1)!}\,\E_{s,\pi} \prod_{t=1}^{N-1}\left(1 + \frac{S_t(s,\pi)}{t(N-t)}\right)^{-1},
+  \qquad S_t(s,\pi) = \sum_{i=1}^t q_{\pi(i)}(s)
+\end{equation}
+で与えられる（最小の 13 スピン例 $h=4, N=9$ では $\Delta b_6 = 48$、$\gamma^+/\gamma^- \approx 1.04798$）。
+
+$\varepsilon = 1/N$ で展開すると、定理\ref{thm:ja-walsh} により $k < h$ 次のキュムラントはすべて相殺し、先頭の $h$ 次キュムラントが経路両端の和 $\sum_{t=1}^{N-1} t^{-h}(1-t/N)^{-h} \sim 2\zeta(h)$ を掛けて
+\[
+  Y_{h,N} \coloneqq \frac{(-1)^a(a-1)!}{4\,\Delta b_{3a}} N^h \log\frac{\gamma^+}{\gamma^-} \xrightarrow[\ N\to\infty\ ]{} \zeta(h)
+\]
+を与える。さらに $\varepsilon^m$ 次の項では、異なる時刻 $1 \le t_1 < \dots < t_r < N$ の積から入れ子調和和が生じ、極限で多重ゼータ値 $\zeta(k_r,\dots,k_1)$ が現れる。これを Brown のモチーフ多重ゼータ値へ持ち上げ、単一の反復 Ihara 括弧 $G_m = \ad_{\sigma_3}^{m-1}\sigma_5$ と対合させると、$h = 4m+2$ において選択則
+\[
+  \bigl\langle G_m, [\varepsilon^m] Y_{4m+2,N}^{\mathfrak{m}}\bigr\rangle = -\frac{h(h-2)\,m!}{m+1}\,L_m
+\]
+が成立する。整数列 $L_m$ は形式べき級数と 3 階微分作用素によって完全に自己完結して定義される：
+\begin{equation}\label{eq:ja-ode}
+  W = x + W^2 W' - 2xW(WW')',\qquad
+  B = (W\partial_x)^3 W,\qquad
+  K(x) = \frac{W(x)^3}{x^2},
+\end{equation}
+\begin{equation}\label{eq:ja-Pt}
+  P_t = D + 2t(D+1)K(x)D^2,\qquad
+  L_m(t) = 4^{m-1}[x^m]\prod_{n=1}^{m-1}(P_t - n)B = L_m(0)\det(I - tC_m).
+\end{equation}
+ここで $L_m = L_m(1)$ であり、予想\ref{conj:ja-shibahara} はすべての $m \ge 2$ で $1 \notin \Spec(C_m)$ と同値である。
+
+\section{三次曲線族・超特異還元・ガウス和による類数符号}\label{sec:ja-arithmetic}
+
+\subsection{非自励三次ハミルトン系と区間零点上界}
+
+変数 $u$ を時間（$\partial = d/du$）とする非自励三次ハミルトン系
+\begin{equation}\label{eq:ja-ham}
+  \cH(\rho,v;u) = \frac{v^2}{2} - \rho^2 + \frac{2u\rho^3}{3},\qquad
+  \partial\rho = v,\qquad
+  \partial v = 2\rho - 2u\rho^2
+\end{equation}
+に対し、$x = \rho^2$、$W = -v$ と置くと $\partial_x = (2\rho v)^{-1}\partial$ より $WW' = 1 - u\rho$ が得られ、これをさらに $x$ で微分して $-2xW$ を掛けるだけで \eqref{eq:ja-ode} が 3 行で再現される。移動極の近傍で $u$ を凍結すると等位線はワイエルシュトラス三次曲線族 $y^2 = F_h(X) \coloneqq 4X^3 - \tfrac{1}{3}X + h$ を与え（図\ref{fig:ja-cubic}(a)）、法 $p$ での超特異ファイバーは Deuring のハッセ多項式 $H_p(h) = [X^{p-1}]F_h(X)^{(p-1)/2}$ の零点として捉えられる \cite{Deuring1941,Silverman2009}。
+
+作用素 $P = P_1$ を法 $p$ で還元した $p$-曲率作用素 \cite{Katz1970} の恒等零点集合を $\cZ_p = \{r \in \overline{\F}_p : \det(r-P) \equiv 0\}$ と置く。
+
+\begin{theorem}[局所剰余排除と一様区間零点上界]\label{thm:ja-cusp}
+\begin{enumerate}
+  \item すべての素数 $p \ge 7$ で $\{0,-1\} \subseteq \cZ_p \subseteq \{0,-1,-1/6\} \pmod p$。
+  \item $Z(X) = \#\{1 \le m \le X : L_m = 0\}$ に対し、すべての $M \ge 0, X \ge 2$ で一様に
+  \begin{equation}\label{eq:ja-interval}
+    Z(M+X) - Z(M) \ll (\log(2X))^9 \log\log(3X).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Sylvester 行列式恒等式より $\det(r-P) = \det(r - D - 2KD^2(D+1))$ となるため、$0, -1 \in \cZ_p$ は即座に従う。共役な移動極へ拡大すると尖点曲線から滑らかな超特異三次曲線 $F_h(X)$ へ移り、$[X^{p-1}]F_h^{(p-1)/2} = 0$ かつ隣接係数 $[X^{p-2}]F_h^{(p-1)/2} \ne 0$ によりモノドロミー積の零点数が最大 3 個に絞られ、軌道上の部分積分 $36 - 45 - 54r = -9(6r+1) = 0$ から第 3 候補が $r = -1/6$ に確定する。さらに補間公差 $< 2p^5$ と重複排除の付値和評価 $\sum_{1009 \le p \le Y} N_p \log p \ll Y^{10}\log Y$ を鳩の巣衝突上界 $\sum_{N_p < n/4}\log p \le 8\log X$ と組み合わせ、$Y = C\log(2X)$ と取ることで \eqref{eq:ja-interval} を得る。
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_cubic_pencil.pdf}
+  \caption{(a) $u=1$ で凍結した三次ハミルトン系 $\cH(\rho,v;1) = \tfrac{1}{2}v^2-\rho^2+\tfrac{2}{3}\rho^3$ の相図（$(0,0)$ の尖点セパラトリクスと滑らかな楕円ファイバー）。(b) $13 \le p \le 5000$ の全 166 個の素数 $p \equiv 11 \pmod{12}$ にわたる局所フロベニウス符号 $\chi(\ac\Delta_p) = (-1)^{(h(-p)-1)/2}$ の累積和。}
+  \label{fig:ja-cubic}
+\end{figure}
+
+\subsection{ガウス和による局所類数符号の 10 行証明}
+
+素数 $p \ge 13$ に対し、局所終結式 $R_p = \Res_Y(P_p,\partial_Y P_p)$ の原点位数が $1728$ となる素数は $p = 41$ に限る。さらに $H_p(h)$ の最高次係数 $a_p$ について $\ac R_p \equiv (-3a_p)^q \pmod{(\F_p^\times)^2}$、$\chi(\ac\Delta_p) = \chi(\ac R_p)\chi(3)^q\chi(-1)^{\binom{1+pq}{2}}$ が成り立つ。
+
+\begin{theorem}[局所判別式符号のガウス和法則]\label{thm:ja-class}
+すべての素数 $p \ge 13$ に対して次が成り立つ（$h(-p)$ は $\Q(\sqrt{-p})$ のイデアル類数）：
+\[
+  \chi(\ac\Delta_p) =
+  \begin{cases}
+    1, & p \equiv 1 \pmod 4,\\
+    \chi(2), & p \equiv 7 \pmod{12},\\
+    (-1)^{(h(-p)-1)/2}, & p \equiv 11 \pmod{12}.
+  \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+$d=(p-1)/2$、$q=\lfloor(p-1)/6\rfloor$ と置くと $a_p \equiv \binom{d}{q} 4^i (-(d-q)/3)^j \pmod p$（$j \in \{0,1\}$）であり、
+\[
+  \binom{d}{q} \equiv (-2)^{-q}\frac{\prod_{t=0}^{q-1}(2t+1)}{q!} = (-1)^q 4^{-q}\frac{(2q)!}{(q!)^2} \pmod p
+\]
+より平方因子を除いて $\chi(\binom{d}{q}) = \chi((-1)^q(2q)!)$ を得る。$p \equiv 1 \pmod 4$ では $q$ が偶数かつ $\chi(-1)=1$ より直ちに 1 となる。$p \equiv 3 \pmod 4$ では $\Z/p\Z$ 上のガウス和 $\tau(\chi) = i\sqrt{p}$ とディリクレの類数公式 \cite{Davenport2000,Williams1979} により区間 $(0,p/3)$ の指標和が $s = \sum_{m=1}^{\lfloor p/3\rfloor}\chi(m) = \frac{3-\chi(3)}{2}h(-p)$ を満たし、同区間内の平方非剰余数 $N_- = (\lfloor p/3\rfloor - s)/2$ が $\prod_{m=1}^{\lfloor p/3\rfloor}\chi(m) = (-1)^{N_-}$ を決める。$p = 12k+7$ では $j=0, 2q=\lfloor p/3\rfloor, \chi(3)=-1$ より $N_- = 2k+1-h(-p)$ が偶数となり $\chi(\ac\Delta_p)=\chi(2)$。$p=12k+11$ では $j=1, -(d-q)/3 \equiv -1/9, \lfloor p/3\rfloor \equiv -2/3, \chi(3)=+1$ より $s=h(-p)$、$(-1)^{N_-} = -(-1)^{(h(-p)-1)/2}$、かつ $\chi(-1)^{\binom{1+pq}{2}} = -\chi(2)$ が $-\chi(2)$ と相殺して $(-1)^{(h(-p)-1)/2}$ が残る。
+\end{proof}
+
+なお $p=41$ では、正規化括弧の余り $S_{41^{i+2}} \bmod 41$ の 209 桁から曲線 $X/\F_{41}$ のゼータ分子 $Z_X(t) \bmod 41$ が復元され、ヤコビアン $\Jac(X)$（41 ランク 78）に通常型楕円曲線因子が無いことがハッセ＝ヴェイユ境界 $|a_{41}| \le 2\sqrt{41} < 16$（有限体上のヴェイユのリーマン予想）により示される。
+
+\section{非エルミート・スペクトル、閉歩道オイラー積と符号振動}\label{sec:ja-spectrum}
+
+行列式 $L_m(t) = L_m(0)\det(I - tC_m)$ に対し、$m=3$ では最小倍率 $\delta_3 = 8$・最小辺数 48 の一意な有向多重グラフ
+\[
+  A_3 = \begin{pmatrix} 10 & 2 \\ 5 & 31 \end{pmatrix},\qquad
+  L_3(t) = 48\det(8I - tA_3)
+\]
+が原始閉歩道数 $M_k$（$M_1=41, M_2=520, M_3=10660$）による Ruelle--Ihara 型オイラー積 $L_m(0)/L_m(\delta_m z) = \prod_{k \ge 1}(1-z^k)^{-M_k}$ を与える \cite{Terras2011}。
+
+一方、$m \ge 5$ では $C_m$ は本質的に非エルミート系となる（図\ref{fig:ja-spec}）。円板 $|\lambda| < m/5$ の外に正の単純固有値 $\lambda_1 \in (4m/3, 5m/3)$、$\lambda_2 \in (m/3, 2m/5)$ がちょうど 2 個存在し、非実固有値数は $N_{\mathrm{nr}}(m) \ge \tfrac{1}{2}\sqrt{m-1}$ を満たす。さらに変換 $w(\lambda) = (\sqrt{\lambda}-1)/(\sqrt{\lambda}+1)$ の極限減衰曲線 $\Phi(x)$ は全ゼータ・トレース $\xi_k$ を積分で復元する一方、4 次モーメント検定 $\tfrac{11}{2} - 4\xi_1 + 6\xi_2 - 4\xi_3 + \xi_4 \in (-0.037, -0.035) < 0$ により、任意の非負自己共役ハミルトニアンの虚時間相関 $\langle\psi, e^{-xH}\psi\rangle$ としては実現できない。また $L_m(t)$（$4 \le m \le 257$）の同時分解体のガロア群は $\prod_{n=3}^{256} S_n$ となり、$m \ge 4$ では特異モジュライだけから固有値を取り出すこともできない。図\ref{fig:ja-osc} に $1 \le m \le 56$ での $L_m/L_m(0)$ の振幅減衰と厳密符号振動（6 回の符号反転）を示す。
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_spectrum_Cm.pdf}
+  \caption{(a) $m=15,30,45$ における規格化固有値 $\Spec(C_m)/m$ の複素平面上の分布。(b) 非実固有値数 $N_{\mathrm{nr}}(m)$ の厳密値と下界 $\tfrac{1}{2}\sqrt{m-1}$ の比較。}
+  \label{fig:ja-spec}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig4_asymptotics_Lm.pdf}
+  \caption{$1 \le m \le 56$ における $\log_{10}|L_m/L_m(0)|$（上段）と符号列 $\sgn(L_m)$（下段）。黒丸が $L_m > 0$、白丸が $L_m < 0$。}
+  \label{fig:ja-osc}
+\end{figure}
+
+\section{結語：リーマン予想との位置付けと今後の課題}
+
+以上の分野横断的統合により、予想\ref{conj:ja-shibahara} と各種リーマン予想の関係は 3 段階に整理される：（1）\emph{有限体上のヴェイユのリーマン予想}は超特異軌跡と $p=41$ のヤコビアン分解ですでに直接稼働している；（2）\emph{一般リーマン予想（GRH）}は分解体のチェボタレフ密度や類数統計の有限範囲有効化に直結するが、孤立整数零点の完全排除には直結しない；（3）\emph{古典的リーマン予想（$\zeta(s)$ の零点）}とは直接同値ではなく、物理模型に出るのは正整数点特殊値であり、$C_m$ も自己共役 Hilbert--P\'olya 作用素にならない。今後の突破口としては、全素数 $p \ge 11$ での $-1/6 \notin \cZ_p$ の証明と共鳴類 $m \equiv 0,-1 \pmod p$ 上の大域 $p$-進付値評価、ならびに複素メリン＝ハンケル鞍点積分の定量的位相回避評価が挙げられる。
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

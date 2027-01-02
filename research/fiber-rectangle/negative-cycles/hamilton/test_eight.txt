@@ -1,0 +1,4 @@
+Page controls, all 6 examples, eight couplings, invalid and largest inputs OK
+First and second moments agree with the count formulas for 948 signings
+Limiting rule disagrees in the sample at 173, 3271, 6109, 63005, 117723, 2269805
+Tie at 35, margin 20 at 88, margin 240 at 173 and both energy reversals OK

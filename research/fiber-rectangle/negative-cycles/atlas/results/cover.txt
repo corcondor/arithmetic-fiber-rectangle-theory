@@ -1,0 +1,16 @@
+n 4 k 1 : 8 signings, direct cycles OK
+n 5 k 1 : 16 signings, direct cycles OK
+n 6 k 1 : 32 signings, direct cycles OK
+n 6 k 2 : 512 signings, direct cycles OK
+n 7 k 1 : 64 signings, direct cycles OK
+n 7 k 2 : 2048 signings, direct cycles OK
+n 8 k 1 : 128 signings, direct cycles OK
+n 8 k 2 : 8192 signings, direct cycles OK
+n 8 k 2 : direct paths vs. expansion, six examples OK
+n 10 k 3 : direct paths vs. expansion, six examples OK
+n 11 k 3 : direct paths vs. expansion, six examples OK
+n 13 k 4 : direct paths vs. expansion, six examples OK
+n 2048 k 23 : M_n >= 2^3562
+n 4096 k 43 : M_n >= 2^42037
+n 10000 k 95 : M_n >= 2^342402
+n 16384 k 146 : M_n >= 2^970346

@@ -1,0 +1,57 @@
+direct matching extraction 36
+r=7 size of first difference 2 exterior types 32 pairs 236 systems after 4,6 160 after 8 0
+r=7 size of first difference 4 exterior types 24 pairs 168 systems after 4,6 400 after 8 0
+r=7 size of first difference 6 exterior types 20 pairs 190 systems after 4,6 240 after 8 0
+representatives with distinguished first pair 800 cached tables 193
+four types 4 nonzero, 8, three colors, all [0, 0, 0, 0] (s,t) []
+four types 5 nonzero, 8, three colors, all [1, 1, 1, 1] (s,t) [(0, 1)]
+four types 6 nonzero, 8, three colors, all [1, 0, 0, 0] (s,t) []
+four types 7 nonzero, 8, three colors, all [15, 0, 0, 0] (s,t) []
+four types 8 nonzero, 8, three colors, all [8, 0, 0, 0] (s,t) []
+four types 9 nonzero, 8, three colors, all [100, 1, 1, 1] (s,t) [(0, 2)]
+four types 10 nonzero, 8, three colors, all [62, 0, 0, 0] (s,t) []
+four types 11 nonzero, 8, three colors, all [444, 0, 0, 0] (s,t) []
+four types 12 nonzero, 8, three colors, all [260, 6, 0, 0] (s,t) []
+four types 13 nonzero, 8, three colors, all [1530, 252, 2, 2] (s,t) [(0, 3), (1, 1)]
+four types 14 nonzero, 8, three colors, all [1004, 4, 0, 0] (s,t) []
+four types 15 nonzero, 8, three colors, all [4422, 0, 0, 0] (s,t) []
+four types 16 nonzero, 8, three colors, all [2920, 54, 0, 0] (s,t) []
+four types 17 nonzero, 8, three colors, all [11220, 252, 2, 2] (s,t) [(0, 4), (1, 2)]
+four types 18 nonzero, 8, three colors, all [7914, 92, 0, 0] (s,t) []
+four types 19 nonzero, 8, three colors, all [25740, 0, 0, 0] (s,t) []
+first differing moment: ordered cycles 90
+theta(2,2,4) 1 no visible difference, first 4 or 6 columns [(0, 256)]
+theta(2,2,4) 2 no visible difference, first 4 or 6 columns [(0, 128), (4, 128)]
+theta(2,2,4) 3 no visible difference, first 4 or 6 columns [(0, 64), (4, 128), (6, 64)]
+torus 6 8 bound, number at length, rank, missing 4 48 47 2
+torus 6 8 bound, number at length, rank, missing 6 104 48 1
+torus 6 8 bound, number at length, rank, missing 8 582 49 0
+torus 6 6 bound, number at length, rank, missing 4 36 35 2
+torus 6 6 bound, number at length, rank, missing 6 84 37 0
+fixed multiplicities: q, c, columns, length, difference 32 3 8 8 0
+fixed multiplicities: q, c, columns, length, difference 32 3 8 12 0
+fixed multiplicities: q, c, columns, length, difference 32 3 9 8 0
+fixed multiplicities: q, c, columns, length, difference 32 3 9 12 -46080
+fixed multiplicities: q, c, columns, length, difference 8 2 8 8 -672
+fixed multiplicities: q, c, columns, length, difference 8 2 9 8 -1344
+fixed multiplicities: q, c, columns, length, difference 8 1 9 8 0
+circuit r, labels, c, b(shift)-b(0) 4 4 0 0
+circuit r, labels, c, b(shift)-b(0) 5 4 1 0
+circuit r, labels, c, b(shift)-b(0) 6 4 2 -48
+circuit r, labels, c, b(shift)-b(0) 7 4 3 -144
+circuit r, labels, c, b(shift)-b(0) 16 6 0 0
+circuit r, labels, c, b(shift)-b(0) 17 6 1 0
+circuit r, labels, c, b(shift)-b(0) 18 6 2 0
+circuit r, labels, c, b(shift)-b(0) 19 6 3 23040
+circuit r, labels, c, b(shift)-b(0) 20 6 4 92160
+circuit r, labels, c, b(shift)-b(0) 64 8 0 0
+circuit r, labels, c, b(shift)-b(0) 65 8 1 0
+circuit r, labels, c, b(shift)-b(0) 67 8 3 0
+circuit r, labels, c, b(shift)-b(0) 68 8 4 -46448640
+circuit r, labels, c, b(shift)-b(0) 69 8 5 -232243200
+circuit r, labels, c, b(shift)-b(0) 260 10 4 0
+circuit r, labels, c, b(shift)-b(0) 261 10 5 267544166400
+circuit r, labels, c, b(shift)-b(0) 1029 12 5 0
+circuit r, labels, c, b(shift)-b(0) 1030 12 6 -3531582996480000
+circuit verification complete
+PASS

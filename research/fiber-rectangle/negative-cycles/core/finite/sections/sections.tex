@@ -1,0 +1,1256 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{A repeated Cartier eigenvalue}
+\newcommand{\longtitle}{A repeated Cartier eigenvalue at 41}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={A repeated Cartier eigenvalue at 41},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}PRIME POWERS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.16}
+\AtBeginDocument{\fontsize{12.8}{16.1}\selectfont}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Lmb}{\Lambda}
+\newcommand{\vp}{\nu_p}
+\newcommand{\dlog}{\,d\log}
+\newcommand{\teich}[1]{[#1]}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\ffp}{\F_p}
+\newcommand{\lbar}{\overline L}
+\newcommand{\tht}{\theta}
+\newcommand{\al}{\alpha}
+\newcommand{\sg}{\sigma}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\ffrac}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\argg}{\mathcal R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\prm}{\mathfrak p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\hl}[1]{\textcolor{jade}{\textbf{#1}}}
+\newcommand{\ul}[1]{\underline{#1}}
+\newcommand{\pt}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\eql}[1]{\quad\mathrm{(#1)}}
+\newcommand{\vfive}{\nu_5}
+\newcommand{\bm}{\mathbf b}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\op}{\mathsf P}
+\newcommand{\Del}{\mathcal N}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\FF}{\mathbb F_5}
+\newcommand{\ZZ}{\mathbb Z_5}
+\newcommand{\QQ}{\mathbb Q_5}
+\newcommand{\degm}{\mathfrak d}
+\newcommand{\RK}{30}
+\newcommand{\RP}{31}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sn}{s}
+\newcommand{\fr}{\mathcal F}
+\newcommand{\n}{\nu}
+\newcommand{\bmt}{\mathsf W}
+\newcommand{\tvl}{\mathcal V}
+\newcommand{\COV}{\begin{pmatrix}3/8&1/4\\1/4&1/4\end{pmatrix}}
+\newcommand{\Prev}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/7d92e5032fcc4a64d781c358b1dfef47ce83a9d6/research/fiber-rectangle/negative-cycles/core/finite/cusp/cusp.pdf\#page=#1}{#2}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\bas}{\boldsymbol{\omega}}
+\newcommand{\Hdg}{\mathsf H}
+\newcommand{\Pry}{\mathcal P}
+\newcommand{\four}{\mathsf U}
+\newcommand{\GP}{\mathsf G}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Cx}{\mathbb C}
+\newcommand{\frc}[1]{\mathfrak{#1}}
+\newcommand{\co}{\mathrel{:=}}
+\newcommand{\tref}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/7d92e5032fcc4a64d781c358b1dfef47ce83a9d6/research/fiber-rectangle/negative-cycles/core/#1}{#2}}
+\newcommand{\Zer}{\mathcal Z}
+\newcommand{\ru}{\mathfrak m}
+\newcommand{\ph}{\varphi}
+\newcommand{\Hd}{\mathcal H}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\SE}{\mathsf E}
+\newcommand{\bkr}[1]{\left(#1\right)}
+\newcommand{\old}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/7d92e5032fcc4a64d781c358b1dfef47ce83a9d6/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\ncv}[1]{\Prev{#1}{Cusp, p.\,#1}}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Frob}{\mathsf F}
+\newcommand{\ssg}{\mathsf S}
+\newcommand{\vpole}{\lambda}
+\newcommand{\Detp}{\Delta_p}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\fg}{\mathsf L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\Vect}{\mathcal V}
+\newcommand{\bx}[1]{\old{branches/branches.pdf\#page=#1}{Six poles, p.\,#1}}
+\newcommand{\cl}{\operatorname{Cl}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\red}{\operatorname{red}}
+\newcommand{\Mlat}{\mathcal M}
+\newcommand{\ptwo}{\mathfrak r}
+\newcommand{\pirel}{\varpi}
+\newcommand{\om}{\Omega}
+\newcommand{\ddif}{\partial}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\by}[1]{\old{trace41/trace41.pdf\#page=#1}{Three CM orders, p.\,#1}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\ta}{\tau}
+\newcommand{\kkp}{\mathbb Z_{41}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\LLL}{\mathcal S}
+\newcommand{\Ui}{\mathcal U}
+\newcommand{\Om}{\Omega}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\frobp}{\pi}
+\newcommand{\pK}{\varpi}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\rrat}{\mathsf r}
+\newcommand{\vvv}{\mathsf v}
+\newcommand{\Un}{\mathsf U}
+\newcommand{\leg}[1]{\left(\frac{#1}{41}\right)}
+\newcommand{\epsm}{\mathsf e}
+\newcommand{\narrow}[1]{\begingroup\small #1\par\endgroup}
+\newcommand{\mF}{\mathsf F}
+\newcommand{\FP}{\mathbb F_{41}}
+\newcommand{\Ca}{\mathcal C}
+\newcommand{\St}{\mathsf T}
+\newcommand{\car}{\mathcal C}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\omf}{\omega_F}
+\newcommand{\comb}{\mathcal R}
+\newcommand{\IR}{\mathsf R}
+\newcommand{\nuu}{\nu_{41}}
+\newcommand{\bfq}{\mathcal Q}
+\newcommand{\memo}[1]{\par{\small\sffamily\color{dimc}#1\par}}
+\newcommand{\sigbox}[1]{\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\continued}[3]{\newpage\chapnav{#1}{#1   #2}\hd{#1\quad #3}}
+\newcommand{\cred}{\memo{Original research questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}}
+\begin{document}
+
+
+\chapnav{1}{01   A permutation of all 41 digits}%
+\intro{Which digit of a tunnelling calculation can be predicted at arbitrarily high orders? On the powers of 41 a normalized coefficient has a 90-digit period. Taking one forty-first of that step translates the coefficient by a nonzero amount.}
+\cred
+\hd{1\quad A permutation of all 41 digits}
+Let $L_m$ be the integer of the single repeated bracket
+$\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ in the normalization of page 5. Put
+\[
+             S_m=\frac{L_m}{4^{m-1}(m-1)!}.
+\]
+Write $41D$ for the integer on page 2. It is the least eventual period of $a\mapsto S_{41^a}\bmod41$.
+\begin{theorem}
+For every $a\ge2$ and every integer $t\ge0$,
+\[
+ \boxed{\quad S_{41^{a+tD}}=S_{41^a}+8t\,16^{a-2}
+                                       \quad\text{in }\FP .\quad}
+\]
+Each of $0,1,\ldots,40$ occurs once when $0\le t<41$.
+\end{theorem}
+In particular exactly forty of these forty-one indices $m$ satisfy
+$\nuu(L_m)=\nuu((m-1)!)$. At the other index at least one additional factor of 41 occurs.
+
+\boxline{The exceptional digit is a divisibility statement. We have not proved an integer zero, nor ruled out all integer zeros. The valuation statement on page 4 concerns a specified motivic coefficient of a spin model.}
+\pg{2\quad How large is one step?}
+In the following display concatenate the three lines. The leading digit is 1. The number shown is $41D$, not $D$.
+\begin{center}
+\begin{tikzpicture}
+ \fill[pale,rounded corners=3pt] (0,0) rectangle (11.3,2.23);
+ \foreach \v/\y in {159198650915910348459971088118/1.80,448708373944612674343813956024/1.13,351409459209030770806458807200/0.46}{
+   \node[text=ink,font=\ttfamily\large] at (5.65,\y){\v};
+ }
+\end{tikzpicture}
+\end{center}
+Here $5\mid D$ and $D\equiv-3\bmod41$. The jump $8\cdot16^{a-2}$ takes only five values. For the first five starting exponents the complete calculation at the first digit is
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$a$ & $S_{41^a}$ & jump & $S_{41^{a+D}}$ & $t$ giving zero\\
+\midrule
+2 & 2 & 8 & 10 & 10\\
+3 & 0 & 5 & 5 & 0\\
+4 & 19 & 39 & 17 & 30\\
+5 & 36 & 9 & 4 & 37\\
+6 & 10 & 21 & 31 & 21\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the exceptional index for $a=2$ is $41^{2+10D}$. Its digit vanishes because $2+10\cdot 8=82$ in the integers.
+\hd{A small check far below the period}
+Direct coefficient extraction gives $S_{41^2}\equiv2$ and $S_{41^3}\equiv0$. We give a reproducible calculation in the original time coordinate. The proof of the period uses an exact polynomial recurrence and power tests for each prime divisor. There is no need to traverse the period.
+\pg{3\quad The spin system and the depth}
+For $h=2r$ rows and an odd block of $N>2h$ columns use negative couplings within the row block, positive couplings within the column block, and one of the two sign tables $T_\pm$ between the blocks. Each table contains all columns of its prescribed parity once, a common all-minus column and a common number of opposite constant pairs. In particular $N\ge 2^{h-1}+1$.
+
+Let $\Delta$ denote the value for $T_+$ less that for $T_-$, and $\delta$ the difference in sums of full column products. Then $\delta=2^h$. Omission of any row makes the two multisets agree. For a balanced spin vector $s$ on the rows put $q_j=\sum_i s_i T_{ij}$. The two combinatorial inputs are
+\[
+ \Delta b_{3r}=\tfrac12(h-1)!(r-1)!\,\delta,\qquad
+ \Delta\sum_j q_j^h=(-1)^r h!\delta.
+\]
+Here $b_j$ counts unoriented negative simple cycles. The first identity follows by alternating direct row edges with paths through distinct columns and applying inclusion--exclusion. For the second only the monomial using all $h$ rows survives the parity contrast.
+
+\hd{Spectral crossings}
+In the transverse-field model write $\eta_i(g)$ for the crossing near equal coupling of level $i$ of the two systems and $\bar\Omega$ for the average gap. With the conventions and hypotheses of
+\old{eighteenth/cross.md}{the crossing calculation}, take the weak-field limit first,
+\[
+ X_{h,N}=\lim_{g\downarrow0}
+ \frac{g(\eta_0(g)-\eta_1(g))}{\sqrt{r(r+1)}\,N\,\bar\Omega(1,g)} .
+\]
+Then take $\varepsilon=1/N$ at fixed $h$. In the next step $m$ indexes a term in this expansion. Different $m$ may require different sign tables.
+\pg{4\quad A digit of the crossing coefficient}
+Set $h=4m+2$ and $G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$. We use
+\old{eighteenth/cross.md}{equation (5) of the crossing calculation} for the specified motivic lift. It yields the rational pairing
+\[
+ \begin{aligned}
+ K_m&=\langle G_m,[\varepsilon^m]X^{\mathfrak m}_{4m+2,N}\rangle
+       =-\frac{16m\,m!}{m+1}L_m\\
+    &=-\frac{16\cdot4^{m-1}(m!)^2}{m+1}S_m .
+ \end{aligned}
+\]
+This is a linear test on a coefficient, with the indicated sign. A basis coordinate of a multiple zeta value need not equal its pairing.
+
+For $p>5$ put $u_p(k)=k!/p^{\vp(k!)}$ and
+$\widetilde K_{p,m}=K_m/p^{2\vp(m!)}$. If $m=kp^a$ with $a>\lfloor\log_p k\rfloor$, then
+\[
+ \boxed{\quad\widetilde K_{p,m}\equiv-16\cdot4^{k-1}u_p(k)^2 S_m
+                                                    \pmod p .\quad}
+\]
+Indeed $p\mid m$, $4^{m-1}\equiv4^{k-1}$ and stripping off the multiples of $p$ from $(pn)!$ gives $u_p(pn)\equiv(-1)^n u_p(n)$ by Wilson's theorem. The signs disappear on squaring. Integrality of $S_m$ is proved on page 6.
+
+\hd{At $m=41^a$}
+The baseline valuation is $(41^a-1)/20$. By Theorem 1 the normalized jump at distance $D$ is $-5\cdot16^{a-2}$, so exactly one out of every 41 values at that spacing exceeds its own baseline.
+
+\boxline{This is arithmetic of a rational output of the model. No valuation of an experimentally measured energy and no independence of real periods is assumed.}
+\continued{5}{The integer and its projection}{The single word as a triangular matrix}
+Take this coefficient realization from
+\old{rational/trajectory.pdf\#page=2}{the trajectory paper} as the definition of our integer. In $x\zz[[x]]$ let $\partial=d/dx$ and $\Df=x\partial$. Define
+\[
+ \begin{aligned}
+       W&=x+W^2W'-2xW(WW')',& V&=WW',\\
+       B&=(W\partial)^3W,&
+       P_{\rm op}&=\Df+2\partial(W^3\partial\Df).
+ \end{aligned}
+\]
+The recursion for $W$ is triangular. Write $G[j]=[x^j]G$ for series coefficients. Then
+\[
+        L_m=4^{m-1}[x^m]\prod_{j=1}^{m-1}(P_{\rm op}-j)B .
+\]
+For example $L_1=1$, $L_2=-36$, $L_3=1728$. The match to $j(i)$ for this choice of lattice and word is studied in
+\old{tenth/bridge.md}{the depth-three calculation}.
+
+\hd{Why divide by a factorial?}
+In the basis $x,\ldots,x^m$ and with $K=W^3/x^2$,
+\[
+             (P_{\rm op})_{ij}=i\,\ind_{i=j}+2(i+1)j^2 K[i-j].
+\]
+Negative indices give zero. The last row of $\prod_{j<m}(P_{\rm op}-j)$ has diagonal value $(m-1)!$. After division it is the unique left eigenvector for $m$ with final coordinate one, by Cayley--Hamilton and descending substitution. Pairing it with $B$ amounts to the elimination
+\[
+ c_i=B[i]+2(i+1)\sum_{0<j<i}\frac{j^2 K[i-j]}{m-j}c_j,
+ \qquad S_m=c_m.
+\]
+Thus a question about an eigenprojection has become a sum over increasing paths. The denominators still depend on the final depth.
+\pg{6\quad The moving denominator can be frozen}
+Fix $p>5$. In this paper a prime power with multiplier means $m=kp^a$, $k\ge1$, $b=\lfloor\log_p k\rfloor$, $a>b$. We allow $p\mid k$.
+
+\begin{lemma}
+The rational number $S_m$ is $p$-integral and
+\[
+ 10 S_m\equiv [x^m]F,\qquad F=V^2/x\pmod{p^{a-b}} .
+\]
+\end{lemma}
+\begin{proof}
+For $1\le j<m<p^{a+b+1}$ we have $\vp(m-j)\le a+b$. Thus
+\[
+        \frac{j^2}{m-j}=-j-m+\frac{m^2}{m-j}\equiv-j
+                                               \pmod{p^{a-b}} .
+\]
+Every edge weight in the elimination is integral at $p$. Replacement by the last expression gives $S_m\equiv C[m]$ for the unique triangular solution
+\[
+                   C+2\partial(W^3\partial C)=B .
+\]
+We recall the identity $10C=(2W-2V+V^2)'$ from
+\old{rational/trajectory.pdf\#page=5}{the static reduction}. For a direct check put $A_0=WC$ and $D_W=W\partial$. Then
+\[
+ (1-V)A_0+2x D_W^2 A_0=xD_W^2V .
+\]
+Substitution of $10A_0=3V-1+W(1-V)^2/x$ verifies this equation using $2V'=1/W-(1-V)/x$. The same derivative identity gives
+$\Df(W-V^2)=V-V^2$ and hence
+\[
+        10C[m]=(m+1)[x^{m+1}]\big((2m+1)V^2-2mW\big).
+\]
+This reduces to $F[m]$ at the stated precision.
+\end{proof}
+Our next step uses just the first digit. We will keep the dependence on $k$ because different multipliers see different parts of the same linear recurrence.
+\pg{7\quad Time as the second coordinate}
+For the auxiliary Hamiltonian with time $u$ take
+\[
+ H(u,\rho,v)=\tfrac12v^2-\rho^2+\tfrac23u\rho^3,
+ \qquad \dot\rho=v,\quad \dot v=2\rho-2u\rho^2.
+\]
+Write $T=u^{-2}$, $\theta=T\,d/dT$ and $A=u\rho$. The formal solution at infinity has $A(0)=1$ and satisfies
+\[
+ A-A^2=T(1+\theta)(1+2\theta)A,\qquad
+ A_j=-j(2j-1)A_{j-1}-\sum_{0<i<j}A_i A_{j-i}.
+\]
+In particular $A=1-T+5T^2+\cdots$. Set $x=\rho^2=T A^2$. This is an invertible change of formal variable. From the equations of motion
+\[
+       W(x)=-v=T(A+2\theta A),\qquad
+       V(x)=\frac{\ddot\rho}{2\rho}=1-A .
+\]
+Indeed differentiating the second identity gives the equation for $W$ on page 5.
+
+\hd{Removing an exact differential}
+The following identity provides a smaller numerator than direct substitution of $F$.
+\[
+ \begin{aligned}
+     F\dlog x&=\psi(T)\dlog T+
+                          d\left(-\frac1{\rho^2}+\frac{4u}{\rho}\right),\\
+     \psi(T)&=\frac1T\left(1+\frac2A+\frac{2\theta A}{A}\right)
+                        =3T^{-1}+10T+O(T^2).
+ \end{aligned}
+\]
+To check it, expand $d\log x=d\log T+2d\log A$ and group the coefficients of both differentials. The pole $3/T$ is harmless because Cartier kills it in one step.
+
+\boxline{The auxiliary time parametrizes a formal series. Laboratory time and the spin count $N$ play no role in this change of variable.}
+\pg{8\quad A section is a subsequence of coefficients}
+For a formal Laurent series in characteristic $p$ set
+\[
+ \car\left(\sum_i c_i T^i\dlog T\right)
+        =\sum_i c_{pi}^{1/p}T^i\dlog T .
+\]
+This is Cartier on differentials over a perfect field. We also write $\car$ on the coefficient of $d\log T$ when the coordinate is understood. Over $\ffp$ the map is linear. It kills exact differentials, fixes $d\log f$, and satisfies $\car(f^p\omega)=f\car\omega$. These facts imply invariance under a change of parameter by splitting the series into the $p$ residue classes of its exponents. See also
+\href{https://arxiv.org/pdf/1604.08241\#page=11}{Bridy, Proposition 3.7}.
+
+Put $\psi_a=\car^a\psi$ in the $T$ coordinate and $F_a=\car^a F$ in the $x$ coordinate. Page 7 gives, for all $a\ge1$,
+\[
+              F_a\dlog x=\psi_a\dlog T.
+\]
+Extracting the residue after multiplication by $x^{-k}$ gives
+\[
+ \boxed{\quad 10 S_{kp^a}\equiv F_a[k]=[T^k]A^{-2k}\psi_a
+                                  \pmod p,\qquad a>b .\quad}
+\]
+The equality of the two coefficient extractions holds even when $a\le b$. Only the substitution for $S$ uses $a>b$.
+
+\hd{A triangular matrix}
+For $1\le k,j\le M$ the change on the first $M$ entries is
+\[
+                Q_{kj}=[T^{k-j}]A^{-2k}.
+\]
+Both series have vanishing constant term for $a\ge1$. Thus $Q$ is lower triangular with diagonal one. This preserves the ranks of the initial columns, and for $k=1$ no change is needed.
+\pg{9\quad Direct checks before elimination}
+The triangular recurrence on page 7 allows an independent calculation without a plane equation. In the following table each entry is $S_{kp^a}\bmod41$ with $p=41$. The largest index is $3\cdot41^3=206763$.
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+$a$ & $k=1$ & $k=2$ & $k=3$\\
+\midrule
+1&34&34&15\\
+2&2&11&31\\
+3&0&40&38\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example $\psi_2[1]=20$ and $[T]A^{-4}=4$, so
+$10S_{2\cdot41^2}=\psi_2[2]+4\cdot20$ in the prime field. At $a=3$ the correction term vanishes.
+
+\hd{Computing the time series quickly}
+In \file{direct.py} write $C=A-1$. On entering an interval $[l,r)$ the quadratic contributions with both indices below $l$ have already been inserted in this interval. Bisect it at $s$ and compute $[l,s)$ first. Let $U$ be the new coefficients in their original degrees and $V_0$ the old ones below $l$. Add the contributions of $-2UV_0-U^2$ to $[s,r)$, then solve the second half. The linear term only uses the preceding entry.
+
+The program multiplies the resulting series again to check
+\[
+              A-A^2-T(1+\theta)(1+2\theta)A=0
+\]
+through degree 206764. It checks the first three sections and their conversion to $x$. The extra degree is needed because $\psi$ has a factor $1/T$.
+
+\boxline{This check tests the sign, the normalization and the initial index. The assertions at unbounded $a$ use the finite recurrences proved next.}
+\continued{10}{A plane equation}{Finding a plane equation at a prime}
+Compute in $\ffp[R,V_0,u]$ with derivation
+\[
+      \dd=\partial_u+V_0\partial_R+(2R-2uR^2)\partial_{V_0}.
+\]
+On the series solution, $\dd^p R$ and $\dd^{p+1}R$ vanish, because $d^p/du^p=0$ on the Laurent series field. Form their resultant in $V_0$ and remove the largest common powers of $R$ and $u$. On putting $R=Y/u$ and $T=u^{-2}$ we get, up to a Laurent monomial and a scalar, a polynomial $P(T,Y)$ satisfying
+\[
+                      P(T,A(T))=0,\qquad P(0,Y)=Y-1 .
+\]
+We only use primes for which these finite operations give the indicated nonzero equation. In particular the solution at $T=0$ is simple.
+
+\begin{center}
+\small
+\begin{tabular}{r|rrrrrrrrr}
+\toprule
+$p$ &11&13&17&19&23&29&31&41&43\\
+\midrule
+$\deg_T P$ &7&15&23&31&43&70&82&141&157\\
+$\deg_Y P$ &12&27&35&58&70&117&156&247&302\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \file{surface.py} uses the differential recursion
+\[
+ J_0=R,\ J_1=V_0,\quad
+ H_i=\sum_{j=0}^i\tbinom ij J_jJ_{i-j},\quad
+ J_{i+2}=2(J_i-uH_i-iH_{i-1})
+\]
+with $H_{-1}=0$. Thus the inputs to elimination are $J_p,J_{p+1}$.
+
+At 41 the geometric irreducibility needed later follows from
+\bx{33} and the change of variables. All recurrences below require only the branch through $(0,1)$.
+\pg{11\quad A finite numerator for each differential}
+Define the coefficient selector
+\[
+  \Lambda\!\left(\sum b_{ij}T^i Y^j\right)
+                 =\sum b_{pi,pj} T^i Y^j.
+\]
+Let $U$ be polynomial in $Y$, Laurent polynomial in $T$, and put
+\[
+       \mathcal E(U)=\frac{U(T,A)}{A P_Y(T,A)} .
+\]
+\begin{lemma}
+Over $\ffp$ we have $\car\,\mathcal E(U)=
+                       \mathcal E(\Lambda(UP^{p-1}))$, with $\car$ in $T$.
+\end{lemma}
+\begin{proof}
+Expand $U/(YP)$ first in $T$ and take residues at $Y=1$ coefficient by coefficient against $dY$. Factoring $P=(Y-A)Q$ with $Q(0,Y)=1$ shows that this is $\mathcal E(U)$. Indeed the difference after removing the principal term at $A$ is regular at $Y=1$ in each coefficient.
+
+Write $U/P=UP^{p-1}/P(T^p,Y^p)$. After selecting powers of $T$ divisible by $p$, separate the numerator exponents of $Y$ modulo $p$. For $1\le j<p$ the differential $Y^j f(Y)^p\,dY/Y$ is exact. The class $j=0$ has the same residue as $f(Y)\,dY/Y$ because the residue is in $\ffp$. This last assertion also follows by applying Cartier at $Y=1$. These operations give precisely the displayed update.
+\end{proof}
+
+\hd{Initial condition}
+Implicit differentiation gives $\theta A=-TP_T/P_Y$. Thus
+\[
+              U_0=\frac{(Y+2)P_Y-2TP_T}{T}
+           \quad\Longrightarrow\quad\mathcal E(U_0)=\psi .
+\]
+The first selection removes the negative $T$ exponent. All subsequent numerators are polynomials.
+\pg{12\quad From a numerator to an exact recurrence}
+Let $h=\deg_T P$, $d=\deg_Y P$ and $U_{a+1}=\Lambda(U_aP^{p-1})$. For $a\ge1$ the support of $U_a$ lies in the box $[0,h]\times[0,d]$. This follows by multiplying and then dividing the retained exponents by $p$. For the first step the lower endpoint $-1$ rounds up to zero.
+
+\hd{The two checks}
+\begin{enumerate}
+ \item Find a monic polynomial $q$ of degree $l$ with
+ \[
+                   \sum_{i=0}^l q_i U_{1+i}=0
+ \]
+ on the entire box. Then the equality persists under all shifts. Hence $q$ annihilates the sequence of differentials starting at $a=1$, in either coordinate.
+ \item Write $q=X^\sigma H$ with $H(0)\ne0$. Now use the first $n=\deg H$ rows beginning at $a_*=1+\sigma$. If $n$ coefficient columns give a nonsingular square matrix, $H$ is the least recurrence of this tail of differentials.
+\end{enumerate}
+The second claim uses the literal linear independence of the first $n$ rows. Because $H(0)\ne0$, the shift on their span is invertible. The recurrence stays minimal after every further shift.
+
+\boxline{A linear dependence of a finite table alone would not certify a period. The upper bound on the order comes from an identity on all numerator coefficients. The finite table supplies the matching lower bound.}
+
+\hd{Implementation}
+\file{physical.cpp} performs the first check while eliminating a new numerator against earlier ones. The files \file{phys41.txt} and its analogues record $q$ and the projected rows. \file{powers.py} performs the second check.
+\pg{13\quad Nine cyclic spaces}
+The table gives the starting exponent, rank, checked width, determinant of the indicated minor, number of decimal digits in the least period and all repeated roots of $H$. Each such root has multiplicity two.
+\begin{center}
+\small
+\begin{tabular}{rrrrrrl}
+\toprule
+$p$&$a_*$&$n$&width&det&digits&repeated roots\\
+\midrule
+11&2&2&32&5&1&none\\
+13&2&7&36&1&2&none\\
+17&2&10&48&13&5&$1,14$\\
+19&3&18&60&4&13&none\\
+23&3&26&90&20&17&none\\
+29&2&51&145&8&46&$-1$\\
+31&2&65&180&6&51&none\\
+41&2&132&300&33&90&$16$\\
+43&2&150&350&23&135&none\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $T$-columns $1,\ldots,n$, except at $p=23$, where we use $1,\ldots,25,27$. At 23 the determinant on the first 26 columns is zero. The full table at each prime is included.
+
+\hd{Which of these modes reach the first coefficient?}
+For initial values $c_0,\ldots,c_{n-1}$ let $H^*(z)=z^n H(1/z)$. The series of the sequence is
+\[
+     \frac{H^*(z)\sum_{i<n}c_i z^i\bmod z^n}{H^*(z)} .
+\]
+Reduce this fraction, reverse the denominator and make it monic. This gives the least scalar recurrence since $H(0)\ne0$. At $k=1$ only one of the nine rows loses a factor. It is the row at 41, which loses $X+17$. This loss leaves the least period unchanged.
+\pg{14\quad Proof of minimality of the periods}
+Let $H_1\mid H$ be the least recurrence for the first coordinate. For $M$ in \file{powers.py} the certificate verifies
+\[
+    X^M=1\bmod H,\qquad X^{M/q}\ne1\bmod H_1
+                            \quad\text{for every prime }q\mid M .
+\]
+The test works in the entire quotient, including its nilpotent part. It follows that $M$ is the least period both for the full differential and for $k=1$. Every fixed multiplier has eventual period dividing $M$, starting at $a\ge\max(a_*,1+\lfloor\log_p k\rfloor)$.
+
+\hd{Why no unfactored cofactors remain}
+\file{states.py} strips all powers of the listed primes and checks that the quotient is one. For each large prime candidate $q$ it supplies a witness $g$ with
+\[
+ g^{q-1}\equiv1\bmod q,\qquad
+ \gcd(g^{(q-1)/v}-1,q)=1\quad(v\mid q-1\text{ prime}).
+\]
+It verifies the factorization of $q-1$ recursively. Modulo every prime divisor of $q$, the order must then be $q-1$, which proves $q$ prime. Trial division terminates the recursion below 1001.
+
+\hd{Reading the $p$-part}
+A squarefree recurrence with nonzero constant term has order prime to $p$. A doubled linear factor forces exactly one extra factor of $p$ when all other factors are simple or double. Indeed for $p\nmid b$ the polynomial $X^b-1$ has only simple roots, and $X^{pb}-1=(X^b-1)^p$.
+
+\boxline{At 17, 29 and 41 the least period is a multiple of the characteristic. At the six other primes exact uniform distribution on all $p$ digits over a full period is impossible by cardinality.}
+\continued{15}{The primary factor}{How a repeated root gives a translation}
+Let $C$ be the shift from exponent $a$ to $a+1$ on a cyclic space with least polynomial $H$ in our table. Write $e$ for a repeated root and $V_e=H/(X-e)^2$. The polynomial
+\[
+ E_e= V_e(X)
+       \left(\frac{1}{V_e(e)}
+             -\frac{(X-e)V_e'(e)}{V_e(e)^2}\right)
+\]
+is one modulo $(X-e)^2$ and zero on its coprime complement. Thus $E_e(C)$ is the exact projector, valid for every coefficient column. Put $n=a-a_*$. If the values at $n=0$ of $E_e$ and $(C/e-1)E_e$ are $A_{e,k}$ and $B_{e,k}$ on the $k$th coefficient of $F_{a_*}$, the projected sequence is
+\[
+                    e^n(A_{e,k}+nB_{e,k}).
+\]
+This follows from squaring the nilpotent part, which gives zero.
+
+\hd{All simple factors disappear at once}
+For $M=pD$ the integer $D$ is prime to $p$ and $e^D=1$. The monic squarefree part of $H$ divides $X^D-1$. Therefore
+\[
+ \boxed{\quad S_{kp^{a+tD}}-S_{kp^a}
+      \equiv \frac{tD}{10}\sum_e e^n B_{e,k}\pmod p .\quad}
+\]
+As throughout, $a\ge a_*$ and $a>\lfloor\log_p k\rfloor$. When the sum is nonzero the $p$ successive digits form a permutation. When it is zero the whole block is constant.
+
+For a single repeated root the choice depends only on $k$. With several repeated roots the initial exponent can matter. Page 18 gives an example.
+\pg{16\quad The jump at 41}
+Let $H_F$ denote $H$ at $p=41$. Then $e=16$ has order five,
+$\gcd(H_F,H_F')=X-16$, and $D\equiv38\bmod41$. The certificate gives
+\[
+ V_{16}(16)=38,\quad V'_{16}(16)=15,\qquad
+             V_{16}^{-1}\equiv40+12X\bmod(X-16)^2.
+\]
+The value and slope on the first coefficient of $F_2$ are
+\[
+        (A_{16,1},B_{16,1})=(12,28),\qquad
+        (A_{16,1}/10,B_{16,1}/10)=(34,11).
+\]
+Thus the primary part of the normalized first coordinate is
+\[
+                        16^n(34+11n).
+\]
+Its difference at distance $D$ is $38\cdot11\cdot16^n=8\cdot16^n$ in the prime field. By page 15 this is also the difference of the entire sequence. This proves Theorem 1.
+
+\hd{Distribution over all exponents}
+Partition the $41D$ consecutive exponents beginning at $a=2$ by their class modulo $D$. Each class gives every digit once. For an arbitrary interval of $H_0$ consecutive exponents starting anywhere at $a\ge2$, the count of each digit differs from $H_0/41$ by at most $D$. In particular the natural density of exponents giving the baseline valuation is $40/41$.
+
+\boxline{The recurrence has degree 132, but the jump formula uses just a two-dimensional quotient. The eigenvalue 16 and the nonzero slope 11 have distinct roles. One fixes the five phases. The other makes the 41 digits distinct.}
+\pg{17\quad The first exceptional multiplier}
+For $p=41$ and a fixed positive $k$ let $b_k=B_{16,k}/15$, with $B_{16,k}$ as on page 15. Thus $b_1=21$.
+\begin{theorem}
+For $a\ge\max(2,1+\lfloor\log_{41}k\rfloor)$ and $t\ge0$,
+\[
+       S_{k41^{a+tD}}-S_{k41^a}=16^{a-1}\,b_k t
+                                                \quad\text{in }\FP .
+\]
+The digits are uniformly distributed in the exponent exactly when $b_k\ne0$. The first failure is $k=92$.
+\end{theorem}
+Indeed $15D/10=16$ modulo 41. If $b_k=0$, the period divides $D$ and is prime to 41. In the other case each block is a permutation. To locate the first failure, use the change of coordinate of page 8 on the slope of page 15. Among $1\le k\le300$ the zero set is precisely
+\[
+                   92,\quad133,\quad161,\quad180,\quad215,\quad291 .
+\]
+\begin{center}
+\begin{tikzpicture}
+ \foreach \i in {0,...,29}{
+  \foreach \j in {0,...,9}{
+    \fill[jade!20] (.345*\i,-.238*\j) rectangle ++(.29,.19);
+  }}
+ \foreach \i in {92,133,161,180,215,291}{
+   \pgfmathtruncatemacro{\q}{mod(\i-1,30)}
+   \pgfmathtruncatemacro{\r}{int((\i-1)/30)}
+   \fill[rust] (.345*\q,-.238*\r) rectangle ++(.29,.19);
+ }
+ \foreach \i/\j in {1/0,91/3,181/6,271/9}
+ \node[anchor=east,font=\sffamily\footnotesize,text=ink] at (-.12,.1-.238*\j){\i};
+\end{tikzpicture}
+
+\memo{Rows of 30 multipliers, read from left to right.
+Rust marks zero slope.}
+\end{center}
+The formal eigenvector identity gives $b_{41k}=16b_k$ for every $k$. Thus each marked entry generates an infinite exceptional family. The six values above have distinct parts prime to 41.
+\pg{18\quad Two other primes with a translation}
+The same argument has two different outcomes at 29 and 17. Write $M_p=pD_p$ for the least period, and use $n=a-2$.
+
+\hd{At 29}
+There is one repeated root $-1$. The normalized primary sequence at $k=1$ is $(-1)^n(21+11n)$. Since $D_{29}\equiv-1\bmod29$,
+\[
+            S_{29^{a+D_{29}}}-S_{29^a}=18(-1)^n
+                                                  \quad\text{in }\F_{29}.
+\]
+Here $M_{29}=2316422884629441807872678829233112625671116640$.
+Exactly the multipliers $59,65,132,140$ have zero slope through $k=145$.
+
+\hd{At 17}
+Here $M_{17}=83504$, $D_{17}=4912\equiv-1\bmod17$. There are two repeated roots. Their normalized projections at $k=1$ are
+\[
+                6+16n,\qquad 14^n(11+10n).
+\]
+The total step is $1-10\cdot14^n$. As 14 has order 16, it vanishes for precisely one class of $n$ modulo 16.
+\begin{center}
+\begin{tikzpicture}
+\foreach \i/\v in {0/8,1/14,2/13,3/16,4/7,5/0,6/4,7/9,8/11,9/5,10/6,11/3,12/12,13/2,14/15,15/10}{
+ \ifnum\v=0 \fill[rust] (.68*\i,.22) rectangle ++(.6,.59);
+ \else\fill[jade] (.68*\i,.22) rectangle ++(.6,.59);\fi
+ \node[white,font=\sffamily\small] at (.68*\i+.3,.52){\v};
+ \node[ink,font=\sffamily\footnotesize] at (.68*\i+.3,-.08){\i};
+}
+\end{tikzpicture}
+
+\memo{Step in the prime field above the class of $n$ modulo 16.}
+\end{center}
+Thus fifteen out of sixteen starting classes give permutations. The first multiplier at which every class gives a permutation is $k=11$. This last calculation is a test of both slope vectors after the coordinate change.
+\pg{19\quad Reading the coefficient in a Fourier basis}
+Write $\zeta=\exp(2\pi\ii/41)$ and form the normalized vector
+\[
+          |v_{k,a}\rangle=
+             \frac1{\sqrt{41}}\sum_{t=0}^{40}
+                          \zeta^{S_{k41^{a+tD}}}|t\rangle .
+\]
+The exponent of $\zeta$ means reduction in $\FP$. Use the unitary matrix with entries $41^{-1/2}\zeta^{-jt}$. Orthogonality gives
+\[
+ \begin{aligned}
+ \langle j|\four^{-1}|v_{k,a}\rangle
+   &=\frac{\zeta^{S_{k41^a}}}{41}
+           \sum_{t=0}^{40}\zeta^{(16^{a-1}b_k-j)t}\\
+   &=\zeta^{S_{k41^a}}\;\delta_{j,\,16^{a-1}b_k}.
+ \end{aligned}
+\]
+In this convention the negative sign belongs to $\four^{-1}$. Thus the Fourier measurement returns a single basis label. It is zero precisely at an exceptional multiplier. The initial digit becomes a global phase and is absent from the measurement statistics.
+
+\hd{A test with five outcomes}
+At $k=1$ the possible labels are $8,5,39,9,21$ in that cyclic order. Each determines $a\bmod5$. For the normalized crossing coefficient on page 4 the labels in the same order are $36,2,32,20,33$.
+\boxline{The vector above encodes an arithmetic sequence. Preparing it requires a phase operation that knows the coefficient or the proven formula. The calculation specifies a Fourier observable and does not assert that a transverse-field device prepares this state.}
+
+The two uses of a basis are different. On page 15 the shift acts over a finite field and has a nontrivial Jordan block. Here the Fourier transform acts on a complex Hilbert space and is unitary.
+\continued{20}{The curve and its poles}{Where does the repeated root come from?}
+We work from now through page 28 at $p=41$. Let $X$ be the smooth projective curve with field $\FP(T,A)$ and let
+\[
+              \omega=\car^2(F\dlog x),\qquad
+              V_F=\FP[\car]\,\omega.
+\]
+The irreducible equation $P(T,Y)$ has degrees $(141,247)$. Indeed the equation for $\rho$ over $u$ has degree 247 by \bx{33}. Passing from $u$ to $T=u^{-2}$ and from $\rho$ to $Y=u\rho$ preserves this degree. The upper bound comes from $P$, and adjoining $u$ gives the lower bound. The removal of monomials introduces no pure $T$ factor by primitivity in the earlier resultant.
+
+\begin{theorem}
+On $V_F$ the kernel of the residue map is the full subspace of regular differentials in $V_F$. Its dimension is 78. The residue image has dimension 54. Both actions are semisimple over $\overline{\FP}$ and have just one common eigenvalue, 16.
+\end{theorem}
+\begin{center}
+\begin{tikzpicture}
+\draw[rounded corners=3pt,thick,jade] (0,0) rectangle (11,2.18);
+\fill[pale] (.12,.14) rectangle (6.4,2.04);
+\node[font=\sffamily\bfseries,text=jade] at (3.1,1.53){78 regular directions};
+\node[font=\sffamily\bfseries,text=ink] at (8.7,1.53){54 residue directions};
+\node[font=\large] at (3.1,.7){$v$};
+\node[font=\large] at (8.7,.7){$w$};
+\draw[->,line width=1pt,rust] (8.35,.7)--node[midway,above]{$\car/16-1$}(3.55,.7);
+\end{tikzpicture}
+\memo{The arrow is on the two-dimensional primary part. The displayed lift $w$ of a residue vector cannot be chosen to be an eigenvector.}
+\end{center}
+We prove the assertion by determining the residue polynomial exactly. Merely observing a repeated root in two separate characteristic polynomials would not imply that the extension is nonsplit.
+\pg{21\quad A cyclic residue calculation}
+The shift is purely periodic on $V_F$ by pages 12--14. A pole of order $d>1$ drops under Cartier to order at most $1+\lfloor(d-1)/p\rfloor<d$, by the Laurent formula. Regularity is preserved. Hence every differential of $V_F$ has at most simple poles.
+
+\hd{Residues as coefficients in finite fields}
+At a geometric point over a closed point of degree $e$, Cartier replaces the residue $r$ by $r^{1/41}$. Its cyclic polynomial therefore divides $X^e-1$ and equals it if the $e$ conjugates of $r$ are independent over $\FP$. The two applications of Cartier in $\omega$ do not alter this test.
+
+We can calculate residues on any representative modulo exact differentials. On the affine equation use
+\[
+        F\dlog x\equiv
+        \left(1+\frac2Y\right)\frac{dT}{T^2}
+                  +\frac2T\frac{dY}{Y}
+                     \pmod{d\,\FP(T,Y)} .
+\]
+This is the form found on page 7. The original expression
+$F=(1-Y)^2/(TY^2)$ is also useful at infinity.
+
+\hd{The locations to check}
+If $T$ is finite and nonzero, only a zero or pole of $Y$ can give a residue. At $T=0$ there is a unique finite solution $Y=1$ and the polar branches have $Y$ infinite. At $T=\infty$ and $Y$ nonzero or infinite, $F$ vanishes. The remaining branches have $Y$ tending to zero.
+
+\boxline{After reduction to simple poles, zero residue means regularity. This is the reason a calculation of residues can determine the dimension of an entire regular subspace.}
+\pg{22\quad Four finite orbits}
+Let $b(T)=P(T,0)$ and $c(T)=P_Y(T,0)$. The polynomial $b$ has degree 54 and is squarefree, with four irreducible factors of degrees
+\[
+                              1,\quad4,\quad9,\quad40 .
+\]
+At a root $t$ the local parameter is $Y$ and $dT/dY=-c(t)/b'(t)$. The residue in the displayed expression on page 21 is therefore
+\[
+       r(t)=\frac2t-\frac{2c(t)}{t^2 b'(t)}.
+\]
+Using the field basis $1,t,\ldots,t^{e-1}$ we form the $e$ rows of conjugates $r(t)^{41^j}$ in order of increasing $j$. The determinants are as follows.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$e$ &1&4&9&40\\
+\midrule
+determinant &11&23&34&28\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus each degree contributes the full factor $X^e-1$. The least common multiple is $(X^{40}-1)(X^9-1)/(X-1)$.
+
+\hd{Isolating the eigenvalue}
+In the degree-40 field put
+\[
+          r_{16}=\frac1{40}\sum_{j=0}^{39}16^j r(t)^{41^j}.
+\]
+Then $r_{16}^{41}=16^{-1}r_{16}$, so inverse Frobenius has eigenvalue 16 on this component. The additional computation $r_{16}^{40}=18=16^{-1}$ verifies that the projection is nonzero. It also identifies the exact field of definition of this residue as $\F_{41^5}$.
+
+The determinant order and the projection convention matter. Using Frobenius in place of inverse Frobenius interchanges 16 and 18.
+\pg{23\quad Two orbits at infinity}
+Use $t=1/T$ and write $\alpha=\ord(Y)/\ord(t)>0$. If $\alpha\le1/2$, then $1/(TY^2)$ is regular. At equality $x$ is a unit, and below equality $F$ vanishes. Neither case gives a residue.
+
+For $\alpha>1/2$ the terms minimizing the valuation of $P$ maximize $i-\alpha j$ among its exponents $(i,j)$. The following bounds are checked on every nonzero term.
+\[
+                     i-j\le54,\qquad 2i-j\le118 .
+\]
+There are points $(54,0)$ and $(64,10)$. Between $1/2$ and 1 their second point is the unique maximizer, by strict interpolation of the two bounds. Above 1 the first is unique. Hence $\alpha=1$. The terms on the first face have $j\le10$ and the polynomial
+\[
+                f(c)=\sum_{j=0}^{10} P_{54+j,j}c^j
+\]
+is squarefree with two irreducible factors, of degrees 3 and 7. Here $P_{ij}=[T^iY^j]P$. Ordinary simple-root lifting gives one branch $Y=ct+O(t^2)$ per geometric root, with uniformizer $t$.
+
+The residue from page 21 is $-2/c$. Indeed $dT/T^2=-dt$, and $2t\,dY/Y$ is regular. The two normal-basis determinants in increasing degree order are 24 and 27.
+
+\boxline{The degree-three factor contributes no additional rank because $X^3-1$ already divides $X^9-1$. The degree-seven factor contributes six new dimensions.}
+\pg{24\quad No other residue enlarges the quotient}
+At a finite nonzero $T=t$ where $Y$ has a pole of order $e$, the formula on page 21 gives residue $-2e/t$. The term containing $dT$ is regular. The leading coefficient $[Y^{247}]P$ has, outside the prime field, just the two conjugate roots of
+\[
+                          2T^2+27T+21 .
+\]
+They do not enlarge the residue space because $2\mid40$. This calculation bounds the field of the residue even when a point itself is defined over a larger field.
+
+\hd{The polar branches above zero}
+Put $z=1/Y$. For a polar branch through $T=0$ the edge coordinate is $q=T/z^{41}$. The equation $zP(qz^{41},1/z)$ is a polynomial and at $z=0$ equals
+\[
+                   37(q+11)^2(q+34)^2(q+36)^2.
+\]
+The inequality $41i+1-j\ge0$ with equality at both $(0,1)$ and $(6,247)$ forces $\ord T=41\ord z$. Hence all such branches occur in this chart. Each root in $q$ is rational and has multiplicity two. The local projection to $z$ has degree at most two on the corresponding factor, by preparation or simple coprime factor lifting. The residue field of each branch therefore has degree at most two. At the finite point $Y=1$ the initial power series has no pole.
+
+\hd{The least polynomial}
+The residue vector generates a cyclic module. Its least polynomial is the least common multiple of the component polynomials. We have proved
+\[
+             B(X)=\frac{(X^{40}-1)(X^9-1)(X^7-1)}{(X-1)^2},
+                    \qquad \deg B=54.
+\]
+\pg{25\quad The forced extension}
+Regard $V_F$ as the cyclic module $\FP[X]/H_F$ with generator $\omega$ and $X$ acting by Cartier. Its residue image is cyclic of polynomial $B$. The kernel is precisely the ideal generated by $B$ and has polynomial
+\[
+                         R_0=H_F/B.
+\]
+The division is exact. The distinct-degree calculation for $R_0$ is
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+degree &1&4&5&10&13&31\\
+\midrule
+number&1&2&1&2&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both $B,R_0$ are squarefree and their gcd is $X-16$. These assertions are checked by formal derivatives and successive gcds with $X^{41^i}-X$, removing smaller degrees first. The ranks of the kernel and image are $78$ and $54$. This proves the theorem on page 20.
+
+\hd{A nonzero regular form made by taking a step}
+With $E_{16}$ as on page 15 let
+\[
+                    w=E_{16}(\car)\omega,\qquad
+                    v=(\car/16-1)w .
+\]
+Then $v$ is nonzero by the least polynomial, and is regular because the residue action is semisimple. We have
+\[
+                  \car v=16v,\quad
+                  \car w=16(w+v),\quad
+                  (\car^D-1)\omega=Dv.
+\]
+The first coefficient of $v$ in the $x$ coordinate is 28. No addition of a regular differential to $w$ makes it an eigenvector. In fact the image of $\car-16$ on the regular part of $V_F$ has zero component on the line of $v$.
+
+\boxline{The single factor of 41 in the least period of the cyclic space comes from this extension. The semisimple quotient and kernel each have period prime to 41.}
+\continued{26}{Classes of exact order 41}{A divisor class with period five}
+Let $K=\overline{\FP}(X)$ and use $x$ as a separating variable. This is possible since it has order one on the distinguished branch. For $D_x=d/dx$ we have $[K:K^p]=p$ with basis $1,x,\ldots,x^{p-1}$. Consequently $D_x^p=0$.
+
+\begin{lemma}
+For a form $\eta=g\,dx$ on $K$, $\car\eta=\eta$ if and only if $\eta=df/f$ for some $f\in K^\times$.
+\end{lemma}
+Here is a proof to specify conventions. Write $g=\sum_{j=0}^{p-1}g_j^p x^j$. Then $\car\eta=g_{p-1}\,dx$ and $D_x^{p-1}g=-g_{p-1}^p$. The operator $\nabla=D_x-g$ on the $p$-dimensional space over $K^p$ has
+\[
+                      \nabla^p=-D_x^{p-1}g-g^p
+\]
+acting by multiplication. Indeed all mixed terms involving derivatives of the input disappear by the Leibniz rule for $\nabla^p$. On the constant 1 the expansion is over partitions of $p$ labels with a factor $-D_x^{j-1}g$ per block of size $j$. Adding one label proves this rule by induction. The cyclic permutation leaves just the one-block and singleton partitions invariant. All other orbits have size $p$. Thus the scalar vanishes if and only if Cartier fixes $\eta$. In that case $\nabla$ is nilpotent and has a nonzero kernel vector $f$. Conversely such a vector forces the scalar to vanish.\hfill$\square$
+
+For a regular form every order of $f$ is divisible by 41 because its logarithmic residue vanishes. Writing $\operatorname{div}(f)=41D_f$, we get a class $[D_f]\in\operatorname{Pic}^0(X_{\overline{\FP}})[41]$.
+\pg{27\quad From a linear recurrence to Frobenius}
+The map $\eta\mapsto[D_f]$ of page 26 is independent of the choice of $f$. Two choices differ by a $41$st power. It is additive, injective and commutes with arithmetic Frobenius. For injectivity, if $D_f$ is principal then $f$ is a constant times a $41$st power, hence $\eta=0$.
+
+Choose $c$ with $c^{40}=16$. In particular $c^{41}=16c$. The form $cv$ is Cartier fixed since $v$ is an eigenvector of eigenvalue 16 and Cartier is inverse-semilinear. We obtain a nonzero class $P_v$ of order 41 such that
+\[
+               \operatorname{Frob}_{41}(P_v)=16P_v .
+\]
+Here Frobenius raises coefficients to the power 41. The class is defined over $\F_{41^5}$ and over no proper subfield of that field.
+
+\hd{All 78 independent directions}
+More generally write $M$ for the action of Cartier on an $\FP$-basis of the regular subspace of page 25. In these coordinates the Cartier-fixed vectors over the algebraic closure are the solutions of
+\[
+                         y^{(41)}=My .
+\]
+These equations have $41^{78}$ distinct solutions. Their homogenizations have no point at infinity and the derivative is $-M$, invertible. Alternatively, the leading monomials $y_i^{41}$ for a graded order are relatively prime, giving the dimension of the quotient directly. The solutions form an $\FP$-space of dimension 78.
+
+Independent solutions over $\FP$ stay independent over the algebraic closure. Otherwise take a shortest relation, normalize its first coefficient to one, apply Frobenius and multiply by $M^{-1}$. Subtraction forces all coefficients into $\FP$. Thus the action on the resulting classes has characteristic polynomial $R_0$. This is a lower bound for the 41-rank of the curve.
+\pg{28\quad A logarithmic lift of exact period 205}
+The residue line alone has period five. For the middle term in the cyclic module the period changes. Choose $d$ in the algebraic closure with
+\[
+                         d^{41}-d=1 .
+\]
+The form $\eta=c(w+dv)$ is fixed by Cartier because
+\[
+                      \eta^{(41)}=16c(w+(d+1)v).
+\]
+Here the superscript acts on constants in the displayed rational basis. It gives precisely the action of the Cartier matrix on the coordinate vector, as on page 27. By page 26 this is a logarithmic differential.
+
+\begin{prop}
+Within $V_F\otimes\overline{\FP}$ any Cartier-fixed lift of the residue of $\eta$ has Frobenius period divisible by 205. The displayed lift has period exactly 205.
+\end{prop}
+Indeed
+\[
+                    \Frob_{41}^l(\eta)=16^lc(w+(d+l)v).
+\]
+An invariant residue forces $5\mid l$. A different lift adds a regular form. Project its regular part to the line of $v$ by the rational primary projector. The fixed equation shows that the lift changes $d$ there by an element of $\FP$. Hence the coefficient of $v$ still forces $41\mid l$. The displayed formula proves sufficiency for this lift.\hfill$\square$
+
+\boxline{One period of the residue adds $5cv$ to the lift. Through the divisor construction this difference gives the nonzero class $5P_v$. The jump of the spin coefficient and this obstruction to descending a logarithmic differential are obtained from the same regular form.}
+
+The assertion concerns the indicated cyclic space and a differential. It gives no identification of the full Jacobian with an elliptic curve. The auxiliary CM calculations later in this note use a different curve.
+\continued{29}{Structural layers}{What happens near 0 and minus 1?}
+The spin coefficient uses the static section $F$. A different section governs the search for integer zeros of $L_m$. We determine its behavior on the singular congruence classes at three further primes.
+\begin{theorem}
+Let $\mathcal P_9=\{11,13,17,19,23,29,31,41,43\}$. For any sequence of pairwise distinct positive integers $m$ with $L_m=0$ one must have
+\[
+               \min_{p\in\mathcal P_9}\vp(m(m+1))\longrightarrow\infty.
+\]
+For each of the nine primes, the total number of such zeros with $\vp(m(m+1))\le l$ is $O((l+1)p^{3l})$ over the entire positive axis.
+\end{theorem}
+The first six primes are treated in the
+\old{seventeenth/extended.md}{six-prime interpolation paper}. Here we use nonsingular matrices of discrepancy coefficients in place of a search over strides. The numerical exponents 31, 41 and 43 in the prime table will be kept fixed.
+
+\hd{What this adds to the zero count}
+The \old{cusp/cusp.pdf\#page=50}{uniform interval estimate} already gives a smaller upper bound on the total number of integer zeros than the nine-prime counting argument. It does not by itself impose these simultaneous divisibility conditions on the indices of escaping zeros.
+
+\boxline{There is a distinction even at 41. The exponent $a$ in Theorem 1 measures the size of an index $41^a$. The structural test at that index will use the section number $2a$. No zero digit of Theorem 1 constitutes a vanishing discrepancy vector.}
+\pg{30\quad The two discrepancy series}
+Let $\Df=x\,d/dx$, $K=W^3/x^2$, and put $f(m)=2m^2(m+1)$. Fix a prime $p\in\{31,41,43\}$. For $\tau=0,-1$ solve
+\[
+ H_\tau=K-2K(\Df+\tau)(\Df+2\tau+1)H_\tau .
+\]
+Define the sections and discrepancies by
+\[
+        Y=\car H_\tau,\qquad
+        \delta_{\tau,k}(s)=[x^k](\car^{s+1}-\car^s)H_\tau
+             \quad(k\ge1,\ s\ge1).
+\]
+Here Cartier acts on coefficients against $d\log x$ as on page 8.
+
+\hd{Why the section is taken at $s=\vp(f(m))$}
+In the \old{eleventh/layers.md}{integral exponent representation} the series $U$ obeys
+\[
+ U=K\{1+\phi_m(\Df+f(m)U)U\},\qquad
+ \phi_m(z)=\frac{f(m-z)-f(m)}{z}.
+\]
+At $s>0$ reduce modulo $p$, putting $m\equiv\tau$. The coefficient of degree $d$ in this triangular expansion is a sum over ordered compositions of $d$, with a factor of $K$ for each part and $\phi_\tau(i)$ for each intermediate distance $i$. More explicitly a part of size $j$ contributes $[x^j]K$. Reversing the composition replaces $i$ by $d-i$ and keeps the product of the part weights.
+
+Both degrees $kp^{s+1},kp^s$ are multiples of $p$. The new intermediate weight is therefore $\phi_\tau(-i)=-2(i+\tau)(i+2\tau+1)$. Thus the interpolation discrepancies of $U$ are exactly the displayed $\delta_{\tau,k}(s)$. For $\tau=0$ we only need even $s$, while for $\tau=-1$ all positive $s$ occur.
+\pg{31\quad Six certified equations}
+For this part $P$ denotes an equation for the section $Y$ on page 30. It is independent of the equation on page 10. The
+\old{seventeenth/cartier.md}{section criterion} gives the sufficient check
+\[
+        P(x,Y)\equiv0\bmod x^{B+1},\qquad
+        B=\left\lfloor\frac{(p+2)(p+3)(6h+16d)}{12}\right\rfloor
+\]
+when the respective degrees are $h,d$. Passing the check implies exact vanishing on the branch. The original coefficient calculation is through degree $pB$.
+\begin{center}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$p$&$\tau$&$h$&$d$&$B$&$pB$&$P_Y(0,0)$\\
+\midrule
+31& 0&172&219&424116&13147596&12\\
+31&$-1$&167&222&425799&13199769&6\\
+41& 0&304&360&1195744&49025504&19\\
+41&$-1$&303&364&1204888&49400408&3\\
+43& 0&336&432&1540080&66223440&11\\
+43&$-1$&336&434&1545600&66460800&25\\
+\bottomrule
+\end{tabular}
+\end{center}
+All six have $P(0,0)=0$. We include the coefficients and an exact verifier, \file{equation.cpp}. It builds $K$ in the original variable, generates the two solutions from their triangular equations, and evaluates $P$ using blocks of powers of $Y$. The large sizes are coefficient counts in one variable.
+
+\hd{Why an interpolated equation is enough}
+The effective bound comes from weighted degrees on the Hamiltonian trajectory. In particular it is valid without an assumption that the proposed equation is irreducible. The unit derivative is used in the next step to compute recurrences. Guessing an equation from an initial segment alone would not justify this step.
+\pg{32\quad Diagonal coefficients as a finite orbit}
+Use auxiliary variables $u,z$ and write
+\[
+    B_0=P(uz,z)/z,\quad A_1=zP_Y(uz,z),\qquad
+    A_{s+1}=\Lambda(A_s B_0^{p-1}) .
+\]
+Here $\Lambda$ selects indices divisible by $p$ in both variables and divides those indices by $p$. The diagonal of $A_1/B_0$ is $Y$. Indeed logarithmically differentiating the factorization
+$P(X,z)=(z-Y(X))Q(X,z)$ in the second argument at fixed $X$ yields
+\[
+             \frac{z^2}{z-Y(X)}+z^2 Q_z/Q.
+\]
+After $X=uz$ the second term has no diagonal. The first has diagonal $Y$ by geometric expansion. As $B_0^p=B_0(u^p,z^p)$ we get
+\[
+     [u^kz^k]A_s/B_0=[x^{kp^s}]H_\tau\qquad(s\ge1).
+\]
+In the code store $u^i z^{i+j-1}$ at $(i,j)$ with $0\le i\le h$, $0\le j\le d+1$ and $i+j\ge1$. The update in these indices is multiplication by $P^{p-1}$ followed by selection of multiples of $p$. Indeed the $p$ copies of the exponent offset $-1$ give exactly the new offset after division. The box is preserved and the starting array is $Y^2P_Y$ with $Y$ here a formal indeterminate.
+
+\hd{The verified identity}
+Each certificate gives a monic polynomial $b$ with
+\[
+                         \sum_i b_i A_{1+i}=0.
+\]
+The verifier checks every numerator entry in this identity. Applying the same linear map repeatedly proves every shift of it. No inference from a short sequence of diagonal values is required.
+\pg{33\quad Determinants replace a search over phases}
+Take the row
+$z_s=(\delta_{\tau,k}(s))_{1\le k\le K_0}$ and let $C$ shift $s$ by one. In each case write
+\[
+                   b(X)=X(X-1)c(X)h(X),\qquad n=\deg h .
+\]
+It follows from page 32 that $c(C)h(C)z_s=0$ for $s\ge2$. The certificate checks $h(C)z_s=0$ in the first $\deg c$ rows starting at $s=2$. The monic recurrence $c$ propagates this assertion to every later row. For $c=1$ there is nothing to check.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrrrc}
+\toprule
+$p$&$\tau$&$K_0$&$\deg b$&$c$&$n$&det&first at $s=1$\\
+\midrule
+31&0&150&108&1&106&29&$(1,23)$\\
+31&$-1$&150&130&1&128&25&$(2,3)$\\
+41&0&380&217&1&215&9&$(2,38)$\\
+41&$-1$&380&263&$\Phi_{11}$&251&35&$(1,20)$\\
+43&0&460&237&$\Phi_8$&231&36&$(1,39)$\\
+43&$-1$&460&268&$\Phi_6$&264&18&$(1,37)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The symbol $\Phi_i$ denotes a cyclotomic polynomial. The last column gives the first nonzero coordinate and its value. The determinant uses the first $n$ columns and rows $z_2,\ldots,z_{n+1}$ in increasing order. In every case $h(0)\ne0$.
+
+\boxline{Moving this square window ahead one row multiplies the determinant by $(-1)^n h(0)$. Thus every window is invertible, even at arbitrarily large section numbers. No row is zero in all its first $n$ coordinates.}
+This proves the precise order $n$ in the projection and, in particular, the bound $k\le n<p^2$ for the first nonzero discrepancy.
+\pg{34\quad Completing the interpolation argument}
+For $s=0$ the \old{thirteenth/curvature.txt}{ordinary table} gives $k=1$ except in the following classes, which have $k=2$.
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+$p$ & residues & values of $\delta_2$ in order\\
+\midrule
+31&6, 8, 9, 24&25, 26, 19, 30\\
+41&22, 38&27, 17\\
+43&3&38\\
+\bottomrule
+\end{tabular}
+\end{center}
+Together with page 33 this verifies the hypothesis of
+\old{seventeenth/extended.md}{the interpolation theorem for $k<p^2$} in all layers. We give details of the counting step to avoid assuming a bound on the first nonzero integer on a progression.
+
+At fixed $p,s$, split each class modulo $p^{s+5}$ further into $j_*<p^3$ progressions as in that theorem. Their step is $p^{s+5}j_*$. Among $11,13,17,19,23,29$ there is a prime $l$ not dividing $j_*$ since their product exceeds $43^3$. Choose the progression parameter between $0$ and $l-1$ to give $m_*\equiv1\bmod l$. The first discrepancy at that ordinary residue is nonzero for every choice of $l$, so the prime-step identity starting at $L_1=1$ gives $l\nmid L_{m_*}$.
+
+The sample has $m_*=O(p^s)$ with the prime fixed. By the integer growth estimate and equation (2) of the interpolation theorem, each progression contains $O((s+1)p^s)$ integer zeros. When $p^j\Vert m$ there are $O(p^j)$ progressions with $s=2j$. When $p^j\Vert m+1$ there are $O(1)$ with $s=j$. Summing to $j=l_0$ gives $O((l_0+1)p^{3l_0})$. This proves the theorem on page 29.
+\pg{35\quad A uniform count using just these primes}
+For clarity, write $Z_I$ for the number of positive integer zeros in an interval $I$ of length $X\ge2$. Let $U\ge2$ and take
+\[
+                    l_p=\left\lfloor\frac{\log_p U}{3}\right\rfloor
+\]
+at each of the nine primes. The union of indices in the shallow layers contains at most $O(U\log(2U))$ zeros by page 29, independently of the starting point of the interval. At every remaining index,
+\[
+                    m=0\text{ or }-1\pmod{p^{l_p+1}}
+\]
+for each prime. There are at most $2^9$ resulting progressions by the Chinese remainder theorem. Their common modulus exceeds $U^3$. Therefore
+\[
+                   Z_I\ll U\log(2U)+1+X/U^3.
+\]
+Taking $U=\max(2,(X/\log(2X))^{1/4})$ gives
+\[
+                    Z_I\ll X^{1/4}(\log(2X))^{3/4}.
+\]
+The point of retaining this argument is that it uses only nine specific primes and gives explicit local alternatives for the survivors.
+
+\hd{Comparison with the earlier bound}
+The method using many varying primes in \ncv{50} gives the stronger interval estimate
+\[
+                    Z_I\ll (\log(2X))^9\log\log(3X).
+\]
+We do not count the weaker nine-prime estimate as an improvement on that bound. The divisibility condition of page 29 concerns the location of the indices.
+
+\boxline{For $m=41^a$ the integer $L_m$ is always nonzero. Indeed $41^a\equiv1\bmod 5$, and the prime-step identity has nonzero multiplier starting at $L_1=1$ for this residue. This also follows from the much wider \old{thirteenth/powers.md}{smooth-index theorem}. A zero digit of $S_{41^a}$ therefore measures a finite excess valuation.}
+\pg{36\quad Periods of the structural observations}
+The calculation on page 33 gives the exact least polynomial of the vector of the first $K_0$ coordinates, starting at $s=2$. Dividing out the cancellation in its first scalar generating function gives the least polynomial there. The period tests of page 14 give the following results.
+\begin{center}
+\begin{tabular}{rrrrrc}
+\toprule
+$p$ & $\tau$ & vector & scalar & digits of period & lost factor\\
+\midrule
+31&0&106&105&53&$X+4$\\
+31&$-1$&128&128&51&1\\
+41&0&215&214&90&$X+17$\\
+41&$-1$&251&251&92&1\\
+43&0&231&231&135&1\\
+43&$-1$&264&264&135&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The vector and scalar entries are orders of recurrences. In every row the least scalar period equals the least vector period. Exact integers are printed by \file{structural.py}. At 41 and $\tau=0$ the common period is exactly the number on page 2.
+
+\hd{Restricting to the even layers}
+If the first case uses only $s=2l$, then $g$ defined by
+\[
+                   g(X^2)=(-1)^n h(X)h(-X)
+\]
+annihilates the sequence in $l$. The first-coordinate orders become 96, 169 and 190 respectively. Computing the reduced generating functions again proves that the even sequence has least period exactly half the original period. For $\tau=-1$ there is no decimation.
+
+\boxline{For all these period statements we specify a finite number of coefficients. Passing to all coordinates at once needs a further argument when a factor is lost in the projection. The numerator annihilator itself is valid for all coordinates.}
+\continued{37}{Three projections at 41}{A common two-dimensional calculation}
+At 41 set $n=a-2=s-2$. Use the three rational projectors of page 15 at the same root $e=16$, using the polynomial belonging to each sequence. In the two structural cases one may use $b/(X(X-1))$ after taking differences. The additional factors have no root at 16. For the full $x$-coefficients define
+\[
+ \begin{aligned}
+ U_k(n)&=\Pi_{16}\delta_{0,k}(n+2)=16^n(a_k+n b'_k),\\
+ V_k(n)&=\Pi_{16}\delta_{-1,k}(n+2)=16^n(c_k+n d_k),\\
+ Y_k(n)&=\Pi_{16}[x^k]\car^{n+2} F=16^n(A_k+n B_k).
+ \end{aligned}
+\]
+The projector is a polynomial in the shift. The notation $[x^k]\car^{n+2}F$ means the coefficient after applying the operator. In the range of page 17 the last line divided by ten is the corresponding part of $S_{k41^{n+2}}$.
+
+\hd{One multiplier}
+The first components of the three pairs in this order are
+\[
+                    (23,21),\quad(21,19),\quad(12,28).
+\]
+Consequently
+\[
+ \binom{U_1(n+1)}{V_1(n+1)}
+     =\mat{19}{1}{-9}{13}\binom{U_1(n)}{V_1(n)} .
+\]
+Indeed the matrix is $16I+(1,-3)^t(3,1)$ and its second summand is square-zero. The two independent readings are
+\[
+ 3U_1+V_1=8\cdot16^n,\qquad U_1-5V_1=8n\,16^n.
+\]
+They determine $n$ modulo 5 and 41 respectively, taking the ratio for the second. The pair has least period 205.
+\pg{38\quad What survives a change of multiplier?}
+The two structural rows are compared through $k=380$, and all three through $k=300$ in the light verifier. The tested identities are
+\[
+           d_k=-3b'_k,\qquad
+           A_k=15a_k-10b'_k,\qquad B_k=15b'_k .
+\]
+In particular $b'_k=b_k$ of page 17 on the common range. We treat the passage from these initial coefficients to whole differentials in a separate calculation. These finite tests already distinguish three issues.
+
+\hd{The slope relation}
+The three slopes before division of the last by ten are proportional to $(1,-3,15)$. This includes a simultaneous zero. The first-coordinate slope of the normalized spin observable is 11.
+
+\hd{The shift}
+Since $16^{13}=37=1/10$ and $15\cdot13=-10$ in $\FP$, the two identities involving $A_k,B_k$ give
+\[
+              Y_k(n)/10=15\,U_k(n+13).
+\]
+At multiplier one, a shift with this scale is unique modulo 205. Comparing slopes forces the shift to be 3 modulo 5, and comparing constant terms forces 13 modulo 41.
+
+\hd{The step}
+The full observable, including the simple factors, satisfies
+\[
+      S_{k41^{a+D}}-S_{k41^a}=(C-16)U_k(a-2),
+                \qquad a\ge2,\quad 41^a>k
+\]
+in the tested range. The right side is $16^{a-1}b'_k$. This formula uses the structural projection at $s=a$. When $m=k41^a$ with $41\nmid k$, the interpolation for that same index uses $s=2a$. Keeping the two indices explicit prevents confusing a shared section with a shared divisibility test.
+\pg{39\quad A matrix that does not transfer}
+The slope identities have an important limitation. Take the two-component vector
+\[
+                    w_k(n)=(U_k(n),V_k(n))^t .
+\]
+Under $d_k=-3b'_k$, the fixed matrix on page 37 takes $w_k(n)$ to $w_k(n+1)$ if and only if
+\[
+                             3a_k+c_k=16b'_k .
+\]
+This holds for just 12 of the first 380 multipliers. Over the same range the ratios $(3a_k+c_k)/b'_k$ take all 42 values of the projective line, with no simultaneous zero of numerator and denominator.
+
+\hd{Two sorts of rank loss}
+The rank of the pair of columns $(a_k,c_k)^t$ and $(b'_k,d_k)^t$ is two precisely when $b'_k(3a_k+c_k)\ne0$. There are 365 cases of rank two. The remaining 15 cases split as follows.
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+count & condition & observation\\
+\midrule
+6 & $b'_k=0$ & constant after removing $16^n$\\
+9 & $3a_k+c_k=0$ & image lies on the slope line\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $k=29$ the four entries are $(39,18,6,28)$. The second condition holds although the slope is nonzero. Hence losing a dimension need not mean losing the digit permutation.
+
+\boxline{For rank two, the matrix in the original reading coordinates is $16I+\frac{16b'_k}{3a_k+c_k}(1,-3)^t(3,1)$. The rank-one example at 29 cannot evolve by a fixed linear map on that line. After removing the phase the sequence has a zero followed by a nonzero value.}
+\continued{40}{CM labels}{The same constants in the pole calculation}
+The original question about 41 concerned a multiplicity and an imaginary quadratic field. We now compare the shift above with data from the Hamiltonian, keeping the normalizations fixed. Let $\Omega^2=3$ in $\F_{41^2}$ and consider
+\[
+                E_h:\quad y^2=4x^3-x/3+h.
+\]
+The Hasse test and auxiliary slope in \bx{4} use
+\[
+ H(h)=[x^{40}](4x^3-x/3+h)^{20},
+ \qquad \lambda(h)=\tfrac13[x^{39}](4x^3-x/3+h)^{20}.
+\]
+In $t=h^2$ these are $H=33+5t+12t^2+30t^3$ and
+$\lambda/h=39+2t+15t^2+25t^3$. The invariant is $j_h=1728/(1-729t)$. These formulas give the complete table.
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$h^2$ & $\lambda/h$ & $j_h$ & $(h^2)^{20}$ & field of $h$\\
+\midrule
+10&32&28&1&prime\\
+15&38&32&40&quadratic\\
+32&26&3&1&prime\\
+\bottomrule
+\end{tabular}
+\end{center}
+The middle line is the conjugate pair $(h,\lambda)=\pm(13\Omega,2\Omega)$. In the marking of \by{8}, $h=-\partial\gamma$ and $\lambda=3\partial\gamma$ for one sign. The discriminant is $-67$.
+
+\boxline{At this pair $1+h^2=16=j_h/2$, $\lambda/h=-3=D\bmod41$ and $h^2D=10\cdot16$. The three slopes of page 38 have ratios $1:\lambda/h:h^2$. The shift 13 is the coefficient of $\Omega$ for the indicated sign.}
+\pg{41\quad Two tests for the prime}
+The following two algebraic tests were selected after the comparisons at 41. They give precise restrictions on their own hypotheses. They do not derive the recurrence from a CM classification.
+
+\begin{prop}
+Let $p>5$ be prime, $h^p=-h\ne0$ in $\F_{p^2}$, and $e=j_h/2\in\ffp$ have order five. If either $e=1+h^2$ or $-3h^2=10e$, then $p=41$. In the first test $e=16$. In the second test $e=10$ or $16$ and the Hasse condition at 41 singles out $16$.
+\end{prop}
+Put $t=h^2$. This is a nonsquare in $\ffp$. Use $e(1-729t)=864$ and $\Phi_5(e)=0$. Substituting $t=e-1$ gives the polynomial $729e^2-730e+864$, while $t=-10e/3$ gives $2430e^2+e-864$. Multiplication by these two polynomials in $\zz[e]/\Phi_5$ has determinants
+\[
+        41\cdot7267728431,\qquad 41^2\cdot131\cdot244209221.
+\]
+A common root requires $p$ to divide the corresponding determinant. All four displayed prime factors are checked by trial division.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+test & $p$ & $e$ & $t$ & character\\
+\midrule
+1&41&16&15&$-1$\\
+1&7267728431&4699297134&4699297133&$1$\\
+2&41&10, 16&35, 15&$-1,-1$\\
+2&131&61&15&1\\
+2&244209221&37531978&37699554&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row uses the complete gcd with $\Phi_5$ at that prime. Removing the square cases and applying page 40 proves the proposition.\hfill$\square$
+\pg{42\quad Reproducing the calculation}
+\smh{Small checks}In the negative-cycles directory run
+\begin{center}
+\file{python -B check.py --sections}
+\end{center}
+The command runs without third-party packages. Keep assertions enabled. It reads the saved recurrences and coefficient tables. It verifies determinants, cancellations, period witnesses, the residue calculation and the comparisons at the primary factors. It does not regenerate the large certificates.
+
+\smh{Independent checks}With python-flint installed, \file{direct.py} uses the Hamiltonian series and \file{surface.py} computes the nine resultants anew. Each program can be run directly in the directory of this paper. The first calculation does not read any orbit data.
+
+\smh{Full certificate verification}The accompanying instructions give C++17 and GMP commands. The programs use exact integer arithmetic. In order of dependency, the tasks are
+\begin{enumerate}
+ \item check each pair of equations in the original variable to the degree in the table on page 31,
+ \item check the entire numerator relation and extract the stated diagonal coefficients,
+ \item independently compute the physical numerators from the time equations,
+ \item compare the saved coefficient files and run the small checks.
+\end{enumerate}
+The first task is the expensive one, with tens of millions of coefficients. The auxiliary files record the complete input equations. Diagnostics about memory or elapsed time are separate from the mathematical equalities.
+
+\boxline{The recurrence and residue proofs use exact arithmetic. The conclusions depend on the stated mathematical constructions and on finite computer checks. This work has not been peer reviewed or formalized in a proof assistant.}
+\continued{43}{Sources and limits}{Sources for the reductions}
+The links to previous papers in this file point to a fixed revision of the research repository. We give the dependencies here so the different levels of the proof can be read separately.
+
+\smh{The input from the spin model}
+The \old{eighteenth/cross.md}{level-crossing calculation} specifies the tunnelling coefficient, the normalization and the pairing in the motivic lift. Pages 5--28 can be read from the triangular definition alone.
+
+\smh{The original word}
+The \old{rational/trajectory.pdf}{trajectory paper}, pages 2--5, gives the finite triangular operator and the static reduction. Its Hamiltonian trajectory is the source of the time coordinate used here.
+
+\smh{Cartier on a curve}
+A. Bridy, \href{https://arxiv.org/abs/1604.08241}{\emph{Automatic sequences and curves over finite fields}}, especially Proposition 3.7 and Lemma 3.13, treats Cartier operators, poles and residues. Our calculations determine the cyclic space of the particular differential and separate the two eigenlines involved in the jump.
+
+\smh{The singular and ordinary tests}
+See the \old{thirteenth/curvature.md}{curvature calculation}, the \old{seventeenth/cartier.md}{section bound}, and the \old{seventeenth/extended.md}{interpolation for $k<p^2$}. The independent uniform bound used for comparison on page 35 is the \old{cusp/cusp.pdf}{cusp paper}.
+
+\smh{The elliptic labels}
+The \old{branches/branches.pdf}{six-pole calculation} verifies the degree and geometric irreducibility at 41, as well as the Hasse tests. The \old{trace41/trace41.pdf}{calculation on three CM orders} fixes the simultaneous signs of the differential actions. For the original third bracket see \old{tenth/bridge.md}{the inverse-function identity} and \old{eleventh/modular.md}{the use of two elliptic curves}.
+\pg{44\quad Statement of contributions and scope}
+\cred
+
+\hd{Origin of the questions}
+Yuta Shibahara proposed using orthogonality to isolate individual coordinates and extracting a basis from those identities. He also proposed comparing this mechanism with Fourier expansions and quantum perturbation theory. The following four questions are due to him.
+\begin{itemize}
+ \item Does $L_3=1728$ reflect the elliptic invariant and complex multiplication?
+ \item Can the cubic $(x-1)(x-3)(x-4)$ be related to elliptic curves and the Ising mean-field self-consistency equation?
+ \item What causes the cubic difference $-6912$? Can one use both adjacent curves for $L_4,L_5$ and a modular construction at general depth?
+ \item Does the observation $m_{41}=2$ among recorded values otherwise equal to one have a connection with imaginary quadratic fields?
+\end{itemize}
+The scope of the last observation is its original data set. These are attributions of research ideas and questions. The calculations, proofs and reproducible implementations in this paper form part of the joint research by Shibahara and AI.
+
+\hd{What the calculation leaves open}
+The extra factor of 41 in a period has been derived from a regular differential and a residue. The same prime is isolated by two tests involving the CM labels. A geometric construction mapping the selected elliptic data to that regular differential is still missing.
+
+We have not resolved nonvanishing at every positive integer, proved infinitude of the primes with only the two structural residues, or established a relation among real periods from the motivic pairing. The Fourier states on page 19 are mathematical encodings. No spin experiment or direct diagonalization at the large indices has been performed.
+\end{document}

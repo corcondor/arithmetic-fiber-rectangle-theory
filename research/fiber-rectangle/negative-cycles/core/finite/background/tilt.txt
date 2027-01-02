@@ -1,0 +1,6 @@
+radius 9/10 cells 1200 relative error < 9/10 complement rate >= 167/20
+N times second moment < 195 and N times fourth moment < 27
+radius 21/25 cells 500 relative error < 19/20 complement rate >= 19
+radius 31/50 cells 500 relative error < 99/100 complement rate >= 49
+radius 4/25 cells 200 relative error < 99/100 complement rate >= 129
+normalized additive error < 7/4

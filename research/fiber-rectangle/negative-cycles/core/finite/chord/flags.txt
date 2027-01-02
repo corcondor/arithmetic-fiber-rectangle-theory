@@ -1,0 +1,19 @@
+N 4 through component weight 6 vanishings 12 nontrivial internal correction 0
+N 8 through component weight 6 vanishings 36 nontrivial internal correction 0
+N 16 through component weight 6 vanishings 120 nontrivial internal correction 0
+N 32 through component weight 6 vanishings 432 nontrivial internal correction 0
+N 64 through component weight 6 vanishings 1632 nontrivial internal correction 0
+N 128 through component weight 6 vanishings 6336 nontrivial internal correction 0
+N 256 through component weight 6 vanishings 24960 nontrivial internal correction 0
+N 3 through component weight 6 vanishings 12 nontrivial internal correction 0
+N 9 through component weight 6 vanishings 72 nontrivial internal correction 1
+N 27 through component weight 6 vanishings 540 nontrivial internal correction 1
+N 81 through component weight 6 vanishings 4536 nontrivial internal correction 0
+N 243 through component weight 6 vanishings 39852 nontrivial internal correction 1
+N 4 good oriented pairs 4 of 6
+N 8 good oriented pairs 16 of 30
+N 16 good oriented pairs 64 of 132
+N 32 good oriented pairs 256 of 552
+N 3 good oriented pairs 8 of 12
+N 9 good oriented pairs 72 of 132
+N 27 good oriented pairs 648 of 1260

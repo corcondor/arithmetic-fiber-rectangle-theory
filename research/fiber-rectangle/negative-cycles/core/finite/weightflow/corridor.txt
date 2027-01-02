@@ -1,0 +1,10 @@
+Opposite orientation, bounds and both square tests PASS -268955/5308416
+Positive orientation, formal Fourier transform to 160 sharp gap 3763/2592
+Direct m 5 zero target c* 559/99
+Direct m 6 zero target c* 1321/350
+Direct m 7 zero target c* -662286307/5508000
+Direct m 8 zero target c* -5618357/4200
+Direct m 9 zero target c* -419377216939/40896576
+Direct m 10 zero target c* -307414492169189/4680879840
+Outside the interval for every m=5..160. Smallest |c*|, depth: 1321/350 6
+PASS

@@ -1,0 +1,10 @@
+P 5675643656944469110429445280504416278447091638803472380415758703 cofactor bound 100000000000000000000000000000000000000000000000000000000
+shift 0 period 14400 primes 45 CRT assignments 4127824281600
+exact independent comparisons 8
+in window 86738 positive units in range 65904 after additional primes []
+shift 1 period 14400 primes 45 CRT assignments 4127824281600
+exact independent comparisons 8
+in window 87110 positive units in range 66076 after additional primes [(0, 1)]
+shift exceptional period 14400 primes 45 CRT assignments 4127824281600
+exact independent comparisons 8
+in window 72795 positive units in range 66205 after additional primes []

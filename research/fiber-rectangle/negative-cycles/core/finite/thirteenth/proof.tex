@@ -1,0 +1,253 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=186mm,paperheight=254mm,top=21mm,bottom=20mm,left=17mm,right=17mm,headheight=16pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,colorlinks=true]{hyperref}
+% Use local Japanese OTFs from https://github.com/notofonts/noto-cjk
+% when supplied alongside this file, or the installed families.
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{
+  \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf]
+  \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf]
+}{
+  \setmainfont{Noto Serif CJK JP}
+  \setsansfont{Noto Sans CJK JP}
+}
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 0.9pt
+\definecolor{ink}{HTML}{152D43}
+\definecolor{teal}{HTML}{006F72}
+\definecolor{rust}{HTML}{B24720}
+\definecolor{dim}{HTML}{445F73}
+\definecolor{pale}{HTML}{EBF5F4}
+\definecolor{grid}{HTML}{C5D4DC}
+\hypersetup{pdftitle={四つの係数差と反復括弧},urlcolor=teal,linkcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\linespread{1.18}
+\renewcommand{\arraystretch}{1.18}\raggedbottom
+\newcommand\partnamex{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{teal}{算術繊維長方形理論}\quad 第III部}
+\fancyhead[R]{\small\sffamily\textcolor{dim}{\partnamex}}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}図解ゼミ\quad / \quad 四つの係数差と反復括弧}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\pg}[2]{\clearpage\renewcommand\partnamex{#1}\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{ink}\fontsize{17}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}\large #1\par}\nopagebreak}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{\sffamily #1}}\endgroup\par}
+\newcounter{figx}
+\newcommand{\capx}[1]{\par\refstepcounter{figx}\begingroup\small\sffamily\textcolor{teal}{\bfseries 図\thefigx}\quad\textcolor{dim}{#1}\par\endgroup}
+\newenvironment{drawx}{\par\smallskip\begingroup\centering\begin{tikzpicture}[>=Stealth,font=\small]}{\end{tikzpicture}\par\endgroup}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/thirteenth/#1}{#2}}
+\begin{document}\color{ink}
+\thispagestyle{empty}
+{\small\sffamily\bfseries\color{teal}算術繊維長方形理論　／　第III部　証明ゼミ\hfill 2026.12.31}
+\par\vspace{4mm}
+{\sffamily\bfseries\color{ink}\fontsize{23}{32}\selectfont
+四つの係数差は同時に消えるか\par}
+{\sffamily\large 反復括弧、11 進根、正方格子のモジュラー形式}
+\par\smallskip
+{\small 柴原勇太（corcondor）原案・着想。柴原勇太と AI の共同研究。未査読。}\par
+{\footnotesize 本稿の $m_{41}=2$ に着目し、41 と虚二次体との関係を問うたのは柴原勇太である。\par}
+\sub{局所的な検査と、元の整数の違い}
+元の反復括弧 $G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ 単独に付随する
+整数 $L_m=L_{G_m}$ を調べる。別の括弧を加えていない。初項は
+$1,-36,1728,144000,\ldots$ である。目標は、すべての正の整数 $m$ で
+$L_m\ne0$ と証明することだ。
+
+素数 $p$ と剰余 $r$ を選び、補助級数から係数差 $\delta_j$ を作る。
+非零の差が早く現れると、ある等差数列全体から零点を除ける。
+ところが、何項調べても差が現れない組がある。
+\begin{drawx}
+\foreach \x in {1,...,4}{\node[text=dim] at (2*\x,0) {$\delta_{\x}$};}
+\node[text=dim] at (-.4,0) {$(p,r)$};
+\foreach \y/\p/\a/\b/\c/\d in {1/{(5,3)}/0/0/0/0,2/{(7,1)}/0/0/0/0,3/{(13,5)}/0/0/5/3,4/{(509,56)}/0/0/379/215}{
+\node at (-.4,-.81*\y) {$\p$};
+\foreach \x/\v in {1/\a,2/\b,3/\c,4/\d}{
+\def\bg{pale}\def\fg{ink}\ifnum\v>0\def\bg{teal}\def\fg{white}\fi
+\node[fill=\bg,text=\fg,minimum width=18mm,minimum height=7mm] at (2*\x,-.81*\y) {$\v$};}
+\ifnum\y<3\node[anchor=west,text=rust] at (9.1,-.81*\y) {すべて $0$};\else
+\node[anchor=west] at (9.1,-.81*\y) {初出は $3$};\fi}
+\end{drawx}
+\capx{上の二行は無限個の等式を有理関数で証明した。下の二行は有限体上の厳密計算。}
+\key{全素数・全剰余での主張は偽。上の二例でも $L_3=1728$ と $L_1=1$ は非零である。全次数の証明に必要な大素数での主張は未解決。}
+\sub{今回の到達点}
+$c$ の素因子を制限すれば、$c$ 自体の上限を外せる。さらに、もし整数零点があれば、24 個の異なる $32000$ 超の素数が必要になる。最後に $L_m$ をモジュラー形式の定数項として取り出す。
+
+{\small\src{README.md}{論証と再現コードの索引}\quad／\quad\src{../fourth/intervals.md}{整数の定義}\quad／\quad\src{../twelfth/README.md}{前稿の有限範囲}}
+
+\pg{01　反例の証明}{対数微分なら、差は無限に消える}
+$p\ge5$、$1\le r\le p-2$ とする。係数を $\mathbb F_p$ で計算し、
+$D=x\,d/dx$、$f(r)=2r^2(r+1)$、$\phi_r(t)=(f(r-t)-f(r))/t$ とおく。
+\[
+ \begin{aligned}
+ W&=x+W^2W'-2xW(WW')',\qquad W(0)=0,\quad K=W^3/x^2,\\
+ U&=K\{1+\phi_r(D+f(r)U)U\},\qquad
+ \delta_j=[x^{jp}]U-[x^j]U .
+ \end{aligned}
+\]
+$D+f(r)U$ の第 2 項は乗算作用素。$K$ は $x$ から始まるので、$U$ は一つ前までの係数から決まる。
+\sub{なぜ $p$ 倍の添字で同じ値が出るのか}
+$Y(0)=1$ なら $Y=\prod_{d\ge1}(1-x^d)^{a_d}$ と書ける。順に $d$ 次の係数を合わせ、$0\le a_d<p$ を選べばよい。よって
+\[
+ [x^n]\frac{DY}{Y}=-\sum_{d\mid n}d a_d .
+\]
+$n$ を $pn$ に替えて増える約数は、どれも $p$ の倍数だ。従って $f(r)U=DY/Y$ が示せれば、$f(r)\ne0$ より全差が消える。
+\sub{実際に $Y$ を構成する}
+$(p,r)=(5,3)$ では $x=t(1-t)^2$ とおく。$x'(0)=1$ なので逆に $t$ を $x$ の級数で書ける。次を代入してみる。
+\[
+ W=t(1-3t),\qquad Z=2(t-2)^2(t-1)^2(t^2-t+2).
+\]
+$\partial_x=(dx/dt)^{-1}\partial_t$ による有理関数の計算で、$W$ の式と
+$DZ=f(r-D)(KZ)$ が成り立つ。$Z(0)=1$ である。
+\[
+ Y=Z-\phi_r(D)(KZ)\quad\Longrightarrow\quad DY=f(r)KZ .
+\]
+$u=KZ/Y$ とおけば $Y^{-1}D(Yg)=(D+f(r)u)g$ だから、$Y$ の式を $Y$ で割ると $u=K\{1+\phi_r(D+f(r)u)u\}$。一意性より $u=U$ であり、証明が終わる。
+\key{$(7,1)$ でも同じ手順が使える。二組の有理式と分母を払った検算は
+\src{scan.md}{証明の第 1 節} と \src{horizontal.py}{多項式の検証コード} に収録した。}
+
+\pg{02　大素数への帰着}{零点があれば、どんな素数が必要か}
+仮に $L_m=0$ とする。\src{../twelfth/parity.md}{前稿の有限証明} より $m>10^{740}$。
+$r=1,\ldots,24$ の各々で、正の整数 $m-r$ の素因子を調べる。
+\sub{二次指標で大きな素因子を取り出す}
+例として $r=1$ では $\chi(x)=(\frac{x}{167})(\frac{x}{193})$ を使う。
+両素数で $m$ の候補は $0,-1$ だけである。各記号は $-1,-2$ で同符号で、積は $-1$。従って $\chi(m-1)=-1$ となる。
+
+一方、$m-1$ を割り得る $32000$ 以下の素数は $2,3,5,7,9043$ に限られ、すべてで $\chi=1$。よって $32000$ 超のある素数が奇数乗で現れ、そこで $\chi=-1$ となる。残る 23 行にも \src{upgrade.txt}{指標の積} がある。異なる二行に同じ大素数は使えない。両方の差を割れば $23$ 以下の正整数を割ってしまうからだ。
+\sub{なぜ四つまで調べるのか}
+選んだ $p=p_r$ は $p\nmid L_r$ も満たす。初めて $\delta_k\ne0$ となる $k\le4$ があれば、\src{../twelfth/anchors.md}{付値の公式} で $m=r+kpT$ に零点はない。従って $m-r$ が $1,\ldots,b$ の最小公倍数で割れれば、最初の $b$ 個はすべて消える。
+\begin{drawx}
+\foreach \y/\d/\n/\k in {0/1/24/1,1/2/12/2,2/6/4/3,3/12/2/4}{
+\node[anchor=east] at (-.25,-.77*\y) {$\d\mid m-r$};
+\foreach \j in {1,...,24}{
+\pgfmathtruncatemacro{\v}{mod(\j-1,\d)}
+\def\c{grid}\ifnum\v=0\def\c{teal}\fi
+\fill[\c] (.39*\j-.39,-.77*\y-.22) rectangle ++(.33,.44);}
+\node[anchor=west] at (9.5,-.77*\y) {$\n$ 個};}
+\end{drawx}
+\capx{$m\equiv1\pmod{12}$ の例。左から $r=1,\ldots,24$。剰余が動いても個数は同じ。}
+\key{各 $b=1,\ldots,12$ で $r=b,b+12$ の片方だけでも、指定した指標を持つ $p>32000$ で四差の同時消滅を排除できれば、全次数が従う。この十分条件はまだ証明できていない。}
+
+\pg{03　有限体上の計算}{最初に非零になる位置を測る}
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+対象 & 組数 & 第 1 & 第 2 & 第 3 \\
+\midrule
+$5\le p\le10000$、全対象剰余 &5,733,937&5,732,712&1,221&2\\
+$10000<p\le32000$、$1\le r\le24$ &52,872&52,869&3&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+上段の残り 2 組が 2 頁の反例。下段で $\delta_1=0$ となるのは次の 3 組だけで、$\delta_2$ は別の漸化式でも一致した。
+\[
+\begin{array}{c|rrr}
+(p,r)&(11423,15)&(19543,15)&(26489,20)\\ \hline
+\delta_2&4760&13614&8183
+\end{array}
+\]
+\sub{一つの素数については必ず判定できる}
+$k$ を最初の非零の位置とし、全部消える場合は $k=\infty$ と決める。
+\src{curvature.md}{微分方程式からの証明} で、次の二択を得た。
+\[
+ \boxed{\quad k\le\left\lfloor\frac{5(p+2)(p+3)-6}{12}\right\rfloor
+ \qquad\text{または}\qquad k=\infty .\quad}
+\]
+要点は、$W$ の軌道に沿って 3 行 3 列の接続を作り、その $p$ 曲率 $\Psi_r$ の行列式を調べることだ。ここで $s$ は軌道の局所変数で、$x=s^2+O(s^4)$。有限の $k$ について
+\[
+ \det\Psi_r=4f(r)\delta_k\,s^{(2k+1)p}+O(s^{(2k+3)p}).
+\]
+行列式の位数が $11p$ 以上となる条件が、四差の同時消滅に一致する。さらに軌道を決める二式と行列式を重み付き多項式に変え、有限の交点重複度を上から抑えると上の二択が従う。
+\sub{零点の個数にも制約がつく}
+下段の 3 組には \src{slopes.md}{補間多項式の最高次係数の公式} が適用でき、$m\equiv r\pmod p$ の全体で整数零点は各々高々 1 個となる。存在は未確定。
+\key{上の判定上限は $p$ とともに増える。全素数に共通な定数 $4$ への置き換えは正当化されていない。}
+
+\pg{04　大きさによらない証明}{素因子の指数を自由にする}
+$B$ 以下の素数だけからなる正の整数を $B$ 平滑数と呼ぶ。$1$ も含める。次の二つでは $h\ge1$ とし、$c$ の大きさにも各素因子の指数にも制限を設けない。
+\[
+ \boxed{\begin{aligned}
+ c\text{ が }2609\text{ 平滑数}\quad&\Longrightarrow\quad L_{c11^h}\ne0,\\
+ c\text{ が }1129\text{ 平滑数}\quad&\Longrightarrow\quad L_{c11^h-1}\ne0 .
+ \end{aligned}}
+\]
+例えば $c=2^A3^B5^C7^D$ で指数は任意の非負整数でよい。前稿の $c\le10^{56}$ という範囲には、大きな素因子を持つ数も含まれる。両方の結果を併用できる。
+\sub{積を、指数の連立一次方程式に変える}
+$y=m$ または $m+1$ を $\prod p^{v_p}$ と書く。補助素数 $q$ と $d\mid q-1$ を選び、$g$ を位数 $d$ の元とする。
+\[
+ a^{(q-1)/d}=g^{\chi_{q,d}(a)}\pmod q,\qquad
+ \chi_{q,d}(y)=\sum_p v_p\chi_{q,d}(p)\pmod d .
+\]
+零点に許される剰余を調べ、右辺が一定値をとる行を残す。$y=m$ では $-1$ の列を加えた二次指標の行列が偶数で階数 $380$、奇数で $379$ と列数に等しい。最後の成分が $-1$ の核ベクトルは存在しない。
+\sub{$y=m+1$ では完全べきが強制される}
+\begin{drawx}
+\foreach \x/\n in {0/1,1/2,2/4,3/12,4/60}{
+\node[fill=pale,minimum width=19mm,minimum height=9mm] at (2.9*\x,0) {$\n$ 乗};}
+\foreach \i/\d in {0/2,1/4,2/3,3/5}{
+\draw[->,teal,thick] (2.9*\i+.98,0)--++(.93,0);
+\node[teal] at (2.9*\i+1.45,.68) {$d=\d$};}
+\end{drawx}
+\capx{行列が各段階で列数と同じ階数を持つ。法 $4$ では法 $2$ の可逆小行列を使う。}
+真の付値を $H=\nu_{11}(y)$ とすると、$60$ 乗なら $H\equiv0\pmod{20}$ で $y/11^H\equiv1\pmod{11}$。しかし \src{../twelfth/minus.txt}{11 進の表} はこの場合に $9$ だけを許す。矛盾である。
+\par{\small\src{powers.md}{証明と全行列の規模}\quad／\quad\src{powers.py}{行列の生成と消去}\quad／\quad\src{powers.txt}{すべての階数}}
+
+\pg{05　例外の枝}{11 進根の先に必要な素因子}
+$11\nmid m(m+1)$ の範囲で整数零点の可能性が残るのは、\src{../eleventh/exception.md}{一つの枝} に限られる。唯一の 11 進根を $\alpha$ とすると、
+\[
+ m=17+22t,\quad t\ge0,\qquad
+ \nu_{11}(L_m)=\nu_{11}((m-1)!)-t-\nu_{11}(t!)+\nu_{11}(t-\alpha).
+\]
+従ってこの枝に零点がある条件は $\alpha\in\mathbb Z_{\ge0}$。11 進展開がいつか全て $0$ で続くことと同値である。通常の負の整数まで含める場合には、やがて全ての桁が $10$ になる可能性も検討する必要がある。
+\sub{512 桁から何を証明できるか}
+$u_b$ を $\alpha$ の法 $11^b$ での最小非負剰余と定める。$b=0$ から $512$ までの 513 個の値のうち、異なる値は 469 個である。
+\begin{center}
+\begin{tabular}{r@{\qquad}r@{\qquad}r}
+\toprule
+桁数 $b$ & $u_b$ & $17+22u_b$\\\midrule
+0&0&17\\
+1&3&83\\
+2&47&1,051\\
+4&7,186&158,109\\
+8&73,080,417&1,607,769,191\\\bottomrule
+\end{tabular}
+\end{center}
+仮に $\alpha$ が非負整数なら、前稿より $17+22\alpha>10^{819}$。従って上の 513 個の差 $\alpha-u_b$ はすべて正になる。
+\key{各差には $1100$ 超の素数が奇数乗で含まれる。連続 11 桁の中では、異なる打ち切り値に対して互いに異なる素数を選べる。}
+各 $u_b$ で $a=17+22u_b$ とする。$m-a$ の素因子の指数に関する二次指標の連立方程式を立てると、小さい素数と次の 10 桁までの差に現れる素数だけでは矛盾する。これを \src{powers.md}{469 個すべてで確認} した。
+\sub{非整数性までの距離}
+途中までの差が大きい素因子を持っても、さらに先で展開が終わることは論理的にはあり得る。全桁での議論が必要だ。別の十分条件は、3 頁の $r=1$ の指標で指定した素数について $\delta_1=\delta_2=0$ を一様に排除することだ。
+
+\pg{06　モジュラー形式}{正方格子で元の整数を取り出す}
+ここでは $r\ge5$ を括弧の添字に戻す。$q=e^{2\pi\mathrm i\tau}$、$\Theta=q\,d/dq$ とし、$E_4,E_6$ は定数項 1 のアイゼンシュタイン級数とする。
+\sub{三つの値のうち、一つを残す}
+$X=1728/j$ に対して $X=t(4t-3)^2$ の三根を重複度込みで $t_i$ とする。
+\src{trace.md}{中心をそろえた削除多項式} から $B_r$ と整数 $K$ を作り、
+\[
+ \Psi_r(X)=\frac13\sum_{i=1}^3(4t_i-1)B_r(t_i),\qquad
+ F_r=E_4^{K+1}\Psi_r(1728/j)
+\]
+とおく。ここでの $\Psi_r$ は多項式で、4 頁の曲率とは別の記号である。
+\begin{drawx}
+\foreach \x/\v/\w/\c in {0/1/1/teal,1/{1/4}/0/dim,2/{1/4}/0/dim}{
+\node[fill=pale,minimum width=33mm,minimum height=9mm,text=\c] at (4.4*\x,0) {$t=\v$};
+\node[text=\c] at (4.4*\x,-.85) {重み $\w$};}
+\end{drawx}
+\capx{$j(\mathrm i)=1728$ では二重根の重みが消える。$\Psi_r(1)=B_r(1)=L_r$。}
+$F_r$ はレベル 1 の正則モジュラー形式で、$1-X=E_6^2/E_4^3$ より
+\[
+ L_r=0\quad\Longleftrightarrow\quad E_6^2\mid F_r .
+\]
+\sub{重さ 2 の有理型形式による別の読み方}
+$d=\lfloor(K+1)/3\rfloor$、$R_r(J)=(J/1728)^d\Psi_r(1728/J)$ とする。
+\[
+ V=E_4^2/E_6,\qquad H_r=V R_r(j)=L_rV-\Theta A_r(j),
+\]
+ただし $A'_r(J)=(R_r(J)-R_r(1728))/(J-1728)$。微分項の定数項は消える。従って $[q^0]H_r=L_r$ であり、モジュラー曲線上の $j=1728$ で $H_r\,dq/q$ の留数は $-L_r$ である。
+\key{$[q^{1331}]H_{17}\equiv11$、$[q^{1331}]V\equiv16\pmod{121}$。
+\src{trace.md}{付値評価} より $L_{17}\equiv11/16\equiv99$。正規化した定数項は法 11 で 7、既知の傾きは 5 なので $\alpha\equiv3$。}
+{\small\src{cmroot.py}{フーリエ係数の検算}\quad／\quad\src{trace.md}{実数・全素数での極限とヘッケ作用素}\quad／\quad\src{reproduce.sh}{再現手順}}
+
+\end{document}

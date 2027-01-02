@@ -1,0 +1,12 @@
+Length 15 proper triple contacts {3: 240, 2: 384} / 8 = 78
+q 16 first difference at 7 value -24576
+q 32 first difference at 9 value 368640
+q 64 first difference at 10 value -188743680
+q 32 0x33acff94 0x655bcbba spectrum [(-10, 1), (-6, 6), (-2, 7), (2, 8), (6, 7), (10, 2), (14, 1)]
+I values 14097055744 13090422784 difference at 15 -39258685440
+Direct cycle DP, all pairs at q=4,8: 8156 OK
+k 2 q 16 first difference 7 value -24576
+k 3 q 128 first difference 10 value 251658240
+k 4 q 1024 first difference 13 value -8117488189440
+k 5 q 8192 first difference 16 value 598486169231032320
+Direct matching checks of sparse coefficients OK

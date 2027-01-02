@@ -1,0 +1,200 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Transverse fields and cycle signs}
+\newcommand{\longtitle}{Recovering exceptional signings from a transverse field}
+\hypersetup{pdftitle={Recovering exceptional signings from a transverse field},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\begin{document}
+\intro{One edge is one spin. Penalize signings in which the Hamilton cycles disagree and add a transverse field that flips one edge at a time. Two eigenvalue series determine the numbers of signings with all tours positive or all tours negative, at every negative-edge count. On hosts with only the trivial monochromatic signings, a different splitting gives the minimum number of edges to delete to make the host bipartite, and its leading coefficient counts maximum cuts.}
+
+\hd{1. From the question to a degenerate eigenspace}
+Let $G$ be a simple graph with $m$ edges. Choose a nonempty family $\A$ of simple cycles, such as all its Hamilton cycles, and fix $C_0\in\A$. Work over $\F$ for edge sets. Put
+\[
+ W=\operatorname{span}\{C+C_0:C\in\A\},\quad a=\dim W,\quad K=W^\perp.
+\]
+A signing $x$ has precisely its edges in $x$ negative. Its sign on $C$ is $(-1)^{x\cdot C}$. All these signs are equal exactly when $x\in K$. Thus the projector $\Pi_K$ onto the corresponding computational basis vectors has rank $2^{m-a}$. With $D_1,\ldots,D_a$ any basis of $W$, $Z_D$ the product of Pauli $Z$ on $D$, and $X_e$ the flip at edge $e$,
+\[
+ \Pi_K=\prod_{i=1}^a \frac{I+Z_{D_i}}2,\qquad
+ H(g)=I-\Pi_K-g\sum_e X_e .                                   \tag{1}
+\]
+The unperturbed energy is zero for satisfying all checks and one for violating any of them. In Section 4 we also treat the number of violated checks. Implementing the projector may require nonlocal interactions. We use this as an exact finite-dimensional model.
+
+Translation $X_c\ket x=\ket{x+c}$ for $c\in K$ commutes with $H(g)$. In the sector of character $\eta_y(c)=(-1)^{y\cdot c}$ there is one unperturbed zero state,
+\[
+                 |K|^{-1/2}\sum_{c\in K}\eta_y(c)\ket c .
+\]
+Two labels $y$ give the same sector precisely when they differ by a member of $W$. Let $E_y(g)$ denote the simple eigenvalue branch in that sector with $E_y(0)=0$. It is analytic near zero. The choice of sectors resolves the degeneracy before perturbation theory is used.
+
+\hd{2. Recovering integers from energy coefficients}
+For all edge sets $S$, extend the notation $\eta_y(S)=(-1)^{y\cdot S}$. For $0\le i\le m$ define the signed counts $A_i(y)=\sum_{c\in K:\,|c|=i}\eta_y(c)$. Write $A_i^+,A_i^-$ for the numbers of $i$-negative-edge signings on which all members of $\A$ are respectively positive or negative.
+
+\begin{theorem}\label{inverse}
+For $1\le k\le m$, the coefficients of $E_y$ through degree $k$ and the list $A_1(y),\ldots,A_k(y)$ determine one another. In particular
+\[
+ A_i^\pm=\tfrac12\big(A_i(0)\pm A_i(C_0)\big).
+\]
+If no all-negative signing of the family exists, the two branches are identical. Otherwise let $d$ be its smallest required number of negative edges. Then
+\[
+ \boxed{E_{C_0}(g)-E_0(g)=2d!\,A_d^-g^d+O(g^{d+1}).}
+\]
+\end{theorem}
+\begin{proof}
+In the Walsh basis the sector consists of labels $z\in y+W$. The field $\sum_e X_e$ is diagonal there with entries $m-2|z|$. The restriction of $\Pi_K$ is the rank-one projector onto a uniform vector. These facts follow by taking the inner product with the character $2^{-m/2}\sum_x(-1)^{z\cdot x}\ket x$ and using the Kronecker delta. The eigenvector equation for a rank-one perturbation, averaged over these labels and normalized to mean one, gives
+\[
+ 1=\E_{z\in y+W}\frac{1}{1-E_y(g)-g(m-2|z|)}
+   =\sum_{j\ge0}\frac{g^j M_j(y)}{(1-E_y(g))^{j+1}},
+ \qquad M_j(y)=\E_{z\in y+W}(m-2|z|)^j.                         \tag{2}
+\]
+At order $k\ge1$ the only new terms are $[g^k]E_y$ and $M_k$, each with coefficient one.
+
+Let $c_{j,i}$ count ordered words of $j$ flips having a specified odd-occurrence set of size $i$. Start with $c_{0,0}=1$, all other entries zero at time zero, and use
+\[
+ c_{j+1,i}=i c_{j,i-1}+(m-i)c_{j,i+1}
+\]
+with out-of-range terms zero. The last flip either removed or added an element of the specified set when read backwards. Expand $m-2|z|=\sum_e(-1)^{z_e}$. Orthogonality on $y+W$ kills exactly the words whose odd-occurrence set lies outside $K$. Consequently
+\[
+ M_j(y)=\sum_{i=0}^{\min(j,m)} c_{j,i} A_i(y),
+ \qquad c_{i,i}=i! .                                             \tag{3}
+\]
+This second triangular system proves invertibility. The first difference between $A_i(0)$ and $A_i(C_0)$ occurs at $i=d$ and equals $2A_d^-$. The sign from (2) and the diagonal of (3) give the displayed splitting. If there is no such difference, $C_0\in K^\perp=W$ and the sectors coincide.
+\end{proof}
+
+Equivalently, $\sum_j M_j(y)t^j/j!=(\cosh t)^m\sum_i A_i(y)(\tanh t)^i$. One obtains this formula by expanding the exponential one coordinate at a time. For a common independent probability $p$ of a negative edge the exact answer for either common sign is
+\[
+                 \Prb(\text{all signs }\pm)
+                  =\sum_i A_i^\pm p^i(1-p)^{m-i}.
+\]
+Thus one branch suffices for the total probability of a common sign at every bias. Two suffice to split it by sign. The case of unequal biases can be handled by retaining separate variables for the edge flips.
+
+\smh{Mixed coefficients.}
+Replace $gX_e$ by $g_e X_e$ throughout (1). If $S$ is a nonempty edge set, the coefficient of $\prod_{e\in S}g_e$ in the corresponding moment of degree $|S|$ is
+$|S|!\,\eta_y(S)\ind_{\{S\in K\}}$.
+For a minimal nonempty member of $K$ under inclusion, the coefficient in $E_y$ itself is its negative. Indeed no proper nonempty subset survives, so all lower products in (2) vanish for this squarefree monomial. More generally, for arbitrary $S$, lower terms can be subtracted recursively. This is an explicit instance of extracting a single arithmetic coefficient by orthogonality.
+
+\hd{3. Switch-invariant sectors and maximum cuts}
+Write $\Z$ for the binary cycle space, $r=\dim\Z$ and $B=\Z^\perp$ for the cut space. Then $B\subset K$. A sector is invariant under all vertex switches precisely when $y\in\Z$. Hence there are $2^{r-a}$ such sectors, the number of monochromatic switching classes with vertex names retained.
+
+\begin{cor}\label{cut}
+Suppose $G$ is nonbipartite, all cycles in $\A$ have one parity of length, and the only signings in $K$ are balanced and antibalanced. Put $\tau=m-\operatorname{MaxCut}(G)$, and let $b$ count the distinct maximum cuts as edge sets. For any odd cycle $Y$,
+\[
+               E_Y(g)-E_0(g)=2\tau!\,b\,g^\tau+O(g^{\tau+1}).
+\]
+\end{cor}
+\begin{proof}
+The hypotheses say that $K=B+\langle\ind\rangle$. Every odd cycle annihilates $B$ in the binary pairing and takes value one on the all-ones vector. Thus the negative character values in $K$ occur exactly on the complements of cuts. The least weight of a complement is $\tau$ and it occurs $b$ times. Apply (2)--(3) with $y=Y$. Deleting the complement of a maximum cut makes $G$ bipartite, and any bipartite subgraph lies in a cut. Thus $\tau$ also equals the minimum number of edge deletions needed for bipartiteness.
+\end{proof}
+
+For even Hamiltonian length it is essential here to use an \emph{odd} cycle as the sector label. A Hamilton cycle itself can have trivial character on all of $K$. For a complete graph $K_n$, $n\ge4$, the hypothesis holds at every length by the square argument in the companion note on hosts. A cut with sides $u,n-u$ has size $u(n-u)$, giving
+\[
+ \tau=\binom n2-\lfloor n^2/4\rfloor,\qquad
+ b=\frac{\binom n{\lfloor n/2\rfloor}}{1+\ind_{\{n\ \mathrm{even}\}}}.
+\]
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Host & First order $\tau$ & Maximum cuts & Leading coefficient & All tours negative possible\\\midrule
+$K_4$ & 2 & 3 & 12 & no\\
+$K_5$ & 4 & 10 & 480 & yes\\
+$K_6$ & 6 & 10 & 14,400 & no\\
+$K_7$ & 9 & 35 & 25,401,600 & yes\\\bottomrule
+\end{tabular}
+\end{center}
+
+\smh{A prism has more sectors.}
+In the triangular prism each spanning cycle omits one of the three matching links and two triangle edges. The three omitted sets are disjoint triples partitioning the nine edges. Each tour is the union of two triples. Thus a signing is exceptional when all three triple parities agree, and all three tours are then positive. The ordinary enumerator is
+\[
+ \sum_i A_i(0)t^i=(1+3t^2)^3+(3t+t^3)^3.
+\]
+There are four switch-invariant sectors, represented by zero, the two triangular faces and their sum. In fact the two triangle evaluations on $K$ can be chosen independently by flipping, in one omitted triple, its link together with either of its two face edges. In each nonzero sector, six of the nine weight-two exceptional signings have a negative character value. No weight-one signing is exceptional. All three splittings therefore start with $24g^2$.
+
+\hd{4. The order of splitting for a general penalty}
+The factorial in the coefficient depends on the choice of the unperturbed energies. The first order of splitting is more robust. Let $D$ be the matrix with rows $D_i$ and $v_e$ its edge columns. Let $V$ be any real function of the vector of check outcomes $Dx$, zero at zero and strictly positive elsewhere. Take
+\[
+              H_V(g)\ket x=V(Dx)\ket x-g\sum_e\ket{x+e}.
+\]
+For example $V(s)=|s|$ counts violated checks. Let $E^V_y$ be the corresponding sector branch.
+
+\begin{prop}\label{general}
+Suppose $y\notin W$ and let $d=\min\{|c|:c\in K,\ y\cdot c=1\}$. For any such penalty the first term of $E^V_y-E^V_0$ is $L_y g^d$, where
+\[
+ L_y=2\!\!\sum_{\substack{c\in K,\ |c|=d\\ y\cdot c=1}}
+ \ \sum_{\pi\text{ an ordering of }c}
+ \ \prod_{j=1}^{d-1}\frac{1}{V(v_{\pi_1}+\cdots+v_{\pi_j})}>0 .
+\]
+\end{prop}
+\begin{proof}
+In sector $y$ take basis vectors $|K|^{-1/2}\sum_{Dx=s}(-1)^{y\cdot x}\ket x$. The diagonal is $V(s)$. Each edge flip moves $s$ to $s+v_e$ with sign $(-1)^{y_e}$ in the operator $A_y=\sum_e X_e$ restricted to this sector. Let $Q$ omit the basis vector $s=0$. Eliminating that complement in the eigenvector equation gives
+\[
+ E=-g(A_y)_{00}
+   -g^2 (A_y)_{0Q}(V_Q-g(A_y)_{QQ}-E I)^{-1}(A_y)_{Q0}.
+\]
+The expansion is a sum over returns to zero with no earlier return, including the direct one-step term. Each path of length $j$ contributes a minus sign, a factor $g^j$, the character of its odd-occurrence set, and one factor $1/(V(s)-E)$ per interior visit. All denominators are regular at zero. At every degree, dependence through $E$ uses only earlier coefficients.
+
+A path with negative character must have length at least $d$. At length $d$ it uses each edge of a minimizing $c$ exactly once. Every order works, since a proper nonempty prefix of check sum zero would split $c$ into two smaller elements of $K$, one with negative character. This contradicts minimality. All shorter contributions cancel by induction on degree. At degree $d$ each listed path contributes twice its positive denominator product to the difference. This proves the formula, including $d=1$ with empty product.
+\end{proof}
+
+Taking $V(s)=1$ off zero recovers Theorem~\ref{inverse}. Thus the order in Corollary~\ref{cut} persists with the penalty counting violated checks. The coefficient need not count cuts with equal weight for that penalty.
+
+\hd{5. Validation and interpretation}
+The companion script \file{field.py} uses the 14 graphs in \file{examples.json}. It obtains eigenvalue coefficients by solving the eigenvector recurrence on the Walsh side, reconstructs all signed counts by (2)--(3), and compares with direct enumeration of $K$. For small ranks it also solves the recurrence in the check-outcome basis. The 49 occurring graph-length pairs give 157 additional sector tests, 31 comparisons with explicit cut enumeration and 83 checks of Proposition~\ref{general} for the number-of-violations penalty. Repeated character labels modulo $W$ need not label distinct sectors. See \file{field.txt}.
+
+The index set of the Hilbert space here is the set of edge signings. In the return experiment of the companion note, the index set is a family of cycles. These models give different observables. Determining many exact series coefficients can itself require substantial work. No computational speedup or device result is assumed.
+
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://www.cs.umd.edu/~amchilds/teaching/w13/l02.pdf}{A. Childs, Lecture 2, Abelian quantum Fourier transform.}
+\reference{https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/a0889c5ca8a479c3e56c544d646fb770_MIT8_06S18ch1.pdf}{MIT 8.06, Quantum Physics III, Chapter 1, perturbation theory.}
+\reference{https://sites.math.rutgers.edu/~zeilberg/akherim/RHcoding.pdf\#page=176}{R. Hill, A First Course in Coding Theory, Chapter 13, weight enumerators.}
+{\small Yuta Shibahara suggested exploring the arithmetic correspondence with quantum mechanics and perturbation theory, and applying cycle-sign orthogonality to Conjecture 6.1. The operator choice, subsequent arguments and checks were developed with AI assistance. This is a discussion draft with no claim of priority.}
+
+\end{document}

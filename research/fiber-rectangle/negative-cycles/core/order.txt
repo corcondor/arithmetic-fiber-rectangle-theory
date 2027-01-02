@@ -1,0 +1,6 @@
+sites graphs orders connected constant_potential connected_constant
+2 2 4 1 2 1
+3 8 48 4 5 1
+4 64 1536 38 15 1
+5 1024 122880 728 52 1
+wedge, cut, pair derivative and Jensen checks passed

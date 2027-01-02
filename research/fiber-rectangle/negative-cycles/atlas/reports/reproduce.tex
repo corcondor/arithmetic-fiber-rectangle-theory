@@ -1,0 +1,706 @@
+\pg{VI　再現と出典}{38　どこまでを検算できるか}{reproduce}
+\strong{用意するもの}\quad 同梱の圧縮ファイルを一つのフォルダーに展開する。以下の短い照合には Python 3.10 以上の標準ライブラリで足りる。検査式を無効にするオプションは付けない。作成時の環境は Windows、Python 3.12.10、GNU C++ 10.3.0 である。
+
+\subh{最短の確認}
+展開先の直下から次の順に実行できる。行頭の記号やファイルへの書き出しは不要である。
+\begin{flushleft}\small\ttfamily
+python -B src/recheck.py\\
+python -B src/verify\_witnesses.py\\
+python -B src/central.py 166 167 -{}-show
+\end{flushleft}
+一行目は配布ファイルの SHA-256、凸包の例外表、完全二部グラフの類数、長さの選択を変えた90件、比較図の数値を点検する。最後に \file{certificate.py} を呼び、完全グラフの置換による固定点数、13頂点の区間分割、重複数、集計表の相互整合性を確かめる。元ファイルを編集した後でも \file{--tables} を指定すれば、内容の照合だけを実行できる。
+
+二行目は \file{results/witnesses.json} の最初の二組を使う。12頂点の5例と13頂点の4例について、誘導部分グラフの行列のべきから全長を再計算し、負三角形の分布で互いを区別する。\file{--all} では合計34例を検算する。添字は0から始まり、列挙した辺だけを負とする。
+
+三行目では166列と167列の頂点と面が得られる。ある列数で実現する全ベクトルは、例えば \file{python src/k4.py 8 --vectors} で出力する。実現点を全部並べる方が計算量が大きい。
+
+\panel{\strong{確認できる主張の違い}\quad 具体例だけで $M_{12}\ge5,\ M_{13}\ge4$ は確認できる。大きな多重度が他にないという主張は第9〜10.1節の列挙に依存する。集計の照合だけでは探索の漏れを排除できない。凸包でも、例外表や大きな $n$ の実例の照合は全範囲の証明とは役割が異なる。}
+
+\subh{数値の扱い}
+長さ別のベクトル、支持面、同型性の判定は整数で扱った。図の割合と経過時間の表示は丸めてある。表やプログラムの説明で \file{src/}、\file{results/} を省略することがある。再実行では空の作業フォルダーを別に用意し、配布した結果と区別する。
+
+\pg{VI　再現と出典}{39　完全二部グラフの再現手順}{reprok}
+\subh{有限・無限の範囲を分けて調べる}
+展開先の直下に新しい作業フォルダーを作り、その中で実行する。GNU C++17 を使い、\file{assert} を有効にする。以下の四本では符号付き整数の加減乗算のあふれを検出する \file{-ftrapv} を加えた。例えば
+\begin{flushleft}\small\ttfamily
+g++ -std=c++17 -O3 -ftrapv ../src/universal.cpp -o universal
+\end{flushleft}
+である。Windows では出力を \file{universal.exe} とし、必要ならリンカに \file{-Wl,--stack,33554432} を渡す。再帰のためにスタックの上限を32 MiBにして動作を確認した。同様に \file{hull_oracle}、\file{bip_counts}、\file{split4} を同名のソースから作る。
+\begin{flushleft}\small\ttfamily
+python ../src/check\_k4.py\\
+python ../src/cone\_certificate.py\\
+python ../src/curves.py\\
+python ../src/families.py -{}-range 4 27 -{}-brute\\
+python ../src/families.py -{}-range 4 255 -{}-verify\\
+python ../src/central.py -{}-range 4 255\\
+./universal 256
+\end{flushleft}
+\file{families_checked.txt} の4〜255列は複数回の出力を昇順につないだ。下側の面は延べ8,785枚、調べた箱は404,203,295個である。中央点への縮約は \file{central.txt} で別に確認した。256以上は第6.16〜6.21節の議論と \file{universal.txt} の11区分、合計1,255,401節点を用いる。末尾の秒数は検証に使わない。各行の先頭が \file{PASS} であることを確かめる。
+
+\strong{別の方法による比較}\quad \file{fast_hull.py} は支持面ごとに反例を探し、必要な点を補う。4〜27列では \file{--range 4 27 --python --brute} を付ければ、任意精度整数による \file{plane_check.py} と列型の直接列挙の両方を使える。129〜512列でも \file{--range 129 512 --verbose} とオーバーフロー検査付きの実行ファイルで384件を照合した。4096列の例は頂点468個、面932枚である。
+
+\subh{ベクトル数と衝突の内訳}
+\file{bip_counts} と \file{split4} の標準出力をそれぞれ同名の \file{.txt} に保存する。後者には5から40までの全整数と44、45、48、49、56、57、60、61を順に渡す。検算の \file{bipartite.py} は同梱表を読み、元の行作用から独立に類数を数える。両岸を交換できる正方形の場合は別に扱う。\file{split_geometry.py} は第28.4g〜28.4o節の式を整数で試す。\file{bip_counts --project}、\file{split4 --norm}（同じ列数のリストを続ける）、\file{near_energy} は順に第28.4z.2節の三つの検算に対応する。最後のものは128ビット整数を使う。
+
+\pg{VI　再現と出典}{40　完全グラフの全列挙をやり直す}{reprocensus}
+\subh{第7〜11節、第25.1節}
+同じ作業フォルダーに各実行ファイルを作る。コンパイラの例を示す。高速化のため \file{-march=native} を用いた。AVX2 のない場合にも行の判定には通常の整数演算の実装がある。
+\begin{flushleft}\small\ttfamily
+g++ -std=c++17 -O3 -fopenmp ../src/census.cpp -o census
+\end{flushleft}
+\file{.hpp} ファイルは \file{src/} 内に置いたままにする。次の実行順で、途中の \file{s11.bin} を同じコンパイラと親の順序で共有する。13頂点の本計算は数時間以上かかり得る。標準出力と診断用の標準エラー出力を分ける。
+\begin{flushleft}\small\ttfamily
+./census \textgreater{} census\_7\_11.txt\\
+./parents\\
+./twelve 4 0 110 \textgreater{} census\_12.txt\\
+./audit12 4 \textgreater{} audit\_12.txt\\
+./check\_rows \textgreater{} rowcheck.txt\\
+./prefix 4 \textgreater{} prefix.txt\\
+python ../src/sweep13.py -{}-threads 4
+\end{flushleft}
+最後の行には \file{profile13} と \file{census13} が必要である。既定の \file{--divisor 1} で全件を処理する。15区間の右端は $124,128,130,132,133,\ldots,143$ である。各 \file{record13_L_H.txt} を $L$ の数値の順に空行一つで区切って \file{records13.txt} とする。途中の二進ファイルを別のビルドと混ぜない。記録の順序や識別用の値そのものより、同一ビルドの各段の整合性と最終度数を比較する。
+
+\subh{保存した衝突の独立な全件照合}
+\file{audit_collisions.cpp} は上の列挙コードに依存しない。配布したデータに対して、直ちに次の二行を実行できる。
+\begin{flushleft}\small\ttfamily
+./audit\_collisions 12 ../results/collisions\_12\_0\_110.txt 4\\
+./audit\_collisions 13 ../results/collisions\_13\_0\_143.txt 4
+\end{flushleft}
+再列挙した出力を調べる場合は \file{../results/} を外す。個々の代表から閉路数を再計算し、同じベクトルの全ての組で非同型性を検査する。全符号反転で復元できる相手を含める前の保存件数は、12頂点で46,889、13頂点で488,492である。
+
+\pg{VI　再現と出典}{41　その他の検算と記録の読み方}{reproother}
+\strong{最大多重度}\quad \file{cover.py} と \file{moments.py} は負辺の頂点被覆が小さい場合の式を調べる。前者は単純閉路を直接数え、後者は分散に基づく下界を評価する。刻みの改善には第15.7節の \file{tail_steps.py} を使う。第26.14〜27節の検算は \file{flat.py} にある。\file{decouple.py}、\file{cumulants.py}、\file{marked.py} は第17〜26節で使う和の恒等式や貼り合わせの小さい例を調べる。実験の一致だけで高次モーメントの一様評価を導くことはできない。
+
+\strong{部品の構成}\quad \file{modules.cpp} は13頂点の特定の部分族を探索する。出力は \file{module13.txt} である。部分族内の多重度と全符号付けでの最大多重度を区別する。\file{chain.cpp} は道に葉を加えた構成で二段階の読み戻しを確かめる。\file{colored.cpp} と \file{ports.py} は外部との接続のしかたを二色で指定した場合を扱う。
+
+\strong{次元を変える場合}\quad \file{dimension_one.py}、\file{dimension_two.py}、\file{dimension_lift.py} は具体例を数える。\file{two_lengths.py} と \file{fixed_dimension.py} は NetworkX 3.5 を使用した。後者では7頂点以下の小グラフ集を使い、根の選び方12,992件を調べた。同じ環境で \file{orbit.py} は971グラフの群作用と射影を、\file{scale.py} は112例の62,088閉路を検算した。\file{three_lengths.py} と \file{matched_three.py} は第28.51〜28.61節の三種類の構成を調べる。\file{matched_two.py} で第28.73節の六例を全列挙できる。\file{--quick} は保存した分布を照合する。
+
+\strong{長方形}\quad \file{orbits.cpp}、\file{walsh_direct.cpp}、\file{star.cpp} は引数なしで実行して同名の \file{.txt} に出力する。前者は零和集合、次は直接列挙による閉路数の差、最後は特別な一頂点を通る項の検算である。配布した表を利用するには、前頁と同じ作業フォルダーから
+\begin{flushleft}\small\ttfamily
+python ../src/rectangles.py ../results/walsh\_direct.txt\\
+python ../src/matchings.py\\
+python ../src/walsh15.py\\
+python ../src/star\_verify.py
+\end{flushleft}
+を実行する。$q=4,8$ の直接計算は合計136配置である。$q=32$ の長さ15の差は零和関係と組合せ係数から算出した。65頂点の単純閉路を全て列挙したものではない。
+
+\subh{ファイルの対応}
+特に断りのないプログラムは引数なしで実行でき、出力例は同名のテキストに収めた。補論を再実行した記録が \file{baseline.txt} である。PDF は \file{reports/} で \file{ncv.tex} と \file{summary.tex} をそれぞれ XeLaTeX に二度通して作る。日本語書体が異なると改頁が変わる場合がある。
+
+\pg{VI　再現と出典}{41.1　下界と一致確率の検算を再現する}{repromore}
+\subh{分散と関数値の刻み}
+第15.1〜15.7節の計算を調べるには、配布ファイルの展開先で
+\begin{flushleft}\small\ttfamily
+python -B src/tail\_steps.py -{}-fast -{}-more
+\end{flushleft}
+を実行する。\file{results/tail_steps.txt} の列は頂点数、被覆の大きさ、(13) の下界、刻みを改良した場合、さらにエントロピーを使った場合である。最後の三つは2を底とする対数の整数部分である。例えば $(1024,26)$ の行は $3995,4320,4688$ であり、最後から $M_{1024}\ge 2^{4688}$ が従う。
+
+二種類の分散計算を170組で照合した。\file{--fast} は順序を変えて整数の演算回数を減らす。\file{--more} は被覆の大きさを追加する。差分で許される刻みの検査は6頂点までの小さな例でも行う。最も強い有限の下界になる被覆を全探索するものではない。
+
+\subh{局所的な反転と長さの和}
+\begin{flushleft}\small\ttfamily
+python -B src/flat.py
+\end{flushleft}
+第26.16節の森の和は12種類の有限区間でフーリエ変換と比較する。この部分だけ浮動小数点の誤差を許した。続いて長さを変える道のラベルと、辺の共有がつながっている閉路の組を調べる。面の数と頂点数、調べた覆いの数は \file{results/flat.txt} にある。第26.28〜29節の近似一致の評価は正規分布の積分による。
+
+\subh{まとめて確認する項目}
+\begin{flushleft}\small\ttfamily
+python -B src/recheck.py -{}-tables -{}-witnesses
+\end{flushleft}
+\file{results/witness_audit.txt} に全34例を調べた記録を収めた。このコマンドは第38節の検査に加えて、刻みの照合、1,024頂点までの掲載行、森の和と5頂点4面の検算を行う。\file{--tables} を省略すれば配布ファイル自体のハッシュも調べる。
+
+\pg{VI　再現と出典}{42　原問と参照文献}{references}
+\subh{出発点とこのノートの関係}
+\strong{[1] A. Schaefer and T. Zaslavsky (2019).}
+\href{https://doi.org/10.26493/1855-3974.1605.43F}{The dimension of the negative cycle vectors of signed graphs}.
+\emph{Ars Mathematica Contemporanea} 16, 625--639.
+\href{https://dlib.si/stream/URN\%3ANBN\%3ASI\%3ADOC-FLBNZGZF/1722aafb-6ba1-4807-8df6-8c905b4c01c4/PDF\#page=14}{掲載版638頁、第5.5節} に、完全グラフで同じベクトルを持つ二類の存在と、$V_n/I_n$ が1に向かうか、そうでなければ0に向かうかという問いがある。$K_{4,n}$ の具体的な凸包、12・13頂点の最大値、一般の $M_n$ の増大率は本稿で取り上げた個別の問題である。
+
+\strong{[2] Y. Shibahara (2026).}
+\href{https://doi.org/10.5281/zenodo.25634127}{Two conjectures on negative cycle vectors of signed graphs}.
+Zenodo, \href{https://nextrxiv.org/papers/NR-2026.1498}{NR-2026.1498}。
+符号積の直交性による次元の決定、同じベクトルを持つ二類の存在、道の森の展開、3行の完全二部グラフが出発点である。前の原稿と記号や符号の取り方が異なる箇所は本稿の定義を用いる。
+
+\strong{[3] 算術繊維長方形論 第XVIII部および補論.}
+\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/pull/3}{PR \#3}、参照した版 \file{18e4d3054753}。
+\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/18e4d3054753b46b3ded08ec02aa552105022a9d/research/fiber-rectangle/v18/six-cycles/NCV_rectangles_and_six_cycles.tex}{長方形と負6閉路の補論} の基準配置に対する式、指標とアフィン標構による構成を第29節以降の前提とした。正辺を加える前に列を切り替える第37.1節の操作は、完成後の切替とは結果が異なる。
+
+\subh{一般の定理を用いた箇所}
+\strong{[4] L. Babai and L. Pyber (1994).}
+\href{https://doi.org/10.1016/0097-3165(94)90056-6}{Permutation groups without exponentially many orbits on the power set}.
+\emph{J. Combin. Theory Ser. A} 66, 160--168.
+第28.30節で、交代群の組成因子と部分集合の軌道数の関係を使った。
+
+\strong{[5] R. C. Baker, G. Harman and J. Pintz (2001).}
+\href{https://doi.org/10.1112/plms/83.3.532}{The difference between consecutive primes, II}.
+\emph{Proc. London Math. Soc.} 83, 532--562.
+第37.6節で射影平面の位数を選ぶ際に短区間の素数の存在を使った。
+
+\strong{[6] B. Liber (2026).}
+\href{https://arxiv.org/abs/2603.02151v2}{Degree Sequences vs.\ Forests in Finite Graphs}。
+第28.33節に関連する。ここで必要な偶閉路についての数え上げは本文で示した。
+
+\strong{[7] J. Cardinal, M. S. Payne and N. Solomon (2016).}
+\href{https://doi.org/10.46298/dmtcs.1367}{Ramsey-Type Theorems for Lines in 3-space}.
+\emph{Discrete Math. Theor. Comput. Sci.} 18(3), no.~14.
+第28.4i節で \href{https://arxiv.org/pdf/1512.03236\#page=7}{命題3.5} の直線の交差数の上界を用いた。
+
+\strong{[8] J. Pila (1996).}
+\href{https://doi.org/10.1155/S1073792896000554}{Density of integer points on plane algebraic curves}.
+\emph{Int. Math. Res. Not.} 1996(18), 903--912.
+第28.4m節で \href{https://people.maths.ox.ac.uk/pila/alcurves.pdf}{整数点数の一様評価} を使った。
+
+\strong{[9] A. Maróti (2002).}
+\href{https://doi.org/10.1016/S0021-8693(02)00646-4}{On the orders of primitive groups}.
+\emph{J. Algebra} 258, 631--640.
+第28.39節で系1.1(ii)と系1.5を使った。
+
+\pg{VI　再現と出典}{42.1　次数を明示した整数点評価}{auxref}
+\subh{4行の最大多重度で使った二つの一様評価}
+
+\strong{[10] W. Castryck, R. Cluckers, P. Dittmann and K. H. Nguyen.}
+\href{https://arxiv.org/abs/1904.13109}{The dimension growth conjecture, polynomial in the degree and without logarithmic factors}.
+\href{https://backoffice.biblio.ugent.be/download/8665544/8665549\#page=17}{命題4.2.1}。
+第28.4z.5節で次数24の既約超曲面を含まない補助多項式の存在を使った。
+
+\strong{[11] G. Binyamini, R. Cluckers and D. Novikov.}
+\href{https://arxiv.org/abs/2302.04209}{Bounds for rational points on algebraic curves, optimal in the degree, and dimension growth}.
+\href{https://arxiv.org/pdf/2302.04209\#page=7}{定理2の式 (27)}。
+第28.4z.6節でアフィン空間の整数点数の上界を使った。
+
+\subh{どの定数が必要か}
+[10] では未知数が三つ、超曲面の次数が24で固定されている。最高次の斉次部分の係数の最大絶対値を $H$ とすると、命題中の最小値の第一項で評価して
+\[
+ O\!\left(n^{1/\sqrt{24}}\frac{\log H+\log(2n)}{H^{\alpha}}+\log(2n)\right)
+ =O\!\left(n^{1/\sqrt{24}}\log(2n)\right)
+\]
+となる。ここで $\alpha>0$ は固定され、原始整数係数なので $H\ge1$ である。従って射影後の方程式の係数が $n$ に応じて変わっても支障はない。
+
+[11] では周囲の空間の次元が5で固定される。曲線の次数 $d$ が $n$ とともに大きくなるので、整数点数の上界の $d^2$ の因子を残して和を取る。この評価は複素数上の既約曲線にも使える。低次数の場合は球面の式から直接扱う。
+
+
+\pg{VI　再現と出典}{42.2　補助式の次数と局所環の重複度}{powerref}
+\subh{四次元の整数点を数える際の出典}
+\strong{[12] G. Binyamini, R. Cluckers and F. Kato.}
+\href{https://arxiv.org/abs/2401.03982}{Sharp bounds for the number of rational points on algebraic curves and dimension growth, over all global fields}.
+第28.4AK節で\href{https://arxiv.org/pdf/2401.03982\#page=5}{命題1、2}、第28.4AM節で\href{https://arxiv.org/pdf/2401.03982\#page=11}{系8}を使った。同論文の命題9は高次数超曲面の整数点を、より小さい次数の式で覆う。補題 E.8 では成分を切り出した式の次数を使えるように、任意の余次元で議論を組み直した。
+
+\strong{[13] C. Huneke and I. Swanson.}
+\href{https://www.math.purdue.edu/~iswanso/book/SwansonHuneke.pdf\#page=245}{Integral Closure of Ideals, Rings, and Modules}, Theorem 11.3.1.
+第28.4AG節で Rees の重複度定理を使った。評価条件の一段ずつが整閉イデアルになる点が必要である。
+
+\strong{[14] M. Chardin et P. Philippon.}
+\href{https://webusers.imj-prg.fr/~marc.chardin/publications/textes/11.RI.pdf\#page=7}{Régularité et interpolation}, Corollaire 3.
+第28.4AH節でヒルベルト関数の下界を使った。余次元が $r=b-m$ で、定義式の次数が全て $K$ 以下なら、同系の二項係数は $k=2(b+1)K$ で少なくとも $\binom{k+b-rK}{m}$ となる。
+
+\subh{検算で確かめた範囲}
+\file{python src/power_four.py} で四次の式の恒等式、六角形上の平方類の必要条件、九通りの二次式の係数、48個の非零行列式の付値の下界と、指数に用いた有理数区間を調べる。結果は \file{results/power_four.txt} にある。有限例から補題 E.8 の一般性を主張するものではない。
+
+
+\pg{VI　再現と出典}{42.3　切り口と低次数の曲面についての資料}{powerrefgeo}
+\subh{超平面での切り口と曲線の公式}
+\strong{[15] F. Russo (2019).}
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/112886\#page=8}{Projective duality and non-degenerated symplectic Monge--Ampère equations}.
+\emph{Banach Center Publications} 117, p.~120.
+第28.4AR節では、ベルティーニの既約性定理によって一般の超平面で既約な曲面を取り、そこに固定した超平面の切り口の連結性を使った。連結性はこの資料の定理3.4の直後にも記載がある。
+
+\strong{[16] The Stacks Project Authors.}
+\href{https://stacks.math.columbia.edu/tag/0C1B}{Section 53.12, Riemann--Hurwitz} および
+\href{https://stacks.math.columbia.edu/tag/054K}{Theorem 29.23.3, Chevalley's theorem}.
+第28.4BA節では複素数上での分岐と種数、第28.4BC節では有限型の射の像の構成可能性を用いた。
+
+\subh{幾何の議論で検算できる部分}
+\file{python src/power_geometry.py} は第28.4AX節の六つの有理数計算、第28.4AY節の代入と六因子の恒等式、第28.4AZ節のグラフの交点、一般の方向での被覆の次数と分岐値の個数を調べる。分岐する六曲線の交わりは三枝が2点、二枝が14点になる。最後に
+\[
+             1.80720400721968<4/\sqrt[4]{24}<1.80720400721972
+\]
+と指数の大小を整数の比較に戻して確認する。出力は \file{results/power_geometry.txt} にある。
+
+\panel{有限検算だけでは、低次数の曲線が曲面全体を覆えないことや、パラメーターを特殊化したときの全成分の扱いは確認できない。証明を検討するときは、第28.4BB節と第28.4BE〜BF節の二か所を特に参照されたい。}
+
+\vfill
+\quiet{本稿は検討用の研究ノートであり、査読と形式検証は済んでいない。より広い設定での既知結果の有無を網羅的に調べたものではない。}
+
+\pg{VI　再現と出典}{42.4　向きの分類と特異点の計算}{dirref}
+\subh{曲面の特異点と整数点}
+\strong{[17] Claudia Stadlmayr.}
+\href{https://www.claudiastadlmayr.com/documents/Bern-Singularities-of-Algebraic-Surfaces-complete-2026.pdf\#page=85}{Singularities of Algebraic Surfaces}.
+CUSO Graduate Lectures, University of Bern, revised edition, November 2026.
+第28.4BJ節で使った二重点の解消と標準形式の関係についての参考文献である。本稿では二つの局所式と変数変換に伴う因子を直接記した。
+
+第28.4BK節では第28.4BB〜BC節で用いた族の議論を $Z$ に適用した。曲面全体を覆う族の議論と有限型から本数の一様性を得る段階を区別する。第28.4BM節で [11] の式 (27) を適用する曲線は六次元アフィン空間内にある。第28.4BP〜BR節の二次曲面の議論は、もとの点対を動かす六次元空間と、直線の交点を数える三次元空間を往復する。
+
+\subh{数値表を再構成する}
+\file{split4.cpp} を C++17、最適化有効、アサーション有効でコンパイルする。引数の先頭に \file{--direction} を置く。続いて5から40までの整数および44、45、48、49、56、57、60、61を渡すと \file{results/directions.txt} の44行が得られる。引数が \file{--direction} だけなら5から40までとなる。
+
+\file{python src/directions_check.py} は、行の置換と切替による192個の置換を直接使い、各本数の値を大きい順に指定しながら次の列型集合の軌道を列挙する。5、8、10、13、15、16、19、24、30、34列で、七つの分類と残った相手に対する二条件の集計を比較する。分母は三次行列の全成分をまとめて約分して計算する。例による恒等式の確認には特異点で使う逆数の式と第28.4BQ節の行列式を含む。
+
+\panel{計算で確かめられた範囲と一般の証明を分ける必要がある。特に有限個の反射や整数点を列挙しても、一般の曲面上の有理曲線や整数点の数の一様評価は保証できない。}
+
+\pg{VI　再現と出典}{42.5　等内積の族の密度と検算}{sameref}
+\subh{六角格子のノルムの密度}
+\strong{[18] D. Brink, P. Moree and R. Osburn.}
+\href{https://arxiv.org/pdf/1003.1094\#page=1}{Principal forms $X^2+nY^2$ representing many integers},
+arXiv:1003.1094v2, 2011, 第1節の式 (2) を参照した。同論文が引用する P. Bernays の1912年の定理を、第28.4CA節で原始正定値二次形式 $u^2-uv+v^2$ に適用した。判別式は $-3$ である。この定理は表される整数の種類数に関するものであり、立方体の中に戻すための角度条件や、積の内訳による非同型の証明は別に必要である。
+
+\subh{整数計算}
+\file{equal_rows.cpp} は C++17 でアサーションを有効にしてコンパイルする。引数なしの結果を \file{equal_rows.txt} に、\file{--tests} の結果を \file{equal_rows_small.txt} に保存した。各行は族、$n,K$、実現可能な $(s,m)$ の組数、交換前に補正した組数、$I,V$、一意な類の数、最大多重度の順である。その後に多重度ごとのベクトル数を記す。一様な側では $K$ と組数の二欄を零で埋めた。
+
+\file{python src/equal_rows_check.py} は5〜40列の両族を昇順の本数から生成し、行の作用そのものを調べて全多重度を比較する。表の全域では、最大値、総数、重み付きの和、群交換の固定点から得た式を検査する。標準の短縮検算では、192置換との照合を14列までに限る。
+
+\file{python src/circles.py} は等内積の24条件で内訳と軌道とベクトルを比較し、うち12条件で行の巡回順に沿った列の単射を独立に数える。さらに10万までの全ノルムの法3ごとの表現数、ガウス整数による偶数列の例、奇素数についての三平方和を検査する。詳細は \file{results/circles.txt} にある。
+
+\quiet{5〜40列の圧縮計算の照合結果は \file{results/equal_rows_check.txt} である。数値検算で漸近式や分布収束の一般性を証明することはできない。}
+
+\pg{VI　再現と出典}{42.6　直交する三行と一対だけ非零の三行}{orthref}
+\subh{格子点を数える際の平均の取り方}
+\strong{[19] P. Humphries and M. Radziwiłł.}
+\href{https://arxiv.org/pdf/1910.01360}{Optimal small scale equidistribution of lattice points on the sphere, Heegner points, and closed geodesics}, arXiv:1910.01360.
+球面上で向きをランダムに変えた細い環状領域などでの格子点数を扱う。第28.4CV〜DF節では、必要な方向があらかじめ決まっているので、半径の二乗を動かして二乗平均を取った。[19] の定理をこの平均に適用してはいない。
+
+\subh{直交条件の検算}
+\file{orthogonal.cpp} を C++17、最適化とアサーションを有効にしてコンパイルし、引数を \file{512} とする。結果の \file{orthogonal.txt} は $b=2,\ldots,512$ の順であり、$n,b,I,V,J,E_b$ を記す。\file{python src/orthogonal_check.py} は全行の $I,E_b$ を別に計算し、72列までは192置換、224列までは四本の再列挙で検算する。さらに奇素数べきでの係数、法4の指定条件と2進密度、端に近い素数の例を確かめる。
+
+\subh{一対だけ非零の検算}
+\file{one_pair.cpp} と \file{pair_union.cpp} を同じ条件で個別にコンパイルし、引数なしで実行する。前者は固定した $K$ の表である。$(i^2-j^2,(z/2)^2+4i^2)$ が同じで $z$ が異なるときだけ $h$ を全て調べ、他は反射でまとめる。後者は正の $K$ の和集合を、$B$ をそろえてから $(A,W)$ で分類する。どちらの表でも末尾に多重度ごとのベクトル数を付けた。
+
+\file{python src/one_pair_check.py} と \file{python src/pair_union_check.py} は (L.2) と群による重複除去を別計算する。$q=0,\ z>K$ の除外数は $\binom{b+2}3$ である。実際 $i=j$、$l=a-i-2v,\ r=-b+i+2w$ とすれば $i+v+w<b$ となる。この場合と $z=0,\ p>K$ の両方を数える必要がある。
+
+\quiet{全三表に対する短縮検算は \file{python -B src/recheck.py} に含まれている。}
+
+\pg{VI　再現と出典}{42.7　算術級数でのノルムと球面の検算}{orthrefs}
+\subh{対数の任意のべきまでの算術級数}
+\strong{[20] T. Tao (2014).}
+\href{https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/}{254A, Notes 2, Complex-analytic multiplicative number theory},
+Exercise 64, equation (57), および
+\href{https://mathworld.wolfram.com/Siegel-WalfiszTheorem.html}{E. W. Weisstein, Siegel--Walfisz Theorem, MathWorld}。
+第28.4DZ〜EA節で、法を対数の固定したべき以下に動かしたときの算術級数内の素数定理を用いた。既約な剰余についての評価を指標の和に移す際の項数も対数の固定したべき以下なので、任意の対数の節約が残る。定数の有効性は仮定していない。特に E.22 の比較定数を有限の表から決めることはできない。
+
+\subh{二範囲を別に集計する}
+第42.6節と同じ実行ファイルに \file{1024 --split} を渡したものが \file{results/orthogonal_split.txt} である。前の六列に加え、$X\le b$ と $b<X\le2b$ のそれぞれで、実現数、一意な類数、候補数を記録した。$X\le b$ のとき四本の和だけから全ての本数が $b$ 以下と分かるので、各 $X$ の最初の寄与を $b=X$ にまとめることができる。$X=0$ の寄与も含める。
+
+\subh{局所密度と変数変換}
+\file{python src/sphere_check.py} は上の表を検査し、168列までは二範囲に分けた四本の列挙を行う。旧表との共通の511行については先頭六列を照合する。さらに $5,11,17,25,55,85,121,125,187,275$ の十個の法に対し、ラムヌジャン和による局所係数、二乗平均、ノルムの主項との積の平均を有理数で調べる。二つの整数への変換の合同条件と逆変換、二本に分かれる側の最大公約数を使った式も調べる。
+
+\quiet{有限の検査では、(O.12) の一様性や二乗平均の極限の証明は置き換えられない。表の目的は、係数や剰余、切替同型による重複除去の実装を別の方法で確かめることにある。}
+
+\pg{VI　再現と出典}{42.8　長さの和の検査と読み方}{phaseref}
+\subh{第26.30〜52節で使う検算}
+Python 3.10 以降を使い、展開先の最上位から \file{python -B src/phase.py} を実行する。検査を省略する最適化指定は使わない。外部パッケージは不要で、同じフォルダの \file{cumulants.py} と \file{flat.py} を読み込む。出力は \file{results/phase.txt} に保存した。末尾に \file{--quick} を付ければ、閉路の検査を小さい二種類ずつに絞れる。これは \file{recheck.py} にも含めた。
+
+\subh{出力の順序}
+\strong{Windows}\quad $L=12,24,48,96$ に対する係数の計算である。最後の数は (P.2) の中央を $L\|u\|^2$ で割った値である。三角形の角度については一周を96等分し、例外域から離れた18点を使う。$18^3$ 個の三つ組の各々で距離の不等式を調べる。
+
+\strong{Deformed contour}\quad 長さを直接足す方法と、56点の周期台形則で複素積分を行う方法を比較する。二つの例は奇数長の制約から零となり、残る二つは正となる。ここは積分の実装の検査に限られる。
+
+\strong{Distinct labels}\quad 五つの配置について集合分割の個数と符号和を表示する。初めの二つは各分割ごとにも全ラベルを動かす方法と行列積を比較する。残る三つは全ての単射を動かす方法と分割の符号付き総和を比較する。
+
+\strong{Odd cycles と Fixed interior}\quad 第26.52節の配置、印と森の個数である。前者の \file{dependencies} は $d>1$、\file{residual} は $c>1$ となる印の選択数、後者の \file{two} は主項を除いた二次の項の個数である。
+
+\quiet{定理12.8は十分大きな $n$ についての証明案である。小さい完全グラフの数値を外挿して定数を決めていない。幾何級数を足す前の係数の符号、重複する表示の分母、長さを変えたときのラベルの扱いが検証の要点である。}
+
+\pg{VI　再現と出典}{42.9　二次式の異なる相手の検査}{tuberefs}
+\subh{格子の基本体積と五本のベクトル}
+\strong{[21] L. Fukshansky.}
+\href{https://www1.cmc.edu/pages/faculty/lenny/papers/GNT_lecture_notes.pdf\#page=23}{Geometric Number Theory}, Lecture notes, Theorem 1.5.2, p.~19.
+第28.4EW節では逐次最小値の積の上界だけを五次元のユークリッド球で用いた。逐次最小値を実現する五本が必ず格子の基底をなすとは限らないので、得られる部分格子の指数を分母の上界に使った。
+
+\subh{対象の大きさ}
+\file{python -B src/tubes.py} を用いる。結果は \file{results/tubes.txt} である。5、10、12、14、16、20、23、24、28、30、32、36列の計425,667類を調べ、各列の総数をバーンサイドの補題と照合した。さらに \file{results/split_norm.txt} の二つの分類を再計算した。全ての $N$ が変わる組について、(T.1)、(T.5)、$W$ の一致と平方差の因数分解を検査する。
+
+\subh{近い点の検査}
+三つ組の対に同じ $(\delta,\tau)$ を持つ別の対がある場合、四つの三つ組を数える順番を替えられる。近い二つの三つ組ごとに $(S,P)$ の差を集計し、同じ差の組数の二乗を足す。これは (T.8) で同じ点との組を含む左辺である。$n=1,2$ では直接全ての対を動かす方法と比較した。$n=4,5$ では差の計算を (T.9) の線形式と二次式で行う方法とも照合する。
+
+\subh{射影と階数}
+線形式を追加した行列の階数は、超平面に制限した行列の階数より2大きい。線形式を最初の座標に取って対応する二行二列を消去すれば分かる。四次元での射影では二本の方向のグラム行列の行列式を両辺に掛け、整数で計算した。短縮検査には \file{--quick} を付ける。全て標準ライブラリだけで実行できる。
+
+\pg{VI　再現と出典}{42.10　短い二乗和の差と補間の検算}{winrefs}
+\subh{短い区間}
+\file{python -B src/window.py} を実行する。標準ライブラリだけを使う。\file{--quick} で小さい例に限る。第28.4FO節の二乗和では $n=2,3,4,5,6,7,8,10,12$ を計算し、三つ組の突き合わせでは $n=3,4,5,6,8$ を使った。
+
+合同式と区間の部分は別に、非負の座標を四つ持つ点を作り、$d,d'$ が非零のものを取り出す。$s=\pm1,\pm2$ と $1\le|t|\le4$ に対して区画を作り、同じ区画の二点で (U.12) を確認する。幅4の後、座標が $0,\ldots,3$ で幅9の例を使う。後者で (U.14) の第二式だけが成り立ち $D\ne0$ となる組が40組ある。一例は
+\[
+   y=(0,3,1,2),\quad\widetilde y=(2,1,3,0),\quad
+   s=t=1,\quad (\ell,D,W)=(-6,-12,4) .
+\]
+
+\subh{整数補間}
+第28.4FL節の近似式の誤差を分数で照合し、その後に有理数の消去法で階数と同時補間を確認する。小さい座標で試しにくい範囲に対しては $B=32,\ n=B^{72},\ \ell=2B^{79}$ とし、補間の入力を直接与える。
+
+例えば $h=16 B^{14}$ として
+\[
+        D=-24,\qquad W=-(\ell/h-12)\ell-44h
+\]
+と置く。$t=h,\ s=1,2,3$ の三行の階数が3となる。また $k=4B^7$ として $D=\ell/k,\ W=48k-2\ell$ では $(s,t)=(5,2k),(1,4k)$ が第28.4FM節で $t$ から先に絞る例になる。
+
+\quiet{最後の例は補間の算術条件を試すためのもので、四つの列型の本数で実現できると仮定していない。極限の結論には第28.4FA〜FN節の証明を使う。}
+
+
+\pg{VI　再現と出典}{42.11　四行の指数を強めた部分の検査}{gainrefs}
+\subh{四点の射影}
+\file{python -B src/gain.py} と実行する。標準ライブラリのみを使い、\file{--quick} で短縮できる。第28.4FT節の射影の検算では四次元空間の $\{-1,0,1\}^4$ に高さを一つずつ与え、交代形式による隣接条件を三通り試した。選んだ2,700組の四点のうち従属となるものが115組、直交化後に長さが足りないものが1,720組、残りが865組である。共通の隣接点への射影を7,936回調べた。乱数の初期値は100である。直交化には分母を払った整数ベクトルを使った。
+
+\subh{区画内で起きる例外}
+第28.4FX節の区画で、異なる二点の組を数えた。$s$ は絶対値1、2、3、$t$ は絶対値1、2、3、4、6である。表の中で $D=0,2s^2$ は先に外し、以降は左から最初に該当した場合だけに入れた。最後の二つの等式は (U.14) の順とする。
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+最大座標&区間幅&$D$ 固定&$q=0$&第一式&第二式&残り\\\midrule
+5&9&865&1,207&2,712&89&984\\
+6&14&1,313&3,658&6,341&352&3,460\\\bottomrule
+\end{tabular}
+\end{center}
+$u=0$ の場合は、区画を作る前に除いた一点の数を出力しており、表の二点の組とは単位が異なる。
+
+\subh{ずれの積の区間}
+$H=256,\ n=H^9,\ K=H^2/2,\ \ell=nH$ とし、
+\[
+                D=-24,\qquad W=-(\ell/K-12)\ell-44K
+\]
+と置く。$s=1,2,3$ と $t=K$ で $q$ は全て偶数となり、$st$ は幅 $H^2$ に収まる。この三行の空でない全ての部分集合でクラメルの公式を適用した。別に、第28.4GB〜GC節で比を先に決める場合と、どちらか一方を先に決める場合を試した。分数による中心を変えた誤差の確認は2,424組である。
+
+\quiet{出力は \file{results/gain.txt}。漸近上界は第28.4FP〜GC節で証明し、検査はそこで使った恒等式と場合分けを対象にした。}
+
+
+\pg{VI　再現と出典}{42.12　頂点を決めた反転と直接計算}{markerrefs}
+\subh{最初の二層}
+\file{python -B src/markers.py} を実行する。表は \file{results/markers.txt} にある。$m$ を観測点数、$k$ を外の点数とする。外の列の最後の符号を正にした全ての列と、外の辺の全符号を試した件数は次のとおりである。
+
+\begin{center}\small
+\begin{tabular}{crrrrrr}
+\toprule
+$(m,k)$ & $(2,2)$ & $(3,2)$ & $(4,1)$ & $(2,3)$ & $(3,3)$ & $(4,2)$\\\midrule
+符号付け & 8&32&8&64&512&128\\\bottomrule
+\end{tabular}
+\end{center}
+無作為な追加12例と合わせて764例、延べ3,744回の測定を行った。各回は部分集合と端点を記録する閉路計算である。小さい例の一部では単純閉路自体も列挙した。指標和を取った結果を、変数の二乗を零とした環での直接の積と比較し、列と (M.5) の両辺を照合した。第37.17節の例は別に検査した。12外点の試験は各 $m$ で初期値 $1400+m$ を使う。
+
+\subh{追加の部分集合の反転}
+\file{python -B src/marked_cuts.py} を実行する。表は \file{results/marked_cuts.txt}。第37.36節の二例では第一段階の16個の記録の一致を直接照合した。各配置について16個の $I$ と32個の $z$ から (M.6) の136組を取り、外の辺の符号を渡さずに全ての $R_M$ を評価した。さらに $(m,k)=(4,3),(5,3),(6,4),(6,4)$ の四例を使い、(M.7) と (M.10) を別に展開して検査した。
+
+\quiet{二つのプログラムは Python 標準ライブラリのみを使用する。いずれも \file{--quick} で短縮できる。各試験の有限範囲での一致は、確率が1に近づくことの証明に代えてはいない。}
+
+\pg{VI　再現と出典}{42.13　交代和と内積行列の検査}{cutrefs}
+\subh{組合せ係数の検査}
+\file{marked_cuts.py} では $d\le5$ で最初の完全マッチングを固定し、相手を全て列挙する。各 $I$ に対し境界をまたがず一つの閉路となる相手を直接数え、(M.11) に等しいことを確かめる。$d=5$ のとき945通りのうち384通りが一周する。対角成分は $2\le d\le100,\ 1\le p\le d/2$ で有理数のまま負であることを確認した。
+
+第37.25節では $d=3,5,7$ を使った。特に $d=5,7$ では符号の差が零にならないよう、二列のうち一方を全て正、もう一方を最初の $d-1$ 対で一つずつ負にする例を追加した。$K^2=\gamma K$ は $(B,C)$ の距離ごとに一代表を取り、有理数で行列積を計算した。
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$|S|$&2&6&10&14\\\midrule
+全添字数&1&15&210&3,003\\
+$\gamma$&1&$5/3$&$7/3$&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{同じ記録となる例の読み方}
+$m=4,k=10$ で二列を等しくし、残る8点への符号を入れ替えたとき、256通り全てで (M.10) が同じであった。負三角形数は14通りで、最大40通りの割り振りが同じ値を取った。ここで数えたものは頂点名付きの割り振りである。非同型性は漸近的には第37.19節で扱う。
+
+\subh{確率評価に使った出典}
+J.~A. Tropp, \href{https://arxiv.org/pdf/1004.4389\#page=21}{User-Friendly Tail Bounds for Sums of Random Matrices}, arXiv:1004.4389v7, Corollary 5.2, Remark 5.3. 独立な半正定値行列の和の上側確率に限って使う。列の組ごとの積に移す手順は第37.28〜29節で与えた。
+
+\pg{VI　再現と出典}{42.14　全長に加える局所の記録}{localrefs}
+\subh{第37.37〜45節}
+第40節の作業用ディレクトリで行う。プログラム名に \file{.cpp} を加えたファイルを \file{../src/} から C++17 で各々ビルドする。全ての検算を通じて表明を無効にしない。\file{vertex_deck} には \file{-fopenmp} を付ける。最後の引数2は並列度である。
+\begin{quote}\small
+\file{./local_counts ../results all_local.txt verify_all}\\
+\file{./vertex_deck ../results/local_vertex.txt 2}\\
+\file{python -B ../src/local_verify.py}\\
+\file{python -B ../src/local_check.py}
+\end{quote}
+最初の標準出力が \file{local_counts.txt} に対応する。各行の列は、頂点数、観測番号、重複している記録の種類数、その類数、失う種類数、組数、最大多重度、記録のうち追加の判定を満たすものの集計である。末列は本文の類数には使わない。元の全長ベクトルに相手がいない類を省ける。第37.38節の表は各番号の4列目を読めばよい。
+
+\file{all_local.txt} の各行の2列目が13なら \file{local_vertex.txt} に、他を \file{local_residual.txt} に分けた。3列目は全符号の反転を含める重み、4列目は元の重複表の1からの行番号である。各組の頂点数と観測番号も残す。配布した二表はこの分割後のものである。
+\begin{quote}\small
+\file{from pathlib import Path}\\
+\file{data = Path("all_local.txt").read_text().splitlines(True)}\\
+\file{for key in ("vertex", "residual"):}\\
+\hspace*{1em}\file{a = (x for x in data if (x.split()[1]=="13") == (key=="vertex"))}\\
+\hspace*{1em}\file{Path("local_"+key+".txt").write_text("".join(a))}
+\end{quote}
+
+\subh{二つの照合}
+\file{vertex_deck.cpp} は頂点集合を保存して全ての残余対を調べる。\file{local_verify.py} は表との対応と、最後に分かれる例の値を独立に照合する。辺と二点については \file{local_check.py} が残余対をそれぞれ直接計算する。第37.39節の「長さ9で3組」は全符号の反転を含めた類の組である。第37.137節の追加行で数えた2組は正規化や重複の扱いが異なる。
+
+\pg{VI　再現と出典}{42.15　各辺の剰余とその極限}{resrefs}
+\subh{小さい次数での照合}
+\file{python -B ../src/tags.py} は第37.46〜68節で使う短い長さの恒等式と目印の計算を直接列挙と比較し、7頂点までで記録の分布を作る。\file{residues.cpp} は引数なしで実行する。ラベルを残す場合は4、6、8頂点、切替同型類で考える場合は8、10頂点で全列挙する。10頂点の法8では33,120類、33,115記録である。定理29の指数的な評価は全ての類での単射を主張していない。
+
+\subh{定理30と31}
+作業用ディレクトリで次を実行する。\file{roots} は \file{roots.cpp} を C++17 でコンパイルしたものである。出力先は作業用の別名にしている。文字の形式が変わる環境では、標準出力を ASCII または UTF-8 のテキストとして保存する。
+\begin{quote}\small
+\file{python -B ../src/primary.py --emit r1.in}\\
+\file{./roots r1.in > r1.txt}\\
+\file{python -B ../src/primary.py --extend r2.in}\\
+\file{./roots r2.in > r2.txt}\\
+\file{python -B ../src/primary.py --rows r1.txt --extra r2.txt}
+\end{quote}
+二つの入力の先頭は検査の方式と体の次数を表し、次に空間の次元、鎖の長さ、グラム行列の各行が続く。得られる二つの表 \file{roots.txt} と \file{roots_ext.txt} は配布済みである。表を作り直さずに区間だけ再計算するときは、最後の行でオプションを二つとも省く。
+
+\subh{平均と総数を足す場合}
+\file{python -B ../src/totals_check.py} は4、8頂点でラベル付きの和と比較し、定理31の平均と定理32の定数を有理数の区間で計算する。表は \file{totals_check.txt} にある。\file{python -B ../src/distance.py} は第37.113〜131節の式を、奇数と偶数の両方で個々の辺の変化と照合する。
+
+\quiet{以上の四つの Python プログラムは \file{--quick} で短縮検査が可能である。極限の判定と誤差の評価は第37.46〜131節を参照。}
+
+\pg{VI　再現と出典}{42.16　頂点を除いた記録の全数検査}{cardrefs}
+\subh{第37.132〜138節}
+第40節で得た \file{s11.bin} のある作業用ディレクトリで実行する。ビルドは \file{-O3 -std=c++17 -fopenmp} を使い、対応する計算機では \file{-march=native} を加えた。各プログラムと同名の \file{.cpp} を個別にコンパイルする。再利用のために読み込むソースファイルは \file{src} 内にそろえておく。
+\begin{quote}\small
+\file{./small_cards}\\
+\file{./card_prefix 12 4}\\
+\file{./card_prefix 13 4}\\
+\file{./same_card 12 4}
+\end{quote}
+最初の三つが第37.137節までの検査である。13頂点では親の $b_3$ を $0$〜$98$、$99$〜$102$、$103$〜$104$、$105$〜$106$、$107$〜$108$、$109$〜$110$ に分けている。最後の二引数に一つの区間の両端を加えてその範囲だけを再計算できる。集計時に境界110の重みを1にする。最後の \file{same_card} は12頂点で同じ親の場合の補助検査である。
+
+\subh{切替同型でない親を対応させる検査}
+\begin{quote}\small
+\file{./extend_cards 12 ../results/collisions_11.txt q12.txt 3}\\
+\file{./extend_cards 13 ../results/collisions_12_0_110.txt q13.txt 3}\\
+\file{./extend_cards 14 ../results/collisions_13_0_143.txt q14.txt 3}\\
+\file{./check_cards q12.txt 4 verify}\\
+\file{./check_cards q13.txt 4}\\
+\file{./check_cards q14.txt 4}
+\end{quote}
+一時表の各行は拡張後の頂点数、親の重複表における行番号、両側の三整数である。三整数は12頂点までの符号、13点目への行、今回の追加行の順にして、不要な欄を零にする。14頂点の一時表は約403 MB なので配布には含めていない。
+
+\quiet{結果のファイル名は例えば \file{card_prefix13.txt}、\file{extend13.txt}、\file{cards13.txt} である。\file{first 0} は同型、他の \file{first} は最初に異なる長さである。並列計算の代表例や所要時間は変わり得る。}
+
+\pg{VI　再現と出典}{42.17　具体例と漸近評価の途中式の検算}{eighthrefs}
+\subh{削除したグラフを一つずつ確認する}
+\file{python -B ../src/card_witness.py} は12〜14頂点における三つの下界の例を読み、最初に区別できる長さを別に計算する。12頂点では二つとも本体の $b_3,b_4$ は110、750、13頂点では133、1,054、14頂点では172、1,560となる。
+
+\file{blocks17.cpp} を C++17 でビルドし、\file{./blocks17 example} を実行すると、17頂点の本体と全17枚の削除記録が照合される。標準出力の \file{card weight} の次の数値は同じ記録の枚数で、合計17になる。引数なしなら第37.140節の範囲も全て検査する。
+
+14頂点で同じ親の拡張を調べる \file{card14.cpp} では、次の二つの部分検査だけを行った。結果は \file{sample14a.txt} と \file{sample14b.txt}。引数は並列度、添字を割る整数、余りの下限、上限の順で、上限を含まない。
+\begin{quote}\small
+\file{./card14 2 262144 0 5 audit}\\
+\file{./card14 4 4096 0 1}
+\end{quote}
+11頂点の出発点を添字で選ぶため、母集団からの独立な無作為抽出とみなすこともできない。定理37と系37.1の証明には使わない。
+
+\subh{完全マッチング数と4行の評価}
+\file{python -B ../src/matching.py} は第24.16〜19節の式を調べる。9頂点中の6点の全32,768通りに加え、15頂点までの判定例、重み付きの行列と0、1の行列、桁の条件を照合した。
+
+\file{python -B ../src/triples.py} は第28.4GD〜GJ節の計算を検査する。復元に使える独立な三行は895,356例あった。\file{python -B ../src/eighth.py} は第28.4GK〜GW節の証明で使う割り切りを32,780行、復元を独立な160,764例で確認した。平面上の式の八次の項と消去式は900例、指数の不等式は二種類の格子で調べた。証明では格子の間も含めて不等式を示している。
+
+\quiet{この頁の全ての Python プログラムは \file{--quick} でも実行できる。各表はプログラムと同名で拡張子を \file{.txt} にした。}
+
+\pg{VI　再現と出典}{42.18　四型同時の移動を数える検査}{reflectrefs}
+\subh{整数だけで数える}
+第28.4HL〜HM節の計算は \file{src/reflect.cpp} にある。他の C++ のプログラムや重複表には依存しない。作業用フォルダを \file{src} と \file{results} の隣に置いて実行する。
+\begin{quote}\small
+\file{g++ -std=c++17 -O3 ../src/reflect.cpp -o reflect}\\
+\file{./reflect 512 > reflect.txt}\\
+\file{python -B ../src/reflect_check.py}
+\end{quote}
+
+一つ目の出力を、同梱の \file{results/reflect.txt} と照合する。列は $n$、異なる類へ移れる類数 $I_{4,n}p_{\rm r}$、第28.4HM節の $w(n-4)$ の順である。漸近式の剰余による係数 $w_n$ とは区別する。$w(0)$ は零である。列数5から512まで508行を含む。
+
+二つ目は \file{results/reflect.txt} を読み込む。八つの本数を全て動かす小さい場合の独立検査、群作用のバーンサイドの公式、\file{results/split4.txt} の44行、重みの和による復元、法12の許される剰余類数を調べる。積とそろえた二乗の組が軌道を決めることは第28.4節で述べた。二つの三つ組の積と、対応する成分の二乗の組を同時に保存し、順序をそろえて軌道を数える。元の移動による相手への対応が対合であることも直接調べる。
+
+\subh{極限の定数の保証}
+\file{reflect_check.py} は第28.4HK節の円板上の上界と積分公式に従い、標準の整数演算、整数平方根、有理数だけで定数の区間を求める。丸めた中心値の比較には頼らない。$m=320$ では1,921点ずつの格子で、積分の対称性を利用する。結果は \file{results/reflect_check.txt} にある。
+
+\file{--quick} を付けると本数の直接列挙を9列までとし、積分は $m=24$ の粗い区間を使う。標準検査ではこちらを実行する。定数の表示桁を確認するには引数を付けずに実行する。
+
+\quiet{大きな列数で検算したのは、四型同時の移動で別の類へ移れるかどうかである。512列で全ベクトルを列挙したわけではない。}
+
+\pg{VI　再現と出典}{42.19　全ての外側で使える交換の検査}{portrefs}
+作業用フォルダを \file{src} と \file{results} の隣に置く。以下は GCC 系の C++17 と Python 3.10 以降を想定している。アサーションを有効にし、全てのプログラムを引数なしで実行する。表に含めたのは標準出力である。
+
+\subh{一色、二色および三色以上}
+\begin{quote}\small
+\file{g++ -std=c++17 -O3 ../src/coarse_ports.cpp -o coarse_ports}\\
+\file{./coarse_ports > coarse_ports.txt}\\
+\file{python -B ../src/ports_response.py}
+\end{quote}
+一つ目は第28W〜X節。引数 \file{coarse} で一色・二色、\file{fine} で三色以上に限る。実行時間の表示が出る場合は標準エラーである。離散的な値の一致だけでは等しいと判定しない。8点で最後に残る二色二組の全係数は第28節の検算、一色四組は次の段落の独立検算に含めた。
+
+二つ目は第28A〜V節の途中式を検査する。マッチング対585,307例、外側も含めた直接計算4,528例を調べ、三対の色を持つ6点では32,768通りの符号が5,120軌道に分かれ、係数の値もちょうどその軌道を区別した。ほかに五つの彩色、道と閉路の縮約、色が全て異なる閉路3,880例、色を除く操作とブロックの平行移動60例を調べた。無限系列の証明の代用にはしていない。
+
+\subh{制約数5までの全場合}
+\begin{quote}\small
+\file{g++ -std=c++17 -O3 ../src/excess.cpp -o excess}\\
+\file{./excess > excess.txt}\\
+\file{python -B ../src/excess_check.py}
+\end{quote}
+一つ目は大きさの指定を省けば第28AA節の全十種類を調べる。例えば \file{./excess 422 332} なら二種類である。集計の \file{forests} 欄は二回目までの道の和の検査を通った数、\file{unresolved} は道の集合の評価も通った数である。最後に残った112例は \file{pending} 行に符号も記録した。
+
+二つ目は同梱した二つの結果表を読み、バーンサイドの公式で軌道数を独立に再計算する。全ての残存例が (T.8) の形であること、一色の四組で道の多項式と負閉路数ベクトルが等しく、通常の同型がないことも調べる。
+
+\pg{VI　再現と出典}{42.20　九点の交換と変更辺数の再計算}{proximityrefs}
+\subh{構成からの検査}
+\begin{quote}\small
+\file{python -B ../src/nine.py}\\
+\file{g++ -std=c++17 -O3 ../src/nine_image.cpp -o nine_image}\\
+\file{./nine_image > nine_image.txt}
+\end{quote}
+
+\file{nine.py} は第28AG節の三行三列の行列と、第28AL〜AO節の具体例を調べる。一点を外に置く場合は1,024設定を調べる。外部の各点への符号は順に四色、それ以前の外の各点の順で、符号を一つずつ下位ビットから読み、1を負とする。値412、外の点数2、内部の六つの自由符号が全て負のときは $H=0$ で、積の二型は切替同型にならない。
+
+\file{nine_image.cpp} は入力なしで第28AR節の生成を行う。\file{configurations} は基準点で切り替えた後の設定数で、\file{H-zero} は $H=0$ の設定数、\file{same} は切替同型になる設定数である。\file{abs-H} の後に $|H|$ と対数、\file{degrees} の後に異なる相手の個数とそのような類の数を記す。固定の数値で同定せず、全て三角形符号を保存する全単射まで調べる。
+
+\subh{全列挙の重複表からの検査}
+\begin{quote}\small
+\file{g++ -std=c++17 -O3 ../src/proximity.cpp -o proximity}\\
+\file{./proximity ../results > proximity.txt}\\
+\file{python -B ../src/proximity_check.py}
+\end{quote}
+一つ目は重複表を読み、8から13までを調べる。\file{star} は一点に集まる最小本数で7は不可能を示す。\file{separate} は共通端点のない二辺、\file{gadget} は (T.8) で移ることが可能なら1とする。\file{classes} の行は同じベクトルの相手全てについての最小値と、(T.8) の相手がいる類数を表す。最後の七数は \file{star} の1から7についての分布である。
+
+二つ目は二方向で全ての対数と類数が一致すること、元表の多重度との整合、8・9頂点の全一辺・二辺反転と削除後の正規化による計算を確認する。\file{--quick} では8・9頂点の元の閉路数の再計算だけを省く。
+
+\quiet{結果はプログラムと同じ名前の \file{.txt} にある。一括検算では今回の両頁の Python コードも呼び出す。二つの大きな C++ 全探索は別に実行する。}
+
+
+\pg{VI　再現と出典}{42.21　四つの接続先に一次関係がある場合}{projrefs}
+\subh{道の集合を直接使う}
+\begin{quote}\small
+\file{g++ -std=c++17 -O3 ../src/plane_response.cpp -o plane_response}\\
+\file{./plane_response > plane_response.txt}\\
+\file{python -B ../src/plane_response_check.py}
+\end{quote}
+四つの色に、二つの符号 $s,t$ による四種類の座標行 $(1,s,t)$ を与えた。$x_i=a+bs_i+ct_i$、$y_i$ にも別の三係数を使った。次表では $p$ を固定せず、(T.12) の各変数の分母を四つの座標の値の積で払ってから $p$ について足した式を二組の代入で比べた。右側の二列は、使わない頂点も許す道の集合の多項式を、各辺にそれぞれ17と37を掛けて同じ二組で評価した。計算は全て $2^{64}$ を法とする。$b$ は内部の負三角形数である。
+
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+色の大きさ&符号付け&軌道&全点&全点と $b$&全体&全体と $b$\\\midrule
+1111&64&64&64&64&64&64\\
+2111&1\,024&576&576&576&576&576\\
+3111&32\,768&6\,528&6\,528&6\,528&6\,528&6\,528\\
+2211&32\,768&9\,344&9\,216&9\,280&9\,344&9\,344\\
+4111&2\,097\,152&105\,536&104\,384&104\,992&105\,472&105\,536\\
+3211&2\,097\,152&199\,040&196\,992&198\,016&199\,040&199\,040\\
+2221&2\,097\,152&290\,304&286\,784&288\,416&290\,304&290\,304\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+数値が異なれば式は異なる。二組の数値が等しいことだけから多項式の一致は導いていない。右端の個数は色を保つ通常の同型の軌道数と一致する。従って全体と $b$ の判定で、ここに挙げた全6,358,080通りを軌道まで識別できた。
+
+\subh{独立の検査}
+初めのプログラムは始点ごとに有向辺を加え、各符号付けへの代入をウォルシュ変換で行う。次のプログラムは真部分集合への分割と道の頂点の全順列で標本の数値を計算し、軌道数を別に算出する。各行三標本で、\file{--quick} では一標本とする。また第28BM節のエントロピーの不等式は、両辺を整数乗して丸め誤差を排除した。
+
+\quiet{この表は復元補題の例を調べる補足である。上限の証明にはこの表を使わない。定理14c、14dのために使う全探索とは役割が違う。}
+
+
+\pg{VI　再現と出典}{42.22　外の点の挿入と、七点の全検査}{exteriorref}
+\subh{内側の七点を一色とする検査}
+\begin{quote}\small
+\file{g++ -std=c++17 -O3 ../src/seven_direct.cpp -o seven_direct}\\
+\file{./seven_direct > seven_direct.txt}\\
+\file{g++ -std=c++17 -O3 -DEXCESS_SEVEN ../src/excess.cpp -o seven_signed}\\
+\file{./seven_signed > seven_signed.txt}\\
+\file{python -B ../src/exterior_test.py}
+\end{quote}
+第28CI節の一つ目は、最後に残した列を $x$ から $y$ に移す $G$ の自己同型だけをその都度並べる。個数は $|x|!(7-|x|)!\le720$ である。これらのうち各列を固定するものをビットで記録する。各列で七点を二分し、既存の分割と共通細分を取って、各部分で $x$ と $y$ の点数の一致を直接比べる。
+
+二つ目は七点の全置換を記録し、同時に条件を満たす集合が空でないかを調べる。符号は各色対で多数側を零にした後、残る極性ごとの和を計算する。全522通りを7点用に生成する。最初の自己同型が一つまたは5,040個のときはどちらも第28CI節の理由で先に除く。二つ目を Windows でビルドするとき、スタックを広げるには MinGW の場合、\file{-Wl,--stack,33554432} を追加する。通常の第28Y節の計算では \file{-DEXCESS_SEVEN} は付けない。
+
+\subh{外の点を道に挿入する恒等式}
+\file{exterior_test.py} は内外の点数を $(3,4),(4,4),(5,4),(4,5),(3,6)$ とした五例を固定した乱数列から作り、全単純閉路を直接列挙して外側の辺集合別に和を取る。第28BQ節の引き算と、道の組から計算した応答が全334件で一致した。うち61件は挿入前の値が違い、6件は二点挿入の項も必要だった。
+
+さらに、印の位置と向きを全て足した一本の道の式を (T.1) と51件で照合した。孤立点だけを使う式は端子6個まで、階乗比の上限は台の大きさ206まで整数で確認した。\file{--quick} は点数を減らした検査である。これらの小さい標本は証明の代用ではない。
+
+\quiet{第28W、28Y節の有限分類は別に必要である。第28CF〜CI節の七点一組の場合は \file{seven_direct.cpp} の完全な検査だけで足りる。}
+
+
+\pg{VI　再現と出典}{42.23　全数表の各対に対する二通りの行列計算}{speccalc}
+\subh{全体の多項式と全ての頂点削除の多項式}
+\begin{quote}\small
+\file{g++ -std=c++17 -O3 ../src/ncv_spectrum.cpp -o ncv_spectrum}\\
+\file{./ncv_spectrum ../results > ncv_spectrum.txt}\\
+\file{g++ -std=c++17 -O3 ../src/spec_mod.cpp -o spec_mod}\\
+\file{./spec_mod ../results > spec_mod.txt}\\
+\file{python -B ../src/spectrum_check.py}
+\end{quote}
+二つの C++ プログラムは第7〜11節の全長の重複表を入力に使う。三角形数の範囲を半分にした表では、全辺反転により対の重みを調整する。特性多項式の係数に対する作用は次数に依存する符号の変更だから、一致判定を保つ。初めて異なる添字、一致する根の数など、8〜13頂点の共通の集計36行が一致した。
+
+一つ目は $S$ のべきの跡を使ってニュートンの式で係数を求める。余因子について $p_v/p$ が逆行列の対角成分になることから、$p_v$ は同じべきの対角を用いて求まる。各係数の絶対値は主小行列式の和から $\binom{13}j 12^{j/2}$ 以下である。各べきの成分の絶対値は $12^k$ 以下である。乗積和の絶対値は
+\[
+        13\cdot12^{13}(1+1/\sqrt{12})^{13}<4\cdot10^{16}
+\]
+以下、対角の二乗和は $13\cdot12^{10}$ 以下なので符号付き64ビットに収まる。
+
+二つ目は $2^{31}-1$ を法とし、主小行列を一つずつ相似変換で上ヘッセンベルグ形にして、最後の列を使って行列式を求める。$j\ge2$ で $\binom{13}j(j-1)^{j/2}$ が各係数の上界で、法の半分より小さい。従って整数への復元に曖昧さはない。素数性は試し割り、上界は二乗の整数で確認した。
+
+\subh{小さい構成の直接検算}
+Python は同梱結果の36行を比較し、8点の二例を直接検算する。法9で504通りの配置と同じ重みの2,296対を調べ、20〜58点で最初の差を調べた。うち定理37.4の範囲は24点以上である。九点の交換を使った標本は9〜18頂点で各80組とし、対角のべきと第37.154節の条件を照合した。
+
+\quiet{Python は同梱の検算表を参照する。C++ の出力を空の作業ディレクトリで再生成したときは、それぞれ同名の同梱結果と照合できる。}
+
+\pg{VI　再現と出典}{42.24　四点反射の恒等式と点確率の検査}{quadcalc}
+\subh{符号行列から負閉路数を計算する}
+\begin{quote}\small
+\file{python -B ../src/reflection_check.py}\\
+\file{python -B ../src/reflection_lattice.py}
+\end{quote}
+最初のプログラムは、反射による共役を直接確かめる。閉路の最小点を固定し、使った点の集合と終点で道をまとめて符号積を足す。閉じる辺を加え両向きをまとめる。126組で長さ7までの前後差を (O.1) および (O.3) と照合した。次は (O.2) の四つの端点と途中の点を全列挙し、(O.3) で計算した値と比べた表である。群の内部の辺も含めて外部の符号を全て調べた。
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+群の大きさ&外部の符号付け&$R=0$&$R=T=0$\\\midrule
+$(1,1,1,1)$&64&0&0\\
+$(2,1,1,1)$&1,024&320&320\\
+$(3,1,1,1)$&32,768&0&0\\
+$(2,2,1,1)$&32,768&8,064&5,504\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{六つの和を使う独立な数え方}
+第37.176節の $m_i,w_{ij}$ が取り得る偶奇を全て使い、法4で16,384通りを調べた。$R\equiv0$ の10,240通り全てで (O.11) の右辺が零になる。行の和を用いる交換は2,160件で合同式を照合し、必要な刻みを与える対も検査した。
+
+二つ目のプログラムは $w_{ij}$ の各値の個数を二項係数で作り、三つの積の分布を独立に計算して、和が零となる個数を整数で数える。表の第三列が再現される。さらに $b=2,4,6,8,10,12$ で、四群のうち $s$ 群の大きさを $b+1$、残りを $b$ とし、$0\le s\le4$ の全てで点確率を求めた。
+
+\panel{出力には $\sigma^2\Prb(R=0)$ と $\Prb(w\in 3\mathbb Z^6\mid R=0)$ に相当する値を載せた。後者は $R=0$ の下で六つ全てが3の倍数である確率で、$w=0$ を含む。$s=4$ のときは条件事象が空なので表示しない。}
+
+\quiet{有限の確率は最後の表示のみを丸めた。極限の値や誤差の次数の証明は第37.166〜180節による。}
+
+\pg{VI　再現と出典}{42.25　原始方向と直線に制限した式の検算}{prdirtests}
+\subh{平面の法線を使う部分}
+\file{python -B ../src/prdir.py} は第28.4HN〜IG節の等式と指数の端点を調べる。出力は \file{results/prdir.txt} に収めた。追加のライブラリやコンパイルは不要である。
+
+最初に (Z.5) の法線を計算する。固定した $\boldsymbol s,\boldsymbol b$ について $\boldsymbol q$ を $\boldsymbol a$ の整数倍だけ動かす。315通りの列にわたる30,042通りの法線を原始化し、向きの反転も含めて、同じ方向から異なる $(j,D)$ が出ないことを調べた。最大公約数が1より大きいものは18,767通りあり、$c_i$ のうち二つだけ等しいものは856通りあった。
+
+$\boldsymbol t$ の各成分を $-4$ から4まで動かして、原始方向で $D$ が整数となり $D+c_i\ne0$ を満たすものを全て集めた。二成分を固定した後に残りを第28.4HS節の約数から求める方法と、対象の集合まで一致した。列ごとに数えて52,764件である。
+
+\subh{直線への制限と端点}
+平面上に取った直線の制限に対し、(X.6) から直接 $s,f_i$ を作る。有理数で750例を作り、各例7か所で (Z.16) の二つの表示と各積の展開を比較した。$t$ と $-t$ の値を使う二次と四次の係数の式も調べた。うち137例では $Q=0$ である。
+
+指数は第28.4ID節の区間の両端と、各端で $\beta_p,\beta_q$ を動かせる長方形の四隅を全て確認した。関数は一次式の最大値で、内側で上界を超えることはない。第28.4IB節とIG節での余裕はそれぞれ $1/1024$ である。第28.4HO〜HV節の区間は指数を $1/32$ 刻みとし、6,300通りを照合した。刻みの間を含む証明は本稿による。
+
+\subh{短い差の二乗和}
+$n=1,\ldots,11$ で全ての整数三つ組から数え直し、$\delta\tau\ne0$ の部分は \file{near_energy.txt} と比較した。(Z.2) の量には座標軸上の差も含める。例えば $n=11$ で両方が非零なら $97\,868\,823\,168$、軸を含めると $184\,119\,479\,825$ である。
+
+\quiet{短縮版はオプション \file{--quick} とする。漸近式の定数をこれらの例から推定するものではない。}
+
+\pg{VI　再現と出典}{42.26　観測を増やしても識別できない長方形}{crttests}
+\subh{外の辺の全ての符号を使う}
+\file{python -B src/critical.py} で検査した。記録は \file{results/critical.txt} にある。$m=5,6$ のそれぞれで外に五点 $0,1,2,3,4$ を置き、$U$ への符号列を、負の位置を1とする下位桁からの二進表示で $0,1,6,7,10$ とする。$U$ 内の元の符号は全て正とする。
+
+二つの列対 $(0,1),(2,3)$ はともに最初の座標だけが異なる。(M.10) の行列を有理数で計算し、外側の $2^{10}=1024$ 通りで同じ値の組を調べた。表は同じ値に入る\strong{符号付けの数}別に、値が何種類あるかを表す。切替同型でまとめる前の数である。
+
+\begin{center}\small
+\begin{tabular}{cccrrr}\toprule
+$m$ & 行数と階数 & 残した測定 & 1通り&2通り&4通り\\\midrule
+5&25, 8&第二段階&784&112&4\\
+5& &両段階&896&56&4\\
+6&75, 9&第二段階&896&64&0\\
+6& &両段階&1008&8&0\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{実際に別の類となる一組}
+外の負辺集合を
+\[
+ \{03,12,14,24\},\qquad\{02,13,14,24\}
+\]
+とする。どちらの $m$ でも第二段階の全ての指定反転を行い、単純道の頂点集合を添字とする漸化式で符号和を求め直した。保存する係数はそれぞれ90個と272個であり、全て等しい。負三角形数も等しい。元の負閉路数のうち初めて違うのは長さ7で、第一の配置から第二の配置を引いた値は $-64,-96$ となる。従って別の類である。
+
+\panel{$m=5$ では長方形のほかにも関係がある。$m=6$ では一本だけ残った関係が長方形である。漸近的な全階数の証明は全ての有限サイズに対する主張とは異なる。}
+
+\quiet{さらに (CT.12) の階数を変更位置の対256通りで調べ、有効な集合数を156通りで照合した。ポアソン分布の階乗モーメントで平均と分散の式も検査した。}

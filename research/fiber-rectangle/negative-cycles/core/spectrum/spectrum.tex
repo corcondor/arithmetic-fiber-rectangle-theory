@@ -1,0 +1,863 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{The determinant as a graph}
+\newcommand{\longtitle}{A directed graph for every bracket order}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={A directed graph for every bracket order},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}THE 48 EDGES AT ORDER THREE}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.112}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\uu}{u_{\rm A}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\atanh}{arctanh}
+\DeclareMathOperator{\sign}{sgn}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dg}{\delta}
+\newcommand{\dd}{\Delta}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\ts}{\tau}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\bk}[1]{\langle#1\rangle}
+\newcommand{\ex}{\mathrm e}
+\newcommand{\id}{\mathbf1}
+\newcommand{\ch}{\mathcal E}
+\newcommand{\op}{\mathcal O}
+\newcommand{\herm}{\mathrm h}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\iii}{\mathrm i}
+\newcommand{\pmom}{\mathcal M}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\wh}{\widehat}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\mK}{\mathfrak k}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\logg}{\operatorname{log}}
+\newcommand{\tco}{\mathcal T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\rw}{\mathcal W}
+\newcommand{\vS}{V_{\square}}
+\newcommand{\vT}{V_{\triangle}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\HHr}{\mathcal H_r}
+\newcommand{\rR}{\mathcal R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\qh}{q_{\rm H}}
+\newcommand{\bh}{\beta_{\rm H}}
+\newcommand{\Te}{\mathcal E}
+\newcommand{\OQ}{\mathscr O}
+\newcommand{\Delt}{\Delta}
+\newcommand{\hX}{\mathsf X}
+\newcommand{\az}{\mathsf A}
+\newcommand{\Ps}{\Psi}
+\newcommand{\Jp}{\mathrm J}
+\newcommand{\Gm}{\mathrm G}
+\newcommand{\ssq}{{\square}}
+\newcommand{\str}{{\triangle}}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\avp}{\overline p}
+\newcommand{\Et}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\tg}{\mathsf T}
+\newcommand{\ttg}{\mathsf T'}
+\newcommand{\Jg}{\mathcal J}
+\newcommand{\pv}{P_{\rm m}}
+\newcommand{\clg}{\operatorname{Cl}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pr}{\mathfrak p}
+\newcommand{\Ff}{\mathbb F}
+\newcommand{\nm}{\operatorname{N}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Oo}{\mathcal O}
+\newcommand{\vp}{\nu_p}
+\newcommand{\pfrac}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\Dg}{\mathsf{D}}
+\newcommand{\gp}{\mathsf{G}}
+\newcommand{\Tt}{\mathsf{T}}
+\newcommand{\Jcal}{\mathcal J}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\Impart}{\operatorname{Im}}
+\newcommand{\trr}{\operatorname{Tr}}
+\newcommand{\VS}{\mathcal V}
+\newcommand{\bd}{\mathsf b}
+\newcommand{\ppref}{P}
+\newcommand{\uj}{\mathsf u}
+\newcommand{\Sc}{\mathsf S}
+\newcommand{\lp}{d}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\at}{\varrho}
+\newcommand{\nmA}{\mathcal A}
+\newcommand{\lpct}{\ell}
+\newcommand{\qf}{\mathcal F}
+\newcommand{\ro}{\mathcal R}
+\newcommand{\negat}{\mathrm{neg}}
+\begin{document}
+
+\chapnav{1}{01   The two appearances of 48}%
+\intro{The determinant of Part XVI has a nonnegative rational matrix of the original size at every order $m\ge2$. We construct it and minimize the number of vertices carrying loops. At order three the least integral realization has exactly 48 edges. We isolate the leading pair at every order above two and exclude norms from all totally imaginary number fields.}
+{\sffamily\small\color{dimc}Original questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+
+\hd{1\quad A two-vertex calculation}
+For the signed four-row example the excess of negative six-cycles is 48. The bracket with coefficient $L_3(1)=1728$ supplies a different minimization problem. With
+\[
+ A=\begin{pmatrix}10&2\\5&31\end{pmatrix},\qquad
+ L_3(t)=3072-15744t+14400t^2,
+\]
+we have
+\[
+ \boxed{L_3(t)=48\det(8I-tA)},\qquad
+ \det(8I-A)=36 .
+\]
+The factor 48 also counts the edges of $A$. It is forced by a sharp bound on the number of edges, even with additional vertices of zero spectral contribution. We give an obstruction to an equivariant identification with the 48 terms of the signed calculation.
+
+\hd{Guide to the proof}
+\begin{tabular}{@{}ll@{}}
+\chapgo{2}{2--5\quad The two graphs}&\chapgo{6}{6--10\quad From the ODE to intervals}\\
+\chapgo{11}{11--16\quad Spectral enclosures}&\chapgo{17}{17--22\quad A nonnegative matrix}\\
+\chapgo{23}{23--27\quad Walks, states and 41}&\chapgo{28}{28--30\quad Checks and limits}
+\end{tabular}
+
+The question $L_m(1)\ne0$ at all orders remains open. The two largest eigenvalues are ruled out as sources of a zero.
+
+\newpage\chapnav{2}{02   Counting loops and parallel edges}%
+\hd{2\quad Fixing the normalization}
+Take $C_m$ from Part XVI, rederived on pages 6--8. Use one directed edge per unit of a nonnegative integral entry. A loop counts once. A realization at scale $d>0$ is a finite directed multigraph with adjacency matrix $A$ satisfying
+\[
+       \det(I-zA)=\det(I-dzC_m).
+\]
+Zero eigenvalues may be added. At $m=3$ this requires
+\[
+ C_3=\begin{pmatrix}5&1/24\\-195/2&1/8\end{pmatrix},\quad
+  \det(I-zA)=1-\frac{41d}8 z+\frac{75d^2}{16}z^2.
+\]
+If $a=41d/8$ is the integer number of loops, the last coefficient is $300a^2/41^2$. Its integrality forces $41\mid a$. Thus even a positive \emph{real} scale is a positive integral multiple of 8.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,thick]
+\node[draw=jade,fill=pale,circle,minimum size=13mm] (a) at (0,0) {$1$};
+\node[draw=jade,fill=pale,circle,minimum size=13mm] (b) at (5,0) {$2$};
+\draw[->,ink] (a) to[bend left=23] node[above] {$2$} (b);
+\draw[->,ink] (b) to[bend left=23] node[below] {$5$} (a);
+\draw[->,jade] (a) to[loop left,looseness=6] node[left] {$10$} (a);
+\draw[->,jade] (b) to[loop right,looseness=6] node[right] {$31$} (b);
+\end{tikzpicture}
+
+{\small\color{dimc}Numbers are edge multiplicities. The two directions contribute seven edges.}
+\end{center}
+
+\begin{theorem}
+At order three the minimum scale is 8. The minimum edge count over all scales and sizes is 48. Up to relabelling, reversal and isolated vertices, the drawing gives the only minimizer.
+\end{theorem}
+The matrix in the drawing has trace 41 and determinant 300. This exhibits the least scale. Any larger scale already needs at least 82 loops.
+
+\pg{3\quad Why a larger matrix cannot save an edge}
+
+Assume $d=8$ and at most 48 edges. Put $a_i=A_{ii}$ and let $b$ denote the total number of nonloops. The spectral data give
+\[
+ \sum_i a_i=41,\qquad
+ 1081=41^2-2\cdot300
+      =\sum_i a_i^2+2\sum_{i<j} A_{ij}A_{ji},\qquad b\le7.
+\]
+Since $\rho(A)=(41+\sqrt{481})/2<32$, every $a_i\le31$. One proof uses $a_i^k\le\tr(A^k)\le 2\rho(A)^k$ for positive $k$. Split the nonloops by ordering the vertices. The counts above and below the diagonal sum to $b$, so
+\[
+   \sum_{i<j}A_{ij}A_{ji}\le\lfloor b^2/4\rfloor\le12.
+\]
+Consequently $\sum_i a_i^2\ge1057$. With all $a_i\le30$ the maximum would be $30^2+11^2=1021$, by moving units from a smaller positive entry to a larger one. With one 31 and all remaining entries at most 9 it is $31^2+9^2+1=1043$. The only possible nonzero diagonal is $(31,10)$.
+
+\hd{The seven off-diagonal edges}
+The remaining sum of products is exactly 10. Six edges would give at most 9. If seven edges use two or more unordered pairs, the maximum is again 9, by concentrating at most six edges on one pair. This follows from the increasing differences of $\lfloor j^2/4\rfloor$. One pair must carry multiplicities 2 and 5.
+
+If this pair missed either looped vertex, that vertex would contribute a separate nonzero eigenvalue of 10 or 31. Neither is a root of $X^2-41X+300$. This proves the uniqueness assertion. \hfill$\square$
+
+\pg{4\quad The signed six-cycle calculation}
+
+Let $T_+$ contain all eight sign columns of length four with product $+1$ and $T_-$ all eight of product $-1$. Append the same all-minus column to both tables. Use the entries for cross edges, a negative clique on the four rows and a positive clique on the nine columns. Let $b_j$ count simple unoriented negative cycles of length $j$, and write $\Delta$ for plus less minus.
+
+Deleting one row makes the two column multisets equal. Therefore all sums using at most three rows of cross signs agree, even with distinct column labels required. A term that uses four rows needs at least two column vertices. At length six each of the two column vertices must meet two rows and the two remaining row edges form a matching.
+
+\hd{Counting the collision}
+For a matching of row pairs $ab,cd$, the distinct-column sum is
+\[
+   \left(\sum_j T_{aj}T_{bj}\right)
+   \left(\sum_l T_{cl}T_{dl}\right)
+       -\sum_j T_{aj}T_{bj}T_{cj}T_{dj}.
+\]
+The first term agrees. The last sum changes by $\delta=16$. Each of three matchings for the column-mediated pairs admits two remaining matchings of the rows that produce a single cycle. Both direct signs are negative and cancel in the product. The signed sum changes by $-6\delta$. Passing to negative counts divides the negative of this number by two. Hence
+\[
+    \Delta b_3=\Delta b_4=\Delta b_5=0,\qquad
+    \boxed{\Delta b_6=3\cdot16=48}.
+\]
+
+The 48 units in this calculation may be indexed by a matching and a sign word of length four. These units account for a difference of counts. They need not be individual cycles created by changing the signing. The common column drops out of the difference.
+
+\pg{5\quad What the numerical bridge preserves}
+
+In the notation of \file{../ordering/ordering.tex}, the block has size $N=9$, the packet has size $N-1=8$, and the numerator of the small-field displacement is $P(N)=(N^2+1)/2=41$. Thus the minimum scale, the loop count at that scale, and the minimum number of edges of page 2 give the triple
+\[
+             (8,41,48)=(N-1,P(N),\Delta b_6).
+\]
+In this normalization
+\[
+ \frac{L_3(1)}{\Delta b_6}=\det(8I-A)=36=-L_2(1),\qquad
+ L_3(1)=\frac43\,L_2(1)^2.
+\]
+The ODE yields $L_2(t)=24-60t$. The quadratic relation also follows from the local calculation in Part X. In its normalization $\Phi_2$ has first coefficient $-36$, the gap product has constant term 2, and $j-1728=(8\Phi_2/M^2)^2$. One third of the quadratic coefficient gives the relation. The inverse cubic term vanishes for the specified mesh.
+
+\hd{Two obstructions to a stronger interpretation}
+A three-cycle of row labels permutes the three perfect matchings freely. It acts freely on the 48 labels of page 4. Every invariant subset therefore has size divisible by 3. A graph automorphism preserves loops, and the 41 loops of the minimizing graph violate this condition. No bijection from these labels to the edges can intertwine the row three-cycle with graph automorphisms.
+
+With $k$ packets and one common column, $\Delta b_6=48k$, whereas $P(8k+1)=32k^2+8k+1>48k$ for $k\ge2$. Such a loop count would exceed the whole edge budget. These statements delimit the exact equalities for one packet. They also explain why a new graph construction is needed for general orders.
+
+\newpage\chapnav{6}{03   From the differential equation to intervals}%
+\hd{6\quad The order parameter and the pencil}
+
+Use formal series over $\Q$, with $\partial=d/dx$ and $D=x\partial$. Fix the original normalizations
+\[
+ \begin{aligned}
+ W&=x+W^2W'-2xW(WW')',\qquad W_t=W(tx)/t,\\
+ B_t&=(W_t\partial)^3W_t,\qquad
+ P_t=D+2\partial(W_t^3\partial D),\\
+ L_m(t)&=4^{m-1}[x^m]\prod_{j=1}^{m-1}(P_t-j)B_t.
+ \end{aligned}
+\]
+The deformation is polynomial at $t=0$. The order $m$ is the depth of the chosen bracket in this calculation. The length of a walk will have a separate index. For $m\ge2$ set $n=m-1$ and
+\[
+ a=(x/W)^3,\quad F=x\big((W')^2/W+2W''\big),\quad
+ d_j=\frac{m-j}{2(j+1)j^2}.
+\]
+Subscripts on $a,F$ denote coefficients of $x$, zero for negative indices. Part XVI gives the signed matrix
+\[
+ (C_m)_{ij}=d_j\big(a_{i+1-j}-\id_{j=1}F_i\big),\qquad 1\le i,j\le n.
+\]
+When $n>1$ only the first superdiagonal is nonzero above the diagonal. In particular $e_n,C_me_n,\ldots,C_m^{n-1}e_n$ form a basis, as seen from their successive first nonzero coordinates. This cyclicity will turn equality of characteristic polynomials into rational similarity.
+
+\boxline{The spectral parameter used below is $z=mt$. Write $S_m=C_m/m$ and $D_m(z)=\det(I-zS_m)$. A zero with $|z|<5$ corresponds to $|\lambda(C_m)|>m/5$. The original evaluation is at $z=m$.}
+
+\pg{7\quad A proof of the determinant formula}
+
+Work modulo $x^{m+1}$ in the basis $e_i=x^i$, $1\le i\le m$. The triangular operator $P_t$ has diagonal $1,\ldots,m$. In
+\[
+        [B_t,(P_t-m)e_1,\ldots,(P_t-m)e_{m-1}]
+\]
+the determinant as a function of the first column kills the image of $P_t-m$ and takes the value $(m-1)!$ on $e_m$. The functional $[x^m]\prod_{i=1}^{m-1}(P_t-i)$ does the same, by Cayley--Hamilton. Since the image has codimension one, this determinant is $L_m(t)/4^{m-1}$.
+
+Extract row factors $(j+1)/2$ and column factors $4i^2$ at column $i+1$. Conjugating by $\diag(1,t,\ldots,t^{m-1})$ leaves $U-tJ$, where $J_{i,i+1}=d_i$ is the only band of $J$. The unit lower triangular $U$ has the columns of multiplication by $(W/x)^3$ on $1,x,\ldots,x^{m-1}$, with the first column replaced by
+\[
+ \sum_{j\ge1}\frac{2[x^j]B_1}{j+1}x^{j-1}
+       =\frac{2W^2V'-V^2}{x^2}=(W/x)^3F,\qquad V=WW'.
+\]
+The equality follows by differentiating $W^2V'-V^2/2$. Thus multiplication by $a$ sends the modified column to $F$ and the rest to coordinate vectors. In $I-tU^{-1}J$ delete the first row and column, using its first column $e_1$. This gives
+\[
+ \boxed{\frac{L_m(t)}{L_m(0)}=\det(I-t C_m)=D_m(mt)},\qquad
+ L_m(0)=\frac{8^{m-1}((m-1)!)^2(m+1)!}{2}.
+\]
+These polynomial identities hold at $t=0$ as well. They also supply the direct triangular check used throughout.
+
+\pg{8\quad A formula for every principal minor}
+
+Set $w_l=(-1)^l[x^{l+1}]W$ and define positive run weights
+\[
+ K_l=(-1)^l[x^l](W/x)^3,\qquad
+ B_l^*=\frac{2(-1)^l}{l+2}[x^{l+1}]B_1 .
+\]
+We give a principal-minor derivation of the interval formula also used in Part XVII. Both weights are 1 at length zero. Here $B_1$ uses deformation parameter $t=1$. The sign assertion follows from the recursion on page 9, followed by products and $W\partial$.
+
+\begin{lemma}
+For a set $I\subseteq\{1,\ldots,n\}$ write its maximal runs of consecutive integers as $[s+1,s+l]$. Then
+\[
+ \det(S_m)_{I,I}=
+  \prod_{i\in I}\frac{1-i/m}{2(i+1)i^2}
+  \prod_{\rm runs}\begin{cases}
+       B_l^*&s=0,\\
+       K_l&s>0 .
+  \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Gaps make the principal submatrix block lower triangular. Remove the column weights. An interior run has determinant $J_l$ of the Hessenberg matrix $(a_{i+1-j})$. First-column expansion gives $J_0=1$ and $J_l=\sum_{i=1}^l(-1)^{i-1}a_iJ_{l-i}$. Thus $\sum J_l z^l=1/a(-z)$ and $J_l=K_l$.
+
+For a run starting at 1 the first column has $a_i-F_i$. Its determinant for positive length is $K_l+\sum_{i=1}^l(-1)^iF_i K_{l-i}$. Since $F_0=1$, the generating function is $F(-z)/a(-z)$, as required by page 7.
+\end{proof}
+In particular $D_m$ has degree $m-1$ and strictly alternating coefficients. The polynomial $D_m(-z)$ sums positive weights at $z>0$. This interval description avoids large cancellations inside individual principal minors.
+
+\pg{9\quad A factorial bound with an explicit base}
+
+Write $d_l^*=2^l(l!)^2$, $u_l=w_l/d_l^*$. The equation for $W$ gives $u_0=1$ and, for $l\ge1$,
+\[
+ u_l=\sum_{i+j+k=l-1}\frac{(2j+2k+1)(k+1)}
+         {2l^2\binom{l-1}{i,j,k}^2}\,u_i u_j u_k .
+\]
+Thus $u_1=1/2$. For $l\ge2$ the three vertices of the summation triangle give exactly $(1+1/(2l))u_{l-1}$.
+
+\begin{lemma}
+For every $l\ge1$, $u_l\le(l+1)/4$.
+\end{lemma}
+\begin{proof}
+The verifier checks the inequality through 80. Put $b=l-1\ge80$. The vertex terms are at most $l/4+1/8$. In a remaining term choose a largest index, leaving a sum $t$ of the other two with $1\le t\le2b/3$. The prefactor before the inverse multinomial square is at most 1. Bound the largest $u$ by $l/4$ and the other two by their indices plus one. The inner convolution satisfies
+\[
+ \sum_{j=0}^t\frac{(j+1)(t-j+1)}{\binom tj^2}\le3(t+1),
+\]
+using $\binom tj\ge t$ in the interior. At $t=1$ the sum is 4. For $2\le t\le2b/3$ use $\binom bt\ge\binom b2$. The nonvertex total is bounded by
+\[
+  \frac{3l}{4}\left(\frac4{b^2}+\frac{6b(b+3)}{b^2(b-1)^2}\right)
+       <\frac{33l}{4b^2}<\frac18 .
+\]
+This completes induction. Ties at the largest index only enlarge the bound.
+\end{proof}
+
+\pg{10\quad A cut after 28 sites}
+
+Multiplying two series with absolute coefficients bounded by $d_l^*(l+1)$ costs a factor of at most 3 by page 9. An additional derivative factor $j+1$ is at most $l+1$ at order $l$. Hence
+\[
+ K_l\le9d_l^*(l+1),\qquad B_l^*\le54d_l^*(l+1)^3 .
+\]
+For a variable $u$ let $P_j(z,u)$ be the interval sum on $1,\ldots,j$ with site weights $-z(1-iu)/(2(i+1)i^2)$. Then $P_n(z,1/m)=D_m(z)$. The verifier generates it by specifying the length of the final run, including length zero. Put $Q_j=2^j(j!)^2(j+1)!$. An interval $s+1,\ldots,s+l$ has denominator $Q_{s+l}/Q_s$.
+
+For $m\ge29$ write $N=28$, $u=1/m$ and $P=P_N(z,u)$. The sites after $N$ have their own determinant $T$, with every run weighted by $K_l$. For a polynomial $H$ use $\|H\|_R=\sum |H_j|R^j$. On the circle of radius 5 we shall prove
+\[
+ \boxed{D_m=P\,T+E,\quad
+ \|T-1\|_5<1/199,\quad \|E\|_5<1/1000 .}
+\]
+The same estimates apply to the limit $u=0$ on increasing intervals.
+
+\hd{Why this particular cut works}
+If $N$ and $N+1$ are not both occupied, the product $PT$ already assigns the correct weight. For a run crossing the cut with $a$ sites on the left and $l-a$ on the right, its weight changes from $X_a K_{l-a}$ to $X_l$, where $X=B^*$ if $a=N$ and $X=K$ otherwise. The remaining intervals are separated from this run by vacancies.
+
+\newpage\chapnav{11}{04   Counting the outer eigenvalues}%
+\hd{11\quad Bounding every omitted run}
+
+Let $R=5$. The following nonnegative sums bound the total weight of a single run after the cut and the total change of a run across it:
+\[
+ \begin{aligned}
+ U&=\sum_{l\ge1} K_l R^l\frac{Q_N}{Q_{N+l}}
+       \left(1+\frac{N+l+1}{3l-1}\right),\\
+ V&=\sum_{l\ge2}\sum_{a=1}^{\min(l-1,N)}
+  |X_l-X_aK_{l-a}|R^l\frac{Q_{N-a}}{Q_{N-a+l}} .
+ \end{aligned}
+\]
+Indeed a shift of a run on the right by $b$ sites reduces the weight with $u=0$ by at least the factor $(1+b/(N+l+1))^{3l}$ in the denominator. Sum over $b\ge0$ by the decreasing-integrand bound. All retained site factors $1-iu$ lie in $[0,1]$.
+
+Through $l=65$ the sums use exact integers and fractions. Beyond 65 each summand after summing over $a$ is bounded, for either sum, by $540(l+1)^5 R^l/l!$. Use $d_l^*Q_s/Q_{s+l}\le1/l!$, $d_a^*d_{l-a}^*\le d_l^*$ and page 10. The majorant ratio is below $1/2$ from 66 onward. The resulting checks are
+\[
+     U<1/200,\qquad V<3/10^7,\qquad P_N(-5,0)<2500 .
+\]
+An ordered list of $j$ runs after the cut has total absolute weight at most $U^j$ even after dropping the consistency constraints. A remaining left interval contributes at most $P_N(-5,0)$. Thus
+\[
+  \|T-1\|_5\le U/(1-U),\qquad
+  \|E\|_5\le P_N(-5,0)V/(1-U).
+\]
+These are the uniform bounds on page 10.
+
+\pg{12\quad Certifying a circle with integer coefficients}
+
+For $0\le u\le1/29$, $|z|=5$, the prefix satisfies
+\[
+       |P_N(z,u)|>3/100 .
+\]
+Here is a polynomial certificate. Put $x=2-2\cos\theta$ and $z=5e^{\ii\theta}$. The squared modulus is polynomial of bidegree at most $(28,56)$ in $x,u$. To compute it, pair opposite Fourier modes. The multipliers $2\cos(j\theta)$ start at $2,2-x$ and obey $T_{j+1}=(2-x)T_j-T_{j-1}$. Count the constant term once.
+
+For $H=|P_N|^2-9/10000$ substitute
+\[
+           x=\frac{4v}{1+v},\qquad
+           u=\frac{w}{29(1+w)} .
+\]
+Multiply by $(1+v)^{28}(1+w)^{56}$. All $29\cdot57=1653$ coefficients are strictly positive, as checked by \file{circle}. This covers the closed rectangle, by using the leading coefficients at infinity. The verifier also clears powers of 29 and $Q_N^2$.
+
+\hd{The number inside}
+At $u=0$, apply the following exact recursion to $p(Z)=P_N(5Z,0)$. Reverse $p$ to $p^*$ if the leading coefficient has larger absolute value than the constant. Reversal complements the count to the current degree. With $|p_0|>|p_d|$, replace the polynomial by
+\[
+                   p_0p-p_dp^* .
+\]
+Its degree drops and the count is unchanged by Rouché's theorem, since $|p|=|p^*|$ on the unit circle. All comparisons are strict. The recursion gives two roots. The boundary certificate fixes that count throughout the rectangle in $u$. For small matrices the same recursion is applied directly. A strict recursion ending at a nonzero constant also certifies the absence of boundary roots by backwards induction.
+
+\pg{13\quad A sharp separation of two modes}
+
+\begin{theorem}
+For every $m\ge5$, $C_m$ has precisely two eigenvalues of modulus at least $m/5$. Both are simple and positive. In decreasing order they satisfy
+\[
+   \boxed{\frac{4m}3<\lambda_1<\frac{5m}3,\qquad
+          \frac m3<\lambda_2<\frac{2m}5 .}
+\]
+At $m=4$ the same intervals hold with outer cutoff $m/4$. At $m=3$ replace $4m/3$ by $5m/4$. At $m=2$ the matrix is $(5/2)$.
+\end{theorem}
+\begin{proof}
+For $m\ge29$ the factor $T$ has no zeros on the closed disk of radius 5 by page 11. On its boundary $|PT|>(3/100)(198/199)>|E|$. Rouché gives two roots of $D_m$ in the open disk and none on its boundary.
+
+The same substitution for $u$ as on page 12, clearing $(1+w)^{28}$, checks the following lower bounds at four real points. All numbers in the table are rational.
+\[
+\begin{array}{c|rrrr}
+ z&3/5&3/4&5/2&3\\ \hline
+ \sign P_N&+&-&-&+\\
+ |P_N|>&0.063&0.025&0.032&0.006
+\end{array}
+\]
+Thus $D_m$ has the same signs. There is a root in each indicated interval. Both are simple since the count is two with multiplicity. Take reciprocals and multiply by $m$. Through $m=28$, use the triangular calculation, the disk recursion and the same sign tests, moving the second point to $4/5$ at $m=3$.
+\end{proof}
+The ratio $\lambda_2/\lambda_1$ is below $1/3$ whenever it is defined. Both leading eigenvalues exceed 1 at every order where the pair exists.
+
+\pg{14\quad The obstruction at the real place}
+
+\begin{cor}
+At every $m\ge2$ one has $L_m(1/m)<0<L_m(0)$. No nonzero rational scalar multiple of $L_m(t)$ is the norm of a rational function from any totally imaginary number field, with $t$ fixed. This includes every imaginary quadratic field, regardless of discriminant.
+\end{cor}
+\begin{proof}
+In $D_m(1)$ only the leading eigenvalue makes a negative factor, since conjugate pairs give positive squared moduli. Page 7 gives the sign. In a totally imaginary field the embeddings come in conjugate pairs. At a real argument where all rational functions are defined, their product over embeddings is nonnegative. Even if one chosen argument is a pole before cancellation, use nearby arguments of the same sign. A fixed nonzero rational scalar preserves the impossibility of a sign change.
+\end{proof}
+
+\hd{What this removes from Part XVI}
+Part XVII already separates the largest eigenvalue at radius $m$, which suffices for this corollary. The first discriminant passing the 24 splitting tests in \file{../finite/sixteenth/split.md} was $-285369159$. The obstruction above excludes that field and the whole negative side of the search. It also works for extensions of larger even degree having no real embeddings.
+
+A real quadratic norm can change sign. At $m=3$ the field $\Q(\sqrt{481})$ remains the example, since
+\[
+       L_3(t)/L_3(0)=
+       \prod_{\pm}\left(1-\frac{41\pm\sqrt{481}}{16}t\right).
+\]
+For $m$ even the odd degree of $L_m$ already forbids a quadratic norm. The real quadratic problem with field varying and odd order remains separate.
+
+\boxline{The witness is $1/m$. To settle the original bracket one must evaluate at $1$. Page 13 rules out only the two outer modes as a source of a zero at that argument.}
+
+\pg{15\quad Nonreal spectrum starts at order five}
+
+\begin{theorem}
+The spectrum of $C_m$ is real exactly for $m=2,3,4$. For $m\ge5$ define $u=1/m$ and
+\[
+ q_u(X)=25X^3-(45+13u)X^2+(13+36u)X-12u+3u^2 .
+\]
+Then $\tr(q_u(S_m)^2)<-1/125$.
+\end{theorem}
+The square in the trace is the product of the matrix with itself. For a real spectrum the trace would be a sum of squares of real numbers, including algebraic multiplicities. This argument holds even if the matrix is defective.
+
+\hd{Two finite computations}
+For orders 5 through 24 the inequality follows by rational evaluation. The verifier checks the power traces both by closed walks and by Newton sums of the original triangular polynomials.
+
+For $m\ge25$ retain only the leading $24\times24$ submatrix in positive powers of $S_m$. Keep $m-1$ for the trace of the zeroth power. Write $H(m)$ for the resulting expression. Then $m^6 H(m)$ is a polynomial of degree at most 6. Indeed the coefficient of $X^k$ in $q_u^2$ has $u$-degree at most $6-k$ and the constant coefficient starts with $u^2$.
+Writing
+\[
+ m^6 H(m)=\sum_{j=0}^6 c_j(m-25)^j,
+\]
+the verifier interpolates at $m=25,\ldots,31$ and checks
+\[
+       \frac{c_j}{\binom6j 25^{6-j}}<-482/1000
+               \qquad(0\le j\le6).
+\]
+Thus $H(m)<-0.482$ throughout the remaining interval. This computation only uses Taylor coefficients through index 6, since a walk can step down at most one site at a time. The error is estimated on the next page.
+
+\pg{16\quad The discarded closed walks}
+
+In a term of $\tr(S_m^k)$, a step from column $i$ to row $j$ has $r=j-i+1\ge0$. Around the walk the $r$ sum to $k$. A discarded walk visits a site at least 25. Its smallest site $b$ is at least $26-k$. For $1\le k\le6$ no first-column correction can occur. At every step the column factor is at most $1/(2b^3)$.
+
+Rotate the walk to start at $b$ and allow a factor $k$ for the choice of rotation. Dropping the other constraints on the steps gives an error in the $k$th trace at most
+\[
+ T_k=\frac{k\,[X^k](\sum_{j=0}^k |a_j|X^j)^k}
+            {2^k(3k-1)(25-k)^{3k-1}},
+\]
+by the integral test for the sum over $b$. If $v_j$ is the larger of the two absolute coefficients $|[X^j]q_u|$ at $u=0,1/25$, these bound the coefficients throughout the interval, including the monotone constant term. The exact comparison is
+\[
+      \sum_{k=1}^6 T_k[X^k]\left(\sum_{j=0}^3 v_j X^j\right)^2
+           <19/1000.
+\]
+Together with page 15 this proves the negative trace. At orders 2 and 3 all roots are real by direct computation. At order 4 the two outer simple real roots leave only one further root, necessarily real. \hfill$\square$
+
+\hd{Consequences for self-adjointness}
+In any positive definite inner product a self-adjoint matrix has real spectrum. Hence no such change of inner product works from order five onward. At orders 2--4 the spectrum is simple and real, so one can declare an eigenbasis orthonormal. Page 27 gives a different self-adjoint construction that tests the original zero condition at every order.
+
+\newpage\chapnav{17}{05   A graph at every order}%
+\hd{17\quad The smallest possible support of the loops}
+
+For nonnegative real matrices count the number of \emph{vertices} with a positive diagonal entry. For an integral adjacency matrix this differs from the total number of loops, counted with multiplicity on pages 2--3.
+
+\begin{theorem}
+A primitive nonnegative rational matrix of size $n=m-1$ is similar over $\Q$ to $C_m$. The minimum number of looped vertices among all nonnegative realizations of its nonzero spectrum, allowing a common positive scale and extra zero eigenvalues, is
+\[
+ \boxed{d(m)=
+ \begin{cases}
+ 1&m=2,\\
+ 2&3\le m\le4,\\
+ 3&5\le m\le18,\\
+ 4&m\ge19 .
+ \end{cases}}
+\]
+The rational realization can have equal weights on the $d(m)$ looped vertices. The same minimum is attained by an integral matrix at the smallest possible positive integral scale.
+\end{theorem}
+
+\hd{Lower bound}
+If $A\ge0$ has $d$ positive diagonal entries, Cauchy--Schwarz and entrywise positivity give
+\[
+     (\tr A)^2\le d\sum_i A_{ii}^2\le d\,\tr(A^2).
+\]
+Both traces are spectral. The ratio is unchanged by scaling and adjoining zeros. The verifier checks the ceilings through $m=29$. In particular the ratio crosses 3 between orders 18 and 19. For higher orders page 18 proves that it stays above 3. This is the trace inequality in the spirit of Johnson, Loewy and London, here counting only nonzero terms in the first diagonal sum.
+
+The construction will give the upper bound without increasing the dimension. This is also the least possible dimension since the determinant has full degree.
+
+\pg{18\quad The last change of the minimum}
+
+For $m\ge29$ write
+\[
+      D_m(z)=1-t_1 z+t_2 z^2+\cdots,\qquad
+       P=P_{28}(z,u)=1-p_1 z+p_2 z^2+\cdots .
+\]
+The interval formula gives
+\[
+        0\le t_1-p_1\le\sum_{j\ge29}\frac3{2j^3}
+        \le\frac{3}{4\cdot28^2}<1/1000,\qquad t_2\ge p_2 .
+\]
+Here $K_1=3$ and all size-two terms have positive signs. The same polynomial substitution as on page 12 verifies
+\[
+ \frac{13}5<p_1<\frac{68}{25},\qquad
+       3p_2>(p_1+1/1000)^2 \quad(0\le u\le1/29).
+\]
+The first test is linear and the second quadratic. Thus $3t_2>t_1^2$ and, with $\tr(S_m^2)=t_1^2-2t_2$,
+\[
+      3\tr(S_m^2)<(\tr S_m)^2 .
+\]
+The positive second trace will also follow directly from the nonnegative construction. This proves the four-vertex lower bound.
+
+\hd{Why the mean diagonal fits}
+Let $s=\tr C_m/4$. The same trace interval gives
+\[
+            \frac58\le\frac{s}{m}\le\frac{11}{16}.
+\]
+The construction works for every shift in this interval, which will be useful when we require integer entries. With a different shift the weights need not be equal. The count of positive diagonal entries remains four.
+
+\pg{19\quad A path with weighted returns}
+
+Put $f(t)=D_m(mt)$ and $h=d(m)-1$. Start with the unit superdiagonal on $n$ sites. Put a loop of weight $s$ at the last $h$ sites, and place positive entries $v_i$ in column 1. Our adjacency convention has outgoing edges in row $i$. Thus $v_1$ is the loop at site 1.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,thick,scale=.92]
+\foreach \i in {1,...,6}{\node[draw=ink,fill=pale,circle,minimum size=8mm] (p\i) at ({2.3*(\i-1)},0) {\small $\i$};}
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/6}{\draw[->,ink] (p\i) -- node[above] {\small $1$} (p\j);}
+\foreach \i in {5,6}{\draw[->,jade] (p\i) to[loop above,looseness=5] node[above] {$s$} (p\i);}
+\draw[->,rust] (p1) to[loop above,looseness=5] node[above] {$v_1$} (p1);
+\foreach \i in {2,...,6}{\draw[->,rust] (p\i) .. controls +(-.4,{-0.54*\i}) and +(.5,{-0.54*\i}) .. node[pos=.40,below,fill=white,inner sep=1pt] {\small $v_{\i}$} (p1);}
+\end{tikzpicture}
+
+{\small\color{dimc}Order $m=7$. The last $h=2$ sites have loops of weight $s$, and $v_1=s$ at the mean shift.}
+\end{center}
+
+For this matrix $G$, first-column expansion gives
+\[
+ \det(I-tG)=(1-st)^h
+     -\sum_{i=1}^n v_i t^i(1-st)^{\min(h,n-i)} .
+\]
+The unique solution for matching $f$ is
+\[
+ v_i=-[t^i]\frac{f(t)}{(1-st)^{a_i}},\qquad
+ a_i=\min(h,n-i+1).
+\]
+After division by $(1-st)^{a_i}$ every earlier term is a polynomial of degree below $i$ and later terms start above $i$. The constant part also has degree below $i$. Thus $v_1=\tr C_m-hs$, equal to $s$ at the mean shift.
+
+The superdiagonal makes $G$ cyclic. Since $C_m$ is cyclic too, equality of characteristic polynomials gives similarity over $\Q$ for rational $s$. Positivity of the $v_i$ makes the graph strongly connected with a loop.
+
+\pg{20\quad Checking positivity for every return length}
+
+Assume $m\ge29$, $5/8\le s/m\le11/16$ and $q=m/s$. For $a=1,2,3$ set
+\[
+ b_{j,a}=\binom{j+a-1}{a-1}^{-1}[y^j]\,
+             \frac{P_{28}(qy,u)}{(1-y)^a}.
+\]
+The finite certificate is
+\[
+ \begin{array}{c|c|c}
+ a& |b_{j,a}|\le4 & b_{j,a}\le-1/20\\ \hline
+ 1&0\le j\le28&j=28\\
+ 2&0\le j\le28&27\le j\le28\\
+ 3&0\le j\le28&1\le j\le28
+ \end{array}
+\]
+All tests hold throughout $0\le u\le 1/29$ and $16/11\le q\le8/5$. To reproduce, substitute
+\[
+       u=\frac w{29(1+w)},\qquad
+       q=\frac{80+88v}{55(1+v)}
+\]
+and compare coefficients after clearing positive denominators of bidegree $(28,28)$. Powers of $(1-y)^{-1}$ are applied by cumulative sums. Every comparison is an integer comparison.
+
+\hd{Extending the table to infinity}
+For $a=1$ the values are constant beyond degree 28. For $a=2,3$ the normalized new value at $j$ is a convex combination of $b_{j-1,a}$ and $b_{j,a-1}$, by Pascal's identity. This propagates each right-hand entry past 28.
+
+For $n=m-1\ge28$ and $a_i$ from page 19 we always use the right-hand column at $j=i$. It remains to replace the finite prefix by the full determinant. The bound by 4 in the middle column controls the effect of the remaining sites even at very large $j$.
+
+\pg{21\quad Restoring the whole matrix}
+
+Write $\widetilde b_{j,a}$ for the result of replacing $P_{28}$ by $D_m$ on page 20. The binomial normalization is nondecreasing in $j$. Convolution with $T-1$ therefore costs at most $4\|T-1\|_5$, since $q<5$. The normalized convolution of $E(qy)$ with $(1-y)^{-a}$ costs at most $\|E\|_5$. Thus
+\[
+ |\widetilde b_{j,a}-b_{j,a}|
+       <4/199+1/1000<1/40 .
+\]
+In particular $v_i$ has the explicit positive lower bound
+\[
+          v_i>\frac{1}{40}s^i\binom{i+a_i-1}{a_i-1}
+            \qquad(1\le i\le n).
+\]
+The return edges up to index $n-2$ use $a_i=3$. For the final two indices one uses $2,1$. This proves the nonnegative realization uniformly for all $m\ge29$. At the mean shift all four loop weights are equal.
+
+\hd{The remaining finite range}
+For $2\le m\le28$, the verifier applies the triangular formula for $L_m$, divides by $L_m(0)$ and uses $h=d(m)-1$. It checks every $v_i>0$ by rational arithmetic with $s=\tr C_m/(h+1)$ and reconstructs every polynomial coefficient. At order 2 this means $h=0$ and $v_1=5/2$. The check at 29 overlaps the uniform proof.
+
+This completes the rational part of the theorem. The construction gives two distinct features. It preserves the dimension as well as the spectrum, and the number of looped vertices is minimal even when extra dimensions are allowed.
+
+\pg{22\quad The least integral scale}
+
+Let $f(t)=\sum c_i t^i=\det(I-tC_m)$ and let $b_i$ be the positive denominator of $c_i$ in lowest terms. Define
+\[
+  \delta_m=\prod_p p^{\max_{1\le i\le n}
+          \lceil\nu_p(b_i)/i\rceil} .
+\]
+An integral realization at an integral scale $d$ requires $\delta_m\mid d$. Conversely $f(\delta_m t)$ is integral. No prime above $m$ occurs in this test, since $2\,\mathrm{lcm}(1,\ldots,m)^2 C_m$ has integral entries. Indeed $a,F$ are integral series and $j,j+1$ are coprime.
+
+For $m\ge29$ choose an integer $s'$ in
+\[
+       [5m\delta_m/8,\ 11m\delta_m/16].
+\]
+The interval has length greater than one. The construction with $s=s'/\delta_m$ gives positive entries. In the scaled polynomial the corresponding first column is $\delta_m^i v_i$ at position $i$. These are integers by the series formula with $s'$ integral. The superdiagonal remains 1. The number of looped vertices remains four.
+
+For $2\le m\le28$ round $\delta_m\tr(C_m)/d(m)$ to the nearest integer, rounding ties upward. The verifier checks strict positivity at this shift and equality with the scaled polynomial. This proves the integral assertion of page 17. \hfill$\square$
+
+\hd{Example}
+At $m=3$ the mean choice after rounding gives $\bigl(\begin{smallmatrix}20&1\\120&21\end{smallmatrix}\bigr)$. Using shift 31 gives $\bigl(\begin{smallmatrix}10&1\\10&31\end{smallmatrix}\bigr)$. Diagonal similarity with $\diag(1,2)$ changes the latter to the minimum-edge matrix of page 1. These operations preserve the two looped vertices but change the total number of edges.
+
+\newpage\chapnav{23}{06   Walks and statistical mechanics}%
+\hd{23\quad The return law of the positive matrix}
+
+Use the rational graph $G$ of page 19. Let $\lambda=\lambda_1$, and choose a positive right eigenvector $u$. The row transition probabilities
+\[
+                  K_{ij}=\frac{G_{ij}u_j}{\lambda u_i}
+\]
+sum to one. The positivity of $u$ follows from primitivity, or by solving the rows backwards with $u_1=1$ since $\lambda>s$ at the mean shift when $n\ge2$. For $n=1$ take $s=0$ throughout this page. Every closed walk of length $j$ now has its old weight divided by $\lambda^j$.
+
+Start at site 1. A first return via $i$ uses $i-1$ forward steps, possibly waits on the terminal sites it visits, and takes one return edge. Put $r_i=\max(0,i-n+h)$. Its contribution to the probability generating function of the return time is
+\[
+          \frac{v_i(z/\lambda)^i}{(1-sz/\lambda)^{r_i}}.
+\]
+Summing and using the identity of page 19 gives
+\[
+ \boxed{\E_1 z^{T_1^+}
+      =1-\frac{\det(I-zC_m/\lambda)}{(1-sz/\lambda)^h}.}
+\]
+The expression is 1 at $z=1$. It gives the mean time
+\[
+      \E_1 T_1^+=\frac{\prod_{j\ge2}(1-\lambda_j/\lambda)}
+                        {(1-s/\lambda)^h}.
+\]
+This interpretation uses the chosen positive graph. The particular return law depends on the shift. By contrast, the total closed-walk weights $\tr C_m^k$ are independent of the choice.
+
+A loop at the first vertex gives $\tr C_m^k>0$ for all positive $k$, despite the complex spectrum. For $m\ge5$ no irreducible reversible chain has this normalized spectrum, because detailed balance makes its transition matrix diagonally similar to a real symmetric one.
+
+\pg{24\quad Integral orbits and a partition function}
+
+Let $A$ be an integral realization at the least integral scale $\delta_m$. A primitive closed edge word is a closed walk that is not a repetition of a shorter word. Count these words up to rotation, keeping parallel edges distinct. With $T_j=\tr A^j$ let
+\[
+    M_k=\frac1k\sum_{d\mid k}\mu(k/d)T_d .
+\]
+Indeed $T_j=\sum_{k\mid j} kM_k$ by marking the initial edge of a primitive period. This proves integrality and nonnegativity without a cancellation estimate. In our constructions all $M_k>0$. For $n\ge2$ there are returns through site 2 and loops at site 1, giving a primitive word of any length at least 2. At $n=1$ use two different loops among the five.
+
+Taking formal logarithms gives the directed graph zeta function
+\[
+   \boxed{\frac{L_m(0)}{L_m(\delta_m z)}
+   =\frac1{\det(I-zA)}
+   =\prod_{k\ge1}(1-z^k)^{-M_k}.}
+\]
+Thus the same generating function counts bosonic occupations. Give each primitive orbit of length $k$ one independent mode with energy $k\epsilon$, $\epsilon>0$, and use zero energy for the vacuum. With $z=e^{-\beta\epsilon}$ it is the canonical partition function on the bosonic Fock space when
+\[
+             \beta\epsilon>\log(\delta_m\lambda_1).
+\]
+For example, at order 3 the first levels have $M_1=41$, $M_2=520$ and $M_3=(41^3-3\cdot300\cdot41-41)/3=10660$. The integer coefficients describe an auxiliary system built from the graph. Its degrees of freedom are closed words, unlike the original transverse-field spins.
+
+\pg{25\quad The singularity on the physical axis}
+
+Put $\rho=\delta_m\lambda_1$, $\rho_j=\delta_m\lambda_j$. For $Z(z)=1/\det(I-zA)$, the leading real pole lies at $1/\rho$. Indeed
+\[
+ \log Z(z)=\sum_{k\ge1}\frac{z^k}k \tr(A^k),\qquad
+ \frac{\tr(A^k)}{\rho^k}=1+O_m(3^{-k})
+\]
+by page 13. For fixed $m$ the series converges absolutely at $|z|<1/\rho$ and diverges at the positive endpoint. The primitive counts satisfy $M_k\sim\rho^k/k$, since the proper divisors are at most $k/2$. Let
+\[
+    b=\beta\epsilon-\log\rho>0,\qquad
+    Z_\perp=\prod_{j=2}^n(1-\rho_j/\rho)^{-1}>0 .
+\]
+One obtains, as $b\downarrow0$,
+\[
+ \begin{aligned}
+      Z&=Z_\perp/b+O_m(1),\\
+      \E(H)/\epsilon&=-\partial_b\log Z=1/b+O_m(1),\\
+      \var(H)/\epsilon^2&=\partial_b^2\log Z=1/b^2+O_m(1).
+ \end{aligned}
+\]
+Here $H$ is the occupation energy of page 24. The derivative estimates follow from the analytic nonvanishing factors and the simple pole.
+
+\hd{A limitation for the original question}
+At the bracket evaluation $t=1$, the corresponding $z=1/\delta_m$ is strictly larger than $1/\rho$, since $\lambda_1>1$. Thus the occupation sum has already diverged. The rational function can be studied there by continuation. Thermal positivity inside the convergence interval does not decide if $L_m(1)$ vanishes. The location of this evaluation explains a limitation of using thermodynamic signs alone.
+
+\pg{26\quad Primitive orbit counts at powers of 41}
+
+At order three take $p=41$ and the integral graph of page 2. Set $T_j=\tr A^j$, $t_a=(-1)^a T_{p^a}/p^{a+1}$. Then $t_0=1$. We claim $t_a$ is a $p$-adic unit and
+\[
+    \nu_p(t_{a+1}-t_a)=a+1 .
+\]
+Indeed the power sum of exponent $p$ of a pair with sum $x$ and product $y$ begins with $p(-y)^{20}x$ and has remaining terms in $px^3\zz[x,y]+x^p\zz[x,y]$. The recurrence $T_j=xT_{j-1}-yT_{j-2}$ gives the linear coefficient. Reduction modulo $p$ gives $x^p$. Apply this to $x=T_{p^a}$ and $y=300^{p^a}$. Inductively
+\[
+ t_{a+1}/t_a\equiv-300^{20p^a}\pmod {p^{2a+2}}.
+\]
+Since $300^{20}\equiv573=-1+14p\bmod p^2$, the ratio is a unit and its difference from 1 has order $a+1$ by binomial expansion. This proves the claim.
+
+Let $t_\infty$ be the limit. The primitive orbit formula gives
+\[
+ \begin{aligned}
+   (-1)^aM_{p^a}&=p\,t_a+t_{a-1} \quad(a\ge1),\\
+   \boxed{\nu_p\big((-1)^aM_{p^a}-42t_\infty\big)}&=a .
+ \end{aligned}
+\]
+The two errors have distinct valuations. In particular the primitive counts are units for every $a$. Modulo $1681$ their signed values are $42$ for $a=1$ and $1149$ for $a\ge2$, since $t_1\equiv-573$.
+
+These are integer numbers of levels in the occupation model. The earlier normalized CM power traces in \file{../ordering/orbits.tex} use $C_3$ in place of $8C_3$ and retain repetitions of shorter walks.
+
+\pg{27\quad A Hermitian zero-mode test}
+
+The positive graph is generally directed. A self-adjoint observable can instead be defined by doubling the original real pencil. Put $B(t)=I-tC_m$ for real $t$ and
+\[
+ \HH_m(t)=
+ \begin{pmatrix}
+     0&B(t)\\ B(t)^*&0
+ \end{pmatrix},\qquad
+ \Gamma=\begin{pmatrix}I&0\\0&-I\end{pmatrix}.
+\]
+This $2n$-dimensional Hamiltonian satisfies $\Gamma\HH_m\Gamma=-\HH_m$. In a pair of left and right singular vector bases it is a direct sum of two-level blocks. Its eigenvalues are $\pm\sigma_j(B(t))$ with multiplicities. Consequently
+\[
+      L_m(1)=0\quad\Longleftrightarrow\quad
+          \dim\ker\HH_m(1)=2 .
+\]
+Indeed any eigenvalue of the cyclic $C_m$ has geometric multiplicity one. Alternatively, for $t\ne0$ the first $n-1$ rows of $B(t)$ determine all but the initial coordinate of a null vector. The correspondence remains valid for a multiple eigenvalue.
+
+\hd{Measuring the gap}
+Order singular values increasingly. Near a real zero $t_*$ of $L_m$,
+\[
+   2\sigma_1(B(t))=
+    \frac{2|L_m(t)|}{L_m(0)\prod_{j=2}^{n}\sigma_j(B(t))}.
+\]
+The denominator is continuous and strictly positive near $t_*$. Hence the closing order equals the multiplicity of the root. At the two outer roots of page 13 it is linear in $|t-t_*|$.
+
+This is a finite Hermitian matrix designed to test singularity. The real nonnegative realization need not preserve singular values. Neither construction identifies $\HH_m$ with the signed-spin Hamiltonian from the tunnelling calculation. The latter supplied the bracket family through its asymptotic expansion.
+
+\newpage\chapnav{28}{07   Checks, scope and sources}%
+\hd{28\quad Counting the remaining real modes}
+
+For an independent census use $f(t)=L_m(t)$ from the triangular operator. All real roots are positive. Real eigenvalues of $C_m$ above 1 correspond to roots in $(0,1)$, and those below 1 to roots in $(1,\infty)$. Count the positive roots of
+\[
+       f(1+x),\qquad (1+x)^n f(1/(1+x)).
+\]
+The first polynomial counts eigenvalues below 1. Whenever the number of sign variations exceeds one, split at 1 in the new coordinate and repeat. Zero or one variation gives the exact answer by Descartes' rule. A root on the splitting boundary is checked for simplicity and counted once. Each calculation through order 63 terminates and $L_m(1)$ is checked separately.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & $\sign L_m(1)$ & $0<\lambda<1$ & $\lambda>1$ & Nonreal pairs\\
+\midrule
+3 & $+$ & 0&2&0\\
+4 & $+$ & 1&2&0\\
+5 & $+$ & 0&2&1\\
+7 & $-$ & 1&3&1\\
+14& $+$ & 1&4&4\\
+18& $+$ & 1&4&6\\
+19& $+$ & 2&4&6\\
+25& $-$ & 1&5&9\\
+41& $+$ & 2&6&16\\
+63& $-$ & 1&7&27\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A conjugate pair contributes a positive factor at real $t$. The parity of the fourth column therefore predicts the second. The census illustrates why knowing only the two leading eigenvalues does not fix the sign at 1. The sign changes in this table do not require a zero at an integer order. The parameter $m$ takes discrete values.
+
+\pg{29\quad Reproduction and certificate margins}
+
+Run \file{python -B spectrum.py} in this directory with Python 3.10 or later. Compare standard output with \file{spectrum.txt}. Keep assertions enabled. No external packages or floating-point branch decisions are used. Printed decimals are truncated towards zero after all rational checks.
+
+\hd{What the code certifies}
+\begin{itemize}
+\item \file{growth} checks the factorial bound through 80, and the finite base for the interval estimates in the asymptotic analysis. \file{run} generates the bivariate prefix independently of the direct triangular computation.
+\item \file{all_sizes} compares the right-hand run sum and the crossing error to rational upper bounds. At the chosen cut the bounds calculated by the code start at $0.00475835$ and $0.00000026766$. The circle minimum in the transformed coefficient test exceeds $0.0009129$.
+\item \file{companion_domain} checks the sign of the first-column weights on a closed parameter rectangle. The largest selected normalized coefficient for three loops is below $-0.0575$ before the tail estimate.
+\item \file{finite_checks} verifies both rational and integral first columns, the least loop support and the outer disk counts through order 29. \file{graph48} checks the two-site minimizer. The proof excluding larger matrices is on page 3.
+\item \file{negative_square} tests orders 5--24 and the degree-six certificate for the whole remaining range. The worst small case is $m=5$, with trace below $-0.00849$.
+\item \file{census} uses exact integer shifts for all 62 characteristic polynomials. The prime-power orbit check uses modular matrix powers through exponent $41^{32}$.
+\end{itemize}
+The experiment on primitive counts provides a check of an all-exponent proof. The finite real-root table and the uniform analytic bounds have separate roles.
+
+\pg{30\quad Scope and references}
+
+The research questions about the order-three value and CM, the moment cubic and the Ising mean field, the two neighboring elliptic curves, and the prime 41 and imaginary quadratic fields were proposed by Yuta Shibahara. See \file{../../ORIGINS.md}. The determinant, the graph construction, bounds and verification are joint work of Yuta Shibahara and AI.
+
+\hd{Inputs and related work}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/94ea419e7da7d033bf19d93609532e7ff399b154/research/fiber-rectangle/negative-cycles/core/finite/sixteenth/norms.md}{Part XVI, first section. The normalization of the ODE determinant.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/d7117d5addcf498ee5cf5b692c6b1ad0b6891a1d/research/fiber-rectangle/negative-cycles/core/finite/seventeenth/spectrum.md}{Part XVII. Interval expansion and isolation of the leading mode. Here the circle is enlarged to isolate the second mode as well.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/891e8ab4d8ed31b150b78efb2686f54fc65bbd4c/research/fiber-rectangle/negative-cycles/core/finite/tenth/bridge.md}{Part X. The quadratic coefficient and the inverse-function criterion.}
+
+The general nonnegative inverse eigenvalue problem and directed graph zeta functions have an extensive literature. Here the bounds on dimension and loop support depend on this specific pencil. We use the elementary trace estimate and a direct realization.
+\reference{https://emis.de/ft/34223}{T. J. Laffey and E. Meehan. A refinement of an inequality of Johnson, Loewy and London on nonnegative matrices and some applications (1998).}
+\reference{https://doi.org/10.1090/S0894-0347-00-00342-8}{K. H. Kim, N. S. Ormes and F. W. Roush. The spectra of nonnegative integer matrices via formal power series (2000).}
+\reference{https://www.sciencedirect.com/science/article/pii/S0024379518303513}{On nonnegative matrices with prescribed eigenvalues and diagonal entries.}
+\reference{https://davidaltizio.web.illinois.edu/math542-notes.pdf}{D. Altizio. Math 542, Complex Variables I, lecture notes on Rouché's theorem.}
+
+\hd{What remains}
+The graph construction gives no direct identification of edges with signed cycles, and no zero-free theorem at $t=1$ for arbitrary $m$. The quantum zero-mode test is a mathematical construction. No physical experiment or formal proof assistant was used.
+\end{document}

@@ -1,0 +1,4 @@
+strong gap leading (12591*rho^2 + 981*rho - 823716)/395876 error < 1/1000 after division by x^3
+strong first leading (12591*rho^2 + 981*rho - 823716)/395876 error < 1/1000 after division by x^3
+weak gap leading 1111311706387/12888438571008000000 equals the shortest-path formula
+weak first leading -41 sqrt(6) / 115200

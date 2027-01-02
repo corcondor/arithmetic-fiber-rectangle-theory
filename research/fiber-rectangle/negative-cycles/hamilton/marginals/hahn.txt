@@ -1,0 +1,8 @@
+Cleared telescoping identity in Q[j,a,M,z]: zero
+Direct unmarked and marked word sums: 57
+a=4, M=60: z T U
+0 1 0
+1 4/5 4/5
+30 0 -992/16815
+60 -1 28/15
+Difference equation, reduction and non-simultaneous zeros: 223

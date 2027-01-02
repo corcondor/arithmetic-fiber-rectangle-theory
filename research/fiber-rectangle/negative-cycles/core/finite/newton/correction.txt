@@ -1,0 +1,18 @@
+start u = 35.341, q = 25.6462: a = -6.442e-03, a q^2 = -4.2368, tail of the integral -0.16520
+distance 0.200 from u*: int_q^inf a - 1/(4T) = 1.184607-0.306402i   (q* from this state: -1.608264338+6.260552036i)
+distance 0.140 from u*: int_q^inf a - 1/(4T) = 1.199511-0.429612i   (q* from this state: -1.608101947+6.260626673i)
+distance 0.100 from u*: int_q^inf a - 1/(4T) = 1.209195-0.520693i   (q* from this state: -1.608053002+6.260648255i)
+distance 0.070 from u*: int_q^inf a - 1/(4T) = 1.216732-0.596078i   (q* from this state: -1.608036322+6.260655404i)
+distance 0.050 from u*: int_q^inf a - 1/(4T) = 1.222202-0.651474i   (q* from this state: -1.608031346+6.260657493i)
+distance 0.035 from u*: int_q^inf a - 1/(4T) = 1.226812-0.697235i   (q* from this state: -1.608029662+6.260658190i)
+distance 0.025 from u*: int_q^inf a - 1/(4T) = 1.230329-0.730879i   (q* from this state: -1.608029162+6.260658395i)
+distance 0.015 from u*: int_q^inf a - 1/(4T) = 1.234495-0.768711i   (q* from this state: -1.608028964+6.260658476i)
+distance 0.010 from u*: int_q^inf a - 1/(4T) = 1.237000-0.790273i   (q* from this state: -1.608028931+6.260658489i)
+distance 0.006 from u*: int_q^inf a - 1/(4T) = 1.239311-0.809581i   (q* from this state: -1.608028921+6.260658493i)
+distance 0.004 from u*: int_q^inf a - 1/(4T) = 1.240469-0.819714i   (q* from this state: -1.608028919+6.260658494i)
+distance 0.003 from u*: int_q^inf a - 1/(4T) = 1.240736-0.825200i   (q* from this state: -1.608028919+6.260658494i)
+extrapolation with 4 terms: A = 1.24462-0.85220i
+extrapolation with 5 terms: A = 1.24356-0.84760i
+extrapolation with 6 terms: A = 1.24197-0.84100i
+q*^2/18 = -2.03389-1.11859i
+gamma_1 = q*^2/18 - A/3 = -2.44788-0.83826i   ->  c_1/c_0 = -gamma_1 = 2.44788+0.83826i

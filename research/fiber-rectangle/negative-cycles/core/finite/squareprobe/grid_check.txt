@@ -1,0 +1,24 @@
+antipodal 0
+pairs 6 4 cut 39813120
+pairs 6 2 2 cut -2949120
+m 2 orbits 4 grids 12 axes 1 -4 a -9 cross 4
+block 9 inertia 4 5 determinant exact
+antipodal 22/3
+pairs 10 4 cut 1471492915200
+pairs 10 2 2 cut 980995276800
+pairs 8 2 2 2 cut 35672555520
+m 3 orbits 9 grids 28 axes 3 -58 a 108 cross 29
+block 27 inertia 14 13 determinant exact
+antipodal -15/2
+pairs 12 4 2 cut 16951598383104000
+pairs 12 2 2 2 cut 11301065588736000
+pairs 10 2 2 2 2 cut -1369826131968000
+m 4 orbits 18 grids 62 axes 15 -2241/2 a 2250 cross 252
+block 81 inertia 40 41 determinant exact
+antipodal 1026/5
+pairs 14 4 4 cut 12661623477095104512000
+pairs 14 4 2 2 cut 8441082318063403008000
+pairs 14 2 2 2 2 cut 5627388212042268672000
+pairs 12 2 2 2 2 2 cut 126571934593843200000
+m 5 orbits 35 grids 127 axes 105 -144858/5 a 138672 cross 2715
+PASS

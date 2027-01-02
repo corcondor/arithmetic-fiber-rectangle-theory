@@ -1,0 +1,403 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=24mm,headheight=16pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec}
+\setmainfont{Noto Serif CJK JP}[Scale=.93]
+\setsansfont{Noto Sans CJK JP}[Scale=.94]
+\newfontfamily\western{DejaVu Serif}[Scale=.91]
+\setmonofont{DejaVu Sans Mono}[Scale=.82]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .45pt
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={ハミング符号と反復括弧の繰上がり},pdfauthor={柴原勇太の研究に基づく AI 共同研究ノート},pdfsubject={Hamming checks and carries of iterated brackets}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily ハミング符号と反復括弧の繰上がり}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太　／　AI 共同研究ノート　　2027年1月1日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.42pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.40}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\Large #1\hspace{.65em}#3}\par\vspace{3pt}}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\renewcommand{\strong}[1]{{\sffamily\bfseries #1}}
+\newcommand{\prf}{\strong{証明}\quad}
+\newcommand{\qed}{\unskip\nobreak\hfill\hskip.3em$\square$}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/1b89b0f0a1c98ce76c1c02f40fdc7a9710833468/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\capn}[2]{\par\vspace{1pt}\begingroup\small\strong{図 #1}\quad #2\par\endgroup}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .45pt\vspace{6pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\vt}{\nu_2}
+\newcommand{\vth}{\nu_3}
+\newcommand{\wt}{\operatorname{wt}_2}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\mm}{\mathfrak m}
+\tikzset{every picture/.style={line width=.68pt,line cap=round,line join=round,font=\small},
+ dot/.style={circle,fill=black,inner sep=0pt,minimum size=5.6pt},
+ op/.style={circle,draw,fill=white,inner sep=0pt,minimum size=6.2pt},
+ arr/.style={-{Stealth[length=2.05mm,width=1.6mm]}},
+ tag/.style={font=\footnotesize\sffamily\bfseries},
+ colv/.style={draw,fill=white,minimum size=4.5mm,inner sep=.2pt}}
+\begin{document}
+\newcommand{\vs}{\nu_7}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Ff}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\srcnote}[1]{\par\vfill\hrule\vspace{3pt}{\footnotesize\sffamily #1\par}}
+\newcommand{\di}{\displaystyle}
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\AND}{\mathbin{\&}}
+\newcommand{\OR}{\mathbin{|}}
+\newcommand{\vtt}{\nu}
+\newcommand{\ZZ}{\mathbb Z_2}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\Pa}{\mathcal P}
+\newcommand{\Ba}{\mathcal B}
+\newcommand{\sym}{\mathcal S}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\low}{\operatorname{low}}
+\markboth{主結果}{}
+\pdfbookmark[1]{1　主結果}{sec1}
+{\sffamily\small 柴原の単一反復括弧非消滅予想　／　研究補遺}\par
+{\sffamily\bfseries\LARGE ハミング符号と反復括弧の繰上がり}\par
+{\sffamily 柴原勇太（corcondor）の研究に基づく共同研究ノート}\par
+\topr
+$G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ の整数評価を $L_m$ と置く。正整数 $m$ のすべてで $L_m\ne0$ となるかが問題である。双対固有ベクトルを使うと
+\[
+ c_m=\frac{L_m}{4^{m-1}(m-1)!}=\sum_{k=1}^m A_{m,k},
+ \qquad A_{m,k}=\beta_{m,k}f_k\in\ZZ .
+\]
+以下、$\nu=\nu_2$、$\nu(0)=+\infty$、$s(n)$ は二進表示の1の個数。桁は0から数える。
+
+\sect{深さ9で、何が消えているのか}
+$A_{9,k}$ を法16で読む。黒丸は1、白丸は0。右側には各桁での加算を示す。
+\begin{center}
+\begin{tikzpicture}[x=.72cm,y=.66cm]
+\node[anchor=east] at (0,1.8) {$k$};
+\node[anchor=east] at (0,.9) {\scriptsize 法16};
+\foreach \k/\u in {1/6,2/0,3/4,4/0,5/8,6/0,7/8,8/0,9/14}{
+\node at (\k,1.8) {\k}; \node at (\k,.9) {\u};
+\foreach \j in {0,...,3}{
+\pgfmathtruncatemacro{\active}{mod(floor(\u/2^\j),2)}
+\ifnum\active=1 \node[dot] at (\k,-\j) {};\else\node[op] at (\k,-\j) {};\fi}}
+\foreach \j/\u in {0/1,1/2,2/4,3/8}
+{\node[anchor=east] at (0,-\j) {\footnotesize $\u$ の位};}
+\draw (0.5,.48)--(9.5,.48);
+\draw (9.85,2.15)--(9.85,-3.44);
+\foreach \x/\t in {11/個数,13/繰入,15/合計,17/出力}
+\node[tag] at (\x,.9) {\t};
+\draw(10.2,.48)--(17.8,.48);
+\foreach \j/\p/\q/\r/\s in {0/0/0/0/0,1/2/0/2/0,2/3/1/4/0,3/3/2/5/1}{
+\node at(11,-\j){$\p$};\node at(13,-\j){$\q$};\node at(15,-\j){$\r$};
+\node at(17,-\j){$\mathbf{\s}$};}
+\draw[arr] (14.6,-1.15)--(13.4,-1.85);
+\draw[arr] (14.6,-2.15)--(13.4,-2.85);
+\draw (16.5,-3.42) rectangle(17.5,-2.58);
+\end{tikzpicture}
+\end{center}
+\capn{1}{最初の非零桁は8の位。実際に $c_9=-2476641627000/7\equiv8\bmod16$ である。}
+
+\sect{各項の検出と和の非消滅}
+\strong{全深さでの復元}\quad $\nu(f_k)=s(k)-1$。第 $j\ge1$ 桁に1が立つ項の位置は、位置番号の二進各桁を高々 $j$ 個ずつ掛けた検査式から復元できる。$j=1$ がハミングの検査である。
+
+\strong{和の非消滅}\quad 任意の整数 $t\ge3$ について、対角項 $f_m$ の最初の非零桁からさらに $t-1$ 桁だけ遅れて和の1が現れる無限族を構成する。深さの集合にハミング符号を埋め込み、付値の分布も求める。全正整数での結論は未証明である。
+\srcnote{着眼と研究の主導は柴原勇太。ハミング距離を使う発想を符号の検査式へ進める提案に基づき、ChatGPT が本稿の定理の導出・検算・作図を行った。分担と文献は10頁。}
+
+\pg{2}{初期係数}{ハミング重みが最初の桁を決める}
+形式冪級数 $W=x+O(x^2)$ を、次の式の一意解とする。右辺の非線形項の $x^n$ 係数は $n$ 未満の係数で決まり、$W$ は整数係数となる。
+\[
+ W=x+W^2 W'-2xW(WW')',\qquad f=(W\partial_x)^3W.
+\]
+\strong{定理1}\quad 任意の $k\ge1$ と $b\ge0$ で
+\[
+ \boxed{\quad \nu\big([x^k](W\partial_x)^bW\big)=s(k)-1 .\quad} \tag{1}
+\]
+特に $W$ 自身と $f$ は、各係数の最初の1が同じ位置にある。
+
+\prf $F(X)=2W(X/2)$ と置き、$X^{[n]}=X^n/n!$ を基底に取る。微分は添字を一つ下げ、積の係数は二項係数で与えられる。この基底の係数が $\ZZ$ に入る級数を使う。
+\[
+ F=X+\frac{F^2}{2}F'-XF(FF')'. \tag{2}
+\]
+定数項が零の $V$ に対し $\gamma_2(V)=V^2/2$ もこの環に入る。異なる次数の組は対になり、同次数の係数では $\binom{2n}{n}$ が $n>0$ で偶数になる。さらに $\gamma_2(V+2H)-\gamma_2(V)=2VH+2H^2$。よって $\gamma_2$ は法2で定まり、(2) の三角性から $F$ はこの環に属する。
+
+$J=\sum_{n\ge1}X^{[n]}$ と置く。法2で $J'=1+J$、$J^2=0$、$JJ'=J$。また $\gamma_2(J)$ の第 $n\ge1$ 係数は $2^{n-1}-1$ だから、$\gamma_2(J)\equiv J+X$。従って (2) の右辺は
+\[
+ X+(J+X)(1+J)+XJ(1+J)=J \qquad\text{in }\FF .
+\]
+一意性から $F\equiv J$。$F\partial_X$ は法2で $J$ を固定する。ゆえに
+\[
+ 2\big((W\partial_x)^bW\big)(X/2)=(F\partial_X)^bF
+\]
+の第 $k\ge1$ 係数は、分割冪基底で必ず奇数である。通常の係数を $g_k$ と書くと、$\nu(k!g_k/2^{k-1})=0$。$\nu(k!)=k-s(k)$ より (1) を得る。\qed
+\sect{例}
+$k=9=(1001)_2$ では $s(9)=2$。実際 $f_9=524325500166750$ は2で割れて4では割れない。一方で図1の和は8で割れる。対角項の最初の1がある第1桁と、和の最初の1がある第3桁の間に、二桁の差が生じた。
+\srcnote{ここでの法2の計算は分割冪級数環を法2に落としている。通常の冪級数環で $n!$ の逆元を法2で取る操作は行わない。}
+
+\clearpage\linespread{1.32}\selectfont
+\pg{3}{全桁の復元}{各項のビットを検査式から復元する}
+$D=x\partial_x$、$P=(1+2\partial_x W^3\partial_x)D$ とする。次数 $m$ で打ち切った $P$ は対角 $1,\ldots,m$ の下三角行列である。$v_mP=mv_m,\ v_m(x^m)=1$ として $\beta_{m,k}=v_m(x^k)$ と置く。$\gamma_i=[x^i]W^3$ なら
+\[
+ (m-k)\beta_{m,k}=2k^2\sum_{l=k+1}^m(l+1)\gamma_{l+2-k}\beta_{m,l} \quad (k<m). \tag{3}
+\]
+$\prod_{i<m,\,i\ge1}(P-i)$ の固有値 $m$ における値は $(m-1)!$、他では零。これが1頁の双対和を与える。5、6頁で $\beta_{m,k}\in\ZZ$ を示す。従って
+\[
+ \nu(\beta_{m,k})\ge 1+2\nu(k)-\nu(m-k) \quad (k<m). \tag{4}
+\]
+$a=\nu(m)$ とおく。$\beta_{m,k}$ が奇数なら $\nu(k)=a$。実際、異なれば $\nu(m-k)=\min(a,\nu(k))$ である。
+
+\sect{定理2　次数を一つ節約できる}
+$S(k)$ は $k$ の1の位置の集合、$x_{j,k}$ は $A_{m,k}$ の第 $j$ 桁とする。$m$ の二進桁数を $\ell$ とし、足りない添字 $k$ には零を置く。第0桁は $k=2^a$ だけが1になり得る。$j\ge1$ では次の検査値から第 $j$ 桁の全項が一意に復元できる。
+\[
+ \boxed{\quad \sigma_j(T)=\bigoplus_{S(k)\supseteq T}x_{j,k},
+ \quad T\subseteq\{0,\ldots,\ell-1\},\quad 1\le |T|\le j .\quad} \tag{5}
+\]
+\prf (1) より $s(k)\le j+1$ だけを考えればよい。等号なら $\beta_{m,k}$ が奇数で、$\min S(k)=a$。$|T|=j,\ \min T>a$ の検査では $S(k)=T$ の項は (4) より $\nu(\beta_{m,k})\ge3$ で消える。従って検査値は $S(k)=T\cup\{a\}$ の項そのもの。これで重み $j+1$ の全項が分かる。残りは $|T|=j$ から1まで、既知の真上位集合を順に引けばよい。\qed
+
+$j=s(m)-1\ge1$ なら $\sigma_j(S(m)\setminus\{a\})=1$。これは対角項を検出する。ただし和の第 $j$ 桁が1という結論には、他項と繰上がりを合わせる必要がある。
+\sect{繰上がりの計算}
+$w_j=\sum_k x_{j,k}$ とする。$c_m$ の第 $h$ 桁は、法2で
+\[
+ [u^{2^h}]\prod_{j=0}^{h}(1+u^{2^j})^{w_j}
+\]
+に等しい。実際、積は $(1+u)^{\sum_{j\le h}2^j w_j}$ となる。負数や奇数分母の有理数は法 $2^{h+1}$ の非負代表で扱う。
+\srcnote{(5) は位置番号のビットを変数とする非定数単項式の評価。$j=1$ ではハミング符号の検査行列、一般の $j$ ではリード・マラー符号の評価行列の一部を使う。}
+
+\clearpage\linespread{1.30}\selectfont
+\pg{4}{低い桁の構造}{和が偶数のとき、4の位を六つの検査群で読む}\fontsize{11.1}{13.2}\selectfont
+$X_j=\{k:x_{j,k}=1\}$ と置く。$c_m$ が偶数なら $X_0$ は空である。以下、偶数の場合を扱う。$d=2^a$、$u=m-d$、$v=u-\lambda$ と置く。$\lambda$ は5頁で定める2進整数で、$2d\mid\lambda$。同頁と6頁で示す式から
+\[
+ \beta_{m,k}\text{ が奇数}\quad\Longleftrightarrow\quad
+ (m-k)\AND(m-k-\lambda)=0. \tag{6}
+\]
+$\AND$ はビットごとの論理積である。$k=d$ の項が偶数なので $u\AND v\ne0$。その最下位の1を位置 $q$ とする。$q$ と、それより下で $u,v$ の一方に1がある位置のうち上から高々 $j$ 個を集めて $P_j$ とする。
+
+\strong{定理3}\quad $j\ge1$ とする。$X_j$ は次を中心とする半径 $j-1$ のハミング球の和集合に入る。
+\[
+ \boxed{\quad 0,\quad 1,\quad d,\quad d+2^p\quad(p\in P_j).\quad}
+\]
+\prf $s(k)\le j-1$ なら中心0で足りる。$s(k)=j$ なら $\nu(\beta_{m,k})\le1$ なので (4) より $k$ は奇数か $\nu(k)=a$。残る $s(k)=j+1$ では $k=d+T$、$s(T)=j$、$2d\mid T$ であり、(6) より $(u-T)\AND(v-T)=0$。
+
+$u,v$ から同時に $T$ を引く。$q$ より下では入力の1は高々一つ。二つの引き算で上の桁から借りる回数の合計は、$T$ の1ごとに高々一つ増える。両入力が0で借りもなければ、そこに $T$ の1を置くと両出力とも1となり許されない。入力に1が一つあって $T$ が0なら、借りが正のとき必ず一つ減る。減らない場合には両出力が1になる。
+
+もし $S(T)$ が $P_j$ を避ければ、位置 $q$ には借りを残す必要がある。その直前の一方だけが1の $j$ か所のすべてに正の借りが必要となる。途中で零になれば再開できない。従って少なくとも $j$ 回減って残りは零。該当位置が $j$ 個未満なら最初の借りを作れない。矛盾より $S(T)$ は $P_j$ と交わる。\qed
+
+従って固定した $j$ で $|X_j|\le(j+4)\sum_{l=0}^{j-1}\binom{\ell}{l}$。さらに $|X_1|\le3$。実際、中心1が $d$ と異なるとき $m$ は偶数で、(3) より
+\[
+ \beta_{m,1}/2\equiv\sum_{l=2}^m(l+1)\gamma_{l+1}\beta_{m,l}
+ \equiv\beta_{m,d}\equiv0\pmod2 .
+\]
+これは $W^3\equiv(\sum_{i\ge0}x^{2^i})(\sum_{i\ge1}x^{2^i})\bmod2$ と (4) による。従って $4\mid c_m$ なら $|X_1|=0,2$ のいずれかで、4の位への繰上がりは高々1。
+\sect{通常の検査が見落とす例}
+$m=89$ では $X_2=\{17,25,65,73\}$。四つの位置番号の排他的論理和は零である。ところが二つの桁を同時に調べると $\sigma_2(\{3,4\})=1$ で、25を検出できる。
+\begin{center}
+\begin{tikzpicture}[x=.71cm,y=.55cm]
+\foreach \k/\u in {0/17,1/25,2/65,3/73}{
+\node[anchor=east] at(0,-\k){$\u$};
+\foreach \i in {0,...,6}{
+\pgfmathtruncatemacro{\active}{mod(floor(\u/2^\i),2)}
+\ifnum\active=1 \node[dot] at (7-\i,-\k) {};\else\node[op] at(7-\i,-\k){};\fi}}
+\foreach \j in {0,...,6} \node at (7-\j,1){\scriptsize $\j$};
+\draw[rounded corners=2pt] (2.54,-1.44) rectangle (4.46,-.56);
+\draw[arr] (4.48,-.86)--(4.63,.48)--(8,.48);
+\node[anchor=west] at(8,.4){\footnotesize 第3桁と第4桁がともに1};
+\node[anchor=west] at(8,-1.3){\footnotesize 各列の黒丸は偶数個};
+\node[anchor=west] at(8,-2.6){\footnotesize 二列の共通部分は1個};
+\end{tikzpicture}
+\end{center}
+\srcnote{$j=2$ なら半径1の球が高々六つ。重なりは最初の球に割り振り、各位置を中心との排他的論理和で移す。移動後は0と単位ベクトルだけなので、位置の排他的論理和と全体の偶奇で各球の中身が分かる。}
+
+
+\clearpage\linespread{1.40}\normalsize\selectfont
+\pg{5}{双対行の生成式}{微分方程式から二進整数性を取り出す}
+$K=W^3/x^2,\ F(u)=2u^2(u+1),\ F=F(m),\ \phi(d)=(F(m-d)-F)/d$ とする。逆順の行 $[x^{m-k}]B=\beta_{m,k}$ を (3) で延長する。$Z=(m+1-D)B/(m+1)$ とすれば
+\[
+ DB=2(m-D)^2\big(K(m+1-D)B\big),\quad DZ=F(m-D)(KZ).
+\]
+$U=KG,\ G=1+\phi(D+FU)U$ とし、$E=\exp(F\int U\,\mathrm d\log x)$ と置く。積分定数は零。$D(Eg)=E(D+FU)g$ より $EG=E+\phi(D)(KEG)$。微分して一意性を使えば $Z=EG$。また $B=Z+2(m-D)^2(KZ)$ なので
+\[
+ B=E\big(1+2(m+1)(D+FU-2m)U\big). \tag{7}
+\]
+$C+2\partial_x(W^3\partial_x C)=f$ と置く。積の $x^m$ 係数を取るとき $D$ は相手の $m-D$ に移る。よって $[x^m]fB$ は $C$ と $Z+2(m-D)(2m+1-D)(KZ)$ の積の $x^m$ 係数。$\phi(d)+2(m-d)(2m+1-d)=-2m(m+1)$ より
+\[
+ c_m=[x^m]C\big(1-2m(m+1)U\big)E. \tag{8}
+\]
+
+\sect{変数変換と対数項}
+$x=z(1-z)$ の $z=x+O(x^2)$ を取り、$y=1-z,\ w=W/z$ とする。
+\[
+ H=-(1-2z)w^3G y^{-2}=\sum_i H_i y^i,\quad R(m)=H_0,\quad \lambda=F R(m).
+\]
+$H\,\mathrm d\log y=U\,\mathrm d\log x$ なので
+\[
+ E=y^\lambda\exp(FI),\qquad I=\sum_{i\ne0} H_i(y^i-1)/i .
+\]
+6頁より $2I$ は整係数で $I|_{z=0}=0$。$4\mid F$ かつ $\nu(2^l/l!)=s(l)$ より $\exp(FI)\equiv1\bmod2$。従って (7) の $B$ は2進整係数で $B\equiv y^\lambda\bmod2$。$n=m-k$ として変数変換すると
+\[
+ [x^n]y^\lambda=[z^n](1-2z)y^{\lambda-n-1}
+ \equiv \binom{\lambda-n-1}{n}\pmod2 .
+\]
+$\lambda-n-1$ は $n-\lambda$ の全ビット反転である。法2での二項係数の桁ごとの判定から (6) が従う。この判定は非負整数からの連続性で $\ZZ$ にも成り立つ。
+\srcnote{生成式は先行する \src{hamming/dyadic.md}{二進解析ノート} と前稿の双対表示による。$F(m-D)$ は多項式への作用素の代入。$B,G,E,Z$ はすべて定数項1を持つ。}
+
+\pg{6}{係数評価}{任意の深さで使える繰上がりの条件}
+$A(z)=(1-2z)C/z$ とする。次の表は法 $2^{r+1}$ で可能な $y$ の指数範囲である。
+\[
+ \begin{array}{c|cccc}
+ & w,A & G&U&H\\ \hline
+ \text{範囲}&[0,5r]&[-2r,5r]&[-2r-2,5r-1]&[-2r-2,5r-2]
+ \end{array}
+\]
+証明は付録に記す。特に $i\ne0$ では $\nu(H_i)\ge (|i|-2)/5$ だから
+\[
+ \nu(H_i/i)\ge\max\{-1,|i|/10-3\}.
+\]
+第一の下界は $1\le |i|\le15$ で切上げを用い、$n=|i|\ge16$ では $(n-2)/5-\log_2 n>-2$。第二は $n/10-2/5-\log_2 n>-3$ による。
+
+\sect{指数因子の評価}
+$Q=y^{-2}-1$ とする。$m\equiv1\bmod4$ でのみ $J=FI-\log(1+2Q)$ とし、それ以外では $J=FI$ と置く。前者では $2I\equiv Q+Q^2\bmod2$（付録）かつ $F/4$ は奇数で、$\log(1+2Q)\equiv2Q-2Q^2\bmod4$。いずれも $4\mid J$ である。対数の $Q^l$ の係数の付値は $l-\nu(l)\ge l/2$。従って
+\[
+ \nu([y^i]J)\ge\max(2,|i|/10-1)\ge1+|i|/30.
+\]
+指数級数で $\nu(l!)\le l-1$ を使う。必要な場合には因子 $1+2Q$ を戻す。表より他の因子も同じ傾きの評価を満たすので、
+\[
+ M(y)=A(z)(1-2m(m+1)U)\exp(FI)=\sum_i M_i y^i,\quad
+ M\equiv1\bmod2,\quad \nu(M_i)\ge |i|/30. \tag{9}
+\]
+(8) に変数変換を施すと、$r=m-1,\ T=m-\lambda$ として
+\[
+ \boxed{\qquad c_m=\sum_{i\in\Z}M_i\binom{r+T-i}{r}.\qquad} \tag{10}
+\]
+\strong{判定}\quad $r+T$ の繰上がり回数を $h<\infty$ とする。下位 $b$ 桁で繰上がりがなく、$30h\le(T\bmod2^b)<2^b-30h$ なら $\nu(c_m)=h$。実際 $|i|\le30h$ で $T-i$ の上位桁は変わらず、上位の繰上がりは減らない。(9) より $i=0$ のみが付値 $h$ となる。
+\srcnote{二項係数の付値が繰上がり回数に等しいことは、分子の $T+1,\ldots,T+r$ に含まれる $2^l$ の倍数が $\lfloor r/2^l\rfloor$ より一つ多い条件を数えれば分かる。無限の場合も同様。}
+
+\pg{7}{和の正確な付値}{任意に長い相殺の後で1が現れる族}
+$a\ge10,\ Y=2^a$ とし、$1\le J<Y$ は奇数とする。この頁から $J$ は整数を表す。$s(n)$ は引き続き二進表示の1の個数とする。深さを次の形に取る。
+\[
+ m=20Y^2+JY,\quad k=20Y+J,\quad D_0=R(0)/4,\quad
+ Q_a(J)=\frac{\lambda}{8Y^2}=k^2(1+Yk)\frac{R(Yk)}4.
+\]
+\strong{定理4}\quad $t=\nu(D_0J^2-5)$ と置けば $t\ge3$。$3\le t<a$ なら
+\[
+ \boxed{\quad \nu(c_m)=s(J)+t,\qquad \nu(L_m)=3(m-1)-a-1+t .\quad} \tag{11}
+\]
+
+\prf $B_0=\binom{2m-1-\lambda}{m-1}$ とする。まず $h=\nu(B_0)<2^a/30$ なら $\nu(c_m)=h$。実際 (10) で $1\le |i|<2^a$ の二項係数を $B_0$ で割った商は、$l=|i|$ として
+\[
+ \prod_{p=1}^l\frac{m+1-\lambda-p}{2m-\lambda-p}\quad(i>0),\qquad
+ \prod_{p=1}^l\frac{2m-1-\lambda+p}{m-\lambda+p}\quad(i<0).
+\]
+$\nu(\lambda)\ge2a+1$ より付値は順に $a-\nu(l),\,a+1-\nu(l)$。どちらも正で、残りの項は (9) で消える。
+
+付録より $D_0\equiv5\bmod8$、$R'(0)\equiv0\bmod16$。従って $Q_a(J)\equiv D_0J^2\bmod 2^a$。$u=\nu(Q_a(J)-5)$ とすると
+\[
+ h=s(m)-1+\sum_{m<i<2m}\big(\nu(i-\lambda)-\nu(i)\big)=s(J)+u . \tag{12}
+\]
+実際、最初の等式は二項係数の積から従う。$\lambda=8Y^2 Q_a(J)$ なので $Y^2$ の倍数 $i=dY^2$ だけを見ればよい。$21\le d\le40$ と、場合によっては $41$ が入る。$8Q_a(J)\equiv40\bmod64$ だから差が出るのは $24,32,40$ の三つで、順に $+1,-2,u$。$s(m)=2+s(J)$ より (12) を得る。
+
+$t<a$ なら $u=t$、$h\le2a-1<2^a/30$。さらに $s(m-1)=a+1+s(J)$ より (11) を得る。\qed
+\sect{任意の長さを選べる理由}
+$t=4$ なら、例えば $J=7$ が使える。$\nu(c_m)=3+4=7$ に対し対角項の付値は4となる。一般の $t$ でも、必要な $J$ の下位語は次頁の持上げで必ず得られる。$a$ を増やしても下位語を変える必要はない。
+\srcnote{(1) より対角項の付値は $s(J)+1$。和の付値との差は厳密に $t-1$。この差は繰上がりの個々の経路の長さを表すものではない。}
+
+\pg{8}{符号による構成}{非消滅が保証された深さに符号を埋め込む}
+$3\le t<a$ を指定する。$\nu(D_0J^2-5)=t$ となる条件は
+\[
+ J^2\equiv(5+2^t)/D_0\pmod{2^{t+1}} .
+\]
+右辺は法8で1。従って $J\bmod 2^t$ は二つの値 $u,2^t-u$ を取る。実際、法8で奇数はすべて解である。法 $2^l$ の四つの解は $2^{l-1}$ だけ異なる二組をなし、$l\ge3$ で各組の平方は法 $2^{l+1}$ で $2^l$ だけ違う。各組の一方だけが二通りに持ち上がり、帰納法が閉じる。符号反転で二剰余は対になる。
+
+\strong{従って上位 $a-t$ 桁は任意で、ちょうど $2^{a-t+1}$ 個の $J$ が得られる。} どの深さでも (11) が成立する。
+
+\sect{ハミング符号の全符号語での付値分布}
+$t\ge4,\ p\ge3,\ n=2^p-1,\ a=n+t$ とする。上位 $n$ 桁を長さ $n$ の二元ハミング符号 $\cc$ に制限する。検査行列の列は $1,\ldots,n$ の二進表示とする。
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=.66cm]
+\draw(0,0) rectangle(14.6,1.35);
+\foreach \x in {2.4,7.1,10.3} \draw(\x,0)--(\x,1.35);
+\node at(1.2,.68){$10100$};
+\node at(4.75,.68){$h\in\cc$};
+\node at(8.7,.68){$u,\ 2^t-u$};
+\node at(12.45,.68){$0\cdots0$};
+\foreach \x/\t in {1.2/5,4.75/n,8.7/t,12.45/a}
+\node at(\x,-.54){\footnotesize $\t$ 桁};
+\draw(2.4,1.62)--(2.4,1.88)--(10.3,1.88)--(10.3,1.62);
+\node[above] at(6.35,1.9){$J$};
+\end{tikzpicture}
+\end{center}
+\capn{2}{深さ $m$ の二進表示。下位語の二択は最下位を除く $t-1$ 桁を一斉に反転する。}
+得られる $2^{n-p+1}$ 個の深さは最小距離3のアフィン符号になる。列が相異なる非零ベクトルで、列1、2、3の和は零だから $\cc$ の最小距離は3。下位語の距離も $t-1\ge3$ である。付値の母関数は
+\[
+ \sum_m z^{\nu(c_m)} =
+ (z^{t+s(u)}+z^{t+s(2^t-u)})\,
+ \frac{(1+z)^n+n(1+z)^{(n-1)/2}(1-z)^{(n+1)/2}}{2^p}.
+\]
+検査値零の指示関数を $2^p$ 個の符号付き指標の平均で書く。非自明な各指標は $2^{p-1}$ 列で負になるので、積を取ればこの式を得る。
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+例　$\nu(c_m)$ & 6 & 7 & 9 & 10 & 11 & 13 & 14\\
+深さの個数 &1 &1 &7 &14 &7 &1 &1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\srcnote{$p=3,\ t=4$ なら $a=11,\ u=7$、もう一つは9。全32語で $\nu(L_m)=3(m-1)-8$。符号による選択の前から上位語は任意であり、非消滅の算術的な根拠は7頁にある。}
+
+
+\clearpage\linespread{1.32}\selectfont
+\pg{9}{残る候補の間隔}{上位部分を20に固定したときの候補間隔}
+7頁の $m=20Y^2+JY$ に戻る。$u=\nu(Q_a(J)-5)\ge2a-1$ を満たすものを候補と呼ぶ。$u<2a-1$ なら (12) より $h\le3a-2<2^a/30$ なので $\nu(c_m)=s(J)+u$。従って零点は必ず候補である。
+
+\strong{定理5}\quad 各 $a\ge10$ で候補は高々一つ。さらに三つの候補の指数が $a<b<c$ なら
+\[
+ \boxed{\quad c\ge2a-3 .\quad}
+\]
+従って $m\le X$ のこの族全体で候補数は $O(\log\log X)$ である。
+
+\prf $E_0=D_0+R'(0)/4\equiv D_0\bmod4$。$R$ の各係数が偶数であることから
+\[
+ Q_a(J)=D_0k^2+E_0Y k^3+O(2^{2a-1}). \tag{13}
+\]
+ここで $O(2^i)$ は $2^i\ZZ$ の元を表す。$k=20Y+J$ より $Q_a(J)-D_0J^2$ の付値はちょうど $a$。候補なら $t=a$ となり、8頁と同様、二つあれば $J'=Y-J$。このとき $k'=41Y-k$ なので
+\[
+ Q_a(J')-Q_a(J)=-2Yk(41D_0+E_0k^2)+O(2^{2a-1}).
+\]
+括弧内は法4で2。付値は $a+2$ であり、両方が候補とはなり得ない。
+
+次に $D_0\rho^2=5,\ \rho\equiv1\bmod4$ を満たす $\rho\in\ZZ$ を取る。存在は8頁の平方の持上げから従う。各指数 $i=a,b,c$ で符号 $\epsilon_i$ を選び、$y_i=\epsilon_i k_i\equiv1\bmod4,\ x_i=\epsilon_i2^i$ とする。(13) より $\nu(y_i-\rho)=i-1$。さらに
+\[
+ \nu\left(y_i-\rho+\frac{E_0\rho^2}{2D_0}x_i\right)=2i-3.
+\]
+実際、左辺の括弧に $2D_0\rho$ を掛けると $-D_0(y_i-\rho)^2+O(2^{2i-1})$。三行 $(1,x_i,y_i)$ の行列式で第三列を括弧内に替える。展開の最小付値は $i=a$ の項だけで $2a+b-3$。他方 $20<y_i/x_i<21$ より絶対値は
+$2^{a+b}+2^{a+c}+2^{b+c}<2^{b+c+1}$ 未満。従って $c\ge2a-3$。\qed
+\sect{固定した任意の上位部分への拡張}
+$m=MY^2+JY$、$M\ge0$ を固定しても零点数は $O_M(\log\log X)$。実際、7頁の $h$ は $\max_{m<i<2m}\nu(i-\lambda)$ 以下である。各 $2^l$ で分子の倍数の個数は分母より高々一つ多いからである。$a\ge11$ で零点なら $h\ge 2^a/30>4a+1$。よってある $M<d\le2M,\ d\equiv40\bmod64$ で $\nu(Q_a(J)-d/8)\ge2a-1$ が必要となる。ここで $k=MY+J$ と読み替える。各 $d$ で候補は一つの指数あたり高々二つ。実際、$D_0J^2-d/8$ の付値が $a$ となり、8頁の持上げが使える。上の三指数の証明は $5$ を $d/8$ に替えてそのまま適用できる。
+\srcnote{各 $d$ で異なる候補指数を小さい順に並べると、二つ先では指数から3を引いた値が少なくとも倍になる。指数自体は $O(\log X)$。定数は上位部分に依存するため、全深さの零点数評価にはならない。}
+
+\pg{10}{付録と文献}{係数の範囲と検算方法}
+\strong{6頁の表の証明}\quad $W=\sum_{r\ge0}2^r W_r(z)$、$W_0=z$ とする。$r>0$ で $\deg W_r\le5r-1$ を帰納的に示す。$\partial_x=(1-2z)^{-1}\partial_z$ であり、$W$ の方程式の右辺の法2での線形化は $L=z^2\partial_z$。$L^2=0$ なので補正には $1+L$ を使い、次数は高々1増える。
+
+第 $r$ 桁を求めるとき、既知の項で $W^2W'$ を展開する。三因子のうち正の桁が $h$ 個、分母から $(2z)^j$ を取り、全桁の和が $l\le r$ なら次数は $2+5l-2h-4j$ 以下。$l=r$ なら $j>0$ または $h\ge2$ だから次数は $5r-2$ 以下。$-2xW(WW')'$ は次数 $3+5(r-1)$ 以下。これで帰納法が閉じる。$W\partial_x$ は次数上界 $1+5r$ を保ち、$2\partial_x W^3\partial_x$ も同様である。よって $w,A$ の欄を得る。
+
+$K=zw^3y^{-2}$。$D=-zy(1-2z)^{-1}\partial_y$ は最低指数を下げず、第 $i$ 桁の作用で最高指数を高々 $1+i$ 増やす。$G-1=\phi(D+FU)U$ を展開すると $l$ 個の $U$ の積には少なくとも $l$ 個の因子2があり、微分は高々 $3-l$ 回。従って第 $r$ 桁で最低指数は $-2(r-l)-2l$ 以上、最高指数は $5(r-l)-l+3-l$ 以下。$U=KG$ と合わせて表が従う。各精度で係数は $m$ の整数係数多項式で、$H$ は係数ごとに法2で $y^{-2}$。ゆえに $R$ は全係数が偶数の制限冪級数となる。
+
+\strong{有限恒等式}\quad 法 $2^{16}$ で $(R(0),R(256))=(33940,50324)$。テイラー展開で $R'(0)\equiv64\bmod256$。$m\equiv1\bmod4$ では $1\le |i|\le16$ に対し、$H_i\bmod 2^{1+\nu(i)}$ は $-2,-4,-8$ で順に $1,6,8$、他は零。表より $|i|>16$ は同じ法で零。実際 $l=\nu(i)$ なら $-2l-2\le i\le5l-2$ にある必要がある。これで $2I\equiv Q+Q^2\bmod2$ を得る。
+
+\sect{どこまでが証明されたか}
+定理2と3は各項のビット列を復元する。定理4と5は和の最初の1を決められる範囲を与える。(10) のずれた二項係数が主項と同じ付値になり、相殺がどこまで続くかを決められない深さが残る。この方法では、その場合の総和の付値が有限であることが未証明である。
+\topr
+{\small
+\strong{参照文献と分担}\quad 柴原勇太が研究を主導し、ハミング距離と情報理論の応用を提案した。本稿の証明と付属コードは ChatGPT が作成。下記の論文は符号・繰上がりの背景に用いた。反復括弧への適用は本稿の議論である。各書誌にリンクを付した。\par
+\href{https://doi.org/10.1002/j.1538-7305.1950.tb00463.x}{R. W. Hamming, Error Detecting and Error Correcting Codes, 1950, pp. 150--153.}\par
+\href{https://arxiv.org/abs/2002.03317}{E. Abbe, A. Shpilka, M. Ye, Reed-Muller Codes: Theory and Algorithms, §II-A.}\par
+\href{https://arxiv.org/abs/1506.02742}{S. Kaji, T. Maeno, K. Nuida, Y. Numata, Polynomial Expressions of Carries in}\\
+\href{https://arxiv.org/abs/1506.02742}{p-ary Arithmetics, §3, Example 1.}\par
+\src{hamming/dyadic.md}{柴原勇太の研究リポジトリ、二進解析ノート §§2--6}。付属の \texttt{python3 -B verify.py} で有限恒等式と具体例を検算できる。}
+\end{document}
+

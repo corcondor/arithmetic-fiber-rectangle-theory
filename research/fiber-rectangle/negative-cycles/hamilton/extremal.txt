@@ -1,0 +1,7 @@
+n=3 tours=1 switching classes=2 size for a single edge=1 minority:frequency:first mask 0:2:0
+n=4 tours=3 switching classes=8 size for a single edge=2 minority:frequency:first mask 0:2:0 1:6:1
+n=5 tours=12 switching classes=64 size for a single edge=6 minority:frequency:first mask 0:2:0 4:30:3 6:32:1
+n=6 tours=60 switching classes=1024 size for a single edge=24 minority:frequency:first mask 0:2:0 20:12:236 24:260:1 28:750:13
+n=7 tours=360 switching classes=32768 size for a single edge=120 minority:frequency:first mask 0:2:0 120:42:1 144:420:7 160:1764:95 168:7770:3 176:22770:86
+n=8 tours=2520 switching classes=2097152 size for a single edge=720 minority:frequency:first mask 0:2:0 720:56:1 960:420:12 1080:672:7 1104:840:1184 1128:1680:15 1152:10360:63 1176:21420:30 1200:36960:3
+PASS

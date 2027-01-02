@@ -1,0 +1,7 @@
+cycles 114 944 7260 50320 rectangles 120 charges -4 0 0 0 0 0 0 0 4 gamma 5975048369/3172538725171200
+cycles 114 944 7260 50272 rectangles 120 charges -2 -2 -2 -2 0 2 2 2 2 gamma 1403777108647/781117489152000000
+gamma ratio 48547267998125/46324644585351 crossing shift 41/160 slope times sqrt(6) 1/120
+coefficient of crossing difference divided by sqrt(6) 1111311706387/107403654758400000
+normalized crossing ratio X(4,9) 44452468255480/71153934437607
+h 10 m 2 pairing 768 motivic coordinate 768/5
+h 14 m 3 pairing -124416 motivic coordinate 124416/5

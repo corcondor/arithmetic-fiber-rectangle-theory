@@ -1,0 +1,6 @@
+R(0), R(256) mod 65536 = 33940 50324
+m=9, c = -2476641627000/7 terms mod 16 = [6, 0, 4, 0, 8, 0, 8, 0, 14]
+Exact dual rows, monomial decoder, Hamming balls, carries PASS
+Low-word counts PASS
+a, t, low words, number of depths, predicted exponent distribution:
+11 4 [7, 9] 32 [(6, 1), (7, 1), (9, 7), (10, 14), (11, 7), (13, 1), (14, 1)]

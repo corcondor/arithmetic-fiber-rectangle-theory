@@ -1,0 +1,21 @@
+signed odd traces (1,) through power 13, signs 2 OK
+signed odd traces (2,) through power 13, signs 2 OK
+signed odd traces (3,) through power 13, signs 2 OK
+signed odd traces (1, 1) through power 13, signs 4 OK
+signed odd traces (2, 1) through power 13, signs 4 OK
+signed odd traces (1, 1, 1) through power 13, signs 8 OK
+signed odd traces (1, 2, 3) through power 13, signs 8 OK
+signed odd traces (0, 1, 2, 1) through power 13, signs 16 OK
+signed odd traces (1, 1, 1, 1) through power 13, signs 16 OK
+signed odd traces (1, 1, 1, 1, 1) through power 13, signs 32 OK
+center twice-spin 0 Walsh coefficient at z^1,3,...,11 0 0 0 0 0 0
+center twice-spin 1 Walsh coefficient at z^1,3,...,11 0 0 0 0 0 0
+center twice-spin 2 Walsh coefficient at z^1,3,...,11 0 0 0 0 -128/63 -256/45
+center twice-spin 3 Walsh coefficient at z^1,3,...,11 0 0 0 0 -624/7 -6872/15
+center twice-spin 4 Walsh coefficient at z^1,3,...,11 0 0 0 0 -2688/5 -307456/75
+center twice-spin 5 Walsh coefficient at z^1,3,...,11 0 0 0 0 -17792/9 -946624/45
+general Casimir check (1, 2, 3) 1 0
+general Casimir check (1, 1, 2) 2 -1024/189
+general Casimir check (1, 2, 2) 3 -13312/21
+general Casimir check (1, 1, 3) 2 -640/63
+all tests passed

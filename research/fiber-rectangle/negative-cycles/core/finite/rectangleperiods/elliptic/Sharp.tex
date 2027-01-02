@@ -1,0 +1,505 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\setmainfont{Noto Serif CJK JP}[Scale=.95]
+\setsansfont{Noto Sans CJK JP}[Scale=.94]
+\setmonofont{DejaVu Sans Mono}[Scale=.85]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .45pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={深さ3の最小値と楕円曲線の二次変分},pdfauthor={柴原勇太の研究に基づくAI共同研究ノート}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily 単一反復括弧の非消滅予想}
+\fancyhead[R]{\small\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太（corcondor）　／　AI 共同研究ノート　　2027年1月1日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}\linespread{1.30}\raggedbottom
+\newcommand{\pg}[2]{\clearpage\markboth{#1}{}\pdfbookmark[1]{#1}{pg\thepage}{\sffamily\bfseries\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\st}[1]{{\sffamily\bfseries #1}}
+\newcommand{\old}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/92c2eeb4840a36ac5f025b3c21ddd1214cea4b7c/research/fiber-rectangle/negative-cycles/core/finite/#1}{\underline{#2}}}
+\newcommand{\oai}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/#1}{\underline{#2}}}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+
+\newcommand{\LL}{\mathcal L_{a,b}}
+\newcommand{\orig}{L_3^{(a,b)}}
+\newcommand{\refpath}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/f8676e50035cc4dd0772de526114043248f4d730/research/fiber-rectangle/negative-cycles/core/finite/#1}{\underline{#2}}}
+\pg{01　主定理}{深さ3の最小値と楕円曲線の二次変分}
+研究主導・問題設定・$1728$ と $j$ の接続の着想　柴原勇太　／　今回の導出・検算　ChatGPT
+
+1--4頁で深さ3の等号条件を証明する。第5頁で格子を変えた場合を扱い、付録A、Bでは元の格子に戻って、重みと深さを同時に動かす非消滅定理を証明する。
+
+\sect{どの部分が楕円曲線で決まり、どの部分が格子で決まるか}
+異なる奇数 $a,b\ge3$ とし、$G_m^{(a,b)}=\operatorname{ad}_{\sigma_a}^{m-1}\sigma_b$ に対する\refpath{rectangleperiods/NCV_general_brackets_ja.pdf}{既稿の規格化}を用いる。実係数形式級数
+\[
+ f(z)=z+\alpha z^2+\beta z^3+O(z^4),\quad g=f^{-1},\quad v_i=f(ih)/h
+\]
+を取る。$h$ は格子間隔。四点 $v_0,\ldots,v_3$ で $G_3^{(a,b)}$ を評価した $h^2$ 係数を $\LL(f)$ と書く。元の格子は $f_0-f_0^2=z$ で $L=\orig=\LL(f_0)$。三点と無限遠を分岐点とする曲線 $Y^2=(X-v_0)(X-v_1)(X-v_2)$ の古典的な不変量を $J(h)$ とし、$J_n=[h^n]J(h)$ と書く。
+
+\sect{定理1　全奇数対に対する分解と鋭い下界}
+$d=a-1,\ e=b-1,\ R(x)=(x^e-1)/(x^d-1),\ R(1)=e/d$ とする。格子の三次係数 $\beta$ を動かしたときの傾きは
+\[
+ K=6d(2^d-1)(3^d-1)\big(R(3)-2R(2)+R(1)\big).
+\]
+このとき
+\[
+ \boxed{\LL(f)=\frac L{5184}J_2-K[z^3]g(z),\qquad K\ge576,\quad L\ge3K.} \tag{1}
+\]
+二つの不等式の等号は、どちらも $(a,b)=(3,5)$ に限る。従って
+\[
+ \boxed{\min_{a\ne b}\orig=L_3^{(3,5)}
+      =\left.\frac{J''(0)}6\right|_{f=f_0}=J(0)=1728.}
+\]
+さらに $L/(3K)$ の最小値1も一意である。各生成元を任意の非零定数倍すると $L$ と感度 $\partial_\beta\LL$ に同じ倍率が掛かる。この比による特徴付けはその変更に耐える。
+
+\sect{定理2　変形格子での同時正値性}
+$\LL(f)=K(\beta+\alpha^2)+(L-3K)\alpha^2$ なので、
+\[
+ \boxed{\text{全ての異なる奇数対で }\LL(f)>0\quad\Longleftrightarrow\quad
+ \beta+\alpha^2>0.}
+\]
+実際、必要性は $(3,5)$ を代入すればよい。$\beta+\alpha^2\ge0$ なら $\LL(f)\ge576(\beta+\alpha^2)$ であり、$(\alpha,\beta)\ne(0,0)$ なら最小値を与えるのは $(3,5)$ だけである。
+
+\pg{02　三点と四点}{不変量と括弧を同じ格子で計算する}
+$u=v_1-v_0,\ v=v_2-v_1,\ w=v_3-v_2$ とする。三点の曲線の $c_4=16(u^2+uv+v^2)$、$\Delta=16u^2v^2(u+v)^2$ は \href{https://johncremona.github.io/book/fulltext/chapter3.pdf}{\underline{Cremona §3.1}} の規約を使うと直接得られる。$\eta=(v-u)/(v+u)$ として
+\[
+ J(h)=\frac{c_4^3}{\Delta}
+ =64\frac{(3+\eta^2)^3}{(1-\eta^2)^2},
+ \qquad \eta=\alpha h+O(h^2),\quad J_0=1728,\quad J_2=5184\alpha^2 .
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.85cm]
+\draw[thick] (0,0)--(9,0);
+\foreach \p/\i in {0/0,2/1,5/2,9/3}{
+\fill (\p,0) circle (2pt);\node[below] at (\p,0) {$v_{\i}$};}
+\node at (1,.32) {$u$};\node at (3.5,.32) {$v$};\node at (7,.32) {$w$};
+\draw (0,.55)--(0,.8)--(5,.8)--(5,.55);
+\node at (2.5,1.16) {楕円曲線の有限分岐点};
+\draw (0,-.65)--(0,-.9)--(9,-.9)--(9,-.65);
+\node at (4.5,-1.23) {深さ3の括弧の四点};
+\end{tikzpicture}
+\end{center}
+
+\sect{Ihara 括弧の挿入式}
+$S=x+y+z$ として、深さ2と3での挿入式を間隔の多項式で書くと
+\[
+ \begin{aligned}
+ \phi(x,y)&=(x^d-y^d)((x+y)^e-y^e)
+           -(x^e-y^e)((x+y)^d-y^d),\\
+ F(x,y,z)&=(x^d-y^d)\phi(x+y,z)+(y^d-z^d)\phi(x,y+z)\\
+         &\quad+(S^d-x^d)\phi(y,z)+(z^d-S^d)\phi(x,y).
+ \end{aligned}\tag{2}
+\]
+$\phi$ は交代式、$F$ は両端に関して対称で $F(1,1,1)=0$。斉次性により勾配は $(c,-2c,c)$ である。実際、
+\[
+ \begin{aligned}
+ c&=d\phi(2,1)-(3^d-1)\phi_x(1,1),\\
+ \phi_x(1,1)&=d(2^e-1)-e(2^d-1),\\
+ \phi(2,1)&=(2^d-1)(3^e-1)-(2^e-1)(3^d-1).
+ \end{aligned}
+\]
+従って $6c=K$。三間隔の展開は
+\[
+ (u,v,w)=(1,1,1)+\alpha h(1,3,5)+\beta h^2(1,7,19)+O(h^3).
+\]
+勾配は $(1,3,5)$ と直交し、$(1,7,19)$ との内積は $6c$。従って $[h^2]F$ は $K\beta$ と $\alpha^2$ の定数倍の和である。$f_0$ では $(\alpha,\beta)=(1,2)$ なので
+\[
+ \LL(f)=L\alpha^2+K(\beta-2\alpha^2).
+\]
+$[z^3]g(z)=2\alpha^2-\beta$ より (1) の等式を得る。共通倍率 $1+O(h)$ と変数変換 $h\mapsto h+O(h^2)$ は、定数項と一次項が零なのでこの値を変えない。
+
+\pg{03　鋭い下界}{なぜ等号を取る重みが一組しかないか}
+$T=e-d,\ X=2^d,\ Y=3^d,\ P=2^T,\ Q=3^T$ と置く。
+
+\sect{感度 $K$ の下界}
+$T>0,\ d=2$ なら $R(x)=1+x^2+\cdots+x^{e-2}$。$x^2$ の二階差分は2で、より高い各冪の二階差分も正。よって $K\ge576$、等号は $e=4$ のみである。
+
+$T>0,\ d\ge4$ では $R(3)>Q,\ R(2)<16P/15$。二階差分は $(9/4-32/15)P\ge7/15$ より大きく、$K>576$ である。
+
+$T=-t<0$ では $R(2)<2^{-t}$。$t=2,\ d=4$ は $K=5760$。$t=2,\ d\ge6$ なら $R(1)-2R(2)>1/6$。$t\ge4$ なら $2dR(2)/e<(t+2)/2^t\le3/8$。どちらも $K>576$ となる。
+
+\sect{残差 $L-3K$ の符号}
+\refpath{rectangleperiods/NCV_rectangles_and_periods_ja.pdf}{前稿11頁} の式から $3K$ を引く。直接には式 (2) に $(\alpha,\beta)=(1,-1)$ を入れて二次まで展開してもよい。$Z=T(T-5/2)$ とすると
+\[
+ \begin{aligned}
+ (L-3K)/4 &=XY U+X V+Y W+Z,\\
+ U&=(e+d-5/2)(e-2dP)+d(2d-5/2)Q,\\
+ V&=2d(T-5/2)P+d(T+5)-Z,\\
+ W&=d(d+5/2)(Q-1)-4dT-Z .
+ \end{aligned} \tag{3}
+\]
+\st{正の差。} $T=2$ なら $U=4d^2-15d-1,\ V=3d+1,\ W=8d^2+12d+1,\ Z=-1$。$d\ge4$ では正の和になり、$d=2$ は直接零となる。
+
+$T\ge4$ では $Z>0,\ V>0,\ W>0$。実際 $2dP>T$、$Q-1\ge T^2$ を使えばよい。$A_T=1-2P+Q$ とすると
+\[
+ U=d\big((2d-5/2)A_T-2TP\big)+3dT+Z.
+\]
+$A_4=50,\ A_6=602$、$A_{T+2}=9A_T+10P-8$ であり、$TP$ の増加率は $4(T+2)/T\le6$。従って $T\ge4$ では $A_T\ge TP/2$、$T\ge6$ では $A_T\ge4TP/3$。前者は $d\ge4$、後者は $d=2$ でも $U>0$ を与える。残る $(d,T)=(2,4)$ は $U=-76,\ W=682$ なので $U+W/X>0$。
+
+\st{負の差。} $T=-t,\ t\ge2$。$d=4$ は $e=2$ に限り $L-3K=12288$。以下 $d\ge6$。$t=2$ では $e-2dP=d/2-2\ge0$ なので $U\ge d(2d-5/2)/9>6$。$t\ge4$ では $2dP/e\le3/8$ より $U\ge(e+d-5/2)5e/8>6$。
+
+一方 $W\ge-d(d+5/2)$、$V\ge-3d^2$。前者には $4dt\ge t(t+5/2)$、後者には $t\le d-2,\ P\le1/4$ と $t(t+5/2)<d^2$ を使う。$d\ge6$ で
+\[
+ d(d+5/2)/2^d+3d^2/3^d\le 51/64+108/729<1 .
+\]
+各項は減少し、$Z>0$ だから (3) は正。これで定理1と2の証明を終える。\hfill$\square$
+
+\pg{04　元の格子と変形}{同じ $j$ の初期値から何が言えるか}
+\sect{三つの条件を分ける}
+等間隔なら中心の曲線は $Y^2=X^3-X$ に平行移動で移り、$(X,Y)\mapsto(-X,\mathrm iY)$ を持つ。この対称性で $J(0)=1728$ となる。さらに $f_0$ では $\alpha=1$ であり、逆関数 $g_0(z)=z-z^2$ の三次係数は零である。$(3,5)$ に定理1を使うと
+\[
+ \mathcal L_{3,5}(f)=576(\alpha^2+\beta)
+ =\tfrac13 J_2-576[z^3]g(z).
+\]
+ここで $J_2=3J(0)\alpha^2$ を代入するのが \refpath{tenth/bridge.md}{第10稿} の等式である。$f=z+z^2$ では中心の曲線と $J_2$ は変わらず、値は $576$ に変わる。$J(0)$ だけで格子を決定することはできない。一方、$\alpha\ne0$ の任意の格子について
+\[
+ \boxed{\frac{\LL(f)}{K}+[z^3]g(z)=\frac{J_2}{1728}
+        \quad\Longleftrightarrow\quad (a,b)=(3,5)}
+\]
+が成立する。左辺の等式は $L/K=3$ に帰着するからである。
+
+\sect{全深さでの復元}
+以下は $(3,5)$ を固定する。$\eta=1-2f(h)/f(2h)$ として
+\[
+ J-1728=64\left(\frac{\eta(9-\eta^2)}{1-\eta^2}\right)^2 .
+\]
+$\alpha\ne0$ のとき、$\alpha$ の符号を与えれば平方根の向きが定まり、括弧内の一次係数は $\eta$ に関して9なので逆に解ける。$f(h)=h\sum_{n\ge0}c_n h^n,\ c_0=1$ として
+\[
+ (2^n-1)c_n=\sum_{i=1}^n [h^i]\eta\ \cdot 2^{n-i}c_{n-i}.
+\]
+従って一つの $J$ 級数と向きから格子、さらに全ての反復括弧が復元できる。詳細は同梱の \texttt{bridge.md} にある。
+
+\sect{指定された格子を固定する必要性}
+$\alpha=1,\ \beta=2$ を保っても $\ell_m(f)=[h^{m-1}]G_m(v_0,\ldots,v_m)$ は深さ5で変わる。\refpath{rectangleperiods/order/audit.md}{格子の変分公式 (B)} より
+\[
+ \ell_5(f_0+\epsilon z^4)=35\,500\,032-
+ \frac{12\cdot11}{5}(4!)^2\,6!\,\epsilon .
+\]
+従って $\epsilon=107/33$ で消滅する。$L_3=1728$ の等式はこの変形で保たれる。元の格子での反例ではない。
+
+\pg{05　全深さの比較}{変形した全次数と固定した全次数}
+\sect{定理3　正の整数係数を保つ格子の構成}
+$f=z+z^2+2z^3+\cdots$ で、$f$ と $\eta$ の全ての正次数の係数が正整数、$J_n$ が全 $n\ge2$ で正、かつ $\ell_m(f)\ne0$ が全 $m\ge1$ で成り立つ収束冪級数が非可算個存在する。以下の漸化式で各段に少なくとも二つの選択肢が残る。
+
+\st{証明。} $c_0=c_1=1,\ c_2=2$、$\eta_1=1,\ \eta_2=4$ から始める。ここで $\eta_j=[h^j]\eta$ とした。$n\ge3$ で低次を固定し、
+\[
+ D_n=2^n-1,\quad H_n=\sum_{i=1}^{n-1}\eta_i\,2^{n-i}c_{n-i},\quad
+ c_n=\left\lfloor H_n/D_n\right\rfloor+k,\qquad k=1,2,3 .
+\]
+いずれも整数で、$1\le\eta_n=D_nc_n-H_n\le3D_n$。$\eta$ は半径 $1/2$ 以上で収束する。$f(h)/h=\prod_{j\ge1}(1-\eta(h/2^j))^{-1}$ は原点近傍で収束する。実際 $\eta(t)=O(t)$ から絶対収束し、前頁の係数漸化式を満たす。$\eta(9-\eta^2)/(1-\eta^2)=9\eta+8\sum_{j\ge1}\eta^{2j+1}$ なので $J_n$ は $n\ge2$ で正である。
+
+$m=n+2$ とする。\refpath{rectangleperiods/order/audit.md}{変分公式 (A)} によると、低次を固定したまま $c_n$ を1増やしたときの $\ell_m$ の変化は
+\[
+ -\frac{12(3m-4)}m ((m-1)!)^2(m+1)!\ne0.
+\]
+実際 $v=f'\circ f^{-1}$ とすると $v'(0)=2$ であり、変わる最高階微分は式 (A) 中の $v^{(m-2)}(0)$ で、その増分は $(m-1)!$。より高い $c_j$ は $\ell_m$ に影響しない。三択のうち高々一つを除けばよい。深さ1から4は $1,-36,1728,144000$。従って無限に続けられ、各段で少なくとも二択が残る。\hfill$\square$
+
+\sect{元の格子で証明できる範囲}
+異なる奇数 $a,b\ge3$、任意の深さ $m\ge2$ で、次のいずれかを満たせば元の $L_m^{(a,b)}$ は非零である。
+\[
+ \boxed{a-1\ge12m\quad\text{または}\quad b-a\ge2m\log(4m)}
+\]
+証明は付録A、奇素数による別の無限族は付録Bを参照。定理3の構成は各段で係数を選べる。指定された $f_0$ の係数はすでに決まっており、固定対 $(3,5)$ の全深さでの非消滅は未解決である。
+
+\clearpage
+\linespread{1.18}\selectfont
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\pg{付録A　一般の重み}{深さと重みを同時に動かす非消滅定理}
+\st{定理4。} 深さ $m\ge2$ と異なる奇数 $a,b\ge3$ に対し
+\[
+ d=a-1,\quad e=b-1,\quad s=d+2,\quad T=e-d,\quad r=m-1
+\]
+とする。次の条件の一方で十分である。$\log$ は自然対数とする。
+\[
+ \boxed{d\ge12m\quad\text{または}\quad T\ge 2m\log(4m)}
+ \quad\Longrightarrow\quad
+ \operatorname{sgn} L_m^{(a,b)}=
+ \begin{cases}
+ +1&T<0\ \text{または}\ 0<T\le r,\\
+ (-1)^r&T>r .
+ \end{cases}
+\]
+特に外側の奇数重み $a$ が $12m+1$ 以上なら、末尾の奇数重み $b\ne a$ は自由に選べる。$(3,5)$ の全深さの結論は含まない。
+
+
+\sect{出発点となる整数漸化式}
+\refpath{rectangleperiods/specialization/region.md}{前稿の整数漸化式} を再掲する。$g_1=1$、最終行は $M=n+p+1,\ i=n+j,\ l=M-i$ とする。
+\[
+\begin{aligned}
+g_M&=\sum_{i+l=M}2\binom{M-2}{i-1}i^d(2l-si)g_i g_l\qquad(M\ge2),\\
+H_{1,M-1}&=M^e g_M,\qquad L_m^{(a,b)}=H_{m,0},\\
+H_{n+1,p}&=H_{n,p+1}+\sum_{j=0}^p 2\binom pj
+\big((si+(T-2)l)M^d-(2i+(T-2)l)l^d\big)H_{n,j}g_l.
+\end{aligned}
+\]
+第一式の対称化で $s(i^{d+1}+l^{d+1})-2(li^d+il^d)\ge(s-2)(i^{d+1}+l^{d+1})$ なので $g_M$ の符号は $(-1)^{M-1}$。$i\ne l$ なら順序は二通り、$i=l$ なら冪の和が二倍なので
+\[
+ |g_M|\ge 2(s-2)\binom{M-2}{i-1}i^{d+1}|g_i g_l|
+\]
+を得る。
+\sect{末尾だけが大きい場合}
+$T\ge 2m\log(4m)$ とする。各 $H_{n,M-n}$ を $|g_M|M^e$ で割ると、$i=M-l$ からの非対角係数の絶対値は
+\[
+ \frac{si+(T-2)l}{(s-2)i}(1-l/M)^T
+ \le (2+Tl/(2M))\exp(-(T-1)l/M).
+\]
+実際、漸化式の最終行の括弧内は非負で第1項以下。$s\ge4$ と $\binom{M-n-1}{l-1}\le\binom{M-2}{l-1}$ を使った。右辺は $l/M$ について減少するので $l/M$ を $l/m$ で置き換えられる。置換後は $T$ についても減少する。$z=\exp(1/m)/(4m)^2<1/(8m^2)$ とおくと、絶対値の行和は
+\[
+ \sum_{l\ge1}(2+l\log(4m))z^l
+ \le \frac{(2+\log(4m))z}{(1-z)^2}<\frac1{2m}.
+\]
+最後は $\log(4m)\le3m/2$、$m\ge2$ から従う。初期値は $(-1)^{M-1}$、同じ $M$ を保つ乗数は1。従って $r$ 回後の $M=m$ の値と $(-1)^r$ の差は絶対値で $(1+1/(2m))^r-1<1$。この領域では $T>r$ なので主張を得る。
+
+\pg{付録A　規格化}{大きな外側の重みと誤差の制御}
+以下は $d\ge12m$ のみを仮定する。$\alpha=2/s$ とし、
+\[
+ \gamma_M=\frac{|g_M|}{(2s)^{M-1}((M-1)!)^{d+1}},
+ \qquad b_M=\prod_{i=1}^{M-1}(1-\alpha/i)
+\]
+と置く。前稿 (1) を割ると
+\[
+ \gamma_M=\sum_{i+l=M}\frac{i-2l/s}{M-1}
+ \binom{M-1}{l-1}^{-d}\gamma_i\gamma_l.
+\]
+$l=1$ の係数は $1-\alpha/(M-1)$、残りの係数の絶対値和は $m2^{-d}\le\alpha/(M-1)$ である。最後の不等式は $m^2(d+2)2^{-d}\le13m^3 2^{-12m}<2$ による。よって $0<\gamma_M\le1$、$|\gamma_M-b_M|\le m^2 2^{-d}$ が $M\le m$ で従う。
+
+正の $T$ については、最近接係数の増大を打ち消すためにもう一つ積を取り除く。
+\[
+ B_M=\begin{cases}
+ \prod_{i=1}^{M-1}(1+(T-2)/(si)) & T>0,\\
+ 1 & T<0,
+ \end{cases}
+ \qquad
+ N=\begin{cases}
+ m^T/B_m&T>0,\\
+ 1&T<0.
+ \end{cases}
+\]
+$H_{n,M-n}$ を $(2s)^{M-1}(M-1)!(M!)^d B_M$ で割ると初期値は $(-1)^{M-1}M^T\gamma_M/B_M$ である。$T>0$ では $(1+1/i)^T\ge1+(T-2)/(si)$ より $M^T/B_M$ は増加する。いずれの符号でも初期値の最大ノルムは $N$ 以下。
+
+漸化式で $p=M-n-1$ とし、非対角係数は
+\[
+ (-1)^{l-1}\gamma_l
+ \frac{\binom{p}{l-1}}{\binom{M-2}{l-1}}
+ \binom{M-1}{l-1}^{-d}
+ \frac{B_i}{B_M}
+ \frac{si+(T-2)l-(2i+(T-2)l)(l/M)^d}{s(M-1)} .
+\]
+近似作用では同じ $M$ の係数1と、$l=1$ の係数 $B_{M-1}(1+(T-2)/(s(M-1)))/B_M$ だけを残す。後者は $T>0$ なら1、$T<0$ なら $(0,1)$ 内である。$T>0$ では $B_i/B_M\le (1+(T-2)/(s(M-1)))^{-1}$ より末尾の二つの分数の積は絶対値で $2l$ 以下。$T<0$ では $|T-2|<s$ から4以下。$l=1$ で捨てた部分はどちらも $2\cdot 2^{-d}$ 以下。従って作用の差は最大行和で $2m^2 2^{-d}$ 以下である。
+
+初期値の $\gamma_j$ を $b_j$ に置き換える誤差は $Nm^2 2^{-d}$ 以下。作用の最大ノルムは近似前後で3以下なので、積の差を一段ずつとると
+\[
+ \left|\frac{L_m^{(a,b)}}{(2s)^r r! (m!)^d B_m}-P\right|
+ \le 3m^3 3^m 2^{-d} N. \tag{A1}
+\]
+ここで $P$ は近似値である。$j$ から $m$ まで進む $m-j$ 段を $r$ 段から選ぶため
+\[
+ P=\sum_{j=1}^m(-1)^{j-1}\binom r{j-1} j^T G_j,\qquad
+ G_j=\begin{cases}
+ b_j/B_j & T>0,\\
+ b_j\prod_{i=j}^{m-1}(1+(T-2)/(si))&T<0.
+ \end{cases}\tag{A2}
+\]
+
+\pg{付録A　ベータ積分}{正の差をベータ積分で扱う}
+\sect{正の差の小さい側}
+
+$0<T\le r$ とする。$\delta=T/s<1/2$ であり、$G_{j+1}/G_j=(j-\alpha)/(j-\alpha+\delta)$、$G_1=1$。ベータ積分に二項展開を使うと
+\[
+ G_j=\frac{1}{\mathrm{B}(1-\alpha,\delta)}
+ \sum_{k\ge0}\frac{(1-\delta)_k}{k!}\frac{1}{j+k-\alpha}.
+\]
+$(x)_k$ は上昇階乗。$c=k-\alpha$ と置く。$T$ は偶数であり $r\ge T$。多項式除算と $r$ 階差分により
+\[
+ \sum_{j=1}^m(-1)^{j-1}\binom r{j-1}\frac{j^T}{j+c}
+ =\frac{r!c^T}{\prod_{j=1}^m(j+c)}>0.
+\]
+ここで \st{$k=m$ の項を選ぶ}。ベータ積分を $1/2$ で分けて $\mathrm{B}(1-\alpha,\delta)\le4/\delta$、また $(1-\delta)_m/m!\ge(1-\delta)/m\ge1/(2m)$。従ってこの項の係数は $1/(4ms)$ 以上。$c\ge m/2$、$r!\ge(r/3)^r\ge(m/6)^r$ より
+\[
+ P\ge \frac1{4ms}\frac{(m/6)^r(m/2)^T}{(2m)^m}
+ \ge\frac{N}{8m^2s\,24^r}.\tag{A3}
+\]
+$k$ を深さとともに動かすことにより、$T$ が深さに近いときにも $m^T$ の損失を避けられる。
+
+\sect{正の差の大きい側}
+
+$T>r$ とする。$\delta=T/s$ に上限を設けない。$K=\lceil\delta\rceil$、$D=K-1$、$\theta=\delta-D\in(0,1]$ とする。ガンマ関数の関係式とベータ積分から、正定数 $C$ を使って
+\[
+ G_j=C\frac{\mathrm{B}(j+D-\alpha,\theta)}
+               {\prod_{i=0}^{D-1}(j+i-\alpha)} .
+\]
+従って $G_j$ は次の有理関数の $x=j$ における値の非負係数和になる。
+\[
+ \frac1{\prod_{i=1}^K(x+c_i)},\qquad
+ (c_1,\ldots,c_K)=(-\alpha,1-\alpha,\ldots,D-1-\alpha,D+k-\alpha),
+ \quad k\ge0.
+\]
+ここで列の最初の $D$ 個が $i-\alpha$（$0\le i<D$）で、$D=0$ なら最後の一個のみ。係数は $C(1-\theta)_k/k!$、$\theta=1$ なら $k=0$ のみである。各 $j$ で絶対収束するので有限和 (A2) との交換が可能。
+
+\pg{付録A　差分の下界}{一つの負の因子を含む微分の正値性}
+$r\le T-K$ かつ $T-K\ge T/2$ に注意する。実際 $K=1$ では $T>r$、$K\ge2$ では $T>s\ge12m$ かつ $K\le2T/s$ を使う。各 $k$ について $F(x)=x^T/\prod_i(x+c_i)$ と定める。$1\le x\le m$、$p_i=c_i/(x+c_i)$ とする。このとき $F^{(r)}(x)/r!$ は $x^{T-r}/\prod_i(x+c_i)$ に次の係数を掛けたものに等しい。
+\[
+ [z^r](1+z)^{T-K}\prod_{i=1}^K
+ \left(1-p_i\frac z{1+z}\right)^{-1}.
+\]
+$p_i\ge0$ の因子だけなら幾何級数の各次数 $j\le r$ に $\binom{T-K-j}{r-j}\ge0$ が掛かる。負の $p_i$ は高々一つで、その絶対値は $\alpha/(1-\alpha)\le1/3$。他の因子から合計次数 $j$ を固定する。負の因子の次数を $h$ とすると、対応する二項係数 $\binom{T-K-j-h}{r-j-h}$ は $h$ とともに増えない。従って $h\ge1$ の絶対値和は $h=0$ の半分以下になる。特に $j=0$ を残して
+\[
+ F^{(r)}(x)\ge
+ \tfrac12 r!\binom{T-K}r\frac{x^{T-r}}{\prod_i(m+c_i)}>0 .
+\]
+$F$ の $x=1$ における $r$ 階前進差分は、$x=1+\sum t_i$ におけるこの導関数を $[0,1]^r$ 上で積分した値である。各 $t_i$ を $[1-r/(2T),1]$ に限定する。そのとき $x\ge m(1-r/(2T))$ である。$\log(1-y)\ge-2y$（$0\le y\le1/2$）から $x^{T-r}\ge m^{T-r}3^{-r}$ が従い、$\binom{T-K}r\ge((T-K)/r)^r$ と $r!\ge(r/3)^r$ より
+\[
+ \Delta^r F(1)
+ \ge \tfrac12 \left(\frac{r}{36m}\right)^r
+       \frac{m^T}{\prod_i(m+c_i)}
+ \ge \frac{m^T}{2\cdot72^r\prod_i(m+c_i)} .
+\]
+全 $k$ を足すと $(-1)^r P\ge m^T G_m/(2\cdot72^r)$ となる。$G_m=b_m/B_m$、$b_m\ge2^{-r}$ を使えば
+\[
+ (-1)^r P\ge \frac{N}{2\cdot144^r}. \tag{A4}
+\]
+
+\sect{どの下界を使うか}
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+範囲 & $P$ の符号 & $|P|/N$ の下界\\\midrule
+$0<T\le r$ & 正 & $1/(8m^2s\,24^r)$\\
+$T>r$ & $(-1)^r$ & $1/(2\cdot144^r)$\\
+$T<0$ & 正 & $1/(ms)$（次頁）\\\bottomrule
+\end{tabular}
+\end{center}
+\pg{付録A　負の差}{負の差と一様な誤差の比較}
+\sect{負の差}
+
+$q=-T\ge2$ とし $c=(q+2)/s\in(0,1)$ とする。$G_j/(j-c)$ は正測度 $\mu$ の $(j-1)$ 次モーメントである。実際に隣接比は $(j-\alpha)/(j+1-c)$。従って密度は $t^{-\alpha}(1-t)^{-q/s}$ に比例し、質量は $\prod_{i=2}^{m-1}(1-c/i)\ge1/(m-1)$。
+
+独立な一様 $[0,1]$ 変数 $U_i$ で $A_v(t)=\mathbb E(1-t\prod_{i=1}^vU_i)^r$ と書くと、二項展開で $P=\int (A_{q-1}-cA_q)\,d\mu$ となる。$0\le t\le1$ で $A_v$ は $v$ について非減少、$t$ について非増加であり、
+\[
+ A_1(1)=\frac1m,\qquad
+ A_2(1)=\frac1m\int_0^1\frac{1-(1-u)^m}{u}\,du
+       =\frac{\mathcal H_m}{m},
+ \qquad \mathcal H_m=\sum_{i=1}^m\frac1i .
+\]
+$q=2$ なら $c=4/s\le1/(3m)$。$3\le q\le4\ell$、$\ell=\lceil\log_2(2m)\rceil$ なら $\ell\le2\mathcal H_m$ より $q+2\le10\mathcal H_m$。ここで $2+\log_2 m\le 2\mathcal H_m$ は $m=2,3$ で直接確かめ、それ以後は $\log_2(1+1/m)\le 2/(m+1)$ で従う。従ってどちらの場合も $A_{q-1}-cA_q\ge1/(6m)\ge1/s$。
+
+$q>4\ell$ なら $c\le1/(2m)$ の場合は直ちに $A_{q-1}-cA_q\ge1/(2m)$。残りは $s<2m(q+2)$。$\ell\le m$ と $2^{4\ell}\ge(2m)^4>4m^2(4\ell+2)$ から $2^q>4m^2(q+2)$。ベルヌーイの不等式より $A_{q-1}\ge 1-r2^{1-q}>1-1/s$、また $1-c=e/s\ge2/s$。以上より
+\[
+ P\ge 1/(ms). \tag{A5}
+\]
+\sect{誤差との比較}
+
+(A3) と (A5) の下界はともに $N/(8m^2s\,24^r)$ 以上である。これに対する (A1) の誤差の比は
+\[
+ m^5 s\,72^m 2^{-d}\le
+ 13m^6(72/4096)^m<1.
+\]
+最後は $m=2$ で真、それ以降は隣接比が $(3/2)^6\cdot72/4096<1$ 以下である。(A4) に対する誤差の比も
+\[
+ 6m^3 3^m 144^r 2^{-d}
+ \le \frac{m^3}{24}(432/4096)^m<1
+\]
+である。全ての場合で主項の符号が保たれる。これで定理を得た。
+
+\sect{証明と検算の区別}
+\texttt{specialization/test.py} は $d=12m$ で127件の主項・誤差・下界・符号、末尾が大きい44件の符号を有理数で照合する。定理4の証明はこの検算に依存しない。
+\pg{付録B　奇素数}{行数の整除性と奇素数での非消滅}
+\st{定理5。} ここで $h$ は行数を表す。$m\ge2$、$a,b\ge3$ は異なる奇数。$A=(a-1)/2,\ B=(b-1)/2,\ C=A+1$ とし、
+\[
+h=(a+1)m+b-a,\qquad c_m=\frac{L_m^{(a,b)}}{4^{m-1}(m-1)!}
+\]
+と置く。$p$ は奇素数である。ある $j\ge1$ について
+\[
+ m\le p^j,\qquad p^j\mid C(m-1)+B=(h-2)/2 \tag{B1}
+\]
+と仮定する。このとき $c_m\in\mathbb Z_{(p)}$。さらに
+\[
+ a-1=k(p-1),\qquad b-1=2+t(p-1),\qquad p\nmid m
+\]
+なら、$n=m-1$ として
+\[
+ \boxed{c_m\equiv(-A)^n\binom{(pk+1)n+pt+2}{n}\pmod p.} \tag{B2}
+\]
+従って $p\nmid A$ であり、$n$ と $pkn+pt+2$ の $p$ 進展開を足す際に繰り上がりがなければ、$\nu_p L_m^{(a,b)}=\nu_p((m-1)!)$。ここでは (B2) の十分条件を満たさないときの消滅を主張しない。
+
+\st{系。} 任意の整数 $s\ge1,\ t\ge0$ に対し
+\[
+ m=1+\frac{49^s-1}{16},\qquad b=3+6t,\qquad a=31+96t
+\]
+とすれば
+\[
+ \boxed{c_m\equiv\big(-3(1-t)^3\big)^s\pmod7.}
+\]
+したがって $t\not\equiv1\pmod7$ なら等重みで非零。例えば $t=0$ では $(31,3)$ を固定したまま、深さ $4,151,7354,\ldots$ を一括して扱う。このとき $b=3$ なので先の二進行数条件の適用外である。
+
+\sect{任意の奇素数と二つの重みでの簡約}
+
+$d=a-1,\ e=b-1,\ D=x\partial_x,\ V=W\partial_x$ とする。作用素表示は
+\[
+ \begin{aligned}
+ W&=x+WV^{d-1}W-CxV^dW,\\
+ \mathcal A g&=V^d(Wg)-(V^dW)g,\\
+ P&=D+\mathcal A(CD+B-C),\\
+ c_m&=\frac1{(m-1)!}[x^m]\prod_{r=1}^{m-1}(P-r)V^e x .
+ \end{aligned}
+\]
+$W=x+O(x^2)$ は各非線形項で次数の低い係数のみが使われることから整数係数で一意に決まる。$\mathcal A$ は次数を上げるので、$T=I+C\mathcal A$ は単項式の切断基底 $x,\ldots,x^m$ で整数可逆である。$\rho=C(m-1)+B$ とおき
+\[
+ P-m=T(D-m)+\rho\mathcal A,\qquad K=T^{-1}\mathcal A
+\]
+と書く。対角成分が $1,\ldots,m$ であるから $\beta P=m\beta,\ \beta_m=1$ となる左固有ベクトルが有理数上で一意に決まり、スペクトル射影により $c_m=\beta(V^e x)$。$\gamma=\beta T$ に対し
+\[
+ \gamma_m=1,\qquad (m-i)\gamma_i=\rho\sum_{l>i}\gamma_l K_{li}.
+\]
+\pg{付録B　標数 p での計算}{標数を使って係数を二項係数に帰着する}
+$1\le i<m$ なら $\nu_p(m-i)<j$。従って (B1) のもとで降順帰納法により $\gamma_i\in p\mathbb Z_{(p)}$ となる。ここまでは $d,e$ に追加の合同条件がない。特に
+\[
+ c_m\equiv [x^m]T^{-1}V^e x \pmod p . \tag{B3}
+\]
+
+
+$d=k(p-1)$ とする。$\mathbb F_p[[x]]$ で
+\[
+ U=1-AxU^{pk+1},\qquad R=AU^{pk},\qquad U=(1+Rx)^{-1}
+\]
+を取る。$U(0)=1$ の一意解であり $R\in\mathbb F_p[[x^p]]$。以下 $W=xU$ が先の方程式を満たすことを確認する。候補 $V=UD$ を $\mathbb F_p((x^p))$ 上の $p$ 次元空間 $\mathbb F_p((x))$ で扱う。基底 $1,x,\ldots,x^{p-1}$ では $D$ は対角、$x$ を掛ける行列は一巡すると $x^p I$ になる。従って
+\[
+ \det(\lambda I-V)
+ =\frac{\lambda^p-\lambda+\lambda^p R^px^p}{1+R^px^p}
+ =\lambda^p-U^p\lambda .
+\]
+実際、分子では $\lambda(1+Rx)-D$ の対角積と一巡する積だけが残る。よって $V^p=U^pV$。$V$ の像上では $V^{p-1}$ は $U^p$ の乗算に等しい。$x=V(x+Rx^2/2)$ なので $x,W$ はともに像に入り、
+\[
+ V^{d-1}W=U^{pk}x,\qquad V^dW=U^{pk}W .
+\]
+これらを $W$ の右辺に入れると $x-AxU^{pk}W=W$。従って確かに $W=xU$ である。
+
+$[g]_0$ を指数が $p$ の倍数の項だけが残る射影とする。$D$ の像はこの射影の核なので、$V$ の像は $[g/U]_0=0$ で特徴づけられる。$[1/U]_0=1$ より $g\mapsto[g/U]_0$ は $\ker V$ への射影である。したがって
+\[
+ V^d g=U^{pk}\big(g-[g/U]_0\big),\qquad
+ \mathcal A g=-U^{pk}[xg]_0 .
+\]
+特に $\mathcal A^2=0$、$T^{-1}=I-C\mathcal A$。$p\nmid m$ なら (B3) で $\mathcal A$ は第 $m$ 係数に寄与しない。$e=2+t(p-1)$ より、$V^e x=U^{pt}V^2 x=xU^{pt+3}$ である。最後には $R'=0$ を用いた。
+
+\sect{係数と繰り上がり}
+
+$N=pk+1,\ u=pt+3$ とする。$U=1-AxU^N$ を整数上に持ち上げ、ラグランジュ反転を適用する。$n\ge1$ で
+\[
+ [x^n]U^u=(-A)^n\left(\binom{Nn+u-1}{n}-(N-1)\binom{Nn+u-1}{n-1}\right).
+\]
+この形では $p\mid n$ でも除算による問題がない。$p\mid N-1$ によって (B2) が従う。二項係数の非零判定は $(1+z)^{p^i}\equiv1+z^{p^i}$ を用いて各桁に分解すればよい。
+
+系では $p=7,\ k=5+16t,\ A=15+48t,\ B=1+3t,\ C=16B$ なので $\rho=B\,49^s$、$j=2s$ で (B1) が成立する。$n=3(1+49+\cdots+49^{s-1})$ で $m\equiv4\pmod7$。二項係数の上側を $49^s$ で見ると
+\[
+ (7k+1)n+7t+2
+ \equiv36n+2\equiv12(1+49+\cdots+49^{s-1})\pmod{49^s}.
+\]
+従って下位から二桁ずつの組は上側が $(5,1)$、下側が $(3,0)$。各組の倍率は $\binom53\equiv3\pmod7$。$n\equiv3s\pmod6$ と $A\equiv1-t\pmod7$ により $(-A)^n\equiv(-(1-t)^3)^s$。$A$ が7の倍数でも両辺は零なので同じ式が成立する。以上で系を得る。
+
+\sect{適用範囲}
+この系は固定対 $(31,3)$ などの無限族を含む。元の固定対 $(3,5)$ での全正整数に対する結論は、定理4、5のいずれからも得られていない。
+\end{document}

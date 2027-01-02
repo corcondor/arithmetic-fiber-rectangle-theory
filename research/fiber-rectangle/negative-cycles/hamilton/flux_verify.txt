@@ -1,0 +1,10 @@
+n 3 distinct 1 index bounds (2, 1)
+n 4 distinct 1 index bounds (4, 1)
+n 5 distinct 3 index bounds (2, 1) (6, 2)
+n 6 distinct 4 index bounds (2, 3) (8, 1)
+n 7 distinct 29 index bounds (2, 28) (10, 1)
+n 8 distinct 7 index bounds (2, 7)
+n 9 distinct 32 index bounds (2, 32)
+n 10 distinct 71 index bounds (2, 71)
+n 11 distinct 2516 index bounds (2, 2516)
+PASS 2664 hosts checked using big integers

@@ -1,0 +1,15 @@
+R, H and static factor identities passed
+J = 5 [2, 3, 10, 4, 4, 4, 4]
+J = 7 [1, 1, 1, 1, 1, 1, 1]
+J = 15 [2, 2, 4, 3, 3, 3, 3]
+5 v(h) = 0 minimum = 0 k = [5]
+9 v(h) = 2 minimum = 0 k = [1, 9]
+13 v(h) = 1 minimum = 0 k = [5, 13]
+17 v(h) = -1 minimum = -1 k = [1]
+21 v(h) = -1 minimum = -1 k = [5]
+33 v(h) = -1 minimum = -1 k = [1]
+34 v(h) = -1 minimum = -1 k = [2]
+35 v(h) = -1 minimum = -1 k = [3]
+39 v(h) = 10 minimum = 0 k = [7, 39]
+68 v(h) = 3 minimum = 0 k = [4, 68]
+Sample row supports and sums passed

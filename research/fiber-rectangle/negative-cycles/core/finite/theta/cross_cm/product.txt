@@ -1,0 +1,5 @@
+Borcherds identity verified in Z[[z]] through degree 60
+Discriminants 2730013832000000 1600421888000
+1 v29,v17 [6414, 1532]
+-1 v29,v17 [6390, 1532]
+PASS

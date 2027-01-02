@@ -1,0 +1,15 @@
+n 3 k 1 4 signings: all means, variances, conditional spacings OK
+n 4 k 1 8 signings: all means, variances, conditional spacings OK
+n 5 k 1 16 signings: all means, variances, conditional spacings OK
+n 6 k 1 32 signings: all means, variances, conditional spacings OK
+n 6 k 2 512 signings: all means, variances, conditional spacings OK
+n 7 k 1 64 signings: all means, variances, conditional spacings OK
+n 7 k 2 2048 signings: all means, variances, conditional spacings OK
+n 8 k 1 128 signings: all means, variances, conditional spacings OK
+n 8 k 2 8192 signings: all means, variances, conditional spacings OK
+n 10 k 3 polynomial check OK
+n 13 k 4 polynomial check OK
+n 16 k 5 polynomial check OK
+n 1024 k 16 M_n >= 2^2405
+n 2048 k 32 M_n >= 2^22798
+n 4096 k 58 M_n >= 2^110318

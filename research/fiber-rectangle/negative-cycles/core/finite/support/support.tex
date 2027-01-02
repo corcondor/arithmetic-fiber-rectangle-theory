@@ -1,0 +1,431 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Row counts and motivic depth}
+\newcommand{\longtitle}{One bracket for every larger even row count}
+\hypersetup{pdftitle={Motivic depth in finite-size corrections at every even row count above the threshold},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+\newcommand{\br}{B_r}
+\newcommand{\pp}{p'_{+}}
+\newcommand{\pmc}{p'_{-}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathbf I}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\gap}{\mathsf{gap}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\negp}{\nu}
+\newcommand{\mub}{\mu}
+\newcommand{\dd}{\delta}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spec}{spec}
+\newcommand{\tfracp}[1]{{\textstyle\frac{#1}{2}}}
+
+\newcommand{\bb}{\boldsymbol b}
+\newcommand{\rowop}{\mathcal S}
+\newcommand{\Dlt}{\mathop{\rm diff}}
+\newcommand{\gas}{\mathcal G}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Eq}{\mathcal E}
+\newcommand{\mg}{\mathcal M}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\sphi}{\Phi}
+\newcommand{\gam}{\gamma_N}
+\newcommand{\Zz}{\zeta}
+\DeclareMathOperator{\Var}{Var}
+
+\newcommand{\Lmd}{\lambda}
+\newcommand{\hp}[1]{H_{#1}}
+\newcommand{\bvec}{\boldsymbol b}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\mk}{\mathcal M}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Ucal}{\mathcal U}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\Gcal}{\mathcal G}
+\newcommand{\Ffr}{\mathfrak F}
+\newcommand{\cN}{c_{4,N}}
+\newcommand{\ddt}{\theta}
+\newcommand{\one}{\mathbf1}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\arctanh}{arctanh}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ih}[2]{\{#1,#2\}}
+\newcommand{\mot}{\mathfrak m}
+\newcommand{\Pa}{\mathcal P}
+\newcommand{\kap}{\kappa}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\wt}{wt}
+\newcommand{\suplabel}{\textsf{Support of the depth filtration}}
+\begin{document}
+\intro{For a fixed correction order $r$, the same finite construction detects depth $r$ at every even row count $h\ge4r$. There are exactly two exceptions in this range. A single Ihara bracket raises the depth by nine and the weight by twenty-seven. Its multiplier has a fixed sign throughout the induction.}
+{\sffamily\color{dimc}Yuta Shibahara $\times$ AI \qquad Joint research \qquad Finite-size series}
+
+\hd{1\quad The range of row counts}
+Use the parity contrast of the signed spin graphs on page 2. Write $\mathcal V_{r,h}$ for the weight $h-r$, depth $r$ class of either normalized order-$N^{-r}$ coefficient, in the motivic quotient specified there.
+\begin{theorem}\label{thm}
+Let $r\ge1$, $s\ge0$ be integers and $h=4r+2s$. Then
+\[
+ \boxed{\mathcal V_{r,h}\ne0
+ \quad\Longleftrightarrow\quad (r,s)\notin\{(2,0),(3,0)\}.}
+\]
+The weight is $3r+2s$. The witnesses use the depth-one odd generators and the weight-twelve exceptional element of Brown.
+\end{theorem}
+\begin{center}
+\begin{tikzpicture}[x=.58cm,y=.43cm]
+\foreach \r in {1,...,8}{
+ \node[anchor=east,font=\footnotesize\sf] at (0,-\r){\r};
+ \foreach \j in {2,...,19}{
+ \ifnum\j<\numexpr2*\r\relax
+ \fill[dimc!16] (\j-1,-\r) circle (1.5pt);
+ \else
+ \fill[jade] (\j-1,-\r) circle (2.55pt);
+ \fi}}
+\foreach \j in {2,4,...,18}{\node[font=\footnotesize\sf] at (\j-1,0){\the\numexpr2*\j\relax};}
+\foreach \r in {2,3}{\fill[white] (2*\r-1,-\r) circle(3pt);
+\draw[rust,line width=1pt] (2*\r-1,-\r) circle(2.4pt);}
+\node[anchor=east,font=\sf\footnotesize] at (0,0){$r\backslash h$};
+\end{tikzpicture}
+
+{\small\color{dimc}Green dots indicate nonzero classes. Open circles mark the two zeros.\\
+Pale dots lie outside the theorem. Each green row continues to the right.}
+\end{center}
+
+In particular, a fixed even $h\ge16$ supports \emph{all} depths $1\le r\le\lfloor h/4\rfloor$ in their respective orders. Our earlier paper [2] treated the two cases $s=0,1$ needed for its bounds using finite fields. Here one integer polynomial treats all excesses. We leave smaller row counts outside the theorem. No assertion of linear independence of real periods is required.
+
+\pg{2\quad Which physical coefficient is tested?}
+Let $h=2a$. Take a sign table whose columns are the vectors in $\{\pm1\}^h$ of product $+1$, each once, and compare it with the table of product $-1$. Add a common all-minus column, followed by any number of pairs of constant opposite columns. The common column count $N$ is odd and we take $N>2h$. The unsigned host is complete. Row edges are negative, column edges positive, and signs across the partition are the entries of the table.
+
+Let $b_j$ count negative unoriented simple cycles of length $j$. Differences are taken in the order positive parity minus negative parity. For this contrast [1],
+\[
+ \Delta b_{3a}=2^{h-1}(h-1)!(a-1)! .
+\]
+In the transverse-field model with Pauli matrices $Z_i,X_i$ put
+\[
+ H/J=-\sum_{i<j}\sigma_{ij}Z_i Z_j-g\sum_i X_i,\quad
+ (E_1-E_0)/J=\gamma_N g^N+O_N(g^{N+1}).
+\]
+Take this coefficient for each fixed graph, then expand at fixed $h$ in $\eps=1/N$. The two observables, with the bar denoting a mean, are
+\[
+ \frac{N^h\Delta\gamma_N}{A_N\Delta b_{3a}},\qquad
+ \frac{N^h\Delta\gamma_N}{\bar\gamma_N\Delta b_{3a}},\qquad
+ A_N=\frac{N}{2^{N-1}(N-1)!}.
+\]
+\hd{The motivic convention}
+Use the shuffle-regularized lift from [1, pp.~2--10] and [2, pp.~2--4]. Remove the ideal generated by $\zeta^\mot(2)$ and the products of two positive-weight elements, then take the associated graded for depth. Equivalently we test the leading depth with the dual depth-graded motivic Lie algebra in [3]. The two observables agree in this quotient at order $r$ and depth $r$.
+
+More explicitly, $C_N(z)$ is the term linear in $k$ in the log transform with $k$ distinct particle labels, all marks equal to $z$, interpolating in $k$ at each Taylor degree. In the quotient both graphs give
+$c_h[\eps^r z^h]C_N^\mot(z)$ with $c_h=(-1)^a2h/(a-1)!$. A second power sum, a collision of indices or a product of disconnected terms is removed by the depth bound or the product quotient [1,2]. We use this reduction as input.
+
+\pg{3\quad From a class to a single coefficient}
+For a homogeneous depth-graded Lie element $F$ of weight $w$ and depth $r$ write $P_F(y_0,\ldots,y_r)$ for its translation-invariant polynomial [3, \S6]. Its degree is $d=w-r$. Put
+\[
+ Y_i-\lambda Y_i^2=i,\quad Y_i(0)=i,\qquad
+ L_F=[\lambda^{r-1}]P_F(Y_0,\ldots,Y_r),\quad
+ \kap_F=d+2r-2.
+\]
+The functional used below has the normalization of [2, (2)]. For the weight-$w$ part of either order-$r$ graph coefficient its value is
+\[
+ \boxed{-{\bf1}_{h=w+r}\,c_h\frac{2r!}{r+1}\kap_F L_F.} \tag{1}
+\]
+In our application $\kap_F=4r+2s-2>0$. Every displayed nonzero $L_F$ therefore yields a detection at $h=w+r$. This permits a proof entirely in polynomial algebra after the analytic input on page 2.
+
+\hd{Grid conventions and a sign check}
+The grid of the integral solves $A_i+xA_i(r+1-A_i)=i$. It is obtained by dividing $Y_i$ by $1+(r+1)x$ after substituting $\lambda=x/(1+(r+1)x)^2$. The argument on page 5 gives vanishing through degree $r-2$ on $Y$. Reflection at $Y_r$ replaces the parameter by $-\lambda/(1-4r\lambda)$ and rescales by $(1-4r\lambda)^{-1/2}$. Reversal of a Lie word in $r$ gaps has sign $(-1)^{r-1}$. Comparing the next term gives
+\[
+ P_F(Y)=L_F\lambda^{r-1}+r\kap_F L_F\lambda^r+O(\lambda^{r+1}),
+ \qquad
+ P_F(A)=L_F x^{r-1}-\kap_F L_F x^r+O(x^{r+1}).
+\]
+The two end pivots use $P_F(A(-x))+(-1)^rP_F(A(x))$ with $x=\eps z$. They remove degree $r-1$. The common factor at order zero gives (1) by [1, (7)]. The statements hold also for $L_F=0$.
+
+\smh{Two exclusions.} At depth two or three the brackets of depth-one odd generators span by [3, \S7]. Weight $3r$ would use only weight three, whose bracket with itself is zero. This proves the exceptions in Theorem~\ref{thm}.
+
+\pg{4\quad A depth-nine element with a zero leading value}
+Use $A=\sigma_3$ below as a Lie element. The degree-$p$ polynomial of the depth-one generator $\sigma_{p+1}$ is $(y_1-y_0)^p$ for even $p\ge2$. For Brown's weight-twelve element take the sign in [2, (3)]. With $(a,b,c,d,e)$ running over the cyclic rotations of $(y_0,y_1,\ldots,y_4)$ and $u=e-d,\ v=c-b,\ t=c-d$, set
+\[
+ P_E=\sum_{\rm cyclic}\left(uv(v^2-u^2)^3
+              -(a-b)tu(t-u)^2(t+u)^3\right).
+\]
+Brown proves motivicity in [3, (8.5), (8.8)]. We obtain
+$[y_3y_4^7]P_E(0,y_1,\ldots,y_4)=1$ and $L_E=-27520$.
+
+Write $\ad_F G=\ih FG=F\circ G-G\circ F$ for the Ihara action. If $F,G$ have lengths $a,b$ and $I=(i_0,\ldots,i_{a+b})$, write $F[i_j,\ldots,i_k]$ for evaluation on the corresponding grid points. Abbreviate consecutive sublists by $I_{j:k}$, inclusive. By [3, (6.3), (6.9)],
+\[
+\begin{split}
+ (F\circ G)[I]={}& G[I_{0:b}]F[I_{b:a+b}]\\
+ &+\sum_{j=0}^{b-1}\big(F[I_{j:j+a}]-F[I_{j+1:j+a+1}]\big)
+ G[I_{0:j}, I_{j+a+1:a+b}].
+\end{split} \tag{2}
+\]
+The brackets below all preserve the excess $w-3r$ of their argument. Take
+\[
+ P=\ad_A^5 E,\quad Q=\ih E{\ih AE},\qquad
+ C=-12005723569\,P+29341464528\,Q .
+\]
+Both $P,Q$ have depth nine, weight twenty-seven. Equation (2) gives
+\[
+ L_P=-18460053305347276800,\qquad
+ L_Q=-7553348158252646400 .
+\]
+The integer combination is chosen so that $L_C=0$. Its first variation, computed on pages 6--7, supplies the desired nonzero multiplier.
+
+\pg{5\quad A marked interval preserves the order of vanishing}
+Work with finite sums of formal shifts $b(t,\lambda)p^n$ where $p$ shifts $t$ by $\lambda$ and the coefficients are formal power series. Multiplication is given by
+\[
+ (b p^m)(c p^n)=b(t,\lambda)c(t+m\lambda,\lambda)p^{m+n}.
+\]
+Let $y(t)=(1-\sqrt{1-4t})/2$, $v=y'=(1-4t)^{-1/2}$ and $T=y(t)/\lambda$. For $\partial U=[U,T]$ ordinary commutators give
+\[
+ \partial(b p^n)=\frac{y(t+n\lambda)-y(t)}{\lambda} b p^n.
+\]
+Thus a letter $\partial^j U$ weights each step by its grid gap to power $j$. Replace a product of powers of consecutive gaps by the corresponding ordered product of letters. Denote the operator obtained from $F$ by $H_F(U)$. With $U=p$ it has one shift $p^r$, whose coefficient at $t=0$ is $P_F(Y)$.
+
+\begin{lemma}\label{marked}
+For a Lie element of depth $r$, $H_F(U)=O(\lambda^{r-1})$ for every such $U$. Its first variation $H_F'(U)[W]$ is $O(\lambda^{r-1+j})$ when $W=O(\lambda^j)$.
+\end{lemma}
+\begin{proof}
+In gap letters a primitive word is a Lie polynomial. Indeed in the tensor algebra on the two letters $T,U$, a Lie word with positive $U$-degree belongs to the ideal generated by $U$. Iterating Jacobi expresses the ideal as Lie polynomials on $\partial^kU$ for $k\ge0$. Their associative expansions give the gap powers, with $\partial U=UT-TU$. This is the translation-invariant representation of [3, \S6].
+
+The reduction of the shift algebra modulo $\lambda$ is commutative. Each of the $r-1$ ordinary brackets contributes at least one $\lambda$, whereas each $\partial$ preserves order by the formula above. Replace $U$ by $U+\tau W$ and take the coefficient linear in $\tau$. Each summand has exactly one marked input, giving the extra $j$.
+\end{proof}
+The lemma applies to a sum over possible marked positions. An individual summand of that sum can begin much earlier.
+
+\pg{6\quad The multiplier for the induction}
+For $i=0,\ldots,8$ let $I_i(r)$ be the list of ten indices
+$j+r{\bf1}_{j>i}$, $0\le j\le9$. Exactly one of its nine steps has length $r+1$. Define
+\[
+ R(r,s)=[\lambda^8]\sum_{i=0}^8
+ (1-4i\lambda)^{-(2r+s)}C[I_i(r)] . \tag{3}
+\]
+\begin{prop}\label{prop}
+For $F$ of depth $r$, weight $3r+2s$,
+\[
+ \boxed{L_{\ih CF}=2(4r+2s-2)\,R(r,s)\,L_F.} \tag{4}
+\]
+\end{prop}
+\begin{proof}
+Write the coefficient of $H_F(p)$ at $p^r$ as $f(t,\lambda)$. Translation along the quadratic grid sends each point $Y_j$ to $v(t)Y_j(\lambda v(t)^2)$ relative to the new origin, since $1-2y(t)=1/v(t)$. Consequently
+\[
+ f(t,\lambda)=\lambda^{r-1}v(t)^{\kap_F} L_F+O(\lambda^r),
+ \quad f(t,\lambda)-f(t+\lambda,\lambda)
+ =-2\kap_F\lambda^r v(t)^{\kap_F+2}L_F+O(\lambda^{r+1}).
+\]
+Here $v'=2v^3$. For $C$ the analogous first expression starts at least at order nine since $L_C=0$, so its forward difference starts at order ten.
+
+By (2) the two endpoint products in the bracket combine to an ordinary commutator, hence have order at least $9+(r-1)+1=r+9$. The difference inserting $C$ in $F$ has order at least $10+r-1=r+9$ by Lemma~\ref{marked}. The remaining sum is $-H_C'(p)[[H_F(p),p]]$. It has order at least $r+8$ and its coefficient there uses only the displayed leading difference. Since $\kap_F+2=4r+2s$, the marked step has amplitude $v(t)^{4r+2s}$ and frequency $r+1$. At $t=0$ the eight-order variation is precisely (3), proving (4).
+\end{proof}
+Using the shift of length $r+1$ without its position-dependent amplitude would change the polynomial.
+
+\pg{7\quad Two positivity certificates over the integers}
+\begin{lemma}
+$R(r,s)>0$ for $r\ge1,\ s\ge1$ and for $r\ge3,\ s\ge0$.
+\end{lemma}
+\begin{proof}
+Since $[\lambda^j]Y_n=\binom{2j}{j}n^{j+1}/(j+1)$, the degree in $r$ of the order-$j$ evaluation of the degree-eighteen $C$ is at most $18+j$. The order-$l$ amplitude in (3) is $(4i)^l(2r+s)^{\overline l}/l!$ with a rising factorial. Hence $\deg_r R\le26,\ \deg_s R\le8$. A rectangle of $27\cdot9$ evaluations determines the polynomial exactly.
+
+The following finite computation is part of the proof. Use (2) modulo $\lambda^9$ at $r=0,\ldots,26$ and (3) at $s=0,\ldots,8$. On each axis use the interpolant $\sum_j\Delta^j f(0)\binom Xj$, then expand in powers. Exact division gives
+\[
+ R(r,s)=2359296\,r(r+10)T(r,s),\qquad T\in\mathbb Z[r,s].
+\]
+For both $T(r,s+1)$ and $T(r+3,s)$ all coefficients outside $0\le j\le8$, $0\le i\le16-j$ vanish. For each $s^j$ the minimum coefficient of $r^i$ in this range is the same in both translations.
+\begin{center}\small
+\begin{tabular}{r@{\qquad}r r@{\qquad}r r@{\qquad}r}
+\toprule
+$j$ & Minimum & $j$ & Minimum & $j$ & Minimum\\\midrule
+0&3018504259897344&3&58245952570611712&6&4758500828888954\\
+1&20346954640789504&4&40930227289113852&7&730877814973508\\
+2&48435813725945344&5&17778415337727216&8&50312443798136\\\bottomrule
+\end{tabular}
+\end{center}
+Thus each translation has 117 strictly positive coefficients, including its constant. The two domains follow. The complete polynomial and all exact operations are in \file{grid.txt} and \file{grid.py}. Page 11 gives a second computation.
+\end{proof}
+At $s=0$ the values $R(1,0)$ and $R(2,0)$ are negative. The induction for $s=0$ below starts at depth four.
+
+\pg{8\quad The starting depths for every excess}
+For $s=0$ use $F_n=\ad_A^{n-4}E$, $4\le n\le12$. The following direct evaluations of (2) are given in the unscaled $\lambda$ convention.
+\begin{center}\small
+\begin{tabular}{rr@{\quad}rr}
+\toprule
+$n$ & $L_{F_n}$ & $n$ & $L_{F_n}$\\\midrule
+4 &$-27520$&9 &$-18460053305347276800$\\
+5 &$589824$&10&$-226691143472002828861440$\\
+6 &$3631939584$&11&$-2200634309106973650997739520$\\
+7 &$4581174018048$&12&$-22871724806069449069766545244160$\\
+8 &$3426996329644032$&&\\\bottomrule
+\end{tabular}
+\end{center}
+For $s\ge1$ we need the nine depths $1,\ldots,9$ for infinitely many weights. Put $p=2s+2$, so that $F_n=\ad_A^{n-1}\sigma_{p+1}$ has weight $3n+2s$. We use the interval recurrence [2, \file{intervals.md}]. For $n\ge2$ write $m=n-j$ and put
+\[
+ B_{n,j}=2n\big(mj+2(m-j)^2\big),\qquad
+ g_1=1,\quad g_n=-\sum_{j=1}^{n-1}\binom{n-2}{j-1}B_{n,j}g_mg_j .
+\]
+Induction gives $\sgn(g_n)=(-1)^{n-1}$. Start $H_{1,n}=n^p g_n$. For $1\le k<n$,
+\[
+\begin{aligned}
+ A_{n,j}&=4m(2n^2-j^2)+2(p-4)j(n^2-j^2),\\
+ H_{k+1,n}&=H_{k,n}+\sum_{j=1}^{n-k}
+   \binom{n-k-1}{j-1} A_{n,j} H_{k,m} g_j,\qquad L_{F_n}=H_{n,n}.
+\end{aligned}\tag{5}
+\]
+The recurrence comes from interleaving the two subintervals at the last deletion. The initial term uses a gap of length $n$ for the power $p$. Page 9 bounds the entire finite-depth recursion uniformly in the power.
+
+\pg{9\quad A uniform estimate for the ordinary repeated cut}
+The following bound also gives an explicit choice of large weight at any depth without the exceptional element.
+\begin{lemma}\label{seed}
+Fix an integer $D\ge2$ and an even integer $p\ge4$. If
+\[
+ (D-1)(16+4p)(1-1/D)^p<1,
+\]
+then $(-1)^{n-1}H_{n,n}>0$ for all $1\le n\le D$.
+\end{lemma}
+\begin{proof}
+Set $Z_{k,n}=H_{k,n}/(g_n n^p)$. The initial values are one. Write
+\[
+ W_{n,j}=\binom{n-2}{j-1} B_{n,j}|g_mg_j/g_n|,\qquad
+ \sum_{j=1}^{n-1}W_{n,j}=1 .
+\]
+The product $g_mg_j/g_n$ is negative. In (5) the binomial coefficient is at most $\binom{n-2}{j-1}$. Since $mj+2(m-j)^2=n^2/4+7(m-j)^2/4$, we have $B_{n,j}\ge n^3/2$ and $0\le A_{n,j}\le(8+2p)n^3$. Therefore, whenever $0<Z_{k,m}\le1$ on the current level,
+\[
+ 0\le Z_{k,n}-Z_{k+1,n}\le
+ (16+4p)(1-1/D)^p\sum_{j=1}^{n-k}W_{n,j}.
+\]
+At most $D-1$ decreases occur. Induction gives the strict bound.
+\end{proof}
+For $D=9$ the hypothesis holds at $p=72$ and the left side decreases thereafter. For $4\le p\le70$ even, direct integer iteration of (5) gives 306 nonzero values. The complete list of exceptions to the eventual sign is short.
+\begin{center}\small
+\begin{tabular}{c|ccccccccc}
+\toprule
+$n$&1&2&3&4&5&6&7&8&9\\\midrule
+$p$&--&--&--&4&6&4&4,6,8&6,8&4,10\\\bottomrule
+\end{tabular}
+\end{center}
+\smh{Completion.} For $s\ge1$ start at $1+((r-1)\bmod9)$. For $s=0$ and $r\ge4$ start at $4+((r-4)\bmod9)$. Iterate (4) to reach $r$. The remaining case $(1,0)$ uses $A$. Equation (1) and the exclusions on page 3 complete Theorem~\ref{thm}. \hfill$\square$
+
+\pg{10\quad One family of graphs, four successive depths}
+Fix $h=16$ and use the same two graph sequences at every order. They start with $2^{15}+1$ column spins. The first differing cycle count is $\Delta b_{24}=2^{15}15!\,7!$. Each of the first four corrections has a nonzero pairing. The columns on the right use the unscaled $L$ and the full graph factor in (1), with $c_{16}=32/7!$.
+\begin{center}
+\begin{tabular}{cccrr}
+\toprule
+$r$&$w$& Functional & $L$ & Graph pairing\\\midrule
+1&15&$\sigma_{15}$&$1$&$-4/45$\\
+2&14&$\ad_A\sigma_{11}$&$-4032$&$7168/15$\\
+3&13&$\ad_A^2\sigma_{7}$&$60288$&$-80384/5$\\
+4&12&$E$&$-27520$&$352256/15$\\\bottomrule
+\end{tabular}
+\end{center}
+These entries are evaluations of classes. A basis coefficient also requires the pairing of the chosen basis element. At order four [2] the one-dimensional quotient and the sign of $E$ give
+\[
+ \mathcal V_{4,16}=\frac{352256}{15}\,\zeta^\mot(8,2,1,1).
+\]
+For comparison, at $(r,h)=(3,14)$ we have $L=1728$ and graph pairing $12096/5$. Since the test on $\zeta^\mot(5,3,3)$ gives $-5$, its multiplier is $-12096/25$ in the quotient. The distinction matters even in a one-dimensional space.
+
+\hd{A first use of the depth-nine bracket}
+At $s=1$ start with $\sigma_5$. The calculation gives
+\[
+ R(1,1)=3829980618741644832671696362143744 .
+\]
+Hence $L_{\ih C{\sigma_5}}=8R(1,1)$, detecting weight 32 at depth ten and $h=42$. At $s=3$ the first four depths instead use $\sigma_9$ followed by up to three actions of $A$. Acting once by $C$ on the fourth gives weight 45 at depth thirteen and $h=58$. The code evaluates the resulting integer without constructing either sign table.
+
+\pg{11\quad Checking the polynomial by leading symbols}
+A second calculation uses the leading ordinary commutator throughout. In the notation of page 5, label an input by $(n,e)$ for the shift $v^{4n+e-4}p^n$. For a general term record its frequency $m$ and offset $q$ for the monomial $v^{4m+q}p^m$. Remove the power of $\lambda$ dictated by its length. The rule for an ordinary bracket is then
+\[
+ ((m,q),(n,d))\longmapsto
+ 2(md-nq)\,\big(m+n,q+d+2\big).
+\]
+Here the first factor is scalar multiplication of a formal basis vector. This follows by differentiating $v'=2v^3$. An application of $\partial$ multiplies by $n$ and increases the offset by one.
+
+Expand $P_E$ into 142 gap monomials as in [2]. Replace each by one quarter of its left-nested ordinary bracket of four letters. The Dynkin identity is checked by re-expansion in \file{seeds.py}. For a Lie polynomial $F$ on inputs $(n_i,e_i)$ the output offset is $\wt(F)-3\operatorname{depth}(F)-2+\sum_i e_i$. Inserting $F$ in $G$ uses the direction $[H_F,U]$ from (2), so a slot absorbing an output $(m,q)$ has its frequency increased by $m$ and its input label $e$ increased by $q+2$.
+
+The program \file{symbols.py} evaluates the first variation of $C$ with eight labels $(1,0)$ and one $(r+1,2s)$, summing over all nine positions. It compares with the polynomial in \file{grid.txt} at
+\[
+ -28\le r\le -2,\qquad -9\le s\le-1 .
+\]
+These integer arguments are used solely for interpolation. Algebraically the marking has one variable frequency and offset. Each letter contributes at most its gap degree in $r$. Each of eight commutators contributes at most one additional degree in $r$ or $s$, as just one input carries the mark. The resulting separate bounds are again 26 and 8. Thus agreement here checks the entire polynomial on a disjoint rectangle.
+
+The same program also computes eight complete Ihara brackets on unit inputs and compares the result with (4), including an initial $E$ and several mixed weights.
+
+\pg{12\quad Scope and reproducibility}
+\smh{What is proved.} At fixed $r\ge4$ every even $h\ge4r$ detects the maximal possible depth at order $r$. At fixed even $h\ge16$ the first $\lfloor h/4\rfloor$ corrections exhibit successive depths in one and the same graph family. In each case the weight and the primitive quotient refer to the specified lift.
+
+\smh{What remains open.} The argument does not rule out smaller row counts for all $r\ge11$. Such an exclusion follows conditionally from the conjectural vanishing of the depth-$r$ Lie algebra in weights below $3r$. For $s=1$ the companion paper [4] gives a uniform combination and certifies $\ad_A^{r-1}\sigma_5$ alone through $10^{100}$. That single test at unbounded depth remains open.
+
+\hd{Reproduction}
+Run with Python 3.10 or later and assertions enabled in the directory containing this paper. The first two programs need only the standard library. The second reads the exact coefficient table in \file{grid.txt}. The third uses SymPy and \file{../fourth/seeds.py}.
+\begin{quote}\small\ttfamily
+python -B grid.py > grid.check\\
+python -B detect.py > detect.check\\
+python -B symbols.py > symbols.check\\
+python -B detect.py 13 58
+\end{quote}
+Compare the first three outputs line by line with their \file{.txt} files. The last command returns the Lie word, $L$ and the graph pairing for one input. The graph Hamiltonian is used through its small-field expansion. The computations concern exact coefficients and do not simulate the exponentially large spin system.
+
+\hd{References and provenance}
+{\small
+[1] Y.~Shibahara $\times$ AI, \file{third/third.pdf} and \file{third/depth.md}, in the same finite-size series. Analytic reduction and lift.
+
+[2] Y.~Shibahara $\times$ AI, \file{fourth/fourth.pdf} and \file{fourth/intervals.md}, revision \file{2c56dca}. Selection rule and the two boundary families.
+
+[3] F.~Brown, \href{https://arxiv.org/abs/1301.3053}{\emph{Depth-graded motivic multiple zeta values}}, especially \S\S6--8 and (8.8).
+
+[4] Y.~Shibahara $\times$ AI, \file{fifth/fifth.pdf}, revision \file{ba99b93}.
+
+The original research proposal and ideas are Yuta Shibahara's. This is joint research by Yuta Shibahara $\times$ AI. The depth-nine construction, proofs, code, checks and exposition were developed collaboratively.}
+\end{document}

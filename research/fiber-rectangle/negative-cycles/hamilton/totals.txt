@@ -1,0 +1,22 @@
+n 3 classes 2
+all maximum 1 attain 1 predicted 1 ex 1 ncv 1
+n 4 classes 3
+all maximum 4 attain 2 predicted 4 ex 1 ncv 2 2
+tours maximum 2 attain 1 predicted 2 ex 1 ncv 2 2
+n 5 classes 7
+all maximum 22 attain 1 predicted 22 ex 63 ncv 10 0 12
+n 6 classes 16
+all maximum 112 attain 1 predicted 104 ex 649 ncv 8 24 48 32
+tours maximum 36 attain 3 predicted 36 ex 9 ncv 6 18 36 36
+n 7 classes 54
+all maximum 647 attain 1 predicted 647 ex 32767 ncv 35 0 252 0 360
+n 8 classes 243
+all maximum 4284 attain 1 predicted 4136 ex 328329 ncv 18 90 360 936 1584 1296
+tours maximum 1440 attain 4 predicted 1440 ex 1033 ncv 12 60 240 720 1440 1440
+n 9 classes 2038
+all maximum 34716 attain 1 predicted 34716 ex 268435455 ncv 84 0 1512 0 12960 0 20160
+n 10 classes 33120
+all maximum 288064 attain 1 predicted 285024 ex 2684682889 ncv 32 224 1344 6144 22272 59904 105984 92160
+tours maximum 100800 attain 2 predicted 100800 ex 2098185 ncv 20 140 840 4200 16800 50400 100800 100800
+n 11 classes 1182004
+all maximum 3047709 attain 1 predicted 3047709 ex 35184372088831 ncv 165 0 5544 0 118800 0 1108800 0 1814400

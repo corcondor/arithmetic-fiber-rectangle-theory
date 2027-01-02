@@ -1,0 +1,12 @@
+r = 2  multiplicity at the progression: 1
+  tangent cone: -18*d1
+  value at d = (2,...,2) times (-1)^(r-1): 36
+r = 3  multiplicity at the progression: 1
+  tangent cone: -96*(d1 - d2)
+  value at d = (2,...,2) times (-1)^(r-1): 0
+r = 4  multiplicity at the progression: 3
+  tangent cone: -3000*(d1**2*d2 - 4*d1**2*d3 + 2*d1*d2**2 - 5*d1*d2*d3 - 4*d1*d3**2 + d2**3 + 2*d2**2*d3 + d2*d3**2)
+  value at d = (2,...,2) times (-1)^(r-1): -144000
+r = 5  multiplicity at the progression: 2
+  tangent cone: 114048*(d1*d3 - 2*d1*d4 + d2*d4)
+  value at d = (2,...,2): 0

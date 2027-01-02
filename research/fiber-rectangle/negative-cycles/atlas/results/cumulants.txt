@@ -1,0 +1,8 @@
+n 4 T 0 f 0 signs 64 faces 7 cumulants [16, 120, 496, -6720, -199424] r/count/repeats/min(2D) [(2, 7, 0, 0), (3, 7, 0, 2), (4, 35, 34, 4), (5, 49, 49, 8), (6, 133, 133, 10)]
+n 5 T 0 f 0 signs 1024 faces 37 cumulants [178, 6480, 436516, 28013040] r/count/repeats/min(2D) [(2, 37, 0, 0), (3, 135, 0, 2), (4, 1727, 1072, 4), (5, 11636, 10955, 6)]
+n 5 T 2 f 1 signs 512 faces 15 cumulants [81, 0, 21798, 0] r/count/repeats/min(2D) [(2, 15, 0, 0), (3, 0, 0, None), (4, 138, 99, 2), (5, 0, 0, None)]
+n 5 T 3 f 2 signs 128 faces 20 cumulants [44, 0, -1672, 0] r/count/repeats/min(2D) [(2, 28, 0, 0), (3, 0, 0, None), (4, 594, 362, 2), (5, 0, 0, None)]
+n 5 T 4 f 2 signs 16 faces 14 cumulants [162, -2688, 32124, 1451520] r/count/repeats/min(2D) [(2, 24, 0, 0), (3, 48, 0, 3), (4, 318, 230, 2), (5, 928, 928, 5)]
+n 6 T 3 f 3 signs 4096 faces 99 cumulants [981, -62982, 15278958] r/count/repeats/min(2D) [(2, 99, 0, 0), (3, 435, 0, 1), (4, 12465, 6597, 2)]
+n 6 T 4 f 3 signs 512 faces 100 cumulants [362, 696, 69044] r/count/repeats/min(2D) [(2, 176, 0, 0), (3, 1488, 0, 2), (4, 42635, 15768, 2)]
+All moment, pairing, geometry and leading variance tests passed.

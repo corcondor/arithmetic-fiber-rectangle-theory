@@ -1,0 +1,192 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=186mm,paperheight=254mm,top=21mm,bottom=20mm,left=17mm,right=17mm,headheight=16pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 0.9pt
+\definecolor{ink}{HTML}{152D43}
+\definecolor{teal}{HTML}{006F72}
+\definecolor{rust}{HTML}{B24720}
+\definecolor{dim}{HTML}{445F73}
+\definecolor{pale}{HTML}{EBF5F4}
+\definecolor{grid}{HTML}{C5D4DC}
+\hypersetup{pdftitle={13 スピンを越えて},urlcolor=teal,linkcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\linespread{1.26}
+\renewcommand{\arraystretch}{1.18}\raggedbottom
+\newcommand\partnamex{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{teal}{算術繊維長方形理論}\quad 第III部　サイズ比較}
+\fancyhead[R]{\small\sffamily\textcolor{dim}{\partnamex}}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}図解ゼミ\quad / \quad 13 スピンを越えて}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\pg}[2]{\clearpage\renewcommand\partnamex{#1}\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{ink}\fontsize{17}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}\large #1\par}\nopagebreak}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{\sffamily #1}}\endgroup\par}
+\newcounter{figx}
+\newcommand{\capx}[1]{\par\refstepcounter{figx}\begingroup\small\sffamily\textcolor{teal}{\bfseries 図\thefigx}\quad\textcolor{dim}{#1}\par\endgroup}
+\newenvironment{drawx}{\par\smallskip\begingroup\centering\begin{tikzpicture}[>=Stealth,font=\small]}{\end{tikzpicture}\par\endgroup}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/sizes/#1}{#2}}
+\begin{document}\color{ink}
+
+
+\pg{01　サイズを変える}{13 スピンを越えて}
+{\small 柴原勇太（corcondor）原案・着想　／　柴原勇太と AI の共同研究\\
+2026 年 12 月 31 日　未査読・Lean 未形式化　　理想模型の比較}
+
+\key{4 行でどの 3 行の分布も一致させ、行和を $-1$ にした最小の系が 13 スピン。偶数列では行和を 0 にすれば 12 スピンから始められる。二つを合わせると、全ての整数サイズ $n\ge12$ に同じ閉路差 48 の例がある。}
+
+\sub{どの部分を動かすか}
+完全グラフの $h=2a$ 頂点を行、$N$ 頂点を列と呼ぶ。全数は $n=h+N$。行群の辺は全負、列群の辺は全正、群間の符号を $T_{ij}$ とする。
+\[
+ \frac HJ=\sum_{i<k\le h} Z_i Z_k-\sum_{j<\ell\le N}Z_{h+j}Z_{h+\ell}
+ -\sum_{i=1}^h\sum_{j=1}^N T_{ij}Z_iZ_{h+j}-g\sum_{v=1}^n X_v .
+\]
+列の成分の積が $+$ の型を 1 本ずつ入れた表と、積が $-$ の型を 1 本ずつ入れた表を作る。残りは同じ定数列で埋める。
+\begin{drawx}
+\foreach \i/\x in {0/8,1/9,2/10,3/11}{
+ \pgfmathsetmacro{\yy}{-.91*\i}
+ \node[anchor=east] at (-.24,\yy) {$N=\x$};
+ \foreach \k in {0,...,7}{\fill[teal!14] ({.69*\k},\yy-.32) rectangle ({.69*\k+.64},\yy+.32);
+ \node[teal] at ({.69*\k+.32},\yy) {\the\numexpr\k+1\relax};}
+ \ifnum\i>0\node[rust] at (5.88,\yy) {$-$};\fi
+ \ifnum\i>1\node[teal] at (6.57,\yy) {$+$};\fi
+ \ifnum\i>2\node[rust] at (7.26,\yy) {$-$};\fi
+ \node[anchor=west] at (7.88,\yy) {\the\numexpr\x+4\relax\ スピン};}
+\end{drawx}
+\capx{$h=4$。数字は各表で指定した積の 8 種類。右の $-$ と $+$ は共通の全負列、全正列を表す。}
+任意の 1 行を除いた列分布が一致すると、列型 $w$ の出現回数の差は $k\prod_i w_i$ となる。$k$ は整数。二表が異なるなら少なくとも片方の積の全 $2^{h-1}$ 型が必要である。よって 4 行では 8 列が下限、かつ行和が奇数なら 9 列以上が必要になる。
+\par{\small\src{README.md}{全資料と検算の索引}　／　\src{counts.md}{閉路数の一般式}}
+
+\pg{02　12 スピンから全サイズへ}{負六角形の差を 48 に保つ}
+$h=4$ の二表では、負の長方形はどちらも $24(N-4)$ 個。負三角形から負五角形までも二系で等しく、最初に負六角形で差が出る。$b_6$ は完全グラフの向きなし単純閉路のうち符号積が負のものの数である。
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+全数 $n$ & 反転次数 $N$ & $b_6^+$ & $b_6^-$ & 係数差率（\%）\\\midrule
+12 & 8 & 27,568 & 27,520 & 8.648871\\
+13 & 9 & 50,320 & 50,272 & 4.797929\\
+14 &10 & 86,464 & 86,416 & 2.914024\\
+15 &11 & 140,488 & 140,440 & 1.885418\\
+16 &12 & 219,664 & 219,616 & 1.279142\\
+17 &13 & 329,872 & 329,824 & 0.900752\\
+18 &14 & 482,512 & 482,464 & 0.653755\\
+19 &15 & 684,520 & 684,472 & 0.486556\\\bottomrule
+\end{tabular}
+\end{center}
+$\Omega=(E_1-E_0)/J=\gamma g^N+O_N(g^{N+1})$ として、係数差率を $100(\gamma^+/\gamma^--1)$ とした。左と右の表の差を取る順番は固定する。
+\begin{drawx}
+\foreach \x in {0,2,4,6,8}{\draw[grid] (0,.44*\x)--(11.25,.44*\x);\node[left] at (0,.44*\x) {\x};}
+\foreach \i/\v in {12/8.648871,13/4.797929,14/2.914024,15/1.885418,16/1.279142,17/.900752,18/.653755,19/.486556,20/.369902,21/.286405,22/.225309,23/.179743,24/.145180,25/.118568,26/.097803,27/.081404,28/.068312,29/.057755}{
+\pgfmathsetmacro{\x}{.32+(\i-12)*.62}
+\ifodd\i\def\col{rust}\else\def\col{teal}\fi
+\fill[\col] (\x-.22,0) rectangle (\x+.22,{\v*.44});
+\node[below,font=\scriptsize] at (\x,0) {\i};}
+\node[teal,anchor=west] at (6.9,3.18) {偶数・行和 0};
+\node[rust,anchor=west] at (6.9,2.52) {奇数・行和 $-1$};
+\end{drawx}
+\capx{横軸は全スピン数、縦軸は係数差率（\%）。有限の横磁場で測った値とは異なる。}
+\key{4 行では全 $N\ge8$ で $\gamma^+>\gamma^-$。既稿の奇数列の証明に、偶数列の摂動論と $N=8$ の端点の評価を加えた。表だけから単調性までは結論しない。}
+\par{\small\src{even.md}{偶数列の証明}　／　\src{paths.txt}{差率の出力}　／　\src{counts.txt}{閉路数の出力}}
+
+
+\pg{03　奇数列と偶数列}{列が一つ違うと、どの状態が混ざるか}
+列群を全て上向きに固定し、上向きの行スピン数を $k$、行の磁化を $M=2k-h$ と書く。列群内の定数を除くと古典エネルギーは
+\[
+ \frac{M^2-h}{2}+\epsilon M,\qquad\epsilon=N\bmod 2 .
+\]
+\begin{drawx}
+\foreach \i/\lbl in {0/偶数列,1/奇数列}{
+\begin{scope}[xshift=\i*6.5cm]
+\node at (2.2,3.68) {\lbl};
+\foreach \k in {0,...,4}{
+\pgfmathsetmacro{\v}{.22*((2*\k-4)^2/2+\i*(2*\k-4))}
+\ifdim\v pt<0.01pt \def\col{teal}\else \def\col{dim}\fi
+\draw[\col,very thick] ({1.1*\k-.32},\v)--({1.1*\k+.32},\v);
+\node[below,font=\scriptsize] at ({1.1*\k},-.26) {$k=\k$};}
+\ifnum\i=0
+\draw[->,rust,thick] (2.2,.12) .. controls (2.9,1.72) and (1.5,1.72) ..(2.07,.12);
+\node[rust] at (2.2,1.53) {二回の反転};
+\else
+\draw[<->,rust,thick] (1.1,.23)--(2.2,.23);\node[rust] at (1.65,1.03) {一回の反転};
+\fi
+\end{scope}}
+\end{drawx}
+\capx{4 行の古典エネルギー。最低層は偶数列で $k=2$、奇数列で $k=1,2$。偶数列では二つの行を交換するために、励起状態を一度通る。}
+$\sum s_i=0$ のとき $q_j=\sum_i s_iT_{ij}$ と置き、順序 $\pi$ に沿う部分和を $S_t=\sum_{j=1}^t q_{\pi(j)}$ とする。今回の表では、どの平衡状態でも電荷の多重集合は同じである。
+\[
+ F_\pm=\mathbb E_\pi\prod_{t=1}^{N-1}
+ \frac{t(N-t)}{t(N-t)+S_t^\pm},\qquad A_N=\frac{N}{2^{N-1}(N-1)!}.
+\]
+奇数列の平衡層の確率は $1/2$、偶数列は 1。従って
+\[
+ \boxed{\gamma^\pm=A_N F_\pm\quad(N\text{ 奇数}),\qquad
+ \gamma^\pm=2A_N F_\pm\quad(N\text{ 偶数}).}
+\]
+\key{12 スピンだけでも二例ある。今回の $4+8$ は 8 次、既稿の $3+9$ は行の反転が一回余分に必要で 10 次。全スピン数だけでは分裂次数は決まらない。}
+\par{\small\src{even.md}{古典極小と縮退摂動の証明}　／　\src{numerics.md}{直接計算と誤差評価}}
+
+\pg{04　直接計算}{12 から 29 スピンの最低二準位}
+$g=1/2048$ に固定して元のハミルトニアンを解いた。置換で移り合う配置をまとめ、縮約したベクトルを全配置に戻したときの残差を各区画の個数で重み付けして計算する。全反転の偶奇で最低準位を一つずつ取り出した。
+\sub{奇数列の結果}
+$\bar\Omega$ は二系での無次元間隔の平均。予測値は $\bar\gamma g^N$。比が 1 に近いほど、その磁場で先頭項が実際の値に近い。
+\begin{center}\small
+\begin{tabular}{rrrr}\toprule
+全数&空間の次元&直接計算した $\bar\Omega$&直接値／予測値\\\midrule
+13&8,192 &$2.90508\times10^{-36}$ &1.00057604\\
+17&131,072 &$8.29372\times10^{-55}$&1.00072594\\
+21&2,097,152 &$7.64736\times10^{-74}$&1.00075475\\
+25&33,554,432 &$2.69958\times10^{-93}$&1.00075668\\
+29&536,870,912 &$4.31540\times10^{-113}$&1.00075140\\\bottomrule
+\end{tabular}
+\end{center}
+29 スピンでは各偶奇で $+$ 側 4950、$-$ 側 14850 変数に縮約した。ノルムで割った残差は $Jg$ 単位で $10^{-140}$ 未満。準位の番号は残りの固有値への下界で確かめた。
+\sub{偶数列の結果}
+\begin{center}\small
+\begin{tabular}{rrrr}\toprule
+全数 & $+$ 直接値／予測値 & $-$ 直接値／予測値 & 有限磁場の差率（\%）\\\midrule
+12&0.999999756450&0.999999883097&8.64885722\\
+16&1.000000078530&1.000000099446&1.27914011\\
+20&1.000000131163&1.000000140063&0.36990142\\
+24&1.000000136240&1.000000138683&0.14517928\\
+28&1.000000129717&1.000000130858&0.06831167\\\bottomrule
+\end{tabular}
+\end{center}
+\key{二表の差率は $100(\Omega^+/\Omega^--1)$。同じサイズでも、2 頁の係数差率とは少し違う。示した値は理想模型の数値検証であり、実機での観測を含まない。}
+\par{\small\src{evenlevels.txt}{偶数の全 9 サイズ}　／　\src{larger.md}{奇数の全 9 サイズと交点}　／　\src{larger.txt}{残差と区間中心}}
+
+\pg{05　行数も増やす}{負閉路が多い方の分裂はいつ大きいか}
+今度は奇数列 $N=2^{h-1}+1$ とし、行数を増やす。最初に差が出る閉路の長さは $3a=3h/2$。全行積の差を全列について足すと $2^h$ なので
+\[
+ \Delta b_{3a}=2^{h-1}(h-1)!(a-1)!.
+\]
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+全数 & $h+N$ & 初差の長さ & 負閉路の差 & 係数差率（\%）\\\midrule
+13 & $4+9$ & 6 & 48 & $+4.79793$\\
+39 & $6+33$ & 9 & 7,680 & $-1.36570\times10^{-3}$\\
+137 & $8+129$ & 12 & 3,870,720 & $+3.49956\times10^{-9}$\\
+523 & $10+513$ & 15 & 4,459,069,440 & $-5.95363\times10^{-17}$\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{小さな差をどう保証したか}
+各電荷 $q_i$ ごとに反転済みの個数を $m_i$ とし、$t=\sum_i m_i$ とする。$F(0)=1$ から最後の一つのラベルで場合分けすると $0<t<N$ で
+\[
+ F(m)=\frac{N-t}{t(N-t)+\sum_i m_i q_i}\sum_{i:m_i>0}m_i F(m-e_i).
+\]
+最後の $t=N$ では分数を $1/N$ に置き換える。523 スピンで両表合わせて 1,203,627,982 状態。$10^{31}$ 倍した整数の差は $6\,147\,400\,967\,964$、切捨て誤差は各表で高々 $104\,139$。よって負の向きまで決まる。
+\sub{大きな系でのゼータ値}
+行数を固定し列を増やすと、既稿の奇数列の極限は
+\[
+ \frac{N^h}{\Delta b_{3a}}\frac{\Delta\gamma}{\bar\gamma}
+ \longrightarrow \frac{(-1)^a 4\zeta(h)}{(a-1)!}.
+\]
+\key{符号が $+,-,+,-$ と替わるのは極限の $(-1)^a$ と整合する。上表の有限サイズの符号は経路和で個別に保証した。全ての行数、全てのサイズでこの符号になるかは、この表からは決められない。}
+\par{\small\src{certify.txt}{区間証明}　／　\src{numerics.md}{誤差の導出}　／　\src{counts.md}{閉路数だけを 524309 頂点まで延長}}
+\end{document}

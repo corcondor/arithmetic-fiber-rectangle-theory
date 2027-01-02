@@ -1,0 +1,28 @@
+ordinary unit product 66 exceptions [24]
+ordinary row 24 34 316 2765 unique possible residue 2631
+Newton branch at 79 verified
+  -1 seed preperiod 1 period 6 first coefficients [0, 11, 29, 78, 67, 52, 55]
+  -1 kernel preperiod 1 period 6 first coefficients [1, 77, 56, 65, 15, 39, 3]
+layer 1 [(71, [0, 16, 33])]
+layer 2 [(32, [0, 0, 78])]
+layer 3 [(37, [0, 8, 60]), (74, [0, 73, 5]), (75, [0, 54, 74])]
+layer 4 []
+layer 5 [(60, [0, 33, 61])]
+layer 6 []
+Newton branch at 79 verified
+Newton branch at 79 verified
+lift a correction degrees 165 166
+case -1 kernel
+lift response 963 964
+input 1706 1706
+case -1 seed
+lift response 963 964
+input 1705 1706
+mod p^2 return 8 from 2 period 6
+mod p^2 return 8 from 2 period 6
+h 2
+F(0) 4819 (61, 0)
+h 8
+F(0) 4819 (61, 0)
+h 14
+F(0) 4819 (61, 0)

@@ -1,0 +1,8 @@
+rows 2 columns 3 first 3 b+ 7 b- 5 difference 2
+rows 3 columns 5 first 6 b+ 848 b- 824 difference 24
+rows 4 columns 9 first 6 b+ 50320 b- 50272 difference 48
+rows 5 columns 17 first 9 b+ 4834699520 b- 4834695680 difference 3840
+rows 6 columns 33 first 9 b+ 1772211660800 b- 1772211653120 difference 7680
+rows 7 columns 65 first 12 b+ 114072132238892083200 b- 114072132238890147840 difference 1935360
+rows 8 columns 129 first 12 b+ 295307867363406896517120 b- 295307867363406892646400 difference 3870720
+all lengths through each first difference verified

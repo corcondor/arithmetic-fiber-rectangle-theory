@@ -1,0 +1,513 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=186mm,paperheight=254mm,top=21mm,bottom=20mm,left=17mm,right=17mm,headheight=16pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 0.9pt
+\definecolor{ink}{HTML}{152D43}
+\definecolor{teal}{HTML}{006F72}
+\definecolor{rust}{HTML}{B24720}
+\definecolor{dim}{HTML}{445F73}
+\definecolor{pale}{HTML}{EBF5F4}
+\definecolor{grid}{HTML}{C5D4DC}
+\hypersetup{pdftitle={閉路の差から曲率まで},urlcolor=teal,linkcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\linespread{1.26}
+\renewcommand{\arraystretch}{1.18}\raggedbottom
+\newcommand\partnamex{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{teal}{算術繊維長方形理論}\quad 第III部　補遺 XVIII}
+\fancyhead[R]{\small\sffamily\textcolor{dim}{\partnamex}}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}図解ゼミ\quad / \quad 閉路の差から曲率まで}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\pg}[2]{\clearpage\renewcommand\partnamex{#1}\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{ink}\fontsize{17}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}\large #1\par}\nopagebreak}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{\sffamily #1}}\endgroup\par}
+\newcounter{figx}
+\newcommand{\capx}[1]{\par\refstepcounter{figx}\begingroup\small\sffamily\textcolor{teal}{\bfseries 図\thefigx}\quad\textcolor{dim}{#1}\par\endgroup}
+\newenvironment{drawx}{\par\smallskip\begingroup\centering\begin{tikzpicture}[>=Stealth,font=\small]}{\end{tikzpicture}\par\endgroup}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/eighteenth/#1}{#2}}
+\begin{document}\color{ink}
+
+
+\pg{01　問いの全体像}{負の六角形から、なぜ整数論に着くのか}
+{\small 柴原勇太（corcondor）原案・着想　／　柴原勇太と AI の共同研究\\
+2026年12月31日　未査読・Lean 未形式化　　数式と計算は理想模型について}
+
+\key{鍵は「一部の行しか見ないと消える差」。閉路を数えるときにも、量子トンネルの経路を足すときにも、同じ差が残る。その大きさを粒子数ごとに追い、補正の一成分を選ぶと整数列になる。}
+
+\begin{drawx}
+\tikzset{b/.style={draw=teal,fill=pale,rounded corners=2pt,align=center,minimum height=1.08cm,text width=5.6cm},a/.style={->,thick,teal}}
+\node[b] (s) at (0,0) {符号表の全行の積の差 $\delta$};
+\node[b] (c) at (-3.4,-1.8) {負の単純閉路の個数\\$\Delta b_{3a}$};
+\node[b] (p) at (3.4,-1.8) {反転経路のエネルギー分母\\$\Delta P_h$ と $\Delta\gamma_N$};
+\node[b,text width=9cm] (x) at (0,-3.65) {交点間隔を分裂幅で割る $X_{h,N}$\\大粒子数極限は $4\zeta(h)/h$};
+\node[b,text width=9cm] (l) at (0,-5.55) {$1/N^m$ の最高深さを一つの括弧で読む\\$h=4m+2$ で有理数 $K_m$、整数 $L_m$};
+\node[b] (j) at (-3.4,-7.45) {格子の平方根と楕円曲線\\$L_3=j(i)=1728$};
+\node[b] (q) at (3.4,-7.45) {微分方程式の $p$ 曲率\\零点候補の素因数を検査};
+\foreach \i/\j in {s/c,s/p,c/x,p/x,x/l,l/j,l/q} \draw[a] (\i)--(\j);
+\end{drawx}
+\capx{上半分は同じ符号表での比較。下半分では行数も動かし、補正の深さを指定する。}
+\sub{二つの「差」を区別する}
+一つの系の間隔を $\Omega=(E_1-E_0)/J$ とする。二系の比較には $\Delta\Omega=\Omega^+-\Omega^-$ を使う。古典エネルギーが同じでも、この差は見える。13スピンで見えるのは負の六角形の差 $48$ と、9 次の分裂係数の約 $4.80\%$ の差である。
+
+14 行で得る $1728$ は別のサイズの漸近係数に属する。どの比較で何を固定するのか、順に追ってみよう。
+
+\pg{02　12 月 29 日の出発点}{閉路の個数が同じでも、組み方は違う}
+完全二部グラフ $K_{4,8}$ で、二つの符号行列 $S$ を比べる。$+$ と $-$ は $+1$ と $-1$ を表す。
+\begin{center}
+\begin{tabular}{cc}
+$S_0$ & $S_1$\\
+$\begin{pmatrix}
++&+&+&+&+&+&+&+\\
++&+&+&-&-&-&-&+\\
++&+&-&+&-&-&+&-\\
++&+&-&-&-&-&+&+
+\end{pmatrix}$ &
+$\begin{pmatrix}
++&+&+&+&+&+&+&+\\
++&+&+&+&-&-&+&+\\
++&+&-&-&-&+&-&+\\
++&+&-&-&-&+&+&-
+\end{pmatrix}$\\
+\end{tabular}
+\end{center}
+負の長方形を二つ選び、行も列も共有しない順序なしの組を $D$ 個とする。$G=SS^{\mathsf T}$ の行列式は $\det G=4b_8+16D-20b_6$。
+\begin{center}
+\begin{tabular}{lrr}\toprule
+ & $S_0$ & $S_1$\\\midrule
+負閉路数 $(b_4,b_6,b_8)$ & $(88,672,2512)$ & $(88,672,2512)$\\
+$D$ & 340 & 356\\
+$\det G$ &2048&2304\\
+一次係数 & $22/7$ & $22/7$\\
+二次係数 & $-214/147$ & $-1126/735$\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{どうして二次で分かれるのか}
+各行に異なる列を割り当てた状態 $I$ は $8\cdot7\cdot6\cdot5=1680$ 通り。$\psi(I)=\prod_i S_{i,I(i)}/\sqrt{1680}$ とし、二行の割当先の交換を $U_{ij}$ と書く。
+\[
+ Q=\tfrac12\sum_{i<j}(1-U_{ij}),\qquad H(g)=1-|\psi\rangle\langle\psi|+gQ.
+\]
+未摂動の励起費用は全て 1。一次は $L=\langle Q\rangle_\psi$、二次は $L^2-\langle Q^2\rangle_\psi$ である。二回の交換で、同じ二行、重なる一行、互いに離れる場合を分けると二次係数は $L^2-5L+3b_6/336-8D/1680$。従って差は $8(356-340)/1680=8/105$。
+\key{ここでは交換の組が情報を運ぶ。次頁からは完全グラフの横磁場イジング模型で、一行を消すと失われる情報を追う。二つの模型では $g$ に掛ける作用素が異なる。}
+
+
+\pg{03　長方形と全行の積}{一行を隠すと見分けられない二つの表}
+符号を $T_{ij}=(-1)^{B_{ij}}$ と書く。二行二列の長方形の積は
+\[
+ T_{ij}T_{i\ell}T_{kj}T_{k\ell}
+ =(-1)^{B_{ij}-B_{i\ell}-B_{kj}+B_{k\ell}} .
+\]
+一行や一列の符号を全部変えても、四隅の積は同じ。指数が長方形の混合差分である。全行の相関を取り出すには、列の出現回数に差分を繰り返す。
+
+\begin{drawx}
+\foreach \z/\labelx in {0/積が正の8列,5.05/積が負の8列}{
+ \node[font=\small\sffamily] at (2.02,-\z+0.55) {\labelx};
+}
+\foreach \e in {0,1}{
+ \foreach \j in {0,...,7}{
+ \foreach \i in {0,...,3}{
+ \pgfmathtruncatemacro{\b}{\i==3 ? mod(\e+mod(\j,2)+mod(floor(\j/2),2)+floor(\j/4),2) : mod(floor(\j/(2^\i)),2)}
+ \pgfmathsetmacro{\yy}{-\e*5.05-\i*.76}
+ \pgfmathsetmacro{\xx}{\j*.58}
+ \ifnum\b=1 \fill[rust!12] (\xx-.27,\yy-.35) rectangle (\xx+.27,\yy+.35);\node[rust] at (\xx,\yy) {$-$};
+ \else\fill[pale] (\xx-.27,\yy-.35) rectangle (\xx+.27,\yy+.35);\node[teal] at (\xx,\yy) {$+$};\fi
+ }}
+ \foreach \i in {0,...,3}{\node[rust] at (4.91,{-\e*5.05-\i*.76}) {$-$};}
+ \draw[grid] (4.44,{.34-\e*5.05})--(4.44,{-2.63-\e*5.05});
+}
+\node[align=left,text width=6.7cm,anchor=west] at (5.5,-.92) {どちらにも全負列をもう 1 本加える。各行の和は $-1$。上 3 行を指定すると、積の条件で最終行が決まる。};
+\node[align=left,text width=6.7cm,anchor=west] at (5.5,-3.60) {任意の 3 行に限ると全 8 種が各 1 回と共通列。どの 1 行を消しても同じなので、負の長方形も両方 120 個。};
+\node[align=left,text width=6.7cm,anchor=west] at (5.5,-6.39) {4 行を全部掛けると、共通列の寄与は差で消え、$8-(-8)=16$ が残る。};
+\end{drawx}
+\capx{13 頂点の例。左の 8 列は上下で第 4 行だけが反転する。右端は共通列。}
+
+一般に $h=2a$ 行、奇数 $N>2h$ 列とする。列 $u\in\{\pm1\}^h$ の個数差を $\Delta n(u)$ と置く。どの一行を消しても分布が等しいので、どの一座標を反転しても個数差は逆符号。よって
+\[
+ \boxed{\Delta n(u)=2^{-h}\delta\prod_i u_i},\qquad
+ \delta=\Delta\sum_j\prod_i T_{ij}>0 .
+\]
+大小の向きは $\delta>0$ となるように定めた。全行積はこの座標での量で、長方形積とは区別する。
+
+\pg{04　同じ差の二つの読み方}{六角形の差 48 は電荷の四乗和の差 384}
+行の間を負辺、列の間を正辺、行と列の間を $T_{ij}$ で結ぶ。$b_j$ は向きと始点を区別しない負の単純 $j$ 閉路数。13 頂点の独立列挙では次を得る。
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+表 & 負の長方形 & $b_3$ & $b_4$ & $b_5$ & $b_6$\\\midrule
+$+$ &120&114&944&7,260&50,320\\
+$-$ &120&114&944&7,260&50,272\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{drawx}
+\foreach \i/\t in {0/1,1/2,3/3,4/4}{\node[circle,fill=ink,text=white,inner sep=3pt] (v\i) at ({90-60*\i}:1.6) {$\t$};}
+\foreach \i/\t in {2/j,5/k}{\node[fill=teal,text=white,inner sep=4pt] (v\i) at ({90-60*\i}:1.6) {$\t$};}
+\draw[thick,rust] (v0)--(v1) (v3)--(v4);
+\draw[thick,teal] (v1)--(v2)--(v3) (v4)--(v5)--(v0);
+\node[anchor=west,align=left,text width=9.1cm] at (2.3,0) {丸が行、四角が列。各列頂点は最大 2 行に接する。全行を覆うには少なくとも $a$ 個の列頂点が必要。最短では行どうしの直結と、列を介した接続が交互に現れる。};
+\end{drawx}
+\capx{最短の寄与。4 行での 3 通りの組合せが係数 3 を与える。}
+異なる列ラベルを割り当てる包除計算で、全ての列を同じラベルにまとめる項だけが残る。係数 $(-1)^{a-1}(a-1)!$、直結の符号 $(-1)^a$、巡回配置 $(h-1)!$ 通り。符号和の差を $-2$ で割ると
+\[
+ \Delta b_j=0\ (j<3a),\qquad
+ \Delta b_{3a}=\frac{(h-1)!(a-1)!}{2}\delta.
+\]
+一方、行スピン $s_i=\pm1,\ \sum_i s_i=0$ に対し $q_j=\sum_i s_iT_{ij}$、$P_d=\sum_jq_j^d$ とする。$d<h$ では差は消え、$d=h$ で全行を一度ずつ選ぶ $h!$ 項が残る。
+\[
+ \Delta P_h=(-1)^a h!\delta
+ =\frac{(-1)^a 2h}{(a-1)!}\Delta b_{3a}.
+\]
+\key{例では $q_+$ は $4,-4$ と七つの 0。$q_-$ は $2,-2$ が各四つと 0。二乗和は共に 32。四乗和は $512-128=384=8\times48$。}
+
+
+\pg{05　量子トンネル}{井戸を隔てる障壁は反転順序に依存する}
+$Z,X$ はパウリ行列、$J>0$ はエネルギー単位、$\eta$ は群間結合の比、$g$ は横磁場の無次元強度とする。最初は $\eta=1$ に固定する。
+\[
+ \frac{H}{J}=\sum_{i<k\le h} Z_iZ_k
+ -\sum_{j<\ell\le N}Z_{h+j}Z_{h+\ell}
+ -\eta\sum_{i,j} T_{ij}Z_iZ_{h+j}-g\sum_v X_v .
+\]
+列群の向きが全て同じなら、行との相互作用には行和だけが効く。古典的な最低エネルギーは両表で一致する。列群が全上向き、全下向きという二つの配置群が二重井戸に相当する。
+\begin{drawx}
+\draw[->,dim] (-.3,0)--(9.65,0) node[right] {$t$};
+\draw[->,dim] (0,-.2)--(0,3.65) node[above] {励起費用 $/J$};
+\foreach \j in {0,1,...,9}{\node[below,dim] at (\j,0) {\j};}
+\foreach \v in {20,40}{\draw[grid] (0,{\v*.065})--(9,{\v*.065});\node[left] at (0,{\v*.065}) {\v};}
+\foreach \j in {1,...,8}{
+ \pgfmathsetmacro{\y}{.13*\j*(9-\j)}
+ \fill[teal] (\j,\y+.52) circle (2pt);
+ \fill[rust] (\j,\y-.52) circle (2pt);}
+\foreach \k/\cl in {1/teal,-1/rust}{
+\draw[\cl,thick] (0,0) \foreach \j in {1,...,8}{--(\j,{.13*\j*(9-\j)+.52*\k})} --(9,0);}
+\node[anchor=west,teal] at (9.55,2.8) {$+4$ が先};
+\node[anchor=west,rust] at (9.55,1.75) {$-4$ が先};
+\end{drawx}
+\capx{上の表で $4$ と $-4$ を最初と最後に反転する二経路。点が配置、線はその順序。空間上の連続ポテンシャルを仮定していない。}
+$N$ 個の列スピンを反転する最短経路では行スピンは平衡のまま。順序を $\pi$、$S_t=\sum_{j=1}^t q_{\pi(j)}$ とすると途中の費用は $2\{t(N-t)+S_t\}$。縮退部分での一次の固有ベクトルを使って最短経路を足すと
+\[
+ \Omega(1,g)=\gamma_N g^N+O_N(g^{N+1}),\qquad
+ \frac{\gamma_N}{A_N}=\mathbb E_{s,\pi}
+ \prod_{t=1}^{N-1}\frac{t(N-t)}{t(N-t)+S_t},
+ \quad A_N=\frac{N}{2^{N-1}(N-1)!}.
+\]
+$s,\pi$ は独立一様。全ての分母は正。$N=9$ で部分集合ごとに和を取ると
+\[
+ \frac{\gamma_9^+}{\gamma_9^-}=
+ \frac{48547267998125}{46324644585351}\simeq1.04798 .
+\]
+平均エネルギーの比較は別の計算で、同じ 13 スピンでは 3 次から差が出る。
+
+\pg{06　ボース粒子と積分}{なぜゼータ関数が現れるのか}
+一つの分母から始める。$d=t(N-t)$ に対して
+\[
+ \frac{d}{d+S_t}
+  =\int_0^\infty \frac dN e^{-dy/N} e^{-S_ty/N}\,dy .
+\]
+全ての $t$ に独立な積分変数を導入する。この指数分布は、引力をもつ一次元ボース気体の束縛状態で隣り合う粒子間の距離と同じ分布になる。
+\[
+ {\cal H}=-\sum_j\partial_j^2-\frac2N\sum_{i<j}\delta(x_i-x_j),
+ \qquad \Psi\propto\exp\!\left[-\frac1{2N}\sum_{i<j}|x_i-x_j|\right].
+\]
+\begin{drawx}
+\draw[dim,->] (0,0)--(11.8,0);
+\foreach \x/\j in {.6/5,2.7/4,4/3,8/2,11/1}{
+\fill[ink] (\x,0) circle(3pt);
+\node[below] at (\x,-.1) {$X_{(\j)}$};}
+\draw[<->,teal,thick] (4,.5)--(8,.5) node[midway,above] {$Y_2$};
+\draw[rust,dashed] (6,-.85)--(6,1.4);
+\end{drawx}
+\capx{例では粒子を大きい順に番号付け。切れ目をまたぐ距離は $2\times3=6$ 個あり、どれにも $Y_2$ が 1 回含まれる。}
+重心を除いた位置を $X_j$ と書く。$|\Psi|^2$ の指数で隣接間隔 $Y_t$ の係数は $-t(N-t)/N$。粒子の順序は一様で、$\sum q_j=0$ から $\sum_t S_tY_t=\sum_j q_jX_j$。\\従って $\gamma_N/A_N=\mathbb E_{s,\Psi}\exp(-\sum_j q_jX_j/N)$。
+
+一粒子の母関数は、順位を平均して次の積になる。極限はロジスティック分布に対応する。
+\[
+ \mathbb E e^{zX_1}=\prod_{t=1}^{N-1}(1-z^2/t^2)^{-1}
+ \longrightarrow\frac{\pi z}{\sin\pi z}\quad (|z|<1).
+\]
+対数を展開すれば $\sum_{a\ge1}\zeta(2a)z^{2a}/a$。$h=2a$ 次のキュムラントは $2(h-1)!\zeta(h)$ である。
+\key{一致するのは相対位置の期待値。二つの模型の全スペクトルの一致や、実際のスピンの待ち時間の測定を主張しない。}
+
+\pg{07　閉路差とエネルギー差}{同じ順位の準位が交わる場所も使う}
+$\Delta$ は二系の差、上線は二系の算術平均を表す。重複ラベルを除く包除計算で $P_h$ の係数に前頁のキュムラントが現れる。第 III 部の剰余評価と合わせると
+\[
+ \boxed{\widehat R_N=
+ \frac{N^h}{\Delta b_{3a}}\lim_{g\downarrow0}
+ \frac{\Delta\Omega(1,g)}{\bar\Omega(1,g)}
+ =\frac{(-1)^a4\zeta(h)}{(a-1)!}+O_h(N^{-1}).}
+\]
+ここから $\eta$ を動かす。二系の基底どうしが等しくなる点を $\eta_0$、第一励起どうしの点を $\eta_1$ と定める。一つの系で縮退する点を探す操作とは異なる。
+\begin{drawx}
+\draw[->,dim] (0,1.45)--(11.9,1.45) node[right] {$\eta$};
+\draw[->,dim] (.3,0)--(.3,3.55) node[above] {$\Delta E_i/J$};
+\draw[teal,very thick] (1,.5)--(10,3.2) node[right] {$i=1$};
+\draw[rust,very thick] (1,.05)--(10,2.15) node[right] {$i=0$};
+\fill[teal] (4.1667,1.45) circle(2.2pt);\fill[rust] (7,1.45) circle(2.2pt);
+\draw[grid,dashed] (4.1667,1.45)--(4.1667,.25) (7,1.45)--(7,.25);
+\draw[<->,ink] (4.1667,.33)--(7,.33) node[midway,below] {$\eta_0-\eta_1$};
+\end{drawx}
+\capx{差の零点を示す模式図。13 スピンでは両点が共に $1+(41/160)g^2+O(g^3)$ に動き、二点間は $g^8$ のオーダー。}
+$\lambda=\sqrt{a(a+1)}$、$D_h(N)=\prod_{j=0}^h(N-1+2j-h)$、$c=(-1)^ah!\delta/(2D_h(N))$。交点の定理を引くと $\eta_0-\eta_1=(\lambda/c)\Delta\gamma_N\,g^{N-1}+O_N(g^N)$。従って
+\[
+ \begin{aligned}
+ X_{h,N}&=\lim_{g\downarrow0}\frac{g(\eta_0-\eta_1)}
+           {\lambda N\bar\Omega(1,g)}\\
+ &=\frac{(-1)^a(a-1)!}{h}
+ \prod_{j=0}^h\left(1+\frac{2j-h-1}N\right)\widehat R_N
+ \ \longrightarrow\ \boxed{\frac4h\zeta(h)} .
+ \end{aligned}
+\]
+$X_{4,9}=44452468255480/71153934437607$。各 $N$ で先に弱磁場極限を取り、次に $h$ 固定で $N$ を増やす。二つの極限の交換は使わない。
+
+
+\pg{08　多体相関と多重ゼータ値}{どの補正が、どの深さを見ているか}
+選んだ積の符号の列を各 1 本、共通の全負列を 1 本置き、その後に全正と全負の対を共通に追加する。これで各 $h$ の系列 $N=2^{h-1}+1+2u$、$u\ge0$ を指定する。$N>2h$ は維持する。まず $h=4$ で
+\[
+ X_{4,N}=\zeta(4)+\frac{7\zeta(4)-4\zeta(2)-4\zeta(3)}N
+ +O\!\left(\frac{(1+\log N)^6}{N^2}\right).
+\]
+偶数値だけの極限から、最初の補正で奇数値が出る。さらに粒子を結び付けると、和に順序制約が入る。例えば
+$\zeta(5,3)=\sum_{n_1>n_2\ge1}n_1^{-5}n_2^{-3}$ は重み 8、深さ 2。
+\begin{drawx}
+\foreach \m in {1,2,3}{
+\pgfmathsetmacro{\start}{4.35*(\m-1)-.49*\m}
+\foreach \j in {1,...,\m}{
+\draw[teal,very thick] ({\start+.98*(\j-1)},0)--({\start+.98*\j},0);}
+\foreach \j in {0,...,\m}{\fill[ink] ({\start+.98*\j},0) circle (3.6pt);}
+\node at ({4.35*(\m-1)},.68) {$1/N^{\m}$};
+\node at ({4.35*(\m-1)},-.7) {独立な間隔 $\le\m$};}
+\end{drawx}
+\capx{連結した寄与の粒子数は $m+1$ 以下。全体の平行移動を除くと間隔は最大 $m$ 個。深さの上界には、この間隔和を順序付きの和に直す議論も必要になる。}
+\sub{最高深さを選ぶための手順}
+$\varepsilon=1/N$ とする。既稿の展開を係数ごとにモチーフ版へ持ち上げ、正の重みの積、低い深さ、$\zeta^{\mathfrak m}(2)$ を除いた商で考える。前頁の多項式因子の定数項は 1。他の項は低い次数と掛かるので深さ $m$ に残らない。
+\[
+ \begin{aligned}
+ \operatorname{pr}_8[\varepsilon^2]X_{10,N}^{\mathfrak m}
+ &\equiv \frac{768}{5}\,\zeta^{\mathfrak m}(5,3),\\
+ \operatorname{pr}_{11}[\varepsilon^3]X_{14,N}^{\mathfrak m}
+ &\equiv \frac{124416}{5}\,\zeta^{\mathfrak m}(5,3,3).
+ \end{aligned}
+\]
+$\operatorname{pr}_w$ は重み $w$ の射影。この計算は指定したモチーフ版での等式であり、実数の多重ゼータ値の独立性は結論しない。
+\par\smallskip{\small\src{cross.md}{導出と規格化}　／　\href{https://arxiv.org/abs/1301.3053}{F. Brown, Depth-graded motivic multiple zeta values}}
+
+\pg{09　反復括弧と格子}{物理量から整数列を取り出す}
+深さ $m$、重み $w$ のリー元 $F$ を検査に使う。元の選択則と 7 頁の換算を組み合わせると
+\[
+ \left\langle F,[\varepsilon^m]X_{h,N}^{\mathfrak m}\right\rangle
+ =-\mathbf1_{h=w+m}\frac{4m!(h-2)}{m+1}L_F .
+\]
+$\sigma_5$ に $\sigma_3$ との括弧を $m-1$ 回作用させた $G_m$ では $w=5+3(m-1)$。これが $h=4m+2$ を選ぶ理由である。別のリー元も許すと行数が変わることがある。
+\[
+ \boxed{ K_m=\left\langle G_m,[\varepsilon^m]X_{4m+2,N}^{\mathfrak m}\right\rangle
+       =-\frac{16m\,m!}{m+1}L_m .}
+\]
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+深さ & 行数 & 重み & 整数 $L_m$ & ペアリング $K_m$\\\midrule
+1&6&5&1&$-8$\\
+2&10&8&$-36$&768\\
+3&14&11&1728&$-124416$\\
+4&18&14&144000&$-44236800$\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{多重ゼータ値を数値近似せずに計算する}
+$v=(v_0,\ldots,v_m)$ 上で $Q_{ij}=(v_i-v_j)^2$ とおく。添字を巡回させ、隣り合う二辺の差を重みにして頂点を一つずつ消す。
+\[
+ \begin{aligned}
+ \Phi_1(v)&=(v_1-v_0)^4,\\
+ \Phi_m(v)&=\sum_i(Q_{i-1,i}-Q_{i,i+1})\Phi_{m-1}(v\setminus v_i),\\
+ A_i+xA_i(m+1-A_i)&=i,\quad A_i(0)=i,\quad 0\le i\le m,\\
+ F_m(x)&=\Phi_m(A_0,\ldots,A_m),\qquad L_m=[x^{m-1}]F_m .
+ \end{aligned}
+\]
+\key{ここでの $x$ は格子の変形変数。$L_m$ はモデルから選び出した一成分を測る。$K_3$ は前頁の基底の係数と規格化が違う。14 行に対するこの系列は $N=8193$ から始まる。}
+
+\pg{10　楕円曲線と 41}{1728 を決める条件は何か}
+$m=3$ の四点のうち、左三点または右三点を根に持つ曲線 $y^2=(z-v_0)(z-v_1)(z-v_2)$ を作る。隣の間隔を $u,v$ とし $d=(v-u)/(v+u)$ とおく。
+\begin{drawx}
+\draw[dim] (-.5,0)--(11.5,0);
+\foreach \x/\i in {0/0,2.8/1,6.3/2,10.6/3}{\fill[ink] (\x,0) circle (2.5pt);\node[below] at (\x,-.08) {$A_{\i}$};}
+\draw[<->,teal,thick] (0,.5)--(2.8,.5) node[midway,above] {$u$};
+\draw[<->,teal,thick] (2.8,.5)--(6.3,.5) node[midway,above] {$v$};
+\draw[teal,very thick] (0,1.05)--(0,1.28)--(6.3,1.28)--(6.3,1.05);
+\draw[rust,very thick] (2.8,-.72)--(2.8,-.96)--(10.6,-.96)--(10.6,-.72);
+\end{drawx}
+\capx{隣接する二曲線は二つの根を共有する。$x=0$ では両方とも等間隔で、変数変換後の曲線は $y^2=z^3-z$。}
+どちらの $j$ 不変量も $J=64(3+d^2)^3/(1-d^2)^2$。等間隔では $j(i)=1728$ で、$(z,y)\mapsto(-z,iy)$ という虚数乗法をもつ。ここから $L_3$ を得るには変形速度も要る。
+
+正規化した格子を $f(it)/t$、$f(z)=z+\alpha z^2+\beta z^3+\cdots$ と書く。巡回削除を展開すると $[t^2]\Phi_3=576(\alpha^2+\beta)$、一方 $[t^2]J/3=1728\alpha^2$。差は $-576[z^3]f^{-1}(z)$。元の格子では $f^{-1}(z)=z-z^2$、$t=x/(1+4x)^2$、共通倍率 $(1+4x)^{-1}$ なので
+\[
+ \boxed{L_3=J_L''(0)/6=J_R''(0)/6=1728,\qquad K_3=-72j(i).}
+\]
+\sub{41 が現れる三経路}
+\[
+ 160\alpha_9=\frac{9^2+1}{2}=41=5^2+4^2,\qquad
+ [q]\frac{E_4^2}{E_6}=2\cdot240+504=984=24\cdot41.
+\]
+$\alpha_9$ は交点移動の係数。別に $A=\left(\begin{smallmatrix}10&2\\5&31\end{smallmatrix}\right)$ とすると $L_3(t)=48\det(8I-tA)$、$\operatorname{tr}A=41$、$-L_3'(0)/16=984$。ここでの $t$ は微分方程式の非線形項に掛ける倍率。$A$ の 48 辺と負閉路差 48 との自然な一対一対応は得られていない。
+
+
+\pg{11　非線形微分方程式}{係数の消滅を、方程式の可解性に直す}
+ここから深さを $r$ と書く。格子の係数を集め直すと、全次数に共通の次の方程式になる。$x$ は係数計算用の形式変数である。
+\[
+ \boxed{W=x+W^2W'-2xW(WW')'},\quad W(0)=0,\quad D=x\partial_x .
+\]
+$V=WW'$ と置くと $W=x+W(V-2DV)$。右辺の非線形部分は一つ前までの係数から決まる。$K=W^3/x^2,\ \beta=(W^2V'-V^2/2)/x,\ f(z)=2z^2(z+1)$ とする。$K$ とペアリング $K_r$ は別の記号である。
+\sub{係数を一つずつ解くと、ただ一箇所で止まる}
+$B_r=r-D-Kf(D)$ として $B_ry=\beta$ を解く。$k_j=[x^j]K$ と書くと
+\[
+ (r-i)y_i=\beta_i+\sum_{0\le j<i}k_{i-j}f(j)y_j .
+\]
+有理数上では $i=r$ のときだけ左辺が必ず 0。右辺に残る数が
+\[
+ s_r=\frac{L_r}{4^{r-1}(r-1)!(r+1)}.
+\]
+$r=3$ で $K=x-3x^2+\cdots$、$\beta=x/2-5x^2+(225/2)x^3+\cdots$。$y_1=1/4,\ y_2=-4$ なので $s_3=225/2-3-96=27/2$、$L_3=1728$。
+\sub{対数の係数として読む}
+$U=KG,\ M=f(r)U,\ T=D+M$ とし、$G=1-(6r^2+4r)U+(6r+2)TU-2T^2U$ で順に定める。$DE=ME,\ E(0)=1$、$b=G\beta$ とする。
+\[
+ H_*=1+\big((6r+2)U-2TU\big)D+2UD^2,\qquad
+ Y=x^r H_*(x^{-r}y).
+\]
+$TH_*x^{-r}=-Gx^{-r}B_r$ を展開で確かめると $D(x^{-r}EY)=-x^{-r}Eb$。右辺の定数項は $-[x^r]Eb=-s_r$。この項だけが積分で $\log x$ を生む。
+\key{$L_r=0$ と、有理係数の形式的べき級数解 $y$ が存在することは同値。原始関数の対数係数に $4^{r+1}(r!)^2$ を掛けると $K_r$ になる。}
+
+\pg{12　同じ曲率の二成分}{素数で見ると、障害は周期的に現れる}
+$p\ge5$ を素数、$1\le r\le p-2$ とする。法 $p$ で $D^p x^j=j^px^j=Dx^j$。微分を接続に置き換えてこの関係からのずれを調べたものが、ここでの $p$ 曲率である。
+\[
+ R=D+M-r,\quad {\cal A}=\begin{pmatrix}R&b\\0&D\end{pmatrix},\qquad
+ \delta_j=[x^{jp}]U-[x^j]U\pmod p .
+\]
+$\delta_j$ は係数の差で、符号表の全行積の差 $\delta$ とは別。一次の非斉次方程式 $RY=-b$ を、ベクトル $(Y,1)^{\mathsf T}$ に対する斉次方程式にした。
+\[
+ \boxed{{\cal A}^p-{\cal A}=
+ \begin{pmatrix}\Gamma&-C\\0&0\end{pmatrix}},\qquad
+ \Gamma=-f(r)\sum_{j\ge1}\delta_jx^{jp},\quad C=(1-R^{p-1})b .
+\]
+\begin{drawx}
+\node[fill=pale,minimum width=2cm,minimum height=.95cm] (g) at (0,0) {$\Gamma$};
+\node[fill=rust!10,minimum width=2cm,minimum height=.95cm] (c) at (2.15,0) {$-C$};
+\node[align=center] (a) at (-2.1,-1.9) {元の 3 成分の曲率の固有値\\$\lambda_0=(2v/\rho)^p\Gamma$};
+\node[align=center] (b) at (4.5,-1.9) {交点の最高深さの成分を法 $p$ で読む\\$K_r=-4^{r+1}(r!)^2[x^r]C$};
+\draw[->,teal,thick] (g)--(a);\draw[->,rust,thick] (c)--(b);
+\end{drawx}
+\capx{左はどの次数でフロベニウス差が現れるか、右は元の係数を読む。非斉次項と基底を固定した等式。}
+積の微分則から $R^p-R=D^{p-1}M+M^p-M$。また $x^p$ 未満で $R=E^{-1}(D-r)E$。$1-(D-r)^{p-1}$ は $r$ 次の項だけを選ぶから、$C\equiv s_rx^r/E\bmod x^p$ を得る。
+\sub{三成分の曲率との対応}
+$s=1/u,\ \partial=d/du,\ \rho=s+O(s^3),\ v=\partial\rho=-W(\rho^2)$、$x=\rho^2$ とする。$\partial=(2v/\rho)D$。三成分の接続を $H_*$ で射影すると、定数項 0 の固有値が図の左式になる。他の二つは $-\lambda_0/2\pm\sqrt{-2}\,R_*$、$R_*(0)=1$。従って行列式の消える次数は $\lambda_0$ だけで決まる。
+
+\pg{13　平方剰余と虚二次体}{どの平方根が、何を決めているか}
+\begin{center}\small
+\begin{tabular}{lp{9.6cm}}\toprule
+平方根 & 役割\\\midrule
+$i=\sqrt{-1}$ & 等間隔の三根で $j(i)=1728$。$41=(5+4i)(5-4i)$。\\
+$\sqrt{481}$ & $A/8$ の固有値 $(41\pm\sqrt{481})/16$ を与える実二次体。\\
+$\sqrt{-2}$ & 法 $p$ で曲率の残り二固有値が基礎体上にあるかを決める。\\
+$\sqrt{-32231}$ & $167,193$ の二つの合同条件を一つの二次指標にまとめる。\\\bottomrule
+\end{tabular}
+\end{center}
+最後の体で $\omega=(1+\sqrt{-32231})/2$ とすれば $\omega^2-\omega+8058=0$。法 41 の根は $18,24$ で、素数 41 は分解する。第 XV 稿で求めた $(41,\omega-18)$ のイデアル類は位数 242。交点の 41 とこの体をつなぐ数式の一つは $264-(-720)=984$、$264\equiv-720\equiv18\bmod41$ であり、二つの係数は同稿の逆変換に由来する。
+同稿で類群の特異モジュラスの交代和を還元した $\xi$ は $\xi^2=3$、$\xi^{41}=-\xi$。したがって法 41 で
+\[
+ L_3(t)/L_3(0)=1-3t^2=(1+t\xi)(1+t\xi^{41}).
+\]
+\sub{反例の素因数を一つ取り出す}
+もし $L_m=0$ なら、既稿の合同判定で $m$ は 167 と 193 のそれぞれで $0,-1$ のどちらか。$m$ が奇数なら $r=1$、偶数なら $r=2$ とする。$1,2,3$ は両素数で平方だが、$-1$ の平方剰余性は逆なので
+\[
+ \chi(m-r)=-1,\qquad
+ \chi(n)=\left(\frac n{167}\right)\left(\frac n{193}\right).
+\]
+従って $m-r$ に奇数回現れる素数 $p$ で $\chi(p)=-1$ のものがある。これが虚二次体での惰性素数。$2,3$ は除けて、$m-r$ は偶数なので $2p\mid m-r$。第 XIV 稿の付値公式で、$\delta_1$ または $\delta_2$ が非零なら $L_m$ の付値は有限となり矛盾する。
+\[
+ L_m=0\ \Longrightarrow\
+ \exists\,p>200000:\quad \chi(p)=-1,\qquad p^2\mid L_{2p+r}.
+\]
+最後の範囲には既稿の有限表を使った。逆は主張していない。
+\key{平方剰余は調べるべき素数を絞る。$\chi(p)=-1$ から直ちに $\delta_1,\delta_2$ の同時消滅を排除する議論は、まだ得られていない。}
+
+
+\pg{14　極の次数と有限判定}{無限級数の問題を有限本の方程式で調べる}
+$p\nmid L_r$ とする。$RY=-b$ に $R^{p-1}-1$ を作用させると $\Gamma Y=C$。逆に $RC=-\Gamma b$、$D\Gamma=0$ なので、$\Gamma\ne0$ なら $Y=C/\Gamma$ が唯一の解になる。$Y$ から $y$ に戻しても先頭項は変わらない。
+\[
+ k=\min\{j:\delta_j\ne0\}\quad\Longrightarrow\quad
+ y=-\frac{s_r}{f(r)\delta_k}x^{r-kp}+\cdots .
+\]
+全ての $\delta_j$ が 0 なら $C\ne0$ に矛盾し、ローラン級数解は存在しない。
+\begin{drawx}
+\draw[->,dim,thick] (-.6,0)--(12.3,0) node[right] {$i$};
+\foreach \j/\x in {0/{r-2p},5.6/{r-p},11.2/r}{
+ \draw[rust,very thick] (\j,-.15)--(\j,.15);
+ \node[below,rust] at (\j,-.2) {$\x$};}
+\foreach \i in {1,...,6}{\foreach \j in {0,5.6}{\fill[teal] ({\i*.8+\j},0) circle(1.4pt);}}
+\draw[<->,teal] (0,.52)--(5.6,.52) node[midway,above] {$p$};
+\draw[<->,teal] (5.6,.52)--(11.2,.52) node[midway,above] {$p$};
+\end{drawx}
+\capx{模式図。係数 $(r-i)$ が 0 になる赤い位置で、それまでの方程式との整合性を調べる。}
+$q=r-2p$ とし、$\beta_i=0$（$i<0$）とおく。次の $2p+1$ 本を考える。
+\[
+ (r-i)y_i=\beta_i+\sum_{j=q}^{i-1}k_{i-j}f(j)y_j
+ \qquad (q\le i\le r).
+\]
+\key{$p^2\nmid L_{2p+r}$、この連立系に解があること、極が $2p-r$ 次以下のローラン級数解があることは三つとも同値。}
+有限解があれば $\Gamma Y\equiv C\bmod x^{r+1}$ が必要。$\delta_1=\delta_2=0$ なら左辺は $r+p$ 次以上で、右辺の先頭 $r$ 次に届かない。逆は上の厳密解から従う。整数の付値との同値は第 XIV 稿の公式を使う。
+\sub{計算で見えた例外}
+$p=11,r=6$ は $(0,6)$ で極は $16$ 次。$p=13,r=5$ では $(0,0,5)$ となり $34$ 次。全ての行や素数で同じ上限を仮定することはできない。$r=1,2$ と前頁の指標が重要である。
+
+\pg{15　全次数で分かったこと}{関数の非消滅と、係数の非消滅}
+9 頁の元の格子に戻る。二次方程式を解き、$x=0$ で有限になる枝を取る。
+\[
+ \Delta_j=(1+(r+1)x)^2-4jx,\qquad
+ A_j=\frac{1+(r+1)x-\sqrt{\Delta_j}}{2x}\quad(1\le j\le r).
+\]
+各 $\Delta_j$ は二つずつ異なる単根を持ち、互いに共有しない。各平方根の符号を独立に選べる。今回、巡回削除による $F_r$ がこの情報を全て保つことを示した。
+\[
+ \boxed{\mathbb Q(x,F_r)=
+ \mathbb Q(x,\sqrt{\Delta_1},\ldots,\sqrt{\Delta_r}),
+ \qquad [\mathbb Q(x,F_r):\mathbb Q(x)]=2^r .}
+\]
+\begin{drawx}
+\draw[dim,->] (-2,0)--(2.15,0) node[right] {$\Re x$};
+\draw[dim,->] (0,-2)--(0,2.05) node[above] {$\Im x$};
+\draw[teal,thick] (0,0) circle (1.65);
+\foreach \j in {1,...,4}{\foreach \e in {-1,1}{
+ \fill[rust] ({\e*acos(2*\j/5-1)}:1.65) circle (2.6pt);}}
+\node[align=left,anchor=west,text width=8cm] at (3.1,0) {$r=4$ の例。円の半径は $1/5$。八つの赤点をそれぞれ一周すると対応する平方根が反転し、元とは異なる枝に移る。従って収束半径はちょうど $1/5$。};
+\end{drawx}
+\capx{どの $r$ でも $2r$ 個が真の分岐点で、半径は $1/(r+1)$。}
+証明の鍵は反転後の $x^{-2r-1}$ の係数。$r\ge3$ で非零なのは内部の一つ $j=1,\ldots,r-1$ だけを反転した場合で、共通倍率を除き $(-1)^j(r+1)\binom{r-2}{j-1}$ になる。この値の並びを保つ非自明な一斉符号変更はない。小次数と符号パターンの帰納法は \src{degree.md}{証明稿} に示した。
+\[
+ r-1\le d_r=\operatorname{ord}_x F_r\le (r-1)2^r-r-1\quad(r\ge3).
+\]
+\key{全ての深さで関数 $F_r$ は消えない。予想は下端 $d_r=r-1$ に必ず一致するという、さらに強い主張である。}
+
+\pg{16　直接計算と残る予想}{13 スピンに戻って予測を検査する}
+有限の横磁場で $X(g)=g(\eta_0-\eta_1)/(9\sqrt6\,\bar\Omega(1,g))$ を計算する。反転経路の振幅を使わず、全スピン反転の偶奇ごとに最低固有値を求めた。
+\begin{center}
+\begin{tabular}{rrr}\toprule
+$1/g$ & $(\eta_0-1)/g^2$ & $X(g)$\\\midrule
+128   &0.253426847696&0.609579175184\\
+512   &0.255542522895&0.620899623830\\
+2048  &0.256073028199&0.623774354097\\
+8192  &0.256205750690&0.624495861963\\
+32768 &0.256238937276&0.624676416090\\\midrule
+弱磁場極限 &0.256250000000&0.624736616560\\\bottomrule
+\end{tabular}
+\end{center}
+$y=(\eta-1)/g^2$ で各交点を幅 $2\cdot10^{-54}$ の区間に挟んだ。縮約したベクトルを全 8192 配置に戻したノルムで評価し、固有方程式の残差をベクトルのノルムで割った値は $Jg$ 単位で $10^{-80}$ 未満。準位の順序と、各区間内の一意性も別途調べた。
+\sub{どこまでを解いたか}
+\textbf{数学的に示したこと}\quad 交点比から最高深さへの換算、曲率の二成分と極の判定、格子関数の代数次数。既稿では別の括弧を組み合わせて全次数の検出にも成功している。
+
+\textbf{有限の検証}\quad $5\le p\le47$ の 297 組で曲率を照合した。$p\nmid L_r$ の 287 組のうち 273 組は極が $p-r$ 次、11 組は $2p-r$ 次、3 組はその範囲に解がない。
+
+\textbf{物理実験}\quad 実機のデータは含まない。横磁場の変調は全反転と可換で、逆の偶奇を結ぶ行列要素は 0。平均縦磁化は奇で、測定候補になる。極小の分裂幅を分解できるかは別の実験課題である。
+
+\key{未解決なのは元の $G_r$ 単独で全ての $L_r$ が非零かどうか。13 頁の惰性素数で 14 頁の系の可解性を二つの行で示せば十分だが、一様証明と 11 進根の非負整数性の排除は残る。}
+{\small\src{README.md}{証明・参考文献の案内}　／　\src{direct.md}{固有値の誤差評価}　／　\src{reproduce.sh}{検算手順}}
+\end{document}
+

@@ -1,0 +1,21 @@
+k 2 n parity 0 normalized arrays 2 deficits {}
+k 3 n parity 0 normalized arrays 8 deficits {1: 1}
+k 3 n parity 1 normalized arrays 8 deficits {}
+k 4 n parity 0 normalized arrays 320 deficits {1: 21}
+k 4 n parity 1 normalized arrays 64 deficits {2: 1}
+k 5 n parity 0 normalized arrays 6144 deficits {1: 243, 2: 7}
+k 5 n parity 1 normalized arrays 6144 deficits {2: 51}
+order 86 deletion budget 126 first failure 125
+order 109 deletion budget 213 first failure 212
+order 10 ell 11 packed 10 two assignments OK
+order 12 ell 14 packed 13 two assignments OK
+order 13 ell 20 packed 18 two assignments OK
+order 14 ell 17 packed 16 two assignments OK
+order 15 ell 24 packed 22 two assignments OK
+order 45 ell 84 packed 82 two assignments OK
+order 46 ell 65 packed 64 two assignments OK
+order 86 ell 125 packed 124 two assignments OK
+order 109 ell 212 packed 210 two assignments OK
+order 119 ell 232 packed 230 two assignments OK
+order 120 ell 176 packed 175 two assignments OK
+all reduced tables, numerical inequalities and explicit packings verified

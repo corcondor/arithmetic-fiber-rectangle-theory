@@ -1,0 +1,3 @@
+All six examples and 2601 feasible points on the 1% grid checked.
+Presence and absence of a zero signed sum checked in 70 blocks.
+PASS

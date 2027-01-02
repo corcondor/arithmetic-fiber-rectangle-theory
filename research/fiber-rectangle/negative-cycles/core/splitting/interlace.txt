@@ -1,0 +1,25 @@
+packet 1 character 1 0 0 1 dimension 270 tests 5
+packet 1 character 1 0 0 -1 dimension 90 tests 3
+packet 1 character 1 -1 1 1 dimension 354 tests 3
+packet 1 character 1 -1 1 -1 dimension 118 tests 3
+packet 1 character 1 1 -1 1 dimension 450 tests 3
+packet 1 character 1 1 -1 -1 dimension 150 tests 3
+packet 1 character 1 -1 -1 1 dimension 270 tests 3
+packet 1 character 1 -1 -1 -1 dimension 90 tests 3
+packet 1 character -1 0 0 1 dimension 270 tests 5
+packet 1 character -1 0 0 -1 dimension 90 tests 3
+packet 1 character -1 -1 1 1 dimension 354 tests 3
+packet 1 character -1 -1 1 -1 dimension 118 tests 3
+packet 1 character -1 1 -1 1 dimension 450 tests 3
+packet 1 character -1 1 -1 -1 dimension 150 tests 3
+packet 1 character -1 -1 -1 1 dimension 270 tests 3
+packet 1 character -1 -1 -1 -1 dimension 90 tests 3
+packet -1 character 1 0 0 1 dimension 330 tests 5
+packet -1 character 1 -1 1 1 dimension 406 tests 3
+packet -1 character 1 1 -1 1 dimension 630 tests 3
+packet -1 character 1 -1 -1 1 dimension 378 tests 3
+packet -1 character -1 0 0 1 dimension 330 tests 5
+packet -1 character -1 -1 1 1 dimension 406 tests 3
+packet -1 character -1 1 -1 1 dimension 630 tests 3
+packet -1 character -1 -1 -1 1 dimension 378 tests 3
+All integer tests passed.

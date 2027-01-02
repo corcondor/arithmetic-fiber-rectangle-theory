@@ -1,0 +1,250 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Invariant degree and tree substitutions}
+\newcommand{\longtitle}{The first invariant degree separating two signed graphs}
+\hypersetup{pdftitle={The first invariant degree separating two signed graphs},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\begin{document}
+
+\newcommand{\wh}{\widehat}
+\newcommand{\aut}{\operatorname{Aut}}
+\newcommand{\homS}{\operatorname{hom}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\jj}[2]{C_{#1}\vee C_{#2}}
+\newcommand{\dd}[2]{C_{#1}\sqcup C_{#2}}
+\intro{Two signed complete graphs can agree on the number of negative simple cycles at every length. We ask which additional polynomials in the edge signs can tell them apart. For two interchangeable trees we identify the entire first nonzero difference. For orders up to 13 we give one explicit integer statistic that separates all the remaining pairs in the census. The minimum degree and the number of statistics are different questions.}
+
+\hd{1. What the degree measures}
+Assign signs $\sigma_{ij}\in\{1,-1\}$ to the edges of $K_n$. Relabelling vertices and negating all signs incident with any one vertex generate switching isomorphism. Let $S$ be the symmetric signed adjacency matrix, zero on the diagonal. Write $b_j$ for the number of negative simple $j$-cycles, ignoring direction and start. We compare two classes by their first separating degree
+\[
+ d(X,Y)=\min\{\deg F:\ F\text{ is invariant under both operations and }F(X)\ne F(Y)\}.
+\]
+Degree means multilinear degree in the edge signs after $\sigma_e^2=1$. This measures the degree of an observable on the whole sign cube. There is no restriction on the number of terms or the time needed to compute it.
+
+\begin{lemma}[Orbit sums]\label{orbit}
+For an edge set $D$ put $\chi_D=\prod_{e\in D}\sigma_e$. Up to degree $d$, an invariant is exactly a linear combination of the constant and
+\[
+     p_H=\sum_{D\cong H}\chi_D,\qquad |E(H)|\le d,
+\]
+where $H$ is simple, has even degrees, has no isolates and fits in $K_n$. Each edge set is counted once. The coefficient multiplying $p_H$ is $\wh F(H)=\E_\sigma F(\sigma)\chi_D(\sigma)$ for any one copy $D$ of $H$ and independent fair signs.
+\end{lemma}
+\begin{proof}
+The identity $\E_\sigma\chi_D\chi_L=\delta_{D,L}$ gives an orthonormal basis by counting the subsets of edges. Switching at a vertex of odd degree negates that coefficient. Relabelling makes the surviving coefficients equal on each orbit. Conversely each displayed sum is invariant. Distinct classes are separated by the indicator of one orbit of signings, so the minimum exists.
+\end{proof}
+
+In particular, $p_{C_j}=N_j-2b_j$, where $N_j$ counts all simple $j$-cycles. This is the same orthogonality as in the earlier standard-basis proof. Here the support of a character can also be a union of cycles with common vertices. The coefficient of $g^j$ in a switching-invariant energy obtained from $j$ signed edge insertions is an example of degree at most $j$.
+
+\smh{Scope.}
+Our finite table concerns distinct classes \emph{with the same full vector} $(b_3,\ldots,b_n)$. Classes with different vectors are already separated by a cycle count. The companion note on two long paths shows why a fixed degree cannot suffice for all $n$ even if the full vector is given.
+
+\newpage
+\hd{2. A substitution with a universal first difference}
+On vertices $0,\ldots,11$, use the following trees, writing $ij$ for the edge with endpoints $i,j$ when both are single digits.
+\[
+\begin{aligned}
+ A&=\{08,01,12,15,23,24,56,57,89,(8,11),(9,10)\},\\
+ B&=\{06,(0,10),01,12,15,23,24,67,78,79,(10,11)\}.
+\end{aligned}
+\]
+The negative graph is the disjoint union of copies of the two trees and any fixed negative graph on other vertices. All other edges are positive. Replace $r\ge1$ copies of $A$ by $B$ and write $\Delta$ for after minus before. Denote by $C_i\vee C_j$ two cycles with exactly one common vertex and by $C_i\sqcup C_j$ two vertex-disjoint cycles.
+
+\begin{theorem}\label{swap}
+All $b_j$ remain unchanged. Every invariant of degree at most seven remains unchanged. For any invariant of degree at most eight,
+\[
+\boxed{\begin{aligned}
+ \Delta F=256r\big(&\wh F(\jj44)-\wh F(\jj35)\\
+                  &+\wh F(\dd35)-\wh F(\dd44)\big).
+\end{aligned}}                                                     \tag{1}
+\]
+Thus the first separating degree is eight, independently of the background.
+\end{theorem}
+
+\smh{Counting cycles.}
+Let $x_e$ indicate a negative edge. Expand $\prod_{e\in D}(1-2x_e)$ for each copy $D$ of a simple $j$-cycle. The contribution from a selected subset $L$ of the negative graph is $(-2)^{|L|}$ times its number of completions to $D$. A full cycle lies in the fixed background. Otherwise $L$ is a disjoint union of nontrivial paths. With $k$ edges and $p$ paths the number of completions is
+\[
+       \binom{n-k-p}{j-k-p}\frac{2^p(j-k-1)!}{2}
+       \qquad (j\ge3,\ k+p\le j,\ k<j).
+\]
+Choose the extra vertices, orient the paths and order the resulting blocks around a circle. Reversal identifies the two orientations of the completed cycle. The same count covers one or two blocks. The empty set gives $N_j$. The two trees agree in all 28 occupied $(k,p)$ bins including the empty set. Disjoint unions multiply the corresponding generating polynomials, so the cycle sums agree.
+
+\smh{A finer count.}
+For any selected graph $L$ on its used vertices, put
+\[
+ \cost(L)=|E(L)|+\tfrac12\,|\{v:\deg_L(v)\text{ is odd}\}|.
+\]
+If $L$ is contained in an even graph $D$, then $|D|\ge\cost(L)$. Each extra edge can correct at most two odd vertices. Costs add across disjoint vertex sets. Thus to expand $p_H$ through degree eight we only need the counts of selected shapes of cost at most eight. Their completion counts depend on the isomorphism type and $n$ alone. Additional negative edges outside the selected set are unrestricted.
+
+\newpage
+\hd{3. The five differing shapes}
+For completeness here is the entire nonzero part of the difference through cost eight. Arm lengths are measured from a common centre. Path lengths refer to two disjoint paths. All five shapes have six edges and four odd vertices.
+
+\begin{center}
+\begin{tabular}{@{}lrrrl@{}}\toprule
+Shape & $A$ & $B$ & $B-A$ & Completions other than $C_8$\\\midrule
+Arms $(4,1,1)$ &9&7&$-2$& $\jj35$\\
+Arms $(3,2,1)$ &10&14&$4$& $\jj44$ and $\jj35$\\
+Arms $(2,2,2)$ &4&2&$-2$& $3$ copies of $\jj35$\\
+Paths $(4,2)$ &26&30&$4$& $\dd35$\\
+Paths $(3,3)$ &12&8&$-4$& $\dd44$\\\bottomrule
+\end{tabular}
+\end{center}
+\smh{Finite certificate.}
+Run over the $2^{11}$ subsets of either edge list. Discard unused vertices. For a component rooted at $v$, enclose the sorted list of its children's words in parentheses, so a leaf gives the empty pair of parentheses. Use the least word over all roots and sort the component words. This is a complete invariant of a forest by induction on its order. Increment a counter indexed by cost and this tuple. In the same loop, when the maximum degree is at most two, increment the counter indexed by the edge and component counts. The two subtractions are implemented in \file{degree.py}. The exact differences above and the equality of all the path bins are checked by assertions.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{swap}]
+For a difference at cost eight no other component can contribute a nonempty selection. The difference is therefore $r$ times that in one replacement. At equality each new edge joins two previously odd vertices and the two new edges form a perfect matching on those four vertices. Existing edges cannot be used again. In an arm shape the centre must be paired with a leaf at distance at least two. The two remaining leaves are paired. For two paths, joining the ends within each gives the disconnected entry and the other two matchings give $C_8$. The last two rows cancel on $C_8$. Multiplication by $(-2)^6$ gives (1). Taking $F=p_{\jj44}$ proves sharpness.
+\end{proof}
+
+\smh{Two local counts and an energy.}
+Let $b_{j,v}$ count negative $j$-cycles through $v$. Put $U=\sum_v b_{4,v}^2$ and $V=\sum_v b_{3,v}b_{5,v}$. Their only contributing coefficients in (1) are $1/2$ on $\jj44$ and $1/4$ on $\jj35$, respectively. Indeed the cycles intersect at a unique vertex and their decomposition there is unique up to order. Hence
+\[
+           \Delta U=128r,\qquad \Delta V=-64r,\qquad \Delta e_8=-288r.
+\]
+For the last equality use the Ising energy in \file{spin.pdf}. The two disconnected coefficients vanish and the joined weights for $(4,4)$ and $(3,5)$ are $-179/8$ and $-85/4$. They follow from recurrence (3) there or the all-length formula in \file{tails.pdf}. The values of $U$ for a single tree in $K_{12}$ are $536272$ and $536400$. The simpler histogram $h(t)$ already separates this pair, with $h(30)=0,1$. Evaluating its indicator has no imposed degree bound.
+
+\newpage
+\hd{4. A finite census of first degrees}
+
+\begin{lemma}\label{hom}
+To decide equality of all invariants of degree at most $d$, it suffices to compare
+\[
+ L_H(S)=\sum_{\phi:V(H)\to[n]}\ \prod_{ij\in E(H)} S_{\phi(i)\phi(j)}
+\]
+for the connected $H$ of Lemma~\ref{orbit} with at most $d$ edges. The maps need not be injective.
+\end{lemma}
+\begin{proof}
+These are invariant polynomials of the prescribed degree bound. For a disconnected test graph the sum factors, so equality extends to such graphs. The injective part of $L_H$ is $|\aut(H)|p_H$. Group the remaining maps by the partition into equal images. A loop gives zero. Delete pairs of parallel edges, since the quotient vertices have distinct images. The remaining graph is simple and even. Isolated vertices just supply a falling factorial of the unused labels. The quotient has fewer vertices, so induction on the number of vertices gives equality of the injective parts and hence all the required orbit sums.
+\end{proof}
+
+\smh{Exhaustion of tests.}
+Every connected simple even graph decomposes into edge-disjoint cycles. Their intersection graph is connected. Thus one may start with a cycle and add cycles meeting the current graph, using old vertices in all cyclic orders and subdividing the segments by new vertices. To identify duplicates, suppress the degree-two vertices and retain the lengths of the resulting links, including loops. A single cycle keeps one vertex. Order the other retained vertices by degree, incident loop lengths and incident nonloop lengths. Minimize the link list over ties. Re-expansion proves the code is complete. The numbers from \file{patterns.py} are
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}\toprule
+Edges &3&4&5&6&7&8&9&10&11&12&13\\\midrule
+Types &1&1&1&2&3&5&9&19&37&86&183\\\bottomrule
+\end{tabular}
+\end{center}
+
+A link of length $j$ between images $u,v$ contributes $(S^j)_{uv}$. Thus \file{separation.cpp} sums only over the retained vertices. Terms and partial sums are bounded by $13^{13}$ in these evaluations. Types of order above $n$ are unnecessary by Lemma~\ref{hom}.
+
+\smh{Results.}
+The entry in column $d$ counts unordered pairs with the same full vector whose first distinguishing degree is exactly $d$. A dash denotes zero. Each row includes both sides of global sign reversal.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrrr@{}}\toprule
+$n$ & Pairs &6&7&8&9&10&11&12\\\midrule
+8&11&9&2&--&--&--&--&--\\
+9&22&16&6&--&--&--&--&--\\
+10&599&410&133&45&11&--&--&--\\
+11&2,608&1,072&982&220&178&152&4&--\\
+12&39,068&19,455&14,733&2,263&2,201&384&32&--\\
+13&463,808&140,188&159,848&60,071&68,963&31,304&3,402&32\\\bottomrule
+\end{tabular}
+\end{center}
+In particular, 32 pairs at order 13 agree on every invariant of degree at most eleven. This is stronger than failure of one chosen list of tests. The sharp upper bound of twelve applies within a given vector. The full vector itself includes a count of degree thirteen.
+
+\newpage
+\hd{5. One extra integer through order thirteen}
+For each entry below use ordinary matrix powers $P_j=S^j$. Products of individual entries are scalar products. All two-index sums include ordered pairs and the diagonal.
+\[
+\begin{aligned}
+ F_1&=\sum_u P_3(u,u)P_8(u,u),\\
+ F_2&=\sum_{u,v}P_2(u,v)^2P_3(u,v)P_4(u,v),\\
+ F_3&=\sum_{u,v}P_3(u,u)P_1(u,v)P_3(u,v)P_5(v,v),\\
+ F_4&=\sum_{u,v}P_2(u,v)P_3(u,v)^2P_4(u,v),\\[2pt]
+ J&=11F_1-10F_2+18F_3+15F_4 .
+\end{aligned}
+\]
+
+\begin{prop}[Finite calculation on the archived census]
+For every $n\le13$, the full negative cycle vector together with $J$ determines the switching-isomorphism class on $K_n$. The set of 506,116 pairs within repeated vectors at orders eight to thirteen has minimum absolute gap $256$ in $J$. A uniform degree bound below twelve on additional invariant polynomials cannot achieve this separation.
+\end{prop}
+\begin{proof}
+Switching conjugates every power by the same diagonal sign matrix, so all four sums are invariant. The first two are of degree at most eleven and the last two at most twelve. No two classes share a vector below order eight in the archived census. On the six remaining rows the test of \file{scalar.cpp} uses the displayed formulas directly. The lower bound is the last row of Section 4. See the exact output and the explicit example below.
+\end{proof}
+
+\smh{How the four sums were chosen.}
+There are 62 connected patterns of edge counts eleven and twelve with at most two retained vertices. Here we also allow source graphs larger than the target, using all maps. Among single tests, pairs of tests and triples, the fewest pairs still tied are respectively $2230,125,9$, by exhaustive enumeration of $62,1891,37820$ choices. The first separating quartet found is on lines 43, 59, 89 and 107 of \file{patterns.dat}, counted from one. These are the four displayed sums. This minimum of four is specific to choosing individual tests from this list. Combining them into one integer is permitted once linear combinations are allowed.
+
+\smh{Input and an explicit lower-bound example.}
+Normalize the star at vertex zero to be positive. Read low bits of the first integer as negative indicators in order $i=2,\ldots,\min(n-1,11)$ and $j=1,\ldots,i-1$ for edge $ij$. At order 13 the second integer has bit $j$ for edge $(12,j)$ with bit zero unused. One of the 32 pairs has codes
+\[
+ (24391573580592327,2988),\qquad (32308087027348679,2538).
+\]
+Their two values of $L_H$ for loops of lengths three and five on distinct vertices joined by two paths of length two are $12629760$ and $12646144$. All 78 connected tests through degree eleven agree. The file \file{euler.py} checks the hardest example at each order by generating Euler circuits, comparing full adjacency codes and summing over vertex images by variable elimination.
+
+\newpage
+\hd{6. Verifying the calculation}
+The following short algorithms specify what is included in the counts. They also describe which conclusions depend on the upstream enumeration.
+
+\smh{Input classes.}
+Use the collision tables in \file{../atlas/results/} for $n=8,\ldots,13$. The initial census and the independent checks on its output are described in Sections 7--11 of the main atlas. For one row with $k$ representatives use all $\binom k2$ pairs, including rows with six representatives at order ten. The last two input files store the side with $2b_3\le\binom n3$. Give each pair weight two for strict inequality and one for equality. Under global sign reversal, a test with $j$ edges picks up a factor $(-1)^j$. Thus the first degree and the ties in each individual test are preserved. For $J$ one must also test the sign-reversed difference by changing both odd terms. The direct calculation does so.
+
+\smh{An independent count at degree six.}
+In a fixed vector set $T=\sum_v b_{3,v}^2$ and $R=\sum_v b_{3,v}b_{4,v}$. On $K_n$ the identities
+\[
+\begin{aligned}
+ P_3(v,v)&=2\left(\binom{n-1}2-2b_{3,v}\right),\\
+ P_4(v,v)&=(n-1)(2n-3)+2\left(\frac{(n-1)(n-2)(n-3)}2-2b_{4,v}\right)
+\end{aligned}
+\]
+come from separating simple cycles from backtracking. The two connected shapes on six edges are a six-cycle and a pair of triangles joined at a vertex. With the vector fixed, (6) of \file{spin.pdf} implies that $T$ detects exactly the degree-six differences. The program checks this and tests the necessary equalities in $R,U$ for pairs surviving through seven and eight.
+
+\smh{Reproduction.}
+\file{shortlist.cpp} records which tests agree for each pair. A collection leaves a pair tied exactly when every bit of that collection belongs to the tie mask. The code checks smaller collections exhaustively before stopping at a successful quartet. \file{scalar.cpp} computes its four formulas without the pattern file. It groups parallel nonzero differences during the coefficient search only. The reported gaps are evaluated over all raw differences. \file{euler.py} recomputes the full vector of each of the six witness pairs by enumerating simple paths with a prescribed least vertex. These checks do not regenerate the initial list of all switching classes. The paper's population totals use the archived enumeration. A single explicit pair suffices for each stated lower bound on degree.
+
+\smh{Provenance.}
+Yuta Shibahara proposed the Kronecker-delta and standard-basis argument and the histogram $h(t)$ of negative triangle incidences. Thomas Zaslavsky's comments motivated the shorter path-forest and histogram proof for the twelve-vertex trees. The degree question, extension, programs and calculations here were developed with AI assistance. See the project record in \file{../ORIGINS.md} and the companion proofs in \file{../h_supplement/trees.pdf}, \file{spin.pdf} and \file{tails.pdf}. The results are presented for review. No asymptotic separation claim for $J$ is made. In fact, the last companion gives a counterexample at every order from 25 onwards.
+
+\end{document}

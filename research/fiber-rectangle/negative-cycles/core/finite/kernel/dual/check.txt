@@ -1,0 +1,6 @@
+symbolic cubic obstruction, highest weight and resonance OK
+Euler operators vs independent interval recursion OK
+p = 5 reflection, mixed coefficient, both curvature rows OK
+p = 7 reflection, mixed coefficient, both curvature rows OK
+p = 11 reflection, mixed coefficient, both curvature rows OK
+p = 13 reflection, mixed coefficient, both curvature rows OK

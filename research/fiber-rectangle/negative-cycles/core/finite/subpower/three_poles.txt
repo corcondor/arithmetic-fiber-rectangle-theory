@@ -1,0 +1,7 @@
+poles: +/-sqrt(3) over F25 and infinity, all simple
+n^0 to n^495: first digit and quintic OK
+total degree 4 rank mod 5 15
+total degree 5 rank mod 5 20
+total degree 10 rank mod 5 45
+total degree 30 rank mod 5 145
+PASS

@@ -1,0 +1,7 @@
+v(r_0), v(r_1), v(r_2) 2 6 5
+R(0) mod 2^95 0x67daa97ff0b97bb5c3fa8494
+R'(0) mod 2^95 0x6a0a13e720996cbe05926b40
+R(-1) mod 2^95 0x271726cda6ee1ddcdaad8e74
+direct polar solve, paired Green method, shifted equation 48 bits: OK
+direct polar solve, paired Green method, shifted equation 95 bits: OK
+direct polar solve, paired Green method, shifted equation 160 bits: OK

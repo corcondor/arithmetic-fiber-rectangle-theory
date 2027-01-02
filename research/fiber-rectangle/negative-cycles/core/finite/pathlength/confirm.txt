@@ -1,0 +1,9 @@
+1 1 [('separate', 1)]
+2 2 [('separate', 2)]
+3 5 [('separate', 5)]
+4 15 [('integral', 1), ('separate', 13), ('series', 1)]
+5 52 [('integral', 12), ('separate', 34), ('series', 6)]
+6 203 [('integral', 77), ('separate', 89), ('series', 37)]
+7 877 [('integral', 450), ('separate', 233), ('series', 194)]
+8 4140 [('binary', 1), ('integral', 2370), ('separate', 610), ('series', 1159)]
+All 5295 patterns checked by a second rule search.

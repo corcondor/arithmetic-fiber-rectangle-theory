@@ -1,0 +1,3 @@
+column 2 0 0 row -5 -1 -3
+D/5 residue degrees 4601 4600
+rational identity and full calculation modulo 25 OK

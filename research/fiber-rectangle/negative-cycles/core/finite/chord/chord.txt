@@ -1,0 +1,7 @@
+N 4 weight through 9 blocks 45 full rank with Tate line in last weight 512
+N 8 weight through 6 blocks 21 full rank with Tate line in last weight 729
+N 16 weight through 4 blocks 10 full rank with Tate line in last weight 625
+N 32 weight through 3 blocks 6 full rank with Tate line in last weight 729
+N 3 weight through 9 blocks 45 full rank with Tate line in last weight 512
+N 9 weight through 5 blocks 15 full rank with Tate line in last weight 1024
+N 27 weight through 3 blocks 6 full rank with Tate line in last weight 1000

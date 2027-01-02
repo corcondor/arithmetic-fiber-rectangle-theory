@@ -1,0 +1,22 @@
+tau 0 [(0, 3), (1, 2)]
+tau -2 [(0, 4), (1, 1)]
+u 1 row after division by 25 2 1 0 2
+u 2 row after division by 25 2 0 1 2
+u 3 row after division by 25 2 4 4 0
+u 4 row after division by 25 2 3 4 1
+u 5 row after division by 25 2 2 1 0
+u 6 row after division by 25 2 1 0 2
+u 7 row after division by 25 2 0 1 2
+u 8 row after division by 25 2 4 4 0
+u 9 row after division by 25 2 3 4 1
+u 10 row after division by 25 2 2 1 0
+u 11 row after division by 25 2 1 0 2
+u 12 row after division by 25 2 0 1 2
+u 13 row after division by 25 2 4 4 0
+u 14 row after division by 25 2 3 4 1
+u 15 row after division by 25 2 2 1 0
+u 16 row after division by 25 2 1 0 2
+u 17 row after division by 25 2 0 1 2
+u 18 row after division by 25 2 4 4 0
+u 19 row after division by 25 2 3 4 1
+u 20 row after division by 25 2 2 1 0

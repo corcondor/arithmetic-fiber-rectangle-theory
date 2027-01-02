@@ -1,0 +1,7 @@
+splitting conditions [2, 3, 5, 7, 349, 443, 619, 9043]
+candidates [8231, 12071, 21839, 24239, 32231]
+D -8231 seed zero 6772 shift 2 sign 1
+D -12071 seed zero 1039 shift 3 sign 1
+D -21839 seed zero 4255 shift 1 sign 1
+D -24239 seed zero 8503 shift 1 sign 1
+least absolute discriminant for this test 32231

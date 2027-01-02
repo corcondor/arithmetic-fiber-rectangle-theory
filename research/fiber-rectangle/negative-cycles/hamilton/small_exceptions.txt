@@ -1,0 +1,15 @@
+example 4 edges 5 positive and negative tours 1 0
+example 4 edges 6 positive and negative tours 1 2
+example 5 edges 8 positive and negative tours 2 0
+example 5 edges 8 positive and negative tours 2 0
+n hosts signed mono other template unlisted unlisted_template other_positive unlisted_positive other_deg2 other_min3
+3 1 8 8 0 0 0 0 0 0 0 0
+4 10 304 256 120 120 0 0 0 0 120 0
+5 218 33408 18496 11520 11520 2400 2400 5760 2400 11520 0
+6 10078 10534656 3115712 2481600 1441920 1235520 512640 985920 585120 2441280 40320
+n labelled Hamiltonian unbalanced necklaces, all positive / all negative / mixed
+3 0 4 0
+4 48 120 48
+5 3360 7392 7360
+6 466080 845280 1341120
+All direct labelled counts agree.

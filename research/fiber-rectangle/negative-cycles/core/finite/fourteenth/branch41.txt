@@ -1,0 +1,7 @@
+41 [-1, 0, 22, 38] [1, 1, 1, 1]
+127 [-1, 0] [-1, -1]
+structural candidates t mod 41 [16, 29]
+r, delta2, constant offset0, offset1 a b, root, m mod 1681, alpha mod 1681 22 27 29 7 19 32 1006 427
+r, delta2, constant offset0, offset1 a b, root, m mod 1681, alpha mod 1681 38 17 1 26 10 22 202 1613
+discriminant and class number -5207 56
+inert at -5207 through 100000, above 32000, common above 32000 4833 3092 1508

@@ -1,0 +1,7 @@
+h 4 N 11 states 32 50 steps 54 positive 54 negative 0
+independent Laplace checks 3
+h 4 N 13 states 40 100 steps 72 positive 72 negative 0
+independent Laplace checks 3
+h 6 N 35 states 2048 1078 steps 746 positive 746 negative 0
+independent Laplace checks 4
+PASS

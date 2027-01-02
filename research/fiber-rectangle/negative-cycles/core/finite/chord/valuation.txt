@@ -1,0 +1,20 @@
+r 2 denominator 2 gcd +,- 1 1
+r 3 denominator 6 gcd +,- 1 1
+r 4 denominator 6 gcd +,- 5 5
+r 5 denominator 30 gcd +,- 1 1
+r 6 denominator 6 gcd +,- 1 1
+r 7 denominator 42 gcd +,- 1 1
+r 8 denominator 42 gcd +,- 1 5
+r 9 denominator 210 gcd +,- 1 1
+r 10 denominator 42 gcd +,- 1 1
+r 11 denominator 462 gcd +,- 1 5
+r 12 denominator 462 gcd +,- 1 25
+direct logarithm through r=10, forward differences through r=49,
+Bernoulli denominator and content through r=256
+explicit integral inverse via original cuts through r=18
+r 2 occupied +,- 3 3 common 1
+r 3 occupied +,- 8 7 common 0
+r 4 occupied +,- 20 14 common 0
+r 5 occupied +,- 48 28 common 0
+r 6 occupied +,- 112 56 common 0
+r 7 occupied +,- 256 112 common 0

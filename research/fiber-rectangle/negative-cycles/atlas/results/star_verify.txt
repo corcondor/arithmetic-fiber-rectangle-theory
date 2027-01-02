@@ -1,0 +1,8 @@
+q 4 pairs 64 classes 13 vectors 13 multiplicity {1: 13}
+single side classes by weight [1, 1, 1, 1]
+maximum within the family 1 parameters ((0, 0), -3) representatives as masks (bit i-1 at i) [(0, 0)]
+q 8 pairs 16384 classes 146 vectors 92 multiplicity {1: 60, 2: 20, 3: 4, 4: 7, 6: 1}
+single side classes by weight [1, 1, 1, 2, 2, 1, 1, 1]
+maximum within the family 6 parameters ((3, 4), 7) representatives as masks (bit i-1 at i) [(7, 15), (7, 27), (7, 30), (11, 23), (11, 30), (11, 75)]
+q16 example U,V,W (6, 9, -15) s 6 -10 b8(first)-b8(second) 49152
+PASS with K9 trace

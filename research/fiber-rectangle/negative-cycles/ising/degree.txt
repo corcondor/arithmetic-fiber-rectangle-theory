@@ -1,0 +1,15 @@
+forests: 2048 subsets per tree, 28 common path-forest bins incl. empty
+cost 8 arms (4, 1, 1) A 9 B 7 B-A -2
+cost 8 arms (3, 2, 1) A 10 B 14 B-A 4
+cost 8 arms (2, 2, 2) A 4 B 2 B-A -2
+cost 8 paths (4, 2) A 26 B 30 B-A 4
+cost 8 paths (3, 3) A 12 B 8 B-A -4
+all other forest shapes of cost at most 8 agree
+degree 8 Walsh orbit differences [(('joined', 3, 5), -256), (('joined', 4, 4), 256), (('separate', 3, 5), 256), (('separate', 4, 4), -256)]
+energy difference at order 8 via orbit sums -288
+n 12 background edges 0 A,B (T,U,V) [(5330, 536272, 447240), (5330, 536400, 447176)] E8 difference -288
+n 13 background edges 0 A,B (T,U,V) [(6501, 852032, 714838), (6501, 852160, 714774)] E8 difference -288
+n 15 background edges 3 A,B (T,U,V) [(14648, 2555752, 2287296), (14648, 2555880, 2287232)] E8 difference -288
+n 16 background edges 5 A,B (T,U,V) [(21164, 4140768, 3850192), (21164, 4140896, 3850128)] E8 difference -288
+n 24 disjoint AA, AB, BB [(74404, 47361600, 42446736), (74404, 47361728, 42446672), (74404, 47361856, 42446608)]
+PASS

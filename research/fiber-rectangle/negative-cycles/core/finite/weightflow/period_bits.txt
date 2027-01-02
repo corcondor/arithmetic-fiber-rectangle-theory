@@ -1,0 +1,27 @@
+state mask next0 next1 accept 0 64 0 1 0
+state mask next0 next1 accept 1 136 2 3 0
+state mask next0 next1 accept 2 8 2 4 0
+state mask next0 next1 accept 3 9 3 5 1
+state mask next0 next1 accept 4 1 4 6 1
+state mask next0 next1 accept 5 11 2 3 0
+state mask next0 next1 accept 6 10 3 7 1
+state mask next0 next1 accept 7 3 8 2 0
+state mask next0 next1 accept 8 0 8 8 0
+Counts 0..20 0 0 1 3 8 18 37 73 142 276 537 1045 2032 3948 7667 14887 28906 56128 108987 211625 410918
+Count 64 1967423048443533798
+Direct mod 2^16, parity, carry and submask tests: 4096
+Exact power series comparisons: 98
+bits, lower bound hits, odd: 1 0 1
+bits, lower bound hits, odd: 2 1 2
+bits, lower bound hits, odd: 3 3 4
+bits, lower bound hits, odd: 4 8 7
+bits, lower bound hits, odd: 5 18 11
+bits, lower bound hits, odd: 6 37 16
+bits, lower bound hits, odd: 7 73 22
+bits, lower bound hits, odd: 8 142 29
+bits, lower bound hits, odd: 9 276 37
+bits, lower bound hits, odd: 10 537 46
+bits, lower bound hits, odd: 11 1045 56
+bits, lower bound hits, odd: 12 2032 67
+Special masks at 2^k-1: 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1
+PASS

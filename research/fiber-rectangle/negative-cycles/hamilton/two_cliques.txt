@@ -1,0 +1,7 @@
+3+3 row-sorted=120 Hamiltonian=106 matching>=3=51 good3=95 good4=84 goodH=50 goodAll=45
+3+4 row-sorted=330 Hamiltonian=313 matching>=3=213 good3=263 good4=286 goodH=212 goodAll=173
+3+5 row-sorted=792 Hamiltonian=772 matching>=3=609 good3=647 good4=730 goodH=608 goodAll=506
+3+6 row-sorted=1716 Hamiltonian=1693 matching>=3=1446 good3=1441 good4=1633 goodH=1445 goodAll=1231
+4+4 row-sorted=3876 Hamiltonian=3848 matching>=3=3542 good3=3255 good4=3761 goodH=3538 goodAll=3008
+4+5 row-sorted=15504 Hamiltonian=15472 matching>=3=15020 good3=13573 good4=15345 goodH=15016 goodAll=13216
+PASS

@@ -1,0 +1,517 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\definecolor{redc}{HTML}{B43E37}
+\definecolor{slate}{HTML}{A4B8C2}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Rectangles, sign counts and perturbation order}
+\newcommand{\longtitle}{How many negative edges reveal a difference?}
+\hypersetup{pdftitle={Rectangles, sign counts and perturbation order},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\Res}{\mathbb Z_{(2)}}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\ga}{\mathcal G}
+\newcommand{\Gg}{\widetilde{\mathcal G}}
+\newcommand{\proj}{\mathop{\rm proj}}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pmax}{p_{\rm max}}
+\newcommand{\shortt}{\log(h+2)}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\M}{M_K}
+\newcommand{\ts}{t_K}
+\newcommand{\ys}{y_K}
+\newcommand{\As}{A_K}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+\intro{Choose any positive integer $r$. Two cubic bipartite graphs can have identical laws of the numbers of positive and negative Hamilton cycles for fair signs, yet first differ with exactly $r$ negative edges. In a specified spin model the first different ground-energy coefficient has degree $r$ and the difference is $(-1)^{r+1}r!\,4^r$. A rectangle of integers gives the construction.}
+
+\hd{1. Three observations of the same graph}
+
+Let $G$ be a finite simple graph with $m$ edges and $H>0$ Hamilton cycles, called tours and counted without orientation or starting point. A tour sign is the product of its edge signs. Consider three experiments.
+
+\begin{enumerate}
+\item Give each edge an independent fair sign. Count positive and negative tours.
+\item Choose exactly $k$ edges uniformly to be negative. Write $C_k$ for the number of such subsets making all tours have the same sign, and $M_k=C_k/\binom mk$. Thus the probability of observing both signs is $1-M_k$.
+\item On qubits indexed by the edges, perturb a rank-one ground state by the sum of the Pauli $Z$ operators. Use the state in Section 3 and write $e_k$ for the coefficient of $\lambda^k$ in the lowest energy.
+\end{enumerate}
+
+\begin{theorem}\label{headline}
+For each $r\ge1$ there are pairs of graphs with identical $m$, $H$ and fair-sign distributions. The laws in experiment 2 agree for $k<r$. At $k=r$,
+\[
+       \Delta C_r=4^r,\qquad \Delta M_r=\frac{4^r}{\binom mr},
+       \qquad \Delta e_r=(-1)^{r+1}r!\,4^r
+\]
+and $\Delta e_j=0$ for $j<r$. One family has $12(r+1)$ vertices and maximum degree three. A second family is cubic and bipartite on $32(r+1)$ vertices.
+\end{theorem}
+
+Here and throughout, $\Delta$ means first graph minus second graph. For the full positive-tour histogram at $k=r$, the counts at 0 and $H$ each increase by $4^r/2$, and the count at $H/2$ decreases by $4^r$. All other counts agree.
+
+Sections 2--4 establish the correspondence for all graphs. Sections 5--10 give the constructions, the arithmetic difference and two separately prescribed orders. Sections 11--15 concern probabilities when $k$ grows.
+
+\pg{2. The orthogonality calculation at a fixed weight}{orth}
+
+Fix a tour $T_0$ and form
+\[
+     W=\operatorname{span}_{\F}\{T\triangle T_0:T\text{ a tour}\}
+       \subseteq\F^m,\qquad a=\dim W .
+\]
+The span does not depend on the chosen tour. All its vectors have even weight, since tours have equal length. If $x$ indicates the negative edges, the common-sign condition is $x\in W^\perp$. Orthogonality gives
+\[
+   \ind_{\{x\in W^\perp\}}=\frac1{|W|}\sum_{w\in W}(-1)^{w\cdot x}.
+\]
+For an independent fair signing this has expectation $2^{-a}$. Summing instead over $|x|=k$ preserves more information.
+
+\begin{prop}\label{mac}
+With $w$ uniform on $W$, $t=|w|$, and $D=m-2t$,
+\[
+ \Phi_G(z):=\sum_{k=0}^m C_k z^k
+         =\E_w(1+z)^{m-t}(1-z)^t,\qquad C_k=\E_w P_k(D).
+\]
+Here $P_0=1$, $P_1(D)=D$, and for $1\le j<m$,
+\[
+    (j+1)P_{j+1}=D P_j-(m-j+1)P_{j-1}.
+\]
+\end{prop}
+
+\begin{proof}
+Multiply the character sum by $z^{|x|}$ and sum over $x$. Each bit contributes $1+z$ or $1-z$. For $F(z)=(1+z)^{m-t}(1-z)^t$, compare coefficients in $(1-z^2)F'=(D-mz)F$.
+\end{proof}
+
+This is the binary MacWilliams identity in one variable. The coefficients are Krawtchouk polynomials. In particular $P_k$ has degree $k$ in $D$ with leading coefficient $1/k!$. At fixed $m$ the vector $(C_1,\ldots,C_r)$ determines the moments $\mu_j=\E D^j$ through $j=r$ and conversely. We also have $C_{m-k}=C_k$, by complementing all signs.
+
+\smh{Example.} A cycle with two chords joining the initial endpoints and the final endpoints of two nonadjacent oriented edges has two tours when the two intervening paths have internal vertices. All edges of those paths are forced. The tours differ on four edges. Thus $W$ has weights 0 and 4, each once, and $\Phi_G(z)=((1+z)^m+(1+z)^{m-4}(1-z)^4)/2$.
+
+\pg{3. Reading the same information from a ground state}{spin}
+
+Use the computational basis indexed by the edge bits. Let
+\[
+ \ket{\psi}=|W|^{-1/2}\sum_{w\in W}\ket w,\quad
+ D=\sum_{e\in E(G)}Z_e,\quad
+ K(\lambda)=I-\ket\psi\bra\psi+\lambda D .
+\]
+We use $D$ also for the corresponding random diagonal value $m-2|w|$. The ground eigenvalue at zero is simple, with gap 1. Write its analytic branch as $E(\lambda)=\sum_{j\ge1}e_j\lambda^j$ near zero.
+
+\begin{theorem}\label{recover}
+For fixed $m$ and $1\le r\le m$, each initial segment of $(e_1,\ldots,e_r)$ determines the corresponding segment of $(C_1,\ldots,C_r)$ and conversely. If two graphs of the same size in edges agree through order $r-1$ then
+\[
+     \boxed{\ \Delta e_r=(-1)^{r+1}r!\,\Delta C_r
+                 =(-1)^{r+1}\frac{m!}{(m-r)!}\,\Delta M_r.\ }
+\]
+The first $\lfloor m/2\rfloor$ coefficients determine the entire common-sign polynomial and the full energy series at zero.
+\end{theorem}
+\begin{proof}
+The ground eigenvector has nonzero projection on $\psi$ for small $\lambda$. Solve the eigenvector equation and take its inner product with $\psi$ to get
+\[
+     1=\E_w\frac1{1-E+\lambda D}.
+\]
+Equivalently, for $S(u)=\E_w(1+uD)^{-1}=\sum_{j\ge0}(-1)^j\mu_j u^j$,
+\[
+       \lambda=uS(u),\qquad E=1-S(u),\qquad u=\lambda/(1-E).
+\]
+These are locally invertible changes of variable, since $S(0)=1$. The first differing moment $\mu_r$ changes $u$ only in degree $r+1$ or later. Hence $\Delta e_r=(-1)^{r+1}\Delta\mu_r$. Proposition \ref{mac} proves the formula. Complement symmetry recovers all $C_j$ from the first half. The resulting moments through $m$ determine the distribution on $m+1$ possible values of $D$ by polynomial interpolation, and therefore $S$.
+\end{proof}
+
+This is a model chosen for a precise correspondence. The projector onto $\psi$ can be nonlocal. No claim about implementing it by a two-body interaction is needed.
+
+\pg{4. The first three orders by hand}{examples}
+
+Group identical nonzero columns in any row basis of $W$, and denote their multiplicities by $b_i$. The sum $V=\sum_i b_i$ counts edges used by some tours and omitted by others. Put $d_1=m-V$. Each column defines a character on the basis coordinates. Zero columns contribute 1 to the diagonal value, and distinct nonzero characters are orthogonal. Thus
+\[
+ e_1=d_1,\qquad e_2=-\sum_i b_i^2,\qquad
+ e_3=\E(D-d_1)^3 .
+\]
+The last two equations follow by expanding the eigenvalue equation in Section 3. The third moment counts ordered triples of nonzero columns summing to zero. In particular two equal columns alone cannot contribute to the centered third moment.
+
+Using the recurrence in Section 2,
+\begin{align*}
+ C_1&=e_1,\\
+ 2C_2&=e_1^2-e_2-m,\\
+ 6C_3&=e_1^3-3e_1 e_2+e_3-(3m-2)e_1 .
+\end{align*}
+For example, the two tours at the end of Section 2 give $V=4$ and just one nonzero column type, of multiplicity four. For $m=8$ the graph is a hexagon with chords joining vertices 0 to 3 and 1 to 4. The two diagonal values are 8 and 0. On the support of the state, the lower eigenvalue is
+\[
+       E(\lambda)=4\lambda+\frac{1-\sqrt{1+64\lambda^2}}2
+          =4\lambda-16\lambda^2+256\lambda^4+O(\lambda^6).
+\]
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+negative edges $k$ & 1 & 2 & 3 & 4\\
+\midrule
+all subsets & 8 & 28 & 56 & 70\\
+common sign $C_k$ & 4 & 12 & 28 & 38\\
+both signs $1-M_k$ & $1/2$ & $4/7$ & $1/2$ & $16/35$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the probability of both signs can decrease when exactly one more edge is made negative. Monotonicity for independent reversal probabilities in $[0,1/2]$ does not extend to this experiment.
+
+For $j\ge2$ the coefficient used for numerical checks is
+\[
+ e_j=\frac1{j-1}[u^j]S(u)^{1-j}.
+\]
+Indeed, Lagrange inversion applied to $1-S(u)$ gives
+$-[u^{j-1}]S'(u)S(u)^{-j}/j$, which yields the expression by differentiation.
+
+For general $m$ the two-tour example also detects the first correction from sampling edges without replacement. We return to it in Section 13.
+
+\pg{5. A graph for each partition}{partitions}
+
+A stage has two disjoint tracks, each a path of length two, with the ends designated entry and exit. Join both exits to both entries of the next stage. Make a cyclic chain of $\ell$ stages. Call this a block. The graph is simple even for $\ell=1$ because each track has an interior vertex.
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=.83cm,vertex/.style={circle,fill=ink,inner sep=2.15pt},font=\sffamily\small]
+\foreach \x/\name in {0/Straight,6.5/Crossed}{
+ \begin{scope}[shift={(\x,0)}]
+  \node[font=\sffamily\bfseries\small] at (2.45,2.35) {\name};
+  \foreach \y in {0,1.6}{
+   \draw[thick,ink] (0,\y)--(1.55,\y) (3.35,\y)--(4.9,\y);
+   \foreach \u in {0,.775,1.55,3.35,4.125,4.9}{\node[vertex] at (\u,\y){};}
+  }
+  \foreach \y in {0,1.6}{\foreach \v in {0,1.6}{\draw[slate,densely dashed] (1.55,\y)--(3.35,\v);}}
+  \node[below,dimc] at (.78,-.18){stage $i$};
+  \node[below,dimc] at (4.12,-.18){next stage};
+ \end{scope}
+}
+\draw[line width=1.5pt,jade] (1.55,0)--(3.35,0) (1.55,1.6)--(3.35,1.6);
+\draw[line width=1.5pt,redc] (8.05,0)--(9.85,1.6) (8.05,1.6)--(9.85,0);
+\end{tikzpicture}
+
+{\small Both matchings are available. The crossing is not a vertex.}
+\end{center}
+
+The two edges within each track are forced by its degree-two vertex. Each gap therefore contributes one perfect matching, encoded by a bit, 0 for straight and 1 for crossed. Following the tracks for one circuit switches the two rows exactly when the sum of bits is odd. Thus a tour corresponds bijectively to an odd word of length $\ell$. Differences of tours give all even words, with each bit repeated on the four edges of its gap.
+
+\smh{Joining blocks.} Take positive lengths $\boldsymbol\ell=(\ell_1,\ldots,\ell_b)$ with sum $T$. In block $i$, designate a forced track edge $x_i y_i$ from an entry to the next interior vertex. Replace these edges by $x_i y_{i+1}$ with cyclic indices. For $b=1$ keep the edge. Otherwise each block has just two incident edges leading outside, so any tour must use both. Its restriction is one spanning path. Closing each path with its designated edge recovers the original tours. Conversely, any tuple of block tours reassembles into one tour.
+
+Thus the resulting graph $G(\boldsymbol\ell)$ has
+\[
+       n=6T,\qquad m=8T,\qquad H=2^{T-b},\qquad a=T-b .
+\]
+The last identity holds because the difference space is a direct sum on disjoint sets of gap edges. The $4T$ forced edges contribute zero columns. Bits are only book-keeping devices for the matchings. All graphs are undirected.
+
+\pg{6. Cubic bipartite graphs with the same mechanism}{cubic}
+
+Keep each entry and exit. Replace the interior of a track by $K_{3,3}$ minus the edge $03$, on classes $\{0,1,2\}$ and $\{3,4,5\}$. Attach the entry to 0 and the exit to 3. Use the first of these links as the designated edge when joining blocks.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.89cm,vertex/.style={circle,draw=ink,fill=white,inner sep=2pt,minimum size=.49cm},font=\sffamily\small]
+\foreach \i/\y in {0/2.5,1/1.25,2/0}{\foreach \j/\v in {3/2.5,4/1.25,5/0}{
+  \ifnum\numexpr\i+\j=3\relax
+  \draw[redc,dashed] (2.5,\y)--(6.5,\v);
+  \else\draw[slate,thick] (2.5,\y)--(6.5,\v);\fi
+}}
+\draw[line width=1.45pt,jade] (0,2.5)--(2.5,2.5)--(6.5,1.25)--(2.5,1.25)--(6.5,0)--(2.5,0)--(6.5,2.5)--(9,2.5);
+\foreach \i/\y in {0/2.5,1/1.25,2/0}{\node[vertex,fill=pale] at (2.5,\y){\i};}
+\foreach \i/\y in {3/2.5,4/1.25,5/0}{\node[vertex] at (6.5,\y){\i};}
+\node[vertex] at (0,2.5){};\node[vertex,fill=pale] at (9,2.5){};
+\node[below] at (0,2.15){entry};\node[below] at (9,2.15){exit};
+\node[above,redc] at (4.5,2.6){deleted};
+\end{tikzpicture}
+
+{\small One spanning path is highlighted. The dashed edge is absent.}
+\end{center}
+
+The two links form a cut around the six internal vertices. Both must be used. There are four spanning paths, each of the form
+\[
+   (0,v,u,9-v,3-u,3),\qquad v\in\{4,5\},\quad u\in\{1,2\}.
+\]
+They are affinely independent over $\F$. Indeed, in a dependence an even number of distinct paths must sum to zero. Two cannot, and the sum of all four contains each of the four middle edges between $\{1,2\}$ and $\{4,5\}$, each used three times.
+
+The original matching choice remains. The four path choices for each of the $2T$ tracks are independent of each other and the matchings. Their differences have disjoint supports. Block joining again preserves this product description. All vertices have degree three, and consistently coloring all entries alike and all exits oppositely makes every edge bichromatic, including the new links. Denote the resulting graph by $G_3(\boldsymbol\ell)$. Its parameters are
+\[
+    n=16T,\qquad m=24T,\qquad H=2^{5T-b},\qquad a=7T-b .
+\]
+
+\smh{Fair signs.} With a reference choice per block and per track, the changes of tour sign are independent fair bits on a basis of the difference space. The reference sign is separately fair, because one forced link occurs in every tour. The gap choices range over an affine space of dimension $T-b$. Each internal path choice ranges over four affinely independent points. After indexing these factors in any fixed coordinates, the joint distribution of all tour signs depends only on $T,b$ and the variant. This proves more than equality of the two counts in the fair experiment.
+
+\pg{7. A product formula and a rectangle}{rectangle}
+
+Set
+\[
+ A=1+6z^2+z^4,\quad B=4z+4z^3,\quad
+ L=1+2z^2+8z^3+10z^4+8z^5+2z^6+z^8 .
+\]
+Let $J_T=(1+z)^{4T}$ in the first family and $J_T=(1+z)^{4T}L^{2T}$ in the cubic family.
+
+\begin{prop}\label{product}
+For either family,
+\[
+      \Phi_{\boldsymbol\ell}(z)=J_T(z)\prod_{i=1}^b(A^{\ell_i}+B^{\ell_i}).
+\]
+\end{prop}
+\begin{proof}
+A gap contributes $A$ or $B$ according as the parity of its four negative-edge indicators is even or odd. This parity says whether changing the matching changes its sign. The vector of parities must annihilate the even words in each block, so it must be constant there. The forced edges are unrestricted. In the cubic case each track must also have equal signs on all four spanning paths. Their three independent differences span a space whose eight weights are $0,4,4,4,4,4,6,6$. The transform gives $L$, as detailed below.
+\end{proof}
+
+\smh{Local computation.} In lexicographic order of the eight edges, using the least significant bit first, the four paths have masks $185,213,122,206$. The seven nonempty sums of differences from the first path give the seven nonzero weights listed above. The average over all eight characters is taken as in Proposition \ref{mac}, giving
+\[
+  8L=(1+z)^8+5(1-z^2)^4+2(1+z)^2(1-z)^6 .
+\] Equivalently, evaluate the four path parities on the 256 possible signings. Exactly 32 make the signs agree, with enumerator $L$.
+
+Consider the four corners $r,r+h,r+k,r+h+k$ with $r,h,k\ge1$. Compare the two partitions $(r,r+h+k)$ and $(r+h,r+k)$. Distributing the two products and cancelling the equal pure powers gives
+\[
+ \boxed{\quad\Delta\Phi=J_T(AB)^r(A^h-B^h)(A^k-B^k).\quad}
+\]
+Here $T=2r+h+k$. Since $A(0)=J_T(0)=1$ and $B=4z+O(z^3)$, the first nonzero term is $4^r z^r$. This algebraic equality proves the energy assertion of Theorem \ref{headline} by Theorem \ref{recover}. Take $h=k=1$ for the stated vertex counts. The identity $A-B=(1-z)^4$ accounts for a separate vanishing of order eight at $z=1$ in this case.
+
+\pg{8. The entire count distribution at the first change}{law}
+
+For a signing let $Y$ be the number of positive tours and let $U=(2Y-H)/H$ be the average sign. Fix an ordering of the $T$ gaps and of the $2T$ tracks on each side of a rectangle. Identify the edge sets in this order, also matching the four positions of the straight and crossed edges within each gap. We may move the designated links in this identification since each tour uses all links.
+
+An assignment with a nonconstant parity vector inside any one block has $U=0$. Indeed, switching the matchings in two gaps of opposite parity multiplies the tour sign by $-1$ and pairs the tours. If all gap parities are zero, the product of matching signs is independent of every matching choice. The remaining contributions to $U$ are the same on both graphs, since they are just the forced signs and the independent path choices within tracks.
+
+Each other way to have $U\ne0$ needs at least one block with odd parity in \emph{every} gap of that block. The shortest possible block has length $r$ and occurs once, in the first graph. Consequently, for $k<r$ the whole histogram agrees. At $k=r$, the only additional nonzero values of $U$ occur for one negative edge in each gap of this block. All other edges are positive. Each of these $4^r$ assignments gives $U=1$ or $-1$, equally often. Interchanging the two matchings as sets of edges in one gap reverses the product for both matching choices. The second graph always has $U=0$ on these assignments.
+
+This finishes Theorem \ref{headline} and the assertion about the full histogram. In fact the same argument works for any two partitions with the same $T$ and $b$ after identical parts have been paired off. The shortest remaining length $r$ with a multiplicity difference $\nu$ gives $\Delta C_r=\nu\,4^r$. Thus the first half of the common-sign polynomial or of the energy series recovers the partition, with the graph family and $T$ specified. Algebraically one can divide by $J_T A^T$ and compare
+\[
+                \prod_i(1+(B/A)^{\ell_i})
+\]
+at zero. This last recovery argument does not require prior knowledge of $b$.
+
+\smh{An exact check.} For $(3,5)$ and $(4,4)$ in the first family, $n=48$, $m=64$, $H=64$, and $a=6$. The counts at $Y=0,32,64$ change by $32,-64,32$ when $k=3$. The probability difference is $64/\binom{64}3=1/651$, and the energy difference begins with $384\lambda^3$.
+
+\pg{9. What independent reversals can see}{bias}
+
+Start from all positive signs, and reverse each edge with probability $p$ independently. Define $R_{\boldsymbol\ell}(p)$ to be the probability that all tour signs agree. It is obtained by replacing $z^j$ in $\Phi$ by $p^j(1-p)^{m-j}$. We use the same substitution with degree 8 on $L$ and write its value as $L_p$. Let $x=1-2p$ and $w=x^4$. Then
+\[
+ A_p=(1+w)/2,\quad B_p=(1-w)/2,\quad
+ L_p=(1+5x^4+2x^6)/8.
+\]
+For $h=k=1$ the rectangle formula becomes
+\[
+ \Delta R(p)= x^8\left(\frac{1-x^8}{4}\right)^r
+       \begin{cases}
+          1 &\text{for }G,\\
+          L_p^{2T}&\text{for }G_3 .
+       \end{cases}
+\]
+In particular every $0<p<1$ other than $1/2$ detects the difference. In the first family the largest probability gap occurs at $x^8=1/(r+1)$, and is $4^{-r}r^r/(r+1)^{r+1}$. In both families the fair experiment misses a zero of order eight in the difference. This order is independent of the first difference $r$ at $p=0$.
+
+\smh{An interpretation as a mixed difference.} Put $f(j)=\log(A_p^j+B_p^j)$. For any interior $p$,
+\[
+ \log\frac{R_{(r,r+h+k)}(p)}{R_{(r+h,r+k)}(p)}
+       =f(r)+f(r+h+k)-f(r+h)-f(r+k).
+\]
+For $p\ne1/2$ one has $f''(u)=A_p^u B_p^u(\log(A_p/B_p))^2/(A_p^u+B_p^u)^2>0$. Thus the sign of the mixed difference is also a consequence of strict convexity. The identity in Section 7 gives its order without taking logarithms. This rectangle uses arithmetic lengths. No identification of lengths with the four points of an affine plane over $\F$ is needed.
+
+\smh{General principle.} For any host, $\Pr_p(\text{common})=\E_W x^{|w'|}$ with $w'$ uniform on $W$. The first positive power of $x$ with a nonzero difference between two such polynomials of equal rank is the first weight at which the difference spaces have different word counts. At $p=0$, the corresponding question is about their orthogonal spaces. The two ends can be prescribed together.
+
+\pg{10. Prescribing orders at both probabilities}{double}
+
+\begin{theorem}\label{doubleorder}
+For any integers $r,q\ge1$ there are graphs in either family, with identical fair joint sign laws, for which $\Delta R(p)$ has order exactly $r$ at $p=0$ and exactly $8q$ at $p=1/2$. The conclusions of Theorem \ref{headline} about $C_r$ and $e_r$ still hold.
+\end{theorem}
+
+\begin{proof}
+Form two partitions by taking $\binom{2q}j$ copies of $r+j$ on the first side for even $0\le j\le2q$ and on the second for odd $j$. The alternating sum of the $d$th powers is
+\[
+     \sum_{j=0}^{2q}(-1)^j\binom{2q}j(r+j)^d
+             =\begin{cases}0&0\le d<2q,\\ (2q)!&d=2q.\end{cases}
+\]
+This follows by iterating the forward difference. Thus $b=2^{2q-1}$ and $T=b(r+q)$ on each side. Section 8 applies to the unique part $r$. Passing from fixed-subset counts to $R(p)$ preserves the leading difference $4^r p^r$ at zero.
+
+Near $w=(1-2p)^4=0$ put $v=\operatorname{arctanh} w=w+O(w^3)$. Then
+\[
+    A_p^\ell+B_p^\ell
+        =2^{1-\ell}(1-w^2)^{\ell/2}\cosh(\ell v).
+\]
+The constant factors, the common powers and the local terms cancel in the log ratio. By the displayed power sums the first possible term is
+\[
+      (2q)!\,[u^{2q}]\log\cosh u\ \cdot v^{2q}.
+\]
+Its coefficient is nonzero, of sign $(-1)^{q-1}$. Indeed $\tanh u$ has first coefficient 1 and satisfies $y'=1-y^2$. Comparing odd terms of $y$ successively shows that their coefficients are nonzero and alternate. Integrate to get $\log\cosh$. Since $R(1/2)=2^{-a}>0$, the order of the probability difference is $8q$ in $1-2p$.
+\end{proof}
+
+For $q=1$ these are the original rectangles. For $q=2$ use lengths $r,r+2,r+4$ with multiplicities $1,6,1$ versus $r+1,r+3$ with multiplicities $4,4$. The difference is positive near $0$ and negative just below $1/2$. There is therefore also an interior bias $0<p<1/2$ with exactly equal common-sign probabilities.
+
+\pg{11. Sampling without replacement}{sampling}
+
+We now ask what the common-sign probability $M_s$ at exactly $s$ negative edges measures on an arbitrary host with a tour. By symmetry assume $1\le s\le m/2$. For integers $0\le t\le m$ put
+\[
+ K_m(s,t)=\frac{[u^s](1+u)^{m-t}(1-u)^t}{\binom ms}.
+\]
+This is the expected parity sign of the intersection of independent uniform subsets of sizes $s,t$. Hence $K_m(s,t)=K_m(t,s)$ and $K_m(s,m-t)=(-1)^s K_m(s,t)$. We have $M_s=\E_W K_m(s,|w|)$.
+
+Let $p=s/m$, $z=1-2p$, and define the polynomial in $x$
+\[
+ F_s(x)=\E_W\left[x^{|w|}+(-1)^s x^{m-|w|}\right].
+\]
+With $N$ the number of negative edges in the independent experiment at probability $p$, orthogonality with and without the multiplier $(-1)^N$ yields
+\[
+ F_s(z)=2\Pr_p(\text{common sign and } N\equiv s\bmod 2).
+\]
+Thus the reflected term cannot simply be discarded. For example, when the all-ones vector belongs to $W$, all allowable reversal sets have even size. For odd $s$ we then have $M_s=0$ identically. This occurs in $K_5$, since the complement of a tour is another tour.
+
+\begin{theorem}\label{approx}
+For each fixed nonnegative integer $J$, uniformly in the host and $s$,
+\[
+       M_s=\sum_{j=0}^{2J}\frac{b_j}{j!}F_s^{(j)}(z)+O_J(s^{-J-1}).
+\]
+Here $b_0=1,\ b_1=0$, and $b_{j+1}=\dfrac j{m-j}\big(2z b_j-(1-z^2)b_{j-1}\big)$ for $1\le j<m$. Omit terms with $j>m$.
+\end{theorem}
+
+For $J=1$ the correction to $F_s(z)$ is $-(1-z^2)F_s''(z)/(2(m-1))$ with error $O(s^{-2})$. For $J=0$ one can divide $F_s(z)$ by $1+(-1)^s z^m$ to get the conditional probability given the same parity, changing the estimate by $O(\exp(-2s))$.
+
+\pg{12. Two estimates for the parity sign}{bounds}
+
+A useful exponential estimate for normalized Krawtchouk polynomials is known. We include the short pairing argument for the constants used here.
+
+\begin{lemma}\label{pair}
+If $d=\min(t,m-t)$ then
+\[
+               |K_m(s,t)|\le\exp(-sd/(16m)).
+\]
+\end{lemma}
+\begin{proof}
+By symmetry take $k=\min(s,d)$ samples against $h=\max(s,d)$ marked points. Draw $k$ disjoint uniform pairs in sequence and then choose one member of each independently and fairly. This gives a uniform $k$-set. Conditional on the pairs, the sign averages to zero if any pair is mixed. Before any of the first $\lceil k/4\rceil$ pairs we still have at least $h/2$ marked and $m/4$ unmarked points. The conditional chance to mix is at least $h/(4m)$. Multiply the resulting bounds. The case $k=0$ is immediate.
+\end{proof}
+
+Draw from $m$ signs, $s$ negative, without replacement. Write $Y_i$ for the $i$th draw minus $z$. Then $\sum_i Y_i=0$ and $Y_i^2=1-z^2-2zY_i$. Multiplying the zero sum by $Y_1\cdots Y_j$ and taking means proves exactly the recurrence of Theorem \ref{approx} for $b_j=\E(Y_1\cdots Y_j)$. Expanding the product of the first $t$ signs gives
+\[
+             K_m(s,t)=\sum_{j=0}^t \binom tj z^{t-j} b_j.
+\]
+
+For $R_j=|b_j|/p^j$, the recurrence and $1-z^2\le4p$ give
+\[
+ R_{i+1}\le (4i/s)R_i+(8i/s)R_{i-1}\qquad (1\le i\le m/2).
+\]
+Two consequences, for $j\le m/2$, are
+\[
+   R_j=O_j(s^{-\ce{j/2}}),\qquad
+   R_j\le \left[8\big(\sqrt{j/s}+j/s\big)\right]^j\quad(j\ge1).
+\]
+The first is induction separately at the two parities. For the second, write $B$ for the bracket. Since $B^2\ge (4j/s)B+8j/s$, induction gives $R_i\le B^i$ through $i=j$. The first estimate also holds for any fixed $j\le m$, by increasing the constant to cover $m<2j$.
+
+\pg{13. Uniform error through every fixed order}{error}
+
+\begin{proof}[Proof of Theorem \ref{approx}]
+First take $t\le m/2$. Write $y=pt$. For fixed $j\le t$, using $z^{t-j}\le\exp(-2y+j)$ and $0^0=1$ gives
+\[
+ \left|\binom tj z^{t-j}b_j\right|
+       \le O_j\big(\exp(-2y+j)y^j s^{-\ce{j/2}}\big).
+\]
+If $y>\sqrt s/(32\ee^2)$, the exact answer is $O(\exp(-y/16))$ by Lemma \ref{pair}. Both it and the fixed truncation are then $O_J(s^{-J-1})$.
+
+Otherwise the single term $j=2J+1$, when present, is $O_J(s^{-J-1})$. For $j\ge2J+2$ use $\binom tj\le(\ee t/j)^j$ and the second estimate of Section 12. The absolute value of the summand is at most
+\[
+ \ee^{-2y}
+    \left[8\ee^2 y\left(\frac1{\sqrt{js}}+\frac1s\right)\right]^j
+ \le \ee^{-2y}(16\ee^2 y/\sqrt s)^j.
+\]
+The ratio on the right is at most $1/2$. Its sum starting at $2J+2$ is at most a constant times $\ee^{-2y} y^{2J+2}s^{-J-1}$, uniformly $O_J(s^{-J-1})$.
+
+For $t\ge m/2$, reflect to $m-t$ and multiply by $(-1)^s$. In either case the unused truncation for the larger weight has $y\ge s/2$, so the fixed-term estimate makes it $O_J(s^{-J-1})$. This includes the middle weight. Adding both truncations, then averaging in $W$, gives the derivatives of $F_s$ and proves the result.
+\end{proof}
+
+\smh{Sharpness of the leading error.} Return to two tours differing on four edges, with $m$ a multiple of four and $s=m/4$. This can be realized by extending the two forced intervening paths in Section 2. The non-reflected part of $F_s$ is $(1+x^4)/2$, and the reflected part and its first two derivatives are exponentially small at $x=1/2$. We obtain
+\[
+           M_s=\frac{17}{32}-\frac9{16(m-1)}+O(m^{-2}).
+\]
+Thus the uniform $O(1/s)$ error in the leading approximation cannot be replaced by $o(1/s)$.
+
+\pg{14. A fixed number of negative edges in Question 6.1}{conditional}
+
+Use the host law $\PP=G(n,c/n)\mid H>0$ with $0<c<\infty$ fixed. Unless otherwise specified, $s=s_n$ is deterministic, $0\le s_n\le\lfloor n/2\rfloor$. The results also hold if a deterministic request $s_n\ge0$ is capped at $\lfloor m/2\rfloor$ after seeing the host. Write $B_s=1-M_s$ and $\mathcal B_n=\E_{\PP} B_s$. A limit for $s$ in the capped convention refers to the request unless $m$ occurs in the same formula.
+
+\begin{theorem}\label{cond}
+For all these experiments the following conclusions hold.
+\begin{enumerate}
+\item If $0<c\le1/2$, then $\mathcal B_n\to0$ exactly when $s_n/n\to0$. Also $\limsup\mathcal B_n<1$.
+\item If $c>1/2$, then $\mathcal B_n\to0$ exactly when $s_n$ is eventually zero. Along any subsequence with $s_n\ge1$, the lower limit is positive.
+\item For every fixed $c>0$ and $w$ chosen uniformly in $W$ given the host,
+\[
+    \mathcal B_n\to1\quad\Longleftrightarrow\quad
+                 s\,|w|/m\longrightarrow\infty\ \text{in probability}.
+\]
+If $\liminf s_n/n>0$, this is equivalent to $H\to\infty$ in probability. If $c\ge10$, it is equivalent to $s_n\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\smh{What we use about the hosts.} Mark a uniform tour in the conditioned graph. Given that tour, the chord law has density proportional to $1/H$ relative to independent chords of probability $c/n$. It is stochastically dominated by the latter by monotonicity and product association. See Lemma 2 in \file{clipped.pdf}. Under independent chords, the number of vertices with no incident chord has mean $n(1-c/n)^{n-3}$ and variance $O_c(n)$, since two indicators share at most one edge. Each such vertex forces its two tour edges. Counting distinct edges and using the binomial upper bound for the total number gives, with probability tending to one,
+\[
+     m\le(1+c/2+o(1))n,\qquad m-V\ge(\ee^{-c}-o(1))n .
+\]
+In particular $m-V\ge\delta_c m$ with high probability for some $\delta_c>0$.
+
+\pg{15. Proof of the fixed-count criteria}{conditionalproof}
+
+\begin{proof}[Proof of Theorem \ref{cond}]
+For $1\le s<m$, swap a uniformly selected member of a uniform $s$-set with a uniformly selected nonmember. Both sets are uniform. The two swapped positions are a uniform pair. If their columns differ, at least one of the two sets has nonzero column sum. Using pairs with exactly one zero column gives
+\[
+       B_s\ \ge\ B_2/2\ \ge\ \frac{V(m-V)}{m(m-1)} .
+\]
+For $c>1/2$, $\liminf\E_{\PP}(V/m)>0$ by Theorem 1 in \file{clipped.pdf}. The estimate of Section 14 proves part 2.
+
+For $c\le1/2$, $V$ is tight and $\liminf\PP(H>1)>0$ by \file{sparse.pdf} and its transfer in \file{clipped.pdf}. Use $B_s\le\min(1,sV/m)$ for the upper bound at $s_n=o(n)$. If $s_n\ge\epsilon n$ along a subsequence, then with probability bounded below we have $1\le V\le K$ for a constant $K$ and $s/m$ bounded away from zero. Choosing exactly one of the $V$ positions then has probability bounded below, by the hypergeometric formula. This forces both signs. For any $s\le m/2$ and $V\le K$, avoiding all $V$ positions has probability at least $(1/3)^K$ for large $m$. This proves part 1.
+
+Put $t=|w|$. If $st/m\to\infty$, then $s\to\infty$ and $s(m-t)/m\to\infty$ by $t\le V$. Lemma \ref{pair} proves sufficiency. Conversely, $\E_\PP M_s\to0$ forces $s_n\to\infty$ by the chance of choosing only zero columns. Apply Theorem \ref{approx} at $J=0$. The reflected term is negligible since $m-t\ge\delta_c m$ with high probability. Hence $\E(1-2s/m)^t\to0$. The event $w=0$ has probability $\E 2^{-a}$, so $a\to\infty$ in probability. On $a$ independent pivot positions, $w$ has independent fair bits. Thus $t\to\infty$. If $s/m\le1/4$, then $(1-2s/m)^t\ge\exp(-4st/m)$. Otherwise $st/m\ge t/4$. These estimates give the required divergence.
+
+Finally $1+a\le H\le2^a$. For $s_n/n$ bounded below, divergence of $H$ suffices by the pivot argument and $m=O_c(n)$ with high probability. For $c\ge10$, Theorem 1 in \file{ten.pdf} gives $a=\Omega_c(n)$ with high probability, so divergent requests suffice.
+\end{proof}
+
+\pg{16. Verification, scope and sources}{checks}
+
+\smh{Scope.} The probability experiment makes explicit one reading of the question of how often signed graphs have Hamilton cycles of both signs. Changing the host law or sign law can change the result. For $1/2<c<10$, we do not establish that $H$ diverges in probability for the conditioned law throughout this interval. The criterion in Section 14 reduces the sign problem to a question on the support of a uniformly selected difference vector.
+
+\smh{Running the checks.} Run \file{python -B fixed.py} with Python 3.10 or newer. No packages are needed. Compare with \file{fixed.txt}. To print actual graph edge lists for the third-order example use \file{python -B fixed.py --example 3}. Add \file{--cubic} for the cubic variant.
+\begin{itemize}
+\item For every labelled host on three through five vertices with a tour, the program enumerates all signings. It compares counts to the character transform and compares the energy series from eigenvector recursion with recovery from the counts, through degree $m$.
+\item It builds edge lists and independently enumerates tours by path extension for nine ordinary and four cubic examples. For ranks at most 15 it also enumerates the whole difference space. The largest cubic example in this tour check has 48 vertices, 16,384 tours and rank 20.
+\item The product identity is checked for 36 rectangles. Both variants are checked algebraically through $r=8$, and the two prescribed orders on 20 pairs. The full histogram is counted directly through the first change in the ordinary examples $r=1,2,3$.
+\item The finite-population identities and the pairing bound are checked for 19,300 triples through $m=48$. Finite checks illustrate the proofs. They do not establish the uniform estimates.
+\end{itemize}
+
+\smh{References.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://www.singacom.uva.es/~edgar/ekuseminar/files/BargEKU2013.pdf\#page=29}{A. Barg, lecture notes on coding theory, binary MacWilliams identity.}
+\reference{https://toc.cs.uchicago.edu/articles/v010a003/}{A. W. Harrow, A. Kolla and L. J. Schulman, Dimension-Free $L_2$ Maximal Inequality for Spherical Means in the Hypercube.}
+See \file{sparse.pdf}, \file{clipped.pdf} and \file{ten.pdf} for the host estimates and the sources used in those arguments.
+
+\smh{Provenance.} Yuta Shibahara proposed the orthogonality and standard-basis arguments, exploring links to arithmetic and quantum perturbation theory, and the application to Conjecture 6.1. The specific model, constructions, proofs here, writing and checks were developed with AI assistance. See \file{../ORIGINS.md}. This draft has not been peer reviewed or formally verified.
+\end{document}

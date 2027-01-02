@@ -1,0 +1,13 @@
+t 0 B 0243260 C 3403203 U 1416601
+t -1 B 5403645 C 3106513 U 0205540
+a   positive side   shifted side
+1 0 4
+2 20 65
+3 150 651
+4 4550 0623
+5 62660 04532
+6 633150 041036
+7 0565040 3000004
+small constants 4 5
+first-scale gcd degree 0
+PASS

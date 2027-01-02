@@ -1,0 +1,548 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=24mm,headheight=16pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec}
+\setmainfont{Noto Serif CJK JP}[Scale=.93]
+\setsansfont{Noto Sans CJK JP}[Scale=.94]
+\newfontfamily\western{DejaVu Serif}[Scale=.91]
+\setmonofont{DejaVu Sans Mono}[Scale=.82]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .45pt
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={負三角形の同時分布と単一反復括弧},pdfauthor={柴原勇太の研究に基づく AI 共同研究ノート},pdfsubject={Odd forests, Hamming distance, tunnelling and the single iterated bracket}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 負三角形の同時分布と単一反復括弧}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太　／　AI 共同研究ノート　　2027年1月1日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.42pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.9pt}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.22}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\Large #1\hspace{.65em}#3}\par\vspace{3pt}}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\renewcommand{\strong}[1]{{\sffamily\bfseries #1}}
+\newcommand{\prf}{\strong{証明}\quad}
+\newcommand{\qed}{\unskip\nobreak\hfill\hskip.3em$\square$}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/55258d92b041d575b64a90161e2deda216f9e792/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\capn}[2]{\par\vspace{1pt}\begingroup\small\strong{図 #1}\quad #2\par\endgroup}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .45pt\vspace{6pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\vt}{\nu_2}
+\newcommand{\vth}{\nu_3}
+\newcommand{\wt}{\operatorname{wt}_2}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\mm}{\mathfrak m}
+\tikzset{every picture/.style={line width=.68pt,line cap=round,line join=round,font=\small},
+ dot/.style={circle,fill=black,inner sep=0pt,minimum size=5.6pt},
+ op/.style={circle,draw,fill=white,inner sep=0pt,minimum size=6.2pt},
+ arr/.style={-{Stealth[length=2.05mm,width=1.6mm]}},
+ tag/.style={font=\footnotesize\sffamily\bfseries},
+ colv/.style={draw,fill=white,minimum size=4.5mm,inner sep=.2pt}}
+\begin{document}
+\markboth{研究概要}{}
+\pdfbookmark[0]{負三角形の同時分布と単一反復括弧}{title}
+{\sffamily\small 算術繊維長方形理論　　符号付きグラフと量子スピン系}\par
+\vspace{2mm}
+{\sffamily\bfseries\fontsize{22}{28}\selectfont 負三角形の同時分布と単一反復括弧}\par
+{\sffamily\large ハミング距離、全頂点が奇数次数の森、トンネル分裂のモーメント}\par
+\vspace{1mm}
+{\small 研究主導・情報理論に基づく着想　柴原勇太（corcondor）　　証明・検算・図版協力　ChatGPT}\par
+\topr
+\strong{着想の経緯}\quad 柴原勇太は電荷をハミング距離で捉え、同じ列を使う三角形どうしに辺の共有を許すことで、14行の多体相関を7体から13体まで広げることを提案した。
+\par
+\strong{要旨}\quad
+一行を消すと列の多重集合が一致する二つの符号表を考える。同一の列頂点を使う三角形を選び、どの一つを観測から外しても差が見えなくなる条件を分類する。行対が作るグラフは、全頂点が奇数次数の森にちょうど限られる。観測数を変えても、全てが負になる列数差を規格化した値は一定である。
+\par
+星形の木は、辺の不一致の個数だけから電荷の絶対値を復元できる唯一の木である。さらに一対の列を動かす量子系では、辺積に対する分裂係数の応答を一つの正測度のモーメントで表し、全ての偶数行数 $h\ge4$ で符号を決める。複数対の同時相関にも拡張する。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \x/\a/\r/\b in {0/a/7/128,54/b/10/16,108/c/13/2}{
+\begin{scope}[shift={(\x,0)}]
+\node[tag,anchor=west] at (0,42) {(\a)\quad $r=\r$};
+\ifnum\r=7
+\foreach \i in {0,...,6}{\draw (3+6*\i,12)node[dot]{} -- (3+6*\i,32)node[dot]{};}
+\fi
+\ifnum\r=10
+\foreach \i in {0,...,6}{\draw (14,22)--({14+12*cos(90+360*\i/7)},{22+12*sin(90+360*\i/7)})node[dot]{};}
+\node[dot] at (14,22){};
+\foreach \i in {0,...,2}{\draw (31,14+8*\i)node[dot]{}--(41,14+8*\i)node[dot]{};}
+\fi
+\ifnum\r=13
+\foreach \i in {0,...,12}{\draw (21,22)--({21+15*cos(90+360*\i/13)},{22+15*sin(90+360*\i/13)})node[dot]{};}
+\node[dot] at (21,22){};
+\fi
+\node at (21,1) {$\Delta R_G=\b$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\capn{1}{14 行を使い切る三通りの観測。黒点は行、実線一本は同じ列を頂点に含む三角形一つに対応する。列は省いた。基本表を一組使った。各図で $2^r\Delta R_G=16\,384$。中央の星は葉が7枚で、残りの6行を3対に分けた。}
+\topr
+\strong{非消滅予想の到達点}\quad
+$G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ の整数評価 $L_m$ について、全正整数での非消滅は未解決である。森を変えても同じ評価に帰着する理由を示し、二進表示の 1 が12個以下の全ての正整数で $L_m\ne0$ を示す。さらに二進・三進の二項係数を使い、零点が二つあれば満たすべき分離条件を得る。
+\par
+{\small\strong{構成}\quad §§1--3　同時分布と相関　　§§4--6.2　電荷とトンネル分裂\\
+\hspace*{3.25em}§7　モチーフ版の選択則　　§§8--10　整数評価の零点　　§11　検証と文献}
+
+
+\sect{負閉路数から出発する読者へ}
+{\small $h=2a$ 行で一行削除後に一致する二表では、既稿［資料 A］の最初の負閉路数差は $\Delta b_{3a}=k2^{h-1}(h-1)!(a-1)!$。本稿の (4) と合わせると
+\[
+  \frac{2\Delta b_{3a}}{(h-1)!(a-1)!}=2^r\Delta R_G .
+\]
+左は単純閉路の総数の差、右は指定した三角形が同じ列で全て負になる事象の差である。}
+
+\pg{1}{符号表}{一行を消すと消える差}
+$h=2a\ge2$ 行、$N$ 列の符号表 $T_+,T_-$ をとる。任意の一行を両方から消すと、残る列は列順を除き重複度込みで一致するとする。列型 $w\in\{1,-1\}^h$ の本数を $n(w)$、二表での差を $\Delta n=n_+-n_-$ と書く。全行で差があるなら、表の順を選んで
+\[
+ \Delta n(w)=k\chi(w),\qquad \chi(w)=\prod_{i=1}^h w_i,\qquad k\in\mathbb Z_{>0}. \tag{1}
+\]
+実際、各座標を一つ反転した列型との本数差の和が 0 である。全正列から順に反転すれば (1) を得る。逆も成立する。従って積が $+$ と $-$ の列をそれぞれ全種類 $k$ 本ずつ並べ、任意の同じ列群を付加すれば全ての例を尽くす［資料 A］。
+
+\sect{距離ごとの個数に残る符号}
+行スピン $s\in\{1,-1\}^h$ を固定する。列 $w$ の電荷 $q$ は、$s$ と異なる座標の数 $d=d_H(s,w)$ だけで決まる。同じ距離の列型では $\chi(w)=(-1)^d\chi(s)$ なので
+\[
+ q(s,w)=s\cdot w=h-2d,\qquad
+ \Delta\sum_{j=1}^N z^{d_H(s,T_j)}=k\chi(s)(1-z)^h . \tag{2}
+\]
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[arr] (5,28)--(147,28) node[right] {$d$};
+\draw[arr] (7,4)--(7,56)node[right] {$\Delta n_d$};
+\foreach \y/\t in {7/-3000,28/0,49/3000}{\draw (6,\y)--(8,\y);\node[anchor=east,font=\footnotesize] at (5,\y){$\t$};}
+\foreach \j/\v in {0/-1,1/14,2/-91,3/364,4/-1001,5/2002,6/-3003,7/3432,8/-3003,9/2002,10/-1001,11/364,12/-91,13/14,14/-1}{
+\pgfmathsetmacro{\u}{14+8.8*\j}
+\draw[line width=1pt] (\u,28)--(\u,{28+.007*\v});
+\ifnum\v>0\node[dot] at (\u,{28+.007*\v}){};\else\node[op] at (\u,{28+.007*\v}){};\fi
+\node[font=\footnotesize] at (\u,1){$\j$};}
+\node[above] at (75.6,53){$3432$};
+\node[anchor=east] at (64,7){$-3003$};
+\node[anchor=west] at (87,7){$-3003$};
+\end{tikzpicture}
+\end{center}
+\capn{2}{$h=14,\ k=1,\ \sum_i s_i=0$。縦軸は距離 $d$ の列数差。正を黒丸、負を白丸とした。両端は $-1$ である。共通列を何本加えても、この図は変わらない。}
+\sect{電荷のどのべき和が初めて異なるか}
+$P_n=\sum_j q(s,T_j)^n$ と置く。(2) に $z=e^{-2t}$ を代入し $e^{ht}$ を掛けると
+\[
+ \Delta\sum_j e^{tq(s,T_j)}=k\chi(s)(2\sinh t)^h,\qquad
+ \Delta P_n=0\ (n<h),\quad \Delta P_h=k\chi(s)2^h h!.
+\]
+さらに $n\ge h$ が偶数なら全て同じ符号で差が残る。$\sinh t$ の奇数次係数が全て正だからである。奇数次は全て消える。
+
+\pg{2}{符号付きグラフ}{どの三角形を選べば、全体で初めて差が出るか}
+行間を全負、列間を全正、行と列を結ぶ辺の符号を $T_{ij}$ とする完全グラフを考える。行集合 $V=\{1,\ldots,h\}$ 上の単純グラフ $G=(V,E)$ は、観測する行対を表す。列 $j$ を一つ取り、その列型を $w$ とする。各辺 $e=\{i,l\}$ に対し
+\[
+ X_e(w)=w_iw_l,\qquad I_e(w)=(1+X_e(w))/2.
+\]
+三角形 $ijl$ の符号は $-X_e$。従って $I_e=1$ が負三角形である。$A\subseteq E$ の中で次数が奇数の頂点の集合を $\partial A$ と書く。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[tag] at (3,32){(a)};
+\draw (4,3) node[dot,label=below:$i$]{}--node[above left] {$w_i$} (20,27)--node[above right] {$w_l$} (36,3)node[dot,label=below:$l$]{}--node[above] {$-1$}cycle;
+\node[colv] at (20,27){$j$};
+\draw[arr] (42,13)--(53,13);
+\draw (59,13)node[dot,label=below:$i$]{}--node[above] {$X_e$}(79,13)node[dot,label=below:$l$]{};
+\node[tag] at (96,32){(b)};
+\draw[dashed] (104,4) rectangle (137,26);
+\foreach \y in {4,26}{\draw[line width=1.65pt] (104,\y)node[dot]{}--(137,\y)node[dot]{};}
+\node at (120.5,15){$|A|=2$};
+\end{tikzpicture}
+\end{center}
+\capn{3}{(a) 列を固定して三角形を一本の辺に置き換える。(b) 四角形では太線二本の段階で全頂点の次数が奇数になる。破線も含めた四本は、差を検出するための極小集合ではない。}
+\sect{定理 1　包含に関する極小性}
+$X_E$ の同時分布は異なり、全ての真部分集合の同時分布は等しい。この条件は、$G$ が森で、かつ全ての頂点が奇数次数であることと同値である。
+\par
+\prf (1) の各列型に辺積を掛ける。行ごとに独立に符号を足すと
+\[
+ \Delta\sum_j\prod_{e\in A}X_e(T_j)
+ = k\sum_w\prod_{i\in V}w_i^{1+\deg_A(i)}
+ = k2^h\one_{\partial A=V}. \tag{3}
+\]
+各パターン $x$ の指示関数は $2^{-|A|}\prod_{e\in A}(1+x_e X_e)$ である。従って $A$ の分布が異なることは、$\partial B=V$ を満たす $B\subseteq A$ の存在と同値となる。
+\par
+極小なら $\partial E=V$。閉路があればその辺を除いても境界は保たれ、極小性に反する。逆に森で $\partial E=V$ なら、同じ境界をもつ真部分集合 $B$ との違い $E\setminus B$ は、空でないのに奇数次数の頂点をもたない森となる。葉が存在するので矛盾する。\qed
+\par
+これは $T=V$ の極小 $T$-join の古典的な森の性質［1］を、符号表の同時分布に適用した分類である。元の完全グラフが森であるという仮定は要らない。
+
+\pg{3}{相関次数}{全ての森に共通する量と、一般のグラフ}
+$r=|E|$、$R_G=\sum_j\prod_{e\in E} I_e(T_j)$ とする。定理 1 の森では、パターンの指示関数を展開すると全辺を選んだ一項しか差に残らない。よって
+\[
+ \Delta\#\{j:X_E(T_j)=x\}=k2^{h-r}\prod_{e\in E}x_e,\qquad
+ \boxed{\,2^r\Delta R_G=2^rN\Delta\kappa_G=k2^h\,}. \tag{4}
+\]
+$\kappa_G$ は一様に列を選んだときの $I_e$ の結合キュムラントである。分割公式では二ブロック以上の各項は真部分集合のモーメントの積なので差が 0 になる。全変動距離も左の式の絶対値を足して $2N$ で割ると $k2^{h-1}/N$ となる。
+
+柴原の着想に従い、行と列を結ぶ辺の共有を許す。孤立点がなく閉路もないので $h/2\le r\le h-1$。逆に葉が $2r-h+1$ 枚の星と $h-r-1$ 本の独立な辺でこの全範囲が実現する。既稿の選択則 $h=4m+2$ の下で、観測を選び分けると $2m+1\le r\le4m+1$ の全ての整数が得られる。
+\begin{center}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+$h=14,\ k=1$ &\multicolumn{7}{c}{同じ列を使う三角形の個数}\\
+$r$&7&8&9&10&11&12&13\\\midrule
+$\Delta R_G$&128&64&32&16&8&4&2\\
+$2^r\Delta R_G$&16384&16384&16384&16384&16384&16384&16384\\
+\bottomrule
+\end{tabular*}\end{center}
+\sect{定理 2　全重みでの厳密な符号}
+一般の $G$ について $\tau=\min_{\partial B=V}|B|$ とし、該当する集合がなければ $\infty$ とする。各辺に任意の正の重み $y_e$ を置き $Z=\sum_e y_e I_e$ とすると、全ての整数 $n\ge0$ で
+\[
+ \Delta\sum_j Z(T_j)^n
+ \begin{cases}=0& n<\tau,\\ >0& n\ge\tau.\end{cases} \tag{5}
+\]
+\prf 冪を展開する。$I_e^d=I_e$（$d>0$）なので各単項式の台 $A$ ごとの列和の差は、(3) より $k2^{h-|A|}\#\{B\subseteq A:\partial B=V\}$。$n\ge\tau$ で最小の $B$ を台とする正の項が現れる。\qed
+
+各成分の頂点数が偶数のときに限り $\tau<\infty$。必要性は次数和から従い、十分性は各成分内で頂点を対にし各対を結ぶ道の対称差を取れば従う。さらに $D_G=\#\{e:X_e=-1\}$ とおくと、カットの生成関数［2］の符号付き特殊化は
+\[
+ H_G(z)=\Delta\sum_j z^{D_G(T_j)}
+ = k2^{h-r}\sum_{\partial B=V}(1-z)^{|B|}(1+z)^{r-|B|}. \tag{6}
+\]
+実際、各辺の因子は $(1+z+(1-z)X_e)/2$ である。最小集合数が $M>0$ なら $2^\tau[u^\tau]H_G(1-u)/M=k2^h$。森以外でも同じ量を復元できる。
+
+\begingroup\setlength{\parskip}{3.6pt}\pg{4}{電荷の復元}{不一致の個数だけで十分な木はどれか}
+$s$ を固定し、$u_i=s_i w_i$ と書く。辺ごとの符号情報は $u_i u_l=s_i s_l X_e$ で補正できる。補正後の不一致数を
+\[
+ D_G^s(w)=\#\{\{i,l\}\in E:u_i\ne u_l\}
+\]
+とする。全正の $s$ に対しては前節の $D_G$ と同じである。
+
+\sect{定理 3　最小本数と星の一意性}
+任意の列に対して $|q(s,w)|$ を復元できるための必要十分条件は、辺符号を全て使えるときは $G$ の連結性である。従って必要な辺数は少なくとも $h-1$。この本数で、不一致の総数だけからも復元できるのは星に限られる。
+\par
+\prf 連結なら根の符号を決めると、道に沿って全ての $u_i$ が決まる。根を反転すると全符号が反転するだけである。非連結なら全正配置の一成分だけを反転しても辺符号は変わらず、和の絶対値は $h$ より小さくなる。
+\par
+中心を 1 とする星では、中心自身を加えて
+\[
+ h-2D_G^s(w)=1+\sum_{i=2}^h u_1u_i=u_1q(s,w). \tag{7}
+\]
+星でない木には長さ 3 の道がある。その道の内側の辺を切れば、両側に少なくとも2頂点ずつ残る。一方、葉を切れば片側は1頂点である。片側を全て反転した二配置では、いずれも不一致は1本だが、和の絶対値は異なる。\qed
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \x/\a/\i/\q in {0/a/1/2,79/b/2/0}{
+\begin{scope}[shift={(\x,0)}]
+\node[tag] at (3,25) {(\a)};
+\foreach \j in {1,2,3}{
+\ifnum\i=\j\draw[densely dashed,line width=1pt] (15*\j-7,12)--(15*\j+8,12);
+\else\draw (15*\j-7,12)--(15*\j+8,12);\fi}
+\foreach \j in {1,2,3,4}{
+\ifnum\j>\i\node[dot,label=above:$+$] at (15*\j-7,12){};
+\else\node[op,label=above:$-$] at (15*\j-7,12){};\fi}
+\node at (30.5,0){$D_G^s=1\qquad |q|=\q$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\capn{4a}{同じ道で異なる電荷を得る最小例。白丸は $u_i=-1$、黒丸は $+1$、破線が不一致である。}
+\sect{同時分布と電荷}
+完全マッチングは $h/2$ 本で二表を区別する。$h\ge4$ なら非連結で $|q|$ は復元できない。星は $h-1$ 本で (4) と (7) を両立する。
+
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[anchor=east] at (17,15){$b_1$};
+\draw (18,15)--(111,15)node[right]{中心};
+\foreach \i/\x/\y in {2/36/6,3/66/-3,4/96/-12}{
+\node[anchor=east] at (17,\y){$b_\i$};
+\draw (18,\y)--(115,\y);
+\draw[arr] (\x,15)node[dot]{}--(\x,\y+2.7);
+\draw[fill=white] (\x,\y)circle[radius=2.45mm];
+\draw (\x-2.45,\y)--(\x+2.45,\y);
+\draw (\x,\y-2.45)--(\x,\y+2.45);
+\node[anchor=west] at (116,\y){$b_1\oplus b_\i$};}
+\end{tikzpicture}
+\end{center}
+\capn{4b}{$u_i=(-1)^{b_i}$ とした4行の星。加算は法 2。下三本の 1 の個数から $|q|$ を読める。}
+\endgroup\pg{5}{弱磁場の摂動}{一つの電荷列から反転経路へ}
+$h=2a\ge4$ とする。各行と各列にスピンを置き、サイト $v$ のパウリ行列を $X_v,Z_v$ とする。$X_v$ と辺変数 $X_e$ は添字で区別する。$J>0$ で
+\[
+ \frac{H_T}{J}=\sum_{i<l\le h} Z_i Z_l
+ -\sum_{j<l\le N} Z_{h+j}Z_{h+l}
+ -\sum_{i=1}^h\sum_{j=1}^N T_{ij}Z_i Z_{h+j}
+ -g\sum_{v=1}^{h+N}X_v .
+\]
+以下では列積 $\eta\in\{+1,-1\}$ の列型を全て一本ずつ用い、共通列を加えて各行和を $-1$ とする。$N>2h$ は奇数。固定した有限系で $g\downarrow0$ とする。
+\[
+ \gamma_T=\lim_{g\downarrow0}\frac{E_1-E_0}{Jg^N},
+ \qquad A_N=\frac{N}{2^{N-1}(N-1)!}.
+\]
+\strong{既稿から使う射影公式［資料 A］}\quad
+平衡配置 $\sum_i s_i=0$ と列の置換 $\pi$ を一様独立に選ぶ。$S_t=\sum_{i=1}^t q(s,T_{\pi(i)})$、$b_t=t(N-t)$ とすれば
+\[
+ \frac{\gamma_T}{A_N}=\E_{s,\pi}
+       \prod_{t=1}^{N-1}\frac{b_t}{b_t+S_t}. \tag{8}
+\]
+列スピンを順に反転する最短経路のうち両方の谷を結ぶものは、平衡行配置を保つ。途中の励起エネルギーは $2J(b_t+S_t)$。総電荷は 0 なので $|S_t|\le h\min(t,N-t)<b_t$ である。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[arr] (7,0)--(108,0)node[right]{$t$};
+\draw[arr] (7,0)--(7,50)node[right]{$(E-E_{\rm well})/(2J)$};
+\foreach \y in {8,16,24}{\draw (6,1.72*\y)--(8,1.72*\y)node[left=3pt]{$\y$};}
+\foreach \j in {0,...,9}{\draw (7+10.5*\j,0)--++(0,-1)node[below]{$\j$};}
+\draw[densely dotted] plot[domain=0:9,samples=50]({7+10.5*\x},{1.72*\x*(9-\x)});
+\foreach \q/\sty/\mk in {4/solid/dot,-4/dashed/op}{
+\draw[\sty] (7,0) -- (17.5,{1.72*(8+\q)})--(28,{1.72*(14+\q)})--(38.5,{1.72*(18+\q)})--(49,{1.72*(20+\q)})--(59.5,{1.72*(20+\q)})--(70,{1.72*(18+\q)})--(80.5,{1.72*(14+\q)})--(91,13.76)--(101.5,0);
+\foreach \j in {1,...,7}{\node[\mk] at ({7+10.5*\j},{1.72*(\j*(9-\j)+\q)}){};}}
+\foreach \x/\y in {7/0,91/13.76,101.5/0}{\node[dot] at (\x,\y){};}
+\draw (112,37)--(122,37)node[right]{$b_t+4$};\node[dot] at (117,37){};
+\draw[densely dotted] (112,28)--(122,28)node[right]{$b_t$};
+\draw[dashed] (112,19)--(122,19)node[right]{$b_t-4$};\node[op] at (117,19){};
+\end{tikzpicture}
+\end{center}
+\capn{5a}{$h=4,\ N=9,\ \eta=+1$、全負列を一本追加。電荷 $+4,-4$ を第1席と第8席に置き、順を交換した。第1～7段で上下に分かれ、第8段で合流する。(8) の積は実線で $1225/6534$、破線で $81/8$。点線は $b_t$ で、経路の値は整数 $t$ で読む。}
+
+\pg{6}{一対の列を動かす模型}{トンネル分裂の相関を一つの測度で表す}
+列積 $\eta$ の基本表に全負列一本と $w,-w$ を加え、$N=2^{h-1}+3$ とする。$\Gamma_\eta(w)=\gamma_T/A_N$ と置く。以下で変えるのは追加した一対である。$\eta$ は固定する。辺集合 $A$ に対して
+\[
+ C_\eta(A)=2^{-h}\sum_{w\in\{\pm1\}^h}\Gamma_\eta(w)\prod_{e\in A}X_e(w)
+\]
+を考える。統計量 $C_\eta(A)$ は、列対の全選択にわたる分裂係数の符号付き平均である。
+
+\sect{定理 4　境界の大きさで決まる符号}
+$|\partial A|=2l$ とする。$(0,1)$ に無限個の台の点をもつ有限正測度 $\mu_\eta$ が存在し、
+\[
+ \boxed{\displaystyle C_\eta(A)=(-1)^l
+ \frac{\binom al}{\binom h{2l}}\,M_l,\qquad
+ M_l=\int_0^1 x^l\dd\mu_\eta(x)>0.} \tag{9}
+\]
+特に全頂点が奇数次数なら、辺数にも閉路の有無にもよらず $C_\eta(A)=(-1)^a M_a$ となる。
+\par
+\prf 独立な平均 1 の指数変数 $Y_t$ を用い、(8) の各因子を $\E\exp(-S_tY_t/b_t)$ と書く。一対の席 $i<j$ と残りの電荷の順を固定する。残りの電荷は平衡な $s$ によらず同じ多重集合である。実際、基本表に成分ごとに $s$ を掛けると列積は $\eta(-1)^a$ となり、全負列の電荷は 0 になる。従って残りの電荷順を $s$ と独立に抽出できる。
+\par
+一対を零電荷に置き換えた部分和を $S_t^0$ とし、$B=-\sum_t S_t^0Y_t/b_t$、$\lambda=\sum_{i\le t<j}Y_t/b_t>0$ と置く。一対の順序を平均すると
+\[
+ \Gamma_\eta(w)=\E[e^B\cosh(\lambda\,s\cdot w)].
+\]
+辺積は $\prod_{v\in\partial A}w_v$。$w$ の一様平均を先にとると、指数関数の積から $(\cosh\lambda)^h(\tanh\lambda)^{2l}\prod_{v\in\partial A}s_v$ が出る。平衡配置で $\prod_v(1+ts_v)=(1-t^2)^a$ の係数を比べれば、(9) の二項係数比を得る。よって
+\[
+ \mu_\eta(U)=\E\big[e^B(\cosh\lambda)^h\one_{\{\tanh^2\lambda\in U\}}\big].
+\]
+全質量は (8) の有限個の平均である。$\lambda$ は各席対で正の密度をもち、重みは正なので台は有限集合に収まらない。\qed
+\par
+\strong{系}\quad $2d+c\le a$、$c,d\ge0$ なら $(M_{i+j+c})_{0\le i,j\le d}$ は正定値である。実際、非零多項式 $p$ の二次形式は $\int x^c p(x)^2\dd\mu_\eta>0$。従って $M_l^2<M_{l-1}M_{l+1}$（$0<l<a$）も成り立つ。
+
+\pg{6.1}{距離と分裂係数}{分裂係数の全ての差商が正になる座標}
+列 $w$ の負の成分数と正の成分数の小さい方を $d$ と置く。$x_d=d(h-d)$ は異符号の行対の個数である。$0\le d\le a$ では $x_d$ は狭義に増加する。$\Gamma_\eta$ の $d$ による値を $g_\eta(x_d)$ と書く。
+
+\sect{定理 5　距離ごとの補間と最上位の係数}
+$\Gamma_\eta$ は $d$ だけで決まる。次のニュートン補間式で全ての係数が正になる。$(h)_n=h(h-1)\cdots(h-n+1)$、$(h)_0=1$ とする。
+\[
+ \begin{aligned}
+ g_\eta(x_d)&=\sum_{j=0}^a c_j\prod_{i=0}^{j-1}(x_d-x_i),\\
+ c_j&=\frac{4^j\binom aj}{(h)_{2j}}
+       \int_0^1 x^j(1-x)^{a-j}\dd\mu_\eta(x)>0.
+ \end{aligned} \tag{10}
+\]
+従ってどの $j+1$ 個の異なる節点を選んでも $j$ 階差商が正になる。特に定理 1 の全ての森に対して
+\[
+ h!\,c_a=2^h M_a=(-1)^a(2^r\Delta R_G)C_\eta(E)\qquad(k=1). \tag{11}
+\]
+\prf $w$ を必要なら反転し負の成分を $d$ 個にする。平衡な $s$ では、負の成分の位置を一様に動かすのと同じだから
+\[
+ \E_s\cosh(\lambda s\cdot w)
+ =\frac{[z^d]\big((1+z)^2+4z\sinh^2\lambda\big)^a}{\binom hd}.
+\]
+展開後の比 $\binom{h-2j}{d-j}/\binom hd$ は $(d)_j(h-d)_j/(h)_{2j}$ である。分子の各因子 $(d-i)(h-d-i)=x_d-x_i$ を使い、$e^B$ を掛けて平均すると (10) となる。連続した初めの $j+1$ 節点での差商は $c_j$。任意の節点集合でも最初の集合から節点を一つずつ右へ動かせる。差商の変化は、移動幅と一階上の差商の積なので、$j=a$ からの降順帰納法で正である。(11) は (9) と (4) による。\qed
+\begin{center}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lrrr rr@{}}
+\toprule
+$h=4,\ N=11$&$x_0=0$&$x_1=3$&$x_2=4$&$c_1$&$c_2$\\\midrule
+$\eta=+1$&1.625253&1.833113&1.985674&0.069287&0.020819\\
+$\eta=-1$&1.595178&1.799089&1.948601&0.067971&0.020385\\
+\bottomrule
+\end{tabular*}\end{center}
+{\small 表は (8) を有理数で計算して丸めた値。星で追加列の不一致数を数えれば $d$ が分かる。逆に図4aの二列は $x_d$ が異なるので、この系では実際に分裂係数も異なる。}
+
+
+\pg{6.2}{複数の列対}{反転区間が重なっても符号は決まる}
+列積 $\eta$ を固定した基本表に、任意の共通列群を加える。各行和を $-1$ とし、さらに $b\ge1$ 対の可変列 $(w^{(u)},-w^{(u)})$ を加える。$N$ は追加後の奇数列数で、$N>2h$ とする。$\Gamma=\gamma_T/A_N$ を $b$ 個の列型の関数として考える。各列対に辺集合 $A_u$ を一つずつ与え
+\[
+ \mathcal C(A_1,\ldots,A_b)=2^{-hb}\sum_{w^{(1)},\ldots,w^{(b)}}
+ \Gamma\prod_{u=1}^b\prod_{e\in A_u}X_e(w^{(u)})
+\]
+とする。和は各 $w^{(u)}\in\{\pm1\}^h$ を独立に動かす。
+\sect{系　任意個の全頂点相関}
+各 $u$ で $\partial A_u=V$ なら
+\[
+ \boxed{\displaystyle (-1)^{ab}\mathcal C(A_1,\ldots,A_b)=
+ \E\left[e^B\prod_{u=1}^b(\sinh\lambda_u)^h\right]>0.} \tag{11a}
+\]
+ここでは固定した列群の置換対称性を仮定しない。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[arr] (8,0)--(145,0)node[right]{$t$};
+\foreach \x/\lab in {18/i_1,48/i_2,88/j_1,123/j_2}{
+\draw (\x,0)--++(0,-1.2)node[below]{$\lab$};}
+\foreach \x/\y/\t/\lab in {18/88/29/1,48/123/15/2}{
+\draw[densely dotted] (\x,0)--(\x,\t) (\y,0)--(\y,\t);
+\draw[line width=1.2pt] (\x,\t) node[dot]{} --node[above]{$\lambda_{\lab}$} (\y,\t) node[op]{};
+\node[anchor=east] at (7,\t){対 $\lab$};}
+\end{tikzpicture}
+\end{center}
+\capn{5b}{二対の反転区間 $[i_1,j_1),[i_2,j_2)$。黒丸の段から白丸の直前まで、同じ $Y_t/b_t$ が各 $\lambda_u$ に入る。重なりのため $\lambda_1,\lambda_2$ は一般に独立ではない。}
+
+\prf 列を区別して一様に並べる。平衡配置 $s$、対ごとの席 $i_u<j_u$、残りの順、指数変数を固定する。全対を零電荷とした $B$ と $\lambda_u=\sum_{i_u\le t<j_u}Y_t/b_t$ を使う。各対の向きは独立で、向きの平均は $e^B\prod_u\cosh(\lambda_u s\cdot w^{(u)})$ になる。各 $w^{(u)}$ について辺積は全成分の積に等しいので、§1 の指数和によりそれぞれ $(-1)^a(\sinh\lambda_u)^h$ を得る。有限性は (8) と有限和から従う。\qed
+
+固定部分が基本表と定数列だけなら、任意の $A_u$ でも符号が決まる。全ての境界の対称差を $D_*=\partial A_1\triangle\cdots\triangle\partial A_b$ とすると、(9) の平衡平均に残る符号積は $\prod_{i\in D_*}s_i$。従って符号は $(-1)^{|D_*|/2}$ で、消滅しない。
+\pg{7}{モチーフ版多重ゼータ値}{全ての森を使っても一つの評価が残る}
+ここから既稿の標準模型に戻る。各列積の列型を一本ずつとり、付け足す共通列は全負、全正の順に交互に並べる。$h=4m+2,\ m\ge2$ とし、$\varepsilon=1/N$、$\rr=\log(\gamma^+/\gamma^-)$ とする。$\mm$ は既稿で定めたモチーフ版への持ち上げを表す。重みが正の元どうしの積、より低い深さ、$\zeta^\mm(2)$ を除く商を使う［3、資料 B］。
+
+\strong{選択則の適用}\quad
+深さ $m$、重み $3m+2$ の双対リー元 $F$ に対し、$Y=hN^h\rr/(2\Delta P_h)$ と書く。既稿の選択則は $\langle F,[\varepsilon^m]Y^\mm\rangle=-a\,2m!(h-2)L_F/(m+1)$。
+ここで $a=2m+1$ は奇数なので $\Delta P_h=-2^h h!$。従って定理 1 のどの森でも
+\[
+ \boxed{\displaystyle
+ \langle F,[\varepsilon^{5m+2}]\rr^\mm\rangle
+  =\frac{2h!(h-2)m!}{m+1}\,(2^r\Delta R_G)\,L_F .} \tag{12}
+\]
+$G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ の括弧は Ihara 括弧とする。$\sigma_3$ が $m-1$ 個、$\sigma_5$ が一個なので、重みは $3(m-1)+5$ である。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \y/\r/\n in {0/13/2,13/10/16,26/7/128}{
+\node[anchor=east] at (27,\y){$r=\r$};
+\node[anchor=west] at (31,\y){$2^{\r}\cdot\n$};
+\draw[arr] (54,\y)--(74,{13+(\y-13)*.22});}
+\node[draw,minimum width=18mm,minimum height=11mm] at (84,13){$2^{14}$};
+\draw[arr] (94,13)--(119,13) node[midway,above] {$\times L_F$};
+\node[anchor=west] at (120,13) {$2^{14}L_F$};
+\end{tikzpicture}
+\end{center}
+\capn{6}{深さ 3 で (12) の共通の有理因子を省いた図。$L_{G_3}=1728$。三つの観測が同じ値を返す。(11) によって $2^{14}$ は一対模型の $14!\,c_7/M_7$ とも書ける。}
+
+\sect{相殺が起きる場所}
+森を行、$F$ を列とする右辺の行列は階数が高々 1 である。例えば重み12・深さ4の例外元 $E$ を既稿の符号でとり $H_5=\{E,\sigma_5\}$ とすると、$10871G_5-1284H_5$ は非零だが全ての行で消える［資料 C］。一方、(11) で取り出したのは $w$ を動かす模型の距離多項式の係数である。(12) は標準模型におけるサイズ展開の係数の射影であり、(11) の正値性を移すには、両抽出を結ぶ追加の恒等式が要る。
+
+
+\sect{格子を変えたときの対照実験}
+$\Phi_1(v)=(v_1-v_0)^4$、$Q_{ij}=(v_i-v_j)^2$ として、巡回添字で
+\[
+ \Phi_m(v)=\sum_{i=0}^m (Q_{i-1,i}-Q_{i,i+1})\Phi_{m-1}(v\setminus v_i)
+\]
+とする。元の格子は $v_i+xv_i(m+1-v_i)=i$、$v_i(0)=i$ で、$[x^{m-1}]\Phi_m=L_m$［資料 B］。比較用に $v_i=f(ix)/x$、$f(t)=t+t^2+2t^3+272t^4/33$ とすれば、最初の四評価は一致し第五の評価が 0 になる（\texttt{response.py}）。これは格子条件の重要性を示す比較であり、元の模型における反例ではない。
+\pg{8}{整数評価}{二進展開の 1 の個数で零点を制限する}
+\strong{元の評価の定義［資料 D］}\quad
+$D=x\partial_x$、$W=x+O(x^2)$ として、次式から $L_m$ を低次から順に求める。積の作用は右から順に行う。
+\[
+ \begin{aligned}
+ W&=x+W^2W'-2xW(WW')',& B&=(W\partial_x)^3W,\\
+ P&=D+2\partial_x\circ W^3\circ\partial_x\circ D,&
+ L_m&=4^{m-1}[x^m]\prod_{j=1}^{m-1}(P-j)B.
+ \end{aligned} \tag{13}
+\]
+$W^3$ は乗算、空積は恒等作用素を表す。初項は $1,-36,1728,144000,35500032$。以下の二進桁和 $\wt(t)$ は正整数 $t$ と 0 とのハミング距離である。§1 の符号表とは異なる対象で、ここでは (12) に現れる $L_m$ の添字を調べる。
+\sect{定理 6　指数に上限を設けない合同条件}
+$t>0$、$L_m=0$ なら、$\wt(t)$ は次表の右列以上である。二つの列は、使用する合同条件を満たす整数だけについての正確な最小値である。
+\begin{center}\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lrrl@{}}
+\toprule
+$m$&周期 52&周期 156&非零が従う条件\\\midrule
+$t$&13&13&$\wt(t)\le12$\\
+$7t$&12&12&$\wt(t)\le11$\\
+$49t-1$&13&13&$\wt(t)\le12$\\
+$49t+13$&10&16&$\wt(t)\le15$\\
+$49t+29$&12&16&$\wt(t)\le15$\\
+\bottomrule
+\end{tabular*}\end{center}
+\prf 既稿の合同式 $L_{j+np}\equiv\lambda_p(j)^nL_j\pmod p$（$1\le j\le p-2$）により、許す剰余は $0,-1$ と $L_j\lambda_p(j)\equiv0$ のものに限られる。まず
+\[
+ Q=2^{52}-1=3\cdot5\cdot53\cdot157\cdot1613\cdot2731\cdot8191.
+\]
+3 は自由とし、残る6素数の条件を合わせると $m$ は法 $Q$ で8640通り。各行の $t$ の係数は法 $Q$ で可逆である。$t$ の各指数を法52で折り返し、同じ指数二個を次の指数一個に繰り上げる。項数は減るが空にはならず、最後は $1,\ldots,Q$ の一意な代表となる。剰余 0 の代表は $Q$ である。
+\par
+周期156では素数 $7,13,79,313,1249,3121$ を追加する。52桁の代表から繰り上げを逆にたどり、各指数 $i$ を $i,i+52,i+104$ のいずれかへ戻す。全12素数で $2^{156}\equiv1$ なので全候補を覆う。表より軽いものの全排除と等号例は付録 S の整数演算による。\qed
+
+\pg{9}{二進解析}{移動する二項係数で相殺を検出する}
+本節と次節は証明の要点を示す。全ての係数評価と有限環での検算は付録 D、T に収めた。ここから $a$ は素数の指数であり、行数の半分には使わない。$\nu_p(0)=+\infty$ とする。
+\sect{定理 7　下位の二進桁を一斉に動かす}
+$M\ge0,\ a\ge10$ を整数とする。$m=M4^a+J2^a$ で $1\le J<2^a$ の奇数を全て動かすと
+\[
+ \#\{J:L_m=0\}\le2\#\{d\in\mathbb Z:M<d\le2M,\ d\equiv40\pmod{64}\}. \tag{14}
+\]
+従って $0\le M\le19$ と $40\le M\le51$ で一斉に非零である。また $M,J$ を固定すれば、$m=M4^a+J2^a$ と $m=J2^a-1$ の両方で、十分大きな $a$ について $\vt(mL_m/8^{m-1})=c+ea$、$e\in\{0,1\}$ となる。$c,e$ は系列ごとに決まる。
+\sect{証明の要点}
+$S_m=L_m/(4^{m-1}(m-1)!)$、$K=W^3/x^2$、$f(m)=2m^2(m+1)$ と置く。$\phi_m(t)=(f(m-t)-f(m))/t$ は二次多項式である。$U$ と $C$ を
+\[
+ U=K\{1+\phi_m(D+f(m)U)U\},\qquad C+2\partial_x(W^3\partial_x C)=B
+\]
+で定める。$U$ は作用素内では乗算である。係数を逆順に読む既稿の公式［資料 D］から、$B$ を $C$ で置き換え、$D$ を $m-D$ として相手側に移すと
+\[
+ S_m=[x^m]C\big(1-2m(m+1)U\big)\exp\left(f(m)\int_0^x U\,\dd\log x\right). \tag{15}
+\]
+$x=z(1-z),\,y=1-z$ で $U\dd\log x=H\dd\log y$ と書く。$R(m)=[y^0]H$ は二進の制限冪級数で、$\lambda=f(m)R(m)$ が指数因子から分離される $y^\lambda$ の指数となる。$\vt(m(m+1))=a\ge7$ なら、付録 D §4 は
+\[
+ \vt\binom{2m-1-\lambda}{m-1}<a-2+2^{a-1}/10
+ \quad\Longrightarrow\quad L_m\ne0 \tag{16}
+\]
+を与える。零点なら $m<i<2m$ のある整数で $\vt(i-\lambda)$ が右の閾値以上となる。$m=M4^a+J2^a$ の場合、$i=d4^a$ が必要で、$R(0)\equiv20\bmod32$ より $d\equiv40\bmod64$。$J\bmod4$ を固定したとき、$\lambda/4^a$ の二値の差の付値は $4+\vt(J-J')$ となる。閾値は $3a+4$ を超すから各 $d$ に対し二つまでしか残れない。
+
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\node[anchor=east] at (17,10){$M$};
+\foreach \i in {0,10,20,30,40,50,52}{\draw ({21+2.3*\i},5)--++(0,-1.2)node[below,font=\footnotesize]{$\i$};}
+\draw (21,5)--(140.6,5);
+\draw[line width=2pt] (21,10)--(64.7,10);
+\draw[dashed] (67,10)--(110.7,10);
+\draw[line width=2pt] (113,10)--(138.3,10);
+\foreach \a in {0,19,40,51}{\node[dot] at ({21+2.3*\a},10){};}
+\foreach \a in {20,39}{\node[op] at ({21+2.3*\a},10){};}
+\node at (43,17){$0$};\node at (89,17){$\le2$};\node at (126,17){$0$};
+\end{tikzpicture}
+\end{center}
+\capn{7}{各 $M$ での零点数の上界。太線では全ての $J$ が非零。破線の $20\le M\le39$ でのみ $M<40\le2M$ が成立する。白丸は零点の存在を意味しない。}
+\pg{10}{零点の分離}{二つの零点が共存するための必要条件}
+\strong{定理 8}\quad $p=2,3$ とし、$m=kp^a-1$、$n=lp^{a'}-1$、$p\nmid kl$、$k,l$ は正整数とする。$m\ne n$ かつ $L_m=L_n=0$ なら次の下界がある。
+\[
+ \boxed{\begin{aligned}
+ kl&\ge 2^{\min(a,a')+4}&& (p=2,\ a,a'\ge10),\\
+ kl&\ge 3^{\min(a,a')+1}&& (p=3,\ a,a'\ge12).
+ \end{aligned}} \tag{17}
+\]
+例えば同じ $a$ で $k^2<3^{a+1}$ を満たす三進の零点は高々一つである。
+\sect{分離が起きる仕組み}
+\strong{二進の場合}\quad $T=k2^a$、$P_0(T)=2(T-1)^2R(T-1)$ とする。付録 D §7 の有限計算から $\vt(P_0'(0))=4$。従って相異なる $T,T'\in32\mathbb Z_2$ で $\vt(P_0(T)-P_0(T'))=4+\vt(T-T')$ となる。(16) が失敗する零点では、ある $k\le d<2k$ に対し
+\[
+ \vt(d/k-P_0(T))>2a+8,\qquad
+ \vt(d/k-P_0(0))=a+4 .
+\]
+もし $kl<2^{\min(a,a')+4}$ なら $dl-d'k$ はこの 2 の冪の倍数で絶対値は $kl$ 未満、従って 0 となる。第二式から $a=a'$、第一式から異なる $k,l$ なら $\vt(k-l)>a+4$。両者の大きさと矛盾する。
+\par
+\strong{三進の場合}\quad $T=k3^a$ とし、(15) と等価な既稿の式で $x=z(1+z^3)$、$w=1+z$ に変える。$U\dd\log x=R_m\dd z$ の留数から $\alpha_m=4-2m^2[w^{-1}]R_m$ を得る。$\alpha=\alpha_{-1}$ と置く。付録 T は $\alpha\equiv34$、$\dot\alpha_{-1}\equiv6\bmod81$ と
+\[
+ \frac{S_m}{m+1}\equiv(-1)^T\binom{\alpha_m T}{T}u_m
+ \pmod {3^{2a+4}},\qquad \vth(u_m)=2
+\]
+を証明する。$k<3^{a+1}$ のとき零点なら $0\le r<k$ で $\alpha_m k\equiv r\bmod 3^{2a+2}$、$\vth(\alpha k-r)=a+1$。先ほどと同様に小さい積 $kl$ は $r/k=r'/l$、$a=a'$ を強制する。さらに $\vth(\alpha_m-\alpha_n)=1+\vth(m-n)$ より $3^{a+1}\mid k-l$、従って $k=l$ となる。\qed
+\topr
+\strong{残る問題}\quad 既稿［資料 C］の $7\mid m$、$49\mid m+1$ の全体、及び $13+49\kappa_{13},29+49\kappa_{29}$ の二つの七進候補は残る。後二者が正整数の零点なら $\kappa_r$ の二進展開には少なくとも16個の 1 が必要である。これだけでは非負整数性を排除できない。
+
+
+\sect{大きい倍率を許すと何が残るか}
+固定した $0<\theta<1/2$ に対し、$k\le p^{\theta a}$ の範囲では、深さ $X$ 以下の零点数は
+$O_\theta(1+\log\log X)$ である。実際、指数順に隣り合う零点について (17) から
+$\theta(a+a')>a$、従って $a'>(1/\theta-1)a$ を得る。指数の比が 1 より大きい定数で下から抑えられる。一方で $k$ がこれより速く増える場合には、この数え上げでは制限が弱くなる。
+\pg{11}{文献・検証}{検証方法と引用資料}
+\sect{計算を用いた箇所}
+\strong{同時分布と量子系}\quad
+\texttt{hamming\_check.py} は4行と6行の全単純グラフを走査し、各列型を数えた同時分布と、奇数次数・閉路の判定を独立に突き合わせる。6行で極小なものは辺数 $3,4,5$ の順に $15,60,96$ 個である。14行では7種類の森について (6) の全係数を確認する。
+\par
+\texttt{response.py} は (8) で未使用の各電荷の本数を状態にし、残り本数の比で次の電荷を選ぶ。残り電荷の和の逆符号が $S_t$ なので、有理数だけで図5aと §6.1 の表を再現できる。4行と6行の全ラベル付き木で定理 3 を、二対の全列型で (11a) を照合する。
+\par
+\strong{算術の付録}\quad
+S は \texttt{fold/README.md} と \texttt{fold52.py}、D は \texttt{dyadic.md} と \texttt{residue.py}、T は \texttt{rays.md} と \texttt{rays.py}。S は既稿の素数表を入力とする有限証明、D と T は原始関数のローラン展開の評価と有限環の計算を組み合わせる。有限の深さを検査して一般の場合を推測する手順は用いない。
+
+\sect{研究の出発点と既稿}
+{\small 柴原勇太が研究を主導し、閉路の多体相関から量子トンネル分裂へ進む方針と単一反復括弧の問題を提示した。電荷を二つの符号語のハミング距離で読み解き、三角形に辺の共有を許して相関次数の範囲を広げるという情報理論に基づく着想は、柴原本人による。ChatGPT はこれを既知の極小 $T$-join の性質と結び付け、証明案の作成、実装、検算、作図と組版を担当した。以下は同一研究の先行稿へのリンクで、外部の査読を経た証明とは区別する。}\par
+{\small
+\strong{A}\quad \src{background/README.md}{共通列・複数コピー、閉路差と分裂係数 §§1--3}。特に (8) の平衡層への射影。\\
+\strong{B}\quad \src{alternation/elliptic.md}{対数比の選択則 §1}、\src{fourth/intervals.md}{区間座標}、\src{background/tower.md}{全深さへの規約}。\\
+\strong{C}\quad \src{kernel/slopes/README.md}{例外元と核の傾き、七進の二根}、\src{kernel/basis.md}{二元の独立性}。\\
+\strong{D}\quad \src{fifth/scalar.md}{スカラー合同式}、\src{eighth/method.md}{逆順の漸化式}、\src{eleventh/layers.md}{指数表示}、\src{sixth/unit.md}{二進係数評価}、\src{sixth/lift.md}{三進の持ち上げ}。}
+\sect{参考文献と図の設計}
+\begingroup\small
+{}[1] A. Schrijver, \href{https://ir.cwi.nl/pub/10149/10149D.pdf\#page=30}{Min-Max Results in Combinatorial Optimization}, p. 468.\\
+{}[2] D. Andrén and K. Markström, \href{https://doi.org/10.1016/j.dam.2009.02.021}{The bivariate Ising polynomial of a graph}, {\western Discrete Appl. Math.} 157 (2009), 2515--2524, §2.2.\\
+{}[3] F. Brown, \href{https://arxiv.org/abs/1301.3053}{Depth-graded motivic multiple zeta values}, arXiv:1301.3053.
+\par
+図は全て本稿用に描いた。頂点と辺の描き分けは \href{https://arxiv.org/abs/2105.11167}{N. Kita（2021）図3--6}、入出力の整理は \href{https://arxiv.org/abs/0807.3917}{{\western E. Arıkan}（2008）図1--2}、量子系の配置とエネルギー軸は \href{https://arxiv.org/abs/1502.05754}{S. Boixo ほか（2015）図1--2} と \href{https://arxiv.org/abs/quant-ph/0001106}{E. Farhi ほか（2000）図1} を参照した。各論文の模型や数値を本稿の入力には用いていない。
+\endgroup
+\end{document}

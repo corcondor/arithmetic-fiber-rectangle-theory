@@ -1,0 +1,396 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Conditional tour rank}
+\newcommand{\longtitle}{Conditioning on a Hamilton cycle}
+\hypersetup{pdftitle={Conditioning on a Hamilton cycle},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\sig}{\sigma}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\hyp}{\mathsf{H}}
+\newcommand{\good}{\mathrm{good}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\evt}{\mathcal A}
+\newcommand{\bad}{\mathcal F}
+\newcommand{\ok}{\mathcal D}
+\newcommand{\tour}{\mathcal H}
+\newcommand{\ext}{\partial}
+\begin{document}
+\intro{For a binomial graph conditioned to be Hamiltonian, the binary affine dimension of its tours is linear in the expected edge scale once $np\ge12$. If $np\to\infty$, the dimension misses the number of edges by $O(n\log(np))$. This yields a uniform formula even for signs with different biases on different edges.}
+
+\hd{1. The sampling law and what changes}
+Let $N=\binom n2$, $p\in(0,1]$ and $c=np$, which may vary with $n$. Generate the labelled graph $G(n,p)$ with independent edges. A tour is an undirected Hamilton cycle. Write $\tour$ for the set of tours, $H=|\tour|$, and
+\[
+   \evt=\{H>0\},\qquad \PP_p=\Prb_p(\,\cdot\mid\evt).
+\]
+This is conditioning on existence. In the planted law $\QQ_p$ one fixes a uniformly random tour and samples the remaining pairs independently. The latter law weights each host in $\PP_p$ proportionally to $H$. The distinction matters even in the limit.
+
+For a Hamiltonian graph with $m$ edges fix any tour $C$ and put
+\[
+ W=\operatorname{span}_{\F}\{T+C:T\in\tour\},\qquad a=\dim W.
+\]
+Edge sets are identified with incidence vectors, so addition is symmetric difference. The space does not depend on $C$. For independent fair signs the probability of a common tour sign given $G$ is exactly $2^{-a}$.
+
+\begin{theorem}\label{main}
+Under $\PP_p$, as $n\to\infty$, for both parities of $n$,
+\begin{align*}
+ c\ge12 &\quad\Longrightarrow\quad
+   \PP_p\bigl(a<cn/3{,}000{,}000\bigr)\le e^{-\Omega(n)},\\
+ c\to\infty &\quad\Longrightarrow\quad
+   m-a=O(n\log c)\quad\text{with probability }1-O(n^{-10})
+   \text{ and in mean}.
+\end{align*}
+In the second line $a/m\to1$ in probability.
+\end{theorem}
+
+The constant 12 is sufficient. The planted threshold $1/2$ from \file{sparse.pdf} has not been established here for the conditioned law. For fixed $1/2<c<12$ the question of convergence to both signs with high probability is left open here.
+
+\newpage
+\hd{2. Turning dimension into sign probabilities}
+Choose a fixed reference signing of the complete graph that is balanced or antibalanced, so its tours have a common sign on every host. On each present edge $e$, independently reverse it with probability $r_e\in[0,1/2]$. The probabilities on all $N$ possible edges are specified before sampling the graph. Define
+\[
+ \theta=p\sum_e r_e,\quad U=\prod_e(1-pr_e),\quad
+ M=\PP_p(\text{all tours have a common sign}).
+\]
+The probability includes the random signs. $U$ is the unconditional probability of seeing no reversal on any present edge.
+
+\begin{theorem}\label{bias}
+For every sequence with $c=np\ge12$,
+\[
+ M\to1\ \Longleftrightarrow\ \theta\to0,\qquad
+ M\to0\ \Longleftrightarrow\ \theta\to\infty .
+\]
+If $c\to\infty$, then uniformly over all of the prescribed probabilities,
+\[
+                      M=U+O\bigl((\log c)^2/c\bigr).
+\]
+\end{theorem}
+
+For a common reversal probability $r$ and $c\to\infty$, $prN\to\lambda\in[0,\infty]$ thus gives $M\to e^{-\lambda}$. A bounded mean alone need not determine the limit with unequal probabilities. For example at $p=1$ a single $r_e=1/2$ gives limit $1/2$, while $r_e=1/(2N)$ for all pairs gives $e^{-1/2}$. Both means are $1/2$.
+
+\smh{Where orthogonality enters.}
+For fair signs $\sigma$ write $\chi_T=\prod_{e\in T}\sigma_e$. The mean of $\chi_T\chi_{T'}$ is the Kronecker delta. The common-sign event says that the bit vector is perpendicular to $W$, giving probability $2^{-a}$. Also
+\[
+ \E_\sigma\left[\left|H^{-1}\sum_T\chi_T\right|^2\ \middle|\ G\right]=1/H.
+\]
+As $H\ge a+1$, the first part of Theorem~\ref{main} gives exponentially small common-sign probability and a fraction of positive tours converging in probability to one half. Section 10 replaces the fair-sign calculation by conditioning on a set of independent columns.
+
+\newpage
+\hd{3. Paying for one surviving tour}
+We need an inequality that works even when $\Prb_p(\evt)$ is very small. Let $0<q<p$ and retain each present edge independently with probability $q/p$. The retained graph $R$ has law $G(n,q)$. Equivalently, sample $R$ first and add each missing pair independently with probability $(p-q)/(1-q)$.
+
+\begin{lemma}\label{transfer}
+Let $\ok$ be any increasing property of $R$. For every event $\bad$ of the final graph,
+\[
+ \PP_p(\bad)\le\Prb_q(\ok^c)
+     +(p/q)^n\Prb\bigl(\bad(G),\ok(R)\mid\evt(R)\bigr).
+\]
+The right side uses the ordinary two-stage product construction with just the indicated conditioning. Additional independent layers can be used to complete the graph.
+\end{lemma}
+\begin{proof}
+Two increasing functions of independent bits have nonnegative covariance. For one bit this is immediate from the product of their increments. Conditioning on the last bit and inducting proves the assertion, since the conditional means are increasing too. This is the Harris inequality.
+
+Given a Hamiltonian $G$, select any one tour deterministically. Retaining all its edges has probability $(q/p)^n$. Requiring that retention can only increase the conditional probability of $\ok(R)$. Integrating over $G$ in $\evt\cap\bad$ gives
+\[
+ (q/p)^n\Prb\bigl(\evt(G),\bad(G),\ok(R)\bigr)
+ \le\Prb\bigl(\evt(R),\bad(G),\ok(R)\bigr).
+\]
+Divide by $\Prb_p(\evt)$ and use $\Prb_q(\evt)\le\Prb_p(\evt)$. The remaining term $\Prb(\ok(R)^c\mid\evt(G))$ is bounded by $\Prb_q(\ok^c)$ by Harris, using the original edges and the retention bits.
+\end{proof}
+
+\smh{An elementary normalization bound.}
+Uniformly for $q\ge1/n$, $\Prb_q(\evt)\ge e^{-O(n)}$. Reserve one vertex. In the other $n-1$ vertices build a path greedily from a fixed start, each time testing edges from its last vertex to the $j$ unused vertices. These are fresh tests with success probability $1-(1-q)^j\ge j/(2n)$. Joining both ends through the reserved vertex uses two further fresh edges. The product is at least $(n-2)!(2n)^{-(n-2)}n^{-2}$.
+
+\newpage
+\hd{4. Endpoints from the same circular order}
+For a graph $R$ let $\ext_R X$ denote the set of vertices \emph{outside} $X$ adjacent to $X$. From a spanning path $(v_0,\ldots,v_\ell)$ keep $v_0$ fixed and rotate at any permitted pivot $v_i$, $0\le i\le\ell-2$, adjacent to $v_\ell$. This produces
+\[
+                  (v_0,\ldots,v_i,v_\ell,v_{\ell-1},\ldots,v_{i+1}).
+\]
+The pivot $v_0$ is allowed. Let $T$ consist of all possible last vertices under repeated rotations with pivots in a fixed set $J$. Write $P$ for the initial path.
+
+\begin{lemma}\label{posa}
+For rotations using edges of $R$,
+\[
+             \ext_R T\cap J\subseteq\ext_P T,
+             \qquad |\ext_P T|\le2|T|-1 .
+\]
+\end{lemma}
+\begin{proof}
+Let $u\in\ext_R T\cap J$, adjacent to an attainable end $v$. Follow a sequence ending at $v$. If an original path edge at $u$ has been broken, its first removal made one of its endpoints attainable. This cannot have been $u$, so its original neighbour is in $T$. Otherwise $u$ retains its original path neighbours, as it is never a moving end and the fixed end stays fixed. Either $v$ is one of those neighbours or a rotation at $u$ makes such a neighbour attainable. Finally the original last vertex belongs to $T$ and has only one path neighbour.
+\end{proof}
+
+Suppose $R$ contains a tour $C$ and orient $C$ once. For \emph{each} vertex $v$ remove the edge from $v$ to its successor. Start at $v$, using all pivots, and call the resulting endpoint set $T_v$. For every index set $I$, putting $U=\bigcup_{v\in I}T_v$ gives
+\[
+        |U|\ge|I|,\qquad \ext_R U\subseteq\ext_C U,\qquad
+        |\ext_R U|\le2|U|.
+\]
+The first claim uses the distinct successors. For the second, a neighbour outside the union belongs to the exterior of one of the $T_v$, hence has a neighbour there in the \emph{same} circular order $C$. This is the point of starting every path from one tour. The conclusion about the union would not follow just by adding the separate cardinality bounds.
+
+\newpage
+\hd{5. Expansion with explicit constants}
+Set $d=11.9$, $\alpha=0.17$ and $\beta=0.007$. Let $\ok$ require
+\[
+       |\ext_R U|>2|U|\quad\text{when}\quad
+       \beta n\le |U|\le(\beta+\alpha)n.
+\]
+For $R\sim G(n,d/n)$ the failure probability is at most $(n+1)e^{-n/1000}$. Here are details of the numerical margin.
+
+For $|U|=xn$ the neighbourhood size is binomial on $(1-x)n$ vertices with success probability at least $q_x=1-e^{-dx}$. Write $y=2x$, $z=1-3x$. We have $q_x\ge dx/(1+dx)>y/(1-x)$ since $dz>2$. Applying the exponential moment bound to the binomial lower tail and multiplying by $\binom n{xn}$ gives the upper bound $\exp(nF(x))$ at this size, where
+\[
+ F(x)=-x\log x-y\log y-z\log z+y\log q_x-dxz.
+\]
+Indeed the tail exponent is at most the entropy of splitting $1-x$ into $y,z$ plus $y\log q_x+z\log(1-q_x)$. This follows by optimizing the moment at a negative parameter. The remaining entropy comes from choosing $U$.
+
+\smh{A rational certificate.}
+At the 69 nodes $x=7/1000+i/400$, $0\le i\le68$, $F(x)<-0.0016$. The script \file{conditioned.py} uses the degree-19 Taylor polynomial for $e^{-dx}$ as a lower bound, then rounds the resulting upper bound on $q_x$ up to a multiple of $10^{-10}$. To bound a logarithm, scale its argument by powers of two into $[1,2]$. For $s$ there, take $u=(s-1)/(s+1)$ and sum $2u^{2j+1}/(2j+1)$ for $0\le j<14$. The positive remainder is at most $2u^{29}/(29(1-u^2))$. The same rule bounds $\log 2$.
+
+Differentiation and $2\sinh(v/2)\ge v$ for $v\ge0$ give
+\[
+ F''(x)=-3/x-9/z+6d+\frac{4d}{e^{dx}-1}
+            -\frac{2xd^2e^{dx}}{(e^{dx}-1)^2}
+          \ \ge\ -5/x-9/z+6d>-700 .
+\]
+Thus the excess above linear interpolation is at most $700/(8\cdot400^2)$. This proves $F<-0.001$ throughout. Summing over sizes establishes the stated failure probability.
+
+\newpage
+\hd{6. A separate column for every new tour}
+If $\ok(R)$ holds and $C$ is a tour of $R$, fewer than $\beta n$ vertices have $|T_v|\le\alpha n$. Otherwise take the union of such sets, stopping the first time its size reaches $\beta n$. It must get there by the distinct successors. At that moment its size is at most $(\beta+\alpha)n$, contradicting Sections 4 and 5.
+
+There are consequently at least $\alpha(1-\beta)n^2/2$ unordered pairs joined by a spanning path in $R$. A pair is counted in at most two directions. When $|R|\le n^{3/2}$, with $|R|$ denoting edge count, at least $\rho n^2$ such pairs are absent for all sufficiently large $n$, where
+\[
+                       \rho=0.0843<\alpha(1-\beta)/2.
+\]
+For each newly included such pair $e$, take a path in $R$ and close it with $e$ to obtain a tour $C_e$. Restricted to the new edges, the vectors $C_e+C$ are distinct unit vectors. They are independent even modulo the old difference space. Thus $a(G)\ge a(R)+X$ where $X$ is the number of these new edges.
+
+\smh{Completing the first part of Theorem~\ref{main}.}
+Use $q=d/n$ in Lemma~\ref{transfer}. Given $\evt(R)$, the event $|R|>n^{3/2}$ has probability $e^{-\Omega(n^{3/2}\log n)}$ by the binomial upper tail and Section 3. This absorbs $(p/q)^n\le n^n$. For any remaining $R$ satisfying $\ok$, $X$ counts independent trials with probability $(c-d)/(n-d)$. The exponential moment at $-7$ gives
+\[
+ (c/d)^n\Prb\left(X<\frac{cn}{3{,}000{,}000}\ \middle|\ R\right)
+ \ \le\ e^{-nB(c)},
+\]
+where
+\[
+ B(c)=(1-e^{-7})\rho(c-d)-\log(c/d)-\frac{7c}{3{,}000{,}000}.
+\]
+For $c\ge12$, $B'(c)>0$ and $B(12)>1/40000$. To check these margins use $e^7>1000$ and $\log(1+z)\le z-z^2/2+z^3/3$ at $z=1/119$. The bounds are checked using fractions in the same script. Combining with Section 5 proves the result.
+
+The common-sign test is sharpened by this construction. Each closing edge supplies a new independent condition on its own sign once the old signs are given. A mere count of paths without distinct closing edges would not suffice for that conclusion.
+
+\newpage
+\hd{7. Keeping most vertices available}
+We turn to $c=np\to\infty$. In this section let $d=4096\log c$ and let $R$ have edge probability $d/n$. For sufficiently large $c$ we have $2d<c$. Require the increasing property $\ok$ that
+\[
+            |\ext_R X|\ge6|X|\quad\text{for}\quad
+               n/c\le |X|\le n/c+n/16 .
+\]
+The probability of failure is $O(n^{-20})$. Indeed if a set of size $s$ fails then $6s$ other vertices can cover its exterior. Here $s/n\le1/10$ eventually. Choosing both sets and forbidding all edges to the rest gives at most
+\[
+ \binom ns\binom{n-s}{6s}\exp(-ds(1-7s/n))
+ \le \exp\bigl(7s\log(ec)-0.3ds\bigr)\le c^{-1000s}.
+\]
+Sum this geometric bound, noting that $(n/c)\log c\ge\log n$ for $e\le c\le n$.
+
+Fix an $R$ with this property and a tour $C$. Initially $S$ is the entire vertex set. At any step put
+\[
+       D=V\setminus S,\qquad J=S\setminus\ext_C D .
+\]
+Delete from $S$ any nonempty $X\subseteq S$ of size at most $n/16$ for which $|\ext_R X\cap J|<4|X|$. Repeat with the new $S$.
+
+\begin{lemma}\label{core}
+At termination $|D|<n/c$, $|J|>n-3n/c$, and every nonempty $X\subseteq S$ of size at most $n/16$ has at least $4|X|$ exterior neighbours in $J$.
+\end{lemma}
+\begin{proof}
+At a first crossing of $|D|\ge n/c$, the size is at most $n/c+n/16$. Each neighbour of $D$ outside $D\cup\ext_C D$ belonged to $J$ at the step when its neighbour was deleted. The sum of the bounds at deletion therefore gives $|\ext_R D|<4|D|+2|D|$, contradicting $\ok$. This proves the size assertions. The remaining assertion is the stopping rule.
+\end{proof}
+We will keep every original cycle edge incident to $D$. In particular both path neighbours of a vertex of $D$ will stay fixed. This lets the argument include vertices of degree two.
+
+\newpage
+\hd{8. Prescribing the two ends}
+Add an independent graph $R'$ of probability $d/n$ to $R$. For every fixed $R$ and $C$ as in Section 7, with conditional failure probability at most $n^2e^{-dn/512}$, every two vertices of $J$ are joined by a spanning path in $R\cup R'$.
+
+To see this, take distinct $s,t\in J$. If consecutive in $C$, delete their edge. Otherwise list $C$ in order as $v_0=s,v_1,\ldots,v_i=t,\ldots,v_{n-1}$. Insert a new vertex $w$ adjacent only to $s,t$. On the augmented graph use the spanning path
+\[
+     v_{i-1},v_{i-2},\ldots,v_0,w,v_i,v_{i+1},\ldots,v_{n-1}.
+\]
+The two deleted edges have endpoints in $S$, since both $s,t$ belong to $J$. Both edges at $w$ and all cycle edges incident to $D$ are present on this path.
+
+Rotate using only $R$-edges, with pivots in $J\setminus\{s,t\}$. None of the protected edges at $D$ or $w$ can be broken. Indeed no such edge touches an allowed pivot. Every attainable end belongs to $S$. For the set $T$ of such ends, if $|T|\le n/16$, Lemma~\ref{core} gives at least $4|T|-2\ge2|T|$ exterior neighbours at allowed pivots. This contradicts Lemma~\ref{posa}.
+
+For each of the more than $n/16$ ends, choose one resulting path, reverse it and fix that end. Apply the argument once more to obtain more than $n/16$ possible other ends. Hence at least $n^2/512$ unordered pairs close some such path. A closing edge from $R'$ creates an augmented tour. Removing $w$ gives the desired spanning path from $s$ to $t$ on the original vertices.
+
+For this pair the probability of missing every possible closing edge is at most $e^{-dn/512}$. A union bound over the prescribed pairs proves the assertion. Neither independence among these tests nor the existence of one path serving several pairs is needed.
+
+\smh{Reason for the extra vertex.}
+A path joining specified ends can be produced by first making the two prescribed edges at $w$ compulsory. The two rounds of rotations can then use many possible endpoints while preserving this requirement.
+
+\newpage
+\hd{9. How many dimensions can be missed?}
+Apply Lemma~\ref{transfer} with $q=d/n$, $d=4096\log c$, and the increasing property of Section 7. After $R$ and $R'$ as above, complete the graph by an independent layer $R''$ of probability
+\[
+             p''=\frac{p-p_0}{1-p_0},\qquad
+             p_0=1-(1-d/n)^2 .
+\]
+For sufficiently large $c$ this lies in $[0,p]$. The transfer cost is $(c/d)^n\le \exp(n\log c)$. The failure probability of Section 8 still vanishes faster than $n^{-20}$ after this multiplication. Choose $C$ by a deterministic rule given $R$ with $\evt(R)$.
+
+Conditional on $\evt(R)$, except with probability $o(n^{-20})$ even after the transfer cost, the following bounds hold.
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Each of $R,R'$ has at most $10000n\log c$ edges. Their unconditioned means are at most $2048n\log c$. Use the binomial bound $(e\mu/t)^t$ at threshold $t$ for mean $\mu<t$ and the normalization bound in Section 3 for $R$.
+\item At most $32n\log c$ edges of $R''$ touch the complement of $J$. Here assume $\ok(R)$ and condition on $R,R'$. There are at most $3n^2/c$ possible pairs in question and the mean is at most $3n$. The same binomial bound suffices.
+\end{enumerate}
+On success, for each edge in $R''$ within $J$ absent from $R\cup R'$, use its spanning path from Section 8 and then close it. Again, each difference with $C$ has just one of these new coordinates. Hence
+\[
+                  m-a\le 20032 n\log c .
+\]
+The transfer lemma gives the claimed probability in Theorem~\ref{main}. As $m-a\le N$, it gives the mean bound as well. By Harris, conditioning on Hamiltonicity cannot increase $\Prb(m<pN/2)$, already exponentially small in $pN$ by the binomial lower tail. Thus $a/m\to1$ in probability.
+
+The result need not imply exact generation of the entire even part of the cycle space. The permitted deficit includes the dimension lost to vertex constraints and may include further dimensions.
+
+\newpage
+\hd{10. Projection to independent columns}
+Regard a row basis of $W$ as a matrix on the $m$ present edges. Choose uniformly from its sets of $a$ linearly independent columns and call this random edge set $B$. The choice depends on the graph but not on the signs. Its law under $\PP_p$ is invariant under vertex permutations. Write $G$ also for the set of present edges. For any edge set $F$ write
+\[
+       f(F)=\prod_{e\in F}(1-r_e),\qquad Y(F)=\sum_{e\in F}r_e.
+\]
+Since the reference has constant tour sign, no reversals imply the event of interest. Once the other signs are fixed, at most one prescription of the signs in $B$ gives a common tour sign. For every realization of $B$ this proves
+\[
+       f(G)\le\PP_p(\text{common sign}\mid G)\le f(B).
+\]
+In particular an arbitrary reference, even a noncanonical one, still gives the upper bound when the independent flips have probabilities at most a half.
+
+\smh{A cost of conditioning.}
+An edge is indispensable if its removal destroys Hamiltonicity. On a Hamiltonian graph every such edge belongs to any selected tour, so there are at most $n$. By conditioning on all other edges one obtains
+\[
+    0\le \E_{\PP_p}m-pN
+     =(1-p)\E_{\PP_p}\#\{\text{indispensable edges}\}\le n .
+\]
+Indeed an edge contributes excess over its usual probability only when its bit decides the event, in which case conditioning forces it present.
+
+Both $-f$ and $f+Y$ are increasing. The second assertion follows because one additional edge decreases $f$ by at most its $r_e$. By Harris and symmetry,
+\[
+  U-n\theta/(pN)\le \E_{\PP_p} f(G)\le U,\qquad
+  \E_{\PP_p}\bigl[f(B)-f(G)\bigr]\le
+     \frac{\E_{\PP_p}(m-a)}{pN}\theta .
+\]
+For the second inequality bound the difference by $Y(G\setminus B)$ and use exchangeability. No exchangeability of the prescribed edge probabilities is assumed.
+
+\newpage
+\hd{11. Uniformity and the bounded-degree regime}
+For $c\to\infty$ and $\theta\le2\log c$, Sections 9--10 give $|M-U|=O((\log c)^2/c)$. For larger $\theta$, $U\le e^{-\theta}\le c^{-2}$. Multiply all $r_e$ by $(2\log c)/\theta$. This increases $f(B)$, so applying the same bounds to the new profile gives $M\le c^{-2}+O((\log c)^2/c)$. This proves the uniform formula without any monotonicity assumption on the common-sign event.
+
+For all $c\ge12$,
+\[
+    \E_{\PP_p}Y(G)\le\left(1+\frac{n}{pN}\right)\theta,\qquad
+    M\ge \E_{\PP_p}e^{-2Y(G)}
+       \ge\exp\!\left[-2\left(1+\frac{n}{pN}\right)\theta\right].
+\]
+Here $\log(1-r)\ge-2r$ for $0\le r\le1/2$. Also $1-M\le\E_{\PP_p}Y(G)$. Thus $\theta\to0$ is sufficient for $M\to1$, and $\theta\to\infty$ is necessary for $M\to0$.
+
+For the converses, when $c\to\infty$ use the uniform formula and $e^{-2\theta}\le U\le e^{-\theta}$. It remains to work along subsequences on which $12\le c\le C_0$ for a fixed $C_0$.
+
+\smh{Controlling large vertex degrees under conditioning.}
+For a fixed vertex $v$, put $L_v=\deg_G(v)$. Then, uniformly in the bounded interval,
+\[
+                          \E_{\PP_p}L_v^2=O_{C_0}(1).
+\]
+To prove this, increase the edge probability just on the star at $v$ from $p$ to $q=pe/(1-p+pe)$. From the new law thin only that star with retention $p/q$. Whenever there is a tour, it survives with probability at least $(p/q)^2$, since it uses only two edges there. Thus the ratio of Hamiltonicity probabilities under the tilted and old laws is at most $(q/p)^2$. Exponential tilting now gives
+\[
+          \E_{\PP_p}e^{L_v}\le (1-p+pe)^{n-1}(q/p)^2
+                  \le \exp((e-1)C_0+2),
+\]
+which yields the assertion.
+
+\newpage
+\hd{12. Unequal biases, even if concentrated at one vertex}
+Take a uniform random vertex permutation of the chosen column set $B$. By invariance this leaves its marginal law unchanged. Put $\bar r=\sum_e r_e/N=\theta/(pN)$ and write $Y$ for the weighted sum on the permuted set. We claim
+\[
+        \E\big[(Y-a\bar r)^2\big]
+                   =O_{C_0}\big(\theta+\theta^2/n\big).
+\]
+Conditional on $B$ the mean is $a\bar r$. Each diagonal term in the second moment has expectation at most $\bar r$. The same upper bound works for each ordered pair of intersecting distinct edges. Their number is at most $\sum_v L_v^2$. For disjoint ordered pairs the expectation of the product is at most
+\[
+ \frac{(\sum_e r_e)^2}{N\binom{n-2}{2}}
+                   =(1+O(1/n))\bar r^2.
+\]
+Subtract the squared mean and average. Section 11 gives $\E\sum_v L_v^2=O_{C_0}(n)$ and by Cauchy--Schwarz $\E a^2\le \E m^2=O_{C_0}(n^2)$. As $\bar r=O(\theta/n)$, this proves the claim.
+
+By Theorem~\ref{main}, $a\bar r$ is at least a fixed positive multiple of $\theta$ with probability tending to one. If $\theta\to\infty$, this bound gives $Y\to\infty$ in probability. Then $M\le\E e^{-Y}\to0$. If $\theta$ stays between two strictly positive finite constants, then $\E Y$ is bounded below by a positive constant and $\E Y^2$ is bounded above. By Cauchy--Schwarz, $\Prb(Y\ge\E Y/2)\ge(\E Y)^2/(4\E Y^2)$. Thus $M$ is bounded away from one. Passing to subsequences proves both equivalences of Theorem~\ref{bias}.
+
+\smh{An example of the distinction.}
+If the only edges subject to reversal form a star, the random number of available trials is the degree of one vertex. Treating the pivot edges as a uniformly chosen subset of all pairs could give a false variance estimate. The permutation argument explicitly separates incident pairs from disjoint pairs.
+
+\newpage
+\hd{13. Checks, sources and limits}
+\smh{Reproducing the calculations.}
+Run \file{python -B check.py --conditioned} one directory above this file. The script \file{conditioned.py} uses only the Python standard library. Its expected output is \file{conditioned.txt}.
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item The numerical inequalities of Sections 5--6 use exact rational bounds. The limiting arguments use the analytic estimates, independently of the small graph checks.
+\item On all $3^{10}=59049$ absent, retained and added edge configurations on five vertices, the script tests thinning with $p=1/2$ and $q=1/4$ at all minimum degree cutoffs for the retained graph and all relevant rank cutoffs for the final graph.
+\item Through six vertices it fixes the circular order by relabelling and tries all chord sets. It enumerates actual rotated paths and unions of endpoint sets. It also enumerates all subsets of newly closable pairs and computes ranks from the tours independently.
+\item With unequal edge biases the five-vertex test covers 218 labelled Hamiltonian graphs, 33408 signings and 1884 choices of column bases. The indispensability identity and the averaging bounds are checked with fractions.
+\item With one protected vertex on seven vertices it checks 3072 starting paths and 10592 resulting paths with prescribed ends. It tests edge preservation and simplicity after removing the auxiliary vertex.
+\end{itemize}
+
+\smh{Scope.}
+The result concerns a specified measure in Zaslavsky's Conjecture 6.1. The conjecture refers to “most” graphs without selecting a unique law. This note does not assert a universal interpretation or a sharp constant for the conditioned law. The companion \file{sparse.pdf} gives a different conclusion for the planted law. The question about using character orthogonality for Conjecture 6.1 was proposed by Yuta Shibahara. These later results and computations were developed with AI assistance. This is a research draft.
+
+\smh{Background.}
+The endpoint argument uses Pósa rotations. We include the proofs we need. For comparison, Hefetz and Krivelevich study exact generation in the usual unconditioned random graph for odd orders above the threshold for minimum degree three.
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://joshua-erde.github.io/Probabilistic\%20Methods\%20in\%20Combinatorics.pdf\#page=39}{J. Erde, Probabilistic Methods in Combinatorics, Section 7.2.}
+\reference{https://yufeizhao.com/pm/fa20/probmethod_notes.pdf\#page=80}{Y. Zhao, Probabilistic Methods in Combinatorics, Section 7.1.}
+\reference{https://arxiv.org/abs/2506.19731}{D. Hefetz and M. Krivelevich, The Hamilton cycle space of random graphs.}
+\end{document}

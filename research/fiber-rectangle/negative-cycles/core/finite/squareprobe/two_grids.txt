@@ -1,0 +1,26 @@
+m 2 a 2 F equal -54 leading 2 next -4
+m 3 a 3 F equal 53748 leading 15 next 9
+m 4 a 0 F equal -430 leading 2 next -119
+m 5 a 1 F equal 138672 leading 105 next 1455
+m 5 a 1 H equal 1174068 leading -10 next 143
+univariate determinant 29565
+m 5 a 2 F equal -2410560 leading 384 next 4992
+m 5 a 2 H equal 44302140 leading -8 next -344
+univariate determinant -92160
+m 5 a 6 F equal 207356535413568 leading 5760 next 63360
+m 5 a 6 H equal 18371529116388 leading 0 next -3192
+univariate determinant -18385920
+m 6 a 1 F equal 3994704 leading 945 next 21630
+m 6 a 1 H equal -2269008 leading -6 next -515
+univariate determinant -356895
+m 6 a 3 F equal -99320119920 leading 10395 next 221130
+m 6 a 3 H equal -595947814812 leading -6 next -5733
+univariate determinant -58267755
+m 7 a 0 F equal 1118450688 leading 960 next -18240
+m 8 a 0 F equal 209167256448 leading 11520 next -51840
+m 8 a 0 H equal 0 leading 0 next 0
+univariate determinant 0
+m 9 a 0 F equal -281678059468800 leading 161280 next 1866240
+m 9 a 0 H equal -115254946262400 leading 48 next -31536
+univariate determinant -5175705600
+PASS

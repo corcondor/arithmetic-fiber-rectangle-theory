@@ -1,0 +1,18 @@
+n=8 checked=19 pairs=11 H=0 book=10 edge=0 H+book=0 H+edge=0 local3to5=0 deck=0 deck+edge=0 rows=0 deck+rows=0
+  different book: 1968255 201927 counts 296 264
+n=9 checked=44 pairs=22 H=0 book=22 edge=13 H+book=0 H+edge=0 local3to5=0 deck=0 deck+edge=0 rows=0 deck+rows=0
+n=10 checked=1007 pairs=599 H=27 book=511 edge=169 H+book=26 H+edge=9 local3to5=0 deck=0 deck+edge=0 rows=0 deck+rows=0
+  different book: 22034025031 2217093711 counts 1288 1272
+  same H but different book: 35608642623 747750463 counts 1276 1244
+n=11 checked=5150 pairs=2608 H=866 book=1628 edge=1124 H+book=806 H+edge=658 local3to5=74 deck=10 deck+edge=0 rows=128 deck+rows=0
+  different book: 12412612785351 8935287887999 counts 2236 2252
+  same H but different book: 29964573371975 2219327909447 counts 2332 2348
+n=12 checked=46889 pairs=39068 H=5140 book=12559 edge=6344 H+book=4972 H+edge=4245 local3to5=279 deck=105 deck+edge=96 rows=705 deck+rows=79
+  different book: 18779402105637951 19315559550578247 counts 4040 3992
+  same H but different book: 28911109279206463 27186737808043591 counts 3976 3944
+  deck and rows tied: 32792099667725439 23802444817517695
+n=13 checked=488492 pairs=463808 H=167138 book=193034 edge=164664 H+book=164078 H+edge=160407 local3to5=26524 deck=9104 deck+edge=9086 rows=49661 deck+rows=6658
+  different book: 31157138366084295,2554 28822743009498311,894 counts 6461 6413
+  same H but different book: 33100052432047231,4032 34543219878606023,1428 counts 6440 6392
+  deck and rows tied: 33399047818385535,2530 29394481673876679,3904
+PASS

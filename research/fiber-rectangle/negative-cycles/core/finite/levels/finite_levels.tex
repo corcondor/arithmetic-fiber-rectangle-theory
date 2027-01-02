@@ -1,0 +1,655 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Three ties in a finite magnet}
+\newcommand{\longtitle}{Three exact ties in a finite Ising magnet}
+\hypersetup{pdftitle={Three exact ties in a finite Ising magnet, a quartic limit, and a common cubic drift},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}THE MOMENT CUBIC}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\uu}{u_{\rm A}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\atanh}{arctanh}
+\DeclareMathOperator{\sign}{sgn}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\begin{document}
+\intro{An exact ratio of neighbouring magnetization probabilities realizes the roots $1,3,4$ of a cubic from a moment bound. The least number of spins is 34 for the three ties, 62 if the input zero must also fit, and 284 for all inputs from zero through seven. We classify all such grids and prove a sharp size law for every integer range.}
+{\sffamily\small\color{dimc}Original idea by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+
+\hd{1\quad What can be seen with finitely many spins?}
+Put $R(X)=(X-1)(X-3)(X-4)$. For integers $X\ge0$, the only negative value occurs at $0$. Earlier work used this fact with $X=E_p$, the number of extra zeros in a congruence for an iterated bracket.
+
+Take the usual homogeneous Curie--Weiss model with 62 spins. Let $p_k$ be the probability of exactly $k$ up spins, including multiplicity. At a single choice of temperature and field given on page 3, one has the following \emph{exact} table.
+\begin{center}
+\begin{tabular}{@{}crcccccc@{}}
+\toprule
+Input $X$ && 0 & 1 & 2 & 3 & 4 & 5 \\
+\midrule
+$k=10X+4$ &&4&14&24&34&44&54\\
+$p_{k+1}/p_k$ &&$29/16$&1&$19/20$&1&1&$8/11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The pairs $(14,15)$ and $(44,45)$ are local maxima. The pair $(34,35)$ is the intervening local minimum. This statement concerns the exact Gibbs probabilities of a finite classical system.
+
+\hd{Three ways to read the cubic}
+\begin{itemize}
+\item The sign of a neighbouring log ratio is $-\sign R$ on the whole grid. We minimize the number of spins over increasing affine embeddings of the input in that grid.
+\item Replication changes the size of the barriers. At a specified scale the limiting log density has derivative exactly $-R$, up to a constant selectable by replication.
+\item There is also a reversible nearest-neighbour dynamics with drift $-R$ and stationary law $\operatorname{Poisson}(2)$. Its noise is different. The cubic alone cannot specify an equilibrium law.
+\end{itemize}
+Neither the integer data nor the prime distribution is assumed to come from a thermal ensemble. The 13-site signed quantum model is a separate system.
+\pg{2\quad An exact difference, at an edge of the grid}
+Let $n$ be the number of spins, $D=n+1$, $\sigma_i=\pm1$ and $M=\sum_i\sigma_i$. Use dimensionless parameters and probability proportional to
+\[
+             \exp\left(\frac{K}{2D}M^2+B M\right),\qquad K>0 .
+\]
+Thus in the usual $1/n$ convention the dimensionless coupling is $K n/(n+1)$. This distinction is necessary for exact neighbouring probabilities. For $0\le k\le n$,
+\[
+       p_k=Z^{-1}\binom nk
+              \exp\left(\frac K{2D}(2k-n)^2+B(2k-n)\right).
+\]
+Index the intervening edges by $j=k+1$, $1\le j<D$. Their coordinates are $m_j=2j/D-1$. By taking a ratio,
+\[
+ \boxed{\displaystyle \log\frac{p_j}{p_{j-1}}
+       =\log\frac{D-j}{j}+2Km_j+2B
+       =-2\big(\atanh m_j-Km_j-B\big).}
+\]
+This is an identity of probabilities. The coordinate $m_j$ is a midpoint in units of $D$, not the magnetization per spin of either level.
+
+\begin{prop}\label{ratio}
+Suppose an increasing affine function $X\mapsto j(X)$ has integer values in $[1,D-1]$ at $1,3,4$ and the three ratios there equal one. Write
+\[
+ j(X)=J+L(X-3),\qquad a=2J/D-1,\qquad d=2L/D .
+\]
+Then $J,L$ are integers, $0<a<1/3$ and
+\[
+       d=\frac{3a(1-a^2)}{1+3a^2},\qquad
+       K=\frac{\atanh(3a)}d,\qquad B=\atanh(a)-Ka .
+\]
+Conversely these choices give the three ties on any compatible grid. At every permitted edge the sign of the log ratio is $-\sign R(X)$.
+\end{prop}
+
+\emph{Proof.} The indices at 3 and 4 give integrality. Put $q=\tanh(Kd)$. The two differences from the central equation, using $\tanh(2Kd)=2q/(1+q^2)$, give
+\[
+  1-a^2=d(1/q+a)=d(1/q+q-2a).
+\]
+In particular $3a=q$, which gives the displayed parameters.
+\pg{3\quad Odds at the three ties}
+For the converse let $m(X)=a+d(X-3)$. Write $O(m)=(1+m)/(1-m)$. At the proposed three roots the identity
+\[
+       O(m(X))=O(a)\,O(3a)^{X-3}
+\]
+follows either by substitution or by addition of hyperbolic tangents. In detail,
+\[
+     a+d=\frac{a+q}{1+aq},\qquad
+     a-2d=\frac{a-2q/(1+q^2)}{1-2aq/(1+q^2)} .
+\]
+Both lie in $(-1,1)$ as $0<a<1/3$. With $f=\atanh$ the interpolation remainder is
+\[
+ f(m(X))-Km(X)-B
+   =d^3 R(X) f[a-2d,a,a+d,m(X)].
+\]
+For $m(X)\in(-1,1)$ the divided difference equals $f'''(\xi)/6$ at an intermediate point, using continuous extension at repeated nodes. Since
+\[
+                 f'''(m)=\frac{2(1+3m^2)}{(1-m^2)^3}\ge2 ,
+\]
+this proves the sign assertion and shows that these are the only ties. \hfill$\square$
+
+\hd{An arithmetic formula at every input}
+For every integral $X$ on the grid the ratio is a positive rational number
+\[
+ \frac{p_{j(X)}}{p_{j(X)-1}}=
+        \frac{D-j(X)}{j(X)}\,\frac{1+a}{1-a}
+               \left(\frac{1+3a}{1-3a}\right)^{X-3}.
+\]
+In the example with $D=63$ we have $J=35,L=10,a=1/9$,
+\[
+             K=\frac{63}{40}\log 2,\qquad
+             B=\frac12\log(5/4)-\frac7{40}\log 2 .
+\]
+The inputs on page 1 use $j=10X+5$. All adjacent ratios, including the ones between those inputs, can be compared to one by raising them to the positive integer power $L$. For example their signs at $j=1,\dots,62$ form the runs
+\[
+   \underbrace{+\cdots+}_{14}\ 0\
+   \underbrace{-\cdots-}_{19}\ 0\
+   \underbrace{+\cdots+}_{9}\ 0\
+   \underbrace{-\cdots-}_{17},
+\]
+where signs are taken after subtracting one. No rounding of a local extremum is involved.
+\pg{4\quad Which finite magnet sizes work?}
+Every central coordinate on the grid is rational. Write $a=A/C$ in lowest terms, with $C>3A>0$. Define
+\[
+ e=\mathbf1_{A,C\text{ both odd}},\qquad f=\mathbf1_{3\mid C},\qquad
+ D_0(A,C)=\frac{2C(C^2+3A^2)}{8^e3^f}.
+\]
+\begin{theorem}\label{grid}
+For this $a$, the admissible values of $n+1$ are precisely the positive multiples of $D_0(A,C)$. Without any range requirement the least possible $n$ is 34. It is attained at $a=1/5$, with edge indices $3,21,30$.
+\end{theorem}
+
+\emph{Proof.} The three edges are in the grid if and only if both quantities
+\[
+ \frac{J}{D}=\frac{C+A}{2C},\qquad
+ \frac{L}{D}=\frac{3A(C^2-A^2)}{2C(C^2+3A^2)}
+\]
+become integral when multiplied by $D$. The strict endpoint inequalities follow from page 3. Put $V=C^2+3A^2$. After using the common denominator $2CV$, the greatest common divisor of the denominator and the two numerators is
+\[
+      \gcd\big(2^e V,3A(C^2-A^2)\big).
+\]
+Indeed $\gcd(2C,C+A)=2^e$. We have $\gcd(V,A)=1$ and $\gcd(V,C^2-A^2)\mid4$. Thus the odd part is $3$ if $3\mid C$, and $1$ otherwise. When $A,C$ are both odd, $V\equiv4\bmod 8$ and $8\mid C^2-A^2$, so the even part is $8$. Otherwise $V$ is odd. This proves the formula.
+
+For the minimum, $D_0\ge C(C^2+3)/12$ rules out $C\ge8$ below 35. For $C=4,5,6,7$ the respective minima over $A$ are $152,35,156,91$. This proves the assertion. \hfill$\square$
+
+The sign of the field is fixed by the orientation. Since $0<d<3a$ and $t\mapsto\atanh(t)/t$ is increasing for $t>0$, $K>\atanh(a)/a$, giving $B<0$. Reversing all spins changes the orientation and the sign of $B$.
+\pg{5\quad Covering every integer from zero to a prescribed bound}
+For an integer $M\ge4$ require all inputs $0,\dots,M$ to be edges of the same grid. We keep the increasing affine map and all three ties. A different encoding need not obey the following minimum.
+\begin{theorem}\label{size}
+Put $\ell=2\lfloor M/2\rfloor-1$. Then
+\[
+     \boxed{n_{\min}(M)=\frac{3\ell(3\ell^2+1)}4-1
+                       =\frac94 M^3+O(M^2).}
+\]
+The minimizing parameters have $a=1/(3\ell)$.
+\end{theorem}
+
+\emph{Proof.} The range conditions are $a-3d>-1$ and $a+(M-3)d<1$. Substitution of $a=A/C$ gives, for $r=C/A>3$,
+\[
+     r^2-9r+12>0,\qquad
+     r^2-3(M-3)r-3(M-4)>0 .
+\]
+Thus $r$ exceeds the larger of the positive upper roots. The first upper root lies between 7 and 8. The second lies in $[3(M-3),3(M-3)+1)$ by substitution at the endpoints. The smallest odd multiple of three above both bounds is $C_*=3\ell$. Hence $A=1$, $C=C_*$ works.
+
+For $C\ge C_*$ the lower bound $C(C^2+3)/12$ suffices, with equality at $C_*$ only for $A=1$. For $C<C_*$, $A\ge2$ is impossible, since twice the larger root exceeds $C_*$ (the gap to $C_*$ is at most six and the root exceeds seven). With $A=1$, $C$ cannot be an odd multiple of three above the bounds. Thus $D_0\ge C(C^2+3)/4$. For $M\ge8$ write $b=3(M-3)\ge15$. Then $C>b$ and
+\[
+            3b^3>(b+6)((b+6)^2+3)\ge C_*(C_*^2+3).
+\]
+The strict inequality holds at 15 and the difference increases thereafter. For $M=4,5$ the only smaller candidate is $C=8$. For $M=6,7$ the range implies $C\ge10$. The bound $C(C^2+3)/4$ suffices already at $11$, and $D_0(1,10)=2060$. This proves the theorem. \hfill$\square$
+\pg{6\quad Exact integer tests and the scope of the encoding}
+Here are the primitive grids for the first five ranges. The edge at $X=0$ has index $J-3L$ and $j(X+1)-j(X)=L$.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$M$ & $\ell$ & $n$ & $J$ & $L$ & $j(0)$ & $j(M)$\\
+\midrule
+5 & 3 & 62 & 35 & 10 & 5 & 55\\
+7 & 5 & 284 & 152 & 28 & 68 & 264\\
+9 & 7 & 776 & 407 & 55 & 242 & 737\\
+11 & 9 & 1646 & 854 & 91 & 581 & 1582\\
+13 & 11 & 3002 & 1547 & 136 & 1139 & 2907\\
+\bottomrule
+\end{tabular}
+\end{center}
+The same grid serves $M$ and $M+1$ for even $M$. When $M=7$,
+\[
+      j=68+28X,\quad
+      \frac{p_j}{p_{j-1}}=\frac{217-28X}{68+28X}\,
+           \frac87\left(\frac32\right)^{X-3}.
+\]
+It follows from Proposition~\ref{ratio} that for $0\le X\le7$ one has
+\[
+            p_j>p_{j-1}\quad\Longleftrightarrow\quad X=0 .
+\]
+
+\hd{What has to be supplied}
+In the data of Note VIII the input $E_p$ counts the extra residue classes of an iterated-bracket congruence. A prime $p\ge5$ is called good when $E_p=0$. The 1,227 primes from 5 through 10,000 have inputs between zero and seven. Substituting each input in this finite system returns 151 strict increases. This calculation uses the given $E_p$ as an input. It gives no method of computing $E_p$ from $p$ alone.
+
+\hd{A bounded coordinate for arbitrary inputs}
+The affine magnetization $m(X)$ leaves $(-1,1)$ when $X$ grows. In the continuous mean-field equation one can instead use
+\[
+        y(X)=\tanh(Km(X)+B).
+\]
+Then $\atanh y-Ky-B=K(m(X)-y(X))$, whose sign is $\sign R(X)$ throughout $\mathbb R$. Indeed this follows by monotonicity on $|m(X)|<1$, and outside that interval the signs follow from $|y|<1$ and the location of the roots. This gives an unbounded input range at the cost of a continuous coordinate. It does not give a single finite magnet with infinitely many distinct edges.
+\pg{7\quad When the ties have observable barriers}
+A pair of adjacent probabilities can agree while the surrounding wells are nearly indistinguishable. To separate the two effects, take odd $\ell\ge3$, put $q=1/\ell$, $a=q/3$ and
+\[
+ d=\frac{q(9-q^2)}{3(3+q^2)},\quad
+ D=t\,\frac{3\ell(3\ell^2+1)}4,\quad
+ \eta=\frac{2}{Dd}=\frac1L,\quad
+ \theta=\frac{Dd^4}3 .
+\]
+Here $t$ is any positive integer, called the replication count. To each \emph{level} $k=0,\dots,D-1$ assign the coordinate
+\[
+             X_k=3+\frac{(2k-n)/D-a}{d}.
+\]
+The intervening edges have midpoint coordinates $x_j=(X_j+X_{j-1})/2=3+(j-J)/L$. Define
+\[
+ \begin{aligned}
+ V(X)&=\int_1^X R(s)\,ds=\frac{(X-1)^2(3X^2-26X+59)}{12},\\
+ U(X)&=\frac35\int_1^X((s-8/3)^2+7/3)R(s)\,ds.
+ \end{aligned}
+\]
+Write $p^{[r]}$ for the common probability at the tie with edge coordinate $r=1,3,4$.
+\begin{theorem}\label{limit}
+Uniformly in $t$, as $\ell\to\infty$,
+\[
+ \begin{aligned}
+ \frac1\theta\log\frac{p^{[1]}}{p^{[3]}}
+      &=\frac83+\frac{224}{45}q^2+O(q^4),\\
+ \frac1\theta\log\frac{p^{[4]}}{p^{[3]}}
+      &=\frac5{12}+\frac79 q^2+O(q^4).
+ \end{aligned}
+\]
+If $t/\ell\to c\in(0,\infty)$, then $X_k$ under $p_k$ converges, with all moments, to the probability density
+\[
+  \boxed{ f_\beta(X)=Z_\beta^{-1}e^{-\beta V(X)},\qquad \beta=3c/4 .}
+\]
+If $t/\ell\to0$, the rescaled variable $\theta^{1/4}(X_k-8/3)$ converges with all moments to the density proportional to $e^{-y^4/4}$.
+\end{theorem}
+\pg{8\quad A fifth-degree correction from the discrete ratios}
+Define $G_q(X)=\atanh m(X)-Km(X)-B$ and $F_q(X)=3G_q(X)/d^3$. Equations on pages 2--3 imply
+\[
+    \log(p_j/p_{j-1})=-\theta\eta F_q(x_j),\qquad
+         F_q(X)=R(X)h_q(X),\qquad h_q\ge1.
+\]
+The factor $h_q$ is three times the divided difference. On bounded intervals the expansion in odd powers of $\atanh$ yields
+\[
+  h_q(X)=1+\frac35 q^2\big((X-8/3)^2+7/3\big)+O(q^4).
+\]
+Indeed the order-three divided difference of $x^3$ is one. That of $x^5$ at $z_1,\ldots,z_4$ is $\sum_{i\le j}z_i z_j$, by polynomial division. The four arguments divided by $q$ are
+\[
+         -5/3,\quad 1/3,\quad 4/3,\quad X-8/3
+\]
+up to $O(q^2)$. The first three sum to zero and their squared sum is $14/3$. The remaining powers give $O(q^4)$ after taking the divided difference, uniformly with two derivatives on compact sets by analyticity.
+
+Between two ties the logarithm of the corresponding ratio is a sum over edges. At each end use half the endpoint term since that term vanishes. The result is the trapezoidal rule for the integral of $F_q$ with error $O(\eta^2)$ after division by $\theta$. Since $\eta=O(q^2/t)$, the claimed error $O(q^4)$ is uniform. Direct integration gives
+\[
+ V(3)=8/3,\quad V(4)=9/4,\quad U(3)=224/45,\quad U(4)=21/5 .
+\]
+Their differences give the second barrier on page 7. This proves the two expansions.
+
+\hd{Three regimes}
+Since $\theta\sim3t/(4\ell)$, the barriers in log probability vanish on the smallest grids. At $t=\ell$ the two limiting ratios of peak probability to saddle probability are $e^2$ and $e^{5/16}$. When $t/\ell\to\infty$ the two log barriers diverge. The left peak is then exponentially higher than the right one, with log ratio $\theta(9/4+o(1))$.
+\pg{9\quad Controlling the entire probability distribution}
+For clarity put $Y=\theta^{1/4}(X-8/3)$, and let $s=\theta^{1/4}\eta$ be the spacing in $Y$. In both distributional limits of Theorem~\ref{limit}, $\theta$ is bounded above, $s\to0$ and $q\theta^{-1/4}\to0$, since $t\ge1$. The endpoints in $Y$ tend to both infinities. The roots become
+\[
+                    y_r=\theta^{1/4}(r-8/3).
+\]
+Write $P_\theta(Y)=\prod_{r\in\{1,3,4\}}(Y-y_r)$. The log ratios between consecutive levels become
+\[
+               -s P_\theta(Y)\,h_q(8/3+\theta^{-1/4}Y)
+\]
+at the intervening midpoint. On each compact $Y$ interval, $m(X)$ tends uniformly to zero. The estimate by the third derivative on page 3 therefore implies $h_q\to1$ uniformly, even if $\theta\to0$.
+
+Divide all masses by the mass at a level closest to $Y=0$. On every bounded interval the log of the result converges uniformly by midpoint summation to $-\int_0^Y P_{\theta_*}(v)\,dv$, where $\theta_*=\lim\theta$. In particular for $\theta_*=0$ this is $-Y^4/4$. For $\theta_*>0$ the integral gives the difference of $\theta_* V$ at the limiting affine coordinates.
+
+For a uniform majorant choose $A>2+2\sup_r |y_r|$ for the whole sequence. For $|Y|>A$ the polynomial has the sign of $Y$ and magnitude at least $|Y|^3/8$. Moving outwards, each log ratio is at most $-s|Y|^3/8$ by $h_q\ge1$. For $|Y|\ge 2A+4$ the final half of the path gives a total at most $-c_0 |Y|^4$ for a fixed $c_0>0$. The remaining inner portion is bounded above by compact convergence and monotonicity. Thus the relative masses are bounded by $C_0e^{-c_0|Y|^4}$.
+
+Multiplying the normalizing sum by $s$ now gives convergence of the Riemann sums, also with any fixed polynomial factor. This proves Theorem~\ref{limit}. In the small-barrier regime the three finite ties still exist, while their separations shrink to zero on the scale of typical fluctuations. \hfill$\square$
+\pg{10\quad A probability density and a real orbit}
+The limiting density of Theorem~\ref{limit} has
+\[
+                -(\log f_\beta)'(X)=\beta R(X).
+\]
+It is useful to compare three different quantities involving this formula. First, direct integration by parts, with vanishing boundary terms, gives for every polynomial $P$
+\[
+       \E_\beta[R(X)P(X)]=\beta^{-1}\E_\beta[P'(X)].
+\]
+Thus $\E_\beta R=0$ and $\E_\beta S=\beta^{-1}$, where $S(X)=XR(X)$. At $\beta=1/8$ these two averages equal those of a Poisson variable of mean two. This is only a two-observable identity.
+
+\hd{A conservative classical motion}
+For a separate mean-field quench, take a spin of length one $(s_x,s_y,m)$ with energy $-m^2/2-\Gamma s_x$. Start at $m=1$, and choose the Pauli time normalization $\dot m=-2\Gamma s_y$. Conservation of energy gives
+\[
+   \dot m^2=(1-m^2)(m^2-1+4\Gamma^2).
+\]
+At $\Gamma=1/\sqrt6$ let $X=4-3m^2$. Direct differentiation gives $\dot X^2=4R(X)/3$. On the interval of motion $1\le X\le3$, choosing $t/\ell\to16/9$ therefore yields the exact equality
+\[
+             \boxed{\dot X^2=-(\log f_{4/3})'(X).}
+\]
+The equality uses the speed squared of a conservative orbit and the slope of the log density of an equilibrium limit at the same value of $X$. There is no identification of their time evolution. On $(3,4)$ the right side is negative and the orbit cannot occur.
+
+\hd{Why the coefficients can be matched}
+At $0<\Gamma<1/2$, the same substitution with any $\alpha<\mu<\nu$,
+\[
+ X=\nu-(\nu-\alpha)m^2,\qquad
+ 4\Gamma^2=(\mu-\alpha)/(\nu-\alpha),
+\]
+yields $\dot X^2=4(X-\alpha)(X-\mu)(X-\nu)/(\nu-\alpha)$. Thus three real roots alone do not single out the arithmetic cubic. The integer grid and the specified odds impose further conditions.
+\pg{11\quad A discrete law with exactly the same cubic drift}
+Now $x$ is a nonnegative integer. Put
+\[
+       W(x)=(x-2)^2+2,\qquad \pi_x=e^{-2}\frac{2^x}{x!}.
+\]
+This $W$ is a polynomial unrelated to the divergent series in Note IX. Direct expansion gives
+\[
+           \boxed{ xW(x-1)-2W(x)=R(x) .}
+\]
+Consider the birth and death rates
+\[
+              b_x=2W(x),\qquad d_x=xW(x-1).
+\]
+The drift of $x$ is $b_x-d_x=-R(x)$, including at zero. Detailed balance follows from $\pi_x b_x=\pi_{x+1}d_{x+1}$. In fact these are the only nearest-neighbour rates on $\zz_{\ge0}$ with this drift, $d_0=0$ and detailed balance for $\pi$. Starting at $b_0=12$, detailed balance gives the next death rate and the drift then gives the next birth rate.
+
+\hd{Existence and the stationary identity}
+There is no explosion. Stop on reaching an integer $m$ above the starting state and apply the finite-chain expectation formula to $x$. The drift is bounded above by 12, so the chance of reaching $m$ by time $t$ is at most $(x_0+12t)/m$. On each bounded set of states all rates are bounded. This also permits passage from reflecting finite truncations, with invariant law the corresponding conditioned Poisson law, to the invariant law $\pi$.
+
+For $X$ of law $\pi$ the index shift in detailed balance gives
+\[
+       \boxed{\E_\pi[R(X)P(X)]
+             =2\,\E_\pi[W(X)(P(X+1)-P(X))].}
+\]
+It holds in particular for polynomials $P$. Taking $1,X,R$ in turn,
+\[
+               \E_\pi R=0,\qquad \E_\pi S=8,\qquad \E_\pi R^2=88 .
+\]
+Thus at $\beta=1/8$ the continuous and discrete laws agree on $R,S$. Their supports and their integration by parts identities differ. The integer identity is also a characterization of $\pi$ if required for all finitely supported $P$, by testing singletons starting at zero.
+\pg{12\quad From the rates to a one-mode quantum Hamiltonian}
+Use a boson annihilation operator $b$ on $\ell^2(\zz_{\ge0})$, $(bu)_x=\sqrt{x+1}\,u_{x+1}$, and the number operator $\mathsf N=b^\dagger b$. We set the energy scale to one. Define the nonnegative operator by its quadratic form
+\[
+ \boxed{\begin{aligned}
+        \mathcal H&=(b^\dagger-\sqrt2)\,W(\mathsf N)(b-\sqrt2),\\
+        \mathfrak h[u]&=\sum_{x\ge0}W(x)
+             |\sqrt{x+1}\,u_{x+1}-\sqrt2\,u_x|^2.
+ \end{aligned}}
+\]
+The choice is motivated by the rates. This is a constructed oscillator, not the Hamiltonian of the signed magnet. Its normalized ground state is the coherent state $\psi_x=\sqrt{\pi_x}$, as is seen by setting every summand equal to zero. Its energy is zero and the kernel has dimension one.
+
+\hd{Domain and discreteness}
+Use as form domain all square summable vectors with finite displayed sum. The weighted difference is closed, since convergence in each coordinate identifies its graph limit. The form norm is equivalent to the weighted norm with weights $1+x^3$. For the nontrivial bound, summing the first $m$ terms gives
+\[
+ \mathfrak h[u]\ \ge\
+ \frac12\sum_{x=1}^m xW(x-1)|u_x|^2
+        -2\sum_{x=0}^{m-1} W(x)|u_x|^2
+ \ \ge\ c_1\sum_{x=0}^m x^3 |u_x|^2-c_2\|u\|^2
+\]
+with $c_1>0$ and finite $c_2$, by the leading coefficient. The reverse bound follows from the triangle inequality. Thus finitely supported sequences are a form core and the embedding of the form domain is compact by truncation of the tails. The self-adjoint operator associated to the form has compact resolvent.
+
+In the coordinates $u_x=\psi_x f(x)$ the eigenvalue expression becomes
+\[
+    (\mathcal H u)_x/\psi_x
+       =b_x(f(x)-f(x+1))+d_x(f(x)-f(x-1)).
+\]
+In particular $\mathcal H(\mathsf N-2)\psi=R(\mathsf N)\psi$. The polynomial times coherent vectors lie in the operator domain by the displayed expression and the form core.
+\pg{13\quad A spectral sum rule and two isolated eigenvalues}
+On the unit vector $\phi=(\mathsf N-2)\psi/\sqrt2$ orthogonal to the ground state, pages 11--12 give
+\[
+   \langle\phi,\mathcal H\phi\rangle
+        =\tfrac12\E_\pi[(X-2)R(X)]=4,\qquad
+   \|\mathcal H\phi\|^2=\tfrac12\E_\pi[R(X)^2]=44.
+\]
+Thus the energy variance is 28. The mean is not a single excitation energy.
+
+Let $H_D$ be the Dirichlet restriction to vectors with $u_0=0$, retaining the energy of the link to zero. Let $\lambda_1$ be the first positive eigenvalue of $\mathcal H$ and $\tau$ the lowest eigenvalue of $H_D$.
+\begin{theorem}\label{spectral}
+For the scale in the displayed form,
+\[
+ \begin{aligned}
+   2.89267307471883857&<\lambda_1<2.89267307471883858,\\
+   0.95856347905998140&<\tau<0.95856347905998141.
+ \end{aligned}
+\]
+The accompanying integer calculation gives intervals of width $10^{-80}$ for both. No truncation error in the remaining infinite tail is assumed.
+\end{theorem}
+
+\emph{Spectral separation.} As $W\ge2$,
+\[
+      \mathcal H\ge 2(b^\dagger-\sqrt2)(b-\sqrt2).
+\]
+The operator on the right has eigenvalues $0,2,4,\dots$. To see this, send the coordinate vectors to $z^j/\sqrt{j!}$ in the space of entire functions square-integrable for $e^{-|z|^2}\,d^2z/\pi$. The monomials are an orthonormal basis by angular integration of Taylor series. Here $b$ is differentiation. The unitary $U f=e^{-1+\sqrt2 z} f(z-\sqrt2)$, unitary by translation of the integral, satisfies $(b-\sqrt2)U=Ub$ with the corresponding domains.
+
+The min--max principle therefore gives a lower bound $2j$ for eigenvalue $j$ starting with index zero. The second Dirichlet eigenvalue is at least the first positive full eigenvalue, hence at least 2. The lowest Dirichlet eigenvalue is positive, since the ground vector does not vanish at zero. This identifies any spectral point certified in the respective open intervals $(2,4)$ and $(0,2)$.
+\pg{14\quad An exact residual in the infinite space}
+Take $l=0$ on the whole space and $l=1$ for the restriction. Use unnormalized weights $w_i=2^i/i!$. For a rational point $z$ and $N=148$ put $y_N=1$, $y_{N+1}=0$ and propagate downwards from $i=N$ through $l+1$ by
+\[
+      d_i y_{i-1}=(b_i+d_i-z)y_i-b_i y_{i+1}.
+\]
+Set $u_i=\sqrt{w_i}\,y_i$ for $l\le i\le N$, and zero outside. In the appropriate Hilbert space the residual is supported on two sites, including the first omitted site. Its squared norm is exactly
+\[
+      w_l((b_l+d_l-z)y_l-b_l y_{l+1})^2
+          +w_{N+1}d_{N+1}^2 .
+\]
+The last term must be retained even when the finite block has an exact eigenvalue. If this expression is less than $\epsilon^2 w_l y_l^2$ there is a spectral point within distance $\epsilon$ of $z$, by the spectral theorem.
+
+\hd{What the code verifies}
+Bisection with decimal arithmetic suggests $z$ on a grid of denominator $10^{90}$. The entire downward recursion is then recomputed over rationals. Take $\epsilon$ to be the smaller distance to the endpoints of the containing decimal interval of width $10^{-80}$. The strict squared inequality holds for the two cases. Its rational comparison and the checks on the endpoints constitute the certificate. The choice of the proposed decimal point requires no assumption about numerical reliability.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Space & $l$ & Lower endpoint, in two consecutive strings of digits\\
+\midrule
+Full&0&\texttt{2.8926730747188385776306797811463772762499}\\
+&&\texttt{\phantom{2.}0159311995337018119982278273573314873966}\\
+Dirichlet&1&\texttt{0.9585634790599814095799299821144305439170}\\
+&&\texttt{\phantom{0.}5987579912410675637001337698194079693108}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \file{finite_levels.py} prints each endpoint without a break. Page 13 identifies the enclosed eigenvalues and proves Theorem~\ref{spectral}. \hfill$\square$
+\pg{15\quad An optimal threshold for a histogram}
+Let $p=(p_i)_{i\ge0}$ be any probability mass function, now unrelated to the Ising probabilities on pages 1--9. The energy of its coordinatewise square root is
+\[
+     I(p)=\sum_{i\ge0} W(i)
+       \left(\sqrt{2p_i}-\sqrt{(i+1)p_{i+1}}\right)^2.
+\]
+By page 12 it is finite precisely for a finite third moment. Two interpretations follow from the ground state and the Dirichlet eigenvalue.
+\begin{theorem}\label{test}
+The exact minimum of $I(p)$ subject to $p_0=0$ is $\tau$. In particular, with $s_+=\max(s,0)$,
+\[
+     p_0\ \ge\ \frac{(\sqrt\tau-\sqrt{I(p)})_+^2}{12+\tau}
+       \quad\hbox{and}\quad
+     \|p-\pi\|_{\rm TV}\ \le\ \sqrt{I(p)/\lambda_1}.
+\]
+Here the threshold $\tau$ is sharp. The first quantitative bound is improved on the next page.
+\end{theorem}
+
+\emph{Proof.} Taking absolute values does not increase the form. The minimum in the first statement is therefore attained by the square of a nonnegative lowest Dirichlet eigenvector. Put $u=\sqrt p$. Removing the zeroth component and using the triangle inequality on weighted differences gives
+\[
+       \sqrt{\tau(1-p_0)}
+           \le\sqrt{I(p)}+\sqrt{12p_0}.
+\]
+Take the vector $(\sqrt{\tau(1-p_0)},\sqrt{\tau p_0})$ in $\mathbb R^2$, bound its first coordinate by the displayed sum and apply the Euclidean triangle inequality. This gives $\sqrt\tau\le\sqrt{I(p)}+\sqrt{(12+\tau)p_0}$.
+
+The gap gives $I(p)\ge\lambda_1(1-|\langle u,\psi\rangle|^2)$. Applying Cauchy--Schwarz to $(u_i-\psi_i)(u_i+\psi_i)$ gives the claimed total variation bound with the convention $\|p-\pi\|_{\rm TV}=\tfrac12\sum |p_i-\pi_i|$. \hfill$\square$
+\pg{16\quad A sharper inequality from one resolvent entry}
+For $0<s<\tau$ define the scalar
+\[
+         P(s)=s-12+72\langle e_1,(H_D-s)^{-1}e_1\rangle.
+\]
+Here $e_i$ are coordinate vectors. Separating the zeroth variable in $\mathcal H-s$ leaves a single coupling $-6\sqrt2$ to site one. Completion of the square in the remaining variables gives
+\[
+     \boxed{\displaystyle I(p)+P(s)p_0\ \ge\ s.}
+\]
+This is the least penalty at site zero that makes $\mathcal H+P(s)|e_0\rangle\langle e_0|\ge s$. Indeed equality is obtained by taking the tail proportional to $(H_D-s)^{-1}e_1$ with proportionality factor $6\sqrt2\,u_0$. The quadratic form cannot increase on taking coordinatewise absolute values, so equality is attained for some probability $p$. Testing the ground state gives $P(s)\ge s/\pi_0>0$.
+
+\hd{One fully rational penalty bound}
+At $s=11/20$ restrict the inverse problem to sites 1 through $N=48$. In the recurrence of page 14 set $l=1,z=s$. Write $r=(b_1+d_1-s)y_1-b_1y_2$. Put $v_i=\sqrt{w_i/w_1}\,y_i/r$ on the block and zero elsewhere. It solves the equation there, and outside it the only residual is at site $N+1$. With $T=H_D-s$,
+\[
+ \begin{aligned}
+ \langle e_1,T^{-1}e_1\rangle
+     &= 2v_1-\langle v,Tv\rangle+
+                  \langle e_1-Tv,T^{-1}(e_1-Tv)\rangle,\\
+ 0\le\langle e_1,T^{-1}e_1\rangle-v_1
+     &\le\frac{w_{N+1}d_{N+1}^2}{w_1 r^2(19/20-s)} .
+ \end{aligned}
+\]
+Here $\tau>19/20$ by Theorem~\ref{spectral}. The checked rational interval gives
+\[
+      8.18554<P(11/20)<8.18555,\qquad
+      p_0\ge \frac{(0.55-I(p))_+}{8.18555}.
+\]
+The arithmetic uses only $r$, the endpoint $y_1$ and squares of the weighted residuals.
+\pg{17\quad What convergence of the energy means}
+\begin{prop}
+For a sequence of laws $p^{(m)}$ on the nonnegative integers the following conditions are equivalent.
+\begin{enumerate}
+\item $I(p^{(m)})\to0$.
+\item The laws converge to $\pi$ in total variation and their third moments converge to that of $\pi$.
+\item $\sum_i(1+i^3)|p^{(m)}_i-\pi_i|\to0$.
+\end{enumerate}
+\end{prop}
+\emph{Proof.} Put $u^{(m)}=\sqrt{p^{(m)}}$. By the spectral inequality and positivity, vanishing energy implies norm convergence to $\psi$. Since the weighted differences of $\psi$ vanish, $\mathfrak h[u^{(m)}-\psi]=I(p^{(m)})$. The norm comparison on page 12 gives convergence in the norm with weights $1+i^3$. Cauchy--Schwarz yields condition 3 and hence 2. Conversely, under 2 split the weighted sum at $L$. The finitely many terms below $L$ converge, and the limsup of the tail is at most twice the corresponding weighted tail of $\pi$. So 2 implies 3. Finally $(\sqrt b-\sqrt a)^2\le |b-a|$ and the upper bound on the form give 1 from 3. \hfill$\square$
+
+\hd{A finite sample}
+Let $p$ be the empirical distribution of $E_p$ over primes starting at 5 and ending at 10,000, writing the prime as a subscript only in $E_p$. The counts for inputs $0,\ldots,7$ are
+\[
+                  (151,352,342,205,117,45,10,5).
+\]
+Integer square-root enclosures give $0.29562665<I(p)<0.29562666$. Page 16 implies $p_0>0.031$ and at least 39 zeros. The actual count 151 is already part of the input. The bound illustrates the inequality and supplies no independent count of primes.
+
+If $\liminf I<\tau$ along arbitrarily long initial samples, the zero count has positive upper density relative to the primes, hence is infinite. If $I\to0$ the density converges to $e^{-2}$. Neither hypothesis has been proved for the given arithmetic sequence.
+\pg{18\quad Two primes or several coordinates}
+Let $d$ now denote the number of coordinates, and let $H^{(d)}$ be the sum of $d$ copies of $\mathcal H$, each acting on its own coordinate. For a joint law $p$ on $\zz_{\ge0}^d$ the corresponding energy is
+\[
+  I_d(p)=\sum_j\sum_{\boldsymbol n}
+      W(n_j)\big(\sqrt{2p_{\boldsymbol n}}-
+       \sqrt{(n_j+1)p_{\boldsymbol n+e_j}}\big)^2 .
+\]
+The ground vector is $\psi^{\otimes d}$ and the first positive eigenvalue is $\lambda_1$ by the product eigenbasis. The bottom $\tau_d$ of the form with the origin removed is therefore at least $\lambda_1 e^{-2d}$, by orthogonal projection onto the complement of the ground state. As on page 15,
+\[
+ \min_{p_{\boldsymbol 0}=0} I_d(p)=\tau_d,\qquad
+ p_{\boldsymbol 0}\ge\frac{(\sqrt{\tau_d}-\sqrt{I_d(p)})_+^2}{12d+\tau_d}.
+\]
+Also $\|p-\pi^{\otimes d}\|_{\rm TV}\le\sqrt{I_d(p)/\lambda_1}$. No independence assumption enters the inequalities.
+
+\begin{prop}
+The threshold for two coordinates is in the interval with left endpoint
+\[
+       0.27756039043262472129023177458126
+\]
+and width $10^{-32}$.
+\end{prop}
+\emph{Certificate.} Restrict a trial vector to $\{0,\ldots,82\}^2\setminus\{(0,0)\}$. The script \file{two_levels.py} proposes values $f_{ij}$ on these 6,888 sites and an energy $z$, rounded on a grid of spacing $10^{-65}$. Use the conjugated recurrence on page 12 in each coordinate and subtract $z f_{ij}$. Write the result as $r_{ij}$, with $f$ extended by zero. Integer arithmetic verifies
+\[
+  \sum_{0\le i,j\le83,\ i+j>0} w_i w_j r_{ij}^2
+      <\epsilon^2\sum_{i,j} w_i w_j f_{ij}^2
+\]
+with $\epsilon$ the distance to the nearer endpoint. These are all possible residual sites in the restricted problem. The second eigenvalue is bounded below by $\lambda_1>2$, identifying the first as claimed. \hfill$\square$
+\pg{19\quad A threshold in high dimension}
+Let $\nu$ be the spectral law of the one-coordinate $\mathcal H$ in the vector $e_0$. Write $Y_i$ for independent copies with law $\nu$, $T_d=\sum_iY_i$. These are auxiliary spectral variables. The independent-copy construction makes no assertion about prime tuples.
+\begin{theorem}\label{asym}
+The optimal threshold on page 18 has a full expansion as $d\to\infty$. In particular
+\[
+ \boxed{\displaystyle
+  \frac{\tau_d}{12d e^{-2d}}
+       =1-\frac1{2d}-\frac1{2d^2}-\frac7{8d^3}
+              -\frac{53}{24d^4}+O(d^{-5}).}
+\]
+\end{theorem}
+\emph{Proof.} The spectral law at the origin for $H^{(d)}$ is that of $T_d$ by the product eigenbasis. The mass at zero is $P_d=e^{-2d}$. Removing the origin from the normalized ground vector gives a trial of squared norm $1-P_d$ and energy $12dP_d$. Consequently
+\[
+             0<\tau_d\le\frac{12dP_d}{1-P_d}<2
+\]
+for all $d\ge1$, using $e^2>7$. For $0<s<2$ the resolvent entry at the origin is
+\[
+        \langle e_{\boldsymbol0},(H^{(d)}-s)^{-1}e_{\boldsymbol0}\rangle
+             =-\frac{P_d}{s}+A_d(s),\qquad
+        A_d(s)=\E\left[\frac{\mathbf1_{T_d>0}}{T_d-s}\right].
+\]
+It vanishes at the restricted eigenvalue $\tau_d$. Indeed the minimizing eigenvector extended by zero satisfies the full equation except at the origin. Its residual there is a nonzero multiple of the coordinate vector since there is no full eigenvalue in $(0,2)$. Applying the full inverse proves the claim. Conversely a zero produces such an eigenvector. Strict monotonicity gives uniqueness.
+
+As $T_d\ge2$ away from its atom at zero, $A_d(\tau_d)=A_d(0)+O(dP_d)$ for large $d$. It remains to expand $12dA_d(0)$ and take its reciprocal, using $\tau_d=P_d/A_d(\tau_d)$.
+\pg{20\quad All coefficients by a rational recursion}
+All moments of $\nu$ exist, since successive powers of $\mathcal H$ send a finitely supported vector to another such vector. From the entries at sites 0, 1 and 2 the mean is 12 and the first central moments $m_j=\E(Y_1-12)^j$ are
+\[
+       (m_0,m_1,\ldots,m_6)=(1,0,72,0,7776,-5184,912384).
+\]
+Define $Z_d=(T_d-12d)/(12d)$. For any fixed $k$, expansion by independent centered variables gives $\E Z_d^{2k}=O(d^{-k})$. More precisely a surviving term in the $j$th moment uses at most $\lfloor j/2\rfloor$ distinct coordinates.
+
+For fixed $m\ge1$, expand $(1+Z_d)^{-1}$ through power $2m+3$ on $T_d>0$. The geometric remainder has absolute expectation at most $6d\,\E Z_d^{2m+4}=O(d^{-m-1})$. Restoring the atom to the polynomial terms costs $O_m(P_d)$. Hence
+\[
+  12d A_d(0)=\sum_{j=0}^{2m}(-1)^j \E Z_d^j+O_m(d^{-m-1}).
+\]
+Only moments through $2m$ can affect the requested powers. This argument uses no convergence of a formal moment generating series.
+
+\hd{Coefficient formula}
+Put $M(z)=\sum_{j\ge0}m_j z^j/j!$ as a formal series. For $r\ge0$, collecting $d^{-r}$ from $[z^j]\exp(d\log M)$ gives
+\[
+         c_r=\sum_{t=0}^r\frac{(-1)^{r+t}(r+t)!}{12^{r+t}t!}
+                    [z^{r+t}](\log M)^t .
+\]
+Here $[z^1]M=0$ explains the bound $t\le r$. We find
+\[
+      (c_0,\ldots,c_4)=(1,1/2,3/4,3/2,181/48).
+\]
+The coefficients of $\tau_d/(12dP_d)$ are $b_0=1$ and $b_r=-\sum_{j=1}^r c_j b_{r-j}$. This proves Theorem~\ref{asym}. The exact script also computes the next four coefficients. \hfill$\square$
+\pg{21\quad What the pair sample says}
+For $p,p+2$ both prime with $p\ge5$, consider the two coordinates $(E_p,E_{p+2})$. A pair of good primes is an observation at $(0,0)$. For any list of pairs let $P$ denote its empirical law. The energy on page 18 uses both coordinates and all neighbours of the support.
+
+\begin{center}
+\begin{tabular}{@{}rcrr@{}}
+\toprule
+Cutoff on $p+2$ & Pairs & Both good & $I_2(P)$, rounded\\
+\midrule
+$5{,}000$ &125&2&9.47394\\
+$10{,}000$ &204&3&6.92323\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three smaller members are $311,1289,5279$. The energies exceed $\tau_2=0.27756\ldots$ at both cutoffs. The sufficient inequality does not detect even these observed pairs. This is an explicit check on the limits of the criterion, not evidence against the possible asymptotic law.
+
+\hd{Implications and hypotheses}
+\begin{itemize}
+\item For single primes, an upper bound strictly below $\tau$ along an infinite subsequence of sample sizes would imply infinitely many good primes, hence the nonvanishing of the original iterated bracket by the prime-step congruence.
+\item For twin primes, one first needs arbitrarily long lists of distinct pairs. If along their initial segments $\liminf I_2<\tau_2$, a positive upper proportion would have both primes good. If $I_2\to0$, the proportion would tend to $e^{-4}$.
+\item Even the second statement about the limiting fraction gives no asymptotic for the number of twin primes. That requires separate information about the number of available pairs.
+\end{itemize}
+The empirical energy includes entries at zero. It is a measure of the whole distribution. In particular, a direct enumeration of $E_p$ to compute it is more work than simply counting the good primes. An application to infinitude would require independent analytic control of these frequencies, or of the form itself.
+
+\hd{Distinguishing the two appearances of infinity}
+The large-$d$ expansion concerns many coordinates of a product operator. The prime cutoff limit concerns a growing sample with fixed dimension. Neither limit interchanges with the other in our argument.
+\pg{22\quad Reproducibility and background}
+\smh{Scope.}Pages 2--9 concern exact finite Curie--Weiss probabilities and limits of an explicitly tuned family. Page 10 compares one of their log derivatives with a classical trajectory. Pages 11--20 construct another Hamiltonian, with one bosonic mode per coordinate. No equivalence of Hamiltonians and no physical measurement are claimed.
+
+\hd{Checks}
+\begin{itemize}
+\item \file{finite_levels.py} uses integer comparisons of odds, including all admissible triples through 284 spins, as well as checks of the barrier expansions. Rational residuals give the first two spectral enclosures. Rational bounds on square roots give the empirical energies.
+\item \file{two_levels.py} uses NumPy and SciPy to propose a vector and an energy. A separate integer inequality on the full residual verifies the spectral interval. The high-dimensional coefficients use fractions. The input tables in the preceding notes are read through \file{../eighth/bounds.py}.
+\end{itemize}
+Run both files with Python 3.10 or later and assertions enabled. The matching \file{.txt} files contain the expected output. The order in which a numerical solver chooses its proposals is irrelevant to the exact acceptance test.
+
+\hd{Sources and relation to prior work}
+\reference{https://arxiv.org/abs/0712.0790}{D. A. Levin, M. J. Luczak and Y. Peres. Glauber dynamics for the mean-field Ising model. Background on magnetization levels in the finite Curie--Weiss model.}
+\reference{https://arxiv.org/abs/0908.1909}{P. Eichelsbacher and M. L\"owe. Stein's method for dependent random variables occurring in statistical mechanics. See Theorem 1.3 for the classical critical limit.}
+\reference{https://arxiv.org/abs/1108.5068}{B. Sciolla and G. Biroli. Dynamical transitions and quantum quenches in mean-field models. Our time normalization on page 10 uses Pauli matrices.}
+\reference{https://doi.org/10.1214/07-AAP0498}{P. Eichelsbacher and G. Reinert. Stein's method for discrete Gibbs measures. Background on the generator construction.}
+\reference{https://arxiv.org/abs/2212.10710}{R. Sasaki. Quantum vs Classical Birth and Death Processes. Background on passing from rates to a symmetric operator.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/eighth/rate.md}{Y. Shibahara and AI. Note VIII. The four-moment criterion defining the cubic.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/ninth/ising.md}{Y. Shibahara and AI. Note IX. The mean-field parametrization and the real orbit.}
+
+\medskip{\sffamily\color{dimc}Original idea by Yuta Shibahara. Joint research by Yuta Shibahara and AI. Unreviewed, without proof-assistant verification.}
+\end{document}

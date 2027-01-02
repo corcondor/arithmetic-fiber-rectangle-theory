@@ -1,0 +1,15 @@
+linear sum and spacing recurrence, N = 2..38, three rational arguments
+all ordered intervals through N = 15, ODE obstruction and derivatives through N = 24
+absolute moments through degree ten, variance and static structure factor checked
+N  absolute third moment  absolute fourth moment  Var(sum X_i^2)
+2 48 384 80
+3 81/2 567/2 531/4
+4 1004/27 2192/9 4892/27
+5 10175/288 128125/576 43825/192
+9 708376257/21952000 582666099681/3073280000 634321429283/1536640000
+structure factor normalized per particle
+3 3.000000000 1.331360947 1.080000000 1.018991965 1.004661118
+9 9.000000000 1.871298033 1.110838319 1.021908562 1.005221262
+33 33.000000000 3.688599901 1.133792841 1.022285892 1.005286832
+129 129.000000000 10.804666078 1.189341835 1.022316389 1.005291763
+all rational pair-law checks passed

@@ -1,0 +1,20 @@
+fourth sums 9 -7
+row distance sum 24 negative rectangles 120
+sign + classical energy -38 degeneracy 20 ell 20
+packing 18 triangles 0-4-11 0-5-10 0-6-9 0-7-8 1-4-7 1-5-11 1-6-8 1-9-10 2-4-5 2-6-11 2-7-10 2-8-9 3-7-11 3-4-6 3-5-9 3-8-10 0-1-2 0-3-12
+sign - classical energy -38 degeneracy 20 ell 20
+packing 18 triangles 0-4-11 0-5-10 0-6-9 0-7-8 1-4-7 1-5-11 1-6-8 1-9-10 2-4-5 2-6-11 2-7-10 2-8-9 3-6-10 3-5-7 3-4-8 3-9-11 0-1-2 0-3-12
+length b_plus_table b_minus_table difference
+3 114 114 0
+4 944 944 0
+5 7260 7260 0
+6 50320 50272 48
+7 307584 307872 -288
+8 1624032 1624512 -480
+9 7216576 7218112 -1536
+10 25944192 25946880 -2688
+11 70731264 70728960 2304
+12 129772800 129747456 25344
+13 119778816 119732736 46080
+ratio of ninth-order gaps 48547267998125/46324644585351 1.0479792869
+all table comparisons passed

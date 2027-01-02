@@ -1,0 +1,3 @@
+adjoint, forward increments, transition, last large step 760
+nonzero restored terms 680
+three-variable identities and conditional sign tests 28224

@@ -1,0 +1,9 @@
+W, C and the projection checked as polynomial identities modulo 27.
+n 27 ordinary path evaluation modulo 27 9
+n 54 ordinary path evaluation modulo 27 18
+n 81 ordinary path evaluation modulo 27 9
+n 162 ordinary path evaluation modulo 27 18
+n 243 ordinary path evaluation modulo 27 9
+n 324 ordinary path evaluation modulo 27 9
+n 405 ordinary path evaluation modulo 27 0
+n 486 ordinary path evaluation modulo 27 18

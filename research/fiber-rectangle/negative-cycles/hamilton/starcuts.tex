@@ -1,0 +1,407 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Equal short counts and different long fractions}
+\newcommand{\longtitle}{What a list of short counts can miss}
+\hypersetup{pdftitle={Equal short counts and different long fractions},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ext}{\partial}
+\newcommand{\indep}{\alpha_{\rm ind}}
+\newcommand{\ok}{\mathcal P}
+\newcommand{\event}{\mathcal H}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\dd}{\bar d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widehat u}
+\newcommand{\af}{\alpha}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cyc}{\mathcal C}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+\intro{Two signings of complete graphs can agree exactly on any prescribed initial list of negative cycle counts while their negative Hamilton fractions stay apart. We locate the first differing length for disjoint negative stars. We also give a pair with equal counts of negative triangles and four-cycles attaining the largest asymptotic separation for these constraints.}
+
+\hd{1. What is held fixed}
+
+In $K_n$, choose a negative edge set $F$. A simple $k$-cycle is negative if it contains an odd number of edges of $F$. Write $b_k$ for the number of negative cycles, $N_k=\binom nk(k-1)!/2$ for the total and $\mu_k=1-2b_k/N_k$ for the mean sign. Cycles are counted without a start or orientation.
+
+For a list $v=(v_i)$ of positive integers with $\sum_i(v_i+1)\le n$, let $F(v)$ consist of vertex-disjoint stars with $v_i$ edges each. All other edges of $K_n$ are positive. Write $p_j(v)=\sum_i v_i^j$.
+\begin{theorem}\label{first}
+Let $v,w$ have the same total number of negative edges but different multisets of sizes. Let $d\ge2$ be the first index such that $p_d(v)\ne p_d(w)$ and put $q=\lceil d/2\rceil$, $r=\lfloor d/2\rfloor$. The first differing length is $k_*=d+q$. At that length the difference, first list minus second, equals
+\[
+ \boxed{\
+ b_{k_*}(v)-b_{k_*}(w)=
+   \frac{(-1)^{d+q}2^{d+q-r-2}((q-1)!)^2}{(q-r)!\,r!}
+                         (p_d(v)-p_d(w)).\
+ }
+\]
+\end{theorem}
+
+The count at the first difference is independent of how many further vertices are available. With the sizes kept fixed, adjoining vertices incident only with positive edges does not change that difference. To obtain a difference even in the limiting Hamilton fractions we will scale the star sizes with $n$.
+
+Sections 2--4 are finite counting arguments. Sections 5--12 use the long-cycle limits of \file{longcycles.pdf}. In particular none of the results here asserts equality at every length.
+
+\pg{2. Counting paths inside a cycle}{paths}
+
+For a labelled fixed edge set $L$ let $c_k(L)$ count the simple $k$-cycles containing it. Expanding the product of factors $1-2\ind_{\{e\in F\}}$ along a cycle gives
+\[
+          b_k=\sum_{\varnothing\ne L\subseteq F}
+                            (-1)^{|L|+1}2^{|L|-1}c_k(L).
+\]
+This is the usual negative cycle expansion, also used in earlier papers in this project. In a star forest, at most two edges per component can contribute. Let $q$ be the number of stars used at all and $r$ the number used twice. Then $|L|=q+r$, the number of its nonisolated vertices is $2q+r$ and $L$ consists of $q$ disjoint paths.
+
+For $2q+r\le k$, choose the other vertices, contract the paths, orient each path and arrange the resulting units on a circle. Divide by two for reversal. The result is
+\[
+       c_k(L)=2^{q-1}\binom{n-2q-r}{k-2q-r}(k-q-r-1)!.
+\]
+This also applies with one or two units after contraction. An oriented simple cycle has two distinct directions before contraction, and each chosen path has positive length. A single unit here requires $q=r=1,k=3$ and gives one triangle.
+
+Define
+\[
+ P_v(x,y)=\prod_i(1+v_i x+\tbinom{v_i}{2}y),\qquad
+ A_{q,r}(v)=[x^{q-r}y^r]P_v(x,y).
+\]
+Combining these two calculations yields the exact formula
+\begin{align*}
+ b_k(v)={}&\sum_{\substack{q\ge1,\ 0\le r\le q\\2q+r\le k}}
+       (-1)^{q+r+1}2^{2q+r-2}
+       \binom{n-2q-r}{k-2q-r}\\
+       &\hspace{32mm}{}\cdot(k-q-r-1)!\, A_{q,r}(v).
+\end{align*}
+Thus $q+r\le\lfloor 2k/3\rfloor$. The cost of a pair of incident negative edges is three vertices. This gives the factor $3/2$ in the first differing length.
+
+\pg{3. The first noncancelling coefficient}{gap}
+
+\begin{proof}[Proof of Theorem \ref{first}]
+Pad the lists with zeros to the larger length $l$. Equality of the first $l$ power sums determines the multisets by Newton's identities. Hence $d\le l$. Their common sum is at least $l$, so $n\ge2l$ and $k_*\le n$.
+
+Give $x$ weight 1 and $y$ weight 2 in the formal series of Section 2. In the logarithm of $P_v$ we have
+\[
+ [x^{q-r}y^r]\log P_v=
+ \frac{(-1)^{q-1}(q-1)!}{(q-r)!\,r!}
+        \sum_i v_i^{q-r}\binom{v_i}{2}^{r}.
+\]
+The polynomial under summation has zero constant term and leading term $2^{-r}v_i^{q+r}$. The logarithms therefore agree below weight $d$. At weight $d$ their difference is the displayed prefactor times $2^{-r}(p_d(v)-p_d(w))$. Since the two series $P$ have constant term 1, exponentiation preserves these first differences.
+
+Below $k_*$ all contributing terms of Section 2 have weight at most $\lfloor 2k/3\rfloor<d$. At $k=k_*$ the only term of weight $d$ has $q=\lceil d/2\rceil$ and $r=\lfloor d/2\rfloor$. In fact $q+r=d$, $q\ge r$ and $q+d\le k_*$. This term has $2q+r=k_*$, so the binomial coefficient involving $n$ is 1 and the factorial is $(q-1)!$. Multiplying by the logarithmic coefficient proves the formula.
+\end{proof}
+
+\smh{Example.} For $v=(3a,3a)$ and $w=(4a,a,a)$ the first two sums are $6a,18a^2$ and the third sums are $54a^3,66a^3$. The first differing count is
+\[
+                        b_5(v)-b_5(w)=48a^3 .
+\]
+The same proof applies at all orders admitting both forests. When $n=8a+1$ one side has two centers of limiting doubled negative degree $3/4$ and the other has a center at 1. By Section 16 of \file{longcycles.pdf} their Hamilton sign means tend to $1/256$ and zero, respectively.
+
+\pg{4. Arithmetic differences give arbitrarily long agreement}{prouhet}
+
+Fix $d\ge3$ and an integer $a\ge1$. For each $j=1,\ldots,d$ take $\binom dj$ copies of a star of size $aj$. Use the even $j$ on one side and the odd $j$ on the other, on the common order
+\[
+                         n=2^{d-1} d a+1 .
+\]
+Each list uses $2^{d-2}d a$ negative edges and at most $2^{d-1}$ centers, so it fits. For $l\ge1$ the power-sum difference is
+\[
+                  a^l\sum_{j=0}^d(-1)^j\binom dj j^l .
+\]
+The $d$th finite difference makes this zero for $l<d$ and $(-1)^d d!a^d$ for $l=d$. The omitted star of size zero has no effect. By Theorem \ref{first} the counts agree exactly through length $\lceil3d/2\rceil-1$ and differ at the next length.
+
+\smh{A difference that survives normalization.} For fixed $d$ let $a\to\infty$. In the notation of Section 16 of \file{longcycles.pdf}, the positive limiting center weights are $u_j=j/(2^{d-2}d)$ with the indicated multiplicities. Their sum is $\Lambda=1$ on each side, so the remaining parameter $\ell$ is zero. For Hamilton cycles the two limiting means are
+\[
+     M_{\rm even}=\prod_{j\ {\rm even}}(1-u_j)^{2\binom dj},
+       \qquad M_{\rm odd}=\prod_{j\ {\rm odd}}(1-u_j)^{2\binom dj}.
+\]
+These differ strictly. Put $q=1/(2^{d-2}d)$. Then
+\[
+    \log(M_{\rm even}/M_{\rm odd})=
+             2\sum_{j=0}^d(-1)^j\binom dj\log(1-qj).
+\]
+The $d$th derivative of $\log(1-qx)$ equals $-(d-1)!q^d/(1-qx)^d<0$ throughout $[0,d]$. Its forward difference is the integral of that derivative over sums of $d$ variables from the unit interval, so cannot vanish.
+
+For any prescribed fixed cutoff choose $d$ first and then let $a$ grow. The limiting difference is allowed to depend on the cutoff. This construction does not give a uniform positive separation as the prescribed cutoff tends to infinity.
+
+\pg{5. The sharp bound with two short counts fixed}{main}
+
+Put
+\[
+    \mathcal E(s)=\max_{h=0,1,2,\ldots}\{\ee^{-hs}-(1-s)^h\},
+        \qquad 0\le s\le1,
+\]
+taking the term at zero to be zero. The maximum exists by decay in $h$ for $s>0$.
+\begin{theorem}\label{sharp}
+Let $k\to\infty$, $k\le n$ and $k/n\to s$. Then
+\[
+ \lim_{n\to\infty}\max_{\substack{F,G\subseteq E(K_n)\\
+            b_3(F)=b_3(G),\ b_4(F)=b_4(G)}}
+       \left|\frac{b_k(F)-b_k(G)}{N_k}\right|
+          =\frac{\mathcal E(s)}2 .
+\]
+The same maximum limit holds if only $b_3$ is fixed in common. At $k=n$ the value is $1/(2\ee)$.
+\end{theorem}
+
+\smh{Upper bound.} Use Theorems 1--3 and Sections 9 and 17 of \file{longcycles.pdf}. After multiplying the mean signs by their common $\sigma^k$, $\sigma=\sgn(\mu_3)$ with ties positive, both are of the form
+\[
+        L_n\Phi_i+o(1),\qquad
+        L_n=\exp(-k(1-|\mu_3|)/3),\qquad 0\le\Phi_i\le1.
+\]
+The leading term $L_n$ is common when $b_3$ agrees. Each loss $L_n(1-\Phi_i)$ is nonnegative and has upper limit at most $\mathcal E(s)$. Indeed $\sigma^k\Tr(A_i^k)=L_n+o(1)$ by Sections 7--9 there. The difference of the losses is bounded by their larger value. Divide by two to pass from signs to negative fractions. This proof uses only $b_3$.
+
+If $s=0$ the bound is already sharp. For $s>0$ fix a positive integer $h$ attaining the maximum. Sections 6--10 will construct a pair with both counts equal at every sufficiently large order and limiting means $(1-s)^h$ and $\ee^{-hs}$. There is no parity restriction on $n$.
+
+\pg{6. Five statistics of the negative graph}{statistics}
+
+We use the graph of negative edges on its nonisolated vertices. Write $m$ for its edge count, $A$ for the number of unordered adjacent edge pairs, $T$ for triangles, $P$ for three-edge paths on four vertices and $C$ for four-cycles. The copies need not be induced. Count each edge set once. Set $U=P-2C$. In ambient order $n$ we have
+\begin{align*}
+ b_3 &= m(n-2)-2A+4T,\\
+ b_4 &= m[(n-2)(n-3)-2(m-1)]-2(n-5)A+4U,\\
+ b_4-(n-5)b_3&=2m(n-1-m)+4U-4(n-5)T .
+\end{align*}
+Indeed in Section 2's expansion a fixed edge has $(n-2)(n-3)$ completions to a four-cycle. An adjacent edge pair has $n-3$, a disjoint pair two. At three edges a path contributes one completion. At four edges only a four-cycle contributes. For triangles the counts are $n-2$, one for an adjacent pair and one for a triangle. Substitution gives all three identities.
+
+All the statistics $m,A,T,U$ add under disjoint union. The following are the values for the components used below. In the path notation the subscript counts vertices.
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+component &$m$&$A$&$T$&$U$\\
+\midrule
+$K_j$&$\binom j2$&$3\binom j3$&$\binom j3$&$6\binom j4$\\
+$K_{a,b}$&$ab$&$a\binom b2+b\binom a2$&0&$2\binom a2\binom b2$\\
+$P_4$&3&2&0&1\\
+$P_3$&2&1&0&0\\
+$P_2$&1&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In $K_j$ each four-set supplies twelve paths and three cycles. In $K_{a,b}$ a path requires two vertices of each part, and such a four-set supplies four paths and one cycle.
+
+\smh{Plan.} The last displayed identity allows us to fix $U-(n-5)T$ once the two edge totals are chosen. We can then alter $A$ with disjoint stars without changing $U$ or $T$. A matching fills any remaining edge budget.
+
+\pg{7. Two initial graphs and the rounding choice}{budgets}
+
+Fix $h\ge1$. Start with the following negative graphs, always using the same order $n$ and keeping components disjoint within each graph.
+\[
+    F_0=K_{h,\lfloor n/2\rfloor},\qquad
+    G_0=\lfloor n/(4h)\rfloor\text{ copies of }K_{h,h}.
+\]
+Use subscripts $F0,G0$ for their statistics. Both are triangle free. Let
+\[
+ \begin{split}
+ L&=2\left\lfloor\frac{A_{F0}-A_{G0}}{n-2}\right\rfloor-4,\\
+ D_0&=A_{F0}-A_{G0}-L(n-2)/2,\qquad
+     2(n-2)\le D_0<3(n-2),\\
+ m_F&=m_{F0}+2\lfloor n^{3/4}\rfloor,\qquad m_G=m_F-L .
+ \end{split}
+\]
+In particular $L$ is even. We have
+\[
+     L=hn/4+O_h(1),\quad
+     m_G-m_{G0}=2\lfloor n^{3/4}\rfloor+O_h(1).
+\]
+These follow directly from $A_{F0}=hn^2/8+O_h(n)$, $A_{G0}=O_h(n)$ and the corresponding edge counts. The extra edge budgets are positive for large $n$.
+
+On the $F$ side add only cliques and matching edges. Let $T$ be the total number of added triangles and $U_F^+$ the added $U$. On the $G$ side use only triangle-free components, adding $A_G^+$ and $U_G^+$. By Section 6 equality of the two short counts is equivalent to
+\begin{align*}
+ A_G^+&=D_0+T,\\
+ (n-5)T-U_F^+ +U_G^+&=B,\qquad
+ B=\tfrac L2(n-1-m_F-m_G)+U_{F0}-U_{G0}.
+\end{align*}
+Indeed the cliques add $3T$ adjacent pairs. The second equality is the difference of the last identity in Section 6 divided by four. The integer $B$ satisfies
+\[
+ B=\left[\tfrac h8(1-3h/4)+\tfrac{h(h-1)}8\right]n^2+o_h(n^2)
+              =\tfrac{h^2}{32}n^2+o_h(n^2).
+\]
+The leading contribution to $U_{F0}$ is $h(h-1)n^2/8$, while $U_{G0}=O_h(n)$.
+
+\pg{8. Filling the larger integer with cliques}{cliques}
+
+A clique of order $j$ contributes the following integer to $(n-5)T-U_F^+$:
+\[
+           f_n(j)=(n-5)\binom j3-6\binom j4
+                =\binom j3\,\frac{2n-1-3j}{2}.
+\]
+For large $n$ it increases on $3\le j\le\lfloor\sqrt n\rfloor$, since
+\[
+         f_n(j+1)-f_n(j)=\binom j2(n-1-2j)>0.
+\]
+In particular $f_n(3)=n-5$ and $f_n(\lfloor\sqrt n\rfloor)>B$ for every sufficiently large $n$ at fixed $h$.
+
+Start with remainder $B$. While the remainder $b$ is at least $n-5$, take the largest $j$ in this range with $f_n(j)\le b$, insert a disjoint $K_j$ on the $F$ side and subtract $f_n(j)$. The final remainder satisfies
+\[
+            0\le b_*<n-5.
+\]
+It will be supplied by $U_G^+$.
+
+\smh{Size of the construction.} The ratios $f_n(j+1)/f_n(j)$ are at most 4 for $j\ge3$ on this range. Thus each step takes at least a quarter of the remainder. Also $f_n(j)\ge c_1 n j^3$ for an absolute constant $c_1>0$ for all large $n$ on the range. The clique costs $O((b/n)^{2/3})$ edges at this step. Summing a geometric series shows that the total clique cost is
+\[
+                   O((B/n)^{2/3})=O_h(n^{2/3}).
+\]
+Likewise $T=O_h(n)$, since $f_n(j)$ is at least $(n/2)\binom j3$. This uses less than the edge budget $2\lfloor n^{3/4}\rfloor$ for large $n$. Add disjoint edges to reach exactly $m_F$.
+
+The remaining vertices suffice because the starting graph uses $h+\lfloor n/2\rfloor$ vertices and the added edges, even if all disjoint, use only $O(n^{3/4})$ more vertices.
+
+\pg{9. The smaller remainder and the adjacent pairs}{remain}
+
+On the $G$ side fill $U_G^+=b_*$ first. A balanced complete bipartite graph $K_{j,j}$ contributes $u(j)=2\binom j2^2$. While the remaining amount $b$ is at least 2 take the largest $j\ge2$ for which $u(j)\le b$. Use $K_{j,j}$ and subtract $u(j)$. A remaining unit can be filled by $P_4$.
+
+The ratio $u(j+1)/u(j)\le9$ and $u(j)$ has order $j^4$. The cost in edges at each step is $O(b^{1/2})$ and the sum is $O(n^{1/2})$ by geometric decrease. The number of adjacent pairs consumed is at most $2b_*$. Indeed in $K_{j,j}$ the ratio of $A$ to $U$ is $2/(j-1)$, and in $P_4$ it is 2. Our choice of $L$ guaranteed
+\[
+                   2b_*<2(n-2)\le D_0\le D_0+T .
+\]
+
+Fill the remaining adjacent pairs using disjoint stars. For a positive integer remainder $a$ choose the largest $j$ with $\binom j2\le a$. Use a star of $j$ edges, subtract $\binom j2$ and repeat. The value at $j=2$ is 1, and successive values have ratio at most 3. The total edge cost is $O(\sqrt{D_0+T})=O_h(\sqrt n)$. These stars add no triangles, no three-edge paths and no four-cycles. Add isolated edges to reach $m_G$. The initial components on this side use at most $n/2$ vertices, and both the edge and vertex budgets now hold for large $n$.
+
+This proves exact feasibility of the two equations in Section 7 for every sufficiently large integer $n$. No limit or rounding error enters the actual cycle counts.
+
+\smh{Why reserve $2(n-2)$ pairs?} In an earlier calculation we took $L$ larger by four and used $\lfloor n^{3/4}\rfloor$ instead of twice that many additional edges. This gave the right orders of magnitude, but the supply of adjacent pairs could be smaller than the number already spent on the $U$ remainder. Lowering $L$ by four covers this cost deterministically. The larger edge budget also covers the finite orders tested in Section 13.
+
+\pg{10. Reading the long fractions of the two graphs}{limits}
+
+The main component $K_{h,\lfloor n/2\rfloor}$ of $F$ has $h$ centers. Switch these $h$ vertices simultaneously. Their negative edges then run to the vertices outside the initial component, so each center has negative degree $n-h-\lfloor n/2\rfloor\le(n-1)/2$. The added components avoid the centers, hence are unchanged. A switching does not change any cycle sign.
+
+Use the doubled negative degrees $u_i=2d_i^-/(n-1)$ and normalized negative edge total $\Lambda=2m/(n-1)$ from \file{longcycles.pdf}, here evaluated on the switched graph. Since the added components have only $o(n)$ edges, on the $F$ side
+\[
+      \Lambda\to h,\qquad u_i\to1\ \text{at the }h\text{ centers},
+             \qquad\max_{\text{other }i}u_i\to0 .
+\]
+On the $G$ side the initial components are of bounded degree and the added components again have $o(n)$ edges. Thus
+\[
+              \Lambda\to h/2,\qquad \max_i u_i\to0.
+\]
+Both raw arrays satisfy the assumptions used in Sections 13--16 of \file{longcycles.pdf} without further minimization.
+
+\begin{proof}[Completion of Theorem \ref{sharp}]
+For $k/n\to s>0$, formula (2) there gives
+\[
+        \mu_k(F)\to(1-s)^h,\qquad \mu_k(G)\to\ee^{-hs}.
+\]
+The first side has zero remaining mass after its $h$ centers. On the other side all mass is diffuse. Choosing the maximizing $h$ in Section 5 gives the lower bound for every sequence of orders and lengths with this ratio. The upper bound was already proved there.
+\end{proof}
+
+The case with $b_4$ alone needs a parity qualification. For even $k$ the same sharp limit follows by using $D=2b_4/N_4$ in the upper bound. For odd $k$, global negation can exchange the all-positive and all-negative signings, which share $b_4=0$ and have negative fractions 0 and 1. The common triangle count in Theorem \ref{sharp} fixes the leading sign.
+
+\pg{11. A smaller explicit family for Hamilton cycles}{small}
+
+There is a simpler construction for the extremum at $s=1$. Choose any $j\ge6$ congruent to 6 modulo 8. Write
+\[
+  B=\binom j2,\quad T=\binom j3,\quad u=(3j-2)/8,\quad
+  n=32T+8B+4-4u,\quad a=n/2,\quad m=n/4+B,
+\]
+\[
+                       l=3T/2-uB+\binom u2 .
+\]
+Here $T$ is even and $n$ is divisible by four. All the following components are disjoint within their side.
+\begin{itemize}
+\item In $F$ use a star of $a$ edges and a clique $K_j$.
+\item In $G$ use $l$ copies of $P_4$, $T-2l$ copies of $P_3$ and $m-2T+l$ copies of $P_2$.
+\end{itemize}
+In fact $0<l<3T/8$. Divide the expression for $l$ by $T$ to obtain
+\[
+ \frac lT=\frac{3(j-6)}{8(j-2)}+\frac{\binom u2}{T}.
+\]
+The second term is positive and smaller than $3/(2(j-2))$ since $u(u-1)<B$. Also $m>2T$, $2m\le n$ and $a+1+j\le n$ by substitution. This verifies feasibility.
+
+The $G$ side has statistics $(m,A,T_G,U)=(m,T,0,l)$. The $F$ side has $(a+B,\binom a2+3T,T,6\binom j4)$. The edge-count difference is $n/4$ and $2\binom a2=n(n-2)/4$. Thus $b_3$ agrees, and equality of $b_4$ reduces by Section 6 to
+\[
+         l=\tfrac n8(n/4-1-2B)-(n-5)T+6\binom j4 ,
+\]
+which is exactly the chosen $l$ after inserting $n$.
+
+Switch the center if needed. The clique uses $O(j^2)=o(n)$ edges. The limiting Hamilton means are 0 and $\ee^{-1}$ as in Section 10. At $j=6$ one gets $n=756$ and $(b_3,b_4)=(153776,115710588)$ on both sides. The second side uses one $P_4$, eighteen $P_3$ and 165 isolated edges.
+
+\pg{12. A small example and two rectangle-only checks}{worked}
+
+For a smaller pair with $b_3,b_4$ equal, take $n=8r+4$, $r\ge1$. In the first list use a star of $4r+2$ edges and $r$ single edges disjoint from the star and one another. In the second use a matching of size $3r+1$. Both fit. The difference in edge count is $2r+1$ and the difference in adjacent pair counts is $\binom{4r+2}{2}$. Since
+\[
+      (n-2)(2r+1)=2\binom{4r+2}{2},
+\]
+the triangle counts agree. The two edge counts sum to $n-1$ and both graphs have $T=U=0$, so the last identity in Section 6 also gives equal four-cycle counts.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $b_3$ & $b_4$ & $b_n/N_n$ first & $b_n/N_n$ second\\
+\midrule
+12&40&336&.533333333&.404040404\\
+20&126&2058&.517371861&.397096814\\
+28&260&6320&.511882406&.394410423\\
+68&1650&106050&.504623667&.390772485\\
+132&6370&817026&.502339869&.389618480\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fractions are rounded from integer counts by \file{starcuts.py}. The limiting values are $1/2$ and $(1-\ee^{-3/2})/2$. The first center has limiting doubled negative degree one, while the matching on the other side has normalized mass $3/4$.
+
+\smh{If only $b_4$ is required.} Here are two paths to the same extreme gap with the same triangle majority. Use a single star in the first graph.
+\begin{itemize}
+\item At $n=16r+3$, $r\ge5$, use $8r+1$ star edges against a cycle of length $r$ and a matching of size $3r+1$.
+\item At $n=32r+6$, $r\ge2$, use $16r+2$ star edges against a cycle of length $3r$, $r$ stars of size three, one star of size two and a matching of size $2r$.
+\end{itemize}
+Use disjoint components. The second graphs have $(m,A,U)=(4r+1,r,r)$ and $(8r+2,6r+1,3r)$, respectively. Section 6 gives equality of $b_4$ in each pair, and the Hamilton sign means tend to zero and $\ee^{-1}$.
+
+\pg{13. Reproduction and scope}{check}
+
+Run \file{python -B starcuts.py} with Python 3.10 or newer. Only the standard library is needed. Compare with \file{starcuts.txt}.
+\begin{itemize}
+\item For every star-size partition that fits orders three through nine, count simple cycles directly and compare the coefficients of Section 2. For all labelled negative subgraphs on four through six vertices, compare Section 6 against direct parity counts.
+\item Check Theorem \ref{first} on 125,596 pairs of different star-size partitions of equal sum fitting orders four through 22. For the finite difference construction check $d=3,\ldots,10$ at three scale factors. For the example of Section 3 check all scales from one to twenty.
+\item For the general construction check the exact component, edge, vertex and count equations at 1,440 combinations. Use $h=1,\ldots,10$, $n=2^e+j$ with $e=20,24,32,40,64,96$ and $0\le j<4h+2$. Counts are manipulated as integers. No graph on $2^{96}$ individual vertices is stored.
+\item On the same inputs the original schedule in Section 9 fails the clique cost in 42 cases and the adjacent-pair cost in one. The script retains these expected failures as a regression check of the reason for the change. The revised construction passes all 1,440 cases.
+\item Check 500 orders of Section 11, 500 pairs from the first construction of Section 12 and the two additional series of orders there. Only the first table on page 12 requires rounding of exact fractions.
+\end{itemize}
+
+\smh{Dependencies.} The finite expansion is related to Section 3.1 of the following dimension paper. The limit and the sharp trace comparison are proved in the companion \file{longcycles.pdf}. The count at the first differing length here is exact.
+\reference{https://arxiv.org/abs/1706.09041}{A. Schaefer and T. Zaslavsky, The Dimension of the Negative Cycle Vectors of Signed Graphs.}
+
+\smh{Credit.} Yuta Shibahara proposed the local triangle histogram, the orthogonality and standard basis arguments, and exploring arithmetic, quantum perturbations and Conjecture 6.1. The additional constructions, proofs, writing and checks here were developed with AI assistance. See \file{../ORIGINS.md}. The manuscript is a discussion draft without peer review or formal verification.
+\end{document}

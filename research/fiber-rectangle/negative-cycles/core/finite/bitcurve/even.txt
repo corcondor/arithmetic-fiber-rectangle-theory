@@ -1,0 +1,21 @@
+2*slope mod 2^64 5517067709505216015
+last scale 8192 reference words 16368 truncated hits at 2b-2 0
+excess over b+2 and frequency [(0, 8115), (1, 4129), (2, 2090), (3, 1035), (4, 499), (5, 243), (6, 146), (7, 55), (8, 28), (9, 14), (10, 8), (11, 5), (12, 1)]
+largest excess 12
+at 4064 branch 3 valuation 4078
+max reference valuation 8197
+sharper 15 2216 44985977 33
+sharper 15 3176 57079907 33
+sharper 16 4712 242357251 36
+sharper 18 7592 1707462263 39
+sharper 17 8616 1022454473 37
+sharper 22 8744 35503146543 47
+sharper 19 12968 6644225127 42
+sharper 18 13352 3105065073 39
+sharper 18 14632 3812914945 41
+sharper 21 18600 21657944697 45
+sharper 18 21352 3088825203 39
+bound 16384 two signs, total tests 8372220 surviving tests 4476
+higher jets 11 max v(w)-b 37 max v(w)-2b 5
+scales through 26 [(11, 2), (12, 2), (13, 5), (14, 6), (15, 18), (16, 38), (17, 57), (18, 118), (19, 69), (20, 35), (21, 22), (22, 12), (23, 6), (24, 3), (25, 2)]
+number of later scales needing treatment 3188

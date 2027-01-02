@@ -1,0 +1,12 @@
+order 1 recovered L(1) 1 from two columns
+order 2 recovered L(1) -36 from two columns
+order 3 recovered L(1) 1728 from two columns
+order 5 recovered L(1) 35500032 from two columns
+order 6 recovered L(1) 4090576896 from two columns
+p 5 r 3 b 0 delta_1 0
+p 7 r 1 b 0 delta_1 0
+p 7 r 2 b 3 delta_1 5
+p 7 r 3 b 3 delta_1 4
+p 7 r 4 b 5 delta_1 3
+p 7 r 5 b 3 delta_1 6
+p 11 r 6 b 0 delta_1 0

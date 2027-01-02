@@ -1,0 +1,24 @@
+path integral 3 raw signings 8
+path integral 4 raw signings 64
+path integral 5 raw signings 1024
+path integral 6 raw signings 32768
+apex endpoints 3 checks 16
+apex endpoints 4 checks 176
+apex endpoints 5 checks 2336
+two-center path terms [((1, 1, 1), 2), ((1, 2, 1), 1), ((2, 2, 1), 2), ((2, 2, 2), 2), ((2, 3, 1), 4), ((2, 4, 0), 1), ((3, 3, 2), 6), ((3, 4, 1), 6), ((4, 4, 2), 6)]
+n 4 pair 4 negated star 4 difference 0
+n 6 pair 112 negated star 104 difference -8
+n 8 pair 4284 negated star 4136 difference -148
+n 10 pair 288064 negated star 285024 difference -3040
+n 12 pair 30531700 negated star 30507724 difference -23976
+n 14 pair 4655855664 negated star 4671824968 difference 15969304
+n 16 pair 962815180012 negated star 967991282768 difference 5176102756
+n 18 pair 258995626273024 negated star 260621416993920 difference 1625790720896
+n 20 pair 87836266685988324 negated star 88420915974800148 difference 584649288811824
+all losses 6 chord,split,outside,smaller star 4 4 8 4
+all losses 8 chord,split,outside,smaller star 56 88 108 88
+all losses 10 chord,split,outside,smaller star 2828 3708 4240 3708
+all losses 12 chord,split,outside,smaller star 222496 266992 296660 266992
+all losses 14 chord,split,outside,smaller star 25631252 29369140 32039064 29369140
+all losses 16 chord,split,outside,smaller star 4111679624 4581585864 4934015548 4581585864
+all losses 18 chord,split,outside,smaller star 879664485916 962133031468 1026275233568 962133031468

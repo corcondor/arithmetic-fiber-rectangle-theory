@@ -1,0 +1,12 @@
+b = 5 : linear coefficients e_2..e_9 = [18, -96, 0, 0, 0, 0, 0, 0]  formula agrees: True  zero exactly for r >= b-1: True
+b = 7 : linear coefficients e_2..e_9 = [108, -2496, 43200, -414720, 0, 0, 0, 0]  formula agrees: True  zero exactly for r >= b-1: True
+b = 9 : linear coefficients e_2..e_9 = [486, -31392, 1555200, -58475520, 1524096000, -20901888000, 0, 0]  formula agrees: True  zero exactly for r >= b-1: True
+even weight, h=4 : vertices 12  same characteristic polynomial: True
+    (x - 7)*(x - 3)**3*(x - 1)*(x + 1)**3*(x + 3)**3*(x + 5)
+dual {0,11110}, h=5 : vertices 21  same characteristic polynomial: True
+    (x - 15)*(x + 1)**10*(x**2 - 17)**4*(x**2 + 5*x - 12)
+even weight, h=6 : vertices 38  same characteristic polynomial: True
+    (x - 31)*(x - 3)*(x + 1)**25*(x + 9)*(x**2 - 33)**5
+Krawtchouk average equals (-1)^(d/2) C(h/2,d/2)/C(h,d) for h = 4,6,8,10, all d: True
+f_t = -8 f f_xxx + 4 f_x f_xx (ours): Euler derivative of d/dt f^(-1/3) = (144*f(x)*Derivative(f(x), x)*Derivative(f(x), (x, 2)) - 112*Derivative(f(x), x)**3)/(81*f(x)**(10/3))
+f_t = -9 f f_xxx + 3 f_x f_xx (b = -a/3): Euler derivative of d/dt f^(-1/3) = 0

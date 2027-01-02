@@ -1,0 +1,128 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>クロネッカーデルタと負三角形の度数表</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#193043);font:14px/1.6 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+:root{--a:var(--chart-1,#00796e);--b:var(--chart-2,#4164be);--t:var(--foreground,#193043);--s:var(--secondary,#e9f0f3);--l:var(--border,#cad7dd);--r:var(--radius,10px)}
+nav,.picks{display:flex;gap:5px;flex-wrap:wrap}
+button{border:1px solid var(--l);border-radius:var(--r);font:inherit;cursor:pointer;color:inherit;padding:6px 13px;background:transparent;line-height:1.46}
+button[aria-pressed=true]{background:var(--s);color:inherit;border-color:var(--a);font-weight:600}
+button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+nav{margin-bottom:12px;border-bottom:1px solid var(--l);gap:18px}nav button{border:none;border-bottom:3px solid transparent;border-radius:0;padding:5px 0}
+nav button[aria-pressed=true]{background:transparent;border-bottom-color:var(--a)}
+p{margin:8px 0}.formula{font-size:18px;font-weight:580;line-height:1.5}.math{font-family:Cambria,Georgia,serif}
+.columns{display:grid;grid-template-columns:30% 30% 40%;align-items:center;gap:0;text-align:center;margin:8px 0}
+.small{font-size:12px;opacity:.8}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+svg{display:block;width:100%;height:124px}svg text{font-family:var(--font-sans,system-ui,sans-serif)}
+.result{border-radius:var(--r);padding:16px;background:var(--s)}
+.output{font-family:var(--font-mono,monospace);font-size:30px;font-weight:700;line-height:1.42}
+.gauge{height:14px;overflow:hidden;display:flex;border-radius:4px;background:var(--s);margin:5px 0}
+.plus{background:var(--a)}.minus{background:var(--b)}
+.spread{display:flex;justify-content:space-between;gap:5px;font-size:13px}
+.dot{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:5px}
+.hint{padding-top:8px;border-top:1px solid var(--l);margin-top:11px;min-height:53px}
+.hrow{display:grid;grid-template-columns:86px 1fr 43px;gap:8px;align-items:center;margin:5px 0;padding:2px 0}
+.hrow span:nth-child(2){border-radius:3px;background:var(--s)}
+.hrow b{display:block;height:14px;border-radius:3px;background:var(--a);min-width:1.5px}
+.hrow strong{text-align:right}.tags{margin:10px 0;font-weight:550}#lc button{padding:5px 9px}
+@media(max-width:465px){body{font-size:13px}nav{gap:12px}.output{font-size:24px}svg{height:100px}.formula{font-size:16px}button{padding:6px 10px}.columns{grid-template-columns:30% 30% 40%}.small{font-size:11px}#lc button{padding:5px 8px}.result{padding:16px 4px}.pair{gap:9px}.hint{min-height:64px}}
+.tops{align-items:center;flex-wrap:wrap;margin:12px 0}.tops button{padding:4px 12px}
+.boxname{display:flex;justify-content:space-between;gap:4px;align-items:center}
+.boxname strong{font-size:17px}.pairsvg{height:154px;width:100%;margin:5px 0}.srnum{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}.srnum span{text-align:center;padding:2px 0;background:var(--s);font-size:13px;border-radius:3px}
+#twographs{gap:24px}.pinfo{font-size:12px;opacity:.84;margin:7px 0}
+#tn:before{content:'t = ';font-family:Cambria,Georgia,serif;font-size:17px;align-self:center;margin-right:3px}
+@media(max-width:502px){.tops button{padding:4px 7px}#twographs{gap:10px}.pairsvg{height:auto}.boxname strong{font-size:14px}.boxname b{font-size:12px}.srnum span{font-size:11px}.pinfo{font-size:11px}.tops{gap:7px;align-items:center}.tops button#flip{font-size:11px}nav{gap:12px}}
+</style>
+<nav><button id="d0" aria-pressed="true">クロネッカーデルタ</button><button id="d1" aria-pressed="false">負三角形の度数表 h(t)</button></nav>
+<section id="v0">
+<div>χ は閉路上の辺の符号を掛けた値です。4頂点の完全グラフの6辺に正負を割り当て、全64通りを平均します。</div>
+<p class="formula math">E[χ<sub>C</sub> χ<sub>D</sub>] = δ<sub>C,D</sub></p>
+<div id="which" class="picks"><button>同じ三角形</button><button>別の三角形</button><button>四角形</button></div>
+<div class="columns">
+<div><div class="small">固定した C</div><svg id="left" viewBox="0 0 132 127" role="img" aria-label="閉路C"></svg></div>
+<div><div class="small">選んだ D</div><svg id="right" viewBox="0 0 132 127" role="img" aria-label="閉路D"></svg></div>
+<div class="result" aria-live="polite"><div class="small">符号の積の平均</div><div class="output" id="mean"></div><div id="fraction" class="small"></div></div></div>
+<div class="spread"><span><i class="dot plus"></i>積が +1 になる <strong id="pn"></strong> 通り</span><span><i class="dot minus"></i>積が −1 になる <strong id="mn"></strong> 通り</span></div>
+<div class="gauge"><div class="plus" id="pos"></div><div class="minus" id="neg"></div></div>
+<p id="why" class="hint"></p>
+<p class="small" id="take"></p>
+</section>
+<section hidden id="v1">
+<div>同じ負閉路数を持つ2例で、負三角形がどの頂点に集まるかを比べます。<b>h(t)</b> は、負三角形にちょうど <i>t</i> 回入る頂点の個数です。</div>
+<div class="spread tops"><div id="tn" class="picks"></div><button id="flip" aria-pressed="false">頂点0で切替</button></div>
+<div class="pair" id="twographs" aria-live="polite"></div>
+<div id="pairfact" class="pinfo"></div>
+<p class="hint" id="pairexplain"></p><p class="small" id="rowfact"></p>
+</section>
+<script>
+const get=id=>document.getElementById(id),next=(id,s)=>{get(id).textContent=s};
+const sides=[[0,1],[1,2],[2,3],[3,0],[0,2],[1,3]],nm="ABCD",xy=[[25,22],[107,22],[107,104],[25,104]];
+const tri=[19,41,28,38],quad=[15,53,58],chars=[tri,quad],cc=tri[0],ds=[cc,tri[1],quad[0]];
+function sign(x,t){let s=1;for(let u=x&t;u;u&=u-1)s=-s;return s}
+function pick(el,i){Array.from(get(el).children).forEach((a,j)=>a.setAttribute("aria-pressed",String(j===i)))}
+function display(id,m,col){
+ let h="";
+ for(let on of [false,true])sides.forEach(([a,b],i)=>{if(Boolean(m&(1<<i))!==on)return;
+ h+='<line x1="'+xy[a][0]+'" y1="'+xy[a][1]+'" x2="'+xy[b][0]+'" y2="'+xy[b][1]+'" stroke="'+(on?col:'var(--l)')+'" stroke-width="'+(on?4.5:1.3)+'" stroke-linecap="round"/>'});
+ xy.forEach(([x,y],i)=>{h+='<circle cx="'+x+'" cy="'+y+'" r="4.6" fill="var(--t)"/><text x="'+(x<60?10:122)+'" y="'+(y+4)+'" text-anchor="middle" font-size="13" fill="var(--t)">'+nm[i]+'</text>'});get(id).innerHTML=h;
+}
+function choose(i){
+ let D=ds[i],p=0,t=[0,0];for(let x=0;x<64;x++){
+  const w=sign(cc,x);if(w*sign(D,x)>0)p++;
+  chars.forEach((list,h)=>{t[h]-=2*w*list.filter(c=>sign(c,x)<0).length})
+ }
+ let m=64-p;
+ pick('which',i);display('left',cc,'var(--a)');display('right',D,'var(--b)');
+ next('pn',p);next('mn',m);get('pos').style.width=p/64*100+'%';get('neg').style.width=m/64*100+'%';
+ next('mean',(p-m)/64);next('fraction','('+p+' − '+m+') ÷ 64');
+ let e=sides.find((s,j)=>(cc^D)&(1<<j));
+ next('why',e?'辺 '+nm[e[0]]+nm[e[1]]+' は片方の閉路だけに入ります。この辺の符号を反転すると、積が +1 の配置と −1 の配置が一対一で対応します。':'二つの閉路が同じなので、どの辺の符号も二乗されます。64通り全てで積は +1 です。');
+ next('take','C を長さ3の三角形に固定したので、−2 E[χC (b₃, b₄)] = ('+t[0]/64+', '+t[1]/64+')。長さ3の座標だけが残ります。');
+}
+const edgeKey=(i,j)=>String(Math.min(i,j))+String(Math.max(i,j));
+const sets=['04 14 05 25 16 26 36','04 14 05 25 16 26 46'].map(s=>s.split(' '));
+function counts(E,flip){
+ const neg=(a,b)=>E.includes(edgeKey(a,b))!==(flip&&(a===0||b===0));
+ let deg=Array(8).fill(0),b=Array(9).fill(0),d=[];
+ for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)if(neg(i,j))d.push([i,j]);
+ function walk(P,x,g,mask){
+   let k=P.length;
+   if(k>2&&P[1]<x&&(g!==neg(x,P[0]))){
+    b[k]++;if(k===3)P.forEach(i=>deg[i]++);
+   }
+   for(let a=P[0]+1;a<8;a++)if(!(mask&(1<<a))){
+    P.push(a);walk(P,a,g!==neg(x,a),mask|(1<<a));P.pop();
+   }
+ }
+ for(let i=0;i<6;i++)walk([i],i,false,1<<i);
+ return {deg,b:b.slice(3),edges:d}
+}
+const s8=[false,true].map(f=>sets.map(s=>counts(s,f)));
+let currT=7,toggle=false;
+function starview(i,Z){
+ let col=i?'var(--b)':'var(--a)',name=i?'B':'A';
+ const p=Array.from({length:8},(_,j)=>[129+96*Math.sin(Math.PI*j/4),82-64*Math.cos(Math.PI*j/4)]);
+ let ns=Z.deg.map((v,k)=>v===currT?k:-1).filter(k=>k>=0);
+ let s='<div class="boxname"><b>符号付け '+name+'</b><strong style="color:'+col+'">h('+currT+') = '+ns.length+'</strong></div>';
+ s+='<svg class="pairsvg" role="img" aria-label="負の辺、該当する頂点 '+(ns.length?ns.join('、'):'なし')+'" viewBox="0 0 258 164">';
+ Z.edges.forEach(([u,v])=>s+='<line x1="'+p[u][0]+'" y1="'+p[u][1]+'" x2="'+p[v][0]+'" y2="'+p[v][1]+'" stroke="var(--muted-foreground,#8298a5)" stroke-width="1.75"/>');
+ p.forEach(([x,y],j)=>{
+ const hit=ns.includes(j);s+='<g><title>頂点'+j+' は負三角形に '+Z.deg[j]+' 回入ります</title><circle cx="'+x+'" cy="'+y+'" r="13" stroke="'+(hit?col:'var(--l)')+'" stroke-width="'+(hit?3:1.8)+'" fill="'+(hit?col:'var(--background,#fff)')+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="14" font-weight="600" fill="'+(hit?'var(--background,#fff)':'var(--t)')+'">'+j+'</text></g>';
+ });
+ s+='</svg><div class="srnum">'+Z.deg.map(x=>'<span style="'+(x===currT?'background:'+col+';color:var(--background,#fff);font-weight:bold;':'')+'">'+x+'</span>').join('')+'</div>';
+ return '<div>'+s+'</div>'
+}
+get('tn').innerHTML=[7,8,9,10,11,12].map(v=>'<button aria-label="負三角形に'+v+'回入る頂点を選択">'+v+'</button>').join('');
+function pairsShow(){
+ const z=s8[+toggle];pick('tn',currT-7);
+ get('twographs').innerHTML=z.map((g,i)=>starview(i,g)).join('');
+ get('flip').setAttribute('aria-pressed',String(toggle));next('flip',toggle?'切替を戻す':'頂点0で切替');
+ next('pairfact','線は負の辺。下の数は左から頂点0〜7が負三角形に入る回数です。');
+ let t=z.map(a=>a.deg.filter(x=>x===currT).length);
+ next('pairexplain',(t[0]===t[1]?'どちらも '+t[0]+' 頂点です。7回を選ぶと差が見えます。':'ちょうど '+currT+' 回入る頂点は A で '+t[0]+' 個、B で '+t[1]+' 個です。')+' 頂点を切り替えても、三角形の符号と h(t) は変わりません。');
+ next('rowfact',z[0].b.join()===z[1].b.join()?'共通の負閉路数　(b₃, …, b₈) = ('+z[0].b.join(', ')+')':'照合エラー');
+}
+get('flip').onclick=()=>{toggle=!toggle;pairsShow()};Array.from(get('tn').children).forEach((a,j)=>a.onclick=()=>{currT=j+7;pairsShow()});
+function tab(i){for(let j of [0,1]){get('v'+j).hidden=i!==j;get('d'+j).setAttribute('aria-pressed',String(i===j))}}
+Array.from(get('which').children).forEach((b,i)=>b.onclick=()=>choose(i));
+get('d0').onclick=()=>tab(0);get('d1').onclick=()=>tab(1);
+choose(1);pairsShow();
+</script></html>

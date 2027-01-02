@@ -1,0 +1,13 @@
+dual {0, 11110}: h = 5, |C| = 16, d = 4, dual words of weight d pairing oddly with v: 1
+  negative cycles of C   , lengths 3..6: [410, 6560, 99372, 1428768]
+  negative cycles of C+v , lengths 3..6: [410, 6560, 99372, 1428672]
+  difference: [0, 0, 0, 96]  predicted at length 6: 96
+even-weight code (parity family): h = 4, |C| = 8, d = 4, dual words of weight d pairing oddly with v: 1
+  negative cycles of C   , lengths 3..6: [92, 696, 4608, 27568]
+  negative cycles of C+v , lengths 3..6: [92, 696, 4608, 27520]
+  difference: [0, 0, 0, 48]  predicted at length 6: 48
+extended Hamming [8,4,4]: h = 8, |C| = 16, d = 4, dual words of weight d pairing oddly with v: 7
+  negative cycles of C   , lengths 3..6: [792, 13664, 234528, 3859520]
+  negative cycles of C+v , lengths 3..6: [792, 13664, 234528, 3858848]
+  difference: [0, 0, 0, 672]  predicted at length 6: 672
+OK

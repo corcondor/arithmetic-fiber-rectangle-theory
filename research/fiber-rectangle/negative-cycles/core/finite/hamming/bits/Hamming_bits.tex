@@ -1,0 +1,490 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\setmainfont{Noto Serif CJK JP}[Scale=.95]
+\setsansfont{Noto Sans CJK JP}[Scale=.94]
+\setmonofont{DejaVu Sans Mono}[Scale=.85]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .45pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={ハミング距離と反復 Lie 括弧の相殺を決めるビット},pdfauthor={柴原勇太の研究に基づくAI共同研究ノート}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily ハミング距離と反復 Lie 括弧}
+\fancyhead[R]{\small\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太（corcondor）　／　AI 共同研究ノート　　2027年1月2日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}\linespread{1.33}\raggedbottom
+\newcommand{\pg}[2]{\clearpage\markboth{#1}{}\pdfbookmark[1]{#1}{pg\thepage}{\sffamily\bfseries\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\st}[1]{{\sffamily\bfseries #1}}
+\newcommand{\old}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/c6a10b2533f4e575843639129f10b94582a05744/research/fiber-rectangle/negative-cycles/core/finite/#1}{\underline{#2}}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tb}{\widetilde\beta}
+\newcommand{\dn}{\old{hamming/dyadic.md}{二進解析の既稿}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bit}{\operatorname{bit}}
+\newcommand{\hm}{\mathcal H}
+\newcommand{\X}{\mathsf X}
+\newcommand{\Y}{\mathsf Y}
+\newcommand{\ra}{\varrho}
+\newcommand{\dd}{\Delta}
+\newcommand{\bx}{\mathbin{\&}}
+\newcommand{\norma}{\mathcal A}
+\newcommand{\subt}[1]{\par{\small #1}\par}
+\begin{document}
+\pg{01　問題と主結果}{ハミング距離と反復 Lie 括弧の相殺を決めるビット}
+{\sffamily 柴原勇太（corcondor）　研究主導・問題設定・情報理論による着想}\\
+{\small ChatGPT　定理の導出、証明案、検算プログラム、作図・執筆　\hfill 研究稿　2027年1月2日}
+\par\smallskip\hrule\smallskip
+\st{要旨}\quad 符号付きグラフから生じる整数評価 $L_m$ に対し、二進の最低桁に寄与する項の位置と、その桁が整数加算後に残る条件を決定する。奇数・偶数を一つの式で扱う。最初の候補は高々二項で、二項が並ぶときは次の桁の判定も得られる。さらにハミング重みも最低付値を取る二項の位置も保ったまま、隣接する上位二桁を入れ替えるだけで、和の付値の差を任意の正整数にできる。
+\par\smallskip\hrule
+\sect{1　相関の検出から桁の検出へ}
+行スピン $s$ と列 $T_j$ の成分を $\pm1$ とする。電荷を $h-2d_H(s,T_j)$ と読むことから、柴原は低次の観測に現れない相関を情報理論で調べる方針を提案した。列の相関が量子トンネル分裂の有限サイズ補正に及ぼす効果を、指定したモチーフ版多重ゼータ値の成分に射影した後にも、検出できるかが問題である。
+\[
+ G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5,\qquad
+ c_m=\frac{L_{G_m}}{4^{m-1}(m-1)!},\qquad h_m=\frac{mL_{G_m}}{8^{m-1}} .
+\]
+以下 $L_m=L_{G_m}$。$v=\nu_2$ は $v(0)=+\infty$ とする。$s(n)$ は二進桁和。全次数非消滅予想は $L_m\ne0$ が全ての $m\ge1$ に対して成立するという主張である。
+
+\sect{二つの深さの比較}
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{cclclc}
+\toprule
+$m$ & 二進表示 & 最低付値を取る $k$ & $s(m)$ & 加算の結果 & $v(h_m)$\\
+\midrule
+33 & $0100001$ & $1$ &2 & 一項が残る & $-1$\\
+65 & $1000001$ & $1,33,65$ &2 & 三項の和が残る & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+この違いを生むのは上位の1を移した位置である。第3節で判定を定式化し、第8節で任意に高い桁に拡張する。第9節では二項が同じ位置にある場合にも相殺の長さを指定できることを証明する。特に第13頁の式 (9) は、下から最初に異なるビットの位置を和の付値に直接変換する。
+
+\st{適用範囲}\quad 最初の判定に失敗した場合、さらに何桁消えるかは一般には決まらない。全次数非消滅、全ての符号反転点の位置、物理的なトンネル経路の同定は未解決である。
+\pg{02　ハミング距離}{2　ハミング距離を二度使う}
+\sect{列の符号が持つ情報}
+二つの符号表で任意の一行を除いた列の多重集合が一致するとする。列型 $T$ の本数差を $a(T)$ と書く。どの座標でも $a(T)+a(T^{(i)})=0$。ここで $T^{(i)}$ は第 $i$ 成分を反転した列である。よって $a(T)=k\prod_i T_i$。このとき
+\[
+ \sum_T a(T)z^{d_H(s,T)}
+ = k\prod_i\left(\sum_{T_i=\pm1}T_i z^{[s_i\ne T_i]}\right)
+ = k\Big(\prod_i s_i\Big)(1-z)^h .
+\]
+全行に依存する差だけが残る。たとえば $h=14$ では距離の13次以下の多項式を平均しても二表の差は見えない。14次モーメントには $k\ne0$ なら必ず差が出る。
+
+\old{hamming/README.md}{負三角形の既稿}の設定では、行対を辺とする観測の積は各行の次数の偶奇を読む。最小の検出集合は全頂点が奇数次数の森である。$h=4m+2$ のとき辺数 $2m+1$ から $4m+1$ までを実現できる。同じ標準模型の指定された射影には共通の因子 $L_m$ が残る。
+
+\sect{整数の桁が持つ情報}
+二進語 $X,Y$ は左を0で埋め、同じ有限長で読む。$Y$ の1の位置だけを自由にした集合を $\mathcal C(Y)=\{Z:\supp Z\subseteq\supp Y\}$ と置く。$X$ の1のうち $Y$ にないものを消せば最近点 $X\bx Y$ になる。従って
+\[
+ \boxed{\ \min_{Z\in\mathcal C(Y)}d_H(X,Z)
+ =s(X)-s(X\bx Y)=\frac{d_H(X,Y)+s(X)-s(Y)}2 .\ }                 \tag{1}
+\]
+\begin{center}
+\begin{tikzpicture}[x=.89cm,y=.59cm,font=\small]
+\foreach \i/\a/\b/\c in {0/1/1/1,1/0/1/0,2/1/0/0,3/1/1/1,4/0/0/0,5/1/0/0}{
+ \foreach \v/\j in {\a/2,\b/1,\c/0}{
+ \draw[gray] (\i-.47,\j-.46) rectangle (\i+.47,\j+.46);
+ \node at (\i,\j) {$\v$};}}
+\foreach \i in {2,5} {\draw[very thick] (\i-.43,.58) rectangle (\i+.43,2.42);}
+\foreach \lab/\j in {X/2,Y/1,{X\bx Y}/0}{\node[anchor=east] at (-.65,\j) {$\lab$};}
+\node[anchor=west] at (6,2) {$d_H(X,Y)=3$};
+\node[anchor=west] at (6,1) {$s(X)-s(Y)=1$};
+\node[anchor=west] at (6,0) {$d_H(X,\mathcal C(Y))=2$};
+\end{tikzpicture}
+\end{center}
+\subt{図1　太枠は $X$ だけが1である位置。同じ不一致でも $Y$ だけが1の位置は検出条件を妨げない。}
+
+最初の距離は物理模型の電荷を測り、二度目の距離は深さから作った二進語の包含を測る。二つの語の具体形は双対微分方程式が決める。
+\pg{03　全正整数に対する定理}{3　判定に必要なビット}
+$D=x\partial_x$ と置く。$W=x+W^2W'-2xW(WW')'$, $f=(W\partial_x)^3 W$ とする。$P=D+2\partial_x(W^3\partial_xD)$ の左固有行を $\beta_{m,k}$ とし、$\beta_{m,m}=1$ と規格化する。補遺『Hurwitz 係数と反復括弧の二進相殺』第2頁より
+\[
+ h_m=\sum_{k=1}^m H_{m,k},\quad H_{m,k}=\frac{m!}{2^{m-1}}\beta_{m,k}[x^k]f,\qquad
+ v(H_{m,k})=s(k)-s(m)+v(\beta_{m,k}).
+\]
+\sect{下位桁と上位桁の分離}
+$b=v(m)$, $q=v(m+1)$ とする。補遺第3頁の留数を $R(m)$ と書く。全 $m$ で $R(m)\equiv20\bmod32$、$\lambda=2m^2(m+1)R(m)$ である。
+\[
+ \ell=2b+q+3=v(\lambda),\quad J=2^\ell,\quad
+ m=Jt+\ra,\quad 0<\ra<J,\quad u=\lambda/J,\qquad
+ \varepsilon=[\ra>J/2].
+\]
+$u$ は二進の奇数である。$\varepsilon$ は $m$ の第 $\ell-1$ ビットである。$\ra=J/2$ は $b<\ell-1$ に反する。$X=\lfloor t/2\rfloor$ のビット長と1の大きい方を $d$ とし、
+\[
+ \eta=t-(u+1)/2,\quad Y_*=\eta\bmod2^d,\qquad
+ \dd=d_H(X,\mathcal C(Y_*))
+\]
+と定める。負の二進整数も下位 $d$ 桁のみを読む。$R(m)$ は法 $2^{d+3}$ で足りる。
+
+\sect{定理1　最低桁の候補と加算後の判定}
+全ての $m\ge1$ で各項の付値は $-s(t)$ 以上。その値を取る添字の集合は
+\[
+ \{k:v(H_{m,k})=-s(t)\}=
+ \begin{cases}
+ \varnothing &\dd>0,\\
+ \{\ra\}&\dd=0,\ \varepsilon=0,\\
+ \{\ra-J/2,\ra\}&\dd=0,\ \varepsilon=1.
+ \end{cases}                                                    \tag{2}
+\]
+さらに
+\[
+ \boxed{\begin{gathered}
+ v(h_m)\ge -s(t)+\varepsilon,\\
+ v(h_m)=-s(t)+\varepsilon
+ \quad\Longleftrightarrow\quad
+ \dd=0\ \text{かつ}\ \varepsilon\,\bit_0(\eta)=0 .
+ \end{gathered}}                                                \tag{3}
+\]
+等号なら $v(L_m)=3(m-1)-b-s(t)+\varepsilon$。$\dd>0$ では (2) の桁に一項もない。実際の最小値はさらに上で、三項以上が並ぶ場合もある。
+
+\pg{04　双対行の証明}{4　なぜ候補は二項までか}
+\st{共通の偶奇判定。} $B=\binom{u-1-t}{t}\bmod2$ と置く。Lucas の定理を二進の上段に連続延長すると、$B=1$ は $t\bx(u-1-2t)=0$ と同値である。$u-1-2t=2(-1-\eta)$ であり、$-1-\eta$ は $\eta$ の各ビットを反転したものだから
+\[
+ B=1\quad\Longleftrightarrow\quad X\bx Y_*=X
+ \quad\Longleftrightarrow\quad \dd=0.
+\]
+したがって補遺の $B$ と $D_*$ は常に一致する。奇数なら $\ra=r2^q-1$、$r=1,3,5,7$ である。補遺第4、5頁が (2)、(3) を与える。以下、偶数を扱う。
+
+\sect{偶数のときの双対行}
+$K=W^3/x^2$, $Y=1-z$, $x=z(1-z)$ と置く。$C^{(k)}+2(D+1)KDC^{(k)}=x^k$ とする。\dn{} 第2節の初期値を $x^k$ に替えると、補遺の $V,I,a$ を用いて
+\[
+ \beta_{m,k}=[x^m]C^{(k)}(1+2^{b+1}Q)Y^\lambda,\qquad
+ 1+2^{b+1}Q=(1-2m(m+1)V)\exp(aI).
+\]
+ここで $a=2m^2(m+1)$。$C^{(k)}$ で $x^j$ から $x^p$ ($p>j$) に移ると係数の付値は $1+v(j)+v(p+1)+v(K_{p-j})$ だけ増える。補遺第2頁の $U^3$ の分割べき係数は偶数なので $v(K_d)\ge s(d+2)-2$。また $s(p+1)\le s(j-1)+s(p-j+2)$ より、増加量は $1+s(p)-s(j)$ 以上。従って初項以外は少なくとも一桁高くなる。
+
+\sect{因子 $Y^\lambda$ からの寄与}
+$j+n=m$ とする。$J\mid n$ なら $s(j)\ge s(\ra)$ で、等号は $j=\ra$ のみ。その係数は法2で $[x^t]Y^u=B$。$h=v(n)<\ell$ なら反転式より
+\[
+ [x^n]Y^\lambda=(-1)^n\frac{\lambda}{n}\binom{\lambda-1-n}{n-1},
+ \qquad v([x^n]Y^\lambda)\ge\ell-h\ge s(\ra)-s(j).
+\]
+最後の不等式は $j,\ra$ の下位 $h$ 桁が一致するためである。等号には $\ra$ の第 $h$ 桁から第 $\ell-1$ 桁までが全て1で、$j=\ra\bmod2^h$ が必要。このとき $n\bmod J=J-2^h$。二項係数が奇数になるには $(n-1)\bx n=0$ が下位 $\ell$ 桁で必要なので $h=\ell-1$。残る $j=\ra-J/2$ の偶奇は補遺第4頁の $[x^{2t+1}]Y^{2u}/2\equiv B$ に等しい。補正 $Q$ を次頁で処理する。
+\pg{05　偶数の証明}{5　補正項と繰り上がり}
+\st{双対行の補正。} $r=m/2^b$, $M=m+1$, $F_0=r^2M(2I)$ とする。$aI=2^{2b}F_0$ なので、$v(n!)\le n-1$ を用いて
+\[
+ Q\equiv-rMV+2^{b-1}F_0+2^{3b-2}F_0^2-2^{2b}rMVF_0\pmod8.
+\]
+$j\ge1$ に対し $s(j)+v([x^{m-j}]2^{b+1}QY^\lambda)>s(\ra)$ を示す。$s(\ra)\le b+3$ なので $Q$ は法4で十分。補遺第6頁の方法で $H\bmod64$ から $2I\bmod8$ を取り、$V\bmod8$ と上式に代入すると
+\[
+ Q\equiv d_0+d_1Y^{-1}+d_2Y^{-2}\pmod4,\qquad
+ (d_0,d_1,d_2)=
+ \begin{cases}(3,3,2)&m\equiv2\bmod8,\\(3,1,0)&m\equiv6\bmod8.\end{cases}
+\]
+右の数表は $b=1$ の場合だけを示す。$d_0$ の項は前頁で十分。$Y^\lambda$ の第 $i$ 係数は法4で $i\equiv0,J/2\bmod J$ のみ考えればよく、付値は $\delta=[i\equiv J/2\bmod J]$ 以上。$p=m-j-i\ge0$ とする。$d_o\not\equiv0\bmod4$ となる $o=1,2$ に限れば $\ra+o<J$。このとき $[x^p]Y^{-o}$ は第 $p+o-1$ Catalan 数なので付値は $s(p+o)-1$。従って
+\[
+ s(p+o)+s(j)+\delta\ge s((\ra+o-i)\bmod J)+\delta\ge s(\ra+o).
+\]
+$o=1$ または $b\ge2$ なら右辺は $s(\ra)+1$。$b=1,o=2$ で $d_2\ne0$ なら右辺は $s(\ra)$ だが $v(d_2)=1$。これで全ての場合に所要の狭義不等式が成立し、(2) が従う。
+
+\sect{加算後の桁}
+$T=2m-1-Ju$, $l=m-1$, $e=s(\ra)-1+\varepsilon$ とする。次頁で示す
+\[
+ c_m\equiv C_0=\binom Tl\pmod{2^{e+1}}                             \tag{4}
+\]
+を用いる。$l$ と $m-Ju$ を足すと下位 $\ell$ 桁は $(\ra-1)+\ra$。第 $b$ 桁までは繰り上がらず、それより上では $\ra$ の1の位置でちょうど繰り上がる。次の桁では $t$ と $t-u$ の偶奇が異なるので、入る繰り上がり $\varepsilon$ がそのまま出る。計 $e$ 回である。
+
+残りの $T,l$ の上位部分は $\eta+\varepsilon,X$。引き算で追加の借りがない条件は、$\varepsilon=1$ なら $\eta$ が偶数で、かついずれの場合にも $X\bx Y_*=X$ となること。Kummer の公式と $v(h_m)=v(c_m)+1-s(m)$ で (3) を得る。\hfill$\square$
+
+\pg{06　二項係数近似}{6　判定桁を超える誤差の証明}
+補遺第6頁の $\norma(z)=\sum a_jz^j$ と $E=\sum E_jY^j=2^{b+1}\norma Q$ により
+\[
+ c_m-C_0=\sum_{j=1}^l a_j\binom{T-j}{l-j}+\sum_{j\in\Z} E_j\binom{T-j}{l}.     \tag{5}
+\]
+$Y$ の正負両方のべきを含める。$e\le b+3$ であり、$E/2^{b+1}$ は法8で十分である。
+
+\sect{大きい $b$ では乗数を使う}
+$b\ge6$。第1和で $j\ge2^b$ なら $v(a_j)\ge j/5>b+4$。$1\le j<2^b$ なら $C_0$ への乗数 $\prod_{i=1}^j(m-i)/(2m-Ju-i)$ は単数である。$v(a_j)\ge1$ より十分。
+
+第2和で $\norma Q\bmod8$ の台は $|j|\le7$。実際、前頁の式は $b\ge4$ で $Q\equiv-rMV\bmod8$ となる。$\norma(1-Y)\equiv5+4(Y+Y^2+Y^3)$ で、$V$ の台は法8で $[-4,2]$ に入る。$1\le j<2^b$ のとき、$C_0$ に対する乗数は順に
+\[
+ \binom{T-j}l:\ \prod_{i=0}^{j-1}\frac{m-Ju-i}{T-i},\qquad
+ \binom{T+j}l:\ \prod_{i=1}^{j}\frac{T+i}{m-Ju+i}.
+\]
+付値は $b-v(j),\,b+1-v(j)$。分母はいずれも非零で、$C_0=0$ でも乗法式は成り立つ。$j=0$ の乗数は1。従って両和の全項の付値は $e$ を超える。
+
+\sect{残る $b$ は有限個の剰余に帰着する}
+$1\le b\le5$ では $e\le8$。$a_j\bmod512$ と $\norma Q\bmod8$ を使う。各 $\ra$ および $t$ の偶奇に対し、$T\equiv2\ra-1-J$, $l\equiv \ra-1+J(t\bmod2)$ を法 $2J$ で用いる。
+\[
+ B_n(A,k)=\sum_{i=1}^{n}[A\bmod2^i<k\bmod2^i].
+\]
+各非零係数について $v(a_j)+B_{\ell+1}(T-j,l-j)>e$ ($j\ge1$) と
+$b+1+v([Y^j]\norma Q)+B_{\ell+1}(T-j,l)>e$ を確認する。$l<j$ の第1和は省ける。
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+$b$ & 1&2&3&4&5&計\\\midrule
+$(\ra,t\bmod2)$ の組&16&32&64&128&256&496\\\bottomrule
+\end{tabular}
+\end{center}
+有限環での全演算と上の不等式を \texttt{even.py} に示した。上位桁をどのように選んでも、既に下位で起きた借りの回数は減らない。従って (4) が従う。\hfill$\square$
+\pg{07　連続する1のブロック}{7　偶数で一桁先まで必要になる領域}
+\st{定理2。} $b=v(m)\ge1$, $D_0=2^{2b+2}=J/2$ とする。$0<m<2J$ の全域で $L_m\ne0$。正確な $v(h_m)$ を表に示す。列の境界では $v(m)=b$ は起こらない。
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{c|cccc}
+\toprule
+$b$ & $(0,D_0)$ & $(D_0,J)$ & $(J,J+D_0)$ & $(J+D_0,2J)$\\\midrule
+$1$&0&1&$-1$&$2,2,1,2$\\
+$2$&0&$3,3,7,6,3,3,4,4$&$-1$&0\\
+$\ge3$&0&2&$-1$&0\\\bottomrule
+\end{tabular}
+\end{center}
+\subt{表1　複数の値は $m$ の昇順。第2列の例外は $m=68,76,\ldots,124$、第4列は $m=50,54,58,62$。}
+
+\st{証明。} $t=0,1$ では $X=0$。$u\equiv5(m+1)\bmod8$ より、(3) で決まらないのは第2列の $b\ge2$ と第4列の $b=1$。表の二組の有限例は \texttt{rows\_and\_signs.py} の有理数演算で確認できる。
+
+$D_0<m<J,\ b\ge3$ では $u\equiv5\bmod8$。$C_0$ と $\binom{2m-1}{m-1}$ の積表示で分子 $i=m+1,\ldots,2m-1$ を $i-Ju$ に替えると、付値が変わるのは $i=J$ だけである。増分は $v(1-u)=2$。従って
+\[
+ v(C_0)=s(m)-1+2=:e'\le b+4 .
+\]
+(5) の両和の付値が $e'$ を超えることを示す。$b\ge6$ なら第1和には前頁の議論がそのまま使える。第2和で $\norma Q\equiv-rM\norma V\bmod16$、台は $[-4,9]$ に入る。よって同じ乗数の式でよい。
+
+$b=3,4,5$ なら $e'\le9$。$\norma\bmod1024$ および
+\[
+ \norma Q\equiv\norma(-rMV+2^{b-1}F_0)\pmod{16}
+\]
+を使い、$T\equiv2m-1-5J\bmod8J$ として前頁の $B_{\ell+1},e$ を $B_{\ell+3},e'$ に替える。全 $16+32+64=112$ 組で両方の不等式が成立する（\texttt{boundary.py}）。従って $v(h_m)=2$。\hfill$\square$
+
+\st{系。} $m=(2^c-1)2^b$ で $b\ge1,\ 1\le c\le b+4$ なら非零。$c\le b+2$ では対角項が単独で残り、$c=b+3,b+4$ では最低の二項が並ぶ。$b=0$ なら任意の $c\ge1$ について定理1に $t=0,\ra=2^c-1$ を使えばよい。
+
+\pg{08　上位ビットの自由度}{8　無限に高い桁が判定を変える}
+$\ra$ と $J$ を固定し、$m=\ra+Jt$ の $t$ を下位から読む。$b,q,\varepsilon$ は変わらない。(3) で等号が成立する語を「合格」と呼ぶ。判定は
+\[
+ \varepsilon\eta_0=0,\qquad t_{i+1}\le\eta_i(t)\quad(i\ge0)             \tag{6}
+\]
+である。添字は第0桁を一の位とする。$\eta$ の上位桁は必要なだけ読む。
+
+\st{定理3。} 各固定剰余で、任意に長い共通の下位桁を持ち、ハミング重みが等しく距離が2の二つの深さを選び、一方で (3) を等号、他方で狭義不等号にできる。また $0\le t<2^n$ に含まれる合格数 $N(n)$ は、次に与える $n_0,e_*$ を用いると
+\[
+ 2^{\lfloor(n-n_0)/(e_*+1)\rfloor}\le N(n)\le F_{n+2}\qquad(n\ge n_0).
+\]
+$F_1=F_2=1$ の Fibonacci 数である。従って各固定剰余で合格者は無限に存在する一方、相対密度は0である。
+
+\sect{下位から読める理由}
+$F(m)=m^2(m+1)R(m)$ と書く。補遺の $G$ の反復で一段ごとに差に2が掛かるので、$R$ は整係数多項式の係数ごとの一様二進極限である。よって Taylor 係数は整であり、$R(m+4)-R(m)\equiv4R'(m)\bmod16$ から $4\mid R'(m)$。$\kappa=1-F'(m)$ は奇数である。$\eta=t-1/2-F(m)/J$ から
+\[
+ \eta(t+2^n w)\equiv\eta(t)+2^n\kappa w\pmod{2^{\ell+2n}} .            \tag{7}
+\]
+つまり下位 $n$ 桁は固定され、次の入力桁を変えると次の出力桁は反転する。
+
+\sect{二状態の上界}
+下位 $n\ge1$ 桁からなる合格語の状態を $\eta_{n-1}$ とする。状態1から次の入力は0と1が両方許され、子は各状態に一つずつある。状態0からの子は入力0だけである。長さを $a$ 増やすときの子孫数は、状態1から高々 $F_{a+2}$、状態0から高々 $F_{a+1}$ と帰納できる。長さ1では各状態に高々一語なので上界を得る。さらに状態1からは、任意の長さだけ状態1を保ったまま延長できる。
+
+\subt{式 (6) は加算後の下界での等号を検出する。合格しない場合も、さらに高い桁が残って非零となり得る。}
+\pg{09　状態1の構成}{8.1　全ての剰余で分岐を始める}
+\st{初期条件。} $e_*=v(\kappa-1)\ge2$ とする。状態1の合格語 $(t_0,n_0)$ で $\ell+n_0\ge e_*+1$ となるものを次のように取れる。$t_0$ は下位 $n_0$ 桁の数値で、上の空きを0で埋める。$F'$ の整係数性より $e_*$ はその子孫を通じて一定である。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{llccc}
+\toprule
+深さ & 条件 & $t_0$ & $n_0$ & $e_*$\\\midrule
+奇数 & $r=1$ &0&1&2\\
+$\ra=r2^q-1$ & $r=3$ &1&1&2\\
+& $r=5$ &1& $q=2$ で5、他で3 &2\\
+& $r=7$ &0&2&2\\\midrule
+偶数 & $b=1$ &0& $1+v(\eta(0))\le7$ & $5$～$9$\\
+& $b=2$ &1& $1+v(\eta(1))\le8$ &5\\
+& $b\ge3$ &1&2&$b+3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\st{奇数。} $u\equiv5r\bmod8$ より $r=1,3,7$ は表の初期桁が得られる。$r=5$ では $m=13\cdot2^q-1$、$\eta(1)=(1-u)/2$。$q=1,\ldots,5$ と $m\equiv-1\bmod64$ の合計6組で $R(m)/4\bmod64$ を計算すれば十分である。$R$ の計算自体は $q\ge6$ で $R(m)/4\equiv R(-1)/4\bmod64$ を使った。これは $4\mid R'(-1)$ と Taylor 展開による。
+
+奇数剰余 $m\bmod64$ に対し $\kappa\equiv61$ ($m\equiv1\bmod4$)、$\kappa\equiv13$ ($m\equiv3\bmod4$) を得る。計算には
+\[
+ F'(m)\equiv\frac{F(m+2^a)-F(m)}{2^a}\pmod{2^a}
+\]
+を $a=6$ で使う。法 $2^{2a}$ の留数計算だけで足りる。
+
+\st{偶数。} $b\ge2$ のとき $F'=2m(m+1)R+m^2R+m^2(m+1)R'$ の第1項は付値 $b+3$、他は $2b+2$ 以上。$b\ge3$ では $u\equiv5\bmod8$。$b=1,2$ は各8、16剰余で直接計算できる。$b=1$ で $\ra=2,6,\ldots,30$ の順に
+\[
+ n_0=(4,2,6,2,4,2,7,2),\qquad e_*=(6,5,9,5,6,5,7,5).
+\]
+法 $2^{10}$ での傾きと初期値は \texttt{branches.py} で再現できる。
+
+\pg{10　ビットの入れ替え}{8.2　分岐と一対の深さの構成}
+\sect{状態1から必ず二本に分かれる}
+$n\ge n_0$ 桁の状態1の子孫を出発点とする。$e=e_*$、$L=e+1$ とする。次の $L$ 桁に入力 $w$ を加えたとき、対応する $\eta$ の出力 $z$ は (7) により
+\[
+ z\equiv g+(1+2^e)w\pmod{2^L},\qquad
+ g=\lfloor(\eta(t)\bmod2^{n+L})/2^n\rfloor .
+\]
+全桁が1の $z$ を与える唯一の $w^*$ は合格し、状態1で終わる。他にそのような終状態を持つ合格語がないと仮定する。
+
+$j=0,1$ のそれぞれで $w^*$ の第 $j$ 桁を反転し、それより上を全て0とした語を $w^{(j)}$ とする。出力は下位 $j$ 桁が全て1、その次は0である。さらに上に1があれば、そこまで入力を0に保ち、それ以降は出力を全て1にできる。別の合格語が状態1で終わるので矛盾する。従って出力はちょうど $2^j-1$ である。
+\[
+ (1+2^e)(w^*-w^{(j)})\equiv-2^j\bmod2^L.
+\]
+$j=1$ では $w^*\in\{0,1,2^L-2,2^L-1\}$、$j=0$ では $w^*\in\{2^e-1,2^e\}$。$e\ge2$ より両立しない。よって各 $L$ 桁で少なくとも二倍になり、余りの桁は状態1のまま伸ばせる。これで下界を得る。
+
+\sect{1を一個だけ移す}
+状態1を保って共通部分を任意に長くする。$g$ に0があればその最低位置を $d$ とする。$t+2^{n+d}$ は直前の出力が1なので合格する。$t+2^{n+d+1}$ は直前の出力が0なので不合格となる。$g$ が全て1なら、まず $w=1$ を入れる。出力は $2^e$ なので $w=1+2^{e+1}$ なら合格し、$w=1+2$ なら不合格となる。いずれも (7) で確定した下位出力は変わらない。二語は桁和が同じなので (3) の下界も同じで、和の付値は必ず異なる。\hfill$\square$
+
+\sect{奇数の場合の補強}
+$n\ge5$ から6桁ずつ進めると、(7) で傾きは $13,61\bmod64$。各 $g=0,\ldots,63$ で (6) を課すと、状態1から状態1の子孫は最低5個。状態0と1に重み2と3を付けると、6桁後の総重みは順に高々33と51（\texttt{branches.py}）。従って
+\[
+ 5^{\lfloor(n-5)/6\rfloor}\le N(n)\le 48\cdot17^{\lceil(n-5)/6\rceil}.
+\]
+
+\pg{11　隣接桁の交換}{9　相殺が何桁続くかを指定する}
+\st{定理4。} 任意の正整数 $N$ に対し、二進表示の先頭を $01$ から $10$ に入れ替えただけの二つの深さ $m_1,m_2$ が存在し、次の三条件を同時に満たす。
+\[
+ \begin{gathered}
+ s(m_1)=s(m_2),\qquad d_H(m_1,m_2)=2,\qquad v(m_1)=v(m_2),\\
+ \min_k v(H_{m_i,k})=-1\quad(i=1,2),\qquad
+ \operatorname*{arg\,min}_k v(H_{m_1,k})=\operatorname*{arg\,min}_k v(H_{m_2,k})=\{k_0,k_1\},\\
+ \boxed{\quad v(h_{m_1})=0,\qquad v(h_{m_2})=N.\quad}
+ \end{gathered}
+\]
+両方の $L_m$ は非零である。最低付値から数えると、一方では1桁、他方では $N+1$ 桁が消える。ここでの付値は最低の二項に上位の全項を加えた後の値である。
+\begin{center}
+\begin{tikzpicture}[x=.77cm,y=.64cm,font=\small]
+\foreach \i/\a/\b in {0/0/1,1/1/0,2/1/1,3/0/0,4/0/0,5/0/0,6/1/1,7/0/0,8/0/0}{
+ \foreach \v/\j in {\a/1,\b/0}{
+ \draw[gray] (\i-.47,\j-.46) rectangle (\i+.47,\j+.46);
+ \node at (\i,\j) {$\v$};}}
+\draw[very thick] (-.47,-.46) rectangle (1.47,1.46);
+\node[anchor=east] at (-.7,1) {$196$};
+\node[anchor=east] at (-.7,0) {$324$};
+\node[anchor=west] at (9,1) {$k=4,68\qquad v(h)=0$};
+\node[anchor=west] at (9,0) {$k=4,68\qquad v(h)=1$};
+\end{tikzpicture}
+\end{center}
+\subt{図2　$N=1$ を与える一対。先頭の太枠内で1を左へ移す。補遺第2頁の双対行を法 $2^{210}$ から始めて各除算の精度損失を引き、\texttt{swap.py} で最低項と和を確認できる。}
+
+\sect{一度に一族を構成する}
+$b\ge9,\ D=2^b,\ J=8D^2$ とし、$1\le r<4D$ の奇数に対して
+\[
+ \ra=4D^2+rD,\qquad m_1=12D^2+rD,\qquad m_2=20D^2+rD .
+\]
+$t=1,2$、$\varepsilon=1$、$u_i=\lambda(m_i)/J\equiv5\bmod8$。$t=1$ は $X=0$, $\eta$ 偶数。$t=2$ は $X=1$, $\eta$ 奇数。どちらも $\dd=0$ で、定理1より
+\[
+ k_0=rD,\qquad k_1=\ra,\qquad v(h_{m_1})=0.
+\]
+
+\st{正確な個数。} 各 $2\le N\le b+1$ について、$v(h_{m_2})=N$ となる $r$ はちょうど $2^{b+2-N}$ 個。残りの二つでは $v(h_{m_2})\ge b+2$ である。従って $N\ge2$ を指定したら $b\ge\max(9,N-1)$ を選べばよく、無限に多くの組が得られる。
+
+\pg{12　相殺長の分布}{9.1　二つの例外を残す正確な分布}
+\sect{消える桁数は一つの差から決まる}
+$m=m_2$, $u=u_2$ とする。$C_0=\binom{2m-1-Ju}{m-1}$ を普通の $\binom{2m-1}{m-1}$ と比べる。分子区間 $m+1\le i\le2m-1$ で $v(i-Ju)$ と $v(i)$ が違い得るのは $3J,4J,5J$。従って
+\[
+ \begin{aligned}
+ v(C_0)-s(\ra)
+ &=v(3-u)-v(3)+v(4-u)-v(4)+v(5-u)-v(5)\\
+ &=v(5-u)-1 .
+ \end{aligned}
+\]
+$\eta+1=(5-u)/2$ なので、これは第5節で残った借りがさらに何桁続くかを測る。
+
+$T_b=b-2+2^{b-1}/10$ とする。\dn{} 第4節の証明により
+\[
+ v(c_m)\ge\min(v(C_0),\lceil T_b\rceil),\qquad
+ v(c_m)=v(C_0)\quad\text{if }v(C_0)<T_b .
+\]
+実際、(5) の $|j|<2^{b-1}$ の項は第6節と同じ乗数で $2C_0\Z_2$ に属する。残りは $v(a_j)\ge j/5$, $v(E_j)\ge b-2+|j|/10$ による。この形なら $C_0=0$ の場合も含む。$s(\ra)+b+2\le2b+5<T_b$ なので
+\[
+ \boxed{\ \min\{v(h_{m_2}),b+2\}=\min\{v(5-u_2)-1,b+2\}.\ }              \tag{8}
+\]
+
+\sect{どの下位ビットを選ぶか}
+$A=5\cdot2^{b+2}+r$ とすれば $u_2=A^2(m_2+1)R(m_2)/4$。異なる $r,r'$ を同じ法4の奇数剰余で取り、$d=v(r-r')$ とする。$v(A+A')=1$ なので平方の差の付値は $d+1$。他の二因子の差の付値は $b+d$ 以上、$b+d-2$ 以上。ゆえに
+\[
+ v(u_2(r)-u_2(r'))=d+1.
+\]
+各剰余で $2^b$ 個の入力から法 $2^{b+3}$ への像は単射で、全て $5\bmod8$。従ってちょうどその全剰余を一回ずつ取る。$v(5-u_2)=N+1$ は各枝で $2^{b+1-N}$ 個、$u_2\equiv5\bmod2^{b+3}$ は各枝で一個となる。これと (8) から定理4を得る。\hfill$\square$
+
+\st{例。} $b=9,r=207$ では $m_1=3\,251\,712,\ m_2=5\,348\,864$ で付値は $0,10$。$b=9$ の全1024組のうち判定を保留するのは $r=305,1231$ の二組である。
+\pg{13　どのビットが効くのか}{9.2　下から最初の不一致で読む}
+\st{系4.1。} $a=1,3$ に対して、前頁の全単射が与えるただ一つの整数
+\[
+ 1\le r_a^*<2^{b+2},\qquad r_a^*\equiv a\bmod4,\qquad
+ u_2(r_a^*)\equiv5\pmod{2^{b+3}}
+\]
+を取る。$r\equiv a\bmod4$ かつ $r\ne r_a^*$ なら
+\[
+ \boxed{\ v(h_{m_2})=v(r-r_a^*)=\min\{j:\bit_j(r)\ne\bit_j(r_a^*)\}.\ }   \tag{9}
+\]
+実際、前頁の差の公式から $v(u_2(r)-u_2(r_a^*))=1+v(r-r_a^*)\le b+2$。この値は $v(5-u_2(r_a^*))$ より小さいので、(8) で切り捨てが起こらない。
+
+\sect{指定した桁で止める手順}
+$r=a$ から始める。$j=2,\ldots,b+1$ の順で $u_2(r)\equiv5\bmod2^{j+2}$ を検査し、成立しなければ $r$ に $2^j$ を加える。入力の第 $j$ 桁だけを変えると出力の第 $j+1$ 桁が反転し、それより下は変わらない。これで $b$ 回の検査で $r_a^*$ が得られる。$2\le N\le b+1$ を指定したら、得られた $r_a^*$ の第 $N$ 桁だけ反転して $r$ を作ればよい。
+
+\begin{center}
+\begin{tikzpicture}[x=.75cm,y=.62cm,font=\small]
+\foreach \i/\a/\b in {0/1/0,1/0/0,2/0/0,3/1/1,4/1/1,5/0/0,6/0/0,7/1/1,8/1/1,9/1/1,10/1/1}{
+ \pgfmathtruncatemacro{\jpos}{10-\i}
+ \node[gray] at (\i,2.12) {\scriptsize $\jpos$};
+ \foreach \v/\j in {\a/1,\b/0}{
+ \draw[gray] (\i-.47,\j-.46) rectangle (\i+.47,\j+.46);
+ \node at (\i,\j) {$\v$};}}
+\draw[very thick] (-.47,-.46) rectangle (.47,1.46);
+\node[anchor=east] at (-.72,1) {$r_3^*=1231$};
+\node[anchor=east] at (-.72,0) {$r=207$};
+\draw[->,thick] (10,-.86)--(.75,-.86);
+\node[anchor=north] at (5.35,-.94) {下位桁から読む};
+\end{tikzpicture}
+\end{center}
+\subt{図3　$b=9$。両者のハミング距離は1である。不一致の位置10が、和の二進付値10を与える。}
+
+\sect{一致した場合}
+$r=r_a^*$ のとき (9) は使えない。$u_2$ を法 $2^{20}$ まで求め直し、前頁の $T_b$ と比較すると、$b=9$ の $r=305,1231$ ではそれぞれ $12,11$、$b=10$ の $r=2097,975$ では $12,14$ を得る。これでこの二つの $b$ は全て判定できる。一般の $b$ で完全一致の二例に一様な停止保証は得ていない。
+
+\pg{14　実数側との比較}{10　符号反転の両端で何桁消えるか}
+\[
+ A_m=\frac{2^mc_m}{(2m)!},\qquad
+ \rho_m=\frac{|h_m|}{\max_k|H_{m,k}|},\qquad
+ g_m=v(h_m)-\min_k v(H_{m,k}).
+\]
+$\rho_m$ は実数での相殺比、$g_m$ は二進で消えた桁数である。$g_m=0$ の必要十分条件は、最低付値の項数が奇数となること。共通の2のべきを除いて法2で足せば分かる。
+\begin{center}
+\input{signplot.tex}
+\end{center}
+\subt{図4　上段は各整数での符号。破線上の数字は $m\ge6$ で符号が変わる直前の深さ。下段は $g_m>0$ の棒。双対行の有理数和と、$f$ に $P-j$ を順次作用させる整数計算を全124点で照合した。}
+
+\sect{同順位と相殺の区別}
+$1\le m\le100$ では最低項が対角だけのもの35件、非対角だけのもの16件、複数のもの49件。うち $37,65,66,69,74,75$ は三項が並び $g_m=0$。残る43件では $g_m>0$ で、最大は $m=39$ の10桁。式 (3) の等号は100件中61件である。
+
+\sect{図の予測に対する独立な検算}
+\begin{center}
+\begin{tabular}{rcrrrr}
+\toprule
+$m$ & $A_m$（近似）& $\log_{10}\rho_m$ & 最低付値 & $g_m$ & $v(L_m)$\\\midrule
+121 & $+2.35472279\cdot10^{-6}$ & $-44.03877$ & $-1$ &2&361\\
+122 & $-4.13637648\cdot10^{-6}$ & $-44.10042$ & $-2$ &3&363\\
+\bottomrule
+\end{tabular}
+\end{center}
+121では $\dd=1$。下界 $-3$ に達する項はなく、$49,57,\ldots,105$ の八項が最小となる。122では $\dd=0$。$10,26$ が並び、$\varepsilon=1$ で $\eta$ は奇数。どちらも (3) は狭義で、正確な和は両方とも $v(h_m)=1$。実数では44桁程度の相殺がある。参考に $m=50$ では $\log_{10}\rho_m=-19.52143\ldots$。
+
+\pg{15　近似と解析の境界}{11　立方根の回帰と Padé 極の解釈}
+\st{符号反転位置。} 隣接する $A_j,A_{j+1}$ の符号が異なるとき $x=j+A_j/(A_j-A_{j+1})$ を線形補間位置とする。柴原の提示図と同様に $j\ge6$ に限ると
+\[
+ x_k\simeq6.192,\ 13.836,\ 24.893,\ 40.350,\ 61.069,\ 87.836,\ 121.363 .
+\]
+$x_k^{1/3}$ を $k$ に回帰する。第3～6点を使うと $0.508412k+1.395373$ で第7点の予測は $121.6005$、第1～6点なら $123.3789$ となる。厳密に確認したのは $A_{121}>0>A_{122}$。線形補間と解析的補間の零点は区別する。最初の二つの反転 $1\mid2,\,2\mid3$ はこの採番に含めない。
+
+\sect{二つの階乗変換}
+$\mathcal B_2[a](z)=\sum_{n\ge1}a_nz^n/(2n)!$ とする。40次までの有理係数から $[20/20]$ 近似の分母を復元し、分子との互いに素性を次数を保つ素数還元で検査した。各中心の半径 $10^{-7}$ の円周で分母を平行移動し、一次項の絶対値が他の全項の絶対値の和を超えることを整数で検証した。従って Rouché の定理で互いに交わらない各円板に極が一つある。
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+係数列 & 負の実極 & 正の実極 & 非実極 & 原点に最も近い極の中心\\\midrule
+$[x^n]W$ &16&0&4& $-2.007395321$\\
+$c_n$ &0&12&8& $+2.049737568$\\
+\bottomrule
+\end{tabular}
+\end{center}
+近似の極と元の関数の特異点は別に調べる。\old{ninth/borel.md}{第9稿} (3) より
+$\mathcal B_2[W](-2s)=\frac{C}{2}\log(1-s)+O(1)$ ($s\uparrow1$)。実際、第 $n$ 項は $-Cs^n/(2n)+O(s^n/n^2)$ となる。\old{oscillation/Bracket_sign_intervals.pdf}{符号区間の既稿} 定理2によると、$\mathcal B_2[c](z)=\sum A_m(z/2)^m$ の収束円上の特異点は $+2$ だけである。従うのは $\limsup |c_m/(2m)!|^{1/m}=1/2$ である。
+
+\sect{未解決の接続}
+\old{oscillation/branch.md}{作用積分の既稿}の指定経路は $-1.6080289004+6.2606584930i$ を誤差 $10^{-9}$ 未満で与える。$L_m/L_m(0)$ に同稿の減衰率と有限周波数展開を仮定したとき、虚部の正負両方が必要になる。単一の共役対の支配、周波数 $2\pi$、複素バイオンとの同定はここからは示せない。
+
+\st{結論。} 定理4により、有限であっても任意に長い相殺が実現する。全次数非消滅には、(8) に残る二剰余を含め、上位桁のどこかで必ず1が残る別の評価が要る。文献、原典と検算手順は同梱の \texttt{README.md} に記した。
+\end{document}

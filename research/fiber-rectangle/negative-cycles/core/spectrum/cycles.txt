@@ -1,0 +1,4 @@
+m = 4..257, cycle partitions 1229, distinct primes 111, largest 1373
+Irreducible, primitive, transposition: 254/254
+Columns 310 rank 310, good 311, last prime 3673
+All tests passed.

@@ -1,0 +1,18 @@
+36 two-diagonal and full-recurrence checks, 26 separated by (2)
+Excluded multiple m d T 10 6 8 P sign 1 actual sign -1
+Excluded multiple m d T 20 6 8 P sign 1 actual sign 1
+Excluded multiple m d T 24 6 16 P sign -1 actual sign 1
+Excluded multiple m d T 16 8 10 P sign 1 actual sign 1
+Excluded multiple m d T 28 8 10 P sign 1 actual sign 1
+m d T 512 288 -2 sign 1 ratio lower bound 2^230 at M=3
+m d T 512 288 -286 sign 1 ratio lower bound 2^220 at M=3
+m d T 512 288 2 sign 1 ratio lower bound 2^208 at M=3
+m d T 512 288 288 sign 1 ratio lower bound 2^747 at M=342
+m d T 512 288 292 sign -1 ratio lower bound 2^746 at M=343
+m d T 512 288 512 sign -1 ratio lower bound 2^1100 at M=399
+m d T 512 288 514 sign -1 ratio lower bound 2^1118 at M=399
+m d T 513 288 514 sign 1 ratio lower bound 2^1109 at M=400
+m d T 1024 480 970 sign 1 ratio lower bound 2^1617 at M=805
+m d T 1024 480 1024 sign 1 ratio lower bound 2^1882 at M=815
+m d T 1024 480 1026 sign -1 ratio lower bound 2^1904 at M=816
+PASS

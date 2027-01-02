@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=20mm,right=20mm,top=23mm,bottom=23mm,headheight=15pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{192F42}
+\definecolor{sea}{HTML}{00655F}
+\definecolor{muted}{HTML}{485F72}
+\usepackage[unicode,colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={Complex actions and sign changes of a single iterated Ihara bracket}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}SINGLE ITERATED BRACKETS\quad\textcolor{muted}{/}\quad ACTIONS AND SIGN CHANGES}
+\fancyhead[R]{\small\sffamily\color{muted}31 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Computer-assisted arguments\quad$\cdot$\quad AI-assisted research draft\quad$\cdot$\quad Unrefereed}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength{\emergencystretch}{1em}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex plus -.5ex minus -.2ex}{.5ex}{\large\sffamily\bfseries\color{sea}}}
+\makeatother
+\raggedbottom
+\linespread{1.045}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}\color{ink}
+{\color{sea}\sffamily\bfseries RESEARCH NOTES\quad / \quad PROOF AUDIT AND EXTENSIONS\par}
+\vspace{6pt}
+{\fontsize{24}{28}\selectfont\bfseries\raggedright Complex actions and sign changes\\of a single iterated Ihara bracket\par}
+\vspace{7pt}
+\textbf{Research question and direction: Yuta Shibahara (corcondor).}
+These arguments and checks were developed with ChatGPT in response to Shibahara's proposal to investigate the complex action, the arithmetic restrictions and possible multiple zeta values in the error terms. They have not undergone independent peer review.
+
+\subsection{Main results}
+Let $G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ and $L_m=L_{G_m}$. On an unbounded sequence of intervals $[N,2N]$, the sign changes of the nonzero $L_m$ have order $N^{1/3}$. The lower bound holds simultaneously on every residue class with modulus at most $\gamma N^{2/3}$ for some fixed $\gamma>0$. The proof uses the gap between a complex obstruction and the extent of a regular real segment.
+
+For one certified action $q_*=-\kappa_*+i\omega_*$, put $R_m=L_m/L_m(0)$ with the positive normalization of Part XVI of the project. On every fixed progression the sequence
+\[
+                  m^{3/4} e^{\kappa_*m^{1/3}}R_m
+\]
+has strictly positive limsup and strictly negative liminf. Bounded dyadic means of its positive part on even one fixed class would force a nonzero smoothed coefficient at $\omega_*$ on all fixed classes.
+
+\textbf{Open.} We have no proof of global dominance of this action or of nonvanishing at every positive integer. The square-lattice period in Part 5 concerns a local expansion.
+
+\subsection{Contents}

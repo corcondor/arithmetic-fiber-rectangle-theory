@@ -1,0 +1,39 @@
+normalized moments at level 1 1 81/41 200/41 553/41 67596/1681 213180/1681 702416/1681 98215689/68921
+level 0 support 1 W2 1 W3 1
+level 1 support 40 W2 81/41 W3 200/41
+level 2 support 861 W2 121/41 W3 401/41
+level 3 support 33661 W2 161/41 W3 2081/41
+level 4 support 1380060 W2 201/41 W3 8600/41
+level 5 support 56550521 W2 241/41 W3 16841/41
+level 6 support 2318504121 W2 281/41 W3 85721/41
+level 7 differences 0 special u 19 collision ratio 241
+level 7 differences 1 special u 20 collision ratio 24241/241
+level 7 differences 2 special u 2 collision ratio 1304241/24241
+level 7 differences 3 special u 13 collision ratio 13234747/434747
+level 7 differences 4 special u 30 collision ratio 218034747/13234747
+n 19 terms 183
+digits at 22 0 [32, 3]
+digits at 22 1 [3, 0, 36]
+digits at 22 2 [14, 31, 26, 3]
+digits at 22 3 [27, 16, 29, 19, 7]
+digits at 22 4 [39, 33, 33, 19, 25, 11]
+digits at 22 5 [1, 10, 6, 6, 16, 36, 1]
+digits at 22 6 [15, 29, 1, 5, 20, 10, 37, 5]
+n 19 terms 181
+digits at 38 0 [22, 3]
+digits at 38 1 [39, 5, 13]
+digits at 38 2 [29, 40, 16, 22]
+digits at 38 3 [36, 20, 0, 40, 27]
+digits at 38 4 [16, 3, 36, 40, 4, 21]
+digits at 38 5 [31, 40, 38, 17, 30, 40, 11]
+digits at 38 6 [14, 32, 5, 11, 40, 13, 24, 35]
+tau22 [71479509051, 139005989962, 5540535451, 24500662412, 96926910508, 51702949017, 175869713118, 23750521205]
+tau38 [70140745307, 156647506903, 28254811668, 54336526330, 193493019581, 66444944154, 115276919995, 166253648435]
+cancel degree 2 u 677512227 mod 4750104241
+cancel degree 3 u 75338914 mod 115856201
+cancel degree 4 u 558012 mod 2825761
+cancel degree 5 u 41505 mod 68921
+cancel degree 6 u 563 mod 1681
+cancel degree 7 u 34 mod 41
+critical x,v,s at u=19: 13 18 30523 even quartic coefficient 37
+Integer checks passed

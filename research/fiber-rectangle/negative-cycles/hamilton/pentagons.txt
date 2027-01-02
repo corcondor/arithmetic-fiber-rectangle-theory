@@ -1,0 +1,12 @@
+n 5 total 34 span 3 complete bipartite 0 triangles 21 two 28 four 1
+delta=floor(n/2) with pentagon 5 rank losses 4 (loss 1: 2) (loss 2: 2)
+n 6 total 156 span 10 complete bipartite 1 triangles 103 two 203 four 3
+delta=floor(n/2) with pentagon 14 rank losses 2 (loss 1: 1) (loss 2: 1)
+n 7 total 1044 span 44 complete bipartite 1 triangles 647 two 1620 four 1
+delta=floor(n/2) with pentagon 119 rank losses 4 (loss 2: 4)
+n 8 total 12346 span 258 complete bipartite 2 triangles 5462 two 16159 four 2
+delta=floor(n/2) with pentagon 377 rank losses 0
+n 9 total 274668 span 3118 complete bipartite 2 triangles 88466 two 293450 four 7
+delta=floor(n/2) with pentagon 14305 rank losses 1 (loss 2: 1)
+n 10 total 12005168 span 137008 complete bipartite 3 triangles 4684885 two 16654183 four 30
+delta=floor(n/2) with pentagon 104828 rank losses 0

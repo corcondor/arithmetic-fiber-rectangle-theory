@@ -1,0 +1,377 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=186mm,paperheight=254mm,top=21mm,bottom=20mm,left=17mm,right=17mm,headheight=16pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 0.9pt
+\definecolor{ink}{HTML}{152D43}
+\definecolor{teal}{HTML}{006F72}
+\definecolor{rust}{HTML}{B24720}
+\definecolor{dim}{HTML}{445F73}
+\definecolor{pale}{HTML}{EBF5F4}
+\definecolor{grid}{HTML}{C5D4DC}
+\hypersetup{pdftitle={固有値 1 と整数零点},urlcolor=teal,linkcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\linespread{1.26}
+\renewcommand{\arraystretch}{1.18}\raggedbottom
+\newcommand\partnamex{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{teal}{算術繊維長方形理論}\quad 第III部}
+\fancyhead[R]{\small\sffamily\textcolor{dim}{\partnamex}}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}図解ゼミ\quad / \quad 固有値 1 と整数零点}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\pg}[2]{\clearpage\renewcommand\partnamex{#1}\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{ink}\fontsize{17}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}\large #1\par}\nopagebreak}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{\sffamily #1}}\endgroup\par}
+\newcounter{figx}
+\newcommand{\capx}[1]{\par\refstepcounter{figx}\begingroup\small\sffamily\textcolor{teal}{\bfseries 図\thefigx}\quad\textcolor{dim}{#1}\par\endgroup}
+\newenvironment{drawx}{\par\smallskip\begingroup\centering\begin{tikzpicture}[>=Stealth,font=\small]}{\end{tikzpicture}\par\endgroup}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/seventeenth/#1}{#2}}
+\begin{document}\color{ink}
+
+\pg{01　問題の位置}{固有値 1 と整数零点}
+{\small 柴原勇太（corcondor）原案・着想。\quad 柴原勇太と AI の共同研究。\\
+2026 年 12 月 31 日　算術繊維長方形理論　第 17 稿。未査読・Lean 未形式化。}
+
+\sub{なぜ、符号グラフから固有値 1 を調べるのか}
+同じ短い負閉路数を持つ二つの符号表でも、横磁場によるトンネル分裂の係数は異なりうる。その有限粒子数補正を多重ゼータ値で書いたとき、深さを検出する一つの方法が反復括弧の評価である。元の一語
+\[
+ G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5
+\]
+を固定し、その整数評価 $L_m(1)$ が一度も消えないかを問う。
+
+\begin{drawx}
+\foreach \x/\a/\b in {0/符号グラフ/負閉路の差,4.9/多体模型/分裂係数の差,9.8/有限粒子数補正/深さの検出}{
+ \fill[pale,rounded corners=3pt] (\x,0) rectangle +(3.6,1.55);
+ \node[teal,font=\sffamily\bfseries\small] at (\x+1.8,1.08){\a};
+ \node at (\x+1.8,.48){\b};}
+\draw[teal,->,thick] (3.72,.77)--(4.78,.77);
+\draw[teal,->,thick] (8.62,.77)--(9.68,.77);
+\draw[teal,->,thick] (11.6,-.08)--(11.6,-.78);
+\node at (11.6,-1.2){$L_m(1)\ne 0$};
+\draw[teal,<->,thick] (9.7,-1.2)--(8.65,-1.2);
+\node at (6.7,-1.2){$\det(I-C_m)\ne 0$};
+\draw[teal,<->,thick] (4.72,-1.2)--(3.68,-1.2);
+\node at (1.8,-1.2){$1\notin\mathrm{Spec}(C_m)$};
+\end{drawx}
+\capx{上段は研究の流れを示す。下段の三条件は同値である。$C_m$ は整数評価を表す行列で、スピン系のハミルトニアンとは役割が異なる。}
+
+\sub{今回の到達点}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+範囲 & 結論\\\midrule
+全ての $m\ge2$ & $|\lambda|\ge m$ に固有値はただ一つ\\
+$1\le m\le10^{1153}$ & $1$ は固有値に含まれない\\
+$1\le m\le10^{2147}$ & $1$ の代数的重複度は高々 1\\
+任意の $X\ge2$ & 零点数は $O(X^{1/3}(\log(2X))^{2/3})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\key{全次数での非消滅は未証明である。残るのは、内側の固有値がちょうど 1 に一致する可能性である。}
+{\small 本文中の色付きのリンクから、各証明と再現コードを開ける。}
+
+\pg{02　原式と具体例}{三次の 1728 から六次の接近へ}
+非線形項に変数 $t$ を掛け、定数項が 0 の形式級数 $W_t$ を定める。
+\[
+ W_t=x+t\{W_t^2W_t'-2xW_t(W_tW_t')'\},\quad D=x\partial_x .
+\]
+$P_t=D+2\partial_x(W_t^3\partial_x D)$ とすると、
+\[
+ L_m(t)=4^{m-1}[x^m]\prod_{j=1}^{m-1}(P_t-j)(W_t\partial_x)^3 W_t .
+\]
+$W=W_1$、$a_i=[x^i](x/W)^3$、$F_i=[x^i]x((W')^2/W+2W'')$ と置く。負の添字では $a_i=0$。第 16 稿の恒等式は $1\le i,j<m$ について
+\[
+ (C_m)_{ij}=(a_{i+1-j}-\mathbf1_{j=1}F_i)\frac{m-j}{2j^2(j+1)},
+ \qquad \frac{L_m(t)}{L_m(0)}=\det(I-tC_m).
+\]
+ここで $L_m(0)=8^{m-1}((m-1)!)^2(m+1)!/2>0$ である。
+
+\sub{固有値が 1 の近くを通る}
+$L_3(t)=3072-15744t+14400t^2$ より $L_3(1)=1728$。六次の実固有値の一つは約 $0.981044$ である。
+
+\begin{drawx}
+\draw[grid,step=1] (0,0) grid (12,2);
+\foreach \x/\lab in {0/0.80,2/0.90,4/1.00,6/1.10,8/1.20,10/1.30,12/1.40}
+ \node[below,dim] at (\x,0){$\lab$};
+\draw[rust,thick,dashed] (4,0)--(4,2.55) node[above]{$1$};
+\foreach \y/\lab in {.35/7,1/6,1.65/3}\node[left] at (-.1,\y){$m=\lab$};
+\foreach \x/\y in {7.83536/1.65,3.62088/1,.44348/.35,6.23024/.35}
+ \fill[teal] (\x,\y) circle(2.5pt);
+\draw[teal,->] (1.5,2.55)node[above]{$0.981044$}--(3.48,1.1);
+\end{drawx}
+\capx{区間 $[0.8,1.4]$ に入る実固有値の数値近似。複素固有値は省いた。上下の位置は添字の区別に使う。}
+\key{近似値の桁数では、厳密な等号は判定しきれない。整数計算では $L_6(1)=4090576896$ と直接確かめられる。}
+
+{\small \src{../sixteenth/norms.md}{行列の導出}\quad \src{example.py}{小行列の数値計算}\quad \src{example.txt}{出力}}
+
+
+\pg{03　複素解析}{外側にある固有値はただ一つ}
+\key{全整数 $m\ge2$ で、$|\lambda|\ge m$ にある固有値は正の単純固有値 $\lambda_m>m$ だけである。さらに全整数 $n\ge1$ に対して $\operatorname{tr}(C_m^n)>m^n$。}
+\sub{円の外を数えるため、逆数で円の内側に移す}
+$D_m(z)=\det(I-z C_m/m)$ の零点は $z=m/\lambda$ である。
+\begin{drawx}
+\foreach \x/\t in {2.8/{$\lambda/m$ 平面},10.1/{$z$ 平面}}{
+ \fill[pale] (\x,0) circle (1.55);
+ \draw[teal] (\x,0) circle (1.55);
+ \draw[dim,->] (\x-2,0)--(\x+2.8,0);
+ \draw[dim,->] (\x,-1.8)--(\x,1.8);
+ \node at (\x,-2.1){\t};
+ \node[below right] at (\x+1.55,0){$1$};}
+\fill[rust] (5.02,0) circle(2.7pt) node[above]{$\lambda_m/m$};
+\fill[rust] (11.18,0) circle(2.7pt) node[above]{$\rho$};
+\draw[teal,thick,->] (5.8,.45)--(7.8,.45) node[midway,above]{逆数};
+\end{drawx}
+\capx{大きな $m$ での表示。右の円内に零点が一つあると、左の円外に固有値が一つある。}
+
+\sub{64 列で切った後の誤差も含める}
+$m\ge64$ では、行列式の各項を連続区間に分けて絶対値を評価する。次数 7 の補助多項式 $Q$ を使うと $|z|=1$ で
+\[
+ |QD_m-(1-1.432z)|<\frac9{40}<0.432\le|1-1.432z|.
+\]
+ルーシェの定理により $QD_m$ の円内の零点は重複込みで一つ。$Q$ の係数は非負で、$QD_m$ は実軸の 0 と 1 で異符号となる。従って零点は $D_m$ の正の単純根である。$2\le m<64$ は各次数で有理数による同様の不等式を確かめる。
+
+トレースには逆数級数の係数と低次のニュートン和を使う。対数微分により
+\[
+ [z^n]\left(-z\frac{D_m'(z)}{D_m(z)}\right)=\frac{\operatorname{tr}(C_m^n)}{m^n}.
+\]
+{\small \src{spectrum.md}{証明 §§4,7}\quad\src{edge.py}{有理数検証}}
+
+\pg{04　ゼータ値}{閉じた歩道を足すと何が現れるか}
+行列を掛けて対角和を取ると、出発点に戻る長さ $n$ の歩道の重みを全て足すことになる。列番号から行番号へ進むとき、一歩で左へは高々 1 しか進めない。
+\begin{drawx}
+\foreach \i in {0,1,2,3}{
+ \fill[pale] (3*\i,0) circle (.32);
+ \draw[teal] (3*\i,0) circle (.32);
+ \node[below] at (3*\i,-.4){$j+\i$};}
+\draw[thick,teal,->] (.15,.32) to[bend left=22] (8.85,.32);
+\foreach \i in {1,2,3}
+ \draw[thick,rust,->] (3*\i-.34,0)--(3*\i-2.66,0);
+\node[align=left] at (11.55,.55){$h_0=\cdots=h_3=1$\\$n=4$};
+\end{drawx}
+\capx{最小の位置 $j$ を固定した歩道の例。位置の並びを固定すれば、後は $j$ という一つの変数について和を取る。}
+
+\sub{列を無限に延長してから和を取る}
+$d_j(s)=(s-j)/(2j^2(j+1))$ として列を延長した行列式を $\mathcal D(s,t)$ と書く。第 1 列の補正を分離すると、訪問数 $h_i$ の歩道の寄与は定数倍を除き
+\[
+ \prod_i d_{j+i}(s)^{h_i},\qquad \sum_i h_i=n .
+\]
+これを部分分数に分け、$j=1,2,\ldots$ と足す。単純極の発散部分は相殺する。従って形式級数の係数は
+\[
+ P_n(s)=-n[t^n]\log\mathcal D(s,t)
+ =R_n(s)+\sum_{k=2}^{2n}B_{n,k}(s)\zeta(k).
+\]
+$n\ge2$ のとき隣り合う位置の寄与から $3^2+24=33$ が現れ、
+\[
+ B_{n,2n-1}(s)=-\frac{11n}{3}\left(\frac32\right)^n s^{n-1}(s+1).
+\]
+\key{$\xi_n=[s^n]P_n(s)$ と置くと、$\xi_n>1$ かつ
+\[
+ 1.4318394<\lim_{n\to\infty}\frac{\xi_{n+1}}{\xi_n}
+ =\lim_{m\to\infty}\frac{\lambda_m}{m}<1.4318400 .
+\]}
+整数点で $\mathcal D(m,1)=T_m L_m(1)/L_m(0)$ かつ $T_m>0$。従って零点の判定は保存される。有限の行列では調和数で和が止まる。ここに現れた奇数ゼータ値は無限延長の係数で、実数の多重ゼータ値の独立性は仮定していない。\quad\src{spectrum.md}{証明 §§1--7}
+
+\pg{05　素数ごとの判定}{添字を動かす方向と、式を変える方向}
+$p$ を素数とし、$m=r+pq$、$0\le r<p$ と書く。$p\mid m(m+1)$ となる $r=0,p-1$ をいったん分ける。他の行では
+\[
+ L_m(1)\equiv L_r(1)M_{p,r}^{q}\pmod p
+\]
+が成り立つ。したがって $q>0$ のとき、種 $L_r(1)$ と倍率 $M_{p,r}$ が両方とも単元なら、その添字を除外できる。
+
+\sub{例外をもう一桁調べる}
+$t=1+pZ$ と書く。種だけが消える行では $q=T$、倍率だけが消えて二番目の差が単元になる行では $q=1+2T$ と書く。後者の偶数 $q$ は零点を持たない。分母と既知の $p$ のべきを除いた補間関数は
+\[
+ A(T,Z)\equiv x_0+bT+cZ\pmod p.
+\]
+ここで $b$ は添字方向、$c$ は変形方向の係数である。
+
+\begin{drawx}
+\foreach \i in {0,...,10}{
+ \fill[grid] (1.06*\i,0) circle (2pt);
+ \node[below] at (1.06*\i,-.15){$\i$};}
+\fill[teal] (3.18,0) circle (4pt);
+\fill[rust] (9.54,0) circle (4pt);
+\draw[teal,->,thick] (3.18,1.18)node[above]{$Z=0$}--(3.18,.22);
+\draw[rust,->,thick] (9.54,1.18)node[above]{$Z=1$}--(9.54,.22);
+\draw[dim,->] (3.48,.7)--(9.24,.7) node[midway,above]{$+6$};
+\node[right] at (11,0){$T\bmod 11$};
+\end{drawx}
+\capx{$p=11$ では $m=17+22T$、$7+5T+3Z\equiv0$。従って $T\equiv3+6Z\pmod{11}$。元の問題は $Z=0$ である。}
+
+$b\ne0$ なら、$T$ の各桁は一意に持ち上がる。従って一つの行から整数零点が出るとしても高々一つである。$c\ne0$ なら、そのとき $t$ に関して単純根になる。
+
+\key{調べた 2437 行のうち 3 行を別扱いとした。残る 2434 行では $b=0$ の 3 行も $x_0\ne0$ で消え、2431 行にはそれぞれ一意な $p$ 進候補がある。}
+{\small \src{capacity.md}{正規化と評価式}\quad \src{cells.cpp}{経路の計算}\quad \src{cells.txt}{全行の記録}}
+
+
+\pg{06　有限範囲の証明}{巨大な範囲を三つの多項式で覆う}
+零点があると仮定する。13、19、509 を除いた表の 1223 素数の各々で、$m$ は次のどちらかを満たす。
+\begin{drawx}
+\node[teal] (a) at (1,0){$L_m(1)=0$};
+\node[fill=pale,rounded corners,minimum width=4.45cm,minimum height=.88cm] (b) at (6, .8){$p\mid m(m+1)$};
+\node[fill=pale,rounded corners,minimum width=4.45cm,minimum height=.88cm] (c) at (6,-.8){$m\equiv w\pmod{p^B}$};
+\node (d) at (11.4,.8){$p^{k_p}\mid(m(m+1))^6$};
+\node (e) at (11.4,-.8){$p^{k_p}\mid D(y)$};
+\draw[->,teal] (a)--(b.west);\draw[->,teal](a)--(c.west);
+\draw[->,teal](b)--(d);\draw[->,teal](c)--(e);
+\end{drawx}
+\capx{上側は 0 と $-1$ の二剰余。下側は前頁の一意な候補。$0\le k_p\le6$ を選び、どちらでも同じ素数のべきが積を割るようにする。}
+
+\sub{二つの不等式が矛盾する}
+$m=a+My$ と書く。通常は $(a,M)=(0,1)$、11 進の候補では $a=17+22u$、$M=22\cdot11^{768}$ とする。$u$ は既知の下位 768 桁である。$p\nmid M$ の素数で、下側の各候補を $y\equiv z\pmod{p^B}$ に移し、
+\[
+ D(z+v)=\sum_j d_jv^j,\qquad p^{k_p-jB}\mid d_j\quad(jB<k_p)
+\]
+を検算する。$D$ は小さな法で根を持たないので $D(y)\ne0$。従って $Q=\prod_{p\nmid M}p^{k_p}$ に対し
+\[
+ Q\le (m(m+1))^6 |D(y)|.
+\]
+ところが右辺を絶対値の和で上から押さえると、次の各範囲では桁数が足りない。
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+添字の条件 & $D$ の次数 & $Q$ の桁数 & 上界の桁数 & $m$ の上限\\\midrule
+偶数 & 9 & 25207 & 25196 & $10^{1153}$\\
+奇数 & 9 & 25137 & 25128 & $10^{1159}$\\
+$11\nmid m(m+1)$ & 14 & 25667 & 25661 & $10^{1413}$\\
+\bottomrule
+\end{tabular}\end{center}
+\key{全ての正整数 $m\le10^{1153}$ で $L_m(1)\ne0$。この範囲を添字ごとに走査する必要はない。}
+{\small \src{capacity.md}{証明 §3}\quad \src{aux00.txt}{偶数用}\quad \src{aux10.txt}{奇数用}\quad \src{aux11.txt}{11 進用}\quad\src{capacity.py}{検証}}
+
+\pg{07　重複度と間隔}{一つの重根と、異なる二つの零点}
+\sub{変形方向が消える二つの例外}
+第 5 頁の $c$ が 0 になるのは $(p,r)=(83,65),(5113,3788)$ のみ。$T=T_0+pY$ と書き、もう一桁持ち上げる。正規化を各行で固定すると
+\[
+\begin{array}{c|c|l}
+ p&T_0&A(T_0+pY,Z)/p\bmod p\\\hline
+ 83&74&41+27Y+51Z+3Z^2\\
+ 5113&1061&4471+774Y+1361Z+3697Z^2
+\end{array}
+\]
+となる。$Z=0$ での導関数はそれぞれ 51 と 1361 で、どちらも単元である。これで全ての採用素数について、通常の剰余から出る根は単純と分かる。
+
+従って $L_m(1)=L_m'(1)=0$ なら、1223 素数の積が $m(m+1)$ を割る。積の大きさから $m>10^{2147}$ が必要である。
+
+\sub{場所を問わず零点の密集を制限する}
+異なる零点を $m_1<\cdots<m_s$ とする。素数 $p$ について通常の行から来られるのは $R_p$ 個までとし、$h_p=\max(0,s-R_p)$ と置く。
+\begin{drawx}
+\foreach \x in {0,...,4}{\fill[teal] (.75*\x,0) circle(3pt);}
+\foreach \x in {0,...,3}{\fill[rust] (5.5+.75*\x,0) circle(3pt);}
+\node at (1.5,.72){$0\bmod p$};\node at (6.625,.72){$-1\bmod p$};
+\node at (1.5,-.74){$\binom52=10$ 組};\node at (6.625,-.74){$\binom42=6$ 組};
+\node[teal] at (11.15,0){合計 16 組};
+\end{drawx}
+\capx{残る 9 個を二群に分ける例。数の差が最も小さい分け方で、同じ剰余を取る組数が最小になる。}
+
+同じ群の差は全て $p$ の倍数である。従って
+\[
+ \prod_p p^{\lfloor(\max(0,h_p-1))^2/4\rfloor}
+ \ \Bigm|\ \prod_{i<j}(m_j-m_i).
+\]
+\key{任意の長さ $10^{1206}$ の区間内に、整数零点は高々 9 個しか入らない。区間の始点はどれほど大きくてもよい。}
+{\small \src{transverse.md}{二つの例外の証明}\qquad\src{capacity.md}{差の積による証明 §4}}
+
+\pg{08　補間の拡張}{最初の差が遅れて現れるとき}
+$s=\nu_p(2m^2(m+1))$、$P=p^{s+1}$ と置く。ここで $\nu_p$ は素因数 $p$ の指数である。逆向きの係数漸化式を指数関数にまとめると
+\[
+ \frac{L_m(1)}{4^{m-1}(m-1)!(m+1)}
+ =[x^m]\beta G\exp\left(\sum_{i\ge1}N_i(m)x^i/i\right).
+\]
+$N_i(m)=2m^2(m+1)[x^i]U$ で、$G,U$ は $m$ について整数係数の級数である。$U$ の $kP$ 次と $kP/p$ 次の係数の差を法 $p$ で調べる。
+
+\sub{29 で起きる問題}
+旧証明では $k<p$ が必要だった。29 の二つの系列に対して得た検査幅は 36 と 35 である。この情報だけでは旧条件を満たすと結論できない。
+
+\begin{drawx}
+\draw[dim,->] (0,0)--(12.9,0) node[right]{$k$};
+\draw[teal,very thick] (.2,1.25)--(4.4,1.25) node[midway,above]{旧条件};
+\draw[rust,very thick] (.2,.53)--(11.95,.53) node[midway,above]{新条件};
+\foreach \x/\a in {.2/1,4.4/28,5.9/36,11.95/840}{
+ \draw[dim] (\x,0)--(\x,-.12) node[below]{$\a$};}
+\draw[rust,dashed] (5.9,0)--(5.9,.65);
+\end{drawx}
+\capx{条件の包含関係を示す模式図。36 は全ての層で十分な検査幅であり、初めて差が出る位置が 36 に達したという意味ではない。}
+
+\sub{階乗から三段分を回収する}
+整数部分を指数関数から取り除く。残った係数の付値の損失と階乗の寄与を合わせ、次数当たりの損失が最大の項を一つ選ぶ。$k<p^2$ なら最大の項は一意である。$c=1/(p-1)$ とすると、他の項との評価差と階乗の三段分から、和の第 $\ell$ 項の重み付き付値に
+\[
+ \left(\frac{c}{p^3-1}-\frac{c}{p^3}\right)\ell-O(1)
+\]
+という下界が得られる。傾きは厳密に正であり、補間級数の収束が従う。
+\key{通常の行では、階数 3 の曲率行列式が恒等的に 0 でなければ、その行の整数零点は有限個である。\quad\src{extended.md}{証明 §§1--2}}
+
+
+\pg{09　無限に続く添字}{六つの素数で零点の個数を抑える}
+$Z(X)=\#\{1\le m\le X:L_m(1)=0\}$ とする。今度は最初の $X$ 個をまとめて考える。固定した素数で、どれほど高いべきでも使える判定が必要になる。
+
+\sub{無限の検査を有限の漸化式に移す}
+級数の $p$ の倍数の項を取り出し、添字を $p$ で割る操作を繰り返す。代数方程式と分子の漸化式を証明すると、全ての層を有限次元で追える。一つの剰余ごとに、取り得る差のベクトルを含むアフィン空間を求め、原点が入らないと確かめた。
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$p$ & $m\bmod p$ & 漸化式の次数 & 検査幅 & 最終的に原点を含む空間数\\\midrule
+23 & 0 & 38 & 15 & 0\\
+23 & $-1$ & 45 & 17 & 0\\
+29 & 0 & 98 & 36 & 0\\
+29 & $-1$ & 114 & 35 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{小さい付値と大きい付値を分ける}
+$p=11,13,17,19,23,29$ のそれぞれで $\nu_p(m(m+1))\le H$ にある零点は $O((H+1)p^{3H})$ 個。$H_p=\lfloor(\log_p U)/3\rfloor$ と置けば、どれかで条件を満たす零点は計 $O(U\log(2U))$ 個である。
+
+残りの添字は全ての $p$ で $m\equiv0,-1\pmod{p^{H_p+1}}$。中国剰余定理より $2^6=64$ 本以内の等差数列に入り、公差は $U^{6/3}=U^2$ 以上。従って
+\[
+ Z(X)=O\left(U\log(2U)+X/U^2+1\right).
+\]
+$U=(X/\log(2X))^{1/3}$ として
+\[
+ \boxed{\, Z(X)=O\left(X^{1/3}(\log(2X))^{2/3}\right).\,}
+\]
+\key{無限に多くの零点があるなら、その増大列に沿って六つの付値は全て無限大に向かう。これだけでは孤立した一個の零点を除外できない。}
+{\small \src{cartier.md}{23 の証明}\qquad\src{extended.md}{29 と全体の上界}\qquad\src{extended.cpp}{漸化式の検証}}
+
+\pg{10　11 進補正}{最初の桁が消えた 507 系列を追う}
+$h=\nu_{11}(m)$、$d=11^{2h}$ とし、$m=b11^h+cd+11dq$ と書く。ただし $0<b<11^h$、$11\nmid b$、$0\le c<11$。固定した $b$ に対し、係数列から $b11^h+id$ 番目の項を選ぶ。最初の桁が消えた系列では、途中の経路から来る補正を加えて次の桁を見る。
+
+\begin{drawx}
+\foreach \x/\t in {0/第 1 桁で消失,4.9/第 2 桁も消失,9.8/なお未判定}{
+ \node[teal,font=\sffamily\bfseries\small] at (\x+1.8,1.6){\t};}
+\foreach \y/\h/\u/\v in {.65/3/63/1,-.55/4/444/3}{
+ \foreach \x in {0,4.9,9.8}{\fill[pale,rounded corners] (\x,\y-.42) rectangle +(3.6,.84);}
+ \node at (1.8,\y){$h=\h$\quad $\u$ 系列};
+ \node at (6.7,\y){$\v$ 系列}; \node at (11.6,\y){0 系列};
+ \draw[teal,->,thick](3.7,\y)--(4.8,\y);\draw[teal,->,thick](8.6,\y)--(9.7,\y);}
+\end{drawx}
+\capx{系列ごとに付値を決められたかを数える。最後の 0 は判定不能の系列数である。整数零点の個数は別に評価する。}
+
+\sub{添字に上限を付けない個数評価}
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$H$ & $\nu_{11}(m)=H$ の上界 & $\nu_{11}(m(m+1))\le H$ の上界\\\midrule
+1 & 8 & 10\\
+2 & 116 & 126\\
+3 & 1168 & 1294\\
+4 & 11982 & 13276\\
+\bottomrule
+\end{tabular}
+\end{center}
+右端には通常の行の高々 1 個と、$\nu_{11}(m+1)=1$ の高々 1 個を含む。$\nu_{11}(m+1)=2,3,4$ の三層では零点が存在しない。
+
+\sub{残っている二つの問い}
+$11\nmid m(m+1)$ では $m=17+22\alpha$ が唯一の候補である。仮に $\alpha$ が非負整数なら、第 6 頁より $11$ 進で少なくとも 1356 桁を要する。$\alpha$ の非負整数性の排除と、$11\mid m(m+1)$ の全ての層での非消滅が残る。
+\key{証明には整数・有理数計算による有限検査を含む。第 2 頁の固有値の近似は図示用である。実機測定や物理実験は行っていない。}
+{\small \src{digit17.md}{11 進補正の証明}\quad\src{digit17.py}{再現コード}\quad\src{README.md}{全証明への案内}}
+\end{document}

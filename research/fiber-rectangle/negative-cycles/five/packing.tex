@@ -1,0 +1,582 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Five groups of signed spins}
+\newcommand{\longtitle}{Packing cycles and probing spins}
+\hypersetup{pdftitle={Packing cycles and probing spins on a signed complete graph},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{19.5}{24}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+\newcommand{\br}{B_r}
+\newcommand{\pp}{p'_{+}}
+\newcommand{\pmc}{p'_{-}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathbf I}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\gap}{\mathsf{gap}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\begin{document}
+\intro{How much frustration can be accounted for by disjoint negative cycles? What would an energy measurement reveal? One family gives exact answers to both questions. It also shows why the answer changes with the probe.}
+{\sffamily\color{dimc}Yuta Shibahara \qquad Research notes with AI assistance \qquad Part I}
+
+\hd{1\quad The smallest example}
+Write $\ell$ for the least number of negative edges after switching, $\pmc$ for the maximum number of edge-disjoint negative simple cycles, $\pp$ for its positive counterpart and $p'$ for the unsigned maximum. A cycle is negative when its edge signs multiply to $-1$. Switching reverses the signs on a cut and preserves all cycle signs.
+
+\begin{prop}
+On the all-negative complete graph $-K_5$,
+\[
+             \pmc=2<\min\{\ell,p'\}=\min\{4,3\}=3 .
+\]
+\end{prop}
+A cut removes at most $2\cdot3=6$ of the ten negative edges, and this is attained. The triangles $012,034$ and the quadrangle $1324$ partition the edges. The length bound gives $p'\le\lfloor10/3\rfloor=3$. Negative cycles are odd. Three would have to be triangles, leaving a single edge. This is impossible since deleting cycles preserves even degrees. \hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[scale=.87]
+\foreach \x/\t in {0/012,5/034,10/1324}{
+\begin{scope}[xshift=\x cm]
+\foreach \i in {0,...,4}{\coordinate (v\i) at ({90-72*\i}:1.24);}
+\foreach \i/\j in {0/1,0/2,0/3,0/4,1/2,1/3,1/4,2/3,2/4,3/4}
+{\draw[ink!17] (v\i)--(v\j);}
+\ifnum\x=0 \draw[rust,very thick] (v0)--(v1)--(v2)--cycle;\fi
+\ifnum\x=5 \draw[rust,very thick] (v0)--(v3)--(v4)--cycle;\fi
+\ifnum\x=10 \draw[jade,very thick] (v1)--(v3)--(v2)--(v4)--cycle;\fi
+\foreach \i in {0,...,4}{\node[circle,fill=ink,inner sep=1.9pt,text=white,font=\sffamily\scriptsize] at (v\i){\i};}
+\node[font=\small\sffamily,text=ink] at (0,-1.70) {\t\quad\ifnum\x=10 positive\else negative\fi};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\smh{Prior work.}The general equality in Zaslavsky's Conjecture 5.4$^-$ has already been refuted by Gadouleau and Zeng, \S4.2. Geelen and Guenin had explicitly noted that odd-$K_5$ fails to pack against its cover. Above we include the unsigned comparison. See \S18 for sources and scope.
+
+\pg{2\quad What is special about five vertices?}
+Every negative cycle must use a negative edge in every switching. Hence $\pmc\le\ell$. Deleting all negative edges balances the graph. Conversely, after any deletion that balances it, one can switch the retained graph to all positive by propagating signs along a spanning forest. Thus $\ell$ is also the minimum size of an edge set meeting every negative cycle.
+
+\begin{prop}
+Among simple signed graphs on at most five vertices, the failures of $\pmc=\min\{\ell,p'\}$ are exactly the switchings of $-K_5$.
+\end{prop}
+Here is a finite proof. Label the possible edges in lexicographic order, starting at bit zero. For a support $G$ and its negative subset $F$, store all simple cycle masks $C\subseteq G$. Recursively maximize
+\[
+ 1+P(G\setminus C,F\setminus C)
+\]
+over cycles meeting $F$ oddly, with empty maximum zero. This is exhaustive by removing a first member of a packing. Dropping the parity test gives $p'$. Minimize $|(F\triangle\delta U)\cap G|$ over subsets omitting a fixed vertex. No graph is assumed connected. The resulting counts from \file{census.py} are
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & labelled & failures & complete failures & switching to $-K_n$\\
+\midrule
+1 &1 &0 &0 &0\\
+2 &3 &0 &0 &0\\
+3 &27 &0 &0 &0\\
+4 &729 &0 &0 &0\\
+5 &59,049 &16 &16 &16\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column counts only failures. There are $3^{\binom n2}$ inputs. The $2^4$ distinct cuts of $K_5$ already give the sixteen failures in the last row. \hfill$\square$
+
+\hd{The same example answers a different question}
+Two complementary pentagons $01234$ and $02413$ partition $-K_5$ into two negative cycles. This is the minimum and maximum number of parts, although $\ell=4$. The observation about $K_5$ following Question 5.12$^-$ in the problem collection misses this switching class. The low-frustration assertion in Proposition 5.1 concerns a different range, $\ell\le(n-1)/2$.
+
+\begin{center}
+{\small\begin{tabular}{lrrrrrrr}
+\toprule
+$K_5$ representative mask &0&1&3&19&20&21&183\\
+signings in orbit &16&160&240&160&240&192&16\\
+$\ell$ &0&1&2&3&2&3&4\\
+negative part counts &--&--&2&3&2&3&2\\
+positive part counts &2,3&--&2,3&--&2,3&--&--\\
+\bottomrule
+\end{tabular}}
+\end{center}
+{\small The orbits allow switching and permutations. A dash means no such partition. The script \file{short.py} enumerates all 21 unsigned edge partitions before applying the sign tests.}
+
+\pg{3\quad A quadratic gap on complete graphs}
+Let $\br$ have five classes of $r$ vertices each. Edges within a class have sign $+1$, edges across classes sign $-1$. Put
+\[
+ n=5r,\qquad m=\binom{5r}{2},\qquad I=5\binom r2,\qquad m-I=10r^2 .
+\]
+For $r\ge2$ there are triangles of both signs. In particular the family lies outside the balanced and antibalanced classes.
+
+\begin{theorem}
+If $r=3s$ for odd $s\ge1$, then
+\[
+ \ell=4r^2,\qquad p'=\frac m3,\qquad
+ \pmc=\frac{10r^2}{3},\qquad
+ \pp=\left\lfloor\frac{m+I}{4}\right\rfloor .
+\]
+Each of the three packing maxima can be attained by an edge partition. The positive formula and partition hold for all odd $r\ge3$.
+\end{theorem}
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & $m$ & $\ell$ & $p'$ & $\pmc$ & $\pp$ & $\min\{\ell,p'\}-\pmc$\\
+\midrule
+15 &105 &36 &35 &30 &30 &5\\
+45 &990 &324 &330 &270 &292 &54\\
+75 &2,775 &900 &925 &750 &825 &150\\
+\bottomrule
+\end{tabular}
+\end{center}
+For odd $s\ge3$ the last column is $6s^2=2n^2/75$. Here $m/3\ge4r^2$ exactly when $r\ge5$. We compute $\ell$ by a classical spin minimization in \S10.
+
+\hd{Counting the resource used by a cycle}
+A closed word in the five class labels cannot change label just once. A negative cycle therefore uses at least three cross edges. Assigning weight $1/3$ to each cross edge and zero inside the classes meets every negative cycle with total weight at least one. The transversal triangles of \S4 attain the resulting bound. This proves equality of the integer packing number, the fractional packing number and the minimum fractional edge cover of the family of negative cycles. The integral hitting number $\ell$ is strictly larger.
+
+\pg{4\quad Thirty triangles and their expansions}
+Identify the nonzero four-bit words with the integers $1,\ldots,15$. A pair $x,y$ determines a unique triple $\{x,y,x\mathbin{\mathrm{xor}} y\}$ of distinct nonzero words whose sum in $\ff^4$ is zero. Remove the five triples
+\[
+ (1,2,3),\quad (4,8,12),\quad (5,10,15),\quad (6,11,13),\quad (7,9,14).
+\]
+These form the five classes. Each of the remaining $35-5=30$ triples meets three distinct classes, since a pair within a class determines the removed triple. They partition all cross edges.
+
+Replace each point by $s$ vertices indexed by $\zz_s$. For a surviving triple $x<y<z$, take
+\[
+        ((x,i),(y,j),(z,i+j)),\qquad i,j\in\zz_s .
+\]
+Any two indices specify the third. This partitions the cross edges into $30s^2$ negative triangles, even for even $s$. The third edge is determined by a group law on the copies. No division in $\zz_s$ was needed.
+
+\hd{The unsigned maximum for odd $s$}
+Inside each class apply the Bose construction on $\zz_s\times\zz_3$. Use the $s$ triples with fixed first coordinate. For every unordered pair $a\ne b$ and $j\in\zz_3$ add
+\[
+          (a,j),\quad (b,j),\quad ((a+b)/2,j+1).
+\]
+Here $2$ is invertible for odd $s$ (for $s=1$ the list is empty). A pair in one layer determines its midpoint. A pair in successive layers with distinct first coordinates determines the other endpoint by $b=2c-a$. Each pair of distinct layers has a unique cyclic ordering as $j,j+1$. This accounts for every internal edge exactly once.
+
+Together with the cross triangles this gives $m/3$ triangles, the absolute upper bound for any packing in the simple graph. The internal triangles are positive. The next step incorporates those same edges into negative cycles while preserving their maximum number.
+
+\pg{5\quad How to insert the internal edges}
+For each of the five classes, in the order of \S4, use the following two external points as potential ports.
+\[
+ (4,10),\quad (13,14),\quad (7,12),\quad (3,15),\quad (1,11).
+\]
+For a class $U$ and one of its ports $w$, form the three triples
+$\{a,w,a\mathbin{\mathrm{xor}}w\}$ with $a\in U$. The thirty triples obtained this way are distinct. This small check can be made by sorting the triples, or by the set test in \file{partitions.py}. In the expansion there are $2s$ available port vertices per class. For each such $w$ the $r$ edges $aw$ with $a$ in the class occur in $r$ distinct triangles $a z_a w$. These lists are disjoint between port vertices, by the base check and the uniqueness of the vertex in each class of a transversal triple.
+
+Write $r=2h+1$. Split the internal $K_r$ into $h$ Hamilton cycles on $\{\infty\}\cup\zz_{2h}$ by Walecki's order
+\[
+             \infty,j,j-1,j+1,j-2,j+2,\ldots,j-h
+             \qquad(0\le j<h).
+\]
+The two finite endpoints incident to infinity run over all residues. The other edges have sums $2j-1$ and $2j$ modulo $2h$, exhausting their $h$ and $h-1$ available pairs. Assign a distinct port vertex to each cycle, possible since $h\le 2s$.
+
+\boxline{For each successor $a\to b$ in one of these cycles, replace the triangle $a z_a w$ by the quadrangle $a z_a w b$.}
+This keeps the two edges at $z_a$, replaces $wa$ by $wb$, and inserts $ba$. The successor map is a permutation, so the spokes are used once each. The new cycles remain simple and negative, with three cross edges. Each internal edge is used once. Unchanged triangles complete the required negative partition. \hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.91cm,font=\small]
+\foreach \x in {0,7}{
+\begin{scope}[xshift=\x cm]
+\coordinate (w) at (2.9,2.25);
+\foreach \t in {0,1,2}{
+\coordinate (a\t) at ({2*\t},0);
+\coordinate (z\t) at ({2.8*\t-.8},1.22);}
+\foreach \t/\u/\col in {0/1/jade,1/2/rust,2/0/ink}{
+\draw[thick,\col] (a\t)--(z\t)--(w);
+\ifnum\x=0
+\draw[\col,thick,dashed] (w)--(a\t);
+\else
+\draw[\col,thick,dashed] (w)--(a\u);
+\ifnum\t=2\draw[\col,thick,->,shorten >=9pt] (a2) to[bend left=25] (a0);
+\else\draw[\col,thick,->,shorten >=9pt] (a\t)--(a\u);\fi
+\fi}
+\foreach \t in {0,1,2}{
+\node[circle,fill=pale,inner sep=2pt] at (a\t) {$a_{\t}$};
+\node[circle,fill=white,draw=ink!30,inner sep=1.6pt] at (z\t) {$z_{\t}$};}
+\node[circle,fill=ink,text=white,inner sep=2pt] at (w) {$w$};
+\node[font=\small\sffamily,text=ink] at (2,-1.12) {\ifnum\x=0 Three triangles\else Three quadrangles\fi};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+{\small A port for $r=3$. The dashed spokes change owners. The arrows insert the internal triangle one edge at a time.}
+
+\pg{6\quad A positive packing bound from frustration}
+\begin{prop}
+For every simple signed graph $\Sigma$ with $m$ edges,
+\[
+ \pp(\Sigma)\le
+ \min\left\{p'(|\Sigma|),\left\lfloor
+              \frac{m+\ell(-\Sigma)}{4}\right\rfloor\right\}.
+\]
+\end{prop}
+Switch so that the number of positive edges is minimized. It is then $\ell(-\Sigma)$, since switching commutes with negating all signs. Every positive triangle uses at least one positive edge. In a packing of $p$ positive cycles with $t$ triangles, $4p-t\le m$ and $t\le\ell(-\Sigma)$. This proves the claim. Equivalently, weighting all edges by $1/4$ and positive edges by an extra $1/4$ gives a fractional hitting set. \hfill$\square$
+
+For $\br$, the minimum is $I$. Indeed, on the smaller side of a cut of size $a$ there are at most $a(r-1)$ incident internal edges across the cut, whereas the cut has $a(5r-a)\ge 5ra/2$ edges. Every nontrivial switch increases the number of positive edges. We now attain the bound.
+
+\hd{A construction with five cyclically ordered classes}
+Write vertices as $(i,x)\in\zz_5\times\zz_r$ with $r\ge3$ odd. Call the complete bipartite graphs from $i$ to $i+1$ the five layers. In layer $i$ reserve three disjoint perfect matchings $M_{i,0},M_{i,1},M_{i,2}$. For each starting class $i$, follow
+\[
+ M_{i,0},\quad M_{i+1,1},\quad M_{i+2,2}
+\]
+from each of its $r$ vertices. Close each path by the edge to its starting vertex. All five sets of paths use each reserved edge once. The closing edges form a perfect matching between $i$ and $i+3$, denoted $x\mapsto z_i(x)$. These are precisely the five other class pairs, one matching per pair. All $5r$ closing quadrangles are positive.
+
+\pg{7\quad Completing the positive partition}
+For each $i,x$, take the triangles with vertices
+\[
+ (i+3,z_i(x)),\quad (i,x-j),\quad(i,x+j),\qquad
+               1\le j\le(r-1)/2.
+\]
+They use every remaining edge between $i$ and $i+3$ precisely once. Each internal pair has a unique midpoint, so every internal edge occurs in exactly one of these $I$ positive triangles. It remains to choose the reserved matchings so the unused layer edges split into squares with at most one hexagon.
+
+In a layer write an offset $d$ for the matching $x\mapsto x+d$. Four consecutive offsets $d,\ldots,d+3$ tile by the $r$ squares with alternating left and right coordinates
+\[
+                 x,\quad x+d,\quad x-1,\quad x+d+2.
+\]
+The four offsets each occur exactly once for each left coordinate.
+
+\smh{If $r\equiv3\bmod4$.}Reserve $-1,0,1$ in each layer. Use packets of four on offsets $2,\ldots,r-2$. This includes the empty list for $r=3$.
+
+\smh{If $r\equiv1\bmod4$.}Tile offsets $3,\ldots,r-3$ in packets on all five layers. In layers $0,1,2,3$ reserve $-2,-1,2$. The remaining offsets $0,1$ are covered in consecutive pairs of layers. For $i=0,2$ use the squares
+\[
+        (i,x),\ (i+1,x),\ (i+2,x+1),\ (i+1,x+1).
+\]
+On layer $4$, within $-2,-1,0,1,2$, split the first $r-3$ coordinates into consecutive pairs. Take a full bipartite square on each pair. On the last three coordinates take the identity and one cyclic shift around that triple, making a hexagon. This removes degree two at each vertex. Split the residual regular bipartite graph of degree three into three matchings by repeated Hall's theorem.
+
+With $I$ triangles and all other lengths four except possibly a single six, $4p=m+I$ or $m+I-2$. Both give $\pp=\lfloor(m+I)/4\rfloor$. \hfill$\square$
+
+\pg{8\quad Covering vertices and covering edges}
+Packing asks for disjoint cycles. A cover may overlap. A decomposition is an edge cover with each edge used once. These distinctions affect even the first nontrivial case $B_3$.
+
+\hd{Vertex questions}
+For $r=3s$, both signs have vertex packing number $5r/3$. Internally partition each class into triples for the positive packing. For the negative packing take, for every $i\in\zz_5$ and $0\le t<s$, the three vertices
+\[
+               (i+j,3t+j),\qquad j=0,1,2.
+\]
+Each slot specifies its $j$, and hence the starting class. Deleting all but two classes balances the graph. Retaining any three nonempty classes leaves a negative triangle. The vertex frustration number is therefore $3r$.
+
+For $r\ge2$ a Hamilton cycle traversing the classes in five consecutive blocks is negative. Move the last vertex of class zero to just after class one. The number of cross edges increases from five to six. The new tour is positive. Each sign thus admits a one-cycle cover of all vertices.
+
+\hd{Four edge decompositions of $B_3$}
+\begin{center}
+\begin{tabular}{llrl}
+\toprule
+Sign & objective & cycles & lengths with multiplicity\\
+\midrule
+positive & minimum & 7 & $15^{\times7}$\\
+negative & minimum & 8 & $3,13,14,15^{\times5}$\\
+positive & maximum & 30 & $3^{\times15},4^{\times15}$\\
+negative & maximum & 30 & $3^{\times15},4^{\times15}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every vertex has degree 14, so every edge cover needs at least seven cycles. Seven forces seven Hamilton cycles without overlaps. Since the product over the 90 cross edges is positive, a decomposition into seven negative cycles is impossible. Section 9 supplies attainable lists. The minimum numbers in the table are therefore also exact for covers with overlaps allowed. The maxima are for packings and decompositions only.
+
+\pg{8A\quad Vertex packings beyond equal classes}
+Let $t_\pm$ be the maximum numbers of vertex-disjoint triangles of each sign in a signed complete graph, and $p_\pm$ the corresponding vertex packing numbers for all cycle lengths. Then
+\[
+        p_-=t_-,\qquad p_+=\left\lfloor\frac{n+t_+}4\right\rfloor.
+\]
+A fan triangulation of a negative cycle contains a negative triangle, because chords occur twice in the product. For the positive bound, a packing with $a$ triangles and $b$ other cycles uses at least $4(a+b)-a$ vertices. Conversely, remove a maximum positive triangle packing and group the remaining vertices in sets of four. On any four vertices the three Hamilton squares have product $+1$ since every edge occurs twice. Each set supplies a positive square. This proves both formulas.
+
+\hd{The five classes need not have equal size}
+In fact allow any number of classes, of sizes $a_1\ge a_2\ge\cdots$ padded with zeros. Keep positive signs within classes and negative signs between classes. Then
+\[
+\begin{split}
+ t_+&=\min\left\{\lfloor n/3\rfloor,\ \sum_i\lfloor a_i/2\rfloor\right\},\\
+ t_-&=\min\{\lfloor n/3\rfloor,\ \lfloor(n-a_1)/2\rfloor,\ n-a_1-a_2\}.
+\end{split}
+\]
+A positive triangle uses an internal pair. Take the indicated number of disjoint pairs and extend them by any unused distinct vertices. For $t$ negative triangles each class can supply at most $t$ vertices, so $\sum_i\min(a_i,t)\ge3t$ is necessary. It is exactly the three displayed inequalities by sorting and considering the number of classes exceeding $t$. It suffices as well. Choose $3t$ vertices up to these caps, list them grouped by class, and distribute cyclically to $t$ bins. Each class occurs at most once per bin.
+
+Here $\ell_0=n-a_1-a_2$. For instance sizes $(3,1,1,1)$ give $p_-=1$ although both $\ell_0$ and the unsigned maximum are 2. This settles the equality test in Question 5.1$^-$ for these signatures by direct comparison. The script \file{vertices.py} checks both identities and the size formulas.
+
+\pg{9\quad Certificates small enough to check by hand}
+Number $B_3$ from 0 to 14 with class $\lfloor v/3\rfloor$. In the Walecki order of \S5 for $K_{15}$ put $\infty=14$. Apply each of the following lists as a permutation of the labels, starting at index zero.
+\begin{align*}
+ p&=(11,4,7,3,1,12,2,8,10,0,13,9,5,14,6),\\
+ q&=(7,14,2,8,4,11,0,12,13,5,10,3,1,6,9).
+\end{align*}
+Using $p$, all seven tours are positive. Using $q$, keep tours $j=2,\ldots,6$ and replace $j=0,1$ by
+\begin{align*}
+ &(0,5,12),\\
+ &(9,7,2,1,14,6,8,3,11,5,4,10,0,13),\\
+ &(9,12,13,11,10,8,1,4,3,2,6,7,14).
+\end{align*}
+The three rows use the same thirty unordered edges as the two removed tours. All eight resulting cycles are negative. The four full partitions are in \file{fifteen.json}, with independent edge and sign checks in \file{short.py}.
+
+\hd{A parity and attribution caution}
+A decomposition into positive cycles requires an even number of \emph{negative} edges. The all-positive triangle already distinguishes this from requiring an even number of positive edges. In addition, $B_9$ has 180 positive edges and contains an actual $-K_5$ on a transversal, yet it has a positive decomposition. Thus exclusion of that subgraph, even allowing contractions, is unnecessary for an individual signing.
+
+These observations concern the wording of Conjecture 5.11$^+$ on p.~12 of the author's version of the problem collection. Huynh, Oum and Verdian-Rizi prove a sufficiency result under an odd-$K_4$ minor exclusion, and exhibit failure of sufficiency with just an odd-$K_5$ exclusion. Their results do not assert the equivalence tested here.
+
+\pg{10\quad Which energy counts a packing obstruction?}
+Take dimensionless Pauli operators $Z_i,X_i$ with eigenvalues $\pm1$. Use one qubit per vertex, and choose $J>0$ in units of energy. Set
+\[
+ H_z=-J\sum_{ij\in E}\sigma_{ij}Z_iZ_j,\qquad
+ D_{ij}=\frac{\Id-\sigma_{ij}Z_iZ_j}{2}.
+\]
+All $D_{ij}$ are commuting projections. Switching is conjugation by $X_i$ at the chosen vertices. In a product state each unsatisfied bond has $D_{ij}=1$. Minimization over these states is exactly switching minimization. Thus
+\[
+ E_0(H_z)=J(2\ell-m),\qquad
+ \prod_{e\in C}(\Id-2D_e)=\sigma(C)\Id.
+\]
+Each negative cycle enforces $\sum_{e\in C}D_e\ge\Id$. Summing edge-disjoint constraints proves $\pmc\le\ell$ as an operator bound. The difference $\ell-\pmc$ counts how much the best such bound misses, in units of $2J$. It can differ from $\min(\ell,p')-\pmc$.
+
+\hd{Exact minimization on five classes}
+Put $M_i=\sum_{v\in i}Z_v$ and $M=\sum_{i=0}^{4}M_i$. Using the positive internal and negative cross edges gives
+\[
+            H_z/J=\tfrac12\left(5r+M^2-2\sum_i M_i^2\right).
+\]
+On eigenvalues, this is strictly concave in each $M_i$ separately. Every minimum has all $M_i=\pm r$. The least possible $|M|$ is $r$, attained by two versus three classes, in either order. Exactly twenty configurations minimize, and
+\[
+ \boxed{E_0(H_z)/J=(5r-9r^2)/2,\qquad \ell=4r^2.}
+\]
+For $B_3$ the exact ground energy is $-33J$. Thirty negative cycles alone give $-45J$, a difference of $12J$. Even the fractional packing of \S3 cannot close this gap. A direct check over all $2^{15}$ spin states gives twenty ground states and a gap of $4J$ to the next distinct classical energy.
+
+\pg{11\quad Tunnelling by flipping one class}
+Add a transverse field of energy $\Gamma>0$. In dimensionless units write
+\[
+ K=H_z/J-g\sum_v X_v,\qquad g=\Gamma/J,\qquad e_0=E_0(H_z)/J .
+\]
+Work at fixed $r$ as $g\downarrow0$. Let $P$ project onto the twenty minimizing configurations, $R=\Id-P$. For $z$ near $e_0$, eliminate $R$ exactly.
+\[
+ K_{\rm eff}(z)=PKP+PKR(z-RKR)^{-1}RKP .
+\]
+The inverse acts on $R$ only. Its power series converges for sufficiently small $g$ because the other classical states are separated. Each coefficient sums single-spin flips whose intermediate states avoid $P$.
+
+Class permutations and global spin reversal act transitively on the twenty states. The diagonal is therefore scalar. A return requires an even number of flips. For $r>1$ its quadratic coefficient at $z=e_0$ is
+\[
+             -\frac{3r}{2r-2}-\frac{2r}{6r-2}.
+\]
+Indeed a majority or minority spin costs $2r-2$ or $6r-2$ respectively.
+
+Different minimizing states differ in at least $r$ spins. At distance exactly $r$ one whole majority class changes sign. After $j$ of its spins flip, \S10 gives an energy cost $2j(r-j)$, independent of their order. There are $r!$ shortest paths. The $r$ negative matrix elements and $r-1$ negative energy denominators leave one minus sign. Each allowed transition first contributes
+\[
+ -a_r g^r,\qquad
+ a_r=\frac{r!}{\prod_{j=1}^{r-1}2j(r-j)}
+     =\frac{r}{2^{r-1}(r-1)!}.
+\]
+The empty product gives the direct first-order coupling for $r=1$. For that case the quadratic formula above does not apply. Projecting to a single classical state before handling the degeneracy would miss the linear splitting.
+
+\pg{12\quad The twenty-state splitting}
+Index the states by their sets of positive classes, of size two or three. The adjacency $A$ for an allowed transition is inclusion between the two layers. Complement the labels in the second layer. Then
+\[
+ A=\begin{pmatrix}0&B\\B&0\end{pmatrix},\qquad
+ B_{U,V}=\ind_{\{U\cap V=\varnothing\}},\quad |U|=|V|=2 .
+\]
+The Petersen adjacency $B$ has row sum 3. Counting common disjoint pairs yields $B^2=2\Id-B+\ind\ind^{\mathsf T}$. On the perpendicular complement of the constants the eigenvalues are 1 and $-2$. The trace is zero, giving multiplicities five and four. The resulting spectrum is
+\[
+\begin{array}{c|rrrrrr}
+ \lambda(A)&3&2&1&-1&-2&-3\\ \hline
+ \dim&1&4&5&5&4&1
+\end{array}
+\]
+\begin{prop}
+For fixed $r$, the first gap above the ground state of $JK$ is
+\[
+                  \gap=J a_r g^r+O(Jg^{r+1}).
+\]
+\end{prop}
+Write the common diagonal of $K_{\rm eff}$ as $d(z,g)$. Its $z$ derivative is $O(g^2)$, so $z=d(z,g)$ has a unique local solution $z_*(g)$. Every low eigenvalue is within $O(g)$ of $e_0$. Uniformly there, the off-diagonal matrix is $-a_rg^r A+O(g^{r+1})$ by \S11. Ordered eigenvalues of $K_{\rm eff}(z)$ are Lipschitz in $z$ with constant $O(g^2)$ by the resolvent identity. Each has a unique fixed point near $e_0$. Subtract the scalar fixed point to get
+\[
+              z_\lambda=z_*(g)-a_rg^r\lambda+O(g^{r+1}).
+\]
+This justifies taking the difference between $\lambda=3$ and $2$, even when lower-order scalar corrections exceed the gap. \hfill$\square$
+
+For $r=3$ the ground energy divided by $J$ is $-33-\tfrac{21}8g^2-\tfrac98g^3+O(g^4)$. Reversing $g$ is unitary conjugation by $\prod_v Z_v$. The one-sided odd term corresponds to $|g|^3$ for the lowest energy.
+
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=.50cm, font=\small\sffamily]
+\foreach \lev/\nev/\mult in {0/3/1,1/2/4,2/1/5,4/-1/5,5/-2/4,6/-3/1}{
+\draw[ink,thick] (0,\lev)--(3,\lev);
+\node[anchor=east,ink] at (-.15,\lev) {$\lambda=\nev$};
+\node[anchor=west,ink] at (3.2,\lev) {$\times\mult$};}
+\draw[jade,very thick,->] (1.0,0.04)--(1,.95);
+\draw[rust,very thick,->] (2.1,.04)--(2.1,5.95);
+\node[jade,right] at (5,4.6) {Contrast\qquad $a_rg^r$};
+\node[rust,right] at (5,3.0) {Uniform\qquad $6a_rg^r$};
+\node[ink,right] at (5,1.4) {Energy differences in units of $J$};
+\end{tikzpicture}
+\end{center}
+
+\pg{13\quad A field that misses the lowest transition}
+Consider a weak oscillatory perturbation $-\eta O\cos(\omega t)$ at zero temperature. For a low excited band with projector $\Pi_\lambda$ use the dimensionless integrated matrix-element weight
+\[
+ W_\lambda(O)=\|\Pi_\lambda O\ket{\mathrm{gs}}\|^2 .
+\]
+This convention omits the field strength, time-dependent line shape and instrument response. The resonance frequency is $(E_\lambda-E_{\rm gs})/\hbar$.
+
+At leading order the ground vector is uniform on the twenty states. Write $s_i=M_i/r$ on these states and compare a class contrast and a uniform field,
+\[
+ O_c=\frac{M_i-M_j}{2r}\quad(i\ne j),\qquad O_u=\frac M r .
+\]
+The vector $(s_i-s_j)/2$ is an eigenvector of $A$ at 2. Indeed a majority coordinate flips once among the three neighbours, a minority coordinate never flips, and the common offset cancels in a difference. Twelve of the twenty states have $s_i\ne s_j$. The contrast therefore has weight $3/5$ in the first band. The uniform vector of values $\sum_i s_i=\pm1$ changes sign across each edge, giving eigenvalue $-3$ and weight 1.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Probe & $\lambda$ & $\lim\hbar\omega/(Ja_rg^r)$ & $\lim W$\\
+\midrule
+Difference of two classes & 2 & 1 & $3/5$\\
+Uniform longitudinal field & $-3$ & 6 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smh{Why the missing line is exact.}Class permutations and global reversal commute with $K$. The low bands retain their symmetry types by continuity of their spectral projections for small positive $g$. The four independent contrasts span the standard representation of $\Sg_5$ at 2. It is irreducible, so this band stays fourfold. The only class-invariant low vectors come from the two constant layers at $3,-3$. Only the latter is odd under global reversal. Thus a uniform longitudinal probe has zero matrix element to the first band. Symmetry breaking or a different probe can change the selection rule.
+
+\pg{14\quad Testing the spectrum without the expansion}
+For three spins in a class the normalized symmetric states are indexed by the number $j=0,1,2,3$ of up spins. The matrix element of the sum of the three flip operators between $j$ and $j+1$ is $\sqrt{(3-j)(j+1)}$, by counting the pairs of configurations and dividing by the square roots of their multiplicities.
+
+Form the full $4^5=1024$ dimensional product of these class spaces. No permutation symmetry between classes or twenty-state truncation is used. The classical ground states all lie in this invariant space. The other classical energies are at least $4J$ higher and the perturbation norm is $15Jg$. For $g<2/15$ the two spectral intervals are disjoint. All twenty lowest eigenvalues and their longitudinal matrix elements are therefore captured exactly by this subspace, before numerical roundoff.
+
+\begin{center}
+{\small\begin{tabular}{rrrrrr}
+\toprule
+$g$ & $C(g)$ & $\gap/(Jg^3)$ & $\hbar\omega_u/(Jg^3)$ & $W_c$ & $W_u$\\
+\midrule
+.080 & $-1.11312$ & .373061 & 2.239116 & .599490 & .995405\\
+.040 & $-1.12055$ & .374530 & 2.247274 & .599872 & .998850\\
+.020 & $-1.12313$ & .374884 & 2.249318 & .599968 & .999713\\
+.010 & $-1.12415$ & .374971 & 2.249830 & .599992 & .999928\\
+.005 & $-1.12460$ & .374993 & 2.249957 & .599998 & .999982\\
+\midrule
+limit & $-9/8$ & $3/8$ & $9/4$ & $3/5$ & $1$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+Here $C(g)=(E_{\rm gs}/J+33+21g^2/8)/g^3$, and $W_c,W_u$ are the weights for the bands selected in \S13. The floating-point check in \file{levels.py} tests residuals and forbidden weights. Very small $g$ increases cancellation in differences of nearly equal energies.
+
+\boxline{The $r=1,3,5,9$ models have first gaps proportional to $g,g^3,g^5,g^9$, with coefficients $1,3/8,5/384,1/1146880$. The order counts the least number of spin flips between distinct minima.}
+
+\pg{15\quad One particle on exactly the same graph}
+Set $S_{ij}=\sigma_{ij}$ off the diagonal, $S_{ii}=0$. Use the hopping convention $+tS$, with $t$ an energy. A local basis change by $\pm1$ switches the signs. The product along a cycle is the discrete phase $e^{i\Phi}$, where $\Phi$ is zero or $\pi$ modulo $2\pi$.
+
+\hd{One isolated level}
+Place an energy $\Delta>0$ at vertex $v$, so $H=\Delta\ket v\bra v+tS$. If $b$ is the column of couplings to the remaining vertices and $S'$ their signed adjacency, the eigenvalue near $\Delta$ satisfies
+\[
+ E=\Delta+t^2 b^{\mathsf T}(E\Id-tS')^{-1}b.
+\]
+Here $b$ contains signs only. At fixed $r$, for $|t|\|S\|\ll\Delta$,
+\[
+ E=\Delta+(5r-1)\frac{t^2}{\Delta}
+        +(r^2-15r+2)\frac{t^3}{\Delta^2}
+        +O(t^4/\Delta^3).
+\]
+Indeed $b^{\mathsf T}S'b=(S^3)_{vv}$ counts the two orientations of each triangle through $v$. Of the $\binom{5r-1}{2}$ triangles through $v$, precisely $\binom42r^2$ are negative. At $r=3$ the cubic coefficient is $-34$. At $r=15$ it is $+2$.
+
+\hd{No impurity}
+On class constants $S$ acts as $(2r-1)\Id-r\ind\ind^{\mathsf T}$, and on zero sums within classes as $-\Id$. The multiplicities of $2r-1,-3r-1,-1$ are $4,1,5r-5$. Vertex transitivity makes the return amplitude the normalized trace. For $\theta=t\tau/\hbar$,
+\[
+ \bra v e^{-i\theta S}\ket v
+   =\frac{4e^{-i(2r-1)\theta}+e^{i(3r+1)\theta}+(5r-5)e^{i\theta}}{5r}.
+\]
+In this model the cubic term comes from three hops around a triangle. In \S12 the cubic splitting at $r=3$ comes from three flips in configuration space.
+
+\pg{16\quad What a return probability loses}
+Write $U=e^{-i\theta S}$, $A=\bra v U\ket v$. Reversing every sign conjugates $A$, leaving $|A|^2$ unchanged at every time. At $r=3$ and $\theta=\pi/2$,
+\[
+ A=\frac{-1+6i}{15},\qquad |A|^2=\frac{37}{225}.
+\]
+To read the sign, prepare an ancilla and apply a controlled evolution, obtaining
+\[
+             (\ket0\ket v+\ket1 U\ket v)/\sqrt2 .
+\]
+The ancilla expectations of $X$ and $Y$ are $\Re A$ and $\Im A$, respectively, using $Y_{01}=-i$. Thus $\langle Y\rangle$ is $+2/5$ or $-2/5$ for the two signings. This comparison requires a coherent reference with calibrated phase.
+
+\begin{center}
+\begin{tikzpicture}[x=3.7cm,y=3.7cm]
+\draw[ink!35,->] (-.56,0)--(.65,0) node[right,ink] {$\Re A$};
+\draw[ink!35,->] (0,-.54)--(0,.58) node[above,ink] {$\Im A$};
+\draw[ink!28,dashed] (0,0) circle[radius=1.5004cm];
+\draw[->,thick,jade] (0,0)--(-.066667,.4);
+\draw[->,thick,rust] (0,0)--(-.066667,-.4);
+\fill[jade] (-.066667,.4) circle(1.7pt);
+\fill[rust] (-.066667,-.4) circle(1.7pt);
+\node[left,jade,font=\small] at (-.10,.4) {$S\qquad+2/5$};
+\node[left,rust,font=\small] at (-.10,-.4) {$-S\qquad-2/5$};
+\node[right,ink,font=\small] at (.40,.20) {equal radii};
+\end{tikzpicture}
+\end{center}
+With independent ideal shots, the sample mean of $Y$ has variance $(1-4/25)/N$ for $N$ shots. The probability of a wrong sign, counting a tie as an error, is bounded by $\exp(-2N/25)$ by Hoeffding's inequality. For example, 58 shots give a bound below one percent. These are predictions under ideal preparation, control and readout. No device data are used.
+
+\pg{17\quad Isolating simple cycles from closed walks}
+For a signed graph on $n$ vertices let $F_k$ count positive minus negative undirected simple $k$-cycles, $3\le k\le n$. Raw traces include walks with repetitions. Write $S_W$ for the principal submatrix on $W$. Then
+\[
+ 2kF_k=\sum_{|W|\le k}(-1)^{k-|W|}
+          \binom{n-|W|}{k-|W|}\tr S_W^k .
+\]
+For each $k$-set, inclusion-exclusion retains precisely the closed walks visiting all its vertices. A walk of length $k$ doing so is simple. Combining repeated terms gives the binomial factor. Each cycle has $2k$ rooted orientations.
+
+On $\br$ one may group the submatrices by sorted class sizes $a_1,\ldots,a_5$. The trace is the trace of the $k$th power of
+$\operatorname{diag}(2a_i-1)-\ind a^{\mathsf T}$ plus $(|W|-5)(-1)^k$. An empty class contributes a fictitious $-1$ eigenvalue, cancelled by this correction. This leaves 56 shapes at $r=3$, 2002 at $r=9$. A separate word recursion verifies all lengths at $r=1,3$.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Length in $B_3$ & positive & negative & $F_k$\\
+\midrule
+3 &185 &270 & $-85$\\
+4 &2,475 &1,620 &855\\
+6 &165,300 &135,000 &30,300\\
+15 &21,636,688,896 &21,952,456,704 & $-315,767,808$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $k=n$ set $X=\operatorname{diag}(x_1,\ldots,x_5)$, $C=2\Id-\ind\ind^{\mathsf T}$. Class words give
+\[
+  2nF_n=(r!)^5[x_1^r\cdots x_5^r]\tr((CX)^n).
+\]
+On the unit torus $\|CX\|=3$. The normalized bias $F_n/((n-1)!/2)$ is bounded in magnitude by $5\cdot3^n(r!)^5/n!=O(r^2(3/5)^n)$. At fixed $k$, sampling classes instead tends to independent uniform draws, giving signed mean $4(2/5)^k+(-3/5)^k$.
+
+\pg{18\quad Sources, scope and reproducibility}
+\smh{Problem statements.}We use the edge-disjoint interpretation of the primes. The problem collection also asks for vertex packings, edge covers, decompositions and the two signs of Hamilton cycles. The constructions here give exact values on the stated families. They do not classify all signed graphs.
+\reference{https://doi.org/10.1016/j.akcej.2018.01.011}{T. Zaslavsky, Negative (and positive) circles in signed graphs, \S\S5--6.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=11}{Author's version, pp.~11--13, Questions 5.4, 5.11, 5.12 and 6.1.}
+
+\smh{Prior counterexamples and decompositions.}Gadouleau and Zeng's Figure 2 uses a wheel with an added edge. The earlier odd-$K_5$ observation concerns packing versus hitting. We claim no priority for the general refutation.
+\reference{https://arxiv.org/abs/2606.11108v2}{M. Gadouleau and H. Zeng, On the maximum and negative frustration indices of graphs, Conjecture 7 and \S4.2, Fig.~2.}
+\reference{https://www.math.uwaterloo.ca/~jfgeelen/Publications/even.pdf}{J. Geelen and B. Guenin, Packing Odd Circuits in Eulerian Graphs, JCT B 86 (2002), 280--295, p.~281.}
+\reference{https://arxiv.org/abs/1211.1868}{T. Huynh, S. Oum and M. Verdian-Rizi, Even-cycle decompositions of graphs with no odd-$K_4$-minor, Theorems 2.3 and 2.4.}
+\reference{https://www.eiti.uottawa.ca/~lucia/courses/7160-17/slides/04SteinerTripleSystems.pdf}{Steiner triple systems, University of Ottawa course notes, Bose construction.}
+
+\smh{Physics background.}The Schur elimination and controlled-return calculation are given explicitly above.
+\reference{https://arxiv.org/abs/1105.0675}{S. Bravyi, D. DiVincenzo and D. Loss, Schrieffer--Wolff transformation for quantum many-body systems.}
+\reference{https://dojo.qulacs.org/en/latest/notebooks/2.2_Hadamard_test.html}{Qulacs Quantum Native Dojo, Hadamard test.}
+
+\smh{Reproduction.}From the parent directory run \file{python -B check.py --five}. For the separate floating-point table run \file{python -B five/levels.py} with NumPy and SciPy. Integer certificates and finite examples support the arguments. No experimental or formal proof claim is made.
+
+\smh{Attribution.}Yuta Shibahara proposed using orthogonality, Kronecker selection and basis extraction, and exploring the link with perturbation theory and Question 6.1. The further derivations, constructions, computational checks and writing involved AI assistance.
+\end{document}

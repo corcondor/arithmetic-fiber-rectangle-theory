@@ -1,0 +1,20 @@
+1 三角柱・上面だけ負 p 3 b 0 a 2 r 4 leak 0 mono 1/4 frame-success 3/4
+2 三角柱に辺を1本追加 p 4 b 1 a 4 r 5 leak 16/25 mono 1/16 frame-success 5/16
+3 2つのクリーク・4＋3 p 0 b 6 a 4 r 6 leak 0 mono 1/16 frame-success 3/8
+4 立方体・上面だけ負 p 2 b 4 a 4 r 5 leak 8/9 mono 1/16 frame-success 3/8
+5 完全グラフ K₄ p 1 b 2 a 2 r 3 leak 8/9 mono 1/4 frame-success 3/4
+6 完全グラフ K₅ p 6 b 6 a 5 r 6 leak 1 mono 1/32 frame-success 3/8
+7 完全グラフ K₆・負の五角形 p 40 b 20 a 9 r 10 leak 8/9 mono 1/512 frame-success 15/128
+8 完全グラフ K₇ p 240 b 120 a 14 r 15 leak 8/9 mono 1/16384 frame-success 45/2048
+9 完全二部グラフ K₃,₃ p 2 b 4 a 4 r 4 leak 8/9 mono 1/16 frame-success 3/8
+10 完全二部グラフ K₄,₄ p 36 b 36 a 9 r 9 leak 1 mono 1/512 frame-success 9/64
+11 閉路 C₈ p 0 b 1 a 0 r 1 leak 0 mono 1 frame-success 1
+12 車輪・外周6頂点 p 4 b 2 a 5 r 6 leak 8/9 mono 1/32 frame-success 3/16
+13 完全三部グラフ K₂,₂,₂ p 8 b 8 a 6 r 7 leak 1 mono 1/64 frame-success 1/4
+14 non-Hamiltonian r 11
+prism copies 1 xor counts [1, 1, 1, 0] optimal success 0.75
+prism copies 2 xor counts [3, 2, 2, 2] optimal success 0.991581624
+prism copies 3 xor counts [7, 7, 7, 6] optimal success 0.998930039
+prism copies 4 xor counts [21, 20, 20, 20] optimal success 0.999887065
+prism copies 5 xor counts [61, 61, 61, 60] optimal success 0.999987246
+PASS

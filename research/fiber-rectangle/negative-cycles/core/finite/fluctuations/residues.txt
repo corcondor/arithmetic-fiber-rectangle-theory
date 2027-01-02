@@ -1,0 +1,13 @@
+partial fractions 12 x 19 x 2
+p 5 r 1 base 1 step 4
+p 5 r 2 base see L2 step 1
+p 11 r 1 base 1 step 2
+precision 10 5 at 15 255 2875 115 S 333
+at -2 903 2824
+shifted 5066154 5066150 A 375 support -29 6
+p 5 r 1 base 1 step 4
+p 5 r 2 base see L2 step 1
+p 11 r 1 base 1 step 2
+precision 14 8 at 15 219005 93500 243865 S 219083
+at -2 41528 246574
+shifted 4087097404 4087097400 A 9750 support -52 11

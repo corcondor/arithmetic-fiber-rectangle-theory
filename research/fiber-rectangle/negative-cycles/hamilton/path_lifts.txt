@@ -1,0 +1,24 @@
+n 3 hosts 1 lifts 8 direct DFS 8 integer 8
+n 4 hosts 10 lifts 160 direct DFS 160 integer 160
+n 5 hosts 218 lifts 6976 direct DFS 1308 integer 1090
+host 1341394673664 neighbors 111 three-connected True tours 8 rank Q/F2 7 6 torsion [2]
+pairs [((0, 3), 2), ((0, 5), 1), ((1, 2), 2), ((1, 6), 1), ((2, 6), 1), ((3, 5), 1)]
+lift 16 rank Q/F2 11 11 torsion [] binary correction 1
+host 906537549856 neighbors 1020 three-connected False tours 24 rank Q/F2 9 9 torsion []
+pairs [((2, 3), 4), ((2, 7), 2), ((2, 9), 2), ((3, 7), 2), ((3, 9), 2), ((4, 5), 4), ((4, 6), 2), ((4, 8), 2), ((5, 6), 2), ((5, 8), 2)]
+lift 48 rank Q/F2 15 15 torsion [] binary correction 0
+G 2 three paths (48, 14, 13, 9, [2])
+G 3 three paths (64, 17, 17, 10, [3])
+G 4 three paths (80, 20, 19, 11, [4])
+G 5 three paths (96, 23, 23, 12, [5])
+cycle 3 quadratic masks 7 linear masks 8 direct purity 21 best 1/2 nonfull 1/2
+cycle 4 quadratic masks 15 linear masks 16 direct purity 105 best 1/3 nonfull 1/2
+cycle 5 quadratic masks 31 linear masks 32 direct purity 465 best 1/2 nonfull 1/2
+cycle 6 quadratic masks 63 linear masks 64 direct purity 1953 best 3/7 nonfull 1/2
+cycle 7 quadratic masks 127 linear masks 128 direct purity 63 best 1/2 nonfull 1/2
+cycle 8 quadratic masks 255 linear masks 256 direct purity 127 best 7/15 nonfull 1/2
+n 4 m 6 paths 2 responses 256 tours 12 minimum minority 2
+n 5 m 10 paths 1 responses 512 tours 24 minimum minority 6
+n 5 m 10 paths 2 responses 8192 tours 48 minimum minority 6
+n 7 m 12 paths 2 responses 4096 tours 24 minimum minority 2
+n 9 m 16 paths 2 responses 32768 tours 32 minimum minority 2

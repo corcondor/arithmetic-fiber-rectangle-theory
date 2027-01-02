@@ -1,0 +1,29 @@
+one-winding cycle test 3 OK
+3 L_p 0 initial zero [2, 3] mu zeros among r>0 [1, 2] later zeros [1, 2, 3]
+one-winding cycle test 5 OK
+5 L_p 2 initial zero [4] mu zeros among r>0 [3, 4] later zeros [3, 4, 5]
+mu [0, 4, 1, 0, 0] L [0, 1, 4, 3, 0]
+one-winding cycle test 7 OK
+7 L_p 3 initial zero [6] mu zeros among r>0 [1, 6] later zeros [1, 6, 7]
+one-winding cycle test 11 OK
+11 L_p 0 initial zero [10, 11] mu zeros among r>0 [6, 10] later zeros [6, 10, 11]
+one-winding cycle test 13 OK
+13 L_p 9 initial zero [12] mu zeros among r>0 [5, 9, 12] later zeros [5, 9, 12, 13]
+one-winding cycle test 17 OK
+17 L_p 16 initial zero [15, 16] mu zeros among r>0 [16] later zeros [15, 16, 17]
+19 L_p 14 initial zero [8, 18] mu zeros among r>0 [8, 18] later zeros [8, 18, 19]
+23 L_p 0 initial zero [22, 23] mu zeros among r>0 [22] later zeros [22, 23]
+mu [0, 15, 5, 8, 14, 11, 15, 22, 21, 7, 6, 3, 9, 13, 9, 9, 13, 5, 1, 9, 22, 13, 0] L [0, 1, 10, 3, 20, 15, 9, 5, 12, 6, 22, 7, 2, 4, 17, 10, 13, 11, 15, 12, 20, 14, 0]
+29 L_p 3 initial zero [14, 25, 28] mu zeros among r>0 [28] later zeros [14, 25, 28, 29]
+31 L_p 15 initial zero [25, 30] mu zeros among r>0 [6, 8, 9, 24, 30] later zeros [6, 8, 9, 24, 25, 30, 31]
+7776/4775249765 99.99983716035008
+b 3 r 3 m 1304 {7: 6, 13: 10, 17: 2, 19: 4, 23: 9, 31: 26}
+b 3 r 21 m 1448 {11: 6, 17: 14, 19: 2, 29: 14, 31: 2}
+b 4 r 9 m 5264 {17: 13, 19: 13, 23: 19, 29: 9}
+b 4 r 39 m 5744 {7: 6, 11: 2, 13: 2, 19: 5, 23: 1, 29: 5}
+b 9 r 207 m 5348864 {7: 2, 11: 10, 13: 9, 17: 3, 19: 12, 23: 1, 29: 22}
+b 9 r 305 m 5399040 {7: 1, 11: 4, 13: 5, 17: 6, 23: 20, 29: 14, 31: 7}
+b 9 r 1231 m 5873152 {5: 4, 7: 5, 17: 10, 19: 15, 23: 22, 31: 22}
+b 10 r 49 m 21021696 {5: 1, 7: 1, 11: 7, 13: 7, 17: 10, 19: 14, 23: 5, 29: 9, 31: 8}
+b 10 r 975 m 21969920 {11: 4, 13: 2, 17: 7, 19: 10, 23: 7, 29: 17, 31: 12}
+b 10 r 2097 m 23118848 {7: 6, 11: 1, 17: 7, 19: 3, 23: 4, 29: 6}

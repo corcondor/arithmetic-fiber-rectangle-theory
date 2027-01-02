@@ -1,0 +1,11 @@
+gap coefficients [1, -1, -3, 3, 3, -3, -1, 1] direct word -286625798553600
+grid at 21 and 22 [3757237390540800, -263006617337856000]
+first nonzero mixed order 9
+9 -463645849780204004789157888000
+11 -44931996552246244238161146028032000
+13 -813219675049442136902071016756710195200
+recovered 1 masses using moments through 0
+recovered 2 masses using moments through 1
+recovered 6 masses using moments through 3
+recovered 24 masses using moments through 6
+recovered 120 masses using moments through 10

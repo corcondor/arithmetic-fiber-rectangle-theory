@@ -1,0 +1,2 @@
+g<=1/1024: Delta y/g^3 and Delta M/g^2 positive, leading y 41/115200 * sqrt(6)
+g>=1024: Delta mu/x^6 negative, Delta M/x^6 positive, leading mu -63/4

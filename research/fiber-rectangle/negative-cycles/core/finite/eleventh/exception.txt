@@ -1,0 +1,20 @@
+m 1 S_m 1 c_11 5
+m 2 S_m 2 c_11 2
+m 3 S_m 10 c_11 8
+m 4 S_m 1 c_11 2
+m 5 S_m 3 c_11 9
+m 6 S_m 1 c_11 0
+m 7 S_m 5 c_11 5
+m 8 S_m 5 c_11 1
+m 9 S_m 6 c_11 3
+number of interpolation samples 44 target digits 8
+r 6 F(0), F(1), slope modulo 11 8 8 0
+r 17 F(0), F(1), slope modulo 11 7 1 5
+digits 1 q 3 mod 11 m 83 mod 242
+digits 2 q 47 mod 121 m 1051 mod 2662
+digits 3 q 531 mod 1331 m 11699 mod 29282
+digits 4 q 7186 mod 14641 m 158109 mod 322102
+digits 5 q 124314 mod 161051 m 2734925 mod 3543122
+digits 6 q 446416 mod 1771561 m 9821169 mod 38974342
+digits 7 q 14618904 mod 19487171 m 321615905 mod 428717762
+digits 8 q 73080417 mod 214358881 m 1607769191 mod 4715895382

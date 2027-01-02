@@ -1,0 +1,14 @@
+m p guaranteed actual
+77 2 206 228
+77 11 6 6
+77 13 6 6
+83 2 234 247
+83 11 0 5
+83 13 0 4
+142 2 401 421
+142 11 13 14
+142 13 11 11
+5920 valuations checked
+m digits of first index 94 digits of period 94 each prime through 159 to power 100 OK
+m+1 digits of first index 93 digits of period 94 each prime through 159 to power 100 OK
+alpha digits of first index 595 digits of period 596 each prime through 159 to power 100 OK

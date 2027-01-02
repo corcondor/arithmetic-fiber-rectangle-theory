@@ -1,0 +1,16 @@
+Royle graph: all 153 two-vertex deletions connected. Port counts 1 0 0.
+g 3 r 1 vertices 4 edges 6 tours 3 rho 0 first - direct 1
+g 3 r 2 vertices 13 edges 21 tours 6 rho 1 first 6 direct 1
+g 3 r 4 vertices 31 edges 51 tours 12 rho 3 first 6 direct 1
+g 5 r 1 vertices 6 edges 10 tours 5 rho 0 first - direct 1
+g 5 r 2 vertices 21 edges 35 tours 10 rho 1 first 10 direct 1
+g 7 r 1 vertices 8 edges 14 tours 7 rho 0 first - direct 1
+g 7 r 2 vertices 29 edges 49 tours 14 rho 1 first 14 direct 1
+g 3 r 3 vertices 79 edges 126 tours 9 rho 2 first 6 direct 0
+g 5 r 3 vertices 131 edges 210 tours 15 rho 2 first 10 direct 0
+g 3 r 7 vertices 115 edges 186 tours 21 rho 6 first 6 direct 0
+g 3 r 8 vertices 67 edges 111 tours 24 rho 7 first 6 direct 0
+g 5 r 4 vertices 51 edges 85 tours 20 rho 3 first 10 direct 0
+g 9 r 2 vertices 37 edges 63 tours 18 rho 1 first 18 direct 0
+g 11 r 2 vertices 45 edges 77 tours 22 rho 1 first 22 direct 0
+All constructed cycles, turn components, parity relations and integer ranks agree.

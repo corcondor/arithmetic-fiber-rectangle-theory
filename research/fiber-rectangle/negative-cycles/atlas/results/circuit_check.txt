@@ -1,0 +1,12 @@
+1 triangles 493
+vertices [(45, 4), (47, 1), (49, 3), (51, 8), (53, 1), (55, 1), (117, 3), (119, 2)] [(45, 3), (47, 4), (49, 1), (51, 6), (53, 4), (117, 3), (119, 2)]
+different parts of edge histograms Counter({10: 20, 13: 16, 8: 4}) Counter({12: 20, 9: 16, 14: 4})
+different edge profiles 22 22
+2 triangles 612
+vertices [(55, 1), (56, 4), (59, 1), (61, 4), (62, 4), (63, 1), (64, 2), (67, 1), (119, 2), (127, 2), (128, 2)] [(56, 4), (57, 2), (59, 2), (62, 4), (63, 2), (64, 2), (65, 2), (119, 2), (127, 2), (128, 2)]
+different parts of edge histograms Counter({11: 20, 14: 12, 8: 4, 10: 4}) Counter({12: 20, 9: 12, 15: 4, 13: 4})
+different edge profiles 22 22
+Path counts checked at all lengths, 10 cases and 21 endpoint identities.
+s 2 edge signings checked for the deletion identity 64
+s 3 edge signings checked for the deletion identity 32768
+PASS

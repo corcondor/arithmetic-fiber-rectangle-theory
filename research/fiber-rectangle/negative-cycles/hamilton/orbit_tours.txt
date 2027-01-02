@@ -1,0 +1,14 @@
+n 3 hosts 1 labeled 1 tours 1 orbit totals [4, 2] common [4, 2] direct [1, 1]
+K4 h 3 a 2 switching 0 orbits 11 common 6 mean square 59/99
+K4 h 3 a 2 switching 1 orbits 3 common 2 mean square 19/27
+n 4 hosts 3 labeled 10 tours 5 orbit totals [31, 8] common [26, 7] direct [3, 3]
+n 5 hosts 8 labeled 218 tours 29 orbit totals [423, 48] common [246, 30] direct [8, 8]
+prism h 3 a 2 switching 0 orbits 74 common 26 mean square 47/111
+prism h 3 a 2 switching 1 orbits 6 common 3 mean square 5/9
+K33 h 6 a 4 switching 0 orbits 26 common 6 mean square 37/117
+K33 h 6 a 4 switching 1 orbits 3 common 1 mean square 11/27
+n 6 hosts 48 labeled 10078 tours 308 orbit totals [18036, 811] common [5740, 293] direct [48, 48]
+wheel h 6 a 5 switching 0 orbits 414 common 26 mean square 361/1863
+wheel h 6 a 5 switching 1 orbits 13 common 2 mean square 32/117
+n 7 hosts 383 labeled 896756 tours 4966 orbit totals [1949142, 35320] common [224424, 4594] direct [0, 0]
+Orbit averages, ranks and carrier checks agree.

@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22.5mm,bottom=22.5mm,headheight=15pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,xcolor,fancyhdr,microtype,tikz,booktabs}
+\definecolor{ink}{HTML}{192F42}
+\definecolor{sea}{HTML}{00655F}
+\definecolor{muted}{HTML}{485F72}
+\definecolor{pale}{HTML}{E6F3F0}
+\definecolor{rust}{HTML}{9C3B23}
+\definecolor{light}{HTML}{FAEDE6}
+\usepackage[unicode,colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={What negative cycle counts miss},pdfauthor={Yuta Shibahara},pdfsubject={Signed graphs, quantum tunnelling, multiple zeta values and an open conjecture}}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/08fb97c7fe74bae85d6df9e836456a00d9c69883/research/fiber-rectangle/negative-cycles/#1}{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}RESEARCH OVERVIEW\quad\textcolor{muted}{/}\quad SIGNED GRAPHS}
+\fancyhead[R]{\small\sffamily\color{muted}31 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Yuta Shibahara\quad$\cdot$\quad AI-assisted research draft\quad$\cdot$\quad Unrefereed}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\quad\textcolor{muted}{/}\quad 3}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength\parindent{0pt}\setlength\parskip{4.8pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{3pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\sectionline}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{{\bfseries\color{sea}#1}\enspace}
+\newcommand{\sourcefoot}[1]{\par\vfill\noindent{\color{sea}\rule{\linewidth}{.42pt}}\par\vspace{-2pt}{\footnotesize\color{muted}#1\par}}
+\newcommand{\note}[2]{\par\begingroup\setlength{\fboxsep}{7pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup}
+\newcommand{\rowofsigns}[2]{\foreach \sg [count=\j from 0] in {#2}{
+    \ifnum\sg=1
+       \fill[pale] (\j,#1) rectangle ++(.94,.94);
+       \node[sea] at (\j+.47,#1+.47) {$+$};
+    \else
+       \fill[light] (\j,#1) rectangle ++(.94,.94);
+       \node[rust] at (\j+.47,#1+.47) {$-$};
+    \fi}}
+\newcommand{\panel}[2]{\begin{tikzpicture}[x=.40cm,y=.40cm,baseline=(current bounding box.center)]
+    \rowofsigns{3}{1,1,1,1,1,1,1,1}#2
+    \node[anchor=east] at (-.2,2) {$#1$};
+    \end{tikzpicture}}
+\begin{document}\color{ink}
+{\fontsize{23}{26}\selectfont\bfseries What negative cycle counts miss\par}
+{\large\color{sea}From signed graphs to quantum tunnelling and multiple zeta values\par}
+{\sffamily\small Yuta Shibahara\enspace $\cdot$\enspace Tokyo University of Science\par}
+\medskip
+In a signed graph, a cycle is negative if the product of its edge signs is $-1$. Let $b_j$ count negative simple $j$-cycles, without orientation or starting point. Switching a vertex reverses every incident sign and preserves every cycle sign. How much of a signing can we recover from the vector $(b_j)$?
+
+\sectionline{Two questions about individual cycles}
+\lead{Question 6.1.} Does an unbalanced signed Hamiltonian graph force a Hamiltonian cycle of either prescribed sign? No. Join an all-negative clique $K_r$ to an all-positive triangle by three independent positive edges. Every Hamiltonian cycle crosses the cut twice, so its sign is $(-1)^{r-1}$. For $r=3$ all three are positive. For $r=4$ all six are negative. Both graphs contain triangles of each sign, and both retain a negative four-cycle after any one vertex deletion. The opposite triangle signs exclude balance and antibalance. A necklace of balanced blocks would become balanced on deletion of a joining vertex. Thus neither example is on the proposed list of exceptions in Conjecture 6.1.
+
+The word \emph{most} has a precise reading under independent fair edge signs. Fix one Hamiltonian cycle $Q$ and let $d$ be the binary rank of the edge sets $Q'\mathbin{\triangle}Q$ as $Q'$ runs through the Hamiltonian cycles. All signs agree precisely when the negative-edge vector is orthogonal to that span. Both signs therefore occur with probability $1-2^{-d}$.
+
+\lead{Question 6.3.} Our proof gives a signed extension of Conlon's theorem. In any 3-connected simple graph on at least six vertices with minimum degree at least four, every signing admits a positive cycle $C$ for which
+\[
+  G-V(C)\text{ is nonempty and connected},\qquad G-E(C)\text{ is 2-connected}.
+\]
+The same cycle passes both tests. For the negative sign the assertion fails. Join two large positive cliques by three independent edges with exactly one negative. Every negative cycle leaves just one joining edge, a bridge.
+
+\sectionline{What if all the counts agree?}
+The deletion problem asks for one cycle with a prescribed sign. Counting negative cycles by length raises an inverse problem. On $K_n$ for $n\ge8$, \emph{Two conjectures on negative cycle vectors of signed graphs}, \S4.5, constructs at least $2^{\lfloor n/8\rfloor}$ switching isomorphism classes with one vector. To see what a joint count can recover, change the graph to $K_{4,8}$ and let $D$ count unordered pairs of vertex-disjoint negative four-cycles. The following two sign matrices illustrate the difference.
+\begin{center}
+\panel{S_0}{\rowofsigns{2}{1,1,1,-1,-1,-1,-1,1}\rowofsigns{1}{1,1,-1,1,-1,-1,1,-1}\rowofsigns{0}{1,1,-1,-1,-1,-1,1,1}}
+\hspace{4mm}
+\panel{S_1}{\rowofsigns{2}{1,1,1,1,-1,-1,1,1}\rowofsigns{1}{1,1,-1,-1,-1,1,-1,1}\rowofsigns{0}{1,1,-1,-1,-1,1,1,-1}}
+\hspace{4mm}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & $S_0$ & $S_1$\\ \midrule
+$D$ & 340 & 356\\
+$\det(SS^{\mathsf T})$ & 2048 & 2304\\ \bottomrule
+\end{tabular}
+\end{center}
+Both have $(b_4,b_6,b_8)=(88,672,2512)$. Yet $D$ separates them even up to switching and relabelling. In fact $\det(SS^{\mathsf T})=4b_8+16D-20b_6$ for these dimensions.
+
+\note{pale}{\textbf{A question for signed graphs.} Which joint counts of negative cycles distinguish switching isomorphism classes inside a fixed negative cycle vector? An exchange model gives one reason to count disjoint pairs.}
+\sourcefoot{\textbf{Sources and proofs.}
+\href{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf}{Zaslavsky, \S6}
+\ $\cdot$\ \href{https://doi.org/10.1002/jgt.10156}{Conlon}
+\ $\cdot$\ \href{https://arxiv.org/abs/1706.09041}{Schaefer--Zaslavsky}
+\ $\cdot$\ \src{hamilton/all_lengths/deletion/simultaneous/simultaneous.pdf}{Deletion proof}
+\ $\cdot$\ \src{hamilton/exchange_pairs.pdf}{Pair counts}.}
+\newpage
+{\LARGE\bfseries Two ways to measure a difference\par}
+\sectionline{1\quad Exchange energy detects a pair of cycles}
+For the two $4\times8$ tables on page 1, label basis states by injections $f$ of the rows into the columns. Write $(n)_k=n!/(n-k)!$. Give state $f$ amplitude $\psi_f=\prod_i S_{i,f(i)}/\sqrt{(8)_4}$ and let $U_{ij}$ exchange the two assigned columns. Define
+\[
+ Q=\tfrac12\sum_{i<j}(I-U_{ij}),\qquad H_{\rm ex}(g)=I-\psi\psi^*+gQ.
+\]
+One exchange tests a rectangle. Two exchanges on disjoint rows test two vertex-disjoint rectangles. In the lowest energy $E(g)=Lg+Tg^2+O(g^3)$, perturbation theory gives $L=\langle Q\rangle_\psi$ and $T=L^2-\langle Q^2\rangle_\psi$. In $Q^2$ the two transpositions can coincide, share one row or be disjoint. The middle case traces a six-cycle. Counting these cases gives
+\[
+ L=\frac{2b_4}{(8)_2}=\frac{22}{7},\qquad
+ T=L^2-5L+\frac{3b_6}{(8)_3}-\frac{8D}{(8)_4}.
+\]
+Thus a joint count changes the second coefficient even though all three cycle counts agree.
+\[
+  T(S_0)-T(S_1)=-\frac{8}{(8)_4}(340-356)=\frac8{105}.
+\]
+This is a second-order ground-energy difference. To study a tunnelling gap we use a different Hamiltonian and a family with an adjustable number of spins.
+
+\sectionline{2\quad A many-body correlation invisible after deleting any row}
+Take $h=2a\ge4$ row vertices forming an all-negative clique and $N>2h$ column vertices forming an all-positive clique. All cross signs are entries of $T_\pm$. Include once each sign column with product $\pm1$, respectively. Append one all-minus column to both tables, then any number of common all-plus and all-minus pairs. Thus $N$ is odd. Use $\Delta f=f(T_+)-f(T_-)$.
+
+Deleting any row gives identical column multisets. Only the full product survives in the difference of column multiplicities. A simple cycle must use all $h$ rows and at least $a$ column vertices to detect it. Counting the first possible patterns gives
+\[
+  \Delta b_j=0\ (j<3a),\qquad b:=\Delta b_{3a}=2^{h-1}(h-1)!(a-1)!.
+\]
+For balanced row spins $s_i=\pm1$ with $\sum_i s_i=0$, let $q_j=\sum_i s_i T_{ij}$. The first differing power sum is $\Delta\sum_jq_j^h=(-1)^a 2h b/(a-1)!$. These same charges enter spin-flip energies in the transverse-field Ising model with Pauli matrices $X,Z$ and $J>0$.
+\[
+  H/J=-\sum_{u<v}\sigma_{uv}Z_u Z_v-g\sum_v X_v,\qquad
+  \gamma^\pm=\lim_{g\downarrow0}\frac{E_1^\pm-E_0^\pm}{Jg^N}.
+\]
+Here $E_0,E_1$ are the two lowest energies. To reverse the aligned column spins in the fewest flips, use a permutation $\pi$ of the columns. After $t$ flips the energy cost is $2J[t(N-t)+S_t]$, where $S_t=\sum_{i\le t}q_{\pi(i)}$. Averaging over balanced $s$ and permutations independently and uniformly gives the exact coefficient
+\[
+ \gamma^\pm=\frac{N}{2^{N-1}(N-1)!}\,
+ \mathbb E_{s,\pi}\prod_{t=1}^{N-1}\left(1+\frac{S_t}{t(N-t)}\right)^{-1}.
+\]
+
+\note{pale}{\textbf{Exact example, 13 spins.} For $h=4$, $N=9$, both tables give $(b_3,b_4,b_5)=(114,944,7260)$. But $b_6^+-b_6^-=50\,320-50\,272=48$ and the fourth charge moments differ by $384$. The gap ratio tends to $\gamma^+/\gamma^-=48\,547\,267\,998\,125/46\,324\,644\,585\,351\approx1.04798$.}
+\sourcefoot{\textbf{Derivations.} \src{hamilton/exchange_pairs.md}{Exchange expansion}\ $\cdot$\ \src{core/soliton.pdf}{Spin-flip paths and the leading limit}\ $\cdot$\ \src{core/finite/eighteenth/cross.md}{Column products and moments}. The gap is a theoretical prediction.}
+\newpage
+{\LARGE\bfseries From the gap to an integer conjecture\par}
+\sectionline{Finite-size corrections and multiple zeta values}
+Take the weak-field limit first. Now hold $h=2a$ fixed and increase $N$ by adding the common column pairs. With $b=\Delta b_{3a}$ as on page 2, the normalized log ratio satisfies
+\[
+ Y_{h,N}=\frac{(-1)^a(a-1)!}{4b}N^h\log\frac{\gamma^+}{\gamma^-}
+ \ \longrightarrow\ \zeta(h).
+\]
+For $h=4$ this predicts $\log(\gamma^+/\gamma^-)\sim192\,\zeta(4)/N^4$. The factor $192$ is four times the extra number of negative six-cycles. This limit concerns the family as $N$ grows.
+
+Expanding the path average in $\varepsilon=1/N$ introduces ordered sums over successive spacings. For example, $\zeta(5,3,3)=\sum_{n>m>\ell\ge1}n^{-5}m^{-3}\ell^{-3}$ has weight 11 and depth 3. To test what survives at a given depth, the project lifts the coefficients to motivic multiple zeta values, then removes products of positive weights, lower depths and $\zeta^{\mathfrak m}(2)$. In this quotient the weight-11 part of $[\varepsilon^3]Y^{\mathfrak m}_{14,N}$ is $\frac{435456}{5}\zeta^{\mathfrak m}(5,3,3)$. This calculation makes no independence claim about real numbers.
+
+\sectionline{A test at each depth}
+Let $G_r=\operatorname{ad}_{\sigma_3}^{r-1}\sigma_5$ use the Ihara bracket on depth-one generators of weights 3 and 5. It tests a depth-$r$ term of weight $3r+2$. The integer test $L_r$ can be defined without motivic notation. Put $Q_{ij}=(v_j-v_i)^2$, $\Phi_1(v_0,v_1)=Q_{01}^2$ and, with cyclic indices, set
+\[
+ \Phi_r(v_0,\ldots,v_r)=\sum_{i=0}^r(Q_{i-1,i}-Q_{i,i+1})\,
+ \Phi_{r-1}(v_0,\ldots,\widehat v_i,\ldots,v_r).
+\]
+The hat deletes a point. Solve $A_i+x A_i(r+1-A_i)=i$ formally with $A_i(0)=i$. Then $L_r=[x^{r-1}]\Phi_r(A_0,\ldots,A_r)$. The proved selection rule at $h=4r+2$, $r\ge2$, is
+\[
+ \left\langle G_r,[\varepsilon^r]Y^{\mathfrak m}_{h,N}\right\rangle
+ =-\frac{h(h-2)r!}{r+1}L_r.
+\]
+At $r=3$, $h=14$ and $L_3=1728$, the pairing is $-435456$. Thus this single bracket detects the weight-11 contribution above.
+\sectionline{Why the elliptic invariant appears}
+At depth two put $u=A_1$, $v=A_2-A_1$, $D=u^2+uv+v^2$ and $V=uv(u+v)$. The curve $y^2=z(z-u)(z-u-v)$ has $j=256D^3/V^2$. Replace the seed exponent 2 by $n+2$ and call the resulting depth-two polynomial $P_n$. The three squared gaps $u^2,v^2,(u+v)^2$ are the ratios of three geometric series. Their common denominator is the product of the three factors $1-u^2t$, $1-v^2t$ and $1-(u+v)^2t$. In terms of $j$ the sum becomes
+\[
+  \sum_{n\ge0}P_n t^n
+ =\frac{V(u-v)(2u+v)(u+2v)}{(1-Dt)^2-256(Dt)^3/j}.
+\]
+At $x=0$ we have $u=v=1$ and $j=1728$. The numerator vanishes there, but $u-v=-2x+O(x^2)$ gives $L_2=-36$ and the pairing is $1920$. The symmetric invariant controls the denominator while the numerator changes sign under $u\leftrightarrow v$. The series varies the seed at fixed depth. The conjecture fixes the seed and varies the depth.
+
+\note{light}{\textbf{\textcolor{rust}{Open conjecture (Yuta Shibahara).}} \enspace $L_{G_r}=L_r\ne0$ for every integer $r\ge1$.\\
+The first values are $1,-36,1728,144000,35500032$. A modified combination of brackets is known to work in every depth. The single bracket remains open.}
+\sourcefoot{\textbf{Sources.} \href{https://arxiv.org/abs/1301.3053}{Brown, depth-graded motivic MZVs}\ $\cdot$\ \src{core/finite/third/third.pdf}{Lift}\ $\cdot$\ \src{core/finite/fourth/fourth.pdf}{Selection rule}\ $\cdot$\ \src{core/finite/alternation/elliptic.md}{Elliptic identity}\ $\cdot$\ \src{core/finite/background/tower.md}{Recursion}\ $\cdot$\ \src{core/finite/fifth/fifth.pdf}{Modified family}.\\
+Shibahara proposed the research questions. ChatGPT assisted with derivations, checks and writing.}
+\end{document}

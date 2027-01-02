@@ -1,0 +1,17 @@
+full binary words, all positions 22980
+cyclic formula at 3 24416
+kernel directly folded 6968
+rank-one first slots up to input length 1024 921713
+binomial combinations checked 71136 nonzero 262 with b<a 61
+a,b 3 5 depth 3
+a,b 3 7 depth 5
+a,b 3 9 depth 3
+a,b 3 35 depth 33
+a,b 5 3 depth 3
+a,b 5 7 depth none
+a,b 5 11 depth 3
+a,b 7 5 depth none
+a,b 9 7 depth 3
+a,b 9 5 depth 5
+a,b 41 1681 depth none
+a,b 1681 41 depth none

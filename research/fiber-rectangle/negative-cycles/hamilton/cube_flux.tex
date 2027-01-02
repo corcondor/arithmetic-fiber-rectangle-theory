@@ -1,0 +1,401 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Face flux and Hamilton cycles}
+\newcommand{\longtitle}{When every Hamilton cycle has the same sign}
+\hypersetup{pdftitle={When every Hamilton cycle has the same sign},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.115}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\ttt}{\mathbb T}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+\begin{document}
+\intro{In a family of cubic planar graphs the number of exceptional switching classes grows exponentially, yet their fraction tends to zero. Outside those classes at least one third of the Hamilton cycles have each sign. The same eigenvalue coefficient that tests the signs also detects how a shorter cycle divides the vertices off it.}
+
+\hd{1. The result for signs}
+A graph here is finite and simple. A \emph{tour} is a Hamilton cycle counted without an orientation or a root. Each edge has sign $+1$ or $-1$. A cycle has the product of its edge signs. A switch at a vertex reverses the signs on its incident edges. Switching preserves every cycle sign. Call a switching class exceptional if there is a tour and all tours have the same sign.
+
+Begin with a cube. At each step take a new cube, delete one vertex in the current graph and one in the new cube, and match their three neighbours across the gap. All choices are allowed. Write $t$ for the number of cubes, including the first.
+
+\begin{theorem}\label{binary}
+Every graph built this way is planar, bipartite, cubic and 3-vertex-connected. It has $6t+2$ vertices and $h=3\cdot2^t$ tours. Each edge belongs to $2h/3$ tours. Among its $2^{3t+2}$ switching classes, exactly $2^{t-1}$ have only positive tours and exactly $2^{t-1}$ have only negative tours. Except for the balanced class, every one of these classes stays unbalanced on deleting \emph{any} vertex. In every remaining class each sign occurs on at least $h/3$ tours. This bound is attained for either sign.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Cubes & Vertices & Tours & One sign & All classes & Smallest positive minority\\
+\midrule
+1 & 8 & 6 & 2 & 32 & 2\\
+2 & 14 & 12 & 4 & 256 & 4\\
+3 & 20 & 24 & 8 & 2,048 & 8\\
+4 & 26 & 48 & 16 & 16,384 & 16\\
+5 & 32 & 96 & 32 & 131,072 & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smh{Conjecture 6.1.}
+Zaslavsky [1] asks whether most signed graphs with a tour have both signs and lists exceptions. Here independent fair edge signs give exception probability $4^{-(t+1)}$. Even uniform sampling after identifying isomorphic switching classes gives a probability tending to zero. The nontrivial exceptions lie outside the list. This treats a specified family and measures. It leaves other host distributions open.
+
+\newpage
+\hd{2. One spectral coefficient for both orientations}
+Choose a direction for reading each edge. A label $\theta_{uv}\in\ttt=\rr/\zz$ is measured in turns, with $\theta_{vu}=-\theta_{uv}$. Write $S_{uv}=\exp(2\pi\ii\theta_{uv})$ on edges and zero elsewhere. Traversing a cycle $C$ gives flux $\theta(C)$ by adding the labels in order. Reversal negates the flux. Adding $p(v)-p(u)$ to $\theta_{uv}$ is a gauge change. At $0$ and $1/2$ this is ordinary switching if the potentials also take these two values.
+
+Let $P_v$ project onto the coordinate of a chosen vertex $v$. With $X=\operatorname{diag}(x_u)$ let $E_v$ be the eigenvalue near $1$ of
+\[
+             P_v+g X^{1/2} S X^{1/2}.
+\]
+At $g=0$ it is simple. We use its series at zero. Every closed walk contributes integral powers of the site variables, since arrivals and departures balance.
+
+\begin{lemma}\label{read}
+For $v\in U$ and $|U|=j\ge3$,
+\[
+ [g^j\prod_{u\in U}x_u]\, E_v
+   = 2\sum_{\substack{C\in\cc_j\\ V(C)=U}}\cos(2\pi\theta(C)).
+\]
+Here $\cc_j$ consists of all unoriented simple $j$-cycles. The result is independent of the choice of $v$ in $U$.
+\end{lemma}
+\begin{proof}
+Write $B=X^{1/2} S X^{1/2}$ and $R=V\setminus\{v\}$. Eliminating the coordinates in $R$ gives
+\[
+ E_v=1+\sum_{k\ge2}g^k E_v^{1-k} B_{vR} B_{RR}^{k-2}B_{Rv}.
+\]
+Each summand contains a first-return walk with a factor $x_v$. Every nonconstant correction from $E_v^{1-k}$ introduces a second factor $x_v$. The squarefree monomial therefore takes only the constant $1$ from that power. A contributing walk visits every vertex of $U$ once before returning to $v$. The two directed readings have conjugate phases.
+\end{proof}
+
+Take $U=V$. The coefficient divided by two is
+\[
+ F(\theta)=\sum_{T\in\hh}\cos(2\pi\theta(T)),\qquad |F|\le h=|\hh|.
+\]
+Equality holds exactly when all directed tours have the same flux, either $0$ or $1/2$. For signs, $F=h-2b_n$ with $b_n$ negative tours. The selected monomial matters. The unfiltered coefficient of $g^n$ also includes walks with repeated vertices.
+
+\newpage
+\hd{3. What the faces measure}
+Fix an embedding on the oriented sphere of a 2-connected plane graph. Write $\ff$ for its faces. Orient each face with the face on its left and denote its flux by $y_f$. These fluxes can be taken in any abelian group $A$. Each edge cancels against its reverse, so $\sum_f y_f=0$.
+
+\begin{lemma}\label{plane}
+Gauge classes of edge labels correspond bijectively to face labels of sum zero. If $L(C)$ is the set of faces on the left of a directed cycle, its flux is $\sum_{f\in L(C)} y_f$.
+\end{lemma}
+\begin{proof}
+Add oriented boundaries on the left to get the cycle. To prescribe the face labels, use a spanning tree in the dual. At a leaf set the corresponding primal edge to give the required flux there, transfer the residual to the parent and remove the leaf. The root equation follows from the sum. Two solutions differ by zero flux on every cycle. Integrate the difference along paths from a root to obtain a potential.
+\end{proof}
+
+Let $w_f=|\partial f|-2$. Consider one side of a simple $j$-cycle with $r$ vertices strictly on that side. Its closed disc contains $j+r$ vertices, $e$ edges and $b$ faces of the graph. Counting incidences and using Euler's formula gives
+\[
+          \sum_{f\text{ on this side}} w_f
+          =2e-j-2b=j-2+2r,\qquad
+          \sum_{f\in\ff} w_f=2(n-2).
+\]
+At $j=n$ this is the face count underlying Grinberg's theorem [2]. Both sides weigh $n-2$.
+
+\begin{prop}\label{curvature}
+Put $d=\gcd_{f\in\ff} w_f$ and $Q=2(n-2)/d$. In $\ttt$ set $y_f=w_f/(2(n-2))$. The corresponding gauge class has order exactly $Q$. If a tour exists then $Q$ is even and every tour has flux $1/2$. The $k$th multiple has $F=(-1)^k h$.
+\end{prop}
+\begin{proof}
+The weights sum to one turn. Their common denominator in lowest joint terms is $Q$ by Bézout's identity. In the presence of a tour, $d$ divides the sum $n-2$ on either side.
+\end{proof}
+
+For a sphere triangulation $d=1$. The tetrahedron, triangular bipyramid and octahedron give orders $4,6,8$ respectively. On the octahedron, assigning $1/8$ turn to each triangular face gives flux $1/2$ on every tour. The face fluxes expose the difference between these labels and ordinary edge signs.
+
+\begin{center}
+\begin{tikzpicture}[scale=.68, every node/.style={font=\sffamily\small}]
+\foreach \i in {0,1,2,3} {
+  \coordinate (u\i) at (45+90*\i:2.3);
+  \coordinate (v\i) at (45+90*\i:1.05);
+}
+\fill[pale] (u0)--(u1)--(u2)--(u3)--(v3)--(v2)--(v1)--(v0)--cycle;
+\foreach \i in {0,1,2,3} {\draw[dimc,thin] (u\i)--(v\i);}
+\draw[dimc] (u0)--(u3) (v0)--(v3);
+\draw[jade,line width=1.7pt] (u0)--(u1)--(u2)--(u3)--(v3)--(v2)--(v1)--(v0)--cycle;
+\foreach \i in {0,1,2,3} {\fill[ink] (u\i) circle(3pt) (v\i) circle(3pt);}
+\node[text=ink] at (0,1.18) {$-$};
+\node[text=ink] at (0,-1.18) {$-$};
+\node[text=ink] at (-1.18,0) {$-$};
+\node[anchor=west,text width=8.5cm,align=left,text=ink] at (2.7,0)
+{\textbf{A Hamilton cycle on the cube}\\[3pt]
+The highlighted side contains three square faces. For the order-six class each face carries $1/6$ turn. For its third power each face is negative. Both give total phase $-1$ around the highlighted cycle.};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\hd{4. A Fourier measurement of the split}
+Keep the embedding and the labels of Proposition~\ref{curvature}. For each $U$ of size $j$ take one root in $U$, use Lemma~\ref{read} and sum the coefficients divided by two. Call the result at the $k$th multiple of the labels $F_j(k)$. Let $B_{j,r}$ count pairs consisting of a $j$-cycle and a choice of one of its two sides with $r$ vertices strictly on it. Thus a cycle splitting the other vertices equally contributes twice to a single entry.
+
+\begin{theorem}\label{split}
+If $d$ fails to divide $j-2+2r$ then $B_{j,r}=0$. Otherwise write $a_r=(j-2+2r)/d$. For $0\le r\le n-j$,
+\[
+ \boxed{\displaystyle
+ B_{j,r}=\frac{2}{Q}\sum_{k=0}^{Q-1}F_j(k)\exp(-2\pi\ii k a_r/Q).}
+\]
+\end{theorem}
+\begin{proof}
+A side with $r$ such vertices has weight $j-2+2r$, hence the divisibility. The admissible $a_r$ are distinct integers strictly between $0$ and $Q$. By the two orientations,
+\[
+   2F_j(k)=\sum_{r\ {\rm admissible}} B_{j,r}\exp(2\pi\ii k a_r/Q).
+\]
+Averaging the product with the conjugate character gives the Kronecker delta for the residue. No two admissible values coincide modulo $Q$.
+\end{proof}
+
+\smh{Example.}
+A cube has $d=2$ and $Q=6$. The rows below are the coefficients of the oriented phase powers $z^a$ in $\zz[z]/(z^6-1)$. The last column counts unoriented cycles.
+\begin{center}
+\begin{tabular}{c rrrrrr r}
+\toprule
+Length & $a=0$ & $1$ & $2$ & $3$ & $4$ & $5$ & Cycles\\
+\midrule
+4 & 0&6&0&0&0&6 & 6\\
+6 & 0&0&12&8&12&0 & 16\\
+8 & 0&0&0&12&0&0 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of the sixteen hexagons, twelve leave two vertices on the same side. Four leave one on each side. The middle entry $8$ counts those four twice. At length eight every orientation has exponent $3$, so $F_8(1)=-6$. Section 12 describes how the table was computed twice.
+
+\newpage
+\hd{5. A construction for every plane bipartite host with a tour}
+Suppose the plane graph is bipartite and has a tour. All face lengths are even, hence $d$ is even. The class in Proposition~\ref{curvature} has a power of order two. In sign language this gives the following rule.
+\begin{theorem}\label{bip}
+Prescribe the sign of face $f$ as $(-1)^{w_f/d}$. These signs determine one switching class. It is unbalanced, and every tour has sign $(-1)^{(n-2)/d}$. If the minimum degree is at least three, then $d=2$, and there is a negative facial cycle avoiding any specified vertex.
+\end{theorem}
+\begin{proof}
+The sum of the exponents is $Q$, even. Lemma~\ref{plane} gives existence and uniqueness. Some $w_f/d$ is odd by the gcd. Summing over either side gives the tour sign.
+
+Let $f_4$ be the number of faces of length four. All remaining faces have length at least six. Write $m$ for the number of edges. Then
+\[
+  2f_4\ \ge\ \sum_{f\in\ff}(6-|\partial f|)
+      =12+4m-6n =12+2\sum_v(\deg v-3).
+\]
+Consequently $f_4\ge\deg v+3$ for every $v$. There are squares, so $d=2$, and at least three negative square faces miss $v$.
+\end{proof}
+
+\smh{Comparison with the proposed list.}
+On a bipartite graph balance and antibalance coincide because all cycles are even. In an unbalanced necklace made of balanced blocks, deleting a joining vertex breaks the circular chain into balanced pieces meeting at cut vertices. Every cycle remaining is positive. The last assertion of Theorem~\ref{bip} rules this out, even if a block is a single edge. Thus every plane bipartite Hamiltonian host with minimum degree at least three supplies an exception outside the list in [1].
+
+\smh{Known determinant mechanism.}
+For $d=2$ these face signs are the bipartite Kasteleyn rule. More generally, suppose the signed bipartite adjacency matrix has all its nonzero determinant terms of the same sign. The two alternating matchings of a tour on $2s$ vertices give permutations differing by an $s$-cycle. Comparing their terms forces tour sign $(-1)^{s-1}$. The planar construction also follows from the standard Pfaffian method in this case [3]. Dividing by the full gcd covers a graph such as the hexagon, where the unnormalised half-weight rule is balanced.
+
+\newpage
+\hd{6. How a cube is attached}
+Call a graph obtained by the operation of Section 1 a graph of $t$ cubes. Each attachment adds six vertices, nine edges and three faces. A cube has eight vertices, twelve edges and six faces. Hence
+\[
+                  n=6t+2,\qquad m=9t+3,\qquad |\ff|=3t+3.
+\]
+The splice preserves simplicity and degree three. Choose the two bipartitions so the matched neighbours have opposite colours. Embed the graphs on spheres, cut out discs at the two removed vertices and glue the boundaries. Every matching of three points is realised by choosing the circular order, with a reflection if necessary.
+
+\smh{Connectivity.}
+The cube stays connected on deleting any two vertices, as is seen by considering their distances $1,2,3$. If at most one vertex is deleted on each side of a splice, each half remains connected and a joining edge survives. If two are deleted on one side, every remaining component there has a surviving neighbour of the original removed vertex, by 3-connectivity before the splice. The other side is intact and connects all these components. This proves 3-connectivity by induction.
+
+\smh{The dual picture.}
+On the sphere the dual of a cube is an octahedron. A deleted vertex corresponds to a triangular face of the dual. The operation identifies two triangular faces along their three boundary vertices and edges, retaining all other triangular faces. We keep the set $B_i$ of six dual vertices of the $i$th octahedron as a subset of the final face set. Overlaps are intentional.
+
+\begin{center}
+\begin{tikzpicture}[scale=.89, line join=round, every node/.style={font=\sffamily\small}]
+\foreach \i/\ang in {1/90,2/210,3/330} {
+ \coordinate (p\i) at (\ang:2.15);
+ \coordinate (q\i) at (\ang+180:.86);
+}
+\draw[ink,line width=1.1pt] (p1)--(p2)--(p3)--cycle;
+\draw[jade,line width=1.2pt] (q1)--(q2)--(q3)--cycle;
+\foreach \i in {1,2,3} {
+  \foreach \j in {1,2,3} {
+   \ifnum\i=\j\else \draw[dimc,thick] (p\i)--(q\j); \fi
+  }
+}
+\foreach \i in {1,2,3} {
+ \fill[ink] (p\i) circle(2.8pt);
+ \fill[jade] (q\i) circle(2.8pt);
+}
+\node[above] at (p1) {$P_1$};
+\node[left] at (p2) {$P_2$};
+\node[right] at (p3) {$P_3$};
+\node[above] at (q1) {$Q_1$};
+\node[below left] at (q2) {$Q_2$};
+\node[below right] at (q3) {$Q_3$};
+\node[anchor=west,text width=7cm,align=left,text=ink] at (3.0,.42)
+{\textbf{One dual octahedron}\\[4pt]
+$P$ is the attaching triangle. The three new vertices form $Q$. The only missing cross edges are $P_iQ_i$.\\[5pt]
+Each later step uses any current triangular face. There is no restriction to a straight chain.};
+\end{tikzpicture}
+\end{center}
+
+The graph recording which octahedra were attached to which predecessors is a tree. For any fixed dual vertex the octahedra containing it form a connected subtree. This follows at once from the identification rule.
+
+\newpage
+\hd{7. The two choices at a join}
+An oriented tour colours the faces on its left black and the others white. Its crossed dual edges are precisely the edges with different endpoint colours. The two colour classes induce connected dual subgraphs because each side is a disc. At each primal vertex exactly two edges are used, so its three incident faces are never monochromatic.
+
+\begin{lemma}\label{choice}
+For a cube, fix opposite dual triangles $P,Q$ as in Section 6. Choose a minority colour on $P$, its position $a$, and a position $b\ne a$ for the opposite minority colour on $Q$. These are exactly the twelve directed tours. On gluing a fresh cube, each directed tour of the old graph has exactly two extensions. In each of the original octahedra exactly three of its six faces are black.
+\end{lemma}
+\begin{proof}
+In a cube the three vertices of each triangle have both colours. The total number of crossed dual edges is eight. If the same colour is in the minority on both triangles, the two majority pairs have at least two cross edges between them. Together with their two internal edges these give at least four monochromatic edges. Equality would require that the minority vertices are opposite and the two majority pairs have exactly two cross edges. In this case the two minority vertices are disconnected. For different minority colours the minority positions have to differ. Indeed if they coincide the two majority pairs each meet the opposite singleton in two edges, giving six monochromatic edges. If they differ, each colour induces a three-vertex tree. Its cut has size eight and is a bond, hence gives a single cycle in the primal. Direct it with black on the left. Equivalently the crossed primal edges have degree two everywhere and two disjoint cycles would disconnect one colour.
+
+A tour through a splice uses two joining edges, since a cut is crossed evenly and both halves are visited. Closing its paths at the removed vertices gives two tours. Conversely the two paths join uniquely when the same two joining edges are prescribed. For an old directed tour the colouring of the common triangle is fixed. The cube calculation gives exactly two choices, with their directions fixed by that colouring. The colours within the older blocks are preserved.
+\end{proof}
+
+Each of the six patterns on a specified triangular face occurs equally often. This holds on the initial cube by symmetry. Older restrictions remain uniform because the extension count is constant. On the new cube the six equally frequent patterns and two extensions per pattern give all its directed tours uniformly. Induction gives $12\cdot2^{t-1}$ directed tours. Each dual edge has unlike ends with probability $2/3$ on its incident triangle, giving the claimed edge usage.
+
+\newpage
+\hd{8. Exactly which fluxes saturate the response}
+For a set $B$ of faces write $\one_B$ for its indicator. The following statement works over an arbitrary abelian group $A$. For a directed tour $T$, write $L(T)$ for its black faces. First allow arbitrary labels $y\in A^{\ff}$ with no sum constraint.
+
+\begin{theorem}\label{all}
+The sum $\sum_{f\in L(T)} y_f$ is independent of the directed tour if and only if there are unique $c_1,\ldots,c_t\in A$ with
+\[
+       y=\sum_{i=1}^t c_i\one_{B_i}.
+\]
+The common sum is $3\sum_i c_i$. Such a vector arises from edge labels exactly when $6\sum_i c_i=0$.
+\end{theorem}
+\begin{proof}
+Sufficiency and the two sums follow from Lemma~\ref{choice}. For necessity, consider the last attached cube with triangles $P,Q$. For each minority position $a$ on $P$, fix one directed tour on the older graph with that position. The two extensions differ by exchanging the two available minority positions on $Q$. Equality of the sums forces the corresponding two labels on $Q$ to agree. All three choices of $a$ occur, so $Q$ is constant, say $c_t$.
+
+Subtract $c_t\one_{B_t}$. This subtracts the same $3c_t$ on each tour and leaves zero on the three new faces. Since every old tour extends, the restriction to the old faces again has constant sums. This argument needs the version without a total sum condition. At the first cube perform the same comparison on both triangles, making each triple constant. The two sums, one from each minority colour, then force the two constants to agree. Peeling the cubes in reverse order recovers the coefficients uniquely.
+\end{proof}
+
+\smh{Consequences.}
+For $A=\ttt$, Lemma~\ref{plane} identifies the gauge classes with $|F|=h$ with
+\[
+             \ttt^{\,t-1}\times\{s\in\ttt:6s=0\}
+\]
+by using $c_1,\ldots,c_{t-1},s=\sum c_i$ as coordinates. The sign of $F$ is $\exp(2\pi\ii\,3s)$. For $q$th roots of unity the number is $\gcd(6,q)q^{t-1}$ out of $q^{3t+2}$ gauge classes. For odd $q$ all peaks are positive. For even $q$ adding $1/2$ to one $c_i$ pairs opposite peaks.
+
+\smh{Two cubes.}
+Set $c_1=x$ and $c_2=-x$ for arbitrary $x\in\ttt$. The three faces exclusive to the first cube have flux $x$, the three shared faces have flux zero and the final three have flux $-x$. Each of the twelve tours has flux zero, even as the short facial cycles vary. Taking $c_2=1/6-x$ instead puts every tour at half a turn.
+
+\newpage
+\hd{9. An integer quotient and the exceptional signs}
+Orient the edges arbitrarily and let $Z=\ker_{\zz}\partial$ be the lattice of integral circulations. Write $z_T$ for the signed incidence vector of a directed tour. Both directions occur in the definition
+\[
+              D=\langle z_T-z_U:T,U\text{ directed tours}\rangle_{\zz}.
+\]
+Thus $2z_T\in D$. A reversed edge has coefficient $-1$. This convention differs from the direction-independent edge sets in the companion study \file{tour_groups.tex}.
+
+\begin{cor}\label{quot}
+For any graph of $t$ cubes,
+\[
+        Z/D \ \simeq\ \zz^{\,t}/\langle 6(1,\ldots,1)\rangle
+                     \ \simeq\ \zz^{\,t-1}\oplus\zz/6\zz .
+\]
+\end{cor}
+\begin{proof}
+The oriented face boundaries generate $Z$ with the single relation that their sum is zero. Indeed simple cycles generate the integral circulations by following edges with positive multiplicity in their flow directions and removing cycles. Each simple cycle is a sum of face boundaries. A relation forces equal coefficients on adjacent faces, and the dual is connected.
+
+In face coordinates the relations generating $D$ identify the three new face generators at the last attachment, by the pair comparisons in Theorem~\ref{all}. Denote the common generator by $u_t$. In an older face generator on the shared triangle subtract $u_t$ to define its new basis element. The contribution of the shared triangle together with the new triple is now the contribution of the old basis elements there plus $3u_t$ on every tour. Thus differences reduce exactly to the old differences, and the total-face relation acquires $6u_t$. The first cube similarly has all six generators equal. This proves the first presentation. The all-ones vector is primitive.
+\end{proof}
+
+\smh{Binary signs.}
+Take $A=\zz/2\zz$. Every choice of the $t$ bits works. The common tour sign is $(-1)^{\sum c_i}$. A nonzero choice has at least six negative faces. For a single selected cube all six are negative. Otherwise take two leaves of the smallest subtree containing all selected cubes. Each is selected. The three faces in that cube outside the triangle towards the subtree occur in no other selected cube, by the connected-subtree property. These two triples are disjoint. Since a primal vertex meets only three faces, a negative facial cycle survives every single deletion. This proves the non-necklace assertion.
+
+\newpage
+\hd{10. A sharp gap for discrete phases}
+Let $q\ge2$ and allow labels in $(1/q)\zz/\zz$. For a nonextremal response define $R=F/h$, with $|R|<1$. Put
+\[
+          M_q=\frac{2+\cos(2\pi/q)}{3}.
+\]
+\begin{theorem}\label{gap}
+Every graph of $t$ cubes satisfies the sharp bounds
+\[
+ \begin{cases}
+     -M_q\le R\le M_q,&q\text{ even},\\
+     -\cos(\pi/q)\le R\le M_q,&q\text{ odd}.
+ \end{cases}
+\]
+In particular for signs both fractions $(1\pm R)/2$ lie in $[1/3,2/3]$ outside the exceptional classes.
+\end{theorem}
+\begin{proof}
+Take the average of the real parts of the phases over the directed tours. When the last triple $Q$ is constant, subtract that value on the six faces of the corresponding block and discard $Q$. By Lemma~\ref{choice} this preserves the distribution after adding a fixed offset to the residual sums. Retain this offset throughout. No condition on the total face sum is needed at intermediate steps.
+
+Continue until a nonconstant triple is found. On the first cube either triangle can be used. If both are constant with distinct values, each of the two possible sums occurs half the time, giving an upper bound $(1+\cos(2\pi/q))/2\le M_q$. If both are equal, the original directed sums were constant, which was excluded.
+
+For a nonconstant triple, at least two of its three pairs have unequal labels. The minority position on the attaching triangle is uniform. Hence for at least two thirds of old tours, the two equally likely extensions have distinct $q$th roots of unity as phases. Their mean real part is at most $(1+\cos(2\pi/q))/2$. The remaining third contributes at most one. The same conditional comparison works on the first cube. This gives $M_q$. For even $q$ change the sign by adding a half turn on a block. For odd $q$ the real part of any root is at least $-\cos(\pi/q)$.
+
+For equality above put $1/q,-1/q$ on two opposite dual vertices $P_i,Q_i$ of one octahedron. In the notation of Lemma~\ref{choice} they are separated exactly when $i$ is neither $a$ nor $b$, with probability $1/3$. All other face labels are zero. For odd $q$, put $x=(q-1)/(2q)$ on one triple and $-x$ on the opposite triple of that octahedron. Every tour sees $x$ or $-x$. Both assignments have total face sum zero.
+\end{proof}
+
+For signs, placing negative flux on these two opposite faces and positive flux elsewhere therefore produces exactly $2^t$ negative tours. Adding the six-face pattern of one cube interchanges the two signs.
+
+\newpage
+\hd{11. What changes when vertex names are forgotten}
+Fixed edge signs with uniform independent choices give the uniform distribution on switching classes. Each class has $2^{n-1}$ representatives on a connected graph. Theorem~\ref{all} gives the probability
+\[
+          p_t=\frac{2^t}{2^{3t+2}}=4^{-(t+1)} .
+\]
+For switching isomorphism, take orbits of the switching classes under the graph automorphisms and sample those orbits uniformly. If the group has order $a$, an invariant event of probability $p$ before taking orbits has probability between $p/a$ and $ap$ afterwards. Whitney's theorem [4] gives uniqueness of the spherical embedding up to homeomorphism. In a cubic 3-connected plane graph an automorphism is determined by the image of one vertex and its ordered neighbours. Indeed it preserves or reverses the rotations consistently, and this propagates along every edge. Thus $a\le6n$. The exception probability still tends to zero exponentially for every sequence of the gluings.
+
+\smh{Exact counts on the chain.}
+For a chain attach the next cube at the vertex opposite its predecessor's join in the last cube. In the dual there are $t+1$ triangles in layers. Between consecutive layers all edges are present except for the three equal-index pairs. For $t\ge2$ the degree-four vertices are precisely the two end triangles. Distance from the chosen end determines all layers. A permutation of the first triangle forces that same permutation on all layers. Layer reversal also acts. These twelve maps preserve the dual triangular faces and hence act on the primal. There are no more by embedding uniqueness.
+
+The block bits of Theorem~\ref{all} are permuted only by reversal, giving
+\[
+   e_t=\frac{2^t+2^{\lceil t/2\rceil}}{2}
+\]
+exceptional switching-isomorphism classes. To count all classes take $g$ among the twelve permutations of faces. Write $c(g)$ for its cycle count and $\eta(g)=1$ if some permutation cycle has odd length, zero otherwise. An invariant face set is a union of cycles, and its size must be even. Burnside's formula gives
+\[
+  u_t=\frac1{12}\sum_g 2^{c(g)-\eta(g)},\qquad
+  \frac{e_t}{u_t}\sim \frac32\,4^{-t}.
+\]
+The identity contributes $2^{3t+2}$. Each nonidentity moves at least $2(t+1)$ faces, giving at most $2(t+1)$ permutation cycles. At $t=2,3,4$ the exact fractions are $3/37$, $6/226$ and $10/1550$.
+
+\newpage
+\hd{12. Verification, scope and sources}
+Run \file{python -B cube_flux.py} with Python 3.10 or later. Only the standard library is used. The output in \file{cube_flux.txt} includes chains of one to five cubes, three further gluings, and a direct orbit calculation through four cubes. The largest binary test on one host examines $131{,}072$ switching classes. A depth-first search in the primal graph lists tours without using the extension counts. Cutting the corresponding edges of the dual determines their sides.
+
+\smh{Checks with different data.}
+Walsh transformation of the actual side sets gives the signed sums for all binary face assignments of even parity. Integer elimination on the directed differences and the total-face row checks the free rank and the gcd of maximal minors. For root orders $2,3,4,6$, twice the cosine is integral. We exhaust these assignments on the cube and use orders $3,4$ on two cubes. The program tests both signs of the sharp bound.
+
+\smh{Independent eigenvalue calculation.}
+For the cube the program constructs actual edge labels by a dual spanning tree. On an induced vertex set with root $v$ it takes $\psi_0=e_v$ and $\psi_k(v)=0$ for $k\ge1$. Comparing powers of $g$ gives
+\[
+ a_k=(S\psi_{k-1})_v,\qquad
+ \psi_k(u)=(S\psi_{k-1})_u-
+   \sum_{i=1}^{k-1}a_i\psi_{k-i}(u)\quad (u\ne v).
+\]
+Here $E_v=1+\sum_{k\ge1}a_k g^k$. Inclusion-exclusion over missing sites at order $j$ retains exactly the terms using all $j$ sites. A surviving term must be squarefree. Arithmetic in $\zz[z]/(z^6-1)$ gives the complete table in Section 4. This is a finite exact computation. No efficient physical implementation is assumed.
+
+\smh{Attribution.}
+Yuta Shibahara proposed using character orthogonality, extracting coordinate vectors with a Kronecker delta, investigating the quantum perturbation interpretation and applying it to Conjecture 6.1. AI assisted with the present derivations, manuscript and checks. The face identity and matching mechanism are classical. These notes are unrefereed. Independent verification and priority checks remain open.
+
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{[1] T. Zaslavsky, Negative (and positive) circles in signed graphs, Sections 4 and 6.}
+\reference{https://www.sfu.ca/~mdevos/notes/graph/445_hamiltonian.pdf\#page=4}{[2] M. DeVos, Hamiltonian cycles, Theorem 10.9 (Grinberg's identity).}
+\reference{https://www.math.mcgill.ca/snorin/papers/lecture4.pdf}{[3] S. Norin, Matching Theory, Lecture 4, Pfaffian orientations and perfect matchings.}
+\reference{https://jeffe.cs.illinois.edu/teaching/comptop/2023/notes/12-spring-embedding.html}{[4] J. Erickson, Spring Embedding, Section on Whitney's uniqueness theorem.}
+\end{document}

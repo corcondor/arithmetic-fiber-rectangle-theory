@@ -1,0 +1,378 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{A sharp degree threshold}
+\newcommand{\longtitle}{Both signs from length five to a Hamilton cycle}
+\hypersetup{pdftitle={Both signs from length five to a Hamilton cycle},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\sig}{\sigma}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\hyp}{\mathsf{H}}
+\newcommand{\good}{\mathrm{good}}
+\begin{document}
+\intro{In every sufficiently large graph with minimum degree strictly above half the order, each signing that is neither balanced nor antibalanced has cycles of both signs at \emph{every} length from five through the order. The strict inequality is sharp. At length four alone the sharp threshold is higher.}
+
+\hd{1. A statement uniform in the length}
+All graphs are finite, undirected and simple. A cycle is simple, without orientation or distinguished origin. Its sign is the product of the edge signs. A switch at a vertex reverses its incident signs. Call a signing \emph{canonical} if switches make every edge positive or every edge negative. These possibilities are balance and antibalance. To see this, switch the edges of a spanning forest positive and test the fundamental cycles, first negating every sign in the antibalanced case.
+
+\begin{theorem}\label{main}
+There is an $n_0$ such that, whenever $n\ge n_0$ and $\delta(G)>n/2$, the following holds for each integer $5\le j\le n$. A signing of $G$ has the same sign on all its $j$-cycles if and only if it is canonical. In particular, every noncanonical signing has both signs at every one of these lengths.
+\end{theorem}
+
+The conclusion for $j=n$ concerns Question 6.1 and Conjecture 6.1 of Zaslavsky. It also gives a sufficient condition at long and short lengths for the form of Question 6.2 in which canonical signings are excluded. The literal quantifier in that question admits the all-positive signing.
+
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Required lengths & Sharp minimum degree & Scope\\
+\midrule
+All from 3 to $n$ & $\lfloor3n/4\rfloor$ & $n\ge4$\\
+4 alone & $\lfloor(2n-2)/3\rfloor+1$ & $n\ge4$\\
+All from 5 to $n$ & $\lfloor n/2\rfloor+1$ & $n$ sufficiently large\\
+$n$ alone & $\lfloor n/2\rfloor+1$ & $n$ sufficiently large\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first line is proved in \file{hosts.pdf}. Section 3 proves the second, and Sections 4--13 prove Theorem~\ref{main}. The sharpness of the last two lines comes from the spanning length. We make no claim of a matching lower bound for each fixed shorter length. The proof gives no small explicit value of $n_0$.
+
+\newpage
+\hd{2. Orthogonality, dimension and sharpness}
+For a connected graph with $m$ edges let $\Z$ be its binary cycle space and $E=\{z\in\Z: |z|\equiv0\bmod2\}$. A sign vector corresponds to the characteristic vector $x$ of the negative edges. The sign on a cycle $C$ is the character $\chi_C(x)=(-1)^{x\cdot C}$. If $C_0$ is one $j$-cycle, let
+\[
+  W_j=\operatorname{span}_{\F}\{C+C_0: C\text{ is a }j\text{-cycle}\}.
+\]
+The sum here is symmetric difference. Always $W_j\subseteq E$. The cycles at length $j$ have one common sign precisely for $x\in W_j^\perp$. Canonical signings constitute $E^\perp$, since $\Z^\perp$ is the cut space and $E^\perp=\Z^\perp+\langle\ind\rangle$.
+
+In Theorem~\ref{main} the graph is connected and contains a triangle. In fact every two vertices have a common neighbour. Thus $\dim E=m-n$. The theorem and its constructions give
+\[
+ \boxed{\quad W_j=E,\qquad \Pr(\text{one sign at length }j)=2^{n-m}\quad(5\le j\le n).\quad}
+\]
+The probability uses independent fair edge signs. All these exceptional events coincide. Consequently the probability of both signs at \emph{every} indicated length is exactly $1-2^{n-m}$. For odd $j$ the ordinary span of the cycles is $\Z$. For even $j$ it is $E$. In the latter case the stronger assertion about differences rules out the possibility of an all-negative family.
+
+\smh{Sharpness at the spanning length.}
+For $n=2k$ start with $K_{k,k}$. For $n=2k+1$ start with $K_{k+1,k}$ and add one edge in the larger class. In either construction fill the class of size $k$ on the right with a clique. Take $k\ge4$. The minimum degree is $k$. The number of internal edges on the left of any spanning cycle minus the number on the right equals the size difference of the parts. Accordingly no right-hand internal edge can occur. A spanning cycle exists by alternation, contracting the added left edge in odd order.
+
+Give exactly one right-hand internal edge a positive sign and all other right-hand internal edges negative signs. All remaining edges are positive. Triangles using one edge on the right have both signs, yet every spanning cycle is positive. The negative right-hand edges include two disjoint ones, so there is a negative triangle after deletion of any vertex. This also excludes an unbalanced necklace of balanced blocks by Proposition 4.2 of the source.
+
+\newpage
+\hd{3. The different threshold at length four}
+\begin{theorem}\label{sq}
+For $n\ge4$ the least minimum degree forcing squares of both signs in every noncanonical signing is $\lfloor(2n-2)/3\rfloor+1$.
+\end{theorem}
+
+\begin{proof}
+Write $d=\delta(G)>(2n-2)/3$. Then $d>n/2$. If $G$ is incomplete, a nonadjacent pair has at least $2d-n+2\ge3$ common neighbours. Two of the three two-edge paths have equal signs, giving a positive square. For a complete graph the product of the three square signs on four vertices is positive.
+
+Suppose all squares are positive. Write $r_{xy}$ for the common sign of the paths of length two between distinct $x,y$. Such paths exist. For three vertices $x,y,z$ with a common neighbour, $r_{xy}r_{yz}r_{zx}=1$ by using that neighbour three times. For a triangle the same equation follows by using the third vertex for each pair.
+
+Every other triple has a nonadjacent pair and hence a common neighbour for the triple. Indeed, if there were none, the three sets of nonneighbours, each including the vertex itself, would cover $V(G)$. The two endpoints of a missing edge each occur at least twice. That would give
+\[
+                         3(n-d)\ge n+2,
+\]
+a contradiction. Thus $r_{xy}=s_xs_y$ for some signs $s_x$, by fixing a base vertex. Switch by the $s_x$. Every two-edge path now has sign $+1$, so all edges incident with each vertex have the same sign. Connectivity gives a constant signing.
+
+For $n\ge6$ partition the vertices into two cliques $U,V$ of equal order $a$ and an independent set $L$ of size $n-2a$. Join $L$ completely to both cliques, with no edges between the cliques. Use $a=k,k,k+1$ for $n=3k,3k+1,3k+2$, respectively. Then
+\[
+ \delta(G)=\min(n-a-1,2a)=\lfloor(2n-2)/3\rfloor .
+\]
+Make precisely the edges in $V$ negative. The two kinds of triangles through $L$ differ in sign. All squares are positive. Indeed on $L\cup V$ the signing switches to constant negative, and a square meeting both cliques uses only crossing edges. Squares exist since $|L|,a\ge2$. At $n=4$ take a negative square. At $n=5$ attach a triangle along one edge of that square, retaining its sign. This gives a unique square and minimum degree two in both cases.
+\end{proof}
+
+\newpage
+\hd{4. Three possibilities for the underlying graph}
+Suppose Theorem~\ref{main} fails on a sequence $n\to\infty$. Choose a length $5\le j\le n$ and a noncanonical signing on each graph such that all $j$-cycles have a single sign $s$. Fix either sign if the family is empty. The length can depend on $n$. All estimates below are along a subsequence, and all constructions apply for sufficiently large $n$ on that subsequence. Write $e(X,Y)$ for ordered adjacent pairs in $X\times Y$.
+
+After passing to a subsequence one of the following alternatives holds.
+\begin{enumerate}\setlength{\itemsep}{4pt}
+\item \emph{Expansion.} There is a fixed $\rho>0$ such that $e(X,Y)\ge\rho n^2$ whenever $|X|,|Y|\ge (1/2-\rho)n$. The sets may intersect.
+\item \emph{Two dense parts.} There is a partition into $A,B$ of sizes $n/2+o(n)$. Each vertex has at least $n/5$ neighbours in its own part. Apart from $o(n)$ exceptional vertices, each vertex misses only $o(n)$ vertices there.
+\item \emph{Dense crossing edges.} There is a partition of the same sizes. Each vertex has at least $n/5$ neighbours in the opposite part. Apart from $o(n)$ exceptional vertices, each vertex misses only $o(n)$ vertices across the partition. Edges within the parts are allowed.
+\end{enumerate}
+Here and below the $o(n)$ bounds on ordinary (nonexceptional) vertices are uniform. For example, from $o(n^2)$ missing ordered pairs one obtains such bounds by taking the square root of their fraction as the exceptional cutoff.
+
+\smh{Proof of the alternatives.}
+If the first one fails along every subsequence, choose $X,Y$ of size $n/2+o(n)$ with $e(X,Y)=o(n^2)$ by successively decreasing $\rho$ to zero and trimming the sets. Pass to a subsequence on which $|X\cap Y|/n$ converges. If the limit is zero, $X,Y$ can be made a partition by moving $o(n)$ vertices. Almost all vertices have $o(n)$ neighbours across, so the minimum degree forces the second description on ordinary vertices.
+
+Otherwise some vertex of the intersection has only $o(n)$ neighbours in $X\cup Y$. The degree condition gives $|X\cup Y|\le n/2+o(n)$ and $X$ has $o(n^2)$ internal edges. Its cut thus misses $o(n^2)$ edges, giving the third description on ordinary vertices. In either partition assign the exceptional vertices to a side where the required type of degree, measured against the original partition, is at least $n/4$. Moving $o(n)$ vertices leaves every required degree at least $n/5$.
+
+\newpage
+\hd{5. Exact path lengths in the expansion case}
+In alternative 1, after deletion of any bounded number of vertices, any two distinct remaining vertices are joined by simple paths of all lengths from 3 through the remaining order minus one.
+
+\smh{The result used.} We use Kühn, Lo, Osthus and Staden [2, Corollary 6.9(ii)] with one prescribed pair. For fixed $\eta>0$, sufficiently small $\tau>0$ and then sufficiently small $\nu>0$, a sufficiently large robust $(\nu,\tau)$-expander of minimum degree at least $\eta$ times its order is Hamilton-connected. This corollary for undirected graphs requires no regularity.
+
+Here is the verification. Let $H$ have order $m=n-r$ after any deletion of $r\le\gamma n$ vertices. Take $\eta=1/3$, $\gamma<\min(\rho/10,1/20)$ and $\nu$ additionally so small that $3\nu/\tau<\rho/4$. We have $\delta(H)>n/2-r$. For $\tau m\le |S|\le(1-\tau)m$, write $R$ for the vertices having at least $\nu m$ neighbours in $S$. Suppose $|R|<|S|+\nu m$. Counting edges from $S$ gives
+\[
+ |R|\ge \delta(H)-\nu m^2/|S|\ge n/2-r-\nu m/\tau .
+\]
+Put $T=V(H)\setminus R$. It is nonempty. A vertex in $T$ gives $|S|\le m-\delta(H)+\nu m\le n/2+\nu m$. Consequently $|S|,|T|\ge(1/2-\rho)n$ but $e(S,T)\le\nu m^2$, a contradiction. This proves the robust expansion inequality and hence Hamilton connectivity after the deletions.
+
+\smh{Filling the shorter lengths.}
+After the bounded deletions, any two vertices have linearly many internally disjoint paths of length three. Indeed between their neighbourhoods there are $\Omega(n^2)$ ordered edges, so greedy choice avoiding the two terminals suffices. Thus lengths 3 through 5 follow by growing an initial segment of length at most two and avoiding it in the final three steps.
+
+For prescribed ends $x,y$, choose a set $R_0$ avoiding them of size at most $\gamma n/2$ that contains the internal vertices of at least three such disjoint paths for every pair outside $R_0$. Include each eligible vertex independently with probability $\gamma/4$. For each pair, after discarding paths with $x,y$ internal, the success trials on the disjoint paths are independent with fixed positive probability. The chance of fewer than three is exponentially small. A union bound and the size bound give the required set.
+
+Take a spanning path after also removing $R_0,x,y$. Connect the ends of any segment, including a single vertex, to $x,y$ by two internally disjoint three-edge paths through $R_0$. Three choices for the second suffice. These lengths start at 6. Above the resulting range just delete the unused number of vertices away from the ends and use Hamilton connectivity. The total deletions needed there are fewer than $\gamma n$.
+
+\newpage
+\hd{6. Opposite signs from small cycles}
+We finish alternative 1. Call two triangles meeting only at a vertex a bow tie. First suppose $5\le j\le11$. Each square is positive. Compare its two length-two routes between opposite vertices, using one common return path of length $j-2$ avoiding the other two vertices. The path exists by Section 5.
+
+At $j=5$ every triangle has sign $s$. Replace one edge by a three-edge path avoiding the third vertex. The replacement preserves the sign by the square assertion. At $6\le j\le11$ every hexagon and every bow tie is positive. In a hexagon compare its two halves and close both by the same exterior path of length $j-3$. In a bow tie $vabv, vcdv$ compare the paths $a,b,v,c$ and $a,v,d,c$ by the same procedure. Their difference consists of the six edges. All the required paths have length at least three.
+
+\smh{Spanning and intermediate lengths.}
+For $12\le j\le n$ the return path alone could run out of vertices. Use the following pairs of completions instead. In each case use the same connecting paths for the two cycles. Their internal vertices avoid every vertex of the pattern and one another.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item On a square use its two alternating edge matchings. Connect the two pairs of opposite vertices by paths of lengths $3$ and $j-5$.
+\item On a hexagon use its two alternating matchings. Connect each vertex to its opposite, with the three lengths $3,3,j-9$.
+\item On the bow tie above compare the three edges $va,vb,cd$ with $vc,vd,ab$. Connect $a$ to $c$ and $b$ to $d$ with lengths $3,j-6$.
+\end{itemize}
+Each matching or triple becomes one cycle. Choose the short paths first, and for the last one retain only its ends and the unused vertices. The required length is at least three and at most the remaining order minus one, with equality allowed when $j=n$. Thus the square, hexagon and bow tie all have positive product.
+
+\smh{Recovering the signing.}
+Every edge belongs to a triangle. Triangles meeting along an edge agree by the square assertion, and those meeting at a single vertex agree by the bow tie assertion when $j\ge6$. Connectivity thus gives a common triangle sign. Negate the entire signing if necessary so triangles are positive. Squares stay positive. Pentagons are positive at $j=5$ by the preceding comparison. At $j\ge6$ split a chorded pentagon into a triangle and square. In a chordless one, replace an edge by a two-edge path via a common neighbour, necessarily external. Use the positive hexagon and triangle. Finally a breadth-first tree from any vertex has depth at most two, so its fundamental cycles have lengths 3, 4 or 5. The signing is canonical.
+
+\newpage
+\hd{7. Path constructions in a dense part}
+We now turn to alternative 2. We record the elementary path arrangement argument in some detail, since it also works for the two sides of alternative 3.
+
+\begin{lemma}\label{slots}
+In either dense part of alternative 2, after any bounded deletions, any two distinct vertices can be joined by a path of any length from three through the remaining order minus one.
+\end{lemma}
+
+\begin{proof}
+For lengths at most $n/4$, use an ordinary first and last neighbour of the prescribed ends. For length three choose the first and then an adjacent last one. For greater lengths, reserve the last one, greedily grow through ordinary vertices, then choose a common ordinary neighbour to close the last two steps. These choices exist since there are $n/2+o(n)$ ordinary vertices and each ordinary vertex misses only $o(n)$ of them.
+
+For a longer path, lay out the desired number of positions and fix the ends. Include all remaining exceptional vertices well apart at distances at least six from each other and the ends. There are only $o(n)$ such vertices. Treat the prescribed ends as exceptional too. Assign each adjacent position an unused ordinary neighbour of its fixed vertex. These choices use only $o(n)$ positions and each fixed vertex has at least $n/5-O(1)$ choices. Fill the remaining positions with distinct ordinary vertices.
+
+If a required adjacency fails, it has a free position as an endpoint, because all edges between fixed positions were secured. Swap its entry with that of a nonadjacent free position. Require that all edges at both positions now be present. The neighbours of free positions are ordinary. The missing adjacencies of the neighbours at the first position forbid $o(n)$ possible entries there. The entry moved from the first position is itself ordinary and its missing adjacencies forbid only $o(n)$ destinations, since each missing neighbour appears next to at most two positions. There are linearly many free choices. This strictly decreases the number of failures, proving the lemma.
+\end{proof}
+
+\smh{Consequence for squares.}
+In such a part, even after bounded deletions, if every square is positive then the signing switches to a constant. On the ordinary vertices use the two-edge signs $r_{xy}$ of Section 3. Any three ordinary vertices have a common ordinary neighbour, so switching makes the sign on ordinary edges constant, say $\alpha$. For each exceptional vertex any two of its ordinary neighbours have another common ordinary neighbour. A square then makes its edges to ordinary vertices equal, and a switch makes them $\alpha$. Finally the endpoints of any edge between two exceptional vertices admit a three-edge route through ordinary vertices. The square forces that edge to have sign $\alpha$ as well.
+
+\newpage
+\hd{8. Paths with two fixed ends}
+In each of the two dense parts, denote its order by $a$. We prove that all its internal signs switch to a constant. For $j\le n/4$, compare the two routes in any square as in Section 6, now applying Lemma~\ref{slots} inside the part. The assertion follows from Section 7.
+
+Suppose $j>n/4$. Write $A,B$ for the parts and $J$ for the crossing edges, called links. There are three pairwise disjoint links. Indeed a vertex cut separating two vertices has size at least $2\delta(G)-n+2\ge3$, by bounding the degrees of vertices in different components. A cover of all links by two vertices would give such a cut of size at most two. The claim follows by the bipartite matching theorem.
+
+Choose two disjoint links with ends $x,y$ in $A$ and $x',y'$ in $B$. Take integers $L_A,L_B$ with
+\[
+ L_A+L_B=j-2,\qquad 11\le L_A\le |A|-1,\quad 11\le L_B\le |B|-1.
+\]
+They exist also at $j=n$. Fixing the corresponding path in $B$ shows that every $x$--$y$ path of length $L_A$ in $A$ has the same sign.
+
+Consider a square $u,v,w,z,u$ avoiding $x,y$. Choose disjoint paths in $A$ from $x$ to $u$, $v$ to $z$, and $w$ to $y$, of lengths $3,3,L_A-8$ respectively. To do so, use the lemma first for the two short paths avoiding the other terminals, then for the last path in the rest. Join by $uv,zw$ in one case and by $uz,vw$ in the other. Both are paths of the required length between $x,y$. Thus the square has positive sign.
+
+It follows that the signing on $A-\{x,y\}$ switches to a constant. The edges from $x$ into this subgraph have equal signs. Indeed, prescribe one of two possible first neighbours of $x$ and the same last neighbour of $y$ distinct from both. Use the lemma to complete the middle $L_A-2$ steps. The same holds at $y$. Switch at $x,y$ to obtain the same constant throughout, with only the edge $xy$, if present, untested.
+
+Repeat with another two of the three disjoint links, giving a different untested pair. After deleting both possibly untested edges the graph is connected and has a triangle by the dense part bounds. Its triangles determine the constant, and a switch preserving all its signs is constant on the connected graph. Hence both conclusions agree on the full part. The same reasoning applies to $B$.
+
+\newpage
+\hd{9. Comparing the two parts}
+Let the internal edge signs after switching be $\alpha$ in $A$ and $\beta$ in $B$. Assume $|A|\le |B|$. Each vertex of $A$ is on at least two links since $\delta(G)>n/2$. We first treat $5\le j\le n/4$.
+
+Internal cycles exist in each part by closing a path of length $j-1$ between adjacent vertices. Hence $s=\alpha^j=\beta^j$. Any two links sharing an end have the same sign, by joining their other ends with an internal path of length $j-2$ and comparing with $s$. Write $c_x$ for the common link sign at $x\in A$.
+
+If $j\ge6$ and $xy$ is an edge of $A$, choose links from $x,y$ to distinct vertices of $B$ and join those vertices by an internal path of length $j-3$. We get $c_xc_y\alpha\beta^{j-3}=s$, or $c_xc_y=\alpha\beta$. Multiplying around a triangle shows $\alpha=\beta$. Connectivity gives a common link sign.
+
+At $j=5$ we already have $\alpha=\beta$. If $c_x\ne c_y$ for an edge $xy$ in $A$, their chosen link ends in $B$ cannot coincide or have any common neighbour in $A$, by the rule for links at a vertex. Their degree sum exceeds $n$, so they have a common neighbour in $B$. This supplies the needed path of length two and gives the same contradiction. Thus again the links have one sign.
+
+\smh{Longer cycles.}
+For $j>n/4$ use the two path lengths of Section 8 with any two disjoint links. Their sign product is fixed. Three disjoint links show that the product is positive and their signs are equal. Every other link misses at least one of them, so all link signs are equal. If $j<n$, two feasible splits of $j-2$ differ by one in $L_A$. Comparing the resulting cycles gives $\alpha=\beta$.
+
+For $j=n$, take the three disjoint links and any fourth link. There is a spanning cycle using exactly these four links. Here are the possible joinings.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Four independent links. Pair them as $12,34$ in $A$ and $13,24$ in $B$.
+\item A two-edge path and two single links. In the part containing the middle vertex join the two single ends avoiding that vertex. On the other side join the path ends to different single links.
+\item A three-edge path and a single link. On each side join the two free ends avoiding the already saturated vertex.
+\end{itemize}
+Where two paths are needed in one part, make the first of length three and let the second span the remainder, using Lemma~\ref{slots}. The internal edge counts change from $|A|-1,|B|-1$ to $|A|-2,|B|-2$. Therefore $\alpha\beta=1$. In all cases a switch on a whole part finishes the normalization.
+
+\newpage
+\hd{10. Dense crossing edges, short lengths}
+It remains to handle alternative 3. Now take $|A|=a\ge b=|B|$. Write $d=a-b$ and $t=\lfloor d/2\rfloor+1$. Each vertex of $A$ has at least $t$ neighbours in $A$, since at most $b$ neighbours are opposite. We first handle $5\le j\le n/4$.
+
+Between two prescribed vertices on appropriate sides there are alternating paths of every compatible length from 3 to $n/4$ avoiding a bounded number of other vertices. Use the short-path construction of Lemma~\ref{slots}, alternating the sides. Length two also works if the prescribed ends are distinct, on the same side and at least one is ordinary.
+
+\smh{A rule for crossing signs.}
+We will use the following observation twice. Suppose on a set of rows $A'\subseteq A$ containing all but $o(n)$ vertices of $A$, for each $x\in A'$ and each ordinary $y\in A'$ other than $x$ and at most one forbidden partner of $x$, the product
+\[
+                           \sigma_{xu}\sigma_{yu}
+\]
+is independent of their common neighbour $u\in B$. Then switches make the whole crossing graph on $A',B$ positive. Indeed for any two ordinary rows $x,y$, and any common column $u$, choose an ordinary third row adjacent to $u$ avoiding both forbidden partners. That row can be chosen because $u$ has linearly many neighbours. There is an ordinary column $w$ adjacent to all three rows. Comparing each row with the third gives the same product at $u$ and $w$. Products at any two such ordinary columns agree, by choosing a third row adjacent to both. Thus products are well-defined on ordinary row pairs. Every three ordinary rows share a column, so these products factor as row signs. Switch the ordinary rows accordingly, then each column, which has ordinary neighbours. Finally for any remaining row compare any incident column to an ordinary column using an allowed ordinary row adjacent to both. All its ordinary entries agree by the same comparison. This proves the observation.
+
+For even $j$ compare $x,u,y$ and $x,u',y$ by an alternating return from $y$ to $x$ of length $j-2$ avoiding $u,u'$. For odd $j$ fix an internal edge $xz$ in $A$, exclude $y=z$ and use a return from $y$ to $z$ of length $j-3$ avoiding $x,u,u'$, followed by $zx$. The length-two case is valid since $y$ is ordinary. The observation gives positive crossing signs.
+
+\smh{Internal edges for odd lengths.}
+Every internal edge on either side can be the sole internal edge of a $j$-cycle by the alternating path of length $j-1$. All such edges therefore have the same sign. Switching one side if necessary proves canonicity.
+
+\newpage
+\hd{11. Even short lengths and a completion lemma}
+At even $j\ge6$ there is an alternating cycle of length $j$, so $s=+1$. Any two incident internal edges in $A$ have equal signs by closing their two-edge path with an alternating path of length $j-2$. Hence edge signs are constant in each component of $G[A]$.
+
+For vertices $x,y$ of distinct components,
+\[
+   \deg_B(x)+\deg_B(y)\ \ge\ n+1-(a-2)=b+3.
+\]
+Indeed the internal degrees sum to at most the total size of their components minus two. Thus they have at least three common neighbours in $B$. Take one edge from each of two components. Connect one pair of their ends across the components by an alternating path of length two, and the other pair by one of length $j-4$, avoiding the first. At $j=6$ use two different common neighbours. The cycle forces equal signs. Finally, for an internal edge in $B$, go from one of its ends to a neighbour in $A$, use an internal edge there, and close by an alternating path of length $j-3$. This gives the same sign on both sides. Thus the signing is canonical.
+
+\smh{Long lengths.} From now on $j>n/4$. A linear forest is a union of vertex-disjoint paths. Use a prescribed linear forest on each side with $o(n)$ edges altogether. Each nontrivial path forms one block in a chosen orientation. Other selected vertices count as singleton blocks. Only the first and last vertices of a block need crossing neighbours.
+
+\begin{lemma}\label{alternate}
+If we request $l=\Omega(n)$ blocks per side, where the available numbers of blocks are at least $l$, there is a cycle alternating these blocks, using all prescribed paths. There is also a path version with $l$ blocks on one side and $l-1$ on the other. Its first and last blocks can be two prescribed distinct singleton vertices on the larger block side. Bounded deletions of unused vertices are allowed subject to availability.
+\end{lemma}
+\begin{proof}
+Use alternating block positions. Include all nonsingleton blocks, all exceptional singletons and any prescribed ends. They form $o(n)$ positions and can be spaced at distances at least six, cyclically for a cycle. Assign ordinary singletons to their immediately adjacent free positions, using the required crossing neighbours at the exposed ends. Each such choice has at least $n/5-o(n)$ possibilities. Fill with unused ordinary singletons, respecting sides. The repair by swaps in Lemma~\ref{slots} now uses two free positions on the same side, of which there are linearly many. Only $o(n)$ choices can fail. Every fixed path and every prescribed end stays in place.
+\end{proof}
+
+\newpage
+\hd{12. Linear forests and the last two lengths}
+We give the remaining details including $j=n-1,n$. Put
+\[
+  p=\max(j-2b,\ j\bmod 2),\qquad
+  a'=(j+p)/2,\quad b'=(j-p)/2 .
+\]
+Then $0\le p\le 2t-1$, $p=o(n)$, $a'\le a$, $b'\le b$, and $b'=\Omega(n)$. We will use $a',b'$ vertices with $p$ internal edges of $A$ and none of $B$. This leaves $b'$ blocks on each side.
+
+\smh{Supply of paths.}
+There exists a linear forest with $2t$ edges in $G[A]$. In a connected component of order $h$ a longest path has at least $\min(h-1,2t)$ edges. If it is nonspanning and shorter than $2t$, the neighbours of its two endpoints along it give a closing cycle by the usual reversal at two consecutive positions. Connectivity then extends the path. More explicitly, for $v_0,\ldots,v_q$ take an $i$ with $v_0v_{i+1},v_iv_q$ present, since $2t>q$. A nonspanning longest path in a connected component has at least two edges. If there is no component of order at least $2t+1$, two components suffice, as each has order at least $t+1$ and $a>2t$. Take subpaths to get exactly $2t$ edges.
+
+\smh{Recovering the crossing signs even when all vertices are needed.}
+For any $p$-edge linear forest $F$ in $A$ take $A_F$ to be the vertices other than its internal path vertices (degree two). For $x\in A_F$ choose a distinct ordinary singleton $y$ outside $F$. For common neighbours $u,v$ in $B$, compare the two matchings of the square on $x,y;u,v$. Use a common joining path from $x$ to $y$, following the block of $x$ first and then crossing through a single ordinary vertex $w\notin\{u,v\}$ of $B$. Such $w$ exists since $y$ is ordinary. After removing these two blocks of $A$ and $w$, use Lemma~\ref{alternate} to join $u,v$ with $b'-1$ blocks of $B$ and $b'-2$ of $A$. This works also when $b'=b$. The two cycles differ only on the square. Hence $\sigma_{xu}\sigma_{yu}$ does not depend on $u$.
+
+In the observation of Section 10 the comparison rows can be restricted to the ordinary singletons, since only $o(n)$ rows are thereby omitted. It follows that the crossing signs on $A_F,B$ can be made positive. These normalizations agree up to a common sign on their intersection. Indeed the intersection contains all but $o(n)$ rows and all columns, so the crossing graph there is connected via ordinary vertices. Fixing one column sign makes the normalization unique. Every $x$ belongs to some $A_F$, since we may discard one edge at $x$ from a $2t$-edge forest before selecting $p$ edges. Thus all crossing signs can be made positive simultaneously.
+
+\newpage
+\hd{13. Finishing the dense crossing case}
+By Lemma~\ref{alternate}, every $p$-edge linear forest of $A$ can occur as the entire internal edge set of a $j$-cycle. Its sign product after the switches is therefore $s$. There is room for all required vertices, since the forest occupies only $o(n)$ vertices and $b'$ is linear.
+
+\smh{Positive $p$.}
+Take a reference linear forest of $p+1$ edges, available since $p+1\le2t$. Its $p$-edge subsets all have the same sign product, so all its edges have one sign $\alpha$ and $s=\alpha^p$. For any other internal edge $e$ of $A$ we can retain $p-1$ reference edges forming a linear forest together with $e$. To see this, delete at most one reference edge at each endpoint of $e$ of degree two. If the two ends lie on one reference path choose a deletion towards the other end, or remove one path edge if neither deletion was needed. This prevents a cycle and bounds degrees by two, with at most two deletions. Trim to $p-1$ retained edges. Comparison now gives $\sigma_e=\alpha$.
+
+For any internal edge of $B$ take that edge and the $p+1$ reference edges in $A$. The same $a',b'$ vertices in number give $b'-1$ blocks on each side, so we may apply the completion lemma. Hence $\alpha^{p+1}\sigma_e=\alpha^p$ for this edge as well.
+
+\smh{Zero $p$.}
+We have $j$ even, $j\le 2b$ and $s=+1$. If $a=b$, each side has an internal edge by the minimum degree. Any single edge on each side may be used together, with $j/2-1$ blocks on each side. Thus all internal signs agree. If $a>b$, use any two distinct internal edges in $A$ and none in $B$. They form a linear forest. Use $j/2+1$ and $j/2-1$ vertices respectively, leaving $j/2-1$ blocks per side. Their product is positive, so all internal signs of $A$ agree. One internal edge on each side then deals with every edge in $B$.
+
+In every case, a switch on one side if necessary makes all signs equal. This contradicts the choice of a noncanonical signing. All three alternatives of Section 4 are now exhausted, proving Theorem~\ref{main}.
+
+\smh{What the endpoint argument adds.}
+A comparison through an unused column would stop working when $b'=b$. The path from $u$ to $v$ in Section 12 uses both columns in both cycles. The short joining path also keeps the whole block of $x$. This is why a comparison of products still applies without spare vertices.
+
+\newpage
+\hd{14. A shorter independent proof for Hamilton cycles}
+For the spanning length one can bypass the long and short path arguments. We give a separate reduction to a theorem on \emph{odd} order. This also pinpoints why in even order we need differences of Hamilton cycles. In this section $n$ is sufficiently large.
+
+\smh{Odd order.}
+Hou and Yin [3, Corollary 1.6] show that for odd order and minimum degree greater than half the order, the Hamilton cycles span the entire binary cycle space. If all Hamilton signs are negative, negate all edge signs first. Their odd length makes their signs positive, and generation then implies balance. This proves the assertion for odd order.
+
+\smh{A closure observation.}
+Suppose two specified edges are required on a Hamilton cycle in a graph of order $m$. Adding a missing edge $xy$ with degree sum at least $m+2$ preserves existence in both directions. If a solution uses $xy$, removing it gives a spanning path $x=v_1,\ldots,v_m=y$. At least three positions $i$ have $xv_{i+1},v_i y$ present in the original graph, since the two sets of positions are contained in $m-1$ positions. Some $v_iv_{i+1}$ is unmarked. Its removal and addition of those two edges close a cycle with both required edges. The same argument with one marked edge and sum $m+1$ also implies Hamilton connectivity under minimum degree at least $(m+1)/2$, by marking the desired endpoint edge, adding it first if absent, and completing the graph by closure.
+
+\smh{Even order.}
+Put $n=2k$ and $D=k-2$. The complement has maximum degree at most $D$. First suppose it has at most one connected component regular of degree $D$. Delete a vertex $v$ of this component, or any vertex if there is none. The graph $H=G-v$ has order $m=2k-1$ and minimum degree at least $k$. Each remaining nonempty component of the complement of $H$ has a vertex of degree less than $D$. Indeed a formerly regular component loses a neighbour in each piece after deleting $v$.
+
+In $H$ such a vertex has degree at least $k+1$, so all its missing edges can be added by the two-edge closure, since $2k+1=m+2$. Repeat. The degree drop propagates through each complement component. We reach a complete graph, where two specified distinct edges, adjacent or disjoint, extend to a Hamilton cycle. Reversing the additions proves this for any two edges of $H$.
+
+\newpage
+\hd{15. Returning the deleted vertex}
+Write $A=N_G(v)$. Each Hamilton cycle of $H$ uses at least $2|A|-m\ge3$ edges inside $A$. Inserting $v$ at an edge $xy$ of this kind multiplies the cycle sign by
+\[
+                            \sigma_{vx}\sigma_{xy}\sigma_{yv}.
+\]
+Any two such edges of $H[A]$ occur together on some Hamilton cycle of $H$ by Section 14. If all Hamilton signs in $G$ agree, then all the displayed factors agree. Thus all Hamilton signs in $H$ agree too. By the odd case switch $H$ to a constant sign. Every two distinct neighbours of $v$ are endpoints of a spanning path in $H$. Closing these paths through $v$ shows that the pair products of signs incident with $v$ are constant. There are at least three neighbours, so those signs agree. A switch at $v$ if needed finishes the proof.
+
+\smh{Two regular components.}
+Otherwise the complement has at least two components regular of degree $k-2$, each of order at least $k-1$. One such component has order $k$ or $k-1$. Take its vertices as $B$ and all remaining vertices as $A$. All crossing edges are present in $G$.
+
+If the sizes are $k,k$, the alternating Hamilton cycles force positive signs on every crossing square. To compare its two matchings join the two ends on the $A$ side by a path of length two via a new vertex of $B$, and join the two ends on the $B$ side by an alternating path through the remaining vertices. Switch the entire crossing graph positive using the squares. Each side has an internal edge. Any choice of one on each side forms the internal part of a spanning cycle, by contracting both and alternating blocks. This makes all internal signs equal.
+
+If $|A|=k+1$, $|B|=k-1$, the graph on $A$ has minimum degree at least two. Choose any two internal edges of $A$. They form a linear forest. Contract its paths into blocks to get $k-1$ blocks. Alternating these with $B$ gives spanning cycles. On singleton rows the same square argument as in the equal case forces factorization of crossing signs, since one may orient every nonsingleton block arbitrarily. Each such set of rows omits at most four vertices, so any two sets overlap. Every row is included in one set, since deleting any vertex of $A$ leaves at least two edges. Fixing one column sign aligns the factorizations and makes all crossing edges positive.
+
+The product of any two distinct internal signs in $A$ is fixed, so all those signs equal $\alpha$. If $B$ has an internal edge, use it with a three-edge linear forest in $A$. Such a forest exists by Section 12 with $t=2$. Alternating blocks shows the chosen sign is $\alpha$ too. This completes the second proof of the spanning case.
+
+\newpage
+\hd{16. Reproducible checks and sources}
+The checks do not use an estimate of $n_0$. In particular the finite computations and the asymptotic theorem leave a possible finite gap.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Order & Hosts & Fail at 3 & Fail at 4 & Fail at any $j\ge5$\\
+\midrule
+4 & 1 & 0 & 0 & 0\\
+5 & 3 & 0 & 0 & 0\\
+6 & 4 & 0 & 0 & 0\\
+7 & 29 & 3 & 1 & 0\\
+8 & 46 & 1 & 0 & 0\\
+9 & 1,165 & 45 & 3 & 0\\
+10 & 3,547 & 16 & 1 & 0\\
+11 & 868,311 & 6,278 & 21 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Hosts are taken up to isomorphism with $\delta>n/2$. Failure means that a noncanonical signing can have just one sign at the specified length. For the $873,106$ hosts this tests $6,105,566$ host-length pairs at lengths at least five.
+
+\file{dirac.cpp} generates complements by deleting a maximum-degree vertex in reverse. It refines ordered cells by neighbourhood counts and branches on vertices of a smallest nonsingleton cell, skipping only equivalent twins. Canonical adjacency strings eliminate repeats. The program accumulates binary differences of actual cycles. Reaching $m-n$ independent differences certifies full rank. For every length still unresolved after a deterministic selection of cycles, the search enumerates all cycles up to the largest unresolved length. No probabilistic conclusion is drawn from the selection.
+
+\file{burnside.py} counts the same hosts independently by Burnside's lemma. On a permutation cycle of length $a$, each internal cyclic distance uses degree two except the antipodal orbit. Between cycles of lengths $a,b$ there are $\gcd(a,b)$ edge orbits. Their degree costs on the two vertex cycles are $b/\gcd(a,b)$ and $a/\gcd(a,b)$. The program counts admissible subsets of these orbits before averaging over permutations.
+
+\smh{References and attribution.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{[1] T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://arxiv.org/pdf/1401.0424\#page=20}{[2] D. K\"uhn, A. Lo, D. Osthus and K. Staden, The robust component structure of dense regular graphs and applications, Corollary 6.9(ii).}
+\reference{https://arxiv.org/pdf/2503.15950\#page=3}{[3] X. Hou and Z. Yin, Dirac-type condition for Hamilton-generated graphs, Corollary 1.6.}
+{\small Yuta Shibahara proposed applying cycle-sign orthogonality to Conjecture 6.1. The arguments, text and computations in this supplement were developed with AI assistance. The source of each external theorem is indicated above. Independent review and priority checks remain open.}
+\end{document}

@@ -1,0 +1,9 @@
+Original integer recurrence and normalized path sum agree through n=80.
+Residues of 4 U_(M*2^a-1) modulo 256. Columns a=2,...,7.
+ 1  68 228  36 164 164 164
+ 3 236  76  12 140 140 140
+ 5 160   0  64 192 192 192
+ 7 168   8  72 200 200 200
+ 9 222 126 254 254 254 254
+11  14  14 206  78  78  78
+Finite examples only. Stabilization is proved separately.

@@ -1,0 +1,746 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Sign tables and quantum solitons}
+\newcommand{\longtitle}{From cycle signs to a quantum soliton}
+\hypersetup{pdftitle={Cycle counts, tunnelling, a quantum soliton and the even values of zeta},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{19.5}{24}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+\newcommand{\br}{B_r}
+\newcommand{\pp}{p'_{+}}
+\newcommand{\pmc}{p'_{-}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathbf I}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\gap}{\mathsf{gap}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\negp}{\nu}
+\newcommand{\mub}{\mu}
+\newcommand{\dd}{\delta}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spec}{spec}
+\newcommand{\tfracp}[1]{{\textstyle\frac{#1}{2}}}
+
+\newcommand{\bb}{\boldsymbol b}
+\newcommand{\rowop}{\mathcal S}
+\newcommand{\Dlt}{\mathop{\rm diff}}
+\newcommand{\gas}{\mathcal G}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Eq}{\mathcal E}
+\newcommand{\mg}{\mathcal M}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\sphi}{\Phi}
+\newcommand{\gam}{\gamma_N}
+\newcommand{\Zz}{\zeta}
+\DeclareMathOperator{\Var}{Var}
+\begin{document}
+\intro{Two signed graphs on thirteen vertices agree on every three-row marginal, 120 negative rectangles and the classical ground energy. A four-row character changes 48 six-cycles and changes a tunnelling coefficient by about 4.8 percent. One calculation predicts both differences.}
+{\sffamily\color{dimc}Yuta Shibahara \qquad Research notes with AI assistance \qquad Part III}
+
+\hd{1\quad A relation between three observables}
+Take $h=2a\ge2$ active spins and $N>2h$ odd block spins. Join the first set negatively and the second positively. Between them put a sign table $T$ with every row sum $-1$. Write $b_j(T)$ for the number of negative simple $j$-cycles. The signed Ising Hamiltonian is
+\[
+        H/J=-\sum_{i<j}\sigma_{ij}Z_i Z_j-g\sum_i X_i,\qquad g>0 .
+\]
+For fixed $N$ the gap between its lowest two energies is $J\gamma_N(T)g^N+O(Jg^{N+1})$. Set $A_N=N/(2^{N-1}(N-1)!)$.
+
+\begin{theorem}\label{link}
+For each $N$, compare two tables $T,T'$ with identical column multiplicities on every proper subset of the rows, but distinct full multisets. Write $\Delta f=f(T)-f(T')$. The first differing length is $3a$, and for fixed $h$,
+\[
+ \boxed{\lim_{\substack{N\to\infty\\N\ {\rm odd}}}
+ \frac{N^{2a}\Delta\gamma_N}{A_N\Delta b_{3a}}
+      =(-1)^a\,\frac{4\zeta(2a)}{(a-1)!}.}
+\]
+\end{theorem}
+At finite $N$, $\gamma_N/A_N$ equals a symmetrized exponential moment of relative positions in the internal bound state of an attractive one-dimensional Bose gas. The logistic limit of those positions supplies the cumulant in the box.
+
+\smh{Order of limits.}First extract the coefficient at $g\downarrow0$ for each fixed graph. Then let $N$ grow. We do not exchange limits, assert equivalence of the spectra of the two models, or assume a laboratory measurement of exponentially small splittings.
+
+\pg{2\quad Two inputs one can write on a card}
+Label the active vertices $0,1,2,3$. Let $T_+$ have the eight distinct columns in $\{\pm1\}^4$ of product $+1$, followed by an extra all-minus column. For $T_-$ use product $-1$ and the same extra column. The ordering below is immaterial. The bar separates the common ninth column.
+\[
+\begin{array}{c|cccccccc|c}
+ T_+&1&2&3&4&5&6&7&8&9\\\hline
+0&-&-&-&-&+&+&+&+&-\\
+1&-&-&+&+&-&-&+&+&-\\
+2&-&+&-&+&-&+&-&+&-\\
+3&-&+&+&-&+&-&-&+&-
+\end{array}
+\]
+Changing just the first eight entries of the bottom row to their opposites gives $T_-$. Each three-row projection contains every three-bit column once before the common padding. The sums of the four-fold products are $9$ and $-7$.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Observable & $T_+$ & $T_-$\\
+\midrule
+Classical minimum $E_{\rm cl}/J$ & $-38$ & $-38$\\
+Number of minimizing bit strings &20&20\\
+Frustration index $\ell$ &20&20\\
+Edge-disjoint negative cycles, maximum &18&18\\
+Negative cross rectangles &120&120\\
+Negative triangles &114&114\\
+Negative four-cycles &944&944\\
+Negative five-cycles &7,260&7,260\\
+Negative six-cycles &50,320&50,272\\
+$\gamma_9/A_9$ &2.159994&2.061103\\
+\bottomrule
+\end{tabular}
+\end{center}
+The full gap coefficient ratio is $48547267998125/46324644585351$. Both tables collapse to $-K_5$ after opposite spoke cancellation. Its two negative cycles and sixteen cancelled pairs give an upper bound of 18. The explicit eighteen disjoint triangles for each table are in \file{fourth.txt}. Section 7 explains the ground energy.
+
+Throughout, a rectangle uses two active and two block vertices with all four cross edges. This is a subset of the four-cycles of the complete graph.
+
+\pg{3\quad The missing Fourier character}
+Allow $h\ge2$ of either parity for the next three sections. Give the $h$ active vertices all negative mutual signs, and the $N$ block vertices all positive signs. The row sums are unrestricted here. If $z$ is a column, write $\chi_U(z)=\prod_{i\in U}z_i$ for $U\subseteq[h]$. Write $f(z)$ for its multiplicity and
+\[
+           m_U(T)=\sum_z f(z)\chi_U(z)=\sum_{j=1}^N\chi_U(T_{\cdot j}).
+\]
+Orthogonality and its inverse take the form
+\[
+ 2^{-h}\sum_z\chi_U(z)\chi_V(z)=\delta_{UV},\qquad
+ f(z)=2^{-h}\sum_U m_U(T)\chi_U(z).
+\]
+The first identity follows by flipping a coordinate in $U\triangle V$ unless the sets agree. The second follows by summing over all subsets, or by the dual delta on columns.
+
+\begin{lemma}\label{top}
+Two tables of equal size have identical projections onto all proper subsets of rows exactly when
+\[
+           f(z)-f'(z)=2^{-h}\delta\,\chi_{[h]}(z),\qquad
+           \delta=\Delta m_{[h]} .
+\]
+If they differ, $\delta$ is a nonzero integer multiple of $2^h$.
+\end{lemma}
+Indeed the projections determine all proper coefficients. Conversely the highest character sums to zero on every omitted coordinate. The divisibility follows from integral multiplicities. \hfill$\square$
+
+\hd{How the constraint enters a graph}
+At an active vertex the incident signs in a cycle are multiplied. Each visit to a block vertex $j$ contributes the character indexed by its active neighbours along the cycle. The possible index sizes are 0, 1 and 2. To detect $\chi_{[h]}$ one must take account of the fact that the block vertices of a simple cycle must be distinct. The next step converts that restriction to an explicit character calculation.
+
+\boxline{The Kronecker delta picks the missing coefficient. A second calculation must show that the graph or the physical observable actually has a nonzero response to that coefficient.}
+
+\pg{4\quad Distinct columns and the cycle sum}
+Write $F_j$ for the number of positive cycles minus the number of negative ones, so $\Delta b_j=-\Delta F_j/2$. All cycles are simple and unoriented. Fix a cyclic pattern specifying its active vertices and $q$ distinct slots for block vertices. If slot $u$ has active neighbour set $I_u$, its contribution after summing over distinct labels, apart from the signs on active-active edges, is
+\[
+ \sum_{j_1,\ldots,j_q\ {\rm distinct}}\ \prod_u\chi_{I_u}(T_{\cdot j_u})
+   =\sum_{\pi}\prod_{B\in\pi}
+       (-1)^{|B|-1}(|B|-1)!\ m_{\triangle_{u\in B} I_u}(T).
+\]
+The sum runs over set partitions of the slots. One proof expands the determinant of the equality matrix $(\ind_{\{j_s=j_t\}})_{s,t}$. Its determinant is one for distinct labels and zero otherwise. Each permutation cycle of size $d$ enforces equality of its indices and contributes sign $(-1)^{d-1}$. There are $(d-1)!$ orders on a block. Summing the now independent labels proves the formula.
+
+\hd{The decisive block}
+A term can differ between the two tables only if some block $B$ has symmetric difference $[h]$. Call that block full. It must have at least $\lceil h/2\rceil$ slots, and the cycle must use all $h$ active vertices. Every active vertex has exactly one incidence with a slot in $B$, since the number must be odd and its degree is two. In particular the number of such incidences is exactly $h$.
+
+When $h$ is odd, $B$ uses an odd number of cross edges, whereas the entire cycle uses an even number. Thus another slot outside $B$ must meet an active vertex. In both parities this gives the same lower bound for the first possible difference.
+\[
+                      j\ge 3\lceil h/2\rceil .
+\]
+The minimum patterns are especially simple. The symmetry factors below count unoriented cycles directly, with each remaining column slot identified by its position on the active pattern.
+
+\pg{5\quad Exactly where the first difference occurs}
+\begin{prop}\label{first}
+If $h=2a$ and $\delta\ne0$, the first difference occurs at length $3a$, where
+\[
+          \boxed{\Delta b_{3a}=\tfrac12(2a-1)!(a-1)!\,\delta.}
+\]
+\end{prop}
+At equality in \S4 all $a$ slots belong to the full block and each is between two active vertices. At each active vertex there is one direct active edge and one edge leading to a slot. Contract the slots into marked edges. The direct and marked edges of the active cycle alternate.
+
+For $a\ge2$ there are $(2a-1)!/2$ unoriented cyclic orders of the active vertices and two choices of the alternating set. For $a=1$ there is just the triangle pattern, also counted by $(2a-1)!=1$. In the character sum the full block contributes $(-1)^{a-1}(a-1)!\,\delta$. There are $a$ negative direct edges. Thus
+\[
+       \Delta F_{3a}=-(2a-1)!(a-1)!\,\delta .
+\]
+This proves the formula. \hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[scale=.86,font=\small\sffamily]
+\foreach \x/\ord in {0/1234,5.3/1324,10.6/1243}{
+\begin{scope}[xshift=\x cm]
+\foreach \i in {0,...,5}{\coordinate (v\i) at ({90-60*\i}:1.49);}
+\foreach \a/\b in {0/1,3/4}{\draw[very thick,rust] (v\a)--(v\b);}
+\foreach \a/\b in {1/2,2/3,4/5,5/0}{\draw[thick,jade] (v\a)--(v\b);}
+\foreach \i/\m in {0/1,1/2,3/3,4/4}{
+\pgfmathtruncatemacro{\id}{mod(floor(\ord/10^(4-\m)),10)}
+\node[circle,fill=ink,text=white,inner sep=2.1pt] at (v\i){\id};}
+\foreach \i/\slot in {2/u,5/v}{\node[fill=jade,text=white,inner sep=2pt] at (v\i){$\slot$};}
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+For four active vertices there are three cyclic orders and two choices of direct matching in each. The two square slots stand for distinct columns. The full collision subtracts their repeated-label contribution. Thus $\Delta F_6=-6\delta$, and the inputs in \S2 give $\Delta b_6=3\cdot16=48$.
+
+\pg{6\quad Odd rows leave one extra moment}
+Let $h=2a+1\ge3$ and let $r_i=m_{\{i\}}$ be the common row sums. At length $3a+3$,
+\[
+       \boxed{\Delta b_{3a+3}
+          =-\tfrac12(2a)!\,a!\left(\sum_i r_i\right)\delta .}
+\]
+Here the indicated length is the first difference when the product on the right is nonzero.
+
+There are $a+2$ slots. Exactly $a+1$ belong to the full block, with one of them meeting a single active vertex and the rest meeting two. The outside slot also has exactly one active neighbour because the total number of cross edges is even. The two singleton slots must be consecutive. Their run is the only block-block edge.
+
+The active vertex $v$ meeting the outside slot has two cross edges since it also meets the full block. It cannot meet both ends of the same two-slot run, which would isolate a triangle. The others each have one. Start at $v$, traversing the outside slot first, then the other singleton slot. The remaining $2a$ active vertices occur in arbitrary order in consecutive pairs separated by individual slots, with a final slot returning to $v$. This orientation is forced. Thus there are $(2a)!$ patterns for each $v$. Their $a$ negative direct edges cancel the full block's sign $(-1)^a$. The outside slot contributes $r_v$. This gives the formula.
+
+\hd{Checks without the first-difference formulas}
+Use the $2^{h-1}$ columns of each parity with one common all-minus column. Then $\delta=2^h$ and $r_i=-1$. The script \file{characters.py} enumerates runs of slots and evaluates distinct-label sums by subtracting single collisions. It checks every length through the first difference.
+\begin{center}
+\begin{tabular}{rrrrrrrr}
+\toprule
+Rows & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+Columns & 3 & 5 & 9 &17 &33 &65 &129\\
+First length & 3 & 6 & 6 & 9 & 9 & 12 & 12\\
+$\Delta b$ &2 &24 &48 &3,840 &7,680 &1,935,360 &3,870,720\\
+\bottomrule
+\end{tabular}
+\end{center}
+For odd $h$ with no extra column the two pure parity tables are actually switching equivalent. Changing the sign of every cross edge interchanges them and leaves both cliques unchanged.
+
+\pg{7\quad The same data as an interacting spin system}
+Assume from now on that all row sums are $-1$, and $N>2h$ is odd. Use Pauli operators with eigenvalues $\pm1$. The energy unit $J$ is positive and $g=\Gamma/J$, where $\Gamma$ is the transverse-field energy. Use $s_i=\pm1$ for the active $Z$ values, and $z_j=\pm1$ for the block. Write
+\[
+      M=\sum_i s_i,\qquad b_j(s)=\sum_i s_iT_{ij}.
+\]
+In §§7--17 the charges $b_j(s)$ have a spin argument. The cycle counts $b_j(T)$ have a table argument.
+
+\hd{The two orientations}
+At $g=0$ the energy in units of $J$ is
+\[
+ e(s,z)=\frac{M^2-h}{2}-\sum_{j<k}z_jz_k-\sum_j b_j(s)z_j .
+\]
+If $u$ spins disagree with the majority in the block, aligning them saves at least $2u(N-u-h)>0$. This uses $u\le N/2$ and $|b_j(s)|\le h$. Thus all classical minimizers have $z_j=\rho$ independent of $j$, and
+\[
+        e(s,\rho)=-\binom N2+\frac{(M+\rho)^2-h-1}{2}.
+\]
+The active system alone sees a single extra spin $\rho$ with all interactions negative.
+
+For $h=2a$, at $\rho=+1$ the minimizing sets of up spins have sizes $a-1,a$. At $\rho=-1$ they have sizes $a,a+1$. For $h=2a+1$ their sizes are $a$ and $a+1$ respectively. Reversing all spins always interchanges the two sectors.
+
+\boxline{At $N=9$ both $h=3$ and $h=4$ give $e_0=-38$. The classical degeneracies are 6 and 20. Yet the two quantum ground states split from their nearest partners at different orders in a uniform transverse field.}
+
+The minimum is a property of this diagonal energy. Turning on $g$ connects different bit strings. Counting those transitions requires the off-diagonal entries of the Hamiltonian.
+
+\pg{8\quad Resolving a degenerate minimum}
+Use the exact matrix $K=H/J=K_0-gA$, where $A$ connects bit strings at Hamming distance one. Let $P$ project onto all classical minima and $Q=\Id-P$. For $z$ near $e_0$, the Schur complement on $P$ is
+\[
+       D(z,g)=PKP+PKQ(z-QKQ)^{-1}QKP .
+\]
+All inverses on this page act only on $Q$. A low energy $z$ is exactly an eigenvalue of $D(z,g)$ at that same $z$. At fixed size the resolvent expands for small $g$, and $\partial_z D=O(g^2)$.
+
+\hd{Counting flips and signs}
+A shortest allowed walk of $d$ flips going from one minimum to another with no intermediate minimum contributes, at leading order,
+\[
+        -g^d \prod_{t=1}^{d-1}\frac1{e(x_t)-e_0}.
+\]
+Each flip gives a minus and each of the $d-1$ denominators an additional minus. Using $z=e_0+O(g)$ instead of $e_0$ changes the term by $O(g^{d+1})$. Intermediate visits to a minimum are excluded by the two $Q$ projections and the restricted inverse.
+
+\hd{Why a large common shift does not mask the splitting}
+Use global reversal to identify the two sectors. The exact effective matrix has the form
+\[
+      D=\begin{pmatrix} B&C\\ C&B\end{pmatrix},\qquad
+        D_{\rm even}=B+C,\qquad D_{\rm odd}=B-C .
+\]
+Here $B,C$ are real symmetric. Suppose the lowest eigenvector of $B$ is $u+O(g)$ with a separation of order $g^p$ to the next level, and $C=-g^d T_*+O(g^{d+1})$, $d>p$. Then the two lowest eigenvalues at fixed $z$ differ by
+\[
+                2g^d u^{\mathsf T}T_*u+O(g^{d+1})
+\]
+if the displayed matrix element is positive. Indeed the orthogonal complement contributes $O(g^{2d-p})$ by a second Schur complement with inverse norm $O(g^{-p})$. Passing to the two fixed points multiplies the difference by $1+O(g^2)$ since ordered eigenvalues are $O(g^2)$-Lipschitz in $z$. The other levels remain separated on the larger scale $g^p$.
+
+\pg{9\quad For even $h$ the gap reads a symmetric function}
+Take $h=2a$. In the $\rho=+1$ sector, $B=e_0\Id-gA_*+O(g^2)$ where $A_*$ connects each $(a-1)$-set to its containing $a$-sets. It is connected since single exchanges connect sets of equal size. The two degrees are $a+1$ and $a$. The normalized positive eigenvector at $\sqrt{a(a+1)}$ is constant on each layer, with probability $1/2$ on each. Simplicity follows by connectedness. Thus $p=1$ in \S8.
+
+The shortest inter-sector walks flip every block spin once, holding a balanced active configuration $s$ fixed, $M=0$. Such configurations are the shared $a$-set layer. For a permutation $\pi$ of the block, put
+\[
+          S_t=\sum_{j=1}^{t} b_{\pi(j)}(s).
+\]
+Starting at $\rho=+1$, the energy cost after $t$ flips is $2(t(N-t)+S_t)$. Here $\sum_j b_j(s)=0$ and $|S_t|\le h\min(t,N-t)$. All denominators are positive for $N>2h$.
+
+\begin{theorem}\label{coef}
+Let $\rowop=\{s\in\{\pm1\}^h:\sum_i s_i=0\}$. The lowest gap divided by $J$ is $\gam(T)g^N+O(g^{N+1})$, where
+\[
+  \boxed{\frac{\gam(T)}{A_N}
+    =\E_{s,\pi}\prod_{t=1}^{N-1}
+       \left(1+\frac{S_t}{t(N-t)}\right)^{-1}.}
+\]
+Both averages are uniform and independent.
+\end{theorem}
+The denominator product with all charges zero gives
+$N!/\prod_{t=1}^{N-1}2t(N-t)=A_N$. Reversal identifies the shared layer by complementation. The leading amplitude from either sector is constant on this layer, with squared value $1/(2|\rowop|)$ per state. Multiplying by two as in \S8 gives the average above. This also proves that the splitting coefficient is positive. \hfill$\square$
+
+With $h=4$ the first excitation \emph{within} a frozen sector is instead at order $g$. The symmetric layer adjacency has eigenvalues $\pm\sqrt6,\pm\sqrt2,0$. Switching on all spins adds the much smaller inter-sector splitting.
+
+\pg{10\quad The rectangle test and a quantitative bound}
+For rows $i<j$ let $d_{ij}$ be their Hamming distance. Define
+\[
+ D=\sum_{i<j}d_{ij},\qquad R=\sum_{i<j}d_{ij}(N-d_{ij}).
+\]
+A rectangle is negative exactly when one column agrees across the two rows and the other disagrees. Thus $R$ counts negative cross rectangles.
+
+\begin{theorem}\label{rect}
+For even $h$ under the hypotheses of \S7, with $H_m=\sum_{j=1}^m1/j$,
+\[
+    \frac{\gamma_N}{A_N}\ge
+      1+\frac{4H_{N-1}}{(h-1)N^2(N-1)}D.
+\]
+In particular $\gamma_N=A_N$ exactly when $R=0$, equivalently when every row is identical.
+\end{theorem}
+Pair $s$ with $-s$ in Theorem~\ref{coef}. For $y_t=S_t/(t(N-t))$ the arithmetic-geometric mean inequality gives
+\[
+ \frac{\prod_t(1+y_t)^{-1}+\prod_t(1-y_t)^{-1}}2
+       \ge\prod_t(1-y_t^2)^{-1/2}\ge1+\tfrac12\sum_t y_t^2 .
+\]
+Since the charges sum to zero, sampling without replacement gives
+\[
+ \E_\pi S_t^2=\frac{t(N-t)}{N(N-1)}\sum_j b_j(s)^2.
+\]
+Also $\E_s s_i s_l=-1/(h-1)$ for distinct rows. A column with $c$ disagreeing unordered row pairs contributes $4c/(h-1)$ to $\E_s b_j(s)^2$, by expanding the square. Now sum $1/[t(N-t)]$ to get $2H_{N-1}/N$. This proves the bound.
+
+If $R=0$, every pair of rows is identical or opposite. Opposites cannot both have sum $-1$. Identical rows give all charges zero on the balanced layer. Conversely the displayed lower bound forces $D=0$ at equality. \hfill$\square$
+
+At $h=4,N=9$ identical rows give ratio 1. Swapping two opposite entries in just one row gives $R=42$ and ratio $1.19095597$. The two examples in \S2 show why $R$ alone cannot determine the coefficient away from its minimum.
+
+\pg{11\quad Odd $h$ costs one more spin flip}
+For $h=2a+1\ge3$ the $\rho=+1$ minima have $a$ up spins. There is no one-flip transition within this layer. At second order, exchanging an up and a down spin gives two paths, each of cost 2, so their total off-diagonal entry is $-1$ in the coefficient of $g^2$. A return through any one active spin contributes $-1/2$. A return through block spin $j$ costs $2(N-1+b_j(s))$.
+
+Thus $B=e_0\Id-g^2 W+O(g^3)$ in the low window, where $W$ is the adjacency of the Johnson graph of $a$-sets with diagonal
+\[
+             W_{ss}=h/2+\sum_j[2(N-1+b_j(s))]^{-1}.
+\]
+It has a simple largest eigenvalue and a positive unit eigenvector $u$ by connectedness. In \S8 take $p=2$.
+
+Reaching the other orientation now requires $N$ block flips and one active flip, increasing the up-set by one. For each permitted pair let $T_*$ be the matrix of sums of reciprocal energy-cost products over these shortest paths, using reversal to identify sector labels. The intermediate states with nonconstant block are excited by \S7. If the active spin is first or last, the intermediate state with the wrong active count and aligned block costs 2. Hence every term is positive and
+\[
+             (E_1-E_0)/J=2u^{\mathsf T}T_*u\,g^{N+1}+O(g^{N+2}).
+\]
+This proves that the power is exactly $N+1$.
+
+\hd{Twelve versus thirteen spins}
+Take $N=9$ and the identical rows with four positive and five negative entries. At $h=3$, $u$ is uniform on three states. Each has two allowed target states. The gap coefficient is four times one shortest-path sum. Direct rational arithmetic gives
+\[
+ c_{10}=\frac{248397816277895237}{61348149539143923456000}.
+\]
+At $h=4$ it is instead $c_9=1/1146880$. Thus adding one active spin lowers the order. The degeneracy changes which configurations of the active spins can be shared by the two orientations.
+
+\pg{12\quad An independent check using the full spin matrix}
+The exact arithmetic test in \file{spectrum.py} starts from all $2^n$ bit strings. Set $m=g^{-1}$ and scale the Hamiltonian to
+\[
+            \frac{H-Je_0\Id}{Jg}=mD-A ,
+\]
+where $D$ is the diagonal list of classical costs and $A$ joins one-flip neighbours. The calculation of eigenvalues uses neither a shortest-path recurrence nor the continuum integral below.
+
+Partition the strings by classical energy and, for ground strings, sector and active layer. Refine repeatedly by the counts of neighbours in each cell. A stable partition gives an invariant space of vectors constant on each cell. Impose even and odd global reversal separately. For every computed vector, lift to all bit strings and check its residual with the original integer matrix. This tests the reduction without any completeness assumption on the cell space.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Input & Strings & Stable cells & Gap power $d$\\
+\midrule
+$3+9$ identical rows &4,096&120&10\\
+$4+9$ identical rows &8,192&150&9\\
+$4+9$ even table &8,192&540&9\\
+$4+9$ odd table &8,192&660&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All trials have exact rational energy $z$ and a nonzero vector $x$ with integer entries. They satisfy
+\[
+             \|(mD-A-z\Id)x\|_2 < 10^{-70}\|x\|_2 .
+\]
+Expansion in an orthonormal eigenbasis of the given parity places some eigenvalue within $10^{-70}$ of $z$ in these units. The next page identifies which eigenvalue. The gap error is at most twice the displayed tolerance in units of $Jg$. Dividing by the predicted leading term magnifies the error by $m^{d-1}/\gamma$.
+
+\boxline{A small residual by itself only proves that an eigenvalue is nearby. One must exclude a lower pair hiding in another part of the Hilbert space.}
+
+\pg{13\quad Certifying the level number}
+Use $P,Q$ of \S8 and work separately in either parity. The $Q$ block has spectrum above $m d_*-n$ where $d_*$ is the smallest positive classical cost. For a real trial boundary $x$ below this, the number of eigenvalues below $x$ equals the negative inertia of
+\[
+       -PAP-xP-PAQ\, (mD_Q-QAQ-xQ)^{-1}QAP .
+\]
+This follows by completing the square in the $Q$ variables. We use $\|A\|\le n$ and count on the full space of that parity.
+
+\hd{Four active spins}
+Here $d_*=4$ and $m\ge128$. In each parity the first two eigenvalues of $-PAP$ are $-\sqrt6$ and $-\sqrt2$. Indeed the layer incidence times its transpose is $2\Id+\mathbf1\mathbf1^{\mathsf T}$, of size four. The inverse term above has norm at most $169/(4m-26)$ for $|x|\le13$. At $x=-2$ the second eigenvalue of the effective matrix before subtraction of $xP$ is still above $-2$. There is exactly one eigenvalue below that boundary. The verified intervals lie in $(-3,-2)$.
+
+\hd{Three active spins with equal rows}
+Now $PAP=0$, $d_*=2$ and $m\ge1024$. Write $c=4/14+5/18$. Replacing the inverse by $(mD_Q)^{-1}$ gives the effective matrix $-W/m$ of \S11, with eigenvalues $-(7/2+c)/m$ and $-(1/2+c)/m$, the latter twice. For $|x|\le12$ the error in this matrix has norm at most
+\[
+                 \frac{12^3}{m(2m-24)}<\frac1m .
+\]
+Indeed use the resolvent identity with inverse norms $1/(2m)$ and $1/(2m-24)$ and perturbation at most 24. Thus at $x=-(2+c)/m$ exactly one eigenvalue is below $x$. The certified intervals obey $|mz+7/2+c|<1$ and lie below it.
+
+The count works in both parity subspaces at the same boundary. Hence it identifies the lowest pair even for a splitting far smaller than the other separations.
+
+\pg{14\quad What a probe can see}
+The table gives $(E_1-E_0)/(J\gamma g^d)$ from full-matrix residuals, with $\gamma$ the corresponding leading coefficient. The entries at the listed rational fields are certified to the digits shown.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+$4+9$ input & $m=128$ & $m=512$ & $m=2048$\\
+\midrule
+Identical &1.018885900487&1.004747023452&1.001188360786\\
+Even &1.008600534177&1.002164192115&1.000541928423\\
+Odd &1.009711293005&1.002443285479&1.000611789446\\
+\midrule
+$3+9$ input & $m=1024$ & $m=4096$ & $m=16384$\\
+\midrule
+Identical &0.999997378603&0.999999836162&0.999999989760\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{An exact selection rule}
+Write $U=\prod X_i$ over all spins and $Z_{\rm bl}=N^{-1}\sum_{j\in L}Z_j$. The two low states have opposite $U$ parities. An even probe, for example the derivative of $H$ with respect to the transverse field, has zero matrix element between them. The longitudinal probe $Z_{\rm bl}$ is odd.
+
+Let $\phi_+$ denote the normalized leading vector on the classical minima with $\rho=+1$. Sections 8--11 show that the two eigenvectors converge, up to phases, to $(\phi_+\pm U\phi_+)/\sqrt2$. Because $Z_{\rm bl}$ acts by the two opposite unit values there,
+\[
+    \lim_{g\downarrow0}|\bra{1}Z_{\rm bl}\ket{0}|^2=1 .
+\]
+A longitudinal drive is therefore allowed at angular frequency $(E_1-E_0)/\hbar$ in this isolated model. Resolution, noise, symmetry-breaking fields, finite temperature and state preparation all matter for a physical measurement.
+
+\boxline{For the two thirteen-spin inputs a parity-even drive misses the line whose leading coefficients differ by $4.798$ percent. The near-unit longitudinal weight does not make the line easy to resolve.}
+
+\pg{15\quad A continuum problem with the same denominators}
+Take $N$ identical bosons on the line with an attractive contact interaction. Choose lengths so that the dimensionless Hamiltonian is
+\[
+             \hh_N=-\sum_j\partial_j^2-\frac2N\sum_{i<j}\delta(x_i-x_j).
+\]
+The kinetic coefficient corresponds to $\hbar^2/(2m)=1$ in these units. The coupling varies with $N$. Remove the freely translating centre of mass. The internal McGuire bound state is
+\[
+         \Psi=C_N e^{-V},\qquad
+         V=\frac1{2N}\sum_{i<j}|x_i-x_j| .
+\]
+
+\hd{Check of the coefficient and boundary condition}
+On each ordering chamber set $Q_j=\partial_j+\partial_j V$. As quadratic forms with contact terms,
+\[
+ \sum_j Q_j^\dagger Q_j=-\sum_j\partial_j^2-\sum_j\partial_j^2 V
+                                  +\sum_j(\partial_j V)^2.
+\]
+Each pair contributes $(2/N)\delta(x_i-x_j)$ to the Laplacian of $V$. The sum of squares is $\sum_{r=1}^N (2r-N-1)^2/(4N^2)=(N^2-1)/(12N)$ in every chamber. These identities follow by differentiation across a single contact hyperplane and by ordering the particles. They hold in the distributional form after integration by parts. Thus the internal ground energy in the stated units is
+\[
+                         -\frac{N^2-1}{12N}.
+\]
+All $Q_j$ annihilate $\Psi$, which is symmetric and normalizable in the relative coordinates by \S16. Translation invariance makes the centre of mass free, so the displayed function is not a normalized density on $\R^N$.
+
+\boxline{This gas is a separate quantum model. Its internal position probability supplies an integral for the coefficient of a transition in the spin problem. The equality involves a particular observable and does not identify two Hamiltonians.}
+
+The contact state and gap-coordinate method are established results of the attractive one-dimensional Bose gas. See the references in \S25.
+
+\pg{16\quad From the internal density to a flip amplitude}
+Write $X_j=x_j-\bar x$ and let $X_{(1)}>\cdots>X_{(N)}$ be their decreasing order. Particle labels in that order give a uniform random permutation $\pi$. The consecutive spacings $G_t=X_{(t)}-X_{(t+1)}$ are positive. The change from positions to spacings and centre of mass is linear, with constant Jacobian, and
+\[
+          \sum_{i<j}|x_i-x_j|=\sum_{t=1}^{N-1}t(N-t)G_t .
+\]
+Consequently under $|\Psi|^2$ the spacings are independent exponentials of rates $t(N-t)/N$, independent of $\pi$.
+
+\begin{prop}\label{moment}
+For any charges $b_j$ with $\sum b_j=0$ and $|b_j|\le h<N/2$,
+\[
+ \boxed{\E_{\Psi}\exp\left(-\frac1N\sum_j b_jX_j\right)
+      =\E_\pi\prod_{t=1}^{N-1}\frac{t(N-t)}{t(N-t)+S_t}.}
+\]
+Here $S_t=\sum_{j\le t} b_{\pi(j)}$. For the spin charges of \S9 the average over balanced $s$ gives exactly $\gamma_N/A_N$.
+\end{prop}
+Indeed $\sum_j b_jX_j=\sum_t S_tG_t$ by telescoping. Integrating each exponential density gives one displayed factor. The denominators are positive by the charge bound. \hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\draw[->,dimc,thick] (-.4,0)--(12.6,0);
+\foreach \p/\j in {0/6,1.2/5,3.4/4,6/3,7.2/2,11.7/1}{
+\node[circle,fill=ink,text=white,inner sep=2.6pt] at (\p,0){\j};}
+\draw[<->,jade,thick] (3.4,.53)--(6,.53) node[midway,above]{$G_3$};
+\node[below,dimc] at (1.6,-.22){three to the left};
+\node[below,dimc] at (8.6,-.22){three to the right};
+\end{tikzpicture}
+\end{center}
+For six particles the central spacing occurs in nine distances. For six block spins, flipping three of them cuts nine ferromagnetic bonds. The same integer counts both quantities.
+
+In a bosonic observable one averages the exponential over all label permutations. Its expectation is unchanged. This is a real exponential moment, equivalently a form factor at imaginary wave numbers. The spacings are positions, never elapsed physical times.
+
+\pg{17\quad The one-particle law at finite $N$}
+Let $E_t$ be independent exponentials of mean one and put $G_t=NE_t/[t(N-t)]$. Relative to the centre of mass, the particle of rank $j$ has coordinate
+\[
+ X_{(j)}=\sum_{t\ge j}^{N-1}\frac{E_t}{t}
+           -\sum_{t<j}\frac{E_t}{N-t}.
+\]
+This follows since the coefficient of $G_t$ is $\ind_{\{j\le t\}}-t/N$. For a uniformly labelled particle $X_1$ and $|z|<1$ the exact transform is
+\[
+  M_N(z)=\E e^{zX_1}=\prod_{t=1}^{N-1}(1-z^2/t^2)^{-1}.
+\]
+Here is a coefficient proof. Average
+$\prod_{t=j}^{N-1}(1-z/t)^{-1}\prod_{t=N-j+1}^{N-1}(1+z/t)^{-1}$
+over $1\le j\le N$. On multiplying through by the common denominator, the result is
+\[
+ \frac1N\sum_{j=1}^N\frac{(1-z)_{j-1}}{(j-1)!}
+                        \frac{(1+z)_{N-j}}{(N-j)!}=1 ,
+\]
+where $(a)_r=a(a+1)\cdots(a+r-1)$. The sum is the coefficient of $w^{N-1}$ in $(1-w)^{-1+z}(1-w)^{-1-z}$ divided by $N$.
+
+\hd{A direct physical interpretation}
+At $z=ik$ this is the Fourier transform of the normalized one-body density relative to the centre of mass. For general $z$ it supplies uniform moment bounds since $\E e^{\alpha|X_1|}\le 2M_N(\alpha)$ is bounded in $N$ for $0<\alpha<1$. The independent spacings do not make the labelled coordinates independent at finite $N$. For example
+\[
+ \E X_1^2=2\sum_{t<N}1/t^2,\qquad
+ \E X_1 X_2=-\frac{\E X_1^2}{N-1},
+\]
+the second relation following from $\sum_j X_j=0$. This is why using a product of independent single-particle transforms inside \S16 at finite $N$ would give an incorrect result.
+
+\pg{18\quad A stronger rectangle estimate}
+Let $H_m^{(r)}=\sum_{j=1}^m j^{-r}$. Write $W_b=\sum_j b_j X_j$, $P_r=\sum_j b_j^r$ for one balanced spin vector. By \S17 and $P_1=0$,
+\[
+          \E W_b^2=\frac{2N}{N-1}H_{N-1}^{(2)}P_2.
+\]
+The relative density is invariant under reflection, so the exponential in \S16 can be replaced by its hyperbolic cosine under the expectation. Keeping the nonnegative quadratic term gives
+\[
+     \boxed{\frac{\gam}{A_N}\ge 1+
+               \frac{4H_{N-1}^{(2)}D}{(h-1)N(N-1)}.}
+\]
+This improves the purely combinatorial estimate of \S10. Strict inequality holds if $D>0$, because some $W_b$ then has positive variance and positive fourth moment.
+
+\begin{cor}\label{dense}
+For fixed even $h$, uniformly in the tables of \S7,
+\[
+ \frac{\gam}{A_N}=1+
+    \frac{4H_{N-1}^{(2)}D}{(h-1)N(N-1)}+
+          O_h\left(\frac{D^2}{N^4}\right).
+\]
+In particular if $D>0$ then
+$\displaystyle \frac{N^2}{D}(\gam/A_N-1)\to\frac{4\zeta(2)}{h-1}.$
+\end{cor}
+Indeed the symmetric moment expansion of \S20 gives $\E W_b^8=O(P_2^4)$ since $|P_r|\le P_2^{r/2}$ for $r\ge2$. Also $\E e^{2|W_b|/N}=O_h(1)$ for large $N$ by \S21. Cauchy--Schwarz in the fourth order remainder bounds it by $O_h(P_2^2/N^4)$. Average over the fixed finite balanced layer. The sum of $P_2$ over that layer is a constant times $D$, and each term is nonnegative. The asserted limit uses $D=O_h(N)$. \hfill$\square$
+
+A single exchange of opposite entries in one of several identical rows has $D=2(h-1)$. Its normalized excess therefore has leading term $8\zeta(2)/N^2$. The two tables of \S2 have the same $D$. Their difference only emerges at the next scale.
+
+\pg{19\quad Why a logistic law appears}
+Fix a finite number of distinct particle labels as $N\to\infty$. Their ranks are sampled without replacement. The ranks divided by $N$ tend jointly to independent uniforms on $(0,1)$, since independent ranks have collision probability $O(1/N)$. Conditional on rank $j$, the ordered coordinate of \S17 has
+\[
+ \E X_{(j)}=H_{N-j}-H_{j-1},\qquad
+ \Var X_{(j)}=\sum_{t=j}^{N-1}\frac1{t^2}
+                    +\sum_{t=N-j+1}^{N-1}\frac1{t^2}.
+\]
+Uniformly on any compact subinterval of $0<j/N<1$, the variance vanishes and the mean differs from $\log((1-j/N)/(j/N))$ by $o(1)$. A union bound handles all fixed ranks of interest. Now let the omitted end intervals shrink. Thus the selected coordinates converge jointly to independent copies of
+\[
+                        Y=\log((1-U)/U),\qquad U\sim{\rm Unif}(0,1).
+\]
+Every fixed mixed moment converges as well, by the uniform exponential bounds of \S17 and Hölder's inequality. The variance argument does not assume that different ordered positions are independent.
+
+\hd{The even cumulants}
+For real $|z|<1$, the beta integral and Euler's reflection identity give
+\[
+ \E e^{zY}=\int_0^1 u^{-z}(1-u)^z\,du
+      =\Gamma(1-z)\Gamma(1+z)=\frac{\pi z}{\sin\pi z}.
+\]
+This also follows from \S17 by the sine product. Taking the logarithm expands each factor and gives
+\[
+   \log \E e^{zY}=\sum_{a\ge1}\frac{\zeta(2a)}{a}z^{2a},
+      \qquad \kappa_{2a}=2(2a-1)!\zeta(2a).
+\]
+Odd cumulants vanish by symmetry.
+
+\boxline{The zeta value comes from the positions in the bound state. To see a cumulant instead of a raw moment, one still needs the distinct-label constraint. This is the same constraint that produced the first differing cycle in \S4.}
+
+\pg{20\quad The same partition calculation returns}
+For a fixed integer $p\ge1$ expand $W_b^p$. Group its positions by the equality partition $\pi$ of the particle labels. The distinct indices of its blocks have common position moment
+\[
+       m_{\pi,N}=\E\prod_{B\in\pi} X_{i(B)}^{|B|}
+                 \qquad(i(B)\text{ all distinct}).
+\]
+For $N\ge p$, enforcing distinctness in the charge sum by \S4 gives
+\[
+ \E W_b^p
+  =\sum_\pi m_{\pi,N}\!
+    \sum_{\tau\ \mathrm{partition\ of}\ \pi}
+      \prod_{D\in\tau}(-1)^{|D|-1}(|D|-1)!\,P_{\sum_{B\in D}|B|}.
+\]
+Here $\tau$ partitions the \emph{blocks} of $\pi$. Formula \S17 bounds every coefficient uniformly for fixed $p$. The coefficient of the single power sum $P_p$ is
+\[
+        c_{p,N}=\sum_{\pi}(-1)^{|\pi|-1}(|\pi|-1)!\,m_{\pi,N}.
+\]
+
+\hd{Passing to the cumulant}
+Each $m_{\pi,N}$ tends to $\prod_{B\in\pi}\E Y^{|B|}$ by \S19. Therefore $c_{p,N}\to\kappa_p$. For completeness, in $\log(1+v)$ put $v=\E e^{zY}-1$. Each partition into $k$ blocks occurs $k!$ times in $p![z^p]v^k$. Its factor $(-1)^{k-1}/k$ gives exactly the coefficient above.
+
+\hd{Bounds when the number of nonzero charges grows}
+For zero total charge, factors $P_1$ disappear. Each remaining factor is $O_{p,h}(N)$ and there are at most $\lfloor p/2\rfloor$ factors. Thus for even $p$ we have
+\[
+                         \E |W_b|^p=O_{p,h}(N^{p/2}).
+\]
+The alternative bound $O_p(P_2^{p/2})$ follows by bounding each $P_r$ by $P_2^{r/2}$ in absolute value. Only a fixed number of labels enters any one mixed moment, even when every particle carries nonzero charge.
+
+\pg{21\quad Isolating the highest character in the gas}
+Return to the two tables of Theorem~\ref{link}, $h=2a$. Fix $s$ balanced and apply Lemma~\ref{top} to the polynomial $z\mapsto(s\cdot z)^r$. Then $\Delta P_r=0$ for $r<h$, and
+\[
+       \Delta P_h=h!\,\delta\prod_i s_i=(-1)^a h!\,\delta .
+\]
+Indeed the only monomials surviving the highest character use each row an odd number of times. At degree $h$ each occurs once. At any fixed higher degree, $|\Delta P_r|\le h^r|\delta|$ by the same lemma.
+
+The lower moments of $W_b$ therefore agree. At $p=h$ the difference is precisely $c_{h,N}\Delta P_h$. For even $p\ge h+2$, telescope each product in \S20. A differing factor uses at least $h$ units of degree and all other nonzero factors use at least two. This gives
+\[
+              |\Delta \E W_b^p|=O_{p,h}(|\delta|N^{(p-h)/2}).
+\]
+All odd moments vanish by reflection.
+
+\hd{A uniform Taylor remainder}
+Write $W_b/N=\sum_t S_t E_t/[t(N-t)]$ as in \S16. The bound $|S_t|\le h\min(t,N-t)$ yields for $N>4h$
+\[
+         \E e^{2|W_b|/N}\le(1-4h/N)^{-(N-1)}=O_h(1)
+         \quad(N\to\infty).
+\]
+Use Taylor's formula for $e^{-W_b/N}$ through degree $2h+1$. Each expected remainder is bounded by
+\[
+ \frac{(\E W_b^{4h+4})^{1/2}(\E e^{2|W_b|/N})^{1/2}}
+      {(2h+2)!\,N^{2h+2}}=O_h(N^{-h-1}).
+\]
+This absolute bound suffices because $|\delta|\ge1$. The higher even terms before the remainder contribute in total $O_h(|\delta|N^{-h-1})$ to the difference. The error estimate is uniform, including when the two tables differ in a positive fraction of their columns.
+
+\pg{22\quad A rate for mixed moments}
+In fact $c_{p,N}=\kappa_p+O_p(1/N)$ for each fixed $p$. Put $F_r=N^{-1}\sum_j X_j^r$. Moments of each $F_r$ of fixed order are bounded uniformly in $N$ by Jensen and \S17. We show that every fixed product $F$ of such averages has variance $O(1/N)$.
+
+View $F$ as a function of the independent $E_t$ in \S17. Resample only $E_t$, marking new values by a prime. Each coordinate changes in absolute value by $|E_t-E_t'|/t$ in the first $t$ ranks and by $|E_t-E_t'|/(N-t)$ in the rest. Denote the sum of the two group averages by $A_t$. For $r\ge1$,
+\[
+  |F_r-F'_r|\le \frac{r|E_t-E_t'|}{N}
+              A_t\big(|X|^{r-1}+|X'|^{r-1}\big).
+\]
+Telescope the product. In the squared expectation of each summand use Hölder with exponents $4,4,2$ on the squared exponential difference, the squared remaining products and the squared group averages. Jensen then bounds this expectation by a constant times
+\[
+                N^{-2}\big(1+\E A_t(|X|^{4r-4})\big).
+\]
+Summing the expectations of the group averages over $t$ gives $O_r(N)$. Indeed rank $j$ has total weight $w_j=H_{N-1}-H_{j-1}+H_{N-1}-H_{N-j}$. The average of $w_j^2$ is bounded by comparison with the integral of squared logarithms. Apply Cauchy--Schwarz and \S17. The independent-coordinate variance bound
+$\Var F\le\frac12\sum_t\E(F-F')^2$ now proves the claim. This bound follows by revealing coordinates successively and applying conditional Jensen to each martingale difference.
+
+Consequently $\E\prod F_r=\prod\E F_r+O(1/N)$ by repeated covariance bounds. Sampling a fixed number of labels with replacement gives the left side. Removing coincidences costs $O(1/N)$ since their probability is $O(1/N)$ and each equality pattern has bounded moment. Finally \S17 gives each single moment with error $O_r(1/N)$ by taking logarithms of the finite product and bounding the omitted tails. Applying \S20 proves the rate.
+
+\pg{23\quad The limit, including its sign and normalization}
+Combining §§20--22 and averaging over the fixed balanced layer gives
+\[
+      \Delta(\gam/A_N)=
+          (-1)^a\frac{\delta}{N^{2a}}
+           \left(2(2a-1)!\,\zeta(2a)+O_a(1/N)\right).
+\]
+Divide by the first differing cycle count in Proposition~\ref{first}. We obtain the quantitative version of Theorem~\ref{link},
+\[
+  \boxed{\frac{N^{2a}\Delta\gam}{A_N\Delta b_{3a}}
+     =(-1)^a\frac{4\zeta(2a)}{(a-1)!}+O_a(1/N).}
+\]
+This concludes its proof. \hfill$\square$
+
+\hd{Three different signs and scales}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$h$ & First length & $\Delta b/\delta$ & Limit & Decimal\\
+\midrule
+2&3&$1/2$&$-2\pi^2/3$&$-6.579736$\\
+4&6&3&$2\pi^4/45$&$4.329293$\\
+6&9&120&$-2\pi^6/945$&$-2.034686$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The sign comes from $\prod_i s_i=(-1)^a$ on the balanced configurations. The factorial $(a-1)!$ comes from the distinct column labels of a cycle. The even zeta value comes from the cumulant of a single relative position in the large gas.
+
+\boxline{The same increase in negative cycle count predicts a larger leading gap coefficient for four active rows, but a smaller one for two or six, once $N$ is sufficiently large. This sign conclusion needs the equality of all proper projections.}
+
+The result allows the two tables to vary with $N$. For instance one may repeat all columns of the respective parity many times and add the same single all-minus column to each table. The discrepancy $\delta$ is then of order $N$. Holding the original parity blocks fixed and adding identical pairs of all-plus and all-minus columns gives a discrepancy of constant order. The same normalized limit applies to both.
+
+\pg{24\quad Comparing finite answers with the limit}
+Use the two parity tables padded by one all-minus column and then pairs of constant opposite columns. For each $h$ the extra pairs leave every balanced charge histogram unchanged except for additional zeros. The table shows
+$N^h\Delta\gam/(A_N\Delta b_{3h/2})$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$N$ & $h=2$ & $h=4$ & $h=6$\\
+\midrule
+9 & $-7.733717$ & $13.517064$ & \\
+33 & $-6.709046$ & $4.816156$ & $-3.088725$\\
+129 & $-6.602935$ & $4.396505$ & $-2.122148$\\
+257 & & & $-2.066919$\\
+513 & $-6.584965$ & $4.342864$ & \\
+2,049 & $-6.581008$ & $4.332485$ & \\
+\midrule
+Limit & $-6.579736$ & $4.329293$ & $-2.034686$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Blank entries were not evaluated. The first $h=6$ input with the given padding has $N=33$. For $h=4$ the value at nine spins in the block is more than three times its limit. One cannot use the asymptotic formula directly for the thirteen-spin example.
+
+\hd{How the numerical table was computed}
+For the multiset $C$ of charges remaining in a prefix let $t=|C|$, $b(C)=\sum_{x\in C}x$ counting multiplicity. Start at $f(\varnothing)=1$ and average over the last charge of each prefix,
+\[
+        f(C)=w(C)\sum_{x\ {\rm distinct}}\frac{m_C(x)}{t}f(C-\{x\}),
+        \quad
+ w(C)=\begin{cases}
+   t(N-t)/(t(N-t)+b(C))& t<N,\\
+   1&t=N .
+ \end{cases}
+\]
+This is the conditional integral of \S16, with $m_C(x)$ the multiplicity. It avoids the $N!$ orders. The file \file{soliton.py} computes the table at 54 decimal digits of working precision. The table illustrates convergence. Its entries are numerical diagnostics. The proof uses no fit to these data.
+
+\pg{25\quad Sources, scope and reproducibility}
+\hd{Background}
+The bound state in \S15, and the use of ordered relative coordinates, are established results. We fix the units explicitly so the factors of two in the contact potential and the squared wavefunction can be checked.
+\reference{https://doi.org/10.1063/1.1704156}{J. B. McGuire, Study of Exactly Soluble One-Dimensional N-Body Problems, J. Math. Phys. 5 (1964), 622--636.}
+\reference{https://arxiv.org/pdf/0807.2194\#page=2}{Y. Castin, Internal structure of a quantum soliton and classical excitations due to trap opening. See the wavefunction, relative densities, Eqs.~(18)--(19) and Appendix A.}
+The one-body product in \S17 follows also by simplifying that finite Fourier transform. The sine product, beta integral and reflection formula are recorded in the NIST Digital Library of Mathematical Functions.
+\reference{https://dlmf.nist.gov/4.22}{DLMF \S4.22, Infinite products.}
+\reference{https://dlmf.nist.gov/5.12}{DLMF \S5.12, Beta function.}
+\reference{https://dlmf.nist.gov/5.5}{DLMF \S5.5, Functional relations for the gamma function.}
+
+\hd{Which result each check addresses}
+Run \file{python -B check.py --core} in the parent directory with Python 3.10 or later. The exact cycle counts in \file{fourth.py} use a subset recurrence. The script \file{characters.py} sums over slot runs instead. The transition weights in \file{tunnel.py} use classical cut costs and rational denominators. The independent full matrix test in \file{spectrum.py} uses integer residuals. The file \file{soliton.py} evaluates ordered integrals. The script \file{density.py} checks the one-body transform and Taylor coefficients over the rationals.
+
+The graph reduction in Part II motivates the row constraint. The spin and gas arguments here only need the specified sign tables. The adjacent note \file{centre.pdf} explains how the two levels shift together at much lower orders, including the cancellation of a quadratic difference.
+
+\smh{Attribution.}Yuta Shibahara proposed using orthogonality to extract the Kronecker delta and standard basis, and testing links to perturbation theory and arithmetic on explicit signed graphs. AI contributed to the derivations, proofs, physical interpretation, checks and writing. This draft makes no claim of peer review, formal verification or priority.
+\end{document}

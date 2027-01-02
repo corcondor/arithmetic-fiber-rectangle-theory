@@ -1,0 +1,8 @@
+p,r 5 3 discrepancies 0 0 0 0 0 0 small eigenvalue 0 0 0 0 0 0
+p,r 7 1 discrepancies 0 0 0 0 0 0 small eigenvalue 0 0 0 0 0 0
+p,r 11 6 discrepancies 0 6 6 2 10 10 small eigenvalue 0 9 10 3 3 2
+p,r 13 5 discrepancies 0 0 5 3 10 1 small eigenvalue 0 0 10 4 8 3
+p,r 17 1 discrepancies 6 1 16 6 0 9 small eigenvalue 14 3 15 15 5 5
+p,r 17 2 discrepancies 5 10 15 16 2 2 small eigenvalue 2 13 14 12 13 4
+p,r 19 8 discrepancies 0 16 3 4 16 10 small eigenvalue 0 4 10 13 7 9
+137 rows. All coefficients through s^(13p) match.

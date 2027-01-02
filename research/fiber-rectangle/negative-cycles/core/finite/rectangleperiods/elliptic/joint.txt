@@ -1,0 +1,14 @@
+reachable 43 nonzero after a nonzero digit 41
+digits 1 units 5
+digits 2 units 39
+digits 3 units 252
+digits 4 units 1623
+digits 5 units 10372
+41 componentwise bounds verified: 6.392531 < ratio < 6.392533
+comparisons with 4 and 6.3 verified
+m 16 v2(L)-v2(diagonal) 2 v7(L)-v7(diagonal) -6
+m 32 v2(L)-v2(diagonal) 4 v7(L)-v7(diagonal) -11
+m 49 v2(L)-v2(diagonal) 3 v7(L)-v7(diagonal) -11
+m 64 v2(L)-v2(diagonal) 6 v7(L)-v7(diagonal) -21
+m 98 v2(L)-v2(diagonal) -5 v7(L)-v7(diagonal) -27
+integer recurrence and radical checks passed

@@ -1,0 +1,519 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\setmainfont{Noto Serif CJK JP}[Scale=.95]
+\setsansfont{Noto Sans CJK JP}[Scale=.94]
+\setmonofont{DejaVu Sans Mono}[Scale=.85]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .45pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={反復 Lie 括弧の完全相殺が強制する二進語},pdfauthor={柴原勇太の研究に基づくAI共同研究ノート}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily 反復 Lie 括弧と二進語}
+\fancyhead[R]{\small\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太（corcondor）　／　AI 共同研究ノート　　2027年1月2日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}\linespread{1.33}\raggedbottom
+\newcommand{\pg}[2]{\clearpage\markboth{#1}{}\pdfbookmark[1]{#1}{pg\thepage}{\sffamily\bfseries\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\st}[1]{{\sffamily\bfseries #1}}
+\newcommand{\old}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/a808ff0229c77fb9fc172adfd4e51f4bcc0cf482/research/fiber-rectangle/negative-cycles/core/finite/#1}{\underline{#2}}}
+
+\newcommand{\Z}{\mathbb Z}
+
+\newcommand{\prev}{\old{hamming/escape/Critical_words.pdf}{前稿}}
+\newcommand{\bincrit}{\old{hamming/dyadic.md}{二項係数の判定法}}
+\newcommand{\inv}{\old{binaryresidue/inverse.md}{逆級数の評価}}
+\newcommand{\radnote}{\old{binaryresidue/radius.md}{留数の収束半径}}
+\newcommand{\subt}[1]{\par{\small #1}\par}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ct}{\operatorname{CT}}
+\newcommand{\val}{\nu}
+\newcommand{\sg}{\sigma}
+\newcommand{\gam}{\Gamma}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\sh}{\mathsf S}
+\newcommand{\dm}{\dim_{\rm H}}
+\begin{document}
+\pg{01　問題と結論}{反復 Lie 括弧の完全相殺が強制する二進語}
+{\sffamily 柴原勇太（corcondor）　研究主導・問題設定・情報理論からの着想}\\
+{\small ChatGPT　証明案・実装・検算・作図と組版\hfill 共同研究稿　2027年1月2日}
+\par\smallskip\hrule\smallskip
+\st{要旨}\quad 柴原の単一反復括弧の非消滅予想について、元の非線形方程式から二つの二進数を取り出す。一つは臨界点を決める平方根 $g$、もう一つは留数の一次変分から作る $J$ である。整数零点があれば $g$ の特定の位置から $J$ またはその反転と一致し、最初に異なる桁も決まる。これにより無限個の指数を対象として二つの零点の間隔を制限する。
+\par\smallskip\hrule
+\sect{1　主結果の範囲}
+$G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ の整数評価を $L_m$ と書く。$\nu=\nu_2$、$\nu(0)=+\infty$、二進の第0桁を最下位とする。以下の領域を考える。
+\[
+ \mathcal A=\{m\ge1:b=\nu(m)\ge9,\quad m<52\cdot4^b\}.
+\]
+\st{定理A。} $\mathcal A$ で $L_m=0$ なら $b\ge2038$ かつ $20\cdot4^b<m<40\cdot4^b$。各 $b$ に対して零点は高々一つ。異なる零点の指数を $b_1<b_2<\cdots$ とすると
+\[
+ \boxed{ b_{i+1}-b_i\ge2026,\qquad b_{i+3}\ge3b_i-14 . }
+\]
+前稿の $20\cdot4^b<m<24\cdot4^b$ に限定すれば $b_{i+3}\ge3b_i-10$ となる（この限定後に並べ直す）。間隔は $m$ の差ではなく、$m$ を割る2の指数の差で測る。
+
+\st{定理B。} この領域に無限個の零点があれば、$g$ は無理数であり、留数 $R(0),R'(0)$ の少なくとも一方は超越数である。さらに $J$ の言葉の出現に関する必要条件が課される。
+
+\st{検算。} 二つの座標で $R(0),R'(0)$ を各2051ビット計算し、$g$ の2048ビットを確定した。整数格子により小さい係数の代数関係も排除した。
+
+\st{未解決。} $g$ 自身の無理性・正規性、残る一つの候補の一様排除、全正整数での非消滅は結論に含めない。証明は既稿の補題と再現可能な有限計算を用いる。
+
+\pg{02　作用素と留数}{2　非線形方程式が定める二つの数}
+\sect{格子評価の規格化}
+\old{eighth/method.md}{第8稿}の座標を用い、$\partial=d/dx$、$\mathcal D=x\partial$ と置く。
+\[
+ \begin{aligned}
+ W&=x+W^2 W'-2xW(WW')',\qquad W=x+O(x^2),\\
+ K&=W^3/x^2,\quad f=(W\partial)^3W,\quad
+ P=\mathcal D+2(\mathcal D+1)K\mathcal D^2,\\
+ L_m&=4^{m-1}[x^m]\prod_{j=1}^{m-1}(P-j)f,\qquad
+ c_m=\frac{L_m}{4^{m-1}(m-1)!},\qquad h_m=\frac{mL_m}{8^{m-1}} .
+ \end{aligned}
+\]
+この規格化で $L_1=1,\ L_2=-36,\ L_3=1728$。$W$ は各係数を低次だけで決める。
+
+\sect{補間変数と留数}
+$t$ をパラメータとして $U_t$ を次の反復の不動点とする。$K$ は正の次数から始まり、$U_t$ の右辺の各補正には係数2がある。
+\[
+ \begin{aligned}
+ T_t&=\mathcal D+2t^2(t+1)U_t,\\
+ U_t&=K\big\{1-2\big((3t^2+2t)U_t-(3t+1)T_t U_t+T_t^2U_t\big)\big\}.
+ \end{aligned}
+\]
+$x=z(1-z),\ y=1-z$ と置く。各二進精度で Laurent 多項式として
+\[
+ R(t)=\Res_y U_t\,d\log x=[y^0]\left(-\frac{1-2z}{z}U_t\right).
+\]
+この留数は $x=0$ での元の Taylor 級数の定数項とは異なる。\radnote{}によれば $R$ は二進整係数の制限冪級数である。$R_j=[t^j]R(t)$ とし、$U=U_0$、$V=[t]U_t$ と置く。$T_t$ の一次変分は零で、$\mathcal D^2-\mathcal D=x^2\partial^2$ だから
+\[
+ \boxed{\quad U+2W^3 U''=K,\qquad V+2W^3 V''=K(6\mathcal D-4)U .\quad} \tag{1}
+\]
+両式の左辺は共通である。第9、10節でこの二式を解く。以後 $R_1=R^\prime(0)$ とする。
+\[
+ c=R_0/4,\qquad g^2=5/c,\quad g\equiv1\bmod4,\qquad
+ Y=-\frac{5(c+R_1/4)}{c^2}.
+\]
+$R_0\equiv33940\bmod65536$、$R_1\equiv832\bmod1024$ より $c\equiv5\bmod8$、$Y\equiv15\bmod128$。平方根の枝は一意に決まる。
+
+\pg{03　零点の必要条件}{3　二項係数の区間から一つの標的を選ぶ}
+$m=DK_0,\ D=2^b,\ K_0$ は正の奇数、$K_0<52D$ とする。$s$ は二進桁和とする。
+\[
+ A(X)=\frac{(1+X)R(X)}4,\quad u_*=K_0^2A(m),\quad
+ \lambda=2m^2(m+1)R(m)=8D^2u_* .
+\]
+$u_*\equiv5\bmod8$ である。\bincrit{} 第4節を明記しておく。
+\[
+ B_m=\binom{2m-1-\lambda}{m-1},\quad T_b=b-2+\frac{2^{b-1}}{10},\qquad
+ \nu(B_m)<T_b\ \Longrightarrow\ \nu(c_m)=\nu(B_m).                 \tag{2}
+\]
+同稿では係数抽出をずらした二項係数の和に展開する。ずれの絶対値が $2^{b-1}$ 未満の補正は $2B_m\Z_2$ に入り、それ以上の項は付値が $T_b$ 以上になる。以下はこの既稿の判定法を入力とする。
+
+\sect{区間を広げても標的は5のみ}
+分子区間 $m<i<2m$ で $8D^2\nmid i$ なら $\nu(i-\lambda)=\nu(i)$。従って
+\[
+ \nu(B_m)=s(K_0)-1+
+ \sum_{K_0/(8D)<d<K_0/(4D)}
+       \big(\nu(d-u_*)-\nu(d)\big).                                  \tag{3}
+\]
+実際、$\lambda=0$ の二項係数の付値は $s(m)-1$ である。$1\le d<13$ のうち偶数の寄与は負、$3,7,11$ では1、$1,9$ では2。これらの正の寄与の合計は高々7である。残る $d=5$ が入るのは $20D<K_0<40D$ のときに限る。
+
+$s(K_0)\le b+5$ なので $d=5$ がなければ (2) で非消滅となる。$b\ge10$ で $\nu(5-u_*)\le3b+3$ なら
+\[
+ \nu(B_m)\le4b+14<T_b .
+\]
+最後の不等式は $b=10$ で成立し、以後は差が増加する。従って零点では $\nu(5-u_*)\ge3b+4$ が必要である。
+
+$b=9$ でも $\nu(5-u_*)\le15$ なら $d=5$ と共存し得る奇数は他に $3,7,9$ だけなので $\nu(B_m)\le13+15+4=32<T_9$。この上限を第5節で確かめる。
+
+\pg{04　一次変分と二次項}{4　線形近似が正確すぎても零点にはならない}
+$20D<K_0<40D$ とする。$k=\sg K_0\equiv1\bmod4$ となる $\sg\in\{1,-1\}$ を選び、$T=\sg D$ と書く。すると $m=Tk$、$u_*=k^2 A(Tk)$。
+
+\sect{解析的な持ち上げ}
+\prev{}第7節の構成を記す。$A_0=c$、$A_1=c+R_1/4$ はいずれも単数で、$j\ge2$ では $\nu(A_j)\ge-1$。従って
+\[
+ F(S,Z)=\frac{(g+2Z)^2 A(4S(g+2Z))-5}{4}\equiv Z+Z^2+S\pmod2
+\]
+は整係数を持ち、原点での $Z$ 微分は単数である。係数比較で $F(S,Z(S))=0$ を満たす $Z\in S\Z_2[[S]]$ が一意に定まり、法2で $Z=\sum_{i\ge0} S^{2^i}$。よって
+\[
+ \begin{aligned}
+ \Gamma(T)&=g+2Z(T/4)=\sum_{j\ge0}\gamma_jT^j,\qquad
+ \Gamma(T)^2A(T\Gamma(T))=5,\\
+ 2\gamma_1&=-g^2 A_1/A_0=Y,\qquad
+ \nu(\gamma_2)=-3,\quad \nu(\gamma_j)\ge1-2j\quad(j\ge1).
+ \end{aligned}
+\]
+第一式は $T=\sg2^b$ で収束する。$k,\Gamma(T)\equiv1\bmod4$ であり、$A(Tk)-A(T\Gamma(T))$ は $k-\Gamma(T)$ より少なくとも $b-1$ 桁余計に2で割れる。二つの積を引くと
+\[
+ \nu(5-u_*)=1+\nu(k-\Gamma(T)).                                      \tag{4}
+\]
+両辺が無限大の場合も含む。
+
+\sect{最初に異なる桁は指定できる}
+$b\ge10$ の零点では (4) より $\nu(k-\Gamma(T))\ge3b+3$。二次項だけは付値がちょうど $2b-3$、三次以降は $3b-5$ 以上である。従って
+\[
+ \boxed{\quad L_m=0\ \Longrightarrow\
+ \nu\big(k-g-\sg2^{b-1}Y\big)=2b-3 .\quad}                            \tag{5}
+\]
+これは合同式に一桁の不一致を加えた条件である。例えば $b=11,\ k=50737$ では左の差の付値は20で、必要なのは19である。二次項を打ち消せないので非消滅となる。
+
+\pg{05　有限の証明書}{5　指数ごとに十個の整数を検査する}
+\sect{候補数が指数に依存しない理由}
+線形誤差の付値が $b+2$ 以上なら、$Y\equiv-1\bmod8$ を用いて
+\[
+ K_0\equiv\sg g-D/2\bmod4D,\qquad
+ K_0=4qD+[\sg g-D/2]_{4D},\quad 5\le q\le9.                           \tag{6}
+\]
+$[w]_M$ は $0$ 以上 $M$ 未満の剰余。法4の枝と $q$ を決めれば一つである。ここで $Y\equiv15\bmod128$ だから、(6) の $K_0$ は実際に全てこの線形合同式を満たす。$b=9$ では次の表を得る。各項は $\nu(k-g-\sg2^{b-1}Y)$ である。
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+$\sg\backslash q$&5&6&7&8&9\\\midrule
+$+1$&12&11&13&11&12\\
+$-1$&11&12&11&14&11\\\bottomrule
+\end{tabular}
+\end{center}
+いずれも $2b-3=15$ 未満である。表にない整数は $b+2$ 未満なので、(4) から全て $\nu(5-u_*)\le15$ となり、第3節の判定が完了する。
+
+\sect{固定された2048桁での判定}
+$10\le b\le2037$ で (6) の全てについて調べた。$p=2048$ として、差が法 $2^{\min(p,2b-3)}$ で零となるものは第4節の $b=11$ の一例のみ。これも (5) により排除した。$2b-3\ge p$ では非零の桁を発見した場合だけを排除するので、未計算の桁を零として扱うことはない。
+
+\sect{元の二枝の相殺の長さ}
+特に $q=5$ では $9\le b\le2044$ の4072点で線形誤差の付値が $2b-3$ より小さい。この場合は $5$ 以外の寄与が $d=3$ の $+1$、$d=4$ の $-2$。従って (2)--(4) から $\nu(h_m)=\nu(k-g-\sg2^{b-1}Y)$ となる。
+\begin{center}\small
+\begin{tabular}{crrrrrrrrrrrr}
+\toprule
+$\nu(h_m)-b$&2&3&4&5&6&7&8&9&10&11&12&13\\\midrule
+点数&2033&1035&509&258&114&54&37&13&10&1&4&2\\\bottomrule
+\end{tabular}\end{center}
+\subt{表1　最大差13は $b=691$ の負の枝と $b=1192$ の正の枝で起きた。再現には \texttt{windows.py} を使う。}
+
+\pg{06　長い一致の終端}{6　零点が指定するハミング距離}
+$\sh^j x=(x-[x]_{2^j})/2^j$ を下位 $j$ 桁を捨てる写像とし、$\bar x=-1-x$ を全ビットの反転とする。$n=b-1$ と置く。必要条件 (5) から
+\[
+ k=[g]_{2^n}+2^n C,\qquad
+ \nu\big(\sh^n g-(C-\sg Y)\big)=n-1.
+\]
+$20D<K_0<40D$ より正の枝では $40\le C\le79$、負の枝では $-80\le C\le-41$。ここで $Y=15+128s$ と書く。正の枝の $C-15$ は $25,\ldots,64$ に、負の枝の $C+15$ は $-65,\ldots,-26$ に入る。従って下位7桁を除くと繰り上がりの影響は確定する。
+\[
+ J=-s=\frac{15-Y}{128},\qquad
+ \sh^7(C-\sg Y)=J_{\sg},\qquad J_+=J,\quad J_-=\bar J .
+\]
+したがって零点が存在するなら必ず
+\[
+ \boxed{\quad\nu\big(\sh^{b+6}g-J_{\sg}\big)=b-9.\quad}                \tag{7}
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=.73cm,y=.65cm,font=\small]
+\node[anchor=east] at (-.9,1) {$g$};
+\node[anchor=east] at (-.9,0) {$J_{\sg}$};
+\draw[fill=black!7] (0,.62) rectangle (11,1.38);
+\draw[fill=black!7] (0,-.38) rectangle (11,.38);
+\foreach \y in {0,1}{
+\foreach \x in {1,2,3,4,7,8,9,10}{\draw[black!40] (\x,\y-.38)--(\x,\y+.38);}
+\node at (5.5,\y) {$\cdots$};
+\draw (11,\y-.38) rectangle (12,\y+.38);
+}
+\node at (11.5,1) {$e$};\node at (11.5,0) {$1-e$};
+\node[font=\footnotesize] at (.5,1.92) {$b+6$};
+\node[font=\footnotesize] at (11.5,1.92) {$2b-3$};
+\node[font=\footnotesize] at (5.5,1.92) {下位から上位へ};
+\draw (0,-.61)--(0,-.78)--(11,-.78)--(11,-.61);
+\node at (5.5,-1.22) {$b-9$ 桁のハミング距離は0};
+\node[anchor=west,font=\footnotesize] at (12.2,.5) {必ず異なる};
+\end{tikzpicture}
+\end{center}
+\subt{図1　必要条件の模式図。右端の一桁を加えるとハミング距離は1になる。実際に零点が存在することは仮定していない。}
+
+$b\ge2038$ なので最初の一桁で符号が決まる。同じ符号の異なる二点があれば $k$ の差が $2^{2b-3}$ で割り切れ、絶対値は $20D$ 未満。従って同一指数には高々一点しかない。
+
+\pg{07　指数差の証明}{6.1　一つの語の自己一致から指数差を抑える}
+二つの零点の指数を $b,b+h$、$h>0$ とする。$w(h)$ は $\sh^h J$ と $J,\bar J$ のうち最初の一桁が一致する方との共通接頭語長とする。完全一致では $+\infty$ を許す。
+\[
+ w(h)=\max\big\{\nu(\sh^hJ-J),\ \nu(\sh^hJ-\bar J)\big\}.
+\]
+$h<b-9$ なら最初の窓の終端は第2の窓の一致部分にある。そこでは最初の比較だけが不一致となる。その直前までは両者の指定が一致しなければならないから
+\[
+ \boxed{\qquad b=9+h+w(h)\qquad(h<b-9).}                              \tag{8}
+\]
+従って、固定した間隔 $h$ で窓が重なる二点があれば、最初の指数は一意に決まる。
+
+\begin{center}
+\begin{tikzpicture}[x=.74cm,y=.75cm,font=\small]
+\draw[fill=black!7] (0,1) rectangle (9,1.58);
+\draw[fill=black!7] (3,0) rectangle (14,.58);
+\draw[very thick] (3,1.29)--(9,1.29);
+\draw[very thick] (3,.29)--(9,.29);
+\draw[dashed] (3,-.28)--(3,1.78);
+\draw[dashed] (9,-.28)--(9,1.78);
+\draw[thick] (9.06,1.06)--(9.52,1.52) (9.06,1.52)--(9.52,1.06);
+\node[anchor=east] at (-.18,1.29) {$b$};
+\node[anchor=east] at (2.8,.29) {$b+h$};
+\draw[<->] (0,1.96)--(3,1.96);\node at (1.5,2.28) {$h$};
+\draw[<->] (3,-.46)--(9,-.46);\node at (6,-.88) {$w(h)=b-9-h$};
+\node[anchor=west,font=\footnotesize] at (9.88,1.3) {最初の不一致};
+\end{tikzpicture}
+\end{center}
+\subt{図2　黒線は重なる一致区間。符号が違えば一方の語を反転してから比較する。}
+
+\sect{開始指数に上限のない排除}
+$Y$ の2048桁から $J$ の2041桁が得られる。\texttt{windows.py} では $1\le h\le2025$ の全てについて、実際に不一致桁まで読み取って
+\[
+ \max w(h)=13,\qquad \max\{9+h+w(h)\}=2036
+\]
+を得た。後者の最大は $h=2024,\ w(h)=3$ のときである。$b\ge2038$ なら全ての $h$ が $h<b-9$ を満たし、(8) に反する。従って任意の二点の指数差は2026以上である。
+
+\st{帰結。} 任意の連続2026指数で、元の4052臨界点のうち少なくとも4051点が非零である。これは前稿の奇素数による被覆率とは異なり、個別の奇素数で検出可能だとは主張しない。
+
+\pg{08　四点の間隔}{7　三次係数を使う四点の制約}
+四つの零点を $b_1<b_2<b_3<b_4$ とし、$T_i,k_i$ は第4節に従う。前稿の三点の議論を幅の異なる二つの領域で使う。$w_i=k_i/T_i-20$ が $(0,W_0)$ に入るとして
+\[
+ (W_0,d)=(20,8)\quad\text{または}\quad(4,6)
+\]
+とする。後者では元の幅の点だけを取る。$i<j<l$ に対して
+\[
+ \begin{aligned}
+ U_{ij}&=1-T_j/T_i,\qquad V_{ijl}=8[T_i,T_j,T_l]k,\\
+ Q_{ijl}&=U_{ij}U_{il}U_{jl}V_{ijl}
+         =\frac{-8\det(1,T_s,k_s)_{s=i,j,l}}{T_i^2T_j}.
+ \end{aligned}
+\]
+角括弧は二階差商である。$k_s$ を $\Gamma(T_s)$ で置き換える誤差は、各分母で付値を高々 $2b_s$ 失うので、8倍した後では $b_i+6$ 以上の付値を持つ。単項式 $T^r$ の二階差商は次数 $r-2$ の完全斉次対称式であり、$r\ge4$ の項の付値は8倍後に $4-2r+(r-2)b_i\ge2b_i-4$。従って
+\[
+ V_{ijl}\equiv 8\gamma_2+8\gamma_3 T_i\pmod{2^{b_i+6}}.              \tag{9}
+\]
+ここで $b_j-b_i\ge2026$ と次頁の $\nu(\gamma_3)=0$ を用いた。$V_{ijl}$ は二進単数で、$Q_{ijl}$ は分母が2の冪であるから奇整数である。
+
+\sect{行列式の実数上界}
+$\epsilon=2^{-2026}$ と置く。最終列から第2列の20倍を引き、行列式を展開すると、各項は二つの $T$ の積と二つの $w$ の差の積になる。$|T_i/T_j|,|T_j/T_l|\le\epsilon$ より
+\[
+ |\det(1,T_s,k_s)_{s=i,j,l}|<W_0(1+\epsilon+\epsilon^2)\,2^{b_j+b_l}.
+\]
+$C_*=8W_0(1+\epsilon+\epsilon^2)$ と置くと $C_*(1+\epsilon)^2<2^d$ である。従って
+\[
+ 1\le |Q_{ijl}|< C_*2^{b_l-2b_i},\qquad b_l\ge2b_i-d+1 .
+\]
+元の幅では前稿の三点評価を再現する。さらに二つの奇整数の差を使う。
+
+\pg{09　二つの奇整数}{7.1　共通の二次項を消去する}
+\sect{小さい精度で必要な係数を確定する}
+\texttt{jet\_three.py} は前稿の Laurent 算術で $R(0), R(\pm D),R(\pm2D)$ を $D=512$、法 $2^{39}$ で求める。$s_j=R(jD)-R(-jD)$ とすると
+\[
+ R_1\equiv s_1/(2D),\qquad R_2\equiv
+ \frac{R(D)+R(-D)-2R(0)}{2D^2},\qquad
+ R_3\equiv(s_2-2s_1)/(12D^3)\pmod{1024}.
+\]
+Taylor 展開で誤差は $D^2\Z_2$ に入り、割り算で失う精度は最大29桁である。これにより
+\[
+ (R_0,R_1,R_2,R_3)\equiv(148,832,480,768)\pmod{1024}
+\]
+を得る。$R_0$ は別途法4096まで保つ。
+$H=\Gamma(4S)$ に対し $H^2(1+4SH)R(4SH)=20$ を法 $(4096,S^4)$ で照合すると
+\[
+ H\equiv49+30S+426S^2+448S^3\pmod{512,S^4},\qquad
+ 8\gamma_2\equiv5,\quad\gamma_3\equiv7\pmod8 .
+\]
+$H=g+2Z$ を代入し方程式の差を16で割れば第4節の単数微分の式であり、$Z\bmod256$ は一意である。
+
+\sect{二つの差商の比較}
+整数 $I=Q_{123}U_{34}-Q_{234}U_{12}$ を考える。$|U_{ij}|\le(1+\epsilon)2^{b_j-b_i}$ より
+\[
+ |I|<C_*(1+\epsilon)(1+2^{b_1-b_2})2^{b_4-2b_1}<2^{b_4-2b_1+d}.
+\]
+$I$ を奇数 $U_{12}U_{23}U_{34}$ で割った値は (9) により
+\[
+ U_{13}V_{123}-U_{24}V_{234}
+ \equiv 8\gamma_3 T_1-(8\gamma_2)T_3/T_1 \pmod{2^{b_1+6}}.
+\]
+ここで $\nu(T_4/T_2)=b_4-b_2\ge b_2-d+1>b_1+6$ である。右辺の付値の小さい方は $b_1-d+1$ 以上。両項の付値が $b_1+3$ で一致しても $\gamma_3\not\equiv\pm8\gamma_2\bmod8$ なので右辺はこの法で零にならない。よって
+\[
+ 2^{b_1-d+1}\le |I|<2^{b_4-2b_1+d},\qquad
+ \boxed{b_4\ge3b_1-2d+2}.
+\]
+定理Aが従う。$b_{i+3}-(d-1)\ge3(b_i-d+1)$ より、指数 $B$ までの個数は $O(\log B)$、深さ $M$ まででは $O(\log\log M)$ となる。
+
+\pg{10　部分語と正規性}{8　無限回の相殺から何が従うか}
+二進整数 $x$ について下位桁から読む無限列の長さ $l$ の部分語の種類数を $p_x(l)$ とする。$p_x(l+t)\le p_x(l)p_x(t)$ より $h(x)=\lim_{l\to\infty} l^{-1}\log_2 p_x(l)$ が存在する。全ての有限語が現れることと $h=1$ は同値である。実際、長さ $l$ で一語でも欠ければ $h\le l^{-1}\log_2(2^l-1)<1$ となる。二進正規性はさらに各語の極限頻度を $2^{-l}$ と指定する。
+
+\sect{定理Bのうち、部分語による結論}
+もし無限個の零点があれば、(7) で符号を一つに固定した無限部分列が選べる。その上で
+\[
+ \sh^{b+6}g\longrightarrow J_\sg,\qquad
+ p_g(l)\ge p_J(l)\quad(l\ge1),\qquad h(g)\ge h(J).
+\]
+実際 $J_\sg$ の任意の有限部分語は十分長い接頭語に含まれる。この語は $g$ に無限回現れる。かつ各一致は正確に $b-9$ 桁で止まる。$g$ が最終的に周期的なら、十分大きな $b$ で可能な $\sh^{b+6}g$ の種類は有限であり、有限な不一致位置が無限に増えることはない。従って $g$ は無理数である。ここでは二進有理数の桁が最終的に周期的になることを使った。奇数分母の分数に一桁ずつ除算を行うと、残る分子は有界な整数となるからである。
+
+\sect{正規性を仮定した場合}
+もし $g$ が正規なら、(7) の区間 $[b+6,2b-3)$ でも任意の固定語の頻度は $2^{-l}$ に収束する。二つの接頭語の出現数を差し引き、境界の $O(l)$ 項を除けばよい。従って無限個の零点があれば、$J$ の長さ $b-9$ の接頭語の頻度はその部分列上で一様分布に近づく。これは $J$ 全体の正規性を意味しない。
+
+\st{十分条件。} $g$ が正規で、$J$ に現れない有限語がある場合、または $J$ にある語の極限頻度が存在して一様値と異なる場合、この領域の零点は有限個である。いずれの仮定も実際の二進数については未確定である。
+
+\pg{11　距離条件の強さ}{8.1　必要なビット条件を満たす集合の次元}
+\st{注意。} ここだけは $Y$ を固定し、$g$ を自由な二進整数 $x\equiv1\bmod4$ に置き換える。元の方程式から得た特定の値に確率を割り当てる操作は行わない。
+
+\sect{定理C　線形近似の一致が無限に起こる集合}
+$n=b-1$ とし、$C$ と $\sg$ を第6節の符号ごとの範囲で選ぶ。無限個の $n$ について
+\[
+ \nu\big(\sh^n x-(C-\sg Y)\big)=n-1                                  \tag{10}
+\]
+を満たす $x$ の集合を $\mathcal E$ とする。通常の二進距離で $\dm\mathcal E=1/2$ である。
+
+\st{上界。} (10) は $[n,2n)$ の $n$ 桁を指定する。前半の $n$ 桁を自由にしても、各 $n$ で半径 $2^{-2n}$ の円板が高々 $80\cdot2^n$ 個あればよい。$s>1/2$ なら
+$\sum_n 80\cdot2^{(1-2s)n}$ の尾は零に収束する。
+
+\st{下界。} $\sg=1,C=40$ に固定し $n_1=16,\ n_{i+1}=n_i^2$ とする。第 $[n_i,2n_i)$ 桁に $40-Y$ の先頭 $n_i$ 桁を写し最後の一桁だけ反転する。最下位二桁を $x\equiv1\bmod4$ に固定し、他の桁は全て自由である。これは (10) を満たし、対応する $k=[x]_{2^{n_i}}+40\cdot2^{n_i}$ は所定の開区間に入る。
+
+先頭 $l$ 桁の自由桁数を $f(l)$ とすると、比の極小は固定区間の終端で生じ、$\sum_{j<i}n_j=o(n_i)$ より $\liminf f(l)/l=1/2$。自由桁を独立一様にした確率測度で、長さ $l$ の各円板の質量は高々 $2^{-f(l)}$。任意の $s<1/2$ について十分小さい円板の質量は直径の $s$ 乗以下なので、被覆で和を取れば下界を得る。\hfill$\square$
+
+\st{さらに高い精度。} $\gamma_j\ (j\ge1)$ を全て固定し、$\Gamma$ の定数項だけ動かす。零点に必要な精度 (2)--(4) は $\nu(k-\Gamma(T))\ge\cl{T_b}-b-12$ である。指数ごとの $k$ は $O(2^b)$ 個で、必要な桁は $2^b$ の定数倍に成長する。この近似が無限に成立する定数項の集合は同じ被覆論法で次元0となる。元の $g$ がこの集合に属さないとはまだ言えない。
+
+\pg{12　代数的な場合}{8.2　部分空間定理が与える条件付き有限性}
+\st{定理Bの残り。} $R_0,R_1$ がともに有理数体上代数的なら、$\mathcal A$ には有限個しか零点がない。
+
+\sect{証明}
+仮定から $g,\gamma_1=Y/2$ は代数的である。原始整数ベクトル $\mathbf x=(1,T,k)$ に対し二組の一次形式を取る。
+\[
+\begin{array}{c|ccc}
+\toprule
+\text{絶対値}&L_1&L_2&L_3\\\midrule
+\infty&X_0&X_1&X_2\\
+2&X_0&X_1&gX_0+\gamma_1 X_1-X_2\\\bottomrule
+\end{array}
+\]
+各行の三形式は独立である。$D=2^b$ として、実絶対値での積は $40D^2$ 未満である。二進絶対値では (5) により $D^{-1}8D^{-2}$ となる。従って
+\[
+ \prod_{v\in\{\infty,2\}}\prod_{i=1}^3 |L_{i,v}(\mathbf x)|_v
+ <320/D<\|\mathbf x\|_\infty^{-1/2}
+\]
+が十分大きい $b$ で成立する。Schlickewei の部分空間定理 [1] により、これらの点は有限個の有理真部分空間に含まれる。
+
+零点が無限にあれば一つの部分空間で無限に多くの指数が現れる。$T$ が相異なるので、その上では $k=A+BT$、$A,B\in\mathbb Q$ と書ける。$T\to0$ の二進極限で (5) より $A=g$。さらに $T$ で割って極限を取れば $B=\gamma_1$ となる。これは (5) の付値が有限であることに反する。\hfill$\square$
+
+\sect{代数性と正規性の違い}
+Adamczewski と Bugeaud [2] の定理1Bは、$g$ が代数的無理数なら $p_g(l)/l\to\infty$ と与える。この下界だけから $h(g)=1$ も正規性も出ない。また本節の部分空間定理は非有効であり、最大の例外指数を与えない。
+
+\subt{\href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}{\underline{[1] J.-H. Evertse, The $p$-adic Subspace Theorem, Theorem 1.1 (2011).}}\\
+\href{https://adamczewski.perso.math.cnrs.fr/ComplexityI.pdf}{\underline{[2] B. Adamczewski and Y. Bugeaud, Annals of Mathematics 165 (2007), §6, Theorem 1B.}}}
+
+\pg{13　逆変数による計算}{9　外側の Laurent 展開による留数の計算}
+\sect{座標を選ぶ}
+\texttt{exterior.cpp} では $u=W(x)$、$x=uE$、$E=1-ua(u)$、$p=dx/du$、$v=1/p$ とする。$p$ はここでは素数を表さない。$\delta=u\partial_u$ として元の非線形方程式に代入すると
+\[
+ p=1-u(2+\delta)a,\qquad
+ H=v(v+\delta v),\qquad a=v-2H+2uaH.
+\]
+これで $v_j,H_j,a_j$ の順に係数が定まる。\inv{}の定理と $p=1/v$ から $a,v,p$ の第 $j$ 係数の付値は $3j/4$ 以上である。$E\bmod2=1+u$ の奇根を $\alpha$ に持ち上げ、$E=(1-u/\alpha)B$ と分解する。
+\[
+ B_j=\sum_{i\ge j}a_i\alpha^{i+1-j},\qquad
+ A=1/E=-B^{-1}\sum_{j\ge1}\alpha^j u^{-j}.
+\]
+この節の $A$ は第3節の補間関数とは区別する。上式は各二進精度で正の次数に上限を持つ外側の展開を指定する。$B_0=1$ で $B,B^{-1}$ の第 $j$ 係数も付値が $3j/4$ 以上になる。
+
+\sect{留数の変数変換}
+$u=W(z(1-z))\equiv 1-y\bmod2$。外側の展開で変数を替えると、$R_0=[u^0]ApU$、$R_1=[u^0]ApV$ となる。実際 $d\log x=Ap\,du/u$。$u$ と $y$ の変換は法2で一次、各精度で最高次数が有限なので、逆変換と代入は精度ごとに定まる。$d\log u$ の $dy/y$ 係数は1である。$u=(1-y)(1+2F)$ と書けば第2因子の対数微分は完全微分である。他の単項式 $u^j d\log u$、$j\ne0$ の留数は $d(u^j)/j$ により零である。各精度で残る無限の負の尾は代入後も最高次数が負の無限大へ向かう。元の $H(y)$ は各精度で Laurent 多項式なので外側で定数項を読める。
+
+\subt{原点側で $1/E$ を Taylor 展開すると別の定数項になる。$\alpha$ に由来する負の次数を残すことが鍵である。}
+
+\pg{14　切断誤差}{9.1　負の次数をどこまで残すか}
+\sect{二つの三角漸化式}
+(1) に $p$ を掛けて、未知関数を $X=U,V$、既知の右辺をそれぞれ $F$ とする。$pK=uA-u^2A'$ を用いる。$X_j=[u^j]X$ 等と書くと
+\[
+ F_j^{(0)}=(2-j)A_{j-1},\qquad
+ F_j^{(1)}=\sum_i(4j-8+2i)U_i A_{j-1-i}.
+\]
+第2式は $-4pKU+6u^2 A\partial_u U$ から得られる。$Z=pX$、$Q=v\delta X$ とおけば
+\[
+ Z_j=F_j+2(2-j)Q_{j-1},\qquad
+ X_j=Z_j-\sum_{i>0}p_iX_{j-i},\qquad
+ Q_j=jX_j-\sum_{i>0}p_iQ_{j-i}.
+\]
+負の次数から昇順に計算し $[u^0]AZ$ を取る。
+
+\sect{二つの誤差評価}
+$\omega(F)=\inf_j(\nu(F_j)-3j/4)$ とする。積で下界は加算でき、$\delta$ は下界を下げない。$\omega(p),\omega(v)\ge0$、$\omega(A)\ge3/4$ が成り立つ。$X\mapsto-2u^3\partial_x^2X$ は $u^3\partial_x^2X=u(\delta-1)(v\delta X)v$ より $\omega$ を少なくとも $1/4$ 上げる。$F^{(0)}, F^{(1)}$ はいずれも $\omega\ge0$ である。全ての中間係数は二進整となる。
+
+法 $2^N$ で $L=\cl{4N/3}+6$ とする。次数 $j>L$ の係数は通常の付値で $N$ 以上なので捨ててよい。$j<-L$ の切捨ては $\omega\ge N$ の誤差しか生じない。その後の $p,v$ の掛け算、$\delta$、$2u$ の掛け算はこの誤差を保つ。$F^{(1)}$ も $uA$ とその対数微分を使う式なので、誤差を悪化させない。よって最後の定数項は法 $2^N$ で正しい。上側の切捨て誤差は各段で二進整係数にしか掛からず、通常の付値で $N$ 以上を保つ。
+
+\subt{実装では $F^{(0)}_{-L}$ に必要な $A_{-L-1}$ を $\alpha A_{-L}$ から補う。$F^{(1)}$ では積に先立ち二つの入力を同じ幅に切断する。}
+
+\pg{15　原点側の検算}{10　独立な計算による照合}
+\texttt{primary.cpp} は逆関数と $\alpha$ を使わない。$J_z=1-2z$ とする。整数係数多項式の重みを $e(F)=\max_i(i-2\nu(F_i))$ とする。$z$ でも $y=1-z$ でも非負次数に関してこの上界を使える。$J_z^{-1}$ は二進展開で $e\le0$。
+
+\sect{次数の保証}
+$W=z+T$ とする。$e(T)\le0$ なら $e(T_z)\le-2$、$e(T_{zz})\le-4$。前者は偶数次の微分で2が出て、奇数次ではもとの重みが高々 $-1$ だからである。$W=z$ を元の右辺に代入して $z$ を引くと
+\[
+ 2z^2\{zJ_z^2-(1-z)\}/J_z^3
+\]
+となり重みは高々0。一般の $T$ による変化でも $W^2W_z-z^2$ は重みが高々0であり、
+\[
+ (WW')'=(W_z^2+WW_{zz})/J_z^2+2WW_z/J_z^3
+\]
+の変化は重みが高々 $-1$。従って $x+W^2W'-2xW(WW')'$ への反復は $e(T)\le0$ を保つ。$z$ 次数で三角なので極限でも成立する。
+
+$K=z(W/z)^3/y^2$ の $y$ 重みは高々 $-1$。$\partial_x^2$ は $J_z^{-2}\partial_z^2+2J_z^{-3}\partial_z$ であり、第一項は重みを4以上、第二項は3以上下げる。従って $-2W^3\partial_x^2$ は重みを2以上下げる。また $\partial_x^2$ は各係数の通常の付値の下界を1以上上げる。$\mathcal D$ は重みを高々1しか上げない。(1) の反復から $U,V$ の重みはともに高々 $-1$。$H_X=-J_zX/z$ は重みが高々 $-2$。ここで $X=U,V$ の $z$ による割り算は、$y$ の冪で分母を払うと $z=0$ に零点があることによる。
+
+\sect{原点からの係数変換}
+$-2W^3\partial_x^2$ は極を高々2増やすごとに二進精度を2桁得る。$V$ の右辺では $K$ がさらに極を2増やし得るが $\mathcal D$ は極を増やさない。よって $E=2\cl{N/2}+2$ とすると、$y^E H_X$ は法 $2^N$ で次数 $d\le E+2N-4$ の多項式。$z$ 原点で (1) を $x^{d+1}$ まで計算し $y^E H_X=\sum q_jz^j$ を得る。$E$ は偶数なので求める留数は $\sum_j\binom{j}{E}q_j$。$N=2051$ で両留数とも第9節と一致した。
+
+\pg{16　有限データと代数関係}{11　観測した複雑さと証明できる高さ}
+\sect{ビットの統計}
+$g$ の先頭2048桁に1は1011個。循環させず、重なりを許して長さ $l$ の語を数えた。$P_l$ は見つかった語の種類数、$\widehat H_l=-\sum f_w\log_2(f_w)$ は相対頻度 $f_w$ から求めた経験エントロピーである。
+\begin{center}\small
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$l$&1&4&8&9&10&12&16&20\\\midrule
+$P_l$&2&16&256&506&905&1644&2010&2029\\
+$\widehat H_l/l$&.9999&.9988&.9893&.9801&.9621&.8818&.6854&.5493\\\bottomrule
+\end{tabular}
+\end{center}
+全ての長さ8以下の語が出現したため $p_g(l)=2^l$ が $l\le8$ で確定する。長さ20の2029窓は全て相異なる。これ以降の長さでも各窓を延長でき、$p_g(l)\ge2029$ が $l\ge20$ で成立する。$l=20$ では観測可能なエントロピー自体が $\log_2(2029)$ 以下である。
+
+周期 $t$ を仮定したときの前周期の最小値は先頭2048桁の範囲で $i$ 桁目と $i+t$ 桁目が異なる最後の位置に1を足した値である（不一致がなければ0）。全周期で前周期と周期の和は2038以上、観測区間だけなら $(1793,245)$ で達成される。
+
+\sect{LLL と整数による事後検証}
+$x=R_0,g$ に対し精度 $N=2051,2048$、次数 $d$ で $\sum_{i=0}^d a_i x^i\equiv0\bmod2^N$ の整数格子を取る。定数係数により指数は $2^N$。LLL で得た行が全て合同式を満たし、Gram 行列式が $2^{2N}$ なら格子全体の基底である。先頭 $i$ 行の Gram 行列式を $D_i$、$D_0=1$ とする。基底表示で最後の非零成分を直交射影すれば、非零ベクトルの長さの二乗は $\min_iD_i/D_{i-1}$ 以上である。
+
+\begin{center}\small
+\begin{tabular}{crrrrrrrr}
+\toprule
+$d$&1&2&3&4&5&6&7&8\\\midrule
+$R_0$&1024&682&510&408&340&291&254&226\\
+$g$&1023&681&510&407&339&290&254&225\\\bottomrule
+\end{tabular}
+\end{center}
+\subt{表2　各欄 $e$ は次数 $d$ 以下かつ最大係数絶対値 $2^e$ 以下の非零整数多項式の排除を表す。$(d+1)2^{2e}<\min_i D_i/D_{i-1}$ を整数演算で確認した。無制限の代数性判定ではない。}
+
+\pg{17　観測と限界}{12　出現した語と観測の限界}
+次の図の一点は長さ9の一語を表す。低位から読んだ最初の4桁を上からの行番号、後ろの5桁を左からの列番号として、それぞれ左の桁から通常の二進表記で読む。
+
+\begin{center}
+\begin{tikzpicture}[x=.375cm,y=.375cm]
+\foreach \i in {0,...,15}{
+ \foreach \j in {0,...,31}{
+  \fill (\j,-\i) circle (1.65pt);
+ }
+}
+\foreach \i/\j in {0/0,3/9,4/17,9/14,12/7,12/28}{
+ \fill[white] (\j,-\i) circle (3.8pt);
+ \draw[thick] (\j,-\i) circle (3.1pt);
+}
+\foreach \j in {0,4,8,12,16,20,24,28,31}
+ \node[font=\scriptsize] at (\j,1.15){\j};
+\foreach \i in {0,3,4,8,9,12,15}
+ \node[font=\scriptsize,anchor=east] at (-.75,-\i){\i};
+\end{tikzpicture}
+\end{center}
+\subt{図3　黒は確認できた506語。白丸の6語は先頭2048桁には現れない。禁止語と断定できない。}
+\[
+ \mathtt{000000000},\quad \mathtt{001101001},\quad \mathtt{010010001},
+ \quad\mathtt{100101110},\quad \mathtt{110000111},\quad\mathtt{110011100}.
+\]
+
+\sect{有限実験を越えるために}
+有限の接頭語だけなら、周期的な尾も正規な尾も付けられる。前稿は有限個の奇素数が全臨界点を検出するための必要条件を扱った。本稿では、完全相殺には $g$ と $J$ の二つの語が (7) の通り特定の長さだけ一致しなければならないことを示した。したがって、微分方程式が指定する位置でこの一致を一様に排除できれば、対象領域の非消滅につながる。正規性のみではこの比較を制御できていない。領域外の正整数にはさらに別の議論が必要となる。
+
+\sect{再現・帰属}
+同梱の \texttt{python3 reproduce.py} が二つの C++ 計算、低次変分、窓の検査、格子基底の検証を行う。柴原勇太はハミング距離に着目し、完全相殺を決めるビットの追跡と、平方根の部分語・正規性・代数関係の検討を提案した。ChatGPT が今回の二経路の計算法、証明案、実装、図と執筆を担当した。下線は参照先を示す。独立査読・形式化は未実施である。
+\end{document}

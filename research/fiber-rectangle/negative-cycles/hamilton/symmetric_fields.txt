@@ -1,0 +1,7 @@
+n 3 settings 6 instances 13 masks 7 types 3
+n 4 settings 10 instances 41 masks 16 types 6
+n 5 settings 15 instances 121 masks 31 types 7
+n 6 settings 21 instances 365 masks 64 types 12
+n 7 settings 28 instances 1093 masks 127 types 15
+n 8 settings 36 instances 3281 masks 256 types 23
+Recovered all weight pairs and all component sizes.

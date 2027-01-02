@@ -1,0 +1,411 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Disjoint negative circles and eigenvalue shifts}
+\newcommand{\longtitle}{Disjoint negative circles from one energy series}
+\hypersetup{pdftitle={Disjoint negative circles and eigenvalue shifts},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ext}{\partial}
+\newcommand{\indep}{\alpha_{\rm ind}}
+\newcommand{\ok}{\mathcal P}
+\newcommand{\event}{\mathcal H}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\dd}{\bar d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widehat u}
+\newcommand{\af}{\alpha}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cyc}{\mathcal C}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+
+\intro{A fixed perturbation on perfect matchings can read the counts of all disjoint families of negative even circles, sorted by length. We give a choice using only single-circle moves. On four rows the ordinary sum of pair exchanges already suffices. For an arbitrary Hamiltonian host a related operator measures the sign of a tour and separates two obstructions to uniformity.}
+
+\hd{1. What one measurement model contains}
+
+Let $s$ be a signing of $K_{2m}$ or $K_{m,m}$, $m\ge2$. A circle here is a simple undirected cycle, considered without a starting point. A family is unordered and its members have disjoint vertex sets. For a partition $\lambda$ with parts at least two and sum at most $m$, write $P_\lambda(s)$ for the number of such families of \emph{negative} circles of lengths $2\lambda_i$. Set $P_\varnothing=1$. Thus $P_{(2)}=b_4$, $P_{(3)}=b_6$ and $P_{(2,2)}$ counts pairs of disjoint negative squares.
+
+For a perfect matching $M$, put $f(M)=\prod_{e\in M}s_e$ and $\psi(M)=f(M)/\sqrt{a_m}$, where $a_m$ is the number of matchings. Let $p(m)$ be the ordinary partition number. The following is the central assertion.
+
+\begin{theorem}
+There is a real symmetric relabelling-invariant operator $T$, independent of $s$, made from single-circle exchanges, with this property. For
+\[
+ H(g)=I-|\psi\rangle\langle\psi|+gT,\qquad E(0)=0,
+\]
+the coefficients $[g^j]E$ for $1\le j\le p(m)-1$ determine all $P_\lambda$. Conversely those counts determine the entire local eigenvalue branch. They determine $\langle\psi,D\psi\rangle$ for every invariant matrix $D$.
+\end{theorem}
+
+The same result holds on injections for $K_{m,n}$ with $n\ge m$ for the exchange algebra that preserves the selected set of columns. Pages 2--7 prove the claims. Pages 8--9 discuss the information loss of simple pair exchanges. Pages 10--12 concern general hosts and Question 6.1. The last pages give checks, limitations and sources.
+
+\pg{2. Two perfect matchings at a time}{matchings}
+
+Use the full vertex permutation group for $K_{2m}$ and separate relabellings on the two sides for $K_{m,m}$. Write $\Omega$ for the set of perfect matchings. Respectively
+\[
+ a_m=(2m-1)!!\quad\text{or}\quad a_m=m!,\qquad a_0=1.
+\]
+The space is $\mathbb C^\Omega$ with its coordinate inner product. A matrix is invariant if $D_{gM,gN}=D_{M,N}$ for every relabelling $g$.
+
+\smh{Pair types.} Remove common edges from $M$ and $N$. The remaining union is a disjoint union of circles with alternating edges. Record their half-lengths in decreasing order as $\tau(M,N)$. Two ordered pairs have the same type exactly when a relabelling takes the first to the second. Match each common edge and each alternating component separately, respecting edge colours and, for the bipartite host, the two sides. Every type occurs. Appending $m-|\lambda|$ ones gives a bijection to the partitions of $m$, where $|\lambda|=\sum_i\lambda_i$.
+
+For each type let $A_\lambda$ be its zero-one matrix on ordered pairs. These $p(m)$ matrices form a basis of the invariant algebra $\mathcal A$, with $A_\varnothing=I$. The transpose fixes every matrix in the algebra since $\tau(M,N)=\tau(N,M)$. The product $AB$ is invariant, hence $AB=(AB)^{\mathsf T}=BA$. In particular all the real basis matrices are simultaneously orthogonally diagonalizable.
+
+\smh{Row sums.} Let $c_j$ be the multiplicity of $j$ in $\lambda$ and let $\ell=\sum c_j$, $d=|\lambda|$. For a fixed $M$ the number of $N$ of type $\lambda$ is
+\[
+ v_m(\lambda)=\frac{(m)_d}{\prod_{j\ge2}j^{c_j}c_j!}
+ \begin{cases}
+  2^{d-\ell}&K_{2m},\\
+  1&K_{m,m}.
+ \end{cases}                                                   \tag{1}
+\]
+Here $(m)_d=m!/(m-d)!$. Group $d$ of the $m$ old edges into unoriented sets of the prescribed sizes. On each set of size $j$ there are $(j-1)!$ cyclic orders in the bipartite case. For a complete host choose a direction on each old edge as well, and identify the two orientations of the resulting traversal. The factor is $2^{j-1}(j-1)!$, including $j=2$.
+
+\pg{3. Replacing an orbit by a negative-circle count}{projectors}
+
+An even circle $C$ has two alternating matchings $X,Y$. For each perfect matching $L$ on the remaining vertices put
+\[
+ u_{C,L}=|X\cup L\rangle-|Y\cup L\rangle,\qquad
+ B_C=\frac12\sum_L u_{C,L}u_{C,L}^* .
+\]
+This is the orthogonal projector on their contrast space. It is zero on coordinates that contain neither $X$ nor $Y$. Projectors on disjoint vertex sets commute because each move leaves the other's applicability and action unchanged.
+
+Define an invariant operator by
+\[
+ D_\lambda=\sum_{T\ {\rm of\ type}\ \lambda}\ \prod_{C\in T}B_C,
+ \qquad D_\varnothing=I.                                       \tag{2}
+\]
+The sum runs over all families regardless of their signs. For each $T$ it decomposes by the outside matching $L$. In each such block the term for $T$ is the tensor product of $\ell$ two-dimensional contrast projectors. The matching amplitudes factor in exactly these coordinates, so
+\[
+ \langle\psi,\prod_{C\in T} B_C\psi\rangle
+ =\frac{a_{m-d}}{2^\ell a_m}
+ \prod_{C\in T}\left|\prod_{e\in X_C}s_e-\prod_{e\in Y_C}s_e\right|^2.
+\]
+The squared difference is four for a negative circle and zero for a positive one. It follows that
+\[
+ \boxed{\displaystyle
+ \langle\psi,D_\lambda\psi\rangle=
+       2^\ell\,\frac{a_{m-d}}{a_m}\,P_\lambda(s).}                \tag{3}
+\]
+There is no factor for an ordering of equal lengths. The sole choice for the outside part is a matching on the uncovered vertices. The same computation works with unit phases by retaining the product of squared differences. In the complete host such a phase difference uses the alternating matchings and does not require an orientation convention on the edges.
+
+\smh{Example.} For $K_8$, the coefficient of $P_{(2,2)}$ in (3) is $4/105$. For $K_{4,4}$ it is $4/24$. This already distinguishes the normalizations for the two hosts.
+
+\pg{4. An explicit change of basis}{triangular}
+
+Suppose $\tau(M,N)=\mu$. A term of (2) connecting $M$ to $N$ must flip exactly the circles of their symmetric difference. Each is then fixed as an undirected circle, including its edges. Any unflipped part uses common edges of $M,N$. To contribute it can use any collection of those common edges with an alternative alternating pairing on them, of type $\lambda-\mu$.
+
+Write $\mu\subseteq\lambda$ for containment of multisets of parts. Formula (1), now on the $m-|\mu|$ common edges, gives
+\[
+ D_\lambda
+ =\frac{1}{2^{\ell(\lambda)}}\sum_{\mu\subseteq\lambda}
+     (-1)^{\ell(\mu)}v_{m-|\mu|}(\lambda-\mu)\,A_\mu .            \tag{4}
+\]
+Every ordering has been removed by the underlying pair type. For example, an unflipped circle and a flipped one of equal length are distinguished by their actual action. Thus no extra binomial coefficient is present.
+
+The diagonal coefficient in (4) is $(-1/2)^{\ell(\lambda)}$. Every other term has strictly smaller $|\mu|$. This proves that the $D_\lambda$ are a second basis of $\mathcal A$. In particular the data in (3) are equivalent to all expectations of invariant matrices.
+
+\smh{A check at weight four.} Put $v=v_m((2))$ and $v'=v_{m-2}((2))$. Whenever $m\ge4$,
+\[
+ \begin{split}
+ 2D_{(2)}&=vI-A_{(2)},\\
+ 4D_{(2,2)}&=\tfrac12 vv'I-v'A_{(2)}+A_{(2,2)},\\
+ 2D_{(4)}&=v_m((4))I-A_{(4)} .
+ \end{split}
+\]
+The last two observables separate an eight-circle from a pair of squares, even though they use the same number of vertices. A coefficient of a characteristic polynomial can combine them. The companion note \file{exchange_pairs.pdf} gives the precise relation.
+
+\smh{Connection with the arithmetic rectangles.} For a square $C$ with phases $\exp(it a_{ij})$ in the bipartite case, its squared difference in (3) is $2-2\cos(t\Delta_C a)$. Equation (4) holds before choosing phases. The spectral inversion below therefore applies to these weighted family sums as well.
+
+\pg{5. Building the perturbation out of single moves}{generator}
+
+Put $A_j=A_{(j)}$, $2\le j\le m$. These single-circle matrices generate $\mathcal A$ as a unital algebra. To see this, expand
+\[
+ \prod_{j=2}^m A_j^{c_j}
+   =\left(\prod_{j=2}^m c_j!\right) A_\lambda
+      +\sum_{|\mu|<|\lambda|} a_\mu A_\mu.                       \tag{5}
+\]
+A sequence of moves can change edges on at most $2\sum j c_j$ vertices. Equality requires disjoint supports. In that case the final difference from the starting matching specifies the circles uniquely, and only the assignments to equal-sized steps remain. Induction on the total size proves generation.
+
+Let $\Pi_1,\ldots,\Pi_q$ be the orthogonal projectors onto the distinct joint eigenspaces of the $A_j$. Write $\alpha_{rj}$ for their eigenvalues. No two rows $(\alpha_{rj})_j$ coincide. In fact $q=p(m)$. Each matrix of $\mathcal A$ is scalar on every space by (5), giving $\dim\mathcal A\le q$. Conversely, for each $s\ne r$ choose $j(s)$ where the two eigenvalues differ. Then
+\[
+ \Pi_r=\prod_{s\ne r}\frac{A_{j(s)}-\alpha_{s,j(s)}I}
+                        {\alpha_{r,j(s)}-\alpha_{s,j(s)}}\in\mathcal A,
+\]
+which proves the reverse inequality by independence.
+
+\begin{prop}
+For some positive integer $b\le 1+(m-2)\binom{p(m)}{2}$ the matrix
+\[
+ T_b=\sum_{j=2}^m b^{j-2} A_j
+\]
+has distinct eigenvalues on the $p(m)$ joint spaces. It suffices to try the integers in order and stop once $I,T_b,\ldots,T_b^{p(m)-1}$ are independent.
+\end{prop}
+
+For any two spaces, a collision is a root of a nonzero polynomial of degree at most $m-2$. The stated range exceeds the total number of possible roots. The stopping test is the Vandermonde criterion. By (4), each $A_j$ is also a scalar multiple of $I$ minus $2D_{(j)}$. The choice of $b$ and all moves are independent of the input phase state.
+
+\pg{6. Extracting a spectral coordinate}{delta}
+
+Choose such a $T$ and let $\theta_r$ be its eigenvalues on the joint spaces. Set $w_r=\|\Pi_r\psi\|^2$, $\sum w_r=1$, and $\mu_j=\sum w_r\theta_r^j$. At $g=0$ the vacuum has a simple eigenvalue zero and the orthogonal complement has eigenvalue one. Near zero the eigenvalue equation gives
+\[
+  (I+gT-E)u=\psi\langle\psi,u\rangle,\qquad
+  1=\sum_{r=1}^{q}\frac{w_r}{1+g\theta_r-E}.
+\]
+The inverse exists for small $g$, and the derivative of the right hand side with respect to $E$ at zero is one. There is a unique local analytic branch. Regrouping the convergent or formal series gives
+\[
+ E=-\sum_{j\ge1}\frac{(-g)^j\mu_j}{(1-E)^j}.                     \tag{6}
+\]
+Thus $[g^j]E=(-1)^{j+1}\mu_j$ plus a polynomial in earlier moments. In particular $[g]E=\mu_1$ and $[g^2]E=\mu_1^2-\mu_2$. Conversely (6) successively recovers each moment without dividing by an unknown weight.
+
+The Kronecker delta appears explicitly in the polynomials
+\[
+ L_r(x)=\prod_{s\ne r}\frac{x-\theta_s}{\theta_r-\theta_s},
+ \qquad L_r(\theta_s)=\delta_{rs},
+ \qquad w_r=\sum_{j=0}^{q-1}[x^j]L_r(x)\,\mu_j .                 \tag{7}
+\]
+Consequently the first $q-1$ coefficients and $\mu_0=1$ suffice. If $D_\lambda$ has eigenvalues $d_{\lambda r}$ on these spaces, the desired values are
+\[
+ P_\lambda=\frac{a_m}{2^{\ell(\lambda)}a_{m-|\lambda|}}
+                   \sum_r d_{\lambda r}w_r .
+\]
+Conversely (3)--(4) give the expectation of every $L_r(T)$ and hence (6) in all orders. This proves Theorem 1.
+
+\smh{Two roles of orthogonality.} Here the Kronecker delta selects a spectral block. On page 7 it selects one edge set in an average over signs. Degenerate eigenspaces are allowed. Nothing calls for choosing a particular vector inside them.
+
+\pg{7. Scope of the coordinate count}{independence}
+
+Let edge signs be independent and uniform. Write $\chi_F(s)=\prod_{e\in F}s_e$ for any edge set $F$. The exact relation
+\[
+ \E[\chi_F\chi_{F'}]=\ind_{F=F'}
+\]
+follows by averaging over any edge of the symmetric difference. Each disjoint family of type $\lambda$ contributes $\prod_{C\in T}(1-\chi_C)/2$ to $P_\lambda$. Its top monomial, on the union of the circles, has coefficient $(-1/2)^{\ell(\lambda)}$. The union determines the family because its connected components are the circles.
+
+\begin{cor}
+The functions $P_\lambda$ on signings, including the constant, are linearly independent. Hence the vectors of the nonempty counts have full affine span in dimension $p(m)-1$.
+\end{cor}
+
+Indeed, in a nonzero relation take a type of maximal total size with nonzero coefficient and average against the top monomial of one of its families. Smaller types cannot cover these edges. At the same size equality of edge sets forces equality of types. The chosen coefficient must vanish. This argument also proves independence of the unnormalized counts on an arbitrary host when restricted to the types actually realized there.
+
+The dimension gives a lower bound for recovery by affine combinations of scalar expectations. It gives no such bound on arbitrary nonlinear encoding of a finite set. In particular the energy coefficients themselves undergo a nonlinear conversion in (6).
+
+\smh{Extra columns.} On $K_{m,n}$, $n\ge m$, take the direct sum of the square spaces over the $\binom nm$ choices of columns. Use the same matrices on each summand and normalize the vector over all $(n)_m$ injections. A fixed family of total size $d$ belongs to $\binom{n-d}{m-d}$ summands. Consequently
+\[
+ 2^\ell\frac{(m-d)!}{m!}\frac{\binom{n-d}{m-d}}{\binom nm}
+    =\frac{2^\ell}{(n)_d}                                      \tag{8}
+\]
+replaces the coefficient in (3). Equations (5)--(7) hold in the replicated algebra. Operators mixing distinct choices of columns are outside this assertion. For $K_N$ with $N\ge2m$, averaging over $2m$-subsets similarly multiplies (3) by $\binom{N-2d}{2m-2d}/\binom N{2m}$. Choosing $2m=N-1$ includes every feasible even family when $N$ is odd.
+
+\pg{8. What ordinary pair exchanges can see}{power}
+
+The simplest test is $Q=D_{(2)}=(v_m((2))I-A_2)/2$. On the bipartite host this is the sum of $(I-U_{ij})/2$ over transpositions of row slots. We give the exact finite calculation needed to decide whether the powers of this one operator span the entire algebra. No eigenvalue formula for irreducible representations is needed.
+
+Fix a base matching $M_0$. For each type $\mu$ choose $M_\mu$ of that type relative to $M_0$ and form the integer matrix
+\[
+ W_{\mu\nu}=\#\{N:\tau(M_\mu,N)=(2),\quad\tau(M_0,N)=\nu\}.
+\]
+It gives the action of $A_2$ on functions constant on each base orbit. The column $W^j e_\varnothing$ is the vector of entries of $A_2^j$ at the pairs $(M_\mu,M_0)$. Invariance implies this vector determines the matrix uniquely. The rank of the first $p(m)$ columns of this sequence is the number of distinct eigenvalues.
+
+For $K_{4,4}$ in the order $\varnothing,(2),(2,2),(3),(4)$ one obtains
+\[
+ W=
+ \begin{pmatrix}
+ 0&6&0&0&0\\
+ 1&0&1&4&0\\
+ 0&2&0&0&4\\
+ 0&3&0&0&3\\
+ 0&0&2&4&0
+ \end{pmatrix}.
+\]
+For instance, of the six transpositions applied to a given transposition, one gives the identity, one acts on the remaining two letters and four meet the original pair in one letter. Splitting and joining the other cycle types gives the remaining rows.
+
+The five eigenvalues of $W$ are $-6,-2,0,2,6$. Thus $Q$ has eigenvalues $0,2,3,4,6$ and separates the joint spaces. On $K_{4,n}$ the first four coefficients of the branch for $Q$ are equivalent to
+\[
+                      (b_4,b_6,b_8,P_{(2,2)}).
+\]
+The second coefficient already distinguishes two signings with identical first three counts in \file{exchange_pairs.pdf}. In contrast, no higher coefficient of this same branch can distinguish signings with all four entries equal.
+
+\pg{9. Where a single transposition sum loses directions}{loss}
+
+Here are the eigenvalues of $A_2$ for the next two sizes. The table is a small exact calculation over integers with modular lower bounds on rank. It concerns the linear algebra on all matchings.
+\[
+\begin{array}{ccl}
+\toprule
+ \text{host}&p(m)&\text{distinct eigenvalues of }A_2\\
+\midrule
+ K_8&5&-6,-1,2,5,12\\
+ K_{10}&7&-10,-4,0,3,6,11,20\\
+ K_{12}&11&-15,-8,-3,0,4,9,12,19,30\\
+ K_{4,4}&5&-6,-2,0,2,6\\
+ K_{5,5}&7&-10,-5,-2,0,2,5,10\\
+ K_{6,6}&11&-15,-9,-5,-3,0,3,5,9,15\\
+\bottomrule
+\end{array}
+\]
+For each row with displayed set $S$, the verification performs the integer recurrence
+\[
+ x\leftarrow e_\varnothing,\qquad x\leftarrow (W-cI)x\quad(c\in S).
+\]
+It finishes at zero. Thus the product annihilates $A_2$. In the other direction, reducing the column sequence of page 8 modulo 1009 gives rank $|S|$. A nonzero minor modulo a prime is nonzero over $\mathbb Q$, which proves equality.
+
+\smh{A remedy with one series.} At $m=6$, both algebras have dimension 11 and the pair-exchange powers have dimension 9. The same calculation for $\sum_{j=2}^m 2^{j-2}A_j$ gives full rank for both hosts at every $2\le m\le6$. Use $W^{(j)}$ defined by replacing $(2)$ by $(j)$ on page 8 and take their weighted sum before computing powers. For general $m$ use page 5. No uniform choice of base two is assumed.
+
+The loss of two linear directions rules out affine recovery from moments of $Q$ for all signings, by page 7. It does not by itself give two signings with identical spectral weights for $Q$ and different $P_\lambda$. The attainable integer vectors need not meet a given linear kernel twice.
+
+\smh{No physical efficiency claim.} The operator preparing $\psi$ is generally nonlocal. The dimension, number of derivatives, size of the coefficients and resolution needed for interpolation all matter. The theorem is an identifiability statement for an exact finite model.
+
+\pg{10. A Hamiltonian host without symmetry}{host}
+
+Take any finite simple graph $G$ of even order at least four with $H>0$ Hamiltonian circles. Build a graph $J$ on its perfect matchings by joining $M,N$ precisely when their union is a Hamiltonian circle. Discard isolated vertices. The edges of $J$ are in bijection with the tours of $G$, since each even circle has just one unordered pair of alternating matchings. Put $d_M=\deg_J(M)$ and
+\[
+ P=D^{-1/2}A(J)D^{-1/2},\qquad
+ \phi(M)=\sqrt{\frac{d_M}{2H}}\prod_{e\in M}s_e,
+ \qquad D=\operatorname{diag}(d_M).
+\]
+Then $\|\phi\|=1$. For the branch from zero of $I-|\phi\rangle\langle\phi|+gP$,
+\[
+ [g]E=\langle\phi,P\phi\rangle
+       =\frac1H\sum_{\{M,N\}\in E(J)} f(M)f(N)
+       =1-2\frac{b_H}{H},                                       \tag{9}
+\]
+where $b_H$ is the number of negative tours. The proof uses both orientations of each edge of $J$. The weight $d_M$ is essential on a nonregular host.
+
+\begin{prop}
+All tours are positive exactly when $f$ is constant on each component of $J$. All tours are negative exactly when $f$ is a proper two-colouring on every component. In particular an odd cycle in $J$ obstructs the second possibility.
+\end{prop}
+This follows term by term from (9). A prescribed two-colouring need not have the form of a product of edge signs. That extra condition is visible on the next page.
+
+\smh{Odd order.} Split a fixed vertex $v$ into twins $v',v''$, each adjacent to every old neighbour of $v$ with the old signs. Add the positive edge $v'v''$. In $J$ keep only unions using this specified edge, and remove isolated vertices again. Every original Hamiltonian circle has exactly two expansions, by assigning its two neighbours at $v$ in either order. The product is unchanged, so the ratio in (9) is unchanged. In the linear system on page 11 the two copies of each incident sign are constrained to agree and the extra edge is fixed.
+
+\pg{11. Two distinct obstructions to all-negative tours}{realization}
+
+Over $\F$ let $R$ have rows indexed by active matchings and columns by edges of $G$, with a one for membership. Let $C$ have rows indexed by edges of $J$, with a one at each endpoint. In the odd case use the induced map on the original edge variables, as on page 10. If $x_e$ is one on negative edges, the matching signs have exponent vector $Rx$ and the tour signs have exponent vector $CRx$. A duplicated tour row in odd order has no effect on rank or consistency.
+
+To make every tour negative one first needs $\mathbf1\in\operatorname{im} C$, equivalent to bipartiteness of $J$. One then needs $\mathbf1\in\operatorname{im} CR$. Given $Cy=\mathbf1$, this is equivalent to $(y+\ker C)\cap\operatorname{im} R\ne\varnothing$. The two obstructions can be different.
+
+\smh{Example.} For $K_{m,m}$ identify matchings with permutations. A tour step changes a permutation by an $m$-cycle. For even $m$ it reverses parity, so $J$ is bipartite. Yet for every $m\ge3$ a signing with all tours of the same sign must be balanced. To see this, put any three distinct rows $i,j,k$ consecutively in a cyclic order of rows. Put distinct columns $a,b$ between $i,j$ and $j,k$. Complete to a tour, and interchange just $a,b$. Their sign ratio is
+\[
+                     s_{ia}s_{ka}s_{ib}s_{kb}.
+\]
+Uniformity forces every such rectangle to be positive. Take the first row and first column as anchors. All entries then factor as a row sign times a column sign. Thus all tours are positive. In particular $K_{4,4}$ passes the two-colouring test and fails the realization test.
+
+\smh{Fixed-host probability.} Write $r=\operatorname{rank}_{\F}(CR)$. For independent fair edge signs,
+\[
+ \Pr(\text{one sign only})=2^{-r}
+                  \bigl(1+\ind_{\mathbf1\in\operatorname{im} CR}\bigr). \tag{10}
+\]
+The two right-hand sides zero and one are distinct, and every attainable target has equal probability. The criterion for both signs with probability tending to one along fixed Hamiltonian hosts is exactly $r\to\infty$. In the complete bipartite example $r=(m-1)^2$ for $m\ge3$, since the kernel just proved has dimension $2m-1$.
+
+\pg{12. Local information in the second coefficient}{bias}
+
+Choose an active matching with probability $\pi_M=d_M/(2H)$. Let $z_M$ be the fraction of its neighbours of opposite sign. The identities
+\[
+ (P\phi)(M)=(1-2z_M)\phi(M),\qquad
+ \E_\pi z_M=b_H/H
+\]
+give a direct meaning to the next coefficient in (6),
+\[
+             [g^2]E=-4\Var_\pi z_M.                              \tag{11}
+\]
+It vanishes precisely when every active matching sees the same proportion of negative tours. In this case $\phi$ is an eigenvector of $P$ and the whole local branch is linear. Both signs may still occur.
+
+Let $\gamma$ be the smallest positive eigenvalue of $I-P$, and let $\lambda_*$ be the least eigenvalue of $P$. For each component $U$ put $\pi_U=\sum_{M\in U}\pi_M$ and $\bar f_U=\sum_{M\in U}\pi_M f(M)/\pi_U$. The projection onto the eigenvalue one of $P$ has squared norm $\sum_U\pi_U\bar f_U^2$, by the weighted constant vectors on components. Consequently
+\[
+ \frac{\gamma}{2}\left(1-\sum_U\pi_U\bar f_U^2\right)
+ \ \le\ \frac{b_H}{H}\ \le\ \frac{1-\lambda_*}{2}.               \tag{12}
+\]
+The right side may be one even though no signing gives all negative tours, as on page 11.
+
+\smh{Two examples with the same first coefficient.} Put a single negative edge in $K_4$. Then $J=K_3$ and the three local proportions are $1,1/2,1/2$. The coefficients of $g$ and $g^2$ are $-1/3$ and $-2/9$. In $K_{4,4}$ put two negative signs in one row and make all other edges positive. Given any matching, the column used at that row in a uniformly chosen neighbouring matching is uniform among the other three columns. Exactly two have the opposite sign. Hence every $z_M=2/3$ and (11) vanishes. The branch is $-g/3$ while both signs occur.
+
+\smh{Connection with the question.} Formula (10) is about a specified probability space. Equations (9), (11) and (12) apply to each fixed signing, even if signs are dependent. The word \emph{most} in Conjecture 6.1 needs a choice of distribution. These distinctions prevent a conclusion for one sampling rule from being used without hypotheses for another.
+
+\pg{13. Small hosts and independent checks}{tests}
+
+The four rows below use only the original edges of the host. The column $c$ counts components after discarding isolated matchings. The final two columns test $\mathbf1\in\operatorname{im} C$ and $\mathbf1\in\operatorname{im} CR$ respectively.
+\[
+\begin{array}{lrrrrcc}
+\toprule
+\text{host}& |V(J)|&H&c&r&\text{two colours}&\text{realized}\\
+\midrule
+\text{triangular prism}&3&3&1&2&\text{no}&\text{no}\\
+K_6&15&60&1&9&\text{no}&\text{no}\\
+K_{3,3}&6&6&2&4&\text{no}&\text{no}\\
+K_{4,4}&24&72&1&9&\text{yes}&\text{no}\\
+\bottomrule
+\end{array}
+\]
+On the prism make the three edges of the upper triangle negative and the other edges positive. Every tour crosses between the triangles exactly twice and therefore uses two upper edges. All tours are positive even though the two triangles have opposite signs. This signing is neither balanced nor antibalanced. It illustrates the limitation of an exhaustive reading of the proposed exceptions. The prism example was already recorded in this project.
+
+\smh{What was actually computed.} The file \file{packing_spectrum.py} constructs the orbit matrices by listing matchings, tests the exact polynomial identities on page 9, and uses a nonzero minor modulo 1009 for each lower bound. It checks (3)--(4) by a separate enumeration of simple circles and their disjoint families at $K_8,K_{4,4},K_{5,5}$ on three signings each. On the two size-four spaces it obtains the first four energy coefficients from the eigenvector recurrence and then inverts them. To spell out that independent calculation, with $u_0=\psi$, $\langle\psi,u_j\rangle=0$ for $j>0$, it uses
+\[
+ E_j=\langle\psi,Q u_{j-1}\rangle,\qquad
+ u_j=-Q u_{j-1}+\sum_{i=1}^{j} E_i u_{j-i}.
+\]
+These formulas follow by projecting the eigenvalue equation on the vacuum and its complement. The code compares the recovered family counts to the enumerated values. It also checks the table above, including all signings on the first three hosts, and checks the separate characteristic-polynomial identity in the companion note on 33 graphs.
+
+\pg{14. Relation to the literature and the project}{refs}
+
+\smh{Established structure.} The orbital basis for matchings and its simultaneous diagonalization are classical. In the bipartite case this is the centre of the symmetric group algebra acting on permutations. For the complete graph it is the perfect matching association scheme. The proofs here use orbit counts and finite-dimensional linear algebra. Formula (4) replaces the orbital basis by products of contrasts on disjoint circles. Formula (5) allows a perturbation built from single moves, and (6)--(8) give the recovery calculation.
+
+\reference{https://doi.org/10.5802/alco.104}{M. K. Srinivasan, The perfect matching association scheme, Algebraic Combinatorics 3 (2020).}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6, Question and Conjecture 6.1.}
+\reference{https://arxiv.org/abs/2010.07405}{N. Dafni, Y. Filmus, N. Lifshitz, N. Lindzey and M. Vinyals, Complexity Measures on the Symmetric Group and Beyond.}
+
+\smh{Within this project.} The rank calculation for a fixed host is also in the work linked from \file{README.md}. Here it is factored through matching signs to distinguish colouring from realizability. The spectral test of pages 5--7 differs from the register construction in \file{rect_orders.pdf}. The register uses the order of the first new contribution to isolate a prescribed number of disjoint squares. The present perturbation uses the full list of moments of a separating invariant matrix to handle all lengths. The companion \file{exchange_pairs.pdf} gives a four-row arithmetic application.
+
+\smh{Reproduction.} Run \file{python -B packing_spectrum.py} with \file{rect_orders.py} and \file{odd_identity.py} in the same directory. The stored output is \file{packing_spectrum.txt}. Labels \file{K m} and \file{B m} mean $K_{2m}$ and $K_{m,m}$ respectively. Python 3.10 or later with assertions enabled suffices.
+
+\smh{Credit and limitations.} Yuta Shibahara proposed the Kronecker-delta and standard-basis arguments in the dimension problem, the connection with arithmetic and quantum perturbation theory, and application to Conjecture 6.1. The specific matching models, derivations, programs and exposition here were developed with AI assistance. See \file{../ORIGINS.md}. No physical implementation, independent peer review, Lean verification or priority claim is implied.
+\end{document}

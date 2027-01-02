@@ -1,0 +1,287 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=186mm,paperheight=254mm,top=21mm,bottom=20mm,left=17mm,right=17mm,headheight=16pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,colorlinks=true]{hyperref}
+% Use local Japanese OTFs from https://github.com/notofonts/noto-cjk
+% when supplied alongside this file, or the installed families.
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{
+  \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf]
+  \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf]
+}{
+  \setmainfont{Noto Serif CJK JP}
+  \setsansfont{Noto Sans CJK JP}
+}
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 0.9pt
+\definecolor{ink}{HTML}{152D43}
+\definecolor{teal}{HTML}{006F72}
+\definecolor{rust}{HTML}{B24720}
+\definecolor{dim}{HTML}{445F73}
+\definecolor{pale}{HTML}{EBF5F4}
+\definecolor{grid}{HTML}{C5D4DC}
+\hypersetup{pdftitle={左右の楕円曲線と反復括弧の非消滅},urlcolor=teal,linkcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\linespread{1.18}
+\renewcommand{\arraystretch}{1.18}\raggedbottom
+\newcommand\partnamex{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{teal}{算術繊維長方形理論}\quad 第III部}
+\fancyhead[R]{\small\sffamily\textcolor{dim}{\partnamex}}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}図解ゼミ\quad / \quad 左右の楕円曲線と非消滅}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\pg}[2]{\clearpage\renewcommand\partnamex{#1}\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{ink}\fontsize{17}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}\large #1\par}\nopagebreak}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{\sffamily #1}}\endgroup\par}
+\newcounter{figx}
+\newcommand{\capx}[1]{\par\refstepcounter{figx}\begingroup\small\sffamily\textcolor{teal}{\bfseries 図\thefigx}\quad\textcolor{dim}{#1}\par\endgroup}
+\newenvironment{drawx}{\par\smallskip\begingroup\centering\begin{tikzpicture}[>=Stealth,font=\small]}{\end{tikzpicture}\par\endgroup}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/eleventh/#1}{#2}}
+\begin{document}\color{ink}
+\thispagestyle{empty}
+{\small\sffamily\bfseries\color{teal}算術繊維長方形理論　／　第III部　証明ゼミ\hfill 2026.12.31}
+\par\vspace{2mm}
+{\fontsize{20}{27}\selectfont\bfseries 左右の楕円曲線と反復括弧の非消滅\par}
+{\sffamily\large 三次の差 $-6912$ をほどき、一般の $L_r$ へ進む}
+\par\vspace{2mm}
+{\small 柴原勇太（corcondor）原案・着想　／　柴原勇太と AI の共同研究　／　未査読}\par
+{\footnotesize 柴原勇太が三次の差の解明と、左右の曲線による $L_4,L_5$ と一般の $L_r$ の表示を提案した。\par}
+\par\vspace{2mm}
+\key{元の格子で、左の曲線の $j$ 不変量を使うと三次の係数がずれる。
+左右の平均を取り、中央の長さを戻すと、ずれの全量が説明できる。
+\[
+ \underbrace{6912}_{\text{左右の平均}}-\underbrace{13824}_{\text{長さの復元}}=-6912 .
+\]}
+\sub{四つの根を、重なる二つの組に分ける}
+$A_j+xA_j(4-A_j)=j,\ A_j(0)=j$ とする。三点 $A_i,A_j,A_k$ に対し、曲線
+$Y^2=(X-A_i)(X-A_j)(X-A_k)$ に無限遠点を加える。
+\begin{drawx}
+\draw[very thick,grid] (0,1.35)--(13,1.35);
+\draw[teal,very thick] (.65,1.71)--(.65,2.05)--(7.7,2.05)--(7.7,1.71);
+\node[teal,above] at (4.175,2.08) {左の曲線 $E_L$};
+\draw[rust,very thick] (3.6,.66)--(3.6,.26)--(12.35,.26)--(12.35,.66);
+\node[rust,below] at (7.975,.24) {右の曲線 $E_R$};
+\draw[very thick,ink] (3.6,1.35)--(7.7,1.35);
+\node[above] at (5.65,1.37) {$B$};
+\foreach \x/\j in {.65/0,3.6/1,7.7/2,12.35/3}{
+ \fill[ink] (\x,1.35) circle(2.4pt);
+ \node[below] at (\x,1.28) {$A_{\j}$};}
+\end{drawx}
+\capx{両方の三点に共通する間隔は $B=A_2-A_1$。図の間隔は模式的に広げた。}
+\sub{比だけで決まる量と、八次の量}
+三点の二つの間隔を $u,v$ と書く。$j$ は共通の拡大縮小で変化しない。
+\[
+ d=\frac{v-u}{v+u},\qquad J(d)=64\frac{(3+d^2)^3}{(1-d^2)^2}
+ =1728+5184d^2+O(d^4).
+\]
+一方で深さ三の削除多項式 $F_3$ は、すべての間隔を $B$ 倍すると $B^8$ 倍になる。等間隔では $d=0$、曲線は複素数上で $Y^2=X^3-X$ と同型である。
+\sub{今回の到達点}
+各 $r$ の先頭係数は、レベル 2 の正則モジュラー形式のテイラー展開から取り出せる。別に、11 進解析から非零の添字の自然密度が 1 と分かった。全添字での非消滅は未解決である。
+
+\pg{01　対称性と尺度}{三次の補正はどこから来るか}
+\sub{格子の中央を原点に移す}
+$f(y)=(1-\sqrt{1-4y})/2$ は $y=z-z^2$ の原点での逆関数である。
+$\rho^2=1+2x+16x^2,\ \rho(0)=1$ と置くと、平方完成により
+\[
+ t=x/\rho^2=x-2x^2+O(x^3),\quad
+ A_j-A_{3/2}=\rho^{-1} f((j-3/2)t)/t.
+\]
+中央に移した格子では $t\mapsto-t$ が順序の反転と全体の符号反転を起こす。深さ三では両方の符号が正なので、$\rho^8F_3$ は $t$ の偶関数である。先頭係数は次頁の式から得られる。
+\[
+ F_3=\rho^{-8}(1728t^2+O(t^4))
+     =1728x^2-20736x^3+O(x^4).
+\]
+同じ格子で $d_L=t-2t^2+7t^3+\cdots$、$d_R=t+2t^2+7t^3+\cdots$。
+したがって $x$ に戻すと、$d_L=x-4x^2+\cdots,\ d_R=x+O(x^3)$。
+\sub{左右の平均と中央の長さを順番に入れる}
+$\bar J=(J_L+J_R)/2$ とする。$B=1-x+O(x^2)$ なので $B^8=1-8x+O(x^2)$ である。
+\begin{drawx}
+\foreach \y/\xa/\num/\lab/\c in {2.4/6.5/{-13824}/{(J_L-1728)/3}/teal,1.4/9.3/{-6912}/{(\bar J-1728)/3}/teal,.4/3.7/{-20736}/{B^8(\bar J-1728)/3}/rust}{
+ \draw[\c,line width=3.9pt] (\xa,\y)--(12.1,\y);
+ \node[anchor=east,text=\c] at (\xa-.1,\y) {$\num$};
+ \node[anchor=west] at (12.23,\y) {$\lab$};}
+\draw[ink] (12.1,0)--(12.1,2.8);
+\node[above] at (12.1,2.8) {$0$};
+\end{drawx}
+\capx{$x^3$ の係数を比較した。左から平均へは $+6912$、平均から尺度復元へは $-13824$。最終行が $F_3$ と一致する。}
+\sub{四次での反証}
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+ & $x^2$ & $x^3$ & $x^4$\\\midrule
+$F_3$ &1728&$-20736$&40448\\
+$B^8(\bar J-1728)/3$&1728&$-20736$&20352\\
+差&0&0&\textcolor{rust}{20096}\\\bottomrule
+\end{tabular}
+\end{center}
+三次で成立した補正式をそのまま全次数の恒等式にはできない。四次で $20096$ が残る。\src{modular.md}{展開の証明} と \src{jets.py}{有理数での検算} を参照。
+
+\pg{02　差分と微分}{深さ四で消え、深さ五で戻る微分項}
+\sub{元の係数を定義する}
+元の反復括弧 $G_r=\operatorname{ad}_{\sigma_3}^{r-1}\sigma_5$ に対応する整数を $L_r$ と書く。$\Phi_1(v_0,v_1)=(v_1-v_0)^4$ で始め、添字を巡回させて
+\[
+ \Phi_r(v)=\sum_{i=0}^r
+  \big((v_i-v_{i-1})^2-(v_{i+1}-v_i)^2\big)\,\Phi_{r-1}(v\setminus v_i).
+\]
+ここで $v\setminus v_i$ は一つだけ点を取り除いた列である。$A_j+xA_j(r+1-A_j)=j$ とし、$A_j(0)=j$ の枝を取る。
+\[
+ F_r(x)=\Phi_r(A_0,\ldots,A_r),\qquad L_r=[x^{r-1}]F_r.
+\]
+\sub{一般の関数で、何が消えるかを調べる}
+解析関数 $f$ を一旦任意に取り、$f'(z)\ne0$ の点で
+\[
+ v_j=\frac{f(z+jh)-f(z)}{hf'(z)},\qquad Q(z)=\frac{f''(z)}{f'(z)}
+\]
+と置く。長さ $i,l$ の区間を異なる順に合成すると、差の先頭項は
+\[
+ a(z)b(z+ih)-b(z)a(z+lh)=h(iab'-la'b)+O(h^2).
+\]
+両区間の次数が $i-1,l-1$ なら、差でさらに一つ増えて $i+l-1$ になる。この帰納法で $\Phi_r(v)=h^{r-1}\mathcal P_r+O(h^r)$ を得る。
+\key{区間の漸化式を微分多項式として計算すると
+\[
+\begin{aligned}
+ \mathcal P_2&=-18Q,\qquad\mathcal P_3=48(5Q^2+2Q'),\\
+ \mathcal P_4&=18000Q^3,\\
+ \mathcal P_5&=10368\big(174Q^4+42Q^2Q'-22QQ''+33(Q')^2\big).
+\end{aligned}
+\]
+深さ四では $Q''$ と $QQ'$ の係数がともにゼロになる。}
+\sub{元の格子に特殊化する}
+前頁の逆関数に戻すと $Q=2/(1-4z)$。原点では $(Q,Q',Q'')=(2,8,64)$ となる。格子の共通倍率は原点で 1、変数の置換は $h=x+O(x^2)$ なので、先頭係数は同じである。
+\[
+ (L_2,L_3,L_4,L_5)=(-36,1728,144000,35500032).
+\]
+\src{modular.md}{区間の合成式と帰納法の詳細}　／　\src{jets.txt}{深さ 18 までの整数計算}
+
+\pg{03　二つの曲線の役割}{左右の動きから先頭係数を復元する}
+四点を中心 $z$ から $(-3,-1,1,3)h/2$ だけ離れた点に置き、$f$ で写す。左右それぞれの三点から $d_L,d_R$ を取る。元の深さ三では前々頁の変数 $t$ がこの $h$ に当たる。
+\begin{drawx}
+\draw[grid,thick] (0,1.42)--(12.8,1.42);
+\foreach \x/\t in {.8/{-3h/2},4.5/{-h/2},8.2/{h/2},11.9/{3h/2}}{
+\fill[ink] (\x,1.42) circle(2.1pt);
+\node[below] at (\x,1.34) {$\t$};}
+\draw[dashed,dim] (6.35,0.6)--(6.35,2.7);
+\draw[->,teal,thick] (6.2,2.2)--(1,2.2) node[midway,above] {$d_L(h)=-d_R(-h)$};
+\draw[->,rust,thick] (6.5,2.2)--(11.7,2.2) node[midway,above] {$d_R(h)$};
+\end{drawx}
+\capx{横軸は $f$ で写す前の座標。左右の平均は奇数次、半差は偶数次だけを取り出す。}
+\[
+ \frac{d_R+d_L}{2}=ah+ch^3+O(h^5),\quad
+ \frac{d_R-d_L}{2}=bh^2+O(h^4).
+\]
+テイラー展開で二階差分を一階差分で割ると
+\[
+ a=Q/2,\quad b=Q'/4,\quad c=(5Q''+2QQ'-2Q^3)/48.
+\]
+\key{一般の関数で、先頭係数 $\ell_r=\mathcal P_r$ は
+\[
+ \ell_4=144000a^3,\quad
+ \ell_5=\frac{165888}{5}(826a^4+254a^2b-132ac+165b^2).
+\]
+元の格子は $(a,b,c)=(1,2,7)$。$j$ だけでは失われる符号を、三点の順序が指定する。}
+\sub{一般の $r$ では何次まで必要か}
+$d_R$ の $h^m$ の係数には $f^{(m+1)}(z)/((m+1)!\,f'(z))$ が係数 $(3^{m+1}-2+(-1)^{m+1})/2^{m+2}$ で入る。これは $m\ge1$ で正なので、低い次数から順に逆算できる。
+\[
+ \boxed{[Q\,Q^{(r-3)}]\mathcal P_r=
+ -\frac{6(3r-4)}r(r+1)!(r-1)!\qquad(r\ge5)}
+\]
+$Q^{(r-2)}$ は消える。上式から、一般の $Q\ne0$ の場合は $h^{r-2}$ までが必要十分と分かる。特殊化した後の相殺の有無は別途調べる必要がある。\src{order.md}{全次数の証明}
+
+\pg{04　モジュラー形式}{レベル 2 の正則形式を作る}
+\sub{三点の順序を保ったまま、間隔を復元する}
+$\theta_j=\theta_j(0,e^{\pi\mathrm i\tau})$ と書く。$U=\theta_2^4,\ V=\theta_4^4,\ C=\theta_3^4=U+V$ はいずれも $\Gamma(2)$ 上の重さ 2 の正則モジュラー形式である。
+\[
+ \lambda=\frac{u}{u+v}=\frac UC,\qquad d=\frac{V-U}{C},\qquad
+ \frac vu=\frac VU.
+\]
+三点を一つずつずらしながら並べる。深さ四で四つの間隔を共通の倍率を除いて復元するには、三組の比があればよい。
+\begin{drawx}
+\foreach \x/\t in {1/{U_1U_2U_3},4.5/{V_1U_2U_3},8/{V_1V_2U_3},11.5/{V_1V_2V_3}}{
+\node[draw=grid,fill=pale,rounded corners=2pt,minimum height=8mm,minimum width=24mm] at (\x,1) {$\t$};}
+\foreach \x/\i in {2.75/1,6.25/2,9.75/3}{
+\draw[->,teal,thick] (\x-.5,1)--(\x+.5,1);
+\node[above,teal] at (\x,1.42) {$\times V_{\i}/U_{\i}$};}
+\end{drawx}
+\capx{全ての間隔の各変数に対する重さをそろえた。これらの累積和に $\Phi_4$ を作用させると、各変数の重さが 20 の正則形式になる。}
+\sub{左右の二変数だけに制限する}
+二次格子で $T(d)=d(1-d^2)/(1+d^2)^2$ と置く。格子 $f(jh)/h$ のラベル $i$ を中央とする三点では $T(d_i)=h/(1-4ih)$。この式から
+\[
+ P_b(s)=T^{-1}\!\left(\frac{T(s)}{1-4bT(s)}\right)\bmod s^r
+\]
+を作る。$P_b(d_i)=d_{i+b}+O(h^r)$ である。$d_1,d_2$ を残し、ほかの $d_i$ を両側からの予測の平均で置き換える。間隔の積を作って分母を払えば、二変数の正則形式 $\mathcal B_r$ が得られる。
+\key{$N=(2r+2)(r-2)^2$ とすると、各変数の重さが $2N$ の形式で
+\[
+ L_r=C(\mathrm i)^{-2N}[h^{r-1}]\,\mathcal B_r(\tau_L(h),\tau_R(h)).
+\]
+構成の入力は格子と削除則であり、答えの $L_r$ は使わない。}
+\sub{なぜ一つのフーリエ展開にはできないか}
+$2^{r-1}\mid L_r$ で、$r\equiv1\pmod5$ なら $L_r\ne0$。よって $\sum L_r q^r$ の収束半径は高々 $1/2$。正則形式の標準的なフーリエ展開なら $|q|<1$ で収束する。今回の表示は深さごとに作った形式の、虚数乗法点での展開を使う。\src{modular.md}{構成と証明}
+
+\pg{05　無限に多い添字の扱い}{11 進解析で例外の個数を抑える}
+正の整数 $m$ で $L_m=0$ となるものを $X$ まで数え、その個数を $Z(X)$ とする。$\nu$ は素因数 11 が現れる回数を表す。ここからは元の格子での整数を扱う。
+\sub{一つ目の係数差が消える層を、二つ目で判定}
+元の反復括弧から生じる形式的べき級数
+\[
+ W=x+W^2W'-2xW(WW')',\qquad W(0)=0
+\]
+を用いる。$K=W^3/x^2$、$D=x\,d/dx$、$s=\nu(2m^2(m+1))$ と置く。$s>0$ では $t=m\bmod 11$ は $0$ か $-1$。法 11 で
+\[
+ H_t=K-2K(D+t)(D+2t+1)H_t,\qquad
+ v_t(a)=\big([x^{11^a}]H_t,[x^{2\cdot11^a}]H_t\big).
+\]
+$K$ の定数項がゼロなので、係数は低次から順に決まる。$s$ から $s+1$ に進むとき、第一成分の差がゼロとなる場合をすべて列挙すると次の表になる。
+\begin{center}
+\begin{tabular}{crr}\toprule
+$t$ & $s$ の条件 & 第二成分の差（法 11）\\\midrule
+$0$ & $5\bmod 10$ & 1\\
+$0$ & $0\bmod 10$ & 10\\
+$-1$ & $16\bmod 20$ & 8\\\bottomrule
+\end{tabular}
+\end{center}
+$11\mid m$ のとき $s$ は偶数なので一行目は実際には使わない。証明では $x^{501996}$ までの厳密計算と終結式の次数上界を使い、代数方程式を確定した。さらに Cartier 作用素を反復した多項式が 10 段後・20 段後に元に戻ることを検証した。$s=0$ は別の有限表で判定できる。
+\sub{零点数を数える}
+最初に差が出る成分を $k=1,2$ とすると、刻み $k\,11^{s+1}$ で補間できる。各層を解析関数の零点計数に移して、深い層だけを倍数の個数で抑える。
+\[
+ Z(X)\ll (H+1)11^{3H}+X/11^H+1 .
+\]
+\key{$11^H$ を $(X/\log(2X))^{1/4}$ と同程度に選ぶと
+\[
+ \boxed{Z(X)=O\big(X^{3/4}(\log(2X))^{1/4}\big).}
+\]
+従って非零の添字の自然密度は 1 である。}
+\src{all11.md}{周期の証明}　／　\src{layers.md}{11 進補間と零点数の証明}　／　\src{exception.md}{残る 9 剰余類の解析}
+
+\pg{06　証明と検算}{どこまで非消滅を確定できたか}
+\sub{有限範囲では一つの例外も許さない}
+450 個の素数の積を $Q_0$、$R=\gcd(Q_0,m(m+1))$ とする。各素数について $0,-1$ 以外の候補を持ち上げ、合計 445 本の候補に 1401 個の合同条件を課す。これを同時に満たす 14 次の整数多項式 $D_0$ を一つ作った。
+\[
+ L_m=0\quad\Longrightarrow\quad Q_0^{20}\mid R^{20}D_0(m).
+\]
+一方、$D_0(m)$ は全ての整数で奇数である。$T=10^{581}$ として、係数を $c_i$ と書くと、$1\le m\le T$ なら
+\[
+ 0<|R^{20}D_0(m)|\le (T(T+1))^{20}\sum_{i=0}^{14}|c_i|T^i
+ <Q_0^{20}/10^{18}.
+\]
+両条件は両立しない。これは全ての $m$ を一つずつ走査せずに、範囲全体を扱う整数の証明である。
+\key{元の反復括弧で $1\le m\le10^{581}$ なら $L_m\ne0$。また、開始位置をどれだけ大きくしても長さ $10^{585}$ の区間に零点は高々 10 個である。}
+\sub{複素数による独立の照合}
+楕円積分から周期比を求め、テータ定数から各間隔を再構成した。半径 $1/(16r)$ の円周上の 96 点で積分を近似し、整数漸化式と比較した。十進 95 桁での計算結果を示す。
+\begin{center}
+\begin{tabular}{crr}\toprule
+深さ & 整数漸化式の $L_r$ & 観測した相対誤差\\\midrule
+3 & 1728 & $7.73\times10^{-62}$\\
+4 & 144000 & $1.91\times10^{-61}$\\
+5 & 35500032 & $3.27\times10^{-61}$\\
+6 & 4090576896 & $1.88\times10^{-60}$\\
+7 & $-37650421776384$ & $1.87\times10^{-61}$\\
+8 & $-187894830012825600$ & $4.09\times10^{-62}$\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{残る問い}
+零点の密度がゼロでも、非常にまれな例外は残り得る。特に $11$ の高いべきが $m$ または $m+1$ を割る層を、一様に排除する課題が残る。上表の誤差は数値の比較結果である。物理系での測定値は含まない。
+
+\src{sieve.md}{有限範囲の証明}　／　\src{theta.py}{複素数計算}　／　\src{README.md}{根拠資料と再現手順}
+\end{document}

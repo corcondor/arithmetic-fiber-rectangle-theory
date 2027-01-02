@@ -1,0 +1,443 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Mixed differences and perfect matchings}
+\newcommand{\longtitle}{How many disjoint rectangles can a phase detect?}
+\hypersetup{pdftitle={Mixed differences and perfect matchings},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ext}{\partial}
+\newcommand{\indep}{\alpha_{\rm ind}}
+\newcommand{\ok}{\mathcal P}
+\newcommand{\event}{\mathcal H}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\dd}{\bar d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widehat u}
+\newcommand{\af}{\alpha}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cyc}{\mathcal C}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\vol}{a}
+\newcommand{\sg}{\sigma}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\intro{A matching pairs up labels. On four labels one can replace two pairs by two others. We show that simultaneous differences for disjoint replacements detect polynomial degree up to the exact size allowed by the labels. In a finite quantum model they also control the first nonzero energy difference and an exact absence of higher layers.}
+
+\hd{1. Two spaces and one local question}
+Take either $K_{2m}$ or $K_{m,m}$, $m\ge2$, and write $\M$ for its perfect matchings. There are $a_m=(2m-1)!!$ or $m!$ respectively, with $a_0=1$. Every undirected simple four-cycle $C$ is the union of its two alternating pairs of edges $X_C,Y_C$. There are three such circles on four specified labels in the first graph, one on two rows and two columns in the second.
+
+Let $s_e$ be complex edge weights of modulus one. On a matching $M$ put
+\[
+   f_s(M)=\prod_{e\in M}s_e,\qquad
+   w_C=\left|\prod_{e\in X_C}s_e-\prod_{e\in Y_C}s_e\right|^2.
+\]
+Write $p$ for the maximum size of a vertex-disjoint family with every $w_C>0$. With real signs this means negative four-circles and every nonzero $w_C$ equals 4. Let $\deg f$ be the minimum degree of a complex polynomial in the edge indicators on $\M$ representing $f$.
+\begin{theorem}\label{degree}
+In both spaces,
+\[
+                     p=\min(\deg f_s,\lfloor m/2\rfloor).
+\]
+More generally, for $1\le r\le\lfloor m/2\rfloor$, a function on $\M$ has degree less than $r$ precisely when all its mixed differences on $r$ disjoint four-circles vanish.
+\end{theorem}
+
+The degree assertion is independent of any physical interpretation. Pages \pageref{model}--\pageref{forbidden} give an energy test. Pages \pageref{arith}--\pageref{fiber} relate it to arithmetic and to cut purity.
+
+\pg{2. The alternating differences}{difference}
+Let $\FF_d$ be the span of indicators of containing a prescribed partial matching of at most $d$ edges. This is the space of polynomials of degree at most $d$, since repeated indicators collapse and a product on incompatible edges vanishes.
+
+For a vertex-disjoint set $T$ of $r$ four-circles and a fixed matching $L$ of the remaining vertices, define the vector
+\[
+  d_{T,L}=\sum_{b\in\{0,1\}^{T}}(-1)^{\sum b_C}
+             \ket{L\cup\bigcup_{C\in T}X_C(b_C)},\qquad
+       X_C(0)=X_C,\quad X_C(1)=Y_C .
+\]
+All such completions exist in our two spaces. The inner product uses the counting measure. Reversing one convention changes the overall sign of the vector. Its inner product with any function is the mixed difference, up to that convention. Write $\D_r$ for their span.
+
+\[
+                   \D_r\ \subseteq\ \FF_{r-1}^{\perp}.             \tag{1}
+\]
+Indeed, a monomial which is ever nonzero on this cube can involve at most one coordinate per prescribed edge. If its degree is less than $r$, one unused coordinate cancels.
+
+\smh{For products.} The factorization is exact,
+\[
+   \ip{d_{T,L}}{f_s}
+      =f_s(L)\prod_{C\in T}
+        \left(\prod_{e\in X_C}s_e-\prod_{e\in Y_C}s_e\right).
+\]
+In particular a nonzero difference exists precisely when $p\ge r$. This proves Theorem \ref{degree} once (1) is an equality. The next four pages prove equality using elementary orbit counting, column alternation and a determinant identity.
+
+For intuition, in the bipartite case the labels on the two sides form two lists. A matching is a permutation. A single change swaps the two partners of two rows. For the complete graph one uses either of the two alternative pairings, so each pair of choices defines one four-circle.
+
+\pg{3. An elementary orthogonal decomposition}{decomposition}
+Relabel by the full symmetric group in the complete case and independently on the two sides in the bipartite case. A matrix on $\M$ commutes with every relabeling precisely when its entries are constant on orbits of ordered pairs $(M,N)$. Such an orbit is specified by a partition of $m$, using a part 1 per common edge and a part $d$ for each alternating cycle of length $2d$. This is sufficient because each component can be relabeled separately, preserving the roles of the two matchings and, where applicable, of the two sides. Every partition occurs.
+
+Consequently the space of invariant matrices has dimension $p(m)$, the number of partitions. This notation is separate from the packing number $p$. If we construct $p(m)$ nonzero mutually orthogonal invariant subspaces, they exhaust the space and every invariant subspace is a sum of some of them. Indeed their orthogonal projectors already form a basis of the invariant matrices. Every further invariant projector is a linear combination with coefficients zero or one.
+
+\smh{One vector per partition.} For $\lambda\vdash m$, make a left-justified array with row lengths given by the partition. In the complete case double each row length to $2\lambda_i$ and fill with the $2m$ vertex labels. In the bipartite case take two copies of shape $\lambda$, one for each side. Let $u$ be the indicator of matchings entirely within corresponding rows. This means internal pairs within a row in the first case and pairs between the two copies of that row in the second.
+
+Let $C$ be the group permuting labels separately in each column of each array, and put
+\[
+                 A=\sum_{\gamma\in C}\sgn(\gamma)\gamma,\qquad
+                 v=A u .
+\]
+Signs of column permutations multiply. The operator $A$ is self-adjoint and $A^2=|C|A$. Write $V_\lambda$ for the span of relabelings of $v$. The array determines a convenient vector in this space.
+
+\pg{4. Orthogonality and the degree of a component}{components}
+Pair adjacent columns $(1,2),(3,4),\ldots$ in the doubled diagram, or equally numbered columns of the two arrays in the bipartite case. Let $M_0$ join corresponding cells across each column pair, within rows. In $v(M_0)$, a column permutation contributes only when it acts identically on the two columns in every pair. Each such sign is positive. Hence $v(M_0)>0$.
+
+\smh{Orthogonality.} Consider two shapes $\lambda,\mu$. If a row of the $\mu$ array meets a column of the $\lambda$ array in two labels, their transposition fixes the row indicator and negates the column alternation of the second type. The inner product of that row indicator with $v_\lambda$ vanishes. For a nonzero product, the first $j$ rows of $\mu$ could therefore place at most $j$ entries in each column of $\lambda$, giving
+\[
+                      \sum_{i\le j}\mu_i\le\sum_{i\le j}\lambda_i
+                          \quad\text{for all }j .
+\]
+For the doubled array both counts have a common factor two. For the two arrays it suffices to count one side. The test applies to every relabeling. Thus a nonzero inner product between $V_\lambda$ and $V_\mu$ requires these inequalities and the reverse ones by symmetry. Equality of shapes follows. The argument on page 3 now applies.
+
+\smh{Degree.} Put $b=m-\lambda_1$. The event defining $u$ is a disjoint sum of requirements fixing all pairs below the first row. The remaining labels are then forced to stay in the first row. Thus $V_\lambda\subseteq\FF_b$. Conversely a monomial fixing fewer than $b$ edges leaves two unused labels in some column. In the doubled diagram it marks fewer than $2b$ of $2m$ labels in $2\lambda_1$ columns. In one array of the bipartite case it marks fewer than $b$ of $m$ labels in $\lambda_1$ columns. Exchanging two unused labels negates $v$ and fixes the monomial. It follows that
+\[
+                   \FF_d=\bigoplus_{m-\lambda_1\le d} V_\lambda .
+\]
+
+\pg{5. Reducing a product of determinants}{detlemma}
+Use formal variables $x_{ij}$ for edges between disjoint sets of row and column labels. A monomial containing every label once represents a matching basis vector. We need the following elementary straightening step, in characteristic zero.
+
+\begin{lemma}\label{det}
+Consider a product of determinants, each on its own disjoint labels, with sum of sizes $m$ and with at most $m-r$ factors. If $2r\le m$, it is a linear combination of products of $r$ determinants of size two and $m-2r$ single entries on those labels.
+\end{lemma}
+\begin{proof}
+First expand determinants by a row until there are exactly $m-r$ factors, counting entries as factors of size one. To finish it suffices to replace a factor of size $a\ge3$ times one entry by terms of sizes $a-1$ and 2. Such a pair exists while any factor has size at least three, since the average size is at most two.
+
+Write the product to be replaced as $D x_{ij}$, $D=\det X_{R,S}$, with $i,j$ fresh. Work modulo the span of products of sizes $a-1,2$ on the same labels. Expanding at any row $u\in R$ gives
+\[
+   D x_{ij}=\sum_{v\in S}D_{uv}\,x_{uv}x_{ij}
+             \equiv\sum_{v\in S}D_{uv}\,x_{uj}x_{iv},
+\]
+where $D_{uv}$ are the signed cofactors. This last expression is the image of the product by the transposition $(i\,u)$. The omitted differences are products of a cofactor with a two-by-two determinant. The span we quotient by is invariant under row permutations. The transpositions $(i\,u)$ generate every permutation of the row labels, hence the original class is invariant under a swap of two rows of $D$. The same swap negates it. Its class is zero, as required.
+\end{proof}
+The disjoint labels are essential to the matching interpretation. Every term used above keeps exactly the same labels, with no repetitions.
+
+\pg{6. The span of the mixed differences}{span}
+\begin{proof}[Completion of Theorem \ref{degree}]
+Fix a shape with $b=m-\lambda_1\ge r$. Use the vector
+\[
+                        w=A\ket{M_0}.
+\]
+On each pair of columns of height $a$, the two column permutations produce a relative permutation. Its sign is the product of the two signs and each relative permutation occurs $a!$ times. Thus $w$ is, up to the positive product of these factorials, the product of determinants pairing the two columns. Monomials here denote matching vectors as on page 5.
+
+There are $\lambda_1\le m-r$ factors of total size $m$. By Lemma \ref{det}, $w$ belongs to $\D_r$, since each two-by-two determinant is a difference of two pairings on four labels and the single entries fix the remaining matching. Moreover
+\[
+                     \ip wv=|C|\,v(M_0)>0
+\]
+by $A^2=|C|A$. Thus the invariant subspace $\D_r$ has a nonzero component in $V_\lambda$. By the projector argument of page 3 it contains that entire space.
+
+Every shape with $b\ge r$ has now been accounted for. The other shapes are excluded by (1). Hence $\D_r=\FF_{r-1}^{\perp}$, and the factorization on page 2 proves the packing formula for $f_s$.
+\end{proof}
+
+\smh{Dimensions seen in finite checks.} For $K_8$, the span of the constant and edge indicators has dimension 21 and its orthogonal complement generated by double changes has dimension 84, out of 105. For $K_{4,4}$ the corresponding dimensions are 10 and 14, out of 24. These are also certified by reduction modulo 1009 in \file{rect_orders.py}. Since the two families are orthogonal over the integers and their modular ranks add to the full size, both lower bounds on rational rank are equalities.
+
+The column alternation in this proof is a way of realizing the standard decomposition for these two permutation actions. It avoids a dimension formula for individual irreducible representations.
+
+\pg{7. What the truncation loses}{limit}
+The truncation in Theorem \ref{degree} is necessary. On $K_6$ take just two disjoint negative edges. There is a negative four-circle and only one can fit at a time. The matching sign has degree two by expansion and the following certificate for the lower bound.
+
+Label the two edges $(1,1')$ and $(2,2')$ relative to a choice of two triples. Restrict to the six matchings across this cut. Summing with permutation signs annihilates constants and every single edge indicator. For the chosen signing this sum is the determinant
+\[
+                        \det\begin{pmatrix}
+                           -1&1&1\\1&-1&1\\1&1&1
+                         \end{pmatrix}=4 .
+\]
+The restriction is therefore not linear.
+
+On $K_{4,4}$ put minus signs at the first two or the first three diagonal positions. Both examples admit two disjoint negative rectangles, using diagonal positions 1 and 2 together with distinct spare rows and columns. For the three-position case use the rectangles with row and column sets $(\{1,3\},\{1,4\})$ and $(\{2,4\},\{2,3\})$. The two-position function has degree two. The three-position determinant is $-8$, which proves degree three by the same alternating test, since two prescribed edges leave two columns free.
+
+\smh{An upper bound from a representative.} For real signs let $\tau$ be the minimum matching number of the negative edge set under switching and, in the complete case, possible global negation. Such changes multiply $f_s$ by a constant. In any representative
+\[
+           f_s(M)=\prod_{e\text{ negative}}(1-2\ind_{\{e\in M\}}).
+\]
+Terms supported on incompatible edges vanish, so $p\le\deg f_s\le\tau$. On the next page all three numbers become equal in a sparse range.
+
+\pg{8. A sparse range with no loss}{sparse}
+\begin{prop}\label{sparse}
+For $K_n$ of even order, if $n\ge8d+4$ and $d\ge0$ is integral, the conditions $p\le d$, $\deg f_s\le d$ and $\tau\le d$ are equivalent for signs. If $n\ge8p+4$, then $p=\deg f_s=\tau$.
+\end{prop}
+\begin{proof}
+It remains to show $p\le d\Rightarrow\tau\le d$. Put $t=d+1$. Remove the $4p$ vertices of a maximum packing. The remaining set $R$ has at least $4t$ vertices and contains no negative four-circle. Its triangle signs are constant since triangles sharing an edge have positive product, and triples are connected by such changes. Switch and if necessary negate so that $R$ is all positive. Switch each vertex outside $R$ so at least half its edges into $R$ are positive.
+
+Suppose there is a matching of $t$ negative edges. It uses $s\le t$ vertices of $R$. Give each of its $2t-s$ outside endpoints a distinct fresh partner in $R$ via a positive edge. This can be done greedily, since each endpoint has at least $2t-s$ possible partners after excluding the original $s$ vertices. Then give the original $s$ endpoints in $R$ fresh partners there, all distinct. There are enough since $|R|\ge4t$.
+
+On each matched edge the two chosen positive edges form one pairing, while the original negative edge and the edge between the two fresh partners form another, of sign product negative. This gives $t$ disjoint negative four-circles, a contradiction.
+\end{proof}
+
+For the bipartite host there is a similar sufficient bound on each side, given next. Neither sufficient bound is asserted to be optimal.
+
+\pg{9. The bipartite bound and the transition}{bip}
+\smh{Counting the available partners.} In $K_{m,m}$, $p=\deg f_s=\tau$ for real signs if
+\[
+                             m\ge6p+4.
+\]
+Remove a maximum packing, using $2p$ labels per side. On the remaining block all rectangle products are positive, so its sign table factors as row signs times column signs by fixing one row and one column. Make this block positive. Flip each external row or column so that at least half its entries toward the block are positive. Suppose $t=p+1$ negative edges form a matching.
+Under this bound the remaining block has at least $4t$ labels per side. After excluding any $s\le t$ used labels in either pool, every outside endpoint has at least $2t-s\ge t$ positive options. Choose partners for outside endpoints first, then for the original endpoints in the block. All fresh partners are in the block, so the complementary pairing has exactly one negative edge. This proves the assertion with the stated safe bound.
+
+\smh{What follows solely from the mixed differences.} For either host and $p<\lfloor m/2\rfloor$, Theorem \ref{degree} already gives $\deg f_s=p$ without any threshold from the representative argument. This is the degree used in the quantum calculation. No minimization over switchings is needed.
+
+\smh{The local projection.} Return to arbitrary unit phases. For a single four-circle $C$ put
+\[
+ B_C=\tfrac12\sum_L d_{\{C\},L}d_{\{C\},L}^*,\qquad
+ B_T=\prod_{C\in T}B_C,\qquad
+ \ket\psi=a_m^{-1/2}\sum_{M\in\M}f_s(M)\ket M .
+\]
+The sum is over completions. The vectors for different completions are orthogonal and have squared norm two, so $B_C$ is an orthogonal projector. Disjoint circles give commuting projections since they act on separate pairs, giving zero if a required pairing is missing. Therefore for $|T|=j$,
+\[
+ B_T=2^{-j}\sum_L d_{T,L}d_{T,L}^*,\qquad
+ \norm{B_T\psi}^2=\frac{a_{m-2j}}{2^j a_m}\prod_{C\in T}w_C.       \tag{2}
+\]
+The matrices $B_C$ use no phase data. The phases enter the prepared vector.
+
+\pg{10. A Hamiltonian with a finite register}{reg}
+\label{model}
+Use orthogonal register states labeled by unordered sets $T$ of pairwise vertex-disjoint four-circles, $0\le |T|\le r$. The register with $T=\varnothing$ is called the vacuum. Each register state carries the full matching space. On it define a block diagonal $H_0$ by
+\[
+      H_0(\varnothing)=I-\ket\psi\bra\psi,\qquad
+      H_0(T)=|T|I\quad (T\ne\varnothing).
+\]
+The only off-diagonal blocks of $V$ are
+\[
+              V_{T\cup\{C\},T}=V_{T,T\cup\{C\}}=B_C
+\]
+for legal additions of a single circle. Put $H_r(g)=H_0-gV$ and let $E_r(g)$ be its lowest eigenvalue near zero. At $r=0$ this is identically zero. At zero coupling the ground state is the vacuum carrying $\psi$, simple with gap one. Hence the branch and its intermediately normalized vector $v(g)$ are analytic near zero. Fix the overlap with the initial state to be one. Multiplication by $(-1)^{|T|}$ conjugates $g$ to $-g$, so the energy is even.
+
+\begin{theorem}\label{energy}
+For $1\le r\le\lfloor m/2\rfloor$,
+\[
+ E_r(g)-E_{r-1}(g)
+   =-\frac{r\,a_{m-2r}}{2^r a_m}\,
+     g^{2r}\sum_{|T|=r}\prod_{C\in T} w_C + O(g^{2r+2}).             \tag{3}
+\]
+For real signs the coefficient equals $-r\,2^r a_{m-2r}P_r/a_m$, where $P_r$ counts unordered families of $r$ vertex-disjoint negative four-circles. If the displayed coefficient is zero, the two energies agree identically near zero.
+\end{theorem}
+
+An occupation experiment on one register of maximum depth $r$ instead uses the leading probabilities of its different layers, as derived next. The energy assertion compares two different cutoffs. Lower powers in an individual energy need not vanish.
+
+\pg{11. First arrival at a specified layer}{arrival}
+The layer-$j$ component at a fixed $T$ with $|T|=j$ satisfies
+\[
+                 v_T(g)=g^j B_T\psi+O(g^{j+2}).
+\]
+Indeed at least $j$ transitions are needed, and the component has parity $j$ in $g$. At its first possible order the eigenvalue term vanishes. The eigenvector equation divides the sum over the $j$ predecessors by $j$. Each predecessor contributes the same product of commuting projectors by induction. Equivalently, the $j!$ orders cancel the product of the denominators $1,\ldots,j$.
+
+The squared norm of the full vector is $1+O(g^2)$. With the physically normalized state the probability of occupation at level $j\ge1$ is therefore
+\[
+     \Pr_g(|T|=j)=
+       \frac{a_{m-2j}}{2^j a_m}\,
+            g^{2j}\sum_{|T|=j}\prod_{C\in T}w_C + O(g^{2j+2}).       \tag{4}
+\]
+Every term in this sum is nonnegative. In particular the first possible order cannot cancel between different disjoint sets. Measuring a specified register value instead of only its size retains its individual product.
+
+\smh{An amplitude before taking the squared norm.} If a completion $L$ and an order convention on the two pairings are specified, one may take the inner product with the unit vector $2^{-j/2}d_{T,L}$. The leading coefficient is
+\[
+       \frac{f_s(L)}{\sqrt{2^j a_m}}
+       \prod_{C\in T}
+        \left(\prod_{e\in X_C}s_e-\prod_{e\in Y_C}s_e\right).
+\]
+This keeps a phase relative to the initial convention. A probability or a real scalar ground energy need not retain that phase. Page \pageref{arith} applies this distinction to integer mixed differences.
+
+\pg{12. Reading the count from two energies}{twoenergies}
+\begin{proof}[Proof of the expansion in Theorem \ref{energy}]
+Replace the penalty $rI$ at the top level by $uI$ for a real $u\ge r$, and denote the energy by $E(g,u)$. The only change to the first arrival at the top level is the multiplier $r/u$. Differentiating the eigenvalue equation in $u$ and taking its inner product with the normalized eigenvector gives
+\[
+       \frac{\partial E}{\partial u}
+          =\Pr_{g,u}(|T|=r)
+          =\frac{r^2}{u^2}\,g^{2r}
+               \sum_{|T|=r}\norm{B_T\psi}^2+O_u(g^{2r+2}).
+\]
+Compare coefficients before taking any limit in $u$.
+
+For completeness let $v_0$ be the original unit vacuum vector. At higher orders write the vector coefficients as $v_j\perp v_0$ and use $E_j$ for the energy coefficients. With $H_0(u)^{-1}$ the inverse on $v_0^\perp$ and zero on $v_0$,
+\[
+ E_j=-\ip{v_0}{Vv_{j-1}},\quad
+ v_j=H_0(u)^{-1}\left(Vv_{j-1}+\sum_{i=1}^{j}E_i v_{j-i}\right).
+\]
+Each coefficient is a polynomial in $1/u$ by induction. At $1/u=0$ every top component disappears and the recurrence on the remaining space is exactly that of cutoff $r-1$. Thus the constant terms in $1/u$ are the lower-cutoff coefficients.
+
+For orders below $2r$ the coefficient derivatives are zero. At order $2r$ integrating $r^2/u^2$ from $r$ to infinity gives $r$. Subtracting the value at infinity from the value at $r$ gives the negative sign in (3). Now use (2) and parity. This integrates a single rational coefficient, with no interchange of an infinite integral and a remainder estimate.
+\end{proof}
+We still need to rule out a first difference at a later order when the leading coefficient is zero.
+
+\pg{13. A vanishing coefficient blocks the whole layer}{forbiddenlayer}
+\label{forbidden}
+\begin{proof}[Proof of the exact statement of Theorem \ref{energy}]
+Let $d=\deg f_s$. Remove the vacuum term $-\ket\psi\bra\psi$ from $H_0$. The resulting free diagonal matrix $J$ and the interaction $V$ are independent of $s$ and commute with simultaneous relabeling of the matching and register. Consider the span of all words in $J,V$ applied to vacuum vectors whose matching amplitudes are monomials of at most $d$ edge indicators.
+
+Every component on a register $T$ of every such word lies in $\ran B_C$ for each $C\in T$. Indeed creating $C$ applies $B_C$, and changes at other disjoint circles preserve its range. Removing another circle preserves it too. The assertion follows inductively and is preserved by sums.
+
+A monomial fixes at most $2d$ labels. If $|T|>d$, some $C\in T$ has at most one of these labels. Exchange two opposite unmarked vertices of $C$, on the same side in the bipartite case. The register value $T$ is fixed. The input monomial and both free operators are unchanged. But the transposition exchanges the two alternating pairings of $C$ and acts by minus one on $\ran B_C$. Thus the output component is zero.
+
+The span under consideration contains the vacuum vector carrying $\psi$ and is invariant under projection onto it. Restoring the omitted term therefore still cannot reach a layer above $d$. If the coefficient in (3) vanishes, then $p<r$ by nonnegativity and $d<r$ by Theorem \ref{degree}. The eigenvalue recurrence on this span is identical at the two cutoffs. Analyticity gives equality near zero.
+\end{proof}
+
+The argument also applies to the time evolution from this initial vector, at arbitrary times and fixed real coupling. It gives no assertion about unrelated eigenvectors or about the location of the lowest eigenvalue beyond a possible crossing. Uniform couplings and the symmetry of the complete hosts were used in the exact statement.
+
+\pg{14. Integer labels, phases and mixed differences}{integers}
+\label{arith}
+Give edge $e$ an integer label $A_e$ and use $s_e=\exp(i t A_e)$. On a rectangle with rows $i,i'$ and columns $j,j'$ the signed difference is
+\[
+ R_C=A_{ij}+A_{i'j'}-A_{ij'}-A_{i'j}.
+\]
+In either host define $R_C$ by subtracting the two sums of edge labels on $X_C$ and $Y_C$. Adding a potential at each vertex to its incident labels only changes the matching vector by a common phase. We have
+\[
+ w_C(t)=2-2\cos(tR_C),\qquad
+ w_C(t)=t^2R_C^2+O(t^4).
+\]
+At $t=2\pi/q$ the zero test is exactly $R_C\equiv0\pmod q$. At $t=\pi$ it sees only parity. Taking the two coefficients in (3) now gives
+\[
+ [g^{2r}t^{2r}](E_r-E_{r-1})
+   =-\frac{r\,a_{m-2r}}{2^r a_m}
+              \sum_{|T|=r}\prod_{C\in T}R_C^2 .                      \tag{5}
+\]
+By contrast the selected amplitude on page 11 has coefficient of $g^r t^r$ equal to $i^r\prod_{C\in T}R_C/\sqrt{2^r a_m}$. Its orientation convention and relative phase matter.
+
+\smh{The simplest example.} In a two-by-two table with the only nonzero label $A_{22}=2$, signs at $t=\pi$ are all positive. At $t=\pi/2$ one entry is negative. The matching space has two states. In the first experiment the sole contrast is absent and $E_1(g)=0$ near zero. In the second it has norm one and the occupied two-state block gives
+\[
+               E_1(g)=\frac{1-\sqrt{1+4g^2}}2=-g^2+g^4+O(g^6).
+\]
+Thus a nonzero arithmetic difference need not be visible to the single parity measurement.
+
+\pg{15. A finite Fourier inversion}{inversion}
+Suppose $|R_C|\le D$ for every four-circle. The order-two coefficient at cutoff one gives the trigonometric polynomial
+\[
+ F(t)=-\frac{2a_m}{a_{m-2}}[g^2]E_1(g,t)
+      =\sum_C(2-2\cos(tR_C)).
+\]
+Let $L>2D$ be integral and $t_j=2\pi j/L$, $0\le j<L$. For $1\le h\le D$,
+\[
+ \#\{C:|R_C|=h\}=
+        -\frac1L\sum_{j=0}^{L-1}F(t_j)\exp(-i h t_j).                \tag{6}
+\]
+Indeed $(1/L)\sum_j\exp(i(a-h)t_j)=\delta_{a,h}$ for $a,h$ in $[-D,D]$. The missing count at zero follows from the total. Without a bound, only frequency classes modulo $L$ can be read from these samples. The unsigned histogram does not identify the labels of individual rectangles.
+
+\smh{A four by four example.} Put $A_{ij}=ij$ for $0\le i,j\le3$. The differences factor as $(i-i')(j-j')$. Taking $L=19$ yields
+\[
+\begin{array}{c|rrrrrr}
+ \abs{R_C}&1&2&3&4&6&9\\ \hline
+ \text{number}&9&12&6&4&4&1
+\end{array}
+\]
+among the 36 rectangles. Differences of size one, two and three on a single axis occur three, two and one times respectively. The polynomial check in \file{rect_orders.py} separately expands every alternating matching vector.
+
+The sums of products of squared differences in (5) are 400 and 1,352 for $r=1,2$. At $t=\pi$ the first two leading cutoff differences are $-8/3$ and $-8/3$, while at $t=\pi/2$ they are $-4$ and $-10/3$. These are coefficients at orders two and four respectively, not energies at unit coupling.
+
+\pg{16. Exactly the purity deficit of a cut}{fibres}
+\label{fiber}
+In the equal-block setting of the arithmetic fiber-rectangle manuscript, the normalized matrix is block diagonal after reordering. There are $N$ blocks of shape $k\times l$ with entries of modulus $1/\sqrt{Nkl}$. Let $Z_b$ denote the corresponding unit-modulus tables, $W$ the normalized matrix and $P=\Tr((WW^*)^2)$. For each block use one unordered rectangle per pair of distinct rows and columns. Expanding the trace gives
+\[
+                  1-NP=\frac{2}{Nk^2 l^2}\sum_{b,C}w_C .
+\]
+Indeed an ordered rectangle contributes $1-\Re D_C=w_C/2$ to the deficit, where $D_C$ is the quotient of its two phase products. There are four orderings per unordered rectangle. Repeated row or column labels contribute zero.
+
+For a rectangular table, pad the smaller side to $m=\max(k,l)$ with unit entries. Allow only original rectangles in the register and transitions. The calculation of the first arrival and (3) is unchanged, using $a_m=m!$. The exact vanishing argument on page 13 is not needed for this restriction. For $m\ge2$ let $c_b=[g^2]E_{1,b}(g)$ at the first cutoff of this construction. Then
+\[
+               \boxed{1-NP=-\frac{4m(m-1)}{Nk^2l^2}\sum_b c_b .}
+\]
+If either side is one the deficit is zero. At larger cutoffs, (3) selects products of the same local terms subject to the distinct-row and distinct-column constraints. In general these are not powers of the original average.
+
+For the arithmetic example of page 15 with a single block, $P$ is $1/2$ at $\pi$ and $1/4$ at $\pi/2$. These also follow from the two orthogonal row types at the first angle and the four orthogonal Fourier rows at the second. The auxiliary register is a constructed model, not a claim about the spectrum or running time of a physical implementation of the original cut.
+
+\pg{17. Checks at the first three nonzero orders}{checks}
+Write $c_r=[g^{2r}](E_r-E_{r-1})$. The following outputs use real signs, with all edges positive except the indicated disjoint edges.
+\[
+\begin{array}{llrrrlll}
+\toprule
+ \text{host}&\#-& P_1&P_2&P_3& c_1&c_2&c_3\\
+\midrule
+ K_8&2&56&24& &-16/5&-64/35&\\
+ K_{4,4}&2&16&4&&-8/3&-4/3&\\
+ K_{6,6}&2&48&144&0&-16/5&-16/5&0\\
+ K_{6,6}&3&69&378&36&-23/5&-42/5&-6/5\\
+\bottomrule
+\end{array}
+\]
+For $K_{6,6}$ with three negative diagonal entries, each of the three disjoint negative rectangles must use one of those entries. The three remaining rows and columns can be assigned independently in $3!$ ways each, giving $36$. For $K_{12}$ with three disjoint negative edges, the six spare vertices can be assigned in $6!$ ways. Each ordered pair of spare vertices determines one four-circle at its prescribed edge with a fixed orientation of that edge. The resulting 720 gives $c_3=-128/77$ by (3).
+
+\smh{Independent checks.} For the four rows in the table the code builds the matrix action by local pairing exchanges, without consulting the bad-circle list, and iterates the eigenvector recurrence of page 12 with exact rational entries. It compares with separately enumerated families. For $K_{12}$ only the sign count is computed, by a vertex-set recurrence. The energy coefficient there is a prediction of the proved formula.
+
+For $K_6$ and $K_{4,4}$ the script also checks the truncated degree rule on all 1,024 and 512 anchored signings respectively by modular elimination. The degrees printed as modular are not assumed to be characteristic-zero degrees. The examples on page 7 use independent integer witnesses. The arithmetic checks compare Laurent coefficients prior to any numerical evaluation.
+
+\pg{18. Scope and sources}{refs}
+\smh{What is recovered.} The degree theorem controls the maximum number of disjoint changes with a nonzero effect. The energy differences also determine their counts at every feasible size for signs. Neither statement reconstructs the individual signs. For example, on a square bipartite host multiplying a whole column by a phase simply multiplies every matching amplitude by the same phase. It changes no energy here, even if the column factor came from a nonlinear function of the column label. Adding edges within the sides changes the problem.
+
+\smh{Scope of the Hamiltonian.} The vacuum is one chosen state in a large space. The projector that prepares it is generally nonlocal. Its phase prescription, the local exchanges and the register penalties specify the model without precomputing any negative-cycle counts. No resource saving, hardware implementation or measurement precision for the high derivatives is asserted.
+
+\smh{Reproduction.} Run \file{python -B rect_orders.py} beside \file{odd_identity.py}. Its reference output is \file{rect_orders.txt}. In the output labels \file{K m} and \file{B m} stand for $K_{2m}$ and $K_{m,m}$. The entire proof, including the test of all layers, is independent of these finite examples.
+
+\smh{Background and relation to the project.} The matching decomposition and the polynomial degree notion have established antecedents. Pages 2--6 give a direct proof for the specific disjoint differences used here. The cut identity is the one in the project's main manuscript, under the equal-block hypothesis stated on page 16.
+\reference{https://doi.org/10.5802/alco.104}{M. K. Srinivasan, The perfect matching association scheme (2020).}
+\reference{https://arxiv.org/pdf/1409.2057\#page=6}{N. Lindzey, Erd\H os--Ko--Rado for Perfect Matchings, decomposition on perfect matchings.}
+\reference{https://arxiv.org/abs/2010.07405}{N. Dafni, Y. Filmus, N. Lifshitz, N. Lindzey and M. Vinyals, Complexity Measures on the Symmetric Group and Beyond.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/1a1e5fa797bb63265453f35a9423ba1b64f45dcc/research/fiber-rectangle/README.md}{Arithmetic Fiber-Rectangle Theory, main manuscript, rectangle formula for purity.}
+
+\smh{Credit.} Yuta Shibahara proposed the Kronecker-delta argument and basis extraction in the dimension proof, and the connection to arithmetic and quantum perturbation theory. The present constructions and derivations are subsequent work with AI assistance. See \file{../ORIGINS.md}. This draft has no independent peer review or Lean verification. No priority claim is made.
+\end{document}

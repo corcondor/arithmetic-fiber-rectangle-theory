@@ -1,0 +1,2 @@
+nodes 1 through 6. slope, intercept, prediction: 0.51904134 1.34500224 123.37893183
+nodes 3 through 6. slope, intercept, prediction: 0.50841196 1.39537263 121.60051538

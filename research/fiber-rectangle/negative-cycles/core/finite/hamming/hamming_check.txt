@@ -1,0 +1,13 @@
+h 4 graphs 64 undetectable 23
+minimum detectable size {2: 37, 3: 4}
+minimal full law by edges {2: 3, 3: 4}
+h 6 graphs 32768 undetectable 5479
+minimum detectable size {3: 24823, 4: 2370, 5: 96}
+minimal full law by edges {3: 15, 4: 60, 5: 96}
+h 14 r 7 signed histogram 128 -896 2688 -4480 4480 -2688 896 -128
+h 14 r 8 signed histogram 64 -512 1792 -3584 4480 -3584 1792 -512 64
+h 14 r 9 signed histogram 32 -288 1152 -2688 4032 -4032 2688 -1152 288 -32
+h 14 r 10 signed histogram 16 -160 720 -1920 3360 -4032 3360 -1920 720 -160 16
+h 14 r 11 signed histogram 8 -88 440 -1320 2640 -3696 3696 -2640 1320 -440 88 -8
+h 14 r 12 signed histogram 4 -48 264 -880 1980 -3168 3696 -3168 1980 -880 264 -48 4
+h 14 r 13 signed histogram 2 -26 156 -572 1430 -2574 3432 -3432 2574 -1430 572 -156 26 -2

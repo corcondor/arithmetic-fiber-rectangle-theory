@@ -1,0 +1,324 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=24mm,headheight=16pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec}
+\setmainfont{Noto Serif CJK JP}[Scale=.93]
+\setsansfont{Noto Sans CJK JP}[Scale=.94]
+\newfontfamily\western{DejaVu Serif}[Scale=.91]
+\setmonofont{DejaVu Sans Mono}[Scale=.82]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .45pt
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={等重みの二重根と反復括弧の非消滅},pdfauthor={柴原勇太の研究に基づく AI 共同研究ノート},pdfsubject={Local multiplicity and exact diagonal valuations for the single iterated bracket}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 等重みの二重根と反復括弧の非消滅}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太　／　AI 共同研究ノート　　2027年1月1日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.42pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.4pt}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.40}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\Large #1\hspace{.65em}#3}\par\vspace{3pt}}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\renewcommand{\strong}[1]{{\sffamily\bfseries #1}}
+\newcommand{\prf}{\strong{証明}\quad}
+\newcommand{\qed}{\unskip\nobreak\hfill\hskip.3em$\square$}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/f24254752a00d6df6659bd18573edad6dc30443b/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\capn}[2]{\par\vspace{1pt}\begingroup\small\strong{図 #1}\quad #2\par\endgroup}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .45pt\vspace{6pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\vt}{\nu_2}
+\newcommand{\vth}{\nu_3}
+\newcommand{\wt}{\operatorname{wt}_2}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\mm}{\mathfrak m}
+\tikzset{every picture/.style={line width=.68pt,line cap=round,line join=round,font=\small},
+ dot/.style={circle,fill=black,inner sep=0pt,minimum size=5.6pt},
+ op/.style={circle,draw,fill=white,inner sep=0pt,minimum size=6.2pt},
+ arr/.style={-{Stealth[length=2.05mm,width=1.6mm]}},
+ tag/.style={font=\footnotesize\sffamily\bfseries},
+ colv/.style={draw,fill=white,minimum size=4.5mm,inner sep=.2pt}}
+\begin{document}
+\newcommand{\vs}{\nu_7}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Ff}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\srcnote}[1]{\par\vfill\hrule\vspace{3pt}{\footnotesize\sffamily #1\par}}
+\newcommand{\di}{\displaystyle}
+\markboth{研究の結論}{}
+\pdfbookmark[1]{1　研究の結論}{sec1}
+{\sffamily\small 負閉路の多体相関から生じる算術評価　／　研究補遺}\par
+{\sffamily\bfseries\LARGE 等重みの二重根と反復括弧の非消滅}\par
+{\sffamily 柴原勇太（corcondor）の研究に基づく共同研究ノート}\par
+\topr
+\strong{問題}\quad
+$G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ の整数評価 $L_m$ は、すべての正整数 $m$ で非零か。
+前稿で、一つの重みだけを $t$ とした整数係数多項式 $V_m(t)$ を得た。
+$L_1=1$ であり、$m\ge2$ の問題は
+\[
+ \boxed{\quad L_m=0\quad\Longleftrightarrow\quad(t-1)^2\mid V_m(t)\quad}
+\]
+と同値になる。本稿では等重みの近くの根を数え、元の等重みで付値を決定できる範囲を広げる。全次数の命題は未解決である。
+\sect{どこまで決まったか}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{31mm}p{106mm}r@{}}
+\toprule
+\strong{対象} & \strong{証明した内容} & \strong{頁}\\
+\midrule
+二進の変分 & $2^s\mid m$ の全尺度で、定数項を引いた後の最初の非零多項式を決定した。 & 3\\
+7進の変分 & 残る全候補で深さを49増やす漸化式を得た。二つの孤立候補では三重以上の根が生じない。 & 4--5\\
+等重みの値 & $m=3^a d$ で $a\ge11$, $4d\le3^{a+1}$ なら、繰り上がりの数に制限を置かず非消滅を証明した。 & 6--7\\
+同時条件 & 二進と7進の桁を指定した無限族を構成した。有限精度で同じ局所条件を持つ比較多項式も与えた。 & 8--9\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sect{二次係数が消えないことの意味}
+$V_m(1)$ が消えれば一次係数も消える。二次係数の非消滅は、このときの重複度がちょうど2であると教える。値が消えないことを結論するには、定数項に作用する別の情報が要る。
+\srcnote{研究の主導、ハミング距離の着想、二進・7進と一次変分を併用する提案は柴原勇太。以下の導出、検算コード、図と原稿は ChatGPT が作成した。付属の英文ノートに計算の詳細を収録。}
+
+\pg{2}{定義と一次変分}{等重みを動かすと何が変わるか}
+\strong{記号}\quad $h=4m+2$ 行、$k=m+1$ とする。柴原の着眼点は、符号列とスピン配置の内積を $h-2d_H$ と読むことにある。これに基づき前稿では、正測度に関する $k$ 個の変数 $X_i$ とモチーフ版の検査 $\Pi_{G_m}$ を用いて
+\[
+ Q_m(\mathbf t)=\frac1{h!}\Pi_{G_m}\E\left(\sum_{i=1}^{k}t_iX_i\right)^h,\qquad
+ D_m=2^{2m+1}m^2(m-1)!
+\]
+を定めた。$\Pi_{G_m}$ は線形であり、正値性の保存は仮定しない。
+\[
+ P_m(\mathbf t)=\frac{Q_m(\mathbf t)}{D_m\prod_i t_i^2},\qquad
+ V_m(t)=P_m(t,1,\ldots,1).
+\]
+前稿の式 (8)--(13) により、$P_m$ は有理係数の対称な $2m$ 次斉次式であり、$V_m$ は整数係数、最高次係数は $(-1)^{m+1}(2m-3)!!$ である。
+\sect{対称性で決まるのは一次まで}
+Euler の斉次式の恒等式を $\mathbf1$ で適用すると、偏微分の値は全て等しいので
+\[
+ V_m(1)=(-1)^{m+1}\frac{L_m}{4^{m-1}},\qquad
+ (m+1)V'_m(1)=2mV_m(1).
+\]
+例えば $V_3(1+x)=108+162x-24x^2-34x^3+41x^4+23x^5+3x^6$ である。$L_3=1728$ と一次の恒等式を直接確認できる。
+\sect{二つの一次変分を区別する}
+前稿のシフト変数を $p,v$ とし、周波数 $c=1+u$ の印を一つ付ける。
+印は $v^{4u+2b}p^c$ の形で統一できる。以前の周波数変分は $b=0$、本稿の重み変分は $b=-2u$ である。正規化した寄与を $g_m(c,b)$ と書くと
+\[
+ (-1)^{m+1}c(c+m)V_m(c)=cL_m/4^{m-1}+g_m(c,-2u).
+\]
+実際 $g_2(5,0)=-65790$、$g_2(5,-8)=8130$。周波数だけを指定しても値は決まらない。
+\par
+法7でも重みの選び方が重要になる。実際の $V_m$ では $t\equiv3\bmod7$ の全ての重みで、全深さ $m\ge2$ にわたり $\vs(V_m(t))=0$ である。等重み $t=1$ はこの剰余類に含まれない。
+\srcnote{\src{momenttransfer/Positive_moments.pdf}{前稿『ハミング距離とモチーフ版の混合モーメント』9--12頁}。二変数の導出は \texttt{weighted3.md} 第1節、等重みの近傍での展開は \texttt{zoom.md} 第2節を参照。}
+
+\pg{3}{二進の尺度}{重みの差を二のべきで割る}
+以下、$\nu_p(p)=1$、$\nu_p(0)=+\infty$ とし、多項式の合同は係数ごとに取る。法2では $m\ge3$ に対し
+\[
+ V_{m+2}(t)\equiv t(t+1)(1+t+t^2)V_m(t)\pmod2 .
+\]
+$V_3,V_4$ の $t=1$ での位数はそれぞれ $4,2$。従って法2では全ての $m\ge3$ で、すでに二重以上の根が見えている。
+\sect{定理 1　深さを割る全尺度}
+$m=2^s H$、$s\ge1$、$H\ge1$ とする。$\Delta_m(u)=(1+u)V_m(1+u)-V_m(1)$ と置く。$H$ の偶奇を問わず
+\[
+ \boxed{\frac{\Delta_m(2^s X)}{2^{m-H}}\equiv
+ X^{\lceil H/2\rceil}(1+X)^{\lfloor H/2\rfloor}\pmod2 .}
+\]
+\strong{証明の要点}\quad 経路の頂点 $d$ で、二の指数を
+$R(d)=\sum_{j<d,\,j\ge1}\min(s,\vt(j))$ として取り出す。$s\ge2$ では長さ $2^s$ の区間ごとに、印のない成分から来る項が法2で打ち消し合う。残る積は
+$X\prod_{i=1}^{H-1}(X+i)$ である。$s=1$ は長い跳躍の補正があり、別に法4で計算する。
+\begin{center}
+\begin{tikzpicture}[x=.73cm,y=.84cm]
+\node[anchor=west,tag] at (0,3.7){深さ $m=24$};
+\node[tag] at (6.2,3.7){$X$ の因子};
+\node[tag] at (13.8,3.7){$1+X$ の因子};
+\foreach \s/\H/\l/\r/\y in {1/12/6/6/2.7,2/6/3/3/1.6,3/3/2/1/.5}{
+\node[anchor=west] at (0,\y){$s=\s,\ H=\H$};
+\draw[thin] (10,\y-.33)--(10,\y+.33);
+\foreach \i in {1,...,\l}{\fill (10-\i+.16,\y-.25) rectangle (10-\i+.84,\y+.25);}
+\foreach \i in {1,...,\r}{\draw (10+\i-.84,\y-.25) rectangle (10+\i-.16,\y+.25);}
+\node[anchor=west] at (16.6,\y){$(\l,\r)$};}
+\end{tikzpicture}
+\end{center}
+\capn{1}{黒と白の個数は、正規化した差の二つの因子の指数を示す。$s=3$ では、仮に定数項がゼロなら $\vt(t-1)>3$ の根は重複込みで2個。二重根を許す個数である。}
+\par
+一般に $s=\vt(m)$ と取り、$H$ を奇数にすると、仮に $V_m(1)=0$ なら $\vt(t-1)>s$ の根は $(H+1)/2$ 個である。$H=1$ の場合には二重根が入らないので、二のべきの深さでは、この変分からも非消滅が従う。
+\srcnote{経路と偶数深さは \texttt{v2.md}、一般の尺度は \texttt{scales.md}、奇数深さの $t=1+2X$ における全分類は \texttt{odd.md} に収録。根の個数は代数閉包で数える。}
+
+\pg{4}{7進の漸化式}{深さを49だけ増やす}
+既稿の7進分類で残ったのは $7\mid m$、$49\mid m+1$ と、$r=13,29$ に対する $m=r+49\kappa_r$ である。$\kappa_r$ は $\Z_7$ の元であり、非負整数かは分からない。以下ではその二点を含む剰余類全体を調べる。
+\sect{定理 2　等重みの差の多項式}
+$m=r+49k,\ k\ge0$ とし、$q=\lfloor(m-1)/7\rfloor$、
+$B_m(z)=\Delta_m(7z)/7^{q+1}$ と置く。表の全ての列で $B_m\in\Z_7[z]$ であり、法7で
+\[
+ \boxed{\ \overline B_{r+49k}=M_r(z)^k\overline B_r(z),\quad
+         \deg\overline B_m=q+1.\ }
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$r$ & $M_r(z)$ & $\ord_{z=0}\overline B_m$\\
+\midrule
+$13$ & $3+4z+z^7$ & $2$\\
+$29$ & $1+5z+z^7$ & $2$\\
+$7,14,21,35,42$ & $4z+3z^7$ & $k+1$\\
+$28,49$ & $4z+3z^7$ & $k+2$\\
+$48$ & $4z+z^7$ & $k+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\strong{証明の要点}\quad 印の有無を二つの成分に分け、次数 $m$ の係数を抜く行を逆向きに伝播する。印を外した共通の指数因子 $E$ を取り出すと、
+\[
+ \Delta_m(u)=(-1)^{m+1}u(m-1)![x^m]E F J,
+ \qquad x\partial_x J=uC J,\qquad J(0)=\binom01 .
+\]
+$F$ は行、$C$ は第1列がゼロの行列で、ともに7進整係数である。$u=7z$ とし、$J$ の第 $n$ 係数に $\lfloor n/7\rfloor!$ を掛けると、法7で $7\mid n$ の項だけが残る。その添字をさらに7個ずつまとめると、各区間で同じ行列計算を繰り返す。境界の余分な一成分が消えるため、畳み込みは二項定理で一つの倍率の $k$ 乗になる。
+\par
+例えば $m=28+49k$ なら $\overline B_{28}=2z^2+5z^3+4z^4$ である。仮に $V_m(1)=0$ なら、$\vs(t-1)>1$ にある根は重複込みで $k+2$ 個、$\vs(t-1)=1$ にある根は $6k+2$ 個となる。
+\srcnote{詳細は \texttt{zoom.md} 第2--6節。初期式と倍率は \texttt{zoom.py} で決定し、随伴元による別計算を \texttt{companion7.py} に収録した。既稿は \src{kernel/slopes/README.md}{核の傾きと二つの7進根}。}
+
+\pg{5}{二次係数と根の分裂}{二つの単根が一点に近づくとき}
+$r=13,29$ について $\overline B_{13}=z^2$、
+$\overline B_{29}=5z^2+5z^3+4z^4+2z^5$。
+$j=\vs(k-\kappa_r)$、$D=\vs(m+1)+j$ と置く。既稿の公式は
+$\vs(V_m(1))=q+1+D$ である。一次の恒等式から $\vs(V'_m(1))\ge q+1$。定理2の二次係数を比較すると
+\[
+ \boxed{\quad\frac{V''_m(1)}{2\cdot7^{q-1}}\equiv
+ \begin{cases}3^k & r=13,\\5 & r=29\end{cases}\pmod7.\quad}
+\]
+従って $t=1$ の根があれば、重複度はちょうど2である。
+\sect{定理 3　開円板 $\vs(t-1)>1$ にある根}
+$t=1+7z$、$A=V_m(1)/7^{q+1}$、$\ell=(3m+1)/(m+1)$ と置くと
+\[
+ tV_m(t)/7^{q+1}=A(1+7\ell z)+z^2 U(z),\qquad
+ U\in\Z_7[z],\quad \vs(U(0))=0 .
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\lab in {0/{$D=0$},5.1/{$0<D<\infty$},10.2/{$D=\infty$}}{
+ \draw[dashed] (\x,0) ellipse (1.95 and 1.03);
+ \node[tag] at (\x,1.42){\lab};
+ \draw (\x-.08,0)--(\x+.08,0) (\x,-.08)--(\x,.08);}
+\node[dot] at (4.34,.28){};\node[dot] at (5.86,-.28){};
+\draw (10.2,0) circle (.16);\node[dot] at (10.2,0){};
+\node at (0,-1.36){根なし};\node at (5.1,-1.36){単根が2個};\node at (10.2,-1.36){等重みの二重根};
+\end{tikzpicture}
+\end{center}
+\capn{2}{開円板に含まれる根の模式図。十字は $t=1$。右端は仮定した場合の帰結であり、実現例は見つかっていない。}
+\prf $7\ell$ は整である。円板内では $U(z)$ と $1+7\ell z$ が単元なので、$A\ne0$ なら $2\vs(z)=D$ が必要。$0<D<\infty$ では $z=\sqrt A\,\xi$ を代入し $A$ で割る。法7の $1+U(0)\xi^2$ は剰余体の代数閉包に相異なる二根を持ち、それぞれ一意に持ち上がる。$A=0$ は式から直ちに従う。\qed
+\par
+たとえば $m=13$ では $q=1$、$V_{13}(1)\equiv1715\bmod2401$ であり、$D=1$ である。二根の距離を表す付値は $3/2$。$m=29$ では $D=0$ なので同じ開円板の中に根はない。
+\srcnote{根の距離は $\vs(t-1)=1+D/2$。二根が $\Q_7$ 自身に属するための平方剰余条件も \texttt{zoom.md} 第8節に示した。}
+
+\pg{6}{三進の付値}{等重みの値を直接決める}
+ここからは $t=1$ に固定する。$S_m=L_m/(4^{m-1}(m-1)!)$ とする。付属ノートでは三つの剰余類を全て扱い、$S_m\in\Z_3$ と、$m\equiv0,-1\bmod3$ では $S_m\in9\Z_3$ を示した。特に強い結論が得られるのは次の場合である。
+\sect{定理 4　繰り上がりの多い場合も含む付値公式}
+$m=3^a d$、$3\nmid d$、$a\ge11$、$4d\le3^{a+1}$ なら
+\[
+ \boxed{\vth(L_m)=\vth((m-1)!)+2+\vth\binom{4d}d .}
+\]
+右辺は有限なので $V_m(1)\ne0$。最後の項は三進法で $d+3d$ を計算する際の繰り上がり回数である。第6稿の十分条件は $a\ge \vth\binom{4d}d+3+\max(3,\lfloor\log_3 d\rfloor)$ であった。
+\begin{center}
+\begin{tikzpicture}[x=.98cm,y=.64cm]
+\foreach \a/\b/\c/\d in {0/0/0/1,1/0/2/0,2/2/2/2,3/2/2/2,4/2/2/1,5/2/0/2}{
+ \node at (\a,2){$\b$};\node at (\a,1){$\c$};\node at (\a,-.35){$\d$};}
+\foreach \a in {1,2,3,4}{\draw[arr,thin] (\a,2.55) to[bend right=32] node[above,font=\scriptsize]{$1$} (\a-.87,2.55);}
+\draw (-.5,.35)--(5.5,.35);
+\node at (-.65,1){$+$};
+\node[anchor=west] at (6.1,2){$d=80=3^4-1$};
+\node[anchor=west] at (6.1,1){$3d=240$};
+\node[anchor=west] at (6.1,-.35){$4d=320$};
+\end{tikzpicture}
+\end{center}
+\capn{3}{三進法の桁を右から足す。矢印の数は4。一般に $d=3^{a-1}-1$ では $a-1$ 回となり、第6稿の十分条件の外でも定理4を適用できる。}
+\sect{証明で用いる指数}
+変数変換 $x=z(1+z^3)$、$w=1+z$ を行う。逆向きの方程式の対数微分に現れる $w^{-1}$ の係数を $r_m$ と書く。$r_0\equiv6\bmod9$ であり、$r_m$ は $m$ に整係数で依存する。$\theta=-3+2m(m+1)r_m$ とすると
+\[
+ \theta\equiv -3\pmod {3^{a+1}} .
+\]
+この近似が、次頁の二項係数の付値を必要な桁まで保存する。
+\srcnote{逆向きの方程式と $r_m$ の定義は \texttt{tern1.md} の式 (3), (4)。$m\equiv0,-1$ の持ち上げは \texttt{tern02.md}、第6稿は \src{sixth/lift.md}{繰り上がりと三進付値}。}
+
+\pg{7}{三進の付値}{二項係数への帰着と残りの個数}
+\strong{定理4の証明}\quad $P\ge a+4$、$700P+100<3^{a-2}$ とする。係数抽出の式で $w^{m\theta}$ を外に出すと、残りは法 $3^P$ で指数の絶対値が $700P+100$ 以下の Laurent 多項式になる。負指数の係数和は $18\bmod27$、それ以外は $-18\bmod27$ である。
+\par
+$A=m\theta$、$Q=\binom{A-1}m$ と置く。負指数 $-\ell$ の項は
+\[
+ [z^m]w^{A-\ell}=Q\prod_{i=1}^{\ell-1}\frac{A-m-i}{A-i}
+ \qquad(\ell\ge1).
+\]
+各因子は $i<3^{a-2}$ なので $1\bmod27$。非負指数の場合は $A/(A-m)$ が余分に掛かり、これは3の倍数である。従ってある $u\equiv18\bmod27$ で
+\[
+ \frac{S_m}{m+1}\equiv uQ\pmod {3^P},\qquad
+ \vth(Q)=\vth\binom{\theta d-1}d .
+\]
+最後の等式は、分子と分母に含まれる $3^j$ の倍数を数えればよい。上の添字の最下位 $a$ 桁は全て $2$、下は全て $0$ なので削除できる。
+\par
+$4d\le3^{a+1}$ なら $\theta d-1$ の法 $3^{a+1}$ での最小非負剰余は $3^{a+1}-3d-1\ge d$。これより上の桁で付値は増えない。$-3d-1$ に置き換えられるので、$Q$ の付値は $\binom{-3d-1}d=(-1)^d\binom{4d}d$ の付値に等しく、高々 $a$。$P=2a+4$ を選べば十分である。\qed
+\sect{定理 5　範囲外の零点候補の個数}
+同じ精度条件で $1\le D<3^{P-a-3}$ なら
+\[
+ \#\{1\le d\le D:3\nmid d,\ L_{3^a d}=0\}
+ \ \le\ 2\left\lfloor4D/3^{a+1}\right\rfloor .
+\]
+実際、$\vth(Q)\ge P-2$ なら、ある $1\le i\le d$ に対して $\theta d\equiv i\bmod3^{P-2}$。整数 $J=(3d+i)/3^{a+1}$ を固定すると、合同式
+\[
+ J\equiv2d^2(1+3^a d)r_{3^a d}/3\pmod{3^{P-a-3}}
+\]
+を得る。その右辺は二つの単元剰余類の各々で3進距離を保つ。従って各 $J$ に候補は高々2個である。
+\srcnote{精度と指数の評価を含む証明は \texttt{ray.md} 第2--4節。定数項の検算は \texttt{ray.py}。$P$ は深さの上限ではなく、必要な3進精度である。}
+
+\pg{8}{桁の同時指定}{二進と7進で指定した桁を同時に満たす}
+\strong{系}\quad $M$ は3と互いに素な正の整数とする。任意の剰余類 $m\equiv b_0\bmod M$ に、$L_m\ne0$ となる正整数が無限に存在する。さらに $X$ が十分大きいとき、定理5の証明で非消滅を保証できるものは $X$ 以下に少なくとも定数倍の $X/(M\log X)$ 個ある。
+\par\prf 定理4で $a$ を十分大きく取る。$d\equiv3^{-a}b_0\bmod M$ かつ $3\nmid d$ を満たす整数は連続する $3M$ 個ごとに2個ある。このうち $1\le d\le3^{a+1}/4$ を満たすものが使える。
+\par
+個数には $P=\lceil2\log_3 X\rceil+5$ とし、$700P+100<3^{a-2}$ を満たす最小の $a\ge11$ を取る。$3^a$ は $\log X$ と同じオーダーである。$D=\lfloor X/3^a\rfloor$ に対し $D<3^{P-a-3}$ が成立するので、非消滅を保証する個数の下界は
+\[
+ 2\left\lfloor\frac{D}{3M}\right\rfloor-
+ 2\left\lfloor\frac{4D}{3^{a+1}}\right\rfloor
+ \gg\frac X{M\log X} .
+\]
+ここで $X$ の下限は $M$ に依存してよい。\qed
+\sect{7進の二根の分裂を指定する}
+$r=13,29$ のいずれかを取り、$j\ge1$、$\epsilon\in\{1,\ldots,6\}$ を固定する。
+\[
+ m\equiv r+49(\kappa_r+7^j\epsilon)\pmod {7^{j+3}},
+ \qquad m\equiv b_0\pmod{2^s}
+\]
+の両方を課す。中国剰余定理と上の系によって、等重みが非零となる深さを無限に得る。$D=\vs(r+1)+j$ と書けば、5頁の二根の距離は $\vs(t-1)=1+D/2$ である。
+\par
+さらに二根がともに $\Q_7$ に入る条件は、$D$ が偶数で、かつ
+\[
+ r=13\ \text{なら }2\epsilon\in\{1,2,4\},\qquad
+ r=29\ \text{なら }5\epsilon\in\{1,2,4\}\qquad(\bmod 7)
+\]
+である。$j$ はいくらでも大きくできる。二つの相異なる根が等重みの任意の近傍に入る場合と、根が一致する場合を区別する必要がある。
+\srcnote{合同式で与えたのは深さ $m$ の下位桁である。$k=\kappa_r$ そのものは含まない。付値と平方剰余の計算は \texttt{zoom.md} 第7--8節、個数は \texttt{ray.md} 第5節を参照。}
+
+\pg{9}{比較多項式}{どの情報があれば二重根を区別できるか}
+\strong{定理 6}\quad $b,N\ge1$ と $r=13,29$ の一方を固定する。$\vt(m)=b$、$\vs(k-\kappa_r)=N$ かつ $L_m\ne0$ となる任意に大きい深さを、8頁の系の最初の構成で取る。$m=r+49k$、$3\mid m$ である。次の整数係数多項式を比較に使う。
+\[
+ \boxed{\quad \widetilde V_m(t)=V_m(t)-c(1+mt^2),\qquad
+ c=\frac{V_m(1)}{m+1}.\quad}
+\]
+$m$ が偶数なので $\gcd(m+1,2m)=1$。$2mc=V'_m(1)$ は整数であり、$c$ も整数となる。$\widetilde V_m$ は定数項と一次項が $t=1$ で消える。$\vs(c)=q+1+N$ と5頁の公式から、二次項は消えない。従って重複度はちょうど2である。
+\sect{比較後も保たれる情報}
+多変数では $P_m$ から $c\sum_i\prod_{j\ne i}t_j^2$ を引けばよい。対称性と斉次性を保ち、一変数に戻したときの最高次係数も変わらない。十分大きな上記の $m$ では、係数ごとに
+\[
+\begin{aligned}
+ \widetilde V_m(1+2^s X)&\equiv V_m(1+2^s X)
+       &&\pmod {2^{\,m-m/2^s+N}}\quad(1\le s\le b),\\
+ \widetilde V_m(t)&\equiv V_m(t)&&\pmod {3^{\lfloor(m-1)/3\rfloor+N}},\\
+ \widetilde V_m(t)&\equiv V_m(t)&&\pmod {7^{q+1+N}} .
+\end{aligned}
+\]
+7進は上の $c$ の付値から、3進は定理4から従う。二進では逆向きの方程式の指数因子の付値損失を評価して
+\[
+ \vt(c)\ge\vt((m-1)!)-1-\lfloor(m-1)/2^{2b+1}\rfloor
+\]
+を得る。$b$ を固定すると、右辺はやがて $m-m/2^b+N$ を超える。
+\sect{残る問題}
+$\widetilde V_m$ が同じ反復括弧から生じるとは主張しない。比較が示すのは、列挙した対称性と固定精度の局所情報には、二重根の有無を区別する力がないということだ。$7\mid m$、$49\mid m+1$ の未処理部分と、二つの $\kappa_r$ の非負整数性が残る。
+\srcnote{詳細は \texttt{obstruction.md}。付属資料は \texttt{sh check.sh} で全検算を再現できる。検算は有限恒等式と初期条件を確かめるものであり、一般の証明は各ノート本文にある。}
+\end{document}

@@ -1,0 +1,27 @@
+[0] Computed exact L_1..L_330 in 19.1s; L_1..L_7 verified.
+    n=6: A=-62208, B=4090639104, v3=(5,3)->3; n=30: v3_terms=[9, 7, 7, 9, 7]->17
+[1] Mirroring theorems verified on ALL 136/136 squarefree composites <= 330.
+[2] Drift-stripped Ltilde_n verified integral for 1 <= n <= 330.
+    Raw L_n  (n<=60 / 330): any=12/34 (110/246), proper=6/34 (62/246).
+    Ltilde_n (n<=60 / 330): any=31/34 (197/246), proper=21/34 (116/246), semiprimes p=2: eq=20, lt=42, tie=37.
+[3] Teichmueller-detwisted F_p(n) pure p^M-periodicity verified:
+    p=5 (M=1,2,3; n<=520) and p=7 (M=1,2,3; n<=360): ALL non-singular classes exact.
+    p in {5,7,11,13,17,19} (M=1,2): ALL non-singular classes exact, incl. U_p \ W_p: [(17, 15, 7, 170, 170)].
+[4] Arbitrary-composite q == 1 (mod p^M) decoupling & singular remainder verified:
+    p=5 (M=1,2,3; n<=520): ALL non-singular & singular remainders exact; v5(B(502))=3, v5(B(404))=2, v5(B(1111))=3, v5(B(682))=2.
+    p=11 (q=23,67,89) & p=13 (q=53,79,131) pure q==1 mod p (no e_p): {11: (14, 4), 13: (8, 1)} (non-sing, sing) ALL exact.
+    Sharpness of 1+sum(M_i-1): B_F11(23*67=1541) == 33 mod 121 (v11=1).
+    a=2 singular recovery: p=11 m=6 (W_11): a=1 v11=0 -> a=2 v11(B(3174))=1; p=5 d=3,5: a=1 v5=0 -> a=2 v5(B(363))=v5(B(605))=2.
+[5] Divisible-prime reduction: 281/281 exact; shifted M_n=L_{n-1} p|B_M(n): 298/298 exact.
+[6] Finite-field weight identities (prime-field weights on H_p=(Z/pZ)^* for F_p mod p):
+    p= 5: |H_p|= 4, sum(w)=1, F_p-rank= 3/ 4, verified  61 sqf composites (0 errors).
+    p= 7: |H_p|= 6, sum(w)=0, F_p-rank= 5/ 6, verified 111 sqf composites (0 errors).
+    p=11: |H_p|=10, sum(w)=1, F_p-rank=10/10, verified 105 sqf composites (0 errors).
+    p=13: |H_p|=12, sum(w)=1, F_p-rank=12/12, verified  92 sqf composites (0 errors).
+    p=17: |H_p|=16, sum(w)=1, F_p-rank=13/16, verified 125 sqf composites (0 errors).
+    p=19: |H_p|=18, sum(w)=1, F_p-rank=16/18, verified 125 sqf composites (0 errors).
+    p=23: |H_p|=22, sum(w)=1, F_p-rank=21/22, verified 127 sqf composites (0 errors).
+    Closed-form Gaussian-integer formula & parity criterion mod 5: 331/331 exact (n <= 3000); isotropic zero B(133)==0 mod 5 confirmed.
+[7] All-primes Fuselier-Eichler-Selberg identity via Shibahara's E_gamma & E^(eta)_gamma:
+    Verified 100% EXACT for ALL 27/27 primes 5 <= p <= 109 (weights 12 and 16).
+ALL CHECKS PASSED in 49.8s.

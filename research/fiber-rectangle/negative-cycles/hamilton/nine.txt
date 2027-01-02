@@ -1,0 +1,16 @@
+x 1/500 9/500 nodes 17 cap ceiling millionths 169445 maximum ceiling millionths -1746 interpolation ceiling millionths 64
+x 9/500 1/20 nodes 17 cap ceiling millionths 140982 maximum ceiling millionths -6073 interpolation ceiling millionths 34
+x 1/20 1/20 nodes 1 cap ceiling millionths 51075 maximum ceiling millionths -13356 interpolation ceiling millionths 0
+x 1/20 21/200 nodes 20 cap ceiling millionths 221263 maximum ceiling millionths -13214 interpolation ceiling millionths 38
+x 21/200 4/25 nodes 20 cap ceiling millionths 593243 maximum ceiling millionths -1810 interpolation ceiling millionths 31
+degree intervals 100 minimum margin floor millionths 142
+two-neighbor inequality n 3 unions 4
+two-neighbor inequality n 4 unions 16
+two-neighbor inequality n 5 unions 212
+two-neighbor inequality n 6 unions 3592
+minimal deletion test n 2 sets 6 maximum sets tested 7
+minimal deletion test n 3 sets 50 maximum sets tested 67
+minimal deletion test n 4 sets 784 maximum sets tested 1177
+minimal deletion test n 5 sets 24664 maximum sets tested 40901
+box identities by private and ordinary counts 47
+conditional edge comparisons 4374 minimum exact ratio 3955078125/2866697956

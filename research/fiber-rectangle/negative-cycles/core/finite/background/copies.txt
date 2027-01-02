@@ -1,0 +1,6 @@
+h k N states 4 2 20 6 min normalized lower floor x 10^12 3298202938744
+h k N states 4 2 21 6 min normalized lower floor x 10^12 3178432121783
+h k N states 4 3 28 6 min normalized lower floor x 10^12 2910974164966
+h k N states 4 3 29 6 min normalized lower floor x 10^12 2857028067432
+h k N states 6 2 68 1 min normalized lower floor x 10^12 2515087435271
+h k N states 6 2 69 1 min normalized lower floor x 10^12 2501095739397

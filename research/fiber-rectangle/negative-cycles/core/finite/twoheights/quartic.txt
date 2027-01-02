@@ -1,0 +1,5 @@
+mod 4 scaled blocks: 64
+constant dominates, valuation histogram: [(0, 24), (1, 8), (2, 4), (3, 2), (4, 3), (5, 3), (6, 1)]
+negative anchors, slope valuation: [(-3, 7), (-2, 5), (-1, 6)]
+A(0), A(4), ..., A(36) modulo 5: [3, 2, 4, 3, 1, 2, 3, 1, 2, 4]
+All positive indices covered.

@@ -1,0 +1,42 @@
+first split 8 row 1 pair 0 1 Delta(c6) 64 Delta(sum d3^2) -128
+n 8 groups 9 classes 19 pairs 11
+classes-full-card-both-deck-six 2 12 0 0 4
+pairs-full-card-both-deck-six 1 6 0 0 2
+first-difference 1 0 0 0 0 0 9 1 0
+deck-overlap 5 2 4 0 0 0 0 0 0
+full-and-overlap 1 0 0 0 0 0 0 0 0
+first split 9 row 1 pair 0 1 Delta(c6) -256 Delta(sum d3^2) 512
+n 9 groups 22 classes 44 pairs 22
+classes-full-card-both-deck-six 0 36 0 0 12
+pairs-full-card-both-deck-six 0 18 0 0 6
+first-difference 0 0 0 0 0 0 16 6 0 0
+deck-overlap 4 11 6 0 1 0 0 0 0 0
+full-and-overlap 0 0 0 0 0 0 0 0 0 0
+first split 10 row 1 pair 0 1 Delta(c6) -320 Delta(sum d3^2) 640
+n 10 groups 480 classes 1007 pairs 599
+classes-full-card-both-deck-six 128 644 124 0 352
+pairs-full-card-both-deck-six 64 344 62 0 189
+first-difference 64 0 0 0 0 0 410 89 27 9 0
+deck-overlap 255 154 125 8 5 0 52 0 0 0 0
+full-and-overlap 2 0 5 0 5 0 52 0 0 0 0
+first split 11 row 1 pair 0 1 Delta(c6) 256 Delta(sum d3^2) -512
+n 11 groups 2564 classes 5150 pairs 2608
+classes-full-card-both-deck-six 1428 2598 1408 20 3054
+pairs-full-card-both-deck-six 714 1304 704 10 1536
+first-difference 714 0 0 0 0 0 1072 628 130 34 18 12
+deck-overlap 1304 578 24 18 18 104 2 550 0 0 0 10
+full-and-overlap 10 2 0 18 18 104 2 550 0 0 0 10
+first split 12 row 10 pair 0 1 Delta(c6) 384 Delta(sum d3^2) -768
+n 12 groups 38370 classes 77051 pairs 39068
+classes-full-card-both-deck-six 28898 32591 28758 210 38808
+pairs-full-card-both-deck-six 14625 16612 14551 105 19613
+first-difference 14625 0 0 0 0 0 19455 3578 470 666 230 32 12
+deck-overlap 22456 560 1526 32 1296 86 1268 0 11735 4 0 0 105
+full-and-overlap 74 0 51 6 1296 86 1268 0 11735 4 0 0 105
+first split 13 row 2 pair 0 1 Delta(c6) -256 Delta(sum d3^2) 512
+n 13 groups 462618 classes 925796 pairs 463808
+classes-full-card-both-deck-six 584796 593724 584728 18208 646006
+pairs-full-card-both-deck-six 292977 297655 292943 9104 323620
+first-difference 292977 0 0 0 0 0 140188 25824 3446 1119 194 60 0 0
+deck-overlap 166153 4642 86 50 1102 16827 513 13703 16 251570 40 2 0 9104
+full-and-overlap 34 16 0 50 1102 16827 513 13703 16 251570 40 2 0 9104

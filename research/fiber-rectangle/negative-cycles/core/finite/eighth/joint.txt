@@ -1,0 +1,25 @@
+roots 1 3 4 6 7 10 11
+Newton coefficients 1 -1 73/77 -65/77 53/77 -113/231 3/11 -1/11
+mass 13/3465 308/2025 16/63 64/189 16/225 32/189 8/2835 16/1925
+roots 2 3 5 6 9 10
+Newton coefficients 1 -37/45 29/45 -7/15 8/27 -4/27 2/45
+mass 77/2025 4/21 64/189 8/75 8/27 4/567 4/175
+through six without zero 188/1155 0 32/135 1/3 8/45 3/35 1/297
+upper approximant 20 zero mass 23/675
+upper approximant 100 zero mass 377/10125
+upper approximant 1000 zero mass 1921/50625
+pairs 204 good left 32 good right 24 both 3
+two good endpoints at 311 1289 5279
+lower and upper sums 23/21 173/27
+single totals 1227 2439 2364 1498 667 210 histograms 208 possible zeros 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171
+minimum 137 431 162 410 7 54 26 0 0 0
+maximum 171 248 552 10 181 60 4 0 0 1
+paired totals 204 814 1602 2075 1989 1489 histograms 1226 possible zeros 0 1 2 3 4 5 6 7 8
+minimum 0 22 39 2 62 56 2 7 7 7 0 0 0 0
+maximum 8 4 15 97 3 12 49 11 2 1 1 1 0 0
+paired totals 204 814 1602 2075 1989 1489 875 histograms 15 possible zeros 1 2 3 4 5
+minimum 1 25 16 32 74 12 14 25 2 0 3 0
+maximum 5 6 44 34 32 40 28 7 0 7 1 0
+paired totals 204 814 1602 2075 1989 1489 875 389 histograms 1 possible zeros 3
+minimum 3 16 27 40 46 26 28 9 4 3 2 0
+maximum 3 16 27 40 46 26 28 9 4 3 2 0

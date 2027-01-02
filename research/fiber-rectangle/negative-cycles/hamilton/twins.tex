@@ -1,0 +1,369 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{A change of dominant Hamiltonian exceptions}
+\newcommand{\longtitle}{When a common Hamilton sign comes from unused edges}
+\hypersetup{pdftitle={When a common Hamilton sign comes from unused edges},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\begin{document}
+
+\newcommand{\XX}{\mathcal X}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\HHH}{\mathcal D}
+\newcommand{\asy}{\mathrel{\stackrel{\rm exp}{\sim}}}
+\newcommand{\fl}{\lfloor}
+\newcommand{\fr}{\rfloor}
+\intro{After excluding balance and antibalance, the most frequent reason for a common Hamilton sign changes at minimum degree four in the uniform three-state model. For every fixed minimum degree at least three, the transition is governed by a scalar equation in the probability of an absent edge. The same two competing families occur under a vertex-connectivity requirement.}
+
+\hd{1. The uniform count and a change at degree four}
+Use labelled simple signed graphs, with a tour meaning an unoriented Hamilton cycle. Let $\XX$ denote graphs with a tour, all tours of one sign, neither balanced nor antibalanced. Let $\UU$ remove from $\XX$ the unbalanced necklaces in the sense of Zaslavsky, Sect.~1.1. Thus $\UU$ counts exceptions outside the proposed list in Conjecture 6.1. The companion \file{enumeration.pdf} treats the unrestricted problem. Its main term comes from degree two.
+
+Put $N=\binom n2$, $m=n-2$, and $P_n=\binom n2 2^{N-n}$. Use $\asy$ for relative error $O(e^{-\gamma n})$ with some $\gamma>0$. A subscript $\delta$ or $\kappa$ imposes minimum degree or vertex connectivity at least the specified integer.
+
+\begin{theorem}\label{uniform}
+With uniform weight on the $3^N$ signed graphs,
+\[
+\begin{aligned}
+ |\XX_{\delta\ge3}|&\asy P_n\left(40\binom m2+19\binom m3\right),&
+ |\XX_{\kappa\ge3}|&\asy 19P_n\binom m3,\\
+ |\UU_{\delta\ge3}|&\asy P_n\left(28\binom m2+13\binom m3\right),&
+ |\UU_{\kappa\ge3}|&\asy 13P_n\binom m3 .
+\end{aligned}                                                     \tag{1}
+\]
+For fixed $d\ge4$ the four counts at level $d$ all have the same leading term. Write $r=d+1$, $h=n-2d-1$ and $H=\binom h2$. That term is
+\[
+ \boxed{\binom nr\binom{n-r}d\binom h2 r(r-1)(d+1)^2\,
+                2^{H+n}\,3^{dh+\binom d2+1}.}                     \tag{2}
+\]
+All four relative errors in (2) are exponentially small.
+\end{theorem}
+The requirement $\kappa\ge d$ is an actual connectivity condition on the support. The formulas do not assume an edge is usable merely because the host is highly connected.
+
+\newpage
+\hd{2. Which structures give the counts?}
+Each description refers to a bounded set $Z$ of low vertices. All unspecified pairs outside $Z$ are in a dense part. A template prescribes the sign $\tau s_i s_j$ to every present edge under consideration, with $\tau,s_i\in\{\pm1\}$. A global reversal of the $s_i$ changes nothing. On a connected nonbipartite graph this representation is unique modulo that reversal. The two choices of $\tau$ are precisely balance and antibalance when extended to the full graph.
+
+\smh{A. A clique with two terminals.}
+The $d-1$ low vertices form a clique. Each meets just the same two high vertices $a,b$. Every tour follows a spanning path through the clique from $a$ to $b$. It cannot use $ab$. The two terminals separate this piece from the rest. This gives the term with $\binom m2$ in (1).
+
+\smh{B. An independent set with common neighbours.}
+The $d-1$ low vertices are independent and have exactly the same $d$ neighbours. Among the $2d$ tour incidences at these neighbours, $2d-2$ are spent on the low vertices. The remaining two are needed to connect to the rest. No edge between two of the $d$ neighbours occurs in a tour. This gives the term with $\binom m3$ in (1).
+
+\smh{C. Forced alternation.}
+There are $d+1$ independent low vertices, $d$ high vertices in a set $J$, and two distinct further terminals $a,b$. The terminals each have one low neighbour, different at the two ends. All edges from $Z$ to $J$ are present except that each end low vertex may miss one. No other edge at $Z$ is present. Every tour has a single segment
+\[
+                a,\ u_0,\ j_1,\ u_1,\ \ldots,\ j_d,\ u_d,\ b .
+\]
+Here the $u_i$ exhaust $Z$ and the $j_i$ exhaust $J$. In particular every edge from $J$ to another high vertex, including any within $J$, is unused. Its sign and even its presence are free. This is the origin of the factor $3^{dh+\binom d2+1}$ in (2), including the additional unused $ab$.
+
+\smh{Common sign in the uniform model.}
+For $\UU_{\kappa\ge3}$ the positive fraction tends to one on even orders and $7/26$ on odd orders. The limits also hold for $\UU_{\delta\ge3}$. At every fixed level $d\ge4$ the fraction tends to one half for all four families: either of the two terminal spokes in C reverses the sign.
+
+The rest of this note proves the structural assertions, the constants and the transition for an arbitrary fixed absence probability. In particular, a construction with many unused edges alone would only give a lower bound.
+
+\newpage
+\hd{3. Fair signs with an arbitrary fixed support density}
+Each pair is absent with probability $p\in(0,1)$, positive or negative with probability $b=(1-p)/2$ each, independently. Set $\lambda=p+b=(1+p)/2$. Fix $d\ge3$. To write the contributions A and B put $t=d-1$, $m=n-t$, $M=\binom m2$, $k=\binom d2$, and $a=\binom t2+2t$. Define
+\[
+ \begin{aligned}
+ A_0&=\binom nt\binom m2 2^n\lambda^{M-1}p^{t(m-2)}b^a,\\
+ B_0&=\binom nt\binom md 2^n\lambda^{M-k}p^{\binom t2+t(m-d)}b^{td},\\[2pt]
+ A_{\XX}&=A_0(4-\lambda),&
+ B_{\XX}&=B_0(1-\lambda^k),\\
+ A_{\UU}&=A_{\XX}-\tfrac12 A_0(2-\lambda+\lambda\ind_{d=3}),&
+ B_{\UU}&=B_{\XX}-\tfrac12 B_0kb\lambda^{k-1}.
+ \end{aligned}                                                    \tag{3}
+\]
+For C take $r=d+1$, $h=n-2d-1$, $H=\binom h2$. Put
+\[
+ \begin{aligned}
+ C={}&\binom nr\binom{n-r}d\binom h2 r(r-1)\,
+         2^{h+2d+2}\lambda^{H-1}p^{\binom r2+rh-2}b^{rd+2}\\
+   &\hspace{18mm}\cdot\left[(1+dp/b)^2+9\ind_{d=3}(p/b)^2\right].
+ \end{aligned}                                                     \tag{4}
+\]
+
+\begin{theorem}\label{fair}
+For $\mathcal F=\XX$ or $\UU$,
+\[
+ \Prb(\mathcal F_{\delta\ge d})\asy A_{\mathcal F}+B_{\mathcal F}+C,
+ \qquad
+ \Prb(\mathcal F_{\kappa\ge d})\asy B_{\mathcal F}+C .
+\]
+The relative error refers to the displayed sum. An exponentially smaller summand need not be larger than the error.
+\end{theorem}
+The ratio $A_{\mathcal F}/B_{\mathcal F}$ is of order $n^{2-d}$. More significantly,
+\[
+ \frac{C}{B_{\mathcal F}}=\Theta_{p,d}\!\left(n^4 R(p)^n\right),\qquad
+ R(p)=\frac{p^2}{\lambda^{d+2}}.
+\]
+The logarithmic derivative of $R$ is $(2-dp)/(p(1+p))$. There is exactly one root $p_*\in(0,1)$ of $R=1$, since $R(0)=0$, $R(1)=1$ and $2/d<1$. B dominates for $p<p_*$ and C dominates for $p\ge p_*$. For $p=1/3$ the ratio base is $(3/2)^d/4$, which crosses one between $d=3$ and $d=4$.
+
+\newpage
+\hd{4. A deterministic reduction to paths}
+We spell out the inputs from \file{enumeration.pdf}, Sects.~4--7. Choose small $\eta>0$ there, then small $\epsilon>0$, then $\alpha>0$ with $1000\alpha<\epsilon\eta$. Put $k_0=\lceil\alpha n\rceil$. Assume that disjoint sets of size at least $k_0$ have edge density at least $\eta$ between them. The probability of a failure \emph{and} a common tour sign with at least one tour is at most $\lambda^N e^{-\Omega(n^2)}$. In the remainder let $Z$ be the set of vertices of degree below $\epsilon n$, $t=|Z|< k_0$, and $Y=V\setminus Z$. The deterministic arguments through Sect.~8 need only bounded $t$.
+
+\smh{Low covers.}
+A low cover is a linear forest using only edges incident to $Z$, with degree two at every member of $Z$. A linear forest is a union of vertex-disjoint paths, with isolated vertices allowed. A tour supplies such a cover by retaining just the edges incident to $Z$. In a cover let $D_i$ be the high vertices (vertices of $Y$) of degree $i$ for $i=1,2$. The nontrivial paths have endpoints in $D_1$. There are at most $t$ paths, and $|D_2|\le t-1$ for $t>0$.
+
+\begin{lemma}\label{usable}
+Every low cover extends to a tour. One additional high edge can also be required whenever its addition still gives a linear forest. Under the common-sign condition the following assertions hold.
+\begin{enumerate}
+\item Let $J$ consist of high vertices in $D_2$ for every cover. On $Y\setminus J$ one template holds except possibly on a bounded number of pairs.
+\item If $J$ is empty, the template holds on every high edge that can be used in a tour. After multiplying every edge by $\tau$ and switching the high vertices, the sign product on a low cover is independent of the cover.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Connect the nontrivial paths in sequence by paths of length three using two fresh high vertices each. Each end has at least $\epsilon n-O(t+1)$ available neighbours; choose disjoint sets of size $k_0$ and use the density assumption. After keeping the two remaining ends and all unused vertices, the induced graph has minimum degree greater than $6k_0$. By the spanning-path lemma of the companion it has a spanning path between the ends. This closes the tour. It works with the additional edge too. If the forest has no edges, use a high edge to start. The same proof avoids any bounded prescribed set of high edges outside the given forest by allowing slack in the density and degree bounds.
+
+\newpage
+For any extended tour the template lemma in Sect.~6 of the companion gives a template on $Y\setminus D_2$ except for pairs within $D_1$. Choose a first cover, then at most $t-1$ others so the intersection of the $D_2$ sets is $J$. Away from the union of their $D_1,D_2$ the common part is connected and contains a triangle by the degree and density assumptions. The templates agree after choosing the global sign of their vertex parameters. Every vertex outside $J$ is pinned by its neighbours in that common part, with the same value whenever it occurs. This proves the first assertion. Any additional cover gives the same values on its domain by the same overlap argument.
+
+Suppose $J$ is empty. For a usable high edge $xy$ take a cover allowing it and complete with and without that edge. Choose all new edges other than $xy$ to meet the high vertices outside the bounded exceptional set of the preceding paragraph. This can be done by avoiding the other boundedly many pairs. The common-sign condition forces $xy$ to be positive after normalization. Every completion now has just the sign of its low cover.
+\end{proof}
+
+\hd{5. Choosing the ends of disjoint paths}
+A path through low vertices, with one high endpoint to be selected on each side, will be represented by an edge between those selected high vertices. A singleton low vertex also has two ends to be assigned. The selected edges must form a linear forest: in particular loops and parallel edges are forbidden.
+
+\begin{lemma}\label{lists}
+There are $k\ge1$ such edges, with a list of at least $k$ possible vertices at each free end. At most two ends are prescribed; when on the same edge they are distinct. A linear forest can be obtained if and only if the union of all lists and prescribed vertices has size at least $k+1$.
+\end{lemma}
+\begin{proof}
+Necessity follows by counting vertices. For one edge the claim is immediate. At $k=2$ with prescribed ends on different edges, each edge can be made loopless. Failure would force both edges always to be the same unordered pair, so the lists and prescribed vertices live on just that pair. If at $k=2$ both prescriptions are on one edge, the other edge can avoid that pair since some third vertex is available. Fewer prescriptions at $k=2$ are handled by the same argument, choosing any permitted first edge if needed and changing it if the second is forced to coincide.
+
+For $k\ge3$ place edges with prescribed ends first. If these are two distinct edges, choose their free ends to avoid loops and coincidence, possible with at least three choices each. Continue until $k-1$ edges have been placed. Indeed after $1\le i\le k-2$ edges, at most $i-1$ vertices are internal. At least three choices remain in each free list. After choosing one end one need only avoid that vertex and possibly the other end of its path.
+
+\newpage
+For the last edge, failure requires the previous forest to be one nontrivial path on $k$ vertices, with both last lists exactly that path's vertex set $S$. Otherwise either at least three choices remain on each side, or there is a choice outside that path. Some free end of an earlier edge can now move to a vertex outside $S$ by the union condition. This breaks the old path into two components meeting $S$, one extended to the new vertex. Each contains an available vertex of $S$, so the last edge can join them.
+\end{proof}
+
+\smh{How the lists arise.}
+Take a spanning linear forest on the low vertices, maximal under adding low edges while remaining a linear forest. Count its singleton vertices as paths, say $j$ paths in all. Each end is nonadjacent to the ends of every other path. Thus with minimum degree $D$ each end has at least $D-t+j$ high neighbours, one extra for every other nonsingleton path. A singleton has the same list for both ends. If $D\ge t+1$, all lists have size at least $j+1$. Lemma~\ref{lists} applies.
+
+\hd{6. Classification when the minimum degree is at least $t+1$}
+\begin{theorem}\label{class}
+Under Sect.~4 with bounded $t\ge2$ and minimum degree at least $t+1$, a member of $\XX$ must have structure A or B of Sect.~2 with $d=t+1$. In particular none occur at minimum degree at least $t+2$.
+\end{theorem}
+\begin{proof}
+First consider the high edges. If the union of the end lists has at least $j+2$ elements, add any one prescribed high edge as a further edge in Lemma~\ref{lists}. Thus every present high edge is usable. If that union has size $j+1$, every end list is the same set of this size. For $j\ge2$ there is no nonsingleton path: otherwise an end on a different path would have an extra choice. This is B. If $j=1$, the two ends of a spanning low path have the same pair of high neighbours and are universal in the low graph. If any low vertex has a different list, make it an end instead. To do this keep one end fixed, join the other to the predecessor of the desired vertex and reverse the final segment. Otherwise every low vertex is universal in the low graph by the degree bound, giving A.
+
+In B an extra edge with at least one end outside the common set is feasible by Lemma~\ref{lists}, and the same is true outside the terminal pair in A. Edges internal to those sets are impossible by Sect.~2. In all cases every high vertex has a usable incident high edge. Thus $J$ is empty. Normalize as in Lemma~\ref{usable}.
+
+\newpage
+\smh{Signs at the ends of a maximal forest.}
+Consider a maximal forest with $j$ paths whose high lists have union of size at least $j+2$. We show that all high incidences of each end have the same sign. Fix one path with lists $U,V$ and two distinct choices $a,b\in U$. Assign the other $j-1$ paths so that neither $a$ nor $b$ is internal, by temporarily inserting the prescribed edge $ab$ for the chosen path and using Lemma~\ref{lists}. If $|U\cup V|=j+1$, require also that the other assigned edges use a vertex outside this union. This is possible because some other list reaches outside. Start with $ab$ and put that choice next. All remaining free lists have size at least $j+1$, so the greedy argument of Lemma~\ref{lists} works through the last edge. Now remove the temporary edge $ab$.
+
+Call a component of the remaining forest accessible from a set $S$ if it contains a noninternal vertex in $S$, including an isolated vertex. At least $|S|-(j-1)$ components are accessible. Indeed each component with $e$ edges contains at most $e$ vertices of $S$ plus one if accessible. If a nontrivial component uses a vertex outside $S$, its bound improves by at least one: an inaccessible path has both ends outside $S$. Thus $U$ and $V$ each reach at least two components, and their union reaches at least three.
+
+A choice from $U$ and a choice from $V$ are compatible precisely when both are noninternal and lie in different components. This bipartite compatibility graph on the noninternal choices is connected: at the component level it is a complete bipartite graph minus equal labels, with both sides of size at least two and at least three labels altogether. Repeating vertices within a label preserves connectivity. Constancy of the product of the two signs on compatible pairs forces constancy on each side, in particular equality for $a,b$.
+
+In B the common lists all have size $t+1$. For a chosen low vertex and choices $a,b$, arrange the other $t-1$ edges as a path on $t$ high vertices from $a$ to $b$, omitting one common neighbour. Join the omitted vertex to $a$ or to $b$ with the last edge. This proves the same sign assertion in B.
+
+\smh{Interior vertices.}
+Outside A, for any low edge $vw$ choose a maximal low forest containing it whose end lists have union of size at least $j+2$. The only problematic case is one path with two universal ends having the same two-element list. Rotate to an interior vertex with a different list. Rotations from opposite ends remove different incident edges, so one preserves $vw$.
+
+\newpage
+Delete $vw$ and prescribe $va,wb$ for any high neighbours $a,b$, possibly equal. These are on different paths among the new $j+1$ paths. Lemma~\ref{lists} applies: each old list has size at least $j+1$ and their union has size at least $j+2$. Compare this cover with any completion of the forest before splitting. The old end choices may change, but the preceding argument fixes their signs. Hence
+\[
+                     \sigma_{va}\sigma_{wb}=\sigma_{vw}
+\]
+for every pair of choices. Thus all high incidences at every low vertex are constant on that star, and the low edges fit the same switching. Isolated low vertices were ends already. Unless A or B holds there are no hidden high edges, so the signing is canonical, a contradiction.
+\end{proof}
+
+\smh{The remaining signs in A.}
+Switch each low vertex to make its edge to $a$ positive after normalization. Reversing the order of the low vertices along a spanning $a$--$b$ path shows all signs to $b$ equal a common $w$. The product of the internal signs is now constant over all orders. Swapping the first two low vertices shows all low edges share a sign $e$ (automatic for $t=2$). Conversely these conditions suffice. The tour sign is $\tau^n we^{t-1}$. In B the normalized low spokes can all be made positive and the tour sign is $\tau^n$.
+
+\hd{7. The next number of low vertices}
+\begin{lemma}\label{nolock}
+Suppose $t\ge3$ is bounded, the minimum degree is at least $t$, and a tour exists. Then $J$ of Lemma~\ref{usable} is empty.
+\end{lemma}
+\begin{proof}
+In testing low covers we may complete $Y$ to a clique. A vertex $v\in Y$ is outside $J$ exactly when a tour of this completed graph uses a high edge incident to $v$, by the same path completion argument. This is a test on the support, independent of signs.
+
+We may also add a missing low--high edge $xy$ whenever the current degree sum is at least $n+1$, preserving existence of a tour through any one prescribed original high edge. Indeed deleting the new edge from such a tour gives a spanning path $x=v_1,\ldots,v_n=y$. At least two indices $i$ have both $xv_{i+1},v_i y$ present. Splitting at one other than the prescribed edge and reversing one segment gives the desired tour before the addition.
+
+\newpage
+Every high vertex with at least two low neighbours initially has degree at least $n-t+1$ in the completed graph. Thus we can make all these vertices universal. Call their number $s$. All other high neighbours are private to one low vertex and can never be internal. The $s$ universal vertices are interchangeable, so it suffices to make at least one of them noninternal if $s>0$.
+
+Take a maximal low forest with $j$ paths as before. Each end has at least $j$ high neighbours. If $s\ge j+1$, put the $j$ edges along a path through $j+1$ universal vertices. If $s=j$, use one private choice at an end, and arrange a path from that choice through the $j$ universal vertices. Such an end exists for $j\ge2$ if any low path is nontrivial, by the extra choice at another path. If all are singletons then without a private choice no cover could exist. For $j=s=1$ the same conclusion holds after rotation: if neither end has a private choice, both are universal in the low graph and any vertex having such a choice may be rotated to the end.
+
+If $s\le j-2$, each end has at least two private choices, so no universal vertex need be used. If $s=j-1>0$, give each path one private end and one universal end. For $s\ge2$ we can use each universal vertex at most twice and just one twice. This leaves at least one noninternal. For $s=1,j=2$ there is a nonsingleton low path since $t\ge3$. The other path has two private choices at each end. Give it two distinct private ends, and give the first path one private and one universal end. Private choices at different low vertices are disjoint. This proves the lemma.
+\end{proof}
+
+\hd{8. The largest possible set of forced internal vertices}
+\begin{lemma}\label{locked}
+Let $t=d+1$, $d\ge3$, with minimum degree at least $d$. If $|J|=d$ and a tour exists, the low support is exactly C of Sect.~2.
+\end{lemma}
+\begin{proof}
+Every cover has just one nontrivial path, alternating between $t$ low vertices and the $d$ internal high vertices, with two high endpoints. A low--low edge would let us erase the two edges at its ends directed towards each other along the path and insert that edge. This leaves a linear forest and a formerly internal high vertex is no longer internal. If a high vertex outside the path met a low vertex, replace an edge to an internal high neighbour by this new edge, also impossible.
+
+\newpage
+If the first terminal $a$ met a second low vertex, replace the edge from that low vertex towards $a$ by the edge directly to $a$. The former high neighbour becomes an endpoint. The same argument applies to $b$. The minimum degree now forces every interior low vertex to see all of $J$, and permits at most one omission at each end. Conversely exactly two low incidences are available outside $J$, and at most $2d$ inside. All are required, proving that this shape always forces alternation when a cover exists.
+\end{proof}
+
+\smh{Sign constraints in C.}
+On the high vertices outside $J$ all signs except possibly $ab$ follow one template by the companion's template lemma with $D_1=\{a,b\}$. The two terminal spokes are arbitrary. We count the signs of the present entries of the $(d+1)\times d$ matrix $Z\times J$ for which all spanning alternating paths from $u_0$ to $u_d$ have the same sign. The outside path can always be held fixed. Write $S,T\subseteq J$ for the allowed first and last columns, each missing at most one.
+
+\begin{prop}\label{rank}
+The number of such matrix signings is $2^{2d}$, except when $d=3$ and $S=T$ has size two. In that case it is $2^8$.
+\end{prop}
+\begin{proof}
+Swap two consecutive interior rows of an alternating path. At fixed columns the two signs at the column between these rows cancel in the comparison. The row ratios at the two flanking columns must therefore agree. For $d\ge5$ put the desired distinct columns in positions two and four and choose distinct allowed first and last columns among those remaining. At least two choices remain on each side. For $d=4$ put the pair in positions one and three, choosing an allowed first column. An allowed last column remains. Thus the interior rows are proportional. For $d=3$ the comparison uses all feasible first-last pairs. If $S\cup T=J$ these join all three columns, giving the same conclusion.
+
+Normalize the interior signs by row and column switches. Products of the two end entries are then constant on $S\times T$ minus the diagonal. This bipartite graph is connected in the cases just considered. The entire matrix factors as row signs times column signs, with just one global redundancy. This gives $2^{d+1+d-1}$ choices, and every such choice works.
+
+In the remaining case the middle column is forced. The two interior rows must be proportional on the two end columns; the middle entries are free. The end entries have one product constraint from reversing the order of the end columns. These are exactly two independent equations on ten bits. This gives $2^8$.
+\end{proof}
+
+\newpage
+\hd{9. Bounding all remaining structures}
+We give the error estimate before evaluating (3)--(4). All constants may depend on the fixed $d,p$. Normalize weights by $2^n\lambda^N$, and put
+\[
+       x=p/\lambda,\qquad y=p/\lambda^2,\qquad
+       B_* = x^{d-1},\qquad C_* = x^{d+1}\lambda^{-d}.
+\]
+Both $x,y$ are strictly below one. The quantities $B_*,C_*$ are the respective exponential bases of B and C in this normalization. They are positive and below one.
+
+For bounded $t$ and $j=|J|$, the normalized contribution is at most
+\[
+ (x^t\lambda^{-j})^n\exp\{nt f(\epsilon)+O_{t}( \log n)\},\qquad
+ f(v)=-v\log v-(1-v)\log(1-v)+v\max(0,\log((1-p)/p)).          \tag{5}
+\]
+Indeed, choose the low set, $J$ and the bounded exceptional pairs in at most polynomially many ways. By Lemma~\ref{usable} the $m=n-t-j$ other vertices have a template apart from these pairs. This costs at most a constant times $2^m\lambda^{\binom m2}$. For each low vertex, its edges to those $m$ vertices independently cost at most $(n+1)p^m e^{nf(\epsilon)}$ by the binomial bound. Other edges are unrestricted. Dividing out the normalization gives (5).
+
+\begin{itemize}
+\item For $t=0,1$ no graph in $\XX$ has minimum degree $d\ge3$, by the companion. For $2\le t<d$ Theorem~\ref{class} leaves only $t=d-1$ with A or B.
+\item For $t=d$, Lemma~\ref{nolock} gives $j=0$, hence base $x^d<B_*$.
+\item For $t=d+1$, if $j<d$ the base is at most $\lambda C_*<C_*$. If $j=d$, Lemma~\ref{locked} gives C.
+\end{itemize}
+For $d+2\le t<k_0$ use a single cover and its $D_1,D_2$, as in Sect.~8 of the companion. Here $|D_2|\le t-1$, $|D_1|\le 2t$, with all pairs inside $D_1$ allowed free. Choosing the sets takes $\exp(O(t\log n))$ possibilities and the free pairs cost at most $\lambda^{-\binom{2t}2}$. The resulting bound is
+\[
+              C_*^n y^{(t-d-1)n}
+              \exp\{nt f(\epsilon)+O(t^2+t\log n)\}.
+\]
+Choose $\epsilon$ and then $\alpha$ small enough to absorb less than half of each strict exponential saving, using $t\le(d+2)(t-d-1)$ in the last bound. The sum is exponentially small relative to the larger main term. The density failures from Sect.~4 are smaller still.
+
+\newpage
+\hd{10. Exact local factors in A and B}
+For each counted template, on the high pairs where it applies the support is independent with edge probability $b/\lambda$. With exponentially small relative error it is dense in the sense of Sect.~4 with slack, has minimum degree well above $\epsilon n$, is connected and has a triangle even after deleting any bounded number of vertices. These assertions also hold after suppressing the bounded exceptional pairs, by the binomial estimates in \file{enumeration.pdf}. Thus the low set is determined, the high template is unique, and every stated path extends to a tour. In A the terminal pair is determined by the low set. In B the common set of neighbours is determined as well.
+
+\smh{Counting A.}
+Choose the $t$ low vertices and the terminal pair. The core contributes $2^m\lambda^{M-1}$, leaving $ab$ free. The low vertices have $t(m-2)$ prescribed absences and $a=\binom t2+2t$ present edges. The $2^t$ switches used in normalizing the first spokes account for the remaining power of two in $A_0$. Each of the four pairs $(w,e)$ of Sect.~6 is allowed. The globally canonical choice needs both signs positive and $ab$ absent or consistent, of weight $\lambda$. This gives $A_{\XX}$.
+
+To be a necklace our noncanonical graph must have at least two balancing vertices, by Proposition 4.2 of the source for unbalanced blocks. A tour makes the graph a block. If $\tau=-1$, deletion of any vertex leaves a negative triangle in the high part. If $\tau=1$ and $e=1$, both terminals are balancing, of total noncanonical weight $2-\lambda$. For $e=-1$, deleting either terminal leaves a negative triangle through the other. For $t\ge3$ deleting any low vertex still leaves such a triangle. At $t=2$ deleting either low vertex balances exactly for $w=1$ and $ab$ absent or consistent. This gives the extra $\lambda$ in (3). Deleting a different high vertex never balances a noncanonical A, since the connected high template still pins both terminals. The two template signs have equal weight. Finally, A never has connectivity three.
+
+\smh{Counting B.}
+There are now $k$ free high pairs. Each low star has a common sign relative to the normalized high template, giving $2^t$ choices. The free pairs fail to extend the template with probability $1-\lambda^k$. For $\tau=1$, deleting a vertex balances exactly when it removes every wrong edge. There are two such vertices precisely for a single wrong edge, of probability $kb\lambda^{k-1}$. The high core remains connected even with all $k$ pairs suppressed and one vertex deleted. For $\tau=-1$ no deletion balances. B has connectivity at least $d$ on the good supports: after fewer than $d$ deletions the high part remains connected and every remaining low vertex meets it. This proves (3).
+
+\newpage
+\hd{11. Counting C and finishing the proof}
+Choose $Z,J$ and the terminal pair, then assign distinct low neighbours to the two terminals, with $r(r-1)$ choices for the last step. There are $2^h$ templates on the high vertices outside $J$, costing $\lambda^{H-1}$ each apart from the free edge $ab$. All high pairs touching $J$ are unrestricted. The low vertices are independent and among their pairs with the $h$ high vertices outside $J$ only the two spokes are present. This gives the factor $p^{\binom r2+rh-2}(2b)^2$.
+
+The complete low--$J$ matrix contributes $2^{2d}b^{rd}$ by Proposition~\ref{rank}. The option of a missing entry at either end gives the multiplier $(1+dp/b)^2$. At $d=3$ the three coincident omissions each have four times the ordinary sign count, hence the correction $9(p/b)^2$. Together these give (4).
+
+The high core away from $J$ is typical with exponentially small relative error, just as in Sect.~10. Every vertex of $J$ then has high degree and stays attached to the core on deleting fewer than $d$ vertices, except with exponentially small probability. All low vertices have at least $d$ high neighbours. This proves the connectivity assertion. The set $J$ is recognizable from the support by having at least two low neighbours. In fact the $d-1\ge2$ interior low vertices all see $J$, whereas the terminals have just one low neighbour each. There is no multiple counting.
+
+To exclude balance, antibalance and necklaces at negligible cost, delete any one vertex. At least one vertex of $J$ remains. The retained core fixes its template parameters up to global reversal. A prescribed extension to this one extra vertex has probability at most $2\lambda^{h-1}$ by the independent unconstrained edges to the core, allowing the two choices of its switch. Union bound over all deletions. Thus almost all of C survives for both $\XX$ and $\UU$, with equal signs to exponential precision.
+
+This proves Theorem~\ref{fair}. For $p=1/3$ multiply by $3^N$. At $d=3$, A and B respectively give the coefficients $40,19$ for $\XX$ and $28,13$ for $\UU$ in (1). In B the three free pairs have $27-8=19$ noncanonical choices for either template sign. For $\tau=1$ remove $12$ single-wrong-edge cases as necklaces. The remaining two counts are $7$ and $19$. Since the sign is $\tau^n$, this proves the parity limits in Sect.~2. At $d\ge4$, C gives (2) directly. This proves Theorem~\ref{uniform}.
+
+\smh{A finer transition.}
+For fixed $d$ the estimates are uniform on a compact interval inside $(0,1)$: the strict inequalities for the density and error bounds have uniform slack there. If $g=\log R$ and $p_n=p_*+(\xi-4\log n)/(n g'(p_*))$, the ratio $C/B_{\mathcal F}$ tends to $K_{\mathcal F}e^\xi$ with $K_{\mathcal F}>0$ given by the limit of $C/(B_{\mathcal F}n^4)$ at $p=p_*$. This follows by Taylor expansion and (3)--(4).
+
+\newpage
+\hd{12. Counting isomorphism classes}
+The leading shapes in the uniform three-state model have forced support symmetries, so the conversion from labels is different from the unrestricted one. Write $L_n$ for \emph{any} of the four labelled counts at fixed $d\ge3$. Then the counts up to isomorphism and switching isomorphism, respectively, are
+\[
+            \asy\ \frac{d!}{2^{d-1}}\frac{L_n}{n!},\qquad
+            \asy\ (d-1)!\frac{L_n}{2^{n-1}n!}.                    \tag{6}
+\]
+Here each $\asy$ refers to the corresponding count. The switching group has size $2^{n-1}$ because the common switch is factored out.
+
+\begin{proof}
+In the good cases the high support is rigid to exponential precision, also when counting with the order of its automorphism group as weight. Indeed for A and B it has independent support probabilities $1/2$ except for boundedly many pairs. For C this applies to the core outside $J$. The set $J$ is intrinsic; two of its vertices have identical neighbourhoods in the core with exponentially small probability because those edges have independent presence probability $2/3$. The possible additional factor $d!$ is bounded. The first and second moment estimates of \file{enumeration.pdf}, Sects.~10--10.1, control the exceptional supports including boundedly many prescribed pairs.
+
+What remains in A or B is the permutation group on the $d-1$ low vertices. In C it is the permutation group on the $d-1$ interior low vertices, since the two endpoint neighbours are pinned by their terminals. For the leading C term $d\ge4$, its matrix has rank one in the sense of Proposition~\ref{rank}. In all cases these permutations are allowed after switching low vertices. For ordinary isomorphism, the $d-1$ independent signs of the low switches must be preserved. If $i$ of them have one sign, the stabilizer has size $i!(d-1-i)!$. Its mean is $d!/2^{d-1}$. All restrictions defining the good cases are unchanged by these switches.
+
+To bound the tails of Sect.~9 with stabilizer weights, allow a factor $n^{O(t)}$ to specify the images of the exceptional vertices. On fixing them pointwise the remaining support has independent fair edges in the template upper bound, so its mean automorphism count is bounded by Sect.~10.1 of the companion. For bounded $t$ include the endpoints of all exceptional pairs in this fixed set. The same exponential margins apply. A density failure can absorb even $n!$. Each switching stabilizer injects into the support automorphisms since the host is connected. Orbit-stabilizer now gives (6).
+\end{proof}
+
+\newpage
+\hd{13. Finite checks and scope}
+\smh{A test on all small low neighbourhoods.}
+The C++17 program \file{low.cpp} enumerates graphs on $t$ low vertices and their incidences with five high vertices. Further high vertices can be added with no low neighbours. It removes permutations within each part, constructs every low cover from the edge set, intersects the sets of internal vertices and tests possible extra high edges. At minimum degree $t+1$ it computes the binary rank of all differences of cover vectors. The predicted nullity on low-incident signs is $t$ except for A, where it is $t+2$.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrl@{}}\toprule
+$t$ & degree bound & supports & low covers & check\\\midrule
+2&3&29&766&A, B and signs\\
+3&4&224&33\,497&A, B and signs\\
+4&5&2\,037&1\,986\,902&A, B and signs\\
+3&3&571&45\,318&no forced internal high vertex\\
+4&4&9\,660&4\,331\,067&no forced internal high vertex\\
+4&3&24\,896&5\,903\,052&four maximal cases, all C\\
+\bottomrule\end{tabular}
+\end{center}
+The rows are separate tests with overlapping support ranges. The degree bound is on the low vertices. The outputs are in \file{low.txt}.
+
+\smh{A second test on alternating paths.}
+The program \file{twins.py} enumerates the orders of the rows and columns for $3\le d\le7$ up to the symmetry of the omission patterns. Gaussian elimination on the differences of the actual path vectors gives the dimensions in Proposition~\ref{rank}. It also tests balancing after single-vertex deletions on local examples and brackets the change of dominant term with rational arithmetic. At $d=3$ the lower root is between $0.439479927$ and $0.439479928$. At $d=4$ it equals $\sqrt5-2$, by factoring $p=((1+p)/2)^3$.
+
+\smh{Scope.}
+The underlying frequency statement needs a sampling law. Here $d$ is fixed and the host density stays bounded away from zero and one. This argument gives no estimate uniform in unbounded $d$, and it does not apply to the sparse conditional model. The structural result uses the density hypothesis of Sect.~4. Its finite checks are corroboration, not a substitute for the proofs.
+
+\hd{Sources and credit}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Sects.~1.1, 4, 6.}
+The companion \file{enumeration.pdf} proves the density and template inputs used here. The question of applying character orthogonality to Conjecture 6.1 was proposed by Yuta Shibahara. The developments and finite computations here were made with AI assistance. See \file{../ORIGINS.md}. This is a discussion draft.
+
+\end{document}

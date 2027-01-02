@@ -1,0 +1,437 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{The arithmetic of Hamilton cycles}
+\newcommand{\longtitle}{Hamilton cycles, signs and cyclic phases}
+\hypersetup{pdftitle={The affine span of Hamilton cycles},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\sig}{\sigma}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\hyp}{\mathsf{H}}
+\newcommand{\good}{\mathrm{good}}
+\newcommand{\Span}{\operatorname{span}_{\F}}
+\newcommand{\ev}{\mathcal E}
+\newcommand{\Ham}{\mathsf A}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\PP}{\mathbb P_{\!*}}
+\newcommand{\EE}{\mathbb E_{\!*}}
+\newcommand{\WH}{W(G)}
+\newcommand{\lo}{\mathcal L}
+\newcommand{\hi}{\mathcal U}
+\newcommand{\exc}{\mathcal D}
+\newcommand{\loss}{\Delta}
+\newcommand{\ext}{\partial}
+\newcommand{\cut}{\mathcal B}
+\newcommand{\whp}{with high probability}
+\newcommand{\two}{V_2}
+\newcommand{\smallo}{\mathfrak b}
+\newcommand{\dmin}{\delta}
+\newcommand{\bb}{\beta}
+\newcommand{\g}{\gamma}
+\newcommand{\thr}{\vartheta}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Star}{V_*}
+\newcommand{\cl}{\mathrm{cl}}
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\tors}{\operatorname{tors}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\LLL}{\mathcal L}
+\newcommand{\To}{\mathcal T}
+\newcommand{\ddagq}{\dagger}
+\newcommand{\Cyc}{\mathbb Z/r}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\GGq}{G_q}
+\newcommand{\TTT}{\mathcal H}
+\newcommand{\vvv}{\mathsf V}
+\newcommand{\uuu}{\mathsf U}
+\begin{document}
+\intro{For each integer $q\ge2$ there is a 3-connected graph on $2q+3$ vertices with $2q+2$ Hamilton cycles. For labels in a cyclic group, every proper subset of their phases can be specified freely. All together they satisfy one congruence modulo $q$ over the integers. This congruence determines both the probability of a common sign and the first order at which a phase changes a ground energy.}
+
+\hd{1. Keeping the integer information}
+A tour is an unoriented Hamilton cycle of a finite simple graph. Write $H$ for the matrix with rows the incidence vectors of all tours in a Hamiltonian graph $G$, $n,m$ for the numbers of vertices and edges, and $h$ for the number of tours. The entries of $H$ are $0$ and $1$ regardless of the direction of traversal. Fix one row $C$. Define the lattice and finite group
+\[
+ \LLL(G)=\sum_T \ZZ(T-C)\subseteq\ZZ^m,\qquad
+ \To(G)=\sat\LLL(G)/\LLL(G),\qquad
+ \sat\LLL=(\QQ\LLL)\cap\ZZ^m .
+\]
+Changing $C$ leaves both objects unchanged. $\To$ describes the integral constraints invisible over the rationals. Its cyclic factors are the nonunit nonzero Smith factors of the differences. For a field $\mathbb K$ let $a_{\mathbb K}$ denote the dimension spanned by the differences over $\mathbb K$.
+
+\begin{theorem}[One congruence]\label{cyc}
+For $k=q+1\ge3$ the graph $\GGq$ of Section 2 has $n=2k+1$, $m=4k$, $h=2k$, vertex connectivity three, and each edge present in some tours and absent in others. Its tours fall into ordered pairs $(T_j^+,T_j^-)$ indexed by $0\le j<k$. The image $H\ZZ^m$ is exactly
+\[
+ \boxed{\ \left\{b\in\ZZ^{2k}:
+        \sum_{j=0}^{k-1}(-1)^j(b_j^+-b_j^-)\equiv0\pmod q\right\}.\ }
+\]
+In particular, $\To(\GGq)\cong\ZZ/q$, $a_\QQ=m-n=2k-1$, and
+$a_{\mathbb F_p}=2k-1-\ind_{\{p\,\mid\, q\}}$ for every prime $p$.
+\end{theorem}
+
+The tours are affinely independent over $\QQ$. Their convex hull is a simplex of normalized volume $q$ in its affine integer lattice. In Section 7 we realize every finite abelian group as $\To(G)$ with 3-connectivity and all edges variable. Sections 8--10 give the sign, phase and quantum consequences. The finite search giving the first examples is reproducible independently of the construction.
+
+\newpage
+\hd{2. A path, its chords and two possible last edges}
+Take the path, called the spine,
+\[
+    A=v_0,\ u_0,\ v_1,\ u_1,\ v_2,\ \ldots,\ v_{k-1},\ u_{k-1},\ v_k=B.
+\]
+Write $\uuu=\{u_0,\ldots,u_{k-1}\}$ and $\vvv=\{v_0,\ldots,v_k\}$. Give each $u_i$ one extra edge, called its spur. Join $u_0$ to $B$, and $u_{k-1}$ to $A$. For $1\le i\le k-2$ the spur goes to $B$ when $i$ is odd, to $A$ when $i$ is even. These $3k$ edges form a bipartite graph $D$.
+
+Add $k$ edges inside $\vvv$. Take $e_j=v_jv_{j+1}$ for $0\le j\le k-2$. The last edge is
+\[
+ e_{k-1}=\begin{cases}
+ v_{k-1}B & k\text{ even},\\
+ v_{k-1}A & k\text{ odd}.
+ \end{cases}
+\]
+In both cases every vertex in $\uuu$ has degree three. No tour can use more or less than one edge inside $\vvv$, since incidence with $\uuu$ accounts for exactly $2k$ of the $2k+1$ edges on a tour.
+
+\begin{center}
+\begin{tikzpicture}[x=1.54cm,y=1cm,every node/.style={font=\small},base/.style={draw=ink,line width=.85pt},extra/.style={draw=jade,thick},chord/.style={draw=purple!70!black,densely dashed,thick}]
+\draw[base] (0,0)--(8,0);
+\draw[extra] (0,0) .. controls (.7,1.6) and (5,1.6) .. (7,0);
+\draw[extra] (0,0) .. controls (.7,.92) and (4,.92) .. (5,0);
+\draw[extra] (1,0) .. controls (3,-1.6) and (7.3,-1.6) .. (8,0);
+\draw[extra] (3,0) .. controls (4,-.92) and (7.3,-.92) .. (8,0);
+\foreach \i in {0,1,2,3}{
+\draw[chord] (2*\i,0) .. controls (2*\i+.65,.66) and (2*\i+1.35,.66) .. (2*\i+2,0);
+\node[fill=white,draw=ink,circle,inner sep=1.55pt] at (2*\i+1,0) {};
+\node[fill=white,inner sep=.7pt] at (2*\i+1,-.28) {$u_{\i}$};
+}
+\foreach \i/\lab in {0/A,1/v_1,2/v_2,3/v_3,4/B}{
+\fill[ink] (2*\i,0) circle [radius=2.15pt];
+\node[fill=white,inner sep=.7pt] at (2*\i,.25) {$\lab$};
+}
+\end{tikzpicture}
+
+{\small $\GGq$ for $q=3$. The spine is horizontal. Curved solid edges are spurs.\\
+The four dashed edges are $e_0,\ldots,e_3$. Crossings are not vertices.}
+\end{center}
+
+\smh{Connectivity.}
+Deleting both $A,B$ leaves a spanning path. If just one of them is deleted, deleting at most one further vertex leaves path fragments, each attached to the surviving hub by $u_0$ or $u_{k-1}$. If both hubs remain and one of these two end-neighbors remains, the hubs are connected. Each remaining $u_i$ is adjacent to a hub. If both path neighbors of an internal $v_i$ are missing, it attaches by an internal edge to some $v_j$ which can reach a hub. If the deleted pair is precisely $u_0,u_{k-1}$, the chain $v_1,\ldots,v_{k-1}$ attaches to $A$, and $u_1$ joins it to $B$. Thus connectivity is three.
+
+\smh{A useful parity check.}
+The triangles on $e_0$ and $e_1$ using their intervening $u$-vertices are edge-disjoint. Even deleting a vertex leaves a nonbipartite graph. For $k\ge4$ use the disjoint triangles on $e_0$ and $e_2$. For $k=3$ use the first two triangles and $A v_2 u_2 A$, which have no common vertex.
+
+\newpage
+\hd{3. The list of tours}
+Use $y,z$ for the unit coordinate vectors of the spurs at $u_0,u_{k-1}$ and $x_i$ for the one at $u_i$, $1\le i\le k-2$. Put $x_0=x_{k-1}=0$, $S=y+z$, $P_{-1}=y$, $P_{k-1}=z$. For $0\le i\le k-2$ set
+\[
+ P_i=x_i+x_{i+1}+
+ \begin{cases}
+ S & i\text{ even},\\
+ z & i=k-2\text{ odd},\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+The following table specifies the internal edge and the spur incidence of every tour. In a row the two entries are the projections of $T_j^+$ and $T_j^-$.
+\[
+\begin{array}{c|cc}
+\toprule
+\text{edge} & + & -\\ \midrule
+e_j,\ 0\le j\le k-2 & P_{j-1}&P_j\\
+e_{k-1},\ k\text{ even}&P_{k-2}&z\\
+e_{k-1},\ k\text{ odd}&x_{k-2}&S\\
+\bottomrule
+\end{array}                                                    \tag{1}
+\]
+\smh{Proof for a consecutive pair.}
+When $e_j=v_jv_{j+1}$ is used, every internal $v_i$ other than its ends uses both incident spine edges. Exactly one spine edge at $u_j$ is used. Using both would close a triangle, while using neither would leave degree at most one. For $1\le j\le k-2$, if $v_j u_j$ is used then $v_j u_{j-1}$ and $u_j v_{j+1}$ are omitted. The affected vertices are $u_{j-1},u_j$. For the other choice the affected pair is $u_j,u_{j+1}$.
+
+Write $u_i,u_{i+1}$ for this pair. The spine between $u_0$ and $u_{k-1}$, with the two omitted edges removed and $e_j$ added, gives two paths with endpoint pairs $(u_0,u_i)$ and $(u_{i+1},u_{k-1})$. A singleton is allowed. Each path must connect $A$ to $B$, since closing either at one hub would give a proper cycle. For a nonsingleton path its interior-index endpoint has a forced spur. The other endpoint must go to the opposite hub. A singleton uses both hubs. This gives exactly one tour.
+
+The left end uses $y$ precisely for $i$ even. The right end uses $z$ for $i$ even or $i=k-2$. Together with the two possible interior spurs this is $P_i$.
+
+\smh{Boundary edges.}
+For $e_0$ the choice $A u_0$ gives the tour with only spur $y$. The choice $u_0v_1$ forces $u_0 B,u_1 B,u_{k-1}A$, giving $P_0$. For even $k$ reflection interchanges the two hubs and gives the row for $v_{k-1}B$ in reverse order. For odd $k$ the last edge is $v_{k-1}A$. Omitting $u_{k-2}v_{k-1}$ forces $u_{k-2}B,u_{k-1}B,u_0A$, giving $x_{k-2}$. Omitting $u_{k-1}v_{k-1}$ forces $u_{k-1}A,u_{k-1}B,u_0B$, giving $S$. Each list closes the remaining path into a single tour. This proves (1).
+
+\newpage
+\hd{4. Integer elimination and the alternating relation}
+Write $R_j$ for the difference of the two spur vectors in row $j$ of (1), and $R$ for the square matrix with those rows. The two projections of $T_j^+-T_j^-$ to the internal edges and the spurs are respectively zero and $R_j$. To see why the spine contributes no further factors, orient the bipartite edges from $\uuu$ to $\vvv$. The restriction of a pair difference to $D$ is an integer circulation because the internal edge cancels. Its spur entries determine all spine entries integrally. Solve for the spine entries by deleting leaves of the tree, using conservation at each leaf. This argument applies also after reducing modulo any integer.
+
+Pass from each pair of output coordinates to its difference and its minus coordinate. This is unimodular. The latter $k$ coordinates can be adjusted freely and independently by the $k$ internal edges. By the preceding circulation argument the columns of the spine in the difference coordinates are integer combinations of the spur columns. Thus the remaining image is precisely $R\ZZ^k$.
+
+\smh{Compute the cokernel of the transpose.}
+Regard the spur variables as generators and the $R_j$ as relations. The first $k-1$ rows simply equate all $P_i$, $-1\le i\le k-2$, to $y$. For $0\le i\le k-3$ this gives
+\[
+     x_{2j}=jS,\qquad x_{2j+1}=-z-jS
+          \qquad (\text{use each formula for indices in }[0,k-2]).
+\]
+Indeed $x_1=-z$, and alternating the two equations for $P_i$ increments the even sequence by $S$ and decrements the odd sequence by $S$.
+
+If $k=2d+2$ then $P_{k-2}=dS+S=y$, giving $z=-dS$ and $y=(d+1)S$. The last relation $y=z$ is $(2d+1)S=0$. If $k=2d+1$ then $P_{k-2}=x_{2d-1}+z=-(d-1)S=y$, giving $z=dS$. The last relation $x_{2d-1}=S$ is $2dS=0$. In both cases the elimination uses only substitutions with unit coefficients. The remaining generator $S$ has the single relation $qS=0$. Consequently $|\det R|=q$.
+
+\smh{Identify the congruence.}
+In the free spur coordinates, before imposing any relation,
+\[
+       \sum_{j=0}^{k-1}(-1)^j R_j=-q(y+z).                       \tag{2}
+\]
+Substitute (1). Every $x_i$ cancels. In even $k$ the endpoints contribute $S$ and the $d+1$ even positions of $P_i$ each contribute $-2S$. In odd $k$ the two final terms give $P_{k-2}+x_{k-2}-S$ and the initial $y$ cancels their constant part. There are $d$ contributions $-2S$. Thus the image satisfies the congruence in Theorem~\ref{cyc}. The congruence has index $q$ since one coefficient is a unit. Equality follows from the determinant.
+
+\newpage
+\hd{5. From the output lattice to signs}
+For any graph, adjoin the column of ones to $H$. Subtract a fixed row from all others. The new column isolates one unit pivot, leaving exactly the lattice of differences in the other rows after clearing the pivot row. It follows that the torsion of the cokernel of this augmented matrix is $\To(G)$, by Smith reduction. Here the new column is already a sum of the internal-edge columns. Theorem~\ref{cyc} follows, except for variability of the edges, proved below. The normalized volume is the index of the difference lattice in its saturation, since the $h-1$ differences from a vertex are independent.
+
+Let $B$ be the unsigned vertex-edge incidence matrix. An edge $uv$ gives a column with a one at both $u,v$. Its rational row rank is $n$ on a connected nonbipartite graph. Indeed a row dependence has opposite coefficients at adjacent vertices, and an odd cycle forces zero. Every tour has degree two everywhere. Consequently
+\[
+           \QQ\LLL(\GGq)=\ker_\QQ B,\qquad
+           \sat\LLL(\GGq)=\ker_\ZZ B.
+\]
+The dimension is $m-n$. If an edge $e$ had constant membership in the tours, its singleton vector would lie in the row space of $B$. On $\GGq-e$ the vertex coefficients would have to alternate, forcing zero by Section 2. This is impossible.
+
+\smh{A sign not obtained by switching.}
+For even $q$, put $k=2d+1$. The equations of Section 4, taken modulo $q$, give an explicit labeling. Set
+\[
+ S=1,\quad y=1-d,\quad z=d,\quad x_{2j}=j,\quad x_{2j+1}=-d-j
+\]
+for the spur labels, using the formulas only at interior indices for $x_i$. Give the spine label zero, the first $k-1$ internal edges label $-y$, and the last label $-1$. Each tour has sum zero. Reduce modulo two and interpret one as a negative edge. One of $y,z$ is odd. The corresponding spur and its tree path give a negative even cycle. This precludes both balance and antibalance. The construction uses the labels as exponents, with an odd label denoting a negative sign. Negate all signs to obtain all tours negative, since the order is odd. The negative even cycle remains.
+
+For odd $q$ the binary dimension is $m-n$. The only signings with a common tour sign are the canonical ones, meaning a cut or its complement as negative set. Indeed the cut space and the all-ones vector span an $n$-dimensional subspace of the annihilator. For even $q$ the dimension of the annihilator is $n+1$, with the extra generator just given. Thus the two cases differ by exactly one binary parameter even though their rational dimension is always maximal.
+
+For any $q$ the same construction of a labeling works modulo $q$ with $y,z$ and the last internal label as dictated by Section 4. For $k$ even use $y=d+1,z=-d$ and give the last edge label $-z$. At least one spur value differs from zero, since $y+z=1$.
+
+\newpage
+\hd{6. The exceptional bit cannot be put at a single vertex}
+For a vertex $v$ form a graph $L_v$ on its neighbors. A pair $uw$ is an edge of $L_v$ when some tour passes through $u,v,w$ in that order or its reverse. By variability every neighbor occurs. For $\GGq$ every $L_v$ is connected and nonbipartite.
+
+First, the projection of $\QQ\LLL$ to the edges incident to $v$ is the entire hyperplane of coordinate sum zero. Indeed, prescribe any such coordinates in the equation $Bx=0$. All other vertex equations can be solved using the edges of $\GGq-v$, since this graph is connected and nonbipartite. On the other hand this projection is spanned by
+\[
+     (\mathbf e_u+\mathbf e_w)-(\mathbf e_{u'}+\mathbf e_{w'})
+       \quad (uw,u'w'\in E(L_v)).
+\]
+If any component of $L_v$ were bipartite, taking values $1,-1$ on its two sides and zero elsewhere would give a nonconstant annihilator. Thus every component has an odd cycle. For $v\ne A,B$ the degree is at most four, so only one component is possible.
+
+For a hub, the enumeration of Section 3 gives the following check. Each visit uses $u_0$ or $u_{k-1}$ as one neighbor of the hub. For an interior pair of spurs the two destinations are different by alternation. When a path is a singleton, that singleton is an end-neighbor of both hubs. The boundary choices in Section 3 also use an end-neighbor at each hub. At $A$ the two choices for $e_0$ pair $v_1$ with the two different end-neighbors. At $B$ use reflection when $k$ is even. When $k$ is odd the choice $S$ for the last edge directly pairs $u_0$ with $u_{k-1}$ at $B$. Hence each hub has a connected $L_v$ as well.
+
+\smh{Consequences.}
+Suppose a labeling in an abelian group is supported on the star of $v$ and gives the same sum on all tours. Its values satisfy $b_u+b_w=c$ for every edge $uw$ of $L_v$. Along a path they alternate between two values. The odd cycle and connectivity force all values equal. In particular a signing supported there with a common tour sign is a vertex switch or the empty signing.
+
+If deleting $v$ balanced one of the noncanonical common-sign examples in Section 5, switching would first make every edge away from $v$ positive. The preceding paragraph gives a contradiction. Therefore no single vertex balances it. The graph is a block, so Proposition 4.2 of Zaslavsky [1] also excludes an unbalanced necklace of balanced blocks. These examples address the proposed list of exceptions in Conjecture 6.1. They do not decide a frequency without a law of sampling.
+
+In fact the projected integer lattice is the entire sum-zero lattice. On a connected nonbipartite graph any two vertices are linked by an even walk. Subtracting successive pair vectors with alternating signs along that walk gives their unit-vector difference.
+
+\newpage
+\hd{7. Every finite abelian group}
+\begin{theorem}[Splicing at two degree-three vertices]\label{splice}
+Take two disjoint 3-connected simple Hamiltonian graphs $G_1,G_2$, each with every edge used by some tour and omitted by another. Choose a degree-three vertex in each, delete both, and join their two triples of neighbors by a matching in any order. The result $G$ has the same connectivity lower bound and edge variability. Moreover
+\[
+        \To(G)\cong\To(G_1)\oplus\To(G_2),\qquad
+        a_\QQ(G)=a_\QQ(G_1)+a_\QQ(G_2)-2.
+\]
+The same dimension identity holds over every field.
+\end{theorem}
+
+\begin{proof}
+In the original graphs mark the incident triples in matched order. Every tour omits exactly one member of its triple, and all three choices occur on each side. A tour of $G$ crosses the cut in exactly two edges. It is the same as a pair of tours of $G_1,G_2$ omitting the same index. This proves variability, also on the three new edges.
+
+After at most one further deletion on each side the sides remain connected and some matching edge survives. If both deletions are in one side, every component there has a surviving neighbor of the original deleted vertex by 3-connectivity. It is joined to the connected other side. This proves the connectivity claim.
+
+Let $\rho_i$ record the three coordinates in the respective triple. Identify the ambient integer edge vectors of $G$ with pairs $(x_1,x_2)$ with $\rho_1x_1=\rho_2x_2$. On either side the three types of tours have projections $\mathbf1-\mathbf e_j$. Their differences span the full lattice of sum-zero triples. The kernel of $\rho_i$ on $\LLL_i=\LLL(G_i)$ is generated by differences of tours of the same type. Indeed the coefficients of a combination of tours of total coefficient zero and projection zero must sum to zero separately in each type.
+
+Pair such differences with a fixed tour of matching type on the other side. Also take two differences between matched representatives of different types. This proves
+\[
+ \LLL(G)=\{(x_1,x_2)\in\LLL_1\oplus\LLL_2:\rho_1x_1=\rho_2x_2\}.
+\]
+Over any field the same argument applies to the spans of differences, giving the dimension formula. The same fiber description holds for the saturation, by clearing denominators. Map its quotient to the two separate quotients. The kernel is zero by the lattice equality. Given representatives in the two saturations, their projections differ by a sum-zero integer triple. Adjust the first by an element of $\LLL_1$ to match the second. This proves surjectivity.
+\end{proof}
+
+Apply the construction repeatedly to the graphs $\GGq$ for a cyclic decomposition. Each step leaves degree-three vertices available. The trivial group is realized by $K_4$, whose three tours have two independent differences with a unit minor. Thus every finite abelian group occurs. For $s$ nontrivial factors, the resulting order is $2\sum q_i+s+2$. The $s-1$ joining cuts lower the rational dimension from $m-n$ by $s-1$.
+
+\newpage
+\hd{8. Random phases and the Kronecker delta}
+Give each edge an independent uniform label in $\Cyc$, $r\ge2$. Write $\omega=e^{2\pi i/r}$. A tour has phase $\omega^{b_T}$, with $b_T$ the sum of its edge labels. Here a label contributes the same way in both directions. This defines an observable on edge sets. For general $r$ it is distinct from a directed transport convention that inverts a phase when an edge is reversed.
+
+For any host, let $s_1,\ldots,s_a$ be the nonzero Smith factors of its differences, including units. Thus $a=a_\QQ(G)$. Applying the finite character identity
+\[
+    \frac1r\sum_{x=0}^{r-1}\omega^{u x}=\ind_{\{u\equiv0\bmod r\}}
+\]
+to the Smith coordinates gives
+\[
+    \Pr(\text{common phase})=r^{-a}\prod_{i=1}^a \gcd(r,s_i).        \tag{3}
+\]
+Indeed in coordinate $i$ the equation $s_i x=0$ has $\gcd(r,s_i)$ solutions. For $r=2$ this is the original sign probability $2^{-a_{\mathbb F_2}}$. Measuring the factor in (3) at $r=p^j$ for primes $p$ even recovers the group. The base-$p$ logarithm of the factor is $\sum_i\min(j,\nu_p(s_i))$. Its first difference counts the factors with $p$-valuation at least $j$.
+
+\smh{For the family of Theorem~\ref{cyc}.}
+Set $g=\gcd(r,q)$ and write $s$ for the length-$h$ coefficient vector with paired entries $((-1)^j,-(-1)^j)$. The entire output is uniform on
+\[
+             \{b\in(\Cyc)^h:s\cdot b=0\bmod g\}.
+\]
+Necessity follows from the integer congruence. Conversely, alter one integer lift by a multiple of $r$ to solve that congruence modulo $q$. This is possible precisely under the displayed condition. All fibers have equal size. Every proper choice of coordinates is uniform and independent, since the coefficient at any omitted position is a unit. All $r$ constant outputs occur. Thus
+\[
+                  \Pr(\text{common phase on }\GGq)=g\,r^{1-h}.        \tag{4}
+\]
+For signs, odd $q$ gives $h$ independent fair outputs. For even $q$ the sign patterns are exactly the even-weight patterns with equal probabilities. In particular the number of negative tours has law
+\[
+  \Pr(b_n^-=j)=
+     \begin{cases}
+       2^{-h}\binom hj & q\text{ odd},\\
+       2^{1-h}\binom hj\,\ind_{\{j\text{ even}\}} & q\text{ even}.
+     \end{cases}
+\]
+Here $b_n^-$ denotes the last coordinate of the negative cycle vector. When $q$ is even, the minimum positive number of minority tours is two. All proper subcollections still have the independent law.
+
+\newpage
+\hd{9. A phase on one term of a quantum Hamiltonian}
+Put an $r$-level system on each edge of $\GGq$. Use the orthonormal basis $\ket{x}$ for $x\in(\ZZ/r)^m$. A tour gives the unitary shift $X_T\ket{x}=\ket{x+T}$. Fix a marked tour $T_*$ and $a_T=\ind_{\{T=T_*\}}$. Compare the ground energies $E_b(\lambda)$ for $b=0,1$ of the following explicit Hermitian matrices:
+\[
+  D\ket{x}=\#\{e:x_e\ne0\}\ket{x},\qquad
+  K_b=D-\frac{\lambda}{2}\sum_T
+       \left(\omega^{ba_T}X_T+\omega^{-ba_T}X_T^\dagger\right).
+\]
+The unperturbed ground state is $\ket{0}$ and the gap is one. For $r=2$ this is a one-body diagonal cost and a sum of products of Pauli $X$ operations along tours. The perturbations are many-body terms. We do not require efficient preparation or assume locality of the shifts.
+
+\begin{theorem}[First change of energy]\label{energy}
+Put $g=\gcd(q,r)$. If $g=1$, $K_0$ and $K_1$ are unitarily equivalent at every $\lambda$. For $g>1$ put $d=r/g$, $L=hd$. Then, at fixed $q,r$ and $\lambda\to0$,
+\[
+ E_1(\lambda)-E_0(\lambda)
+    =A\big(1-\cos(2\pi/g)\big)\lambda^{L}+O(\lambda^{L+1}),
+                \qquad A>0.
+\]
+Omitting any one tour term makes the two operators unitarily equivalent even when $g>1$.
+\end{theorem}
+
+\smh{Proof of the exact equivalences.}
+Conjugation by $\ket{x}\mapsto\omega^{u\cdot x}\ket{x}$ multiplies $X_T$ by $\omega^{u\cdot T}$ and leaves $D$ fixed. Section 8 tells exactly which exponents can be prescribed by $u$. In particular we can set the single marked phase if $g=1$, or on any proper subset of terms.
+
+\smh{The shortest closed sequence detecting the phase.}
+A word in the shifts has net multiplicities $c_T$ equal to forward steps minus backward steps. It returns to zero exactly when
+\[
+             H^\top c=0\bmod r,\quad\text{equivalently}\quad
+             c=t d s\bmod r,\qquad 0\le t<g.                    \tag{5}
+\]
+Indeed these are the characters trivial on the image in Section 8. They are distinct and their count equals the index by character orthogonality. A return detects the marked phase precisely when $t\ne0$. Then every tour occurs at least $d\min(t,g-t)$ times. Length $hd$ is attained by taking $d$ copies of every tour with directions prescribed by $s$. At equality, $t=\pm1\bmod g$. No proper nonempty segment can itself return, since that segment or its complement would be a shorter detecting word.
+
+\newpage
+\hd{10. The coefficient is positive}
+We finish Theorem~\ref{energy}. Write $V_b$ for the sum of shifts with phases and the factor $1/2$, so $K_b=D-\lambda V_b$. Put $P=\ket0\bra0$, $Q=I-P$. For small $\lambda$ the simple ground eigenvalue continues analytically. This also follows directly by the scalar implicit function theorem applied to the Schur complement, since $\bra0 V_b\ket0=0$ and $QDQ$ has eigenvalues at least one on $Q$:
+\[
+ E_b=-\lambda^2\bra0 V_b Q
+       \left(Q(D-\lambda V_b-E_b)Q\right)^{-1}_{Q} Q V_b\ket0 .
+\]
+The inverse acts on the excited subspace. Expand it at zero, first regarding $E$ as a separate variable. A word of length $\ell$ in the shifts returns to zero and avoids zero at every interior step. Its contribution to the right side at $E=0$ is
+\[
+       -(\lambda/2)^\ell \omega^{b c_{T_*}}
+           \prod_{j=1}^{\ell-1}\frac1{D(x_j)},
+\]
+where $D(x_j)$ counts nonzero edge coordinates of the partial sum $x_j$. Terms involving $E$ insert additional diagonal factors. Until $\ell=L$ the return phases agree for $b=0,1$ by (5). Therefore the two bivariate right sides first differ in $\lambda$-degree $L$ or later. Substituting the two solutions does not alter this leading difference. Indeed $E_b=O(\lambda^2)$ and the derivative of the right side in $E$ is $O(\lambda^2)$.
+
+At $\ell=L$ every shortest detecting word is allowed. Inversion and reversal of the word conjugate the phase and reverse the same list of intermediate costs. Their real part is $\cos(2\pi/g)$. Thus
+\[
+           A=2^{-L}\sum_{\text{shortest detecting words}}
+                \prod_{j=1}^{L-1}\frac1{D(x_j)}>0 .
+\]
+Both directions count separately even if the two shifts agree as operators. This convention cancels the factor $1/2$ per step for $r=2$. The sign of the gap and the claimed order follow. \hfill$\square$
+
+\smh{Small cases.}
+For the seven-vertex graph $q=2$ the first gap with qubits is
+\[
+             E_1-E_0=\frac{4817}{30870}\lambda^6+O(\lambda^7).
+\]
+With four levels on that same graph it starts at order twelve. On the nine-vertex graph $q=3$ the two qubit operators are unitarily equivalent. With three levels the first gap is of order eight with coefficient $1570284497069687353/20793516338398003200000$. See \file{tour_energy.txt} for exact independent calculations. The analogous real spin calculation for a different Hamiltonian need not have the same first order.
+
+\newpage
+\hd{11. Finite evidence and how to check it}
+The first two groups arose in a search over simple graphs up to isomorphism. For each host with at least one tour the program forms the integer differences and uses Euclidean row and column operations. The count in a nontrivial column records the whole group. No other nontrivial groups occurred at these orders.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & All graphs & With a tour & $\ZZ/2$ & $\ZZ/3$\\ \midrule
+3 & 4 & 1 & 0 & 0\\
+4 & 11 & 3 & 0 & 0\\
+5 & 34 & 8 & 0 & 0\\
+6 & 156 & 48 & 0 & 0\\
+7 & 1,044 & 383 & 1 & 0\\
+8 & 12,346 & 6,196 & 15 & 0\\
+9 & 274,668 & 177,083 & 228 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smh{Reproduction.}
+Use \file{tour_lattice.cpp} and \file{small_graphs.hpp} with C++17, optimizations on and assertions enabled. Generate each new order by adjoining a vertex of maximum degree. Deleting a maximum-degree vertex reverses such a step, so every isomorphism class occurs. Relabeling and a set of canonical encodings remove duplicates. Counts are checked at every order. Restricting a tour to start at vertex zero and comparing the labels of its two neighbors eliminates reversals.
+
+An integer row is either discarded after exact elimination or used in a Euclidean step on the leading coordinate. All operations are unimodular on the accumulated generators. The resulting basis is diagonalized by the same procedure in rows and columns. Divisibility order of the diagonal is unnecessary for the reported cases, since at most one nonunit occurs. The program bounds intermediate values by assertions. In \file{tour_lattice.txt} an example is encoded by bits $a(a-1)/2+b$ for $a>b$, numbered from zero. The first two examples have codes 1693112 and 10626984704.
+
+\smh{Checks independent of the search.}
+\file{tour_groups.py} generates the family from the definition, enumerates tours by a vertex search, checks (1), (2), all star projections, the group and the explicit labels for $2\le q\le13$, and checks several splices and modular images. Its integers have arbitrary precision. \file{tour_energy.py} enumerates reachable states and solves the energy and vector recurrence in intermediate normalization, retaining the exponent of the marked phase. It independently sums the shortest detecting words in (5). Both use exact fractions for the energy. The results are in the matching text files.
+
+The numerical checks address finite cases. Theorem~\ref{cyc} and the two subsequent theorems have direct proofs for all their stated parameters. No classification beyond the tested orders is inferred from the search.
+
+\newpage
+\hd{12. Interpretation and sources}
+\smh{The signed problem.}
+Zaslavsky [1] asks whether an unbalanced signing of a Hamiltonian graph forces a tour of either sign and proposes a list of exceptions to typical coexistence. For even $q$, Section 5 gives examples with all tours positive and examples with all tours negative, satisfying the additional conditions of Section 6. Under independent fair signs in this same family the exceptional probability is $2^{2-h}$ for even $q$ and $2^{1-h}$ for odd $q$. Both tend to zero. The existence of exceptions and their frequency answer different questions.
+
+\smh{Integer and binary questions.}
+The linear span of the tours in the binary cycle space is studied, for example, in [2,3]. The sign test is naturally affine. It uses differences of tours. This note keeps those differences as ordinary integer vectors before any reduction. The direction of traversal is forgotten. In particular this is not the lattice of signed flows of directed tours. The distinction matters for moduli other than two.
+
+The universality of faces in the asymmetric traveling salesman setting is classical [4]. The construction here specifies simple undirected hosts, their connectivity, the full set of tours, and the integer index in the given edge coordinates. Real affine dimension alone would lose that index. The splicing statement concerns all the tours on the joined graph, without imposing a further face constraint.
+
+\smh{A quantum interpretation.}
+The same edge characters used for orthogonality become phases under conjugation by a diagonal unitary. The unperturbed basis is chosen to diagonalize $D$. Projection onto one character by averaging is exact for finite groups. It requires no small parameter. The energy calculation uses a separate small parameter, a simple ground eigenvalue and a resolvent on its orthogonal complement. Section 10 gives the calculation directly. For background on nondegenerate perturbation expansions see [5].
+
+\smh{References.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{[1] T. Zaslavsky, Negative (and positive) circles in signed graphs, Sections 4 and 6.}
+\reference{https://arxiv.org/abs/2506.19731}{[2] D. Hefetz and M. Krivelevich, The Hamilton cycle space of random graphs.}
+\reference{https://arxiv.org/abs/2611.30619}{[3] H. Zhang, W. Sun and P. Cheng, The Hamilton cycle space in the Erdős--Rényi random graph process.}
+\reference{https://doi.org/10.1007/BF01844844}{[4] L. J. Billera and A. Sarangarajan, All 0--1 polytopes are traveling salesman polytopes.}
+\reference{https://doi.org/10.1007/s00023-021-01150-0}{[5] Explicit Diagrammatic Solution of Normalised, Nondegenerate Rayleigh--Schrödinger Perturbation Theory.}
+
+\smh{Provenance and status.}
+Yuta Shibahara proposed the Kronecker-delta and standard-basis steps for negative cycle vectors, and asked about arithmetic, quantum perturbation theory and Conjecture 6.1. The searches, the particular lattice construction, derivations, code and writing in this note grew out of subsequent work with AI. See \file{../ORIGINS.md}. No priority claim is made. This is a discussion draft without peer review or formal verification.
+\end{document}

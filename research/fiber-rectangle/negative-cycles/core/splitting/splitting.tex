@@ -1,0 +1,749 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{The first two levels}
+\newcommand{\longtitle}{When the larger tunnelling gap becomes smaller}
+\hypersetup{pdftitle={A gap reversal on thirteen spins and a general strong-field formula from negative triangles},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\uu}{u_{\rm A}}
+\DeclareMathOperator{\diag}{diag}
+\begin{document}
+\intro{The two 13-site magnets agree on the classical minimum and differ by 48 negative six-cycles. In a weak transverse field the first gap of the graph with more negative six-cycles is about $4.8\%$ larger. We find the unique positive field at which the gaps agree, then explain the strong-field sign for every even row count starting at four.}
+{\sffamily\color{dimc}Original idea by Yuta Shibahara. Joint research by Yuta Shibahara and AI.}
+
+\hd{1\quad Three comparisons of the same pair}
+In energy units $J$, let $g=\Gamma/J>0$ and let $e_0<e_1$ be the two lowest energies. Write $\Omega=e_1-e_0$ and take every difference in the order positive packet minus negative packet, as defined on page 2.
+
+\begin{theorem}\label{main}
+For the two 13-site tables the first two eigenvalues are simple throughout the positive field axis. The first excited energy satisfies $\Delta e_1<0$ everywhere on that axis. There is exactly one zero $g_*$ of $\Delta\Omega$, it is simple and
+\[
+       \boxed{2.7932905194886613<g_*<2.7932905194886614.}
+\]
+The gap difference is positive below $g_*$ and negative above it.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Observable & Positive zeros of its contrast & Signs as $g$ grows\\
+\midrule
+First gap & $2.79329\ldots$ & $+,-$\\
+First excited energy & none & $-$\\
+Ground energy & $5.33459\ldots$ & $-,+$\\
+Transverse magnetization & $2.88419\ldots,\ 6.77698\ldots$ & $+,-,+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two lines were certified in the preceding note, \emph{Reversals}. These are equalities between observables of different systems. The gap of each individual system stays strictly positive.
+
+Theorem~\ref{main} is computer assisted. We separate all symmetry sectors in the full 8192-dimensional space and use integer polynomial residuals to count the zeros. The general formula below has a separate analytic proof.
+\pg{2\quad The sign tables and the spin Hamiltonian}
+Let $h=2a\ge4$ and let $N>2h$ be odd. There are $n=h+N$ sites. Join the first $h$ sites (active spins) by negative edges, the last $N$ (the block) by positive edges, and the two sets by a sign matrix $T$ of size $h\times N$. The signed adjacency matrix, with $J_k$ denoting an all-ones matrix, is
+\[
+       S=\begin{pmatrix}I_h-J_h&T\\ T^{\mathsf T}&J_N-I_N\end{pmatrix}.
+\]
+Throughout $T\mathbf1_N=-\mathbf1_h$. A column is $t_j\in\{\pm1\}^h$. We compare two tables with equal proper sign moments
+\[
+     m_U(T)=\sum_{j=1}^N\prod_{i\in U}T_{ij},\quad
+     \Delta m_U=0\quad(U\subsetneq[h]),\qquad \delta=\Delta m_{[h]}>0.
+\]
+Thus the difference of the multiplicities of $t$ is exactly $2^{-h}\delta\prod_i t_i$ by character orthogonality. In particular $G=TT^{\mathsf T}$ is common to both graphs. A packet consists of the $2^{h-1}$ distinct columns with a prescribed product. At $h=4,N=9$ take one packet of the chosen sign and one all-minus column. Here $\delta=16$.
+
+With Pauli operators $X_i,Z_i$ put
+\[
+   V=\sum_{i<j}S_{ij}Z_i Z_j,\qquad A=\sum_i X_i,\qquad
+             K(g)=H/J=-V-gA .
+\]
+Global spin reversal $C=\prod_i X_i$ commutes with $K$. We write $x=1/g$. The largest eigenvalues of $A+xV$ on the even and odd subspaces for $C$ are $\mu$ and $\nu$. At sufficiently large field $e_0=-g\mu$ and $e_1=-g\nu$. For the pair in Theorem~\ref{main} these identities hold for every $g>0$.
+
+\smh{Normalization.}A negative cycle has edge product $-1$. We count simple cycles up to cyclic shift and reversal, writing $b_\ell$ for their number at length $\ell$.
+\pg{3\quad The whole histogram changes in a fixed direction}
+Let $t(v)$ count the negative triangles containing $v$ and let
+\[
+    H_T(z)=\sum_v z^{t(v)}=\sum_m h_T(m) z^m .
+\]
+Here $h_T(m)$ is the vertex statistic proposed by Yuta Shibahara. We write $h$ without a subscript for the row count. Put $c_j=\sum_i T_{ij}$.
+\begin{prop}\label{hist}
+For $d=a(N+a-1)$ the difference is
+\[
+\boxed{\displaystyle
+ \Delta H(z)=\frac{\delta}{2^h}\sum_{s=0}^a (-1)^{a-s}
+ \left[\binom h{a-s}-\binom h{a-s-1}\right]z^{d+s(s+1)} .}
+\]
+Use zero for a binomial coefficient with a negative lower index. In particular the change at $d+a(a+1)$ alone recovers $\delta/2^h$.
+\end{prop}
+Indeed a triangle contributes twice to the corresponding diagonal entry of the cube of the signed adjacency matrix. Thus
+\[
+               4t(v)=(n-1)(n-2)-(S^3)_{vv}.
+\]
+The active diagonal is common, since it uses only $G$, $T\mathbf1$ and fixed clique matrices. On the block,
+\[
+ \begin{aligned}
+ (S^3)_{h+j,h+j}
+ &= (N-1)(N-2)+(h-c_j^2)+2(-c_j-h),\\
+ t(h+j)&=d+(c_j/2)(c_j/2+1).
+ \end{aligned}
+\]
+The second and third terms in the first line come from $T^{\mathsf T}(I-J)T$ and the two products with $J-I$, respectively. Columns with $c_j=2s$ have multiplicity change $2^{-h}\delta (-1)^{a-s}\binom h{a-s}$. Combining $s$ with $-s-1$ gives the formula.
+
+\smh{Identification.}Within the prescribed family the histogram separates all possible column multisets. Switching and relabelling preserve this histogram. No uniqueness statement for general signed graphs is needed.
+\pg{4\quad A local formula for the cycle difference}
+Only the highest character can affect a sum over block columns. In $t(h+j)^k$ its coefficient is zero for $k<a$. For $k=a$ it comes entirely from $c_j^h/4^a$ and equals $h!/4^a$. Hence
+\[
+  \Delta\sum_v t(v)^k=0\quad (k<a), \qquad
+  \Delta\sum_v t(v)^a=\frac{h!}{4^a}\,\delta .
+\]
+Part III of the series gives $\Delta b_\ell=0$ for $\ell<3a$ and
+$\Delta b_{3a}=(h-1)!(a-1)!\delta/2$. Therefore
+\[
+ \boxed{\displaystyle
+      \Delta b_{3a}=\frac{4^{a-1}(a-1)!}{a}
+                            \ \Delta\sum_v t(v)^a .}
+\]
+For the cycle identity, partition the block positions in a cycle to impose distinct labels by inclusion-exclusion. Some class must meet all $h$ rows oddly, requiring at least $a$ block slots. At equality all active vertices occur, joined alternately by a direct edge and via one block slot. This gives $(h-1)!$ patterns. The single class of $a$ slots gives $(-1)^{a-1}(a-1)!$ and the direct edges give $(-1)^a$. Converting the signed sum to a negative count multiplies the change by $-1/2$.
+
+\hd{The four-row pair}
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$t(v)$ & 20 & 22 & 26 & 38\\
+\midrule
+$h_+(t)$ & 6 & 2 & 1 & 4\\
+$h_-(t)$ & 4 & 5 & 0 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\Delta H(z)=2z^{20}-3z^{22}+z^{26}$. Both graphs have $114$ negative triangles. The second moment changes by $2(20)^2-3(22)^2+26^2=24$, and $\Delta b_6=2\cdot24=48$. This also recovers the difference without enumerating any six-cycle.
+\pg{5\quad What the first excited energy measures}
+For this page take \emph{any} signed complete graph on $n\ge3$ vertices with a simple largest signed adjacency eigenvalue $\rho$ and a real unit eigenvector $u$. Consider another such graph with the same signed adjacency spectrum. Their quantum spectra need not agree.
+
+\begin{theorem}\label{weighted}
+Put $T_u=\sum_v t(v)u_v^2$, using each graph's own top eigenvector. Then
+\[
+         \boxed{\Delta\Omega(g)=-\frac{3}{2g^2}\Delta T_u
+                           +O(g^{-3})\quad(g\longrightarrow\infty).}
+\]
+The same formula holds for $\Delta e_1$. Under switching $u$ changes by vertex signs up to an overall sign, so the weighted quantity is invariant.
+\end{theorem}
+
+The weights have a direct interpretation in the $X$ basis. Very far into the strong field the first excitation is supported on the $n$ states having one spin in the $X=-1$ state. On these sites its limiting probabilities are $u_v^2$. A measurement that only records $t(v)$ on a uniformly sampled vertex gives the unweighted histogram. Sampling in this limiting one-spin state gives the distribution with mean $T_u$.
+
+\hd{A family with the same signed adjacency spectrum}
+In the tables of page 2, the two sets consisting of $\mathbf1_N$ and the $h$ rows of the table have identical Gram matrices. The isometry on their spans extends to a block orthogonal transformation fixing $\mathbf1_N$. It conjugates the two $S$ matrices by acting identically on active coordinates. This proves cospectrality and transports $u$. It need not act by a permutation of block labels.
+
+For $h>4$ even the weighted statistic agrees. Repeated appearances of the triangle counts at higher orders then supply the first difference.
+\pg{6\quad The general high-field law}
+Return to page 2 and write $u=(u_{\rm A},u_{\rm B})$ for the normalized adjacency eigenvector, with the same active part on both graphs. Define
+\[
+    \mathcal A=\sum_{1\le i<j\le h}u_i u_j,\qquad
+    K_h=\frac{2(h-2)!}{(\rho+1)^a}
+                 \left(\frac38\right)^{a-1}\mathcal A .
+\]
+\begin{theorem}\label{all}
+The largest eigenvalue $\rho$ is simple, $\mathcal A>0$ and, as $g\to\infty$,
+\[
+ \boxed{\Delta\Omega(g)=-K_h\delta\,g^{2-h}+O(g^{1-h}).}
+\]
+The same leading term holds for $\Delta e_1$. In particular the sign of the gap contrast is strictly negative for all sufficiently large fields.
+\end{theorem}
+
+The power of $g$ differs from the ground-state one. By \emph{Reversals}, $\Delta e_0$ starts at $g^{1-3a}$ with positive coefficient. Each expression is an expansion for fixed tables as $g\to\infty$.
+
+\hd{Crossings}
+At weak field the first gap is $\gamma_N(T)g^N+O(g^{N+1})$. Whenever $\Delta\gamma_N>0$ a positive gap equality follows by continuity, even if the ordering of higher levels changes at intermediate fields. In particular for $4\mid h$ this applies to the families of Part III with fixed differing packets and increasing $N$ sufficiently large, since
+\[
+       \lim \frac{N^{h}\Delta\gamma_N}{A_N\Delta b_{3a}}
+                =\frac{4(-1)^a\zeta(2a)}{(a-1)!},
+     \qquad A_N=\frac{N}{2^{N-1}(N-1)!}.
+\]
+Here the small-field coefficient is taken before the large-$N$ limit. We make no uniform assertion about the crossing field as $N$ grows. For $h=4,N=9$ we can decide the whole positive field axis directly.
+\pg{7\quad The leading one-spin eigenvector}
+We verify the spectral assumptions without requiring row permutation symmetry. For the complete block alone the uniform vector has Rayleigh quotient $N-1$. Its coupling to the active sites is nonzero, so $\rho>N-1$ by the equality case in the Rayleigh principle. Write $u=(v,w)$ and $b=\mathbf1^{\mathsf T}w$, $G=TT^{\mathsf T}$, $k=\rho^2-1$. The two equations give
+\[
+ (\rho+1)w=b\mathbf1+T^{\mathsf T}v,\qquad
+ \big(kI-G+(\rho+1)J_h\big)v=-b\mathbf1 .
+\]
+Since $0\le G\le hN I$ and $k>N(N-2)>hN$, the second matrix is positive definite. Thus $b\ne0$, and $b$ alone determines the eigenvector. This proves simplicity. It also gives
+\[
+ v=\text{a nonzero scalar times } y,\qquad y=(kI-G)^{-1}\mathbf1,
+\]
+by moving the rank-one term to the right. Now
+\[
+     \mathbf1^{\mathsf T}y\ge h/k,\qquad
+     \|y\|^2\le(\mathbf1^{\mathsf T}y)/(k-hN).
+\]
+Consequently
+\[
+ \frac{(\mathbf1^{\mathsf T}v)^2}{\|v\|^2}
+      \ge h(1-hN/k)> \frac{h(h-1)}{2h-1}>1 .
+\]
+This proves $2\mathcal A=(\mathbf1^{\mathsf T}v)^2-\|v\|^2>0$.
+
+\hd{The part seen by a single block column}
+If $z(t)=\sum_i v_i t_i$ and $c(t)=\sum_i t_i$, the block entry on column $t$ is $(b+z(t))/(\rho+1)$. Thus $t(h+j)u_{h+j}^2$ is a polynomial of degree at most four in the signs. When $h=4$ its top character is that of $c^2z^2/(4(\rho+1)^2)$ and has coefficient $\mathcal A/(\rho+1)^2$. This gives the $h=4$ case of Theorem~\ref{all} from Theorem~\ref{weighted}.
+\pg{8\quad Elimination outside the one-spin subspace}
+In the $X$ basis label a state by the set $I$ of reversed spins. The matrix $A$ is diagonal with entry $n-2|I|$, and $V$ toggles the two endpoints of an edge with amplitude $S_{ij}$. Odd $|I|$ is the sector $C=-1$. Let $P$ project onto its singleton states and $Q$ onto the other odd states. Then $PVP=S$. Write
+\[
+ \nu=n-2+x\lambda(x),\quad \lambda(0)=\rho,\qquad
+ R(z)=Q(n-2+z-QAQ)^{-1}_{Q}Q ,
+\]
+where the inverse is taken on $Q$ only. Its entries there are $1/(2(|I|-1)+z)$. For $l\ge2$ define the matrix on $P$
+\[
+     F_l(z)=P V R(z)\big(V R(z)\big)^{l-2}V P .
+\]
+Eliminating the $Q$ component by a convergent Neumann expansion near $x=0$ gives
+\[
+ \left(S+\sum_{l\ge2} x^{l-1} F_l(x\lambda(x))\right)w(x)
+       =\lambda(x)w(x),\quad w(0)=u,\quad u^{\mathsf T}w(x)=1 .
+\]
+The eigenvalue and vector so normalized are analytic at zero. Indeed the linearization in $(w,\lambda)$ at zero is invertible by simplicity of $\rho$. A continuous choice of the largest odd eigenvalue must converge after rescaling to the largest eigenvalue of $S$, since the eliminated term is $O(x)$ on this scale. More explicitly the singleton trial $u$ gives the lower bound $\rho$ for $\lambda$, and all top candidates have bounded $\lambda$ by the operator norm of $V$.
+
+\hd{Two interactions}
+Set $m=\binom n2$. Counting the shared triple of two singleton states gives
+\[
+    B=PVQVP=S^2+\big(m-2(n-1)\big)I,\qquad
+    F_2(z)=B/(4+z).
+\]
+Off the diagonal the shared triple contributes $\sum_{k\ne i,j}S_{ik}S_{kj}$. On the diagonal there are $\binom{n-1}2$ choices.
+\pg{9\quad Three interactions pick out the triangles}
+Let $D_3$ denote the diagonal matrix with diagonal $(S^3)_{ii}$. Both intermediate states for $F_3$ are triples. Thus
+\[
+   (4+z)^2F_3(z)=PV^3P-S^3-SB-BS .
+\]
+The diagonal of $PV^3P$ is $\tr S^3$, by ordering three edges of a triangle. For $i\ne j$, the three edges must have odd incidence precisely at $i,j$. Using $\{i,j\}$ and a repeated edge gives $(3m-2)S_{ij}$. Three distinct edges give all six orders of a simple three-edge path. The nonsimple walks in $S^3$ contribute $(2n-3)S_{ij}$ by the two possible backtracks with one overlap. Therefore
+\[
+ PV^3P=6S^3+(3m-2-6(2n-3))S+(\tr S^3)I-6D_3 .
+\]
+In particular
+\[
+     F_3(0)=p(S)-\tfrac38 D_3 ,
+\]
+with the coefficients of $p$ determined by $n,\tr S^3$.
+
+\hd{Proof of Theorem \ref{weighted}}
+The vector coefficient $[x]w$ vanishes since $F_2(0)$ is a polynomial in $S$. In $[x^2]\lambda$ the only term capable of distinguishing the graphs is $-\frac38 u^{\mathsf T}D_3u$. Its change is $\frac32\Delta T_u$. This term of $\lambda$ contributes $-g^{-2}$ times its value to $e_1$.
+
+For the even top eigenvalue use the empty set at $x=0$. The linear correction vanishes, the quadratic is $m/4$, and the cubic is $\tr S^3/16$, from a triangle with two intervening two-spin states. These agree under cospectrality. The gap therefore has the same difference through this order, proving the claim.
+
+Only the diagonal term of $F_3(0)$ can increase a positive degree on block columns by two. Its top multiplier is $3c^2/8$ by page 3.
+\pg{10\quad Degree estimates with two open endpoints}
+We compare singleton vectors across the two tables. Call a pair of vectors of degree at most $d\ge1$ if the active entries are common and the block entries are the same multilinear polynomial of degree at most $d$ evaluated at the corresponding column. Use $t_i^2=1$. Inner products of degrees $d,e$ agree for $d+e<h$.
+
+\begin{lemma}\label{power}
+Let $v$ be such a pair of degree at most $d$, $l\ge3$, and consider any Taylor coefficient in $z$ of $F_l(z)v$. Put
+\[
+       b_l=\lfloor2l/3\rfloor,\qquad b'_l=\lfloor(2l+1)/3\rfloor .
+\]
+If $d+b'_l<h$, its active entries agree and its block entries have a common polynomial of degree at most $d+b_l$. In the scalar contraction with the top vector $u$, the value agrees whenever $1+d+b_l<h$.
+\end{lemma}
+
+\emph{Proof.} Expand the paths of $l$ edges from one singleton to another. Fix all active indices and the coincidences between block labels, including the endpoints. The intermediate set cardinalities, tests for intermediate singletons and all denominators depend only on these data. Remove distinctness of the block labels by partition inclusion-exclusion, also allowing coincidence with any fixed output label. Each free class then gives a sign moment. A fixed output class gives a monomial in the output column.
+
+For a single class let $k$ be the number of distinct active rows hit oddly by the cross edges attached to that class, before inserting endpoint polynomials. These hits use at least $k$ cross edges. If $s$ of the two singleton endpoints are active (counted with multiplicity), at least $k-s$ further active incidences are needed outside the class's cross edges by endpoint parity. Hence
+\[
+                k\le\lfloor(2l+s)/3\rfloor .
+\]
+This bound also holds for merged classes. Every active input endpoint saves its polynomial allowance of at least one, covering any increase in this floor due to that endpoint.
+\pg{11\quad Where equality in the degree bound occurs}
+For block output the total possible degree of a class is consequently at most $d+b_l$. For active output the single extra active endpoint permits $d+b'_l$. In a scalar contraction with $u$, both endpoints are paid for, with total bound $1+d+b_l$. If these bounds are below $h$ all summed sign moments are common. This proves Lemma~\ref{power}. The argument counts occurrences before reducing the signs, so repetitions cannot invalidate an upper bound. \hfill$\square$
+
+\hd{Solving a linear equation}
+For vectors of degree $d\le h-2$ the action of $S$ preserves the comparison and cannot increase the degree. Indeed only sums against $1,t_i$ are required, and the output block action other than $-I$ has degree at most one. The same is true of the reduced inverse of $\rho I-S$ on $u^\perp$.
+
+To see the latter statement directly, use the subspace of active vectors and block functions in the span of $1,t_1,\ldots,t_h$. Its Gram data are common and it is invariant under $S$. On its orthogonal complement $S=-I$. Projection onto the subspace requires moments only up to degree $d+1$. Consequently at degrees above one the reduced inverse simply multiplies by $1/(\rho+1)$, up to lower-degree terms. This remains valid if the spanning functions are dependent.
+
+\hd{Tracking the eigenvector}
+Write $w_d=[x^d]w(x)$ and $\lambda_d=[x^d]\lambda(x)$. For $0\le d\le h-3$ we claim that $\lambda_d$ agrees and $w_d$ is a pair of degree at most $d+1$. Its homogeneous part in degree $d+1$, represented by the construction on both cubes, is zero for odd $d$. For $d=2j$ it is the squarefree top part of
+\[
+             \boxed{\displaystyle
+     \left(\frac38\right)^j\frac{z(t)c(t)^{2j}}{(\rho+1)^{j+1}} .}
+\]
+Here $z(t)=\uu^{\mathsf T}t$ as on page 7. The letter $z$ in the resolvent is a separate scalar parameter.
+\pg{12\quad Induction and the first unequal coefficient}
+The claim holds at $d=0$ by page 7. For $d\ge1$ extract the scalar correction by taking the inner product of the equation on page 8 with $u$. This kills all the terms $\lambda_iw_{d-i}$ for $i<d$ with $d-i>0$. Terms from $F_l$ use $w_j$ with $j\le d-l+1$ and previously known scalar coefficients. For $l\ge3$ their scalar degree bound is
+\[
+     1+(j+1)+b_l\le d+3-l+b_l\le d+2 .
+\]
+At $d\le h-3$ it is strictly below $h$. The $F_2$ terms agree by their polynomial form. This proves the scalar induction.
+
+For the vector equation the active bound uses $b'_l\le l-1$ and the block bound uses $b_l\le l-1$. Thus the right side determining $w_d$ is common of degree at most $d+1\le h-2$. The terms involving $\lambda_i w_{d-i}$ for $i\ge1$ and those involving $F_2$ have degree at most $d$. For $l\ge4$, $b_l<l-1$. Therefore only
+\[
+                    F_3(0) w_{d-2}
+\]
+can reach degree $d+1$ in the block. Multiplication by $3c^2/8$ and application of the reduced inverse give exactly the asserted highest part. This argument propagates specific polynomial representatives, even for tables with repeated columns.
+
+\hd{At $d=h-2$}
+We need only the scalar equation. Equality at degree $h$ requires $l=3$, $j=h-4$ and the constant term in the resolvent parameter. Polynomial terms in $S$ give a common contraction. From the diagonal and the two endpoint vectors, the sole possible difference is
+\[
+ \Delta\lambda_{h-2}
+ =\frac{(3/8)^{a-1}\delta}{(\rho+1)^a}\,
+     [t_1\cdots t_h]\{z(t)^2 c(t)^{h-2}\}=K_h\delta .
+\]
+The squarefree coefficient is $2(h-2)!\mathcal A$. Since $e_1=-g(n-2)-\lambda$ and the ground energy agrees to this order, Theorem~\ref{all} follows.
+\pg{13\quad A second, weighted, moment of the same data}
+Write $H_k=\sum_v t(v)^k$ and $M_k=\sum_v u_v^2 t(v)^k$. In the present family the first unweighted moment that changes is $H_a$. The first weighted one is $M_{a-1}$. Indeed
+\[
+ \Delta M_{a-1}=\frac{2(h-2)!\mathcal A\,\delta}
+                          {4^{a-1}(\rho+1)^2}
+\]
+by taking the highest character of the column polynomial, and all lower weighted changes vanish by degree. We obtain two local tests
+\[
+ \boxed{\begin{aligned}
+   \Delta b_{3a}&=\frac{4^{a-1}(a-1)!}{a}\,\Delta H_a ,\\[2pt]
+   \lim_{g\to\infty}g^{h-2}\Delta\Omega
+      &=-\frac{(3/2)^{a-1}}{(\rho+1)^{a-2}}\,\Delta M_{a-1}.
+ \end{aligned}}
+\]
+The weights can be found on the signed graph with $n$ vertices. No many-body diagonalization is required for either limit coefficient.
+
+\hd{The cubic number for the 13-site pair}
+Here $G=8I+J$. With $c=T^{\mathsf T}\mathbf1_4$, an unnormalized top eigenvector has active entries $\rho+1$ and block entries $q+c_j$, where
+\[
+ q=9-4\rho-\rho^2,\qquad
+ \rho^3-4\rho^2-41\rho+68=0,\qquad 8<\rho<9 .
+\]
+Substitution verifies the equation. The cubic increases strictly above 8. Let $Z=4(\rho+1)^2+9q^2-8q+48$ be the squared norm. Then
+\[
+ \lim g^2\Delta\Omega=-144/Z
+ =\frac{12591\rho^2+981\rho-823716}{395876}
+ =-0.002038638716\ldots
+\]
+The independent calculation on the spin cube below recovers the same algebraic number. The unweighted local count and its quantum weighting are distinct pieces of information.
+\pg{14\quad Separating the full 13-spin space}
+For the rest of the proof take the two graphs of Theorem~\ref{main}. Shift the diagonal by the common minimum and write, in the $Z$ basis,
+\[
+ D=38I-V,\qquad M(x)=A-xD,\qquad K(g)=-38I-gM(x).
+\]
+Exhausting the sign configurations gives $0\le D\le68$ and all its entries are multiples of four. In each parity of $C$, let the invariant space mean invariance under all four-row permutations with the induced permutations on the packet. In the positive packet also impose invariance under interchange of the two identical all-minus columns. Write $\ell_+,\ell_-$ for the top eigenvalues of $M$ on these two spaces. Subscripts here refer to reversal parity.
+
+\begin{lemma}\label{sep}
+Besides $\ell_+,\ell_-$, every eigenvalue of $M(x)$ is at most $b(x)$, the continuous linear interpolant of
+\[
+\begin{array}{c|cccc}
+ x & 0&1/8&3/8&10/8\\
+ \hline
+ b &11&57/8&29/8&18/8
+\end{array}
+\]
+extended constantly after the last point. For $x>0$,
+$\ell_+>\ell_->b(x)$.
+\end{lemma}
+
+The full top eigenvalue is simple with a strictly positive vector by irreducibility of the flip cube, after adding a scalar to make the matrix nonnegative. All graph symmetries fix it, as does $C$. This identifies it with $\ell_+$.
+
+\hd{Why the odd top is above the threshold}
+On the first interval the uniform sum of singleton Walsh states in the block has Rayleigh quotient $11-30x>b(x)$ for $x>0$. For the next two intervals use a single trial vector for each, rounded and checked at both endpoints. For $x\ge10/8$ the layer $D=0$ has a trial in the odd invariant space with quotient $\sqrt6>18/8$ (page 18). These comparisons use linearity in $x$.
+\pg{15\quad Why only a few symmetry tests suffice}
+Use $u=(12)$, $v=(34)$ and $w=(13)(24)$ in the row permutation group. Here $u,v,w$ denote operations, not eigenvectors. They satisfy $wuw=v$. Take the three pairs of signs
+\[
+              (u,w)=(-,+),\quad (+,-),\quad (-,-)
+\]
+as simultaneous eigenvalue conditions. In each case $v$ has the same sign as $u$. Supplement these three spaces by the space fixed by the \emph{entire} row permutation group. We do this in both reversal parities and, where present, both signs of the duplicate swap.
+
+\begin{lemma}
+Any nonzero invariant subspace of an eigenspace with no row-invariant vector contains a nonzero vector in one of the three signed spaces. Here invariance of a subspace means stability under the full row permutation group.
+\end{lemma}
+Indeed, assume none occurs. The joint $(-,-)$ space for the commuting $u,v$ is zero since $w$ preserves it and is an involution. On the joint $(+,+)$ space $w$ acts as the identity. Thus the fixed space of $uv$ is contained in the fixed space of $w$. These operators are conjugate, so the spaces agree. Conjugating shows that all three double transpositions have the same fixed space. Being orthogonal involutions they are equal there and on its orthogonal complement. But the product of two distinct double transpositions is the third. Hence all act trivially. Now $u=v$, and the absence of their joint negative space forces both to act trivially. By conjugating, all transpositions act trivially, a contradiction.
+
+Apply the argument to the orthogonal complement of the row-invariant space in each eigenspace. No assertion about the sum of the dimensions of the tested spaces is needed. A tested space can detect one copy of an eigenvalue of larger multiplicity.
+
+\smh{Duplicate sign.}For the negative sign of the duplicate swap one must also test the space fixed by the full row group, even though this space is excluded from $\ell_\pm$.
+\pg{16\quad Building the signed orbit matrices}
+For each set of eigenvalue conditions, start at an unused bit string in the $2^{13}$ cube and propagate signs under the generators. If a sign conflict occurs the whole orbit has coefficient zero. Otherwise choose one signed indicator of the orbit. For full row invariance use $u,w,(23)$. Include $C$ and the duplicate swap when prescribed.
+
+The squared basis norms are the surviving orbit sizes $W_i$. If a representative of $i$ has sign $\chi_i$ and a neighbour in orbit $j$ has sign $\chi_j$, add $\chi_i\chi_j$ to $R_{ij}$. Then $WR$ is symmetric for $W=\diag(W_i)$ and the matrix of $M$ is $R-xD$. The diagonal $D$ is constant on each orbit. The enumeration checks every row on every bit string, including the vanishing rows on discarded orbits.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Table and duplicate sign & Full row & $(-,+)$ & $(+,-)$ & $(-,-)$\\
+\midrule
+Positive, $+$ &270&354&450&270\\
+Positive, $-$ &90&118&150&90\\
+Negative, none &330&406&630&378\\
+\bottomrule
+\end{tabular}
+\end{center}
+The dimensions are the same in each reversal parity. See \file{orbits.py} and \file{interlace.txt}.
+
+\hd{How to discard all but two levels}
+At a knot $x=i/8$, $b=j/8$ form
+\[
+              B=W(jI+iD-8R).
+\]
+For every tested space other than the two invariant ones, check $B>0$ at the three positive knots. At zero its nonnegativity follows from the Walsh spectrum $13-2k$ and orthogonality to the constant state. Interpolation then bounds every eigenvalue on the intervals. The final half-line uses $D\ge0$.
+
+Within the two invariant spaces we may discard one dimension, provided it is fixed throughout each interval. This extra precaution is needed for interpolation.
+\pg{17\quad Eighty integer matrix tests}
+For either invariant space, choose the same integer column $u$ at both ends of an interval, and test
+\[
+                    H=2^{24} B+uu^{\mathsf T}>0 .
+\]
+For $u=0$ this also implements page 16. On the kernel of $u^{\mathsf T}$ it proves the required bound. For the endpoint zero the odd space is already bounded by 11. In the even space choose $u_i=512W_i$ on the first interval. Its kernel removes the constant vector at zero and the remaining eigenvalues are at most 9. Thus the bound on the fixed kernel suffices there too.
+
+\hd{Checking positive definiteness}
+Construct a tentative integer factor $L$ by computing a floating Cholesky factor of $2^{-24}H-I$ and rounding after scaling by $2^{22}$. All acceptance tests use integer arithmetic. Set
+\[
+       R_0=2^{20} H-LL^{\mathsf T},\qquad
+       2(R_0)_{ii}>\sum_j |(R_0)_{ij}| \quad\text{for every }i .
+\]
+Strict diagonal dominance with positive diagonal proves $R_0>0$. Thus $H>0$. The script bounds each entry of $H$ by $2^{42}$ in absolute value and each row squared norm of $L$ by $2^{62}$, both strictly. By Cauchy--Schwarz even the absolute sums of products fit within signed 64-bit arithmetic, as do the subtractions. Row absolute sums for the final tests use arbitrary precision.
+
+There are $20\cdot3+4\cdot5=80$ positive-definiteness tests. The odd trial vectors at the two interior intervals are proposed at $x=1/5,7/10$. Their Rayleigh quotients at both endpoints are checked by integer multiplication to exceed $b+3/8$ on $[1/8,3/8]$ and $b+1/2$ on $[3/8,10/8]$. With the first interval's lift $x$, the margin is at least $\min(x,1/2)$ for $0<x\le1$. This completes Lemma~\ref{sep}.
+
+The script \file{interlace.py} can be rerun with a different numerical library. Any proposed vectors and factors passing the integer tests give the same conclusion.
+\pg{18\quad The weak-field tail}
+Use $Y=gA-D$ and write $y$ for the top eigenvalue on either invariant space. Thus $e=-38-y$ in the corresponding parity. Exactly two basis orbits have $D=0$. Denote their span by $P_0$, and the other orbits by $Q_0$. In the chosen row basis the restriction of $A$ to $P_0$ is
+\[
+          \begin{pmatrix}0&b\\6/b&0\end{pmatrix},\qquad b>0 .
+\]
+Indeed each orientation of the block allows six balanced active configurations and four configurations on the adjacent layer. The two flip counts are two and three. Reversal identifies the orientations, with the corresponding sign in the odd space. This gives the trial quotient $\sqrt6$ used on page 14.
+
+Set $y=g\alpha$. The Schur complement after eliminating $Q_0$ gives the zero equation for
+\[
+  \det\!\left(\alpha I-A_{00}
+  -g A_{01}\{D_1+g(\alpha I-A_{11})\}^{-1}A_{10}\right).
+\]
+Use the orbit-weighted norm. For $|g|\le1/64$ and $|\alpha-\sqrt6|\le1$ we have $\|A\|\le13$, $D_1\ge4$, and the correction has norm at most $169/(256-17)<1$. On the boundary circle the resolvent norm for $A_{00}$ is one. Scaling the correction from zero to its actual value preserves one zero, counted with multiplicity, by the argument principle. Thus there is a simple analytic root throughout the disk in $g$, with $|\alpha|<4$. Its branch starts at the larger first-order value. For real positive $g$ it remains the top one by simplicity.
+
+\hd{Recurrence}
+Normalize the first ground coordinate of the vector to one. Its constant term on the two ground coordinates is $(1,\sqrt6/b)$, and vanishes elsewhere. Solve $(gA-D)v=yv$ in powers of $g$. At order $d$ divide the excited rows by their positive $D_i$. At order $d+1$ the two ground rows determine $[g^{d+1}]y$ and the remaining ground coordinate at order $d$. All operations lie in $\mathbb Q(\sqrt6)$.
+\pg{19\quad Comparing the weak series to the paths}
+Use the series through $g^{33}$ on both tables and both parities. In \file{gap_tails.py} the exact tests give
+\[
+\begin{aligned}
+  \Delta\Omega &=A_* g^9+O(g^{10}),&
+ A_*&=\frac{1111311706387}{12888438571008000000},\\
+  \Delta e_1&=-\frac{41\sqrt6}{115200}g^3+O(g^4).
+\end{aligned}
+\]
+In particular the gap contrast vanishes through degree eight. To certify signs for $0<g\le X=2^{-10}$, divide by $g^d$ for $d=9$ or 3 and sum absolute coefficient bounds for the higher powers through 33 at $X$. The remaining error is bounded by
+\[
+     \frac{4k\,64^{33}X^{34-d}}{1-64X}
+\]
+from page 18, with $k=4,2$ branches respectively. Total errors are below $A_*/400$ and $41/115200$.
+
+\hd{Direct path calculation}
+For a balanced active state $s$ let $q_j=s^{\mathsf T}t_j$. The two sorted charge lists are $(-4,0^7,4)$ and $((-2)^4,0,2^4)$ with superscripts denoting repetitions. Put
+\[
+    d_\pm=\frac1{9!}\sum_{\pi}\prod_{i=1}^8
+             \frac{i(9-i)}{i(9-i)+\sum_{l\le i} q_{\pi(l)}} .
+\]
+The shortest paths give $A_*=9(d_+-d_-)/(2^8\,8!)$ and
+\[
+      \lim_{g\downarrow0}\frac{\Omega_+}{\Omega_-}
+           =\frac{48547267998125}{46324644585351}
+           =1.04797928689\ldots .
+\]
+In each well the two active layers have equal mass in the leading vector. Only the balanced layer occurs in both wells. Its probability $1/2$ cancels the factor two between tunnel matrix element and splitting. The path check uses exact unordered charge multiplicities. The series calculation on page 18 does not use the path formula.
+\pg{20\quad The strong-field tail}
+In the Walsh basis use $A+xV$, omitting the common shift $-38x$. On the two reversal spaces we compute a polynomial eigenvalue $l(x)$ and a vector $v(x)$ through degree 13. Work in the field $\mathbb Q(\rho)$ of page 13. At the even top the unperturbed state is the empty set with eigenvalue 13. At the odd top the constant vector coefficient is the one-spin eigenvector of page 13 and $l(0)=11$.
+
+At each order $k\ge1$ the rows outside the top Walsh layer give
+\[
+   v_k(I)=
+   \frac{(Vv_{k-1})(I)-\sum_{j=1}^k l_jv_{k-j}(I)}
+             {2(|I|-r)},\qquad r=0\text{ or }1 .
+\]
+The term containing $l_k$ here multiplies zero. In even parity keep the empty coordinate fixed and use its row for $l_k$. In odd parity solve the singleton rows at order $k+1$ for $l_{k+1}$ and the singleton part of $v_k$. Fix the coefficient along $c$ of page 13 to one. Equivalently, project the block coordinates onto the span of $\mathbf1,c$ using their Gram matrix, solving the remaining block complement by division by $\rho+1$. In the invariant space the active vector is constant. The recurrence only proposes coefficients. The verification substitutes them into every row.
+
+\hd{Exact real-axis error}
+Write $(A+xV-l)v=\sum_k r_kx^k$. Check that $r_k=0$ for $0\le k\le13$. Let $M_k$ bound the maximum absolute entry of $r_k$, and use
+\[
+       E=64\sum_{k=14}^{26}M_k X^{k-14},\qquad X=2^{-10}.
+\]
+There are 4096 coordinates in either parity before orbit reduction. A fixed component of $v$ has magnitude at least one on $[0,X]$ by a coefficient bound. Therefore an eigenvalue lies within $E x^{14}$ of $l(x)$ by the spectral theorem.
+\pg{21\quad Identifying the root of the residual test}
+In the even case $l(x)=13+O(x^2)$, in the odd case $l(x)=11+\rho x+O(x^2)$. In each case the sum of bounds for all terms beyond the linear one, including $E x^{14}$, is less than $x$ for $0<x\le X$. Thus in each space the enclosed eigenvalue exceeds $b(x)+38x=11+7x$. Lemma~\ref{sep} identifies it as the top eigenvalue in that parity.
+
+For both comparisons, let $p$ be the corresponding difference of polynomials, even minus odd for the gap and minus odd for $e_1$, with the positive table first. The common shift has no effect. In both cases
+\[
+       p_0=p_1=p_2=0,\qquad
+       p_3=(12591\rho^2+981\rho-823716)/395876 .
+\]
+The scripts check the bracket
+\[
+         8.0455000090471<\rho<8.0455000090472
+\]
+by endpoint signs and monotonicity. Bound each polynomial coefficient in the basis $1,\rho,\rho^2$ by rational interval evaluation at these endpoints. This gives $-0.00203864<p_3<-0.00203863$ and
+\[
+       \sum_{k=4}^{13}|p_k|X^{k-3}+\sum_{\rm branches} E X^{11}
+                          <1/1000 .
+\]
+Consequently both contrasts are negative throughout the strong tail. Multiplying $p$ by $g$ to convert from the reciprocal-field normalization explains the $g^{-2}$ leading power.
+
+\hd{Why both tails matter}
+At one end the gap difference is smaller than each of the two energy contrasts by six powers of $g$. At the other end it is three inverse powers larger than the ground contrast. A numerical comparison based on subtracting rounded energies would lose the first sign in sufficiently weak fields.
+\pg{22\quad Certifying the intermediate fields}
+For $2^{-10}\le g\le1$ use $B=gR-D$ on the two invariant spaces, and for $2^{-10}\le x\le1$ use $B=R-xD$. The upper bound on the second eigenvalue is $\beta(g)=g b(1/g)$ or $\beta(x)=b(x)$, respectively. We split at all breakpoints of these affine functions.
+
+On a cell $z=c+rt$, $|t|\le1$, of left endpoint $l>0$, use
+\[
+           m=l/2\quad(g),\qquad m=\min(2l,1)\quad(x).
+\]
+For each table and each parity produce an integer vector polynomial $V$ and integer scalar polynomial $L$, of degrees at most 36 in weak fields or 24 in strong fields. The scaling is $S_0=2^{184}$. Set $v=V/S_0$, $p=L/S_0$ and $d_0=\lfloor\|V(0)\|_W\rfloor/S_0$. The polynomials are obtained by proposing an eigenvector at $c$ and solving successive residual equations with a fixed coordinate. Their construction is irrelevant to acceptance.
+
+With coefficient norms summed at radius $129/128$ check
+\[
+    d_0>0,\quad \|v-v(0)\|\le d_0/8,\qquad
+    \|(B-p)v\|\le \epsilon d_0,\qquad \epsilon\le m/128 .
+\]
+All norms are weighted by orbit sizes. The computation clears denominators and bounds each square root from above using the integer square root plus one. For the comparison to the second eigenvalue, subtract the \emph{affine function} $\beta(c+rt)$ from $p(t)$ and check that the constant term exceeds $m/4$ plus the sum of absolute values of all remaining coefficients.
+
+For real $t$ the spectral theorem now encloses the top eigenvalue in $p(t)\pm 8\epsilon$, since the residual divided by the norm is at most $8\epsilon/7$ and all other eigenvalues are separated. We retain the larger constant for derivative tests.
+\pg{23\quad Derivatives and the single crossing}
+The four polynomials in the order (positive even, positive odd, negative even, negative odd) are combined using weights
+\[
+         (1,-1,-1,1)\quad\text{or}\quad(0,-1,0,1).
+\]
+These give approximations to $\Delta\Omega,\Delta e_1$ in the $g$ variable, or $x$ times these quantities in the $x$ variable. Error bounds add with absolute weights. The sum of absolute nonconstant coefficients bounds variation from the cell centre.
+
+If this test does not give the sign, we require an $x$ cell and $68r/128\le m/16$. For a real $t$ the top spectral projection $P$ satisfies $\|(I-P)v(t)\|\le d_0/32$. On the circle of radius $m/4$ about that eigenvalue the resolvent norm is at most $4/m$ because the actual gap is at least $m/2$. This last bound follows from the trial margins on page 17 and $m=\min(2l,1)$.
+
+For $|t'-t|\le1/128$ the operator changes by at most $m/16$. The resolvent identity around that circle gives a rank-one projection $P'$ with $\|P'-P\|\le1/3$. Then
+\[
+ \|P'v(t')\|\ge\|v(t)\|-d_0/32-\|v(t')-v(t)\|-\|v(t')\|/3
+                   \ge 7d_0/32 .
+\]
+Projecting the residual at $t'$ gives an analytic eigenvalue within $8\epsilon$ of $p(t')$. Cauchy's bound on the derivative error in $x$ is $8\epsilon\cdot128/r$. We test the derivative sign by the same coefficient sum. Equal endpoint signs give a constant sign. Opposite signs give a unique simple zero, which we enclose by testing the reciprocal endpoints in the original field $g$.
+
+Only a cell passing all the required checks is retained. A failed test leads to exact midpoint subdivision, never to acceptance. The code also verifies the start, the end and adjacency of the accepted intervals.
+\pg{24\quad What the coverage establishes}
+The exact interval list is in \file{gap_cover.txt}. The weak part contains 60 accepted cells, all with positive gap difference and negative first-excited contrast. The reciprocal-field part contains 35 cells. The sole root cell for the gap contrast is $11/32\le x\le3/8$. The derivative of $x\Delta\Omega$ with respect to $x$ is positive there. The first-excited contrast is negative on all cells. After the reciprocal change the root is bracketed by the two rational numbers of Theorem~\ref{main}. This finishes its proof.
+
+\hd{An independent check on a 39-site example}
+For $h=6$, take all 32 columns of one parity and a common all-minus column. Again put $c=T^{\mathsf T}\mathbf1_h$. Before normalization the active entries of the top adjacency vector are $\rho+1$ and the block entries are $q+c_j$, where now
+\[
+ \begin{aligned}
+  q&=38-(\rho+5)(\rho+1),&
+  \rho^3-26\rho^2-225\rho+1050&=0,\qquad \rho>32,\\
+  Z&=6(\rho+1)^2+33q^2-12q+228 .
+ \end{aligned}
+\]
+Theorem~\ref{all} gives
+\[
+       \lim_{g\to\infty}g^4\Delta\Omega
+            =-\frac{6480}{(\rho+1)Z}=-0.00000424671739\ldots .
+\]
+
+In five interactions a singleton can return to a singleton only through layers of sizes $1,3,5$. Thus a truncated recurrence suffices for this coefficient. It includes $\binom{39}1+\binom{39}3+\binom{39}5=584935$ states in each system. Row permutations and duplicate swaps give 1711 and 1956 orbits. The script \file{walsh_layers.py} constructs the truncated transitions and checks the eigenpair equations through order four and the singleton equations at order five. It verifies the prediction exactly modulo the displayed cubic. It also repeats the three-interaction test on the 13-site example.
+\pg{25\quad The same vector in the product-state theory}
+Minimize the energy over pure product states at $g>0$. With $m_i=\langle Z_i\rangle$ the transverse expectation is chosen as large as possible. Write
+\[
+      e^{\rm prod}(g)=-ng+\min_{[-1,1]^n}
+       \left\{g\sum_i(1-\sqrt{1-m_i^2})-\tfrac12m^{\mathsf T}S m\right\}.
+\]
+The stationary equation is $m_i=(S m)_i/\sqrt{g^2+(S m)_i^2}$. Put $Q_k(T)=\sum_i u_i^k$ for even $k$ and $Q=Q_4$.
+
+\begin{theorem}\label{sharp}
+For the family on page 2, $\Delta Q_k=0$ at every even $k<h$, whereas $\Delta Q_h>0$. Write $v=\uu$, $C_\Omega=-\lim_{g\to\infty}g^{h-2}\Delta\Omega>0$. Then
+\[
+ \boxed{ C_\Omega^2\ \ge\ h!\,(3/8)^{h-2}\delta
+       \left(\frac{\|v\|^2}{h}\right)^{2-a}\Delta Q_h .}
+\]
+Equality holds exactly when the active entries are equal. At $h=4$ this becomes $C_\Omega^2\ge(9/8)\Delta b_6\,\Delta Q$. Thus for the original pair
+\[
+                       \boxed{ C_\Omega^2=54\,\Delta Q.}
+\]
+\end{theorem}
+
+The left side uses a coefficient of the full quantum gap in a very strong field. The right side uses a fourth-order coefficient in a variational energy near its bifurcation. Their identity compares numbers extracted at distinct fields by using a common adjacency eigenvector.
+
+\hd{Why the active coordinates have one sign}
+Each table contains a full packet by the multiplicity formula. Hence $N\ge2^{h-1}+1$ and $G=NI+E$ with zero diagonal in $E$ and $|E_{ij}|\le N-2^{h-1}$ off it. In the notation of page 7,
+\[
+       \frac{\|E\|_\infty}{k-N}\le
+       \frac{(h-1)(N-2^{h-1})}{k-N}<\frac{h-1}{N-3}\le\frac12 .
+\]
+\pg{26\quad The sharp inequality and the corrected quartic}
+In the Neumann series of $(k-N)y=(I-E/(k-N))^{-1}\mathbf1$ the terms beyond the constant have total infinity norm less than one. Therefore the active entries are all nonzero with the same sign. Choose them positive. From the block entries $(b+z(t))/(\rho+1)$,
+\[
+     \Delta Q_h=\frac{h!\delta}{(\rho+1)^h}\prod_{i=1}^h v_i,
+\]
+and all lower even differences vanish. Theorem~\ref{all} gives
+\[
+ \frac{C_\Omega^2}{\Delta Q_h}
+ =\frac{4((h-2)!)^2}{h!}(3/8)^{h-2}\delta
+             \frac{\mathcal A^2}{\prod_i v_i}.
+\]
+The arithmetic-geometric mean inequality on all pair products gives
+$\mathcal A\ge\binom h2(\prod v_i)^{2/h}$, with equality exactly for equal active entries. Since $4/h-1\le0$, the bound $\prod v_i\le(\|v\|^2/h)^{h/2}$ gives Theorem~\ref{sharp}. Equivalently equality requires $G\mathbf1$ proportional to $\mathbf1$, by page 7.
+
+\hd{Where a factor of two enters}
+For the original 13 sites set the active entries of an unnormalized vector to $1/2$. Summing the nine block equations gives
+\[
+  (\rho-8)\sum_j w_j=-2,\qquad
+        w_j=\frac{c_j/2-2/(\rho-8)}{\rho+1}.
+\]
+The initial version of Note IX on the moment cubic used $-1$ in the sum equation. We correct it and check all thirteen polynomial identities separately. With $D=Z/(4(\rho+1)^2)=215.822677570668\ldots$ this gives
+\[
+ \begin{aligned}
+       Q_+&=0.11037871523485418744\ldots,\\
+       Q_-&=0.11037863827100576001\ldots,\\
+       \Delta Q&=\frac{48}{2(\rho+1)^4D^2}
+                   =\frac{384}{Z^2}=7.69638484274308\ldots\,10^{-8}.
+ \end{aligned}
+\]
+The two evaluations of $\Delta Q$ give $54\Delta Q=(144/Z)^2$ directly.
+\pg{27\quad Mean-field onset at every even row count}
+Set $\tau=\rho-g\downarrow0$ and define the one-site potential
+\[
+   \phi_g(s)=\min_{|w|\le1}
+       \{g(1-\sqrt{1-w^2})+\tfrac12w^2-sw\}.
+\]
+It is even and analytic near $s=0$, $g=\rho$. Use $Q_\pm$ for the fourth powers summed on each unit eigenvector, with $v$ the common active part.
+
+\begin{theorem}\label{prod}
+For all the tables of page 2,
+\[
+ \boxed{\Delta e^{\rm prod}
+  =\delta\,\phi_\rho^{(h)}(0)\left(\prod_i v_i\right)
+     \left(\frac{2}{\rho\sqrt{Q_+Q_-}}\right)^a
+              \tau^a+O(\tau^{a+1}) .}
+\]
+The coefficient has sign $(-1)^a$. For $g\ge\rho$ the difference is zero.
+\end{theorem}
+
+For $h=4$ the coefficient simplifies to $\Delta Q/(2\rho Q_+Q_-)$. Thus on the 13-site graphs the correct onset is
+\[
+       \Delta e^{\rm prod}
+        =3.92584703233172\ldots\,10^{-7}\tau^2+O(\tau^3).
+\]
+In combination with Theorem~\ref{sharp}, this coefficient also equals $C_\Omega^2/(108\rho Q_+Q_-)$.
+
+\hd{Localizing the minima}
+The strict inequality $1-\sqrt{1-s^2}>s^2/2$ for $s\ne0$ proves uniqueness of the zero minimizer for $g\ge\rho$. Compactness forces all minimizers into its neighbourhood when $\tau>0$ is small. With $m=A u+y$, $y\perp u$, the orthogonal stationarity equation has an invertible linearization at $g=\rho$. The implicit function theorem and sign symmetry give $y=O(A^3)$, uniformly, since the linear coupling vanishes for all $g$. Substitution leaves
+\[
+              -\tfrac12\tau A^2+\tfrac18g Q A^4+O(A^6)
+\]
+above the constant $-ng$. Differentiation is justified by analyticity.
+\pg{28\quad Eliminating the block before comparing minima}
+The nonzero minimizing branches satisfy $A^2=2\tau/(\rho Q)+O(\tau^2)$ and have energy $-ng-\tau^2/(2\rho Q)+O(\tau^3)$. Indeed divide the derivative by $A$ and solve for $A^2$. The zero point is unstable below $\rho$. At four rows this proves the theorem using $\phi_g^{(4)}(0)=3g/(g+1)^4$.
+
+For $h\ge6$, $Q$ is common. Subtracting only these two expansions would give insufficient accuracy. Introduce an independent real scalar $b$ by
+\[
+ -\tfrac12(\textstyle\sum_j w_j)^2
+      =\min_b\{\tfrac12b^2-b\textstyle\sum_j w_j\}.
+\]
+For active magnetizations $m_{\rm A}=d$ the common part of the variational energy is now
+\[
+  -ng+g\sum_i(1-\sqrt{1-d_i^2})
+       +\tfrac12\{(\mathbf1^{\mathsf T}d)^2-\|d\|^2+b^2\}.
+\]
+Add $\sum_j\phi_g(b+t_j^{\mathsf T}d)$ and minimize in $(d,b)$. Strict convexity on each block site justifies this exact elimination within the product ansatz.
+
+\hd{A rectangular finite difference}
+Let $F_\pm$ denote the resulting functions of $(d,b)$. The multiplicity identity and the fundamental theorem of calculus in each coordinate give
+\[
+ \begin{aligned}
+ F_+-F_-&=\frac{\delta}{2^h}\sum_t\Big(\prod_i t_i\Big)
+                         \phi_g(b+t^{\mathsf T}d)\\
+ &=\delta\Big(\prod_i d_i\Big)
+                   \E\phi_g^{(h)}\!\left(b+\sum_i d_i U_i\right),
+ \end{aligned}
+\]
+where the $U_i$ are independent uniform variables on $[-1,1]$. At either minimizing pair, $b=O(\sqrt\tau)$ and $d_i=A v_i+O(A^3)$. Evenness makes the derivative average $\phi_\rho^{(h)}(0)+O(\tau)$. Evaluating the difference at the plus minimizer bounds the difference of minima from below, and at the minus minimizer from above. Both estimates have the same claimed term and error.
+\pg{29\quad The sign of the first surviving derivative}
+Write $u=w/\sqrt{1-w^2}$ for the unique one-site minimizer. Its equation and the envelope derivative read
+\[
+     s=u\big(g+(1+u^2)^{-1/2}\big),\qquad
+     \phi'_g(s)=-w=gu-s .
+\]
+Inverting at zero gives
+\[
+ \phi_g^{(2a)}(0)=g(2a-2)!\,[y^{a-1}]
+                      \big(g+(1+y)^{-1/2}\big)^{-(2a-1)} .
+\]
+Indeed $k[s^k]u=[s^{k-1}]u'$ and substitution of $s(u)$ in the coefficient residue gives $[u^{k-1}](u/s(u))^k$.
+
+Set $n=a-1$, $c_j=\binom{2j}j/4^j$, $C(y)=\sum_{j\ge1}c_j y^j$ and $D_{n,k}=[y^n]C^k$. After changing $y$ to $-y$ the required coefficient, up to a positive factor and $(-1)^n$, is
+\[
+        \sum_{k=1}^n (-1)^k
+           \binom{2a+k-2}k\frac{D_{n,k}}{(g+1)^k}.
+\]
+We have $c_j\ge1/(2j)$ by induction using its consecutive ratio. Since $(1+C)^2=(1-y)^{-1}$, for $1\le j\le n$,
+\[
+          [y^j] C^2=1-2c_j\le(2n-2)c_j .
+\]
+Multiplication by $C^{k-1}$ shows that $D_{n,k+1}\le(2n-2)D_{n,k}$. The ratio of successive absolute terms is at most
+\[
+       \frac{a(2a-4)}{g+1}<1\qquad(g=\rho).
+\]
+Here $\rho+1>N\ge 2^{2a-1}+1$, and $a(2a-4)<2^{2a-1}$ for $a\ge2$ by elementary induction starting at 2 and 3. The alternating sum is negative. This proves the sign $(-1)^a$ and completes Theorem~\ref{prod}. In particular $\phi_g^{(6)}(0)=-45g(g-1)/(g+1)^7$.
+\pg{30\quad What to reproduce and what remains open}
+The executable checks use Python 3, NumPy and python-flint. Run the following from the directory of this note, with assertions enabled and the sibling \file{reversals} directory present.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+File & Check\\
+\midrule
+\file{interlace.py} & Orbit restrictions and the first excited state\\
+\file{gap_tails.py} & Weak and strong series with rigorous tail signs\\
+\file{gap_cover.py} & Field intervals, both contrasts and the root\\
+\file{walsh_layers.py} & Independent 13- and 39-site path calculation\\
+\file{triangle_check.py} & Histogram and product-state identities\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each script has a matching text output. The first and third allow floating-point proposals. Their acceptance conditions use integer or rational arithmetic. The other tests use exact arithmetic. The corrected scalar enclosures for the 13-site mean field are in \file{../finite/ninth/signed.txt}.
+
+\hd{Related notes in this repository}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/soliton.pdf}{Part III. Cycle differences, reversal paths and the large-block limit.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/reversals/README.md}{Reversals. Ground-state energies, transverse magnetization and thermal crossings.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/ninth/signed.md}{Note IX. Product-state equations and the corrected eigenvector normalization.}
+
+\hd{Scope}
+The adjacency cubic for the two 13-site magnets differs from the polynomial $(x-1)(x-3)(x-4)$ in the arithmetic moment problem. The coefficient identity on page 25 uses the former cubic only. It does not require any hypothesis on primes or elliptic periods.
+
+The positive-field uniqueness result concerns this pair of graphs. For larger tables the high-field coefficient and the product-state onset are explicit, while the number of intermediate gap crossings remains open. These finite-graph and variational results have not been tested in a physical experiment or formalized in a proof assistant.
+
+\medskip{\sffamily\color{dimc}Research concept by Yuta Shibahara (corcondor). Developed jointly by Yuta Shibahara and AI. Unreviewed research draft.}
+\end{document}

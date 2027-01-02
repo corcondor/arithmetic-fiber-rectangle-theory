@@ -1,0 +1,610 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{%
+ \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf,Scale=.95]
+ \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf,Scale=.96]
+}{%
+ \setmainfont{Noto Serif CJK JP}[Scale=.95]
+ \setsansfont{Noto Sans CJK JP}[Scale=.96]
+}
+\setmonofont{Latin Modern Mono}[Scale=.95]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .35pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={等重みのまま混合モーメントを読む},pdfauthor={柴原勇太とAIの共同研究},pdfsubject={等重みのまま混合モーメントを読む}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 等重みと混合モーメント　／　一つの括弧による復元}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太と AI の共同研究　　2027 年 1 月 2 日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.44pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.35}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\LARGE #1\hspace{.65em}#3}\par\vspace{3pt}\nopagebreak}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\boldj}[1]{{\sffamily\bfseries #1}}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .5pt\vspace{5pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\cut}{\mathcal D}
+\newcommand{\lam}{\Lambda}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\sg}{\sigma}
+\newcommand{\0}{\boldsymbol0}
+\newcommand{\bt}[1]{\text{\sffamily #1}}
+\newcommand{\capj}[2]{\par\vspace{1pt}{\small\boldj{図 #1}\quad #2}\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\linkto}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\lbl}[1]{\hfill{\footnotesize\sffamily #1}}
+\newcommand{\src}[1]{\par\vfill\hrule height .3pt\vspace{4pt}\noindent{\footnotesize\raggedright #1\par}}
+\tikzset{every node/.style={font=\small},arr/.style={-{Stealth[length=2.4mm]},line width=.67pt},box/.style={draw,line width=.6pt,inner sep=5pt,align=center},heavy/.style={line width=1.05pt}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fil}{\mathop{\rm Fil}}
+\newcommand{\row}[2]{\boldj{#1}\quad #2\par}
+\newcommand{\bkt}[2]{[#1,#2]_0}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\vnu}{\nu_2}
+\newcommand{\kk}{\mathbb F_2}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\oo}{\mathrm o}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\dG}{\nu_{\rm G}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\sref}[2]{\linkto{onebracket/#1}{#2}}
+\newcommand{\nd}[1]{[\,#1\,]}
+\newcommand{\uK}{U_k}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\ey}{\mathrm e}
+\newcommand{\sgtwo}{s_2}
+
+\newcommand{\Pa}{\mathsf P}
+\newcommand{\LL}{L_m^{(a,b)}}
+\newcommand{\mi}{\operatorname{sgn}}
+\newcommand{\Wf}{\mathcal W}
+\newcommand{\arc}{\operatorname{arcsin}}
+
+\newcommand{\bpage}[2]{\pg{#1}{#2}{#2}}
+\newcommand{\vt}{\nu_2}
+\newcommand{\Se}{S_m}
+\newcommand{\Hh}{h_m}
+\newcommand{\Mhit}{\min\{2b-2,b+8190\}}
+\newcommand{\Gk}{G_{\rm gap}}
+\newcommand{\hit}{\mathsf{H}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\mt}{^{\mathfrak m}}
+\newcommand{\ui}{^{\mathfrak u}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ddg}{\operatorname{gr}}
+\newcommand{\sfp}{\mathfrak p}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\bin}{\binom}
+\newcommand{\cl}[1]{\left\lceil#1\right\rceil}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\thedisplay}{\textstyle}
+\newcommand{\headtitle}[3]{\markboth{#1}{}\pdfbookmark[1]{#1}{first}
+{\sffamily \small \bfseries 算術繊維長方形理論　／　負閉路と多体相関}\par\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{32}\selectfont #2}\par
+{\sffamily\large #3}\par\vspace{3pt}
+{\sffamily 柴原勇太（corcondor）と AI の共同研究}\par\topr}
+\begin{document}
+
+\newcommand{\Symb}{\mathcal S}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\ssr}[2]{\linkto{onebracket/#1}{#2}}
+\newcommand{\Xx}{\mathcal M}
+\headtitle{問いと答え}
+{等重みのまま混合モーメントを読む}
+{反復 Ihara 括弧の一次変分、反射対称性、整数零点の上界}
+
+重みを全部 $1$ にそろえると値が消え、一か所だけ $2$ にすると現れる例がある。重みをずらせなくても、別の次数の等重み評価から元の値を読み戻せるだろうか。本稿はその手順と、消えてしまう追加検査の個数を調べる。
+
+\begin{center}
+\begin{tikzpicture}
+\node[box,minimum width=41mm] (c) at (-3.5,2.3) {16 行、三次補正\\等重みで $0$};
+\node[box,minimum width=44mm] (e) at (3.5,2.3) {一位置の重みを $2$ に\\$477\,453\,312$};
+\node[box,minimum width=41mm] (d) at (-3.5,0) {24 行、四次補正\\三つの等重み評価};
+\node[box,minimum width=44mm] (z) at (3.5,0) {境界値と差分\\$477\,453\,312$};
+\draw[arr](c)--node[above]{元の方法}(e);
+\draw[arr](c)--node[left]{括弧を追加}(d);
+\draw[arr](d)--node[above]{復元式}(z);
+\draw[heavy](e.south) -- node[right]{一致}(z.north);
+\end{tikzpicture}
+\end{center}
+\capj{1}{同じ線形結合を二つの方法で調べる。矢印の出発点にはリー元の指定がある。数値の零だけを入力にして元の情報を戻すことはできない。}
+
+\sect{元の単一反復括弧に近い結果}
+$F_r=\ad_{\sigma_3}^{r-1}\sigma_5$ に対し、$W(j)=L_{\{\sigma_{3+2j},F_r\}}$ と置く。$r\ge4$ なら
+\[
+ \boxed{\quad\#\{j\in\Z_{\ge0}:W(j)=0\}\le r-2.\quad}
+\]
+任意の $r-1$ 個の異なる重みを試せば一つは残る。特に $6r+2$ 行の標準模型の一つのモチーフ版係数から、非零の応答が得られる。最初の $W(0)=L_{F_{r+1}}$ がいつも非零かは未解決である。
+
+\src{原案、研究主導、ハミング距離と複数の検査を使う着想は柴原勇太。AI が本稿の導出、証明案、実装と執筆を担当した。未査読・未形式化。\ssr{README.md}{証明と再現方法}}
+
+\bpage{1}{何を固定して何を変えるか}
+
+$T_0=e_0,\ U=e_1,\ \partial H=[H,T_0]$ とする。$\partial^jU$ を一文字とし、文字列の長さを深さ $r$、各文字の $j+1$ の和を重み $w$ と呼ぶ。通常の交換子を $[\, ,\,]$ で、Ihara 括弧を次で表す。
+\[
+ D_G T_0=0,\quad D_G U=[G,U],\quad
+ \{G,F\}=D_GF-D_FG+[F,G] .
+\]
+$\sigma_a=\partial^{a-1}U$ とし、$a,b\ge3$ は異なる奇数とする。単一の語を
+\[
+ F=F_r=\ad_{\sigma_a}^{r-1}\sigma_b,\qquad
+ \ad_G F=\{G,F\}
+\]
+と書く。同じ深さと重みの有理線形結合も扱う。
+
+\sect{算術繊維長方形理論からの二次格子}
+$A_i+xA_i(r+1-A_i)=i,\ A_i(0)=i$ の解を $i=0,\ldots,r$ について取る。積 $(\partial^{j_1}U)\cdots(\partial^{j_r}U)$ を
+$\prod_i(A_i-A_{i-1})^{j_i}$ に置き換え、$x^{r-1}$ の係数を読む。この線形評価を $L_F$ とする。
+
+\sect{使う記号}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+記号 & 意味\\\midrule
+$D=a-1,\ E=b-1$ & 二つの生成元の指数\\
+$k=r-1,\ T=E-D$ & 反復回数と重みの差\\
+$K=w-r=kD+E$ & 間隔の次数\\
+$h=w+r,\ M=h-2$ & 行数とその補正\\
+$\delta=w-3r$ & 最小の文字重み $3$ からの超過\\
+$f_F=2^{1-r}L_F$ & 一つの交換子につき $2$ を除いた値\\
+\bottomrule
+\end{tabular}
+\end{center}
+$j$ は今回、左から一つ足す生成元の重み $3+2j$ を指定する。末尾の $b$ を動かす過去の差分とは別の方向である。
+
+\src{\ssr{variation.md}{記号と規約}\quad ／ \quad\linkto{raising/operation.md}{二次格子からの先頭記号}}
+
+\bpage{2}{一か所だけ印を付ける}
+
+$y-y^2=t,\ y(0)=0,\ v=y'=(1-4t)^{-1/2}$ とし、$p^n$ は $t$ を $n\lambda$ だけ移す作用とする。$T_0$ を $y(t)/\lambda$ 倍にすると、$\partial$ はシフトの前後での差を取る。$\lambda=x/(1+(r+1)x)^2$ と置けば元の格子に戻る。
+
+交換子一つにつき $2\lambda$ を除いた最初の係数だけを扱う。形式変数 $p=e^\xi,\ v=e^z$ で規則は
+\[
+ \partial=v\partial_\xi,\qquad
+ [g,l]_0=v^2(g_\xi l_z-g_z l_\xi)
+\]
+となる。二番目の式は $v'=2v^3$ による。交換子の零次項は消え、$r$ 文字の通常のリー語には $r-1$ 個の交換子がある。従ってこの計算は最初の係数が零のときにも使える。
+
+\sect{等重みと一つの印}
+$U$ から出発してこの二規則で得る多項式写像を $\Symb_F$ とする。等重みは $U=p$ であり
+\[
+ \Symb_F(p)=f_Fv^M p^r .
+\]
+$U=p+\eta v^q p^n$ と置き、$\eta$ の一次項を読むと
+\[
+ d\Symb_F(p)[v^q p^n]=J_F(n,q)v^{M+q}p^{r-1+n}.
+\]
+$J_F$ は二変数の多項式である。以下では
+\[
+ j_F(s,d)=J_F(s+1,4s+d)
+\]
+も使う。$q$ は $v$ の指数そのもの、$d$ は重みの超過である。
+
+\sect{混合モーメントへの入口}
+一位置の重みを $t$ 倍にする操作は $J_F(t,0)$ を使う。これに対し一つの生成元を加えると、$n=2,\ q=4,6,8,\ldots$ の値が現れる。$q=0$ は補間によって得る。
+
+\src{\ssr{variation.md}{先頭記号と一次変分}\quad ／ \quad\linkto{rectangleperiods/rect_phys/weighted.md}{混合モーメントの規約}}
+
+\bpage{3}{等重みの括弧で印を読む}
+
+$G$ の深さを $s$、重みを $3s+d$ として $m=4s+d-2$ と置く。$V_F(U)=[\Symb_F(U),U]_0$ と定義すると
+\[
+ \begin{aligned}
+ V_F(p)&=-Mf_Fv^{M+2}p^{r+1},\\
+ \Symb_{\{G,F\}}&=d\Symb_F[V_G]-d\Symb_G[V_F]+[\Symb_F,\Symb_G]_0 .
+ \end{aligned}
+\]
+最初の項は $F$ の各位置を一つずつ $[G,U]$ に置き換えた和である。同じ計算を二項目にも行い、最後の交換子の係数を取る。
+
+\sect{応答の恒等式}
+\[
+ \boxed{
+ \begin{aligned}
+ 2^{1-r-s}L_{\{G,F\}}={}&-m f_G j_F(s,d)\\
+ &+ M f_F j_G(r,\delta)+(rm-sM) f_F f_G .
+ \end{aligned}}
+\]
+ここで $L_F=0$ なら右辺に残るのは最初の項だけである。$m f_G\ne0$ なら、$F$ が等重みで失った情報を $j_F(s,d)$ で調べられる。
+
+\begin{center}
+\begin{tikzpicture}[x=.97cm,y=.58cm]
+\draw[arr](0,0)--(9.2,0) node[right]{$q$};
+\foreach \x in {0,2,4,6,8}{\draw(\x,.09)--(\x,-.09)node[below]{$\x$};}
+\foreach \x in {4,6,8}{\fill(\x,0)circle(2.6pt);}
+\draw[heavy] (0,0) circle(3pt);
+\draw[arr] (4,.3) .. controls (3.2,2.4) and (.7,2.4) .. (0,.3);
+\node at (2.1,2.4) {補間};
+\node at (6,1.4) {$\sigma_3,\ \sigma_5,\ \sigma_7$};
+\end{tikzpicture}
+\end{center}
+\capj{2}{$n=2$ を固定する。$J_F(2,q)$ が二次以下なら、三つの実際の印から白丸の値が決まる。負の重みの生成元は使わない。}
+
+一般の場合にも、既知の $f_F$ に比例する二つの項を引けば同じ方法が使える。格子の観測自体は全て等重みでよい。
+
+\src{\ssr{variation.md}{応答の三項と Jacobi 恒等式}\quad ／ \quad\ssr{grid.py}{二次格子への直接挿入}}
+
+\bpage{4}{反射対称性と境界値}
+
+ローラン多項式の定数項を使い、
+\[
+ (g,l)=\CT_{p,v}(v^{-2}gl)
+\]
+と置く。微分の定数項を取ると $([g,l]_0,b)=(g,[l,b]_0)$ となる。深さ一では $d\Symb_{\sigma_a}=v^D\partial_\xi^D$ は $D$ が偶数なので自己随伴である。
+
+\sect{なぜ括弧を取っても自己随伴か}
+両方の変分が自己随伴とし、$(\Symb_F,[\Symb_G,U]_0)$ の三か所を微分する。前頁の三項がちょうど勾配として出る。従って $\Symb_{\{G,F\}}$ の微分は二階微分の対称性から自己随伴になる。生成元からの帰納法が閉じる。
+
+$U=p$ で、印 $v^q p^n$ の相手に $v^{2-M-q}p^{1-r-n}$ を選ぶ。指数の和を零にする組が定数項に寄与する。二つの入力を入れ替えると
+\[
+ \boxed{\begin{aligned}
+ J_F(n,q)&=J_F(1-r-n,2-M-q),\\
+ j_F(s,d)&=j_F(-r-1-s,8-\delta-d).
+ \end{aligned}}
+\]
+整数格子上の等式なので、多項式としても成り立つ。
+
+\sect{三つの補間点を無償で得る}
+$p\mapsto p(1+\eta v^q)$ は二つの記号規則を一次まで保つ。$\partial_z$ が置換因子に作用する二つの項が打ち消し合うからである。また $U$ に定数を足しても、正の次数の微分と交換子の値は変わらない。反射も使うと
+\[
+ J_F(1,q)=J_F(-r,q)=r f_F,\quad J_F(0,0)=0 .
+\]
+特に $J_F(t,0)$ の補間では $t=1,-r,0$ の三点が既知になる。$t=-r$ が混合モーメントの分母を消す点である。
+
+\src{\ssr{variation.md}{反射の証明}\quad ／ \quad\ssr{reflection.py}{54 通りの多項式検算}}
+
+\bpage{5}{印と混合モーメントをつなぐ式}
+
+標準模型の中心化した $r+1$ 個の内部位置を $X_i$ とする。$\Pi_F$ は補正の $N^{-r}$ 項のうち重み $w$、深さ $r$ を指定したモチーフ版で読む。既稿の規格化で
+\[
+ Q_F(t)=\frac1{h!}\Pi_F\E(tX_1+X_2+\cdots+X_{r+1})^h .
+\]
+混合モーメント稿の端点の収縮式に、重み $(t,1,\ldots,1)$ を入れる。特別な位置を除くと $t r!f_F$、普通の位置を一つ除くと $(r-1)!J_F(t,0)$ である。後者は $r$ 通りあり、印自体に挿入位置の和が入っている。従って
+\[
+ \boxed{ Q_F(t)=(-1)^{r+1}2^r r!M\,\frac{t}{t+r}
+                      \left(t f_F+J_F(t,0)\right). }
+\]
+前頁の境界値より $t=-r$ で分子が消え、$t=0$ では少なくとも二次の零点を持つ。正の重みでの導出から多項式恒等式に移れる。
+
+\sect{二つの読み方}
+等重みでは $Q_F(1)=(-1)^{r+1}2r!M L_F$ である。一位置だけを $2$ 倍すれば、読むのは $2f_F+J_F(2,0)$ になる。この違いを、全ての重みを $1$ に保った別の括弧で再現する。
+
+\sect{多項式全体を求める場合}
+$\deg_q J_F\le r-1,\ \deg J_F\le K$ を後で示す。$s=1,\ldots,K-2$ について各 $r$ 個の異なる偶数 $d>0$ で $f_G\ne0$ となる $G$ を選ぶ。第 3 節の式で $J_F(s+1,4s+d)$ を求め、$q=0$ に補間する。境界の三点と合わせて合計 $K+1$ 点なので $Q_F(t)$ が全部分かる。
+
+\src{\ssr{readout.md}{収縮式と二段階の補間}\quad ／ \quad\linkto{raising/initial.md}{必要な検査の存在}}
+
+\bpage{6}{生成元の重み方向に差分を取る}
+
+$G=\sigma_{3+2j}$ と置く。$f_G=1,\ j_G(r,\delta)=(r+1)^{2j+2}$ なので、$X=(r+1)^2$ とすると
+\[
+ \begin{aligned}
+ W(j)&=L_{\{\sigma_{3+2j},F\}}=2M X^{j+1}L_F+P(j),\\
+ P(j)&=2^r\big((r(2j-2)+2-\delta)f_F-(2j+2)j_F(1,2j)\big).
+ \end{aligned}
+\]
+多項式部分は高々 $r$ 次である。境界値 $W(-1)=0$ は、$U$ との括弧が消えることに対応する。$\Delta W(j)=W(j+1)-W(j)$ と置けば
+\[
+ \boxed{ L_F=\frac{\Delta^{r+1}W(-1)}{2M(X-1)^{r+1}}. }
+\]
+境界と $r+1$ 個の実際の重みで右辺が決まる。指数項を引いて $P(-2)$ を求め、指数項を戻した値を $W(-2)$ と定義する。
+
+\sect{印のない等重みから一位置を二倍にする}
+$j=-2$ では $4+2j=0$ である。前頁に代入して
+\[
+ \begin{aligned}
+ Q_F(2)&=(-1)^{r+1}\frac{r!M}{r+2}\\
+ &\quad{}\times \left(W(-2)+2L_F\left(6r+2+\delta-\frac{M}{X}\right)\right).
+ \end{aligned}
+\]
+$L_F$ が既知なら $r$ 個でよい。特に $L_F=0$ なら
+\[
+ W(-2)=\sum_{j=0}^{r-1}(-1)^{j+1}\binom{r+1}{j+2}W(j).
+\]
+最後の式は $-2$ から始めた $r+1$ 階差分である。$W(-2)$ の計算は形式的な外挿であり、重み $-1$ のモチーフ生成元は導入していない。
+
+\src{\ssr{readout.md}{等重みからの復元式}\quad ／ \quad\ssr{reflection.txt}{整数と有理数での照合}}
+
+\bpage{7}{消えた 16 行の値を復元する}
+
+先行稿の例を取る。$F_+=\ad_{\sigma_3}^2\sigma_7,\ F_-=\ad_{\sigma_5}^2\sigma_3$ は重み 13、深さ 3 である。$F=77 F_+-157 F_-$ とすると
+\[
+ 77\cdot60\,288-157\cdot29\,568=0 .
+\]
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & $F_+$ & $F_-$ & $F$\\\midrule
+$Q(1)$ & $10\,128\,384$ & $4\,967\,424$ & $0$\\
+$Q(2)$ & $208\,373\,760$ & $99\,154\,944$ & $477\,453\,312$\\
+$[t^{10}]Q$ & $21\,504$ & $-5\,376$ & $2\,499\,840$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{別の三つの観測から中央の行を読む}
+この $F$ を固定し、左から一つだけ生成元を加える。二次格子の定義を直接使い、印を入れずに計算した。
+\begin{center}
+\begin{tabular}{clrr}
+\toprule
+$j$ & 生成元 & 要する最小行数 & $W(j)$\\\midrule
+0 & $\sigma_3$ & 20 & $381\,841\,920$\\
+1 & $\sigma_5$ & 22 & $1\,066\,947\,840$\\
+2 & $\sigma_7$ & 24 & $1\,948\,320\,000$\\\bottomrule
+\end{tabular}
+\end{center}
+従って
+\[
+ \begin{aligned}
+ W(-2)&=-6W(0)+4W(1)-W(2)=28\,419\,840,\\
+ Q_F(2)&=\frac{84}{5}W(-2)=\boxed{477\,453\,312}.
+ \end{aligned}
+\]
+当初の読み方では位置重みを変えた。下の表では全て等重みで、括弧の深さを四に上げた。上の表の一つの零から非零の値を推測する操作は含まない。
+
+\src{\linkto{rectangleperiods/rect_phys/weighted.md}{16 行の元の検算}\quad ／ \quad\ssr{reflection.py}{新しい三観測の復元}}
+
+\bpage{8}{最高次に残る混合モーメントの積}
+
+$T_{\underline i}=T(T-1)\cdots(T-i+1)$ とする。総次数 $K$ の斉次部分を $P_r$ と書くと、単一の反復括弧について
+\[
+ \begin{aligned}
+ \deg_q J_F&\le k,\qquad \deg J_F=K,\\
+ P_r(n,q)&=\sum_{i=0}^k (-1)^i\binom ki T_{\underline i}
+                    \prod_{j=0}^{k-i-1}(T+j(D+2))\,n^{K-i}q^i .
+ \end{aligned}
+\]
+$n^K$ の係数は先行稿の混合モーメントで現れた積そのものである。最初の因子 $T$ は非零で、次は $E+2$、以降は増加する。
+
+\sect{次数を確かめる}
+$A=\sigma_a$ と書く。Jacobi 恒等式から $V_{\{A,F\}}=dV_F[V_A]-dV_A[V_F]$ となる。もう一度微分すると、二つの二階微分と
+\[
+                   (dV_F)(dV_A)-(dV_A)(dV_F)
+\]
+を得る。$dV_F$ と $dV_A$ の微分次数をそれぞれ $K+1,D+1$ 以下とすれば、二階微分の自由入力に関する次数はそのまま抑えられる。二つの積の最高次は相殺し、新しい上界は $K+D+1$ である。$z$ 方向だけなら $r+1$ 次以下である。深さ一は直接確認できる。
+
+\sect{印の係数に戻す}
+$dV_F(p)[v^q p^n]$ の共通因子 $v^{q+M+2}p^{n+r}$ を除くと
+\[
+                  -(q+M)J_F(n,q)+(rq-Mn) f_F
+\]
+である。従って $J_F$ の二つの上界を得る。二つの子が共に複合語の場合にも、同じ次数の帰納法が使える。
+
+\src{\ssr{variation.md}{最高次斉次部分の導出}\quad ／ \quad\ssr{marked.py}{多項式の全係数による比較}}
+
+\bpage{9}{積の漸化式と一回の検査}
+
+$dV_F$ の最高次は $-p^r v^{K+2r}q P_r$、生成元の側は $-pv^{D+2}q n^D$ である。積の差で次数が一つ下がる項は、一つの微分が係数に作用するときに生じる。$c_{r,i}=[n^{K-i}q^i]P_r$ と置き、積の微分則を使うと
+\[
+ \begin{aligned}
+ c_{r+1,i}={}&((r-1-i)(D+2)+T)c_{r,i}\\
+             &+(i-1-T)c_{r,i-1}.
+ \end{aligned}
+\]
+$c_{1,0}=1$ から二項係数の漸化式で前頁の式を得る。
+
+\sect{全ての異なる奇数対に使える検査}
+直線 $q=Zn$ 上の $n^K$ の係数は
+\[
+ H(Z)=k![x^k](1-Zx)^T(1-(D+2)x)^{-T/(D+2)} .
+\]
+$H(0)\ne0$ で次数は $r-1$ 以下である。$Z-4\ge2\log(4K)$ を満たす連続する $r$ 個の偶数の中から、$H(Z)\ne0$ を一つ選べる。
+
+$L_F=0$ と仮定する。$J_F(n,Zn)$ は、$n=0,1,-r$ の三点で消える。さらに $s=1,\ldots,K-2$ に対して
+\[
+ d_s=(Z-4)s+Z,\qquad G_s=\ad_{\sigma_3}^{s-1}\sigma_{3+d_s}
+\]
+を取る。$s\ge2$ で $d_s\ge2s\log(4s)$ なので、先行稿の末尾重み定理により $L_{G_s}\ne0$。$s=1$ では自明である。
+
+全て $L_{\{G_s,F\}}=0$ なら $n=s+1$ でも消える。合計 $K+1$ 点で消えることになり、最高次と矛盾する。従って、等重みで消えた単一の反復語は、適切な一つの語を括れば検出できる。
+
+\src{\ssr{variation.md}{有限個の候補を選ぶ証明}\quad ／ \quad\linkto{rectangleperiods/specialization/linear.md}{末尾重みの十分条件}}
+
+\bpage{10}{外側を三に固定したときの次数低下}
+
+ここから $D=2,\ E=b-1\ge4$ とする。$n\ge2$ に対し
+\[
+ a_n=n^2-1,\quad P_r^*(n)=\prod_{i=0}^{r-1}a_{n+i},\quad
+ R(n)=\frac{n^E-1}{n^2-1},\quad \nabla g(n)=g(n)-g(n+1)
+\]
+と置く。$dV_{F_r}(p)[v^qp^n]$ から $-v^{q+4r+E-2}p^{n+r}P_r^*(n)$ を除いた部分を
+$C_r(n)q^r+D_r(n)q^{r-1}+\cdots$ と書く。
+
+\sect{最初の係数}
+最高の $z$ 微分だけを残すと生成元の側は $a_n$ 倍して一つ右へ移す。末尾の側は $a_nR(n)$ 倍して一つ移す。通常の交換子を取り、共通の積を除くと左からの積は値を保ち、右からの積は引数を一つ増やす。従って $C_r=\nabla^{r-1}R$ である。
+\[
+ [q^{r-1}]J_F(n,q)=P_r^*(n)\nabla^{r-1}R(n)\qquad(r\ge2).
+\]
+$R(n)=1+n^2+\cdots+n^{E-2}$ だから、$2\le r<E$ では非零で、$r\ge E$ では恒等的に消える。
+
+\sect{次の係数は残る}
+$(n)_r=n(n+1)\cdots(n+r-1)$ と書く。$r\ge E$ に対して
+\[
+ \boxed{\begin{aligned}
+ {}[q^{r-2}]J_F(n,q)&=(r-1)!P_r^*(n)
+ \left((E-2)\one_{r=E}-\frac{B_{r,E}}{(n)_r}\right),\\
+ B_{r,E}&=(r-1)(2^{E+1}-2)-3Er+6 .
+ \end{aligned}}
+\]
+$B_{r,E}$ は $E=4$ で正、以後増加する。$r=E$ では $B_{r,r}<r2^{r+1}<(r-2)(r+1)!$ である。よって $r=E$ で正、$r>E$ で負となる。次数はちょうど一つ下がる。
+
+\src{\ssr{vertical.md}{縦方向の二つの係数}\quad ／ \quad\ssr{marked.txt}{生成元を変えた厳密検算}}
+
+\bpage{11}{次の係数を残す三つの極}
+
+最高次の移動作用を $A_0,B_0$ と書く。$U$ に $v^4p^2$ を加えた変分は、共通因子を除くとそれぞれ $2(n^2-4)$、$2(n^E-2^E)$ 倍して二つ右に移す。そこで
+\[
+ \begin{aligned}
+ l(n)&=-\frac1{n-1}+\frac3n,\quad
+ u(n)=\nabla l(n)=\frac{2(n-2)}{(n-1)n(n+1)},\\
+ S(n)&=u(n)\left(\frac{n^E-2^E}{n^2-4}-R(n)\right)
+                    -l(n)(R(n+1)-R(n)).
+ \end{aligned}
+\]
+$a_n l(n)$ 倍して一つ移す作用を $K_0$ とする。外側の変分は $[A_0,K_0]$、末尾の変分は $[B_0,K_0]$ に $P_2^*(n)S(n)$ 倍の二段移動を加えたものとなる。Jacobi 恒等式により、反復後の変分を $P_{r+1}^*$ で割れば
+\[
+ \dot C_r=l(n)C_r(n+1)-l(n+r)C_r(n)+\nabla^{r-1} S(n).
+\]
+
+\sect{二番目の係数を追う}
+$H_0(n)=2n/(n-1)$、$D_1(n)=E(n^E+n)/(n^2-1)$ とすると、二つの積で $q$ が $4$ と $4r+E-2$ だけ移るため
+\[
+ \begin{aligned}
+ D_{r+1}(n)={}&\nabla D_r+(4r+E-2+H_0(n+r))C_r(n)\\
+ &-(4r+H_0(n))C_r(n+1)-2\dot C_r+\one_{r=1} E u(n).
+ \end{aligned}
+\]
+最後の項は外側の二階微分が効く初回だけに現れる。
+
+$S$ の極の候補は $1,0,-1$。$1$ の留数は零、残りは互いに逆符号である。従って次数 $E-4$ 以下の多項式を除くと
+\[
+ S(n)=(2^E-1-3E/2)\nabla(1/n).
+\]
+
+\src{\ssr{vertical.md}{変分と二番目の係数の漸化式、第 3〜5 節}}
+
+\bpage{12}{差分に残る有限個の項}
+
+$H=H_0+2l=2+6/n,\ H_r^*=\sum_{i=0}^{r-1}H(n+i)$ と置く。
+前頁の二つの式を代入し、逐次差をまとめると
+\[
+ \begin{aligned}
+ D_r={}&(H_r^*+2r(r-1))C_r+\nabla^{r-1}(D_1-HR)\\
+ &+(r-1)\nabla^{r-2}((E-2)R-2S)+E\nabla^{r-2}u .
+ \end{aligned}
+\]
+$H(n+r)C_r(n)-H(n)C_r(n+1)$ が $\nabla(H_r^* C_r)$ を
+$H_{r+1}^*C_{r+1}$ に直す。$4r$ は $2r(r-1)$ の一階差である。
+
+\sect{指数が十分大きいとき}
+$r\ge E$ では $C_r=0$ となる。
+\[
+ \begin{aligned}
+ D_1-HR&=(E-2)R+E/(n-1)-6R/n,\\
+ \nabla\big(E/(n-1)-6/n\big)+Eu&=(3E-6)\nabla(1/n),\\
+ \nabla^{r-1}(1/n)&=(r-1)!/(n)_r.
+ \end{aligned}
+\]
+また $\nabla^{r-2}R=(r-2)!\one_{r=E}$。多項式部分が消えた後に残る留数の係数は
+\[
+ 3E-6-2(r-1)(2^E-1-3E/2)=-B_{r,E} .
+\]
+これで第 10 節の式が従う。
+
+\sect{元の反復括弧での簡約}
+$E=4,\ r\ge5$ では特に
+\[
+ [d^{r-2}]j_F(s,d)
+ =-6(3r-4)(r-1)!\,s(s+r+1)\prod_{i=2}^{r-1}(s+i).
+\]
+$s$ と $s+r+1$ は、反射で結ばれた二つの境界点である。$3r-4$ は、先行する格子の変形で現れたものと同じ因子である。
+
+\src{\ssr{vertical.md}{二係数の全証明}\quad ／ \quad\linkto{eleventh/order.md}{格子側での変形}}
+
+\bpage{13}{任意の間隔で零点を選ぶ}
+
+$r\ge E$ とし $k=r-1,\ X=(r+1)^2$ と書く。$n=2$ では
+$P_r^*(2)/(2)_r=r!(r+2)/2$ である。これと $q=4+2j$ を使うと
+\[
+ \begin{aligned}
+ W(j)&=A X^j+P(j),\qquad A=2MXL_F,\\
+ D_{r,E}^*&=B_{r,E}-(E-2)(r+1)!\one_{r=E},\\
+ C=[j^k]P&=2^{2r-2}r!(r+2)(r-1)!\,D_{r,E}^*\ne0 .
+ \end{aligned}
+\]
+$P$ はちょうど $k$ 次である。$k$ 個の異なる非負整数で $W$ が消えたと仮定する。$-1$ を足すと節点は $k+1$ 個である。$A=0$ なら次数と矛盾するので $A\ne0$ としてよい。
+
+\sect{分割差分の使い方}
+節点を $x_0,\ldots,x_k$ とし、$k$ 階の Newton 分割差分を取ると
+\[
+                      -C=A[x_0,\ldots,x_k]X^x .
+\]
+$z=X-1=r(r+2)$ を割る素数を $p$ とし、$v=\nu_p z$ とする。$p=2$ なら $v\ge3$ である。$\ell=\log_p X$ の付値は $v$、全節点で $X^x=\exp_p(\ell x)$。
+
+$x^i$ の分割差分は $i<k$ で零、$i\ge k$ では節点の次数 $i-k$ の完全斉次対称式である。従って節点が $p$ 進的にどれだけ近くても、その分母を評価する必要はない。
+\[
+ \nu_p\big([x_0,\ldots,x_k] X^x\big)
+ \ge\min_{i\ge k}\{iv-\nu_p(i!)\}
+ \ge kv-\left\lfloor\frac{k-1}{p-1}\right\rfloor .
+\]
+最後は $\nu_p(i!)\le(i-1)/(p-1)$ と下界の単調性による。
+
+\src{\ssr{zeros.md}{任意の節点と付値の証明}}
+
+\bpage{14}{全深さを有限計算で閉じる}
+
+$u_p=\one_{p=2}$ と置く。$p$ は $X$ を割らず、$f_F$ は整数である。前頁の分割差分の等式に、$A$ と $C$ の全因子を代入すると
+\[
+ \begin{aligned}
+ \nu_p(D_{r,E}^*)&\ge b_p+\nu_p(M)+\nu_p(f_F),\\
+ b_p&=(r-2)v-\left\lfloor\frac{r-2}{p-1}\right\rfloor
+                   -2\nu_p(k!)-(r-2)u_p .
+ \end{aligned}
+\]
+$B=\prod_{p\mid z}p^{\max(0,\nu_p z-3/(p-1)-u_p)}$ とすると
+$|D_{r,E}^*|\ge B^{r-2}$ となる。一方 $|D_{r,E}^*|<r(r+1)!$。$r\ge64$ なら相加相乗平均より $r(r+1)!<r^{r-2}$ である。
+\[
+ B\ge \frac{z^{3/4}}{2^{15/4}3^{5/4}5^{1/2}7^{1/4}11^{1/20}}
+       >\frac{z^{3/4}}{256}.
+\]
+$r\ge65536$ なら $B>r$ で矛盾する。
+
+\sect{残る $4\le r<65536$}
+全て整数で比較する。まず $B^{20}$ の各指数を切り下げた下界を使う。
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+検査 & 残る件数\\\midrule
+$B$ の下界を使う（$r<64$ は残す） & 132 深さ\\
+$\prod p^{\max(0,b_p)}$ と $r(r+1)!$ を比較 & 24 深さ\\
+対応する 778 組に $b_p+\nu_p M$ を適用 & 2 組\\
+$f_F$ の二進付値を含める & 0 組\\\bottomrule
+\end{tabular}
+\end{center}
+最後の $(r,E)=(4,4),(6,6)$ で、必要な二進付値は $8,16$、実際は $6,4$ である。これで非負整数の零点が $r-2$ 個以下と分かった。
+
+\src{\ssr{finite.py}{標準 Python のみの有限証明}\quad ／ \quad\ssr{finite.txt}{記録した出力}}
+
+\bpage{15}{一つの補正係数で何が分かるか}
+
+$H$ 行のパリティ符号表を用い、$N$ は奇数の列数とする。横磁場での $N$ 次分裂係数を先に取り、その後 $H$ を固定して $1/N$ 展開する。先行稿と同じ二つの規格化のどちらかを選び、指定したモチーフ版の $r+1$ 次補正を $S_{H,r+1}$ と書く。
+
+$c_H=(-1)^{H/2}2H/(H/2-1)!$ とし、
+$\Xx(z)=\pi z/\sin(\pi z)$ とする。$H\ge h+4+2j$ が偶数なら、移行定理により
+\[
+ \begin{aligned}
+ \partial_{\{\sigma_{3+2j},F\}} S_{H,r+1}
+  ={}&-c_H\frac{2(r+1)!}{r+2}(h+2+2j)W(j)\\
+  &\times[z^{H-h-4-2j}]
+               \frac{\Xx((r+2)z)}{\Xx(z)^{r+2}} .
+ \end{aligned}
+\]
+最後の因子は、対数を展開すると既知の Tate 周期のべきと正の有理数の積である。従って対応する成分から $W(j)$ が読める。
+
+\sect{元の $(3,5)$ で $r\ge4$ の場合}
+$h=4r+2$ である。$H=6r+2$ とすれば、$0\le j\le r-2$ の全てを同じ補正次数で読める。少なくとも一つは非零である。さらに、第 13 節の $C$ を使えば
+\[
+ L_F=\frac{\Delta^{r-1}W(-1)-(r-1)!C}{2M(X-1)^{r-1}} .
+\]
+これと $r-1$ 個の値で $Q_F(2)$ まで求まる。
+
+\sect{何が未解決か}
+この議論で得たのは、指定したモチーフ版の異なる導分である。実数の分裂幅からこれらを一意に分けるには別の情報が要る。$W(0)$ だけが常に非零かも未解決である。
+
+\src{\linkto{pathlength/transfer.md}{移行定理}\quad ／ \quad\ssr{readout.md}{必要行数と適用範囲}}
+\end{document}

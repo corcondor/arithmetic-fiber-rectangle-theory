@@ -1,0 +1,18 @@
+m 5 leaves 4,0 padding 0 words 32 prefixes 12 identical residuals by length 26 18 4 0 two-step
+m 6 leaves 4,0 padding 0 words 64 prefixes 28 identical residuals by length 57 45 14 4 two-step 14
+m 7 leaves 4,0 padding 0 words 128 prefixes 64 identical residuals by length 120 102 46 8 0 two-step 46
+m 8 leaves 4,0 padding 0 words 256 prefixes 122 identical residuals by length 247 223 126 30 8 two-step 126 30
+m 9 leaves 4,0 padding 0 words 512 prefixes 256 identical residuals by length 502 470 318 92 16 0 two-step 318 92
+m 10 leaves 4,0 padding 0 words 1024 prefixes 504 identical residuals by length 1013 973 748 300 56 16 two-step 748 300 56
+m 11 leaves 4,0 padding 0 words 2048 prefixes 1024 identical residuals by length 2036 1986 1666 830 184 32 0 two-step 1666 830 184
+m 12 leaves 4,0 padding 0 words 4096 prefixes 2027 identical residuals by length 4083 4023 3584 2154 622 112 32 two-step 3584 2154 622 112
+m 13 leaves 4,0 padding 0 words 8192 prefixes 4096 identical residuals by length 8178 8106 7524 5212 1838 348 64 0 two-step 7524 5212 1838 348
+m 14 leaves 4,0 padding 0 words 16384 prefixes 8156 identical residuals by length 16369 16285 15528 12004 5202 1222 228 64 two-step 15528 12004 5202 1222 228
+m 7 leaves 2,4 padding 1 words 128 prefixes 128 identical residuals by length 120 102 46 8 0 two-step 46
+m 8 leaves 4,2 padding 2 words 256 prefixes 124 identical residuals by length 247 223 126 30 8 two-step 126 30
+m 10 leaves 4,0 padding 1 words 1024 prefixes 1024 identical residuals by length 1013 973 748 300 56 16 two-step 748 300 56
+m 11 leaves 0,2 padding 1 words 2048 prefixes 2044 identical residuals by length 2036 1986 1666 830 184 32 0 two-step 1666 830 184
+m 12 leaves 4,2 padding 0 words 4096 prefixes 2027 identical residuals by length 4083 4023 3584 2154 622 112 32 two-step 3584 2154 622 112
+m 14 leaves 2,0 padding 0 words 16384 prefixes 8154 identical residuals by length 16369 16285 15528 12004 5202 1222 228 64 two-step 15528 12004 5202 1222 228
+m 15 leaves 0,0 padding 0 words 32768 prefixes 8256 identical residuals by length 32752 32654 31692 26512 13678 3700 712 128 0 two-step 31692 26512 13678 3700 712
+PASS

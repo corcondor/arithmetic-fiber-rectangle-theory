@@ -1,0 +1,23 @@
+n 3 one positive zero 1 degree-one case negative
+n 4 u 2 shared 0 t in [ 317729518 , 317729520 ] / 4000000000
+n 4 u 2 shared 1 t in [ 537132164 , 537132166 ] / 4000000000
+n 4 u 3 shared 2 t in [ 1037525046 , 1037525049 ] / 4000000000
+n 4 one positive zero 3 degree-one case negative
+n 5 one positive zero 5 degree-one case negative
+n 6 one positive zero 8 degree-one case negative
+n 7 one positive zero 11 degree-one case negative
+n 8 u 2 shared 0 t in [ 245772510 , 245772512 ] / 8000000000
+n 8 u 2 shared 1 t in [ 382007916 , 382007918 ] / 8000000000
+n 8 u 6 shared 4 t in [ 2145066354 , 2145066360 ] / 8000000000
+n 8 u 6 shared 5 t in [ 2222791338 , 2222791344 ] / 8000000000
+n 8 one positive zero 15 degree-one case negative
+n 9 one positive zero 19 degree-one case negative
+n 10 one positive zero 24 degree-one case negative
+n 11 one positive zero 29 degree-one case negative
+n 12 u 2 shared 0 t in [ 192429910 , 192429912 ] / 12000000000
+n 12 u 2 shared 1 t in [ 293602934 , 293602936 ] / 12000000000
+n 12 u 9 shared 6 t in [ 3283261884 , 3283261893 ] / 12000000000
+n 12 u 9 shared 7 t in [ 3334332339 , 3334332348 ] / 12000000000
+n 12 u 9 shared 8 t in [ 3385239057 , 3385239066 ] / 12000000000
+n 12 one positive zero 35 degree-one case negative
+exact comparisons 150 and 10 degree-one cases

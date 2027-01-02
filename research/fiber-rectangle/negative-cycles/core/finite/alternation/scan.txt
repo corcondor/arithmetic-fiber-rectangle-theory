@@ -1,0 +1,8 @@
+h 6 N 32 ..511 rows 480 PASS
+minimum normalized lower bound (rounded) 2.045249343635 at 511
+max tail / signed leading lower bound 0.000749210792 at 32
+max moment test expression 0.282282144491 at 32 below 0.49
+h 8 N 128 ..511 rows 384 PASS
+minimum normalized lower bound (rounded) 0.674360116919 at 511
+max tail / signed leading lower bound 0.012908880518 at 128
+max moment test expression 0.216843839831 at 128 below 0.49

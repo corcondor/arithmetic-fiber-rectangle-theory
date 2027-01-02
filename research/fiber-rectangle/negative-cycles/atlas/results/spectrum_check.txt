@@ -1,0 +1,16 @@
+small example [26, 110, 336, 832, 1440, 1280] incidence [7, 8, 8, 10, 10, 11, 12, 12] sum of squares 786 c6 -636
+small example [26, 110, 336, 832, 1440, 1280] incidence [8, 8, 8, 10, 10, 11, 11, 12] sum of squares 778 c6 -572
+nine-point reflection: sample size 80 per n, extra matches {9: [(4, 80)], 10: [(0, 80)], 11: [(0, 62), (4, 18)], 12: [(0, 80)], 13: [(0, 79), (4, 1)], 14: [(0, 80)], 15: [(0, 80)], 16: [(0, 80)], 17: [(0, 80)], 18: [(0, 80)]}
+path rank 0 lengths 1 32 last powers 0 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35
+path rank 1 lengths 1 32 last powers 0 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35
+path rank 2 lengths 1 32 last powers 0 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35
+path rank 3 lengths 1 32 last powers 0 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35
+module word tests 504 equal weight pairs 2296
+two middle blocks: first mod-9 split 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46
+n 8 collision pairs 11 mismatch c6 9 same spectrum and matched roots 0
+n 9 collision pairs 22 mismatch c6 16 same spectrum and matched roots 0
+n 10 collision pairs 599 mismatch c6 410 same spectrum and matched roots 738
+n 11 collision pairs 2608 mismatch c6 1072 same spectrum and matched roots 9474
+n 12 collision pairs 39068 mismatch c6 19455 same spectrum and matched roots 217628
+n 13 collision pairs 463808 mismatch c6 140188 same spectrum and matched roots 5151090
+PASS

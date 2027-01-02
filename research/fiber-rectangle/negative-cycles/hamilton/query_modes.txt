@@ -1,0 +1,8 @@
+K 4 lifts 4 squares 1 odd-component pairs 0
+K 5 lifts 32 squares 16 odd-component pairs 0
+K 6 lifts 512 squares 448 odd-component pairs 0
+K 7 lifts 16384 squares 25140 odd-component pairs 584
+threeK4 degree 8, rank 36, mode size 42, first power 4
+twoK33 degree 8, rank 36, mode size 42, first power 5
+30 regular lifts on examples of orders 12, 24 and 36
+all mode checks passed

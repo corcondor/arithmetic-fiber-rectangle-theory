@@ -1,0 +1,16 @@
+linear determinants in w^5: x , 3*x
+tau 0 degree bounds 10 8 9 C^3=A*C, A=2*t^5*w^5
+T 0 D mod 625 615 primitive test OK alpha bounds (1, 0)
+T 1 D mod 625 180 primitive test OK alpha bounds (25, 0)
+T 2 D mod 625 520 primitive test OK alpha bounds (25, 0)
+T 3 D mod 625 10 primitive test OK alpha bounds (25, 0)
+tau -1 degree bounds 2 0 1 C^3=A*C, A=2*t^5*w^0
+T 0 D mod 625 0 primitive test OK alpha bounds (20, 0)
+T 1 D mod 625 400 primitive test OK alpha bounds (20, 6)
+T 2 D mod 625 300 primitive test OK alpha bounds (20, 6)
+T 3 D mod 625 325 primitive test OK alpha bounds (20, 3)
+tau -2 degree bounds 5 3 4 C^3=A*C, A=2*t^5*w^5
+T 0 D mod 625 620 primitive test OK alpha bounds (29, 0)
+T 1 D mod 625 285 primitive test OK alpha bounds (29, 0)
+T 2 D mod 625 300 primitive test OK alpha bounds (29, 0)
+T 3 D mod 625 290 primitive test OK alpha bounds (29, 0)

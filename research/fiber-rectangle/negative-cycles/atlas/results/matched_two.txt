@@ -1,0 +1,10 @@
+arms ((3, 3), (9, 3), ())
+vertices edges rank degree_counts 43 58 16 [(2, 33), (3, 2), (4, 6), (10, 2)]
+lengths totals [4, 20] (45, 279)
+normalized signings I V single M 65536 160 83 37 8
+hist [(1, 37), (2, 34), (3, 1), (4, 9), (8, 2)]
+arms ((9,), (3, 3, 3), ())
+vertices edges rank degree_counts 43 58 16 [(2, 33), (3, 2), (4, 6), (10, 2)]
+lengths totals [4, 20] (45, 279)
+normalized signings I V single M 65536 160 65 25 8
+hist [(1, 25), (2, 2), (3, 31), (4, 3), (6, 3), (8, 1)]

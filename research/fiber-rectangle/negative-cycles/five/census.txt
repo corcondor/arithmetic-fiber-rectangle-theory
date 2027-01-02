@@ -1,0 +1,6 @@
+n 1 labelled 1 failures 0 complete 0 antibalanced 0 other 0 min edges -
+n 2 labelled 3 failures 0 complete 0 antibalanced 0 other 0 min edges -
+n 3 labelled 27 failures 0 complete 0 antibalanced 0 other 0 min edges -
+n 4 labelled 729 failures 0 complete 0 antibalanced 0 other 0 min edges -
+n 5 labelled 59049 failures 16 complete 16 antibalanced 16 other 0 min edges 10
+all-negative K5   packing 2   unsigned 3   frustration 4

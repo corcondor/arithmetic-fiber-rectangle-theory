@@ -1,0 +1,10 @@
+sizes from the excess ['322', '3222', '33', '332', '42', '422', '43', '5', '52', '6']
+all survivors certified by the parity test 112
+block complement orbit counts {'5': 18, '6': 78, '42': 168, '33': 176, '322': 2076, '52': 1764, '43': 2610, '422': 57648, '332': 69840, '3222': 1769856}
+sign tests and total {'5': 0, '6': 648, '42': 12, '33': 0, '322': 270, '52': 52954, '43': 193732, '422': 398250, '332': 464478, '3222': 1081848} 2192192
+ordinary and bicoloured orbit totals [((3, 1), 4), ((3, 2), 6), ((4, 1), 11), ((4, 2), 48), ((5, 1), 34), ((5, 2), 238), ((6, 1), 156), ((6, 2), 3096), ((7, 1), 1044), ((7, 2), 38588), ((8, 1), 12346), ((8, 2), 1382288)]
+10163434 55864481 different ordinary graphs; same 35 terms; vector (28, 108, 344, 840, 1424, 1264)
+93065151 257480140 different ordinary graphs; same 35 terms; vector (28, 108, 328, 840, 1456, 1264)
+97919257 152749226 different ordinary graphs; same 35 terms; vector (30, 106, 328, 856, 1456, 1264)
+240920564 265950442 different ordinary graphs; same 35 terms; vector (26, 106, 344, 856, 1424, 1264)
+PASS

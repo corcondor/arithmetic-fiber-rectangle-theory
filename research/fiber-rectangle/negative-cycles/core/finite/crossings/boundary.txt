@@ -1,0 +1,17 @@
+dual 6 graphs 1 edges 12 missing 0
+dual 7 graphs 0 edges 0 missing 0
+dual 8 graphs 1 edges 18 missing 0
+dual 9 graphs 0 edges 0 missing 0
+dual 10 graphs 2 edges 48 missing 0
+dual 11 graphs 1 edges 27 missing 0
+dual 12 graphs 5 edges 150 missing 0
+dual 13 graphs 3 edges 99 missing 0
+dual 14 graphs 18 edges 648 missing 0
+dual 15 graphs 19 edges 741 missing 0
+dual 16 graphs 79 edges 3318 missing 0
+dual 17 graphs 134 edges 6030 missing 0
+dual 18 graphs 501 edges 24048 missing 0
+dual 19 graphs 1147 edges 58497 missing 0
+dual 20 graphs 3976 edges 214704 missing 0
+dual 21 graphs 11055 edges 630135 missing 0
+dual 22 graphs 37231 edges 2233860 missing 0

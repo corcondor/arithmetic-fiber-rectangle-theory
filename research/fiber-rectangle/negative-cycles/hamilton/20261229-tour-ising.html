@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>閉路の符号からイジング鎖を読む｜二つのグラフの比較</title>
+<style>
+:root{--bg:#faf9f6;--ink:#191918;--dim:#525252;--line:#d7d6d2;--accent:#d63a2f;--blue:#2990da;--mono:"Ubuntu Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Ubuntu Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:30px 32px 36px}
+header{display:flex;align-items:center;justify-content:space-between;border-top:3px solid var(--ink);padding-top:19px;gap:14px;flex-wrap:wrap}
+h1{font-size:clamp(22px,3.1vw,36px);line-height:1.3;margin:7px 0 0;letter-spacing:.015em}
+h2{font-size:20px;line-height:1.4;margin:0 0 8px}
+p{margin:5px 0 11px}
+nav,.eyebrow,.muted,figcaption,footer{font-size:13px;color:var(--dim)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.11em}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--blue);text-decoration-thickness:2px}
+.mb-lede{max-width:58em;margin:12px 0 19px}
+#cases{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{background:white;color:var(--ink);border:1px solid var(--ink);border-radius:7px;font:inherit;line-height:1.5;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#meta{font-size:14px;margin-left:auto}
+.topline{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 15px}
+.case{display:flex;gap:20px;align-items:center;border-top:1px solid var(--ink);padding:12px 0 1px}
+.case strong{display:block;font-size:17px}
+.rings{width:55%;max-width:275px;margin-left:auto}
+svg{width:100%;height:auto;display:block;overflow:visible;font-family:var(--mono)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{min-width:0;padding:20px 22px 15px;background:white;border:1px solid var(--ink);border-radius:10px}
+.ab{font-size:13px;font-weight:700;display:inline-block;color:var(--dim);margin-bottom:3px}
+.panel p{max-width:41em}
+label{display:flex;align-items:baseline;gap:6px;font-size:14px}
+output,dd,.value{font:600 17px/1.5 var(--mono);letter-spacing:-.02em}
+output{margin-left:auto}
+input{width:100%;margin:6px 0 7px;cursor:pointer;accent-color:var(--ink);height:20px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions button{padding:5px 10px;font-size:13px;border-color:var(--line)}
+.actions button:enabled:hover{border-color:black;background:#f3f3f3}
+dl{margin:10px 0 0;border-top:1px solid var(--line)}
+dl>div{display:flex;align-items:baseline;justify-content:space-between;padding:6px 0;border-bottom:1px solid #ecebe8;gap:4px}
+dt{font-size:14px}dd{margin:0;text-align:right;font-size:16px}
+dl>div:last-child{font-weight:700}
+figure{margin:10px 0}
+figcaption{line-height:1.6}
+#xray{padding:16px 19px;margin:17px 0;border-left:4px solid var(--accent);background:white}
+#xray p:last-child{margin:0}
+.ruling{font-weight:700;line-height:1.55;min-height:1.6em}
+details{padding:12px 0;border-top:1px solid var(--line)}
+summary{font-weight:700;cursor:pointer}
+details p{max-width:72em;margin:10px 0}
+footer{margin-top:18px}
+@media(max-width:760px){
+ main{padding:16px 14px 30px}.grid,.topline{grid-template-columns:1fr}.topline{gap:6px}.panel{padding:16px 14px}#meta{margin:0;width:100%}.case{padding:7px 0;gap:8px}.case strong{font-size:16px}button{padding:7px 10px;font-size:14px}.rings{width:49%}dd{font-size:14px}dt{font-size:13px}
+}
+@media print{body{background:white;font-size:11pt}main{padding:0}button,input,nav{display:none}header,.panel,figure{break-inside:avoid}.grid{grid-template-columns:1fr 1fr;gap:6mm}.panel{padding:4mm}.panel h2{font-size:14pt}}
+</style></head>
+<body>
+<main class="mb-page">
+<header><div><div class="eyebrow">符号付きグラフ　／　予想 6.1</div><h1>閉路の符号からイジング鎖を読む</h1></div>
+<nav class="mb-toc" aria-label="目次"><a href="#probability">同符号の確率</a><a href="#energy">基底エネルギー</a><a href="#bridge">二つの関係</a></nav></header>
+<p class="mb-lede">各辺を正か負にします。全頂点を一度ずつ通って戻るハミルトン閉路について、辺の符号の積がどの閉路でもそろう確率を調べます。二つのグラフは、正負を半々に選ぶと同じ結果になります。</p>
+<noscript>このページの操作には JavaScript が必要です。数値と証明は同じフォルダの chain.pdf にあります。</noscript>
+<div id="cases" role="group" aria-label="比較する二つのグラフ">
+<button id="first" aria-pressed="true">48頂点・順序を保つ対</button>
+<button id="second" aria-pressed="false">114頂点・逆転する対</button>
+<span id="meta"></span>
+</div>
+<div class="mb-wrap">
+<aside class="mb-glossary muted" style="margin-top:12px">丸い図は、二つの道を直進か交差でつなぐ部分を、1か所につき1点で表したものです。点がイジング鎖のスピンに対応します。</aside>
+<div class="topline">
+<div class="case"><div><span class="ab">グラフ A</span><strong id="aName"></strong></div><div class="rings" id="aRings"></div></div>
+<div class="case"><div><span class="ab">グラフ B</span><strong id="bName"></strong></div><div class="rings" id="bRings"></div></div>
+</div>
+<div class="grid">
+<section class="panel" aria-labelledby="probability">
+<h2 id="probability">同符号の確率</h2>
+<p class="muted">各辺を独立に確率 p で負にします。曲線は A の確率を B の確率で割った値の自然対数です。</p>
+<label for="p">負辺の確率 p <output id="po" for="p"></output></label>
+<input type="range" id="p" min="0" max=".5" value=".125" step=".0001">
+<div class="actions"><button id="small">p を 0.1 に</button><button id="quarter">0.25 に</button><button id="fair">0.5 に</button></div>
+<figure class="mb-figure"><div class="mb-figure-frame" id="pGraph"></div><figcaption>図1　横軸は p。網掛けは選んだ横磁場で積分に使う範囲です。点が現在の値です。</figcaption></figure>
+<dl>
+<div><dt>A の同符号確率</dt><dd id="ra"></dd></div>
+<div><dt>B の同符号確率</dt><dd id="rb"></dd></div>
+<div><dt>確率の差（A − B）</dt><dd id="rDiff"></dd></div>
+</dl><p class="ruling" id="rOrder" aria-live="polite"></p>
+</section>
+<section class="panel" aria-labelledby="energy">
+<h2 id="energy">基底エネルギー</h2>
+<p class="muted">鎖の最も低いエネルギーを各グラフで求めます。曲線は A から B を引いた差です。</p>
+<label for="g">横磁場 g <output id="go" for="g"></output></label>
+<input type="range" id="g" min="0" max="2" value="1" step=".0001">
+<div class="actions"><button id="half">g を 0.5 に</button><button id="critical">臨界値 1 に</button><button id="strong">2 に</button></div>
+<figure class="mb-figure"><div class="mb-figure-frame" id="gGraph"></div><figcaption>図2　横軸は g。点線は無限に長い鎖で相転移が起きる g = 1 です。</figcaption></figure>
+<dl>
+<div><dt>A の鎖の合計</dt><dd id="ea"></dd></div>
+<div><dt>B の鎖の合計</dt><dd id="eb"></dd></div>
+<div><dt>エネルギー差（A − B）</dt><dd id="eDiff"></dd></div>
+</dl><p class="ruling" id="eOrder" aria-live="polite"></p>
+</section>
+</div>
+<section id="xray"><h2 id="bridge">二つの関係</h2>
+<p id="interpret"></p><p id="domain"></p><p class="muted">網掛けの区間では、確率の対数比を場所ごとに異なる重みで積分し、符号を逆にします。左の点を動かしても積分全体は変わりません。</p></section>
+<details><summary>なぜ長さが効くのか</summary>
+<p>環を一周したとき、二つの道が入れ替わるには奇数回の交差が必要です。全ての閉路の符号をそろえるには、環の中で各つなぎ目の負辺数の偶奇が共通であることが必要十分です。そこで、偶数と奇数をそれぞれ一つのスピンの向きに対応させます。</p>
+<p>隣り合う向きが違うとエネルギーを2加えます。一つのつなぎ目では4辺のうちどの辺を反転しても向きが変わります。従って、辺の反転の強さを4倍すると鎖の横磁場になります。基底エネルギーの差は、有限の鎖の周波数を足し合わせて計算しています。</p>
+</details>
+<details><summary>数値の精度と適用範囲</summary>
+<p>このページでは二つの道を各2辺で作る構成を扱います。表示は浮動小数点による近似で、丸めのため同じに見える値があります。エネルギー差の絶対値が極めて小さいときは、数値による大小の表示を控えます。厳密な比較と検算の範囲は <a href="chain.pdf#page=12">英文の証明第12〜13節</a> と <a href="chain.pdf#page=19">第19節</a> にあります。</p>
+</details>
+<footer>柴原勇太　2026年12月29日　研究用の試作・未査読　｜　<a href="chain.pdf">証明20頁</a>　<a href="chain.md">日本語解説</a>　<a href="../ORIGINS.md">発想の記録</a></footer>
+</div></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), set=(id,v)=>{$(id).textContent=v};
+const pairs=[
+  {A:[3,5],B:[4,4],meta:"48頂点・64辺・ハミルトン閉路64本"},
+  {A:[3,7,9],B:[4,4,11],meta:"114頂点・152辺・ハミルトン閉路65,536本"}
+];
+let which=0;
+const sum=x=>x.reduce((a,b)=>a+b,0), prod=x=>x.reduce((a,b)=>a*b,1);
+const neg=x=>String(x).replaceAll("-","−");
+const number=x=>x===0?"0":neg(Math.abs(x)<.0001?x.toExponential(6):x.toPrecision(9));
+const signed=x=>(x>0?"+":"")+number(x);
+function prob(L,p){
+  const a=(1+(1-2*p)**4)/2;
+  return prod(L.map(j=>a**j+(1-a)**j));
+}
+function contrast(i,p){
+  if(p===0 || p===.5)return 0;
+  const r=(1-2*p)**4, t=(1-r)/(1+r);
+  const q=i===0?1:[1,0,-1,-2,-2,-3,-3,-2,-2,-1,0,1].reduce((a,b)=>a*t+b,0);
+  return Math.log1p(t**3*(2*r/(1+r))**2*q/prod(pairs[i].B.map(j=>1+t**j)));
+}
+function energy(L,g){
+  if(g===0)return 0;
+  return sum(L.map(n=>{
+    let u=n;
+    for(let j=0;j<n;j++)u-=Math.hypot(1-g,2*Math.sqrt(g)*Math.sin(Math.PI*(2*j+1)/(2*n)));
+    return u;
+  }));
+}
+function energyDiff(i,g){return energy(pairs[i].A,g)-energy(pairs[i].B,g)}
+function pLimit(g){
+  const t=g<=1?g:1/g;
+  return .5*(1-((1-t)/(1+t))**.25);
+}
+function rings(P){
+  let svg='<svg viewBox="0 0 260 82" role="img" aria-label="段数 '+P.join('、')+'">';
+  P.forEach((n,k)=>{
+    let cx=130+(k-(P.length-1)/2)*88;
+    const p=Array.from({length:n},(_,j)=>[cx+32*Math.sin(2*Math.PI*j/n),41-32*Math.cos(2*Math.PI*j/n)]);
+    svg+='<polygon fill="none" stroke="#191918" stroke-width="1.6" points="'+p.map(x=>x.join(',')).join(' ')+'"/>';
+    for(const [x,y] of p)svg+='<circle cx="'+x+'" cy="'+y+'" r="4.1" fill="#191918"/>';
+    svg+='<text x="'+cx+'" y="46" font-size="16" font-weight="700" text-anchor="middle">'+n+'</text>';
+  });
+  return svg+'</svg>';
+}
+function plot(xmax, x0, evaluate, ticks, label, limit){
+  const xs=Array.from({length:401},(_,i)=>xmax*i/400);
+  const ys=xs.map(evaluate), lo=Math.min(0,...ys), hi=Math.max(0,...ys);
+  const x=t=>78+410*t/xmax, y=t=>162-136*(t-lo)/(hi-lo);
+  const path=ys.map((v,i)=>(i?"L":"M")+x(xs[i]).toFixed(3)+" "+y(v).toFixed(3)).join(" ");
+  const value=evaluate(x0);
+  let s='<svg viewBox="0 0 502 206" role="img" aria-label="'+label+'。横軸 '+x0+' で '+number(value)+'">';
+  if(limit!==null)s+='<rect x="78" y="15" width="'+Math.max(0,x(limit)-78)+'" height="157" fill="#ebebe9"/>';
+  else s+='<path d="M'+x(1)+' 16v156" stroke="#666" stroke-dasharray="4 3"/>';
+  for(const v of new Set([lo,0,hi])){
+    const yt=y(v), tx=v===0?'0':neg(v.toFixed(4));
+    s+='<path d="M78 '+yt+'h410" stroke="'+(v===0?'#3f3f3f':'#c9c9c9')+'"/>';
+    s+='<text x="68" y="'+(yt+5)+'" font-size="14" text-anchor="end">'+tx+'</text>';
+  }
+  for(const t of ticks){
+    s+='<text x="'+x(t)+'" y="194" font-size="15" text-anchor="middle">'+t+'</text>';
+  }
+  s+='<path fill="none" stroke="#191918" stroke-width="2.5" stroke-linejoin="round" d="'+path+'"/>';
+  s+='<path d="M'+x(x0)+' 15v157" stroke="#2990da" stroke-width="1.6"/>';
+  return s+'<circle cx="'+x(x0)+'" cy="'+y(value)+'" r="6" stroke="white" stroke-width="2" fill="#2990da"/></svg>';
+}
+function draw(){
+  const p=+$("p").value, g=+$("g").value, {A,B,meta}=pairs[which];
+  const ra=prob(A,p), rb=prob(B,p), dx=contrast(which,p), dr=rb*Math.expm1(dx);
+  const ea=energy(A,g), eb=energy(B,g), de=ea-eb, maxp=pLimit(g);
+  set("meta",meta);set("po",p.toFixed(4));set("go",g.toFixed(4));
+  for(const [key,P] of [["a",A],["b",B]]){
+    set(key+"Name",P.join("段・")+"段");$(key+"Rings").innerHTML=rings(P);
+  }
+  set("ra",number(ra));set("rb",number(rb));set("rDiff",signed(dr));
+  set("ea",number(ea));set("eb",number(eb));
+  set("eDiff",g!==0&&Math.abs(de)<1e-12?"絶対値は約 10⁻¹² 以下":signed(de));
+  set("rOrder",dr===0?"同符号の確率は等しい":(dr>0?"A":"B")+" の方が同符号になりやすい");
+  set("eOrder",g===0?"どちらも最低値は 0":Math.abs(de)<1e-12?"表示精度では大小を判定しません":(de<0?"A":"B")+" の方が基底エネルギーが低い");
+  $("pGraph").innerHTML=plot(.5,p,t=>contrast(which,t),[0,.1,.2,.3,.4,.5],"同符号の確率の対数比",maxp);
+  $("gGraph").innerHTML=plot(2,g,t=>energyDiff(which,t),[0,.5,1,1.5,2],"基底エネルギーの差",null);
+  set("interpret",which===0?
+    "48頂点では、p が 0 と 0.5 の間なら常に A の方が同符号になりやすく、g が正なら常に A の方が低いエネルギーを持ちます。":
+    "114頂点では、確率の順序が 0.12908749 < p < 0.12908750 で逆転します。エネルギーの順序は 0.73479578 < g < 0.73479579 と、そこでの g の逆数で逆転します。");
+  set("domain",g===0?"g = 0 では二つの鎖のエネルギー差は 0 です。":"現在の g で積分に使うのは、p が 0 から約 "+maxp.toFixed(5)+" までの区間です。");
+}
+function select(i){
+  which=i;
+  $("first").setAttribute("aria-pressed",String(i===0));
+  $("second").setAttribute("aria-pressed",String(i===1));
+  draw();
+}
+$("first").onclick=()=>select(0);$("second").onclick=()=>select(1);
+$("p").oninput=draw;$("g").oninput=draw;
+for(const [id, param, val] of [["small","p",.1],["quarter","p",.25],["fair","p",.5],["half","g",.5],["critical","g",1],["strong","g",2]]){
+  $(id).onclick=()=>{$(param).value=val;draw()};
+}
+draw();
+</script>
+</body></html>

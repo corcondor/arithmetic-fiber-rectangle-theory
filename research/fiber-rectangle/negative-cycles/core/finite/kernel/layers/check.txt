@@ -1,0 +1,8 @@
+W, V, X identities OK
+one-step psi z*(z - 2)/(2*(z - 3)**2*(z + 1)*(z + 2))
+t=0 determinants, U, Cartier identities OK
+negative residues at 1,-1,2,-2,3 (4, 1, 0, 5, 4)
+t=-1 determinants, U, Cartier identities OK
+negative residues at 1,-1,2,-2,3 (2, 3, 0, 1, 1)
+two-digit family and differential equation OK
+rational derivative for the gap bound OK

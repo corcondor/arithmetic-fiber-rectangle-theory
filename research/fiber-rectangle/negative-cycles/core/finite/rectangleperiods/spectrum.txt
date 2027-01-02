@@ -1,0 +1,13 @@
+a,m 3 3 Raw rank 6 rank mod 41 6 det factors {2: 68, 3: 16, 5: 4}
+a,m 3 3 Rectangle rank 4 rank mod 41 4 det factors {2: 46, 3: 10, 5: 4, -1: 1}
+a,m 9 3 Raw rank 6 rank mod 41 4 det factors {2: 82, 3: 16, 5: 12, 17: 3, 41: 5, 769: 1}
+Smith diagonal: [768, 768, 76800, 6144000, 13385170944000, 5971361592120642109440000]
+first values: [0, 145458432, 295948800, 322996992, 0, 1459613952, 42397785600]
+a,m 9 3 Rectangle rank 4 rank mod 41 2 det factors {2: 56, 3: 10, 5: 8, 17: 1, 41: 3, 769: 1, -1: 1}
+Smith diagonal: [3072, 76800, 7254835200, 874921698754560000]
+first values: [5031936, -123442176, -350045184, 1782610944, 39478557696, 460005080064, 4598815128576]
+a,m 3 4 Raw rank 10 rank mod 41 10 det factors {2: 169, 3: 66, 5: 29, 7: 4, 17: 1}
+a,m 3 4 Rectangle rank 8 rank mod 41 8 det factors {2: 137, 3: 52, 5: 25, 7: 4, 17: 1, -1: 1}
+a,m 3 5 Raw rank 15 rank mod 41 15 det factors {2: 455, 3: 160, 5: 57, 7: 20, 17: 2, 383: 1}
+a,m 3 5 Rectangle rank 13 rank mod 41 13 det factors {2: 397, 3: 138, 5: 51, 7: 20, 17: 2, 383: 1, -1: 1}
+Full determinants, shifted determinants, recurrence, inversion PASS

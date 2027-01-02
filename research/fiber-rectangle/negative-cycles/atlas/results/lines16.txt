@@ -1,0 +1,23 @@
+One auxiliary, splits 1 [((0, 32, 0), 3), ((1, 30, 0), 2)]
+One auxiliary, splits 2 [((0, 288, 72), 3), ((1, 228, 36), 6), ((2, 240, 36), 1)]
+Two auxiliary columns [((False, 2, 8, 96, 64), 9), ((True, 3, 6, 90, 60), 6)]
+m 2 orbits 2 agreements (15,16) after 14 []
+m 3 orbits 4 agreements (15,16) after 14 []
+m 4 orbits 14 agreements (15,16) after 14 []
+m 5 orbits 176 agreements (15,16) after 14 [((False, False), 28), ((True, True), 2)]
+0x4842204080100ac8 (3, 6, 7, 9, 11, 20, 31, 38, 45, 49, 54, 59, 62) Walsh histogram [(-14, 1), (-10, 4), (-6, 12), (-2, 14), (2, 14), (6, 11), (10, 4), (14, 2), (18, 1), (38, 1)]
+negative lines through vertices [(5, 1), (7, 3), (9, 20), (11, 16), (13, 10), (19, 5), (21, 7), (23, 1)]
+I E T222 J K 8238451916800 11131414380544 258218131456 -2879319 655497
+0x925026000404c010 (4, 14, 15, 18, 26, 41, 42, 45, 52, 54, 57, 60, 63) Walsh histogram [(-14, 1), (-10, 4), (-6, 12), (-2, 14), (2, 14), (6, 11), (10, 4), (14, 2), (18, 1), (38, 1)]
+negative lines through vertices [(7, 7), (9, 14), (11, 20), (13, 9), (19, 5), (21, 7), (23, 1)]
+I E T222 J K 8238451916800 11105644576768 258218131456 -2879319 655401
+support 8 differences from signed cycles [0, 1507533520896, 313566972346368]
+support 9 differences from signed cycles [0, 0, -171163036680192]
+support 10 differences from signed cycles [0, 0, -402859342430208]
+independent differences, lengths 3..17 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1507533520896, -260455406764032]
+multiplicity 2 first difference at 16 385928581349376
+multiplicity 4 first difference at 16 98797716825440256
+multiplicity 8 first difference at 16 25292215507312705536
+Circuit size 9 (29) and line formula 1141521776640 4011307523112960
+Circuit size 10 (29) and line formula -4566087106560 -23058739888128000
+PASS

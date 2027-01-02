@@ -1,0 +1,7 @@
+4 unique 48 path ties 0 candidate groups 0
+5 unique 238 path ties 0 candidate groups 0
+6 unique 3096 path ties 26 candidate groups 0
+7 unique 38588 path ties 188 candidate groups 0
+8 candidate 68385,99 68385,156
+8 candidate 208632831,99 208632831,156
+8 unique 1382288 path ties 3553 candidate groups 2

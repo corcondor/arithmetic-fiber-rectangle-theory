@@ -1,0 +1,862 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{%
+ \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf,Scale=.95]
+ \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf,Scale=.96]
+}{%
+ \setmainfont{Noto Serif CJK JP}[Scale=.95]
+ \setsansfont{Noto Sans CJK JP}[Scale=.96]
+}
+\setmonofont{Latin Modern Mono}[Scale=.95]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .35pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={正の三角形相関から反復括弧をどう取り出すか},pdfauthor={柴原勇太とAIの共同研究},pdfsubject={Positive matching correlations and a prescribed Lie projection}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 符号グラフと量子トンネル分裂\quad / \quad 反復括弧}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太と AI の共同研究　　2027 年 1 月 1 日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.44pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.32}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\LARGE #1\hspace{.65em}#3}\par\vspace{3pt}\nopagebreak}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\boldj}[1]{{\sffamily\bfseries #1}}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .5pt\vspace{5pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\cut}{\mathcal D}
+\newcommand{\lam}{\Lambda}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\sg}{\sigma}
+\newcommand{\0}{\boldsymbol0}
+\newcommand{\bt}[1]{\text{\sffamily #1}}
+\newcommand{\capj}[2]{\par\vspace{1pt}{\small\boldj{図 #1}\quad #2}\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\linkto}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\lbl}[1]{\hfill{\footnotesize\sffamily #1}}
+\newcommand{\src}[1]{\par\vfill\hrule height .3pt\vspace{4pt}\noindent{\footnotesize\raggedright #1\par}}
+\tikzset{every node/.style={font=\small},arr/.style={-{Stealth[length=2.4mm]},line width=.67pt},box/.style={draw,line width=.6pt,inner sep=5pt,align=center},heavy/.style={line width=1.05pt}}
+\begin{document}
+
+\markboth{結論と射程}{}
+\pdfbookmark[1]{結論と射程}{summary}
+{\sffamily\bfseries\fontsize{23}{30}\selectfont 正の三角形相関から\\[6pt]反復括弧をどう取り出すか\par}
+\vspace{4pt}
+{\sffamily\large 一対の測度差、補集合のマッチング、等重みの非消滅\par}
+\topr
+\boldj{原案・研究の着想}\quad 柴原勇太（corcondor）\hfill 柴原勇太と AI の共同研究
+
+\boldj{問い}\quad 有限のスピン系で正になる三角形の相関を使い、柴原の予想
+\[
+  G_m=\ad_{\sigma_3}^{\,m-1}\sigma_5,\qquad
+  L_m=L_{G_m}\ne0\quad(m\ge1)
+\]
+を証明できるか。ここでは、同じ反復括弧を残したまま観測の仕方を変える。
+
+\sect{今回わかったこと}
+\boldj{1　元の一対の測度から標準模型を取り出せる。}\quad
+$h=4m+2=2d$、$m\ge2$ とする。列積の異なる二つの背景で、既稿の正測度 $\mu_\pm$ を比較する。$\rho=\mu_--\mu_+$、$\Gamma^0_\pm$ は可変列対を定数列対に戻した分裂係数比とする。すると
+\[
+  \boxed{\int(1-x)^d\dd\rho=\Gamma^0_- -\Gamma^0_+}
+\]
+が有限サイズで厳密に成り立つ。さらに、許される $(h,N)$ のうち有限個を除いて $\rho$ 自体が正測度となる。例外が実在するかは未確定である（16～18節）。
+
+\boldj{2　正の測度差を射影すると原点での値だけが残る。}\quad
+$\cut_m$ は $N^{-(5m+2)}$ の項の重み $3m+2$、深さ $m$ に $G_m$ を作用させる操作である。全ての有理係数多項式 $p$ に対し
+\[
+ \boxed{\cut_m\int p(x)\dd\rho
+     =-\frac{2^{h+1}h!(h-2)m!}{m+1}\,p(0)L_m .}
+\]
+特に正の次数のモーメントは全て消える。残る質量も、どの深さでも同じ符号を持つとは限らない。
+
+\boldj{3　三角形を使う測定だけでも等重みを復元できる。}\quad
+一部の行で列積を指定し、残りの行を完全マッチングで読む。正の二項係数で合成すると、14行では三角形を1～5個使う観測から $1728$ が戻る（19～20節）。
+
+\topr
+\boldj{未解決}\quad 等重みでの $L_m\ne0$ は残る。反転構成は、任意の正測度表示の不存在を述べるものではない。正値性に何を追加すべきかを切り分ける結果である。
+\src{本稿は未査読で、Lean による形式化と物理実験は行っていない。本文の記号・証明・検算は \linkto{squareprobe/README.md}{研究ノートと再現コード} に対応する。}
+
+\pg{01}{出発点}{負三角形を行の対で読む}
+$T$ は $h$ 行 $N$ 列の符号表とする。行どうしを負辺、列どうしを正辺で結び、行と列を $T$ で結ぶ。同じ列 $w$ を使う三角形の符号は $-w_iw_j$。そこで
+\[
+ X_{\{i,j\}}(w)=w_iw_j
+ \quad\text{と置くと}\quad X_{\{i,j\}}=1\ \Longleftrightarrow\ \text{負三角形}.
+\]
+これは負三角形の指示関数 $(1+X_{\{i,j\}})/2$ と区別する。辺集合 $A$ で積をとると、奇数回だけ現れた頂点が残る。
+\[
+       \prod_{e\in A} X_e(w)=\prod_{i\in\partial A}w_i,\qquad
+       \partial A=\{i:\deg_A(i)\equiv1\bmod2\}.
+\]
+$\partial A=T_0$ を満たす辺集合を $T_0$-join と呼ぶ。全行を検出するには $T_0=[h]$ を選ぶ。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\name in {0/完全マッチング,5/星,10/閉路を含む例}{
+  \foreach \i/\xx/\yy in {1/0/1.62,2/2.30/1.62,3/0/0,4/2.30/0}
+   \coordinate (n\s-\i) at (\s+\xx,\yy);
+  \node at (\s+1.15,-.62) {\sffamily \name};
+}
+\draw[heavy] (n0-1)--(n0-2) (n0-3)--(n0-4);
+\draw[heavy] (n5-1)--(n5-2) (n5-1)--(n5-3) (n5-1)--(n5-4);
+\draw[heavy] (n10-1)--(n10-4) (n10-2)--(n10-3);
+\draw[dashed] (n10-1)--(n10-2)--(n10-4)--(n10-3)--cycle;
+\foreach \s in {0,5,10}\foreach \i in {1,2,3,4}{
+ \node[circle,draw,fill=white,inner sep=2.7pt] at (n\s-\i) {$\i$};
+}
+\end{tikzpicture}
+\end{center}
+\capj{1}{4行の全頂点が奇数次数になる三例。右図の交差点は頂点に数えない。破線の閉路を除いても境界は変わらない。}
+
+\sect{極小と最小は異なる}
+どの一行を消しても二つの表の列多重集合が一致する場合、列数差は
+$\Delta n(w)=b\prod_iw_i$ となる。実際、各座標の符号反転で差が反転する。
+指標の直交性から
+\[
+        \Delta\sum_j\prod_{e\in A}X_e(T_j)
+             =b2^h\one_{\{\partial A=[h]\}} .
+\]
+辺をそれ以上減らせないのは全頂点が奇数次数の森である。閉路は取り除け、空でない森は次数1の頂点を持つからである。辺数が最も小さいものは完全マッチングである。
+
+後半では一行を消したときの一致を、列多重集合から\boldj{符号表全体の確率分布}に移す。この二種類の一致を混同しない。
+\src{基礎となる結果は \linkto{hamming/Odd_forests_and_brackets.pdf}{『負三角形の同時分布と単一反復括弧』2--5頁}。以下では粒子座標にも添字一つの $X_i$ を使う。}
+
+\pg{02}{量子模型}{有限の相関と係数を分ける}
+基準表には列積を固定した全 $2^{h-1}$ 列型、全負列一本、必要なだけの全正・全負列対を用いる。追加する可変列群の各行和はゼロとする。全体の行和は $-1$、列数 $N>2h$ は奇数である。
+
+\sect{第一の操作　固定した系で横磁場を弱くする}
+ハミルトニアンを $H=-J\sum_{i<j}\sigma_{ij}Z_i Z_j-Jg\sum_i X_i^{\rm Pauli}$
+とする。$A_N$ は無電荷の規格化定数。既稿の反転経路公式を使う。
+\[
+ \begin{aligned}
+ \Gamma_N(T)&=\frac1{A_N}\lim_{g\downarrow0}\frac{E_1-E_0}{Jg^N}\\
+ &=\E_{s,\pi}\prod_{t=1}^{N-1}
+     \frac{t(N-t)}{t(N-t)+\sum_{j\le t}s\cdot T_{\pi(j)}}\\
+ &=\E_{s,X}\exp\Big(-N^{-1}\sum_j (s\cdot T_j)X_j\Big).
+ \end{aligned}
+\]
+$s$ は平衡行スピン、$\pi$ は列の一様順列。粒子座標 $X$ は中心を引いたもので、平均1の独立な指数変数 $U_t$ によって
+\[
+ X_{\pi(i)}=\sum_{t=i}^{N-1}\frac{U_t}{t}-
+                   \sum_{t=1}^{i-1}\frac{U_t}{N-t}
+\]
+と表せる。全電荷はゼロである。指数変数を積分すれば分母が出る。座標の反射で全体の符号を反転しても期待値は等しい。
+
+\sect{第二の操作　列数を増やして指定した成分を読む}
+$\varepsilon=1/N$、$k=m+1$、$d=2m+1$、$h=2d$ とする。ここから8節まで
+\[
+ \lam f=\left\langle G_m,[\varepsilon^m]\E f(X)\right\rangle,\qquad
+ \cut_m R=\left\langle G_m,[\varepsilon^{h+m}]R\right\rangle .
+\]
+いずれも既稿で定めたモチーフ版への持ち上げを使い、重み $3m+2$、深さ $m$ で積と低深さを除く。$\lam$ は次数 $h$ の内部モーメント、$\cut_m$ はスピン相関を扱う。後者では各行から一つずつ $\varepsilon$ が出るために、次数が $h$ だけずれる。
+\src{前提は \linkto{hamming/Odd_forests_and_brackets.pdf}{既稿の式 (8)}、\linkto{third/depth.md}{連結相関と深さの評価}、\linkto{momenttransfer/Positive_moments.pdf}{重みを変えた内部モーメントの公式}。任意の実数を直接射影する操作は用いない。}
+
+
+
+\pg{03}{積分公式}{正の測度で等重みを復元する}
+座標 $X_1,\ldots,X_k$ に重み $c_1,\ldots,c_k$ を付ける。$D_m=2^{2m+1}m^2(m-1)!$、$\sigma=(-1)^{m+1}$ と置く。
+既稿の端点公式を、次の形で使う。
+\[
+ \frac{\lam(c\cdot X)^h}{h!}
+ =\sigma D_m\,c_1^2\cdots c_k^2\,\pr_m(c),\qquad
+ \pr_m(\one)=\frac{L_m}{4^{m-1}} .
+ \tag{1}
+\]
+$\pr_m$ は対称な $2m$ 次斉次多項式である。以下の二条件が重要になる。
+
+\boldj{ちょうど $k$ 個。}\quad 次数 $m$ で連結できる標識粒子は高々 $m+1$ 個である。深さ $m$ には少なくとも $m$ 個の相対間隔が要るので等号が必要になる。分離した部分があると、深さ $m$ を使い切る成分以外の因子は零次の一粒子モーメントになる。その非定数項は積として消える。
+
+\boldj{各座標は少なくとも二回。}\quad ちょうど $k$ 個のときも、(1) の平方因子により、ある座標が一回しか現れない単項式の射影はゼロである。
+
+\sect{微分を打ち消す測度}
+$F_u=X_1\cdots X_k(u\cdot X)^m$ とし、次の多項式を作る。
+\[
+ W_m(u)=\frac{\sigma\lam F_u^2}{D_m(2m)!}
+       =\partial_{u_1}^2\cdots\partial_{u_k}^2
+                         \Big(\prod_i u_i^2\,\pr_m(u)\Big).
+\]
+最後の等号は (1) の微分である。$\int_0^1 t^j(1-t)\dd t=1/((j+1)(j+2))$ を各座標に使えば
+\[
+ \boxed{\pr_m(c)=
+  \int_{[0,1]^k}W_m(c_1t_1,\ldots,c_kt_k)\prod_i(1-t_i)\dd t_i .}
+ \tag{2}
+\]
+有限 $N>k$ の $\E F_u^2$ は $u\ne0$ なら正である。最初の $k$ 座標は全空間を台とするからである。(2) の測度も正だが、射影後の $W_m$ に同じ符号が残るとは限らない。
+\src{規格化と既稿の入力は \linkto{squareprobe/kernel.md}{\code{kernel.md}} の第1、2節。$W_m$ は微分方程式の解 $W$ とは別の記号である。}
+
+\pg{04}{符号表の構成}{測度を符号表の選び方に移す}
+連続的な結合は使わない。$h=4m+2$ 行を二行ずつ組にし、初めの $k$ 組を主組、残る $m$ 組を追加組と呼ぶ。全ての行に独立な一様符号 $\omega_i$ を与える。各 $j$ に四列 $P_j,Q_j,R_j,S_j$ を置き、さらに二列 $A,B$ を置く。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.94cm]
+ \foreach \x/\t in {3.65/P_j,5.26/Q_j,6.87/R_j,8.48/S_j,11/A,12.61/B}
+    \node at (\x,3.36) {$\t$};
+ \draw (.02,2.94)--(13.40,2.94) (.02,-.14)--(13.40,-.14);
+ \draw[fill=black!8] (2.88,1.98) rectangle (6.03,2.85);
+ \draw[fill=black!8] (10.25,-.02) rectangle (13.4,.83);
+ \draw (9.76,-.14)--(9.76,2.94);
+ \node[anchor=west] at (0,2.40) {主組 $j$};
+ \node[anchor=west] at (0,1.41) {他の主組};
+ \node[anchor=west] at (0,.40) {追加組};
+ \foreach \x/\a/\b/\c in {3.65/\omega_i/1/\omega_i\rho_{ij},5.26/{-\omega_i}/{-1}/\omega_i\rho_{ij},6.87/1/1/{-\omega_i\rho_{ij}},8.48/{-1}/{-1}/{-\omega_i\rho_{ij}},11/1/1/\omega_i,12.61/{-1}/{-1}/{-\omega_i}}{
+   \node at (\x,2.40) {$\a$};\node at (\x,1.41) {$\b$};\node at (\x,.40) {$\c$};}
+\end{tikzpicture}
+\end{center}
+\capj{2}{各組の一行 $i$ を表示した。追加部分の各行和はゼロ。主組 $j$ の三角形は $P_j$、追加組の三角形は全て $A$ で読む。灰色はその列を含む対を示す。}
+
+\sect{一行ずつ独立な符号と、共有する乱数}
+まず $u\in[-1,1]^k$ を固定し、追加組の $\rho_{ij}$ を平均 $u_j$ の独立な符号とする。図のマッチングに対する符号を補正して
+\[
+ R_N(u)=(-1)^d\E_{\omega,\rho}
+                   \left[\Gamma_N(T)\prod_{i=1}^h\omega_i\right]
+\]
+と置く。$|c_j|\le1$ とし、$t_j$ を密度 $2(1-t)$ の独立変数として一度だけ選び、$u_j=c_jt_j$ として全ての追加行で共有する。この平均を $\mathcal R_N(c)$ とする。
+
+\sect{有理数だけでも実現できる}
+各 $j$ の符号列 $r=(r_1,\ldots,r_{2m})$ を選ぶ確率は
+\[
+  2^{-2m}\int_0^1 2(1-t)\prod_i(1+r_i c_jt)\dd t
+   =2^{-2m}\sum_{S\subseteq[2m]}
+     \frac{2c_j^{|S|}\prod_{i\in S}r_i}{(|S|+1)(|S|+2)} .
+\]
+$c_j$ が有理数なら有限個の有理確率に置き換えられる。平均するのは符号表ごとの応答であり、結合定数を平均してから固有値を求める操作とは異なる。
+\src{具体的な列の作り方と分布は \linkto{squareprobe/spin.md}{\code{spin.md}} 第2節。$i$ は個別の行を表し、同じ組の二行にも別々の $\omega_i$ を使う。}
+
+\pg{05}{正値性と抽出}{同じ表から二つの式を得る}
+\[
+ D_j=X_{P_j}-X_{Q_j},\qquad D_*=X_A-X_B,\qquad
+ M_j=X_{P_j}+X_{Q_j}-X_{R_j}-X_{S_j}.
+\]
+指数のうち符号に依存しない部分を $B_0$ とする。$\omega_i$ を指標付きで平均すると一行ごとに双曲線正弦が出る。平衡配置では $\prod_i(-s_i)=(-1)^d$ である。追加行の符号は固定した $u$ の下で独立なので
+\[
+ R_N(u)=\E_{s,X}\left[e^{B_0}\prod_j\sinh^2(\varepsilon D_j)
+       \left(\E_{\rho}\sinh\left(\varepsilon
+                  \Big(D_*+\sum_j\rho_jM_j\Big)\right)\right)^{2m}\right].
+\]
+内側で平均するのは一行分の符号である。$M_j=0$、$D_j,D_*\ne0$ を全て満たす点の近傍で被積分関数は正になる。従って $u=0$ も含め $R_N(u)>0$ である。
+
+\sect{次数 $h$ だけが残る理由}
+明示的な $\varepsilon$ の最初の次数は $h$。それより上の項では座標分布の展開に残る次数が $m$ 未満になり、深さ $m$ に届かない。$e^{B_0}$ も定数項だけ残る。従って調べるのは
+\[
+             \prod_jD_j^2\left(D_*+\sum_j u_j M_j\right)^{2m}.
+\]
+$k$ 個の平方は既に各列対から少なくとも一つずつ粒子を要求する。03節の条件から、各対に残るのは $P_j,Q_j$ の片方だけである。補助列は残れない。$M_j$ の両方の符号が正なので、どちらを選んでも同じ寄与になる。
+\[
+ \cut_m R_N(u)=2^k\lam F_u^2,\qquad
+ \boxed{\cut_m\mathcal R_N(c)=4^k\sigma D_m(2m)!\,\pr_m(c).}
+ \tag{3}
+\]
+二つ目の $2^k$ は (2) を確率測度に直すときに出る。$c=\one$ では $4^k/4^{m-1}=16$ となり、冒頭の公式を得る。$c=0$ では全ての有限サイズで正でありながら射影は厳密にゼロになる。
+\src{完全な計算は \linkto{squareprobe/spin.md}{\code{spin.md}} 第3、4節。固定した行数で非零電荷の列数は有界。テイラー剰余には \linkto{momenttransfer/centered.md}{既稿の一座標指数評価} とヘルダーの不等式を使う。}
+
+
+\pg{06}{可変列対の個数}{14行なら二対で足りる}
+既稿で使った可変列対 $(w,-w)$ だけで同じ括弧を検出できるだろうか。独立な $b$ 対の列を加える。全行を偶数個ずつの空でない $b$ 群に分け、各群では対応する一列でマッチングを読む。群を $I_i$、大きさを $\alpha_i$ として
+$R_\alpha(N)=(-1)^d\E_w[\Gamma_N(T)\prod_i\prod_{\ell\in I_i}w^{(i)}_\ell]$ と置く。
+
+\begin{center}
+\begin{tikzpicture}[x=.96cm,y=.84cm]
+  \draw[fill=black!4] (-.51,-.53) rectangle (8.09,2.02);
+  \draw (8.93,-.53) rectangle (12.77,2.02);
+  \foreach \i in {0,...,6}{
+   \pgfmathsetmacro{\xa}{1.70*\i+.40+(\i>4?.84:0)}
+   \pgfmathtruncatemacro{\aa}{2*\i+1}
+   \pgfmathtruncatemacro{\bb}{2*\i+2}
+   \draw[heavy] (\xa,1.5)--(\xa,0);
+   \node[circle,draw,fill=white,minimum size=.62cm,inner sep=1.2pt] at (\xa,1.5) {$\aa$};
+   \node[circle,draw,fill=white,minimum size=.62cm,inner sep=1.2pt] at (\xa,0) {$\bb$};
+  }
+  \node at (3.78,-1.11) {\sffamily 第一の列対　10 行};
+  \node at (10.85,-1.11) {\sffamily 第二の列対　4 行};
+\end{tikzpicture}
+\end{center}
+\capj{3}{各線は一つの負三角形の指標を表す。列対数は2、三角形数は7。二つの個数を区別する。}
+
+$U_i=X_{2i-1}-X_{2i}$ とすると、符号補正 $(-1)^d$ を含めて
+\[
+ R_\alpha(N)=\E\left[e^{B_0}\prod_i
+ \sinh^{\alpha_i}(\varepsilon U_i)\cosh^{h-\alpha_i}(\varepsilon U_i)\right]>0,
+ \quad
+ \cut_m R_\alpha=\lam\prod_i U_i^{\alpha_i}.
+\]
+各対は一つまたは二つの座標を供給する。従って $b\le k\le 2b$ が必要である。特に一対だけでは全ての $m\ge2$ でこの射影が消える。
+
+\sect{この範囲内なら非零になる分配が必ずある}
+$b=k$ では $(2m+2,2,\ldots,2)$ を使う。$b<k$、$m\ge3$ では $j=k-b,\ l=2b-k$ とし、次の分配を使う。
+\[
+ \alpha=(2m+4,\underbrace{4,\ldots,4}_{j-1},
+                 \underbrace{2,\ldots,2}_{l}),\qquad
+ \boxed{\left\lceil\frac{m+1}{2}\right\rceil\le b\le m+1 .}
+\]
+$m=2,\ b=2$ では $(6,4)$ で $39\,813\,120$、$(8,2)$ ではゼロ。存在定理であり、範囲内の全ての分配が成功するとは限らない。$m=3$ の図の例では
+$\cut_3 R_{(10,4)}=1\,471\,492\,915\,200$ となる。
+\src{仮定は各行を一度ずつ使う分割。証明は \linkto{squareprobe/pairs.md}{\code{pairs.md}} 第1、2節。整数値は指定した射影の値であり、エネルギー差そのものではない。}
+
+\pg{07}{二つの重み}{二座標の値を漸化式で決める}
+$C_m=(2m-3)!!,\ C_1=1$ とする。$\pr_m$ は二乗因子を外した後の多項式である。特に $\pr_m(1,0^m)=C_m$ は非零である。
+
+\sect{符号が反対の二座標}
+06節の $j$ 対は必ず両座標を使う。四乗の対では係数が $\binom42=6$、二乗の対では座標の選び方が2通りである。従って $b<k,\ m\ge3$ では
+\[
+ \cut_m R_\alpha =
+ 2^l6^{j-1}\sigma D_m(2m+4)!\,2^{k-2}\pr_m(1,-1,0^{k-2}) .
+\]
+反復括弧の漸化式で、二つの周波数を $x,1$ に保ち、残りをゼロに近づける。$x=-1$ では全周波数の和がゼロになるので、割る前に一回微分する。得られる式は
+\[
+ \begin{aligned}
+ T_1(S)&=0,\qquad
+ T_{n+1}(S)=C_n(4n^2+1+2nS)-(S+2)T_n(S+2),\\
+ m\pr_m(1,-1,0^{k-2})&=(2m+1)C_m-T_m(0).
+ \end{aligned}
+\]
+$S$ は二入力の補助指数の和である。反復して $2^j j! C_{n-j}/C_{n+1}$
+をベータ積分 $\mathrm B(j+1,n-j-1/2)/2$ に直し、有限等比和を取ると
+\[
+ \boxed{\pr_m(1,-1,0^{k-2})=
+ \frac{(4m-1)C_m}{m(2m+1)}
+ \left(2+(-1)^{m-1}\frac{4^{m-1}}{\binom{2m-2}{m-1}}\right).}
+\]
+中央二項係数の比 $4^n/\binom{2n}{n}$ は $n=1$ で2、その後は狭義増加する。よって $\sigma$ を掛ければ $m\ge3$ で正である。
+
+\sect{同符号の二座標}
+同じ漸化式を $x=1$ で処理する。上昇階乗の基底で係数を書くと、負の初期項に非負の係数を掛ける漸化式になる。これから
+\[
+ \pr_m(1,1,0^{k-2})\le \frac{C_{m-1}}m(8m-8-4^m)<0 .
+\]
+一座標では正、二座標では負なので (2) の $W_m$ も両符号を取る。摂動と連続性から、全ての重みが正で互いに等しくない零点も存在する。
+\src{計算の各ステップは \linkto{squareprobe/pairs.md}{\code{pairs.md}} 第3節と \linkto{squareprobe/kernel.md}{\code{kernel.md}} 第3節。ここで $0^j$ は $j$ 個のゼロを表す。}
+
+\pg{08}{二重根の条件}{等重みを保って別の方向を測る}
+$c$ の第一座標だけを $t$ にした多項式 $P_m(t)=\pr_m(t,1,\ldots,1)$ は旧稿の $\sigma V_m(t)$ である。対称性と斉次性により
+\[
+   (m+1)P_m'(1)=2mP_m(1).
+\]
+従って、もし $L_m=0$ なら $P_m$ は等重みで少なくとも二重根を持つ。ここでは重みを動かす代わりに、二乗する多項式の方を動かしてみる。
+
+\sect{混合項は全深さで消えない}
+$Y=(\sum_{i=1}^k X_i)^d,\ U=X_1^d$ とする。$B(f,g)=\lam(fg)$ をこの二つに制限すると
+\[
+ \frac{1}{\sigma D_m(d!)^2}
+  \begin{pmatrix} B(Y,Y)&B(Y,U)\\B(U,Y)&B(U,U)\end{pmatrix}
+ =
+ \begin{pmatrix}\displaystyle\binom{2d}{d}\frac{L_m}{4^{m-1}}&R_m\\
+ R_m&0\end{pmatrix},
+\quad
+ R_m=(2m^3-3m^2+2m-4)(2m-5)!!>0 .
+\]
+右下は一座標しか使わないためゼロである。非対角成分には $P_m$ の上位二項だけが必要である。反復括弧の一次変分から
+\[
+ [t^{2m}]P_m=C_m,\qquad
+ [t^{2m-1}]P_m=(2m^3-7m^2+4m+2)(2m-5)!!
+\]
+を得る。(1) の $c=\one+z e_1$ で $z^d$ の係数を取ると
+$R_m=(d+1)C_m+[t^{2m-1}]P_m$ が出る。$(-1)!!=1$ とする。
+
+\sect{なぜこれだけでは等重みの値を決められないか}
+行列式は $-R_m^2<0$。仮に左上がゼロでも、他の方向との積まで全てゼロになることはない。特に
+\[
+ \frac{\lam((Y+tU)^2)}{\sigma D_m(d!)^2}
+   =\binom{2d}{d}\frac{L_m}{4^{m-1}}+2tR_m
+\]
+は常に一つの単根を持つ。$m=3$ では $370656+58t$。この $t$ は $P_m(t)$ の線形重みとは異なる。二重根を排除する問題は残る。
+
+さらに $X_2,\dots,X_k$ の指数をそれぞれ $0,1,2$ とし、総次数を $X_1$ で調整した $3^m$ 個の単項式を選ぶと、制限行列の正負の固有値数は $(3^m+\sigma)/2,\ (3^m-\sigma)/2$ となる。相補的な指数で行を並べ替えると三角行列になるからである。
+\src{一次変分の導出と全重みへの拡張、行列式と慣性の証明は \linkto{squareprobe/gram.md}{\code{gram.md}}。}
+
+
+\pg{09}{符号の反転}{各行を一つ消しても同じ分布にする}
+ここから、正値性から何が言えるかを一般の構成で調べる。$h=2d$、$k=m+1\ge3$、$h\ge2k$ とし、03節の二条件を満たす射影を並べてベクトル $\lam$ と書く。$\cut$ も対応するスピン側のベクトルとする。
+
+\sect{二つの集団に共通する測り方}
+$n$ は $h-k$ 以上の最小の偶数とする。各行に加える $n+2$ 列は次の形である。
+\[
+       (\omega_i,-\omega_i,\omega_i r_i),\qquad
+       r_i\in\mathcal S_n=\{r\in\{\pm1\}^n:\textstyle\sum_j r_j=0\}.
+\]
+独立な一様符号 $\omega_i$ を使う。三角形は全て第一列 $A$ だけで読み、第二列を $B$ とする。残りの列の粒子座標を $X_1,\ldots,X_n$ と書く。$D=X_A-X_B,\ Y_i=X_i-X_n$ と置く。
+
+一様な $r\in\mathcal S_n$ の異なる成分の共分散は $-1/(n-1)$。従って $h_i(r)=(n-1)(r_i-r_n)/n$ は
+\[
+       \E h_i(r)=0,\qquad \E h_i(r)\,(r\cdot X)=Y_i
+\]
+を満たす。$d$ 次単項式 $M=\prod_{\ell=1}^dY_{i_\ell}$ に
+$H_M=\prod_{\ell=1}^d h_{i_\ell}(r_\ell)$ を対応させ、単項式二つの和と差にも線形に拡張する。そのような多項式を $f$ とする。
+
+\sect{同じ符号を二つの組で共有する}
+$\delta=2^{-d-1}$ と置く。まず一様符号 $\eta$ を選ぶ。前半と後半の各 $d$ 行を条件付きで独立に、同じ密度 $1+\eta\delta H_f$ で一様分布から選ぶ。$|h_i|<2$ より密度は非負。$\eta$ も平均すると、全行の密度は
+\[
+ \boxed{1+\delta^2 H_f(r_1,\ldots,r_d)\,
+                          H_f(r_{d+1},\ldots,r_{2d}) .}
+\]
+どの一行を和から消しても積の項は消える。従って $f$ を変えても、任意の真部分行集合に制限した符号表の分布は同一である。混合してもこの性質は保たれる。
+\src{ここで一様とするのは行和ゼロの符号ベクトル全体である。任意の一つの符号表の列多重集合の一致を仮定しない。詳しくは \linkto{squareprobe/universal.md}{\code{universal.md}} 第2節。}
+
+\pg{10}{平方の和}{正の増分から射影の両符号を作る}
+09節の密度を使う。有限の応答 $R_N(f)$ と、全ての行を一様・独立に選んだ基準 $R_N^0$ の差は、$\omega_i$ を先に平均すると厳密に
+\[
+ R_N(f)-R_N^0=\delta^2\E\left[e^{B_0}
+  \left(\E_r H_f\prod_{\ell=1}^d
+       \sinh(\varepsilon(D+r_\ell\cdot X))\right)^2\right]\ge0 .
+\]
+内側は一様な $d$ 行で平均する。全ての $X_i$ が等しく $D\ne0$ となる点の近くで基準の被積分関数は正だから $R_N^0>0$。最初の次数 $2d$ の多項式は
+$D^{2d}+\delta^2 f(Y)^2$ である。$D$ は二座標しか使わない。従って
+\[
+       \cut R_N^0=0,\qquad \cut R_N(f)=\delta^2\lam f(Y)^2 .
+       \tag{4}
+\]
+\sect{負の平方を正の和で補う}
+$M_j=Z Y_a^j Y_b^{s-j}$ を $d$ 次単項式とし、$Z$ は $Y_a,Y_b$ を含まないとする。$M_{i-1}M_{i+1}=M_i^2$ なので
+\[
+ M_{i+1}^2-2M_i^2+M_{i-1}^2=(M_{i+1}-M_{i-1})^2 .
+\]
+両端を固定してこの二階差分を逆に解くと、$0<j<s$ に対して
+\[
+ \begin{aligned}
+ -M_j^2={}&-\frac{s-j}{s}M_0^2-\frac js M_s^2\\[-2pt]
+ &+\sum_{i=1}^{s-1}\frac{\min(i,j)(s-\max(i,j))}{s}
+                                      (M_{i+1}-M_{i-1})^2 .
+ \end{aligned}
+\]
+端では変数の数が減る。繰り返すと負号は一変数だけの $Y_a^{2d}$ に集まる。この項も二座標しか使わないため、全射影で消える。
+
+最後に $\pm2UV=(U\pm V)^2-U^2-V^2$ を使う。任意の $2d$ 次単項式を $d$ 次単項式 $U,V$ に分ければ、その射影の正負どちらも (4) の非負有理数結合で作れる。
+\src{この計算で負号が移るのは、射影がゼロの項に限る。通常の実数値の平方について負の平方を正の和と同一視していない。\linkto{squareprobe/universal.md}{\code{universal.md}} 第3節。}
+
+\pg{11}{元の座標の復元}{差だけで全ての射影を再現する}
+10節の入力は座標差だった。元の座標 $X_i$ に戻すには、一度しか現れない座標が必ず消えることを使う。$u=h-2k$ として
+\[
+           \lam(c\cdot X)^h=\Big(\prod_i c_i^2\Big)B(c)
+\]
+と書く。$B$ の次数は $u$。初めの $k-1$ 個の重みは正の有理数とし、$S=\sum_{i<k}c_i$ とする。$y_j^2=0$ だけを課した可換な補助変数を $u$ 個用意し、$s=\sum_j y_j$ と置く。
+\[
+ Z=\sum_{i<k}c_i(X_i-X_k)+\sum_{j=1}^u y_j(X_{k+j}-X_k).
+\]
+$X_{k+j}$ を二度使う項は $y_j^2=0$ で消え、一度使う項は射影で消える。残るのは
+\[
+ \boxed{\frac{\lam Z^h}{\prod_{i<k}c_i^2(S+s)^2}
+               =B(c_1,\ldots,c_{k-1},-S-s).}
+\]
+分母の定数項は非零。右辺の $y_1\cdots y_j$ の係数は、最終変数の $j$ 階微分の $-S$ での値に $(-1)^j$ を掛けたものになる。テイラー展開は $u$ 次で止まる。残りの変数も正の整数点で補間すればよい。使った座標は $k+u=h-k$ 個である。
+
+\sect{符号表の二つの分布に戻す}
+以上により任意の有理係数 $h$ 次斉次式 $P$ に対し、$\pm\lam P$ を平方の射影の非負有理数結合で作れる。両方の係数和より大きな有理数 $T$ で各係数を割り、残りの確率を基準に与える。$b=\delta^2/T$ として、全検査で同時に
+\[
+ \boxed{ R_N^\pm\ge R_N^0>0,\qquad \cut R_N^\pm=\pm b\,\lam P.}
+ \tag{5}
+\]
+この構成は $\lam P$ を計算する前に決められる。$P=(\sum X_i)^h$ とすれば等重みの射影を反転できる。$P=X_1^{2m+2}\prod_{i=2}^kX_i^2$ とすれば、全ての $m\ge2$ で実際に互いに非零、逆符号の値を得る。
+\src{二つの確率分布の混合を半々にすると、正の応答で射影は全てゼロとなる。詳細と厳密な不等号の条件は \linkto{squareprobe/universal.md}{\code{universal.md}} 第4、5節。}
+
+
+\pg{12}{複数の深さ}{同じ符号表の分布で複数の次数を測る}
+偶数 $h$ を固定し、$m\ge2,\ 2(m+1)\le h$ の中から複数の深さを選ぶ。$n=h-2$ 個の行和ゼロの列と二つの基準列を使えば、(5) は指定した全ての深さで同時に成立する。各深さの目標 $P_k$ は別々に決めてよい。
+
+\sect{深い方から先に決める}
+11節の補助座標は一度までしか現れない。従って $k$ 個の座標で作る式は、より多くの座標を要求する検査では消える。少ない座標に残る項は、座標の交換対称性で番号を振り直してから、その深さの目標から引く。降順にこの操作を行うと、一つの差の多項式になる。二座標しか使わない項は全ての深さで消えるので、10節の平方への変換も一度で済む。
+
+\sect{同じ重みと深さに二方向を残す}
+$h=4m+2a,\ w=h-m$ と書く。$A=\sigma_3$、$E$ を重み12・深さ4の例外元として
+\[
+ F_{m,a}=\begin{cases}
+    \ad_A^{m-1}\sigma_{2a+3}&a\ge1,\\
+    \ad_A^{m-4}E&a=0,\ m\ge4 ,
+ \end{cases}\qquad H_{m,a}=\{E,F_{m-4,a}\}.
+\]
+ここで $\{\ ,\ \}$ は Ihara 括弧である。$Y=X_1^{m+a}X_2\cdots X_k$、
+$Z=X_1^{m+a-1}X_2^2X_3\cdots X_k$ を使う。$a\ge1,\ m\ge2$ と $a=0,\ m\ge4$ では $\lam_F(Y^2)\ne0$。さらに
+\[
+ \det\begin{pmatrix}\lam_F(Y^2)&\lam_F(YZ)\\
+                     \lam_H(Y^2)&\lam_H(YZ)\end{pmatrix}\ne0
+ \quad\begin{cases}
+    a\ge1,\ m\ge5,\\
+    a=0,\ m\ge9 .
+ \end{cases}
+\]
+計算には08節と同じ上位二項を用いる。例えば $m=5,a=1$ で規格化した二行は $(105,1455)$ と $(-10,143)$、行列式は $29565$ である。$m=8,a=0$ では $\{E,E\}=0$ になるため範囲から外れる。
+
+以上を $Y^2,\ YZ$ の二つの目標に使えば、行数ごとに高々二つの正の平均から、該当する全ての深さで上記の列を読み出せる。
+\src{証明は \linkto{squareprobe/simultaneous.md}{\code{simultaneous.md}} と \linkto{squareprobe/weights.md}{\code{weights.md}}。例外元の有限恒等式は \linkto{squareprobe/symbols.py}{\code{symbols.py}} で記号計算した。}
+
+\pg{13}{零和の重みと復元}{反復括弧が与える制約を使う}
+補助座標の数はまだ減らせる。$k=m+1$、$S=\sum c_i$ として、03節の平方因子を取り除いた $P=\pr_m$ を使う。前稿のリー括弧による生成式から
+\[
+      Q=SP,\qquad \boxed{\partial_1\cdots\partial_k Q=0}.
+      \tag{6}
+\]
+実際、$Q$ は $k$ 個の入力の一つを省く項の和である。各項で省いた変数の微分がゼロになる。この条件は対称性と斉次性だけからは出ない。
+
+\sect{零和の面から等重みまで}
+$c=y+z\one,\ \sum y_i=0$ と書く。$T=\sum_i\partial_i=\partial_z$、
+$D_i=k\partial_i-T$ とすると、$D_i$ は零和の面内だけで微分する。
+$e_i$ は基本対称式、$q_j(y)=\partial_z^j Q(y+z\one)|_{z=0}$ とする。
+\[
+ q_0=0,\quad q_j=kj\,T^{j-1}P|_{z=0}\quad(j>0),\qquad
+ q_n=-\sum_{i=1}^k e_i(D)q_{n-i}\quad(n\ge k).
+\]
+最後の等式は $k\partial_i=T+D_i$ を (6) に代入したもの。従って $P$ の零和の面での法線微分は $k-2=m-1$ 階まであればよい。$q_{2k-1}(0)$ を求めれば等重みの値が得られる。
+
+\sect{足し合わせると何が残るのか}
+$H_i$ を完全斉次対称式、$s_r=\sum_{a=0}^r(-1)^{r-a}e_aH_{k+r-a}$ を鉤形の Schur 多項式とする。漸化式の母関数を $\prod_i(1+D_it)$ で割ると
+\[
+ \boxed{\displaystyle
+ \frac{L_m}{4^{m-1}}=\frac{(-1)^k}{(2k-1)!}
+     \sum_{r=0}^{k-2}(k-1-r)s_r(D)T^{k-2-r}P.}
+\]
+$m=3$ の右辺は $2612/21-256/21-88/21=108$ である。三項は異なる符号を持ち、相殺の後で $16\cdot108=1728$ が残る。
+
+対称性・斉次性と (6) の範囲では各項を独立に動かせる。実際のリー括弧については、この自由度をさらに制限する条件が必要になる。
+\src{証明と必要な微分階数は \linkto{squareprobe/hooks.md}{\code{hooks.md}}。等重みを入力から除いた検算は \linkto{squareprobe/hooks.txt}{深さ2から8の有理数計算}。}
+
+\pg{14}{同じ平均の二つの次数}{必ず残る成分を基準にする}
+$h=4m+2,\ m\ge3$ とする。12節の記号で
+\[
+       2\le j\le m,\qquad a_j=2m+1-2j,\qquad
+       F_{j,a_j}=\ad_{\sigma_3}^{j-1}\sigma_{h-4j+3}
+\]
+を選ぶ。$\cut_j$ は $N^{-(h+j)}$ の係数で、重み $h-j$、深さ $j$ をこの括弧で測る。$L_{j,B}$ は最後の生成元を $\sigma_B$ に替えた等重みの整数である。
+
+\sect{同じ行で深さを変える}
+各深さで目標を $(X_1+\cdots+X_{j+1})^h$ とする。13節が使えるので、11節の補助座標は $j-1$ 個あればよい。最後の変数だけを動かした微分から、面内の微分を使って $T$ 方向に変換できるためである。最大でも $2m$ 個の座標と二つの基準列で足りる。
+
+こうして作った同じ分布で、全ての $j$ について同時に
+\[
+        \cut_j R^\pm=\pm b\,h!\,8m\,(-1)^{j+1}j!\,L_{j,h-4j+3}
+\]
+となる。係数 $8m$ は $2^{2j}(2j+a_j-1)/4^{j-1}$ である。$j=2$ の値は
+\[
+            L_{2,4m-3}=-4(4^{2m-2}-6m+5)<0 .
+\]
+従って次の比はいつでも定義でき、確率分布の規格化 $b$ を必要としない。
+\[
+ \boxed{\displaystyle
+   \frac{\cut_m R^\pm}{\cut_2 R^\pm}=
+       \frac{(-1)^{m+1}m!}{8(4^{2m-2}-6m+5)}\,L_m .}
+\]
+
+\sect{この比の意味}
+分母はどの $m$ でも非零である。分子がゼロなら、同じ平均から一つの低い深さが確実に読めるにもかかわらず、最上段の指定した括弧が検出できないことになる。分子と分母は、指定した持ち上げに対する二つの線形評価である。有限スピン系の二つのエネルギー差をそのまま割ってもこの値は得られない。
+\src{一般式は \linkto{squareprobe/calibration.md}{\code{calibration.md}} 第1節。低い深さの式は \linkto{tenth/seed.md}{第10稿の異なる奇数生成元の公式} による。}
+
+\pg{15}{14行の具体例}{二つの係数から 1728 を取り出す}
+行数は14、読んでいるのは同じ基準列の7本のマッチングである。列は背景に加え、基準列2本と、各行で正負が3個ずつになる列6本を用意する。
+
+\sect{二つの確率分布}
+$Y_i=X_i-X_6\ (1\le i\le5)$ とし、$|\alpha|=|\beta|=7$ の
+$f=Y^\alpha\pm Y^\beta$ を使う。09節の密度を、それぞれ正の有理数で9種類混合する。例えば正側の第一項は
+\[
+       f=Y_1^3Y_2^4-Y_1Y_2^6,\qquad
+       \text{選択確率}=\frac{12182401586927}{27953861706187}.
+\]
+残りの確率は共通の基準に使う。$\delta=2^{-8}$、$b=59625/915992140388335616$
+である。分布を決める際、求める整数の値は使っていない。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.37}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+抽出する量 & 第16次 & 第17次 \\
+\midrule
+重み、深さ & $12,\ 2$ & $11,\ 3$\\
+最後の生成元 & $\sigma_9$ & $\sigma_5$\\
+$\cut_j R^+/(b\,14!)$ & $46\,656$ & $248\,832$\\
+$\cut_j R^-/(b\,14!)$ & $-46\,656$ & $-248\,832$\\
+\bottomrule
+\end{tabular}
+\end{center}
+両方の分布で有限の平均は正である。表の列の比を14節に入れると
+\[
+   \frac{\cut_3 R^\pm}{\cut_2 R^\pm}=\frac{16}3,\qquad
+   \boxed{L_3=324\cdot\frac{16}3=1728.}
+\]
+二次格子の規格化を固定した第10稿で、この整数は $j(i)$ と一致する。数値から虚数乗法との関係を問うたのは柴原勇太である。
+
+\sect{構成と検算を分ける}
+構成では19個の対称係数に (6) の独立な10条件を課し、残る9次元で重みを求めた。検算ではこの連立方程式を使わず、相異なる重みの格子を順序ごとに削除し、14階の差分をとった。9項が最少であるとは主張しない。
+\src{\linkto{squareprobe/design14.txt}{全18項の確率表}、\linkto{squareprobe/recover14.py}{順序ごとの独立検算}、\linkto{tenth/bridge.md}{二次格子と虚数乗法の証明}。}
+
+\pg{16}{元の一対}{二つの測度をそのまま比較する}
+$h=4m+2=2d$、$m\ge2$ とする。列積 $\eta$ の全列型を一本ずつ使い、全負列一本、定数列対 $t$ 組、可変列対 $(w,-w)$ を加える。$N=2^{h-1}+3+2t$。既稿の定理4は $t=0$ に当たる。
+
+\sect{同じ列数で定数列対に戻す}
+平衡スピンを成分ごとに列に掛けると、列積は $(-1)^d\eta=-\eta$ となる。その後に負号の数が偶数の背景を $E$、奇数を $O$ と書く。従って $E$ が元の $-$、$O$ が元の $+$ である。
+
+可変列対の距離を $D=|X_+-X_-|$、$x=\tanh^2(D/N)$ とする。$q^{(i)}$ は背景だけの電荷列。任意の多項式 $p$ に対し
+\[
+ \int p\dd\mu_i=
+ \E\left[\exp\left(-\sum_j q_j^{(i)}X_j/N\right)
+                  \cosh^h(D/N)\,p(x)\right],\qquad i=E,O.
+\]
+$\rho=\mu_E-\mu_O$ と置く。$\cosh^h y\,(1-\tanh^2 y)^d=1$ から
+\[
+ \boxed{\Gamma^0_- -\Gamma^0_+ =\int(1-x)^d\dd\rho
+      =\sum_{r=0}^d(-1)^r\binom dr (M_{E,r}-M_{O,r}).} \tag{7}
+\]
+$M_{i,r}=\int x^r\dd\mu_i$ は境界の大きさ $2r$ の観測から読める。$r=0$ では可変列対の平均を取る。これは有限 $N$ の恒等式である。
+
+\sect{指定された次数だけを読む}
+背景電荷の指数和の差は $(2\sinh z)^h$。$h$ 次未満が消え、$h$ 次のべき和の差は $2^h h!$ である。明示的な $N^{-1}$ が一つでも余分に出れば、内部に深さ $m$ が残らない。従って可変列対からは $p(0)$ だけを使う。背景の $k=m+1$ ラベルを互いに異なるものに制限すると、集合分割の反転で一つのべき和の係数は $(-1)^{k-1}/k$。式 (1) の等重みを代入して
+\[
+ \boxed{\cut_m\int p\dd\rho
+           = -\frac{2^{h+1}h!(h-2)m!}{m+1}\,p(0)L_m .} \tag{8}
+\]
+\src{有限の恒等式と射影の証明は \linkto{squareprobe/fixed.md}{\code{fixed.md}} 第1、4節。既稿の対数の差と符号が反転するのは、ここで $-$ から $+$ を引いたためである。}
+
+\pg{17}{距離を固定する}{測度差の正値性を区間全体で示す}
+正測度から別の正測度を引いたとき、差が正になる保証はない。ここでは、観測する一対の距離を固定しても、残りの粒子の分布の変化が小さいことを使う。
+
+\sect{距離によらない確率的な上下界}
+$n=N-2$。観測する二粒子を $-D/2,D/2$ に固定し、残りを $a+Y_i$、$\sum_iY_i=0$ と書く。平行移動 $a$ を積分すると、残りの粒子だけの分布に掛かる重みは定数倍を除き
+\[
+ K_D(Y)=\int_{\mathbb R}
+       \exp\left\{-\frac2N\sum_i (|a+Y_i|-D/2)_+\right\}\dd a.
+\]
+これは $|v-D/2|+|v+D/2|=D+2(|v|-D/2)_+$ による。
+
+重みを掛ける前の平均1の指数変数を $V_j$ とする。一つだけ値を $u$ 変えたとき、全座標の変位の絶対値和は $2N|u|/n$。従って
+\[
+                      |\Delta\log K_D|\le4|u|/n .
+\]
+未抽出の変数を積分してもこの比の上下界は保たれる。各段の条件付き密度と率 $1\pm4/n$ の指数密度の比が単調なので、同じ一様乱数で各段の分位点を取れば
+\[
+        \frac{V_j}{1+4/n}\le\widetilde V_j\le\frac{V_j}{1-4/n}.
+\]
+これで任意の固定次数、固定ラベル数のモーメント変化は $O_h(N^{-1})$ になる。分布の裾に当たる大きな $D$ でも同じである。
+
+\sect{最初の差を残す}
+$\mu_*$ は背景電荷をゼロにした基準測度とする。極限では各ラベルが独立になる。$\log(\pi z/\sin(\pi z))$ の $h$ 次係数は $2\zeta(h)/h$。16節のべき和の差を掛けて、固定 $h$ で
+\[
+  \boxed{\frac{\dd\rho}{\dd\mu_*}(x)
+        =\frac{2^{h+1}(h-1)!\zeta(h)}{N^h}\left(1+O_h(N^{-1})\right)}
+\]
+が $0<x<1$ に一様に成立する。十分大きな $N$ ではこの差が全区間で正になる。
+\src{\linkto{squareprobe/fixed.md}{\code{fixed.md}} 第2、3節。この議論は実数の密度を扱う。主項の正値性と式 (8) の後続係数は別々に評価している。}
+
+\pg{18}{行数も増やす}{列対を追加しない場合にも届く評価}
+$N=2^{h-1}+3$ で $h$ を増やすと、17節の $O_h$ に隠れた定数が問題になる。次の評価では $n=N-2$、$C,A$ は絶対定数である。全ての偶数 $h\ge4$ で $E,O$ はスピンを掛けた後の偶奇とする。
+\[
+ \sup_{0<x<1}
+ \left|\frac{N^h}{2^{h+1}(h-1)!\zeta(h)}
+       \frac{\dd(\mu_E-\mu_O)}{\dd\mu_*}(x)-1\right|
+     \le C h^A(4/3)^h n^{-1/2}
+\]
+が十分大きな $n$ で成立する。右辺は追加なしでも $C\sqrt2\,h^A(4/(3\sqrt2))^h$ 以下で、$4/(3\sqrt2)<1$。従って正値性を満たさないサイズは高々有限個である。残る有限範囲の上端を数値で与えたわけではない。
+
+\sect{誤差を抑える仕組み}
+距離 $D$ を固定した条件付き期待値を $\E_D$ とし、$g_z(y)=e^{zy}/M(z)-1$ とする。独立な極限の因子を先に取り除くと、相異なる $v$ ラベル、$|z_i|\le3/4$ で
+\[
+ \left|\E_D\prod_{i=1}^v g_{z_i}(Y_i)\right|
+       \le\begin{cases} C/n&v=1,\\
+                    (Cv)^{Cv}n^{-v/4}&2\le v\le3h .
+             \end{cases}
+\]
+順位から決まるロジスティック分布の分位点と、その周りの揺らぎに分ける。順位が重複しない条件を集合分割で処理すると、一つのラベルだけの項では平均ゼロが利用できる。二つ以上ではラベルごとに $n^{-1/4}$ が得られる。さらに電荷の差では必ず一つのべき和が $h$ 次以上になる。これで $N^{-h}$ を保ったまま誤差を評価できる。
+
+\sect{小さいサイズの別証明}
+$(h,N)=(4,11),(4,13),(6,35)$ では、可変列対の席の間を通る経路を指数関数の畳み込みに分けた。係数は順に54個、72個、746個で全て正だった。各係数を整数演算で照合したため、連続な距離の全てで正値性を保証する。
+
+\src{一様評価の詳細は \linkto{squareprobe/uniform.md}{\code{uniform.md}}。有限サイズの証明は \linkto{squareprobe/fixed.md}{\code{fixed.md}} 第5節と \linkto{squareprobe/fixed_density.py}{\code{fixed_density.py}}。}
+\pg{19}{補集合のマッチング}{三角形を使う測定だけで復元する}
+式 (8) では、元の測度差の0次モーメントだけが残った。次に、観測する三角形が一つ以上という条件を付けて同じ等重みを復元する。このために列積を指定する行を変える。
+
+\sect{同じ行数、同じ列数}
+$2s$ 個の行を $C$、残りを $B$、$b=h-2s\ge2$ とする。$B$ 上の列積が $\eta$ の全列型を一本ずつ用いる。$C$ 上の成分は自由。同じく全負列、定数列対、可変列対を加える。$C$ 上の完全マッチングを可変列 $w$ で観測した差を
+\[
+ R_s=(-1)^d\E_w\left[\left(\prod_{i\in C} w_i\right)
+                    (\Gamma_{B,+}(w)-\Gamma_{B,-}(w))\right]
+\]
+とする。$s=0$ で $R_0=\int\dd\rho$ である。
+\begin{center}
+\begin{tikzpicture}[x=9.8mm,y=8mm]
+\draw (0,0) rectangle (8,1.8);
+\draw (8.35,0) rectangle (14.35,1.8);
+\foreach \i in {1,...,8}{\fill (\i-.5,.75) circle (2pt);}
+\foreach \i in {1,...,6}{\fill (7.85+\i,.75) circle (2pt);}
+\foreach \i in {1,3,5}{\draw[heavy] (7.85+\i,.75)--(8.85+\i,.75);}
+\node at (4,1.38){$B$ の8行で列積を固定};
+\node at (11.35,1.38){$C$ の6行で三つの辺を観測};
+\end{tikzpicture}
+\end{center}
+平衡スピンを $\xi$ とすると、背景の入れ替えは $\prod_{i\in B}\xi_i$、三角形の平均は $\prod_{i\in C}\xi_i$ を生む。積は $(-1)^d$ なので前の符号が消える。従って $R_s$ は二つの背景の測度差の $s$ 次モーメントである。指数和の差は $2^h(\sinh z)^b(\cosh z)^{h-b}$。18節の一様評価を $b$ 次から始めると、許容されるサイズのうち有限個を除いて全 $R_s>0$ が従う。
+
+\sect{正の係数だけで合成する}
+\[
+ \boxed{\cut_m\sum_{s=1}^{m+2}\binom{h-1}{2s}R_s
+        =-\cut_m R_0=\frac{2^{h+1}h!(h-2)m!}{m+1}L_m .}\tag{9}
+\]
+固定した一行を除いた中から $C$ を選ぶ個数が係数になる。
+\src{観測方法と一様評価は \linkto{squareprobe/complement.md}{\code{complement.md}} 第1、2節。図は14行で三角形を三つ使う例。全ての観測に同一の背景を用いるという条件は付けていない。}
+
+\pg{20}{重みの恒等式}{二項係数はどこから来るか}
+$H(c)=\prod_i c_i^2\,\pr_m(c)$、$a=H(\one)=L_m/4^{m-1}$ とする。二つの一変数多項式を
+\[
+ v(z)=H(z,1^m),\qquad w(z)=H(z,-z,1^{m-1})
+\]
+と置く。$D_m=2^{2m+1}m^2(m-1)!$ として
+\[
+ \begin{aligned}
+ T(z)&=\sum_{s=0}^{d-1}u_s z^{2s},\qquad
+ u_s=\frac{\binom h{2s}\cut_m R_s}{2^h h!D_m},\\
+ T(z)&=-\frac{a}{m+1}+\frac{v(z)+v(-z)}m-\frac{w(z)}{m-1}.
+ \end{aligned}
+\]
+可変列対が使うラベルが0、1、2個の順に、背景で必要な個数は $m+1,m,m-1$。分割の反転から上の三項になる。各ラベルに二乗が必要なので $\deg T\le2m+4$。
+
+\sect{等重みで未知の導関数が消える}
+$b_-=v(-1)=w(1)$ と書く。対称性と $h$ 次斉次性により
+\[
+ v'(1)=\frac{ha}{m+1},\qquad
+ w'(1)=\frac{hb_-}{m}-\frac{m-1}{m}v'(-1).
+\]
+これを代入すると $T'(1)=hT(1)$、すなわち $\sum_s(h-2s)u_s=0$。
+$\frac{h-2s}{h}\binom h{2s}=\binom{h-1}{2s}$ なので式 (9) を得る。
+
+\sect{14行の五つの観測}
+$m=3$ の実際の $u_1,\ldots,u_5$ は $-46/3,\ 365/3,\ -84,\ 16/3,\ -11/3$ である。従って
+\[
+ \frac{12(-46/3)+10(365/3)+8(-84)+6(16/3)+4(-11/3)}{14}
+       =27,\quad L_3=4\cdot16\cdot27=1728 .
+\]
+全 $m\ge3$ で $u_{m+2}$ は07節の二座標の値の $-1/(m-1)$ 倍であり、符号は $(-1)^m$。$m=2$ では $u_3=11$。$s=0$ を含む総和が消えるので、どの深さでも正負両方が実際に現れる。
+\src{\linkto{squareprobe/complement.py}{\code{complement.py}} では対称単項式ごとに深さ13まで恒等式を確認した。各係数は深さ7まで不等重みから復元した。}
+\pg{21}{一つの三角形}{背景の選び方で正測度の差を作る}
+一つの三角形から読める1次モーメントを使うため、今度は元の列積のブロックを保ち、背景に偶数本の列を追加する。この構成では、許される全ての有限サイズで測度差の正値性を証明できる。
+
+\sect{二つの同じ多項式を別々の行で使う}
+追加する $n$ 本の各行 $r$ を、成分が $\pm1$ で和がゼロの行ベクトルから独立一様に取る。これを基準とする。位置を $Z$、$Y_i=Z_i-Z_n$ とし、
+\[
+ h_i(r)=\frac{n-1}n(r_i-r_n),\quad
+ a_i=\E_r h_i(r)\sinh(\varepsilon r\cdot Z)=\varepsilon Y_i+O(\varepsilon^3)
+\]
+と置く。$e=2m$、次数 $e$ の単項式 $\prod_jY_{i_j}$ に $\prod_j h_{i_j}(r_j)$ を対応させる。単項式または二項の和差 $f$ に対して線形に延長したものを $H_f$ と書く。
+
+$h=2e+2$ 行のうち、互いに交わらない二組の $e$ 行を使う。$\delta=2^{-e-1}$ とし、基準の確率に
+\[
+  1+\delta^2 H_f(r_1,\ldots,r_e) H_f(r_{e+1},\ldots,r_{2e})
+\]
+を掛け、行を一様に並べ替える。二項を使っても非負で質量は1。どの $h-3$ 行を見ても基準と同じである。
+
+\sect{測度の差は平方になる}
+$\psi=\E_r\cosh(\varepsilon r\cdot Z)$。可変列対と追加列を除いた背景の指数を $B_0$ とする。残る二行を平均すると、平衡スピンの符号積の平均は $1/(h-1)$ になる。従って
+\[
+ \int p\dd(\mu^f-\mu^0)=\frac{\delta^2}{h-1}
+      \E\!\left[e^{B_0}\cosh^h(D/N)\,p(x)\,\psi^2 f(a)^2\right].
+\]
+$f\ne0$ なら $a$ の一次部分の全射性から、全区間に台を持つ正測度となる。$x$ を掛けた測度の質量は、可変列対での一つの三角形の観測から読める。
+\src{既稿の測度を固定した比較と、背景に確率を与える本節の構成を区別する。詳細は \linkto{squareprobe/scalar.md}{\code{scalar.md}} 第2、3節。}
+
+\pg{22}{一つの三角形}{一つの座標を外しても復元できる理由}
+21節の測度差に $x$ を掛けると、明示的な $\varepsilon$ の次数は $2+2e=h$ から始まる。$U=X_+-X_-$ として、指定の射影で残る部分は定数倍を除いて
+\[
+                          p(0)\lam(U^2 f(Y)^2)
+\]
+である。$U^2$ の交差項は各ラベルの指数が1なので消える。純粋な二乗はいずれも他のラベルと重ならない。
+
+\sect{反復括弧の生成式を使う箇所}
+$\lam(c\cdot X)^h=(\prod c_i^2)B(c)$ と置く。$k=m+1$、$S=\sum c_i$ とする。
+\[
+ \lam\big(U^2(c\cdot Z)^{h-2}\big)
+   =\frac4{h(h-1)}\left(\prod_{i=1}^m c_i^2\right)B(c_1,\ldots,c_m,0).
+\]
+13節の削除式により $SB$ の各単項式には必ず欠けた座標がある。そこで $B$ の一つの座標をゼロにした値が分かれば、包除原理を使って
+\[
+         B(\one)=\sum_{j=1}^m(-1)^{m-j}\binom m{j-1}B(1^j,0^{k-j})
+\]
+と全てが等しい点を復元できる。二乗因子を取り除いてからゼロを代入するのが要点である。
+
+\sect{同じ一変数で正負の指定ができる}
+差分の補間と平方の構成により、同じ基準から二つの背景分布を作れる。
+$\dd\rho^\pm=x\dd(\mu^\pm-\mu^0)$ と置けば、ある $b>0$ に対し
+\[
+  \boxed{\cut_m\int p\dd\rho^\pm
+      =\pm b\,p(0)\,h!(-1)^{m+1}8m\,m!\,L_m .}
+\]
+14行では追加列6本、各側8個の平方で足りる。二つの深さの測定を同時に行うと、質量の射影を $b\,14!$ で割った値は $\pm(46656,248832)$ であり、比は再び $16/3$ となる。
+\src{確率表の構成は \linkto{squareprobe/scalar14.txt}{\code{scalar14.txt}}。不等重みの格子7,305組を独立に展開した \linkto{squareprobe/scalar_grid.txt}{検算結果}。15節とは確率分布が異なる。}
+
+\pg{23}{列対の個数と一次係数}{何対を観測したかを変数にする}
+元の列積を指定した背景に $k=m+1$ 組の独立な可変列対を加える。$U_i=X_{2i-1}-X_{2i}$、$x_i=\tanh^2(U_i/N)$ とし、$\prod_i\cosh^h(U_i/N)$ を密度に含めた同時正測度を $\mu$ とする。
+
+\sect{正の多項式を積分する}
+$b$ 対を選ぶ。$p_b$ は次の和を非負の指数について取り、$q_b$ は全ての指数が正のときだけを残す。
+\[
+        \sum_{\alpha_1+\cdots+\alpha_b=d}
+        \binom{h}{2\alpha_1,\ldots,2\alpha_b}
+                     \prod_i x_i^{\alpha_i}.
+\]
+$F(b)=\cut_m\int p_b\dd\mu$、$Q_b=\cut_m\int q_b\dd\mu$ とする。各組の正負を入れ替えると奇数べきが消えるので $F(b)=\lam(U_1+\cdots+U_b)^h$。相異なる $k$ ラベルのうち、正の側から $j$ 個を使うと
+\[
+ F(b)=\sum_{j=0}^k\binom bj\binom b{k-j}
+                 \lam(X_1+\cdots+X_j-X_{j+1}-\cdots-X_k)^h .
+\]
+これは $b$ の次数 $k$ 以下の多項式を与える。両方の側を使う項は $b^2$ で割り切れる。従って一次の係数には二つの端しか残らない。
+
+\sect{列対の個数がゼロのときに二重根になるか}
+同じものを実際に使った組数で分類すると $F(b)=\sum_{j=1}^k\binom bj Q_j$。この二式の一次係数を比較する。
+\[
+ \boxed{L_m=-\frac{k[b]F(b)}{16m\,m!\,h!}
+     =\frac{k}{16m\,m!\,h!}\sum_{j=\lceil k/2\rceil}^k\frac{(-1)^j}j Q_j .}
+\]
+深さ3では $(Q_2,Q_3,Q_4)/(D_3\,14!)=(-132,-360,0)$ より
+$L_3/16=2(-132/2+360/3)=108$。最後の積分は正だが、射影はゼロになる。
+\src{一次係数による復元は共有列を使う\linkto{momenttransfer/centered.md}{既稿の第4節} にある。独立な列対で実現し、偶数深さで最後の一対を省けることを \linkto{squareprobe/replicas.md}{\code{replicas.md}} 第5節で示した。}
+\pg{24}{多重ゼータ値}{数としての独立性に必要な前提}
+06節で最少の列対数を使う分配を $\alpha(m)$ とし、
+\[
+                  A_m=[N^{-(5m+2)}]R_{\alpha(m)}(N)
+\]
+とする。$A_m$ は重み別・深さ別に切り分ける前の漸近係数である。例えば $A_3$ は $N^{-17}$ の係数で、06節の整数は $A_3$ の持ち上げに指定した一つの検査を施した値である。
+
+\sect{モチーフ版で言えること}
+既稿の展開を用いると、この $A_m$ の持ち上げは $m\ge2$ 全体で、代数的数と単一モチーフゼータ値の生成する体上、代数的に独立である。12節で選んだ二系列にも、同じ議論が使える。以下では各構成ごとに独立性を述べる。
+
+\boldj{第一段階。}\quad 重みゼロの定数を引いて正の重みの積を除く。有限個の係数と単一ゼータ値の間に一次関係があると仮定し、そのうち最大の深さ $m$ を取る。深さ $m$、重み $w$ の検査は、より浅い項を消し、同じ深さでは $h=w+m$ の行数にしか作用しない。06節の非零性または12節の行列式により、この部分の係数は全てゼロになる。順に深さを下げる。
+
+\boldj{第二段階。}\quad 通常のモチーフ多重ゼータ値の代数は、奇数重みの文字のシャッフル代数と重み2の多項式環とのテンソル積である。前者は Lyndon 語上の多項式環である。独立な一次部分を持つ元に多項式関係があれば、その最低次数から一次部分の間に非自明な関係が出て矛盾する。最後に分母を払えば、単一ゼータ値を含む体上の結論を得る。
+
+\sect{実数に移すときの追加条件}
+空語を含め、全重みにわたる Hoffman 語の実数値が $\overline{\mathbb Q}$ 上で一次独立という外部結果を仮定すれば、周期写像がこの代数上で単射になる。そこで $A_m$ は実数としても $\overline{\mathbb Q}(\pi,\zeta(3),\zeta(5),\ldots)$ 上で代数的に独立になる。$\pi$ は $\pi^2=6\zeta(2)$ により代数拡大で加えられる。
+
+この推論は、指定した一つの検査が全ての等重みで非零であることを含意しない。外部の形式証明は本研究で再構築していない。
+\src{根拠と仮定の正確な範囲は \linkto{squareprobe/periods.md}{\code{periods.md}} 第3、4節。Brown のモチーフ基底定理、Radford の定理、OpenAI 公開稿 1.2節、Sutherland の検証報告を区別して記した。}
+
+\pg{25}{検算と限界}{どこまでを確かめたか}
+\boldj{数値から符号を推定せず、有理数または整数で照合した。}\quad
+証明で仮定した既稿の一般定理全体を再証明したわけではない。
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.80cm}p{10.95cm}@{}}
+\toprule
+検算 & 直接照合した内容\\
+\midrule
+\code{spin_check.py} & 6行43列の例で1,024通りの表、平衡配置20通り。反転経路の部分集合漸化式と条件付きの平方の公式を比較した。\\[4pt]
+\code{grid_check.py} & $m=2,\ldots,5$ について元の格子から多項式を再構成。$m=2,3,4$ では $9,27,81$ 次の行列式と慣性も照合した。\\[4pt]
+\code{opposite.py} & 補助指数をずらす漸化式で792例、さらに元の格子から11例で反対符号の二座標の公式を照合した。\\[4pt]
+\code{symbols.py} & 例外元の142語と対応する304語を計算し、次数上界、一次変分、行列式の恒等式を確認した。\\[4pt]
+\code{two_grids.py} & $m=9$ までの選択例で格子の両端の順序を直接展開した。$m=8,a=0$ の消滅も含む。\\[4pt]
+\code{cone_check.py} & $m=2,\ldots,5$ で各単項式を区別して正負両側を確認。14行で84成分、22行で3,003成分。\\[4pt]
+\code{recover14.py} & 14行の確率表を読み戻し、格子6,863組から比 $16/3$ を復元した。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{残った問題}
+式 (8) は測度差で等重みを読む。一つの正の平均でも
+\[
+ \cut_m\mathcal R_N(\one)=16\sigma D_m(2m)!\,L_m
+\]
+が成立する。式 (9) に $s=0$ を加えると、全深さで正負両方の射影が打ち消し合う。等重みで正負の総量が一致する可能性をどう排除するかが残る。
+
+二重根に関しては、08節の混合項がゼロにならないことが分かった。この結果は、等重みで消えた場合にも他の成分が残ることを示す。予想を解くには、反復括弧の生成式から\boldj{等重みの自己積そのもの}を制約する必要がある。
+
+\topr
+\boldj{帰属}\quad 一行削除、直交性による検出、ハミング距離と三角形の共有、物理との対応と非消滅を結ぶ研究の原案は柴原勇太による。本稿の導出・検算・執筆は柴原勇太と AI の共同研究で行った。
+\src{\linkto{squareprobe/README.md}{検算手順・全出力・英文証明}。各検算の対象を限定している。巨大なスピン系の対角化、実機による測定、本稿の Lean 形式化は行っていない。}
+
+\end{document}

@@ -1,0 +1,7 @@
+Only two remaining classes for 32 primes: 23 59 127 131 139 167 193 211 241 311 313 593 701 727 743 773 797 877 907 919 947 1049 1091 1109 1223 1237 1279 1289 1291 1319 1429 1459
+C++ exclusions agree with the integer recurrence through p=127.
+Triangular eigenvector and interval recurrence agree through 64.
+verified 46 depths: 1 2 3 4 6 8 10 12 14 16 20 24 28 32 36 40 44 48 52 56 60 64 72 80 88 96 104 112 120 128 136 144 152 160 168 176 184 192 200 208 216 224 232 240 248 256
+verified 7 depths: 3 7 15 31 63 127 255
+verified 5 depths: 11 23 47 95 191
+Outside the range, n=9 gives 26 instead of 24

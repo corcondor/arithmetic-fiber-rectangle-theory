@@ -1,0 +1,4 @@
+Full interval polynomials vs cyclic deletion modulo 121 at r=5..8 OK
+r, K, d, n, h_n, v_n, quotient, L_r (last four modulo 121)
+17 262 87 1331 11 16 99 99
+Interpolation constant from Fourier data, first digit using slope 5: 7 3

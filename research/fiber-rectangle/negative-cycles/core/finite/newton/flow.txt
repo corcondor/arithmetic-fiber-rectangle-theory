@@ -1,0 +1,15 @@
+a = 1: truncation error of the start 7.0e-25
+   zero on the second sheet: |x*| = 0.0113596, arg x* = 302.4830 degrees
+   there theta V = 0.022828+0.033221i, theta^2 V = 0.250000-0.000000i
+   Theta* = -1.60803 -6.26066 i   (leading term alone: -1.25351 -6.55394 i)
+   predicted decay rate 1.6080, frequency 6.2607, spacing of sign changes in m^(1/3): 0.5018
+a = 2: truncation error of the start 1.8e-19
+   zero on the second sheet: |x*| = 0.0060803, arg x* = 298.3037 degrees
+   there theta V = 0.013499+0.018438i, theta^2 V = 0.166664-0.000001i
+   Theta* = -1.45449 -6.43647 i   (leading term alone: -1.11790 -6.72752 i)
+   predicted decay rate 1.4545, frequency 6.4365, spacing of sign changes in m^(1/3): 0.4881
+a = 3: truncation error of the start 9.3e-17
+   zero on the second sheet: |x*| = 0.0041506, arg x* = 296.7862 degrees
+   there theta V = 0.009567+0.012775i, theta^2 V = 0.124996+0.000001i
+   Theta* = -1.39661 -6.50388 i   (leading term alone: -1.06737 -6.79380 i)
+   predicted decay rate 1.3966, frequency 6.5039, spacing of sign changes in m^(1/3): 0.4830

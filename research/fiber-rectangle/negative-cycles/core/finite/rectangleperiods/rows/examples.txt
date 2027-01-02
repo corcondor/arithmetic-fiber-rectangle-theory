@@ -1,0 +1,17 @@
+m = 9, a = 3, b = 5. Valuation 26 instead of 24
+1243 eligible cases checked by the unrescaled recurrence
+m = 2 b = 5 h = 10 v2(L) = 2
+m = 3 b = 5 h = 14 v2(L) = 6
+m = 4 b = 5 h = 18 v2(L) = 7
+m = 5 b = 5 h = 22 v2(L) = 12
+m = 6 b = 5 h = 26 v2(L) = 14
+m = 7 b = 5 h = 30 v2(L) = 18
+m = 8 b = 5 h = 34 v2(L) = 18
+m = 9 b = 9 h = 42 v2(L) = 24
+m = 10 b = 5 h = 42 v2(L) = 26
+m = 11 b = 9 h = 50 v2(L) = 30
+m = 12 b = 5 h = 50 v2(L) = 31
+m = 13 b = 9 h = 58 v2(L) = 36
+m = 14 b = 5 h = 58 v2(L) = 38
+m = 15 b = 9 h = 66 v2(L) = 42
+m = 16 b = 5 h = 66 v2(L) = 41

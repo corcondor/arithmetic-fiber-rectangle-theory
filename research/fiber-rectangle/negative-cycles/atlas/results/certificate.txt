@@ -1,0 +1,9 @@
+n=7 I=54 V=54 M=1 V/I=1.000000000000 deficit=0 colliding classes=0 multiplicities=[(1, 54)]
+n=8 I=243 V=233 M=3 V/I=0.958847736626 deficit=10 colliding classes=19 multiplicities=[(1, 224), (2, 8), (3, 1)]
+n=9 I=2038 V=2016 M=2 V/I=0.989205103042 deficit=22 colliding classes=44 multiplicities=[(1, 1994), (2, 22)]
+n=10 I=33120 V=32593 M=6 V/I=0.984088164251 deficit=527 colliding classes=1007 multiplicities=[(1, 32113), (2, 449), (3, 22), (4, 4), (5, 3), (6, 2)]
+n=11 I=1182004 V=1179418 M=3 V/I=0.997812190145 deficit=2586 colliding classes=5150 multiplicities=[(1, 1176854), (2, 2542), (3, 22)]
+n=12 I=87723296 V=87684615 M=5 V/I=0.999559056696 deficit=38681 colliding classes=77051 multiplicities=[(1, 87646245), (2, 38134), (3, 162), (4, 73), (5, 1)]
+13 partitions 15 rows 6747546296 repeated keys 6720410 hits 13482562
+n=13 I=12886193064 V=12885729886 M=4 V/I=0.999964056258 deficit=463178 colliding classes=925796 multiplicities=[(1, 12885267268), (2, 462128), (3, 420), (4, 70)]
+Burnside totals, partition sums, histograms, collision logs and witness vectors agree.

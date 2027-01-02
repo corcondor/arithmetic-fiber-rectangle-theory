@@ -1,0 +1,27 @@
+Newton branch at 79 verified
+  0 seed preperiod 1 period 2 first coefficients [40, 2, 1]
+zero pairs [(60, 70), (61, 70), (62, 70), (63, 70), (64, 70), (65, 70), (66, 70), (67, 70), (68, 70), (69, 70), (70, 70), (71, 70), (72, 70), (73, 70), (74, 70), (75, 70), (76, 70), (77, 70), (78, 70)]
+first digit 0 []
+first digit 1 [38, 78]
+Newton branch at 79 verified
+lift a correction degrees 165 166
+case 0 kernel
+lift response 1260 1102
+input 2071 1913
+case 0 seed
+lift response 171 170
+input 516 515
+  0 kernel preperiod 2 period 2 first coefficients [1, 27, 26, 29]
+recovered 188 Counter({0: 186, 1: 2}) missing 0 []
+  0 kernel preperiod 2 period 2 first coefficients [1, 27, 26, 29]
+ranks Counter({7: 3034, 8: 44, 9: 3})
+0 Counter({0: 6108, 1: 52, 2: 2}) 6162 56
+1 Counter({0: 466470, 1: 5419, 2: 56, 3: 1}) 471946 5534
+2 Counter({0: 14667, 1: 181, 2: 4}) 14852 189
+higher 59 [(3, 42, 15, 2), (4, 15, 16, 2), (4, 49, 75, 2), (6, 9, 23, 2), (7, 0, 43, 2), (7, 42, 70, 2), (7, 2, 71, 2), (9, 0, 63, 2)]
+late [(26, 73, 64), (78, 5, 20), (78, 48, 76), (78, 62, 39)]
+mod p^2 return 5 from 3 period 2
+  0 kernel preperiod 2 period 2 first coefficients [1, 27, 26, 29]
+  0 kernel preperiod 2 period 2 first coefficients [1, 27, 26, 29]
+lift c digits [46, 62, 13, 20, 69, 5, 51, 25, 31, 35, 57, 12, 13, 54, 72, 60, 15, 64, 55, 56, 60, 45, 25, 41, 61, 4, 28, 32, 60, 46, 65, 52, 0, 29, 14, 73, 48, 18, 59, 26, 0, 10, 68, 23, 76, 26, 24, 3, 10, 19, 13, 67, 21, 25, 54, 6, 11]
+higher surviving [(49, 43, 48, 2), (61, 53, 65, 2)]

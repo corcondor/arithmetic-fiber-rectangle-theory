@@ -1,0 +1,5 @@
+grid agreement, Laurent reduction and P_R recurrence: 21 words
+L_F, L_G = -4032 -1800
+kernel coordinates = -25 56
+evaluations at depths 2,3,4 = [0, 16934400, -49990348800]
+top pole orders and permanent ordinary kernel checked

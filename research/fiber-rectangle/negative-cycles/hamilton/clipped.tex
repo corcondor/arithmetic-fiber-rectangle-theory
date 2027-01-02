@@ -1,0 +1,429 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{One sign and the number of Hamilton cycles}
+\newcommand{\longtitle}{When can a single edge change tour signs?}
+\hypersetup{pdftitle={One sign and the number of Hamilton cycles},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\Res}{\mathbb Z_{(2)}}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\ga}{\mathcal G}
+\newcommand{\Gg}{\widetilde{\mathcal G}}
+\newcommand{\proj}{\mathop{\rm proj}}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pmax}{p_{\rm max}}
+\newcommand{\shortt}{\log(h+2)}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\M}{M_K}
+\newcommand{\ts}{t_K}
+\newcommand{\ys}{y_K}
+\newcommand{\As}{A_K}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+\intro{Condition $G(n,c/n)$ on the presence of a Hamilton cycle. Give just one uniformly chosen present edge a minus sign. The probability that Hamilton cycles of both signs occur vanishes for $0<c\le1/2$ and stays bounded away from zero for $c>1/2$. Above the boundary we also prove lower bounds on the tail of the number of Hamilton cycles.}
+
+\hd{1. Sampling the graph before assigning signs}
+
+Let $\BB$ be the product law of the $N=\binom n2$ possible edges on $[n]$ with probability $0<p<1$ each. A tour is an undirected Hamilton cycle, counted once. Write $H$ for the number of tours, $m$ for the number of edges and $\PP=\BB(\cdot\mid H>0)$. Put $p=c/n$ for the limit, with $c>0$ fixed.
+
+An edge is \emph{variable} if some tour uses it and another does not. Let $V$ count such edges, $J$ be the set of edges in every tour and $\Delta=n-|J|$. Every tour has exactly $\Delta$ variable edges. Its sign is the product of its edge signs. We write \emph{both} for the event that two tours have opposite signs.
+
+\begin{theorem}\label{thr}
+Under $\PP$, starting with all signs positive, the following hold.
+\begin{enumerate}
+\item Negate one uniformly chosen present edge, or one uniformly chosen edge of any selected tour. For either rule the probability of both tends to zero if $c\le1/2$. For $c>1/2$ it has strictly positive lower limit.
+\item Prescribe $0\le r_e\le1/2$ for every possible edge before sampling the graph. Reverse each present sign independently with its prescribed probability. Write $\bar r=N^{-1}\sum_e r_e$ and $B=\Pr(\text{both})$. If $c\le1/2$, then $B\to0$ exactly when $\bar r\to0$. If $c>1/2$, uniformly in the profiles,
+\[
+             B\asymp_c\min(1,n\bar r).
+\]
+In particular $B\to0$ exactly when $n\bar r\to0$ in this range.
+\end{enumerate}
+\end{theorem}
+
+The proof works from any initial signing constant in sign product on tours, including every balanced or antibalanced signing. For independent fair signs and $1/2<c<12$, the stronger conclusion $B\to1$ is left open here. The question originates in T. Zaslavsky's Conjecture 6.1. That conjecture does not specify a sampling law.
+
+\pg{2. Marking a tour and changing measures}{laws}
+
+Let $\QQ$ plant a uniform tour $C$ and include every other edge (a chord) independently with probability $p$. Under $\PP$, mark one of the $H$ tours uniformly after sampling the graph. These marked laws have the same conditional law of the mark given the graph. Indeed each possible mark has likelihood proportional to $p^{m-n}(1-p)^{N-m}$. Thus
+\[
+ \beta=\E_{\QQ}\frac1H=\frac{\BB(H>0)}{\E_{\BB}H}
+       =\frac1{\E_{\PP}H},\qquad
+ \frac{d\PP}{d\QQ}(G,C)=\frac1{\beta H(G)},\qquad L=-\log\beta.
+\]
+All logarithms are natural. By permutation symmetry the law of $C$ is uniform in both experiments. In particular $\E_{\QQ}(1/H\mid C)=\beta$.
+
+\begin{lemma}\label{dom}
+Given the same $C$, $\PP$ is stochastically dominated by $\QQ$ on chords. In particular, for different possible edges $e,f$,
+\begin{align*}
+ m &\preceq n+\operatorname{Bin}(N-n,p),\\
+ \PP(e,f\in G)&\le p^2+\frac{4p}{n-1}+
+                         \frac4{(n-1)(n-2)}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+Apply the product correlation inequality to an increasing function and the decreasing density $1/(\beta H)$ with $C$ fixed. The covariance has the required nonpositive sign on a single coordinate by taking two independent copies. Condition on one coordinate and use induction and the covariance of the conditional means. Those means preserve each direction of monotonicity.
+
+Average over $C$. A given edge is planted with probability $2/(n-1)$. Two specified edges occur together with probability $2/((n-1)(n-2))$ if adjacent and $4/((n-1)(n-2))$ if disjoint, by counting cyclic orders. A union bound over the sources of the two edges proves the assertion.
+\end{proof}
+
+\smh{Two identities.} For $D(p)=\BB(H>0)$, differentiate the product probabilities one edge at a time. A present edge is pivotal exactly when it is in $J$, so $pD'(p)/D(p)=\E_{\PP}|J|$. Differentiating also by edge count and using $\E_{\BB}H=(n-1)!\,p^n/2$ gives
+\[
+ \frac{dL}{d\log p}=\E_{\PP}\Delta,\qquad
+ \E_{\PP}m=pN+(1-p)\E_{\PP}|J|.
+\]
+These are finite identities and take no derivative of a limiting free energy.
+
+\pg{3. The information supplied by planting}{input}
+
+Define
+\[
+       \ell=\liminf_{n\to\infty}\frac{L}{n}
+\]
+at fixed $c$. The next two inputs concern the planted law. The subsequent transfer to $\PP$ will require more than positivity of $\ell$ alone.
+
+\smh{At and below $1/2$.} In the companion note \file{sparse.pdf}, Theorem 1 and Sections 4--8 show that under $\QQ$, both $H$ and
+\[
+                \max_{T\ \text{tour}} |T\setminus C|
+\]
+are tight, including at $c=1/2$. Moreover $\beta$ has a positive limit and the limiting law gives positive probability to $H>1$. The latter follows already from a reconnection on two nonadjacent cuts in the limiting experiment. The density in Section 2 is bounded in this range. Hence $V$ is tight under $\PP$ by the union bound over symmetric differences with the mark, and $\liminf\PP(H>1)>0$ by restricting first to bounded $H$. Also
+\[
+          \E_{\PP}[H\,;\ H>K]=\QQ(H>K)/\beta .
+\]
+Thus $H$ is uniformly integrable under $\PP$, even at $c=1/2$ where its planted mean diverges.
+
+\smh{Above $1/2$.} We use the exponential estimate of Gaudio, Sandon, Xu and Yang, \emph{Phase Transitions in Planted $k$-Factor Recovery}, Theorem 2.3 with the Hamilton-cycle reduction in Appendix C. For each fixed $c>1/2$, any estimator from $G$ alone recovers the planted tour exactly with probability at most $\exp(-\Omega_c(n))$. This follows from their stronger statement on the fraction of incorrect edges. In the present model the posterior is uniform among the $H$ tours. Choosing any tour from $G$ succeeds with probability exactly $\beta$. Consequently
+\[
+   0<\ell\le\limsup_{n\to\infty} L/n\le c/2,
+\]
+where the last inequality uses the event of no extra chord under $\QQ$.
+For $0<b<\ell$, $\QQ(H<\ee^{bn})\le\ee^{bn-L}$. This gives exponentially many tours with high probability under $\QQ$. Under $\PP$ the same argument loses the factor $\beta$ and is inconclusive.
+
+\smh{A caution.} The identity $\E_{\PP}H=\ee^L$ alone does not give a lower bound on the probability of having even two tours that is uniform in $n$. We next use the independent chords and charge the cost of each change to the tours actually using the edge.
+
+\pg{4. Entropy of a truncated inverse count}{entropy}
+
+For a real cutoff $K\ge1$ set
+\[
+  \M=\E_{\PP}\min(H,K),\qquad \ts=\PP(H>K),\qquad
+  \As=L-\log\M,\qquad \ys=K\ts/\M .
+\]
+Here $\As\ge0$ and $0\le\ys\le1$. Write $[u;A]$ in an expectation for $u\ind_A$. For a nonnegative random variable $f$ put $\ent(f)=\E[f\log f]-(\E f)\log(\E f)$ with $0\log0=0$.
+
+\begin{lemma}\label{clip}
+For every $n$, $p$ and $K$ in the ranges above,
+\[
+  \boxed{\quad \M\As-K\E_{\PP}[\log(H/K)\,;\ H>K]
+         \ \le\ K\E_{\PP}[\Delta\,;\ H>K].\quad}
+\]
+\end{lemma}
+
+\begin{proof}
+Put $f(h)=\min(1,K/h)$ for $h\ge1$. Since $\E_{\QQ} f(H)=\beta\M$, the left side is $\ent_{\QQ}(f(H))/\beta$. Fix the mark $C$. By symmetry this does not change either expectation in the entropy. The remaining law is a product law on the chords.
+
+Entropy on a product is bounded by the sum of the expectations of the individual coordinate entropies with all other coordinates fixed. Indeed splitting a product into $X,Y$ gives the identity $\ent(f)=\E_X\ent_Y(f)+\ent_X(\E_Y f)$. The last term is at most $\E_Y\ent_X(f)$ by convexity of the entropy functional, which follows from joint convexity of $u\log(u/v)$ applied at $(f,\E_Xf)$. Iterate.
+
+On one chord write $b$ for the value with the chord absent and $d$ for the value with it present. We have $0<d\le b$. The variational formula
+\[
+ \ent(g)=\min_{s>0}\E\big[g\log(g/s)-g+s\big]
+\]
+follows by minimizing at $s=\E g$ for positive $g$. Setting $s=b$ gives the upper bound $p(d\log(d/b)-d+b)\le p(b-d)$. Sum over chords, absorb $p$ by requiring the chord to be present, then average over the mark. The result is
+\[
+ \ent_{\QQ}(f(H))\ \le\
+ \E_{\QQ}\sum_{e\in G\setminus C}
+       \big[f(H(G-e))-f(H(G))\big].
+\]
+The deleted chord cannot destroy the marked tour.
+
+
+\pg{5. Charging deletions and choosing a single edge}{charge}
+
+\smh{Completion of Lemma \ref{clip}.}
+For a fixed graph write $h=H(G)$ and $k_e=H(G-e)$ for $e\in G$. Exactly $k_e$ marks avoid $e$. Changing measure in the last display and dividing by $\beta$ gives the bound
+\[
+ \E_{\PP}\sum_{e:k_e>0} k_e\big[f(k_e)-f(h)\big].
+\]
+Every term vanishes for $h\le K$. Otherwise, each term is
+\[
+ \min(k_e,K)-k_e K/h\ \le\ K(h-k_e)/h .
+\]
+Now $(h-k_e)/h$ is the fraction of tours using $e$. Its sum is $n$, and the omitted $k_e=0$ terms contribute $|J|$ to that sum. This proves the lemma.
+\end{proof}
+
+\begin{cor}\label{one}
+At every $n$,
+\[
+ L\le \E_{\PP}[\Delta+\log H]\le\log(1+\ee)\E_{\PP}V .
+\]
+At fixed $c>1/2$,
+\[
+  \liminf_{n\to\infty}\E_{\PP}\frac V m
+       \ \ge\ \frac{\ell}{(1+c/2)\log(1+\ee)},\qquad
+  \liminf_{n\to\infty}\E_{\PP}\frac{\Delta}n>0 .
+\]
+\end{cor}
+
+\begin{proof}
+Use $K=1$. Once $J$ is fixed, a tour is specified by its other $\Delta$ edges. Hence $\ee^\Delta H\le \ee^\Delta\binom V\Delta\le(1+\ee)^V$. For every $\epsilon>0$, Lemma \ref{dom} bounds the contribution of $m>(1+c/2+\epsilon)n$ to $\E_{\PP} V$ by $o(n)$, using a binomial tail and $V\le N$. Divide by $(1+c/2+\epsilon)n$ on the remaining event.
+
+Set $d=\E_{\PP}\Delta/n$. Using $H\le\binom m\Delta\le(\ee m/\Delta)^\Delta$ with the usual zero convention gives
+\[
+ \frac Ln\le d+d\log\frac{\ee(1+c/2)}{d}.
+\]
+Indeed apply Jensen to $\log(m/\Delta)$ with weights proportional to $\Delta$ when $d>0$, then use Lemma \ref{dom}. The right side tends to zero with $d$.
+\end{proof}
+
+The two sign experiments have probabilities exactly $\E_{\PP}(V/m)$ and $\E_{\PP}(\Delta/n)$. For $c\le1/2$, tightness and $\Delta\le V$, $m\ge n$ give the zero limits. This proves part 1 of Theorem \ref{thr}.
+
+\pg{6. Unequal sign probabilities and the binary basis}{signs}
+
+Fix the graph. Let $W\subseteq\F^{E(G)}$ be spanned by $T\triangle C$ for all tours $T$, and set $a=\dim W$. The span is independent of the mark. The support of $W$ is precisely the set of $V$ variable edges. A reversal word $x$ preserves equality of all signs exactly when $x\in W^\perp$. Thus character orthogonality gives
+\[
+ \ind_{\{x\in W^\perp\}}=2^{-a}\sum_{w\in W}(-1)^{w\cdot x},
+ \qquad
+ 1-B=\E_{\PP}\left[2^{-a}\sum_{w\in W}\prod_{e\in w}(1-2r_e)\right].
+\]
+In particular $B$ increases weakly in every $r_e$. For fair signs the conditional probability of equality is $2^{-a}$. The inequalities $1+a\le H\le2^a$ follow by taking a basis and by injecting tours into $W$.
+
+\begin{proof}[Proof of Theorem \ref{thr}, part 2]
+Let $X$ count the variable edges reversed. Exactly one guarantees both signs, and none excludes them. Bounding $\Pr(X=1)$ below by $\E X-\E[X(X-1)]$, using symmetry of the vertex labels and Lemma \ref{dom} on ordered pairs, yields
+\[
+    \bar r\,\E_{\PP}V-O_c((n\bar r)^2)\le B\le\bar r\,\E_{\PP}V .
+\]
+The pair estimate applies even to edges sharing a vertex. For $c>1/2$, Corollary \ref{one} and Lemma \ref{dom} give $\E_{\PP} V\asymp_c n$. The lower bound therefore suffices for $n\bar r\le\epsilon_c$ for a small positive constant. For larger values scale the entire profile down to $n\bar r=\epsilon_c$ and apply monotonicity.
+
+For $c\le1/2$, truncation at $R$ gives $B\le\PP(V>R)+R\bar r$ by symmetry. Conversely, if $H>1$, select a variable edge uniformly and select any $w\in W$ containing it, before sampling signs. The probability of odd parity on $w$ is $(1-\prod_{f\in w}(1-2r_f))/2\ge r_e$. Averaging gives $B\ge\bar r\,\PP(H>1)$, since the selected edge marginal is uniform over all pairs given $H>1$. Apply Section 3.
+\end{proof}
+
+For every fixed $c$, the probability of no reversal is at least $\exp(-2\bar r\,\E_{\PP}m)$ by $\log(1-u)\ge-2u$ on $[0,1/2]$ and Jensen's inequality. In particular $B\to1$ requires $n\bar r\to\infty$.
+
+\pg{7. Lower bounds on the tour-count tail}{tail}
+
+\begin{theorem}\label{power}
+Suppose $c>1/2$ and $0<\theta<\ell$. For each $0<\eta<(\ell-\theta)/(1+\ell-\theta)$ and all sufficiently large $n$, simultaneously for real $1\le K\le\exp(\theta n)$,
+\[
+      \E_{\PP}\min(H,K)\ge K^\eta,\qquad
+      \PP(H>K)\ge \eta K^{-1+\eta}.
+\]
+In particular no subsequence of the conditioned counts can converge to a finite-mean law. This statement concerns the mean of a possible weak limit.
+\end{theorem}
+
+\begin{proof}
+For $\ts>0$, Jensen's inequality gives
+\[
+ K\E_{\PP}[\log(H/K)\,;\ H>K]\le K\ts\log\frac{\ee^L}{K\ts}.
+\]
+Use the zero convention if $\ts=0$. Divide Lemma \ref{clip} by $\M$. Using $\Delta\le n$ and writing $A=\As$, $y=\ys$ gives
+\[
+       A\le y(n+A-\log y),\qquad (A-1)(1-y)\le ny,
+\]
+where the second inequality uses $-y\log y\le1-y$. Since $\M\le K$, we have $A\ge(\ell-\theta-o(1))n$ uniformly. Thus $\ys\ge\eta$ throughout the interval.
+
+The function $\M$ is piecewise linear with $M_1=1$ and derivative $\ts$ off the integers. Integrate $d\log \M/d\log K\ge\eta$ and use $K\ts\ge\eta\M$. On any convergent subsequence, the inequalities for bounded continuous functions $\min(H,K)$ imply the last assertion by monotone convergence.
+\end{proof}
+
+\smh{Consequences.} For any fixed $b>1-\eta$ and $K=\ee^{\theta n}$ this also gives $\E_{\PP}H^b\ge\eta\exp((b-1+\eta)\theta n)$. The estimate permits a heavy tail with nonzero mass on small counts. In particular Theorem \ref{power} does not prove that $H$ diverges in $\PP$-probability.
+
+\smh{Scope of the entropy argument.} For a family of distinct witnesses of a common size $s$ on a finite coordinate set with i.i.d.\ Bernoulli entries, the same proof of Lemma \ref{clip} works if a permutation group preserving the family acts transitively on its witnesses. Use a uniform witness as mark, let $H$ count present witnesses, and replace $n$ by $s$ in $\Delta$. Transitivity makes the conditional mean of $f$ independent of the mark. The estimate for $\ell$ in Section 3 is specific to the tour model.
+
+\pg{8. A bound from local alternating walks}{walk}
+
+For a fixed mark, color its edges red and the chords blue. Define
+\[
+ x_0=1,\qquad x_{i+1}=1-\exp\{-c(2x_i-x_i^2)\},\qquad
+ \alpha=\lim_{i\to\infty} x_i^2 .
+\]
+The increasing map on $[0,1]$ is strictly concave, fixes zero, has derivative $2c$ there and sends 1 below 1. Thus the sequence decreases to the largest fixed point, positive exactly when $c>1/2$ (before squaring).
+
+\begin{lemma}\label{peel}
+For any sequence of events $F_n$,
+\[
+       n^{-1}\E_{\PP}[\Delta\,;\ F_n]\le\alpha\PP(F_n)+o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+If a tour omits a red edge, its symmetric difference with the mark is balanced between red and blue at each vertex. From each endpoint of that red edge one can therefore walk $i$ blue-red pairs for every $i$ in the difference. Repetitions are allowed. Let $Y_i$ count red edges with both such walks in the graph. We have $\Delta\le Y_i$, and $Y_i$ increases with the chord set for fixed mark.
+
+Under $\QQ$, for each fixed $i$, $Y_i/n\to x_i^2$ in probability. Here are details of the local calculation. At an endpoint start with a blue edge. The number of new blue neighbors tends to a Poisson variable of mean $c$. At a fresh blue neighbor either of the two red directions may continue, each with $i-1$ remaining pairs. In the local limit the two continuations have independent success probabilities $x_{i-1}$, as they start by testing fresh blue edges at distinct sites. Thinning the Poisson choices gives $x_i$. The endpoint tests for one red edge have disjoint future branches in the limit.
+
+To justify this limit, explore only to the fixed depth, reserving the red interval of radius $2i+2$ about each new blue target. The expected size inspected is bounded in terms of $i,c$ by the finite-depth exploration with at most two red choices and binomial fresh blue counts of means at most $c$. Stop after $R$ sites. A blue edge to a previously reserved interval or two colliding fresh intervals have total probability $O_{i,c}(R^2/n)$ by uniform targets. Previously tested absences remove only $O_i(R)$ trials at any site. The same construction works jointly for two independent uniform red edges, whose starting neighborhoods overlap with probability $O_i(1/n)$. Let $n$ and then $R$ tend to infinity. This proves the asserted limit by the first two moments.
+
+Lemma \ref{dom} transfers the upper tail of $Y_i/n$ to $\PP$. Bound $\Delta/n$ by 1 on that tail and then let $i$ grow. No monotonicity of $F_n$ is needed.
+\end{proof}
+
+\pg{9. Fixed cutoffs and independent fair signs}{fixed}
+
+\begin{theorem}\label{fixedtails}
+Let $c>1/2$. Write
+\[
+ \eta_0=\frac{\ell}{\ell+\alpha},\quad q_0=1,\qquad
+ q_k=\frac{\eta_0(\eta_0+1)\cdots(\eta_0+k-1)}{k!}\quad(k\ge1).
+\]
+Then under the conditioned law
+\[
+ \liminf_{n\to\infty}\PP(H>k)\ge q_k,\qquad
+ \liminf_{n\to\infty}\Pr(\text{both with fair signs})
+       \ge\sum_{j\ge0}2^{-j-1}q_{2^j}.
+\]
+\end{theorem}
+
+\begin{proof}
+For fixed $K=k$, use the Jensen estimate in Section 7 with Lemmas \ref{clip} and \ref{peel}, now keeping the indicator of $H>k$:
+\[
+     (1-y_k)A_k\le y_k\alpha n-y_k\log y_k+o(n) .
+\]
+Since $1\le M_k\le k$, we obtain $\liminf y_k\ge\eta_0$. In particular $t_1=y_1$ has lower limit at least $\eta_0$. At every integer
+\[
+        M_{k+1}=M_k+t_k=M_k(1+y_k/k).
+\]
+Induction gives $\liminf t_k\ge(\eta_0/k)\prod_{j=1}^{k-1}(1+\eta_0/j)=q_k$.
+
+On a fixed graph the probability of both under independent fair signs satisfies
+\[
+      1-2^{-a}
+       =\sum_{j\ge0}2^{-j-1}\ind_{\{a>j\}}
+       \ge \sum_{j\ge0}2^{-j-1}\ind_{\{H>2^j\}}.
+\]
+Average, take lower limits on finite partial sums, then let the truncation grow.
+\end{proof}
+
+\smh{Interpretation.} At $c\le1/2$ the arbitrarily far tail of $H$ has vanishing contribution to the conditioned mean as $K\to\infty$, uniformly in $n$. At $c>1/2$ every integer cutoff has a positive lower tail bound. In fact the sum of the $q_k$ diverges by the product recurrence. The first few terms of the dyadic series already give useful sign probabilities, even with a lower bound for $\ell$ and an upper bound for $\alpha$.
+
+\smh{Limits of this conclusion.} Neither the series nor any particular power law above is asserted to be exact. In the companion \file{conditioned.pdf} a separate path-rotation argument gives probability tending to one at $c\ge12$.
+
+\pg{10. An explicit estimate without an unspecified constant}{degree}
+
+Here the input is just the necessary condition of minimum degree two. Write
+\[
+  g(x)=\ee^x-1-x,\qquad
+  F_c(x)=\log g(x)-x^2/(2c)\quad(x>0).
+\]
+\begin{prop}\label{min}
+For each fixed $c>0$ and $x>0$,
+\[
+ \ell\ge\log c-1+c/2-\max_{u>0}F_c(u)
+       \ge\log c-1+c/2-F_c(x)-\tfrac c2 F'_c(x)^2.
+\]
+\end{prop}
+
+\begin{proof}
+Let $X$ be a centered normal of variance $p/(1-p)$. Then
+\[
+   \BB(H>0)\le\BB(\delta(G)\ge2)
+          \le(1-p)^N\,\E[g(X)^n].
+\]
+Indeed expand the $n$ factors in powers $d_i\ge2$ with weights $1/d_i!$. Odd total degree gives zero and total degree $2j$ contributes the number $(2j-1)!!$ of pairings times $(p/(1-p))^j$. For a simple graph with these degrees exactly $\prod_i d_i!$ pairings give that graph by labeling half-edges. Extra pairings can only increase the sum. Termwise integration is valid by domination of the absolute series by $\ee^{n|X|}$.
+
+For $u\ge0$ one has $0\le g(-u)\le g(u)$. On any compact positive interval the logarithm of the positive integrand divided by $n$ tends uniformly to $F_c$. Near zero the logarithm of $g$ goes to $-\infty$. For large $u$ use $\log g(u)\le u$ and $p=c/n$ to dominate the integrand (apart from its normalizing factor) by $\exp(-nu^2/(8c))$ once $n$ and $u$ are sufficiently large. The normalization has logarithm $O(\log n)$. Taking the upper limit of $n^{-1}\log\BB(H>0)$ gives at most $-c/2+\max F_c$. Stirling's formula gives $n^{-1}\log \E_{\BB}H\to\log c-1$.
+
+Finally
+\[
+       (\log g)''(u)=\frac{\ee^u(1-u)-1}{g(u)^2}<0
+       \quad(u>0).
+\]
+Thus $F_c$ lies below its tangent at $x$ minus $(u-x)^2/(2c)$. Maximizing this quadratic gives the second bound.
+\end{proof}
+
+The estimate may be negative close to $1/2$. The strict positive result throughout $c>1/2$ uses the external theorem in Section 3.
+
+\pg{11. Certified examples and a perturbation calculation}{examples}
+
+Every displayed number in the last three columns is a rounded-down lower bound for a lower limit under $\PP$. The sign rules are one uniformly chosen present edge and independent fair signs. The last column concerns the graph alone.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$c$ & test $x$ & lower $\ell$ & one edge & fair signs & $H>256$\\
+\midrule
+1.5 & 2.114 & .002780033 & .001208 & .003231 & .000019\\
+2   & 2.551 & .093380776 & .035533 & .077628 & .000863\\
+2.5 & 2.976 & .188207622 & .063658 & .129571 & .002137\\
+3   & 3.399 & .284089799 & .086480 & .172817 & .003883\\
+4   & 4.260 & .471931403 & .119718 & .244797 & .008891\\
+6   & 6.085 & .808623924 & .153847 & .348911 & .023742\\
+10  &10.005 &1.303083589 & .165282 & .461077 & .057201\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use Corollary \ref{one} with $\log(1+\ee)<1.314$ and Theorem \ref{fixedtails} with $x_{10}^2$ in place of $\alpha$. The fair-sign column uses $j=0,\ldots,8$ only. Section 12 describes the rounding.
+
+\smh{A spin calculation.} On qubits indexed by present edges use the computational basis and put
+\[
+  \ket{\psi}=|W|^{-1/2}\sum_{w\in W}\ket{w},\quad
+  H_0=I-\ket{\psi}\bra{\psi},\quad D=\sum_{e\in G}Z_e,\qquad
+  Z_e\ket w=(-1)^{w_e}\ket w.
+\]
+Let $E(\lambda)$ be the ground energy of $H_0+\lambda D$ near zero. In a matrix whose rows form a basis of $W$, group equal nonzero columns and write $b_i$ for their multiplicities. Then
+\[
+         E(\lambda)=(m-V)\lambda-\sum_i b_i^2\lambda^2+O_G(\lambda^3).
+\]
+Indeed the uniform expectation of each nonzero binary character is zero. Equal nonzero columns give identical characters and unequal ones give orthogonal characters. Thus $\langle D\rangle=m-V$ and $\operatorname{Var}D=\sum_i b_i^2$. The excited subspace has energy one, so the first correction to the eigenvector, orthogonal to $\psi$, is $-(D-\langle D\rangle)\ket{\psi}$. Taking its matrix element against $\bra{\psi}D$ gives the asserted quadratic coefficient.
+
+Consequently $1-E'(0)/m$ is exactly the one-edge probability at fixed $G$. Theorem \ref{thr} describes a threshold for its graph average. The construction specifies a finite operator. It assumes neither a physical implementation nor a perturbative approximation to the discrete sign change.
+
+\pg{12. Checks, sources and credit}{checks}
+
+\smh{Finite calculations.} Run \file{python -B clipped.py} with Python 3.10 or later and assertions enabled. The saved output is \file{clipped.txt}. The program enumerates every simple labeled graph of orders 3 through 6. Among them 1, 10, 218 and 10,078 respectively contain tours. For $p=1/5,1/2,4/5$ it evaluates the marked and unmarked distributions separately, including all chord deletions for a fixed mark. It checks the measure change, the pivotal identity, the entropy inequalities and the rank formula bounds. Logarithms in these finite consistency checks use 60-digit decimal arithmetic with tolerance $10^{-49}$.
+
+For the 218 graphs of order 5 it checks the spin coefficients from the diagonal values on the whole space $W$. For three profiles per graph it sums over signs with integer weights, then compares to the character calculation and the two-moment inequalities using exact fractions.
+
+\smh{Certified bounds.} The numerical lower limits in Section 11 use rational arithmetic alone. For $0\le t\le11$ sum the exponential through degree 69 and bound the tail by its degree-70 term times $(1-t/71)^{-1}$. For $u\ge1$ use
+\[
+    \log u\ge 2\sum_{i=0}^{47}
+              \frac{((u-1)/(u+1))^{2i+1}}{2i+1}.
+\]
+To upper bound $\log g(x)$, subtract this lower bound for $\log(\ee^x/g(x))$ from $x$, using an upper bound on $\ee^x$ in the decreasing ratio $z/(z-1-x)$. Bound $|F'_c(x)|$ at the endpoints of the exponential interval. Round the recursion for $x_i$ upwards and the coefficient $\eta_0$ downwards. These are certificates of inequalities, not simulated frequencies.
+
+\smh{Sources.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://arxiv.org/pdf/2503.08984\#page=34}{J. Gaudio, C. Sandon, J. Xu and D. Yang, Phase Transitions in Planted $k$-Factor Recovery, Theorem 2.3 and Appendix C.}
+The companion notes \file{sparse.pdf} and \file{conditioned.pdf} in this directory give the small-$c$ input and the separate large-$c$ theorem.
+
+\smh{Provenance.} Yuta Shibahara proposed the orthogonality and standard-basis approach, investigating its relation to quantum perturbation theory and applying it to Conjecture 6.1. The entropy transfer, bounds, model here, draft and checks were developed with AI assistance in that investigation. See \file{../ORIGINS.md} for the division of contributions. This draft has not been peer reviewed or formally verified.
+\end{document}

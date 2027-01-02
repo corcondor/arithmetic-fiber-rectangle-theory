@@ -1,0 +1,966 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{A resultant of order 1728}
+\newcommand{\longtitle}{A resultant of order 1728 at the prime 41}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={A resultant of order 1728 at the prime 41},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}LOCAL DISCRIMINANTS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.16}
+\AtBeginDocument{\fontsize{12.8}{16.1}\selectfont}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Lmb}{\Lambda}
+\newcommand{\vp}{\nu_p}
+\newcommand{\dlog}{\,d\log}
+\newcommand{\teich}[1]{[#1]}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\ffp}{\F_p}
+\newcommand{\lbar}{\overline L}
+\newcommand{\tht}{\theta}
+\newcommand{\al}{\alpha}
+\newcommand{\sg}{\sigma}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\ffrac}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\argg}{\mathcal R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\prm}{\mathfrak p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\hl}[1]{\textcolor{jade}{\textbf{#1}}}
+\newcommand{\ul}[1]{\underline{#1}}
+\newcommand{\pt}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\eql}[1]{\quad\mathrm{(#1)}}
+\newcommand{\vfive}{\nu_5}
+\newcommand{\bm}{\mathbf b}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\op}{\mathsf P}
+\newcommand{\Del}{\mathcal N}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\FF}{\mathbb F_5}
+\newcommand{\ZZ}{\mathbb Z_5}
+\newcommand{\QQ}{\mathbb Q_5}
+\newcommand{\degm}{\mathfrak d}
+\newcommand{\RK}{30}
+\newcommand{\RP}{31}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sn}{s}
+\newcommand{\fr}{\mathcal F}
+\newcommand{\n}{\nu}
+\newcommand{\bmt}{\mathsf W}
+\newcommand{\tvl}{\mathcal V}
+\newcommand{\COV}{\begin{pmatrix}3/8&1/4\\1/4&1/4\end{pmatrix}}
+\newcommand{\Prev}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/a0339482e9e5e51ac3a01e270398fc75d7417e6f/research/fiber-rectangle/negative-cycles/core/finite/cusp/cusp.pdf\#page=#1}{#2}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\bas}{\boldsymbol{\omega}}
+\newcommand{\Hdg}{\mathsf H}
+\newcommand{\Pry}{\mathcal P}
+\newcommand{\four}{\mathsf U}
+\newcommand{\GP}{\mathsf G}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Cx}{\mathbb C}
+\newcommand{\frc}[1]{\mathfrak{#1}}
+\newcommand{\co}{\mathrel{:=}}
+\newcommand{\tref}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/a0339482e9e5e51ac3a01e270398fc75d7417e6f/research/fiber-rectangle/negative-cycles/core/#1}{#2}}
+\newcommand{\Zer}{\mathcal Z}
+\newcommand{\ru}{\mathfrak m}
+\newcommand{\ph}{\varphi}
+\newcommand{\Hd}{\mathcal H}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\SE}{\mathsf E}
+\newcommand{\bkr}[1]{\left(#1\right)}
+\newcommand{\old}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/a0339482e9e5e51ac3a01e270398fc75d7417e6f/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\ncv}[1]{\Prev{#1}{Cusp, p.\,#1}}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Frob}{\mathsf F}
+\newcommand{\ssg}{\mathsf S}
+\newcommand{\vpole}{\lambda}
+\newcommand{\Detp}{\Delta_p}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\fg}{\mathsf L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\Vect}{\mathcal V}
+\newcommand{\bx}[1]{\old{branches/branches.pdf\#page=#1}{Six poles, p.\,#1}}
+\newcommand{\cl}{\operatorname{Cl}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\red}{\operatorname{red}}
+\newcommand{\Mlat}{\mathcal M}
+\newcommand{\ptwo}{\mathfrak r}
+\newcommand{\pirel}{\varpi}
+\newcommand{\om}{\Omega}
+\newcommand{\ddif}{\partial}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\by}[1]{\old{trace41/trace41.pdf\#page=#1}{Three CM orders, p.\,#1}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\ta}{\tau}
+\newcommand{\kkp}{\mathbb Z_{41}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\LLL}{\mathcal S}
+\newcommand{\Ui}{\mathcal U}
+\newcommand{\Om}{\Omega}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\frobp}{\pi}
+\newcommand{\pK}{\varpi}
+\newcommand{\ft}[1]{\widehat{#1}}
+\newcommand{\rrat}{\mathsf r}
+\newcommand{\vvv}{\mathsf v}
+\newcommand{\Un}{\mathsf U}
+\newcommand{\leg}[1]{\left(\frac{#1}{41}\right)}
+\newcommand{\epsm}{\mathsf e}
+\newcommand{\narrow}[1]{\begingroup\small #1\par\endgroup}
+\newcommand{\mF}{\mathsf F}
+\newcommand{\FP}{\mathbb F_{41}}
+\newcommand{\Ca}{\mathcal C}
+\newcommand{\St}{\mathsf T}
+\newcommand{\car}{\mathcal C}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\omf}{\omega_F}
+\newcommand{\comb}{\mathcal R}
+\newcommand{\IR}{\mathsf R}
+\newcommand{\nuu}{\nu_{41}}
+\newcommand{\bfq}{\mathcal Q}
+\newcommand{\memo}[1]{\par{\small\sffamily\color{dimc}#1\par}}
+\newcommand{\sigbox}[1]{\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\continued}[3]{\newpage\chapnav{#1}{#1   #2}\hd{#1\quad #3}}
+\newcommand{\cred}{\memo{Original research questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}}
+\newcommand{\Xa}{\mathcal X}
+\newcommand{\JP}{\mathcal J}
+\newcommand{\SSS}{\mathsf S}
+\newcommand{\pc}{\mathop{\rm Pic}\nolimits}
+\newcommand{\Geo}{\overline{\mathbb F}_{41}}
+\newcommand{\POne}{\mathbb P^1}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\Te}{\mathsf T}
+\newcommand{\Xb}{\mathcal X}
+\newcommand{\ddagJ}{\widehat J}
+\newcommand{\Fpp}{\mathbb F_p}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\chpoly}{\operatorname{char}}
+\newcommand{\Prr}{\mathbb P}
+\newcommand{\Pow}{\operatorname{pow}}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\pdiv}{\operatorname{div}}
+\newcommand{\AR}[1]{\old{sections/sections.pdf\#page=#1}{Sections, p.\,#1}}
+\newcommand{\aacite}{\old{sections/sections.pdf}{\emph{A repeated Cartier eigenvalue at 41}}}
+\newcommand{\Hbar}{\overline H}
+\newcommand{\Rest}{\mathsf R}
+\newcommand{\Fq}{\mathbb F_{41}}
+\newcommand{\FFrob}{\operatorname{Fr}}
+\newcommand{\fold}{\operatorname{lcm}}
+\DeclareMathOperator{\ac}{ac}
+\DeclareMathOperator{\disc}{disc}
+\newcommand{\kbar}{\overline{\mathbb F}_p}
+\newcommand{\hc}{\mathfrak h}
+\newcommand{\rs}{\mathcal R}
+\newcommand{\rmres}{\mathsf R}
+\newcommand{\pmc}{N_{\pm}}
+\newcommand{\eqc}{N_{=}}
+\newcommand{\Pp}{P_p}
+\begin{document}
+
+
+\chapnav{1}{01   A second occurrence of 1728}
+\intro{On the time curve of the auxiliary Hamiltonian the order of a specified resultant is 1728 precisely at 41. Its first coefficient there is 36. We explain the roles of the pole coordinate, the elliptic curves at the poles, and a quadratic character that is independent of the choice of coordinate.}
+\cred
+\hd{1\quad What the integer measures}
+A question of Yuta Shibahara starts from the integer $L_3=1728$. For a normalized quadratic lattice this is the value of $j$ at the square lattice and one sixth of a second derivative of $j$. Another question starts from an exceptional multiplicity at 41. We ask how both numbers can arise from the same differential equation.
+
+Let $p\ge13$ be prime. For the primitive reduced time equation $\Pp(T,Y)$ of page 4, with $Y=u\rho$, define
+\[
+       R_p(T)=\Res_Y(\Pp,\partial_Y\Pp),\qquad
+       \Delta_p(T)=\disc_Y(\Pp).
+\]
+Here $T=u^{-2}$, and the special fiber is normalized by $\Pp(0,Y)=Y-1$. We use the discriminant of the full degree, even at a drop of degree.
+\[
+ \boxed{\begin{aligned}
+     R_{41}(T)&=36\,T^{1728}+O(T^{1729}),\\
+     \Delta_{41}(T)&=9\,T^{1722}+O(T^{1723}).
+ \end{aligned}}
+\]
+\boxline{Of the 1728 units of order, 366 come from the different, 1356 from tangencies of distinct branches, and six from the choice of the point at infinity on the $Y$-line.}
+\pg{2\quad Two quadratic questions}
+Put $K=\F_p((T))$. Write $\ac f$ for the first nonzero coefficient of a Laurent series. Let $\chi$ be the quadratic character of $\F_p$.
+
+\begin{theorem}
+For every prime $p\ge13$ the following conditions are equivalent.
+\begin{enumerate}
+\item $R_p$ is a square in $K$.
+\item $p$ splits in $\Q(\ii)$.
+\item The reduction of $y^2=x^3-x$ at $p$ is ordinary.
+\end{enumerate}
+The order of $\Delta_p$ is always even. Its unit has character
+\[
+ \boxed{\chi(\ac\Delta_p)=
+  \begin{cases}
+   1 &p\equiv 1\pmod4,\\
+   \chi(2)&p\equiv 7\pmod{12},\\
+   (-1)^{(h(-p)-1)/2}&p\equiv11\pmod{12}.
+  \end{cases}}
+\]
+Here $h(-p)$ is the ideal class number of $\Q(\sqrt{-p})$ in the last case.
+\end{theorem}
+
+The second formula concerns the sign of a Frobenius permutation, even for wildly ramified time sheets. Its field in the last row varies with $p$. The first criterion uses a fixed field.
+
+\hd{Guide}
+\chapgo{3}{3\enspace The time equation}\hfill
+\chapgo{6}{6\enspace Pole coordinates}\hfill
+\chapgo{10}{10\enspace The resultant}
+
+\chapgo{15}{15\enspace The case of 41}\hfill
+\chapgo{20}{20\enspace Square classes}\hfill
+\chapgo{26}{26\enspace Certificates}
+
+\memo{The local input is the pole description in \bx{12}--\bx{17}. We specify the part used here and derive the separation of the projected branches.}
+\continued{3}{The equation of motion}{The equation of motion}
+Use the nonautonomous Hamiltonian
+\[
+    \mathcal H=\frac{v^2}{2}-\rho^2+\frac23u\rho^3,
+    \qquad \dot\rho=v,\quad\dot v=2\rho-2u\rho^2.
+\]
+Its time derivation and our projection are
+\[
+ D=\partial_u+v\partial_\rho+
+                  (2\rho-2u\rho^2)\partial_v,\quad
+ s=u^{-1},\quad T=s^2,\quad Y=u\rho .
+\]
+At the generic time in characteristic $p$ impose the two equations
+\[
+                     D^p\rho=D^{p+1}\rho=0 .
+\]
+Discard the stationary solution $(0,0)$. The involution $(u,\rho,v)\mapsto(-u,-\rho,v)$ preserves this system and the two projected coordinates. The input and its relation to the original word are given in \bx{3} and \old{sections/sections.pdf}{\emph{A repeated Cartier eigenvalue at 41}}.
+
+\hd{The finite branch}
+The distinguished solution $A(T)$ near 1 obeys
+\[
+  A-A^2=T(2\theta+1)(\theta+1)A,\qquad \theta=T\,d/dT.
+\]
+Indeed $\rho=A/u$ and $v=-(1+2\theta)A/u^2$. The constant term 1 and the unit linearization of $A-A^2$ determine the solution. The first terms are
+\[
+                             A=1-T+5T^2+O(T^3).
+\]
+As $D$ on this formal solution is the usual time derivative, its $p$th power vanishes. All other nonstationary solutions have poles in $Y$.
+\pg{4\quad Which equation is normalized?}
+Write $k=\kbar$, $q=\lfloor(p-1)/6\rfloor$ and $d=pq+1$. The input theorem on page 5 gives $q$ groups of $p$ conjugate polar values, each of $T$-valuation $-1/p$, as well as the finite value. Pages 6--9 show that all the projected roots are distinct.
+
+Form the monic product of $Y-Y_i$ over the $d$ values. This product is defined over $\F_p((T))$ by descent, using the involution of page 3 for the passage from $s$ to $T$. Multiply by $T^q$, then by a unit to make its reduction at $T=0$ equal to $Y-1$. Call the result $\Pp$.
+
+\begin{lemma}
+This gives a primitive polynomial over $\F_p[[T]]$. The only freedom in the normalization is a scalar series $u_0$ with $u_0(0)=1$.
+\end{lemma}
+\smh{Proof}Each polar group has product of valuation $-1$. When computing the constant and linear coefficients after multiplication by $T^q$, every contribution missing a polar root vanishes modulo $T$. This gives a nonzero multiple of $Y-1$. No coefficient can have valuation below zero. Two choices with the specified roots and reduction therefore differ by the stated unit. \hfill$\square$
+
+Both the order and the angular component of $R_p$ and $\Delta_p$ are unchanged by the allowed scalar. In particular one can use a cleared polynomial eliminant of degree $d$ with the same generic roots and reduction. One must remove any repeated components or extraneous factors first.
+
+\boxline{Our all-prime result uses the reduced projection. The concrete coefficient arrays at eight primes are checked separately on pages 26--29.}
+\pg{5\quad Elliptic data and the input on poles}
+Set
+\[
+  n=(p-1)/2,\quad \ell=n+1,\qquad
+  F_h(X)=4X^3-X/3+h,
+\]
+\[
+  H(h)=[X^{p-1}]F_h(X)^n,\quad
+  J(h)=[X^{p-2}]F_h(X)^n,\qquad \lambda_h=J(h)/3 .
+\]
+The symbol $J$ in these formulas is a coefficient, distinct from the elliptic invariant $j$. The curve $y^2=F_h(X)$ has
+\[
+       j(h)=\frac{1728}{1-729h^2}
+\]
+where smooth. The coefficient $H$ tests supersingularity. Label the polar groups by its distinct roots $h_1,\ldots,h_q$.
+
+\hd{Local input from the preceding proof}
+The construction in \bx{12}--\bx{17} gives the following facts.
+\begin{itemize}
+\item $H$ has degree $q$ and simple roots. The cubics at these roots are smooth and $\lambda_h\ne0$.
+\item Apart from the stationary and distinguished solutions, there is one separable extension of degree $p$ over $k((s))$ for each such label, counted with its indicated embedding data.
+\item Its uniformizer $t$ can be chosen with
+\[
+    Q=Q_h(t^p)=\lambda_h t^p+O(t^{3p}),\quad
+    s=\frac Q{1+tQ},\quad Y=(1+tQ)\frac U{t^2}.
+\]
+Here $Q_h$ is odd. The local series $U$ is specified on page 6.
+\end{itemize}
+The assertion about the labels is geometric. Two labels could a priori give the same projected branch. The first term that separates them will also determine their intersection number.
+\continued{6}{Pole coordinates}{Passage to the projected curve}
+In the notation of page 5 the local construction solves
+\[
+ ((\vartheta-2)(\vartheta-3)-2t^2)U+2(1+tQ)U^2=0 ,
+ \qquad \vartheta=t\,d/dt.
+\]
+The coefficient at index $p-1$ of $U$ is set to zero in the basis over $k[[t^p]]$. The constant term is $-3$ and the coefficient of $t^6$ is $3h/28$. The triangular equations have multiplier $(j-6)(j+1)$ at index $j$. In particular $U_2=1/2$ and $U_4=-1/20$.
+
+The transformation $t\mapsto-t$, $Q\mapsto-Q$ preserves the equation, the chosen zero row, and the prescribed label. By uniqueness in the construction on \bx{15}--\bx{17}, $U$ is even. Write
+\[
+ w=t^2,\qquad V_h(w)=(1+tQ)U,\qquad y=1/Y .
+\]
+Then
+\[
+ V_h(w)=-3+w/2-w^2/20+(3h/28)w^3+O(w^4),
+ \qquad w=y V_h(w).
+\]
+The last identity has a unique solution $w_h(y)$ in $y k[[y]]$ with linear term $-3y$.
+
+\hd{Local equation}
+Both $T$ and $y$ are even in $t$, and $y$ has order one in $w$. Thus the projected branch is a smooth graph
+\[
+       T=T_h(y)=\frac{Q_h(t^p)^2}{(1+tQ_h(t^p))^2},
+       \qquad w=w_h(y).
+\]
+The graph has order $p$ in $y$. The map to the time line is wildly ramified.
+\pg{7\quad The first term after a $p$th power}
+Use the following coefficients, one pair per label.
+\[
+   c_h=-3\lambda_h^2,\qquad
+   b_h=-2c_h\lambda_h(-3)^\ell .
+\]
+\begin{lemma}
+Writing $T_h(y)=y^p Z_h(y)$ gives
+\[
+ Z_h(y)=c_h\big(1-2\lambda_h w_h(y)^\ell\big)+O(y^p),
+ \quad T'_h(y)=\ell b_h y^{p+\ell-1}+O(y^{p+\ell}).
+\]
+In particular both $c_h$ and $b_h$ are nonzero.
+\end{lemma}
+\smh{Proof}From $w/y=V_h(w)$,
+\[
+ Z_h=(Q_h(t^p)/t^p)^2 V_h(w)^p(1+tQ_h(t^p))^{-2}.
+\]
+The first two factors are constant modulo $w^p$. The last has linear correction $-2\lambda_h w^\ell$ since $2\ell=p+1$. This proves the first formula, and $w_h=-3y+O(y^2)$ gives the second. \hfill$\square$
+
+\hd{The different}
+The complete local ring $k[[y]]$ is finite free of rank $p$ over $k[[T]]$ by Weierstrass preparation. It is generated by $y$ with relation the distinguished factor of $T_h(y)-T$. The derivative of this relation on the branch is $T'_h$ times a unit. Thus the degree-$p$ extension is separable and the different exponent is
+\[
+                         p+\ell-1=(3p-1)/2 .
+\]
+In particular each polar label contributes 61 at $p=41$. The order $p$ of the map itself does not give the different exponent.
+\pg{8\quad How far apart are two labels?}
+Let $i\ne j$, and use $i$ as a subscript for the label $h_i$. Define $n_{ji}$ and $B_{ji}$ by
+\[
+      T_j(y)-T_i(y)=B_{ji}y^{n_{ji}}+O(y^{n_{ji}+1}),
+      \qquad B_{ji}\ne0.
+\]
+\begin{prop}
+The following are all the possibilities.
+\begin{center}
+\begin{tabular}{lcl}
+\toprule
+condition&$n_{ji}$&$B_{ji}$\\
+\midrule
+$c_i\ne c_j$&$p$&$c_j-c_i$\\
+$\lambda_j=-\lambda_i$&$p+\ell$&$b_j-b_i$\\
+$\lambda_j=\lambda_i$&$p+\ell+3$&
+$b_i\ell(27/28)(h_j-h_i)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{prop}
+\smh{Proof}The first two rows follow from page 7. For the last row the coefficients of $V$ first differ at the cubic term. Subtract the two implicit equations for $w$. The part due to changing the argument of $V$ is divisible by $y(w_j-w_i)$, so
+\[
+ w_j-w_i=y\frac{3}{28}(h_j-h_i)(-3y)^3+O(y^5).
+\]
+Dividing by $w_i$ gives
+\[
+                w_j/w_i=1+\frac{27}{28}(h_j-h_i)y^3+O(y^4).
+\]
+Now $\ell+3<p$ and $\ell$ is a unit. Use the binomial expansion on page 7. All displayed coefficients are nonzero. \hfill$\square$
+
+The distinct smooth graphs account for $pq$ different roots over the generic $T$-line. The finite root supplies the remaining one. These graphs also remain distinct after the quadratic extension $T=s^2$, since the quadratic base extension has degree prime to $p$ and the original factors are coprime.
+\pg{9\quad How much of the local series suffices?}
+By a jet of order $m$ of $Z$ we mean its coefficients up to and including $y^m$. Suppose the list of labels and their $\lambda$ values is known. Let $\pmc$ count unordered pairs of opposite slopes $\lambda_i,\lambda_j$, and $\eqc$ pairs of equal slopes.
+
+\begin{cor}
+The least uniform jet order that separates all labels is
+\[
+   \begin{cases}
+       0&\pmc=\eqc=0,\\
+       \ell&\eqc=0,\ \pmc>0,\\
+       \ell+3&\eqc>0.
+   \end{cases}
+\]
+\end{cor}
+This follows from the exact orders and nonzero coefficients on page 8. For example $p=41,43,73$ require orders $21,25,40$ respectively.
+
+\hd{Inversion without a table of labels}
+The jet to order $\ell+3$ always suffices to recover $h$ directly. First read $c$ and $b$ from $Z$, then compute
+\[
+ \lambda=\frac{-b}{2c(-3)^\ell},\qquad
+ (w/y)^\ell\equiv\frac{1-Z/c}{2\lambda y^\ell}\pmod{y^4}.
+\]
+The root with constant term $-3$ is unique, since $\ell$ is invertible. With $w$ known through degree four, use
+\[
+ h=\frac{28}{3}[y^3]\big(w/y+3-w/2+w^2/20\big)/(-3)^3 .
+\]
+Thus the pole coordinate recovers the energy of the autonomous elliptic problem. The sign lost by the first coefficient $c=-3\lambda^2$ is already recovered by $b$.
+\continued{10}{Orders and leading coefficients}{A factorization in two variables}
+Reverse the chosen equation and abbreviate
+\[
+   G(T,y)=y^d\Pp(T,1/y),\quad C=\prod_{i=1}^q c_i,\quad
+   a_d(T)=[Y^d]\Pp(T,Y).
+\]
+We have $G(0,y)=y^{d-1}(1-y)$ and
+\[
+       G(T,y)=U_0(T,y)\prod_{i=1}^q(T_i(y)-T)
+             \quad\hbox{in }k[[T,y]],
+       \qquad U_0(0,0)=1/C .
+\]
+Each factor divides $G$ by substitution, and it is prime since the quotient by it is $k[[y]]$. Distinct factors are nonassociate by page 8. Comparing orders and first coefficients at $T=0$ now gives the asserted unit.
+
+\hd{The missing leading coefficient}
+Evaluate at $y=0$ to obtain
+\[
+             a_d(T)=(-1)^q T^q/C+O(T^{q+1}).
+\]
+For our sign convention the resultant is
+\[
+                R_p=(-1)^{d(d-1)/2}a_d\Delta_p .
+\]
+This identity uses the generic degree $d$ of the equation. The derivative has degree $d-1$ since $d\equiv1\pmod p$. The discriminant is unchanged by reversal, since it is the binary discriminant and the determinant of the coordinate interchange occurs to the even power $d(d-1)$.
+
+\boxline{Keeping $a_d$ records the chosen mark $Y=\infty$. Dropping it makes the order independent of a constant projective coordinate change.}
+\pg{11\quad Norm of the derivative}
+For each label set
+\[
+ e_i=p+\ell-1+\sum_{j\ne i}n_{ji},\qquad
+ g_i=\ell b_i\prod_{j\ne i}B_{ji}.
+\]
+On the graph $T=T_i(y)$ the derivative $G_y$ has order $e_i$ and leading coefficient $g_i/C$. Indeed exactly one factor can be differentiated without giving zero on that graph. All other factors give the differences computed on page 8.
+
+\hd{Norm with the leading term retained}
+Let $N_i$ denote the norm to $k((T))$ from the $i$th graph. Then
+\[
+              N_i(y)=T/c_i+O(T^2).
+\]
+To see this, prepare $T_i(y)-T$ in $y$ as a unit with constant $c_i$ times a monic degree-$p$ polynomial. Its constant in $y$ begins with $-T/c_i$. Multiply by $(-1)^p$ to take the norm. A unit with residue $x$ has norm of residue $x^p$ by reduction to the local algebra $k[y]/(y^p)$. Thus
+\[
+  N_i(G_y)=
+       (g_i/C)^p c_i^{-e_i}T^{e_i}+O(T^{e_i+1}).
+\]
+The label set is stable under Frobenius, with slopes and leading coefficients equivariant. In particular $\prod_i(g_i/C)$ belongs to $\F_p^\times$.
+
+The remaining root, near $y=1$, is simple. The value of $G_y$ there begins with $-1$. This sign will be needed when using a resultant in the original variable $Y$.
+\pg{12\quad The full formula}
+\begin{theorem}
+With the conventions on pages 4, 8 and 11,
+\[
+ \boxed{\begin{aligned}
+ \ord_T\Delta_p&=q(p+\ell-1)+2\sum_{i<j} n_{ji},\\
+ \ord_T R_p&=q(pq+\ell)+(p+1)\pmc+(p+7)\eqc,\\
+ \ac R_p&= C^{-(q+1)}\prod_{i=1}^q g_i c_i^{-e_i}.
+ \end{aligned}}
+\]
+\end{theorem}
+\smh{Proof}Put $a_0=\Pp(T,0)$, the leading coefficient of $G$ as a polynomial in $y$. The identity of the two discriminants gives
+\[
+  R_p=\frac{a_d}{a_0}\Res_y(G,G_y)
+     =a_d\,a_0^{d-2}\,G_y(T,1/A)\prod_i N_i(G_y).
+\]
+Here $a_0(0)=-1$. The three signs from $a_d$, $a_0^{d-2}$ and the finite branch have product $(-1)^{q+d-1}=1$. Apply page 11 and use Frobenius invariance. The resultant order is $q+\sum_i e_i$. For each unordered pair start with order $p$, then add $\ell$ for opposite slopes or $\ell+3$ for equal slopes. This gives the formula. \hfill$\square$
+
+\hd{Why the discriminant order is even}
+The total contact contribution is even. Here $p+\ell-1=p+n$ has the parity of $\ell$, and $q\ell$ is even, since when $q$ is odd we have $p\equiv3\pmod4$.
+\pg{13\quad A unique prime}
+\begin{cor}
+Among all primes $p\ge13$ one has
+\[
+                        \ord_T R_p=1728\iff p=41 .
+\]
+\end{cor}
+\smh{Proof}For $p\le31$, $q\le5$. Even assigning the largest correction to all ten possible pairs gives at most
+\[
+                 5(31\cdot5+16)+38\binom52=1235.
+\]
+For $p\ge43$ the lower bound is $7(43\cdot7+22)=2261$.
+
+For $p=37$ we would need $38i+44j=282$ with nonnegative integers $i,j$. Reduction of $19i+22j=141$ modulo 19 gives $j\equiv9\pmod{19}$, whereas $j\le6$. At 41, page 15 gives $q=6$, $\pmc=3$ and $\eqc=0$. Thus
+\[
+                  6(41\cdot6+21)+3\cdot42=1728 .
+\]
+This completes the classification. \hfill$\square$
+
+\hd{What fixes the integer}
+As soon as the three opposite pairs are known and further collisions excluded, the calculation has no adjustable scale. In the case of $q$ even, $\pmc=q/2$ and $\eqc=0$, the expression simplifies to
+\[
+                         q\big(p(q+1)+1\big).
+\]
+At 41 it is $6(41\cdot7+1)=12^3$.
+
+\boxline{The prime is characterized here by the order at a specified time and a specified mark. The unmarked discriminant has a different order.}
+\pg{14\quad Counting pairs in the ground field}
+We give a computation avoiding any choice of splitting field. Put $H_0=H/a$, where $a$ is the leading coefficient, and form
+\[
+     D_L(z)=\prod_{H(h)=0}(z-L(h)),\qquad
+                        L=\lambda\ \text{or}\ \lambda^2 .
+\]
+For any such polynomial $D$, define $E(D)$ to be the sum of $\binom{m}{2}$ over the distinct geometric roots of multiplicity $m$. Then
+\[
+              \eqc=E(D_\lambda),\qquad
+              \pmc=E(D_{\lambda^2})-E(D_\lambda).
+\]
+\hd{Two short recursions}
+Compute $\sum_i h_i^j$ for $0\le j<q$ by the Newton identities on $H_0$. Reduce each $L^r$, $1\le r\le q$, modulo $H_0$ and apply the resulting trace functional. These $q$ power sums determine $D_L$ by the same identities. All required divisions are by integers below $p$.
+
+Start with $D^{(0)}=D$ and replace $D^{(b)}$ by its gcd with its derivative to get $D^{(b+1)}$. Each positive multiplicity drops by one, so $E(D)=\sum_{b\ge1}\deg D^{(b)}$. This is the procedure in \file{contact.py}.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$p$&$q$&$\eqc$&$\pmc$&$\ord\Delta_p$&$\ord R_p$\\
+\midrule
+17&2&0&1&102&104\\
+19&3&1&0&224&227\\
+37&6&0&3&1554&1560\\
+41&6&0&3&1722&1728\\
+43&7&3&4&2580&2587\\
+73&12&4&10&12004&12016\\
+\bottomrule
+\end{tabular}
+\end{center}
+\continued{15}{The six poles at 41}{Three pairs at 41}
+The coefficient definitions give
+\[
+ \begin{aligned}
+  H(h)&=33+5h^2+12h^4+30h^6,\\
+  \lambda_h&=39h+2h^3+15h^5+25h^7 .
+ \end{aligned}
+\]
+The roots in $h^2$ are $10,32,15$. Choose $\Omega^2=3$ in $\F_{41^2}$. Since $3$ is a nonsquare, $\Omega^{41}=-\Omega$. It may be chosen as the alternating class sum of the \old{fifteenth/orbit41.md}{earlier class group calculation}.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$h$&$\lambda_h$&$c_h$&$b_h$&$b_h^2$&$j(h)$\\
+\midrule
+$16$&$20$&$30$&$8$&$23$&$28$\\
+$14$&$-5$&$7$&$5$&$25$&$3$\\
+$13\Omega$&$2\Omega$&$5$&$22\Omega$&$17$&$32$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Negating $h$ negates $\lambda_h$ and $b_h$, preserving $c_h$ and $j(h)$. We have exactly three opposite pairs. Only the last pair is interchanged by Frobenius on the six geometric labels.
+
+\hd{The sign hidden in the projected pole}
+Over $c=5$ the two graphs have
+\[
+           T=5y^{41}\ \pm22\Omega\,y^{62}+O(y^{63}).
+\]
+Thus their difference, divided by $44y^{62}$ and evaluated at zero with the indicated order of subtraction, recovers $\Omega$. The discriminant $-67$ labels this pair under the earlier correspondence of \by{8}. The choice of a square root of 3 orders the two branches.
+\pg{16\quad Resolving one contact at a time}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[dimc!40] (0,.35)--(0,4.2) (4,.35)--(4,4.2) (9,.35)--(9,4.2);
+\foreach \c/\b/\y in {30/8/3.55,7/5/2.18,5/{22\Omega}/.81}{
+ \draw[jade,thick] (0,2.18)--(4,\y)--(9,\y+.39);
+ \draw[jade,thick] (4,\y)--(9,\y-.39);
+ \fill[ink] (4,\y) circle(2pt) (9,\y+.39) circle(2pt) (9,\y-.39) circle(2pt);
+ \node[fill=white,inner sep=2pt] at (4,\y) {$c=\c$};
+ \node[right=1pt] at (9,\y+.39) {$+\b$};
+ \node[right=1pt] at (9,\y-.39) {$-\b$};
+}
+\fill[ink] (0,2.18) circle(2pt);
+\node[above] at (0,4.23) {$T=0$};
+\node[above] at (4,4.23) {$[y^{41}]T$};
+\node[above] at (9,4.23) {$[y^{62}]T$};
+\end{tikzpicture}
+\end{center}
+\memo{Reading the graph from left to right shows the first coefficients which distinguish the poles. The vertical positions distinguish labels and do not represent field elements on a real axis.}
+
+Each of the six graphs meets four others to order 41 and its opposite to order 62. Thus
+\[
+ \begin{aligned}
+ \sum_{i<j}n_{ji}&=12\cdot41+3\cdot62=678,\\
+ e_i&=61+4\cdot41+62=287,\\
+ \ord_T\Delta_{41}&=6\cdot287=1722 .
+ \end{aligned}
+\]
+The same 678 counts the length lost by the local ring at the polar point upon normalization. Indeed all six branches are smooth. Adding one more graph to a union of graphs contributes the length of its intersection with the union, by the exact sequence for two closed subschemes and their intersection.
+
+\boxline{The different of the normalized map is 366 over this fiber. Using 1722 or 1728 for it in Riemann--Hurwitz would give a spurious genus.}
+\pg{17\quad Why the first coefficient is 36}
+At 41 we have $C=(30\cdot7\cdot5)^2=10$ and $\ac a_d=1/C=37$. In particular $e_i=287$ is constant. Put $\mathcal S=\{30,7,5\}$ and let $v_c=b_h^2$ for $c_h=c$. On the graph with coefficient $b$ the contribution of the opposite graph is $-2b$. Thus
+\[
+       g_i=-2\ell b^2\prod_{x\in\mathcal S-\{c\}}(x-c)^2
+           =-v_c\prod_{x\in\mathcal S-\{c\}}(x-c)^2 .
+\]
+It is constant on the pair. Every number in this expression is in $\F_{41}$ even for the two nonrational labels.
+\[
+ \begin{aligned}
+    \ac R_{41}
+       &= C^{-294}\prod_{c\in\mathcal S}
+             \left(v_c\prod_{x\in\mathcal S-\{c\}}(x-c)^2\right)^2
+          =36,\\
+    \ac\Delta_{41}
+       &=(-1)^{247\cdot246/2}C\cdot 36=9 .
+ \end{aligned}
+\]
+
+\hd{An independent local check}
+Writing $T=y^{41}(c+y^{21}z)$ in the reversed time polynomial and removing its common $y$ power gives the following initial quadratics, up to the normalization of the equation.
+\[
+  37z^2+10,\quad 23z^2+40,\quad 4z^2+14 .
+\]
+Their roots square to $23,25,17$, respectively, exactly as on page 15. This check only requires the coefficient array of the plane equation. The leading coefficient 36 is also obtained by direct elimination on page 29.
+\pg{18\quad Changing the marked point}
+A constant invertible linear change of binary variables changes the discriminant by a nonzero constant to the power $d(d-1)$. Its order is unchanged and its unit changes by a square. In contrast the leading coefficient after the change is the value of the old binary form at the new point at infinity, with a choice of representative.
+
+\begin{prop}
+For marks in $\PP^1(\F_{41})$ the orders of the resulting resultants at $T=0$ are exactly as follows.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+mark&number&order of mark&order of resultant\\
+\midrule
+$Y\ne1,\infty$&40&0&1722\\
+$Y=1$&1&1&1723\\
+$Y=\infty$&1&6&1728\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{prop}
+\smh{Proof}The reduction of the binary form with coordinates $[Y:Z]$ is $(Y-Z)Z^{246}$. At $Y=1$ in the affine chart, the distinguished branch has $A=1-T+O(T^2)$ and the residual factor is a unit. At infinity apply page 10. These positive orders are finite, so every constant mark does give the full generic degree. \hfill$\square$
+
+\boxline{The polar point is intrinsically distinguished on the special fiber by its multiplicity. The order 1728 is recovered by marking it and using constant coordinates. A moving mark through the pole is a different question.}
+
+The same reasoning applies for general $p$ with $246$ replaced by $pq$ and $6$ by $q$. It is essential to specify the marking when relating a resultant to complex multiplication.
+\pg{19\quad Return to the single bracket}
+For $G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ let $L_m=L_m(1)$ use the normalization in the \old{sixteenth/README.md}{all-degree norm calculation}. The depth-three matrix and coefficient satisfy
+\[
+       C_3=\mat{5}{1/24}{-195/2}{1/8},\qquad
+       8\tr(C_3)=41,\qquad L_3=1728.
+\]
+The \old{tenth/bridge.md}{elliptic interpretation of $L_3$} uses the adjacent triples of the quadratic lattice. The proof on pages 5--17 uses the curves at the poles of the flow. Numerically the two results combine into
+\[
+        \boxed{R_{41}(T)=L_3^2 T^{L_3}+O(T^{L_3+1})}
+        \qquad\text{in }\F_{41}[[T]] .
+\]
+The exponent is an integer. Only the coefficient is reduced.
+
+From the earlier recurrence $L_{1+41n}\equiv35^n\pmod{41}$ and $35\equiv-L_3$, we also have
+\[
+                 L_{1+82n}\equiv(\ac R_{41})^n\pmod{41}
+                 \qquad(n\ge0).
+\]
+The initial residue 35 is recomputed from the word by \file{word.py}.
+
+\hd{A test against other primes}
+At 17 the three residues $\ac R_p,L_3^2,L_{1+2p}$ all equal 2. At 29 they equal $22,28,16$ respectively. Thus equality of first coefficients alone does not characterize 41 or give a universal word identity.
+
+\boxline{We have an identity of two computed invariants in the stated conventions. Its proof does not identify the square-lattice elliptic curve with any of the six elliptic curves on page 15.}
+\continued{20}{Square classes}{Keep the alternating signs}
+In $\F_p^\times$ write $x\sim y$ if $x/y$ is a square. Put
+\[
+  a=[h^q]H(h),\quad V=\prod_{i<j}(h_j-h_i),\quad
+  W=\prod_{i<j}B_{ji},\qquad \Lambda=\prod_i\lambda_i .
+\]
+Both alternating products change by the sign of the same permutation under Frobenius. Hence $W/V$ is a nonzero element of $\F_p$ and $W^2\sim V^2$. This handles the cases with equal or opposite slopes as well as the generic case.
+
+\begin{lemma}
+\[
+ \ac R_p\sim(-1)^{q(q+1)/2}(-3)^q\Lambda V^2 .
+\]
+\end{lemma}
+\smh{Proof}First $C=(-3)^q\Lambda^2$. By $2\ell=1$ in the field, $\ell b_i=-c_i\lambda_i(-3)^\ell$. Since $B_{ij}=-B_{ji}$,
+\[
+          \prod_i g_i=(-1)^{q(q+1)/2}C\Lambda(-3)^{q\ell}W^2 .
+\]
+Next,
+\[
+  \prod_i c_i^{e_i}=C^{pq+\ell-1}
+                \prod_{i<j}(c_i c_j)^{n_{ji}-p}.
+\]
+Every nontrivial last factor has $c_i=c_j$. The product of the square roots $c_i^{n_{ji}-p}$ over these unordered pairs is Frobenius invariant. Substitution in the formula on page 12 leaves the power $C^{1-\ell-(p+1)q}$, which combines with $(-3)^{q\ell}$ to give the stated class. \hfill$\square$
+
+The alternating product $V$ itself need not be rational. Dropping $V^2$ as if it were a square in the ground field would change the answer.
+\pg{21\quad Cancellation using the Hasse polynomial}
+At each label there is a derivative identity
+\[
+                      81\lambda_i=(729h_i^2-1)H'(h_i).
+\]
+For clarity, write $g=-1/6$ and $T_j=[X^{p-1}]X^j F_h^{n-1}$. The three coefficient identities from derivatives of $X^aF_h^n$, $a=0,1,2$, give, as in \bx{15},
+\[
+  T_2=-gT_0/6,\quad H=4gT_1+3hT_0,\quad
+  J=-4gT_2-3hT_1,\quad H'=nT_0.
+\]
+Use $H=0$ and $n=-1/2$ in the field. This proves the identity with $J=3\lambda$.
+
+\hd{Take products}
+The parity $H(-h)=(-1)^q H(h)$ follows by substituting $-X$ in the coefficient formula and using $n\equiv q\pmod2$. Hence
+\[
+ \prod_i(729h_i^2-1)=
+       27^{2q}H(1/27)H(-1/27)/a^2\sim(-1)^q .
+\]
+There is no zero factor since the corresponding cubics are smooth. Also
+\[
+     \prod_i H'(h_i)=(-1)^{q(q-1)/2}a^q V^2 .
+\]
+It follows that $\Lambda\sim(-1)^{q(q+1)/2}a^q V^2$. The two occurrences of $V^2$ now multiply to a ground-field square. We obtain
+\[
+                      \boxed{\ac R_p\sim(-3a)^q .}
+\]
+\boxline{The collision pattern matters for the order and the exact leading coefficient. The character of the leading coefficient needs only the leading term of $H$.}
+\pg{22\quad The fixed quadratic field}
+A nonzero series in $\F_p((T))$ is a square precisely when its order is even and its angular component is a square. Indeed after taking the square root of the leading monomial, a unit with constant term 1 has a unique square root with constant term 1.
+
+By page 12 the parity of $\ord R_p$ is that of $q$. We have $q$ even precisely when $p\equiv1\pmod4$. In that case page 21 gives the required square. If $q$ is odd the order already prevents a square. This proves the first criterion of page 2 and its equivalence to splitting in $\Q(\ii)$.
+
+\hd{The elliptic check}
+For $y^2=x^3-x$, test the coefficient
+\[
+    [x^{p-1}](x^3-x)^n=[x^n](x^2-1)^n .
+\]
+It vanishes for $n$ odd. For $n$ even it is $(-1)^{n/2}\binom{n}{n/2}$, a unit. By the Hasse invariant criterion this is exactly the stated ordinarity test. Over characteristic zero the model admits $(x,y)\mapsto(-x,\ii y)$ and has $j=1728$.
+
+\hd{Remove the mark}
+As $\ac a_d=(-1)^q/C\sim3^q$,
+\[
+  \chi(\ac\Delta_p)=
+       \chi(-1)^{d(d-1)/2}\chi(3)^q\chi(\ac R_p).
+\]
+For even $q$ all three factors are 1. For odd $q$ we need the unit of the resultant even though the resultant has odd order. We compute it next.
+\pg{23\quad A factorial of length one third}
+Suppose $p\equiv3\pmod4$, so $q$ is odd. The leading term of $H$ uses $q$ constant factors from $F_h^n$. The remaining factors have degree three except for a single linear factor in the second case below.
+\[
+ a=\binom nq
+ \begin{cases}
+    4^{2q} & p=6q+1,\\
+    -\frac{2q+2}3\,4^{2q+1} & p=6q+5 .
+ \end{cases}
+\]
+In the first case $\chi(-3)=1$. In the second, $3(2q+2)\equiv1\pmod p$ and $\chi(3)=1$. Thus in both cases
+\[
+  \chi(\ac R_p)=\chi\left(\binom nq\right)
+                     =-\chi((2q)!).
+\]
+For the last equality use $\binom nq\equiv(-4)^{-q}\binom{2q}{q}$ and the oddness of $q$.
+
+\hd{A character sum}
+Put $h=h(-p)$ on this page and the next. We use
+\[
+ W_p=\sum_{x=1}^{p-1} x\chi(x)=-ph .
+\]
+This is Dirichlet's finite class number formula. For example the half-interval version $\sum_{1\le x<p/2}\chi(x)=(2-\chi(2))h$ is given in the reference on page 30. Multiplying the residues in $W_p$ by 2 gives
+\[
+                 \chi(2)W_p=2W_p+p(2-\chi(2))h,
+\]
+which is equivalent. Here $h$ is odd, also immediate from the half-interval formula since the number of terms and $2-\chi(2)$ are both odd.
+\pg{24\quad The varying imaginary quadratic field}
+Let $m=\lfloor p/3\rfloor$ and $S=\sum_{1\le x\le m}\chi(x)$. Multiplying the residues in $W_p$ by 3 gives
+\[
+             \chi(3)W_p=3W_p+2p S .
+\]
+Indeed the middle third cancels under $x\mapsto p-x$ and the top third has sum $-S$ and quotient 2. It follows that
+\[
+       S=\tfrac12(3-\chi(3))h,\qquad
+       \chi(m!)=(-1)^{(m-S)/2}.
+\]
+
+\hd{Case $p\equiv7\pmod{12}$}
+Here $m=2q$, $\chi(3)=-1$, $S=2h$. The sign of $(2q)!$ is $(-1)^{q-h}=1$. Hence $\chi(\ac R_p)=-1$. Also $(-1)^{d(d-1)/2}=\chi(2)$ by the two possible classes 7 and 19 modulo 24. The discriminant character on page 22 is $\chi(2)$.
+
+\hd{Case $p\equiv11\pmod{12}$}
+Here $m=2q+1$, $\chi(3)=1$, $S=h$. Since $3m\equiv-2\pmod p$,
+\[
+ \begin{aligned}
+     \chi(m)&=-\chi(2),&
+     \chi(m!)&=-(-1)^{(h-1)/2},\\
+     \chi(\ac R_p)&=-\chi(2)(-1)^{(h-1)/2}.
+ \end{aligned}
+\]
+For $p\equiv11,23\pmod{24}$ respectively, $(-1)^{d(d-1)/2}=-\chi(2)$. Substituting gives $\chi(\ac\Delta_p)=(-1)^{(h-1)/2}$ and finishes the proof of the theorem on page 2. \hfill$\square$
+\pg{25\quad Which permutation has this sign?}
+The $d$ sheets over a generic time are distinct over a separable closure of $K=\F_p((T))$. The Galois action on their Vandermonde product, multiplied by $a_d^{d-1}$, is the permutation sign. Its square is $\Delta_p$. By the even order in page 12 the quadratic character is unramified, including the possibility that it is trivial.
+
+Consequently inertia acts by even permutations and any lift of residue Frobenius acts with sign $\chi(\ac\Delta_p)$. Indeed a square root after an unramified extension is $T^{\ord\Delta_p/2}$ times a unit whose residue is a square root of $\ac\Delta_p$.
+
+\hd{A concrete class number test}
+When $p\equiv11\pmod{12}$, the discriminant is a square locally if and only if $h(-p)\equiv1\pmod4$. Here are direct checks by reduced positive definite binary forms of discriminant $-p$.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$p$&23&47&59&71&83\\
+\midrule
+$h(-p)$&3&5&3&7&3\\
+$\chi(\ac\Delta_p)$&$-1$&1&$-1$&$-1$&$-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The field $\Q(\sqrt{-41})$ is not involved in this last criterion. At 41 the fixed splitting condition on page 22 holds, while the pair of supersingular labels on page 15 uses a different quadratic extension of the residue field.
+
+\boxline{The class number calculation reads the sign on all $d$ sheets. The permutation of only the $q$ polar labels can have a different sign. At 41 it is a transposition, whereas the full local sign is positive.}
+\continued{26}{Certificates}{From a plane equation to a certificate}
+Generate the terms in the generic equation as on \AR{10}, using $J_r=D^r\rho$ and eliminating $v$ between $J_p,J_{p+1}$. For each of the eight primes on page 29 this gives a polynomial of degree $d=pq+1$ in $Y$ after the monomial factors are removed. The data come from \old{sections/surface.py}{\file{surface.py}} in the adjacent directory \file{sections}. Each row of \file{surface41.txt}, for example, lists the coefficients of $Y^j$ in increasing order at a fixed $T$-degree, starting with $T^0$.
+
+\begin{lemma}
+These primitive equations agree locally with the reduced projection of page 4 up to units with constant term 1.
+\end{lemma}
+\smh{Proof}All $d$ projected roots solve the resultant equation. They are nonzero and pairwise distinct by pages 3 and 8. Monomial removal drops none of them. Thus a polynomial of $Y$-degree $d$ vanishing at all of them agrees with their product up to a scalar in $\F_p((T))$. Reduction to $Y-1$ fixes the valuation and residue of the relative scalar. \hfill$\square$
+
+\hd{Second elimination}
+Now eliminate $Y$ between this equation and its derivative. The largest example has degree 302 in $Y$. We store the full answer, including the initial zeros, in \file{disc43.txt} and similarly at the other primes. Despite the short filename, the stored polynomial is $R_p$, including the leading coefficient of the time equation and the resultant sign.
+
+\boxline{The direct elimination uses no Hasse roots, slopes, contact orders or point-counting information. It gives a separate check on all the constants and signs of page 12.}
+\pg{27\quad Certifying the degree before interpolation}
+Let $H$ now denote the least concave majorant on $[0,d]$ of the $T$-degrees of the coefficients of $Y^i$ at the integer abscissae $i$. Give a zero coefficient height zero for convenience. This piecewise linear function has integral breakpoints.
+
+\begin{lemma}
+The $T$-degree of the resultant is at most
+\[
+                            2\int_0^d H(x)\,dx-H(0).
+\]
+\end{lemma}
+\smh{Proof}Use columns $0,\ldots,2d-2$ in the Sylvester matrix. Measure each entry by the original power $i$ of $Y$ before differentiation. If its column is $c$ and its row has offset $b$, then $i=c-b$. The original rows have offsets $0$ to $d-2$, the derivative rows $-1$ to $d-2$. Thus their sorted offsets are
+\[
+                     -1,0,0,1,1,\ldots,d-2,d-2 .
+\]
+For two ordered offsets and crossed column indices, uncrossing moves both differences inside the old interval without changing their sum. Concavity can only increase the sum of the heights. This is a bound on products, so an absent entry after uncrossing causes no problem.
+
+Matching the sorted offsets to the sorted columns uses indices $1,\ldots,d-1$ twice each and $d$ once. The height sum is exactly the asserted area expression by trapezoidal integration. \hfill$\square$
+
+At 41 this gives 49213, below the 68920 nonzero elements of the cubic field. The actual degree is 49131. The computation of the bound precedes all interpolation.
+\pg{28\quad Interpolation over a cubic field}
+Use $M=p^3-1$. The program \file{resultant.cpp} searches for a quotient by a monic cubic with the property that multiplication by the image $z$ of the indeterminate cycles through all nonzero triples starting at 1. This proves that the quotient is a field and $z$ is primitive. The eight individual bounds are checked to be strictly below $M$.
+
+At $T=z^j$ the resultant is evaluated by the ordinary Euclidean recurrence on polynomials in $Y$. If $f,g$ have degrees $m\ge n>0$ and $r=f\bmod g$ has degree $k$, then
+\[
+        \Res(f,g)=(-1)^{mn}\operatorname{lc}(g)^{m-k}\Res(g,r)
+\]
+for nonzero $r$. A zero remainder gives zero. When the original leading coefficient drops, both homogenized forms vanish at infinity and the specialized full-degree determinant is zero.
+
+\hd{An inverse Fourier sum}
+For every $0\le i\le\deg_{\rm bound}$,
+\[
+          [T^i]R_p(T)=-\sum_{j=0}^{M-1}R_p(z^j)z^{-ij}.
+\]
+This follows from character orthogonality and $M=-1$ in the field. There is no aliasing by page 27. A three-element Frobenius orbit contributes the trace of a single summand, and fixed points are handled separately.
+
+\boxline{In this calculation orthogonality extracts a single coefficient of a determinant. It is the same coefficient-selection principle as the Kronecker delta used for signed-cycle vectors. The finite field and the cyclic group here are specified by the interpolation problem.}
+\pg{29\quad Two calculations of the same local data}
+The first two numerical columns are the degree bound and the actual degree of the stored resultant. The three final columns are angular components, in the order mark, discriminant, resultant.
+\begin{center}
+\begin{tabular}{r|rr|r|rrr}
+\toprule
+$p$&bound&degree&$\ord R_p$&$a_d$&$\Delta_p$&$R_p$\\
+\midrule
+13&553&553&80&1&12&1\\
+17&1019&1019&104&4&8&2\\
+19&2496&2496&227&13&10&3\\
+23&4216&4216&273&6&17&13\\
+29&11648&11619&584&6&23&22\\
+31&17531&17280&931&22&14&29\\
+41&49213&49131&1728&37&9&36\\
+43&63926&62926&2587&27&28&18\\
+\bottomrule
+\end{tabular}
+\end{center}
+\file{angular.py} computes the last four columns from the Hasse roots in a finite extension, checking splitting and descent. \file{confirm.py} reads the stored coefficients and the leading column of each plane equation and asserts exact agreement. Its \file{--rebuild} option repeats the interpolation and checks every coefficient.
+
+\hd{The independent class number calculation}
+\file{class_sign.py} uses the explicit leading term on page 23 and enumerates reduced forms $[a,b,c]$ of discriminant $-p$ when $p\equiv3\pmod4$. It checks the third-interval sum and the character identities at the same time. Among the 2257 primes from 13 to 20000 there are 565 in the class 11 modulo 12. For these, the sign is positive 274 times and negative 291 times.
+
+\memo{These counts are finite checks. The proofs of the all-prime statements on pages 2 and 13 do not estimate the density of either sign.}
+\pg{30\quad Sources and reproduction}
+\smh{Time equation}
+The local derivation, normalization at the poles and exhaustion of solutions are in \old{branches/branches.pdf}{\emph{Six poles at 41}}, pp.\,12--17. See also the \old{cusp/cusp.pdf}{preceding study of the cusp} for the autonomous Laurent solution. The concrete time equations are constructed on \AR{10}.
+
+\smh{The original coefficient}
+For the relation between the quadratic lattice and the derivative at $j=1728$ see the \old{tenth/bridge.md}{inverse theorem}. For the progression at 41 see the \old{sixteenth/README.md}{matrix and norm calculation}. The \old{trace41/trace41.pdf}{CM comparison} fixes the three labels at 41.
+
+\smh{Elliptic and binary invariants}
+For the Hasse coefficient criterion see J.\,H. Silverman, \href{https://www.dma.ens.fr/~benoist/refs/Silverman.pdf\#page=165}{\emph{The Arithmetic of Elliptic Curves}}, V.4.1. For binary discriminants and the determinant convention see M. Rost, \href{https://www.math.uni-bielefeld.de/~rost/data/disc-2-d-short.pdf}{\emph{On the discriminant of binary forms}}.
+
+\smh{Dirichlet's formula}
+For the half-interval version see K.\,S. Williams, \href{https://msp.org/pjm/1979/83-2/pjm-v83-n2-p26-p.pdf\#page=4}{\emph{The class number of $\Q(\sqrt{-p})$ modulo 4, for $p\equiv3$ (mod 4) a prime}}, Pacific J. Math. 83 (1979), equation (16). We give the conversion to thirds on pages 23--24.
+
+\hd{Commands from the main negative-cycles directory}
+\file{python -B check.py --contacts} uses only the standard library. Add \file{-full} to the option for all five checks with \file{python-flint}. To recompute the stored arrays from this paper's directory run \file{python -B confirm.py --rebuild} with a C++17 compiler. The tests require enabled assertions.
+\pg{31\quad Contributions and limits}
+\cred
+
+\hd{Four questions proposed by Yuta Shibahara}
+\begin{enumerate}
+ \item Does the value $L_3=1728$ come from the elliptic $j$-invariant and complex multiplication?
+ \item Is $(x-1)(x-3)(x-4)$ related to elliptic curves and to the mean-field self-consistency equation for the Ising model?
+ \item Can the cubic difference $-6912$ be explained using both adjacent curves, leading to a modular expression for $L_4,L_5$ and then general $L_r$?
+ \item Does the observed exception $m_{41}=2$, among values $m_p=1$ in the original calculation, reflect an imaginary quadratic field?
+\end{enumerate}
+Shibahara also proposed the use of orthogonality, extraction of a standard basis, and the comparison with quantum perturbation theory. The derivations, computational tests and exposition in this paper form part of the joint work by Shibahara and AI. The fourth question is recorded with the scope of the original data.
+
+\hd{What remains open}
+The identity on page 19 uses the stated projection and normalization. Whether the two appearances of 1728 admit a common geometric construction beyond these formulas remains open. We have determined a sign and a class number modulo four in the stated case. The frequency of good primes remains open.
+
+The original single-bracket nonvanishing question at every positive integer remains open. Our input is a rational pairing from a specified motivic lift. There is no claim of independence of real periods, experimental detection, or diagonalization of the corresponding large spin systems.
+
+\boxline{This is an unreviewed mathematical draft with computer-assisted finite proofs. The proofs have not been formalized in a proof assistant.}
+\end{document}

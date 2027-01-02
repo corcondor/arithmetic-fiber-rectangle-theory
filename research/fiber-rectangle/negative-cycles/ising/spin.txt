@@ -1,0 +1,47 @@
+Simple cycles 3..10 match the central binomial coefficients.
+sixfold edge -1/16
+adjacent 4,2 3/16
+doubled star -3/16
+doubled path -7/16
+doubled triangle 21/8
+square and repeated side 7/8
+square and doubled diagonal 7/4
+square and doubled leaf -9/4
+triangle pair sharing a vertex -21/4
+3,5 at a vertex -85/4
+4,4 at a vertex -179/8
+K 8 t = [7, 8, 9, 9, 11, 11, 11, 12] T = 782
+  site order 3 = [-3, -1, -1, -1, 3, 3, 5, 7]
+  ground orders 2..12 = -14 -6 -27/2 -60 145/4 586 54845/32 26249/8 270145/192 -508137/16 -1359341293/6912
+K 8 t = [7, 7, 9, 9, 11, 11, 12, 12] T = 790
+  site order 3 = [-3, -3, -1, -1, 3, 3, 7, 7]
+  ground orders 2..12 = -14 -6 -27/2 -60 -191/4 242 50141/32 40027/8 2629889/192 4165975/144 -128836519/2304
+  B-A orders 2..12 = 0 0 0 0 -84 -344 -147 6889/4 36871/3 1092401/18 121603967/864
+K 12 t = [16, 16, 16, 16, 16, 18, 19, 22, 23, 28, 28, 28] T = 5330
+  site order 3 = [-1, -1, -1, 9, 11, 17, 19, 23, 23, 23, 23, 23]
+  ground orders 2..12 = -33 -84 -2877/4 -5446 -341505/8 -325591 -150038513/64 -122911121/8 -32587684541/384 -6897341365/24 6549331612199/4608
+K 12 t = [16, 16, 16, 16, 16, 18, 19, 23, 24, 24, 28, 30] T = 5330
+  site order 3 = [-5, -1, 7, 7, 9, 17, 19, 23, 23, 23, 23, 23]
+  ground orders 2..12 = -33 -84 -2877/4 -5446 -341505/8 -325591 -150056945/64 -123103981/8 -32598903581/384 -13780253915/48 19726043375221/13824
+  B-A orders 2..12 = 0 0 0 0 0 0 -288 -48215/2 -116865/4 4809605/16 152438552/27
+rooted switching classes of cliques n=2..6 1099
+example 1 b_3..b_n [1, 3, 3, 0] Hamilton signed sum 3
+example 2 b_3..b_n [2, 4, 4, 1] Hamilton signed sum 3
+example 3 b_3..b_n [4, 3, 3, 6, 6] Hamilton signed sum -6
+example 4 b_3..b_n [0, 4, 0, 8, 0, 4] Hamilton signed sum -2
+example 5 b_3..b_n [2, 2] Hamilton signed sum -1
+example 6 b_3..b_n [3, 6, 6] Hamilton signed sum 0
+example 7 b_3..b_n [10, 30, 36, 20] Hamilton signed sum 20
+example 8 b_3..b_n [5, 20, 60, 120, 120] Hamilton signed sum 120
+example 9 b_3..b_n [0, 4, 0, 4] Hamilton signed sum -2
+example 10 b_3..b_n [0, 9, 0, 36, 0, 36] Hamilton signed sum 0
+example 11 b_3..b_n [0, 0, 0, 0, 0, 1] Hamilton signed sum -1
+example 12 b_3..b_n [2, 2, 2, 2, 2] Hamilton signed sum 2
+example 13 b_3..b_n [2, 5, 10, 8] Hamilton signed sum 0
+example 14 b_3..b_n [6, 10, 20, 0, 0, 0] Hamilton signed sum 0
+lengths absent/present [15, 49] rooted coefficients checked 880
+bond coefficients checked 1622
+q=4, swap at 1: delta T -24 delta energy at 6 -504
+rectangles q 4 sign patterns 8
+rectangles q 8 sign patterns 128
+PASS

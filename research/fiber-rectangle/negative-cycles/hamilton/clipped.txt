@@ -1,0 +1,16 @@
+order 3 Hamiltonian hosts 1 planted 1 threshold tests 0 positive simple bounds 0
+order 4 Hamiltonian hosts 10 planted 4 threshold tests 9 positive simple bounds 0
+order 5 Hamiltonian hosts 218 planted 32 threshold tests 33 positive simple bounds 2
+K6 p=1/5 beta=97700749/117187500 both=3938627911/50022783488 noncommon=35302734/97700749
+K6 p=1/2 beta=5039/15360 both=2201701/5159936 noncommon=11124/5039
+K6 p=4/5 beta=1773139/29296875 both=1604258/1773139 noncommon=9327024/1773139
+order 6 Hamiltonian hosts 10078 planted 512 threshold tests 39 positive simple bounds 9
+Sign profiles and perturbation coefficients checked 654
+c 3/2 x 1057/500 L 2780033 a 571584936 eta 484 mixed 3231 one 1208 above256 19
+c 2 x 2551/1000 L 93380776 a 738207791 eta 11229 mixed 77628 one 35533 above256 863
+c 5/2 x 372/125 L 188207622 a 839918438 eta 18305 mixed 129571 one 63658 above256 2137
+c 3 x 3399/1000 L 284089799 a 902187758 eta 23948 mixed 172817 one 86480 above256 3883
+c 4 x 213/50 L 471931403 a 963655770 eta 32873 mixed 244797 one 119718 above256 8891
+c 6 x 1217/200 L 808623924 a 995048458 eta 44832 mixed 348911 one 153847 above256 23742
+c 10 x 2001/200 L 1303083589 a 999909203 eta 56582 mixed 461077 one 165282 above256 57201
+Units: L,a in 1e-9, eta in 1e-5, mixed,one,above256 in 1e-6

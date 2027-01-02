@@ -1,0 +1,17 @@
+n 4 hosts 1 failures at j=3,...,n 0 0
+n 5 hosts 3 failures at j=3,...,n 0 0 0
+n 6 hosts 4 failures at j=3,...,n 0 0 0 0
+n 7 hosts 29 failures at j=3,...,n 3 1 0 0 0
+j 3 maximal defect 2 complement 102176
+j 4 maximal defect 1 complement 102176
+n 8 hosts 46 failures at j=3,...,n 1 0 0 0 0 0
+j 3 maximal defect 1 complement 6402816
+n 9 hosts 1165 failures at j=3,...,n 45 3 0 0 0 0 0
+j 3 maximal defect 3 complement 1895588352
+j 4 maximal defect 1 complement 1895588352
+n 10 hosts 3547 failures at j=3,...,n 16 1 0 0 0 0 0 0
+j 3 maximal defect 3 complement 482931925504
+j 4 maximal defect 1 complement 482931925504
+n 11 hosts 868311 failures at j=3,...,n 6278 21 0 0 0 0 0 0 0
+j 3 maximal defect 8 complement 13642947249468192
+j 4 maximal defect 2 complement 13642947249468192

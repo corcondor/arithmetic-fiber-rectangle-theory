@@ -1,0 +1,27 @@
+NetworkX 3.5
+atlas through 7 biconnected, two lengths, longest-cycle choices 538 19 96 max rank 6
+spectra [((3, 4), 5), ((4, 5), 3), ((4, 6), 10), ((5, 6), 1)]
+cases [('short regime', 77), ('theta+short', 19)]
+bipartite rows 2, up to 11 vertices biconnected, two lengths, longest-cycle choices 8 0 0 max rank 0
+spectra []
+cases []
+bipartite rows 3, up to 11 vertices biconnected, two lengths, longest-cycle choices 102 101 4211 max rank 14
+spectra [((4, 6), 101)]
+cases [('short regime', 4211)]
+bipartite rows 4, up to 11 vertices biconnected, two lengths, longest-cycle choices 1418 35 260 max rank 8
+spectra [((4, 6), 25), ((4, 8), 8), ((6, 8), 2)]
+cases [('short regime', 153), ('theta', 52), ('theta+short', 55)]
+bipartite rows 5, up to 11 vertices biconnected, two lengths, longest-cycle choices 6692 22 195 max rank 8
+spectra [((4, 6), 15), ((4, 8), 3), ((4, 10), 1), ((6, 8), 2), ((6, 10), 1)]
+cases [('ring', 2), ('short regime', 107), ('theta', 40), ('theta+short', 46)]
+  sample 23 30 D 6 lengths [4, 12] cycles (10, 35) classes 32 vectors 26
+  sample 25 34 D 7 lengths [4, 12] cycles (14, 80) classes 36 vectors 28
+  sample 25 34 D 9 lengths [4, 12] cycles (14, 80) classes 36 vectors 28
+  sample 25 34 D 7 lengths [4, 12] cycles (12, 99) classes 24 vectors 18
+  sample 23 30 D 6 lengths [4, 12] cycles (6, 48) classes 24 vectors 11
+  sample 16 20 D 5 lengths [4, 12] cycles (7, 8) classes 8 vectors 7
+  sample 14 22 D 10 lengths [4, 6] cycles (18, 27) classes 20 vectors 17
+specified cases biconnected, two lengths, longest-cycle choices 7 7 377 max rank 10
+spectra [((4, 6), 1), ((4, 12), 6)]
+cases [('ring', 8), ('theta', 342), ('theta+short', 27)]
+PASS

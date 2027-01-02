@@ -1,0 +1,20 @@
+example 1 tours 3 m 9 rank 2 gauge sectors 4 all+ and all- counts 128 0 first all- weight None A0[1:4] [0, 9, 27]
+prism gauge splittings at order two [24, 24, 24]
+example 2 tours 5 m 10 rank 4 gauge sectors 2 all+ and all- counts 64 0 first all- weight None A0[1:4] [0, 1, 8]
+example 3 tours 6 m 12 rank 4 gauge sectors 4 all+ and all- counts 128 128 first all- weight 3 A0[1:4] [0, 3, 16]
+example 4 tours 6 m 12 rank 4 gauge sectors 2 all+ and all- counts 128 128 first all- weight 3 A0[1:4] [0, 0, 16]
+example 5 tours 3 m 6 rank 2 gauge sectors 2 all+ and all- counts 16 0 first all- weight None A0[1:4] [0, 3, 8]
+clique 4 frustration 2 maximum cuts 3 splitting 12
+example 6 tours 12 m 10 rank 5 gauge sectors 2 all+ and all- counts 16 16 first all- weight 4 A0[1:4] [0, 0, 0]
+clique 5 frustration 4 maximum cuts 10 splitting 480
+example 7 tours 60 m 15 rank 9 gauge sectors 2 all+ and all- counts 64 0 first all- weight None A0[1:4] [0, 0, 0]
+clique 6 frustration 6 maximum cuts 10 splitting 14400
+example 8 tours 360 m 21 rank 14 gauge sectors 2 all+ and all- counts 64 64 first all- weight 9 A0[1:4] [0, 0, 0]
+clique 7 frustration 9 maximum cuts 35 splitting 25401600
+example 9 tours 6 m 9 rank 4 gauge sectors 1 all+ and all- counts 32 0 first all- weight None A0[1:4] [0, 0, 6]
+example 10 tours 72 m 16 rank 9 gauge sectors 1 all+ and all- counts 128 0 first all- weight None A0[1:4] [0, 0, 0]
+example 11 tours 1 m 8 rank 0 gauge sectors 2 all+ and all- counts 128 128 first all- weight 1 A0[1:4] [8, 28, 56]
+example 12 tours 6 m 12 rank 5 gauge sectors 2 all+ and all- counts 64 64 first all- weight 3 A0[1:4] [0, 0, 8]
+example 13 tours 16 m 12 rank 6 gauge sectors 2 all+ and all- counts 64 0 first all- weight None A0[1:4] [0, 0, 0]
+[('lengths', 49), ('maxcut', 31), ('nonflat', 83), ('sectors', 157)]
+PASS

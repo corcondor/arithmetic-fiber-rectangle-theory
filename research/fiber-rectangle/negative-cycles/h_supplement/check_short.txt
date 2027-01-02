@@ -1,0 +1,8 @@
+n=6 graphs=156 triangle_free=38 nonzero_Psi=78 matching_short_profile_pairs=0 triangle_free_pairs=0 differing_T=0
+n=7 graphs=1044 triangle_free=107 nonzero_Psi=825 matching_short_profile_pairs=2 triangle_free_pairs=0 differing_T=0
+First P(<=4),Z3,Z4 pair with different T at n=8
+graph 129753620 edges 06 07 12 13 16 26 27 34 35 37 45 46 47 56 57
+graph 131850408 edges 03 06 14 16 17 23 26 27 35 37 45 46 47 56 57
+T 676 692 Psi 9 7
+n=8 graphs=12346 triangle_free=410 nonzero_Psi=11725 matching_short_profile_pairs=256 triangle_free_pairs=3 differing_T=42
+PASS

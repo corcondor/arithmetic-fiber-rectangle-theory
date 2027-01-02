@@ -1,0 +1,16 @@
+83 sigma_0 6
+83 T 0 derivatives, Z=0..3: 60 66 72 78
+83 T 1 derivatives, Z=0..3: 29 35 41 47
+83 T 2 derivatives, Z=0..3: 58 64 70 76
+83 T 3 derivatives, Z=0..3: 64 70 76 82
+83 T 4 derivatives, Z=0..3: 47 53 59 65
+83 A(T,0) mod p^2, T=0..4: 2484 4420 5775 5055 2260
+83 quadratic [1,Y,Z,Z^2]: 41 27 51 3
+83 Y0, Ycritical, second Z: 20 58 66
+83 candidate m: 287992 mod 1143574
+5113 Z 0 derivatives, T=0,1: 3419 10
+5113 Z 1 derivatives, T=0,1: 587 2291
+5113 A(T,0) mod p^2, T=0,1,2: 6996563 13828305 25537849
+5113 quadratic [1,Y,Z,Z^2]: 4471 774 1361 3697
+5113 Y0, Ycritical, second Z: 635 2660 3666
+5113 candidate m: 16606086996 mod 133667977897

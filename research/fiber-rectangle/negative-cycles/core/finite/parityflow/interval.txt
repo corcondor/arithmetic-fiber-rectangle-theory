@@ -1,0 +1,16 @@
+depth 2 val(L_m) 2 mod 2 even/odd 0x8000808a 0x8000808b
+depth 3 val(L_m) 6 mod 2 even/odd 0x0 0x0
+depth 4 val(L_m) 7 mod 2 even/odd 0xa000a0a8 0xe000e0ec
+depth 5 val(L_m) 12 mod 2 even/odd 0x0 0x0
+depth 6 val(L_m) 14 mod 2 even/odd 0x0 0x0
+depth 7 val(L_m) 18 mod 2 even/odd 0x0 0x0
+depth 8 val(L_m) 18 mod 2 even/odd 0x458045c00 0x670067600
+depth 9 val(L_m) 26 mod 2 even/odd 0x0 0x0
+depth 10 val(L_m) 26 mod 2 even/odd 0x0 0x0
+depth 11 val(L_m) 30 mod 2 even/odd 0x0 0x0
+depth 12 val(L_m) 31 mod 2 even/odd 0x2c2e2c0000 0x2e2c2e0000
+depth 13 val(L_m) 37 mod 2 even/odd 0x0 0x0
+depth 14 val(L_m) 38 mod 2 even/odd 0x0 0x0
+depth 15 val(L_m) 42 mod 2 even/odd 0x0 0x0
+depth 16 val(L_m) 41 mod 2 even/odd 0x19c000000 0x116000000
+PASS 16 78 72

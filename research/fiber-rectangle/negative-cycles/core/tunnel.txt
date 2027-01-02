@@ -1,0 +1,31 @@
+n 12 order 10 coefficient 248397816277895237/61348149539143923456000 decimal 4.048986288e-06
+N 9 base 1/1146880
+  coefficient 1/1146880
+  equal disagreements 0 rectangles 0 ratio 1.000000000000
+  coefficient 26893577/25898275307520
+  swap disagreements 6 rectangles 42 ratio 1.190955969983
+  coefficient 5975048369/3172538725171200
+  prod+ disagreements 24 rectangles 120 ratio 2.159993641392
+  coefficient 1403777108647/781117489152000000
+  prod- disagreements 24 rectangles 120 ratio 2.061103371418
+N 11 base 11/3715891200
+  equal disagreements 0 rectangles 0 ratio 1.000000000000
+  swap disagreements 6 rectangles 54 ratio 1.121572699010
+  prod+ disagreements 24 rectangles 168 ratio 1.625253288152
+  prod- disagreements 24 rectangles 168 ratio 1.595177530991
+N 15 base 1/95221941534720
+  equal disagreements 0 rectangles 0 ratio 1.000000000000
+  swap disagreements 6 rectangles 78 ratio 1.062419260488
+  prod+ disagreements 24 rectangles 264 ratio 1.282257210645
+  prod- disagreements 24 rectangles 264 ratio 1.276048525097
+N 21 base 1/121480126482182307840000
+  equal disagreements 0 rectangles 0 ratio 1.000000000000
+  swap disagreements 6 rectangles 114 ratio 1.030992903258
+  prod+ disagreements 24 rectangles 408 ratio 1.131510339049
+  prod- disagreements 24 rectangles 408 ratio 1.130170319191
+N 41 base 41/897108341211212142020325469195355364998152634499072000000000
+  equal disagreements 0 rectangles 0 ratio 1.000000000000
+  swap disagreements 6 rectangles 234 ratio 1.007942148212
+  prod+ disagreements 24 rectangles 888 ratio 1.032238106477
+  prod- disagreements 24 rectangles 888 ratio 1.032158775265
+all shortest-path sums and rectangle inequalities verified

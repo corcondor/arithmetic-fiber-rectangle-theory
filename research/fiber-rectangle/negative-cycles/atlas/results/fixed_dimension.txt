@@ -1,0 +1,19 @@
+NetworkX 3.5
+through 100 graphs 1816 roots
+through 200 graphs 3926 roots
+through 300 graphs 6272 roots
+through 400 graphs 8830 roots
+through 500 graphs 11706 roots
+atlas through 7, unit and variable positive integer lengths
+('P', 2648)
+('R', 10140)
+('S', 4744)
+('all_subsets', 1402)
+('biconnected', 538)
+('maxdepth', 9)
+('monomials', 997586)
+('operations', 342247)
+('rigid_graphs', 157)
+('roots', 12992)
+('weighted_cycles', 42270)
+PASS

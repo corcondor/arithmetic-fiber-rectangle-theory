@@ -1,0 +1,13 @@
+shifted-charge recurrence: 792 exact cases
+depth 2 a 5 grid 0
+depth 3 a 1 grid 22/3
+depth 3 a 2 grid 52/3
+depth 3 a 4 grid 136/3
+depth 4 a 1 grid -15/2
+depth 4 a 2 grid 0
+depth 4 a 3 grid 57/2
+depth 5 a 2 grid 2688/5
+depth 6 a 2 grid 0
+depth 6 a 3 grid 2781
+depth 7 a 2 grid 334080/7
+PASS

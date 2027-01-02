@@ -1,0 +1,10 @@
+Fixed inner products (K,0,0). Checked rows 438 by direct orbit 34 by column counts 65
+K 2 n 1538 V/I 0.95418029 reflection 0.95436363 limit 143/150
+K 4 n 1536 V/I 0.96671053 reflection 0.96691418 limit 142/147
+K 6 n 1538 V/I 0.92668009 reflection 0.92688271 limit 25/27
+K 8 n 1536 V/I 0.98136792 reflection 0.98158387 limit 356/363
+K 10 n 1538 V/I 0.98498231 reflection 0.98507664 limit 499/507
+K 12 n 1536 V/I 0.96063835 reflection 0.96086218 limit 24/25
+K 18 n 1538 V/I 0.97349007 reflection 0.97363519 limit 143/147
+K 24 n 1536 V/I 0.98002681 reflection 0.98026936 limit 238/243
+PASS

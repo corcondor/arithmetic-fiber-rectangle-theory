@@ -1,0 +1,28 @@
+Recovered integer coefficients from depths 3,5..11: 1 1 2 5 14 42 132 429 1430 4862
+Square coefficients: 1 8 80 1032 13616 188168 2644040 37855456 548317936 8026674776 118449981736
+n = 10
+   r = 0 certified decimals = no common units digit
+   r = 1 certified decimals = 13
+   r = 2 certified decimals = 42
+   r = 3 certified decimals = 103
+   r = 4 certified decimals = 223
+   3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679821480865132823066470938446095505822317253594081284811174502841027019385211055596446229489549303819644288109756659334461284
+n = 30
+   r = 0 certified decimals = 4
+   r = 1 certified decimals = 43
+   r = 2 certified decimals = 128
+   r = 3 certified decimals = 296
+   r = 4 certified decimals = >=319
+n = 60
+   r = 0 certified decimals = 13
+   r = 1 certified decimals = 89
+   r = 2 certified decimals = 254
+   r = 3 certified decimals = >=319
+   r = 4 certified decimals = >=319
+n = 120
+   r = 0 certified decimals = 30
+   r = 1 certified decimals = 180
+   r = 2 certified decimals = >=319
+   r = 3 certified decimals = >=319
+   r = 4 certified decimals = >=319
+Integer endpoints, compared with Machin intervals.

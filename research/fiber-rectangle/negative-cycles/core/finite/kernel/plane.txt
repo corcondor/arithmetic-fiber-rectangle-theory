@@ -1,0 +1,2 @@
+first and mixed variations, 7-step seeds and determinants OK
+exceptional m=5,6,7,11: [4, 5, 3, 3]

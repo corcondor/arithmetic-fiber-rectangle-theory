@@ -1,0 +1,4 @@
+quadratic reduction, linear remainder, degree nine OK
+one m-independent specialization, squarefree resultant of degree nine modulo 7 OK
+inverse identity for the exceptional B OK
+velocity square identity OK

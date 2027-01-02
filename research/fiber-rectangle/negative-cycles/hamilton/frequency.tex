@@ -1,0 +1,208 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Hamilton cycles of both signs}
+\newcommand{\longtitle}{How often do Hamilton cycles have both signs?}
+\hypersetup{pdftitle={How often do Hamilton cycles have both signs?},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\begin{document}
+\intro{Conjecture 6.1 of Zaslavsky raises a frequency question and lists examples in which Hamilton cycles have only one sign. We give an exact exception count for a fixed host, a leading exponential rate when the host is random, and two 3-connected families outside the indicated list. The probability measure matters.}
+
+\hd{1. What is counted}
+All graphs are simple. The sign of a cycle is the product of its edge signs, with orientation and starting point disregarded. Write $\HH(G)$ for the set of Hamilton cycles, $h=|\HH(G)|$ and $\cm$ for the event that these cycles all have one common sign. We use $\cm$ only when $h>0$. A signing is balanced if every cycle is positive and antibalanced if each cycle of length $j$ has sign $(-1)^j$.
+
+In Section 6 of \href{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{Zaslavsky's problem collection}, Question 6.1 asks about negative and positive Hamiltonian circles in an unbalanced Hamiltonian signed graph. Conjecture 6.1 says that most signed graphs with a Hamiltonian circle have both signs and mentions particular exceptions. The word \emph{most} is not assigned a measure there. We distinguish the frequency assertion from a possible reading of the examples as exhaustive.
+
+\begin{theorem}[Two cliques]\label{prism}
+Join disjoint cliques of orders $u,v\ge3$ by exactly three independent edges. Make the first clique entirely negative and all other edges positive. Then there are $3(u-2)!(v-2)!$ Hamilton cycles and each has sign $(-1)^{u-1}$. The signing is neither balanced nor antibalanced. Every edge lies on a Hamilton cycle and the graph is 3-connected.
+\end{theorem}
+\begin{proof}
+A spanning cycle crosses the cut a positive even number of times, hence twice. Its restrictions to the cliques are spanning paths. Choose the two crossing edges and order the internal vertices on both paths from the endpoint of the first chosen edge to that of the second. This counts each cycle once. The path on the first side uses $u-1$ negative edges. The two cliques contain triangles of opposite signs. For any specified internal edge, choose two terminal vertices on its side that are not exactly the specified pair. A spanning path between these terminals containing that edge is obtained by placing its endpoints consecutively. Crossing edges can plainly be used. Removing at most two vertices leaves both cliques connected and at least one crossing edge intact.
+\end{proof}
+
+For $u=v=3$ the triangular prism has three positive spanning cycles. For $u=4,v=3$ all six are negative. No vertex is balancing. If $u\ge4$, a negative triangle survives deletion of any vertex. For $u=3$ a negative triangle survives deletion on the second side, and after a deletion on the first side the two remaining links lie on a negative square. Proposition 4.2 therefore excludes an unbalanced necklace of balanced blocks independently of the tour signs. The number of spanning cycles can grow without bound in either family.
+
+\hd{2. Exactly how many signings are exceptional?}
+Identify an edge set with its incidence vector in $\F^m$, $m=|E(G)|$, with $x$ denoting the negative edges. For $C_0\in\HH(G)$ set
+\[
+ W=\operatorname{span}_{\F}\{C+C_0 : C\in\HH(G)\},
+ \quad a=\dim W,\quad r=m-|V(G)|+1 .
+\]
+The binary cycle space $\Z$ has dimension $r$ because the host is connected. Switching at vertices adds a cut, and the cuts constitute $\Z^\perp$. No relabelling is included in a switching class.
+
+\begin{theorem}[Fixed hosts]\label{fixed}
+For independent fair edge signs,
+\[
+ \Prb(\cm\mid G)=2^{-a},\qquad 2^{1-h}\le 2^{-a}\le 1/h .
+\]
+Of the $2^r$ switching classes, exactly $2^{r-a}$ have monochromatic Hamilton cycles. If $C_0\in W$ all these cycles are positive in every exceptional signing. Otherwise precisely half of the exceptional signings give the negative sign. On any sequence of Hamiltonian hosts the probability of seeing both signs tends to one if and only if $h\to\infty$.
+\end{theorem}
+\begin{proof}
+The product of the two cycle signs at $C$ and $C_0$ is $(-1)^{(C+C_0)\cdot x}$. Thus $\cm$ is $W^\perp$. This proves the counts and applying the linear functional $C_0\cdot x$ on this space gives the sign split. There are $h$ distinct differences including zero and at most $h-1$ nonzero generators, so $h\le2^a\le2^{h-1}$. The two bounds give both directions of the limit assertion.
+\end{proof}
+
+The elementary upper bound is also an immediate use of the Kronecker delta:
+\[
+ \E_x(-1)^{C\cdot x}(-1)^{D\cdot x}=\delta_{CD},
+ \qquad
+ \E_x\left(\frac1h\sum_C(-1)^{C\cdot x}\right)^2=\frac1h .
+\]
+If $b$ is the number of negative Hamilton cycles, $\Prb(|b/h-1/2|\ge z)\le 1/(4hz^2)$ for $z>0$. The squared mean is the return probability after a uniform superposition of cycles acquires these phases. Equality $2^{-a}=1/h$ holds precisely when the cycle family is the entire affine space $C_0+W$. In that case every mixed signing gives exactly half of each sign, since every nonconstant character on an affine space has zero sum. The converse follows from the same second moment.
+
+Conditioning on an unbalanced signing changes the exception probability to $(2^{r-a}-1)/(2^r-1)$. Excluding both balanced and antibalanced signings replaces the two subtracted ones by $2^\eta$, where $\eta$ is zero for bipartite hosts and one otherwise, whenever the denominator is nonzero. For random Hamiltonian hosts followed by independent fair signs the unconditional-on-sign version tends to zero precisely when $h$ tends to infinity in probability, by applying both bounds on either side of any fixed threshold for $h$.
+
+\hd{3. A random host and a sharp exponential rate}
+Let each of $N=\binom n2$ pairs of labelled vertices be independently absent, positive or negative with probabilities $p_0,p_+,p_->0$, fixed as $n$ grows. Put $\lambda=1-\min(p_+,p_-)$. Let $\mathcal D$ denote any of three conditions. The graph must be Hamiltonian, and we may additionally require that it is unbalanced or that it is neither balanced nor antibalanced.
+
+\begin{theorem}\label{rate}
+Under each condition above,
+\[
+ \boxed{\displaystyle
+  \lim_{n\to\infty}\frac1N\log\Prb(\cm\mid\mathcal D)
+  =\log\lambda .}
+\]
+In particular the exponential base is $2/3$ for uniform signed graphs with three states per vertex pair and $3/4$ for a uniform simple host followed by fair signs. In the three-state uniform model, counting isomorphism classes, switching classes or switching-isomorphism classes uniformly gives the same leading exponent.
+\end{theorem}
+
+\smh{A short proof of convergence.}
+For a fixed spanning cycle, condition on its presence and on its signs. Delete two nonincident edges and reconnect uniquely to a different undirected spanning cycle using two chords. This succeeds with opposite sign with probability at least $2p_+p_-$ for each of $n(n-3)/2$ choices. A chord occurs at most twice, once for the forward cuts at its endpoints and once for the backward cuts. At least a third of the tests can therefore be selected with disjoint chord pairs. Conditional independence gives an upper bound $\exp(-\Omega(n^2))$ even after a union bound over at most $n!$ cycles and division by $\Prb(\mathcal D)\ge\exp(-O(n))$. For the last inequality prescribe a spanning cycle and two disjoint triangles of opposite signs compatibly, using $O(n)$ pairs. The next proof obtains the leading exponent.
+
+\smh{Lower bound for Theorem~\ref{rate}.}
+Let $d$ be the more probable sign, either one in a tie. Prescribe a vertex $z$ of degree exactly two with incident edges $za,zb$ of sign $d$. Give $ab$ sign $-d$. All remaining pairs may be absent or have sign $d$. Force a path through all vertices other than $z$ from $a$ to $b$, and a triangle of sign $d$ on three internal vertices by prescribing their edges to have sign $d$. A Hamilton cycle cannot use $ab$, so all have the same sign. The triangle $zab$ has sign $-d$. This gives probability at least $\lambda^N\exp(-O(n))$ even for the strongest condition.
+
+\hd{4. Four cuts and an array bound}
+For an upper bound fix a cyclic order and condition on the tour and its signs. Switch vertices so every tour edge except possibly the closing edge is positive. Conditional on this information the chords are independent. Their signs may have the two probabilities interchanged from one position to the next. Absence always has probability $p_0$. The probability of a specified present sign is at most $p_*=\max(p_+,p_-)$.
+
+Take $a$ disjoint directed tour edges in an earlier interval, called row cuts, and $b$ disjoint directed tour edges in a later interval, called column cuts, never using the closing edge. Let $X_{ij}$ be the signed chord between the starts of cuts $i,j$ and $Y_{ij}$ the chord between their ends, writing zero for an absent chord. For distinct rows $i,k$ and distinct columns $j,l$ it is necessary for monochromaticity that
+\[
+ X_{ij}Y_{kj}X_{kl}Y_{il}\ge0.                           \tag{1}
+\]
+In fact these four chords, when present, reconnect the four paths into one tour. For cuts in the order $i,k,j,l$, label their starts $I,K,J,L$ and their ends $I',K',J',L'$. The old paths join $I'$ to $K$, $K'$ to $J$, $J'$ to $L$ and $L'$ to $I$. Alternating chords and paths starting at $I$ visits
+$I,J,K',J',L,K,I',L',I$.
+Interchanging the two matching choices gives $I,L,J',I',K,J,K',L',I$. Thus (1) holds in either order.
+
+\begin{lemma}\label{array}
+Suppose the entries of $X,Y$ are independent with the allowed position-dependent probabilities. For fixed integer $t\ge2$ let $R_t$ be a four-color Ramsey number for a clique of size $t$. The probability of (1) throughout is at most
+\[
+ (1+2b)^{a(a-1)} C_t^{ab/t}
+  \lambda^{2ab-2a^3-2b R_t},\qquad C_t=4(t+2).
+\]
+\end{lemma}
+\begin{proof}
+For each ordered pair of distinct rows $i,k$, record that no column has $X_{ij}Y_{kj}\ne0$, or record one witness column and its product sign. There are at most $(1+2b)^{a(a-1)}$ records. Fix a record and discard every witness column, at most $a^2$ in all. We bound the probability of necessary restrictions on the remaining entries without conditioning on the record.
+
+Color an unordered pair, ordered by increasing row index, by the two bits indicating whether a witness exists in each direction. Repeatedly extract monochromatic sets of $t$ rows, leaving fewer than $R_t$. For a single remaining column and one such set consider the supports of the $X$ and $Y$ entries.
+
+If the color lacks a direction, the supports are ordered. In one of the two orders every occupied $X$ index must be at least every occupied $Y$ index. A threshold with at most one shared index forces at least $t-1$ prescribed zeros. Including the empty support cases, the probability is at most $(t+1)p_0^{t-1}\le4(t+1)\lambda^{2t}$ because $p_0\le\lambda^2$ and $\lambda\ge1/2$.
+
+For color $(1,1)$, a present cross product $X_{ij}Y_{kj}$ with $i\ne k$ has its sign prescribed by the reverse witness in a discarded column, by (1). An empty side costs at most $2p_0^t$. For fixed nonempty supports the constraint graph is a complete bipartite graph with part of a matching removed, hence has at most two components including isolated vertices. If the smaller side has size one this is direct. If it has size two, at most the two-by-two matching deletion can disconnect it, and larger sides are connected by common neighbors. There are thus at most four compatible assignments of signs. Summing over supports gives at most $4(p_0+p_*)^{2t}=4\lambda^{2t}$ for the nonempty cases. The bound $C_t\lambda^{2t}$ applies in all cases.
+
+The retained subarrays are disjoint and independent for this upper bound. At least $ab-a^3-bR_t$ pairs of entries were retained. Multiplication followed by a union bound over the records proves the lemma.
+\end{proof}
+
+\hd{5. Covering the chords}
+\begin{proof}[Upper bound for Theorem~\ref{rate}]
+Take $a=\lfloor n^{1/3}\rfloor$ and consecutive vertex blocks of size $2a$ with possibly a smaller final remainder. In each full block use row cuts $(1,2),(3,4),\ldots,(2a-1,2a)$ in local order. Consider the suffix of $s$ vertices strictly after this block. Use two arrays, with column cuts in local suffix indices
+\[
+ (1,2),(3,4),\ldots\qquad\text{and}\qquad(2,3),(4,5),\ldots
+\]
+respectively, taking all complete pairs. In the first array we use chords of equal local parity and in the second chords of opposite parity. Within an array, starts are joined to starts and ends to ends. Each entry is a chord, even at the boundary of the two intervals. In particular neither the last row vertex and first suffix vertex nor the first row vertex and last suffix vertex can be paired as two starts or two ends. All these arrays use disjoint variables, since the earlier block specifies where each pair is counted.
+
+The arrays cover every chord between that block and its suffix except at most $2a$ pairs when $s\ge1$. Indeed their column counts sum to $s-1$. Summing over blocks, and discarding within-block pairs, shows that $\sum 2ab=N-O(na+n)$ over all arrays, where $b$ varies with the array. The number of arrays is $O(n/a)$ and $\sum b=O(n^2/a)$. Lemma~\ref{array} gives a logarithmic probability bound at most
+\[
+ N\log\lambda+\frac{N\log C_t}{2t}
+ +O_{p_0,p_+,p_-}\left(na\log n+na^2+n^2R_t/a+na\right).
+\]
+For fixed $t$ the final error is $o(N)$. This bound is uniform over the original tour signs, so averaging over them and using a union bound over orders adds at most $\log(n!)$. The cost of dividing by $\Prb(\mathcal D)$ is $O(n)$ in the logarithm. Take $n\to\infty$ first, then $t\to\infty$ to obtain the result. In the uniform three-state model the orbits of vertex permutations and switching have size at most $2^n n!$. All events used are invariant. Passing to uniform orbit counts therefore changes the logarithm of the ratio by at most $O(n\log n)$.
+\end{proof}
+
+
+\clearpage
+\hd{6. Two exact examples with the same number of tours}
+
+Both bounds in Theorem~\ref{fixed} are sharp even for arbitrarily large $h$. The difference can be large at equal $h$. The examples also describe exactly when a single return measurement can distinguish the constant ray from every nonconstant ray.
+
+\smh{Upper endpoint.}
+Arrange $k\ge2$ copies of $K_4$ with one edge $ab$ deleted in a ring. Use the two nonadjacent degree-two vertices $a_i,b_i$ as terminals in each copy, and add the single link $b_i a_{i+1}$ cyclically. Every spanning cycle uses both links incident with each copy. Its local path is one of the two orders of the other two vertices between the terminals. All choices occur independently, so $h=2^k$. Interchanging the two orders changes exactly the four edges of one square. These squares are independent and supported in different copies. Thus $a=k$ and the exceptional proportion is exactly $1/h$. The relative phase signs of the $k$ independent choices give the ordinary Walsh basis on $k$ bits.
+
+\smh{Lower endpoint.}
+In a wheel on $h\ge3$ rim vertices plus a hub, a Hamilton cycle omits exactly one rim edge and joins its endpoints to the hub. Conversely every omitted edge works. Restriction to the rim sends the $h-1$ nonzero differences from a fixed cycle to the independent differences of distinct unit vectors from one fixed unit vector. Thus $a=h-1$, and the exceptional proportion is $2^{1-h}$.
+
+\begin{center}
+\begin{tabular}{@{}rll@{}}
+\toprule
+Hamilton cycles & Ring of diamonds & Wheel\\
+\midrule
+4  & $1/4$  & $1/8$\\
+8  & $1/8$  & $1/128$\\
+16 & $1/16$ & $1/32768$\\
+32 & $1/32$ & $1/2147483648$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The file \file{tour_checks.py} enumerates both families at these sizes. It also checks the two reconnections in Section 4 and the disjoint chord count in Section 5.
+
+\hd{7. Relation to other questions}
+
+The affine difference space in Theorem~\ref{fixed} works unchanged for any nonempty family of distinct cycles. For odd spanning length its equality with the even part of the cycle space is equivalent to Hamilton cycles spanning the whole cycle space. For even length, subtracting a reference cycle is essential. Results using a planar embedding or a spectral hypothesis answer other specifications of the existence question. Our rate treats positive fixed probabilities. It does not assert that every random graph model, or every sequence of deterministic hosts, gives the same answer. Counting how many signings share the entire negative cycle vector is a separate problem.
+
+\reference{https://doi.org/10.1016/j.akcej.2018.01.011}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Proposition 4.2 and Section 6.}
+\reference{https://arxiv.org/abs/2602.21530}{X. Yan, Signs of Hamiltonian circles in simple plane signed graphs.}
+\reference{https://arxiv.org/abs/2610.30883}{Z. Zha, Spectral and edge conditions for negative Hamiltonian cycles in unbalanced signed graphs.}
+\reference{https://arxiv.org/abs/2506.19731}{D. Hefetz and M. Krivelevich, The Hamilton cycle space of random graphs.}
+\reference{https://arxiv.org/abs/2503.15950}{X. Hou and Z. Yin, Dirac-type condition for Hamilton-generated graphs.}
+
+{\small The application of cycle-sign orthogonality to this question was suggested by the researcher. The examples, counting arguments and exposition were developed with AI assistance. The included code checks finite identities and examples. It is not a substitute for the limiting argument. No priority claim is made.}
+
+\end{document}

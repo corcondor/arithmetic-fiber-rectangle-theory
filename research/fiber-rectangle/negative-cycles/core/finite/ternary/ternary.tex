@@ -1,0 +1,1206 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Counting zeros of the repeated bracket}
+\newcommand{\longtitle}{A cubic at infinity and integer zeros}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={A cubic at infinity and integer zeros},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}THE REPEATED BRACKET}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.16}
+\AtBeginDocument{\fontsize{12.8}{16.1}\selectfont}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Lmb}{\Lambda}
+\newcommand{\vp}{\nu_p}
+\newcommand{\dlog}{\,d\log}
+\newcommand{\teich}[1]{[#1]}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\ffp}{\F_p}
+\newcommand{\lbar}{\overline L}
+\newcommand{\tht}{\theta}
+\newcommand{\al}{\alpha}
+\newcommand{\sg}{\sigma}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\ffrac}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\argg}{\mathcal R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\prm}{\mathfrak p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\hl}[1]{\textcolor{jade}{\textbf{#1}}}
+\newcommand{\ul}[1]{\underline{#1}}
+\newcommand{\pt}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\eql}[1]{\quad\mathrm{(#1)}}
+\newcommand{\vfive}{\nu_5}
+\newcommand{\bm}{\mathbf b}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\op}{\mathsf P}
+\newcommand{\Del}{\mathcal N}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\FF}{\mathbb F_5}
+\newcommand{\ZZ}{\mathbb Z_5}
+\newcommand{\QQ}{\mathbb Q_5}
+\newcommand{\degm}{\mathfrak d}
+\newcommand{\RK}{30}
+\newcommand{\RP}{31}
+\begin{document}
+\chapnav{1}{01   The counting problem}%
+\intro{Can the original bracket vanish at an integer depth? A three-component differential equation gives a bound for the number of possible exceptions. Two of its branches lead to an explicit cubic. The third leads to an approximation problem for a $5$-adic analytic function.}
+{\sffamily\small\color{dimc}Original questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+\hd{1\quad How many integers can be zeros?}
+Write $L_m=L_m(1)$ for the original repeated bracket, with
+\[
+(L_1,L_2,L_3,L_4)=(1,-36,1728,144000),\qquad
+ Z(X)=\#\{1\le m\le X:L_m=0\}.
+\]
+For $X\ge 3$ set $H(X)=(\log X)^2\log(2\log X)$.
+\begin{theorem}
+Outside $m\equiv-1\bmod 5$ there are $O(H(X))$ zeros up to $X$. For all $m$ together, for every $\eps>0$,
+\[
+             Z(X)\ll_\eps X^{1/\RP+\eps}.
+\]
+The second estimate uses a finite rank certificate. In particular $Z(X)=O(X^{1/\RK})$.
+\end{theorem}
+Independently of that certificate, page 41 proves that $\liminf\log(1+Z(X))/\log X=0$.
+
+The theorem concerns $\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ itself. No alternative choice of bracket, distribution conjecture on primes or period conjecture is used. The power bound concerns counts up to $X$. It does not rule out a first zero, or even infinitely many very sparse zeros.
+
+In the determinant formulation of the sixteenth note, this bounds the number of sizes for which the matrix $C_m$ can have eigenvalue $1$. The parameter of the matrix polynomial has been set to $1$ throughout. The letter $t$ below denotes a new coordinate on an auxiliary Hamiltonian trajectory.
+\pg{2\quad Normalization and what is being measured}
+Use $\partial=d/dx$, $\Df=x\partial$ and set
+\[
+\begin{aligned}
+ W&=x+W^2W'-2xW(WW')',& V&=WW',\\
+ \op&=\Df+2\partial(W^3\partial\Df),&
+ B&=(W\partial)^3 W.
+\end{aligned}
+\]
+Our starting definition is the coefficient realization of the bracket in the preceding notes,
+\[
+ L_m=4^{m-1}[x^m]\prod_{j=1}^{m-1}(\op-j)B,\qquad
+ S_m=\frac{L_m}{4^{m-1}(m-1)!}.
+\]
+The integral power series $W\in x\zz[[x]]$ is determined successively, since $W=x+W(V-2\Df V)$. In particular $V$ is integral. The off-diagonal part of $\op$ raises degree on positive monomials. These properties suffice to define the integers without the spin interpretation.
+
+\hd{The physical question behind the calculation}
+In the tunnelling problem the particle number is varied with the row count fixed. The order in inverse particle number controls how many connected correlations can contribute. A top-depth component is tested by a Lie bracket. For the original word at row count $4m+2$, its normalized test is proportional to $L_m$ with a nonzero factor.
+
+One motivation for using the same word at every depth is to compare the same test across this family. A zero would mean that this test misses the component. Other Lie elements may still detect it. The distinction is already relevant in the fourth and fifth notes.
+
+The Hamiltonian below is a formal change of variables for the coefficient computation. Its time variable is auxiliary. The counting estimates give no error bar for an experiment or for a finite-field-strength extrapolation of a spin energy.
+\pg{3\quad Where the power in the bound comes from}
+Start by projecting onto degree $m$. A scalar dual equation becomes a three-component system after the Hamiltonian change of variables. Modulo 5 it has an isolated line on each of the three relevant discs.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={align=center,font=\small\sffamily},
+box/.style={draw=jade,rounded corners=3pt,fill=pale,minimum height=1.05cm},
+arr/.style={->,thick,draw=dimc}]
+\node[box,text width=11.7cm] (a) at (0,0) {Dual line and logarithmic exponent $D(m)$};
+\node[box,text width=5.4cm] (b) at (-3.15,-1.9) {$D$ far from small integers\\Truncate a Laurent series};
+\node[box,text width=5.4cm] (c) at (3.15,-1.9) {$D$ near an integer $r$\\Use the graph of $D$};
+\node[box,text width=5.4cm] (d) at (-3.15,-3.8) {A nonzero witness on each disc\\bounds divided differences};
+\node[box,text width=5.4cm] (e) at (3.15,-3.8) {Cubic at infinity or\\a determinant of integer points};
+\node[box,text width=11.7cm] (f) at (0,-5.7) {Polylogarithmic outside $-1$ modulo 5\\A finite degree test gives the remaining power};
+\foreach \s/\t in {a/b,a/c,b/d,c/e,d/f,e/f} \draw[arr] (\s.south)--(\t.north);
+\end{tikzpicture}
+\end{center}
+
+\smh{Why not divide by a binomial coefficient everywhere?}
+When $D(m)$ is very close to an integer the common factor in a binomial expansion may already explain the small value. The two paths in the diagram deal with different types of cancellation.
+
+\smh{How to improve the exponent.}
+Every certified increase in the excluded polynomial degree improves the power bound. If the remaining analytic function is transcendental over $\QQ(n)$ one gets $O_\eps(X^\eps)$ for every $\eps>0$. We have no proof of transcendence.
+
+\hd{Reading paths}
+\pt{3}{The auxiliary dynamics, page 6}\quad
+\pt{7}{The cubic and the CM fibre, page 18}\\
+\pt{8}{The marked cube, page 20}\quad
+\pt{9}{The valuation tests, page 26}\\
+\pt{10}{Counting, page 30}\quad
+\pt{12}{The rank test, page 38}\quad
+\pt{13}{The lower limit, page 41}
+\newpage\chapnav{2}{02   A triangular projection}%
+\hd{4\quad Extracting a single row}
+For infinite series we use only the finite truncations required at a given step. The monomial matrix of $\op$ is triangular with diagonal $1,2,\ldots$. On $x\Q[x]/(x^{m+1})$ the functional
+\[
+ U\longmapsto [x^m]\frac{\prod_{j=1}^{m-1}(\op-j)}{(m-1)!}U
+\]
+is the unique left eigenvector for $m$ taking $x^m$ to $1$. This follows by multiplying by $\op-m$ and using the characteristic polynomial. Hence
+\[
+ S_m=\Res_{x=0} F B\,\frac{dx}{x},\quad
+ F=x^{-m}(1+O(x)),\quad
+ \op^\dagger F=mF.
+\]
+Here we may solve for the whole Laurent series $F$. In the adjoint equation each subsequent step divides by a nonzero integer. For the residue pairing $\Df^\dagger=-\Df$. Writing $K=W^3/x^2$ gives
+\[
+ \op=\Df+2(\Df+1)K\Df^2,\qquad
+ \op^\dagger=-\Df+2\Df^2K(1-\Df).
+\]
+Multiplication by $K$ is in the indicated position.
+
+\hd{A different use of the same triangularity}
+For a prime $p$, the operator $T_p=\op^p-\op$ in characteristic $p$ raises order by at least $p$. Indeed on any interval of $p$ consecutive degrees the distinct diagonal entries exhaust $\F_p$. The entries $[x^{j+p}]T_p x^j$ depend only on $j\bmod p$, since the operator commutes with multiplication by $x^p$ in this characteristic.
+
+Write $m=r+pq$ with $1\le r\le p$. In the product defining $L_m$ the $q$ full blocks become $T_p^q$. The initial partial product has order at least $r$. Only its leading position can contribute to degree $m$.
+\pg{5\quad Three reliable sources of nonzero integers}
+Put $\lambda_p(r)=[x^{r+p}]T_p x^r$. Page 4 gives
+\[
+ L_{r+pq}\equiv 4^{pq}\lambda_p(r)^q L_r\pmod p.
+\]
+Here are all the small computations of this type needed in this paper.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$p$ & $r$ & $L_r\bmod p$ & $\lambda_p(r)$\\
+\midrule
+5&1&1&4\\
+5&2&4&1\\
+11&1&1&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproduction, start at $x^r$, successively apply $\op-j$ for $j=0,\ldots,p-1$ and keep degrees through $r+p$. The recurrence for $W$ on page 2 makes this a calculation through degree 12 or less. See \file{direct.py}.
+
+Consequently all $m\equiv1,2\bmod5$ and $m\equiv1\bmod11$ have $L_m\ne0$. The last progression will give witnesses even on arbitrarily small $5$-adic discs.
+
+\hd{How expensive is such a witness?}
+For an absolute constant $C$ we have
+\[
+ \log(1+|L_m|)\le C m\log(2m).
+\]
+To see this, expand the recursion for $W$ as a sum over ordered full ternary trees. A term of degree $j$ uses $j-1$ internal nodes, since each combines three degrees and subtracts one. At a node the factor from differentiating and applying $1-2\Df$ is $O(j^2)$. The tree shapes are at most exponential in $j$ by preorder coding. Thus $|[x^j]W|\le (Cj)^{Cj}$. The same bound, with adjusted $C$, holds for $B$ and $K$ by fixed products and derivatives.
+
+In a path through the $m-1$ operators the positive degree increments sum to at most $m$. Their $K$-coefficients therefore cost at most $(Cm)^{Cm}$ together. All other factors and the number of paths have this bound too. This proves the estimate.
+\newpage\chapnav{3}{03   From the Hamiltonian to a line}%
+\hd{6\quad A time-dependent cubic Hamiltonian}
+Take $u$ as time. Hamilton's equations for
+\[
+ \mathcal H(u,\rho,v)=\tfrac12v^2-\rho^2+\tfrac23u\rho^3
+\]
+are $\dot\rho=v$, $\dot v=2\rho-2u\rho^2$. A dot denotes $d/du$. At infinity prescribe $\rho=u^{-1}+O(u^{-3})$ and odd powers of $u^{-1}$. For $t=u^{-2}$, $\theta=t\,d/dt$, write $\rho=a(t)/u$. Substitution gives
+\[
+ a-a^2=t(1+\theta)(1+2\theta)a,\quad a(0)=1,\qquad
+ a_j=-j(2j-1)a_{j-1}-\sum_{0<i<j}a_i a_{j-i}.
+\]
+This is a unique integral formal trajectory, $a=1-t+5t^2+\cdots$. We need no analytic summability of its expansion at infinity.
+
+\hd{The coordinate conversion}
+Make the substitution $x=t a(t)^2=\rho^2$. We have
+\[
+ W(x)=-\dot\rho=t(a+2\theta a),\qquad
+ V(x)=\frac{\ddot\rho}{2\rho}=1-a,\qquad
+ W\partial=-\frac1{2\rho}\frac{d}{du}.
+\]
+Indeed $\partial_x=(2\rho\dot\rho)^{-1}d/du$ gives the second formula from the first. Differentiating $1-u\rho$ shows $2V'=1/W-(1-V)/x$. This is precisely the defining equation on page 2, and $x=t+O(t^2)$ has an integral compositional inverse.
+
+The potential varies with time. Freezing $u$ in a level curve of $\mathcal H$ discards part of this differential equation. Our calculation keeps the time dependence throughout. The trajectory serves as a formal auxiliary system for the integer sequence. We make no identification of $u$ with laboratory time in the original spin problem.
+
+\pg{7\quad A first-order system with three components}
+Write
+\[
+ c=a+2\theta a,\quad b=\theta a/a,\quad
+ \Df=(a/c)\theta,\quad W\partial=a^{-1}\theta,\quad
+ K=t c^3/a^4.
+\]
+In particular $t(c+\theta c)=a-a^2$. Consider a column $(P,T,R)^t$ satisfying
+\[
+ \theta\begin{pmatrix}P\\T\\R\end{pmatrix}
+ =B_m\begin{pmatrix}P\\T\\R\end{pmatrix},\qquad
+ B_m=\begin{pmatrix}
+ 0&0&-2ma\\
+ (2ta)^{-1}&0&-1/t\\
+ 0&a/2&0
+ \end{pmatrix}.
+\]
+The entry $T$ here is a component of the solution. We will also use a separate parameter for the integer disc.
+
+\begin{lemma}
+If $R=t^{-m}(1+O(t))$, the scalar series $F=(a^2/c)R$ solves the dual problem of page 4.
+\end{lemma}
+\textit{Proof.} Direct differentiation gives
+\[
+ \begin{aligned}
+ K(1-\Df)F
+   &=\frac{t}{a}\big((c+\theta c)R-c\theta R\big)\\
+   &=(1-a)R-\tfrac12 t c T,\\
+ \Df K(1-\Df)F
+   &=\tfrac12 F-\tfrac14P.
+ \end{aligned}
+\]
+In the third line the two $T$ terms cancel by $t(c+\theta c)=a-a^2$. Hence $\op^\dagger F=-\Df P/2=mF$ by the first row. The leading term is correct since $a(0)=c(0)=1$. \hfill$\square$
+
+Since $B=-a^{-1}\theta b$ and $dx/x=(c/a)\,dt/t$, we obtain the simpler residue
+\[
+      S_m=\Res_{t=0}(-\theta b)R\,dt/t.
+\]
+\pg{8\quad Normalize the line before integrating}
+Write the solution as $q e$ with column $q=(q_1,q_2,q_3)^t$ and $\theta e=\alpha e$. The equations are
+\[
+ (\theta-B_m+\alpha)q=0,\qquad \alpha(0)=-m.
+\]
+There is a unique line with $q_3$ a unit at zero and $q$ regular there. To prove this first put $q_3=1$. Then
+\[
+ \alpha=aq_2/2,\qquad q_1=2a(1+t(\theta+\alpha)q_2),
+ \qquad \theta q_1=-2ma-\alpha q_1 .
+\]
+We get $q_1(0)=2$, $q_2(0)=-2m$. In each positive degree the second formula determines $q_1$ from lower coefficients of $q_2$. The last one then determines $q_2$ with coefficient one. The entire computation works over $\zz[1/2,m]$.
+
+Multiplying $q$ by a unit $g$ changes $\alpha$ to $\alpha-\theta g/g$. We use this freedom to keep the singularities under control. For any of the normalizations below, $q_3(0)$ is a unit. After the normalization is chosen we take
+\[
+ e=\frac{t^{-m}}{q_3(0)}
+       \exp\int_0^t(\alpha+m)\,\frac{dt}{t}.
+\]
+This formula is formal in characteristic zero. The integral has zero constant term. Denominators will matter in using it $5$-adically.
+
+\hd{The three discs}
+Write $m=\tau+5T_0$, $\tau\in\{0,-1,-2\}$, and $w=1-t$. The $5$-adic variable $T_0$ runs through $\ZZ$. The next steps construct $q,\alpha$ one digit at a time using Laurent polynomials in $w$. On the shifted disc $\tau=-1$ we also retain the full formal variable $n=m+1$.
+\newpage\chapnav{4}{04   Laurent bounds for the trajectory}%
+\hd{9\quad Laurent digits of the trajectory}
+On reduction modulo 5 the unique formal solution is $a=w=1-t$. The linearization of $a^2-a+t(1+\theta)(1+2\theta)a$ there is
+\[
+ \mathcal L=2w-1+t(1+\theta)(1+2\theta).
+\]
+In the basis $1,t,\ldots,t^4$ over $\FF[t^5]$ it sends $t^j$ to $t^j(1+((j+1)(2j+1)-2)t)$. The determinant is $1-t^5=w^5$. Inverting it preserves Laurent polynomials in $w$.
+
+If the pole order at $w=0$ is at most $J\ge0$, multiply first by $w^{5\lceil J/5\rceil}$. This kills the pole, commutes with $\mathcal L$ and leaves a polynomial. The adjugate has polynomial entries, so on dividing again the pole order is at most $J+9$. At infinity a leading power $t^j$ contributes
+\[
+              (2j^2+3j-1)t^{j+1}.
+\]
+The quadratic has discriminant 17, a nonsquare modulo 5. Thus the inverse reduces the degree at infinity by exactly one for a nonzero input.
+
+\hd{The two ends of the Laurent series}
+Lift $a=w+\sum_{i\ge1}5^i a_i$, with $a_i$ integral Laurent polynomials. We can maintain
+\[
+       \text{pole}_{w=0}(a_i)\le18i-9,\qquad
+       \deg_\infty a_i\le1.
+\]
+For the first residual the pole order is zero. At stage $i>1$ the earlier linear terms have poles of order at most $18(i-1)-9+2$. Two positive-index terms have at most $18i-18$. Before dividing by $5^i$ discard products of total index above $i$. All input degrees at infinity are at most two. Applying the two inverse bounds proves the induction.
+\pg{10\quad Controlling carries and the formal parameter}
+Laurent polynomials in $w$ admit coefficientwise division by a power of 5 as soon as their expansions at $t=0$ do. Indeed one clears a power of $w$, which is a unit there, then changes polynomial basis by $t=1-w$. This remains true with coefficients polynomial in a parameter.
+
+The inverse $1/a$ has an expansion with digit $i$ of pole order at most $18i+1$ and degree at infinity at most $-1$. Use the geometric series about $w$, grouping by total digit. The leading coefficient at infinity of $a$ is exactly $-6$. In the equation on page 6 the coefficient of $t^2$ requires $-A^2=6A$, and $A$ reduces to $-1$.
+
+\hd{Formal neighbourhoods}
+We lift simultaneously over $\zz_5[[s]]$ with $s=m-\tau$. Use the ideal $(5,s)$, giving weight one to both 5 and $s$. At weight $i$ the unknowns are coefficients of $5^{i-j}s^j$, $0\le j\le i$, over $\FF$. Each uses the same linear equation.
+
+Equivalently substitute $s=5T_0$ and use $5^i$ times polynomials of degree at most $i$ in $T_0$. The coefficient of $T_0^j$ is divisible by $5^j$, so one can return to the formal variable. Divisibility here is always coefficientwise, including when the variable ranges through only five residues in the first digit.
+
+We use the same bounds after reduction, taking a digit and lifting its coefficients. If $t$ occurs in a denominator, multiply temporarily by a fixed power of $t$. Regularity at $t=0$ then cancels this denominator. The two relevant orders are at $w=0$ and at infinity.
+
+At any given precision the constructions below are finite Laurent polynomials. All limits in the next steps are in the indicated adic topology.
+\newpage\chapnav{5}{05   Three lines and their lifts}%
+\hd{11\quad The three lines modulo 5}
+Take $\nabla=\theta-B_\tau-\tau$ with $a=w$ over $\FF$. We give one column $q^0$ in its kernel for each $\tau$. The corresponding $\alpha$ is $-\tau$. Entries are written from top to bottom.
+
+\smh{Disc $\tau=0$.}
+\[
+\begin{aligned}
+ q_1^0&=3w^{10},\\
+ q_2^0&=t^8+3t^6+t^5+t^4+2t^3+2t^2+3t,\\
+ q_3^0&=3t^9+t^8+3t^7+t^6+2t^5+3t^4+t^2+4t+4.
+\end{aligned}
+\]
+\smh{Disc $\tau=-1$.}
+\[
+ q^0=(w^2,\ 1,\ t+3)^t .
+\]
+\smh{Disc $\tau=-2$.}
+\[
+ \begin{aligned}
+ q_1^0&=t^5+4t^4+4t+1,\\
+ q_2^0&=t^3+t^2+3t+2,\\
+ q_3^0&=2t^4+t^3+t^2+t+3 .
+ \end{aligned}
+\]
+
+The normalizing rows $\ell$, in the same order, are
+\[
+ (2w^{-10},0,0),\qquad(0,1,0),\qquad
+ (2(w+1)w^{-6},0,4w^{-4}).
+\]
+Direct substitution gives $\nabla q^0=0$, $\ell q^0=1$ modulo 5 and $q_3^0(0)\ne0$ at $t=0$. In characteristic zero fix the displayed integer lifts and impose $\ell q=\ell q^0$ exactly. Since the right side is a unit at $t=0$, the recursion on page 8 gives a unique normalized formal solution. In the middle case $q_2$ is identically one.
+\pg{12\quad An inverse on the two-dimensional quotient}
+Because $\theta^5=\theta$ in characteristic 5, $C=t^5(\nabla^5-\nabla)$ is linear over $\FF(t)$. Its characteristic polynomial is
+\[
+ \det(ZI-C)=Z(Z^2-A),\qquad
+ A=\begin{cases}
+  2t^5w^5&\tau=0,-2,\\
+  2t^5&\tau=-1 .
+ \end{cases}
+\]
+Here and below the scalar $-\tau$ can be dropped from $\nabla$ when computing $C$. For a short reproducible check, apply the following recursion to each coordinate vector $v$:
+\[
+ u_0=v,\quad u_{j+1}=t(\nabla-j)u_j,\quad
+ Cv=u_5-t^4u_1 .
+\]
+The three diagonal entries sum to zero and the sum of the diagonal entries of $C^2$ is $2A$. The kernel contains $q^0$, so the determinant is zero. These finite identities are checked by \file{ternary.py}.
+
+\hd{One correction}
+After accounting for earlier digits the equation is
+\[
+ \nabla h+\delta q^0=E,\qquad \ell h=c_0 .
+\]
+The scalar $c_0$ includes the carry in the normalization. Write $K_0=\nabla^5-\nabla$. On the quotient by the line $\FF(t)q^0$, $K_0^2=A/t^{10}$. The line is stable under $\nabla$ and $\nabla$ commutes with $K_0$. Thus the unique correction is
+\[
+ \begin{aligned}
+ h_*&=\frac{t^{10}}{A}(\nabla^4-1)K_0 E,\\
+ h&=(I-q^0\ell)h_*+c_0q^0,\qquad
+ \delta=\ell(E-\nabla h).
+ \end{aligned}
+\]
+Indeed $\nabla h_*=E$ on the quotient. This computation uses $\theta(t^{10}/A)=0$. The same inverse works over $\FF((t))$. Hence the rational solution agrees with the regular formal correction and any pole at zero is removable.
+\pg{13\quad Linear growth of the pole orders}
+At $w=0$ each application of $\nabla$ increases the pole order by at most one. The operator producing $h_*$ uses at most nine such applications and at most five extra pole orders from $t^{10}/A$. The projection costs at most ten. If $E$ has pole order at most $J$ and $c_0$ at most $J$, then
+\[
+       \text{pole}(h)\le J+24,\qquad
+       \text{pole}(\delta)\le J+35.
+\]
+
+\begin{lemma}
+At each positive weight $i$ the digits of $q$ and $\alpha$ can be taken with pole orders bounded by $100i-55$ and $100i-42$, respectively.
+\end{lemma}
+\textit{Proof.} Take $J=100i-81$. For $i=1$ the trajectory and its inverse cost at most 19 by page 10. The initial column is polynomial and the initial exponent is constant. The carry can cost at most ten.
+
+For general $i$ a positive-weight trajectory coefficient of weight $j$ has pole order at most $18j+1$. Paired with a positive column digit of weight $k$ with $j+k\le i$, the total is at most
+\[
+            18j+1+100k-55\le J.
+\]
+With the initial column the cost is at most $18i+1\le J$. Products of positive exponent and column digits cost at most $100i-97$. Earlier terms with just one positive digit of weight below $i$ cost at most $100(i-1)-42+10$, including the row or a derivative. The parameter $m$ has no pole.
+
+These estimates apply after dropping products of excess weight before division, as on page 9. They bound $E,c_0$ by $J$. The two losses above now give the claimed induction. \hfill$\square$
+
+No finite poles other than $w=0$ remain. In this argument $\text{pole}$ denotes pole order with zero allowed for a regular function.
+\pg{14\quad The extra information at infinity}
+For the three discs in the order $0,-1,-2$ take
+\[
+                  b_0=9,\quad 1,\quad 4,
+\]
+respectively. Measure the excess of a column by the largest of its three degrees at infinity minus the corresponding entry of
+\[
+                  (b_0+1,\ b_0-1,\ b_0).
+\]
+The initial columns have excess zero. The rows $\ell$ carry excess $j$ to degree at most $j$. The matrix $B_m$ preserves an upper bound on excess, because $a$ has degree one and $1/a$ has degree $-1$. The operator $\theta$ does too.
+
+\begin{prop}
+On the discs $0,-2$ all column digits have excess at most zero, and all exponent digits have degree at infinity at most zero. On the disc $-1$ both quantities at positive weight $i$ are at most $100i-55$ for the column and $100i-42$ for the exponent.
+\end{prop}
+\textit{Proof.}
+For $0,-2$ the factor $t^{10}/A$ has degree zero, so the inverse on page 12 preserves the excess bound, including the normalization. The induction starts with page 11.
+
+On the middle disc the only additional cost is five from $t^{10}/A$. At weight $i$ a product of two positive exponent and column digits costs at most $100i-97$. The remaining terms cost at most $\max(0,100(i-1)-42)$ by the trajectory bounds and the fact that known digits have lower weight. Both estimates allow the loss of five and give the stated bounds. \hfill$\square$
+
+This is the source of the asymmetry in the counting theorem. A bounded degree at infinity lets us use an indicial equation. In the middle case positive powers of $t$ cannot simply be discarded.
+\newpage\chapnav{6}{06   The logarithmic exponent}%
+\hd{15\quad Separating a single residue}
+Every digit of $\alpha+m$ vanishes at $t=0$. Write
+\[
+ \frac{\alpha+m}{t}=\sum_{k\in\zz}c_k w^{k-1},\qquad
+ D=-c_0,\qquad
+ H=-\sum_{k\ne0}\frac{c_k}{k}(w^k-1).
+\]
+These are expansions in the $5$-adic completion of the Laurent polynomial ring. The first identity is coefficientwise in the parameter. Since $dt=-dw$,
+\[
+             (\alpha+m)\,dt/t=D\,d\log w+dH.
+\]
+In particular $D$ is the residue at $w=0$ and $H$ vanishes at $t=0$. This $D$ is a scalar exponent, distinct from the operator $\Df$ in the $x$ variable.
+
+\begin{lemma}
+On writing $m=\tau+5T_0$, $D$ and all Laurent coefficients of $H$ are in $5\ZZ\langle T_0\rangle$. Moreover their convergence is exponential in the Laurent index.
+\end{lemma}
+Here $\ZZ\langle T_0\rangle$ is the ring of power series with integral coefficients tending to zero. Its Gauss valuation is the least valuation of the coefficients.
+
+\textit{Proof, large indices.} By pages 13--14 the contribution of weight $i\ge1$ uses $|k|\le100i$. To see this, divide by $t=1-w$ and shift the Laurent index by one. The weight-zero term vanishes. Division by $k\ne0$ costs at most $\lfloor\log_5(100i)\rfloor$. For $i\ge4$ this is less than $i$ and the valuation left after division is bounded below by a positive multiple of $i$. Subtracting the constant to make $H(0)=0$ preserves convergence. The check of $i=1,2,3$ follows on the next page.
+\pg{16\quad A finite check before taking an exponential}
+Modulo $5^4=625$ the input to the primitive has degree at most three in $T_0$. For each of $T_0=0,1,2,3$ the correction on page 12 is performed three times, retaining the normalization carry. The following table gives $D$ modulo 625.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$\tau\backslash T_0$ &0&1&2&3\\
+\midrule
+$0$ &615&180&520&10\\
+$-1$&0&400&300&325\\
+$-2$&620&285&300&290\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each of the twelve calculations every nonzero index satisfies
+\[
+                 c_k\equiv0\pmod {5^{1+\vfive(k)}} .
+\]
+This includes negative indices. The test is determined by the input modulo 625 since $|k|\le300<625$. For each $k$, evaluation at the four parameters is invertible over $\ZZ$ by the Vandermonde determinant. Thus the test holds coefficientwise. This completes the proof of the lemma. \hfill$\square$
+
+\hd{What is checked by the file}
+In \file{ternary.py}, \file{op} applies $t(\theta-B_m+\alpha)$ to avoid poles at $t=0$. The successive applications in \file{solve} remove the shifts due to powers of $t$. The program substitutes the resulting correction back into the linear equations. After lifting, \file{lift} checks the entire remaining system, the exact normalizing row and the primitive test.
+
+The table alone would not certify divisibility after integration. It is the test on each $c_k$ in the supplied calculation which does so. No extrapolation in the Laurent index or in the precision is used.
+\pg{17\quad A convergent binomial expansion}
+Take $D=D(m)$, $H=H(w,m)$ on each disc. By page 8 the third component of the solution is
+\[
+              R=t^{-m} w^D\, e^H\,q_3/q_3(0).
+\]
+Set
+\[
+  \sum_{j\in\zz} b_j(m) w^j
+       =-(\theta b)\,\frac{q_3}{q_3(0)} e^H,\qquad b=\theta a/a .
+\]
+There are absolute constants $c_*>0,C_*$ such that the $b_j$ are integral restricted series in $T_0$ with
+\[
+                  \vfive(b_j)\ge c_* |j|-C_* .
+\]
+Indeed one may weight a Laurent coefficient of index $j$ by subtracting $\eta|j|$ from its Gauss valuation. This gives a submultiplicative norm. By the preceding lemma choose $\eta>0$ so small that $H$ still has weighted valuation greater than $1/4$. Then $\vfive(k!)\le k/4$ gives convergence of the exponential in this norm. The other factors have finite weighted norm by the linear support bounds. The inverse of $q_3(0)$ is a restricted unit because the reduction is a nonzero constant.
+
+For every positive integer on the disc it follows that
+\[
+ \boxed{\displaystyle
+       S_m=(-1)^m\sum_{j\in\zz}b_j(m)\binom{D(m)+j}{m}.}
+\]
+To justify termwise extraction, all the binomial coefficients are integral by continuity from nonnegative integral exponents. Taking any fixed Taylor coefficient about $t=0$ therefore commutes with the Laurent limit. In particular $S_m$ is $5$-integral in these classes.
+
+The factor $w^D$ has been kept intact. Including it in the exponentially decaying tail would require a different convergence statement.
+\newpage\chapnav{7}{07   The cubic at infinity}%
+\hd{18\quad Two branches satisfy a cubic}
+Suppose $\tau=0$ or $-2$. Write $P_*,T_*,R_*$ for the coefficients of the three column entries at their respective upper degrees from page 14. We have $R_*\ne0$ by page 11. The constant value of $\alpha$ at infinity is $-m+D$. Indeed $(\alpha+m)dt/t$ has only one finite residue, at $w=0$, and $\alpha$ has no positive powers there in the expansion at infinity.
+
+Let $E=b_0-m+D$. Taking the three leading equations of page 7 and using $a\sim -6t$ at infinity gives
+\[
+ (E+1)P_*=12m R_*,\quad
+ (E-1)T_*=-P_*/12-R_*,\quad E R_*=-3T_* .
+\]
+Elimination gives $E^3-4E=3(m+1)$. Thus
+\[
+ \boxed{s=m-b_0-D,\qquad s^3-4s+3(m+1)=0.}
+\]
+The leading-coefficient argument is coefficientwise in the parameter. It is legitimate because the degree bounds at infinity hold uniformly in all digits. In particular this is an identity of formal series around $m=\tau$.
+
+The distinguished roots at the centres are $s=1$ at $m=0$ and $s=-1$ at $m=-2$. They are simple modulo 5, so they lift uniquely. In both cases $s'=3$, $s''=54s$ and $s'''=3078$ at the centre, obtained by implicit differentiation. In particular
+\[
+ \frac{dD}{dm}\equiv3\bmod5,\qquad
+ \frac{d^3D}{dm^3}\not\equiv0\bmod5
+\]
+on each disc. The power series in $m-\tau$ is integral since the defining polynomial has unit derivative in $s$.
+\pg{19\quad Comparison with the earlier Ising cubic}
+Shibahara asked how the cubic $R_0(x)=(x-1)(x-3)(x-4)$ from the prime moments relates to elliptic curves and to an Ising self-consistency equation. The cubic on page 18 lets us compare the two pencils explicitly. With $n=m+1$ put
+\[
+             f_n(s)=s^3-4s+3n .
+\]
+The discriminant is $256-243n^2$. For a nonsingular member the elliptic curve $y^2=f_n(s)$ has
+\[
+                j(n)=1728\,\frac{256}{256-243n^2}.
+\]
+This follows from the short Weierstrass formula. At $n=0$ the curve is isomorphic over $\mathbb C$ to $Y^2=X^3-X$. The automorphism $(s,y)\mapsto(-s,\mathrm i y)$ has order four, giving the square CM lattice.
+
+\hd{Exactly when does the old cubic occur?}
+Translating its roots gives $-5,1,4$. Consequently
+\[
+ (3x-8)^3-21(3x-8)+20=27R_0(x).
+\]
+For $c=\pm2/\sqrt{21}$, $f_n(c(3x-8))=27c^3R_0(x)$ exactly when $3n=20c^3$. These are precisely the parameters with
+\[
+                   j(n)=21952/9.
+\]
+Indeed substitution into the displayed formula for $j$ gives the same two values of $n$. Neither is an integer.
+
+\boxline{The CM value occurs at the centre $m=-1$ of the exceptional residue class, where the argument using degrees at infinity ceases to apply. This identifies a common parameter. It supplies no formula for the exponent on that class. The earlier identity $L_3=j(\mathrm i)$ used a different pair of curves and a fixed normalization.}
+\newpage\chapnav{8}{08   The shifted branch}%
+\hd{20\quad The residue on $m=-1+n$}
+Here we work over $\ZZ[[n]]$ with $n$ formal. We prove a stronger divisibility than the one obtained by merely putting $n=5T_0$.
+
+\begin{theorem}
+On the shifted line of page 11,
+\[
+ D(-1+n)=5d(n),\qquad d(n)\in n\ZZ[[n]].
+\]
+In $\FF[[n]]$ define $v=3n+O(n^2)$ by solving the first equation below. The second gives the complete reduction of $d$:
+\[
+ \boxed{\displaystyle
+ n=\frac{v(v^2-2)}{4-3v^2},\qquad
+ \overline d=2(n+2)\frac{n+v}{v}-2 .}
+\]
+In particular $\overline d=n+3n^2+4n^3+O(n^4)$.
+\end{theorem}
+The fraction has a removable singularity at zero. The first equation uniquely specifies $v$ since its right side has derivative 2 at the origin. For the constant term put $V=1-a$. At $n=0$ the solution with second entry one has
+\[
+ q_3=\frac{t c}{2V},\quad \alpha=\frac{\theta V}{V},\quad
+ q_1=2a(t\alpha+q_3).
+\]
+Substitution uses $t(c+\theta c)=aV$. Since $V/t\equiv1\bmod5$, $\alpha=1+\theta\log(V/t)$ has residue zero in $\alpha\,dt/t$ at $w=0$.
+
+The remaining assertions concern \emph{all} coefficients in $n$. We compute a projector modulo 5, then a residue modulo 25. The finite calculation in \file{residue.py} is polynomial arithmetic in an indeterminate, not interpolation from finitely many values of $n$.
+\pg{21\quad A simple root near $w=n=0$}
+Work modulo 5 with $a=w$, $m=n-1$. Put $Z_0=t^5$ and $C=t^5((\theta-B_m)^5-(\theta-B_m))$. Its characteristic polynomial is $Z^3-AZ-E$, where
+\[
+ \begin{aligned}
+ A&=2Z_0+3n^2 Z_0^2,\\
+ E&=2(n-n^5)Z_0^2+(3n^3+2n^5)Z_0^3 .
+ \end{aligned}
+\]
+Use the recursion of page 12 with $\theta-B_m$ and verify $\tr C=0$, $\tr C^2=2A$, $\tr C^3=3E$. The traces are computed with $n$ indeterminate. At $w=0$, substituting $Z=n+v$ in this cubic gives
+\[
+                    v^3-2v+(3v^2-4)n=0 .
+\]
+The root $Z=0$ at $n=0$ is simple. Let $\lambda$ be the unique lift of the root $n+v$ to $\FF[[n,w^5]]$. Put
+\[
+ \begin{aligned}
+ J&=C^2+\lambda C+(\lambda^2-A)I,\qquad h=3\lambda^2-A,\\
+ Q&=w^5J e_1,\qquad L_0=e_3^tJ .
+ \end{aligned}
+\]
+The matrix $J/h$ is the rank-one spectral projector for $\lambda$. In particular $J^2=hJ$ and $L_0Q=hQ_3$.
+
+Calculation at the lower Laurent end gives
+\[
+   \ord_w Q=(2,0,0),\qquad
+   \ord_w L_0=(-5,-1,-3),\qquad Q_3(0,0)\ne0 .
+\]
+These are orders with formal parameter, with $Q_3$ a unit also at the origin. Both $t$ and $h$ are units there. The kernel at $n=0$ specializes to the line on page 11.
+\pg{22\quad Why the local projector computes this residue}
+Use the ring of series in $n$ with coefficients in $\FF((w))$. Modulo 5 the line of page 8 is stable under $\theta-B_m$ and hence under $C$. Its eigenvalue specializes to zero at $n=0$. By the simple-root test it is $\lambda$, so its column is proportional to $Q$. Its second entry was one. The second entry of $Q$ is a unit at $n=w=0$, since at $n=0$ it is proportional to the column on page 11 with third entry $t+3$.
+
+Thus a change to $Q$ modulo 5 can be made using a multiplier which lifts to a unit power series in $w,n$. The change of logarithmic derivative has zero residue. We may also change the lift of this multiplier by a factor $1+5u$ in the Laurent ring modulo 25. The added derivative is $5\theta u$ up to sign, still of zero residue in $dt/t$.
+
+\hd{A first-order correction without solving a new system}
+Let $\widetilde Q$ be any coefficient lift, and define
+\[
+ M=B_m\widetilde Q-\theta\widetilde Q,\qquad
+ u_*=\frac{M_3}{\widetilde Q_3},\qquad
+ U=M-u_*\widetilde Q,\qquad L=\frac{L_0}{h Q_3}.
+\]
+Then $U$ is divisible by 5, and $LQ=1$ modulo 5. The projector $QL$ commutes with $\theta-B_m$ because the entries of its scalar coefficients depend on $w^5$ and $C$ commutes with that connection. Hence
+\[
+         \theta L+LB_m=\overline{u_*}\,L .
+\]
+This also follows by applying the connection to $QL$ and using the equation for $Q$.
+
+To lift $\widetilde Q$ to a true column, add $5Y$. If the exponent changes from $u_*$ to $u_*+5z$, left multiplication gives
+\[
+                z=L(U/5)-\theta(LY)\pmod5 .
+\]
+\pg{23\quad A finite rational identity}
+Taking residues kills the derivative on page 22. Therefore
+\[
+ D\equiv \Res_{w=0}\big(u_*+LU\big)\,dt/t\pmod {25}.
+\]
+One may lift $L$ arbitrarily in this expression. Modulo 5 the first term is regular and the second vanishes. This proves the formal divisibility by 5.
+
+Here are the precisions for verifying the next digit. In modulo 25 arithmetic use
+\[
+ \begin{aligned}
+ a&=w+5a_1,\qquad 1/a=w^{-1}-5w^{-2}a_1,\\
+ a_1&=3w^{-5}+4w^{-4}+w^{-2}+3w^{-1}+3+w .
+ \end{aligned}
+\]
+The trajectory equation checks these values. Compute $\lambda$ through $w^{10}$ by matching the constant, fifth and tenth powers. In particular for $A=A_0+A_1w^5+\cdots$, $E=E_0+E_1w^5+\cdots$,
+\[
+ \lambda_1=\frac{A_1\lambda_0+E_1}{3\lambda_0^2-A_0},\qquad
+ \lambda_2=\frac{A_1\lambda_1+A_2\lambda_0+E_2-3\lambda_0\lambda_1^2}
+                       {3\lambda_0^2-A_0}.
+\]
+The error starting at $w^{15}$ cannot affect the following truncations. Retain $Q$ through $w^{11}$, $L_0$ through $w^4$ and $h$ through $w^9$. In fact $C$ has order at least $-5$.
+
+The pole of $1/a$ is at most seven at this precision, and $\ord_w Q_1\ge2$, so $M,U$ have poles of order at most five. A column error starting at $w^{12}$ contributes to $U$ only from $w^5$ on. Each product needed for the residue thus has pole order at most ten and is unaffected by these cutoffs.
+\pg{24\quad What the rational computation checks}
+The program clears $4-3v^2$ before dividing. It also multiplies the root by a fifth power of this denominator and clears the common denominators of its two correction coefficients. These are scalars independent of $w$. The projector is unchanged. For $\widetilde Q$ the change of scale contributes no residue by page 22.
+
+For the $u_*$ part the only possible pole comes from $5a_1\widetilde Q_2/(2\widetilde Q_3)$. In $LU$ one first forms the divisible numerator
+\[
+                \widetilde Q_3 M-\widetilde Q M_3.
+\]
+After division by 5 all remaining products are over $\FF$. The sign of the residue includes $dt=-dw$. To divide a numerator of pole order ten by a denominator $B(w)$ with constant $K\ne0$, use
+\[
+          B(w)^{-1}\equiv
+            \sum_{j=0}^{9}(K-B(w))^j/K^{j+1}\pmod{w^{10}}.
+\]
+Clearing denominators leaves the polynomial identity
+\[
+        (4-3v^2)^2 v\,\mathrm{num}
+   =\big(2(N+2D_0)(N+D_0v)-2D_0^2v\big)\,\mathrm{den}
+\]
+with $N=v(v^2-2)$ and $D_0=4-3v^2$. Here $\mathrm{num}/\mathrm{den}$ is the computed residue divided by 5 and reduced modulo 5. The unreduced polynomials have degrees 4601 and 4600. This proves the formula on page 20. \hfill$\square$
+
+\boxline{The cubic at infinity would require $s=n-2-D$ on this disc. At $n=0$ it would give $8s'+3=0$. Instead $D'\equiv0\bmod5$, so $8s'+3\equiv1\bmod5$. The obstruction is visible in the first derivative.}
+\pg{25\quad A marked cube and a plane quintic}
+The first equation of page 20 has the equivalent form
+\[
+       \boxed{\frac{n+1}{n-1}=\left(\frac{v-1}{v+1}\right)^3} .
+\]
+Indeed its numerator and denominator after adding or subtracting one are $(v-1)^3$ and $(v+1)^3$ in $\FF[v]$. Over $\Q$, imposing this same equation defines the marked lift
+\[
+                n=-\frac{v(v^2+3)}{3v^2+1}.
+\]
+This is the unique degree-three map totally ramified over $-1,1$ at $v=1,-1$ respectively, with $n(0)=0$. In the two displayed fractional coordinates there are only a triple zero and a triple pole, so the ratio to the cube is constant, fixed by $v=0$.
+
+\hd{Three poles and degree five}
+Over $\overline{\FF}$ the function $n$ has three simple poles, two finite and one at infinity. The function $\overline d$ of page 20 has a double pole at each finite one and a simple pole at infinity. No other poles occur. Furthermore
+\[
+               v=\frac{2n(n+2)}{\overline d-2n-2}.
+\]
+Thus the plane parametrization is birational, and the pullback of a general line has degree $2+2+1=5$. Its image is a rational quintic. In particular one should expect a polynomial relation in degree five at the first digit. Such a relation need not lift even one further digit.
+
+\boxline{The marked lift concerns the rational map for the first digit of $d$. It does not lift the entire analytic function $d(n)$. In particular the characteristic-zero equation for the marked cube cannot replace the rank calculation.}
+\newpage\chapnav{9}{09   The first digits of the bracket}%
+\hd{26\quad Exactly three choices at each digit}
+Return to $m=5u+\tau$, $u\ge1$, $\tau=0,-2$, and put $d_\tau(u)=D(m)/5$. Then
+\[
+ S_{5u+\tau}\equiv c_\tau(-1)^{u-1}
+      \binom{d_\tau(u)}{u-1}\pmod5,\qquad
+      c_0=3,\quad c_{-2}=4 .
+\]
+To verify the formula use $z=t^5$, $W_0=1-z$ and retain the coefficients of $t^{5j}$ as coefficients of $z^j$. Modulo 5 one has $w^D=W_0^{d_\tau}$. The other part of page 17 after the shift by $t^{-\tau}$ reduces to
+\[
+        -t^{-\tau}\theta(\theta w/w)\,q^0_3/q^0_3(0).
+\]
+Taking the indicated coefficients gives $3-3W_0$ and $4-4W_0$, respectively, by page 11. Both equal $c_\tau z$, proving the claim.
+
+For $v=u-1$, each digit of $d_\tau(v+1)$ is $3v_i+C$ modulo 5 where $C$ depends on the lower digits. This follows by Taylor expansion from page 18, including at the units digit. The binomial coefficient is a unit exactly if $v_i\le(3v_i+C)\bmod5$ at every digit, by expanding $(1+x)^a$ in base 5 for $a\in\ZZ$. For $C=0,1,2,3,4$ the allowed sets are respectively
+\[
+   \{0,1,3\},\quad\{0,1,2\},\quad\{0,2,4\},\quad
+   \{0,1,2\},\quad\{0,1,3\}.
+\]
+Hence among $1\le u\le5^r$ exactly $3^r$ values on each disc have $\vfive(L_{5u+\tau})=\vfive((5u+\tau-1)!)$.
+\pg{27\quad Divide before taking a digit}
+Let $m=5u-1$, $n=5u$, $u\ge1$. On this line $q_2=1$. Consequently $\theta R=ae/2$. Integration by parts in the residue on page 7 gives
+\[
+ \begin{aligned}
+ S_m&=\tfrac12\Res_{t=0}(\theta a)e\,dt/t\\
+    &=\tfrac14\Res_{t=0} V e(\alpha-\alpha_0)\,dt/t,\qquad
+         \alpha_0=\theta V/V .
+ \end{aligned}
+\]
+For the last equality use $V=1-a$ and $\Res\theta(Ve)\,dt/t=0$. Thus the difference vanishes formally at $n=0$ by page 20. We do not lose precision by dividing through by a possibly large power of 5 in $m+1$.
+
+Put $U=(\alpha-\alpha_0)/n$ in the formal parameter ring. Since $q_3(0)^{-1}=-2m=2(1-n)$, the resulting identity is
+\[
+ \boxed{
+ N_m:=\frac{S_m}{m+1}=[t^{5u}]w^{5d(n)}P,\quad
+ P=\frac{1-n}{2}\,tV e^H U .}
+\]
+Every factor of $P$ is integral on this disc, with exponentially decreasing Laurent coefficients. For $U$ this follows by shifting the formal power of $n$ down one before putting $n=5u$.
+
+\hd{The two digit delays}
+First, $d(n)\in n\ZZ[[n]]$, hence $d(5u)\in5\ZZ$. Second, the appropriate section of $P$ with the correction from $w^{5d}$ turns out to vanish modulo 25. To state the next digit define
+\[
+       l(u)=d(5u)/5,\qquad A_j(x)=(-1)^j\binom{x}{j},
+       \quad A_{-1}(x)=0 .
+\]
+In particular $l(u)\equiv u\bmod5$ and $\vfive(l(u))=\vfive(u)$ for $u\ne0$.
+\pg{28\quad One more digit on the shifted disc}
+For $u=5v+j$, $0\le j<5$, there is a uniform divisibility and an explicit leading test:
+\[
+ \boxed{\displaystyle
+ N_{5u-1}\in25\ZZ,\qquad
+ \frac{N_{5u-1}}{25}\equiv
+ \begin{cases}
+   -A_{v-1}(l-1)&j=0,\\
+   -2A_v(l)&j=1,\\
+   (j-1)A_v(l-1)&2\le j\le4
+ \end{cases}\pmod5 .}
+\]
+Here $l=l(u)$. To prove it take the same section as on page 26, now modulo 125. Write $d=d(5u)$, $\Delta=w^5-(1-t^5)$. The section of $w^{5d}P$ is $W_0^d$ times 25 times the following Laurent polynomial, modulo 125.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$u\bmod5$ & $W_0^{-2}$ & $W_0^{-1}$ & $1$ & $W_0$\\
+\midrule
+0&2&2&1&0\\
+1&2&1&0&2\\
+2&2&0&1&2\\
+3&2&4&4&0\\
+4&2&3&4&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a term $w^{5q+r}$ of $P$, $0\le r<5$, remove $W_0^d$ and take the section of
+\[
+ w^r W_0^q\left(1+(q+d)\frac{\Delta}{W_0}
+              +\binom{q+d}{2}\frac{\Delta^2}{W_0^2}\right).
+\]
+This uses $5\mid\Delta$ coefficientwise and holds also for negative $q$. The next page explains the finite verification of the table. To read it modulo 5 use $W_0^{d}=(1-z^5)^l$. At $z^{5v+j}$ the first two columns then contribute $(j-1)A_v(l-1)$ together. The other columns give exactly the two exceptions above.
+\pg{29\quad Why twenty integer evaluations suffice}
+Modulo 125, $U$ has degree at most two in $u$. On page 15 the estimate
+\[
+                  i-\lfloor\log_5(100i)\rfloor\ge3
+                     \qquad(i\ge6)
+\]
+shows that $H$ has degree at most five in $u$ at this precision. The exponential is $1+H+H^2/2\bmod125$. Thus $P$ has degree at most 13. The factor in parentheses on page 28 increases this by at most one since $d(5u)\equiv5u\bmod25$. Each Laurent coefficient in the table before dividing by 25 is a polynomial in $u$ of degree at most 14 modulo 125.
+
+The file \file{sections.py} evaluates at $u=1,\ldots,20$. It checks the five rows and their first three repetitions with all other Laurent coefficients zero. For a coefficient polynomial $f$, the difference $f(u+5)-f(u)$ thus vanishes at fifteen successive integers. The vanishing of the fifteenth forward difference extends this equality to every integer. No division by a Vandermonde determinant modulo 125 is required.
+
+At these sample points $\vfive(5u)\le2$. Precision $5^8$ suffices for the division in $U$. For the primitive, omitted digits $i\ge8$ have valuation at least three after integration by page 15. The program checks that every retained nonzero index has absolute value below $5^5$.
+
+\hd{Exact valuations at unbounded depth}
+If $u=k5^a$, $a\ge1$, $1\le k\le4$, then $v=u/5$ and $l$ is divisible by $5^a$. Since $v-1<5^a$, $A_{v-1}(l-1)\equiv1$. Hence for $m=k5^{a+1}-1$,
+\[
+       \vfive(L_m)=\vfive((m-1)!)+a+3.
+\]
+This gives infinite nonvanishing families on the exceptional disc. Vanishing of the leading digit elsewhere does not imply an integer zero.
+\newpage\chapnav{10}{10   Counting zeros by truncating the series}%
+\hd{30\quad A counting lemma with two adjustable cutoffs}
+Take $X$ sufficiently large and an integer $J$ in the range
+\[
+       C_0 H(X)\le J\le X^{1/4},
+       \quad H(X)=(\log X)^2\log(2\log X).
+\]
+Choose an integer $A$ with $(\log X)^2\le A\le c_*J/4$, with $c_*$ from page 17. Enlarge the absolute constant $C_0$ when needed. For a fixed disc call a positive integer $m\le X$ close if
+\[
+ \text{there is } r\in\zz,\qquad -J\le r\le m+J,\qquad
+                  \vfive(D(m)-r)\ge A.
+\]
+All other indices on that disc are called separated. We first show that
+\[
+             \#\{\text{separated zeros on the disc}\}=O(J).
+\]
+We will use both the smallest cutoff and a larger one. Constants implicit in this estimate are uniform throughout the range above.
+
+\hd{Truncation}
+For $-J\le j\le J$ put $k=j+J$ and define
+\[
+ H_j(m)=
+   \prod_{i=1}^{k}(D-J+i)
+   \prod_{i=k+1}^{2J}(D-J-m+i),\qquad
+ F_J(m)=\frac{\sum_{j=-J}^J b_j(m)H_j(m)}{(2J)!}.
+\]
+This is analytic in $T_0=(m-\tau)/5$ on the whole closed disc. At separated integer arguments, the contribution of $|j|\le J$ on page 17 equals
+\[
+        G_J(m) F_J(m),\qquad
+ G_J(m)=\frac{(-1)^m(2J)!\binom{D-J}{m}}
+               {\prod_{i=1}^{2J}(D-J-m+i)} .
+\]
+To check the factorization, increment the upper argument of the binomial one unit at a time. Only $F_J$ needs to be analytic in the index.
+\pg{31\quad How much does the factorization cost?}
+If $c\in\ZZ$ and $s$ consecutive integers $r$ satisfy $\vfive(c-r)<A$, then
+\[
+  0\le\sum_r\vfive(c-r)-\vfive(s!)\le A .
+\]
+For each level $l\ge1$ the count in the class of $c\bmod5^l$ differs from $\lfloor s/5^l\rfloor$ by zero or one. Both counts vanish for $l\ge A$.
+
+All the factors defining $G_J$ are covered by the interval on page 30. Applying this observation twice gives $|\vfive(G_J)|\le A$ at separated arguments. The tail in the binomial formula has valuation at least $c_*J-C_*$. Thus at each separated zero
+\[
+                       \vfive(F_J(m))\ge c_*J/2
+\]
+for large $X$.
+
+\hd{A lower bound on a slightly larger disc}
+Fix $\ell\ge2$ with $5^\ell\asymp\sqrt{J/\log J}$. On
+$m=m_c+5^{\ell-1}z$, $m_c$ an integral centre in our disc, the functions $D(m)-D(m_c)$ and $m-m_c$ have Gauss valuation at least $\ell-1$. This uses integrality in the original variable on pages 18 and 20.
+
+In a consecutive product of length $s$ occurring in $H_j$, the Gauss valuation is at least $\sum_{l<\ell}\lfloor s/5^l\rfloor$, by counting the factors divisible at their centres. Pair the two products of lengths $k,2J-k$. At each level their two floors lose at most one compared with the floor for $2J$. Hence
+\[
+ \vfive\big(F_J(m_c+5^{\ell-1}z)\big)
+              \ge -O(\ell+J/5^\ell)
+\]
+in the Gauss norm. The coefficients $b_j$ are integral after this substitution. Only the levels $l\ge\ell$ of the factorial cost the geometric tail $O(J/5^\ell)$.
+\pg{32\quad A short nonzero witness in each smaller disc}
+Fix a class modulo $5^\ell$ on one of the three discs. Take its first four positive representatives congruent to $1$ modulo 11. They are spaced by $h=11\cdot5^\ell$ and are $O(5^\ell)$. None is a zero by page 5.
+
+For the first such representative $m_0$, the third forward difference satisfies
+\[
+ \vfive(\Delta_h^3D(m_0))=
+ \begin{cases}
+ 3\ell &\tau=0,-2,\\
+ 3\ell+1&\tau=-1.
+ \end{cases}
+\]
+Indeed the third difference kills the first three Taylor terms of degrees $0,1,2$ and gives $6h^3$ times the cubic coefficient. On the two cubic discs this coefficient is a unit by page 18. On the shifted disc apply page 20 to $d$ and restore the factor 5. The higher terms have strictly larger valuation.
+
+If each representative had an integer $r$ in the specified interval at precision $3\ell+2$, the third difference of these four integers would be divisible by $5^{3\ell}$ and have ordinary absolute value $O(J)$, less than $5^{3\ell}$ for large $J$. It would have to vanish, contradicting the exact valuations. So some representative $m_*$ satisfies
+\[
+           \vfive(D(m_*)-r)<3\ell+2
+           \quad(-J\le r\le m_*+J).
+\]
+The bound on page 5 implies $\vfive(S_{m_*})=O(5^\ell\log J)$, strictly less than the tail valuation for large $J$. Applying page 31 with this smaller precision yields
+\[
+                       \vfive(F_J(m_*))\le O(5^\ell\log J).
+\]
+It is essential that these witnesses are small as ordinary integers. Merely knowing an analytic function does not vanish identically gives no estimate of its Gauss valuation as $J$ varies.
+\pg{33\quad A small-value version of the zero count}
+Expand $F_J(m_c+5^\ell z)$ in $z$. Its Gauss valuation is at most $O(5^\ell\log J)$ by the witness. By restricting the larger disc on page 31, its coefficient at $z^i$ has valuation at least $i-O(\ell+J/5^\ell)$. Therefore the last index $d_*$ attaining the Gauss valuation satisfies
+\[
+         d_*=O(5^\ell\log J+\ell+J/5^\ell)
+             =O(\sqrt{J\log J}).
+\]
+Divide the series by a power of 5 to make its Gauss valuation zero. Its $d_*$-th divided difference at any $d_*+1$ distinct integral arguments is a unit. Indeed for the monomial $z^i$ this difference is zero below $d_*$, one at $d_*$ and an integral complete homogeneous polynomial above it. The assertion follows by convergence, including when $d_*=0$.
+
+If the arguments correspond to separated integer zeros $m_i\le X$, every normalized value has valuation at least $c_*J/2-O(5^\ell\log J)$. The Lagrange formula for that difference has denominators of valuation at most $d_*\log_5 X$. For large enough $C_0$,
+\[
+     c_*J/2-O(5^\ell\log J)-d_*\log_5 X>0.
+\]
+Indeed $J/\log J$ increases in this range and at the lower endpoint is at least a large constant times $(\log X)^2$. The displayed inequality contradicts the unit difference.
+
+There are $O(5^\ell)$ small discs. Multiplication by the bound on $d_*$ proves that the number of separated zeros is $O(J)$.
+
+\boxline{The argument counts small values, even if none of the integers is an exact zero of the analytic truncation. Applying a theorem on exact analytic zeros directly to that truncation would not justify this step.}
+\pg{34\quad The cubic deals with two discs}
+Take $J=\lceil C_0 H(X)\rceil$ and $A=\lceil(\log X)^2\rceil$. If $m$ is close on $\tau=0,-2$, put $s_0=m-b_0-r$ with the corresponding integer $r$. Then
+\[
+                    s_0^3-4s_0+3(m+1)\equiv0\pmod{5^A}.
+\]
+The ordinary absolute value is $O(X^3)$ whereas $5^A$ exceeds this for large $X$. Thus the equality is exact. An integer $s_0$ satisfying it for $m\ge1$ must be negative: the minimum of $s^3-4s$ on nonnegative integers is $-3$. On the other hand $s_0\ge-b_0-J$. It follows that $m=O((J+1)^3)$.
+
+Let $Z_{\rm cub}(X)$ count zeros on the two discs together. We have
+\[
+         Z_{\rm cub}(X)\le C_1H(X)+
+                   Z_{\rm cub}(C_2H(X)^3).
+\]
+For large $X$, $H(C_2H(X)^3)\le H(X)/2$. Iteration, stopping at a fixed threshold, proves $Z_{\rm cub}(X)=O(H(X))$. This completes the first assertion on page 1 since the two other unshifted classes were excluded on page 5.
+
+\hd{The only remaining graph}
+On $m=-1+n$ a close point has $5\mid r$. Thus we need to count integer pairs $(n,y)$ with
+\[
+ \begin{gathered}
+          n=m+1\in5\zz,\quad 1\le m\le X,\quad
+          y=r/5,\quad |y|\le 2X,\\
+                    \vfive(d(n)-y)\ge A-1 .
+ \end{gathered}
+\]
+There is at most one $y$ for each $n$. An approximation is only a necessary condition for membership in this part of the zero set. We count all such approximations without asking whether $L_m=0$.
+\newpage\chapnav{11}{11   Determinants near the graph}%
+\hd{35\quad Finite families of independent monomials}
+For this section $d$ may be any series in $\ZZ[[n]]$. Fix $s_1\ge2$ monomials $M_i(n,y)=n^{a_i}y^{b_i}$ such that
+\[
+                  g_i(n)=M_i(n,d(n))
+\]
+are linearly independent over $\QQ$. Let $E=\sum_i(a_i+b_i)$ and $B=\binom{s_1}{2}$. We prove that for every $\eps>0$ the number of pairs on page 34 is
+\[
+                          O_{M,d,\eps}(X^{E/B+\eps}).
+\]
+It is enough that $A/\log X$ tends to infinity.
+
+\hd{A uniform small-value bound}
+For $\lambda\in\ZZ^{s_1}$ with some unit entry, write
+\[
+                  g(z)=\sum_i\lambda_i g_i(5z).
+\]
+The Gauss valuation of $g$ is bounded above independently of $\lambda$. Indeed take any nonsingular coefficient minor of the independent series. By the adjugate identity at least one coefficient has valuation no higher than the determinant valuation of that minor. Call this bound $B_0$. The coefficient of degree $j$ has valuation at least $j$, so the last index attaining the Gauss valuation is at most $B_0$ as well.
+
+For distinct $n\in5\zz$ with $0<n\le X+1$, the divided-difference argument of page 33 shows that at most $B_0$ of the values $g(n/5)$ can have valuation at least $A-1$ when $X$ is large. The denominators cost at most $B_0\log_5(2X)$.
+
+In particular, a single relation $\sum_i\lambda_i M_i(n,y)=0$ on the integer pairs cuts their count down to $O_{M,d}(1)$. Here the coefficient vector can vary from one relation to another. Its normalized entries need only be integral with some unit.
+\pg{36\quad Make a relation on each residue class}
+Group the pairs by $n\bmod5^a$ with $a=\lceil(E/B+\eps/2)\log_5 X\rceil$. In one such class choose any $s_1$ pairs and form the integer determinant
+\[
+                      \mathfrak D=\det(M_i(n_j,y_j))_{j,i}.
+\]
+Replacing each $y_j$ by $d(n_j)$ changes the determinant by a multiple of $5^{A-1}$. After replacement the valuation is at least $aB$. To see this, first truncate the $g_i$ to integral polynomials. The alternating polynomial determinant is divisible over $\ZZ$ by the Vandermonde $\prod_{j<k}(n_k-n_j)$. Pass to the limit using $5\mid n_j$.
+
+Since $A-1\ge aB$ eventually, the original determinant is divisible by $5^{aB}$. But
+\[
+       |\mathfrak D|\le s_1!(2X)^E<5^{aB}
+\]
+for large enough $X$. It vanishes as an ordinary integer. This holds for every choice of rows. Thus the entire class has a nontrivial linear relation among these monomials, also when the class has fewer than $s_1$ points. Clear denominators and normalize it at 5. The uniform bound on page 35 applies. Summing over classes proves the stated estimate.
+
+\hd{What is uniform here?}
+The integer polynomial vanishing on a small class depends on $X$ and on that class. Instead of requiring a uniform bound for integral points on families of curves, the argument uses the same fixed analytic functions $g_i$ for all classes. Their independence is needed in the $5$-adic coefficient field, even if one only wants an integer relation.
+
+This is the determinant method with a high-precision perturbation of each row. The proof above includes the determinant estimate and the uniformity argument.
+\pg{37\quad From degree to exponent}
+If $d$ is transcendental over $\QQ(n)$ use all monomials through degree $k$. Then
+\[
+ s_1=h(k)=\binom{k+2}{2},\quad E=e(k)=k(k+1)(k+2)/3,\qquad
+ E/B=8/(3(k+3)).
+\]
+An arbitrarily large fixed $k$ proves a subpower bound for the approximations, hence also for $Z(X)$.
+
+Otherwise let $P(n,y)$ be the primitive irreducible equation over $\QQ$, of total degree $D_0$. By clearing denominators and Gauss's lemma every relation is a multiple of $P$. Fix a graded monomial order and omit all monomials divisible by the leading monomial of $P$. The remaining ones are independent: a nonzero multiple would have a forbidden leading monomial.
+
+For $k\ge D_0$ this gives
+\[
+ \begin{aligned}
+ s_1&=h(k)-h(k-D_0)=D_0 k+O_{D_0}(1),\\
+ E&=e(k)-e(k-D_0)-D_0 h(k-D_0)\\
+  &=D_0k^2/2+O_{D_0}(k).
+ \end{aligned}
+\]
+Consequently $E/B\to 1/D_0$. We obtain the following principle.
+\begin{prop}
+If the monomials $n^i d(n)^j$ with $i+j\le D_1$ are linearly independent over $\QQ$, then
+\[
+              Z(X)\ll_\eps X^{1/(D_1+1)+\eps}
+\]
+for every $\eps>0$.
+\end{prop}
+The separated contribution and the two cubic discs are polylogarithmic, so they do not affect the exponent. No explicit minimal equation is needed. The alternatives above exhaust the possibilities over $\QQ$ even when a relation over $\Q$ is unavailable.
+\newpage\chapnav{12}{12   Checking the degree bound}%
+\hd{38\quad Exact equations for the Taylor coefficients}
+For the shifted disc fix the second component of the column to be one as on page 11. Put $q=(X,1,Y)^t$, $\alpha=Z$ and $b=\theta a/a$. Substitution into page 8 gives
+\[
+\begin{aligned}
+ X&=2a(tZ+Y),\qquad \theta Y+ZY=a/2,\\
+ t(\theta Z+(1+b+Z)Z)&+(b+n-1)Y+a/2=0 .
+\end{aligned}
+\]
+At $n=0$ use $Y_0=tc/(2V)$ and $Z_0=\theta V/V$ from page 20. The subscripts on $Y,Z$ now denote coefficients of $n$. Both $V/t$ and $a$ are units in the completed Laurent ring, with respective reductions $1,w$. Their inverses at finite precision can be found by Newton iteration.
+
+For $k\ge1$ write $r=Y_k$, $u=Z_k$ and set
+\[
+     f=-Y_{k-1}-t\sum_{j=1}^{k-1}Z_jZ_{k-j},\qquad
+     g=-\sum_{j=1}^{k-1} Z_jY_{k-j}.
+\]
+The exact equations for $(r,u)$ are
+\[
+\begin{aligned}
+     t\big(\theta u+(1+b+2Z_0)u\big)+(b-1)r&=f,\\
+     (\theta+Z_0)r+Y_0u&=g.
+\end{aligned}
+\]
+Finally the coefficient of $n^k$ in $D(-1+n)$ is
+\[
+           D_k=-[w^{-1}]\frac{Z_k+\ind_{k=1}}{t}.
+\]
+The numerator vanishes at $t=0$, so this division is exact in the Laurent ring at every precision. In fact $Z(0)=-m=1-n$ there. The added constant removes the apparent pole at $t=0$ without changing the residue at $w=0$.
+\pg{39\quad A single inverse for every coefficient}
+If the equations on page 38 hold modulo $5^j$, form the residuals by subtracting their left sides, dividing by $5^j$ and reducing modulo 5. Write these digits as $F,G$. The corrections $(r_*,u_*)$ satisfy
+\[
+ \begin{aligned}
+     t(\theta u_*+(3-t/w)u_*)-r_*/w&=F,\\
+           (\theta+1)r_*+(t+3)u_*&=G .
+ \end{aligned}
+\]
+Solve for $r_*=t(w(\theta u_*+3u_*)-tu_*)-wF$. Hence
+\[
+    \Big((\theta+1)\big(tw\theta+t(3w-t)\big)+(t+3)\Big)u_*
+                 =G+(\theta+1)(wF).
+\]
+This operator is linear over $\FF[w^5,w^{-5}]$. In the basis $1,w,\ldots,w^4$ its determinant is $3w^5$. In particular its inverse preserves Laurent polynomials. The program evaluates the five images, computes the determinant and uses the adjugate. Adding $5^j(r_*,u_*)$ then solves through precision $5^{j+1}$.
+
+\hd{What is stored}
+The file \file{jets.txt} records $k,D_k\bmod5^e$, followed by the negative of the smallest exponent and the largest exponent of $Z_k$ at that precision. The constant coefficient is zero and is omitted. Working modulo $5^e$ gives coefficients of $d$ modulo $5^{e-1}$. Each pair of lifted equations is checked directly, before extracting the residue.
+
+The variable $w$ is never truncated by a degree heuristic. Each object is a finite Laurent polynomial at the precision used, with powers of $w$ of either sign allowed. These identities need no error bound for a numerical integration.
+\pg{40\quad A certificate of independence}
+Take the \textbf{496} monomials of degree at most 30, in order of increasing total degree and then increasing power of $y$. Replace $y$ by $d(n)$, truncating modulo $n^{496}$ and $5^{25}$. This uses $e=26$ on page 39. Form the matrix of Taylor coefficients, one row per monomial.
+
+\hd{Elimination with controlled precision}
+Use only unit pivots. To insert a row, scan coefficients from the left. At a stored pivot column subtract a multiple of the corresponding row normalized to have pivot one. At a free column with a unit store the normalized row there. A row with no new pivot is zero modulo 5 after these operations. Divide such rows by 5 and use them in the next round. Keep the stored rows.
+
+This works because a pivot row is zero modulo 5 before its pivot. The inserted rows and all calculations in round $j$ are known at least modulo $5^{26-j}$ for $j=1,2,\ldots,25$. After division a lift may be used for the missing high digit. It cannot affect any subsequent decision. Equivalently the same operations over $\ZZ$ have the computed reductions. At full rank the pivot matrix has determinant a unit, by triangularity modulo 5 after sorting.
+
+The cumulative numbers of pivots are
+\[
+\begin{gathered}
+145,\ 151,\ 167,\ 177,\ 193,\ 211,\ 225,\ 241,\ 258,\\
+274,\ 292,\ 308,\ 328,\ 346,\ 364,\ 374,\ 395,\\
+414,\ 430,\ 449,\ 460,\ 478,\ 491,\ 496 .
+\end{gathered}
+\]
+The valuation of the determinant is the sum of the numbers of deferred rows, namely $4237$. In particular the determinant is nonzero. Page 37 proves Theorem 1. \hfill$\square$
+
+The first rank is $145=h(30)-h(25)$, as predicted by the reduced quintic. The later ranks are computations at higher precision.
+\newpage\chapnav{13}{13   What an exceptional graph would require}%
+\hd{41\quad A lower limit without any rank certificate}
+There is a second conclusion. Its proof uses the three distinct poles on page 25 and the classical theorem of Siegel on integral points.
+\begin{theorem}
+For the original word, unconditionally,
+\[
+   \boxed{\displaystyle
+        \liminf_{X\to\infty}\frac{\log(1+Z(X))}{\log X}=0 .}
+\]
+In fact for any fixed $\eps>0$ there is $\eta>0$ and there are arbitrarily large $X$ such that
+\[
+              Z(Y)\le Y^\eps
+       \qquad (X\le Y\le\exp(X^\eta)).
+\]
+\end{theorem}
+For a transcendental $d$ page 37 proves the bound for all large $Y$. Suppose henceforth that $d$ is algebraic. Use its irreducible equation $P(n,y)$ over $\QQ$ of degree $D_0$, normalizing the coefficient vector so its entries are integral at 5 and some entry is a unit. Only its projective class matters.
+
+\hd{Two choices of cutoff}
+At integer scales $X$ we may take either of
+\[
+\begin{array}{rcl}
+ J=\lceil C_0 H(X)\rceil,&\quad& A=\lceil(\log X)^2\rceil,\\
+ J=\lfloor X^\delta\rfloor,&& A=\lfloor c_*J/8\rfloor,\qquad 0<\delta<1/4 .
+\end{array}
+\]
+Both fit page 30 for large $X$. In both cases let $\mathcal U_X$ be the set of all integer pairs specified at the bottom of page 34. We have
+\[
+          Z(X)\ll H(X)+J+\#\mathcal U_X
+\]
+using the first cutoff for the cubic discs, independently of the choice for the shifted disc. The sets $\mathcal U_X$ need not be nested. Their precision $A=A_X$ is nondecreasing.
+\pg{42\quad Many pairs force one rational approximation}
+Put $h=h(D_0)$ as on page 37. Call a scale rich if $\#\mathcal U_X>B_0$ for the constant on page 35 applied to the $h-1$ monomials obtained by omitting the leading monomial of $P$. Enlarge $B_0$ to at least $h$.
+
+Form the matrix with the $h$ degree-at-most-$D_0$ monomials at all the pairs. At a sufficiently large rich scale its rank is exactly $h-1$ over $\Q$. Indeed the selected $h-1$ columns are independent by page 35. Each $h$-row determinant vanishes modulo $5^{A_X-1}$, since the matrix times the coefficient vector of $P$ vanishes to that precision and the vector has a unit entry. Each determinant is bounded by $h!(2X)^{hD_0}$ in ordinary absolute value. Thus it vanishes.
+
+Taking the signed maximal minors of any $h-1$ independent rows and dividing by their gcd gives an integer vector $Q_X$, primitive and unique up to sign. It is a polynomial killing the entire point set. For a constant $C$ depending on $D_0$,
+\[
+      \|Q_X\|_\infty\le X^C,\qquad
+            \vfive(P\wedge Q_X)\ge A_X-1-C\log_5 X.
+\]
+Here valuation of a vector means the minimum among its entries.
+
+To see the second bound choose a nonzero square submatrix $U$ of size $h-1$. The omitted column is a combination of those in $U$. The adjugate identity shows that $P$ times each signed minor minus the corresponding multiple of the vector of minors is zero modulo $5^{A_X-1}$, using the determinant of $U$ as the distinguished minor. Equivalently use Cramer's rule on the system with right side of valuation $\ge A_X-1$. The valuation lost in solving is at most $\vfive(\det U)\le C\log_5 X$. This gives the asserted projective approximation.
+\pg{43\quad A gap between different approximations}
+Suppose the projective coefficient vector of $P$ is not rational over $\Q$. At any two large rich integer scales $X\le Y$ the vectors satisfy
+\[
+          \vfive(Q_X\wedge Q_Y)\ge A_X/2 .
+\]
+Indeed both vectors are multiples of $P$ to that precision, by the unit coordinate of $P$ and the monotonicity of $A$. Every coordinate of their wedge has ordinary absolute value at most $2Y^{2C}$. Choose $c>0$ small enough in terms of $C$. It follows that
+\[
+             Y\le \exp(cA_X)
+         \quad\Longrightarrow\quad Q_Y=\pm Q_X .
+\]
+The sign conclusion follows from primitivity.
+
+\hd{Long gaps}
+No fixed label $\{\pm Q\}$ can occur at infinitely many scales, by the precision tending to infinity. If there are infinitely many rich scales there are therefore arbitrarily large rich scales $X_0$ which are the final occurrence of their label. No integer in
+\[
+             (X_0,\exp(c A_{X_0})]
+\]
+can then be rich. If rich scales are finite, every sufficiently late scale is already outside that set.
+
+Taking $X=X_0+1$, and reducing the constant within the exponential, the first cutoff gives arbitrarily late intervals
+\[
+       X\le Y\le\exp(c'(\log X)^2)
+              \quad\text{with}\quad Z(Y)\ll H(Y) .
+\]
+The second cutoff gives intervals through $\exp(X^{\delta/2})$ with $Z(Y)\ll Y^\delta$. Take $0<\delta<\min(\eps,1/4)$, and absorb the constant for large $X$. The bounds between integer scales follow by taking floors.
+
+This proves the theorem in the irrational case. We have used no hypothesis about how well the coefficients can be approximated by rational numbers.
+\pg{44\quad If the graph has a rational equation}
+Assume now that the projective coefficients of $P$ are rational. Take a primitive integer equation. For large $X$, each pair in $\mathcal U_X$ lies on this fixed curve, since an integer of size $O_P(X^{D_0})$ divisible by $5^{A_X-1}$ vanishes.
+
+\begin{lemma}
+The curve has only finitely many affine integral points.
+\end{lemma}
+It is irreducible over $\Q$ since it is irreducible over $\QQ$. If geometrically reducible, a rational point lies in the intersection of distinct conjugate components, a finite set. In the geometrically irreducible case, Siegel's theorem gives the assertion unless the smooth projective model has genus zero and at most two geometric points at infinity.
+
+Suppose this exception occurs. After a finite extension $K/\QQ$ we can use a rational parameter $s$. Then $n=n(s),y=y(s)$ are rational functions over $K$. The function $n(s)$ has at most two distinct poles, since it is regular above the affine curve. Enlarge $K$ to contain every finite zero and pole of $n(s)$.
+
+\hd{A valuation retaining the parameter $n$}
+Evaluate the function field by $y=d(n)$ in the fraction field of $\mathcal O_K[[n]]$. This is injective by geometric irreducibility and the transcendence of the independent variable $n$. On a nonzero integral series take the minimum valuation of its coefficients, extending by quotients. The minimum is attained by discreteness. It is multiplicative in absolute value, since reductions of series scaled to have minimum valuation zero multiply in the domain $k[[n]]$, with $k$ the residue field of $K$.
+
+In the residue field of the valued function field, $\bar n$ is transcendental over $k$ and $\bar y=\overline d(\bar n)$. Below we show that $\bar n$ would have at most two distinct poles on a rational parameter line in the residue field. This contradicts the first-digit identity.
+\pg{45\quad Two poles cannot give three}
+Among the finite zeros and poles $a$ of $n(s)$ choose one maximizing $\nu(s-a)$, where $\nu$ is the valuation just constructed. There is at least one finite zero or pole as $n$ is nonconstant. Pick $b\in K^\times$ with $\nu(b)=\nu(s-a)$ and put $u=(s-a)/b$. Such a $b$ exists because taking series minima and quotients has not enlarged the value group.
+
+For any other finite zero or pole $c$, normalize $s-c$ by a constant of the same valuation. Its reduction is a nonzero affine polynomial in $\bar u$, possibly constant. Indeed
+\[
+                           s-c=bu+(a-c).
+\]
+If the two terms have equal valuation their sum cannot have larger valuation by maximality of $a$. Thus $\bar u$ must be transcendental over $k$, for otherwise factoring $n(s)$ into these terms and a constant would make $\bar n$ algebraic.
+
+It follows that the valuation in the coordinate $u$ is Gauss on rational functions. In particular $\bar y,\bar n\in k(\bar u)$. Write $n$ as a quotient of homogeneous binary forms of the same degree, with common scaling chosen to make both Gauss units. The denominator has at most two distinct linear factors, counting also a possible pole at infinity. Normalizing each factor before reduction shows that the reduced quotient still has at most two distinct poles. Cancellation can only decrease the number.
+
+But by page 25
+\[
+      v=\frac{2\bar n(\bar n+2)}{\bar y-2\bar n-2}\in k(\bar u),
+          \qquad
+      \bar n=\frac{v(v^2-2)}{4-3v^2}.
+\]
+The denominator of the first expression is not identically zero. The nonconstant rational function $v$ maps the geometric projective line onto itself. Each of the three distinct poles of the second expression must have a preimage. This proves the lemma. \hfill$\square$
+\pg{46\quad The exceptional case is very restrictive}
+The lemma shows that a rational equation for the analytic graph gives $Z(X)\ll H(X)$ for all large $X$. This completes the proof of the lower-limit theorem and its assertion about intervals. \hfill$\square$
+
+\begin{cor}
+If $\limsup \log(1+Z(X))/\log X>0$, the following conditions are all necessary.
+\begin{enumerate}
+\item The analytic function $d$ is algebraic over $\QQ(n)$, with irreducible equation $P$ of degree at least $\RP$.
+\item Its projective coefficient vector is irrational over $\Q$.
+\item For some $\kappa>0$ there are infinitely many primitive integer vectors $Q$ of unbounded height with
+\[
+        \vfive(P\wedge Q)\ge \|Q\|_\infty^\kappa
+\]
+after normalizing $P$ at 5.
+\end{enumerate}
+\end{cor}
+Indeed the first two statements follow from pages 37, 40 and 45. For the last take $\delta$ smaller than both $1/4$ and the upper limit. There must be infinitely many rich scales for the second cutoff on page 41. Use page 42 and take $\kappa<\delta/C$.
+
+Even an irrational equation with algebraic-number coefficients cannot have this property. A nonzero coordinate of the wedge has a lower valuation bound at every finite place depending only on $P$. Its conjugates at infinity have size $O_P(\|Q\|_\infty)$. Clearing a fixed denominator and taking an ordinary field norm bounds its valuation at 5 by $O_P(\log(2\|Q\|_\infty))$.
+
+\boxline{To go from a lower limit to an upper limit of zero it would suffice to exclude this exceptional approximation property. We do not know that the analytic graph is transcendental. A finite rank test alone cannot establish that assertion.}
+\newpage\chapnav{14}{14   Reproduction and sources}%
+\hd{47\quad Reproducing the finite arithmetic}
+Use a 64-bit Python installation, version 3.10 or newer, with \file{python-flint}. Leave assertions enabled. In this directory run
+\begin{quote}\ttfamily\small
+python -B ternary.py\\
+python -B residue.py\\
+python -B sections.py\\
+python -B direct.py\\
+python -B rank.py\\
+python -B jets.py
+\end{quote}
+The driver in the negative-cycle directory checks the saved text. Use \file{python -B check.py --ternary} for the first five. Add \file{--ternary-jets} to regenerate the long input to the rank computation as well.
+
+\smh{Lines and residues.}
+\file{ternary.py} checks the operator identities on the three discs, lifts the lines, and verifies every divisibility required on page 16. The indeterminate calculation on pages 21--24 is in \file{residue.py}. \file{sections.py} checks the digit formulas including the vanishing coefficients required on page 29.
+
+\smh{Independent integers.}
+\file{direct.py} uses the original $x$-coordinate operators. It checks all three expansions through $m=110$, the two unit counts for $r=1,2,3$, and the first available shifted digit through $m=624$. The count through $u=125$ reaches $m=625$. The section calculation is not used to produce these integers.
+
+\smh{Taylor rank.}
+\file{rank.py} reads \file{jets.txt}. It does not recompute the coefficients. For full reproduction, compare every line of \file{jets.py} with \file{jets.txt}. The latter check is considerably slower than the rank calculation.
+
+The proofs use exact integer and residue arithmetic. No floating-point tests of small eigenvalues are involved. The finite rank certificate and the checks with indeterminate $n$ have not been formally verified.
+\pg{48\quad Research context and attribution}
+\smh{Original questions.}
+Yuta Shibahara (corcondor) proposed investigating the value $L_3=1728$ through the $j$ invariant and complex multiplication. He asked about both the elliptic and the Ising self-consistency descriptions of $(x-1)(x-3)(x-4)$. He proposed explaining the cubic discrepancy $-6912$ using both neighbouring curves and extending the modular construction to general $L_m$. The question about imaginary quadratic fields prompted by the exceptional multiplicity at 41 is his as well.
+
+The present derivations, computations and exposition form part of joint research by Yuta Shibahara and AI. This is an unreviewed research note. It proves a counting bound in the stated model. It leaves open nonvanishing at every positive integer.
+
+\hd{Sources and points of comparison}
+The coefficient definition, Hamiltonian and previous bounds are developed in this repository. See the \href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/d6fdb723ca369a1093667b8c4a77ce995794b8ed/research/fiber-rectangle/negative-cycles/core/finite/ninth/curvature.md}{Hamiltonian note}, the \href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/d6fdb723ca369a1093667b8c4a77ce995794b8ed/research/fiber-rectangle/negative-cycles/core/finite/tenth/bridge.md}{two elliptic curves}, the \href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/d6fdb723ca369a1093667b8c4a77ce995794b8ed/research/fiber-rectangle/negative-cycles/core/finite/sixteenth/norms.md}{determinant description}, the \href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/d6fdb723ca369a1093667b8c4a77ce995794b8ed/research/fiber-rectangle/negative-cycles/core/finite/seventeenth/README.md}{seventeenth note} and the \href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/d6fdb723ca369a1093667b8c4a77ce995794b8ed/research/fiber-rectangle/negative-cycles/core/finite/rational/README.md}{rational-trajectory calculations}. The present counting argument works from page 2 independently of earlier numerical zero exclusions.
+
+\reference{https://math.mit.edu/classes/18.782/2023sp/LectureNotes26.pdf}{A. V. Sutherland, Introduction to Arithmetic Geometry, Lecture 26. Weierstrass models and the $j$ invariant, used on page 19.}
+\reference{https://arxiv.org/abs/0905.4443}{O. Marmon, A generalization of the Bombieri--Pila determinant method. Background to pages 35--37. The estimate used here is proved directly.}
+\reference{https://arxiv.org/abs/0907.2097}{P. Alvanos, Y. Bilu and D. Poulakis, Characterizing algebraic curves with infinitely many integral points. See the statement of Siegel's theorem used on page 44.}
+
+\boxline{The CM fibre, the discriminant of the cubic, and the three poles of the reduced graph are distinct features. It is the last of these that excludes the two-point exception in Siegel's theorem.}
+\end{document}

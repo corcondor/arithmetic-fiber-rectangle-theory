@@ -1,0 +1,28 @@
+q = 5 dimension 25 cycle start 6 period 10
+nonzero for all r >= 2 with r mod q in [1, 2]
+complement [0, 3, 4]
+cumulative lower density 2/5 (40.0000000000%)
+q = 7 dimension 49 cycle start 8 period 42
+nonzero for all r >= 2 with r mod q in [2, 3, 4, 5]
+complement [0, 1, 6]
+cumulative lower density 26/35 (74.2857142857%)
+q = 11 dimension 121 cycle start 7 period 110
+nonzero for all r >= 2 with r mod q in [1, 2, 3, 4, 5, 7, 8, 9]
+complement [0, 6, 10]
+cumulative lower density 358/385 (92.9870129870%)
+q = 13 dimension 169 cycle start 14 period 156
+nonzero for all r >= 2 with r mod q in [1, 2, 3, 4, 6, 7, 8, 10, 11]
+complement [0, 5, 9, 12]
+cumulative lower density 4897/5005 (97.8421578422%)
+q = 17 dimension 289 cycle start 18 period 272
+nonzero for all r >= 2 with r mod q in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+complement [0, 15, 16]
+cumulative lower density 84761/85085 (99.6192043251%)
+q = 19 dimension 361 cycle start 20 period 342
+nonzero for all r >= 2 with r mod q in [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+complement [0, 8, 18]
+cumulative lower density 1615643/1616615 (99.9398743671%)
+q = 23 dimension 529 cycle start 1 period 506
+nonzero for all r >= 2 with r mod q in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+complement [0, 22]
+cumulative lower density 37180201/37182145 (99.9947716841%)

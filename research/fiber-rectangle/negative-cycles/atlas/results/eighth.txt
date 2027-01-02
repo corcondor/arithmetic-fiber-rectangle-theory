@@ -1,0 +1,6 @@
+plane exponent checks 6201 area 89/1600 heavy 597/100
+divisor exponent checks 12025 saving 1/8
+divisibility [('exceptional slices', 105), ('gcd over one', 23702), ('rows', 32780)]
+plane polynomials [('leading term', 900), ('squared differences', 900), ('zero Q', 28)]
+recovered integer parameter [('dependent', 5149), ('independent', 160764), ('nonprimitive', 9509), ('vanishing slope', 1201)]
+PASS

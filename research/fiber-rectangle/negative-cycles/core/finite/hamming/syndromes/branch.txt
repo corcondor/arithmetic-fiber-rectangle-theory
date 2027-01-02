@@ -1,0 +1,3 @@
+Seed  f(z(1-z)): strict coefficient bound PASS
+All 256 parameter classes modulo 256 PASS
+Positive indices with v < 8, minimum valuations: [(1, 1), (2, 3), (3, 4), (4, 5), (5, 7), (6, 7), (7, 7), (8, 6), (9, 7), (10, 7)]

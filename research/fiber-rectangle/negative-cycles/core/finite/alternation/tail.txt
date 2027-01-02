@@ -1,0 +1,6 @@
+radius 9/10 intervals 900 uniform relative error < 9/10
+N times absolute mean < 26, N times second moment < 250
+radius 1/4 intervals 300 uniform relative error < 9/10
+bad probability <= exp(-N times 13/10000)
+bad probability <= exp(-N times 3/250)
+total normalized error times h < 15/8

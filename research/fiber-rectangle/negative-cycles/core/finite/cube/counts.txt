@@ -1,0 +1,22 @@
+p E_-1 E_3 E_27 C_1 C_481
+5 8 10 2 8 8
+7 8 8 8 8 8
+11 12 12 12 12 12
+17 16 26 10 16 36
+41 32 34 50 32 36
+79 80 80 80 80 80
+97 80 116 116 116 116
+tested 166 primes including 164 for both covers
+41 twist 36 order-three orbits 12 quotient points 52 empty fibres 40
+invariant pairs (T,H*(R^2+1)) (6, 4) (6, 37) (8, 0) (10, 0) (13, 4) (13, 37) (28, 4) (28, 37) (31, 0) (33, 0) (35, 4) (35, 37)
+phase multiplier 1 counts zero,square,nonsquare 322 56 96 mean 123 -10
+phase multiplier 3 counts zero,square,nonsquare 2 68 100 mean -41 -8
+degree a b trace(C_1) trace(C_481)
+1 10 8 10 6
+2 18 -18 -18 -18
+3 -230 -472 -230 -714
+4 -3038 -3038 -9114 -9114
+5 -20950 -4952 -20950 11046
+6 -84942 84942 84942 84942
+7 9530 882568 9530 1755606
+8 3577922 3577922 10733766 10733766

@@ -1,0 +1,7 @@
+K3 signings 8 cycles 1 on/off/unreachable 3 0 0 multiple geodesics 0
+K4 signings 64 cycles 7 on/off/unreachable 24 4 0 multiple geodesics 4
+K5 signings 1024 cycles 37 on/off/unreachable 150 35 0 multiple geodesics 35
+tail + isolate signings 64 cycles 1 on/off/unreachable 3 3 1 multiple geodesics 0
+two routes signings 256 cycles 3 on/off/unreachable 14 7 0 multiple geodesics 3
+prism signings 512 cycles 14 on/off/unreachable 66 18 0 multiple geodesics 12
+First appearance and parity PASS

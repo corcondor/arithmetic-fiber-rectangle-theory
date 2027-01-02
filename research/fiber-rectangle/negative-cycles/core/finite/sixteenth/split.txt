@@ -1,0 +1,8 @@
+tested primes: 5 7 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97 101 103
+CRT modulus, residues: 5 2
+CRT modulus, residues: 35 6
+CRT modulus, residues: 455 36
+CRT modulus, residues: 7735 288
+CRT modulus, residues: 146965 2592
+CRT modulus, residues: 3380195 28512
+first absolute value, all ties: 285369159 -285369159

@@ -1,0 +1,8 @@
+Even replacement paths of lengths 2 to 16 in K33: 4 tours, affine rank 3, cycle rank 4.
+mod (2,) groups 12 families 15 K4 (orbits, common) (3, 2)
+mod (3,) groups 12 families 15 K4 (orbits, common) (4, 1)
+mod (4,) groups 12 families 15 K4 (orbits, common) (7, 2)
+mod (2, 2) groups 12 families 15 K4 (orbits, common) (11, 4)
+mod (5,) groups 12 families 15 K4 (orbits, common) (7, 1)
+mod (6,) groups 12 families 15 K4 (orbits, common) (14, 2)
+Character distributions, potential quotients and orbit counts agree.

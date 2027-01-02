@@ -1,0 +1,51 @@
+r = 2  order r-1 for all samples;  S_r at the grid (c_k = Catalan_(k-1)) = -36
+     c2                           -36
+r = 3  order r-1 for all samples;  S_r at the grid (c_k = Catalan_(k-1)) = 1728
+     c3                           576
+     c2*c2                        576
+r = 4  order r-1 for all samples;  S_r at the grid (c_k = Catalan_(k-1)) = 144000
+     c4                           0
+     c3*c2                        0
+     c2*c2*c2                     144000
+r = 5  order r-1 for all samples;  S_r at the grid (c_k = Catalan_(k-1)) = 35500032
+     c5                           0
+     c4*c2                        -10948608
+     c3*c3                        12317184
+     c3*c2*c2                     10450944
+     c2*c2*c2*c2                  20072448
+r = 6  order r-1 for all samples;  S_r at the grid (c_k = Catalan_(k-1)) = 4090576896
+     c6                           0
+     c5*c2                        -2032128000
+     c4*c3                        2438553600
+     c4*c2*c2                     -2365396992
+     c3*c3*c2                     3401782272
+     c3*c2*c2*c2                  4202247168
+     c2*c2*c2*c2*c2               -2029805568
+r = 7  order r-1 for all samples;  S_r at the grid (c_k = Catalan_(k-1)) = -37650421776384
+     c7                           0
+     c6*c2                        -609140736000
+     c5*c3                        966742179840
+     c5*c2*c2                     -696490721280
+     c4*c4                        -219004010496
+     c4*c3*c2                     -1170983485440
+     c4*c2*c2*c2                  3167818481664
+     c3*c3*c3                     1934810136576
+     c3*c3*c2*c2                  -5534784110592
+     c3*c2*c2*c2*c2               -7303302807552
+     c2*c2*c2*c2*c2*c2            -6771318128640
+r = 8  order r-1 for all samples;  S_r at the grid (c_k = Catalan_(k-1)) = -187894830012825600
+     c8                           0
+     c7*c2                        -276531978240000
+     c6*c3                        537984498401280
+     c6*c2*c2                     -422502164398080
+     c5*c4                        -202714870579200
+     c5*c3*c2                     862899092029440
+     c5*c2*c2*c2                  3753927964753920
+     c4*c4*c2                     -2439701523726336
+     c4*c3*c3                     1881379428581376
+     c4*c3*c2*c2                  -8955177399779328
+     c4*c2*c2*c2*c2               4969340025569280
+     c3*c3*c3*c2                  -497866883678208
+     c3*c3*c2*c2*c2               -23450325074657280
+     c3*c2*c2*c2*c2*c2            -23455209630892032
+     c2*c2*c2*c2*c2*c2*c2         -8599662967652352

@@ -1,0 +1,18 @@
+n 12 equal full 4096 equitable cells 120 gap order 10
+  g 1/1024 scaled gap / predicted 0.999997378603
+  g 1/4096 scaled gap / predicted 0.999999836162
+  g 1/16384 scaled gap / predicted 0.999999989760
+n 13 equal full 8192 equitable cells 150 gap order 9
+  g 1/128 scaled gap / predicted 1.018885900487
+  g 1/512 scaled gap / predicted 1.004747023452
+  g 1/2048 scaled gap / predicted 1.001188360786
+n 13 prod+ full 8192 equitable cells 540 gap order 9
+  g 1/128 scaled gap / predicted 1.008600534177
+  g 1/512 scaled gap / predicted 1.002164192115
+  g 1/2048 scaled gap / predicted 1.000541928423
+n 13 prod- full 8192 equitable cells 660 gap order 9
+  g 1/128 scaled gap / predicted 1.009711293005
+  g 1/512 scaled gap / predicted 1.002443285479
+  g 1/2048 scaled gap / predicted 1.000611789446
+every lifted eigenpair has relative residual below 1e-70 in units of Jg
+all gap ratios are certified to the digits shown

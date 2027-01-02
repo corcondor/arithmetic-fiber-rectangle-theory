@@ -1,0 +1,2 @@
+p 17, time 17 discriminant 9 character 1
+p 17, time 21 discriminant 245 character -1

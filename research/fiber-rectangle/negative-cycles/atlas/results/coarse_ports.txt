@@ -1,0 +1,24 @@
+order 3 colours 1 unique 4 ties 0 ordinary-different 0 mixed 0 equal-b3 0
+order 3 colours 2 unique 6 ties 0 ordinary-different 0 mixed 0 equal-b3 0
+fine 3 graphs 4 symmetric 4 partitions 0 examined 0 near 0 remain 0
+order 4 colours 1 unique 11 ties 1 ordinary-different 1 mixed 0 equal-b3 0
+order 4 colours 2 unique 48 ties 0 ordinary-different 0 mixed 0 equal-b3 0
+fine 4 graphs 11 symmetric 11 partitions 0 examined 0 near 0 remain 0
+order 5 colours 1 unique 34 ties 2 ordinary-different 2 mixed 0 equal-b3 0
+order 5 colours 2 unique 238 ties 2 ordinary-different 2 mixed 0 equal-b3 0
+fine 5 graphs 34 symmetric 34 partitions 10 examined 320 near 0 remain 0
+order 6 colours 1 unique 156 ties 10 ordinary-different 10 mixed 0 equal-b3 0
+order 6 colours 2 unique 3096 ties 16 ordinary-different 16 mixed 0 equal-b3 0
+fine 6 graphs 156 symmetric 148 partitions 95 examined 13870 near 0 remain 0
+order 7 colours 1 unique 1044 ties 32 ordinary-different 32 mixed 0 equal-b3 0
+order 7 colours 2 unique 38588 ties 128 ordinary-different 128 mixed 0 equal-b3 0
+fine 7 graphs 1044 symmetric 892 partitions 581 examined 517090 near 72 remain 0
+8 remains 240920564,0 265950442,0 tri 0 left 0 right 0
+8 remains 93065151,0 257480140,0 tri 0 left 0 right 0
+8 remains 97919257,0 152749226,0 tri 0 left 0 right 0
+8 remains 10163434,0 55864481,0 tri 0 left 0 right 0
+8 remains 68385,99 68385,156 tri 0 left -4 right 4
+8 remains 208632831,99 208632831,156 tri 0 left -4 right 4
+order 8 colours 1 unique 12346 ties 182 ordinary-different 182 mixed 0 equal-b3 4
+order 8 colours 2 unique 1382288 ties 1420 ordinary-different 1418 mixed 0 equal-b3 2
+fine 8 graphs 12346 symmetric 8650 partitions 3248 examined 28088704 near 817576 remain 0

@@ -1,0 +1,611 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{%
+ \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf,Scale=.95]
+ \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf,Scale=.96]
+}{%
+ \setmainfont{Noto Serif CJK JP}[Scale=.95]
+ \setsansfont{Noto Sans CJK JP}[Scale=.96]
+}
+\setmonofont{Latin Modern Mono}[Scale=.95]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .35pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={単一反復括弧の二進付値と相殺の分布},pdfauthor={柴原勇太とAIの共同研究},pdfsubject={Binary residues of a single Lie bracket}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 単一反復括弧　／　二進付値と相殺の分布}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太と AI の共同研究　　2027 年 1 月 1 日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.44pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.32}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\LARGE #1\hspace{.65em}#3}\par\vspace{3pt}\nopagebreak}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\boldj}[1]{{\sffamily\bfseries #1}}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .5pt\vspace{5pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\cut}{\mathcal D}
+\newcommand{\lam}{\Lambda}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\sg}{\sigma}
+\newcommand{\0}{\boldsymbol0}
+\newcommand{\bt}[1]{\text{\sffamily #1}}
+\newcommand{\capj}[2]{\par\vspace{1pt}{\small\boldj{図 #1}\quad #2}\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\linkto}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\lbl}[1]{\hfill{\footnotesize\sffamily #1}}
+\newcommand{\src}[1]{\par\vfill\hrule height .3pt\vspace{4pt}\noindent{\footnotesize\raggedright #1\par}}
+\tikzset{every node/.style={font=\small},arr/.style={-{Stealth[length=2.4mm]},line width=.67pt},box/.style={draw,line width=.6pt,inner sep=5pt,align=center},heavy/.style={line width=1.05pt}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fil}{\mathop{\rm Fil}}
+\newcommand{\row}[2]{\boldj{#1}\quad #2\par}
+\newcommand{\bkt}[2]{[#1,#2]_0}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\vnu}{\nu_2}
+\newcommand{\kk}{\mathbb F_2}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\oo}{\mathrm o}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\dG}{\nu_{\rm G}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\sref}[2]{\linkto{binaryresidue/#1}{#2}}
+\begin{document}
+\markboth{主な結果}{}
+\pdfbookmark[1]{主な結果}{summary}
+{\sffamily\bfseries\fontsize{22}{31}\selectfont 単一反復括弧の二進付値と相殺の分布\par}
+\vspace{4pt}
+{\sffamily\large 二項係数の予測が外れる深さをどう数えるか\par}
+\vspace{7pt}
+{\sffamily 原案・着想　柴原勇太（corcondor）\hfill 柴原勇太と AI の共同研究}
+\topr
+符号グラフの多体相関を調べるとき、モチーフ版多重ゼータ値の最高深さを一つの反復括弧で検出できるか。この問いから生じた整数を $L_m$ とする。予想はすべての深さ $m\ge1$ で $L_m\ne0$ というものだ。
+
+本稿は、$L_m$ から既知の因子を除いた $S_m$ と、元の漸化式が決める二項係数 $B_m$ を比べる。$\nu=\nu_2$ とし、両方が非零のとき
+\[
+    E(m)=\nu(S_m)-\nu(B_m)
+\]
+を考える。$E=0$ は二つの数に含まれる 2 の個数が同じことを意味する。
+
+\sect{主定理}
+$E$ の各整数値に対して、該当する深さの自然密度が存在し、正である。全密度の和は 1 となる。偶数と奇数に分けても、さらに奇数を法とする任意の一つの剰余類に限っても成立する。
+\begin{center}
+\begin{tikzpicture}[x=.151cm,y=.64cm]
+\draw[line width=.65pt] (0,0) rectangle (100,1);
+\fill (0,0) rectangle (2.43585,1);
+\fill[black!42] (97.56415,0) rectangle (100,1);
+\draw (2.43585,0)--(2.43585,1) (97.56415,0)--(97.56415,1);
+\node[font=\sffamily\bfseries] at (50,.5){一致　約 95.1283\%};
+\draw (1.22,-.12)--(1.22,-.58)--(5,-.58);
+\draw (98.78,-.12)--(98.78,-.58)--(95,-.58);
+\node[anchor=west] at (5,-.59){$E<0$　約 2.4359\%};
+\node[anchor=east] at (95,-.59){$E>0$　約 2.4359\%};
+\end{tikzpicture}
+\end{center}
+\capj{1}{全深さでの極限。図の両端にはわずかな差がある。左右は実数としての $L_m$ の符号を表さない。}
+\sect{非消滅問題で何が変わったか}
+部分分数に現れる二種類の分母のうち、一方の極は、元の生成作用素の不変部分空間によってすべて除ける。他方の最初の極では、相殺による付値の増加量を任意に指定できる。固定桁数の計算でゼロに見える例を、非零と証明しながら構成できる。
+\src{2027 年 1 月 1 日。未査読、Lean 未形式化。全次数非消滅は未証明。本文は証明の要点をまとめ、\sref{README.md}{各節の英文詳証と再現コード}を併載する。}
+
+\pg{1}{正の相関と整数}{量子系のどの数を調べているのか}
+$h=4m+2$ 行の符号表を考える。どの一行を除いても列型の本数が一致すれば、二表の列数差は $\Delta n(w)=c\prod_{i=1}^h w_i$ に限られる。同じ列をもつ三角形から行対を選び、その辺集合を $A$、奇数次数の頂点集合を $\partial A$ とすると
+\[
+ \Delta\sum_j\prod_{\{i,l\}\in A}T_{ij}T_{lj}
+    =c\,2^h\one_{\partial A=\{1,\ldots,h\}} .
+\]
+行の積を観測するための条件が $T$-join になる。包含関係で極小の観測集合は、全頂点の次数が奇数の森である。
+
+\sect{正値性が残る場所}
+反転経路の分母の積分表示から得る内部位置 $X_1,\dots,X_N$ は和がゼロである。各実現に対し、経験母関数
+\[
+ U_N(z)=N^{-1}\sum_{j=1}^N (\ee^{zX_j}-1)
+       =z^2 N^{-1}\sum_j X_j^2\int_0^1(1-t)\ee^{tzX_j}\dd t
+\]
+は正測度を伴う。従って $[z^{4m+2}]\E U_N(z)^{m+1}>0$ となる。ここで $N>1$ とし、連続な間隔分布を使う。
+
+\sect{最高深さを取ったあとの問い}
+$\eps=1/N$ とする。前稿で構成した順位の展開を用い、積と低深さを除くモチーフ版の検査 $\G_m$ を作用させると、等重みで
+\[
+ \boxed{\G_m [z^{4m+2}]\E U_N(z)^{m+1}
+       =(-1)^{m+1}8m\,m!\,\eps^m L_m.}
+\]
+検査に使うのは $G_m=\ad_{\sigma_3}^{m-1}\sigma_5$ だけである。検査には符号の違う項の差が含まれるため、正測度の議論でこの右辺の非消滅まで結論できない。
+
+\row{本稿の方針}{元の生成式を満たす数に戻り、二進付値を追う。射影がゼロでもあり得るという問題を保ったまま、相殺の起こる条件を厳しくする。}
+\src{\linkto{rankflow/README.md}{正の相関と等重み検出}、\linkto{rankflow/one.md}{一つの正測度からの復元}、\linkto{parityflow/README.md}{最初の検出次数}。正測度とモチーフ射影の二つの操作を区別する。}
+
+\pg{2}{出発点}{生成漸化式から動く二項係数へ}
+格子 $A_i+xA_i(m+1-A_i)=i$ を元の反復括弧に代入し、$x^{m-1}$ の係数を $L_m$ とする。最初の値は $1,-36,1728,144000$。以後は同じ列の微分方程式による表示を用いる。
+\[
+ W=x+W^2W'-2xW(WW')',\quad D=x\partial_x,\quad
+ K=\frac{W^3}{x^2},\quad f(m)=2m^2(m+1).
+\]
+$\phi_m(d)=-2(3m^2+2m-(3m+1)d+d^2)$ とし、$G=1$ から始めて
+\[
+ U=KG,\qquad M=f(m)U,\qquad G\longleftarrow1+\phi_m(D+M)U
+\]
+を反復する。$M$ は掛け算を表す。$C$ は深さに依存せず
+\[
+ C+2\partial_x(W^3\partial_x C)=(W\partial_x)^3 W
+\]
+で定まる。$U$ は前頁の経験母関数とは区別する。
+\sect{既知の係数公式}
+定数項がゼロとなる原始関数を使うと
+\[
+ S_m=\frac{L_m}{4^{m-1}(m-1)!}
+   =[x^m]\, C\big(1-2m(m+1)U\big)
+               \exp\left(f(m)\int U\,\dd\log x\right).
+\]
+$U\,\dd\log x$ を別の枝で展開した留数を $R(m)$、$\Lambda(m)=f(m)R(m)$ とする。座標は次頁以降で指定する。$\Lambda$ は二進解析関数である。
+\sect{二進整数を上段に持つ二項係数}
+\[
+ s=m-\Lambda(m),\quad b=2m-\Lambda(m),\qquad
+ \boxed{B_m=\binom{b-1}{m-1}
+    =\frac{(b-1)(b-2)\cdots(b-m+1)}{(m-1)!}.}
+\]
+上段が動く。$S_m$ の予測に使うのはこの数の付値だけである。$B_m$ の分子の一つの因子に 2 が多く入ると予測は不安定になる。
+\src{\linkto{hamming/dyadic.md}{既知の係数公式}、\sref{radius.md}{反復式と留数の指定}。二進付値は $\nu(2)=1,\ \nu(0)=+\infty$ とする。}
+
+\pg{3}{逆関数}{九乗と三乗を決める二つの桁の規則}
+$u=W(x)$ に取り替え、$x=u(1-u a(u)),\ W'=v(u)$ とする。$\delta_u=u\partial_u$ と書くと
+\[
+ v^{-1}=1-u(2+\delta_u)a,\qquad
+ a=v-2v(v+\delta_u v)+2ua v(v+\delta_u v).
+\]
+初期値は $a(0)=-1,\ v(0)=1$。これは係数を一つずつ決める。
+\sect{逆関数で残る桁}
+両方の $n$ 次係数の付値は $3n/4$ 以上。等号は $n=4j$ で、$j$ の二進表示で 1 が三桁離れて並ぶ箇所がないとき、かつそのときに限る。
+\[
+ A(z)=\sum_{j\ge0}\overline{2^{-3j}[u^{4j}]a}\,z^j
+     =\sum_{j\ge0}\overline{2^{-3j}[u^{4j}]v}\,z^j,\qquad
+ \boxed{A=1+zA^9\quad(\bmod\,2).}
+\]
+導出では $\rho^4=2,\ X=\rho^3u$ として次数を法 4 で分ける。次数が $1\bmod4$ の部分で余分に 2 が一つ出る。さらに一桁読むと $A=1+zA^8+zA^7(z\partial_z A)$。これは三角形の漸化式で、九乗の式の解がこれを満たす。
+\sect{留数で残る桁}
+$R(m)=\sum_{j\ge0}r_j m^j$ と展開すると $\nu(r_0)=2$。正の $j$ で
+\[
+ \boxed{8\nu(r_j)\ge 7j+18.}
+\]
+等号は $j=16q+2,\ q>0$ で $q$ の二進表示に隣り合う 1 がないときに限る。最初は $j=18,34,66,82$。従って $R,\Lambda$ の二進収束半径はともに $2^{7/8}$。円周上の点では項がゼロに近づかない。
+
+該当する $q$ に $0$ も加えた母関数 $F(T)$ は $F=F^2+TF^4$ を満たす。$TF^3+F+1$ は有理関数体 $\kk(T)$ 上既約である。有理根があれば次数 3 の写像が有理な右逆をもつことになる。これは留数の最初の非定数部分についての結論である。
+\src{\sref{inverse.md}{逆関数の詳証}と\sref{radius.md}{留数の境界での計算}。後者からは $\mathbb Q_2(m)$ 上で $R$ の一次、二次の関係が存在しないことも従う。}
+
+\pg{4}{二つの分母}{展開の向きを分ける}
+$\zeta=ua(u),\ y=1-\zeta$ とすれば $x=uy$ である。$\zeta'=\dd\zeta/\dd u$ とし、二進精度ごとに Laurent 級数として
+\[
+ H=-\frac{G}{v\zeta' y^2}=\sum_l H_l y^l,\quad
+ U\,\dd\log x=H\,\dd\log y,\quad R(m)=H_0
+\]
+と置く。$J=f(m)\sum_{l\ne0}H_l(y^l-1)/l$ とすれば指数因子は $y^{\Lambda(m)}\ee^J$ に分かれる。
+\[
+ T_m(y)=a(u)^m\frac{C}{u v\zeta'}
+       (1-2m(m+1)U)\ee^J=\sum_{l\in\mathbb Z}t_l y^l .
+\]
+係数の変数変換より
+\[
+ S_m=[\zeta^{m-1}]\,y^{-s-1}T_m(y)
+      =\sum_{l\in\mathbb Z}t_l\binom{b-1-l}{m-1}.
+\]
+$\tau=3/4-2^{-2-\nu(f(m))}$ とすると、正の $l$ に対し
+$\nu(t_l)\ge\tau l$、$l\ge3$ で $\nu(t_{-l})\ge1+l/8$。従って両側の和は収束する。$\nu(f)=2$ では指数関数のうち二つの係数を Artin--Hasse 指数関数でまとめる。
+
+\sect{部分分数の恒等式}
+$p_i=i\binom{m-1}i$、$B_i^\pm(m)=\sum_{r\ge0}t_{\pm(i+r)}\binom{m+r-1}r$ と書く。
+\[
+ \boxed{\frac{S_m}{B_m}=(-1)^{m+1}
+    +\sum_{i=1}^{m-1}p_i
+     \left(\frac{(-1)^{i-1}B_i^-}{s+i}+
+           \frac{(-1)^i B_i^+}{b-i}\right).}
+\]
+各二項係数を $B_m$ で割った有理関数の留数を取ると得られる。例えば $l=-d<0$ の比は $\prod_{i=1}^{m-1}(s+i+d)/(s+i)$。反対側には $s\mapsto-m-s$ を使う。$B_m=0$ では、分母を払ってから評価する。
+\src{\sref{left.md}{変数変換、収束性と部分分数の証明}。$i$ ごとの $B_i^\pm$ は $m$ の 1-Lipschitz 関数で、常に偶数である。}
+
+\pg{5}{生成規則の制約}{下側の極はすべて取り除ける}
+$s=m-\Lambda(m)$ は二進整数の全単射等長写像である。実際、$\Lambda$ は差の付値を 3 以上増やす。$s(m_i)=-i$ となる唯一の点を $m_i$ と書く。
+\[
+                   \boxed{B_i^-(m_i)=0\qquad (i\ge1).}
+\]
+この等式の鍵になるのが $y=0$ に対応する枝である。ここでは $u$ は単元で、$x=uy$ は局所座標である。
+\sect{どの空間が保たれるか}
+\[
+ PZ=DZ-f(-D)(KZ),\qquad
+ \boxed{P\left(x^2\mathbb Z_2[[x]]\right)
+                     \subset x^2\mathbb Z_2[[x]].}
+\]
+$K=u^3/x^2$ によって次数は 2 まで下がる。しかし $f(-D)$ が次数 0 と 1 を消す。このため同じ空間に戻る。ここが比較多項式を任意に加える方法では保証されなかった制約である。
+
+\sect{固有成分を分ける}
+任意の整数 $i$ について、$m=m_i$ で
+\[
+ A_i^*=y^i u^{-m_i}\ee^J,\qquad Z_i=GA_i^*,
+       \qquad PZ_i=-m_i Z_i .
+\]
+最後の式は $D\log A_i^*=M-m_i$ を反復式に代入すると従う。$x^i\mapsto Z_i$ は法 2 で対角が 1 の三角形である。各精度で下がる次数は一様に有界なので、完備化した Laurent 級数上で基底を変換できる。
+
+$x^i$ の展開から固有値 $-m_i$ の成分を選び出す。二進整数 $t$ の第 $r$ 桁は $\binom t{2^r}\bmod2$。これを使い、$-m_i$ の初めの何桁かに一致する成分を残す多項式を $P$ に作用させ、桁数を増やす。不変性により $i\ge2$ で $Z_i\in x^2\mathbb Z_2[[x]]$ となる。従って $B_i^-$ を表す留数が消える。$i=1$ は $m_1=-1$ から直接従う。
+\src{\sref{left.md}{固有成分を取り出す多項式と極限の正当化}。$P$ は形式級数上の作用素で、実際の量子ハミルトニアンの固有値を測ってはいない。}
+
+\pg{6}{残る上側の分母}{非消滅が自動で従う範囲}
+前頁の零点と Lipschitz 性によって $\nu(B_i^-)\ge\nu(s+i)$。$i$ が偶数、または $m$ が奇数なら $p_i$ は偶数である。残る場合は $s+i$ が奇数なので、下側の項はいつも偶数となる。
+
+$\nu(S_m)=\nu(B_m)<\infty$ が破れるには、上側のどこかで
+\[
+       \nu(b-i)\ge \nu(p_i)+\lceil\tau i\rceil
+\]
+が必要である。$b-i=0$ の場合も含む。偶数の $m$ では $\delta=0$、奇数の $m$ では $\delta=-1$ とし
+\[
+ m=Qk+\delta,\quad Q=2^a,\quad a\ge1,\quad k\ \text{奇数},
+ \qquad F(k)=k-\frac{\Lambda(m)}{2Q}
+\]
+と書く。$b-2\delta=2QF(k)$ で、$F$ は奇数を奇数に移す全単射等長写像。上の不等式を満たす $i$ は次の形に限られる。
+\[
+             \boxed{i=2Qj+2\delta,\quad j\ \text{奇数},
+                                  \quad 1\le j<k/2.}
+\]
+\sect{最初の候補と、それ以降の候補}
+$j=1$ の分母に対して $D_1=\nu(F(k)-1)$ と書く。$j\ge3$ については次の不等式を満たすものを「第2以降の候補」と呼ぶ。
+\[
+ \nu(F(k)-j)\ \ge\
+ \begin{cases}
+ \lceil (3Q/2-1/(4Q))\,j\rceil &(\delta=0),\\
+ \lceil (3/4-1/(8Q))(2Qj-2)\rceil-a&(\delta=-1).
+ \end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.72cm]
+\draw[->] (-.4,0)--(13,0) node[right]{$j$};
+\foreach \j in {1,3,5,7,9,11}{
+ \draw (\j,.13)--(\j,-.13) node[below]{$\j$};}
+\fill (1,0) circle (3pt);
+\foreach \j in {3,5,7,9,11}{\draw[fill=white] (\j,0) circle (3pt);}
+\draw[->] (1,1.2) node[above]{最初の候補}--(1,.33);
+\draw (3,.5)--(3,.78)--(11,.78)--(11,.5);
+\node at (7,1.24){第 2 以降は必要な一致桁数が増える};
+\end{tikzpicture}
+\end{center}
+\src{候補のあることは零点の十分条件ではない。\sref{count.md}{偶数の場合}と\sref{odd.md}{奇数の場合}。}
+
+\pg{7}{最初の分母}{上側の最初の項を完全に判定する}
+$k\ge3$ で第 2 以降の候補がないとする。次の整数 $T$ が境目になる。
+\[
+ T=
+ \begin{cases}
+ 3Q/2+a+1 &(\delta=0),\\
+ 3Q/2+2 &(\delta=-1,\ Q\ge8),\\
+ 4,\ 10 &(\delta=-1,\ Q=2,\ 4\ \text{の順}).
+ \end{cases}
+\]
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+条件&付値の比較&元の $L_m$\\
+\midrule
+$D_1<T$ & $\nu(S_m)=\nu(B_m)<\infty$ &非零\\
+$D_1=T$ & $\nu(S_m)>\nu(B_m)$、$B_m\ne0$ &未決定\\
+$T<D_1<\infty$ & $E=T-D_1<0$ &非零\\
+$D_1=\infty$ & $B_m=0$、$S_m\ne0$ &非零\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sect{偶数の場合}
+$i_0=2Q$ で $\nu(B_{i_0}^+)=3Q/2$。第 3 節の $A$ を使い、
+$d=Q/2,\ p=m-2Q+1$ と書く。先頭の係数
+\[
+ [z^d]A(z)^p=\frac p{9d+p}\binom{9d+p}{d}
+\]
+が奇数になる。残りの項はこれより付値が大きい。さらに
+$\nu\binom{m-1}{2Q}=\nu(k-1)-1$ を代入すると境目が決まる。
+
+\sect{奇数の場合}
+$i_0=2Q-2$ では、同じ計算の先頭の桁が消える。
+$t=x^2/u^3,\ c=x/u^2,\ b_*=v/c$ とする。静的な因子を原始関数に変えて部分積分すると、$B_{i_0}^+$ は
+\[
+ \frac{m+1}2[t^{i_0+1}]\,c^{m+i_0+1}G\ee^J
+                (1+2t\partial_t)b_*
+\]
+と、付値が $a+D_1$ 以上の誤差との和になる。$Q\ge8$ で主項の付値は $3Q/2+a$。$Q=2,4$ は有限個の剰余を直接調べる。
+\src{\sref{outer.md}{部分積分の恒等式}、\sref{odd.md}{法 16 の計算と二つの例外}。$k=1$ は候補がないため常に非零。}
+
+\pg{8}{任意の付値差}{相殺の長さを一桁ずつ選ぶ}
+$Q\ge16$ を固定し、$D_1\ge T$ という円板に入る。座標を
+\[
+ x_*=\frac{F(k)-1}{2^T},\qquad
+ i_0=2Q+2\delta,\qquad M=i_0+2Q\,2^T
+\]
+とすれば、$b=i_0+2Q\,2^T x_*$ である。下側の全項と、上側の $i_0$ を除く $i<M$ の項と、定数項を加えたものを $R_*(x_*)$ と置く。最初の分子を
+\[
+ A_*(x_*)=\frac{p_{i_0}B_{i_0}^+}{2Q\,2^T}
+\]
+と規格化する。これらは奇数で、入力の差より出力の差に少なくとも一つ多く 2 が入る。下側の項の評価には、第 5 節で証明したすべての極の消去を用いる。
+
+\sect{一つの等長写像}
+\[
+                    \Psi(x_*)=x_*R_*(x_*)+A_*(x_*)
+\]
+は二進整数の全単射等長写像である。差を取ると $(x_*-x_*')R_*(x_*)$ が他の二項より必ず強い。従って $\Psi$ には唯一の二進根 $\xi$ があり、奇数である。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.67cm]
+\foreach \j/\txt in {0/{奇数},1/{$\xi\bmod 4$},2/{$\xi\bmod 8$},3/{$\xi\bmod 16$}}{
+ \pgfmathsetmacro{\xx}{3.6*\j}
+ \node[draw,minimum width=2.73cm,minimum height=7.3mm] (s\j) at (\xx,0){\txt};}
+\foreach \j/\k in {0/1,1/2,2/3}{
+ \draw[->] (s\j)--(s\k);
+ \draw[->] (s\j.south)--++(0,-.85) node[below] {$E=\k$};}
+\draw[->] (s3.south)--++(0,-.85) node[below]{$E\ge4$};
+\end{tikzpicture}
+\end{center}
+\capj{2}{一致桁を伸ばす方向と、次の桁を変える方向。残りの分母の影響が十分小さい場合を図示。}
+\sect{切り捨てた部分}
+$M\le i<m$ で $\nu(b-i)<i/2$ が成り立つなら
+\[
+ S_m/B_m=\Psi(x_*)/x_*+\text{付値が }2^T\text{ より大きい項}
+\]
+となる。$\xi$ は切り捨てた関数の根であり、元の括弧の整数零点とは限らない。
+\src{\sref{lifting.md}{円板上の級数、等長性と誤差の詳証}。ここでの $x_*$ は生成関数の変数 $x$ と異なる。}
+
+\pg{9}{具体的な添字}{任意の整数を誤差に指定できる}
+\sect{定理}
+正負どちらの整数 $h$ についても、$S_mB_m\ne0$ かつ $E(m)=h$ の深さが偶数と奇数の両方に無限に存在する。$h>0$ では $2^T\ge h$ となるよう $Q\ge16$ を取り、$h<0$ では任意の $Q\ge16$ を取ると
+\[
+                 1<k<2^{T+|h|+2}
+\]
+の範囲に例がある。$h=0$ なら $k=3$ でよい。
+
+\row{正の差}{全単射性で $\nu(\Psi(x_*))=h$ と指定する。$F(k)$ の下 $T+h+1$ 桁が決まり、次の一桁を 1 にする。対応する $k$ の最小正代表を選べば、$j<k/2$ に対してこの最後の 1 まで一致する第 2 以降の大きな候補を排除できる。}
+\row{負の差}{ $h=-n<0$ では $F(k)\equiv1+2^{T+n}\bmod2^{T+n+1}$ とする。$j<k/2<2^{T+n}$ に第 2 以降の候補は入らない。従って第 7 節より $E=-n$。}
+\sect{例　$Q=16$}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+深さ $m$ & $\nu(B_m)$ & $\nu(S_m)$ & $E(m)$ & $\nu(L_m)$\\
+\midrule
+$14\,348\,871\,521\,296$ &36&24&$-12$&$43\,046\,614\,563\,886$\\
+$3\,680\,752\,656$ &25&24&$-1$&$11\,042\,257\,971$\\
+$46\,630\,425\,616$ &24&25&$+1$&$139\,891\,276\,850$\\
+$2\,091\,034\,858\,512$ &29&36&$+7$&$6\,273\,104\,575\,545$\\
+\midrule
+$1\,444\,619\,947\,087$ &40&28&$-12$&$4\,333\,859\,841\,269$\\
+$492\,210\,949\,199$ &33&40&$+7$&$1\,476\,632\,847\,616$\\
+\bottomrule
+\end{tabular}
+\end{center}
+どの値も有限である。大きな整数そのものを生成する必要はない。$\nu(L_m)=\nu(S_m)+3(m-1)-s_2(m-1)$ で、$s_2$ は二進桁和を表す。
+\src{\sref{lift.py}{計算手順}、\sref{lift.txt}{偶数・奇数それぞれ 10 例}。表は合同式からの計算。巨大な量子系の対角化や実機測定を行ったものではない。}
+
+\pg{10}{自然密度}{二進の計算を整数の頻度に移す}
+$Q,\delta$ を固定し、$k$ は正の奇数を動くものとする。第 8 節の小さな円板に限らず、全体の座標として
+\[
+ w=\frac{F(k)-1}2,\qquad i_n=2Q+2\delta+4Qn\quad(n\ge0)
+\]
+を採用する。$w$ は $(k-1)/2$ と同じ距離を保つ。したがって $w$ の二進の下位桁を指定することは、一つの合同条件に等しい。奇数を法とする剰余を先に固定しても、この条件の相対頻度は変わらない。
+
+\sect{無限個の条件で注意する点}
+$S_m/B_m$ の部分分数を添字 $I$ までで止めると、有限個の極を除く連続関数となる。付値の比較に対し、各精度での頻度は二進整数上の一様測度に一致する。しかし $I$ を無限にしたとき、整数入力についても残りの分母の寄与が小さいことを別に証明する必要がある。
+
+\sect{四つの点による評価}
+$m\le X,\ 0\le u\le2X$ の整数対で
+\[
+               \nu(u-\Lambda(m))\ge\lceil6\log_2 X+8\rceil
+\]
+となるものは $O(X^{2/3})$ 組しかない。実際、$\Lambda$ の三階差商の付値は常に 3 である。三次係数が $2(r_0+r_1)$、四次以上の係数がすべて 16 の倍数であることから従う。
+
+四つの $m$ が法 $2^A$ で一致するとする。$A=\lceil(4\log_2 X+6)/6\rceil$ とする。行 $(1,m,m^2,u)$ の行列式の付値は Vandermonde 積と差商から $6A+3$ 以上かつ有限となる。しかし整数としての絶対値は $48X^4$ 以下で、$2^{6A+3}$ に届かない。
+
+極端な分母には $u=2m-i$ を使う。他の候補は $O(\log X)$ 個の合同条件の和で評価できる。これで $I\to\infty$ を取れる。
+\src{\sref{law.md}{整数対の評価と頻度の移行}。各 $Q=2^a,\delta$ の重みは全整数中で $2^{-a-1}$。したがって最後に $a$ を動かせる。}
+
+\pg{11}{留数の重なり}{二つの符号の頻度は等しいか}
+$w=n$ の単純極の留数を
+\[
+ c_n=\left.\frac{p_{i_n} B_{i_n}^+(m)}{4Q}\right|_{w=n},
+ \qquad v_n=\nu(c_n)
+\]
+と置く。$S_m/B_m$ の極限となる二進関数は、ほとんどすべての $w$ で
+\[
+          U_*(w)+\sum_{n\ge0}\frac{c_n}{w-n},
+           \qquad U_*(w)\ \text{奇数}
+\]
+と書ける。実際、極の分子の変化には $w$ の差よりも 2 が一つ多く入る。従って純粋な極の項を引いた残りは偶数である。$v_0=T-1\ge3$、$n\ge1$ で $v_n\ge5n$ となる。
+
+\sect{最初に重なる二つの条件}
+一つの項だけが $\nu(w-n)\ge v_n$ を満たすとする。等号なら奇数どうしが打ち消し合い、$E>0$ か零点である。不等号が厳しければその項が支配し $E<0$ となる。それぞれの領域の測度は同じである。
+
+ところが $n<16$ の中に一組だけ重なりがある。$Q=2,\ \delta=-1$ のとき
+\[
+                 v_0=3,\qquad v_8=54 .
+\]
+後者は $F(k)=17,\ i_8=66$ に対応する。$\nu(w-8)\ge54$ のとき必ず $\nu(w)=3$。等号の部分では二つの奇数項に $U_*$ が加わり、和は奇数に戻る。一方、$\nu(w-8)>54$ の部分では $E<0$ になる。
+\sect{厳密な偏り}
+重複度の補正は $2^{-54}$ の $3/2$ 倍で、全体の中のこの系列の重みは $1/4$。$n\ge16$ の付値は $88+5(n-16)$ 以上なので、残りを評価すると
+\[
+ \boxed{\left| \Prb(E<0)-\Prb(E>0)-3\cdot2^{-57}\right|\le 2^{-85}.}
+\]
+予測より小さい側が多い。これは付値の差の符号に関する結果である。
+\src{\sref{law.md}{重なりの評価}、\sref{mass.py}{厳密整数と有理数による計算}、\sref{mass.txt}{上下界}。零点の密度がゼロであることは次節で示す。}
+
+\pg{12}{相殺の上界}{無限に深い相殺はどれだけ起きるか}
+$H_I$ を第 10 節の有限和とし、$w=\omega+2^t z$、$\omega\in\mathbb Z_2$ での Gauss 付値を $g_t$ と書く。級数では係数の付値の最小値を取り、商では分子と分母の差を取る。$I\ge31Q$ なら $g_2\ge-8,\ g_3\le0$。前者は Laurent 係数の評価、後者は各円板での単元の例または最初の極から従う。
+
+\sect{傾きの増加が許される桁}
+正則な級数の付値は $t$ の一次関数の最小値なので凹関数となる。従って
+\[
+ g_{t+1}-2g_t+g_{t-1}
+   \le \#\{n:i_n\le I,\ \nu(\omega-n)=t\}.
+\]
+右辺は大きく見える。ところが $n$ 番目の項の付値は半径 $2^{-t}$ で $3n-2-t$ 以上である。$W(t)=8(t-3)+(t-3)(t-2)/2$ として、$3n> W(t+1)+t+3$ の分母を一時外すと、残るもののうち距離の付値が $t$ のものは高々一つになる。帰納法で $g_t\le W(t)$ が従い、外した項が影響しないことも分かる。
+
+さらに、傾きが増える二つの段階 $t<t'$ に対応する添字は、差が $2^t$ の倍数である。一方 $n<2^t,\ n'\le(t')^2$ なので $(t')^2\ge2^t$ となる。傾きは頻繁には増えない。
+\[
+                g_t\le t(16+2\log^* t).
+\]
+ここで $\log^*$ は 2 を底とする対数を 1 以下になるまで取る回数。
+
+\sect{結論}
+共通分母を払った分子の、最小付値をとる最大次数を追う。二つの子円板の最大次数の和は親円板の最大次数を超えない。$I=256(Q+h)$ と選ぶと、ある絶対定数 $c>0$ に対し、大きな $h$ で
+\[
+       \boxed{\Prb(E\ge h)\le 2^{-ch/(1+\log^* h)} .}
+\]
+ここでは零点も左辺に含められる。したがって無限付値の質量はゼロである。
+\src{\sref{tail.md}{Gauss 付値の評価、最初の八円板の確認、無限和への移行}。個々の整数零点はこの評価だけでは排除されない。}
+
+\pg{13}{指定桁の計算}{例外を一項だけ残す}
+第 2 節の $S_m$ はハミング符号の稿の $c_m$ と同じ数である。$r=m-1,\ s=m-\Lambda(m),\ b=m+s,\ N=b-1$ と置く。$g$ は $r$ と $s$ の二進表示で 1 の位置が重なる個数である。求めたいのは
+\[
+                      (S_m/2^g)\bmod 2^q .
+\]
+従来の式は最大 $8q+23$ 個のずらした二項係数を使う。多数の深さを同じ桁数で求めるとき、合同類別の準備をすると、下側の引数が深さに応じて大きくなり得る二項係数は一個で済む。
+
+\sect{分母が消える点を含む恒等式}
+$B=\binom Nr,\ p_i=i\binom ri$ とする。$1\le i\le r$ に対し
+\[
+      C_i=\binom N{i-1}\binom{N-i}{r-i},\qquad (b-i)C_i=p_i B .
+\]
+右の式は $b$ の多項式恒等式で、$b=i$ でも $C_i=(-1)^{r-i}$ が使える。範囲外では $C_i=0$ と定める。二進の繰上がりを数えると、$s_2$ を 1 の個数として
+\[
+        \nu(B)\ge g,\qquad \nu(C_i)\ge g-s_2(i).
+\]
+実際、$r$ から二のべきを一回引くと、もとの 1 が消える位置は一つだけである。
+
+\sect{残すべき一項}
+$11\cdot2^d\ge16(q+d+1)$ を満たす最小の $d\ge6$ を取り、$M=2^d,\ P=q+d,\ i_0=b\bmod M$ とする。$i_0$ は偶数である。$i\ge M$ なら
+\[
+ \nu(C_iB_i^+)\ge g-s_2(i)+11i/16\ge g+q .
+\]
+そこで第 4 節の部分分数で下側を全部、上側を $1\le i<M,\ i\ne i_0$ だけ取り、定数項も加えて $M$ 倍したものを $U$ とする。$W_*=B_{i_0}^+$ とし、$i_0=0$ なら $W_*=0$ と定めると
+\[
+             \boxed{ S_m\equiv B\,U/M+C_{i_0} W_*\pmod{2^{g+q}} .}
+\]
+\src{\sref{packet.md}{指定桁公式の詳証}。記号 $U,W_*$ は本節と次節だけに用いる。旧稿は\linkto{hamming/syndromes/sharp.md}{正方向の評価}を参照。}
+
+\pg{14}{補間と検算}{なぜ深さによらず表を作れるか}
+$c=m\bmod M,\ z=(m-c)/M-1$ とする。一つの合同類では $i_0$ が固定され、前節の $U,W_*$ に現れる分母の処理が共通になる。
+
+\sect{二倍の大きさの円板を使う}
+$m=c+2^{d-1}Z$ と置くと、下側の分母は第 5 節の消去により高々 $d-1$ 桁を失う。上側でも $i\ne i_0$ の分母は、二のべきを除けばこの円板で可逆である。従って $U,W_*$ は共に $Z$ の整係数の制限冪級数となる。$Z=2(z+1)$ を代入すると、法 $2^P$ で $P$ 次以上の項が消える。
+
+$A$ をこの二つの関数の一方とし、$\Delta A(z)=A(z+1)-A(z)$ とすると
+\[
+           A(z)\equiv\sum_{j=0}^{P-1}\Delta^j A(0)\binom zj\pmod{2^P}.
+\]
+各合同類の $P$ 個の標本でよく、小さい入力に必要な $z=-1$ でも正しい。$C_{i_0}$ を計算する場合には、同じ整数代表で $B$ も積の恒等式から復元できる。二のべきと奇数部分を分けて扱う。
+
+\sect{下位 6 桁がすべてゼロになる例}
+$q=6$ で $M=64,\ P=12$。深さ 1 から 128 の全件で整数漸化式と一致した。6 桁で 1 のなかった次の 4 件を 14 桁まで延長した。
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$m$&$g$&$i_0$&$(S_m/2^g)\bmod 2^{14}$&$\nu(S_m)$\\
+\midrule
+39&3&14&11264&13\\
+84&2&40&1920&9\\
+92&3&56&9792&9\\
+93&2&10&7040&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+表の作成と $\Lambda(m)$ の生成には別途計算が要る。単発の計算時間が何倍速くなったかを表す結果ではない。
+\src{\sref{packet.py}{検算コード}、\sref{packet.txt}{全出力}。従来の Laurent 和と表の範囲外でも比較した。}
+
+\pg{15}{例外数の改善}{長い相殺が起きる深さを数える}
+$L\ge4,\ u_1=4,\ u_{j+1}=\lfloor2^{u_j/2}\rfloor+1$ とし、
+\[
+  J(L)=\#\{j:u_j<L\},\qquad B_L=(L-4)J(L)
+\]
+と置く。旧稿と同じ桁数に対して次を得た。
+\[
+ \boxed{\#\{m\le2^L:\nu(S_m)>B_L+L+1+400(L+2)\}=O(2^{8L/45}).}
+\]
+さらにある絶対定数 $C$ で、任意の $\epsilon>0$ に対して
+\[
+ \#\{m\le X:\nu(S_m)\ge C\log_2(2X)(1+\log^* X)\}
+                        =O_\epsilon(X^{1/13+\epsilon}).
+\]
+対象には $S_m\ne0$ のまま多数の桁が消える場合も含める。厳密なゼロだけなら既稿にさらに強い対数型の評価がある。
+
+\sect{なぜ 13 が現れるか}
+旧稿が保存した 128 桁の標本の最初の 105 点で $R$ を補間する。失う精度は $26+6+1=33$ 桁。第 3 節の係数評価により、切り捨てた部分も 95 桁には影響しない。これによって
+\[
+                      X^i\Lambda(X)^j,\quad i+j\le12
+\]
+の 91 本を行基本変形すると、最後のピボットの付値は 84 で、91 本が独立である。従って代数関係があるとしても、その全次数は 13 以上となる。
+
+\sect{上の次数へ}
+関係式があるなら、その生成元の先頭単項式から 13 次の因子を一つ選ぶ。その倍数を避けた単項式は独立である。関係式がなければどの因子を選んでもよい。$n$ 次までの本数は $k=13n+O(1)$、次数の和は $D=13n^2/2+O(n)$。近似行列式の評価に現れる $D/\binom{k}{2}$ が $1/13$ に近づく。$n=12$ なら $728/\binom{91}{2}=8/45$ である。
+\src{\sref{near.md}{行列式と桁数の証明}、\sref{near.txt}{全ピボット}、\linkto{hamming/syndromes/disks.md}{旧稿の円板定理}、\linkto{cusp/README.md}{厳密な零点の区間定理}。}
+
+\pg{16}{二つの極と条件付き評価}{長い相殺の個数をさらに抑える条件}
+\sect{係数を一つ残す変数変換}
+$\pi^8=2$ と置く。このページの $\pi$ は円周率とは異なる。形式的なグラフ $Y=\Lambda(X)$ に対し
+\[
+ M=\pi^7 X,\qquad Z=\pi^{-5}(Y-2X^2(X+1)R(0))
+\]
+を使う。整数点を代入する前に第 3 節の等号条件を使って、$M$ の級数を係数ごとに剰余体へ移す。
+\[
+ v=\sum_{n\ge0,\ n\,\&\,2n=0}M^n,\qquad Mv^3+v+1=0,\quad
+ \bar Z=M^5(v^{16}+1).
+\]
+$v$ は $M$ 上で分離的で、$v^{16}$ は $M,\bar Z$ から分かる。従って $v$ 自身もこの二つの座標の有理式となる。
+\[
+  M=\frac{v+1}{v^3},\qquad \bar Z=\frac{(v+1)^{21}}{v^{15}}.
+\]
+$M$ には極が一つ、$\bar Z$ には $v=0,\infty$ に位数 15 と 6 の極がある。
+
+\sect{整数点を数える}
+$\Lambda$ が超越的なら第 15 節で全単項式を使える。代数的なら、非常に良い整数近似が多い各段階で、それらをすべて通る有理係数の曲線ができる。方程式は二進的に極限の方程式に近づく。種数 0 で無限遠点が一つなら、二つの座標を同時に多項式で表せる。上の還元でもその性質が残るため、二つの極に矛盾する。
+
+種数 0 で無限遠点が二つ以上なら、そのうち二つを $0,\infty$ に送る。単数と約数を数えれば足りる。正の種数だけ、分岐する素数を指定したときの数体の個数評価 NF を既稿の命題を通じて用いる。NF を仮定すれば任意の $\epsilon>0$ で
+\[
+ \boxed{\#\{m\le2^L:\nu(S_m)>2B_L+L+1\}=O_\epsilon(2^{\epsilon L}).}
+\]
+$J(L)$ の発散を使う漸近評価である。個々の整数零点が消えるとは言えない。
+\src{\sref{two.md}{二つの極と証明の詳細}、\sref{two.py}{有限係数の検算}、\linkto{subpower/count.md}{既稿の計数命題と NF の出典}。第 15 節の評価に NF は不要である。}
+
+\pg{17}{検算と残る問題}{何を確認し、何を残したか}
+\sect{分布の数値}
+各 $Q,\delta$ で $\sum_n 2^{-v_n}$ を求めて重複を補正する。下表の上下界は母集団の極限に対するもので、標本の信頼区間ではない。
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+事象&下界&上界\\
+\midrule
+$E=0$&0.9512829689948442903025&0.9512829689948442903026\\
+$E<0$&0.0243585155025778652570&0.0243585155025778652571\\
+$E>0$&0.0243585155025778444403&0.0243585155025778444404\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{小さい深さの全件照合}
+深さ 1 から 128 まで整数漸化式で $L_m$ を生成し、別に計算した Laurent 級数の値と $S_m$ を法 $2^{21}$ で比較した。分母を払った部分分数も比較した。付値の予測が外れたのは次の 7 件である。
+\begin{center}
+\begin{tabular}{crrrrrrr}
+\toprule
+$m$&9&41&50&73&93&105&114\\
+\midrule
+$\nu(B_m)$&9&3&3&4&10&4&4\\
+$\nu(S_m)$&3&4&4&3&9&6&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{未解決の点}
+すべての下側の極を取り除き、上側の最初の分母で零点があり得る条件を特定した。それでも、切り詰めた等長写像の二進根に整数入力がどこまで近づくか、さらに別の分母がそのときどう働くかは残る。$L_m\ne0$ の全次数証明には到達していない。
+
+\row{再現}{\code{negative-cycles} を作業ディレクトリとし Python 3.10 以上で
+\par\smallskip\code{python -B -X utf8 check.py --binary-residue}\par
+を実行する。標準ライブラリを使用。アサーションを有効にする。}
+\src{\sref{README.md}{証明と検算の一覧}、\sref{precision.md}{有限精度の根拠}、\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/ORIGINS.md}{着想と帰属}。原案・着想は柴原勇太。AI が今回の留数計算、証明案、検算と原稿作成を担当した。}
+\end{document}

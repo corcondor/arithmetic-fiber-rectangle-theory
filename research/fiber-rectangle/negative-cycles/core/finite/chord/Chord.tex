@@ -1,0 +1,767 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{%
+ \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf,Scale=.95]
+ \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf,Scale=.96]
+}{%
+ \setmainfont{Noto Serif CJK JP}[Scale=.95]
+ \setsansfont{Noto Sans CJK JP}[Scale=.96]
+}
+\setmonofont{Latin Modern Mono}[Scale=.95]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .35pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={一本の線分で読む多重ゼータ値},pdfauthor={柴原勇太とAIの共同研究},pdfsubject={一本の線分で読む多重ゼータ値}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 多重ゼータ値　／　経路・素数・検出条件}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太と AI の共同研究　　2027 年 1 月 2 日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.44pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.35}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\LARGE #1\hspace{.65em}#3}\par\vspace{3pt}\nopagebreak}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\boldj}[1]{{\sffamily\bfseries #1}}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .5pt\vspace{5pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\cut}{\mathcal D}
+\newcommand{\lam}{\Lambda}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\sg}{\sigma}
+\newcommand{\0}{\boldsymbol0}
+\newcommand{\bt}[1]{\text{\sffamily #1}}
+\newcommand{\capj}[2]{\par\vspace{1pt}{\small\boldj{図 #1}\quad #2}\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\linkto}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\lbl}[1]{\hfill{\footnotesize\sffamily #1}}
+\newcommand{\src}[1]{\par\vfill\hrule height .3pt\vspace{4pt}\noindent{\footnotesize\raggedright #1\par}}
+\tikzset{every node/.style={font=\small},arr/.style={-{Stealth[length=2.4mm]},line width=.67pt},box/.style={draw,line width=.6pt,inner sep=5pt,align=center},heavy/.style={line width=1.05pt}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fil}{\mathop{\rm Fil}}
+\newcommand{\row}[2]{\boldj{#1}\quad #2\par}
+\newcommand{\bkt}[2]{[#1,#2]_0}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\vnu}{\nu_2}
+\newcommand{\kk}{\mathbb F_2}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\oo}{\mathrm o}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\dG}{\nu_{\rm G}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\sref}[2]{\linkto{chord/#1}{#2}}
+\newcommand{\nd}[1]{[\,#1\,]}
+\newcommand{\uK}{U_k}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\ey}{\mathrm e}
+\newcommand{\sgtwo}{s_2}
+
+\newcommand{\Pa}{\mathsf P}
+\newcommand{\LL}{L_m^{(a,b)}}
+\newcommand{\mi}{\operatorname{sgn}}
+\newcommand{\Wf}{\mathcal W}
+\newcommand{\arc}{\operatorname{arcsin}}
+
+\newcommand{\bpage}[2]{\pg{#1}{#2}{#2}}
+\newcommand{\vt}{\nu_2}
+\newcommand{\Se}{S_m}
+\newcommand{\Hh}{h_m}
+\newcommand{\Mhit}{\min\{2b-2,b+8190\}}
+\newcommand{\Gk}{G_{\rm gap}}
+\newcommand{\hit}{\mathsf{H}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\mt}{^{\mathfrak m}}
+\newcommand{\ui}{^{\mathfrak u}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ddg}{\operatorname{gr}}
+\newcommand{\sfp}{\mathfrak p}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\bin}{\binom}
+\newcommand{\cl}[1]{\left\lceil#1\right\rceil}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\thedisplay}{\textstyle}
+\newcommand{\headtitle}[3]{\markboth{#1}{}\pdfbookmark[1]{#1}{first}
+{\sffamily \small \bfseries 算術繊維長方形理論　／　負閉路と多体相関}\par\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{32}\selectfont #2}\par
+{\sffamily\large #3}\par\vspace{3pt}
+{\sffamily 柴原勇太（corcondor）と AI の共同研究}\par\topr}
+\begin{document}
+
+\headtitle{一本の線分と三つの問い}{一本の線分で読む多重ゼータ値}{切り出す順序と二進付値、Tate 周期の係数の決定}
+
+符号付きグラフで負六閉路数の差が 48 になる例を高い行数へ広げると、量子トンネル分裂係数の有限サイズ補正に多重ゼータ値が現れた。本稿ではその数を、どのような測定で、どれだけの精度で取り出せるかを問う。
+
+\begin{center}
+\begin{tikzpicture}
+\draw[arr](-3.65,0)--(3.4,0) node[right] {$\Re z$};
+\draw[arr](0,-.12)--(0,2.56) node[above] {$\Im z$};
+\draw[line width=1.45pt,-{Stealth[length=3mm]}](-2,0)--(0,2);
+\fill(-2,0)circle(2pt) node[below] {$-1$};
+\fill(0,2)circle(2pt) node[right] {$i$};
+\foreach \x/\t in {0/0,2/1}{
+ \fill[white](\x,0)circle(3pt);\draw[heavy](\x,0)circle(3pt) node[below=3pt] {$\t$};}
+\node[anchor=west,align=left] at (4,1.3) {$\displaystyle\omega_0=\frac{dz}{z}$\\[5pt]$\displaystyle\omega_1=\frac{dz}{z-1}$};
+\end{tikzpicture}
+\end{center}
+\capj{1}{実際の積分路。両端と極が離れ、正則化はいらない。}
+
+\sect{三つの結果}
+\row{経路}{重み $w$ の通常の多重ゼータ値はすべて、図の二形式を $w$ 回積分した $2^w$ 語の有理線形結合で表せる。モチーフ版では、この語の全体がレベル 4 の基底をなす。}
+\row{順序}{一つの異なる文字を挿入する位置を変えるとき、失う素数と桁数をスミス標準形で決定した。順序積の対数については別の整数条件が現れる。}
+\row{定数}{偶数重みの二重ゼータ値は最後に有理数が一つ残る。その分母を経路に対するガロア作用で抑え、重み 12 まで決定した。}
+
+\src{2027 年 1 月 2 日。未査読の研究ノート。実数上の独立性と、指定された一つの反復括弧の全次数非消滅は主張しない。各頁下に証明と検算へのリンクを置く。}
+
+\bpage{1}{負六閉路の 48 から何を測るか}
+
+行を一つ消すと一致する符号表では、全行の積だけが相違を担う。四行の例ではその差が 16 で、完全マッチングを三通り選べるため
+\[
+                  \Delta b_6=3\cdot16=48 .
+\]
+一般の行数を $h$、粒子数を $N$ とする。元のスピン模型から規格化した分裂係数の差を取り出し、その $N^{-r}$ 次を $S_{h,r}$ と書く。底のエネルギーが同じでも、途中のスピン反転経路が違えばこの量は異なり得る。
+
+\sect{なぜ順序を残すのか}
+たとえば
+\[
+ \zeta(5,3)=\sum_{n>m\ge1}\frac1{n^5m^3},\qquad
+ \zeta(3,5)=\sum_{n>m\ge1}\frac1{n^3m^5}
+\]
+の和は $\zeta(5)\zeta(3)-\zeta(8)$ である。積を既知として和だけを観測すれば、どちらの指数が先に出たかが失われる。
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+行数 $h$ & 補正の次数 $r$ & 重み $w=h-r$ & 注目する語\\
+\midrule
+10 & 2 & 8 & $(5,3)$\\
+14 & 3 & 11 & $(5,3,3)$\\
+16 & 4 & 12 & $(8,2,1,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{本稿で分ける三つの線形演算}
+積分語の値を求めること、語を順に切って残る最高次の成分を求めること、さらにその成分の一つの差分を取ることは別の演算である。どの段階で何が失われるかを明示する。とくに後二者では、前者に含まれる $\pi$ のべきが消え得る。
+
+\src{\linkto{pathlength/transfer.md}{スピン係数と反復括弧の対応}　／　\linkto{weightflow/dual.md}{順序付き観測量と多重ゼータ値}。本稿はスピン係数を入力として扱い、有限スピンの実験値を用いない。}
+
+\bpage{2}{極のない線分で積分する}
+
+語を積分する順序を固定する。左端を最も遅い時刻とし
+\[
+ I_\gamma(a_1\cdots a_w)
+ =\int_{1>t_1>\cdots>t_w>0}\prod_{j=1}^w
+          \frac{\gamma'(t_j)\,dt_j}{\gamma(t_j)-a_j}.
+\]
+通常の表示では道は $0\to1$ で、収束する多重ゼータ値は
+\[
+ \zeta(s_1,\ldots,s_r)
+   =(-1)^r I_{0\to1}(0^{s_1-1}1\cdots0^{s_r-1}1).
+\]
+この道では極と端点が重なる。図 1 の $z=-1+(1+i)t$ を使うと
+\[
+                 \omega_0=\frac{dt}{t-(1-i)/2},\qquad
+                 \omega_1=\frac{dt}{t-(1-i)}
+\]
+となり、全ての語が普通に積分できる。真っすぐな実区間で実数だけを扱いたければ、各極 $u-iv$ に対して二形式
+\[
+   \frac{(t-u)\,dt}{(t-u)^2+v^2},\qquad
+   \frac{-v\,dt}{(t-u)^2+v^2}
+\]
+を使い、積の実部を展開すればよい。必要な形式は計四つである。
+
+\sect{重み 1 と 2 の例}
+$\tau=2\pi i$ と置く。図の線分上で
+\[
+ I(0)=-\tau/4,\quad I(1)=-(\log 2)/2-\tau/8 .
+\]
+したがって $\zeta(2)=-\tau^2/24=-4I(00)/3$ である。係数の 3 は有理数の分母から来る。二進付値だけでは、このような全ての分母は決まらない。
+
+\src{\sref{theorem.md}{経路基底の定理と証明}。最小性は全ての重みで同一経路の語を線形に使い、指定したモチーフ代数全体を生成するという条件で述べる。}
+
+\bpage{3}{どの端点の組なら基底になるか}
+
+$p=2,3$、$m\ge0$、$q=p^m$、$N=(6-p)q$ とし、$\xi$ を原始 $N$ 乗根とする。極を $\{0\}\cup\mu_q$ とする。$\mu_q$ は 1 の $q$ 乗根全体である。
+
+\sect{通常の端点を使う基底定理}
+次の二種類の端点を一つずつ選び、極を避けて結ぶ。反対側に端点があり線分が 0 を通るときは、道を少し曲げる。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$N$ & 一方の端点 & もう一方の端点\\
+\midrule
+$4\cdot 2^m$ & 原始 $N$ 乗根 & 原始 $(N/2)$ 乗根\\
+$3\cdot 3^m$ & 原始 $N$ 乗根 & 原始 $N$ 乗根に $-1$ を掛けた点\\
+\bottomrule
+\end{tabular}
+\end{center}
+長さ $w$ の $(q+1)^w$ 語は、$\Z[\mu_N,1/p]$ 上の混合 Tate モチーフの有効周期の重み $w$ 部分で $\Q$ 基底をなす。実数・複素数としては生成の主張を使う。数値の一次独立性は未証明である。
+
+\sect{必要性は重み 1 で判定できる}
+$\Q(\xi)$ 内の 1 の冪根で上の環に適合する端点を考える。一つの非零極からの差の絶対ノルムは、原始点で $p$、もう一方で $4$ または $1$ になる。同じ種類同士だと差の比は全てノルム 1 で、$\log p$ の方向を検出できない。異種ならば十分であることを以下で示す。
+
+\sect{何を既知として用いるか}
+Hirose 氏の基底定理とその一文字の計算を用いる。以下の証明は、端点から内部へ文字がどう削除されるかを記述し、通常の端点に対して行列を解くものである。
+
+\src{\href{https://arxiv.org/abs/2408.15975}{M. Hirose, arXiv:2408.15975}　／　\href{https://arxiv.org/pdf/math/0302267\#page=42}{Deligne と Goncharov の道の理論}　／　\sref{theorem.md}{端点の条件の詳細}。}
+
+
+\bpage{4}{一文字を切ると、左右の境界が残る}
+
+$\tau$ による倍数を取り除いた商で考える。正の重みの成分を何回続けて切り出せるかで、さらに次数を分ける。これを余根基フィルトレーション（coradical filtration）と呼ぶ。以下では「$r$ 回の切り出し」と書き、$\tau$ を残す場合はそのつど断る。
+
+\sect{両側の値を引き算する}
+$\eta=\xi^{6-p}$、$B_n(t)=-\operatorname{Li}^{\mathfrak u}_n(t)$ とする。$0^l\eta^c0^k$ を切り、その直後の両隣を左から $x,y$ とする。外に出た場合は、端点を境界値として使う。係数は $n=l+k+1$ として
+\[
+  \boxed{(-1)^k\binom{l+k}k
+   \big(B_n(x\eta^{-c})-B_n(y\eta^{-c})\big)} .
+\]
+零文字だけの区間は 1 の冪根の対数しか与えない。したがって非零文字が $r$ 個のとき、$r$ 回切るには各回に一つずつ使う。右側の零文字をシャッフル積で移動すれば二項係数と符号が得られる。
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \j/\t in {0/x,1/0,2/0,3/{\eta^c},4/0,5/y}
+  \node[draw,minimum width=9mm,minimum height=9mm] at (1.25*\j,0) {$\t$};
+\draw[heavy] (.72,.61)--(.72,.78)--(5.53,.78)--(5.53,.61);
+\node at (3.12,1.1) {$l=2,\ k=1$};
+\draw[arr](.55,0)--(.78,0);\draw[arr](5.7,0)--(5.47,0);
+\node at (3.1,-.9) {$-3\big(B_4(x\eta^{-c})-B_4(y\eta^{-c})\big)$};
+\end{tikzpicture}
+\end{center}
+\capj{2}{切り出す区間を同じにして境界だけを替える。両隣が等しければ消える。}
+
+\src{\sref{theorem.md}{式 (3) と接ベクトルの規約}　／　\sref{chord.py}{切り出しを直接計算するコード}。$\mathfrak u$ は Tate 周期を除いた商を表す。}
+
+\bpage{5}{行列を有限差分で解く}
+
+まず図 1 の場合を証明する。重み $n$ の一文字基底を $B_n(i)$ に取り、係数を 2 で還元する。始点 $-1$ と内部の極 $1$ の寄与は消える。重み 1 の場合も $B_1(-1)=2B_1(i)$、$B_1(1)=0$ である。残るのは、左から終点 $i$ に触れる削除だけである。
+
+\sect{指数の列が差分の列に変わる}
+入力を $0^{a_1}1\cdots0^{a_r}1$、取り出した重みを $b_j+1$ とする。双方とも零文字の総数は $w-r$。係数行列は法 2 で
+\[
+ M_{\boldsymbol b,\boldsymbol a}
+ =[x^{\boldsymbol a}]\prod_{j=1}^r(x_j-x_{j+1})^{b_j},
+ \qquad x_{r+1}=0 .
+\]
+最初の削除では左の零文字 $a_1$ 個を全部使い、次の列のうち $b_1-a_1$ 個を使う。これが最初の二項展開になる。以下同様である。
+
+\[
+ \begin{pmatrix}y_1\\y_2\\y_3\end{pmatrix}
+ =\begin{pmatrix}1&-1&0\\0&1&-1\\0&0&1\end{pmatrix}
+ \begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix},
+ \quad
+ \begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}
+ =\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}
+ \begin{pmatrix}y_1\\y_2\\y_3\end{pmatrix}.
+\]
+逆変換は $x_j\mapsto x_j+\cdots+x_r$。どの斉次次数でも行列式は 1 である。最後に $I(0)=-\tau/4$ を掛け、シャッフル積を展開すれば欠けた Tate 方向も埋まる。
+
+\src{\sref{theorem.md}{全重みの証明}　／　\sref{chord.txt}{各重みの階数}。この計算が成立する理由は、最後の境界を $x_{r+1}=0$ と固定するためである。}
+
+\bpage{6}{色のある場合も同じ差分になる}
+
+$q$ 個の非零極を色 $c$ で表す。法 $p$ の色の空間を
+\[
+  \mathcal R=\mathbb F_p[X]/(X^q-1)=\mathbb F_p[Z]/(Z^q),
+  \qquad Z=X-1,\quad c\longleftrightarrow X^c
+\]
+と置く。テンソル積には $Z$ の総次数を使う。次数を一つでも上げる写像は、対応する次数の対角部分には残らない。
+
+\sect{内部の境界}
+分配則により重み 2 以上の内部項は法 $p$ で零である。重み 1 では、隣り合う同色の境界から来る二項が反対符号で消える。そこで片側の写像の色 0 の値を、他の全ての色の和の負に直せる。$t_l=q-q/p^l$ とおけば
+\[
+ Z^{t_l}=\sum_{j=0}^{p^l-1}X^{jq/p^l}.
+\]
+分配則でこの和の平行移動を計算すると $Z^{t_{l+1}}$ の倍数になる。最上部 $Z^{q-1}$ は先ほどの補正で零になる。
+
+\sect{外の境界}
+2 の場合は始点の側でも同じ部分群和が使える。3 の場合は、色のアフィン置換と符号を除いて
+\[
+                    f(X)\ \longmapsto\ X f(X^{-2})-f(X).
+\]
+$Z^j$ への係数は $(-2)^j-1\equiv0\pmod3$ である。以上から、各次数に同じ色を保って残るのは終点側だけであり、前頁の差分が再び得られる。
+
+\src{\sref{theorem.md}{内部項の補正と部分群和の証明}　／　\sref{flags.txt}{各次数を直接調べた結果}。3 の場合に片側の補正を省くと、個々の境界で次数が上がるとは限らない。}
+
+\bpage{7}{二進展開の最初の 1 を決める}
+
+通常の多重ゼータ値のうち、重み $w$、深さ $r$ 以下の有理線形結合を取る。$\tau$ を除き、$r$ 回の切り出しで得たテンソルを $v$、同じ成分を図 1 の経路の基底で展開した係数を $u$ とする。ベクトルの付値は成分の付値の最小値とし、零には $+\infty$ を与える。
+
+\sect{二進精度の移行公式}
+奇数 $j\ge3$ で
+\[
+ \zeta\ui(j)=\frac{2^{2j-1}}{2^{j-1}-1}B_j(i).
+\]
+分母は奇数である。$r$ 個の重みの和は $w$ だから、全ての積が同じ $2$ のべきだけ左へ動く。前節の行列は 2 で可逆なので
+\[
+                  \boxed{\nu_2(u)=2w-r+\nu_2(v)} .
+\]
+
+\sect{一度だけ 5 を置く例}
+$A,B$ を重み 3 と 5 の切り出し、$n=r-1$ とする。実際にどの順に取り出したかを文字で記す。$r\ge2$ で
+\[
+\begin{aligned}
+ v\big(\zeta\mt(\{3\}^n,5)\big)
+      &=6\sum_{j=0}^n A^jBA^{n-j}-5A^nB,\\
+ v\big(\zeta\mt(5,\{3\}^n)\big)&=-5BA^n.
+\end{aligned}
+\]
+いずれも $w=3r+2$ で、$u$ の最初の 1 は $5r+4$ 桁目（最下位を 0 とする）。$r\ge3$ では、その桁で 1 になる座標の集合は交わらない。和にまとめる前に、順序を区別できる。
+
+\src{\sref{valuation.md}{付値、最下位の桁の位置とその個数}　／　\sref{valuation.txt}{検算}。複素数そのものに二進付値を付ける操作は行わない。}
+
+
+\bpage{8}{何通りの順序を整数で識別できるか}
+
+$a,b\ge3$ を異なる奇数、$n=r-1\ge1$、$w=na+b$ とする。重み $w$、深さ $r$ の収束する全ての多重ゼータ値を入力とし、次の $r$ 座標だけを読む。
+\[
+         a^j b a^{n-j},\qquad j=0,\ldots,n .
+\]
+指数は反復回数である。切り出す文字は通常の奇数ゼータ値で規格化した。入力の整数線形結合が与える像を $\Lambda$ とする。
+
+\sect{全深さのスミス標準形}
+$d=a-1,\ e=b-1$ とし、ある整数 $0\le s<u<v$ について
+\[
+ \{d,e\}=\{p^u-p^s,p^v-p^s\}
+\]
+となる素数 $p$ を一度ずつ掛けた数を $g$ とする。候補がなければ $g=1$。すると
+\[
+ \boxed{\Lambda=\{v\in\Z^r:v_0\equiv\cdots\equiv v_n\bmod g\}} .
+\]
+すなわちスミス標準形は $(1,g,\ldots,g)$ である。深くなると区別すべき差は増えるが、各差で失うのは該当素数の一桁だけである。
+
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+$a$ & $b$ & $g$ & 事情\\
+\midrule
+3 & 5 & 1 & 全ての座標を整数で分離できる\\
+3 & 7 & 2 & $2=4-2,\ 6=8-2$\\
+3 & 9 & 3 & $2=3-1,\ 8=9-1$\\
+41 & 1681 & 41 & $40=41-1,\ 1680=41^2-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\src{\sref{smith.md}{整数格子の定理}　／　\sref{smith.txt}{スミス標準形の計算}。ここでの 41 は、従来の深さ 3 の行列の跡 $41/8$ と発生の条件が違う。}
+
+\bpage{9}{二変数で全深さを証明する}
+
+切り出し作用の転置を $T_k$ とする。$F_{\widehat i}$ は変数列から第 $i$ 成分を消して $F$ に代入する操作である。変数の数を $l$ から $l+1$ に増やすと
+\[
+ T_k F=\sum_{i=1}^l(x_i-x_{i+1})^k
+    (F_{\widehat i}-F_{\widehat{i+1}})+x_{l+1}^kF_{\widehat{l+1}} .
+\]
+各列は $Q_j=T_d^jT_e T_d^{n-j}1$ の係数である。
+\[
+ \begin{aligned}
+ H(x,y)=[T_d,T_e]1={}&(x-y)^d(y^e-x^e)\\
+                &-(x-y)^e(y^d-x^d)+y^dx^e-y^ex^d .
+ \end{aligned}
+\]
+互いに離れた削除は交換する。重なる二つは平行移動した $H$ を係数に持つ。よって $H$ の全係数の最大公約数は全ての隣接差を割る。
+
+\sect{逆向きの包含}
+$x_1=\cdots=x_n=x,\ x_{n+1}=y$ とし、$Q_j$ をこの二変数に制限したものを $q_j$ と書く。最後の一組以外の差が消え
+\[
+ \boxed{q_{j+1}-q_j=(x-y)^{jd}x^{(n-1-j)d}H(x,y)} .
+\]
+この制限は最後の指数を固定した行和に対応する。正則化した先頭の 1 はシャッフル積で整数係数のまま除ける。
+
+$H$ の内容を $g$ として $x=1$ と置く。隣接差を $g$ で割ると、任意の素数を法として非零な共通多項式に $(1-y)^{jd}$ を掛けた形になる。これらは一次独立で、$y=1$ における値が 1 の $q_0$ も加えられる。従って整数上でもこれ以上失う因子はない。
+
+\src{\sref{smith.md}{第 2・3 節。切り出し、交換子、正則化した行和の証明}。内容とは整数多項式の全係数の最大公約数を指す。}
+
+\bpage{10}{楕円曲線の比較で使った比が戻ってくる}
+
+$d<e$ とする。一般の奇数生成元対で深さ 3 を調べたときの
+\[
+                         R(z)=\frac{z^e-1}{z^d-1}
+\]
+を用いる。以前は実数上で $\Delta^2R(1)$ を取った。今回は $H(-z,1)$ を因数ごとに比較すると
+\[
+          p\mid g\quad\Longleftrightarrow\quad
+          R(z+1)=R(z)\quad\text{in }\mathbb F_p(z).
+\]
+有限体の点ごとの一致よりも強い、有理関数の恒等式である。
+
+\sect{条件が必要な理由}
+$R-1=z^d(z^{e-d}-1)/(z^d-1)$ の $0$ と $1$ での零点の位数を比べると
+\[
+              d=p^{\nu_p(e-d)}-p^{\nu_p(d)} .
+\]
+$s=\nu_p(d)$ とし、共通の $p^s$ 乗を外して分母分子に $z$ を掛ける。分母は $z^{p^{u-s}}-z$ となり平行移動で不変である。同じことが分子にも必要で、$e/p^s+1$ は $p$ のべきになる。逆も成立する。
+
+\sect{二桁目は失わない}
+$k=p^{u-1}$ とする。符号を除くと $H(-z,1)$ の $z^k$ の係数は $\binom ek-\binom dk$ である。Vandermonde の和に展開すると、$\binom{e-d}k$ だけが付値 1 で、残りはすべて付値 2 以上になる。実際、$1\le j\le k$ に対し
+\[
+           \nu_p\binom{e-d}j=u-\nu_p(j) .
+\]
+よってこの係数だけで二桁目の回復が保証される。
+
+\src{\linkto{rectangleperiods/elliptic/README.md}{深さ 3 の鋭い不等式}　／　\sref{smith.md}{第 4 節。有限体上の証明}。$R$ は以前の三次式 $(x-1)(x-3)(x-4)$ とは別に定義した関数である。}
+
+\bpage{11}{元の等重みの値は、どこで相殺するか}
+
+$a=3,\ b=5$ に戻る。全ての収束語を許すと $g=1$ だが、奇数指数だけで $5$ の場所を替えた $r$ 個の語では、法 5 の階数は 1 になる。深さ 3 で列を入力、行を切り出し順とすると
+\[
+\begin{array}{c|rrr}
+ & (5,3,3)&(3,5,3)&(3,3,5)\\ \hline
+ 533 &-5&0&6\\
+ 353 &0&-5&6\\
+ 335 &0&0&1
+\end{array}
+\]
+となる。$n=r-1$ とし、隣接する $(3,5)$ を $(2,6)$ に替えた語を一つずつ加えれば、最少の $n$ 列の追加で整数逆変換が作れる。
+
+\sect{単一の反復括弧は一行しか読まない}
+\[
+ \Lambda_n(v)=\sum_{j=0}^{n}(-1)^{n-j}\binom nj v_j .
+\]
+上の表の左列では $-5$ となる。元のスピン係数 $S_{4r+2,r}$ の重み $3r+2$ 成分から取ったベクトルを $v^{\rm spin}$ とすると
+\[
+ \boxed{\Lambda_{r-1}(v^{\rm spin})
+       =\frac{32r(2r+1)r!}{(r+1)(2r)!}\,L_r} .
+\]
+$r=2$ で $-320$、$r=3$ で $12096/5$ である。先頭が 5 の語の評価で割ると $-64$ と $-12096/25$ を得る。
+
+整数で任意の順序を読み出せても、$\Lambda_n$ 自体には定数ベクトルを消す核がある。この差が、固定した $L_r$ の非消滅が残る理由である。
+
+\src{\sref{valuation.md}{追加列の明示と逆変換、式 (16)}　／　\linkto{pathlength/transfer.md}{スピン係数の射影}。比は指定された射影での係数を表す。}
+
+
+\bpage{12}{順序積の対数とベルヌーイ多項式}
+
+$X,Y$ は交換しない変数とし、$j$ の大きい方を左に置く。
+\[
+ C_r=[X^{r-1}Y]\log\prod_{j=\infty,\ldots,1}
+                \exp\left(\frac{X}{j^a}+\frac{Y}{j^b}\right).
+\]
+指定のモチーフ版で、$r$ 回の切り出しの後の全座標の最小公分母を求める。$n=r-1,\ d=a-1,\ e=b-1$ と置く。ここでは切り出しの重みから 1 を引いた値を文字に書き、$d$ の文字を $A$ とする。
+
+\sect{反復文字を初めに読めない形にする}
+$H_v$ を $\zeta\mt(\{a\}^j,v+1)$ の最高次テンソルを $x^j$ に置いた級数とする。$v$ は $d$ と異なる正の偶数である。
+\[
+ E(c)=\sum_{j\ge0} c^j A^j x^j,\qquad
+ t_v=1-\binom dv,\qquad T_v=E(-t_v)\mathbin{\amalg}H_v .
+\]
+$\amalg$ はシャッフル積。先頭の $A$ を消す演算 $D_A$ はこの積の微分であり、$D_A H_v=xt_vH_v$ だから $D_A T_v=0$ となる。
+
+対数の定義を連続ブロックに展開すると、同じ添字を使う項は深さが一つ以上落ちる。残る部分は、ベルヌーイ多項式を $\mathsf B_l$ と書いて
+\[
+       v(C_r)=[x^n]\left[
+            \left(\sum_{l\ge0}\mathsf B_l(t_e)A^lx^l\right)
+                  \mathbin{\amalg} T_e \right].
+\]
+この変形により、最初の $A$ が何個続くかで相殺を判定できる。
+
+\src{\sref{valuation.md}{対数の展開}　／　\sref{denominator.md}{正規化の証明}。$\mathsf B_1(0)=-1/2$ とする。}
+
+\bpage{13}{加算した後の付値を最小値で求める}
+
+$\mu_v(j)=\nu_p([x^j]T_v)$ とする。このとき全ての素数について
+\[
+ \boxed{\nu_p(v(C_r))=
+   \min_{0\le l\le n}
+    \big(\nu_p(\mathsf B_l(t_e))+\mu_e(n-l)\big)}.
+\]
+通常の付値の三角不等式は下界しか与えない。ここで等号にできる理由を示す。
+
+\sect{同点になったら最も長いものを取る}
+右辺を最小にする $l$ のうち最大のものを $l_*$ とする。その最小のべきで全体を割って法 $p$ で見る。$T_e$ の語は $A$ で始まらない。したがって $A$ が $l_*$ 個続いてから別の文字が現れる語を読むと、その寄与を生むのは $l_*$ の項だけである。しかも $A$ を全て前に置くシャッフルは一通りなので、選んだ非零係数が残る。
+
+\sect{2 では二文字の情報だけでよい}
+\[
+  D(a,b)=\gcd_{\substack{\min(d,e)<k<d+e\\k\ \mathrm{even}}}
+                    \left(\binom kd-\binom ke\right).
+\]
+$\mu_e(1)=\nu_2(D(a,b))=\delta$ である。最初の文字の除去を一度行うと、$j>0$ ならば $\mu_e(j)\ge\delta$ と分かる。奇数 $n>1$ では $l=n-1$ が下界に達する。$l=n$ は奇数次のベルヌーイ数が消えるのでこの下界を下回らない。
+\[
+    \nu_2(v(C_r))=\begin{cases}
+       -1& r=2\text{ または }r\text{ は奇数},\\
+       \delta-1& r\text{ は偶数},\ r\ge4 .
+    \end{cases}
+\]
+
+\src{\sref{denominator.md}{式 (4)〜(7)。全素数での再帰と等号の証明}。このテンソルの全成分を足したスカラーに対して同じ等号を主張するものではない。}
+
+\bpage{14}{二文字の共通因子を全重みで分類する}
+
+$x=\min(a,b),\ y=\max(a,b)$ とする。次が $D(a,b)$ に素数 $p$ が含まれる全ての場合である。$3\le x<y$ を課し、同じ素数を二度掛けない。
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+素数 & $(x,y)$ & 条件\\
+\midrule
+2 & $(2^h-1-2^i,\ 2^h-1)$ & $1\le i<h$\\
+奇素数 & $(p^s,\ 3p^s)$ & $s\ge1$\\
+奇素数 & $(p^h-p^i-p^j,\ p^h)$ & $0\le i\le j<h$\\
+5 & $(5^h-4\cdot5^i,\ 5^h-2\cdot5^i)$ & $0\le i<h$\\
+\bottomrule
+\end{tabular}
+\end{center}
+さらに、いずれの素数の二乗も $D(a,b)$ を割らない。$(3,5)$ では $D=5$、$(5,7)$ では $D=14$ である。全ての多重ゼータ値を入力としたスミス標準形の $g$ と異なる点に注意する。
+
+\sect{なぜ 5 だけにもう一つの系列があるか}
+奇素数では、次の関数の $0<k<y-1$ の偶数次係数だけを調べればよい。
+\[
+      (1-z)^{-x}-z^{y-x}(1-z)^{-y}.
+\]
+$x=Ac,\ A=p^{\nu_p(x)}$ とする。$c\equiv1\pmod p$、$p\ge5$、$c>1$ の場合、最初に消すべき偶数次は $2A$ だから $y-x=2A$ である。次の $4A$ 次で
+\[
+            \binom{c+3}4-\binom{c+3}2\equiv-5\pmod p .
+\]
+従って 5 だけが残る。さらに $x+4A$ を 5 で割れるだけ割り、次の偶数次を比較すると表の最終行になる。最初の例は $(21,23)$ である。
+
+\src{\sref{digits.md}{全場合、逆向き、二乗の排除の証明}　／　\sref{denominator.txt}{最大重み 515 の 32,896 組を整数で照合}。}
+
+\bpage{15}{有向グラフで分母の素数を読む}
+
+$d$ を除く $\max(d,e)$ 以下の正の偶数を頂点とし、法 $p$ で計算する。
+\begin{enumerate}
+ \item $\binom{\max(v,d)}{\min(v,d)}\ne1$ ならば頂点 $v$ に印を付ける。
+ \item $2\le k<d+v$ の偶数で $k\ne d,v$ かつ
+ $\binom kd\ne\binom kv$ ごとに $v\to u=d+v-k$ を引く。
+ \item $t_v\ne t_u$ の辺は出発点にも印を付ける。
+\end{enumerate}
+$e$ から印か閉路に届けば $h_p=\infty$ とする。そうでなければ $e$ からの最長路の辺数を $h_p$ とする。これは $T_e$ で係数が法 $p$ で生き残る最大次数である。奇素数が分母に現れる条件は
+\[
+        \boxed{r\ge p,\qquad (r-1)\bmod(p-1)\le h_p } .
+\]
+実際、ベルヌーイ数に $p$ が現れる正の次数は $p-1$ の倍数で、前頁までに証明した最小値の規則が使える。
+
+\begin{center}
+\begin{tikzpicture}[x=1.13cm]
+\foreach \i/\t in {0/45,1/35,2/25,3/15}{
+  \node[circle,draw,inner sep=3.5pt] (v\i) at (2*\i,0) {$\t$};
+}
+\draw[arr](v0)--(v1);\draw[arr](v1)--(v2);\draw[arr](v2)--(v3);
+\draw[arr](v0) to[bend left=26](v2);
+\draw[arr](v1) to[bend right=26](v3);
+\draw[arr](v0) to[bend left=33](v3);
+\end{tikzpicture}
+\end{center}
+\capj{3}{図の頂点は重みで表示する。$a=5,\ b=45$、法 5 のとき $45\to35\to25\to15$ が最長で、途中を飛ばせる。}
+
+\src{\sref{denominator.md}{先頭の一文字から有向辺を導く証明}　／　\sref{digits.md}{グラフを構成せずに高さを求める公式}。}
+
+\bpage{16}{41 が現れる深さと消える深さ}
+
+$p$ が奇素数、$a=p^s$ のときは、$s_p$ を $p$ 進の数字和として
+\[
+ h_p=
+ \begin{cases}
+ (s_p(a-1)-s_p(b-1))/2-1& b<a,\\
+ (b/a-3)/2& b>a,\ a\mid b,\\
+ \infty& b>a,\ a\nmid b .
+ \end{cases}
+\]
+$b<a$ のとき、有向辺は $b-1$ の各桁を減らさず増やす操作になる。偶数頂点のため数字和を最小でも 2 増やし、上端 $a-1$ を使わずに止める。$b>a$ で $a\mid b$ の場合には、より小さい奇数倍のうち $a$ より大きいもの全てに進める。
+
+\sect{二つの 41 を比較する}
+$(a,b)=(41,1681)$ ではスミス標準形の $g=41$。全ての深さで隣り合う座標の差が 41 の倍数である。一方、順序積の対数では $h_{41}=19$ だから、分母に 41 が入る深さは
+\[
+             r=41,\ldots,60,\quad81,\ldots,100,\quad\ldots
+\]
+となる。$r$ の大きさだけで一様には決まらない。
+
+\begin{center}
+\begin{tikzpicture}[x=.104cm]
+\draw[heavy] (0,0) rectangle (120,.6);
+\foreach \x in {40,80} {\fill[black!75](\x,0) rectangle (\x+20,.6);}
+\foreach \x/\t in {0/1,40/41,60/61,80/81,100/101,120/121}
+ {\draw(\x,0)--(\x,-.13) node[below] {$\t$};}
+\end{tikzpicture}
+\end{center}
+\capj{4}{黒の区間に対応する深さで、最高次テンソルの少なくとも一つの成分の分母に 41 が入る。}
+
+\src{\sref{digits.md}{全素数の分類}。2 では $a+1$ が 2 のべきかを調べる。奇素数で外側の重みがその素数のべきでないとき、有限の正の高さは 5 の特別な系列の 1 だけである。}
+
+
+\bpage{17}{最後に残る有理数をどう決めるか}
+
+ここからは $\tau$ の方向も取り戻す。$w$ は偶数とする。
+\[
+ \begin{aligned}
+ P_{jk}&=I_{-1\to i}(0^{j-1}1\,0^{k-1}1),\\
+ H_{jk}&=\Re\left(P_{jk}/\tau^{j+k}\right).
+ \end{aligned}
+\]
+実部を取るのは $\tau$ で割った後である。$2\le s<w$ に対し一意な有理数 $f_{jk},c$ によって
+\[
+  \boxed{\frac{\zeta(s,w-s)}{\tau^w}
+           =\sum_{\substack{j,k\ge1\\j+k\le w}} f_{jk} H_{jk}+c}
+\]
+とモチーフ版で表せる。数値の等式も従う。
+
+\sect{係数 $f_{jk}$ は有理数の消去法で決まる}
+二回切り出した後に残る零文字の列 $0^l$ の値は、線分上で $(-\tau/4)^l/l!$ である。$0\to1$ では $l>0$ なら零になる。$\tau$ のべきに注意して行列を並べると、$j+k$ ごとの対角部分が先に得た可逆行列となる。
+
+\sect{なぜ未知数は有理数一つか}
+二回の切り出しが一致した後に残る一文字の成分は、重み $u$ の文字と $\tau^{w-u}$ の積である。複素共役の作用は
+\[
+             (-1)^{u-1+w-u}=-1 .
+\]
+一方で元の式は共役不変なのでこの成分も消える。よって残りは有理数倍の $\tau^w$ に限られる。これは計算した小数の見た目を使わない議論である。
+
+\src{\sref{tate.md}{Tate 方向を残した証明}　／　\sref{twocuts.py}{二回の切り出しの消去法}。一意性は数値の一次独立性を仮定した主張ではない。}
+
+\bpage{18}{ガロア作用で分母の上限を証明する}
+
+$K=\Q(i)$ 上で、全ての極と端点が $K$ 上にある穴あき射影直線を使う。端点には $K$ 上の非零接ベクトルも許す。整数留数の対数形式による経路積分の積を、総長 $w$ にそろえて整数で線形結合する。それがモチーフ版で $c\tau^w,\ c\in\Q$ ならば
+\[
+ \boxed{D_wc\in\Z,\qquad
+ D_w=2^{2w+\nu_2(w!)}
+       \prod_{\substack{3\le p\le w+1\\p\,\text{prime}}}
+             p^{r_p+\nu_p(r_p!)},\quad r_p=\fl{\frac w{p-1}}.}
+\]
+前の二文字の整数 $D(a,b)$ とは別の量である。
+
+\sect{証明の仕組み}
+経路を一つ選んで、基点付き閉路の群環の増大イデアルを $I$ とする。$I^{w+1}$ 以上を捨て、係数を $\Z_p$ に取る。ガロア元 $\sigma$ の円分指標を $u$ とすれば $I^j/I^{j+1}$ に $u^j$ として作用する。各極の小円は共役を除いて $u$ 乗に移るためである。よって
+\[
+             \prod_{j=0}^{w-1}(\sigma-u^j)
+\]
+は経路を $I^w$ に移す。各因子で一段ずつ上がる。最後には $w$ 個の閉路差に各文字を一つずつ配るしかなく、巻き数の積が残る。従って
+$c\prod_{j=0}^{w-1}(u^w-u^j)\in\Z_p$ である。
+
+奇素数では法 $p^2$ の原始根、2 では $u=5$ と選ぶ。各因子の付値を合計すれば上式が得られる。
+
+\src{\sref{tate.md}{積分格子と比較同型を含む証明}　／　\href{https://arxiv.org/abs/math/0302267}{Deligne--Goncharov}　／　\href{https://arxiv.org/abs/1002.2331}{Alekseev ほかの有理結合子の分母評価}。}
+
+\bpage{19}{二重ゼータ値 1 個を最後まで復元する}
+
+$\zeta(5,3)/\tau^8$ に対して $f_{jk}\ne0$ となるのは次の 14 語である。
+\begin{center}\small
+\begin{tabular}{crcr}
+\toprule
+$(j,k)$ & $f_{jk}$ & $(j,k)$ & $f_{jk}$\\
+\midrule
+$(1,1)$ & $15069125/11895287481$ & $(1,3)$ & $-278281600/11895287481$\\
+$(2,2)$ & $-278281600/11895287481$ & $(3,1)$ & $-570581120/11895287481$\\
+$(1,5)$ & $1817600/3029103$ & $(2,4)$ & $1817600/3029103$\\
+$(3,3)$ & $383902720/360463257$ & $(4,2)$ & $719119360/360463257$\\
+$(5,1)$ & $1462323200/360463257$ & $(3,5)$ & $-655360/64449$\\
+$(4,4)$ & $-655360/21483$ & $(5,3)$ & $-11386880/156519$\\
+$(6,2)$ & $-5324800/33201$ & $(7,1)$ & $-120012800/365211$\\
+\bottomrule
+\end{tabular}
+\end{center}
+係数の最小公分母を実部のために 2 倍すると $23790574962$ になる。さらに $D_8=356725555200$ を掛け
+\[
+           L=8486706061846668902400
+\]
+とする。前頁より $Lc$ は整数である。定義の和と経路の積分をそれぞれ独立に区間評価すると、この整数は一つに定まる。
+\[
+ \begin{aligned}
+        Lc&=-42956534054117376,\\
+        c&=\boxed{-\frac{2522230657}{498304406476800}} .
+ \end{aligned}
+\]
+両辺に $\tau^8$ を掛ければ、線分上で $\tau=-4I(0)$ であることから、全ての項を長さ 8 の積分に直せる。これで、重み 8 の商空間に射影すると消えてしまう定数項まで求まった。
+\[
+                  \zeta(5,3)=0.03770767298484754401130478\ldots
+\]
+
+\src{\sref{tate.py}{区間演算}　／　\sref{tate.txt}{30 個の二重ゼータ値の記録}。図 1 の経路、語の順序、規格化を固定したときの有理数である。}
+
+
+\bpage{20}{分母の上限は全ての素数で最適である}
+
+$D_w$ を、第 18 節の全ての整数係数入力で実現する有理数 $c$ の最小公分母と比較する。重み $w$ を固定すると、実現できる $c$ は
+\[
+                         D_w^{-1}\Z
+\]
+にちょうど一致する。分母を割るだけでなく、素数ごとに下限を構成できる。
+
+\sect{2 と奇素数では作り方が異なる}
+2 の場合は初めの線分の零文字のみの語で足りる。
+\[
+ I(0^w)=\frac{(-\tau/4)^w}{w!}.
+\]
+奇素数 $p\le w+1$ では $k=p-1,\ r=\fl{w/k}$ とし
+\[
+             \frac{\zeta(k)^r}{r!}\,\tau^{w-kr}
+\]
+を取る。同じ語を $r$ 回シャッフルすると、どの配置にも $r!$ 通りの番号付けがある。従って $r!$ で割っても整数係数のままである。
+\[
+            \zeta(k)/\tau^k=-\mathsf B_k/(2k!)
+\]
+と von Staudt--Clausen の定理より、一個分の付値はちょうど $-1$。全体で $-r-\nu_p(r!)$ となる。これで各素数に対応する例がそろった。整数 1 も実現できるので、整数の一次結合で $1/D_w$ に到達する。
+
+\sect{どの入力を許すか}
+この結論は第 18 節の経路を全て許す場合である。一つの線分と二形式に限定すれば、基底性から、純粋に $\tau^w$ の倍数になる整数係数の語の和は $I(0^w)$ の整数倍に限られる。
+
+\src{\sref{optimal.md}{分母の最適性、円分体と有理数体}　／　\href{https://dlmf.nist.gov/24.10}{NIST DLMF 24.10}。以下の多重ゼータ値についても、等式の前提はモチーフ版である。}
+
+\bpage{21}{通常の多重ゼータ値では 2 の指数が下がる}
+
+$w$ を偶数とし、重み $w$ の収束する通常の多重ゼータ値の整数線形結合が $c\tau^w$ になる場合を考える。その $c$ の最小公分母は
+\[
+ \boxed{M_w=2^{w+\nu_2(w!)}
+   \prod_{\substack{3\le p\le w+1\\p\,\text{prime}}}
+          p^{\fl{w/(p-1)}+\nu_p(\fl{w/(p-1)}!)}} .
+\]
+たとえば重み 8 では、前の $D_8$ と比べると $2^8$ 分だけ小さい。
+\[
+      M_8=1\,393\,459\,200,\qquad D_8=356\,725\,555\,200 .
+\]
+2 の下限には $\zeta(2)^{w/2}/(w/2)!$ を使う。奇素数では前頁の余った重みを $\zeta(2)$ の積で埋める。$p=3$ なら余りはない。
+
+\sect{深さが分かればさらに絞れる}
+入力が全て深さ $d$ 以下なら
+\[
+                    \nu_2(c)\ge-\nu_2(w!)-2d .
+\]
+ガロア元の作用に対する重みごとの分解で、道の系列を作る。第 18 節の評価に加え、二つの接ベクトルの間で一文字の積分が零になることを使う。補正に現れる閉路は交換子部分群に入り、各項には少なくとも一度ずつ 0 と 1 が現れる。これで 1 の個数を追跡できる。
+
+\sect{二進桁を変える一例}
+端点 $1/2$ を許せば、二重対数の反射から
+$\operatorname{Li}_2(1/2)+\log^2(2)/2=\zeta(2)/2$。
+この式の左辺は整数係数で作れる。重み 2 ではこれだけで一桁増える。
+
+\src{\sref{optimal.md}{ガロア作用の分解と深さ別の証明}　／　\href{https://arxiv.org/abs/1002.2331}{Alekseev ほか、定理 3.4}。既存の結合子の評価と、ここで扱う周期の整数格子を区別する。}
+
+\bpage{22}{検証の範囲と残る予想}
+
+\sect{独立に照合できる計算}
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+内容 & 件数\\
+\midrule
+切り出し行列の直接計算 & 148\\
+整数多項式と内容の公式 & 1,325\\
+スミス標準形の直接計算 & 163\\
+二文字の共通因子の分類 & 32,896\\
+有向グラフと桁の公式 & 268,320\\
+対数を定義から展開したテンソル & 152\\
+全成分の最小付値の比較 & 1,976\\
+誤差保証付きの二重ゼータ値 & 30\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{誤差保証の方法}
+線分を八等分して局所級数の尾を Cauchy 評価で抑えた。独立に $0\to1$ を $1/2$ で分け、収束する和の尾を幾何級数で抑えた。両者の差に証明した分母の上限を掛けた後、区間の半径が $1/8$ 未満で、整数を一つだけ含むことを確認した。
+
+\sect{どの問いが残るか}
+経路から順序を回復できても、物理模型が指定する一つのベクトルが差分の核を避けるとは限らない。$\operatorname{ad}_{\sigma_3}^{r-1}\sigma_5$ の全次数非消滅は未解決である。複素数としての最短経路の下界には、別稿で明示する外部の結果が必要である。
+
+\src{研究の原案・主導、順序・境界条件・二進桁を併せて調べる着想は柴原勇太。AI がこの証明案、検算と執筆を担当した。外部の成果と区別した出典は \sref{README.md}{研究ノートの索引} に記載する。未査読・Lean 未形式化。}
+\end{document}

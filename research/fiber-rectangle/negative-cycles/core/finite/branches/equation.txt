@@ -1,0 +1,10 @@
+p=41   degrees in position and time: 247 353
+terms 23261 primitive in position, even combined parity
+sha256 (248 x 354 bytes, row-major, position first) 5dc2349518f93890fd68581c297f706e16d6b70d90a7b810d49d64e09c1f8753
+u 3 [1, 36, 210]
+u 5 [2, 3, 55, 187]
+common proper degrees: none. admissible proper block sizes: none
+equation in x and u*rho: degrees 141 353
+x 4 [11, 29, 40, 123, 150]
+x 38 [1, 352]
+cycle tests: one transposition, one 11-cycle, both polarities

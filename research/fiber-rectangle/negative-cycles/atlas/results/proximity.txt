@@ -1,0 +1,73 @@
+n 8 groups 9 classes 19 pairs 11
+  star 2 separate 1 gadget 0 pairs 4
+  star 3 separate 1 gadget 0 pairs 2
+  star 7 separate 0 gadget 0 pairs 1
+  star 7 separate 1 gadget 0 pairs 4
+classes d-1 0 d-2 17 d-more 2 gadget 0 star 0 8 4 0 0 0 7
+pairs d-1 0 d-2 10 d-more 1 gadget 0 star 0 4 2 0 0 0 5
+n 9 groups 22 classes 44 pairs 22
+  star 2 separate 0 gadget 0 pairs 6
+  star 2 separate 1 gadget 0 pairs 9
+  star 4 separate 1 gadget 0 pairs 1
+  star 7 separate 0 gadget 0 pairs 2
+  star 7 separate 1 gadget 0 pairs 4
+classes d-1 0 d-2 40 d-more 4 gadget 0 star 0 30 0 2 0 0 12
+pairs d-1 0 d-2 20 d-more 2 gadget 0 star 0 15 0 1 0 0 6
+n 10 groups 480 classes 1007 pairs 599
+  star 1 separate 0 gadget 0 pairs 57
+  star 1 separate 0 gadget 1 pairs 36
+  star 1 separate 1 gadget 0 pairs 28
+  star 1 separate 1 gadget 1 pairs 4
+  star 2 separate 0 gadget 0 pairs 63
+  star 2 separate 1 gadget 0 pairs 61
+  star 3 separate 0 gadget 0 pairs 10
+  star 3 separate 1 gadget 0 pairs 12
+  star 4 separate 0 gadget 0 pairs 26
+  star 4 separate 1 gadget 0 pairs 16
+  star 7 separate 0 gadget 0 pairs 183
+  star 7 separate 1 gadget 0 pairs 103
+classes d-1 239 d-2 444 d-more 324 gadget 80 star 239 226 44 75 0 0 423
+pairs d-1 125 d-2 255 d-more 219 gadget 40 star 125 124 22 42 0 0 286
+n 11 groups 2564 classes 5150 pairs 2608
+  star 2 separate 0 gadget 0 pairs 540
+  star 2 separate 0 gadget 1 pairs 222
+  star 2 separate 1 gadget 0 pairs 216
+  star 2 separate 1 gadget 1 pairs 26
+  star 4 separate 0 gadget 0 pairs 196
+  star 4 separate 1 gadget 0 pairs 60
+  star 7 separate 0 gadget 0 pairs 1262
+  star 7 separate 1 gadget 0 pairs 86
+classes d-1 0 d-2 2296 d-more 2854 gadget 496 star 0 2004 0 508 0 0 2638
+pairs d-1 0 d-2 1150 d-more 1458 gadget 248 star 0 1004 0 256 0 0 1348
+n 12 groups 38370 classes 77051 pairs 39068
+  star 1 separate 0 gadget 0 pairs 4432
+  star 1 separate 0 gadget 1 pairs 620
+  star 1 separate 1 gadget 0 pairs 366
+  star 1 separate 1 gadget 1 pairs 22
+  star 2 separate 0 gadget 0 pairs 5986
+  star 2 separate 0 gadget 1 pairs 2894
+  star 2 separate 1 gadget 0 pairs 540
+  star 2 separate 1 gadget 1 pairs 32
+  star 3 separate 0 gadget 0 pairs 228
+  star 3 separate 1 gadget 0 pairs 4
+  star 4 separate 0 gadget 0 pairs 430
+  star 4 separate 1 gadget 0 pairs 98
+  star 5 separate 0 gadget 0 pairs 76
+  star 5 separate 1 gadget 0 pairs 70
+  star 7 separate 0 gadget 0 pairs 21873
+  star 7 separate 1 gadget 0 pairs 1397
+classes d-1 10614 d-2 21725 d-more 44712 gadget 7004 star 10614 18660 459 1056 292 0 45970
+pairs d-1 5440 d-2 11021 d-more 22607 gadget 3568 star 5440 9452 232 528 146 0 23270
+n 13 groups 462618 classes 925796 pairs 463808
+  star 2 separate 0 gadget 0 pairs 218888
+  star 2 separate 0 gadget 1 pairs 52160
+  star 2 separate 1 gadget 0 pairs 8590
+  star 2 separate 1 gadget 1 pairs 2496
+  star 4 separate 0 gadget 0 pairs 4140
+  star 4 separate 1 gadget 0 pairs 3278
+  star 6 separate 0 gadget 0 pairs 548
+  star 6 separate 1 gadget 0 pairs 838
+  star 7 separate 0 gadget 0 pairs 168502
+  star 7 separate 1 gadget 0 pairs 4368
+classes d-1 0 d-2 579664 d-more 346132 gadget 109280 star 0 562890 0 14788 0 2708 345410
+pairs d-1 0 d-2 290618 d-more 173190 gadget 54656 star 0 282134 0 7418 0 1386 172870

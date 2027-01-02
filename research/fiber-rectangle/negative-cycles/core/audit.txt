@@ -1,0 +1,3 @@
+all five elementary path lists verified
+labelled multigraphs 440 with absorption 275 with opposite pairs 320
+16 switched signed cliques with nonempty internal negative matching verified

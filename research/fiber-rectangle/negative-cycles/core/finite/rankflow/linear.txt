@@ -1,0 +1,26 @@
+depth 2 order 1 v3 0 upper 3 lead 2
+depth 3 order 1 v3 0 upper 5 lead 4
+depth 4 order 1 v3 0 upper 5 lead -10
+depth 5 order 2 v3 1 upper 18 lead -48
+depth 6 order 2 v3 2 upper 32 lead -126
+depth 7 order 2 v3 2 upper 32 lead 288
+depth 8 order 3 v3 4 upper 57 lead 2268
+depth 9 order 3 v3 3 upper 47 lead 5400
+depth 10 order 3 v3 3 upper 47 lead -11880
+depth 11 order 4 v3 4 upper 60 lead -129600
+depth 20 order 7 v3 9 upper 129 lead 64503552960
+depth 30 order 10 v3 13 upper 188 lead -204542977986547200
+depth 40 order 13 v3 17 upper 245 lead -1411164438875161850880000
+depth 50 order 17 v3 24 upper 339 lead 450959178034275939460549877760000
+depth 60 order 20 v3 29 upper 410 lead -11888419743780492194302574744218828800000
+depth 64 order 21 v3 30 upper 425 lead -6232650219772133448750759677378985984000000
+minimum-cost interval checks through 64
+four series 2 content 0 orders [9, 1, 1, 1] sum 12 <= 12
+four series 3 content 0 orders [12, 1, 1, 2] sum 16 <= 16
+four series 4 content 0 orders [15, 2, 1, 2] sum 20 <= 20
+four series 5 content 1 orders [18, 2, 2, 2] sum 24 <= 36
+four series 6 content 1 orders [23, 3, 3, 3] sum 32 <= 52
+four series 7 content 2 orders [24, 3, 2, 3] sum 32 <= 56
+four series 8 content 3 orders [27, 5, 5, 5] sum 42 <= 84
+signed series checks through 11
+PASS

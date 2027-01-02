@@ -1,0 +1,5 @@
+29 states 43 positive vector range 8793721521635548 13850962792304600 ratio bounds OK
+37 states 42 positive vector range 8793721521635548 13850962792304600 ratio bounds OK
+38 states 42 positive vector range 7418097378042881 13850962792304600 ratio bounds OK
+39 states 42 positive vector range 8793721521635548 13850962792304600 ratio bounds OK
+43 states 42 positive vector range 8793721521635548 13850962792304600 ratio bounds OK

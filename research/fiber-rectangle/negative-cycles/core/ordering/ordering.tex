@@ -1,0 +1,915 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Tunnelling and the numerator 41}
+\newcommand{\longtitle}{From a spin crossing to the norm 41}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={From a spin crossing to the norm 41},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS AND SPIN SYSTEMS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.112}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\uu}{u_{\rm A}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\atanh}{arctanh}
+\DeclareMathOperator{\sign}{sgn}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dg}{\delta}
+\newcommand{\dd}{\Delta}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\ts}{\tau}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\bk}[1]{\langle#1\rangle}
+\newcommand{\ex}{\mathrm e}
+\newcommand{\id}{\mathbf1}
+\newcommand{\ch}{\mathcal E}
+\newcommand{\op}{\mathcal O}
+\newcommand{\herm}{\mathrm h}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\iii}{\mathrm i}
+\newcommand{\pmom}{\mathcal M}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\wh}{\widehat}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\mK}{\mathfrak k}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\logg}{\operatorname{log}}
+\newcommand{\tco}{\mathcal T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\rw}{\mathcal W}
+\newcommand{\vS}{V_{\square}}
+\newcommand{\vT}{V_{\triangle}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\HHr}{\mathcal H_r}
+\newcommand{\rR}{\mathcal R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\qh}{q_{\rm H}}
+\newcommand{\bh}{\beta_{\rm H}}
+\newcommand{\Te}{\mathcal E}
+\newcommand{\OQ}{\mathscr O}
+\newcommand{\Delt}{\Delta}
+\newcommand{\hX}{\mathsf X}
+\newcommand{\az}{\mathsf A}
+\newcommand{\Ps}{\Psi}
+\newcommand{\Jp}{\mathrm J}
+\newcommand{\Gm}{\mathrm G}
+\newcommand{\ssq}{{\square}}
+\newcommand{\str}{{\triangle}}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\avp}{\overline p}
+\newcommand{\Et}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\tg}{\mathsf T}
+\newcommand{\ttg}{\mathsf T'}
+\newcommand{\Jg}{\mathcal J}
+\newcommand{\pv}{P_{\rm m}}
+\begin{document}
+
+\chapnav{1}{01   The two physical effects}%
+\intro{For a family of two finite magnets the numerator of a weak-field displacement is $(N^2+1)/2$. At nine block spins this gives 41. At 41 block spins the numerator first becomes a square in the four-row family. We also prove a uniform lower bound on the change in the leading tunnelling coefficient for every four-row exchange.}
+
+{\sffamily\small\color{dimc}Original questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+
+\hd{1\quad Two measurements of one pair of magnets}
+At equal couplings the ground energies first differ at order $g^3$ in the transverse field. Changing the coupling ratio $\eta$ between the two groups of spins moves this difference through zero. For the 13-spin example the equality occurs at
+\[
+          \eta_0(g)=1+\frac{41}{160}g^2+O(g^3).
+\]
+The first excited levels agree at a nearby coupling. Their crossing and the ground crossing agree through degree seven. The difference at degree eight reads the tunnelling amplitude.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\foreach \x/\l/\r in {0/9/4,4.5/41/20,9/841/420}{
+\node[fill=pale,draw=jade,rounded corners=3pt,minimum width=31mm,minimum height=12mm] (v\r) at (\x,0) {\large $N=\l$};
+}
+\draw[thick,->,jade] (v4) -- (v20) node[midway,above] {$41$};
+\draw[thick,->,jade] (v20) -- (v420) node[midway,above] {$29^2$};
+\node[text=dimc] at (4.5,-1.05) {Use the reduced numerator as the next block size.};
+\end{tikzpicture}
+\end{center}
+
+Shibahara asked about $L_3=1728$, the two adjacent elliptic curves, the moment cubic and the exceptional Fourier index at 41. Here we return to the original signed Ising model. The spin computation produces a Gaussian norm. A second, trace-one condition produces discriminant $-163$.
+
+\hd{Reading guide}
+\begin{tabular}{@{}ll@{}}
+\chapgo{2}{2--7\quad Crossing the two levels}&\chapgo{8}{8--12\quad The arithmetic of the shift}\\
+\chapgo{13}{13--17\quad Tunnelling at finite size}&\chapgo{18}{18--24\quad The large-size proof}\\
+\chapgo{25}{25--29\quad Finite certification}&\chapgo{30}{30--32\quad Examples and checks}
+\end{tabular}
+\newpage\chapnav{2}{02   Comparing two spectra}%
+\hd{2\quad A pair of sign tables}
+
+Let $h=2a\ge2$ and let $N>2h$ be odd. Consider two $h\times N$ sign tables $\tg,\ttg$ with each row sum $-1$. On deleting any one row the two multisets of columns agree. Write $\Delta$ for the value on $\tg$ less that on $\ttg$. Interchange the names if necessary to have
+\[
+ \delta=\Delta\sum_{j=1}^N\prod_{i=1}^h T_{ij}>0 .
+\]
+In a formula for one table $T$ denotes its entries. At a column $z\in\{\pm1\}^h$ the multiplicity difference is
+\[
+ \Delta n(z)=k\prod_i z_i,\qquad k=2^{-h}\delta\in\zz_{>0}.
+\]
+Indeed, summing the difference over either sign of any one entry gives zero. Changing one sign reverses the difference, which proves the formula. Equivalently this is character orthogonality on the sign cube. There are $k$ copies of every positive-product column on one side versus $k$ copies of every negative-product column on the other, plus identical columns.
+
+\hd{The two-clique Hamiltonian}
+The $h$ active vertices form a negative clique, the $N$ block vertices a positive one. Use cross signs $T_{ij}$, Pauli matrices $Z,X$ and energy unit $J>0$. Write
+\[
+ K=H/J=\sum_{i<l}Z_iZ_l-\sum_{j<m}Z_jZ_m
+             -\eta\sum_{i,j}T_{ij}Z_i Z_j-g\sum_v X_v .
+\]
+The first two sums are within their respective groups. The dimensionless transverse field is $g>0$. Fix
+\[
+   1<b<\min\{3,\lceil N/2\rceil/h\},\qquad 0<\eta\le b .
+\]
+Write $e_0,e_1$ for the lowest two energies of $K$, $C=(e_0+e_1)/2$ and $\Omega=e_1-e_0$. All limits in $g$ keep both table sizes fixed. The number of vertices is $h+N$.
+\pg{3\quad The crossing theorem}
+
+For an active spin vector $s$, set $q_j=\sum_i s_i T_{ij}$ and $\ell=N-1$. Define $\avp_r(T)$ as the uniform average over the vectors with $r$ plus signs of $\sum_j(2(\ell+q_j))^{-1}$. Put
+\[
+ \lambda=\sqrt{a(a+1)},\quad
+ c_\eta=\frac{(-1)^a h!\,\delta\,\eta^h}
+               {2\prod_{j=0}^h(\ell+\eta(2j-h))},\quad c=c_1,
+\]
+\[
+ d(T)=\frac14+\frac{\avp_a(T)-\avp_{a-1}(T)}2,\qquad
+ \alpha=\frac{d(\tg)+d(\ttg)}2 .
+\]
+
+\begin{theorem}\label{cross}
+For every such pair and all sufficiently small $g>0$, each of $\Delta e_0,\Delta C,\Delta e_1$ has exactly one zero in $0<\eta\le b$. These zeros $\eta_0,\eta_C,\eta_1$ are simple and analytic in $g$ at zero. All three satisfy
+\[
+       \boxed{\eta_j(g)=1+\alpha g^2+O(g^3),\qquad\alpha>0.}
+\]
+At each zero the $\eta$ derivative of the corresponding difference is $cg/\lambda+O(g^2)$. Let $\gamma(T)$ denote the coefficient of $g^N$ in $\Omega$ at $\eta=1$. Then
+\[
+ \boxed{\eta_0-\eta_1=\frac{\lambda}{c}\Delta\gamma\, g^{N-1}+O(g^N).}
+\]
+The two halves of this separation, cut at $\eta_C$, have the same leading expansion with factor $1/2$.
+\end{theorem}
+
+For four active spins we prove $\Delta\gamma>0$ at every allowed size. Thus $\eta_1<\eta_C<\eta_0$ for all sufficiently small $g>0$. The order statement compares different magnets. In a single magnet the gap is strictly positive. No infinite-system phase transition is asserted.
+
+The proof uses the energy expansions of \file{../centre.tex}. We give the details needed to locate the zeros, including the regimes where $\eta$ approaches zero or one together with $g$.
+\pg{4\quad The classical layers and their return weights}
+
+At fixed active signs, a minority of $u$ block spins costs at least $2u(N-u-\eta h)>0$ relative to aligning them. For common block orientation $\rho=\pm1$ and $M=\sum_i s_i$ the energy at $g=0$ is
+\[
+                 -\binom N2+\frac{M^2-h}2+\eta\rho M.
+\]
+In orientation $+1$ the minimizing layer has $a$ plus signs for $\eta<1$ and $a-1$ for $\eta>1$. Both minimize at $\eta=1$. Global reversal exchanges the orientations. Work in either eigenspace of this reversal, identifying a configuration of the positive orientation with its normalized even or odd combination with its reverse.
+
+\hd{Eliminating excited configurations}
+Write $A=\sum_v X_v$, $P$ for the classical minimum space, $Q=I-P$, $e_*$ for its unperturbed energy, $K_0=K+gA$ and $R=Q(K_0-e_*)^{-1}Q$ on the complement. For a trial energy $z=e_*+O(g)$ the exact reduced matrix
+\[
+    PKP+PKQ(z-QKQ)^{-1}QKP
+        =e_*P-gPAP-g^2 B+O(g^3),\qquad B=PARAP
+\]
+has derivative $O(g^2)$ in $z$ when the complement is uniformly separated. Its eigenvalue must equal $z$.
+
+Two block flips returning to the layer must flip the same spin. Their contribution is diagonal with entries
+\[
+ p_T(s;\eta)=\sum_j\frac1{2(\ell+\eta q_j)},\qquad
+     \Delta p(s;\eta)=(-1)^{r-a}c_\eta
+\]
+on a minimizing layer of size $r$. Indeed substitute $z_i\mapsto s_i z_i$ in the character sum and use
+\[
+ \sum_{j=0}^h\frac{(-1)^j\binom hj}{\ell-\eta h+2\eta j}
+  =\int_0^1 t^{\ell-\eta h-1}(1-t^{2\eta})^h\,dt
+  =\frac{h!(2\eta)^h}{\prod_{j=0}^h(\ell+\eta(2j-h))}.
+\]
+All terms involving only active flips are common to the two tables.
+\pg{5\quad Excluding zeros away from the two-layer window}
+
+On a compact $\eta$ interval avoiding 1, including the endpoint 0 if needed, $PAP=0$. In one orientation, $B$ is a diagonal matrix plus a positive multiple of the adjacency on $r$-subsets joined by one exchange, plus a scalar. This graph is connected, or has a single vertex. Thus its largest eigenvalue is simple. The even and odd sectors each have one low branch, separated from higher branches on the $g^2$ scale. In both sectors, uniformly on these intervals,
+\[
+ \Delta e=
+ \begin{cases}
+   -c_\eta g^2+O(g^3),&0\le\eta<1,\\
+   \phantom{-}c_\eta g^2+O(g^3),&1<\eta\le b .
+ \end{cases}
+\]
+Analyticity follows by setting $z=e_*+g^2 y$ and applying the implicit function theorem at a simple eigenvalue after division by $g^2$.
+
+\hd{The endpoint $\eta=0$}
+For each fixed small $g>0$, the Taylor coefficient of order $m$ in $\eta$ in either simple sector is a homogeneous polynomial of degree $m$ in $T$, invariant under column permutations. This follows by expanding the simple eigenvalue about the decoupled system in the individual cross couplings. Each monomial with $m<h$ omits at least one row. Its column orbit sum agrees by the projected-multiset hypothesis. Thus the remainder above is $O(\eta^h g^3)$ near zero by joint analyticity. There are no extra positive roots there.
+
+\hd{When $|\eta-1|\gg g$ tends to zero}
+Use the cheaper layer alone. The complement has distance $2|\eta-1|$ to the next layer. For rigor, set $v=|\eta-1|$ and $g=vt$, keeping the sign of $\eta-1$ fixed. Divide all energies relative to the cheaper layer by $v$. The other layer is now at 2 and the remaining inverse denominators are $O(v)$. The Schur complement is analytic near $(v,t)=(0,0)$. After division of the reduced shift by $t^2$, its lowest branch is simple even at $v=0$ by the exchange graph through the other layer. At $v=0$ it is independent of the table for every small $t$. Thus the difference has a factor $v$, with leading term $\pm vc$ at $t=0$. Restoring units gives $\Delta e/g^2\to\pm c$ as claimed.
+\pg{6\quad The two-layer window and its centre}
+
+Put $\eta=1-g\tau$ for bounded real $\tau$, retaining both layers in $P$. In the positive orientation the order-$g$ matrix is minus the incidence adjacency $A_0$ plus $2\tau$ on the lower layer of size $a-1$. Its lowest eigenvector is positive, simple and uniform on each layer. In normalized constant vectors the matrix is
+\[
+   \begin{pmatrix}0&-\lambda\\-\lambda&2\tau\end{pmatrix}.
+\]
+For $S=+1$ on size $a$ and $-1$ on size $a-1$, its expectation is $\tau/\sqrt{\tau^2+\lambda^2}$. At order two $\Delta B=cS$. Consequently for either sector and their mean,
+\[
+    \Delta e/g^2=-\frac{c\tau}{\sqrt{\tau^2+\lambda^2}}+O(g).
+\]
+The quotient is analytic near every fixed real $\tau$, by the same simple-branch argument with scale $g$. Its limiting zero at 0 is simple. The implicit function theorem gives a unique zero nearby. Any other roots along $g\to0$ would have a subsequence in one of the regimes on pages 5--6, all excluded. The two parity branches are the lowest two throughout by the same compactness argument. Positivity of the full ground state for $g>0$ selects the even branch.
+
+\hd{At the centre $\tau=0$}
+Let $u$ be the positive unit eigenvector of $A_0$, $v=Su$. They have eigenvalues $\lambda,-\lambda$. Both put half their mass on each layer. The row sums of the active part of $B$ are $a(a+1)/4$ and $(a-1)(a+2)/4$ through the exterior layers at cost 4. Thus
+\[
+ v^{\mathsf T}B(T)u=d(T),\qquad d(\tg)-d(\ttg)=c .
+\]
+For adjacent upper and lower vectors each term of $p_{\rm upper}-p_{\rm lower}$ is $-T_{ij}$ divided by two factors differing by 2, each at least $\ell-h$. There are $(N-1)/2$ negative terms. Averaging gives
+\[
+ d(T)\ \ge\ \frac14-\frac{N-1}{4((N-h)^2-1)}>0 .
+\]
+\pg{7\quad Locating and separating the two crossings}
+
+At $\eta=1$, $z=e_*-\lambda g+O(g^2)$. The direct third-order matrix is $\lambda PAR^2AP-PARARAP$. The change of its expectation in $u$ vanishes. For squared denominators this follows by the opposite character signs and equal probabilities of the layers. With three flips the only table-dependent order avoiding intermediate minima is block $j$, active $i$, block $j$. Its two denominators interchange on changing the sign of entry $i$ in that column. Hence its full character sum vanishes.
+
+Since $\Delta B u=cv$, the only change in the second-order mixing of $-B$ comes from the mode $v$ at distance $2\lambda$ in the first-order matrix. This gives
+\[
+ \left.\Delta e\right|_{\eta=1}
+      =-\frac{d(\tg)^2-d(\ttg)^2}{2\lambda}g^3+O(g^4)
+      =-\frac{c\alpha}{\lambda}g^3+O(g^4).
+\]
+Together with page 6 this yields $\tau=-\alpha g+O(g^2)$ and the stated derivative.
+
+\hd{Resolving the two levels}
+In the two-layer Schur complement a change of orientation needs all $N$ block flips. Thus the even and odd matrices first differ at order $g^N$. Along $\eta=1+O(g^2)$ the leading expectation uses the same $u$ and the same denominators as at $\eta=1$. The simple first-order mode changes by $O(g)$ and the spectral-parameter derivative is $O(g^2)$. Therefore $\Omega=\gamma g^N+O(g^{N+1})$ there. At $\eta_C$ one has $\Delta e_0=-\Delta\Omega/2$ and $\Delta e_1=\Delta\Omega/2$. Both derivatives are $cg/\lambda+O(g^2)$ throughout the interval between the three zeros. The mean value theorem gives Theorem~\ref{cross}. \hfill$\square$
+
+\boxline{The common displacement is a two-flip response read through the active layers. The much smaller separation of the crossings is a physical way, in this ideal model, to isolate the block tunnelling coefficient.}
+\newpage\chapnav{8}{03   The displacement as a norm}%
+\hd{8\quad One common column}
+
+Take exactly $k$ parity copies and one additional all-minus column on each side. Then $N=1+2^{h-1}k$, still subject to $N>2h$. On averaging the two tables, the parity copies give constant multiplicity $k/2$ on the entire cube. Their distribution of $s\cdot z$ is independent of $s$. Thus their contributions to the two layer means cancel in $\alpha$. The one remaining column gives $q=0$ on size $a$ and $q=2$ on size $a-1$. It follows that
+\[
+ \alpha=\frac14+\frac14\left(\frac1{N-1}-\frac1{N+1}\right)
+         =\frac{N^2+1}{4(N^2-1)}.
+\]
+In lowest terms this becomes
+\[
+ \boxed{\alpha=\frac{P(N)}{4(P(N)-1)},\qquad P(N)=\frac{N^2+1}{2}.}
+\]
+Indeed $P(N)$ is odd. In particular it is determined by the field response as $4\alpha/(4\alpha-1)$, independently of $h$ when the block size is shared.
+
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$h$& $k$ & $N$ & $P(N)$ & Reduced coefficient $\alpha$\\
+\midrule
+2 & 4 & 9 & 41 & $41/160$\\
+4 & 1 & 9 & 41 & $41/160$\\
+4 & 2 & 17 & 145 & $145/576$\\
+4 & 5 & 41 & 841 & $841/3360$\\
+6 & 1 & 33 & 545 & $545/2176$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $h=4$, $k=1$, we have $c=1/120$. Page 7 gives $\Delta e_0=-41g^3/(19200\sqrt6)+O(g^4)$ at equal coupling, as in the earlier energy calculation. Here that coefficient is used to locate the zero on the other side of $\eta=1$.
+\pg{9\quad Which quadratic fields are present?}
+
+With $d=(N-1)/2$ one has
+\[
+ P(N)=(d+1)^2+d^2=\operatorname{Norm}_{\Q(\iii)/\Q}(d+1+d\iii).
+\]
+The coordinates are coprime. Every prime factor is $1\bmod4$, since $N^2\equiv-1$ modulo each odd factor. Multiplication by this Gaussian integer on $\C/(\zz+\iii\zz)$ is a self-isogeny of degree $P(N)$. Its kernel is cyclic by the gcd of the entries of its integral matrix. At $N=9$ the multiplier is $5+4\iii$. The lattice is the square lattice with $j=1728$.
+
+\hd{Adding a trace constraint}
+An algebraic integer of trace one and norm $P(N)$ in a quadratic field generates the order of discriminant
+\[
+        D=1-4P(N)=-(2N^2+1).
+\]
+Conversely $(1+\sqrt D)/2$ has these invariants. For odd $N>2h\ge4$, the only way this \emph{order} can have class number one is $N=9$. Indeed among the thirteen class-number-one discriminants the only possible absolute values above 50 are $67$ and $163$. Of $(67-1)/2$ and $(163-1)/2$ only $81$ is a square. Thus:
+\[
+ \boxed{\text{class number one for this order}\iff N=9
+       \iff 24P(N)=j(\iii)-744 .}
+\]
+The last equality uses $j(\iii)-744=984$. At $N=9$ the trace-one element lies in $\Q(\sqrt{-163})$, whereas the spin numerator already has a Gaussian factorization without any trace condition.
+
+\boxline{These distinctions matter. The norm alone does not single out a quadratic field. Even the Gaussian generator $5+4\iii$ has trace 10, not one. The class number test uses the order generated by the prescribed element and need not hold for the maximal order of an arbitrary field.}
+\pg{10\quad Prime divisors and the original Fourier index}
+
+Put $\Theta=q\,d/dq$, $V_c=-\Theta j/(j-c)$, $v_n(c)=[q^n]V_c$. Since $j=q^{-1}+744+196884q+\cdots$,
+\[
+ v_1(1728)=984=24\cdot41,\quad
+ v_2(1728)=984^2-393768\not\equiv0\pmod{41}.
+\]
+The factorization $q(j-c)=\prod_{n\ge1}(1-q^n)^{b_n}$ has integral $b_n$ for integer $c$, by successive removal of the lowest term. Hence $v_n(c)=\sum_{d\mid n}d b_d$ for $n>0$. In particular $v_{mp^j}(c)\equiv v_m(c)\bmod p$ for $p\nmid m$. For the square lattice, among primes $p>3$ only 41 requires $m=2$ if one demands a unit throughout this tower. The original limit also admits a one-digit loss instead.
+
+\hd{How often does the displacement contain this prime?}
+In the four-row family
+\[
+ P(8k+1)=32k^2+8k+1,\qquad
+ 41\mid P(8k+1)\iff k\equiv1,\ 9\pmod {41}.
+\]
+Indeed $8k+1\equiv\pm9\pmod{41}$. Both roots are simple, so each lifts uniquely to every $41^j$ by substituting $k+u41^j$ and solving a linear congruence in $u$. Thus for $j\ge1$ the density of $k$ giving valuation exactly $j$ is $80/41^{j+1}$. The same density holds for any fixed even $h$, since the multiplier $2^{h-1}$ is a unit.
+
+For all these families $P(N)$ is another admissible block size:
+\[
+       P(N)=1+2^{h-1}\big(k+2^{h-2}k^2\big)>N .
+\]
+In particular the reduced numerator 41 at $N=9$ gives a new magnet with $N=41$. A priori there is no reason for the new numerator to be a square.
+\pg{11\quad All perfect powers in the four-row family}
+
+For $h\ge4$ even, $N\equiv1\bmod8$. The classical theorems of St{\o}rmer and Ljunggren exclude $N^2+1=2y^m$, $y>1$, $m\ge3$ here. An odd prime divisor of $m$ is excluded by the first theorem. A multiple of four would require $N=239$, which is $7\bmod8$. The references are on page 32.
+
+\begin{prop}
+Write $\epsilon=1+\sqrt2$. All square numerators of the one-common-column family for even $h\ge4$ are given by
+\[
+   N_t+y_t\sqrt2=\epsilon^{4t+1},\qquad
+   t\ge1,\qquad 2^{h-4}\mid t,\qquad P(N_t)=y_t^2 .
+\]
+In particular the smallest such $N$ for $h=4$ is 41.
+\end{prop}
+
+The negative Pell equation $N^2-2y^2=-1$ gives positive odd powers of $\epsilon$. Indeed multiplying a solution with $y>1$ by $3-2\sqrt2$ gives smaller positive coefficients, using $4/3<N/y<3/2$. The terminal pair is $(1,1)$. Multiplying by $\epsilon^4=17+12\sqrt2$ preserves $N\bmod8$, so exponents $1,3\bmod4$ give $1,7\bmod8$ respectively.
+
+For $t\ge1$ put $A+B\sqrt2=(17+12\sqrt2)^t$. The binomial expansion gives $\nu_2(B)=2+\nu_2(t)$. The linear term has this valuation and the terms of odd degree $j\ge3$ have larger valuation since $\nu_2\binom tj\ge\nu_2(t)-\nu_2(j)$. From $(A-1)(A+1)=2B^2$ and $A\equiv1\bmod8$ we get $\nu_2(A-1)=2\nu_2(B)$. Therefore
+\[
+             \nu_2(N_t-1)=\nu_2(A-1+2B)=3+\nu_2(t).
+\]
+This is exactly the stated size condition. Also $N_t>2h$ for all eligible $t$, since $N_1=41$, $N_{t+1}>17 N_t$ and $h\le4+\log_2t$. \hfill$\square$
+\pg{12\quad On the square subsequence, 41 changes roles}
+
+The first cases for $h=4$ are
+\[
+\begin{array}{c|rrr}
+ t&N_t& k=(N_t-1)/8 & \sqrt{P(N_t)}\\\hline
+ 1&41&5&29\\
+ 2&1393&174&985\\
+ 3&47321&5915&33461
+\end{array}
+\]
+At the first point $21+20\iii=(5+2\iii)^2$ gives another view of $841$. In fact
+\[
+ \boxed{41\nmid P(N_t),\quad
+ \nu_{41}(N_t)=
+ \begin{cases}
+  1+\nu_{41}(4t+1),&t\equiv1\bmod5,\\
+  0,&\text{otherwise}.
+ \end{cases}}
+\]
+To see this reduce $\sqrt2$ to $17\bmod41$. The image $18$ of $\epsilon$ has order five, since $18^2=-4$ and $18^5=1$ in the residue field. For $m=4t+1$,
+\[
+   2N_t=\epsilon^m-\epsilon^{-m},\qquad
+   2\sqrt2\,y_t=\epsilon^m+\epsilon^{-m}.
+\]
+The sum cannot vanish, and the difference vanishes precisely for $5\mid m$. At the prime over 41 just chosen,
+\[
+       \epsilon^{10}-1=2\cdot41\,\epsilon^5.
+\]
+Indeed $\epsilon^5=41+29\sqrt2$. Raising $\epsilon^{10}$ to $m/5$ adds $\nu_{41}(m/5)$ to the valuation of its difference from 1, by the binomial theorem. The prime is unramified, or one can lift $17^2=2$ uniquely to $\zz_{41}$ and do the calculation there.
+
+The condition $2^{h-4}\mid t$ is coprime to every power of 5 and 41. Hence for each even $h\ge4$, ordered by increasing admissible $t$, one in five block sizes is divisible by 41. One in $5\cdot41^{j-1}$ is divisible by $41^j$. None of the corresponding displacement numerators is divisible by 41.
+\newpage\chapnav{13}{04   Negative six-cycles and a uniform bound}%
+\hd{13\quad Returning to the cycle counts}
+
+Let $b_s$ count unoriented, simple negative cycles of length $s$ in the signed graph of page 2, using signs alone. For $h=4$,
+\[
+       \Delta b_3=\Delta b_4=\Delta b_5=0,\qquad
+       \boxed{\Delta b_6=3\delta=48k .}
+\]
+Terms involving fewer than four rows of cross signs agree by projection, after summing over distinct labels. To depend on all four row signs the cross edges must touch every row, requiring at least two block vertices. At length six these vertices are separate and each joins two active vertices. Summing over distinct block vertices is the product of the two pair sums less the contribution from the same label. The pair sums agree, the collision changes by $\delta$, and the two direct negative edges give positive product. Each of three cyclic orders admits two alternating choices. The signed cycle sum changes by $-6\delta$, so the negative count changes by $3\delta$.
+
+\begin{theorem}\label{sign}
+Under the hypotheses of page 2 with $h=4$, for every fixed $0<\eta\le1$ let $\gamma(T,\eta)$ be defined by
+\[
+      \Omega(T,\eta,g)=\gamma(T,\eta)g^N+O(g^{N+1}),\qquad
+      A_N=\frac{N}{2^{N-1}(N-1)!}.
+\]
+Then
+\[
+       \boxed{\frac{N^4\Delta\gamma(\eta)}{A_N}>
+                         \eta^4\,\Delta b_6 .}
+\]
+In particular, the strict order of the crossings on page 3 holds for any allowed common columns.
+\end{theorem}
+
+The magnitude $A_N$ refers to one tunnelling matrix entry, before projection and taking the difference of the levels. At $\eta=1$ our convention coincides with Part III. That part gave the limit $4\zeta(4)$ for the ratio to $\Delta b_6$ under its hypotheses. The theorem gives a uniform lower bound at finite sizes.
+\pg{14\quad Summing shortest paths}
+
+Fix a balanced $s$ with two plus and two minus signs. Its charges $q_j=s\cdot T_j$ have sum zero and lie in $\{-4,-2,0,2,4\}$. For a uniform permutation $\pi$ set $S_t=\sum_{i=1}^t q_{\pi(i)}$, $B_t=t(N-t)$ and
+\[
+              F(q;\eta)=\E_\pi\prod_{t=1}^{N-1}
+                         \frac{B_t}{B_t+\eta S_t}.
+\]
+Every denominator is positive since $|S_t|\le4\min(t,N-t)$.
+
+An orientation change requires all $N$ block flips. At length $N$ it keeps $s$ fixed, possible in both orientations only on the balanced layer. The intermediate cost is $2(B_t+\eta S_t)$ above the minimum. The negative off-diagonal entry at order $g^N$ is therefore $-A_N F(q;\eta)$, since
+\[
+ \frac{N!}{2^{N-1}\prod_{t<N}B_t}=\frac{N}{2^{N-1}(N-1)!}.
+\]
+Here and below $t<N$ in a product of denominators starts at 1. The sign follows either from the resolvent or from $N$ negative flip entries and $N-1$ negative denominators. Reversing the order gives $F(-q;\eta)=F(q;\eta)$.
+
+\hd{Projection at equal coupling}
+At $\eta=1$ the active eigenvector of page 6 has probability $1/2$ on the balanced layer, uniformly distributed. The even and odd combinations split by twice the projected entry. Consequently
+\[
+           \gamma(T,1)=A_N\,\E_{s:\,\sum_i s_i=0} F(q;1).
+\]
+More generally along $\eta=1-\tau g$ with any fixed real $\tau$ the coefficient of $g^N$ is
+\[
+       \left(1+\frac{\tau}{\sqrt{\tau^2+6}}\right)\gamma(T,1).
+\]
+This follows from the balanced probability on page 6. In particular, approaching equal coupling on the scale of the field changes the leading splitting by an explicit factor.
+\pg{15\quad Projection at weaker cross coupling}
+
+At fixed $0<\eta<1$ only the balanced layer minimizes. The order-two matrix of page 4 is, up to a scalar,
+\[
+      \frac{1}{1-\eta^2}A_{\rm ex}+\diag_s p_T(s;\eta),
+\]
+where $A_{\rm ex}$ joins pairs of a four-element set sharing one vertex. Two possible flip orders give $1/(2-2\eta)+1/(2+2\eta)$. The diagonal parts for the two inputs differ by the scalar $c_\eta$. Thus they give the same positive unit vector $u$ at the largest eigenvalue. On identifying opposite orientations by reversal, we have
+\[
+          \gamma(T,\eta)=2A_N\sum_{s}u_s u_{-s} F(q;\eta).
+\]
+Although the projection changes on leaving $\eta=1$, it does not destroy the bound.
+
+\hd{A quantitative overlap}
+The average of the $q_j$ is zero. Convexity and the chord between $-4$ and $4$ give
+\[
+ \frac{N}{2\ell}\ \le p_T(s;\eta)\le\
+       \frac{N\ell}{2(\ell^2-16\eta^2)} .
+\]
+The difference is at most $3/16$, by $N\ge9$. The exchange graph is the complete graph on six vertices with a matching removed. Its top eigenvalue is 4 and the next is 0. Projecting the eigenvector equation off the constant vector after subtracting the minimum diagonal entry yields
+\[
+                \|u_\perp\|\le (3/16)/4=3/64 .
+\]
+Reversal preserves the constant part. Hence
+\[
+                2\sum_s u_su_{-s}\ge2(1-2(3/64)^2)>1.
+\]
+All individual weights are positive. It will therefore suffice to prove the change in $F$ for each balanced vector separately.
+
+\boxline{The $g^2$ splitting within an orientation is larger than $g^N$ for fixed $N$. That is why the simple positive mode of this matrix must be used before projecting the much smaller entry between orientations.}
+\pg{16\quad The eight-column inequality}
+
+In the following lemma the block size need not be odd. For a common list $C$ of length $N-8$ with entries in $\{-4,-2,0,2,4\}$ and sum zero, write
+\[
+ q_+=(4,-4,0,0,0,0,0,0,C),\qquad
+ q_-=(2,-2,2,-2,2,-2,2,-2,C).
+\]
+\begin{lemma}\label{eight}
+For $N\ge9$ and $0<\eta\le1$,
+\[
+                 N^4\{F(q_+;\eta)-F(q_-;\eta)\}>48\eta^4 .
+\]
+For $N\ge49$ the assertion holds also for real common entries in $[-4,4]$ summing to zero.
+\end{lemma}
+
+For a balanced vector, multiplying each of the four rows by $s_i$ preserves column parity. Its charges for one copy of each parity are exactly those in the lemma. Replace the $k$ copies one at a time. All other charges have sum zero at every step. The lemma, pages 14--15 and $\Delta b_6=48k$ give Theorem~\ref{sign}.
+
+\hd{Spacings behind the product}
+Let $E_1,\ldots,E_{N-1}$ be independent exponentials of mean 1. Arrange $N$ positions with successive gaps $N E_t/B_t$, subtract their mean and label them uniformly at random as $X_1,\ldots,X_N$. Summing the charges on either side of each gap gives the exact identity
+\[
+              F(q;\eta)=\E\exp\left(\frac{\eta}N\sum_i q_iX_i\right).
+\]
+Indeed in order $\pi$ the exponent is $-\eta\sum_{t<N}S_t E_t/B_t$, and integration gives the product.
+
+The joint relative density is proportional to $\exp(-\sum_{i<j}|X_i-X_j|/N)$ on the centred hyperplane. Each gap occurs in $t(N-t)$ distances. This is the internal density used in Part III for the attractive Bose gas. The proof here needs only independent exponentials.
+\pg{17\quad Four pairs of positions}
+
+Set $D_j=X_{2j-1}-X_{2j}$ for $1\le j\le4$, $Y=N^{-1}\sum_{i>8} C_{i-8}X_i$ and $u_j=\cosh(2\eta D_j/N)-1$. Randomize the choice of the one nonzero pair for $q_+$ and independently swap the members of each pair. Global reflection permits $\cosh(\eta Y)$ in place of the exponential. Since $\cosh(2t)=2\cosh^2(t)-1$,
+\[
+ \begin{aligned}
+ F(q_+;\eta)-F(q_-;\eta)&=\E\{\cosh(\eta Y)(P_\eta-Q_\eta)\},\\
+ P_\eta&=\tfrac12\sum_{j=1}^4u_j^2,\\
+ Q_\eta&=\prod_{j=1}^4(1+u_j)-1-\sum_j u_j .
+ \end{aligned}
+\]
+Both $P_\eta$ and $Q_\eta$ start in degree four, with nonnegative coefficients on each sample. Thus
+\[
+ P_\eta/\eta^4\ge P_*=\frac{2}{N^4}\sum_j D_j^4,\qquad
+ Q_\eta/\eta^4\le Q_1 .
+\]
+For another bound use $\cosh t-1\le(t^2/2)\cosh t$ and count each product in $Q_\eta$ at least once by a pair of its factors:
+\[
+ \frac{Q_\eta}{\eta^4}\le
+ \frac4{N^4}\sum_{i<j}D_i^2D_j^2\prod_{l=1}^4\cosh(2\eta D_l/N) .
+\]
+
+\hd{Three parts of the proof}
+For $N\ge337$ the fourth moment exceeds the mixed moment with enough room for a uniform bound on the exponential factors. For $49\le N\le336$ we keep the quadratic dependence on the common charges and certify the rest by convexity. For $9\le N\le48$ we use the discrete charge lists. Neither finite calculation samples the coupling ratio.
+\newpage\chapnav{18}{05   A uniform exponential-moment estimate}%
+\hd{18\quad One label and two pairs}
+
+Let $U=N^{-1}\sum X_i^2$, $\mu=\E U$, $T=\E U^2$ and $K_4=\E X_1^4$ in the spacing model. Write $H^{(m)}=\sum_{i<N}i^{-m}$ and $H=H^{(1)}$. The position at rank $k$ is
+\[
+ X_{(k)}=\sum_{t<k} E_t/(N-t)-\sum_{t\ge k} E_t/t .
+\]
+Consequently for $|z|<1$,
+\[
+  \E \ex^{z X_1}=\prod_{t<N}(1-z^2/t^2)^{-1},\qquad
+  \mu=2H^{(2)},\quad K_4=3\mu^2+12H^{(4)} .
+\]
+Indeed dividing the rank transform by the displayed product leaves $\prod_{j\le N-k}(1-z/j)\prod_{j\le k-1}(1+z/j)$. Their sum over $k$ is the coefficient of $x^{N-1}$ in $(1-x)^{z-1}(1-x)^{-z-1}$, namely $N$. Logarithmic expansion gives the moments.
+
+\hd{Sampling without replacement}
+Set $M_4=\E D_1^4$, $M_{22}=\E D_1^2D_2^2$. For any centred list of positions,
+\[
+ \begin{aligned}
+ M_4&=\frac{2N}{N-1}(K_4+3T),\\
+ M_{22}&=\frac{4N\big((N^2-3N+3)T-(N-1)K_4\big)}
+                         {(N-1)(N-2)(N-3)} .
+ \end{aligned}
+\]
+Here we have taken expectations after the label average. The first identity expands $(X_i-X_j)^4$. For the second, fix an ordered pair $i,j$. Summing squared differences over the other ordered pair gives
+\[
+    2(N-2)(NU-X_i^2-X_j^2)-2(X_i+X_j)^2 .
+\]
+Multiply by $(X_i-X_j)^2$, sum over $i,j$ and divide by the number of ordered distinct quadruples.
+\pg{19\quad A bound on fluctuations of the empirical variance}
+
+Use vectors in $\R^N$ with
+\[
+ g_t(j)=\frac{\ind_{\{j\le t\}}-t/N}{t(N-t)},\qquad
+ G_{il}=N\langle g_i,g_l\rangle=\frac{1}{\max(i,l)(N-\min(i,l))}.
+\]
+The ordered list of positions is $-N\sum_t E_t g_t$. Thus $U=E^{\mathsf T}GE$. Every entry of $G$ is at most $1/(N-1)$ and every row sum is at most
+\[
+                         \rho=(H+1)/(N-1).
+\]
+For $i\le N/2$ the sum over $l\le i$ is at most $2/N$. The remaining sum is $\sum_{l=i+1}^{N-1}(1/l)/(N-i)$, an average with an extra zero. It decreases as $i$ increases, giving the claimed bound. Reflect for the other half.
+
+\hd{Weighting the measure by a monomial}
+Multiplying the exponential density by a monomial $\prod E_t^{m_t}$ and renormalizing leaves independent gamma variables of means and variances $1+m_t$. For $\sum m_t=2$, the mean of $U$ increases by at most $4\rho+6/(N-1)$, from the two linear, quadratic and diagonal variance terms. Apply this to each positive term in $U$ to obtain
+\[
+         \mu^2\le T\le\mu(\mu+4\rho+6/(N-1)).
+\]
+
+For $N\ge337$, $3.28<\mu<3.29$, $H^{(4)}>1.08$, $H\le1+\log N$, so $T<11.3$ and $K_4>45.23>4T$. Page 18 gives
+\[
+       \boxed{M_4>155,\qquad
+            \frac{M_4}{3M_{22}}>
+               \frac76\frac{(N-2)(N-3)}{N^2-7N+7}>\frac76.}
+\]
+The first inequality uses $2(45.23+3\cdot3.28^2)>155$. Page 30 describes rational checks of all decimal bounds.
+\pg{20\quad Controlling the extra exponential factors}
+
+It suffices for $N\ge337$ to show
+\[
+ \E\left[D_1^2D_2^2\cosh(\eta Y)
+               \prod_{l=1}^4\cosh(2\eta D_l/N)\right]\le1.12 M_{22}.
+ \tag{1}
+\]
+The other five choices of distinct pairs give the same bound. Condition first on the ordered ranks of the first four labels. Write the hyperbolic factors as an average of exponentials. On each of the first two pairs of ranks the charges are $(2,-2)$ in a random order. The remaining $N-4$ charges, including pairs three and four, are uniformly permuted on the remaining ranks. We can absorb $\eta$ into all charges. The two choices of the global sign in the factor involving $Y$ obey the same estimates.
+
+\hd{An extremal list}
+For fixed gaps, the average of the exponential over the remaining ranks is convex and symmetric in the remaining charges. These lie in $[-4,4]$ and sum to zero. The largest value is attained at a vertex of that box section. At most one coordinate is interior, since two could move oppositely. Every vertex has equally many $4$ and $-4$ entries and, in odd length, one zero.
+
+Generate the uniform permutation of this extremal list by matching the remaining ranks uniformly in pairs, leaving a uniform singleton if necessary, and assigning the two signs on each pair by independent fair coins. Keep the two distinguished pairs with magnitudes $2\eta$.
+
+\hd{A positive polynomial}
+For fixed ranks a difference $D_j$ is a signed sum of consecutive positive gaps, with a single sign. Thus $D_1^2D_2^2$ is a polynomial with nonnegative coefficients in $E_t$, homogeneous of degree four. For (1) it is enough to bound the average exponential under the monomial weights of page 19 with $\sum m_t=4$. The bound must hold for every choice of the four ranks and every such monomial, before taking either average.
+\pg{21\quad Integration after fixing the ranks}
+
+Let $q$ now denote the charges in rank order, already including the factor $\eta$ or their extremal replacement, so $\sum q_j=0$. Put
+\[
+        y_t=\langle g_t,q\rangle,\qquad
+        w=\sum_{t<N}(1+m_t)g_t,\qquad \sum_t m_t=4 .
+\]
+We have $|y_t|\le4/\max(t,N-t)\le8/N$. Integrating with respect to the weighted independent gamma variables of page 19 gives
+\[
+ \prod_{t<N}(1+y_t)^{-1-m_t}
+      \le\exp(A+B),\qquad A=-\langle w,q\rangle,
+ \quad B=\frac{\sum_t(1+m_t)y_t^2}{2(1-8/N)} .
+\]
+This uses $-\log(1+y)\le-y+y^2/(2(1-|y|))$. The row and entry bounds of page 19 imply
+\[
+ \|w\|^2=\frac{(\ind+m)^{\mathsf T}G(\ind+m)}N
+ \le W=\frac{3.29+8\rho+16/(N-1)}{N}.
+\]
+Indeed $\ind^{\mathsf T}G\ind\le \E U<3.29$ since the diagonal variance contribution is nonnegative. Here $\ind$ denotes the all-ones vector.
+
+\hd{Two bounds for the quadratic correction}
+The maximum over all choices satisfies
+\[
+       0\le B\le B_{\max}=\frac{16/N+160/N^2}{1-8/N}.
+\]
+For this use $\sum_{t<N}\max(t,N-t)^{-2}\le2/N+4/N^2$. On each side of $N/2$ compare the decreasing function $x^{-2}$ with its integral from $N/2$ to $N$, allowing one central rectangle of height $4/N^2$ in the full sum. Equivalently integrate $\max(x,N-x)^{-2}$ on $[0,N]$ and bound the upper excess by its maximum. The four additional multiplicities each cost at most $4/N^2$ before the factor $16$ from squaring the charges.
+\pg{22\quad Averaging the signs}
+
+In this section $\E$ averages the charge assignments at fixed distinguished ranks. For any vector $v$, the two distinguished pairs contribute at most $8\sum_{j\ \rm distinguished}v_j^2$ to $\E\langle v,q\rangle^2$, since $(v_i-v_j)^2\le2(v_i^2+v_j^2)$. For the remaining $M=N-4$ ranks, a random permutation of a centred list of variance $\sigma^2\le16$ has covariance matrix
+\[
+                \sigma^2\frac{M}{M-1}
+                      (I-\ind\ind^{\mathsf T}/M).
+\]
+The diagonal is $\sigma^2$ and each row sums to zero. Independence of the groups gives
+\[
+ \E\langle v,q\rangle^2\le16\frac{N-4}{N-5}\|v\|^2 .
+\]
+Since $\|g_t\|^2=1/(Nt(N-t))$, it follows that
+\[
+ \E B\le b_*=
+ \frac{8}{(N-5)(1-8/N)}
+       \left(\frac{2H}{N}+\frac4{N-1}\right).
+\]
+The bound uses $\sum_{t<N}1/(t(N-t))=2H/N$ and $M/N\le1$.
+
+\hd{A conditional variance}
+Given the pairing, $A$ is a sum of independent signed numbers. Its variance $V$ is the sum of $(w_i-w_j)^2$ times the squared magnitudes of the assigned charges. Thus
+\[
+     V\le V_{\max}=32W,\qquad
+     \E V=\E A^2\le\bar V=16\frac{N-4}{N-5}W .
+\]
+The moment generating function conditional on the pairing is a product of hyperbolic cosines. From $\cosh x\le\exp(x^2/2)$ one obtains
+\[
+     \E\big[\exp(tA)\mid\text{pairing}\big]\le\exp(t^2 V/2).
+\]
+The distinction between the average and the maximum of $V$ is useful near the lower end of the analytic range.
+\pg{23\quad Completing the large-size estimate}
+
+Using $e^u-1\le u e^u$ for $u\ge0$ gives
+\[
+ \begin{aligned}
+ \E\ex^{A+B}
+ &\le \E\ex^A+\ex^{B_{\max}}\E[B\ex^A]\\
+ &\le 1+\tfrac12\bar V\ex^{V_{\max}/2}
+          +\sqrt{B_{\max}b_*}\,\ex^{B_{\max}+V_{\max}} .
+ \end{aligned}
+\]
+Indeed $\E B^2\le B_{\max}b_*$ and $\E\ex^{2A}\le\ex^{2V_{\max}}$. At $N=337$ with $H\le1+\log N$ the parameters satisfy
+\[
+ V_{\max}<0.335,\quad \bar V<0.168,\quad
+ B_{\max}<0.0501,\quad b_*<0.0013 .
+\]
+Their upper bounds decrease thereafter, by inspection of $(1+\log N)/N$ and $(2+\log N)/(N-1)$. Thus the right side is below $1.12$. This proves (1) for every weighted monomial and hence for the full average.
+
+\hd{A uniform strict margin}
+Combine the positive fourth-power term on page 17 with the six estimates (1). Every $N\ge337$ and $0<\eta\le1$ satisfy
+\[
+ \begin{aligned}
+ \frac{N^4}{\eta^4}\big(F(q_+;\eta)-F(q_-;\eta)\big)
+   &\ge 8M_4-24(1.12)M_{22}\\
+   &>8 M_4\left(1-\frac67\cdot1.12\right)\\
+   &>49.6 .
+ \end{aligned}
+\]
+We used the last two inequalities of page 19. In particular the desired bound 48 holds. No independence assumption on different $D_j$ has been made.
+
+\boxline{The strict margin here belongs to the normalized coefficient. At fixed field and increasing $N$ the factor $A_N g^N$ is very small. The result alone gives no uniform control on the higher powers of $g$.}
+\pg{24\quad Why a second bound is useful}
+
+For intermediate sizes we can no longer afford a separate worst-case tilt on all six mixed moments. Keeping the same common list in both terms of page 17 gives a more precise bound. Let $k_*=\lfloor(N-8)/2\rfloor$ and let $C_*$ be $k_*$ copies of the pair $(4,-4)$ with a final zero if needed. Write $Y_*$ for the associated linear statistic. For $R=P_*$ or $Q_1$, set
+\[
+       h_R=\frac{\E[R(X_9-X_{10})^2]}{2N^2}.
+\]
+These quantities use no common charges. Exchangeability among the last $N-8$ labels and $\sum C_i=0$ give
+\[
+    \E[R(\eta Y)^2/2]=\frac{\eta^2\|C\|^2}{2}h_R .
+\]
+In fact the equal diagonal and equal off-diagonal entries of the second moment matrix differ by half the mean squared difference.
+
+Let $f(t)=\cosh t-1-t^2/2$. This is even and convex. The function of the common charges $\E[Q_1 f(Y)]$ is convex and symmetric. The vertex argument on page 20 therefore bounds it by $\E[Q_1 f(Y_*)]$, also after scaling the list by $\eta\le1$. Keeping the quadratic term of $P_*$ and using $Q_\eta/\eta^4\le Q_1$ now gives
+\[
+ \begin{aligned}
+ \frac{\Delta F}{\eta^4}
+ &\ge \E P_*-\E[Q_1\cosh Y_*]
+     +\tfrac12 \eta^2\|C\|^2 h_{P_*}
+     +\tfrac12(32k_*-\eta^2\|C\|^2)h_{Q_1}\\
+ &\ge \boxed{\E P_*-\E[Q_1\cosh Y_*]
+                      +16k_*\min(h_{P_*},h_{Q_1})}.
+ \end{aligned}
+\]
+Here $\Delta F=F(q_+;\eta)-F(q_-;\eta)$ and $\|C_*\|^2=32k_*$. This bound is valid for $N\ge10$. It remains to certify its size where we use it.
+\newpage\chapnav{25}{06   Integer certificates for finite sizes}%
+\hd{25\quad Three evaluations and two extra pairs}
+
+For $N\ge49$, use the right side of page 24 through $N=336$. Let $F_{b,c}(u,v)$ denote $F(\,\cdot\,;1)$ with $b$ pairs $\pm4$, $c$ pairs $\pm2$, and two formal pairs $\pm u,\pm v$. Fill the block with zeros. Omit a pair if its variable is absent. Set
+\[
+    Q_b(u)=F_{b,4}(u)-4F_{b,1}(u)+3F_{b,0}(u).
+\]
+The required inputs are
+\[
+ \begin{array}{ll}
+  \E P_*=192[v^4] F_{0,0}(0,v),&
+  h_{P_*}=192[u^2v^4] F_{0,0}(u,v),\\
+  \E[Q_1\cosh Y_*]=Q_{k_*}(0),&
+  h_{Q_1}=[u^2]Q_0(u).
+ \end{array}
+\]
+Here the subscript of $Q_b(u)$ counts fixed charge pairs, whereas $Q_1$ without an argument is the random variable at coupling one. The factor 192 is $8\cdot4!$ by the formula for $P_*$ on page 17. A formal pair in $u$ inserts a factor $(X_i-X_j)^2/(2N^2)$ on extracting its quadratic coefficient. To obtain $Q_b$ simply expand the definition of $Q_\eta$ at one. The product, four separate cosines and three constant terms have exactly the three displayed charge lists.
+
+\hd{A common recurrence}
+For a list of charges $w_i$ with counts $c_i$, let $t=\sum c_i$ and $u_c=\sum c_iw_i$. Conditioning a permutation of this partial list on its last entry gives
+\[
+     f_0=1,\qquad
+     f_c=\frac{B_t}{B_t+u_c}\ \frac1t\sum_{i:c_i>0}c_i f_{c-e_i}.
+\]
+Here $B_t=t(N-t)$ for $t<N$, $B_N=1$ and the complete sum is zero. At the target, $f_c$ equals the desired moment. Coefficients of the two-variable expansion follow by multiplying through by the linear denominator.
+\pg{26\quad A continuum of couplings for the small sizes}
+
+For $9\le N\le48$ the common list has five possible charges. A single table of the recurrence on page 25, now using charges $\eta(-4,-2,0,2,4)$, treats all common histograms of a fixed size. Store both the value at one and the expansion through degree $m=24$. For each completed sign choice write
+\[
+             F(q_\pm;\eta)=\sum_{j\ge0}a_j^\pm\eta^j.
+\]
+The expansion converges past one because $|S_t|/B_t\le4/\lceil N/2\rceil<1$. All $a_j^\pm$ are nonnegative. This follows from the exponential moment on page 16 and global reflection, which kills the odd powers. We make no such positivity assertion for a partial list. By page 17 the two completed series agree below degree four.
+
+\hd{Abel summation}
+Put
+\[
+   b_i=\sum_{j=4}^i(a_j^+-a_j^-),\qquad
+   R_-=F(q_-;1)-\sum_{j=0}^{m}a_j^- .
+\]
+For $0<\eta\le1$ the contribution from degrees four to $m$ after division by $\eta^4$ is
+\[
+        (1-\eta)\sum_{i=4}^{m-1} b_i\eta^{i-4}
+                         +b_m\eta^{m-4}.
+\]
+Its coefficients as a combination of $b_i$ are nonnegative and sum to one. The tail of the positive series can be discarded and the other tail divided by $\eta^4$ is at most $R_-$. Hence
+\[
+        \boxed{\Delta F/\eta^4\ \ge\ \min_{4\le i\le m} b_i-R_-.}
+\]
+No truncation of a signed tail based on its last term is needed.
+
+For each histogram of total $N-8$ with charge zero we look up the completed lists after adding one $\pm4$ pair and six zeros, or four $\pm2$ pairs. The 40 sizes involve 23,792 common histograms, including sign-reversed ones.
+\pg{27\quad Accounting for every rounding operation}
+
+The file \file{sign.cpp} stores each entry in units of $2^{-80}$. All divisions are signed integer divisions toward zero. In the absence of overflow each stored value or coefficient incurs a residual of absolute size below one unit at the division. The proof below is in these units.
+
+At a state with $t<N$ let the constant and variable parts of $u_c$ be $u_0$ and $\sum u_i z_i$, and put $D=B_t+u_0$. For the small sizes the sole variable is $\eta$ and $u_0=0$. For all retained states
+\[
+        |u_0|+\sum_i|u_i|\le4\min(t,N-t).
+\]
+For a fixed target this follows by bounding both the prefix and the complement. In the five-count table the right-hand restriction is tested explicitly. It is inherited by all predecessors since removing one charge changes the sum by at most four.
+
+If the maximum sum of absolute coefficient errors at any predecessor is $e_{t-1}$, summing the errors in the equation after multiplication by $D+\sum u_i z_i$ gives
+\[
+        D e_t\le B_t e_{t-1}+\sum_i|u_i|e_t+25 D .
+\]
+There are at most 25 stored coefficients in one expansion. The scalar value at one, computed separately, also satisfies the resulting bound. As $D>0$, with $M=\max(t,N-t)$ and $D-B_t=u_0$,
+\[
+ e_t\le(e_{t-1}+25)\frac{M}{M-4}.
+\]
+For the rounding term use $D/(D-\sum|u_i|)\le M/(M-4)$, obtained by taking $|u_0|+\sum|u_i|\le4B_t/M$. At $t=N$ both charges and variable coefficients vanish and the factor is one. The initial state is exact.
+
+Thus the propagation of errors reduces to a product of single-variable rational factors independent of the table or partial histogram. We check that product on the next page.
+\pg{28\quad Why the fixed-width arithmetic suffices}
+
+At every size used by the program,
+\[
+       \prod_{t=1}^{N-1}
+         \frac{\max(t,N-t)}{\max(t,N-t)-4}\le4900 .
+\]
+This finite inequality is verified by rational multiplication in \file{ordering.py}. The maximum is at $N=9$, where the product is $(8\cdot7\cdot6\cdot5/24)^2$. Thus every needed coefficient has error at most
+\[
+                 25\cdot336\cdot4900<10^9
+\]
+in the integer units. Call the latter budget $e$. In the small-size bound the program subtracts $(3m+5)e$, covering two partial sums and the negative tail. In the intermediate bound it subtracts $192e$ for either $P_*$ estimate and uses the appropriate endpoint at distance $8e$ for each signed sum with coefficients $1,-4,3$. Taking the smaller of two lower bounds remains valid.
+
+\hd{No hidden machine wraparound}
+Every stored coefficient is tested to have absolute value less than $2^{94}$. Inductively the weighted sum over predecessors is bounded by $336\cdot2^{94}$. With $B_t\le28224$ and the bound on the charges, each numerator of a division has absolute value below $2^{119}$. Intermediates in the final linear combinations are below $2^{120}$. The program uses signed 128-bit arithmetic for all these quantities. Denominators and small products such as $tD$ fit in a signed 32-bit integer. The counts of states and the array strides also fit, as can be checked from the ranges on page 29.
+
+Given a lower endpoint $x>0$ in integer units for $\Delta F/\eta^4$, the reported integer is at most
+\[
+                  \left\lfloor\frac{x}{\lceil2^{80}/N^4\rceil}\right\rfloor .
+\]
+The denominator is computed by four successive ceiling divisions by $N$. The test is that the quotient is at least 49. No floating-point operation is used to decide a sign.
+\pg{29\quad Index sets and the finite results}
+
+In the five-charge table at fixed $t$ the first four counts $a,b,c,d$ determine the fifth. The map
+\[
+   (a,b,c,d)\ \mapsto\
+    a+\binom{a+b+1}{2}+\binom{a+b+c+2}{3}+\binom{a+b+c+d+3}{4}
+\]
+is the zero-based rank of the four indicated increasing indices in colex order. It bijects the allowed simplex before pruning with $0,\ldots,\binom{t+4}{4}-1$, by counting sets with smaller last index, then smaller penultimate index, and so on. Two successive layers suffice. The largest has $\binom{52}4=270725$ slots.
+
+For a fixed intermediate target the counts are in order $4,-4,2,-2,0,u,-u,v,-v$. The program loops over the Cartesian product of the count intervals, last coordinate fastest. It stores one slice perpendicular to the first coordinate. At an update, its own slot still contains the previous slice and predecessors in all other directions are already updated. The largest first count is 164. The intermediate evaluations with 164 pairs have no formal pairs and at most nine zeros. Evaluations with formal pairs have no fixed $4$ charges. Even the crude bound $165\cdot25\cdot337\cdot16$ on a slice fits a signed integer.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Sizes & Smallest certified integer & At $N$\\
+\midrule
+Common histograms & 9--48 &214 &44\\
+Common convex bound &49--336 &59 &50\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The program counted $248\,134\,530$ noninitial updates. It aborts on any failed sign or range test. For $N=9$ the certified integer was 244. These are lower bounds with rounding and analytic losses, not exact optima. Together with page 23 the two finite ranges prove Lemma~\ref{eight}, and hence Theorem~\ref{sign}. \hfill$\square$
+\newpage\chapnav{30}{07   A resolved pair of crossings}%
+\hd{30\quad Exact numbers for 13 spins}
+
+At $h=4$, $N=9$ with the all-minus padding, every balanced vector gives the same multiset within a given table. Direct ordering of the distinct charge words gives
+\[
+ F_+(1)=\frac{5975048369}{2766234240},\qquad
+ F_-(1)=\frac{1403777108647}{681080400000}.
+\]
+There are 72 and 630 such words respectively. The difference and the separation of the equality points give
+\[
+ \frac{9^4\Delta\gamma}{48A_9}=\frac{3333935119161}{246646400000},
+\]
+\[
+ \boxed{\lim_{g\downarrow0}\frac{\eta_0-\eta_1}{\sqrt6\,g^8}
+               =\frac{1111311706387}{107403654758400000}.}
+\]
+These refer to $g\downarrow0$. At small fixed $g$ the common higher-order shift can exceed the separation by many orders of magnitude.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[->,thick,dimc] (-6,0)--(6,0) node[right] {$\eta$};
+\foreach \x/\l in {-3.7/1,0/C,3.7/0}{
+\draw[dimc,dotted] (\x,-1)--(\x,1.05);
+\fill[jade] (\x,0) circle(2pt);
+\node[above,text=ink] at (\x,0.1) {$\eta_{\l}$};
+}
+\draw[<->,rust,thick] (-3.7,-.6)--(3.7,-.6) node[midway,fill=white] {order $g^8$};
+\node[text=dimc] at (0,1.31) {Each location is $1+(41/160)g^2+O(g^3)$};
+\node[text=dimc] at (0,-1.35) {Schematic, with the smaller scale expanded};
+\end{tikzpicture}
+\end{center}
+
+The rational checks in \file{ordering.py} compare the direct sum with labelled subset recursion at $\eta=1/10,1/2,1$. The program also checks the layer difference in six systems and the constants in the large-size argument by Taylor bounds with rational remainders.
+\pg{31\quad Reproduction and conventions}
+
+The short calculation and the long finite check are independent programs. Both run without third-party numerical packages. From the directory containing this paper, use
+\begin{quote}
+\file{python -B ordering.py}\\
+\file{g++ -std=c++17 -O3 sign.cpp -o sign}\\
+\file{./sign}
+\end{quote}
+Use \file{./sign.exe} on Windows. The C++ compiler must support signed \file{__int128}. Expected outputs are in \file{ordering.txt} and \file{sign.txt}. From the root of the negative-cycle tree, the corresponding checks are
+\begin{quote}
+\file{python check.py --ordering}\\
+\file{python check.py --cpp ordering}
+\end{quote}
+Allow about 220 MiB for the two largest series slices in the C++ program, plus normal runtime overhead. The state count includes separate calls made for measuring the required moments. No numerical diagonalization is an input to the proof.
+
+\hd{What is being compared}
+\begin{itemize}
+\item The counts $b_s$ use edge signs. The positive scale $\eta$ changes the relative coupling strength without changing these signs.
+\item The zeros in Theorem~\ref{cross} vary $\eta$ for a fixed small $g$. In \file{../reversals/} and \file{../splitting/} the comparison instead varies $g$ at $\eta=1$ in the 13-spin example. There is no conflict between the different powers and locations.
+\item The arithmetic formula for $\alpha$ on page 8 fixes a single all-minus padding column. The crossing theorem allows arbitrary common columns. Their layer averages may change $\alpha$.
+\item The uniform strict inequality refers to four rows, an even number of rows for which the first cycle difference is positive and the relevant charge lists have a particularly simple form. We have not established a corresponding uniform sign theorem at every even row count.
+\end{itemize}
+
+All energy statements use an ideal finite system. No control of noise, thermal preparation, experimental resolution or simultaneous large-size and small-field limit is assumed.
+\pg{32\quad Sources and scope}
+
+\hd{Project inputs}
+All file names here are relative to this directory. The original questions and research roles are recorded in \file{../../ORIGINS.md}. Yuta Shibahara proposed the links of $L_3$ to $j$ and CM, of the cubic $R$ to elliptic curves and mean-field self-consistency, of the cubic discrepancy to the two neighboring curves, and of the exceptional 41 to imaginary quadratic fields.
+
+\begin{itemize}
+\item \file{../soliton.tex}, especially pp.\ 4--10 and 17, gives the cycle count, shortest paths and relative particle positions. The normalization of $\gamma$ at equal couplings is that of this earlier work.
+\item \file{../centre.tex}, pp.\ 2--9, gives the layer returns, the reflected eigenmode, the direct cubic cancellation and the expansions for detuning from below. Pages 4--7 here use these calculations and give a two-sided zero analysis and separation of the two crossings.
+\item The paper on two CM points, pp.\ 2--7, treats the Fourier index and the two quadratic fields. Earlier treatments in Parts X and XIV give the local $j$ calculation and the Fourier limit.
+\end{itemize}
+
+\hd{External arithmetic inputs}
+\reference{https://doi.org/10.1016/j.jmaa.2024.129192}{Barquero-Sánchez and Calvo-Monge, \emph{The density and distribution of CM elliptic curves over $\Q$}, Table 3. Used for the class-number-one order list on page 9.}
+\reference{https://insa.nic.in/writereaddata/UpLoadedFiles/IJPAM/Vol53_2022_1_ART15.pdf}{\emph{Indian Journal of Pure and Applied Mathematics} 53 (2022), 162--169, Lemmas 2 and 3. The two classical equations used on page 11 are stated together there, with references to St{\o}rmer and Ljunggren.}
+\reference{https://doi.org/10.1016/S0022-314X(05)80029-0}{Steiner and Tzanakis, \emph{Simplifying the solution of Ljunggren's equation $X^2+1=2Y^4$}, J. Number Theory 37 (1991), 123--132.}
+
+These are joint research calculations by Yuta Shibahara and AI. The finite sign proof is computer assisted. It has not been formally verified or independently peer reviewed. No claim about nonvanishing of all iterated brackets follows from the spin crossing.
+\end{document}

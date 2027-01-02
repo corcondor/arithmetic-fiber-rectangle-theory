@@ -1,0 +1,348 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Local observations and arithmetic rectangles}
+\newcommand{\longtitle}{What local spin responses reveal about signed cycles}
+\hypersetup{pdftitle={What local spin responses reveal about signed cycles},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\begin{document}
+
+\intro{A histogram of local spin measurements recovers the signed Walsh spectrum in the character construction. Retaining a histogram at each star recovers the first missing cycle statistic. A separate cancellation can make \emph{every} invariant polynomial through degree seven agree. The eighth cycle count then detects the discrepancy, with an explicit positive factor.}
+
+\hd{1. What information is retained?}
+All graphs here are simple. A missing edge has entry $0$, a present edge has sign $+1$ or $-1$. Switching multiplies entry $ij$ by $\epsilon_i\epsilon_j$. Let $b_j$ count negative simple cycles, ignoring orientation and starting point. Let $t_v$ and $c_{uv}$ count negative triangles through a vertex and a present edge. Consider two records
+\[
+ h(t)=\#\{v:t_v=t\},\qquad
+ \mathcal R=\{\!\{\ \{\!\{ c_{uv}:u\sim v\}\!\}\ :v\in V\ \}\!\}.
+\]
+Each pair of double braces means a multiset. In $\mathcal R$ the vertex names, the order within each star and the pairing of the two ends of a bond are all lost. We still have $2t_v=\sum_{u\sim v}c_{uv}$.
+
+\smh{A physical calculation.}
+In units with a single flip of energy one, take the analytic ground-state branch at $g=0$ of
+\[
+ H_\sigma(g)=\sum_v N_v-g\sum_{uv\in E}\sigma_{uv}X_uX_v,\qquad
+ N_v=(I-Z_v)/2 .
+\]
+Here $X,Z$ are Pauli matrices. Write $m_v,m_{uv}$ for the corresponding unsigned triangle counts. The two responses at zero coupling are
+\[
+ [g^3]\langle N_v\rangle=m_v-2t_v,\qquad
+ [g^2]\langle \sigma_{uv}X_u X_v\rangle=\tfrac32(m_{uv}-2c_{uv}).
+ \tag{1}
+\]
+See \file{spin.pdf}, Sect.~3. Alternatively, for the second identity differentiate the cubic monomial $-\tfrac32\prod_{e\in C}g_e\sigma_e$ in the energy with respect to one coupling before identifying the couplings. On a known host one can subtract unsigned baselines before discarding labels.
+
+\smh{Scope.}
+The edge response is local. Taking nonlinear combinations of these data can give an invariant of much higher total degree. It is important to distinguish the order of one measurement from the degree of the resulting graph invariant. The statements are identities of power series, with no assumption of efficient or noise-free experimental access.
+
+\newpage
+\hd{2. The sign of a Walsh coefficient from its shifted magnitude}
+Take $G=\F^m$, $q=2^m\ge4$, $f:G\to\F$, $f(0)=0$. There are $q$ rows $x$, one column for each nonzero $a\in G$, and $z\ge1$ columns labelled zero. Within both parts all edges are positive, except for a set $F$ of missing edges among the $z$ zeros. Across the parts put
+\[
+ M_{xa}=(-1)^{f(a)+x\cdot a},\quad
+ w_x=\sum_{a\in G}(-1)^{f(a)+x\cdot a},\quad c=z-1.
+\]
+Thus the row sum across parts is $w_x+c$. The original completion has $z=2,F=\varnothing$. The shift $c$ counts the extra copies of zero.
+
+\begin{theorem}\label{recover}
+For fixed $q,z,F$, if $c$ is odd or $c\ge q$, equality of $h$ is equivalent to equality of the multiset of \emph{signed} values $w_x$.
+\end{theorem}
+\begin{proof}
+Missing edges remove no negative triangles. Two distinct rows disagree at $q/2$ columns. Distinct column labels disagree on $q/2$ rows. Each nonzero column is half negative. Consequently the following contributions to $h$ are fixed:
+\[
+ \begin{array}{lcl}
+ z\text{ zero columns}&:&q(q-1)/2,\\
+ q-1\text{ nonzero columns}&:&q^2/4+(q+c-1)q/2.
+ \end{array}
+\]
+Subtract these with multiplicity, even in case of ties. At a row, pairs of columns of opposite signs give the remaining variable term:
+\[
+ t_x=\frac{q(q-1)}2+\frac{(q+c)^2-(w_x+c)^2}{4}. \tag{2}
+\]
+This gives $|w_x+c|$ with multiplicities. For $c\ge q$ there is no ambiguity. Otherwise suppose $c$ is odd. Since two rows differ in $q/2$ positions, an even number, all the $w_x$ are congruent modulo four. Thus $w_x+c$ are odd of one common residue. Assign signs to all magnitudes so as to give residue $1$ modulo four. The only other possibility negates all these assignments at once. Exactly one choice has sum $q(1+c)>0$ by character orthogonality and $f(0)=0$. Subtract $c$. The converse follows from (2).
+\end{proof}
+\smh{An even shift can fail.}
+Encode $f$ by the integer $\sum_a 2^a f(a)$. At $q=16,c=2$ the masks \file{0x1e} and \file{0x7e} have distinct spectra but the same $h$. Their $b_7$ differ by $36\,864$ for the complete host. The parity hypothesis cannot simply be dropped.
+
+\newpage
+\hd{3. Recovering the statistic that first appears at length 15}
+In this section $z=2$ and $F=\varnothing$. For $q\ge8$ the atlas, Sects.~30--34, gives the following two facts. The power sums of the Walsh values through order eight determine $b_3,\ldots,b_{14}$. At equal spectra the difference at length 15 is $-39\Delta\mathcal I$, where
+\[
+ \mathcal I=\sum_{x,y,v\in G} w_x^2 w_y^2 w_v^2(w_v+3) w_{x+y+v}.
+\]
+Here and below $\Delta$ takes the first signing minus the second, always on the same host. The next step recovers this nonlocal quantity without keeping vertex names.
+
+\begin{theorem}
+For the original completion, $h$ determines the negative cycle counts through length 14 and $\mathcal R$ determines them through length 15, within the available lengths.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{recover} gives the spectrum from either record. If $q=4$, the eight normalized functions consist of one class of linear functions and a single coset of that space. Adding a linear function permutes the rows, and the two classes have different spectra. For all $q$, a spectrum containing $q$ means $f$ is linear. Assume henceforth $f$ is nonlinear.
+
+Write $U_j(a)=\sum_x M_{xa}w_x^j$. Expanding the last Walsh factor in the triple sum and separating three sums gives
+\[
+ \boxed{\mathcal I=\sum_{a\in G} U_2(a)^2\bigl(U_3(a)+3U_2(a)\bigr).} \tag{3}
+\]
+Only one copy of zero occurs here. Its term is known from the power sums. To find the other terms, inspect each star. For distinct rows and for distinct column labels the edge count is $q/2$. Only the two zero columns have a zero entry in their stars, from the edge between them. Indeed every row has at least one negative and one positive crossing. At a nonzero column paired with a row,
+\[
+ c_{xa}=q/2+(q+1-M_{xa}(w_x+1))/2>q/2.
+\]
+A nonzero column therefore has exactly $q$ entries above $q/2$. A row has $q-1$ or $q+1$ such entries because both zero columns give the same count. This identifies the nonzero column stars from $\mathcal R$.
+
+For each large entry $k$ of such a star, $2q+1-2k=M_{xa}(w_x+1)$. The common odd residue of $w_x+1$ modulo four is known, so the sign and the value $w_x$ are individually recovered. Sum within that star to obtain its contribution to (3). No row alignment across columns is needed.
+\end{proof}
+
+\newpage
+\hd{4. Two examples and a limit to the local data}
+\smh{A strict separation on 65 vertices.}
+At $q=32$ the two masks \file{0x33acff94} and \file{0x655bcbba} from Sect.~34 of the atlas have common Walsh multiset
+\[
+\begin{array}{c|rrrrrrr}
+ w&-10&-6&-2&2&6&10&14\\ \hline
+ \text{multiplicity}&1&6&7&8&7&2&1 .
+\end{array}
+\]
+Their $h$ agree, yet the reconstructed values of (3) are $14\,097\,055\,744$ and $13\,090\,422\,784$. Thus $\mathcal R$ separates them and
+\[
+                    \Delta b_{15}=-39\,258\,685\,440.
+\]
+The masks and the cycle difference are from the atlas. The recovery from local unordered records is the additional step. As a check, \file{readout.py} computes the triangle data from the graph, discards the labels, and compares (3) with a direct sum on $G^3$.
+
+\smh{How much more does one star record give?}
+Equation (3) works for every odd number of factors. If $k$ is odd and $d_i$ are nonnegative integers, then
+\[
+ \sum_{x_1,\ldots,x_k} w_{x_1+\cdots+x_k}\prod_i w_{x_i}^{d_i}
+   =\sum_{a\in G}\prod_i U_{d_i}(a).
+\]
+Indeed $(-1)^{kf(a)}=(-1)^{f(a)}$. Such a sum is recovered from $\mathcal R$ for the same reason. Even powers of this sign disappear.
+
+\smh{A limitation.}
+Suppose $w_x=\pm\sqrt q$ for every row. The spectrum follows from $\sum w_x=q$. Each row star is determined by $w_x$ since its numbers of both crossing signs and its two edges to zero columns are fixed by this value. The stars at zero follow from the spectrum. At a nonzero column $a$, the four counts of pairs $(M_{xa},w_x/\sqrt q)$ are obtained by the two-by-two character inversion, using
+\[
+ \sum_x M_{xa}=0,\qquad \sum_x w_x=q,\qquad
+                     \sum_x M_{xa}w_x=q.
+\]
+They are independent of $f$. Thus \emph{all} normalized functions with this flat magnitude have the same $\mathcal R$ for fixed $q$. This observation alone makes no claim about the counts beyond length 15.
+
+\smh{An explicit pair.}
+On $\F^3\times\F^3$ take $f(u,v)=u\cdot v$ and $g(u,v)=u\cdot v+v_1v_2v_3$. Summing first over $u$ gives magnitude $8$ for both. Their algebraic degrees are two and three. Invertible linear substitution preserves degree and adding a linear function cannot change either degree. By the switching-isomorphism criterion of the atlas, Sect.~37, these two completions on 129 vertices are inequivalent despite agreeing on $\mathcal R$.
+
+\newpage
+\hd{5. A cancellation that must stop by length eight}
+Allow any $z\ge1$ and any graph $F$ of omitted edges on the zero columns. Write
+\[
+ L=|F|,\quad W=\sum_i d_F(i)(d_F(i)-1),\quad u=q+c-4,\quad K=qz-2L .
+\]
+A rectangle is an unordered set of four distinct labels of sum zero. Call it odd if its four function values sum to one modulo two. Let $A$ count the odd rectangles and let $B$ count those through zero. For two signings use $D=\Delta A+c\Delta B$ and $Y=\Delta B$. The two fixed-moment identities
+\[
+ 12q B=q^3-\sum_x w_x^3,\qquad 48q A=q^4-\sum_x w_x^4
+\]
+follow by expanding the powers and summing the characters. A nonconstant term surviving this sum has $3!$ or $4!$ orderings and changes sign by two. Repetitions and zero labels cause no other changes.
+
+\begin{theorem}\label{short}
+On this host the first three negative cycle counts $b_3,b_4,b_5$ are constant. The next three satisfy
+\[
+ \begin{aligned}
+ \Delta b_6&=-6qD,\\
+ \Delta b_7&=-6q\{(2u-4)D+KY\},\\
+ \Delta b_8&=6q\{PD+RY\},\\
+ P&=4q-18+15u-3u^2+4L,\\
+ R&=qz(6-q-2u-z)+(q+2u-10)\,2L-W .
+ \end{aligned}                                                    \tag{4}
+\]
+Consequently equality through length eight is equivalent to equality of both $A$ and $B$. If $K\ne0$, length seven suffices. In the exceptional case $K=0$ and $D=0$,
+\[
+              \boxed{\Delta b_8=-6q\bigl(qz(z+4)+W\bigr)\Delta B.} \tag{5}
+\]
+\end{theorem}
+\begin{proof}[Proof of the consequences]
+The first equation of (4) fixes $D$. If $K\ne0$, the second then fixes $Y$. Otherwise substitute $2L=qz$ in $R$. The coefficient in (5) never vanishes because $z\ge1$. Finally $\Delta A=D-cY$. The converse is immediate from (4).
+\end{proof}
+The next page proves (4). Taking $z=2,L=0$ recovers the earlier sixth and seventh formulas. The missing edges need not form a regular graph. Only their number and their ordered adjacent pairs enter this calculation.
+
+\newpage
+\hd{6. Counting the crossings}
+\begin{proof}[Proof of (4)]
+Write the cycle as alternating runs of rows and columns. A column contributes a factor $(-1)^{f(a)}$ exactly when it is an end of a column run of length at least two. Translate all rows by the same vector and average. This forces the XOR of the end labels to vanish. Two ends give no change. Six ends require at least nine vertices. Hence through length eight every change comes from four ends with distinct labels summing to zero. For each odd quartet the change of the negative indicator from the reference $f=0$ is the reference sign itself. There are $A-B$ quartets avoiding zero and $zB$ with one zero, counting actual columns. Write $\delta=1$ if zero occurs and $d$ for the missing degree of that zero, both zero if absent.
+
+First take exactly two column runs. Choose one of three matchings of the four ends within the column runs, then one of two other matchings for the connecting row runs. These six choices count unoriented cycles without a marked start. For each choice the sums for the row runs, with $j$ extra rows beyond two, and the multiplicities of column fillings with $j$ extra columns, are
+\[
+\begin{array}{c|l|l}
+ j & R_j\text{ (signed)} & P_j\text{ (unsigned)}\\\hline
+ 0 & -q & 1\\
+ 1 & 4q-q^2\delta & 2u-d\\
+ 2 & 4q^2-18q+(5-q)q^2\delta &
+ 3u(u-1)-4L-(2u-6)d+W_i .
+\end{array}                                                       \tag{6}
+\]
+Here $W_i=\sum_{v:iv\in F}(d_F(v)-1)$ for the selected zero $i$ and is zero in its absence.
+
+For $R_0$ the two distinct rows have the same nonzero character index, so excluding the diagonal gives $-q$. For row lengths $(1,2)$ the three indices are $a+b,e,h$ with $a+b=e+h\ne0$. Summing over distinct rows gives $2q-q^2\ind_{0\in\{e,h\}}$ by inclusion-exclusion. Add the reverse allocation. A run of length three adds $q-3$ choices for its middle row. With lengths $(2,2)$ there are four distinct indices summing to zero. In the partition sieve only the single block and an optional zero singleton with the other three together survive, giving $-6q+2q^2\delta$. This proves the row column of (6).
+
+For $P_2$ there are three allocations of two ordered insertions. In either allocation with both on the same run, an internal missing edge forbids $2(L-d)$ choices. An insertion next to the selected zero forbids $d(u-1)$ choices in each of two allocations. Their overlap has size $W_i$. This gives (6).
+
+\newpage
+\smh{The singleton at length eight.}
+The only additional case is a third column run consisting of one column between two single rows. All row runs have length one. Start with the six matchings above and split one of the two row connections in two ways, meaning a choice of which connection to split. This gives twelve choices. If the singleton label is $\eta$ and the split connection has ends $e,h$, the three row indices now read $a+b,e+\eta,h+\eta$. Thus the sum over distinct rows is $2q-q^2\ind_{\eta\in\{e,h\}}$. The singleton is chosen outside the quartet. It can hit a specified end label only at zero, and half the choices put that zero in the split connection. The additional term per quartet is therefore
+\[
+                      24qu-6q^2(z-1)\delta .
+\]
+For length $6+j$ use $6\sum_{k=0}^j R_k P_{j-k}$, plus the additional term for $j=2$. When differences are taken over odd quartets, the weights $1,\delta,d,W_i$ sum to $D,zY,2LY,WY$ respectively. Substitution yields (4).
+\end{proof}
+
+\hd{7. A host where length eight is necessary}
+Take $q=32$, $z=68$. Keep two zero columns incident to all possible edges. On the remaining 66 zeros omit the first 1088 pairs in lexicographic order with endpoints numbered $0,\ldots,65$. There are 131 vertices and $2L=qz$. For the masks
+\[
+\begin{array}{c|rrr}
+  &A&B&A+67B\\\hline
+ \file{0xa141b20a}&635&75&5660\\
+ \file{0x7f2}&568&76&5660
+\end{array}
+\]
+one has $D=0$ and $Y=-1$. Then
+\[
+       \Delta b_3=\cdots=\Delta b_7=0,\qquad
+                         \Delta b_8=48\,799\,104 .
+\]
+Restoring just the last omitted edge gives $\Delta b_7=384$. At fixed $L$ the shape of the omitted edges can affect the eighth count. Take $q=8,z=8$ and compare \file{0x4c} with zero. For three omissions forming a path, a matching or a star, $W=4,0,6$ respectively. The differences at length seven are all $-32\,544$ and the differences at length eight are $-509\,376,-508\,800,-509\,664$.
+
+\smh{Independent computation.}
+The program \file{holes.py} partitions the positions of a cycle, weights each block of size $k$ by $(-1)^{k-1}(k-1)!$, and sums products of signed adjacency entries over arbitrary labels of the blocks. This imposes injectivity by the partition sieve. The resulting signed sum is divided by twice the length. No row or column decomposition is used in computing this sum.
+
+\newpage
+\hd{8. Why changing the polynomial cannot help through degree seven}
+Consider real polynomials in the entries $s_{ij}=s_{ji}$ of the signed adjacency matrix, including zeros for absent edges. Require invariance under vertex permutations and switchings. The coefficients cannot mark vertices or encode a distinguished host labelling. Degree counts every occurrence of an entry, including factors used to test edge presence via $s_{ij}^2$.
+
+\begin{theorem}\label{poly}
+For two members of the fixed host family in Sect.~5, agreement on $b_6,b_7$ is equivalent to agreement on all such invariant polynomials of degree at most seven. For $T=\sum t_v^2$ and the energy coefficients $e_j=[g^j]E_0(g)$ one has
+\[
+ \boxed{\Delta T=\tfrac12\Delta b_6,\qquad
+ \Delta e_6=\tfrac{21}{2}\Delta b_6,\qquad
+ 8\Delta e_7=145\Delta b_7+351\Delta b_6.}                       \tag{7}
+\]
+In particular the example of Sect.~7 first splits in polynomial degree eight.
+\end{theorem}
+
+\begin{proof}
+Average monomials over switchings and permutations. A nonzero average is a multiple of a sum over placements of a multigraph of even degrees. No loop contributes. If there are several components, multiply the corresponding connected sums, and separate coincidences across components. Overlapping placements have fewer components and the same total degree. Induction therefore reduces the problem to connected sums. Counts of placements below are edge sets without an automorphism factor.
+
+As in Sect.~6 translate the rows. The columns with an odd number of incident crossing edges must have zero XOR, and there must be evenly many since all row degrees are even. Dependence on $f$ requires at least four, with a distinct quartet at these orders. Each needs an odd number of column-side incidences as well. Thus at least four crossings and two column edges are necessary. At degree six or seven there must be exactly four crossings and they have distinct column ends. Repeated edges cannot occur in a changing term: a repeated pair contributes no parity, leaving fewer than six occurrences to realize the same constraint.
+
+For six edges only a 6-cycle or two triangles meeting in one vertex can change. The difference in signed sums for the 6-cycle is $-2\Delta b_6=12qD$. For the two triangles the four crossings meet one row and the labels pair in three ways, giving $-2\cdot3qD$. Equation (2) also gives $\Delta T=(\Delta\sum w_x^4+4c\Delta\sum w_x^3)/16=-3qD$. This proves the first relation.
+
+\newpage
+\smh{Seven occurrences.}
+The only connected simple even graphs with seven edges are a 7-cycle, a triangle and a square sharing just one vertex, and $J$, the graph obtained by adding the edge between the two degree-three vertices of $K_{2,3}$. Indeed a decomposition into simple cycles must use lengths $7$ or $3+4$. In the latter case a second common vertex must be opposite the first on the square. Write $V_{34}$ for the signed sum over the one-vertex intersections and $V_J$ for the sum over copies of $J$.
+
+If all three remaining edges are on the column side, they form a matching with one subdivided edge, or a three-edge star with all four ends in the quartet. In the former case, one common row gives a contribution $3q(2u-d)$ to the reference sum for the figure of two cycles meeting at a vertex. Two distinct rows instead give a 7-cycle or a disconnected placement. In the star case two rows give $4\cdot3$ choices with row sum $-q$ each, hence $-12q$ for the meeting cycles. One row gives $4q$ for $J$.
+
+If the remaining edges consist of two column edges and one row edge, the column edges are a matching. A split of the four crossing incidences over rows as $2+1+1$ gives a 7-cycle or a disconnected placement. A split as $3+1$ gives a triangle and a square meeting at the first row. For a choice of the singleton label $a$ the two distinct rows sum to $q^2\ind_{a=0}-q$. Over the matchings and singleton choices this gives $3(q^2\delta-4q)$. Combining the cases and multiplying by $-2$ for the change in sign gives
+\[
+ \Delta V_{34}=-6q\{(2u-8)D+KY\},\qquad
+                         \Delta V_J=-8qD.
+\]
+All these differences vanish if $\Delta b_6=\Delta b_7=0$. The converse follows by using the signed cycle sums as invariant polynomials since the host is fixed.
+
+\smh{Energy evaluation.}
+For six edges the spin weights are $-63/8,-21/4$ in the order above. For seven edges they are $-231/16,-43/4,21/32$ in the order $C_7$, the meeting cycles and $J$. They follow by the subset recurrence in \file{spin.pdf}, Sect.~2, evaluated in \file{readout.py}. Thus
+\[
+ \Delta e_7=(-231/16)(-2\Delta b_7)
+               -(43/4)\Delta V_{34}+(21/32)\Delta V_J .
+\]
+Substitution gives (7). Connected supports suffice by additivity of the energy on components. Finally the signed simple 8-cycle sum has degree eight and separates the example of Sect.~7.
+\end{proof}
+
+\newpage
+\hd{9. Hiding the entire construction from Hamilton cycles}
+For $r\ge2,\ell\ge1$ take a clique $T$ of order $r$ joined completely to the disjoint union of an independent set of order $r-1$ and a clique of order $\ell$. All edges outside the induced clique $T$ have positive sign. Allow arbitrary signs inside $T$.
+
+\begin{prop}
+The vertex connectivity is $r$. Every Hamilton cycle is positive regardless of those $\binom r2$ signs, and their number is
+\[
+                         r!(r-1)!\,\ell!/2 .
+\]
+There are $2^{\binom r2}$ distinct labelled switching classes among the signings, and the switching-isomorphism classes correspond exactly to unlabelled simple graphs on $r$ vertices.
+\end{prop}
+\begin{proof}
+Deleting $T$ disconnects the host and fewer deletions leave a universal vertex. The independent vertices use $2(r-1)$ of the $2r$ incidences at $T$ in a tour. The last clique needs two more, leaving none within $T$. Contract the spanning path in the last clique to one vertex. The tours now alternate with the $r$ vertices of $T$. Starting at a fixed vertex of $T$, order the other vertices of $T$, the $r$ alternating objects and the path in the last clique. Divide by two for reversal. The universal vertices are exactly $T$, and the spanning graph of the fixed positive edges is connected. Switching must therefore be constant after a host isomorphism, and every permutation of $T$ extends.
+\end{proof}
+
+\smh{Putting the arithmetic on the unused edges.}
+Use the original completion on $T$ with $r=2q+1$. The $s=r-1+\ell$ outside vertices are additional zero columns. Thus $z=s+2$, $c=s+1$ and $L=\binom{r-1}2+(r-1)\ell$. Theorem~\ref{recover} applies. The graphs are unbalanced with no balancing vertex: choose disjoint negative crossing edges from two distinct nonzero columns, then close them through two different outside vertices. A positive triangle on rows rules out antibalance. These graphs give examples outside the proposed list for Conjecture 6.1, at arbitrarily high connectivity. They do not by themselves address a frequency statement.
+
+For $q=4,\ell=2$ there are $14\,631\,321\,600$ tours on 19 vertices. Changing $f=0$ to the mask \file{0x2} leaves every tour unchanged. In contrast,
+\[
+  (\Delta T_{\rm stat},\Delta b_6,\Delta b_7,\Delta e_6,\Delta e_7)
+                      =(-144,-288,-4224,-3024,-89196),
+\]
+where $T_{\rm stat}=\sum t_v^2$. Counting the outside vertices as extra zeros is essential for these numbers.
+
+\newpage
+\hd{10. What was verified}
+\smh{Two exact computations.}
+Run the following in the directory containing this note. Use Python 3.10 or newer with assertions enabled. The second command uses NumPy.
+\begin{verbatim}
+python -B readout.py
+python -B holes.py
+\end{verbatim}
+\file{readout.py} uses integer triangle products, the direct Walsh sum, an independent three-variable sum for (3), and the eigenvector recurrence in \file{spin.py}. It checks every normalized function for $q=4,8$, one representative of each of the 14 Walsh multisets seen among all $2^{15}$ masks at $q=16$, and specified larger examples. It also enumerates tours for $2\le r\le5$ and $1\le\ell\le3$. For the two larger hosts on 18 and 19 vertices, all eight sign patterns are checked through order seven by the spin recurrence, and the tour counts there use the proved combinatorial formula.
+
+\file{holes.py} calculates the signed cycle sums by vertex identifications. Each individual partial contraction counts assignments of at most eight vertices with weights of absolute value at most one. For the largest example $131^8<2^{63}$, so the signed 64-bit contractions are exact. The final weighted sums use Python integers. For three signings of $K_9$ the partition computation is also checked against direct cycles through length eight. The computations corroborate the examples. The proofs for arbitrary $q,z,F$ use no finite cutoff.
+
+\hd{Sources and credit}
+\begin{itemize}
+\item The earlier character construction, moment identities, masks for $K_{65}$ and classification are in the accompanying atlas, \file{../atlas/output/pdf/ncv.pdf}, Sects.~29--37. The length-15 inference uses Theorem 16 there. The physical model and coefficient recurrence are in \file{spin.pdf}. Definitions of necklaces, the scope of the proposed list and frequency questions are discussed in \file{../hamilton/enumeration.pdf}.
+\item Yuta Shibahara proposed the use of character orthogonality and standard basis extraction, the vertex histogram $h$, and investigating the quantum, perturbative and arithmetic connections and the application to Conjecture 6.1. The refinements, formulas, examples and verification programs here were developed with AI assistance. See \file{../ORIGINS.md}. This is an unreviewed research note.
+\end{itemize}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf}{Thomas Zaslavsky, Negative (and positive) circles in signed graphs, Sect.~6.}
+
+\end{document}

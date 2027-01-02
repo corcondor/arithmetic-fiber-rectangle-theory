@@ -1,0 +1,12 @@
+b3,b4,b6,tr6,n0,n1,n2
+plus (114, 944, 50320, 305292, 2468, 3207, 766)
+minus (114, 944, 50272, 305292, 2480, 3195, 766)
+delta (0, 0, 48, 0, -12, 12, 0)
+K6: 1024 rooted switching representatives. K7-K9: 60 additional examples. PASS
+primes 5..10000: 1227 in 11,19 mod40: 151
+theta[11], plus,minus,delta: 12828 12780 48
+delta theta, up to q^40: [(4, 24), (6, -48), (8, 24), (11, 48), (15, -96), (16, 24), (19, 48), (27, 48), (30, -96), (32, 24), (36, 72), (39, -96)]
+two class polynomials: exact substitutions PASS
+gamma+, gamma-, delta, delta/theta[11] (gap convention)
+5975048369/3172538725171200 1403777108647/781117489152000000 1111311706387/12888438571008000000 1111311706387/618645051408384000000
+ALL PASS

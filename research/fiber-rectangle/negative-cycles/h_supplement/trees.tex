@@ -1,0 +1,128 @@
+% Compile with XeLaTeX. Standalone, no external graphic files.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21.5mm,top=19.5mm,bottom=18.5mm]{geometry}
+\usepackage{xcolor,amsmath,amssymb,booktabs}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{ink}{HTML}{172F46}
+\definecolor{jade}{HTML}{006A64}
+\definecolor{linec}{HTML}{638099}
+\definecolor{hot}{HTML}{A34419}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{EDF5F3}
+\pagestyle{empty}
+\setlength{\unitlength}{1pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newcommand{\vnode}[4]{\put(#1,#2){\color{#4}\circle*{15}}\put(#1,#2){\makebox(0,0){\color{white}\sffamily\bfseries\footnotesize #3}}}
+\newcommand{\topic}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\begin{document}
+\color{ink}
+{\sffamily\small\bfseries\color{jade}SIGNED COMPLETE GRAPHS\hfill DISCUSSION DRAFT\quad 29 DEC 2026}\par
+{\sffamily\bfseries\fontsize{21}{25}\selectfont Counting copies of a tree with one value of $h$}\par
+\hrule
+\vspace{3pt}
+In a signed $K_n$, put $t_v=\#\{\text{negative triangles containing }v\}$ and
+$h(t)=\#\{v:t_v=t\}$. Switching preserves every triangle sign, so $h$ is invariant under switching and relabelling.
+
+\begingroup\setlength{\fboxsep}{8pt}
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+\topic{Claim.} Let the negative edges form $a-r$ copies of $A$ and $r$ copies of $B$,
+all vertex-disjoint, with $n-12a$ isolated vertices, where $a\ge1$. Then
+\[
+                 \boxed{\ h(11a+3n-17)=r\ } .
+\]
+Thus the $a+1$ choices of $r$ give pairwise switching nonisomorphic signings.}}\endgroup
+
+\noindent\begin{minipage}{.486\linewidth}\centering
+{\sffamily\bfseries Tree $A$}\par
+\begin{picture}(205,111)
+\linethickness{.95pt}\color{linec}
+\qbezier(99,64)(84.5,64)(70,64)
+\qbezier(99,64)(113.5,64)(128,64)
+\qbezier(128,64)(145,64)(162,64)
+\qbezier(128,64)(128,49.5)(128,35)
+\qbezier(162,64)(177,64)(192,64)
+\qbezier(162,64)(162,80)(162,96)
+\qbezier(128,35)(115,24)(102,13)
+\qbezier(128,35)(141,24)(154,13)
+\qbezier(70,64)(55.5,64)(41,64)
+\qbezier(70,64)(70,80)(70,96)
+\qbezier(41,64)(26.5,64)(12,64)
+\vnode{99}{64}{0}{ink}
+\vnode{128}{64}{1}{jade}
+\vnode{162}{64}{2}{jade}
+\vnode{192}{64}{3}{ink}
+\vnode{162}{96}{4}{ink}
+\vnode{128}{35}{5}{jade}
+\vnode{102}{13}{6}{ink}
+\vnode{154}{13}{7}{ink}
+\vnode{70}{64}{8}{jade}
+\vnode{41}{64}{9}{ink}
+\vnode{12}{64}{10}{ink}
+\vnode{70}{96}{11}{ink}
+\end{picture}
+\end{minipage}\hfill\begin{minipage}{.486\linewidth}\centering
+{\sffamily\bfseries Tree $B$}\par
+\begin{picture}(205,111)
+\linethickness{.95pt}\color{linec}
+\qbezier(99,64)(113.5,64)(128,64)
+\qbezier(99,64)(105,49)(111,34)
+\qbezier(99,64)(84.5,64)(70,64)
+\qbezier(70,64)(55.5,64)(41,64)
+\qbezier(70,64)(70,47)(70,30)
+\qbezier(41,64)(26.5,64)(12,64)
+\qbezier(41,64)(41,80)(41,96)
+\qbezier(128,64)(145,64)(162,64)
+\qbezier(162,64)(177,64)(192,64)
+\qbezier(162,64)(162,80)(162,96)
+\qbezier(111,34)(127,25)(143,16)
+\vnode{99}{64}{0}{jade}
+\vnode{70}{64}{1}{jade}
+\vnode{41}{64}{2}{jade}
+\vnode{12}{64}{3}{ink}
+\vnode{41}{96}{4}{ink}
+\vnode{70}{30}{5}{ink}
+\vnode{128}{64}{6}{ink}
+\vnode{162}{64}{7}{hot}
+\vnode{192}{64}{8}{ink}
+\vnode{162}{96}{9}{ink}
+\vnode{111}{34}{10}{ink}
+\vnode{143}{16}{11}{ink}
+\end{picture}
+\end{minipage}
+
+{\small\color{dimc}Only negative edges are shown. The coloured vertices have degree three in the forest.
+The one in \textcolor{hot}{orange} is the only vertex whose neighbours have degrees $2,1,1$.}\par
+\topic{Proof.} Write $m=11a$. In the forest let $N(v)$ be the neighbours of $v$,
+$d_v=|N(v)|$ and $s_v=\sum_{u\in N(v)}d_u$. Switch the vertices of $N(v)$.
+Every edge at $v$ is now positive, so the remaining negative edges correspond
+one-to-one to negative triangles at $v$. The cut contains $d_v(n-d_v)$ edges,
+of which $s_v$ were negative because $N(v)$ is independent. Hence
+\[
+                  t_v=m+d_v(n-d_v)-2s_v .
+\]
+If $d_v\le 2$, then $s_v\ge d_v$ gives $t_v\le m+2n-8<m+3n-17$.
+If $d_v=3$, then $t_v=m+3n-17$ precisely when $s_v=4$. All four degree-three
+vertices in each tree are accounted for below.
+\begin{center}\vspace{-4pt}\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+Tree & Vertices $v$ & Values of $s_v$ in that order & Contribution to $h(m+3n-17)$\\
+\midrule
+$A$ & $1,2,5,8$ & $8,5,5,5$ & $0$\\
+$B$ & $0,1,2,7$ & $7,7,5,\mathbf{4}$ & $1$ from vertex $7$\\
+\bottomrule
+\end{tabular}\par\vspace{-4pt}\end{center}
+This proves the formula. In particular, for $n=12$ and $a=1$, we have $h(30)=0$ for $A$ and $h(30)=1$ for $B$.\hfill$\square$
+
+\topic{What stays the same.} The two trees have equal counts of path forests by number of edges
+and number of nontrivial components. Their generating polynomials multiply under disjoint union. The path-forest expansion in the manuscript therefore gives the same negative cycle vector for all $r$.
+
+\vfill\hrule\smallskip
+{\small\color{dimc}Thomas Zaslavsky's comment on the usefulness of $h(t)$ prompted this shorter proof.
+The invariant was already used for smaller examples in the original draft. In the subsequent discussion, ChatGPT suggested the displayed identity and its proof via neighbour degrees.}
+\end{document}

@@ -1,0 +1,17 @@
+exact XOR versus recurrence and return moments: PASS
+s 32 target -1.0 t 5 P 0.020776658 asymptotic at actual c 0.101060253 TV 0.964622227
+s 32 target 0.0 t 13 P 0.762326121 asymptotic at actual c 0.733304929 TV 0.401290632
+s 32 target 1.0 t 21 P 0.970674174 asymptotic at actual c 0.958888817 TV 0.136688151
+s 128 target -1.0 t 45 P 0.12449874 asymptotic at actual c 0.146350716 TV 0.846913039
+s 128 target 0.0 t 77 P 0.781583928 asymptotic at actual c 0.770989522 TV 0.381675823
+s 128 target 1.0 t 109 P 0.968798149 asymptotic at actual c 0.96541418 TV 0.142102719
+s 512 target -1.0 t 271 P 0.150430241 asymptotic at actual c 0.156519535 TV 0.831531004
+s 512 target 0.0 t 399 P 0.781450274 asymptotic at actual c 0.778030651 TV 0.380596794
+s 512 target 1.0 t 527 P 0.967610445 asymptotic at actual c 0.96660271 TV 0.143659374
+s 2048 target -1.0 t 1439 P 0.154848122 asymptotic at actual c 0.156642748 TV 0.828123069
+s 2048 target 0.0 t 1951 P 0.779165903 asymptotic at actual c 0.778113511 TV 0.382697719
+s 2048 target 1.0 t 2463 P 0.966912866 asymptotic at actual c 0.966616641 TV 0.145486351
+s 8192 target -1.0 t 7179 P 0.157093538 asymptotic at actual c 0.157618105 TV 0.826333729
+s 8192 target 0.0 t 9227 P 0.779079777 asymptotic at actual c 0.778767456 TV 0.38268989
+s 8192 target 1.0 t 11275 P 0.966811231 asymptotic at actual c 0.966726543 TV 0.145760768
+PASS

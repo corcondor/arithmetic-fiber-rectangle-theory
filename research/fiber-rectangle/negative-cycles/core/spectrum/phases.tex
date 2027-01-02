@@ -1,0 +1,1911 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Arithmetic phases and Fourier measurement}
+\newcommand{\longtitle}{Fourier measurement at powers of 41}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={Fourier measurement at powers of 41},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}QUANTUM STATES}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.112}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\uu}{u_{\rm A}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\atanh}{arctanh}
+\DeclareMathOperator{\sign}{sgn}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dg}{\delta}
+\newcommand{\dd}{\Delta}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\ts}{\tau}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\bk}[1]{\langle#1\rangle}
+\newcommand{\ex}{\mathrm e}
+\newcommand{\id}{\mathbf1}
+\newcommand{\ch}{\mathcal E}
+\newcommand{\op}{\mathcal O}
+\newcommand{\herm}{\mathrm h}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\iii}{\mathrm i}
+\newcommand{\pmom}{\mathcal M}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\wh}{\widehat}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\mK}{\mathfrak k}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\logg}{\operatorname{log}}
+\newcommand{\tco}{\mathcal T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\rw}{\mathcal W}
+\newcommand{\vS}{V_{\square}}
+\newcommand{\vT}{V_{\triangle}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\HHr}{\mathcal H_r}
+\newcommand{\rR}{\mathcal R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\qh}{q_{\rm H}}
+\newcommand{\bh}{\beta_{\rm H}}
+\newcommand{\Te}{\mathcal E}
+\newcommand{\OQ}{\mathscr O}
+\newcommand{\Delt}{\Delta}
+\newcommand{\hX}{\mathsf X}
+\newcommand{\az}{\mathsf A}
+\newcommand{\Ps}{\Psi}
+\newcommand{\Jp}{\mathrm J}
+\newcommand{\Gm}{\mathrm G}
+\newcommand{\ssq}{{\square}}
+\newcommand{\str}{{\triangle}}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\avp}{\overline p}
+\newcommand{\Et}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\tg}{\mathsf T}
+\newcommand{\ttg}{\mathsf T'}
+\newcommand{\Jg}{\mathcal J}
+\newcommand{\pv}{P_{\rm m}}
+\newcommand{\clg}{\operatorname{Cl}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pr}{\mathfrak p}
+\newcommand{\Ff}{\mathbb F}
+\newcommand{\nm}{\operatorname{N}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Oo}{\mathcal O}
+\newcommand{\vp}{\nu_p}
+\newcommand{\pfrac}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\Dg}{\mathsf{D}}
+\newcommand{\gp}{\mathsf{G}}
+\newcommand{\Tt}{\mathsf{T}}
+\newcommand{\Jcal}{\mathcal J}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\Impart}{\operatorname{Im}}
+\newcommand{\trr}{\operatorname{Tr}}
+\newcommand{\VS}{\mathcal V}
+\newcommand{\bd}{\mathsf b}
+\newcommand{\ppref}{P}
+\newcommand{\uj}{\mathsf u}
+\newcommand{\Sc}{\mathsf S}
+\newcommand{\lp}{d}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\at}{\varrho}
+\newcommand{\nmA}{\mathcal A}
+\newcommand{\lpct}{\ell}
+\newcommand{\qf}{\mathcal F}
+\newcommand{\ro}{\mathcal R}
+\newcommand{\negat}{\mathrm{neg}}
+\newcommand{\ule}{\mathsf u}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\mreal}{N_{\rm nr}}
+\newcommand{\dmu}{\mathrm d}
+\newcommand{\yker}{\mathcal V}
+\newcommand{\sneg}{\operatorname{neg}}
+\newcommand{\wt}{\mathsf w}
+\newcommand{\ac}{\mathcal C}
+\newcommand{\ti}{\mathbf t}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\disc}{disc}
+\newcommand{\sh}{\mathfrak s}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\hab}{\mathfrak a}
+\newcommand{\bs}{\mathfrak b}
+\newcommand{\sfs}{\mathfrak S}
+\newcommand{\Dl}{\mathcal L}
+\newcommand{\uq}{\mathsf u}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\chq}[2]{\mathrm e_{#1}(#2)}
+\newcommand{\Qn}{\mathcal Q}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\CP}{\mathcal I}
+\newcommand{\Eul}{\mathcal E}
+\newcommand{\rk}{\mathcal R}
+\begin{document}
+
+\chapnav{1}{01   From zeros to phases}%
+\intro{Two analytic branches attached to a repeated Lie bracket agree in their first slope at 41. Combining them with the weight 19 replaces a flat Fourier distribution by a cubic exponential sum. At dimension $41^4$, two independent measurements agree 121 times as often as they do for an ordinary weight.}
+{\sffamily\small\color{dimc}Original research questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+\hd{1\quad What the measurement detects}
+For an input label $x$, two outputs $\tau_{22}(x),\tau_{38}(x)$ tell us the zeros of an analytic interpolation of the bracket. They have different quadratic coefficients. Use them as phases and prepare
+\[
+ \frac1{\sqrt q}\sum_{x\bmod q}
+ \exp\left(\frac{2\pi\ii}{q}(\tau_{38}(x)+u\tau_{22}(x))\right)\ket x,
+ \qquad q=41^k .
+\]
+The computational basis always sees a uniform distribution. The Fourier basis distinguishes two cases for $k\ge3$.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Weight modulo 41 & Outcomes at $k=4$ & Collision probability\\
+\midrule
+Any except 19 & 68,921 & $1/68{,}921$\\
+19 & 861 & $121/68{,}921$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A collision means that measurements of two independent copies in the same basis agree. Our calculation determines the distribution at every $k$. Pairing opposite labels also produces a quartic measurement of the two coordinates of $5-4\ii$ on a curve of invariant $1728$ (page 44).
+\boxline{The state is constructed from the interpolation. The calculation does not identify this measurement with an experiment on the original thirteen spins, or settle whether an interpolated zero is an integer.}
+\pg{2\quad The arithmetic input}
+Fix $p=41$. Write $\nu(p)=1$, $\nu(0)=+\infty$. We recall the construction of the two branches from Part XVI, \file{slopes41.md}, Sections 1--3. In the ring of formal power series set
+\[
+ W_t=x+t\{W_t^2 W_t'-2xW_t(W_t W_t')'\},\quad W_t(0)=0,
+ \quad J=W_t W_t',
+\]
+\[
+ K_t=W_t^3/x^2,\qquad \beta_t=(W_t^2J'-J^2/2)/x,\qquad f(b)=2b^2(b+1).
+\]
+Here the prime differentiates in $x$. The equation determines the next coefficient from earlier ones. For $m\ge1$ set $z_0=1$ and compute
+\[
+ j z_j=f(m-j)\sum_{i<j} z_i[x^{j-i}]K_t\quad(1\le j<m).
+\]
+Our normalization of the polynomial of the repeated bracket is
+\[
+ S_m(t)=\sum_{i<m}z_i[x^{m-i}]\beta_t
+       =\frac{L_m(t)}{4^{m-1}(m-1)!(m+1)} .
+\]
+In Part XVI its zeros can also be read from $\det(I-tC_m)$. Here it is the dependence on the discrete label $m$ that supplies the phases.
+
+\smh{Two ordinary residues.} Take $r=22,38$ with $\sigma=34,22$, respectively, and
+\[
+ m=r+p(1+2T),\qquad t=1+pV .
+\]
+For $T$ a nonnegative integer form $F(T,V)=p^T T!\,\sigma^{-T}S_m(t)$. The cited interpolation theorem supplies a series with
+\[
+ \nu([T^iV^j]F)\ge(19/60)(i+j-1).
+\]
+In particular $F$ is integral and restricted. Throughout this paper, restricted means that coefficients tend to zero $p$-adically as total degree tends to infinity.
+\pg{3\quad An arithmetic meaning for each label}
+The reduction of $F$ is affine, with unit coefficient of $T$. Hence there is a unique restricted integral series $T=\tau_r(V)$ with $F(\tau_r(V),V)=0$. Subtract the equation at the root. Division by $T-\tau_r(V)$ has unit reduction, so
+\[
+ \nu(L_m(1+pV))=\nu((m-1)!)-T-\nu(T!)
+                         +\nu(T-\tau_r(V)).
+\]
+Indeed $m+1$ is a unit here. The $j$-th congruence on the index $T$ reads off precisely the condition that the last summand be at least $j$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+ box/.style={draw=jade,rounded corners=2pt,fill=pale,align=center,inner sep=6pt,font=\small}]
+\node[box] (x) at (0,0) {Deformation\\$t=1+41V$};
+\node[box] (a) at (4.6,.79) {$r=22$\\$T\equiv\tau_{22}(V)$};
+\node[box] (b) at (4.6,-.79) {$r=38$\\$T\equiv\tau_{38}(V)$};
+\node[box] (c) at (9.5,0) {Phase label\\$\tau_{38}+u\tau_{22}$};
+\draw[->,ink] (x)--(a);\draw[->,ink] (x)--(b);
+\draw[->,ink] (a)--node[above,font=\small]{$u$}(c);
+\draw[->,ink] (b)--node[below,font=\small]{$1$}(c);
+\end{tikzpicture}
+\end{center}
+All labels in the diagram can be taken modulo $q=p^k$. Each branch is an isometry, since it reduces coefficientwise to an affine function of slope 3. Thus on its own it permutes every finite label set.
+\tagline{What remains open}
+At $V=0$ the zero question is whether $\tau_r(0)$ belongs to $\zz_{\ge0}$, for these two index families. Knowing a branch to an arbitrarily prescribed finite precision cannot by itself give a negative answer. In what follows, we use coefficients with rigorous precision bounds to establish statements uniform in the measurement dimension.
+\pg{4\quad Certifying the coefficients}
+\begin{prop}
+The digits of the two series through precision $p^7$ are given below. A row lists, in ascending powers of $V$, the coefficients of the polynomial multiplying $p^j$. All omitted entries vanish at the displayed precision.
+\end{prop}
+\begin{center}
+\small
+\begin{tabular}{c@{\qquad}ll}
+\toprule
+$j$ & $\tau_{22}$ & $\tau_{38}$\\
+\midrule
+0 & $32,3$ & $22,3$\\
+1 & $3,0,36$ & $39,5,13$\\
+2 & $14,31,26,3$ & $29,40,16,22$\\
+3 & $27,16,29,19,7$ & $36,20,0,40,27$\\
+4 & $39,33,33,19,25,11$ & $16,3,36,40,4,21$\\
+5 & $1,10,6,6,16,36,1$ & $31,40,38,17,30,40,11$\\
+6 & $15,29,1,5,20,10,37,5$ & $14,32,5,11,40,13,24,35$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+The valuation bound on $F$ kills all degrees above $1+\lfloor 6\cdot60/19\rfloor=19$ modulo $p^7$. Evaluate at the 210 pairs $T,V\ge0$ with $T+V\le19$. Newton interpolation uses the polynomials
+$\binom T i\binom V j$ with $i+j\le19$. Their matrix on this triangle is unit triangular in order of total degree. The factorials are units.
+
+For these samples $m<p^2$. Replace $z_j$ by $p^{\lfloor j/p\rfloor}z_j$. In the recurrence cancel the one possible factor $p$ of $j$. The power on the term indexed by $i<j$ is now $\lfloor(j-1)/p\rfloor-\lfloor i/p\rfloor\ge0$. The last sum gives $p^{1+2T}S_m$. Compute modulo $p^{8+T}$ before dividing by $p^{1+T}$. At each lifting step subtract the residual times the inverse of $F_T\bmod p$ in the new digit. The program \file{phases.py} checks the full polynomial remainder.
+\end{proof}
+\pg{5\quad A phase from two reversible permutations}
+Work in the cyclic group $R_k=\zz/p^k\zz$ and let $e_q(a)=\exp(2\pi\ii a/q)$. For any integral restricted phase $\Phi$ define
+\[
+ \ket{\psi_\Phi}=q^{-1/2}\sum_{x\in R_k} e_q(\Phi(x))\ket x,
+ \qquad \ket{\wh s}=q^{-1/2}\sum_x e_q(sx)\ket x.
+\]
+The probability of the Fourier outcome $s$ is
+\[
+ P_\Phi(s)=q^{-2}\left|\sum_x e_q(\Phi(x)-sx)\right|^2 .
+\]
+Kronecker orthogonality $\sum_x e_q(ax)=q\,\ind_{a=0\bmod q}$ gives total probability one.
+\tagline{A preparation with a three-register state}
+Apply the two branch permutations to the last two registers of the state $q^{-1/2}\sum_x\ket{x,x,x}$. This gives
+\[
+ q^{-1/2}\sum_x\ket{x,\tau_{22}(x),\tau_{38}(x)} .
+\]
+Measure the last two in the Fourier basis. Each pair has probability $q^{-2}$ by orthogonality of the first register. The conditional state for $(-u,-1)$ is $\ket{\psi_{\Phi_u}}$ with
+\[
+ \boxed{\Phi_u=\tau_{38}+u\tau_{22}.}
+\]
+One can also write the two labels into ancillas, apply their phase factors and reverse the computation. This prepares the state without postselection. Equivalently, act for one unit of time with a diagonal Hamiltonian of entries $-2\pi [\Phi_u(x)]_q/q$ on the uniform state with $\hbar=1$. Brackets here mean least nonnegative residues.
+\boxline{These are exact finite constructions. They imply no bound on the circuit size for computing a general digit of a branch.}
+\pg{6\quad What a lower precision does to the spectrum}
+\begin{lemma}
+Suppose $\Phi(x)=c+\lambda x+p^a G(x)$, with $G$ integral and restricted. Put $b=\min(a,k)$. Fourier outcomes are confined to
+$s\equiv\lambda\bmod p^b$. If $a<k$, the probabilities on $s=\lambda+p^a t$ are those of $G$ at level $\ell=k-a$.
+\end{lemma}
+\begin{proof}
+Write $x=x_0+p^{k-b}z$ with $x_0$ modulo $p^{k-b}$ and $z$ modulo $p^b$. The nonlinear part depends only on $x_0$. Summing the linear character over $z$ gives $p^b$ times the delta of the congruence, cancelling the corresponding part of the normalization. If $b=k$ only the single outcome $s=\lambda$ remains.
+\end{proof}
+\tagline{Quadratic reduction}
+Suppose $G\bmod p$ has degree two, with unit leading coefficient $a_2$. For $r\ne0\bmod p^\ell$, divide $G(x+r)-G(x)$ by a lift of $r$. This gives an integral restricted series reducing to
+\[
+ 2a_2x+\text{constant}\pmod p .
+\]
+It permutes every residue ring, since the divided difference between any two inputs is a unit. Thus
+\[
+ \sum_x e_{p^\ell}(G(x+r)-G(x))=0 .
+\]
+Opening the square in the probability formula and grouping by $r$ now gives $P_G(t)=p^{-\ell}$ for every $t$.
+\boxline{Only the degree after reduction matters in this argument. Higher powers in the original phase need not be discarded, estimated or fitted.}
+\pg{7\quad Two possible reductions}
+By the digit table, after subtracting $\Phi_u(0)+3(1+u)x$ and dividing by $p$, the polynomial modulo $p$ is
+\[
+ 5x+(13+36u)x^2.
+\]
+The coefficient of $x^2$ vanishes precisely for $u\equiv19\bmod p$.
+\begin{theorem}
+For $u\not\equiv19\bmod p$ the measurement is uniform on
+$s\equiv3(1+u)\bmod p$. If $u=19+pw$, put
+\[
+ \lambda=3(1+u)+5p,\qquad
+ G(x)=\frac{\Phi_u(x)-\Phi_u(0)-\lambda x}{p^2}.
+\]
+There is a single outcome $\lambda\bmod p^k$ for $k\le2$. For $k>2$ the only possible outcomes are $s=\lambda+p^2v$, with the spectrum of $G$ at level $k-2$. Its reduction is
+\[
+ \boxed{G(x)\equiv14x+(35+36w)x^2+38x^3\bmod p.}
+\]
+\end{theorem}
+\begin{proof}
+For the second case, use $(13+19\cdot36)/41=17$. The three coefficients reduce to
+\[
+ 40+19\cdot31,\quad 17+16+19\cdot26+36w,\quad 22+19\cdot3.
+\]
+The two conclusions follow from the preceding page.
+\end{proof}
+This also explains why a cancellation of the quadratic response always leaves a cubic response. The leading coefficients of the two series in degrees two and three form an invertible matrix modulo 41 after dividing the two degrees by $p$ and $p^2$. An additional factor of $p$ in a chosen lift of $u-19$ can change the displayed quadratic coefficient but cannot remove the cubic one.
+\newpage\chapnav{8}{02   A cubic normal form}%
+\hd{8\quad A normal form with the frequency as parameter}
+\begin{theorem}
+Let $G$ be an integral restricted series whose reduction is cubic. There exist integral restricted functions $y=y(x,v)$, $t=t(v)$ and $c=c(v)$ such that
+\[
+ G(x)-vx=y(x,v)^3-t(v)y(x,v)+c(v).
+\]
+Both $v\mapsto t(v)$ and, for fixed $v$, $x\mapsto y(x,v)$ are bijective isometries on $\zz_p$. For odd $G$, one may take $c=0$ and $y$ odd in $x$.
+\end{theorem}
+\begin{proof}
+Modulo $p$, translate to remove the quadratic term, then scale by the cube root of the leading coefficient. This is possible since $3$ is prime to $p-1$. We have a solution with $y_0=ax+b$, $a\ne0$, and $t_0(v)$ affine with slope $1/a$.
+
+Suppose we have a solution modulo $p^n$, $n\ge1$. Express the left side minus the right side, divided by $p^n$ and reduced modulo $p$, as a polynomial in $y_0,v$. Division by $3y_0^2-t_0$ over $\Ff_p[v]$ gives
+\[
+ (3y_0^2-t_0)A(y_0,v)-B(v)y_0+C(v).
+\]
+Add $p^n$ times lifts of $A,B,C$ to $y,t,c$. This solves the equation modulo $p^{n+1}$. In the odd case, division of an odd error by the even quadratic gives an odd quotient and $C=0$.
+
+The lifts converge in the ring of restricted series, since the corrections are polynomials divisible by $p^n$. Both required maps retain affine reductions of unit slope. The isometry argument on page 6 applies.
+\end{proof}
+The variable change is allowed to depend on the output label. This preserves a complete sum at each frequency individually.
+\pg{9\quad The distinguished frequency}
+For $\ell\ge1$ define the cubic sums and probabilities by
+\[
+ S_\ell(t)=\sum_{y\bmod p^\ell}e_{p^\ell}(y^3-ty),\qquad
+ P_\ell(t)=p^{-2\ell}|S_\ell(t)|^2 .
+\]
+Set $S_0=P_0=1$. The subscript on $S$ in this section denotes precision in a cubic sum. The normalized bracket on page 2 will no longer enter. The normal form proves that the probabilities at weight $19+pw$ are $P_\ell(t(v))$ with $\ell=k-2>0$, besides zeros outside the allowed progression. This identity concerns every lift of the weight.
+\tagline{Locating the degenerate stationary point}
+The unique zero $x_*$ of $G''$ exists by its affine reduction with unit slope. At a stationary point $G'(x)=v$, differentiating the normal form once and twice in $x$ gives
+\[
+ 3y^2-t(v)=0,\qquad G''(x)=6y(y_x)^2 .
+\]
+Since $y_x$ is a unit, the unique frequency mapping to $t=0$ is
+\[
+ v_*=G'(x_*).
+\]
+Indeed $v_*$ gives $y=0$ by the preceding identities. Conversely if $t(v)=0$, solve $y(x,v)=0$ to obtain a stationary point with $G''=0$.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Quantity for $u=19$ & Residue\\
+\midrule
+$x_*$ modulo 41 & 13\\
+$v_*$ modulo 41 & 18\\
+$\lambda$ modulo $41^2$ & 265\\
+$\lambda+41^2v_*$ modulo $41^3$ & 30,523\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $k=3$ this gives an absent outcome inside the permitted arithmetic progression. We next show that it is the only one there.
+\pg{10\quad The first cubic level}
+\begin{prop}
+$S_1(t)$ vanishes exactly at $t=0$. Moreover the 40 nonzero probabilities are pairwise distinct.
+\end{prop}
+\begin{proof}
+Since cubing permutes $\Ff_p$, $S_1(0)=0$. For a sum of $p$ many $p$th roots of unity to vanish, the multiplicity of every power must be one. Indeed their counting polynomial is a multiple of $1+X+\cdots+X^{p-1}$ and has degree at most $p-1$. Thus vanishing requires the cubic to be a permutation.
+
+For $t\ne0$ an off-diagonal collision of the cubic is the same as a solution $x\ne y$ of
+\[
+ x^2+xy+y^2=t .
+\]
+Writing $\omega$ for a primitive cube root in $\Ff_{p^2}$ gives the norm of $x-\omega y$. Each nonzero fiber has $p+1$ points. At most two have $x=y$, proving nonvanishing.
+
+Finally the sums are real by oddness. Equality of two probabilities would give $S_1(t)=\pm S_1(t')$. The same cyclotomic argument yields equality of multiplicity lists for the plus sign, or pointwise sum two for the minus sign. Take the moment of order 14 over $\Ff_p$. The only multiple of 40 among the exponents $42-2j$ for $0\le j\le14$ is 40. Hence
+\[
+ \sum_x(x^3-tx)^{14}=14t.
+\]
+This gives $t=t'$ or $t=-t'$ respectively. For the second case the moment of order 16 has only the exponent $48-2\cdot4=40$, giving $-\binom{16}4 t^4$. The binomial is a unit, excluding the minus sign for nonzero $t$.
+\end{proof}
+The use of moments here is over the finite field, so no numerical separation threshold enters.
+\pg{11\quad Two stationary points or none}
+At $\ell\ge2$ group inputs by their residue modulo $p^{\ell-1}$. Summing the last digit gives zero unless $3x^2=t\bmod p$. For $p\nmid t$ this leaves either nothing or two balls, with centers $\pm z$ satisfying $3z^2=t$ in $\zz_p$. The two roots lift uniquely since $6z$ is a unit.
+\begin{lemma}
+For $p\nmid t$ and $t=3z^2$ at level $\ell\ge2$,
+\[
+ P_\ell(t)=4p^{-\ell}\cos^2(4\pi z^3/p^\ell).
+\]
+\end{lemma}
+\begin{proof}
+Write $x=z+h$, $p\mid h$, so
+\[
+ x^3-tx=-2z^3+3zh^2(1+h/(3z)).
+\]
+The substitution $h\mapsto h\sqrt{1+h/(3z)}$ permutes $p\zz_p$ at each level. After dividing $h$ by $p$ the corresponding change has identity reduction, using the root congruent to 1. The quadratic sum on the ball therefore equals the full quadratic sum $Q_\ell(3z)$, since other balls cancel. Orthogonality after the invertible change $(x,y)\mapsto(x+y,x-y)$ in the squared modulus gives $|Q_\ell(3z)|^2=p^\ell$.
+
+At $-z$ the factor is $Q_\ell(-3z)=Q_\ell(3z)$ since $-1$ is a square modulo 41 and its square root lifts. The constant phases add to $2\cos(4\pi z^3/p^\ell)$. This cosine cannot vanish at an odd denominator.
+\end{proof}
+The two contributions have equal modulus. They can interfere very weakly or very strongly, but never cancel exactly on these unit labels.
+\pg{12\quad The singular ball}
+When $p\mid t$ and $\ell\ge2$, only $x\equiv0\bmod p$ contributes. At $\ell=2$ the resulting sum is $p$. At higher levels we have
+\[
+ S_\ell(t)=
+ \begin{cases}
+ 0 & \nu(t)=1,\\
+ p^2 S_{\ell-3}(t/p^2)& p^2\mid t .
+ \end{cases}
+\]
+Indeed, set $x=py$. If $t=pu$ with $u$ a unit, the remaining phase after removing $p^2$ is $py^3-uy$, a permutation at positive level $\ell-2$. If $p^2\mid t$, remove $p^3$ instead. Each residue $y\bmod p^{\ell-3}$ occurs $p^2$ times.
+\begin{center}
+\begin{tikzpicture}[node distance=8mm,>=stealth,font=\small,
+ b/.style={rounded corners=2pt,draw=jade,align=center,fill=pale,inner sep=6pt}]
+\node[b] (t) at (0,0){Frequency $t$ at level $\ell\ge3$};
+\node[b] (a) at (-4.4,-1.7){Unit\\two points or zero};
+\node[b] (d) at (0,-1.7){$\nu(t)=1$\\zero};
+\node[b] (c) at (4.4,-1.7){$p^2\mid t$\\reduce by 3 levels};
+\draw[->,ink] (t)--(a);\draw[->,ink] (t)--(d);\draw[->,ink] (t)--(c);
+\end{tikzpicture}
+\end{center}
+\smh{The probability recursion.} In the last case
+\[
+ \boxed{P_\ell(p^2v)=p^{-2}P_{\ell-3}(v).}
+\]
+There are $p$ frequency lifts of each $v\bmod p^{\ell-3}$. Thus the total mass of this part is $p^{-1}$ at every $\ell\ge3$. At $\ell=2$ the $p$ singular labels likewise have total mass $1/p$.
+
+This separates the frequency scale from the amplitude scale. Moving inward by two powers of $p$ removes three levels of phase precision.
+\pg{13\quad Exact count and multiplicity}
+Let $N_\ell$ count the nonzero outcomes and $D_\ell$ the distinct positive values of $P_\ell$. Set $A_\ell=(p-1)p^{\ell-1}/2$ for $\ell\ge1$.
+\begin{theorem}
+The two recursions for $\ell\ge3$ are
+\[
+ N_\ell=A_\ell+pN_{\ell-3},\qquad
+ D_\ell=A_\ell+D_{\ell-3}.
+\]
+Their starting triples are $(1,40,861)$ and $(1,40,821)$.
+\end{theorem}
+\begin{proof}
+There are $A_\ell$ stationary unit labels. Cubing is a permutation of the units, and the cosine squares for two such labels are equal precisely when the stationary points $z$ and $z'$ satisfy $z^3\equiv\pm z'^3\bmod p^\ell$. This gives the same $t$.
+
+The value on a unit label is $p^{-\ell}(2+\xi+\xi^{-1})$ for a primitive $p^\ell$-th root $\xi$. It has degree $\varphi(p^\ell)/2$ over $\Q$, as its stabilizer in the cyclotomic group consists of the two signs. It therefore cannot equal a rational multiple of a value at any lower level. At level two the other values are all $p^{-2}$. Now apply the singular recursion and the first-level result.
+\end{proof}
+In particular,
+\[
+ \lim_{\ell\to\infty}\frac{N_\ell}{p^\ell}
+ =\frac{(1-1/p)/2}{1-p^{-2}}=\frac{41}{84},
+ \qquad
+ \lim_{\ell\to\infty}\frac{D_\ell}{p^\ell}
+ =\frac{(1-1/p)/2}{1-p^{-3}} .
+\]
+The two limits differ because repeated values on a deeper level contribute many outcomes but just one value per orbit of the lifting rule.
+\pg{14\quad Recovering the depth from one exact probability}
+The recursion has a useful converse. Let $\alpha>0$ be an outcome probability of the cubic sum at a known level $\ell$. Count the successive applications of the singular recursion before reaching a unit label or a base level. Call this count $j$ and set $n=\ell-3j$.
+\begin{prop}
+If $\alpha$ is irrational then its degree is $20\cdot41^{n-1}$ and its multiplicity is $41^j$. A rational positive probability is possible only at $n=0,2$. It is then $p^{-2j}$ or $p^{-2j-2}$ and has multiplicity $p^j$ or $p^{j+1}$, respectively.
+\end{prop}
+\begin{proof}
+For $n\ge2$ on the unit part this follows from the degree calculation. At $n=1$ the automorphism sending $e_p(1)$ to $e_p(a)$ sends $P_1(t)$ to $P_1(b^2t)$ where $b^3=a$. To see this, change $x$ to $bx$ in the transformed sum. By page 10 all 40 nonzero values are distinct. Each orbit therefore has size 20. The two rational cases are precisely the single value at level zero and the singular part at level two. Multiplicities follow at each step because there are $p$ frequency lifts.
+\end{proof}
+\tagline{Two different meanings of precision}
+For a fixed measurement dimension the degree determines $n$ whenever the probability is irrational. For rational positive outcomes $\ell\bmod3$ selects the base case. Thus an exact probability knows how many times its sum entered the singular ball.
+\boxline{This is a statement about algebraic numbers. Sampling with finite experimental error does not in general determine a number field or distinguish arbitrarily close probabilities.}
+\newpage\chapnav{15}{03   Probability and entropy}%
+\hd{15\quad How often do two outcomes agree?}
+For a phase $F$ on a cyclic group of odd order $Q$ let
+\[
+ A_F(a)=Q^{-1}\sum_x e_Q(F(x+a)-F(x)).
+\]
+Its Fourier coefficients are the probabilities. Orthogonality gives
+\[
+ \sum_t P_F(t)^2=\frac1Q\sum_a|A_F(a)|^2 .
+\]
+For the cubic $F(x)=x^3$ at level $\ell>0$ the difference is
+$3ax^2+3a^2x+a^3$. If $\nu(a)=j<\ell$, after division by $p^j$ it has unit quadratic coefficient. Thus $|A_F(a)|^2=p^{j-\ell}$ by page 6. At $a=0$ it equals one. There are $(p-1)p^{\ell-j-1}$ shifts of valuation $j$. Consequently
+\[
+ \boxed{\sum_t P_\ell(t)^2=p^{-\ell}(1+(1-1/p)\ell).}
+\]
+For the original phases $k\ge2$, divide by the collision probability of any ordinary weight. This gives exactly
+\[
+ \frac{\Pr(\text{agreement at }u\equiv19)}
+      {\Pr(\text{agreement at }u\not\equiv19)}
+  =p+(p-1)(k-2).
+\]
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+$k$ & Dimension & Ordinary outcomes & Ratio\\
+\midrule
+2 & 1,681 & 41 & 41\\
+3 & 68,921 & 1,681 & 81\\
+4 & 2,825,761 & 68,921 & 121\\
+5 & 115,856,201 & 2,825,761 & 161\\
+\bottomrule
+\end{tabular}
+\end{center}
+The linear factor is a sum of identical contributions from the different nonzero shift valuations.
+\pg{16\quad The full probability moments}
+For a real $s>0$ put
+\[
+ M_\ell(s)=\sum_t P_\ell(t)^s,\qquad
+ W_\ell(s)=p^{(s-1)\ell}M_\ell(s).
+\]
+$W_\ell(s)$ is the moment of $p^\ell P_\ell(t)$ for $t$ uniform on all labels, including the zeros. Define
+\[
+ c_{s,\ell}=\frac1{2p^\ell}
+ \sum_{\substack{z\bmod p^\ell\\p\nmid z}}
+      \big(4\cos^2(4\pi z/p^\ell)\big)^s .
+\]
+\begin{prop}
+$W_0=1$, $W_2=c_{s,2}+1/p$ and, for $\ell\ge3$,
+\[
+ \boxed{W_\ell(s)=c_{s,\ell}+p^{s-2}W_{\ell-3}(s).}
+\]
+For $1\le s\le40$ integral and $\ell\ge2$,
+\[
+ c_{s,\ell}=\frac{1-1/p}2\binom{2s}{s}.
+\]
+\end{prop}
+\begin{proof}
+The unit sum uses both signs of $z$ and cubing permutes units. On the singular part a mass is multiplied by $p^{-2}$ with multiplicity $p$. Changing the normalization leaves $p^{s-2}$. At level two one has $p$ copies of $p^{-2}$.
+
+For the integer formula expand $(e_{p^\ell}(2z)+e_{p^\ell}(-2z))^{2s}$. Subtract the sum on multiples of $p$ from the unrestricted sum. Except for the middle term all frequencies are $4j$, $0<|j|\le40$, divisible neither by $p^\ell$ nor by $p^{\ell-1}$. Only the central binomial coefficient survives.
+\end{proof}
+For larger integral $s$ the same expansion works by retaining the frequencies divisible by each modulus separately.
+\pg{17\quad Where the second moment changes the limit}
+From the two Riemann sums over all residues and over multiples of $p$,
+\[
+ \lim_{\ell\to\infty}c_{s,\ell}=c_s
+   =(1-1/p)\frac{2^{2s-1}\Gamma(s+1/2)}{\sqrt\pi\,\Gamma(s+1)}.
+\]
+The last expression follows by substituting $\sin^2\theta$ in the integral of $|\cos\theta|^{2s}$ over a quadrant. In particular $c_s>0$.
+\begin{theorem}
+Write $\ell=3m+a$ with $0\le a<3$. Then
+\[
+ \begin{aligned}
+ W_\ell(s)&\longrightarrow \frac{c_s}{1-p^{s-2}} &&(0<s<2),\\
+ W_\ell(2)&=1+(1-1/p)\ell,\\
+ p^{-(s-2)m}W_\ell(s)&\longrightarrow
+ W_a(s)+\sum_{i=1}^\infty p^{-(s-2)i}c_{s,a+3i} &&(s>2).
+ \end{aligned}
+\]
+All limits on the right are finite and strictly positive.
+\end{theorem}
+\begin{proof}
+Iterating the exact recursion gives
+\[
+ W_\ell=p^{(s-2)m}W_a+
+      \sum_{j=0}^{m-1}p^{(s-2)j}c_{s,\ell-3j}.
+\]
+For $s<2$ use boundedness of the unit contributions and a summable geometric majorant. For $s>2$ divide by the first prefactor and reverse the summation. Page 15 gives equality at the boundary.
+\end{proof}
+For $s>2$ the limiting constant can depend on the remainder $a$. When $s$ is integral and at most 40 the series on the right reduces to $c_s/(p^{s-2}-1)$, in addition to the base term $W_a(s)$.
+\pg{18\quad Entropy per unit of precision}
+For $s\ne1$ let $H_s=(1-s)^{-1}\log M_\ell(s)$ with natural logarithms. Use $H_1=-\sum P_\ell\log P_\ell$ and $H_\infty=-\log\max P_\ell$. The convention $0\log0=0$ is understood.
+\begin{theorem}
+The dimensions of the cubic distribution are
+\[
+ \lim_{\ell\to\infty}\frac{H_s}{\ell\log p}=
+ \begin{cases}
+ 1&0<s\le2,\\[2pt]
+ (2s-1)/(3(s-1))&2<s<\infty,\\
+ 2/3&s=\infty .
+ \end{cases}
+\]
+Replacing the denominator by $k\log p$ in the original measurement gives the same limits for all exceptional weights. Every ordinary weight has limit one for every order.
+\end{theorem}
+\begin{proof}
+Insert the preceding moment asymptotics. At order one, monotonicity of the Rényi entropies gives a squeeze between $H_2$ and the logarithm of the support size. Monotonicity follows from convexity of $\log M_\ell$ by Hölder's inequality. For the largest probability use the exact multiplier $p^{-2}$ per three levels on the singular branch and the bound $4p^{-\ell}$ on the unit branch. Iteration bounds the maximum above and below by positive constants times $p^{-2\ell/3}$. Finally $\ell=k-2$ on the exceptional progression and the omitted labels have zero mass.
+\end{proof}
+\boxline{At the boundary $H_2=\ell\log p-\log(1+(1-1/p)\ell)$. The logarithmic correction vanishes upon division by $\ell\log p$, but is visible in the exact collision probability.}
+\pg{19\quad The Shannon correction and the mass distribution}
+Differentiating at $s=1$ gives $W_\ell'(1)=\ell\log p-H_1$. We have $c_{1,\ell}=1-1/p$ for $\ell\ge2$. The derivative of the integrand is continuous, including at its zeros under the convention on page 18. Thus $c_{1,\ell}'\to c_1'=1-1/p$. For instance, differentiate the beta integral and use the duplication and shift formulas of the gamma function. The recursion gives
+\[
+ \boxed{\ell\log p-H_1\longrightarrow 1+\frac{\log p}{p-1}.}
+\]
+Indeed the limiting inhomogeneous term is $1-1/p+(\log p)/p$ and the multiplier of the previous deficit is $1/p$.
+\tagline{A uniformly chosen label}
+Let $T_\ell$ be uniform over the labels and $U$ uniform on $[0,2\pi]$. In distribution,
+\[
+ p^\ell P_\ell(T_\ell)\ \Longrightarrow\
+ \left(1-\frac{41}{84}\right)\delta_0+
+ \frac{1-1/p}{2}\sum_{j\ge0}p^{-2j}
+                 \Dl(4p^j\cos^2 U),
+\]
+where $\Dl$ denotes law. At each fixed $j$ the primitive unit labels give the stated Riemann sum after $j$ singular steps. Each step has relative label count $p^{-2}$ and multiplies the scaled mass by $p$. The still unexamined fraction after $J$ steps is at most $p^{-2J}$ once $\ell\ge3J$, which proves weak convergence by testing bounded continuous functions.
+\boxline{A label chosen uniformly and an outcome sampled from the state give different laws. The former has a positive limiting chance of zero probability. The latter never sees a zero.}
+\newpage\chapnav{20}{04   A hierarchy of finite differences}%
+\hd{20\quad Differences between translated phases}
+For $q=p^k$ put $\Delta_a\Phi(x)=\Phi(x+a)-\Phi(x)$ on $R_k$. Let
+\[
+ C_j=\E_{a_1,\ldots,a_j}
+        \sum_t P_{\Delta_{a_1}\cdots\Delta_{a_j}\Phi}(t)^2 ,
+\]
+with all shifts uniform and independent. For $j=0$ this is the ordinary collision probability.
+\begin{prop}
+For $g(x)=e_q(\Phi(x))$ one has the identities
+\[
+ C_j=\E_{x,h_1,\ldots,h_{j+2}}
+ e_q\big(\Delta_{h_1}\cdots\Delta_{h_{j+2}}\Phi(x)\big)
+     =\|g\|_{U^{j+2}(R_k)}^{2^{j+2}}.
+\]
+If $X\ket x=\ket{x+1}$, $Z\ket x=e_q(x)\ket x$, then
+\[
+ C_1=q^{-1}\sum_{a,b\in R_k}
+ |\bra{\psi_\Phi}X^aZ^b\ket{\psi_\Phi}|^4.
+\]
+\end{prop}
+\begin{proof}
+Apply the autocorrelation identity of page 15 to the differenced phase. Opening the squared modulus introduces one more difference, giving the cube average that defines the Gowers uniformity norm. Either convention for the overall conjugation gives the same real average.
+
+The matrix element of $X^a Z^b$ is the conjugate of the normalized Fourier sum of $\Delta_a\Phi$ at $b$. Its fourth power in modulus is the square of that measurement probability.
+\end{proof}
+Here $X,Z$ act on one cyclic register. They are different from the tensor product convention for $k$ independent 41-level registers.
+\pg{21\quad A tail probability for valuations}
+For $d\ge1$ and $A\in\zz$ define
+\[
+ B_d(A)=\begin{cases}
+ 1&A\le0,\\[2pt]
+ p^{-A}\displaystyle\sum_{i=0}^{d-1}\binom{A+i-1}i(1-1/p)^i&A>0.
+ \end{cases}
+\]
+Let $V_i$ be independent nonnegative geometric random variables with $\Pr(V_i\ge n)=p^{-n}$ for $n\ge0$.
+\begin{lemma}
+$B_d(A)=\Pr(V_1+\cdots+V_d\ge A)$. Consequently
+$\E B_d(A-V_1)=B_{d+1}(A)$.
+\end{lemma}
+\begin{proof}
+In a sequence of independent trials let a success have probability $1/p$. Each $V_i$ counts the successes in a run ending just before a failure. To attain $A>0$ successes before the $d$-th failure, the $A$-th success must have $i<d$ preceding failures. Summing over their positions gives the formula. Append an independent run for the second assertion.
+\end{proof}
+A uniform shift modulo $p^k$ has the law of $\min(V_i,k)$ for its valuation, counting zero as $k$. This truncation makes no difference to any event of the stated type with $A\le k$.
+
+\tagline{Two immediate instances}
+After removing an affine part and factoring $p^a$, a unit quadratic reduction has collision probability $B_1(k-a)$. A unit cubic reduction has collision probability $B_2(k-a)$ by pages 8 and 15. Both formulas include the case $k\le a$, when the original Fourier outcome is deterministic. Averaging over a shift adds one geometric variable to the calculation below.
+\pg{22\quad Each difference changes the exceptional weight}
+Set $c_d(u)=p^{1-d}[x^d]\Phi_u\bmod p$ for $2\le d\le7$.
+\begin{theorem}
+For $0\le j\le4$ let $u_j$ be the weight displayed below and put $e=\ind_{u\equiv u_j\bmod p}$. The exact result for every $k$ is
+\[
+ \boxed{ C_j=B_{j+1+e}(k-j-1-e).}
+\]
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+$j$ & $c_{j+2}(u)$ & $u_j$ & $c_{j+3}(u)$\\
+\midrule
+0 & $13+36u$ & 19 & $22+3u$\\
+1 & $22+3u$ & 20 & $27+7u$\\
+2 & $27+7u$ & 2 & $21+11u$\\
+3 & $21+11u$ & 13 & $11+u$\\
+4 & $11+u$ & 30 & $35+5u$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+After $j$ differences powers through $x^{j+1}$ contribute only an affine term. Every higher power acquires a factor $\prod_i a_i$, with remaining polynomial integral. For $x^d$ its leading coefficient after dividing out this product is $d!/(d-j)!$.
+
+The digit table shows that powers of degree $2\le d\le7$ have coefficients divisible by $p^{d-1}$, and all higher coefficients are multiples of $p^7$. Divide the nonlinear part by $p^{j+1+e}\prod_i a_i$. When $e=0$ the reduction is quadratic with unit leading coefficient. When $e=1$ it is cubic since the next entry in the table is nonzero at $u_j$. A zero shift gives the deterministic case directly. Apply page 21 and average over all $j$ shifts.
+\end{proof}
+\pg{23\quad Exact stabilizers at the first three levels}
+Use the cyclic Weyl operators $X^aZ^b$, identifying scalar multiples. A pure stabilizer state here means a common eigenvector of a commuting subgroup of $q$ distinct labels.
+\begin{prop}
+For any pure state on the cyclic register the Weyl fourth moment on page 20 is at most one. Equality holds precisely for a stabilizer state. For our family the equality cases are
+\[
+ \begin{cases}
+ \text{every }u& k\le2,\\
+ u\equiv20\bmod41& k=3,\\
+ \text{none}& k\ge4.
+ \end{cases}
+\]
+\end{prop}
+\begin{proof}
+The operators are orthogonal for the Hilbert--Schmidt product, each with squared norm $q$. Expanding the rank-one density matrix in that basis gives $\sum_{a,b}|\langle X^aZ^b\rangle|^2=q$. Each modulus is at most one. Equality in the fourth moment therefore requires exactly $q$ moduli equal to one.
+
+These are precisely the labels preserving the line of the state, by equality in Cauchy--Schwarz. They form a subgroup. Its commutators are scalars and act trivially on that line, so the operators commute. Conversely $q$ stabilizing labels exhaust the sum of squares. Now use $C_1$ on page 22 and $B_d(A)<1$ for $A>0$.
+\end{proof}
+\tagline{A distinction between two diagnostics}
+At $k=3$, the weight 20 gives the most concentrated Weyl test but an ordinary flat Fourier measurement on its allowed labels. The weight 19 has the exceptional cubic Fourier measurement and the ordinary Weyl fourth moment. The two tests isolate different terms of the arithmetic input.
+\newpage\chapnav{24}{05   Phase space and changes of basis}%
+\hd{24\quad The odd part of a phase}
+With $2$ invertible in $R_k$, put
+\[
+ W(x,s)=q^{-2}\sum_{y\bmod q}e_q\left(
+ \Phi(x+y/2)-\Phi(x-y/2)-sy\right).
+\]
+This discrete Wigner function is real by pairing $y$ and $-y$. Its marginals are $q^{-1}$ in position and $P_\Phi(s)$ in frequency, by orthogonality and the bijection between $(x,y)$ and the two arguments of the phase.
+
+Suppose $u\not\equiv20\bmod41$. For every $x$ the odd difference above, as a series in $y$, has a linear term $\Phi'_u(x)y$ and, after this term is removed, a factor $p^2$. The coefficient of $y^3$ after division is $(22+3u)/4\bmod p$, a unit, and all higher terms vanish modulo $p$. Apply the odd normal form of page 8. For $k>2$, with $\ell=k-2$, we obtain on each row
+\[
+ qW(x,s)=
+ \begin{cases}
+ p^{-\ell}S_\ell(t_x(v))&s=\Phi'_u(x)+p^2v,\\
+ 0&\text{otherwise},
+ \end{cases}
+\]
+for an isometry $t_x$. There is no phase ambiguity because the normal form has zero constant term.
+\begin{prop}
+For all these weights the multiset of signed row values $qW(x,s)$ is independent of $x$ and $u$. In particular
+\[
+ \sum_{x,s}|W(x,s)|=\sum_v\sqrt{P_\ell(v)},\qquad
+ q^3\sum_{x,s}W(x,s)^4=B_2(\ell).
+\]
+\end{prop}
+Both identities follow directly by summing the row formula. For $k\le2$ each row is supported at one frequency with value $1/q$.
+\pg{25\quad An identity of fourth moments}
+In fact the fourth moment on the preceding page has an independent description valid for every phase on every odd cyclic group.
+\begin{prop}
+With the conventions on pages 20 and 24,
+\[
+ q^3\sum_{x,s}W(x,s)^4=C_1.
+\]
+\end{prop}
+\begin{proof}
+Expand the fourth power and sum over $s$. The four differences have steps $y_1+\cdots+y_4=0$ and share the same midpoint. The normalization gives an average over $x,y_1,y_2,y_3$. Parameterize the four steps by
+\[
+ a+b+c,\qquad a-b-c,\qquad -a+b-c,\qquad -a-b+c.
+\]
+This change has determinant $4$ in absolute value on the first three steps. They are uniform when $a,b,c$ are uniform.
+
+The positive endpoints are the four vertices of the cube centered at $x$ with an even number of minus signs in $x+(\pm a\pm b\pm c)/2$. The negative endpoints are the other four vertices. Their alternating sum is exactly the third difference at $x-(a+b+c)/2$. Apply page 20.
+\end{proof}
+\tagline{Magnitude of the negative part}
+With our normalization the logarithm of the sum of absolute Wigner values is usually called the mana. For $u\not\equiv20$, pages 17 and 24 give
+\[
+ \log\sum|W|=\frac{\ell}2\log p+
+       \log\left(\frac{2(1-1/p)}{\pi(1-p^{-3/2})}\right)+o(1).
+\]
+Here $c_{1/2}=2(1-1/p)/\pi$. Thus the negative part has total magnitude $(\sum|W|-1)/2$, increasing on the scale $p^{\ell/2}$.
+\pg{26\quad At weight 20 a quintic sum remains}
+Assume $u\equiv20\bmod p$. After subtracting $\Phi'_u(x)y$, the odd difference has the form
+\[
+ p^3 D(x)y^3+p^4 E(x)y^5+p^5 y^7 R(x,y^2).
+\]
+The coefficient table implies
+\[
+ D(x)\equiv d+3x,\qquad E(x)\equiv36/16\bmod p,
+ \quad d=\frac{[x^3]\Phi_u}{4p^3}.
+\]
+Indeed $[x^4]\Phi_u/p^3\equiv3$, and $[x^5]\Phi_u/p^4\equiv36$. The factor $4$ from the fourth power cancels the cubic divisor $4$.
+\tagline{A sharp split into two sets of rows}
+Now take $k\ge5$. A fraction $1-1/p$ of the rows have $p\nmid D(x)$. Their signed values are the cubic list at level $k-3$ on the permitted progression, with zeros elsewhere.
+
+Let $x_0$ be the unique root of $D$ in $\zz_p$. In the remaining rows write $x=x_0+pz$ and $s=\Phi'_u(x)+p^4v$. At level $n=k-4$, the reduced odd phase before subtracting $vy$ is
+\[
+ H(z,y)=p^{-1}D(x_0+pz)y^3+ E(x_0+pz)y^5+
+                         p y^7 R(x_0+pz,y^2).
+\]
+It has reduction $3zy^3+B y^5$ with $B=36/16\bmod p$. In particular $B$ is a unit.
+\boxline{There are three different weights involved in these observations. Weight 19 gives a cubic in the Fourier basis. Weight 20 gives the exceptional Wigner rows. For the second difference measurement the exceptional weight is 2.}
+\pg{27\quad A two-parameter odd normal form}
+Fix any integral lift $B$ of $36/16\bmod p$. There is an identity of restricted series
+\[
+ H(z,y)-vy=B Y^5+aY^3-tY.
+\]
+Here $Y=Y(z,v,y)$ is odd in $y$ and congruent to $y$ modulo $p$, and $(a,t)$ depends only on $(z,v)$ with reduction $(3z,v)$.
+\begin{proof}
+Start from the solution modulo $p$. At every lifting step divide the odd error polynomial by
+\[
+ 5B y^4+9zy^2-v
+\]
+over $\Ff_p[z,v]$. The quotient is odd and the remainder has the form $A y^3-T y$. These give the next coefficients of $Y,a,t$ as in the cubic proof. Both the change of $y$ at fixed parameters and the change of parameters at fixed precision are bijections. Indeed each solution modulo $p^j$ has an invertible linear equation for the next digit, since the Jacobians reduce to the identity and $\diag(3,1)$ respectively.
+\end{proof}
+\tagline{An exact distribution, including signs}
+Write
+\[
+ V_n(a,t)=p^{-n}\sum_{Y\bmod p^n}e_{p^n}(B Y^5+aY^3-tY).
+\]
+In the exceptional rows on the allowed progression, the signed list $qW(x,s)$, over all those positions and frequencies, is the full list of $V_n(a,t)$ repeated $p^3$ times. In fact $x=x_0+pz$ ranges with $z\bmod p^{k-1}$, and only $z\bmod p^{k-4}$ matters. The change of parameters can mix position and frequency. A statement about each individual exceptional row would require more.
+
+At $k=4$ this description still works with the singleton list $V_0=1$. At $k\le3$ all rows have a single allowed label with $qW=1$.
+\pg{28\quad A fourth moment for any odd background}
+The quintic ensemble has a simple moment law with an extension. Let $Q=p^n$, $p>3$, and $F$ be any odd integral restricted power series. Put
+\[
+ V(a,t)=Q^{-1}\sum_y e_Q(F(y)+ay^3-ty).
+\]
+\begin{theorem}
+For the uniform parameter $a$,
+\[
+ \boxed{\E_a\sum_t V(a,t)^4=B_3(n).}
+\]
+This holds whether or not the leading term of $F$ is quintic.
+\end{theorem}
+\begin{proof}
+The sums are real. Expand the fourth power. Summing $t$ forces $y_4=-y_1-y_2-y_3$ and leaves a uniform average over the first three variables. Averaging $a$ imposes
+\[
+ 0=\sum_i y_i^3=-3(y_1+y_2)(y_2+y_3)(y_3+y_1)\pmod Q .
+\]
+For every odd monomial the analogous sum is divisible over $\zz$ by the product of the same three linear forms. Indeed each divides the polynomial by setting the corresponding pair sum to zero, and the forms are distinct primes in the polynomial ring. Reduction to a finite polynomial suffices at each precision. Thus the remaining phase is one on every surviving tuple.
+
+The three pair sums are independent uniform labels by the determinant $2$ of their linear map. Their product vanishes exactly when the sum of their valuations reaches $n$. Page 21 finishes the proof.
+\end{proof}
+For weight 20 this also checks the Weyl moment without differencing the two original branches. With $A=k-3>0$, the two portions of the Wigner array give
+\[
+ (1-p^{-1})B_2(A)+p^{-1}B_3(A-1)=B_3(A).
+\]
+\pg{29\quad All even moments with more controls}
+Let $p>2d$, $Q=p^n$, and let $F$ be odd as above. Average independently over $a_1,\ldots,a_{d-1}$ modulo $Q$. Put
+\[
+ V(\mathbf a,t)=Q^{-1}\sum_y e_Q
+   \left(F(y)+\sum_{j=1}^{d-1}a_j y^{2j+1}-ty\right).
+\]
+\begin{theorem}
+$\E_{\mathbf a}\sum_t V(\mathbf a,t)^{2d}$ is $Q^{1-2d}$ times the number of ordered tuples $(y_1,\ldots,y_{2d})$ for which
+\[
+ \prod_{i=1}^{2d}(X-y_i)\quad\text{is even over }\zz/Q\zz .
+\]
+In particular it is independent of $F$.
+\end{theorem}
+\begin{proof}
+Orthogonality imposes vanishing of all odd power sums through $2d-1$. Newton's identities give vanishing of all odd elementary symmetric functions by induction, since every required index is a unit. Conversely an even polynomial gives vanishing of every odd power sum by the same identities and the recurrence for higher powers. Thus $\sum_i F(y_i)$ also vanishes. Each surviving tuple has the stated weight.
+\end{proof}
+At $n=1$ the roots must occur in opposite pairs including an even multiplicity at zero. The tuple count is therefore
+\[
+ (2d)!\,[z^{2d}]\cosh z
+ \left(\sum_{i\ge0}\frac{z^{2i}}{(i!)^2}\right)^{(p-1)/2}.
+\]
+The pairing argument need not hold at higher precision. For instance modulo $p^2$, the four entries $p,p,p,-3p$ give the even polynomial $X^4$ for $p>3$, yet have no opposite pair. The polynomial condition continues to apply.
+\pg{30\quad Changes between orthonormal bases}
+Write $\mathcal B_F$ for the basis consisting of $q^{-1/2}\sum_x e_q(F(x)+tx)\ket x$ for $t\in R_k$. It is the Fourier basis followed by a diagonal unitary. Two bases are mutually unbiased if every squared overlap is $1/q$.
+\begin{theorem}
+Take any restricted integral $G$ reducing to a cubic with unit leading coefficient. Put $G_a(x)=G(x+a)$. If $\nu(a-b)=j<k$ then a vector from $\mathcal B_{G_a}$ has exactly $p^{k-j}$ nonzero squared overlaps with $\mathcal B_{G_b}$, each equal to $p^{j-k}$.
+\end{theorem}
+\begin{proof}
+The overlap is a Fourier coefficient for the phase $G_a-G_b$. Division of this phase by $p^j$ leaves a quadratic reduction with leading coefficient $3[x^3]G\,(a-b)/p^j\bmod p$. For $j=0$ expand the difference of two cubic polynomials over the residue field. For $j>0$ the reduction is the translated derivative times a unit. Apply page 6, with the same conclusion in both cases.
+\end{proof}
+In particular one representative $a$ for each residue modulo 41, together with the computational basis, gives 42 pairwise unbiased bases for every $k$. Within this translation family there cannot be more, since a repeated residue forces a proper support.
+\tagline{A hierarchy of overlaps}
+Partition the shift labels by their first digit, then by their first two digits, and continue. The first digit at which two labels differ determines the entire list of squared overlaps. This result uses $G$ from page 7 after the indicated removal of scale. It would fail for unscaled translates of $\Phi_{19}$ at the same dimension.
+\pg{31\quad A second family of bases}
+Take $F=(\tau_{22}(x)-\tau_{22}(0)-3x)/p$ and $G$ from page 7 with $u=19$. Consider all phases $aF+bG$, with $a,b$ integral.
+\begin{prop}
+Two bases from this family are unbiased exactly when the two $b$ labels agree modulo $p$ and the two $a$ labels differ modulo $p$.
+\end{prop}
+\begin{proof}
+When the $b$ labels differ modulo $p$, the phase difference is cubic in reduction. Its Fourier list has a zero by pages 8--13, including at level one. If the $b$ labels agree and the $a$ labels differ, the reduction is quadratic with unit leading coefficient and the Fourier list is uniform. If both agree, the whole difference is divisible by $p$, forcing a proper support.
+\end{proof}
+Consequently the same size 42 is optimal after adjoining the computational basis to this family. This conclusion is about the indicated phase families only. In particular a finite field of size $41^k$ and the ring $\zz/41^k\zz$ do not have the same additive group when $k>1$.
+\tagline{Why normalizing the quadratic matters}
+Without the division by $p$, the original $\tau_{22}$ would merely supply an affine function modulo $p$. The raw phases $\Phi_u$ and $\Phi_v$ give a difference $(u-v)\tau_{22}$. For $\nu(u-v)=j<k$, the corresponding overlap list has $p^{k-j-1}$ equal nonzero entries. Division by $p$ in $F$ restores precisely the missing digit of dispersion. The analogous removal of $p^2$ in $G$ exposes the cubic.
+
+This illustrates the distinction between a choice of basis, which leaves the state space fixed, and division of a phase, which changes the unitary used in the experiment.
+\newpage\chapnav{32}{06   Higher degeneracies}%
+\hd{32\quad From a cubic to other entropy thresholds}
+Over any odd prime take $d\ge3$ with $p\nmid d(d-1)$ and
+\[
+ F(x)=x^d(c+pxR(x)),\qquad p\nmid c,
+\]
+where $R$ is integral and restricted. Use the Fourier law at level $n$ without any prefactor of $p$ in the phase. Write $M_{n,F},W_{n,F}$ as on page 16.
+\begin{theorem}
+With $s_c=(d-1)/(d-2)$ and $s>0$, one has
+\[
+ W_{n,F}(s)\asymp_{p,d,s}
+ \begin{cases}
+ 1 & s<s_c,\\
+ n & s=s_c,\\
+ p^{((d-2)s-(d-1))n/d}&s>s_c
+ \end{cases}
+ \qquad(n\to\infty).
+\]
+Thus the limiting entropy dimension is $1$ through $s_c$, and
+$(2s-1)/(d(s-1))$ above $s_c$. At $s_c$ the entropy is
+$n\log p-(d-2)\log n+O(1)$.
+\end{theorem}
+\tagline{The two terms to estimate}
+We will separate the unit frequencies from the singular frequencies. A uniform upper bound for each unit probability and an exact total mass will control all positive moments over the units. On the other part an exact change of scale will determine the threshold. No lower estimate on an individual oscillating two-point sum is required.
+
+The proof also gives $H_\infty/(n\log p)\to2/d$. All bounds are uniform over the unrestricted higher coefficients in $R$, including phases with infinitely many terms.
+\pg{33\quad Bounding the unit contribution}
+Let $n\ge2$. Last-digit orthogonality restricts a unit frequency $t$ to stationary balls satisfying
+\[
+ dc x^{d-1}=t\bmod p .
+\]
+These have unit centers and at most $d-1$ distinct roots. Each root lifts uniquely to $F'(x_0)=t$, since $F''$ is a unit there. On $x_0+p\zz_p$, factor the phase minus its stationary value as
+\[
+ (x-x_0)^2\left(F''(x_0)/2+(x-x_0)R_0(x-x_0)\right).
+\]
+The Taylor coefficients are integral by the binomial expansion. Dividing the parenthesis by its constant and taking its square root gives the same ball permutation used on page 11. Hence each ball contributes a sum of modulus $p^{n/2}$. It follows that
+\[
+ 0\le p^n P_F(t)\le (d-1)^2\qquad (p\nmid t).
+\]
+\tagline{Mass on the units}
+For $p\mid t$, only $x\in p\zz_p$ contributes. For $p\nmid t$, all contributions are from units. Thus the two restrictions of the input wave have disjoint Fourier supports. Parseval gives
+\[
+ \sum_{p\nmid t}P_F(t)=1-1/p,\qquad
+ \sum_{p\mid t}P_F(t)=1/p.
+\]
+The unit contribution to $W_{n,F}$ is the average of $(p^nP_F(t))^s$ over all labels with nonunits set to zero. The upper bound is immediate. For $s\ge1$ apply Jensen's inequality to get a positive lower bound. For $0<s<1$, use $z^s\ge((d-1)^2)^{s-1}z$ on the indicated interval. Both constants are independent of $n,F$.
+\pg{34\quad The singular contribution and the threshold}
+Take $n\ge d$. For $p\mid t$ set $x=py$ and put
+\[
+ F_1(y)=p^{-d}F(py).
+\]
+It has the same form as $F$. The phase in the sum over $y$ is $p^d F_1(y)-pty$. Summing the $p^{d-1}$ lifts of each $y\bmod p^{n-d}$ gives zero unless $p^{d-1}\mid t$. Thus
+\[
+ P_{n,F}(p^{d-1}v)=p^{-2}P_{n-d,F_1}(v)
+\]
+with $p$ lifts of each $v$. Consequently
+\[
+ W_{n,F}(s)=U_{n,F}(s)+p^{(d-2)s-(d-1)}W_{n-d,F_1}(s)
+\]
+where $U_{n,F}$ denotes the unit contribution just bounded. Iterate until $0\le n<d$. The finitely many possible dimensions at the base give uniform upper and positive lower bounds for every probability distribution there. A geometric sum gives the three cases of the theorem on page 32. The statements about entropy follow by the calculation of page 18. For $s=\infty$ take maxima in the recursion and use the bound on page 33. \hfill$\square$
+\tagline{Why the threshold moves}
+The number of surviving lifts and the multiplier $p^{-2}$ are unchanged as $d$ increases. The amount of phase precision lost, which enters the normalization $p^{(s-1)n}$, is now $d$ instead of three.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$d$& $s_c$ & $H_2/(n\log p)$ in the limit & $H_\infty/(n\log p)$ in the limit\\
+\midrule
+3 & $2$ & $1$ & $2/3$\\
+4 & $3/2$ & $3/4$ & $1/2$\\
+8 & $7/6$ & $3/8$ & $1/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage\chapnav{35}{07   The order of contact at any prime}%
+\hd{35\quad Which analytic phases obey this law?}
+We can dispense with a single global normal form and with the condition on the prime. For an integral restricted power series $F$ over $\zz_p$, nonaffine in characteristic zero, define
+\[
+ d(a)=\min\{i\ge2:[z^i]F(a+z)\ne0\},\qquad
+ d_*=\max_{a\in\zz_p}d(a).
+\]
+This order describes contact with the tangent line. It is finite. Indeed $F''$ is a nonzero restricted series, with finitely many zeros by Strassmann's theorem. Equivalently,
+\[
+ d_*=2+\max_{a\in\zz_p}\ord_{z=0} F''(a+z).
+\]
+\begin{theorem}
+For every prime, including $2$, and each fixed $s>0$, the moment comparison and entropy laws on page 32 hold with $d=d_*$ when $d_*\ge3$. Constants can now depend on the phase. For $d_*=2$ one has $W_{n,F}(s)\asymp 1$ for all such $s$. In either case
+\[
+ H_1=n\log p+O(1),\qquad H_\infty=\frac{2}{d_*}n\log p+O(1).
+\]
+\end{theorem}
+\tagline{Two possible complications}
+At small primes a unit can be a degenerate stationary point after reduction. We handle the units by working in smaller balls. Also, different points with high order of contact can have the same slope. We will isolate each input ball by a Fourier projection whose norm is bounded independently of precision. This gives a lower bound even if waves from different balls interfere.
+
+No hypothesis about distinct critical values or about the splitting of a derivative polynomial over a larger field is needed. The maximum is over $\zz_p$ itself.
+\pg{36\quad Quadratic estimates, including at two}
+Consider first $G(y)=c y^2+p^2R(y)$ with $c$ a unit. For $p$ odd use page 6. At $p=2$ and $n\ge2$, divide a nontrivial difference by its step $h$. After subtracting the constant term the result is twice a restricted series whose reduction is $cy$. Thus the autocorrelation vanishes unless $2^{n-1}\mid h$. By Fourier inversion,
+\[
+ \max_t P_{n,G}(t)\le 2p^{-n}\qquad(p=2).
+\]
+The same upper bound is trivial for the first level. It yields $W_{n,G}(s)\asymp1$ for every fixed $s>0$ by total mass and the argument of page 33.
+\tagline{A rescaling formula}
+For a ball $B=a+p^r\zz_p$ suppose that
+\[
+ F(a+p^ry)=F(a)+p^r\lambda y+p^b G(y),\qquad b\ge r.
+\]
+Let $A_B(t)$ be the normalized Fourier sum for $F$ restricted to $x\in B$, retaining the divisor $p^n$ of the original sum. At $n\ge b$ the nonzero amplitudes can only occur for $t\equiv\lambda\bmod p^{b-r}$. On this progression the magnitudes are $p^{-r}$ times the magnitudes at level $n-b$ for $G$, each repeated $p^r$ times. Hence
+\[
+ p^{(s-1)n}\sum_t |A_B(t)|^{2s}
+  =p^{(s-1)b+(1-2s)r} W_{n-b,G}(s).
+\]
+The absolute phase from $a$ is irrelevant here. The formula follows by summing over the lifts of $y\bmod p^{n-b}$. In particular the contribution of a fixed ball changes the comparison constants but does not introduce a power of the variable $n$.
+\pg{37\quad Higher powers when the prime is small}
+For $d\ge3$ put $w=\nu(d)$, $e=\nu\binom d2$, $M=2+\max(w,e)$. Consider
+\[
+ G(y)=c y^d+p^M y^{d+1}R(y),\qquad p\nmid c .
+\]
+The shape and $c$ are preserved when replacing $G$ by $G(py)/p^d$.
+\tagline{Separating the two parts}
+For $n\ge2(w+1)$ sum first over lifts of an input modulo $p^{n-w-1}$. All Taylor terms of degree at least two in the lift disappear modulo $p^n$. The lifts require $G'(y)\equiv t\bmod p^{w+1}$. On the units $\nu(G'(y))=w$ and on nonunits $p^{w+1}\mid G'(y)$. The frequency supports of the two inputs are therefore disjoint. The total masses are again $1-1/p$ and $1/p$.
+
+For a unit center $a$ the quadratic Taylor coefficient has valuation exactly $e$. On the ball $a+p^{e+2}\zz_p$ remove the affine part and divide by $p^{2(e+2)+e}$. All higher coefficients are multiples of $p^2$, so page 36 applies. Summing over the fixed number of these unit balls gives $|A_{\rm units}(t)|\ll_{p,d}p^{-n/2}$. This holds also for the finitely many smaller $n$ by enlarging the constant.
+\tagline{Finishing the local calculation}
+On $p\zz_p$ the precise formula of page 34 still holds for $n\ge d$, since it uses only $G(py)=p^dG_1(y)$. Thus the same geometric comparison works down to the fixed cutoff $\max(d,2w+2)$, uniformly for every rescaling. In particular the exponent does not require $p$ to exceed $d$.
+\pg{38\quad Isolating the contact points}
+At each center $a$, let the leading nonlinear coefficient have valuation $v$ and degree $d=d(a)$. Choose a ball of radius $p^{-r}$ with $r\ge v+M$, taking $M=2$ for $d=2$. After subtracting the tangent, division by $p^{rd+v}$ gives the shape of page 36 or 37. All coefficients of higher degree have the required divisibility since the Taylor coefficients before rescaling are integral.
+
+Choose such disjoint balls around the finitely many zeros of $F''$. Cover the remaining compact set by quadratic balls, taking a finite disjoint subcover using the nesting of intersecting $p$-adic balls.
+\tagline{Why interference cannot remove the lower bound}
+Write $A(t)$ for the full normalized amplitude. For any one of the chosen balls $B=a+p^r\zz_p$,
+\[
+ A_B(t)=p^{-r}\sum_{j\bmod p^r}e_{p^r}(-ja)
+                              A(t-jp^{n-r}).
+\]
+This follows by expanding the indicator of $B$. For $2s\ge1$ the $\ell^{2s}$ norm cannot increase under this average. For $2s<1$ subadditivity of the power $2s$ gives a bound for the sum of powers with factor $p^{r(1-2s)}$. The sup norm is also contractive. Conversely $A$ is the sum of the finitely many $A_B$, giving the reverse comparison up to a fixed factor.
+
+Thus the largest local contribution determines the order. At fixed $s>1$, the growth exponent, when positive, is $(s-1)-(2s-1)/d$, increasing in $d$. At its boundary the linear factor $n$ dominates bounded terms. All contributions are bounded in order when $0<s\le1$. For Shannon entropy choose $1<s<s_c$ and use $H_s\le H_1\le n\log p$. This proves the theorem on page 35. \hfill$\square$
+\pg{39\quad An exact quartic from the original two branches}
+There is an exact choice of weight in $\zz_{41}$ giving contact of order four. Put
+\[
+ u_*=-\frac{[x^2]\tau_{38}}{[x^2]\tau_{22}},\qquad
+ F_4(x)=\frac{\Phi_{u_*}(x)+\Phi_{u_*}(-x)-2\Phi_{u_*}(0)}{2p^3}.
+\]
+The denominator in the ratio defining $u_*$ has valuation one, as does the numerator. From the digit table,
+\[
+ u_*\equiv19+7p\bmod p^2,\qquad
+ [x^4]F_4\equiv27+7\cdot19=37\bmod p .
+\]
+The average kills the odd powers and the ratio kills the entire quadratic term. All remaining terms above degree four are multiples of $p$ after the division. Thus $F_4=x^4(37+pR(x))$ with an integral restricted $R$. The tame theorem on page 32 applies, absorbing the constant correction into the unit coefficient. In particular
+\[
+ H_{3/2}=n\log p-2\log n+O(1),\qquad
+ H_2=\tfrac34 n\log p+O(1).
+\]
+\tagline{Why the exact weight matters}
+Setting $u=19$ suffices for the cubic Fourier law at every precision. For the even part, setting $u=19$ would leave a nonzero quadratic coefficient at order $p^2$. Even fixing a longer truncation can change the order of contact at zero. The definition of $u_*$ is an equality of $p$-adic numbers.
+
+To realize $F_4$ modulo $p^n$, it suffices to know the branch functions modulo $p^{n+3}$ and $u_*$ modulo $p^{n+2}$, since the even nonconstant terms of $\tau_{22}$ start at valuation one. There is no requirement to encode an infinite precision weight in a finite register.
+\pg{40\quad Families with unbounded order of contact}
+There are two ways of producing more examples. First take the normalized nonlinear part of a single branch,
+\[
+ F(x)=(\tau_{22}(x)-\tau_{22}(0)-3x)/p
+      =x^2(c+p xR(x)),\qquad c\equiv36\bmod p .
+\]
+Its $j$-fold composition has the form $x^{2^j}(c_j+p xR_j(x))$ with $c_j$ a unit, by substitution. Thus page 32 applies for every positive $j$ not divisible by 20. Here 2 has order 20 modulo 41. This already supplies arbitrarily large $d$ without introducing a new coefficient sequence.
+\tagline{A construction for every degree}
+Given $d\ge2$ take $M$ as on pages 36--37. Use
+\[
+ T(x)=p^{-M}\big(\tau_{22}(p^M x)-\tau_{22}(0)\big),\qquad
+ F_d^{\rm pow}(x)=T(x)^d .
+\]
+Since $T$ has unit linear coefficient and every higher coefficient is divisible by $p^M$, the local calculation applies globally to this phase. Alternatively
+\[
+ (T^d)''=dT^{d-2}\big((d-1)(T')^2+TT''\big).
+\]
+The first term inside the parenthesis has valuation $\nu(d-1)$ everywhere and the second has strictly greater valuation for the indicated $M$ at 41. Since $T$ has only its zero at $0$, the maximum contact order is exactly $d$.
+\boxline{The even averaging on page 39 is a cancellation between the two original arithmetic branches. The powers here deliberately change the phase to tune the order. These constructions have different inputs and should be distinguished when comparing measurements.}
+\pg{41\quad A limit that depends on the level modulo three}
+A common entropy dimension need not give one limiting prefactor. At the cubic phase, take $s=3$. The moments at $\ell=0,1,2$ are
+\[
+ W_0(3)=1,\qquad W_1(3)=200/41,\qquad W_2(3)=401/41.
+\]
+Here is one exact verification of the middle term. For $s$ a positive integer let $w_s(x,y)$ count ordered $s$-tuples in $\Ff_p$ with sum $x$ and sum of cubes $y$. Start with $w_0(0,0)=1$ and zero elsewhere and iterate
+\[
+ w_{s+1}(x,y)=\sum_{a\in\Ff_p} w_s(x-a,y-a^3).
+\]
+Put $A_j=\sum_{x,y}w_s(x,y)w_s(x,y+j)$. Scaling the labels by a nonzero constant shows $A_j=A_1$ for every $j\ne0$, because cubing is bijective. Expanding the probability power and summing the linear character gives $W_1(s)=p^{-s}(A_0-A_1)$. The integer program uses this recurrence through $s=8$.
+\tagline{Three distinct subsequential limits}
+Since $c_{3,\ell}=400/41$ for $\ell\ge2$, page 17 gives
+\[
+ \lim_{\ell\equiv a\bmod3,\ \ell\to\infty}p^{-\ell/3}W_\ell(3)
+  =p^{-a/3}
+       \begin{cases}51/41&a=0,\\210/41&a=1,\\411/41&a=2.\end{cases}
+\]
+The three constants are pairwise distinct since nonintegral powers $41^{1/3}$ and $41^{2/3}$ are irrational. Taking logarithms and dividing by the level loses this dependence. The original exceptional measurement has $\ell=k-2$, so the dependence is shifted by two in the register precision.
+\newpage\chapnav{42}{08   Detecting reflection symmetry}%
+\hd{42\quad An inverse test for reflection symmetry}
+Here is a converse to the fourth-moment formula on page 28. Keep $Q=p^n$, $p>3$. For a phase $F$, let $V(a,t)$ be the same normalized cubic sum, without assuming oddness. Put
+\[
+ I(F)=\E_a\sum_t |V(a,t)|^4,\qquad
+ R_F=Q^{-1}\sum_y e_Q(F(y)+F(-y)).
+\]
+\begin{theorem}
+For every function $F\colon\zz/Q\zz\to\zz/Q\zz$ one has
+\[
+ B_3(n)-I(F)\ \ge\ Q^{-1}(1-|R_F|^2).
+\]
+For a phase represented by an integral polynomial or restricted series, equality $I(F)=B_3(n)$ holds if and only if $F(y)+F(-y)$ is independent of $y$.
+\end{theorem}
+\begin{proof}
+Open the squared moduli with arguments $x_1,x_2$ on one side and $x_3,x_4$ on the conjugate side. Use $(y_1,y_2,y_3,y_4)=(x_1,x_2,-x_3,-x_4)$. Orthogonality leaves exactly the tuples on page 28. Their normalized count is $B_3(n)$. Taking real parts, the deficit is a sum of nonnegative terms $1-\cos(\text{phase})$, divided by $Q^3$.
+
+Retain just $x_2=-x_1$, $x_4=-x_3$. These $Q^2$ choices give the asserted lower bound. If the deficit vanishes then $|R_F|=1$, so all summands of $R_F$ agree. Conversely, if the even part is constant, subtract it and take the odd part $(F(y)-F(-y))/2$ as a polynomial representative. This changes no probabilities and page 28 applies.
+\end{proof}
+\pg{43\quad Measuring the defect after a translation}
+The test also locates an arbitrary center. For a candidate $c$ replace $F(y)$ by $F(c+y)$ everywhere on page 42. The measured moment is maximal precisely at centers of point symmetry of the polynomial phase values. In that case
+\[
+ F(c+y)+F(c-y)=2F(c)\pmod Q
+\]
+for every $y$.
+\tagline{A stability estimate}
+Even without polynomial structure the dispersion of the paired phases is bounded in terms of the moment deficit. With $A_c(y)=e_Q(F(c+y)+F(c-y))$ and $F_c(y)=F(c+y)$, the identity
+\[
+ \min_{|z|=1}\E_y |A_c(y)-z|^2=2(1-|\E_y A_c(y)|)
+\]
+and page 42 imply the upper bound $2Q(B_3(n)-I(F_c))$. This estimate concerns phases on the circle and becomes weak at insufficient precision.
+\tagline{A consequence at all precisions}
+Let $F$ be one fixed integral restricted series and assume there exists a center giving the maximum at every level, possibly with a different center at each level. Then a single $c\in\zz_p$ works as an exact center. In fact the sets of lifts of valid centers are nonempty closed subsets of $\zz_p$ that decrease with $n$, so their intersection is nonempty by compactness. Conversely such a center gives all the finite maxima.
+
+For $\Phi_u$ the Wigner row at any fixed position already uses the odd part of a translated phase. The inverse test instead applies a family of cubic modulations to the phase itself. It detects constant even part without requiring a complete reconstruction of the signed phase-space array.
+\newpage\chapnav{44}{09   A quartic measurement of the CM trace}%
+\hd{44\quad From symmetry to a quartic phase}
+Here we return to the question raised by Yuta Shibahara about $L_3=1728$, the modular invariant and complex multiplication. An elliptic curve with that same invariant appears when one measures the even part of the two deformation branches at 41. The connection will come from a difference of fourth powers.
+\tagline{How long can the symmetry persist?}
+The test on page 42 applies to the original $\Phi_u(c+x)$ at level $k$. Use $u=19+pw$ in the exceptional rows. Here is the exact condition for the maximum $B_3(k)$.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$k$ & Weights and centers giving equality\\
+\midrule
+1 & All $u,c$\\
+2 & $u\equiv19\bmod p$, every $c$\\
+3 & $u\equiv19\bmod p$, $c\equiv-(35+36w)/114\bmod p$\\
+$\ge4$ & None\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed the even part, after subtraction of its constant, starts with $p(13+36u)x^2$ modulo $p^2$. In the exceptional case page 7 gives the centered quadratic coefficient $p^2(35+36w+114c)$ modulo $p^3$. At level four the centered quartic coefficient is $37p^3$ modulo $p^4$ by page 4. Higher degrees vanish there. After division by $p^3$ a polynomial of degree four with leading coefficient $37$ cannot vanish at all $41$ labels. Every higher-level symmetry would reduce to one at level four.
+
+Thus even the best choice of center has a measurable defect at the fourth level. The next pages compute that defect and separate its arithmetic part.
+\pg{45\quad The same coefficient at every exceptional weight}
+For $u=19+pw$ let $c$ be the unique zero of $G''$ on page 9. Write
+\[
+ E_u(x)=\tfrac12\{\Phi_u(c+x)+\Phi_u(c-x)-2\Phi_u(c)\}.
+\]
+Translation is integral and preserves the coefficient bounds for degrees at least five used below. The exact quadratic term vanishes and the quartic term is independent of $c$ modulo $p^4$. Thus
+\[
+ E_u(x)=p^3 x^4(C+p x^2 R(x)),\qquad C\equiv37\bmod p,
+\]
+with $R$ even, integral and restricted. This includes $u_*$ from page 39, when the center is zero. Here and below $C$ is a scalar.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Weight modulo $41^3$ & Center modulo $41^2$ & $C$ modulo 41\\
+\midrule
+19 & 218 & 37\\
+18,797 & 0 & 37\\
+\bottomrule
+\end{tabular}
+\end{center}
+To reproduce this table use the first four rows on page 4. With $b_i=[x^i]\Phi_u$, solve
+\[
+ b_2+3c b_3+6c^2 b_4=0\bmod p^4 .
+\]
+After division by $p^2$ the derivative in $c$ is a unit. In the second row solve $b_2=0\bmod p^4$ by dividing numerator and denominator by $p$ in the weight ratio. The residue $306\bmod p^2$ alone need not remove the quadratic term to this precision.
+\boxline{At $k=4$, the paired, centered phase $E_u$ depends only on the first digit of the label. Its frequency-zero amplitude is the average of $e_{41}(37x^4)$ over 41 inputs.}
+\pg{46\quad Two gains suffice to count points}
+Let $q$ be an odd prime power of characteristic $p>3$, $\psi$ a nontrivial additive character of $\Ff_q$ and $\eta$ the quadratic character with $\eta(0)=0$. Set
+\[
+ S(A)=\sum_x\psi(Ax^4),\quad P(A)=q^{-2}|S(A)|^2,\quad
+ G_\eta=\sum_t\eta(t)\psi(t).
+\]
+Here $P(A)$ is the probability of the zero outcome in the additive Fourier basis of the field. At prime $q=p$ use $\psi=e_p$. Write a bar above a probability for its average over multiplication of $A\ne0$ by nonzero squares.
+\begin{theorem}
+For $E\colon Y^2=X^3+X$, put $a_q=q+1-\#E(\Ff_q)$, including the point at infinity. Then
+\[
+ \boxed{q^2\overline P(A)=
+ \begin{cases}
+  3q-\eta(8A)G_\eta\,a_q & q\equiv1\bmod4,\\
+  q &q\equiv3\bmod4 .
+ \end{cases}}
+\]
+For $q\equiv1\bmod4$ and any nonsquare $\rho$ one has
+$\overline P(A)=(P(A)+P(A\rho^2))/2$.
+\end{theorem}
+The last assertion holds because $S$ is invariant under multiplication by a fourth power, by a change of variable. The squares have two cosets modulo fourth powers when $4\mid q-1$. Otherwise the squares equal the fourth powers.
+
+The nonsingular cubic has $j=1728$ and over $\C$ has the order-four automorphism $(X,Y)\mapsto(-X,\ii Y)$. It is the square-lattice CM curve up to complex isomorphism. The original polynomial $(X-1)(X-3)(X-4)$ has a different invariant over $\Q$.
+\pg{47\quad The ratio of two labels is the elliptic coordinate}
+\begin{proof}
+Set $x=h+y$ and $w=h-y$ in $|S(A)|^2$. The exponent becomes
+\[
+ A(x^4-w^4)=8Ahy(h^2+y^2).
+\]
+The axes contribute $2q-1$. Off the axes put $r=h/y$. For each $r\ne0$ we must average $\psi(8Ag\, y^4(r^3+r))$ over square gains $g$ and sum over $y\ne0$. For $b\ne0$ the average over gains is
+\[
+ \frac{1}{q-1}\sum_{v\ne0}(1+\eta(v))\psi(bv)
+ =\frac{-1+\eta(b)G_\eta}{q-1}.
+\]
+At $b=0$ the average is one. Thus with $M$ the number of nonzero roots of $r^3+r$ in the field, the contribution off the axes equals
+\[
+ M(q-1)-(q-1-M)+\eta(8A)G_\eta\sum_{r}\eta(r^3+r).
+\]
+The character sum is $-a_q$ by counting $Y$. Add the axes to obtain $(1+M)q-\eta(8A)G_\eta a_q$. If $q\equiv1\bmod4$ then $M=2$. Otherwise $M=0$ and $r\mapsto-r$ gives $a_q=0$.
+\end{proof}
+\tagline{What produces the curve}
+The count uses one ratio after a two-variable difference of intensities. The two-variable expansion, the even phase selected by the deformation, and the factor $r(r^2+1)$ are essential to this derivation. No modular parameter is chosen to fit a measured number. The identity works for any unit quartic coefficient, so the appearance of this curve alone cannot explain why two arithmetic branches meet at $41$.
+\pg{48\quad What a 41-level register sees}
+Take $A=37$ and $\rho=3$. The nonsquare test is $3^{20}=-1\bmod41$, and $37\cdot9=5\bmod41$. Since $8\cdot37\equiv9$ and $G_\eta=\sqrt{41}$, the formula reads
+\[
+ \boxed{41^2\,\frac{P(37)+P(5)}2=123-10\sqrt{41}.}
+\]
+Here is an integer check. For each $A$ count ordered pairs with $A(x^4-w^4)=s$. The nonzero columns represent fourth-power cosets. Their cardinalities are all ten.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+$s$ represented by & 0 & 1 & 3 & 9 & 27\\
+\midrule
+$A=37$ & 161 & 8 & 32 & 48 & 64\\
+$A=5$ & 161 & 48 & 64 & 8 & 32\\
+Mean & 161 & 28 & 48 & 28 & 48\\
+\bottomrule
+\end{tabular}
+\end{center}
+The mean row is $38-10\eta(s)$ away from zero. Summing against $e_{41}(s)$ gives the boxed expression. Directly, among the 41 values of $r^3+r$ there are three zeros, fourteen nonzero squares and twenty-four nonsquares. Thus $\#E=1+3+28=32$.
+\[
+ P(37)\simeq0.00278621013,\qquad P(5)\simeq0.06737293041 .
+\]
+Their unordered pair is
+\[
+ \left\{41^{-2}\left(\sqrt{41}\ \pm\sqrt{82-10\sqrt{41}}\right)^2\right\}.
+\]
+Indeed both $S$ are real since $-1$ is a fourth power. Their sum is $2\sqrt{41}$ by counting nonzero fourth powers in the two square cosets. Their mean square was just calculated.
+\pg{49\quad A second curve from interference}
+Fix $q\equiv1\bmod4$ and $d\ne0$ in $\Ff_q$. Use one ancillary qubit in addition to the field register. Prepare the normalized state
+\[
+ (2q)^{-1/2}\sum_x
+ \big(\psi(Ax^4)\ket0+\psi(Adx^4)\ket1\big)\ket x.
+\]
+Measure the qubit in the plus and minus basis and the field label in the additive Fourier basis. The joint probabilities at frequency zero are $|S(A)\pm S(Ad)|^2/(4q^2)$. Their difference is
+\[
+ D(A,d)=q^{-2}\operatorname{Re}\big(S(A)\overline{S(Ad)}\big).
+\]
+As before use two square gains on both branches simultaneously, and average the differences. Define
+\[
+ E_{4d}\colon V^2=U^3+4dU,\qquad
+ a_q(4d)=q+1-\#E_{4d}(\Ff_q),\quad N_d=\#\{r:r^4=d\}.
+\]
+\begin{theorem}
+The averaged difference satisfies
+\[
+ \boxed{q^2\overline D(A,d)=q(N_d-1)-\eta(A)G_\eta\,a_q(4d).}
+\]
+\end{theorem}
+At $d=1$ the plus outcome is certain for the ancillary qubit and this is the preceding probability test. For $d$ a nonsquare the two curves have the same $j$ but generally different point counts. The signed probability difference distinguishes these twists. Neither a negative difference nor a signed character sum is used as a probability.
+\pg{50\quad Why the twist is exactly $4d$}
+\begin{proof}
+Expand the product in $D$. The polynomial is $A(x^4-dy^4)$. The terms with $y=0$ have square average $\eta(A)G_\eta$. When $y\ne0$ put $x=ry$. The computation on page 47 gives
+\[
+ q(N_d-1)+\eta(A)G_\eta
+             \left(1+\sum_r\eta(r^4-d)\right).
+\]
+It is real, since $\eta(-1)=1$. Count the affine points of $Y^2=X^4-d$ and add its two points at infinity. Their total is $q+2+\sum_r\eta(r^4-d)$.
+
+The affine part is in bijection with $E_{4d}$ away from the point at infinity and $(0,0)$. Indeed
+\[
+ U=2(Y+X^2),\quad V=2UX,\qquad
+ X=V/(2U),\quad Y=U/2-X^2.
+\]
+Here $U=0$ would require $d=0$. Substitution gives $V^2=U^3+4dU$. The bracket in the displayed sum is consequently $-a_q(4d)$, as claimed.
+\end{proof}
+\tagline{The second trace at 41}
+Use $d=3$. The two pairs of phase coefficients are $(37,29)$ and $(5,15)$. The nonzero terms of the averaged difference histogram are $42-8\eta(s)$ at $s\ne0$, and the entry at zero is one. Therefore
+\[
+ \boxed{41^2\overline D(37,3)=-41-8\sqrt{41}.}
+\]
+This gives $a_{41}(12)=8$. An independent point count on $V^2=U^3+12U$ gives $34$ points. The coefficient $4$ is a fourth power in $\Ff_{41}$, so $E_4$ and $E$ have the same count.
+\pg{51\quad Reading both Gaussian coordinates}
+Choose a quartic character $\chi$ of $\Ff_q^\times$ with $\chi^2=\eta$. Extend all multiplicative characters by zero. Use the Jacobi sum
+\[
+ J(\chi,\eta)=\sum_v \chi(v)\eta(1-v),\qquad
+ \pi_q=-J(\chi,\eta)\in\zz[\ii].
+\]
+\begin{prop}
+For every $d\ne0$ one has
+\[
+ a_q(4d)=2\operatorname{Re}(\overline{\chi(d)}\,\pi_q),
+ \qquad |\pi_q|^2=q .
+\]
+\end{prop}
+\begin{proof}
+Count the fourth roots of $v\ne0$ by $1+\chi(v)+\eta(v)+\overline{\chi(v)}$. The trivial contribution to the sum $\sum_r\eta(r^4-d)$, including $r=0$, is zero. Substitution $v=dt$ in the quadratic term gives $J(\eta,\eta)=-1$, by the change $t\mapsto t/(1-t)$. The quartic term is
+$\chi(d)\eta(d)J(\chi,\eta)=\overline{\chi(d)}J(\chi,\eta)$ and the remaining term is its conjugate. Page 50 now gives the trace.
+
+For a nontrivial multiplicative character $\xi$, opening $|G_\xi|^2$ and taking the ratio of the two labels gives $|G_\xi|^2=q$. Grouping the two summands in $G_\chi G_\eta$ by their sum gives $G_{\chi\eta}J(\chi,\eta)$, since $\chi\eta$ is nontrivial. Taking absolute values proves the norm.
+\end{proof}
+Choosing $\chi(\rho)=-\ii$ gives
+\[
+ \boxed{\pi_q=\frac{a_q(4)-\ii a_q(4\rho)}2.}
+\]
+The sign of the imaginary coordinate depends on the choice of quartic character. Reversing this choice conjugates the result.
+\pg{52\quad Where $5-4\ii$ enters the calculation}
+In the prime field choose $\chi(6)=\ii$. The element $6$ generates the multiplicative group and $3=6^{15}$, so $\chi(3)=-\ii$. The pair of measurements on pages 48 and 50 gives
+\[
+ \pi_{41}=\frac{10-8\ii}{2}=5-4\ii,\qquad
+ (5-4\ii)(5+4\ii)=41 .
+\]
+One can check the sign directly from $\sum_v \chi(v)\eta(1-v)=-5+4\ii$. In particular
+\[
+ \#E(\Ff_{41})=|1-\pi_{41}|^2=32,\qquad
+ \#E_{12}(\Ff_{41})=|1-\ii\pi_{41}|^2=34 .
+\]
+The two readings detect both coordinates without taking a square root of $41-5^2$. The choice of twist and the character convention fix the orientation.
+\tagline{A check across all four quartic classes}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$d$ & $N_d$ & $\overline{\chi(d)}$ & $a_{41}(4d)$ & $41^2\overline D(37,d)$\\
+\midrule
+1 & 4 & $1$ & $10$ & $123-10\sqrt{41}$\\
+3 & 0 & $\ii$ & $8$ & $-41-8\sqrt{41}$\\
+9 & 0 & $-1$ & $-10$ & $-41+10\sqrt{41}$\\
+27 & 0 & $-\ii$ & $-8$ & $-41+8\sqrt{41}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The four columns of information are constrained. There are only two independent signed coordinates and their squared lengths sum to $4q$. The interference experiment therefore provides a consistency test of the phase model. It assumes exact phase preparation and gives no advantage claim for classical point counting.
+\newpage\chapnav{53}{10   Extension fields and cyclic registers}%
+\hd{53\quad Extension fields give powers of one Gaussian integer}
+For $q=41^j$ let $\psi_j=e_{41}\circ\trr_{\Ff_q/\Ff_{41}}$. Lift both multiplicative characters from the prime field by the norm. The Hasse--Davenport lifting relation gives
+\[
+ G_{\eta_j}=(-1)^{j-1}41^{j/2},\qquad
+ \pi_{41^j}=(5-4\ii)^j.
+\]
+Indeed each lifted Gauss sum equals $(-1)^{j-1}$ times the $j$-th power of its original value. Use the quotient in the proof on page 51 and recall $\pi_q=-J$. This proves the second identity, including its sign.
+\begin{cor}
+Select $\rho_j$ with $\chi_j(\rho_j)=-\ii$. Then the two recovered traces $a_j=a_q(4)$ and $b_j=a_q(4\rho_j)$ satisfy
+\[
+ \binom{a_{j+1}}{b_{j+1}}=
+ \begin{pmatrix}5&-4\\4&5\end{pmatrix}\binom{a_j}{b_j},
+ \qquad (a_0,b_0)=(2,0).
+\]
+Each coordinate satisfies $t_{j+2}=10t_{j+1}-41t_j$. Neither vanishes for any $j\ge1$.
+\end{cor}
+\begin{proof}
+Use $a_j-\ii b_j=2(5-4\ii)^j$. A zero coordinate would force $((5-4\ii)/(5+4\ii))^j=\pm1$. The quotient has nonintegral coordinates $(9-40\ii)/41$ and cannot be a root of unity in $\Q(\ii)$.
+\end{proof}
+The first curve is fixed under extension. The second twist is selected anew to preserve the orientation of the second coordinate. A fixed $d=3$ would instead multiply the Gaussian power by $\ii^j$. These distinctions matter even in degree two.
+\pg{54\quad Two independent counts through degree four}
+The program \file{quartic.py} enumerates the elements in each of the following fields. The symbol $T$ denotes the residue class of the indicated indeterminate.
+\begin{center}
+\begin{tabular}{clrrr}
+\toprule
+$j$ & Construction over $\Ff_{41}$ & $\rho_j$ & $a_j$ & $b_j$\\
+\midrule
+1 & Prime field & 3 & 10 & 8\\
+2 & $T^2=3$ & $T$ & 18 & 80\\
+3 & $T^3+T+1=0$ & 27 & $-230$ & 472\\
+4 & $T^4=3$ & $T$ & $-3038$ & 1440\\
+\bottomrule
+\end{tabular}
+\end{center}
+The cubic has no root. The two successive square roots are justified by nonsquareness of $3$ and of the norm $-3$ of its square root. In degrees two and four the norm of $T$ is $-3$. In degree three the norm of $27$ is $3^9$. In each case the lifted quartic character has the required value.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Field size & Points on $E$ & Points on $E_{4\rho_j}$\\
+\midrule
+41 & 32 & 34\\
+1,681 & 1,664 & 1,602\\
+68,921 & 69,152 & 68,450\\
+2,825,761 & 2,828,800 & 2,824,322\\
+\bottomrule
+\end{tabular}
+\end{center}
+First count squares at every right-hand side of the cubic equations. Separately count labels giving each of the 41 possible absolute traces of each quartic phase, and correlate the histograms. Two integer coefficient lists on $1,\zeta_{41},\ldots,\zeta_{41}^{40}$ agree as complex numbers precisely when their difference is constant. This supplies exact comparisons without summing rounded phases.
+
+Here the register group is $(\zz/41\zz)^j$. We next use the cyclic group of that same size.
+\pg{55\quad In a cyclic register the trace recurs every four levels}
+Fix $p>3$. Let $U(y)=y^4(C+py^2R(y))$ with $C$ a unit and $R$ integral and restricted. Write
+\[
+ Z_n(g)=p^{-n}\sum_{y\bmod p^n}e_{p^n}(g U(y)),\qquad g\in\zz_p^\times .
+\]
+Then for $j\ge0$ and $r=2,3,4$ one has
+\[
+ \boxed{Z_{4j+1}(g)=p^{-j-1}S(gC\bmod p),\qquad
+ Z_{4j+r}(g)=p^{-j-1}.}
+\]
+\begin{proof}
+The binomial root $(1+py^2R/C)^{1/4}$ is a restricted series equal to one modulo $p$. Multiplying $y$ by it permutes every residue ring, because the divided difference of the map equals one modulo $p$. The phase is now a pure fourth power with coefficient $gC$.
+
+At $n\ge2$ the last digit cancels on unit labels, by the derivative $4gC y^3$. For $p\mid y$ substitute $y=pz$. This gives the factor $1/p$ and lowers $n$ by four, with value one at levels $\le0$. At level one use the definition of $S$.
+\end{proof}
+Both arms in the interference experiment follow this reduction. For $E_u=p^3U$ on page 45, replace $n$ by $k-3$. At $k=4+4j$, each of the two averaged readings is $p^{-2j}$ times its value at $k=4$. At $k=5+4j,6+4j,7+4j$ the arms have identical amplitudes independent of the gains, and each reading is $p^{-2j-2}$.
+
+This change of variable suffices at frequency zero. At a general frequency it would change the linear term as well.
+\newpage\chapnav{56}{11   The trace inside a collision probability}%
+\hd{56\quad Recovering the trace without pairing the phase}
+We can keep the full translated phase, including all of its odd terms, by using the collision test on page 42. Fix $p>3$, $Q=p^n$, $n\ge1$. Assume
+\[
+ F(x)=F(0)+O(x)+p^a U(x),\qquad U(x)=x^4(C+px^2R(x)),
+\]
+where $O$ is odd, $R$ is even, both integral restricted, $C$ is a unit and $a\ge0$. Here $O$ denotes a function. Write $I_n(F)$ for $I(F)$ on page 42. Let $P$ be the prime-field probability on page 46, and put
+\[
+ \delta=1-p^{-1},\qquad
+ \mathcal R(A)=p^2 P(A)-(2p-1)
+     =\sum_{h,y\ne0\bmod p}e_p(8Ahy(h^2+y^2)).
+\]
+\begin{theorem}
+For $i,j\ge0$, $i+j<n$ put $M=n-a-i-j-2\min(i,j)$. Then
+\[
+ \boxed{p^{n+2} I_n(F)=p^2(1+n\delta)+\sum_{i+j<n} W_{ij}}
+\]
+where
+\[
+ W_{ij}=\begin{cases}
+ (p-1)^2 &M\le0,\\
+ 0 & M\ge2,\\
+ -(p-1)& M=1,\ i\ne j,\\
+ \mathcal R(2C)& M=1,\ i=j .
+ \end{cases}
+\]
+\end{theorem}
+All dependence on $C$ occurs in at most one term. At $n=1$ and $a=0$ this gives $p^3 I_1(F)=2p^2-3p+1+p^2P(2C)$. The doubled argument comes from the two copies of the even part.
+\pg{57\quad Splitting the collision sum into valuations}
+\smh{Proof, first step.}
+The frequency sum forces $x_1+x_2=x_3+x_4$. Use the bijective coordinates
+\[
+ (x_1,x_2,x_3,x_4)=(z+h+y,z-h-y,z+h-y,z-h+y).
+\]
+All divisions in the inverse are by powers of two. The average over the cubic control imposes $24zhy=0\bmod Q$. In the phase difference, subtract its value at $z=0$. Each monomial of the remainder is divisible by $zhy$, since the difference vanishes identically on $h=0$ and $y=0$. The remaining phase is exactly
+\[
+ 2p^a\{U(h+y)-U(h-y)\}.
+\]
+Thus the odd part has disappeared. The $h,y$ with $\nu(h)+\nu(y)\ge n$ contribute $B_2(n)$, including both axes. The difference is a multiple of $hy$.
+
+For fixed $\nu(h)=i,\nu(y)=j$, $i+j<n$, the probability of the pair of valuations and the condition on $z$ is
+\[
+ \delta^2 p^{-i-j}p^{-(n-i-j)}=\delta^2p^{-n}.
+\]
+Write $h=p^i H,\ y=p^j Y$ with unit labels. The displayed phase is divisible by $p^{a+i+j+2\min(i,j)}$. Indeed each even power difference has a factor $hy$, with remaining degree two or more. After division, its reduction modulo $p$ is
+\[
+ 16C\begin{cases}
+ H^3Y & i<j,\\
+ HY^3 & i>j,\\
+ HY(H^2+Y^2)& i=j .
+ \end{cases}
+\]
+If $M\le0$ this part contributes its entire mass. Otherwise we must average the resulting unit phase modulo $p^M$.
+\pg{58\quad Only one layer can carry the elliptic trace}
+\smh{Proof, conclusion.} At $M\ge2$, one partial derivative is a unit at every pair of nonzero first digits. In the balanced case simultaneous vanishing would require
+\[
+ 3H^2+Y^2=H^2+3Y^2=0\bmod p ,
+\]
+which is impossible since $8$ is invertible. Sum the last digit in a coordinate with unit derivative. The result is zero. At $M=1$ an unbalanced pair gives average $-1/(p-1)$ by summing over the variable entering linearly. For a balanced pair it gives $\mathcal R(2C)/(p-1)^2$. Multiplication by $p^{n+2}$ now gives precisely the stated weights. \hfill$\square$
+\tagline{A signed measurement on the original phase}
+Let $\overline I_+$ and $\overline I_-$ be the averages of $I_n(gF)$ over square and nonsquare unit residues of $g$ modulo $p$, respectively. Each lift gives the same result as its reduction. If $p\equiv1\bmod4$ then
+\[
+ \boxed{p^{n+2}(\overline I_+-\overline I_-)=
+ \begin{cases}
+ -2\eta(C)\sqrt p\,a_p &n=a+1+4j,\quad j\ge0,\\
+ 0 &\text{otherwise}.
+ \end{cases}}
+\]
+Indeed only $i=j$ and $M=1$ can distinguish the gains. On that layer apply page 46 with $A=2gC$ and $\eta(16)=1$. Two representatives per class suffice. For $p\equiv3\bmod4$ the difference always vanishes.
+
+At $p=41$ doubling interchanges the fourth-power cosets inside a square class. Omitting the factor two would leave this average unchanged, but it would interchange the two individual observations. The small-prime checks use the doubled coefficient explicitly.
+\pg{59\quad An example on the unpaired 41-adic phase}
+Take $F(x)=\Phi_{19}(c+x)$ with $c$ the exact center in the sense of page 45, so $a=3$, $C\equiv37$. We use the word center for a zero of the second derivative. It is not a point of exact reflection symmetry. For $n=4$, the formula on page 56 gives
+\begin{align*}
+ p^6\overline I_+
+ &=p^2(1+4\delta)+9(p-1)^2+\overline{\mathcal R}(2C)\\
+ &=8241+14400+42-10\sqrt{41}\\
+ &=\boxed{22683-10\sqrt{41}} .
+\end{align*}
+There are ten valuation pairs $i+j<4$. Nine give full weight, and $(0,0)$ gives the elliptic term. The nonsquare choice gives the conjugate $22683+10\sqrt{41}$. Both results hold at every exceptional weight with its own center.
+\tagline{Two ways to read a single trace}
+The paired state measures $|Z_n|^2$ at frequency zero. With the original translated phase one varies the cubic control uniformly and checks whether two independent copies give equal Fourier labels for that same control. The difference between the square and nonsquare averages extracts the same trace. No pairing operation is required in this second procedure.
+\[
+ 41^{n+2}(\overline I_+-\overline I_-)=
+ \begin{cases}
+ -20\sqrt{41} &n=4,8,12,\ldots,\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\]
+The unscaled contrast decreases rapidly with $n$. An exact identity for its expectation does not amount to an efficient sampling protocol. The following sections use the same calculation to recover local analytic data.
+\newpage\chapnav{60}{12   Recovering the first even degree}%
+\hd{60\quad What can be recovered from a collision sequence?}
+For $p>3$ let $F$ be any integral restricted series. Write
+\[
+ E(x)=\frac{F(x)+F(-x)}2-F(0),\qquad
+ E(x)=p^b C x^D+\cdots,\quad p\nmid C ,
+\]
+where $D$ is the first nonzero even degree. Set $e=\nu(D)$ and $\delta=1-1/p$. If $E=0$ put $D=\infty$.
+\begin{theorem}
+For finite $D$,
+\begin{align*}
+ p^n I_n(F)&=\delta^2\left(\tfrac12-\tfrac1D\right)n^2+
+                  \beta(D,b+e)n+O_F(1),\\
+ \beta(D,h)&=\delta+\tfrac12\delta^2-
+             \frac{\delta^2(D-1-2h)+2\delta/p}{D}.
+\end{align*}
+For $D=\infty$ the value is exactly $p^n B_3(n)$. Thus the quadratic growth coefficient determines $D$, and for finite $D$ the linear coefficient determines $b$.
+\end{theorem}
+The term for $D=2$ simplifies to $\delta^2(1+b)n+O_F(1)$. For $D=4$ the leading term is $\delta^2n^2/4$. In contrast an exactly odd phase gives $\delta^2n^2/2$ to leading order.
+\boxline{This result uses the first even term at the chosen center. The earlier moment thresholds on page 35 use the greatest contact order at any point, including odd terms. The measurements recover distinct features of an analytic function.}
+\pg{61\quad The monomial formula, including $p\mid D$}
+First suppose $E(x)=p^b C x^D$. Let
+\[
+ N=n-b-e,\quad L=\max(0,\lceil N/D\rceil),\qquad
+ A=(2N-1)L-DL(L-1).
+\]
+Use the normalized monomial intensities
+\[
+ P_m=\left|p^{-m}\sum_{x\bmod p^m} e_{p^m}(2Cx^D)\right|^2.
+\]
+Then the deficit $p^{n+2}(B_3(n)-I_n(F))$ is
+\[
+ \boxed{(p-1)^2 A+2(p-1)L+
+ \sum_{\substack{l\ge0\\1\le m=n-b-Dl\le e+1}}\rho_m},
+ \qquad
+ \rho_m=\begin{cases}
+ 1-p^2 P_m &m=e+1,\\
+ p^2(1-P_m)&1\le m\le e .
+ \end{cases}
+\]
+There is at most one index in the last sum since $D>e$. For $p\nmid D$ the coefficient can affect the answer only if $n=b+1+Dl$ for some $l\ge0$.
+
+\tagline{Indexing the valuation pairs}
+In the expansion on page 57 put $l=\min(i,j)$ and $t=|i-j|$. Before inserting the phase, each pair with $2l+t<n$ has weight $(p-1)^2$ after multiplication by $p^{n+2}$. There is one pair at $t=0$, and two at each positive $t$. All pairs with $Dl+t<N$ automatically satisfy $2l+t<n$. Their number is
+\[
+ \sum_{l=0}^{L-1}\{1+2(N-1-Dl)\}=A .
+\]
+We calculate the phase on both types of pairs separately.
+\pg{62\quad Two cutoffs when the degree is divisible by the prime}
+If $t>0$, after scaling by $p^l$ the polynomial in the phase is
+\[
+ 2C\{(H+p^tY)^D-(H-p^tY)^D\}
+\]
+at level $m=n-b-Dl$, with $H,Y$ units. It has a factor $p^{t+e}$, after whose removal it reduces to $4C(D/p^e)H^{D-1}Y$ modulo $p$. This follows from
+$\nu\binom Dk\ge e-\nu(k)$ and $(k-1)t-\nu(k)\ge1$ for odd $k\ge3$. Thus the weight is zero at $m>t+e+1$, is $-(p-1)$ at equality and is full for $m\le t+e$.
+
+For $t=0$ use $X=H+Y,\ W=H-Y$. At least one of $X,W$ is a unit. When $m\ge e+2$ shift such a coordinate by $p^{m-e-1}$. This preserves the restrictions $H,Y$ units and adds a nonzero multiple of $p^{m-1}$ modulo $p^m$ to $2C(X^D-W^D)$. Terms of index $k\ge2$ vanish since
+\[
+ e-\nu(k)+k(m-e-1)\ \ge\ m.
+\]
+Summing along the shift orbits gives zero. When $1\le m\le e+1$, extend the sum to all $H,Y$. The complement contributes phase one, by the preceding divisibility for unequal valuations and $D\ge e+1$ for two nonunits. The weight is $p^2P_m-(2p-1)$.
+
+It remains to count. Charge $(p-1)^2$ for every pair with $Dl+t<N$. Charge another $2(p-1)$ per $l<L$ for the two unbalanced boundary terms. If the boundary instead lies at $t=0$, replace that last charge and the balanced loss by the actual loss, a correction $1-p^2P_{e+1}$. The other balanced corrections are $p^2(1-P_m)$. This proves page 61.
+\pg{63\quad The higher even terms contribute one constant}
+Let $E_0=p^b Cx^D$ be the leading monomial of $E$. If $\nu(x)=i$ is fixed, let $V_i$ denote the mean of $\nu(E'(x))$ over that shell with normalized Haar measure.
+\begin{theorem}
+For some $\epsilon>0$ depending on $E$,
+\[
+ p^{n+2}\big(I_n(F)-I_n(E_0)\big)=
+ 2(p-1)^2\sum_{i\ge0}\big(V_i-b-e-(D-1)i\big)
+ +O_F(p^{-\epsilon n}).
+\]
+Only finitely many terms of the sum are nonzero.
+\end{theorem}
+\smh{Proof.} Choose $K$ large enough so that for every $l\ge K$
+\[
+ p^{-b-Dl}E(p^l X)=C X^D+p^{e+1}T_l(X)
+\]
+with $T_l$ even and integral restricted. This follows by increasing $l$ for all terms above degree $D$ simultaneously. On these shells the valuation of $E'$ is $b+e+(D-1)l$.
+
+In the collision expansion the pairs $\min(i,j)\ge K$ give exactly the monomial weights at every level. Indeed for $t>0$ the error acquires an additional $p^t$ in the difference. For $t=0$ it vanishes through level $e+1$, and at higher levels its change under the shift on page 62 vanishes modulo $p^m$. Thus it does not affect cancellation.
+
+It remains to examine $\min(i,j)<K$. We use the elementary bound
+\[
+ \Pr\{\nu(E'(x))\ge v\}=O_E(p^{-\epsilon_0 v})
+\]
+for some $\epsilon_0>0$ and uniform $x\in\zz_p$. The nonzero restricted series $E'$ has finitely many roots. Near each one it is a finite power of the displacement times a function of constant absolute value, and away from these balls the valuation is bounded by compactness.
+\pg{64\quad Why the other shells do not change the slope}
+Put $d_n=\lceil n/2\rceil$. Fix $i<K$ and suppose $i\le j<d_n$. In the phase $2(E(h+y)-E(h-y))$, change $h+y$ by arbitrary multiples of $p^{d_n}$ while leaving $h-y$ fixed. This preserves both valuations and the normalized measure on the pair of shells. Linearization modulo $p^n$ kills the average unless
+$\nu(E'(h+y))\ge n-d_n$.
+For fixed $y$ the distribution of $h+y$ has density bounded by $p^i/\delta$ relative to Haar measure. Thus this entire range, with at most $O_K(n)$ pairs, is exponentially small in the scaled formula. The same reasoning applies to $E_0$.
+
+For $j\ge d_n$ and $i+j<n$ the phase is $4yE'(h)$ modulo $p^n$. Set $v=\nu(E'(h))\ge i$ almost everywhere. As $r=n-j$ runs from $i+1$ to $n-d_n$, averaging over the unit part of $y$ gives
+\[
+ \ind_{r\le v}-\frac{\ind_{r=v+1}}{p-1}.
+\]
+The infinite sum is $v-i-1/(p-1)$, and the mean error of extending the sum is exponentially small by page 63. Subtract the monomial answer, interchange $h,y$ for the other half, and multiply by $(p-1)^2$ per valuation pair. This proves page 63. \hfill$\square$
+\tagline{Recovering the linear term}
+For $N>0$, put $L=N/D+\theta$ with $0\le\theta<1$. Page 61 has
+\[
+ A=\frac{N^2+(D-1)N}{D}+(D-1)\theta-D\theta^2 .
+\]
+Combine this with $p^nB_3(n)=1+n\delta+\binom{n+1}2\delta^2$. Page 60 follows. The bounded remainder even has a periodic limit on each residue class of $n$ modulo $D$, with exponentially small error.
+\newpage\chapnav{65}{13   Locating the center digit by digit}%
+\hd{65\quad How a displacement changes the leading degree}
+Return to $\Phi_u$ at $p=41$, $u=19+pw$. Write $\xi$ for the unique zero of $G''$ and $c$ for the tested center. Suppose $c-\xi=p^s d$ with $d$ a unit. The centered even part is
+\[
+ E_c(y)=p^{2+s} A_c y^2+p^3 B_c y^4+p^4 y^6 R_c(y),
+ \qquad A_c\equiv114d,\quad B_c\equiv37\bmod p .
+\]
+Here $R_c$ is even, integral and restricted. Indeed $G''/2$ reduces to $35+36w+114x$ with all higher coefficients divisible by $p$. Its divided difference at $c,\xi$ reduces to $114$. The higher terms follow from the digit table. At $c=\xi$ the quadratic term vanishes identically.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Center & First even degree & Leading $p^n I_n(\Phi_u(c+\cdot))$\\
+\midrule
+$c=\xi$ & 4 & $\delta^2 n^2/4$\\
+$\nu(c-\xi)=s<\infty$ & 2 & $\delta^2(3+s)n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The leading growth detects the exact center. At a different center it counts the number of initial base-41 digits that agree. The asymptotic is for each fixed $c$. A test with $c$ changing with $n$ needs a finite formula.
+\tagline{Parity of the error}
+On $\nu(y)=l$ the quadratic and quartic terms have the same valuation exactly at $2+s+2l=3+4l$. Hence a tie is possible only at $s=2l+1$. This elementary equality produces the next distinction.
+\pg{66\quad The extra pair of stationary points}
+Put $b=2+s$, let $F_c(x)=\Phi_u(c+x)$, and let $Q_c(y)=p^b A_c y^2$. The difference from a pure quadratic obeys
+\[
+ \boxed{\begin{aligned}
+ \lim_{n\to\infty}p^{n+2}\big(I_n(F_c)-I_n(Q_c)\big)
+ &=-2(p-1)^2\lfloor s^2/4\rfloor\\
+ &\quad+4p\,\ind_{s\ {\rm odd},\ \eta(d)=1}.
+ \end{aligned}}
+\]
+\begin{proof}
+For $y=p^lY$ with $Y$ a unit, the mean derivative valuation in the absence of a tie is $l+\min(b,3+2l)$. Thus its excess over the quadratic value is $-(s-1-2l)_+$, using $v_+=\max(v,0)$. The sum over $l$ is $-\lfloor s^2/4\rfloor$.
+
+At $l=(s-1)/2$ the extra valuation comes from the factor reducing to $A_c+2B_cY^2$. Its roots satisfy
+\[
+ Y^2=-114d/(2\cdot37)=4d\bmod41 .
+\]
+Either there are no roots or there are two simple ones. In the latter case the conditional probability of at least $j\ge1$ extra digits of divisibility is $2/((p-1)p^{j-1})$. Its sum is $2p/(p-1)^2$. Apply page 63.
+\end{proof}
+The two roots lift to nonzero opposite critical points of the centered even part. In the next calculation their interference gives the entire finite error once the precision is large enough. The leading linear growth on page 65 alone would miss them.
+\pg{67\quad A finite formula for the interference remainder}
+For $n\ge2s+3$ the left-hand expression inside the limit on page 66 equals the right-hand constant, with one possible extra term. If $s=2l+1$ and $\eta(d)=1$, put
+\[
+ f(Y)=p^{-3-4l}E_c(p^lY),\qquad M=n-3-4l\ge2 ,
+\]
+and let $r$ lift either nonzero root of $f'$. The extra term is
+\[
+ \boxed{4p^{2-M}\operatorname{Re}e_{p^M}(2f(r)).}
+\]
+\smh{Proof.} As before index the shells by $l=\min(i,j)$ and $t=|i-j|$. Let $m_l=\min(b+2l,3+4l)$. At an unequal pair, after the factor $p^{m_l+t}$ is removed the phase reduces to a unit times $HY$, $H^3Y$, or at a tie
+\[
+ 8HY(A_c+2B_c H^2),
+\]
+up to interchanging $H,Y$. Its two derivatives cannot vanish simultaneously on units. For residual precision greater than one the weight is zero. At precision one it is $-(p-1)$, with $2p$ added for each orientation at a tie with two roots. For nonpositive precision the weight is full.
+
+When $3+4l<b+2l$, the boundary $t=n-m_l-1$ lies $s-1-2l$ steps to the right of the pure quadratic boundary. Both boundaries are positive at the stated $n$. Moving the boundary replaces that many full weights by zero per orientation, counting the identical boundary value by translation. Equal pairs at these $l$ give zero for both phases by derivative cancellation. The contribution is exactly the negative term on page 66. For $b+2l<3+4l$ every weight agrees with the quadratic calculation.
+\pg{68\quad Four stationary residue classes}
+At the tied equal pair $t=0$, change coordinates to $X=H+Y,\ W=H-Y$. The restriction becomes $X\ne\pm W\bmod p$. The phase is $2(f(X)-f(W))$ at precision $M$. The reduced critical set of $f$ consists of zero and, if present, the two simple roots lifting to $\pm r$. The only admissible stationary pairs are therefore
+\[
+ (\pm r,0),\qquad (0,\pm r).
+\]
+Noncritical residue classes cancel for $M\ge2$.
+\tagline{The local factor}
+On the residue class of a simple stationary point $a$ write
+\[
+ 2(f(a+z)-f(a))=f''(a)z^2(1+zT(z)).
+\]
+On $p\zz_p$ the square root of the last factor defines a change of variable preserving every residue count. The normalized quadratic sum over this class has magnitude $p^{-M/2}$, since the other classes of the corresponding quadratic sum cancel. At even $M$ it has unit phase one and at odd $M$ the phase is $\eta(f''(a))$ since $p=41$. This follows by removing two levels at a time as on page 55, starting with the quadratic Gauss sum.
+
+For the two coordinates the product of the signs at odd $M$ is
+\[
+ \eta(f''(r)f''(0))=\eta((-4A_c)(2A_c))=\eta(-2)=1 .
+\]
+Each pair thus gives $p^{2-M}$ times its stationary phase, including the conversion to shell weight. Summing the four contributions gives the term on page 67. The pure quadratic has no admissible stationary pair. This proves the finite assertion. \hfill$\square$
+
+The residual oscillation is exponentially small for fixed displacement, but for $M=2$ it can still have magnitude up to four in the scaled measurement.
+\pg{69\quad The first level that distinguishes two centers}
+Let $s=\nu(c-\xi)<\infty$. The least $n$ for which $I_n(F_c)$ differs from $I_n(F_\xi)$ is
+\[
+ \boxed{n_s=s+3+2\lfloor s/2\rfloor
+  =\begin{cases}
+  2s+3&s\ {\rm even},\\
+  2s+2&s\ {\rm odd}.
+ \end{cases}}
+\]
+\begin{proof}
+Write $l=\lfloor s/2\rfloor$. For $\min(i,j)<l$ the quartic dominates, giving identical weights by page 56 applied after scaling. At $\min(i,j)\ge l$ both phases are trivial in the collision difference through $n_s-1$. At $n_s$ only $(l,l)$ can change.
+
+For even $s$ this pair is full at $\xi$ and quadratic at $c$. The change after scaling by $p^{n_s+2}$ is $-p(p-1)$. For odd $s$ we compare two values of
+\[
+ H(d)=\left|\sum_{x\bmod41} e_{41}(2(114d\,x^2+37x^4))\right|^2 ,
+\]
+namely $H(d)$ and $H(0)$. Count pairs giving exponent difference zero. At $d=0$ there are $4p-3=161$. Otherwise the pairs satisfy $x=\pm y$ or $x^2+y^2=-114d/37$. The latter equation has $p-1$ solutions, by factoring over the field. Its intersection with the two lines has four points for a square $d$ and none for a nonsquare. The totals are $117$ and $121$.
+
+Equality of intensities would force the two coefficient lists to differ by a constant. Each list sums to $p^2$, so the constant must be zero. The zero entries just counted preclude equality.
+\end{proof}
+\pg{70\quad A common measurement for both parities}
+Suppose we know the first $s$ digits of $\xi$, writing
+\[
+ \xi\equiv c_0+p^s t\bmod p^{s+1},\qquad t\in\Ff_{41}.
+\]
+Choose a test digit $v$, let $c=c_0+p^s v$ and $l=\lfloor s/2\rfloor$. Use the phase
+\[
+ \widetilde F_v(y)=\Phi_u(c+y)+\ind_{2\mid s}\,37p^2 y^4 .
+\]
+The calibrated term makes the two orders coincide at shell $l$ for both parities. Directly,
+\begin{align*}
+ \widetilde F_v(p^l x)+\widetilde F_v(-p^l x)-2\widetilde F_v(0)
+ \equiv 2p^{n_s-1}\{114(v-t)x^2+37x^4\}\pmod{p^{n_s}} .
+\end{align*}
+Indeed the divided difference on page 65 applies also when $v=t$, in which case the quadratic term has an extra digit of divisibility.
+\tagline{Two routes to the same intensity}
+The paired phase on the 41 labels $x=0,\ldots,40$ has zero-outcome probability $H(v-t)/p^2$. The collision test on the whole cyclic register also gives $H(v-t)$ after a known subtraction. In detail, let $a=2$ for even $s$ and $a=3$ for odd $s$. Then
+\[
+ p^{n_s+2}\!\left(I_{n_s}(\widetilde F_v)-I_{n_s}(p^a37y^4)\right)
+ =H(v-t)-H(0).
+\]
+For valuation pairs of minimum below $l$ the smaller shells still have pure quartic reduction. Above $l$ the phase is trivial. On the shell $l$ only the equal pair can change, and the axes removed from the two intensities contribute equally. This proves the formula including the case $v=t$.
+\pg{71\quad Why a fourth power is the exact ambiguity}
+Here is a general separation argument. Let $p\ge17$ be prime, $p\equiv1\bmod8$, and $B\ne0$ in the prime field. Put
+\[
+ H_B(A)=\left|\sum_x e_p(Ax^2+Bx^4)\right|^2.
+\]
+\begin{theorem}
+$H_B(A)=H_B(A')$ holds precisely when $A^4=(A')^4$.
+\end{theorem}
+\begin{proof}
+A change of label by a square root of $-1$ replaces $A$ by $-A$. Using a primitive eighth root and complex conjugation also allows multiplication by a fourth root of order four. This proves sufficiency.
+
+For necessity, equality gives identical difference histograms as on page 69. Take their moment of order $k=2m+2$ modulo $p$, where $m=(p-1)/4$. Put $T_j=\sum_x(Ax^2+Bx^4)^j$ in the field. Then $T_j=0$ for $0\le j<m$, and
+\[
+ T_{m+r}=-\binom{m+r}{2r}A^{2r}B^{m-r},\qquad r=0,1,2 .
+\]
+Only exponent $p-1$ survives because $4(m+2)<2(p-1)$. Thus the moment is the sum of three terms, at $j=m,m+1,m+2$ in $\sum_j(-1)^j\binom{k}j T_jT_{k-j}$. Simplification gives
+\[
+ (-1)^{m+1}\binom{2m+2}{m+1}
+ \frac{(m+1)^2m(2m+1)}{12}\,A^4 B^{2m-2}.
+\]
+The coefficient of $A^4$ is nonzero, proving necessity.
+\end{proof}
+This extracts the exact symmetry of a single real intensity by an integer moment, without any hypothesis on independent random phases.
+\pg{72\quad Two adaptive settings determine the next digit}
+By page 71 the first setting $v=0$ on page 70 determines $t^4$. If it is zero we are done. Otherwise choose any $r$ with $r^4=t^4$. The remaining possibilities are
+\[
+ t\in\{r,-r,9r,-9r\}\quad\text{since }9^2=-1\bmod41 .
+\]
+For the second setting use $v=2r$. The four respective values of $(v-t)^4/r^4$ are
+\[
+ \begin{array}{c|cccc}
+ t/r&1&-1&9&-9\\ \hline
+ (2-t/r)^4\bmod41&1&40&23&4
+ \end{array}
+\]
+and they are distinct. One exact intensity cannot distinguish all digits because there are only eleven values. Two settings suffice. In fact the same strategy works for every prime $p\equiv1\bmod8$. With $\iota^2=-1$ the four values are $1,81,-7\pm24\iota$. A collision would require the prime to divide $80$, $48$, $8^2+24^2$ or $88^2+24^2$, which is impossible in this residue class.
+\tagline{Test on the original branches}
+For $u=19$ the first five digits of $\xi$ in increasing order of significance are
+\[
+ (13,5,18,32,8),\qquad
+ \xi\equiv24{,}842{,}036\bmod 115{,}856{,}201 .
+\]
+The required phase levels are $3,4,7,8,11$. Seven coefficient digits suffice for this test because pairing at $p^l x$ removes the constant and odd terms and supplies $2l$ additional digits. The calculation covers the $41$ weights $19+41w$, $0\le w<41$, all five positions and every initial test digit. All $8{,}405$ tests agree with the direct derivative calculation.
+\pg{73\quad Which quartic coefficient separates the digits best?}
+Retain the factor $2$ of page 69. For fixed $B\ne0$, compare the eleven distinct intensities $H_{2B}(228d)$ over all $d$. Multiplying $B$ by a fourth power permutes this list, since a change of label rescales $d$. The four representatives below therefore exhaust the choices.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$B$ & Least gap in intensity & Least gap in modulus\\
+\midrule
+37 & 2.1193282480 & 0.1093717897\\
+5 & 0.7139863199 & 0.0638676214\\
+29 & 1.3309182333 & 0.0801023784\\
+15 & 0.9130332440 & 0.0373697932\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries are truncated downwards, with error less than $10^{-10}$. Modulus means the square root of intensity. The original coefficient $37$ belongs to the unique fourth-power class maximizing either minimum gap for this measurement.
+\tagline{Certified separation}
+For each intensity use its integer histogram to evaluate the real part by summing cosines. The program \file{centers.py} bounds $\pi$ by the alternating series in Machin's identity
+\[
+ \pi=16\arctan(1/5)-4\arctan(1/239).
+\]
+Reduce the cosine argument to $[0,\pi]$, replace it by a rational lower endpoint, allow the full input width for this replacement and use a degree-40 Taylor polynomial with error at most $4^{41}/41!$. Integer square roots give bounds for the moduli. Sorting disjoint intervals and bounding every adjacent gap proves the table.
+
+This optimization is for a specified zero-frequency measurement. It does not optimize over all quantum measurements.
+\pg{74\quad Settings and sample counts}
+Here are the probabilities for a paired register with $B=37$. The classes are ordered by probability and the numbers are truncated to eight decimal places.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$d^4$ & $H(d)/41^2$ & $d^4$ & $H(d)/41^2$\\
+\midrule
+23 & 0.00071446 & 10 & 0.05521303\\
+40 & 0.00401481 & 25 & 0.05647378\\
+18 & 0.01181529 & 0 & 0.06737293\\
+37 & 0.01607676 & 31 & 0.09994247\\
+16 & 0.02587216 & 1 & 0.17460823\\
+4 & 0.03232817 & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+At each setting an absolute probability error below $1/41^2$ is sufficient for nearest-value decoding. With $M$ independent repetitions the empirical frequency has variance at most $1/(4M)$. Chebyshev's inequality and a union bound over at most two settings per digit give failure probability at most
+\[
+ \frac{h\,41^4}{2M}
+\]
+for $h$ successive digits. Apply the bound conditional on all earlier decisions being correct. This is a conservative sufficient bound, not a lower bound on repetitions.
+\tagline{The role of precision}
+When the full collision measurement is used instead of a paired register, the spacing in probability is scaled down by $p^{-n_s}$ relative to this table. Direct sampling becomes increasingly expensive. The paired version uses evaluations at $c\pm p^l x$ modulo $p^{n_s}$ and a known correction. Its register size is constant while the precision required from the phase function grows. Both procedures assume exact calibration and independent preparation. No laboratory accuracy is claimed.
+\newpage\chapnav{75}{14   Prepared states and controlled inputs}%
+\hd{75\quad What if joint measurements are allowed?}
+Suppose the next digit is uniformly distributed and the test digit is fixed and known. On the paired register the calibrated quartic can be undone by a known diagonal unitary. Absorb the known multiplier into the unknown label $a=228(v-t)$. The states are now
+\[
+ \ket{\psi_a}=p^{-1/2}\sum_x e_p(ax^2)\ket x .
+\]
+For $k$ independent copies let $m_k(b)$ count ordered tuples with $x_1^2+\cdots+x_k^2=b$ in $\Ff_p$. On every nonempty fiber let $\ket{b;k}$ be its normalized uniform sum.
+\begin{theorem}
+For a joint measurement on $k$ copies, the optimum average probability of recovering $a$ is
+\[
+ \boxed{P_{\rm opt}(k)=p^{-k-1}\left(\sum_b\sqrt{m_k(b)}\right)^2.}
+\]
+\end{theorem}
+\begin{proof}
+The tensor power has coordinates $c_b e_p(ab)$ on the orthonormal fiber vectors, with $c_b=\sqrt{m_k(b)/p^k}$. On their span use the measurement vectors $p^{-1/2}\sum_b e_p(ab)\ket{b;k}$, omitting empty fibers. Their outer products sum to the identity by orthogonality. The success probability is $(\sum_b c_b)^2/p$.
+
+For any positive measurement operators $M_a$ summing to the identity, positivity gives $|(M_a)_{bd}|\le\sqrt{(M_a)_{bb}(M_a)_{dd}}$. Sum in $a$ and apply Cauchy--Schwarz to get a bound of one. Applying this bound to each pair of coordinates in the average success probability proves optimality.
+\end{proof}
+This is the square-root measurement for a cyclic family of pure states. Its implementation cost is separate from the statistical optimum.
+\pg{76\quad An exact error curve for the fixed state}
+For $p=41$ one obtains
+\[
+ m_k(b)=p^{k-1}+
+ \begin{cases}
+ \eta(b)p^{(k-1)/2}& k\ {\rm odd},\\
+ (p\ind_{b=0}-1)p^{k/2-1}& k\ {\rm even}.
+ \end{cases}
+\]
+Indeed the delta of the sum-of-squares constraint gives
+\[
+ m_k(b)=p^{-1}\sum_v e_p(-vb)
+                   \left(\sum_x e_p(vx^2)\right)^k.
+\]
+At $v\ne0$ the inner sum is $\eta(v)\sqrt p$. Separating even and odd $k$ yields the two rows.
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+Copies & Maximum average success\\
+\midrule
+1 & 0.510153802792\\
+2 & 0.995845675928\\
+3 & 0.999854884625\\
+4 & 0.999996501584\\
+5 & 0.999999913686\\
+6 & 0.999999997895\\
+7 & 0.999999999948\\
+\bottomrule
+\end{tabular}
+\end{center}
+These values are truncated downwards. For one copy the result is $(1+20\sqrt2)^2/41^2$. For every finite $k$ the counts are nonconstant, so Cauchy--Schwarz gives strict inequality $P_{\rm opt}(k)<1$.
+
+The same obstruction is visible in the nonzero inner products. Distinct states have overlap of modulus $41^{-1/2}$, hence $41^{-k/2}$ for their tensor powers. Even a collective measurement cannot distinguish them perfectly at any finite copy number.
+\pg{77\quad An exact readout with two controlled inputs}
+A different preparation model permits coherent use of the diagonal operation
+\[
+ U_a\ket x=e_p(ax^2)\ket x .
+\]
+All known phases have been removed as on page 75. State preparation on arbitrary labels and the inverse Fourier transform are assumed available. One application of $U_a$ can require two evaluations of the original translated phase, one for each sign, and known corrections.
+\begin{theorem}
+At $p=41$, two applications of $U_a$ suffice to recover the digit exactly in the noiseless model. One application on any chosen input, even with an auxiliary system, has optimal uniform-prior success $21/41$.
+\end{theorem}
+\begin{proof}
+For uniform $z$ in superposition compute two labels
+\[
+ x=(z+1)/2,\qquad y=(z-1)/18 .
+\]
+Since $9^2=-1$, $x^2+y^2=z$. Apply $U_a$ to each label and erase the label calculations. The remaining state is
+\[
+ p^{-1/2}\sum_z e_p(az)\ket z .
+\]
+The inverse Fourier amplitude at $s$ is the Kronecker delta $p^{-1}\sum_z e_p((a-s)z)=\ind_{a=s}$. Inverting $a=228(v-t)$ recovers $t$.
+
+For one use, decompose an arbitrary purified input by $x^2$. There are at most $21$ orthogonal components, independent of $a$, whose norms have squared sum one. The upper bound on page 75 and Cauchy--Schwarz give $21/41$. Equal amplitudes on one representative of each square, including zero, attain it.
+\end{proof}
+The exact outcome concerns this specified input access. Two copies of the prescribed uniform state have the strictly smaller success probability on page 76.
+\pg{78\quad What the readout means physically}
+One realization uses ideal time evolution under a diagonal Hamiltonian with a controlled phase. On a cyclic register choose integer representatives $f(x)$ of the desired phase labels. At time $\Delta t$ the choice
+\[
+ H_f=-\frac{2\pi\hbar}{Q\,\Delta t}
+            \sum_x f(x)\ket x\bra x
+\]
+gives $e^{-{\ii} H_f\Delta t/\hbar}\ket x=e_Q(f(x))\ket x$. Changing a representative by a multiple of $Q$ preserves the propagator at this time. A constant addition is an overall phase for a single arm. Between arms one must keep a common phase reference.
+\tagline{Three different data assumptions}
+\begin{itemize}
+\item Frequency-zero probabilities give two settings per digit, with repeated preparations for statistical estimation. The paired version on page 70 cancels its known constant before comparing phases.
+\item Given identically prepared states, a joint measurement uses the sizes of the fibers of a sum of squares. Its success is limited by overlaps.
+\item Coherent control of the input labels permits the linearization on page 77. A sum of two squares turns the phase into a character and the Fourier basis extracts one coordinate exactly.
+\end{itemize}
+The arithmetic supplies $f$ through deformation coefficients of a Lie bracket arising in a finite-size expansion. This auxiliary Hamiltonian does not follow by diagonalizing the original signed-spin Hamiltonian. In particular its frequencies are not tunneling gaps. Direct arithmetic already computes the center by lifting a simple root. These measurements test the information content of the phases under explicit preparation assumptions. They do not establish a computational speedup or the nonvanishing of every $L_m(1)$.
+\newpage\chapnav{79}{15   Checks and sources}%
+\hd{79\quad Independent tests and scope}
+Run the five files from \file{core/spectrum} with Python 3.10 or newer and assertions enabled.
+\begin{itemize}
+\item \file{python -B phases.py} checks the triangular interpolation and the lifted roots as polynomials through $41^7$. It also checks the first-level moment counts, the selected cancellations and the rational moment recursions. It imports the existing integer seed and the cubic polynomial $f$.
+\item \file{python -B interference.py} uses NumPy, the first four digit rows, and complex Fourier transforms. It constructs the original input arrays through dimension $41^4$, checks normalization, permitted frequencies and the sorted cubic list at the last two levels. The shift averages use the exactly reduced dimensions from page 22. The tests also cover signed rows, the reduced quintic ensemble and the symmetry deficit at dimensions 41, 49 and 125. Comparisons use floating-point tolerances.
+\item \file{python -B quartic.py} compares quartic and mixed histograms with point counts, checks the two-branch centering digits, and compares the collision laws with sums over pairs grouped by their linear and cubic labels. It tests the cyclic-amplitude recursion at 17 levels. The field enumerations use NumPy integer arrays.
+\item \file{python -B contact.py} imports \file{quartic.py}. It checks the general degree formula, tied shells including higher terms, and the threshold for a translated quadratic term by exact counts.
+\item \file{python -B centers.py} uses integer histograms and rational intervals. It imports no phase coefficients from a live computation. The two lists at its start are the \file{tau22} and \file{tau38} lines in \file{phases.txt}. It verifies the digit procedure and the optimal fixed-copy probabilities.
+\end{itemize}
+Each script prints the values used in the checks. The standard comparison in the repository uses the corresponding \file{.txt} files. The five tests use local data only. The checks are finite and do not replace the proofs.
+\pg{80\quad Attribution and arithmetic references}
+\smh{Research questions.} Yuta Shibahara (corcondor) proposed using orthogonality to obtain Kronecker deltas, extracting a coordinate basis and investigating the correspondence with Fourier analysis and quantum perturbation theory. He asked whether $L_3=1728$ reflects complex multiplication, whether the cubic $(X-1)(X-3)(X-4)$ is related to elliptic curves and Ising mean fields, whether two adjacent curves can account for the cubic discrepancy $-6912$ and lead to modular expressions for $L_r$, and whether the exceptional choice $m_{41}=2$ is related to imaginary quadratic fields. The phase constructions, calculations and proofs here are joint work by Yuta Shibahara and AI.
+\par\smh{Earlier notes.} The arithmetic normalization is in Part XVI, \file{slopes41.md}, and Part XV, \file{pencils.md}, under \file{core/finite}. We use the interpolation bound from that work. Part X, \file{bridge.md}, studies $L_3$ in a fixed normalization. The two derivations of a curve with $j=1728$ have different inputs.
+\tagline{Classical tools used on pages 46--58}
+\reference{https://web.williams.edu/Mathematics/lg5/GaussSum.pdf}{L. Goldmakher, Evaluating Gauss sums via Poisson summation.}
+\reference{https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf}{K. Conrad, Gauss and Jacobi sums on finite fields and $\zz/m\zz$.}
+\reference{https://kconrad.math.uconn.edu/blurbs/gradnumthy/LfunctionGaussJacobi.pdf}{K. Conrad, L-functions for Gauss and Jacobi sums.}
+\tagline{Related quantum measurements}
+\reference{https://arxiv.org/abs/quant-ph/0005132}{Y. C. Eldar and G. D. Forney, Jr., On quantum detection and the square-root measurement.}
+\reference{https://arxiv.org/abs/1509.09271}{A. M. Childs, W. van Dam, S.-H. Hung and I. E. Shparlinski, Optimal quantum algorithm for polynomial interpolation.}
+The last reference studies access to polynomial evaluations. Page 77 gives the complete argument for the particular diagonal operation used here.
+\pg{81\quad Further references and navigation}
+\smh{Finite phase space.} For odd-dimensional Wigner functions and the use of negativity in the resource theory of stabilizers see
+\reference{https://arxiv.org/abs/quant-ph/0602001}{D. Gross, Hudson's theorem for finite-dimensional quantum systems.}
+\reference{https://arxiv.org/abs/1307.7171}{V. Veitch, S. A. H. Mousavian, D. Gottesman and J. Emerson, The resource theory of stabilizer computation.}
+Our formulas use the single cyclic group and the displayed conventions. In particular the moment identity uses only a linear change with determinant a power of two.
+\par\smh{Uniformity and stabilizers.} For related perspectives on higher differences and Pauli moments see
+\reference{https://arxiv.org/abs/2107.10551}{F. Labib, Stabilizer rank and higher-order Fourier analysis.}
+\reference{https://arxiv.org/abs/2106.12587}{L. Leone, S. F. E. Oliviero and A. Hamma, Stabilizer Rényi entropy.}
+\par\smh{Unbiased bases.} For the classical constructions and the prime-dimensional cubic orbit see
+\reference{https://arxiv.org/abs/quant-ph/0309120}{A. Klappenecker and M. Rötteler, Constructions of mutually unbiased bases.}
+\reference{https://arxiv.org/abs/1310.4684}{K. Blanchfield, Orbits of mutually unbiased bases.}
+\par\smh{Oscillatory estimates.} For context on nonarchimedean oscillatory integrals see
+\reference{https://arxiv.org/abs/1001.2013}{R. Cluckers, Analytic van der Corput lemma for $p$-adic and $\Ff_q((t))$ oscillatory integrals, singular Fourier transforms, and restriction theorems.}
+The comparisons on pages 32--38 are proved directly by localization and finite sums. These references supply context and do not establish priority for the results of this draft.
+\tagline{Navigation}
+\chapgo{1}{Arithmetic}\quad\chapgo{8}{Cubic sums}\quad\chapgo{15}{Entropy}\quad\chapgo{20}{Differences}\quad\chapgo{24}{Phase space}\quad\chapgo{32}{Thresholds}\quad\chapgo{35}{Contact}\quad\chapgo{42}{Symmetry}\quad\chapgo{44}{CM curve}\quad\chapgo{53}{Extensions}\quad\chapgo{56}{Trace contrast}\quad\chapgo{60}{Even order}\quad\chapgo{65}{Digits}\quad\chapgo{75}{Joint measurement}\quad\chapgo{79}{Checks}
+\end{document}

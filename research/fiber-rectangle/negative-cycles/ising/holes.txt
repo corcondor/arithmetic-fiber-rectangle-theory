@@ -1,0 +1,17 @@
+K9, all cycle lengths 3..8 checked against direct permutations
+q 4 s 0 missing 0 0x2 0x0 delta A,B 1 1 delta b [0, 0, 0, -48, -96, 96]
+q 4 s 1 missing 0 0x2 0x0 delta A,B 1 1 delta b [0, 0, 0, -72, -288, -288]
+q 4 s 3 missing 3 0x2 0x0 delta A,B 1 1 delta b [0, 0, 0, -120, -816, -2496]
+q 4 s 4 missing 6 0x2 0x0 delta A,B 1 1 delta b [0, 0, 0, -144, -1152, -4320]
+q 4 s 9 missing 36 0x2 0x0 delta A,B 1 1 delta b [0, 0, 0, -264, -3552, -20640]
+q 4 s 10 missing 44 0x2 0x0 delta A,B 1 1 delta b [0, 0, 0, -288, -4224, -26496]
+q 16 s 1 missing 0 0x1e 0x7e delta A,B 16 -8 delta b [0, 0, 0, 0, 36864, 1511424]
+q 16 s 0 missing 0 0x668 0xac8 delta A,B -8 8 delta b [0, 0, 0, 0, -24576, -933888]
+q 16 s 2 missing 1 0x16 0x3c delta A,B 3 -1 delta b [0, 0, 0, 0, 5952, 263424]
+q 32 s 66 missing 1088 0xa141b20a 0x7f2 delta A,B 67 -1 delta b [0, 0, 0, 0, 0, 48799104]
+q 32 s 66 missing 1087 0xa141b20a 0x7f2 delta A,B 67 -1 delta b [0, 0, 0, 0, 384]
+q 8 s 6 missing 3 0x4c 0x0 delta A,B 7 3 delta b [0, 0, 0, -1344, -32544, -509376]
+q 8 s 6 missing 3 0x4c 0x0 delta A,B 7 3 delta b [0, 0, 0, -1344, -32544, -508800]
+q 8 s 6 missing 3 0x4c 0x0 delta A,B 7 3 delta b [0, 0, 0, -1344, -32544, -509664]
+q 16 s 4 missing 2 0x1e 0x668 delta A,B 5 -3 delta b [0, 0, 0, 960, 55296, 1872576]
+PASS

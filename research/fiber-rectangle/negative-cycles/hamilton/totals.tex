@@ -1,0 +1,603 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Maximizing negative circles in a complete graph}
+\newcommand{\longtitle}{How many circles can be negative?}
+\hypersetup{pdftitle={Maximizing negative circles in a complete graph},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ext}{\partial}
+\newcommand{\indep}{\alpha_{\rm ind}}
+\newcommand{\ok}{\mathcal P}
+\newcommand{\event}{\mathcal H}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\dd}{\bar d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widehat u}
+\newcommand{\af}{\alpha}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cyc}{\mathcal C}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+
+\intro{For all sufficiently large odd orders the unique maximizer of the total number of negative circles, up to switching, is the all-negative signing. At sufficiently large even orders the winner has one exceptional vertex. We also determine the second places, and the first two values for Hamilton circles at even orders. No effective starting order is claimed.}
+
+\hd{1. The two objectives}
+
+A circle is a simple undirected cycle. On a signed $K_n$ let $b_k$ count negative circles of length $k$, with no choice of direction or starting point. Write
+\[
+ N_k=\binom nk (k-1)!/2,\qquad \mu_k=1-2b_k/N_k,\qquad
+ B=\sum_{k=3}^n b_k,\qquad H=b_n .
+\]
+Thus $\mu_k$ is the mean sign. Switching at vertices preserves each circle sign. We identify maximizers up to switching and permutation of vertices. Write $F$ for the graph of negative edges, $-F$ for global negation of the signing, and $0$ for all positive.
+
+\begin{theorem}\label{odd}
+For all sufficiently large odd $n$ the largest $B$ occurs only at $-0$, the antibalanced class. The next largest occurs precisely on changing the sign of one edge there. The difference in $B$ is
+\[
+                 (n-2)!\sum_{r=0}^{n-3}\frac{(-1)^r}{r!}.
+\]
+\end{theorem}
+
+This proves the eventual case of the odd-order conjecture attributed to Tomescu in Zaslavsky's annotated bibliography. A separate finite calculation covers odd $3\le n\le13$ for first place. The companion \file{odd_total.pdf} proves first place for every odd order. The conjecture is about $B$. The maximum of $H$ alone at odd orders is trivially $N_n$.
+
+\smh{Why the parity matters.} We sum the signs of all circles, in units of $N_n$. At odd orders the winner has a strictly negative limiting sum. At even orders every subsequential limit is nonnegative. To decide the even case we need a lower bound at scale $1/n$, then a comparison at scale $1/n^2$ and finally a distinction at scale $1/n^3$.
+
+\pg{2. The winners at even orders}{even}
+
+For even $n$ let $J$ have just $n/2-1$ negative edges, all incident with a vertex $i$. Let $J'$ have one additional negative edge joining two of these negative neighbors. Isolated vertices of the negative graph are implicit.
+
+\begin{theorem}\label{even}
+For all sufficiently large even $n$ the following descriptions hold up to switching isomorphism.
+\begin{itemize}
+\item The largest $H$ occurs precisely at $J,-J$ and equals $N_n n/(2(n-1))$. The second value occurs precisely at $J',-J'$. The loss in $H$ is
+\[
+                  (n-2)!\frac{n-6}{(n-2)(n-3)} .
+\]
+\item The largest $B$ occurs precisely at $-J$. The second value occurs precisely at $-J'$. The loss in $B$ is asymptotic to $4N_n/(\ee n^2)$.
+\end{itemize}
+\end{theorem}
+
+In particular the degrees in $J'$ specify a triangle with additional edges at one of its vertices. To evaluate the winners explicitly, put $r=n-k$. On $J$ the mean sign is $(r-1)/(n-1)$, as shown below. On $-J$ multiply this by $(-1)^k$. Thus the limiting behavior of the best overall fraction is
+\[
+ \frac{\max B}{\sum_k N_k}=
+ \begin{cases}
+ (1+\ee^{-2})/2+O(1/n), &n\text{ odd},\\
+ 1/2+\ee^{-2}/n+O(1/n^2), &n\text{ even}.
+ \end{cases}
+\]
+
+\smh{Small even orders.} At $n=6,8,10,12$ the winner for $B$ has negative graph $K_{2,n/2-1}$ with the other vertices isolated. It beats $-J$ at these four orders. Section 17 proves that $-J$ beats this particular rival at every even $n\ge14$. That comparison does not establish the global maximum there.
+
+\smh{Proof map.} Sections 3--5 give the odd result. Sections 6--10 handle large or distributed sets of negative edges. Sections 11--15 reduce the even problem to a fine comparison at one vertex. Sections 16--20 give examples, finite checks and provenance.
+
+\pg{3. Normalization and the weights of shorter circles}{weights}
+
+For an input signing $\xi_{ij}$ choose a sign $\delta$ and vertex signs $x_i$ so that
+\[
+        \xi_{ij}=\delta x_i x_j(-1)^{\ind_{ij\in F}}
+\]
+with $m=|F|$ as small as possible. In this representation $F$ is a residual graph. Write
+\[
+ \Lambda=\frac{2m}{n-1},\qquad u_i=\frac{2d_F(i)}{n-1}\le1 .
+\]
+Switching at one vertex proves the inequality. Global negation is a device for the proof and is kept in the objective. Write $\mu_k(F)$ for the sign mean computed on the residual graph. The original mean is $\delta^k\mu_k(F)$.
+
+\smh{Weights.} In sums over $r$ use $0\le r\le n-3$. Define
+\[
+ w_r=\frac{N_{n-r}}{N_n}=\frac{n}{(n-r)r!},\quad
+ W_\delta=\sum_r\delta^r w_r,\quad D_\delta=\sum_r r\delta^r w_r,\quad
+ A_\delta(F)=\sum_r\delta^r w_r\mu_{n-r}(F).
+\]
+The objectives have the forms
+\[
+    B=\tfrac12 N_n(W_+-\delta^n A_\delta(F)),\qquad
+    H=\tfrac12 N_n(1-\delta^n\mu_n(F)).
+\]
+In particular $A_-$ is an alternating sum even when $\delta^n=1$.
+
+For any fixed power of $r$, the sum of the absolute weights times that power is bounded, and its tail at $r>\log n$ is $o(n^{-M})$ for every fixed $M$. Indeed $w_r\le n/r!$, and Stirling's bound handles the tail. Up to $\log n$ use $n/(n-r)=1+O(r/n)$ to obtain
+\[
+        W_\delta=\ee^\delta+O(1/n),\qquad
+        D_\delta=\delta\ee^\delta+O(1/n).
+\]
+These estimates justify truncation and summation throughout. Both $W_+$ and $W_-$ are eventually positive.
+
+\smh{Notation.} We use $(q)_a=q(q-1)\cdots(q-a+1)$ and $(q)_0=1$. When the graph has $q$ vertices, $\mu_q$ refers to Hamilton circles on that graph. We always specify the graph when the ambient order changes.
+
+\pg{4. Two inputs from the rectangle calculation}{inputs}
+
+We use two proved statements of the companion \file{longcycles.pdf}. They apply to any sequence of complete graphs. Their role here is to localize potential optimizers. An additive $o(1)$ alone cannot distinguish even winners.
+
+\smh{Cancellation.} By Sections 4--6 there, if $D=1-\mu_4$ then $D\ge\Lambda/n$. A fixed simple graph of bounded maximum degree with $h$ edges placed by a uniform random labelling has mean sign product of absolute value at most $2\exp(-a hD)$ for large $h,n$. The constant $a>0$ depends only on the degree bound. In particular, if $\Lambda\to\infty$, then $\mu_{n-r}(F)\to0$ for every fixed $r$.
+
+\smh{Concentration.} Suppose $\Lambda=O(1)$. Order the $u_i$ decreasingly and pass to a subsequence with $\Lambda\to L$ and $u_i\to a_i$ for every fixed $i$. Sections 13--16 there give $\sum_i a_i\le L$ and for $k/n\to s>0$
+\[
+ \mu_k(F)\ \longrightarrow\
+ \Psi(s)=\exp\!\left(-2s\Big(L-\sum_i a_i\Big)\right)
+           \prod_i(1-s(2a_i-a_i^2)).
+\]
+The sampling part applies to raw graphs with $u_i\le1$ as well. If $u_i\le1+O(1/n)$, truncate the degrees to $\lfloor(n-1)/2\rfloor$ by removing edges. Only $O(1)$ vertices can violate the bound since $\sum u_i=2\Lambda$. Altering $O(1)$ edges changes every mean by $O(1/n)$.
+
+At $s=1$ put
+\[
+        g=\Psi(1)=\ee^{-2(L-\sum_i a_i)}\prod_i(1-a_i)^2,
+               \qquad 0\le g\le\ee^{-2L}.
+\]
+Here $\log(1-a)\le-a$. The product is zero exactly when some $a_i=1$ since the list is summable. In the divergent case set $g=0$.
+
+Along either kind of subsequence, fixing $\delta$ as well, we have
+\[
+              \mu_n(F)\to g,\qquad A_\delta(F)\to\ee^\delta g.
+\]
+This follows by truncating at a fixed $r$ and then letting the cutoff grow.
+
+\pg{5. Odd orders and the exact first gap}{oddproof}
+
+\begin{proof}[Proof of Theorem \ref{odd}]
+For odd $n$, the all-negative class has normalized signed sum $-W_-\to-1/\ee$. Changing one edge changes the mean on any length by $O(1/n)$. Consider any sequence doing at least as well as this one-edge competitor. After passage to the subsequences of Section 4, the only possible limits have $\delta=-1$ and $g=1$. Therefore $m=o(n)$. The conclusion holds along every such sequence by the subsequence criterion.
+
+On a random $k$-circle let $X$ count edges in $F$. We have
+\[
+       \E X=km/\binom n2,\qquad
+       0\le \E X-\Pr(X\text{ odd})\le\E X(X-1).
+\]
+The joint probability for two specified edges is at most $4/((n-1)(n-2))$. For an adjacent pair it is $2k/(n)_3$, and for a disjoint pair it is $4k(k-3)/(n)_4$ for $k\ge4$ and zero for $k=3$. Count by fixing the positions in cyclic order. Thus, uniformly in the length,
+\[
+        1-\mu_{n-r}(F)=2\Lambda(1-r/n)+O(\Lambda^2).
+\]
+For $m>0$ this yields
+\[
+ \begin{aligned}
+ W_--A_-(F)
+   &=2\Lambda\sum_{r=0}^{n-3}(-1)^r/r!+O(\Lambda^2)\\
+   &=(2/\ee+o(1))\Lambda .
+ \end{aligned}
+\]
+This difference is strictly positive. For $m\ge2$ the loss is eventually strictly larger than for $m=1$, by comparing the relative errors along the sequence. Both $m=0$ and $m=1$ specify a single class at the required global sign.
+
+A fixed edge lies on $kN_k/\binom n2=(n-2)!/r!$ circles. Summing with the odd-order signs gives the exact gap. The first line of the fraction formula on page 2 follows from $W_-/W_+$.
+\end{proof}
+
+This argument only needs the limiting sign for $s=1$ and the two-edge count. It does not assume that negative circle counts distinguish switching classes.
+
+\pg{6. Cancellation with a bounded number of labels fixed}{pins}
+
+For a raw signing $G$ of order $q$ put $m_G=|E(G)|$ for its negative edge count. Write $m_G^*$ for its minimum under both switching and global negation. These two numbers play different roles.
+
+\begin{lemma}\label{pin}
+A simple pattern on $q$ positions has bounded degree and at least $c q$ edges, $c>0$ fixed. Assign a uniformly random permutation of the labels, conditionally on any fixed injective assignment to a bounded number of positions. The mean product of the signs of $G$ on the pattern has absolute value at most
+\[
+                         C\exp(-a m_G^*/q)
+\]
+with positive constants depending only on $c$, the degree bound and the bound on the number of fixed positions.
+\end{lemma}
+
+\begin{proof}
+From the nonisolated positions discard the fixed ones and all their neighbors as candidates for centers. This discards $O(1)$ positions. Choose $\Omega(q)$ equal-degree centers of positive degree at pairwise distances at least three by the bounded-degree greedy argument. Pair them. All their disjoint closed neighborhoods are free of fixed positions.
+
+The center swaps and the absolute block-product bound in Sections 5--6 of \file{longcycles.pdf} now apply verbatim on the remaining label pool. Edges outside the swapped stars have absolute value one. Each block still draws a uniform injection from that pool and different blocks use disjoint labels. The rectangle mean in that proof is for the restriction $G_0$ to the pool. The bound is $2\exp(-a' q D_0)$ with $D_0=1-\mu_4(G_0)$.
+
+A minimizing choice of switches and global sign on the pool extends to all labels at an additional cost of $O(q)$. Hence $m_{G_0}^*\ge m_G^*-O(q)$. The rectangle bound of Section 4 on the pool gives $D_0\ge m_{G_0}^*/\binom{|G_0|}2$ where $|G_0|$ is its order. Absorb the constant loss into $C$.
+\end{proof}
+
+The signed product is essential. A condition on a few labels can be expensive in relative probability. Uniformity in the actual values of those labels avoids dividing by this probability.
+
+\pg{7. Shortening a circle and removing a vertex}{remove}
+
+\begin{lemma}\label{short}
+For $0\le r\le\log q$,
+\[
+ |\mu_{q-r}(G)-\mu_q(G)|
+       \le C r (m_G/q^2)\exp(-a m_G^*/q).
+\]
+\end{lemma}
+\begin{proof}
+Start with a uniformly labelled circle and delete $r$ prescribed positions one at a time, joining the two current neighbors. Each step gives a uniform shorter circle. The two products differ only when the triangle on the deleted position and its neighbors is negative, with probability at most $3m_G/\binom q2$. Fix those three labels. The changed local terms are fixed and the remaining common product obeys Lemma \ref{pin}. Sum the bounds.
+\end{proof}
+
+\begin{lemma}\label{remove}
+For any vertex $i$ write $s_i=1-2d_G(i)/(q-1)$. Then
+\[
+  \mu_q(G)=s_i^2\mu_{q-1}(G-i)
+           +O\!\left(\frac{1+m_G/q}{q}\,\ee^{-a m_G^*/q}\right).
+\]
+\end{lemma}
+\begin{proof}
+Open the circle at $i$, put $N=q-1$ and $z_j=(-1)^{\ind_{ij\in G}}$. The mean is $\E z_{\pi(1)}z_{\pi(N)}P(\pi)$, with $P$ the sign product on a uniform ordered path on the remaining labels. Choose an independent uniform ordered pair of distinct positions $A,B$. Permute at most the four positions $A,B,1,N$ by a rule depending only on them to put the original labels at $A,B$ at the two ends. The new order $\pi'$ is uniform.
+
+Replace $P(\pi')$ by $P(\pi)$, retaining $z_{\pi(A)}z_{\pi(B)}$. The $O(1)$ changed edges include a negative edge with probability $O(m_G/q^2)$. Pin the labels at the changed positions and their neighbors and use Lemma \ref{pin} on the common edges, including the fixed $i$ as an isolated position. This bounds the change by $O((m_G/q^2)\ee^{-a m_G^*/q})$.
+
+Average over $A,B$ given $\pi$. The factor is $((\sum z)^2-N)/(N)_2=s_i^2+O(1/q)$. Closing the path costs the same error by pinning its ends. The extra $O(1/q)$ factor multiplies a mean of size $O(\ee^{-a m_G^*/q})$ by Lemma \ref{pin}.
+\end{proof}
+
+\pg{8. A lower bound when all degrees are small}{integral}
+
+We next need a one-sided estimate. Absolute-value bounds alone can be much larger than $1/q$ when the mass grows slowly.
+
+\begin{lemma}\label{sparse}
+If the negative graph $G$ has $\Delta\le q/100$ and $m_G=O(q\log q)$, then $\mu_q(G)\ge-\exp(-c q)$ for some $c>0$ and all sufficiently large $q$.
+\end{lemma}
+
+\begin{proof}
+Expand the sign product as $\prod_{e\in G}(1-2\ind_{e\text{ used}})$. A proper subset $L$ of a tour is a disjoint union of paths. If it has $j$ edges and $p$ nontrivial components, the probability it occurs is $2^p/(q-1)_j$. Contract the paths and choose their directions in a directed circular order. The formula also holds for one or two contracted units. The empty forest has weight one. Thus
+\[
+ \mu_q(G)=\sum_{L\text{ path forest}}\frac{(-2)^j2^p}{(q-1)_j}
+          +(-2)^q\frac{\#\{\text{Hamilton circles contained in }G\}}{(q-1)!/2}.
+\]
+The last term has absolute value at most $2^q\Delta^{q-1}/(q-1)!$ by starting at a fixed vertex. This is exponentially small.
+
+For $t>0$ let $Z_G(t)$ be the sum over sets of vertex-disjoint nontrivial undirected paths of $G$ of the product of the weights $2(-2/t)^l$ for a path of $l$ edges. Include the empty set. The forest sum is exactly
+\[
+                  \int_0^\infty \frac{\ee^{-t}t^{q-1}}{(q-1)!}Z_G(t)\,dt .
+\]
+Each monomial of degree $j$ in $1/t$ has integral factor $(q-j-1)!/(q-1)!$.
+
+For $t\ge q/2$, induct over induced subgraphs $U$ to show $Z_U/Z_{U-v}\ge1/2$ for every $v\in U$, starting with $Z_\varnothing=1$. Separate paths containing $v$. For a chosen such path of length $l$ the ratio left by deleting its other $l$ vertices has absolute value at most $2^l$ by induction. At most $(l+1)\Delta^l$ paths of length $l$ contain $v$. Hence
+\[
+  \left|Z_U/Z_{U-v}-1\right|\le
+          2\sum_{l\ge1}(l+1)(4\Delta/t)^l
+         \le 2\sum_{l\ge1}(l+1)(8/100)^l<1/2 .
+\]
+This proves positivity on the indicated part of the integral.\renewcommand{\qedsymbol}{}
+\end{proof}
+
+\pg{9. The lower tail and deletion of large degrees}{strip}
+
+\begin{proof}[Completion of Lemma \ref{sparse}]
+For $t<q/2$ bound each integral term absolutely. Since $(q-1)_j\ge((q-1)/\ee)^j$ by the geometric mean of the largest $j$ factors of $(q-1)!$, the total contribution of degree $j$ is at most
+\[
+       \frac{(4\ee m_G/(q-1))^j}{j!}
+                       \Pr\{\Gamma(q-j,1)<q/2\}.
+\]
+For $j\le q/4$ the probability is at most $\ee^{q/4}(3/2)^{-3q/4}$ by the Laplace transform at $1/2$. Summing the first factors costs only $\exp(O(\log q))$. For $j>q/4$ the factorial tail with parameter $O(\log q)$ is exponentially small on its own. This completes the estimate.
+\end{proof}
+
+\begin{prop}\label{oneside}
+If $\Lambda\to\infty$ in the minimizing representation, then
+\[
+             \mu_n(F)\ge-o(1/n),\qquad A_\delta(F)\ge-o(1/n).
+\]
+For raw graphs with $m=O(n)$ and degrees at most $(n-1)/2+O(1)$ we have $\mu_n(F)\ge-O(1/n)$.
+\end{prop}
+\begin{proof}
+For $\Lambda$ larger than a sufficiently large constant times $\log n$, Section 4 gives an absolute $o(1/n)$ bound for all $r\le\log n$. Otherwise repeatedly delete a negative degree at least $q/100$, where $q$ is the current order. At most $O(m/n)$ deletions are possible, since before reaching $n/2$ each costs at least $n/200$ edges and $m=O(n\log n)$. Thus $q=n-O(\log n)$.
+
+At every deletion $s_i^2\le\rho<1$ uniformly, since the original degrees are at most $(n-1)/2+O(1)$ and the degree being removed is at least $q/100$. Iterate Lemma \ref{remove}. The contribution of the final graph is bounded below by $-\exp(-c' n)$ by Lemma \ref{sparse} and nonnegative multipliers. For $m=O(n)$ the total error is $O(1/n)$ without any damping. This proves the raw assertion.\renewcommand{\qedsymbol}{}
+\end{proof}
+
+\pg{10. Localization at one almost balanced row}{localize}
+
+\begin{proof}[Completion of Proposition \ref{oneside}]
+At the $j$th stage, numbering from zero, the optimal cost on the remaining vertices is at least $m-jn$, by extending a switch back to the original graph. The accumulated error in the minimizing case is therefore bounded by
+\[
+ \frac{C(1+\Lambda)}{n}
+ \left(\ee^{-a'\Lambda}\sum_{0\le j\le m/(2n)}\rho^j
+                    +\sum_{j>m/(2n)}\rho^j\right).
+\]
+This is $o(1/n)$ when $\Lambda\to\infty$. Finally Lemma \ref{short} and Section 3 imply
+\[
+        A_\delta(F)=W_\delta\mu_n(F)
+             +O\!\left(\frac{\Lambda}{n}\ee^{-a''\Lambda}\right)+o(n^{-2}).
+\]
+Use eventual positivity of $W_\delta$.
+\end{proof}
+
+\smh{A centered star.} Return to even $n$. Put $N=n-1$ and prescribe the signs $z_j$ at vertex $i$ with all other signs positive. Write $S=\sum_{j\ne i}z_j$. The center is absent with probability $r/n$, otherwise its two neighbors are uniform and distinct. Thus the exact mean at length $n-r$ is
+\[
+  \gamma_r(S)=r/n+(1-r/n)\alpha(S),\qquad
+  \alpha(S)=\frac{S^2-N}{N(N-1)} .
+\]
+At $S=1$ this gives $\gamma_r(1)=(r-1)/(n-1)$. In particular $\mu_n(J)=-1/(n-1)$ and $A_-(J)=(D_--W_-)/(n-1)=-2/(\ee n)+O(n^{-2})$.
+
+Consider any sequence with signed objective at most that of the relevant winner candidate plus $O(n^{-2})$ in the above normalized units. This means $\mu_n(F)\le\mu_n(J)+O(n^{-2})$ for tours, or $A_\delta(F)\le A_-(J)+O(n^{-2})$ for totals. By Proposition \ref{oneside}, $\Lambda$ is bounded. Section 4 implies $g=0$ on every converging subsequence. Hence the largest negative degree has $u_i\to1$. We use this vertex $i$, so $S=N-2d_F(i)=o(n)$ and $S$ is odd.
+
+\pg{11. An endpoint identity for a path with prescribed edges}{endpoints}
+
+Fix $r\le\log n$ and condition on including $i$. Omit $r$ other labels and open the circle at $i$. The $h=N-r$ remaining labels form a uniformly ordered path. The two ends of the path supply the factor $z_{\rm first}z_{\rm last}$. The negative graph away from $i$ will be denoted by $G$ and its number of edges by $t$.
+
+Take a set $L$ of $j$ edges of $G$ among the retained labels. Its probability of occurring on the path is zero unless it is a path forest. If it has $p$ nontrivial components the probability is $2^p/(h)_j$. Indeed contraction leaves $M=h-j$ units in a uniform order, with each of the $p$ paths independently oriented.
+
+\begin{lemma}\label{ends}
+For $M\ge2$ let $v_U=z_a$ for a singleton $a$, and $v_U=(z_a+z_b)/2$ for a path unit with ends $a,b$. Conditional on containing $L$, the expected endpoint factor is
+\[
+             \beta_L=\frac{(\sum_U v_U)^2-\sum_U v_U^2}{M(M-1)} .
+\]
+Uniformly for $j\le h/2$ it satisfies
+\[
+           |\beta_L-\alpha(S)|
+            \le C(r+j+1)^2(1+|S|)/n^2.
+\]
+\end{lemma}
+\begin{proof}
+The first and last units are different. Their orientations are independent. Their ordered pair is uniform, proving the identity. Removing the $r$ omitted labels and contracting $j$ edges changes the sum of the signs by $O(r+j)$ and the sum of their squares by $O(r+j)$, since at most $2j$ labels belong to nontrivial paths. Also $N-M=r+j$. Subtract the two rational expressions. The numerator change is $O((r+j)(1+|S|+r+j))$ and the denominator change contributes $O((r+j)(S^2+N)/n^3)$ to the quotient. Use $|S|\le N$.
+\end{proof}
+
+In the path expansion, absolute contributions at degree $j$ sum to at most $(4\ee t/h)^j/j!$ by the same falling factorial bound as in Section 9. With $t=O(n)$, terms with $j>h/2$ are negligible to every fixed inverse power, even if $M=1$.
+
+\pg{12. The rest of the negative graph has sublinear size}{residual}
+
+Write $b=\mu_N(G)$ in this section. The lower bound for raw graphs in Proposition \ref{oneside} gives $b\ge-O(1/n)$ since $\Delta(G)\le N/2$. We claim, for $r\le\log n$,
+\[
+   \mu_{n-r}(F)=\gamma_r(S)b+
+          O\!\left((r+1)^2(1+|S|)/n^2\right).                 \tag{1}
+\]
+Constants can depend on a fixed bound on $\Lambda$.
+
+If $i$ is omitted, the remaining circle has mean $b+O((r+1)/n)$ by Lemma \ref{short}, with prefactor $r/n$. If $i$ is included, expand the path sign in subsets of negative edges away from $i$. Section 11 permits replacing every endpoint factor by $\alpha(S)$ at total cost $O((r+1)^2(1+|S|)/n^2)$ by summing the absolute series. The remaining open path has mean $b+O((r+1)/n)$ after averaging the omissions. Closing it costs $O(t/N^2)$ and deleting positions costs $O((r+1)/n)$. Multiply the error by $|\alpha(S)|=O(1/n+S^2/n^2)$ to prove (1).
+
+Since $S=o(n)$, summing gives
+\[
+ \begin{aligned}
+ \mu_n(F)&=\alpha(S)b+o(1/n),\\
+ A_\delta(F)&=\left(W_\delta\alpha(S)+
+          (D_\delta/n)(1-\alpha(S))\right)b+o(1/n).
+ \end{aligned}
+\]
+The $S^2$ term in each expression is bounded below by $-o(1/n)$ because $b\ge-O(1/n)$. The remaining terms are $-b/n+o(1/n)$ for tours, $o(1/n)$ for $A_+$ and $-2b/(\ee n)+o(1/n)$ for $A_-$. Comparing with Section 10 forces $\delta=-1$ for totals. For either objective $b\to1$ and then $S^2=o(n)$.
+
+Apply Section 4 to the raw graph $G$ of order $N$. A subsequence with $2t/(N-1)\to L'$ would have limit $b\le\exp(-2L')$. Thus $t=o(n)$. This conclusion also excludes a second center of linear degree.
+
+\pg{13. Strict comparisons at distance one or more}{strict}
+
+Suppose $t=o(n)$ and $S^2=o(n)$. This time expand the sign on the entire random $k$-circle, $k=n-r$, just in edges of $G$. For $r\le\log n$ and large $n$, $t<k-2$. Each nonempty contributing subset is a path forest with $j$ edges, $p$ components, and probability
+\[
+     \Pr(L\text{ occurs})=\frac{(k)_{j+p}}{(n)_{j+p}}
+                                    \frac{2^p}{(k-1)_j}.
+\]
+Choose the labels, then contract paths on the circle. Given occurrence, $i$ is absent with probability $r/(n-j-p)$. This differs from $r/n$ by $O(rj/n^2)$. If present, Lemma \ref{ends} applies after opening at $i$. Thus the conditional mean of the star factor is
+\[
+           \gamma_r(S)+O((r+j+1)^2(1+|S|)/n^2).
+\]
+
+The absolute coefficients at degree $j$ are bounded in sum by $(Ct/n)^j/j!$. At $j=1$ the coefficient is exactly $-2tk/\binom n2$. Since $|\gamma_r(S)|\le C(r+1)/n$, the empty and one-edge contributions give
+\[
+ \mu_{n-r}(F)=\gamma_r(S)(1-4t/n)
+         +O\!\left(\frac{(r+1)^3\,t(1+t+|S|)}{n^3}\right).
+\]
+Indeed the terms of degree at least two against $\gamma_r(S)$ cost $O((r+1)t^2/n^3)$, and summing all the conditional errors starts at $j=1$. This estimate is exact when $t=0$.
+
+Put $Q=S^2-1+t$. Using $\gamma_r(S)-\gamma_r(1)=(1-r/n)(S^2-1)/(N)_2$ and summing, for $Q>0$ we get
+\[
+ \begin{aligned}
+ n^2(\mu_n(F)-\mu_n(J))&=S^2-1+4t+o(Q),\\
+ \ee n^2(A_-(F)-A_-(J))&=S^2-1+8t+o(Q).
+ \end{aligned}                                                   \tag{2}
+\]
+Both differences are positive eventually. At $Q=0$ the star is equivalent to $J$ by a possible switch at $i$. This proves the first places in Theorem \ref{even}.
+
+\pg{14. One negative edge away from the center}{oneedge}
+
+We need a finer distinction for the runners-up. The displayed graph $J'$ has $S=1$ and $t=1$ even without minimizing. Thus (2) applies directly and bounds the losses of any competitor for second place. In a minimizing representation of such a competitor, Sections 10--13 give $Q=O(1)$. Since $S$ is odd, only the following cases are left after excluding first place.
+\begin{itemize}
+\item For tours, $|S|=1$ and $t=1$.
+\item For totals, $|S|=1$ and $t=1$, or $|S|=3$ and $t=0$.
+\end{itemize}
+We can switch at $i$ so that $S$ is positive. For a specified extra edge $ab$ put $w=(z_a+z_b)/2\in\{-1,0,1\}$. Denote the conditional mean of the $S=1$ star sign given occurrence of $ab$ by $\eta_r(w)$. For $k=n-r\ge4$,
+\[
+ \eta_r(w)=\frac{1}{n-2}
+ \left[r+\frac{2w(1-2w)}{n-3}
+      +(k-4)\frac{(1-2w)^2-(n-3)}{(n-3)(n-4)}\right].           \tag{3}
+\]
+At $k=3$ it equals $(n-3+2w^2-1)/(n-2)$.
+
+Indeed conditional on $ab$ the center is missing with probability $r/(n-2)$. There are two positions adjacent to $ab$ with one neighbor from the edge, and $k-4$ positions with two other neighbors. The other $n-3$ labels have sum $1-2w$. For a triangle the two neighbors, if the center occurs, are precisely $a,b$.
+
+Changing the sign of $ab$ adds $(n-2)!\eta_r(w)/r!$ to the unnegated negative count of length $k$. For $r=0$ the largest conditional mean is at $w=-1$, strictly, since the $w$-dependent numerator is $1-2w$ after combining terms. The value is
+\[
+                  \eta_0(-1)=\frac{6-n}{(n-2)(n-3)} .
+\]
+This proves the stated second place and gap for $H$.
+
+\pg{15. The next value for the sum over all lengths}{runner}
+
+For totals take the global negation. The loss in $B$ from adding $ab$ to the residual star is
+\[
+              L_w=-(n-2)!\sum_{r=0}^{n-3}\frac{(-1)^r}{r!}\eta_r(w).
+\]
+For $w=0,1$ and $r\le\log n$, (3) gives
+\[
+   \eta_r(-1)-\eta_r(w)=
+       \frac{2(1+w)+O((r+1)/n)}{(n-2)(n-3)} .
+\]
+Consequently $L_w-L_{-1}\sim 2(1+w)(n-2)!/(\ee n^2)>0$. This comparison is one order finer than (2) after division by $N_n$.
+
+\smh{An exact tie below second place.} The loss for the other possibility, the star with $S=3$, is
+\[
+     L_*=(n-2)!\frac{2}{n-2}\sum_{r=0}^{n-3}\frac{(-1)^r}{r!}.
+\]
+This follows by subtracting $\gamma_r(1)$ from $\gamma_r(3)$ before global negation. In fact $L_*=L_0$ for all even $n\ge6$. From (3), for $k\ge4$,
+\[
+                 \eta_r(0)+\frac{2}{n-2}=\frac{r+1}{n-3}.
+\]
+For $k=3$ the right side must be reduced by $1/(n-3)$. In the alternating sum the two parts cancel since
+\[
+         \sum_{r=0}^M (-1)^r(r+1)/r!=(-1)^M/M!.
+\]
+This rules out $S=3$ for second place at sufficiently large even orders. The tie is a tie in the sum. The two length profiles differ already at the Hamilton coordinate for $n\ge6$.
+
+Together with (2) this finishes Theorem \ref{even}. The total loss at $-J'$ is asymptotic to $4N_n/(\ee n^2)$, since $B$ differs from the signed sum by a factor of $-1/2$ after subtracting the constant term. The winning fraction in Section 2 follows by dividing $A_-(J)$ by $W_+$.
+
+The successive comparisons concern all sequences competing with the indicated first or second value. Taking a hypothetical infinite sequence of exceptions and applying the subsequence arguments yields a contradiction. No uniform numerical bound on the last exceptional order follows from this proof.
+
+\pg{16. The rival with two centers}{rival}
+
+Let $n\ge6$ be even, put $b=n/2-1$ and let $P$ have exactly the edges of $K_{2,b}$ negative. The two centers have a positive edge between them and have identical signs to the other $n-2$ labels. Half of these common signs are negative. For $k=n-r$ one has
+\[
+  \mu_k(P)=
+   \frac{r(r-1)-2kr/(n-3)+k(k-1)h_k}{n(n-1)}
+\]
+where
+\[
+ h_3=1,\qquad h_4=\frac13-\frac{2}{3(n-3)},\qquad
+ h_k=\frac{3k+5-4n}{(k-1)(n-3)(n-5)}\quad(k\ge5).
+\]
+To see this, condition on the number of centers present. Zero gives mean one. A single center has mean $-1/(n-3)$ by sampling two distinct signs from the balanced list. With both centers present the mean is $h_k$.
+
+For $k\ge5$, conditional on including both centers their positions are adjacent in two of the $k-1$ relative positions, and at distance two in two more. In either case after squaring any repeated sign there are two distinct signs left. For the remaining $k-5$ relative positions there are four distinct signs, of mean product $3/((n-3)(n-5))$. For the latter identity take the coefficient of $x^4$ in $(1-x^2)^{(n-2)/2}$ divided by $\binom{n-2}4$. For $k=4$ opposite centers have two common neighbors and give one. In a triangle the two signs are identical.
+
+\smh{Direct comparison of totals.} The columns are negative counts for the two signings only.
+\[
+\begin{array}{r r r r}
+\toprule
+ n&B(P)&B(-J)&B(-J)-B(P)\\\midrule
+6 &112&104&-8\\
+8 &4\,284&4\,136&-148\\
+10&288\,064&285\,024&-3\,040\\
+12&30\,531\,700&30\,507\,724&-23\,976\\
+14&4\,655\,855\,664&4\,671\,824\,968&15\,969\,304\\
+16&962\,815\,180\,012&967\,991\,282\,768&5\,176\,102\,756\\\bottomrule
+\end{array}
+\]
+
+\pg{17. A comparison valid for every even order from fourteen}{cross}
+
+\begin{prop}
+For the two specific signings of Section 16, $B(-J)>B(P)$ for every even $n\ge14$.
+\end{prop}
+
+\begin{proof}
+Use $(n-1)/N_n$ times the sum of circle signs as a score to minimize. For $P$, the formula for $h_k$ at $k\ge5$ is a lower bound also at $k=3,4$, as its numerator there is negative. Hence its score is at least
+\[
+ \sum_{r=0}^{n-3}\frac1{r!}
+ \left(\frac{r(r-1)}{n-r}-\frac{2r}{n-3}
+                    +\frac{5-n-3r}{(n-3)(n-5)}\right).
+\]
+The positive part is at least $\sum_{j=0}^{n-5}(1/j!)/(n-2)>2.7/(n-2)$. Extend the two negative terms to infinity and sum. The score is greater than
+\[
+ \frac{2.7}{n-2}-\frac{\ee}{n-3}\left(2+\frac{3}{n-5}+1\right)
+ \ge \frac{2.7(11/12)-2.72(10/3)}{n-3}>-0.60 .
+\]
+Here $\ee<2.72$ follows, for example, from the exponential series with a geometric bound on the tail.
+
+For $-J$ the same score is exactly
+\[
+ \sum_{r=0}^{n-3}\frac{(-1)^r}{r!}
+        \left((r-1)+\frac{r(r-1)}{n-r}\right).
+\]
+The first sum is at most $-2/\ee$ by the alternating remainder since $n-3$ is odd and the terms decrease in absolute value for $r\ge2$. The second sum is at most $1/(n-2)$, its first nonzero term. Indeed from $r=3$ onward the absolute terms decrease, and the tail starting there begins with a negative term. In total the score is at most $-2/\ee+1/(n-2)<-0.65$.
+\end{proof}
+
+There are two separate statements. The crossover between the two displayed candidates is exact. The eventual optimization among \emph{all} signings uses Sections 6--15. In particular no enumeration of all signings of order fourteen is being asserted.
+
+\pg{18. Exact checks of the unrestricted maxima}{finite}
+
+For $3\le n\le11$, \file{totals.cpp} uses the switching-isomorphism representatives of the companion atlas. At each stage the signs of paths in a representative give all the circle counts on extension by one vertex. We checked the maxima by an independent direct cycle recurrence. Section 19 describes the extension to $12$ and $13$. Counts in the columns headed by $\#$ are counts of maximizing switching-isomorphism classes.
+\[
+\begin{array}{r r r r r}
+\toprule
+n&\max B&\#&\max H\ \text{(even only)}&\#\\\midrule
+3&1&1&&\\
+4&4&2&2&1\\
+5&22&1&&\\
+6&112&1&36&3\\
+7&647&1&&\\
+8&4\,284&1&1\,440&4\\
+9&34\,716&1&&\\
+10&288\,064&1&100\,800&2\\
+11&3\,047\,709&1&&\\
+12&30\,531\,700&1&10\,886\,400&2\\
+13&396\,071\,890&1&&\\
+\bottomrule
+\end{array}
+\]
+For odd $n$ in the table the all-negative class attains the displayed $B$. For even $n$ the Hamilton value in Theorem \ref{even} is attained already in this range. The eventual uniqueness statement up to global sign is stronger than a numerical formula for the maximum, as $n=6,8$ illustrate.
+
+\smh{Extending a representative.} Normalize by switching all edges at the anchor positive. On $11$ old labels let $C$ be the sum of all circle signs. Let $p_{ij}$ be the sum of signs over all old simple paths from $i$ to $j$ for $i\ne j$, and $p_{ii}=1$. Write $L=\sum_{i<j}|p_{ij}|$. Add a new vertex with incident signs $x_i$ and $x_0=1$. The new signed sum is
+\[
+                      C+\sum_{i<j}p_{ij}x_i x_j\ \ge C-L .
+\]
+For tours drop $C$ and keep only spanning paths. Check all $2^{10}$ rows only if the bound allows the candidate score or better. Test ties using full switching isomorphism. Every larger signing restricts to some old representative. An isomorphism and switches on the old set extend, and switching the new vertex fixes $x_0$.
+
+\pg{19. Adding two vertices without missing a tie}{extend}
+
+Let $y_i$ be the second row on old vertices with $y_0=1$, and let $z$ be the edge sign between the new vertices. Circles with no new vertex contribute $C$, those with one contribute the two single-row forms. Those using the new edge contribute
+\[
+                       z\sum_{i,j}x_i p_{ij}y_j .
+\]
+The singletons here account for triangles. These three categories together contribute at least $C-4L-11$.
+
+All remaining circles break into two nonempty vertex-disjoint old paths. On exact support $S$ let $p_{ij}(S)$ be the signed sum with prescribed ordered ends. Include singleton paths and use zero for impossible pairs. Set $a(S)=\sum_{i,j}|p_{ij}(S)|$. An upper bound on the absolute contribution is
+\[
+           Z=\tfrac12\sum_{\varnothing\ne S}a(S)
+                              \sum_{T\subseteq\overline S}a(T).
+\]
+Orient each path from a neighbor of the first vertex to a neighbor of the second. The factor $1/2$ removes the order of the paths. Exclude a root only when $C-4L-11-Z$ strictly exceeds the candidate signed sum $-81\,372\,505$.
+
+On retained roots define
+\[
+ \begin{aligned}
+ D_{ik,jl}&=\sum_S p_{ik}(S)\sum_{T\subseteq\overline S}p_{jl}(T),\\
+ Q_{ij,kl}&=D_{ik,jl}+D_{il,jk}\quad (i<j,\ k<l).
+ \end{aligned}
+\]
+The last category contributes $\sum Q_{ij,kl} x_i x_j y_k y_l$. These are the two possible pairings. Disjoint supports enforce all constraints, even for singleton paths. Use subset sums to evaluate the coefficients. Replace $Z$ by $\sum|Q|$, then fix $x$ and take a new lower bound by subtracting the absolute coefficients of $y_ky_l$ and $zy_k$. Enumerate all $(y,z)$ where this still permits a tie.
+
+\smh{Run.} Of $1\,182\,004$ roots, 613 passed the first test, 35 passed the second and 883 rows passed the third. One extension reached the bound. Every hit and selected test cases are recalculated by a separate circle recurrence. Having all $\binom{13}3=286$ triangles negative certifies antibalance by switching at an anchor. Counts in the log refer to retained roots, rows or extensions, as labelled. They are distinct from counts of classes.
+
+\pg{20. Reproduction, sources and credit}{refs}
+
+\smh{Finite checks.} In the repository run \file{python -B check.py --cpp totals} from the negative-cycles directory. The two C++17 programs use the atlas headers. Assertions must be enabled. OpenMP is optional. For a direct run of \file{total_ext.cpp} the first argument is a cap on roots, zero for the full run. The second is a positive thread count. The stored output is for zero cap. Progress times on standard error are excluded. The path recurrences are over integers. A path sum on eleven prescribed labels with fixed ends is at most $9!$ in absolute value and the sum over all supports for distinct ends is less than $\ee\,9!$. Pair products and signed circle totals use 64-bit integers.
+
+In the \file{hamilton} directory run \file{python -B total_paths.py}. The subset expansion and integral coefficients are compared with actual tours for every raw signing through order six. The contracted endpoint identity is checked on all short path patterns for up to five labels and all endpoint signs modulo joint negation. The two-center formula is compared with a separate forest calculation at even orders $6$ through $40$. The one-edge comparisons use rationals through $60$. These checks concern finite identities and examples.
+
+\smh{Sources.} The conjecture is cited through the bibliography entry for D.-R. Popescu, 1991a, Chapter 5, Section 5.3, Conjecture 1. This attribution is from a secondary source. Popescu's later work gives related bounds. We make no priority claim. For the long-circle results we use the indicated proofs in \file{longcycles.pdf}, including the extension of the bounded-degree setting of Popescu and Tomescu to vertices of linear negative degree.
+\reference{https://people.math.binghamton.edu/zaslav/Bsg/bsg.pdf\#page=466}{T. Zaslavsky, A Mathematical Bibliography of Signed and Gain Graphs, pp. 456--457.}
+\reference{https://www.jucs.org/jucs_13_11/balance_in_systems_of/jucs_13_11_1755_1766_popescu.pdf\#page=10}{D.-R. Popescu, Balance in Systems of Finite Sets with Applications, Section 3.2 (2007).}
+\reference{https://doi.org/10.1016/0166-218X(95)00010-O}{D.-R. Popescu and I. Tomescu, Negative cycles in complete signed graphs (1996).}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Sections 6--7.}
+
+\smh{Credit.} Yuta Shibahara proposed the negative-triangle histogram, the Kronecker delta and basis arguments in the dimension problem, connections to quantum perturbations and their arithmetic, and applying the approach to Conjecture 6.1. Thomas Zaslavsky's comments shortened the separate tree proof. The present extremal analysis and checks were developed with AI assistance. See \file{../ORIGINS.md}. This draft has no formal verification or peer review.
+\end{document}

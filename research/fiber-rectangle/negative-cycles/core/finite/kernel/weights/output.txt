@@ -1,0 +1,5 @@
+Direct grid checks: 605
+Original: [1, -36, 1728, 144000, 35500032, 4090576896, -37650421776384]
+Nonzero minor mod 7: 4
+Polynomial witness coefficients on bases 1,2,3: [844994142085201920000, -844994142085201920000, 0]
+Both depth-three tables: OK

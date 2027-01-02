@@ -1,0 +1,13 @@
+63 inverse-chart checks (polynomial degree at most two)
+actual F3 through cubic order 0 0 1728 -20736
+actual j012 through cubic order 1728 0 5184 -41472
+F3 minus (j-j0)/3 at cubic order -6912
+11 centered deletion jets
+16 affine gauge and speed checks
+finite-grid identity: 13 points, cleared degree <=12
+two polynomial certificates for the lower bound
+s 1 N 1728
+s 5/4 N 526785525/140608
+s 3/2 N 2227200/343
+s 7/4 N 69437907/8000
+s 2 N 13725/2

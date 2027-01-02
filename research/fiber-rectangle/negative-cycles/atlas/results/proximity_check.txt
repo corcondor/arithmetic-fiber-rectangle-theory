@@ -1,0 +1,5 @@
+generated pairs by switching isomorphism {10: (80, 40), 11: (496, 248), 12: (7004, 3568), 13: (109280, 54656)}
+direct flips and normalized vertex-deleted isomorphisms 8 11 {(2, 1, 0): 4, (7, 0, 0): 1, (7, 1, 0): 4, (3, 1, 0): 2}
+direct flips and normalized vertex-deleted isomorphisms 9 22 {(2, 0, 0): 6, (7, 0, 0): 2, (2, 1, 0): 9, (7, 1, 0): 4, (4, 1, 0): 1}
+census totals, distances and parity [8, 9, 10, 11, 12, 13]
+PASS

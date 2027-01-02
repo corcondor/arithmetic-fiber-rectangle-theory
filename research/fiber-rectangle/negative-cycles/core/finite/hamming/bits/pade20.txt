@@ -1,0 +1,3 @@
+Counts: negative, positive, nonreal. Disjoint disk radius = 1e-7.
+W (16, 0, 4)
+C (0, 12, 8)

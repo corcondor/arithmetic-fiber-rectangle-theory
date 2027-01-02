@@ -1,0 +1,310 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Identifying cycle phases}
+\newcommand{\longtitle}{How many copies identify a cycle-phase state?}
+\hypersetup{pdftitle={How many copies identify a cycle-phase state?},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\begin{document}
+\intro{Put a phase on each simple cycle of length $j$ according to the product of its edge signs. Given several identical copies of the resulting pure state, how well can one identify the signing up to physically indistinguishable phases? For complete graphs and complete bipartite graphs we obtain a single limiting success curve, uniformly over the choice of length. The argument also gives a total variation profile for adding random cycles modulo two.}
+
+\hd{1. The experiment and the answer}
+An undirected cycle is counted once, without an orientation or a root. In a simple graph on $N$ edges let $\A$ be the nonempty family of all $j$-cycles, $h=|\A|$. Identify subsets with incidence vectors over $\F$. For $x\in\F^N$ set
+\[
+ \ket{\psi_x}=\frac1{\sqrt h}\sum_{C\in\A}(-1)^{x\cdot C}\ket C,\qquad
+ W=\operatorname{span}_{\F}\{C+C_0:C\in\A\},
+\]
+where $C_0$ is any member. The vectors $\ket C$ are orthonormal. Two signings give the same ray precisely when their difference belongs to $W^\perp$. Choose a ray uniformly, give an observer $t$ identical copies, and allow any joint measurement. Denote the maximum probability of correct identification by $S(t)$. Preparing the input is outside the experiment. No claim about efficient quantum implementation is needed.
+
+\begin{theorem}[Copy threshold]\label{copy}
+Let $G$ run through complete graphs $K_n$ or complete bipartite graphs $K_{r,s}$ with $2\le r\le s$, with $N=|E(G)|\to\infty$. Take any occurring length $j$, which may vary with $G$. Write $B=N$ except that $B=s$ for $K_{2,s}$. For fixed real $c$, use natural logs and set
+\[
+ t=\left\lfloor\frac{N}{4j}(\log B+2c)\right\rfloor,\qquad a=e^{-c}.
+\]
+Then
+\[
+ \boxed{\displaystyle S(t)\ \longrightarrow\ \exp(-a^2/4).}
+\]
+If $Q_t$ is the law of the binary sum of $t$ independent uniform $j$-cycles and $U_t$ is uniform on $tC_0+W$, then
+\[
+ \|Q_t-U_t\|_{\rm TV}\longrightarrow 2\Phi(a/2)-1,\qquad
+ \chi^2(Q_t\Vert U_t)\longrightarrow e^{a^2}-1 ,
+\]
+where $\Phi$ is the standard normal distribution function.
+\end{theorem}
+
+In particular, for spanning cycles of $K_n$ the transition occurs at $(n/4)\log n$ to first order, with a window of order $n$. For triangles it occurs at $(n^2/12)\log n$ with a window of order $n^2$. For $K_{s,s}$ at length $2s$ the leading term is $(s/4)\log s$. The additive centering in the theorem matters inside the window.
+
+\hd{2. From rays to a classical probability law}
+The single-copy states form a tight frame. For multiple copies the relevant multiplicities are the counts of tuples with prescribed binary sum. We include the measurement argument, a special case of the square-root measurement for geometrically uniform pure states.
+
+\begin{lemma}\label{pgm}
+For every cycle family, with $M=|W|$ and $f=dQ_t/dU_t$,
+\[
+ S(t)=\frac1M\left(\sum_y\sqrt{Q_t(y)}\right)^2
+     =(\E_{U_t}\sqrt f)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Combine computational basis vectors for ordered $t$-tuples with the same sum $y$ into a normalized uniform vector $\ket y$. The possible states are
+$\sum_y\sqrt{Q_t(y)}(-1)^{x\cdot y}\ket y$
+for one representative $x$ of each coset of $W^\perp$. Only nonempty groups are used. If $D_x$ are positive operators summing to the identity on this span, the square root of $M$ times the average success probability, meaning $\sqrt{M S_D}$, is bounded by
+\[
+ \sum_y\sqrt{Q_t(y)}
+         \left(\sum_x\|D_x^{1/2}\ket y\|^2\right)^{1/2}
+ =\sum_y\sqrt{Q_t(y)} .
+\]
+This follows from the triangle inequality on the direct sum over $x$. The outer products of $M^{-1/2}\sum_y(-1)^{x\cdot y}\ket y$ sum to the identity by character orthogonality, and attain equality.
+\end{proof}
+
+For comparison, a measurement asking only whether all cycle signs agree has a different answer. Let $\mu=\ip{\psi_0}{\psi_x}=(p-q)/h$ where $p,q$ count the two signs. A test required never to flag the constant ray has success at most $1-|\mu|^{2t}$ on a specified mixed input. The bound holds simultaneously with equality by projecting away from $\ket{\psi_0}^{\otimes t}$. Indeed a positive effect with zero expectation on that vector kills it, and the effect is bounded by the identity. This comparison explains why recognizing a mixture can require fewer copies than identifying the entire ray.
+
+\hd{3. Characters and a comparison density}
+On a clique the space $W$ is the even-cardinality subspace of the binary cycle space for all $3\le j\le n$, $n\ge4$. Every square is the difference of two triangles and also the difference of two $j$-cycles for $j\ge4$. For the latter, join opposite pairs of square vertices by two disjoint paths using $j$ vertices in all, and complete using the two possible matchings. Squares generate the even subspace. For instance, the triangles at one fixed vertex are a basis and two with a common second vertex sum to a square. Any pair can be linked through such pairs. Thus $W^\perp$ consists of cuts and their complements.
+
+In $K_{r,s}$, $W$ is the full cycle space for all sufficiently large $N$. For $j=4$ each square is the sum of two others by using a third column. For $j=2k\ge6$ use a row-to-row path through one extra column and a column-to-column path on the remaining $k-2$ rows and $k-1$ columns of a $K_{k,k}$ containing the square. The two matchings again give the square. Squares generate the cycle space by normalization on one row and one column. Hence $W^\perp$ consists of the cuts. For $r=2$ the two entries of a column always agree on cycle sums. Use one of them as a coordinate for each column. In those $B=s$ coordinates $W$ is the even subspace and its annihilator consists of zero and the all-ones word.
+
+Except for this last compression, take all $B=N$ edges as coordinates. Set $D=W^\perp$ in the chosen coordinates. For a character specified by a subset $F$ let
+\[
+ \phi(F)=\E_C(-1)^{|C\cap F|},\quad
+ \lambda=1-2j/N,\quad \beta=\lambda^t,\quad
+ g(y)=\prod_{e=1}^B (1+\beta(-1)^{y_e}).
+\]
+In compressed coordinates $j/N=2/s$ still gives the inclusion probability. For fixed $c$ we have $\sqrt B\,\beta\to a$, since $j/N=O(N^{-1/2})$ and $\log B=O(\log N)$. A character on the affine support can be represented by any $F$ modulo $D$ with a possible constant sign. With the actual function $(-1)^{y\cdot F}$ its coefficient in $f$ is $\phi(F)^t$. Distinct classes give an orthonormal basis in $L^2(U_t)$.
+
+\begin{prop}\label{approx}
+In the setting of Theorem~\ref{copy}, $\|f-g\|_{L^2(U_t)}\to0$.
+\end{prop}
+Sections 4--7 prove the approximation. Section 8 deduces all three limits. The proof separates uniformly small distance from the cut space, rare signings with a highly concentrated set of negative edges, and the case of a very short side in a bipartite graph.
+
+\hd{4. A uniform bound away from the constant ray}
+Use the original edge coordinates in this section. Write $d$ for the least size of a representative modulo $W^\perp$. All bounds on absolute character values are unchanged by changing the representative.
+
+\begin{lemma}\label{rough}
+For all sufficiently large $N$ and every $j$ under consideration,
+\[
+ |\phi(F)|\le\exp(-\kappa j d/N),\qquad \kappa=1/100 .
+\]
+\end{lemma}
+\begin{proof}
+For a clique, fix a vertex $v$ and color the edges $ab$ on the other vertices with the signs of $vab$. The smaller color class has size at least $d$ by switching all edges at $v$ positive and allowing global negation. Write $p\le1/2$ for its proportion. Two independent edges of the smaller clique differ in color with probability $2p(1-p)\ge p$. For disjoint edges insert a uniformly chosen joining edge. Each of the two adjacent comparisons then has the uniform adjacent-pair law by symmetry. Conditioning also on equality or adjacency of the sampled edges shows that a uniform adjacent pair differs with probability at least $p/2$. Such a discrepancy is a negative square through $v$. Averaging $v$ gives a negative-square proportion at least $d/(2N)$.
+
+In a biclique, switch one row and one column positive, meaning that every entry in their union is positive. Each other entry records a square sign. There are at least $d$ negative entries, so the negative-square proportion is at least $d/((r-1)(s-1))$ by averaging the chosen row and column.
+
+For $K_n$ and $j\ge4$, sample a uniform vertex order and use the first $j$ positions cyclically. In each of $\lfloor j/4\rfloor$ disjoint consecutive groups of four, allow a free swap of the middle two vertices. The sign ratio is the sign of a uniform square. For $K_{r,s}$ sample independent row and column orders, alternating them. In each of $\lfloor j/6\rfloor$ disjoint groups of six, swap positions two and four. Their common neighbor contributes twice, leaving a square on positions one, two, four and five. If any of the tested squares is negative, averaging over the independent swaps kills the contribution. Thus $|\phi|\le\Prb(X=0)$ for the number $X$ of negative tests.
+
+To bound this probability, force a uniform test to be negative by placing a random ordered negative square at its four relevant positions via at most four transpositions in the appropriate permutations. Each placement leaves the remaining permutation uniform, so the resulting count $X^*$ is size-biased, namely
+$\E[Xu(X)]=(\E X)\E u(X^*)$ for every function $u$.
+At most five test groups have changed, so $X^*\le X+5$. For $L(v)=\E e^{-vX}$ this gives $-(\log L)'(v)\ge(\E X)e^{-5v}$. Integrating on $[0,\infty)$ gives
+$\Prb(X=0)\le e^{-\E X/5}$, also valid if $\E X=0$.
+There are at least $j/7$ tests for the clique and $j/10$ for the biclique whenever these swaps apply. These estimates suffice.
+
+For triangles, counting the two colors at each fixed vertex bounds the minority proportion below by $nd/(3\binom n3)$. For biclique squares a pair of rows has negative proportion at most $s/(2(s-1))$ by counting disagreeing pairs of columns. Thus the positive proportion is at least $1/3$ for $s\ge4$. Together with the preceding square bound these cases give the stated constant using $1-|\phi|$ equal to twice the smaller proportion.
+\end{proof}
+
+\hd{5. Retaining the leading constant on sparse supports}
+Let $R=n-1$ on the clique and $R=r$ on the biclique. A vertex is called heavy for a given representative $F$ if its $F$-degree exceeds $\tau$ times its graph degree. Call an edge of $F$ light if neither endpoint is heavy. Let $l$ be the number of light edges.
+
+\begin{lemma}\label{light}
+For every $\epsilon>0$ there exist fixed $\tau,\eta>0$ such that, as $R\to\infty$, whenever $|F|=d\le\eta N$,
+\[
+ |\phi(F)|\le\exp\left(-(1-\epsilon)\frac{2j l}{N}\right).
+\]
+\end{lemma}
+\begin{proof}
+We give details to keep control of the constant 2. For a fixed upper bound on the number of sampled positions, and conditional on a specified light edge occupying two specified admissible positions, the chance of a heavy vertex or any additional edge of $F$ among those positions is
+\[
+ O_b\big(\eta/\tau+\tau+\eta+1/R\big) .                  \tag{1}
+\]
+Here $b$ bounds the number of positions. Indeed the heavy fraction on each side is at most $\eta/\tau$, including the one-part interpretation for a clique. The probability of a further edge incident to either prescribed endpoint is $O(\tau+1/R)$, and two other positions have probability $O(\eta+1/R)$ of being an edge of $F$. All estimates are union bounds over singletons and pairs of positions.
+
+Choose a large constant $L$. For $j<2L$ the chance of exactly one light edge in the cycle and no other edge of $F$ on its vertices is at least $(jl/N)(1-o_L(1))$ by (1), where the error can be made arbitrarily small for fixed $L$ by choosing $\tau$ small, then $\eta$ small, then $R$ large. The negative probability is at most $jd/N\le 2L\eta<1/2$. This proves the desired estimate in this range.
+
+For the other lengths partition the $j$ positions into consecutive blocks with sizes $b$ between $L$ and $2L$, all even for a biclique. Such a partition is obtained by taking even $L$ and adding the remainder to one block. Condition on the set of vertices in each block and its two endpoints, and average over permutations of its interior, separately within each part for a biclique. Boundary edges are now fixed. A block is good if it contains no heavy vertex and its only induced edge of $F$ is light with both endpoints interior. Write $X_i$ for this indicator on block $i$. The conditional absolute mean for a good block of size $b_i$ is $1-w_i$, where
+\[
+ w_i=\begin{cases}
+ 4/(b_i-2) & \text{clique},\\
+ 2(b_i-3)/(b_i/2-1)^2 & \text{biclique}.
+ \end{cases}
+\]
+Indeed the marked pair must be adjacent among the interior positions. All other blocks have conditional absolute mean at most one. Therefore $|\phi|\le\E e^{-Y}$ for $Y=\sum_i w_i X_i$.
+
+It would be incorrect to assume independent good blocks. Instead tilt the sampling permutations by the density proportional to $e^{-vY}$, $0\le v\le1$, writing $\Prb_v,\E_v$ for the tilted law. Under any fixed placements, the probability of placing $k$ more named vertices at $k$ given positions differs from its uniform conditional probability by a factor between $e^{-2kw_*}$ and $e^{2kw_*}$, where $w_*=\max_i w_i$. To see this, two possible placements of the names occupying these positions are related by at most $k$ transpositions leaving earlier placements fixed. This bijects the two fibers of permutations, and each transposition changes $Y$ by at most $2w_*$. Compare the weight of one fiber with the average over all fibers. The same argument works for placements within two parts.
+
+Thus the probability of a particular light edge in a given pair of interior positions is at least $e^{-4w_*}$ times its uniform value. Conditional on that placement, every term of the union bound (1) increases by a factor of at most $e^{4w_*}$, since each involves at most two more positions. Sum over edges and positions, with no overlap among successful events. The resulting bound, uniformly in $v$, is
+\[
+ \E_v X_i\ge e^{-4w_*}(1-\delta)\frac{l}{N}
+ \begin{cases}
+  \binom{b_i-2}{2} & \text{clique},\\
+  (b_i/2-1)^2 & \text{biclique},
+ \end{cases}
+\]
+where $\delta$ can be made arbitrarily small after $L$ has been fixed. Multiplying by $w_i$ gives the common factor $2(b_i-3)$. The identity
+\[
+ -\log\E e^{-Y}=\int_0^1\E_v Y\,dv
+ \ \ge\ e^{-4w_*}(1-\delta)(1-3/L)\frac{2jl}{N}
+\]
+finishes the proof, since $w_*=O(1/L)$.
+\end{proof}
+
+\hd{6. The Fourier tail when both sides grow}
+Fix $\alpha=10^{-4}$, $\gamma=\alpha/4$. Suppose $R\ge N^\alpha$. Choose one minimum representative of each Fourier class. For $d\le N^\gamma$ all sets of size $d$ are distinct representatives, for the least nonzero weight in $D$ is $n-1$ for all sufficiently large cliques and $r$ for bicliques. The former follows by counting cut sizes $u(n-u)$ and their complements. The latter follows either from $r$ edge-disjoint paths across any cut separating the endpoints of a chosen edge, or directly by counting entries of the cut.
+
+For a pair of distinct edges the probability that both occur is $O(j/(NR))$. For example, on a clique it is $2j/(n)_3$ for adjacent edges and $4j(j-3)/(n)_4$ for disjoint ones, with $(n)_b$ the falling factorial. For a biclique, conditional on one edge, its other neighbor at either endpoint is uniform among the remaining candidates, and all disjoint edges are symmetric. Inclusion and the two-edge error bound give
+\[
+ \phi(F)=1-\frac{2jd}{N}+O\left(\frac{jd^2}{NR}\right),\qquad
+ \phi(F)^t=\beta^d(1+o(1))\qquad(d\le N^\gamma)
+\]
+uniformly, since $N^{2\gamma}\log N/R\to0$. For the first estimate use
+$0\le m-\ind_{\{m\ \mathrm{odd}\}}\le 2\binom m2$ for the number $m$ of marked edges hit. The sum of squared errors in this range tends to zero by $\sum_d\binom Nd\beta^{2d}=O_c(1)$.
+
+We next show that
+\[
+ \sum_{F:\ d>N^\gamma}|\phi(F)|^{2t}=o(1)                 \tag{2}
+\]
+over the chosen representatives. For $d\ge\eta N$ Lemma~\ref{rough} beats even $2^N$ possibilities. For $N^\gamma<d<\eta N$ apply Lemma~\ref{light} with $\epsilon=\gamma/8$, and combine it with Lemma~\ref{rough} by a geometric mean, giving the rough estimate weight $\theta=\gamma/8$. For large $N$ the negative log of each squared coefficient is at least
+\[
+ \left[(1-\theta)(1-\epsilon)l+\tfrac12\theta\kappa d\right]
+       \big(\log N+2c-O(j/N)\big).
+\]
+For fixed $d,l$ the number of supports is at most $\exp(O_\tau(d))\binom Nl$. Indeed the sum of the graph degrees of heavy vertices is at most $2d/\tau$. Their names can be listed at cost $O_\tau(d\log N/R)$ in the logarithm of the count, and all edges touching them can be recorded using at most $2d/\tau$ bits. If $l>0$, then
+\[
+ \log\binom Nl\le l\log(eN/d)+l\log(d/l)
+ \le (1-\gamma)l\log N+O(d).
+\]
+The same final bound holds for $l=0$. The $\theta\kappa d$ term now leaves an exponentially summable bound in $d\log N$, proving (2).
+
+\hd{7. The case of a short side}
+It remains to treat $K_{r,s}$ with $2\le r<N^\alpha$, including fixed $r$. Represent a signing by the subsets of rows marked in its columns, each modulo complementation. The final equivalence adds the same row subset to every column. For each class choose a word of smallest total weight $d$, with column weights $d_i\le r/2$. Set $\delta_0=10^{-3}$. When $d\ge N^{1-\delta_0}$ the estimate $\log\binom Nd\le d(1+\delta_0\log N)$ and Lemma~\ref{rough} show that the total squared Fourier mass is $o(1)$, since $\delta_0<\kappa/2$.
+
+For smaller $d$, the number of nonconstant columns is at most $d=o(s)$. This representation modulo column complementation is unique in this range. A nonzero common translation makes every zero column nonzero. The ambiguity between two complementary subsets of equal weight is resolved by a fixed order.
+
+Write $j=2k$. A particular column is chosen with probability $k/s$ and the unordered pair of rows incident to it is uniform. Hence, on setting
+\[
+ D_*=\sum_i\frac{d_i(r-d_i)}{r-1},\qquad d/2\le D_*\le d ,
+\]
+we have
+\[
+ 1-\phi(F)=\frac{4k}{rs}D_*+O(k^2d^2/s^2).
+\]
+Indeed the expected number of columns contributing a minus sign is $(2k/(rs))D_*$, and pairs of distinct nonconstant columns are sampled with probability $k(k-1)/(s(s-1))$. The relative error is $O(r^3 d/N)$, even after multiplying by $\log N$ still $o(1)$. Also $kd/N=o(1)$. It follows that for some constant $C_c$,
+\[
+ |\phi(F)|^{2t}\le B^{-D_*}\exp(C_c d).                  \tag{3}
+\]
+For a bounded number $b$ of nonconstant columns each of weight one, $\phi(F)^t=\beta^b(1+o(1))$ uniformly. For $r=2$ there is one choice per such column, and for $r\ge3$ there are $r$ choices. This accounts for the use of $B$.
+
+For clarity, sum (3) over column types. The total one-column contribution of weight one, multiplied by $s$, is bounded by $e^{C_c}$. If $r\ge4$ a weight-two column has $d_i(r-d_i)/(r-1)\ge4/3$. The sum from all weights at least two, multiplied by $s$, is at most
+\[
+ s r^2 e^{2C_c}N^{-4/3}
+ +s\sum_{u\ge3}\left(r e^{C_c}N^{-1/2}\right)^u=o(1).
+\]
+For $r=2,3$ these weights are absent. Expanding the product over columns shows that the mass of terms involving any such column is $o(1)$. The remaining tail with more than $K$ marked columns is bounded by $\sum_{b>K}e^{C_cb}/b!$, uniformly as $K\to\infty$.
+
+\hd{8. Matching the comparison density and taking limits}
+For any fixed $A>0$, in the chosen $B$ coordinates we have
+\[
+ \sum_{z\in D\setminus\{0\}}(A/\sqrt B)^{|z|}=o(1).       \tag{4}
+\]
+For a clique use $|D|=2^n$ and minimum nonzero weight $n-1$ for large $n$. For $r=2$ there is only the word of weight $s$ to consider. Otherwise put $\rho=A/\sqrt{rs}$. A cut with $u$ rows on one side is counted by also choosing a set of columns. Taking complements if needed, the nonzero sum is at most
+\[
+ (1+\rho^r)^s-1+\sum_{1\le u\le r/2}\binom ru
+              (\rho^u+\rho^{r-u})^s
+ \le (1+\rho^r)^s-1+2^r(2\rho)^s=o(1).
+\]
+
+Expand $g$ as a sum of characters with weights $\beta^{|F|}$. In a squared norm on $U_t$ the absolute total of all off-diagonal terms, even for any subcollection, is at most
+\[
+ \sum_{z\in D\setminus\{0\}}\sum_F\beta^{|F|+|F+z|}
+ =(1+\beta^2)^B\sum_{z\in D\setminus\{0\}}
+       \left(\frac{2\beta}{1+\beta^2}\right)^{|z|}=o(1).
+\]
+Consequently one may discard sets of size greater than $K$ with a squared error bounded by $\sum_{d>K}\binom Bd\beta^{2d}+o(1)$, uniformly small for large $K$. In the short-side case one may further discard bounded-size sets containing two coordinates of the same column. For a uniform $b$-subset their proportion is at most $\binom b2 (r-1)/(rs-1)$ in uncompressed coordinates. For fixed $K$ the retained terms have distinct characters. Their squared coefficient errors tend to zero by Sections 6 and 7. The corresponding tails of $f$ also tend to zero as $K\to\infty$ by those sections. This proves Proposition~\ref{approx} by Parseval and the triangle inequality.
+
+By (4), $\E_{U_t} g^2=(1+\beta^2)^B+o(1)\to e^{a^2}$, giving the claimed chi-square limit. For the square root, put
+\[
+ u=\tfrac12(\sqrt{1+\beta}+\sqrt{1-\beta}),\qquad
+ v=\tfrac12(\sqrt{1+\beta}-\sqrt{1-\beta}).
+\]
+Then $\E_{U_t}\sqrt g=u^B(1+o(1))\to e^{-a^2/8}$, since (4) applies to $v/u$ and $\log u=-\beta^2/8+O(\beta^4)$. Replacing $g$ by $f$ costs $o(1)$ by $|\sqrt f-\sqrt g|^2\le |f-g|$. Lemma~\ref{pgm} proves the success limit.
+
+Finally let $T=\sum_{e=1}^B(-1)^{y_e}$. Under $U_t$, $T/\sqrt B$ converges to a standard normal. On cliques this follows by matching every fixed moment with independent signs using the growing minimum weight of $D$. For bicliques with $r\ge3$, the first $s-1$ columns are independent uniform even words, and their sum determines the last. Each column sum of signs has mean zero and variance $r$. Its fourth moment is $O(r^2)$ by four-wise independence for $r\ge5$ and direct boundedness for $r=3,4$. The Lyapunov central limit theorem applies, and the last column is negligible in mean square. For two rows use the single parity constraint in the compressed coordinates. Thus
+\[
+ \log g=\beta T-B\beta^2/2+o(1)
+ \ \Longrightarrow\ aZ-a^2/2,\qquad Z\sim\mathcal N(0,1).
+\]
+Bounded second moments give uniform integrability. Integrating the positive part of $\exp(aZ-a^2/2)-1$ on $Z>a/2$ gives $2\Phi(a/2)-1$. This proves the total variation limit and completes Theorem~\ref{copy}. Monotonicity of optimal success under discarding copies also gives success tending to zero or one when the window parameter tends to minus or plus infinity, respectively.
+
+\hd{9. Finite checks and scope}
+For $K_{2,s}$ the sum of $t$ cycles is a word of even weight. Each step toggles an unordered pair of distinct columns. Conditional on the present weight $d$, the probabilities of moving up two, staying and moving down two are proportional to $\binom{s-d}2,d(s-d),\binom d2$. This gives a one-dimensional computation of the optimal measurement value. The reference mass at weight $d$ is $2^{1-s}\binom sd$. At $s=8192$ the following numbers use the actual integer copy count to evaluate the limiting formula.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Copies & Optimal success & Limit at actual offset & Total variation\\\midrule
+7179 & 0.157094 & 0.157618 & 0.826334\\
+9227 & 0.779080 & 0.778767 & 0.382690\\
+11275 & 0.966811 & 0.966727 & 0.145761\\\bottomrule
+\end{tabular}
+\end{center}
+The files \file{profile.py} and \file{finite_states.py} use the weight recurrence and a full Walsh inversion on smaller graphs respectively. These are finite checks, with floating-point arithmetic for nonintegral probabilities. They are independent of the asymptotic proof.
+
+The threshold concerns pure states sampled with a uniform prior on distinct rays. It does not recover vertex switches, a global phase, or labels from a single vector of counts. In particular, an observation of the negative cycle vector and a coherent state indexed by actual cycles are different statistical experiments. No conclusion on the limiting number of distinct negative cycle vectors divided by the number of switching isomorphism classes follows from this theorem.
+
+\hd{References and provenance}
+\reference{https://arxiv.org/abs/quant-ph/0005132}{Y. C. Eldar and G. D. Forney, Jr., On quantum detection and the square-root measurement.}
+\reference{https://www.cs.umd.edu/~amchilds/teaching/w13/l02.pdf}{A. Childs, Lecture 2, Abelian quantum Fourier transform, University of Waterloo.}
+\reference{https://doi.org/10.1016/j.akcej.2018.01.011}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\smallskip
+{\small The use of cycle-sign orthogonality and the extraction of coordinate vectors in the earlier dimension argument were proposed by the researcher, who also suggested the quantum interpretation. The measurement, mixing analysis and calculations here were developed with AI assistance. This stand-alone discussion draft does not claim priority.}
+
+\end{document}

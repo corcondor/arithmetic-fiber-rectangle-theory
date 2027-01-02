@@ -1,0 +1,36 @@
+
+\pg{VI　再現と出典}{42.27　交換の保存と高次の混合係数}{aftests}
+\subh{四型、短い回路、マッチング}
+以下のファイル名は展開先を基準とする。全ての Python 検算で assert を有効にしておく。追加ファイル名の末尾の \file{.py} を \file{.txt} に替えると、\file{results} 内の記録名になる。
+
+\file{python -B src/exchange_check.py} は、第37.207〜237節の有限の例を扱う。7行の最初の対を区別し、長さ4と6の候補を800個にまとめた。長さ8まで要求すると、四つの対を置ける候補はない。4〜19行の四型について、六つの内積が全て非零である場合の衝突を集計した。短い回路が張る空間を三本の道、二種類のトーラス格子で計算した。普通の行数が $4,16,64,256,1024$ の例で特別行の境界を照合した。
+
+\file{python -B src/circuit_check.py} は、第37.238〜247節で用いた三角形数と、(S.25) の係数を確認する。$E$ が4頂点と6頂点の場合の全ての符号付け64通り、32,768通りに対して、$p_i$ の係数ごとに比較した。
+
+\file{src/circuit_paths.cpp} は単純道を訪問した頂点集合と終点でまとめ、$x$ で閉じるときだけ符号を変える。行の側から入る向きを取ることで、一つを二度数えない。$22,23$ 頂点、全10条件の記録は \file{results/circuit_paths.txt} にある。23頂点では終点ごとの符号和も残し、上の Python 検算で21本の恒等式を確認した。
+
+\subh{三対以上の混合係数}
+\file{src/mixed_direct.cpp} で行閉路を直接数えた37例は \file{results/mixed_direct.txt} にある。\file{python -B src/mixed.py} はこの値と、8行での840通りの基底、4,416通りの2の指数、79軸までの二群の式を確認する。短縮版は \file{--quick} とする。記号式での補足計算 \file{src/mixed_symbolic.py} には SymPy を使う。通常の検査には不要である。
+
+\quiet{検算の規模を変えたときの処理範囲は各ソース末尾に記載した。定理 S.1、S.5、S.6、S.12、S.15 の一般の場合は本文で証明する。}
+
+\pg{VI　再現と出典}{42.28　全正補完の軌道と道の分割}{lttests}
+\subh{再計算する順序}
+C++ の各ファイルは例として \file{g++ -O3 -std=c++17 src/phase_orbits.cpp -o orb} の形でコンパイルする。符号付き128ビット整数を要するファイルがある。検査を無効にする \file{-DNDEBUG} は使わない。標準出力は配布済みの結果と異なる作業場所で保存する。
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+\file{src} の実装 & 標準入力 & \file{results} 内の参照出力\\\midrule
+\file{phase_orbits.cpp}&なし&\file{phase_orbits.txt}\\
+\file{dual_sets.cpp}&なし&\file{dual_sets.txt}\\
+\file{short_orbits.cpp}&\file{phase_orbits.txt}&\file{short_orbits.txt}\\
+\file{phase_coeff.cpp}&\file{short_orbits.txt}&\file{phase_coeff.txt}\\\bottomrule
+\end{tabular}
+\end{center}
+\file{python -B src/phase_check.py} は全四表と以前に求めた小さい配置の記録を照合し、各代表の閉路数の基準配置との差を出す。長さ17で分かれる最後の二組には、長方形の直接和、三変数の変換、六つの軌道について補助列を消さずに道をたどる検算を使った。最後の計算は短縮時に省く。
+
+\subh{次元を動かす一般構成}
+\file{python -B src/theta.py --extended} は、第37.265節の成分ごとに部分集合の型を計算し、総和が二項係数に一致することを確認する。$5\le k\le13$ で関係の型を比べ、$k=5,6$ では残った型の完全マッチングを列挙して各三成分を計算する。引数なしならマッチングを $k=5$ だけにする。
+
+\file{python -B src/layered.py} は (LC.1) の色の残り方、(LC.3) の八点の変換、(LC.5) の値を計算する。長さ15〜22は実際に行の分割を発生させ、特殊な列が四種類を作る係数を照合する。それより長いものは、52まで組合せ式を評価した。検算用のデータに巨大な完全グラフは含まれない。
+
+\quiet{いずれも \file{--quick} で短縮できる。公開前に、量化の順序、切替と補完の順序、行の包除で残る係数についての第三者による検証が必要である。}

@@ -1,0 +1,538 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Distances inside a quantum soliton}
+\newcommand{\longtitle}{What two spins reveal about a soliton}
+\hypersetup{pdftitle={The internal pair law, static structure factor and spin inversion for a quantum soliton},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+\newcommand{\br}{B_r}
+\newcommand{\pp}{p'_{+}}
+\newcommand{\pmc}{p'_{-}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathbf I}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\gap}{\mathsf{gap}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\negp}{\nu}
+\newcommand{\mub}{\mu}
+\newcommand{\dd}{\delta}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spec}{spec}
+\newcommand{\tfracp}[1]{{\textstyle\frac{#1}{2}}}
+
+\newcommand{\bb}{\boldsymbol b}
+\newcommand{\rowop}{\mathcal S}
+\newcommand{\Dlt}{\mathop{\rm diff}}
+\newcommand{\gas}{\mathcal G}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Eq}{\mathcal E}
+\newcommand{\mg}{\mathcal M}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\sphi}{\Phi}
+\newcommand{\gam}{\gamma_N}
+\newcommand{\Zz}{\zeta}
+\DeclareMathOperator{\Var}{Var}
+
+\newcommand{\Lmd}{\lambda}
+\newcommand{\hp}[1]{H_{#1}}
+\newcommand{\bvec}{\boldsymbol b}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\mk}{\mathcal M}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Ucal}{\mathcal U}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\Gcal}{\mathcal G}
+\newcommand{\Ffr}{\mathfrak F}
+\newcommand{\cN}{c_{4,N}}
+\newcommand{\ddt}{\theta}
+\newcommand{\one}{\mathbf1}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\arctanh}{arctanh}
+\begin{document}
+\intro{Can the response of a spin system reveal the separation of two particles in a quantum soliton? For the leading tunnelling coefficient the answer is exact. The same finite calculation gives a single sum for the static structure factor and recovers odd harmonic sums without breaking reflection symmetry.}
+{\sffamily\color{dimc}Yuta Shibahara \qquad Research notes with AI assistance \qquad Part V}
+
+\hd{1\quad A finite two-body observable}
+Take the internal ground state of $N\ge2$ attractive bosons on a line in the units of \S2. Select a pair uniformly, set $D=|X_1-X_2|$, and write
+\[
+ \lambda_j=j(N-j),\quad H_m=\sum_{j=1}^{N-1}j^{-m},\qquad
+ B_N(z)=\binom N2\,\E e^{zD/N}.
+\]
+The upper limit in $H_m$ is always $N-1$. The subscript denotes the power.
+\begin{theorem}\label{pair}
+For $\Re z<N-1$ the following formula holds, with rational continuation elsewhere away from the poles,
+\[
+ \boxed{ B_N(z)=\binom N2+(N-1)z+
+     z^2\sum_{j=1}^{N-1}\left(\frac1{\lambda_j-z}+
+                 \frac{(N-2j)^2}{2(\lambda_j-z)^2}\right).}
+\]
+In particular
+\[
+     \E D^3=\frac{24N}{N-1}H_3,\qquad
+     \E D^4=\frac{48}{N-1}(3N H_4+2H_3).
+\]
+\end{theorem}
+The proof uses the sizes of cuts of a complete graph, then a scalar differential equation for a polynomial. The formula reduces the pair transform to a sum over single cuts. No enumeration of rank pairs remains.
+
+\boxline{At $N=9$, the third absolute moment is $708376257/21952000$. At every $N$, the signed third moment is zero by exchange of the two labels. The distinction allows $\zeta(3)$ to enter the limit of the first quantity.}
+
+\pg{2\quad The gas, the graph and the choice of units}
+Use the Hamiltonian
+\[
+   \mathcal H_N=-\sum_j\partial_{x_j}^2
+              -\frac2N\sum_{i<j}\delta(x_i-x_j),\qquad \hbar^2/(2m)=1 .
+\]
+Remove the centre of mass and use $X_j=x_j-\bar x$. The internal McGuire ground state has position density
+\[
+             |\Psi|^2\ \propto\
+         \exp\left(-\frac1N\sum_{i<j}|X_i-X_j|\right)
+             \quad\text{on }\sum X_i=0 .
+\]
+The coupling varies with $N$. This fixes the soliton length unit to one. For a different length unit $\xi$, lengths in the formulas scale by $\xi$ and wave numbers by its reciprocal.
+
+One verification writes $V=\sum_{i<j}|x_i-x_j|/(2N)$ and factors the Hamiltonian as $\sum_j(\partial_j+\partial_j V)^\dagger(\partial_j+\partial_j V)-(N^2-1)/(12N)$. Indeed $\Delta V$ gives the contact term with positive sign, and the squared gradient has the subtracted value in every ordering region. The factorization holds as a quadratic form. Its kernel before subtraction contains $e^{-V}$ in the internal variables. The centre of mass on the full line remains free.
+
+\hd{Independent spacings}
+Order positions decreasingly. The $j$th spacing $G_j=X_{(j)}-X_{(j+1)}$ occurs in $j(N-j)$ pair distances. The change of variables to spacings and centre of mass has constant Jacobian. Consequently
+\[
+ G_j=\frac{N E_j}{\lambda_j},\qquad
+ E_j\ \text{independent exponentials of mean one}.
+\]
+The order of the particle labels is an independent uniform permutation. The integral over the spacings is finite, proving internal normalizability. Each $\lambda_j$ also counts edges across a $j$-vertex cut of $K_N$.
+
+For ranks $i<k$ the distance is $\sum_{j=i}^{k-1}G_j$. Hence
+\[
+              B_N(z)=\sum_{1\le i<k\le N}
+                 \prod_{j=i}^{k-1}\frac{\lambda_j}{\lambda_j-z}.
+\]
+This is the starting double sum. It agrees with the relative-coordinate construction of Castin, discussed in \S16.
+
+\pg{3\quad Folding the two endpoints}
+For the algebraic proof work at a generic $z$ and define
+\[
+       F_0=1,\qquad F_k=\prod_{j=1}^k(1-z/\lambda_j),\qquad
+       F(x)=\sum_{k=0}^{N-1}F_k x^k.
+\]
+Reflection of the cut index gives $F_{N-1-j}=F_{N-1}/F_j$. Folding the two endpoints in \S2 thus gives
+\[
+ B_N(z)F_{N-1}=\sum_{a+b\le N-2}F_a F_b
+             =[x^{N-2}]\frac{F(x)^2}{1-x}.
+\]
+The indices are $a=i-1$ and $b=N-k$. In particular the number of terms at $z=0$ is correct.
+
+\hd{A polynomial satisfying a differential equation}
+Put $\theta=x\,d/dx$, $w=x/(1-x)$ and $P=(1-x)F(x)\bmod x^N$. For $1\le j<N$ one has
+\[
+     j(j-N)[x^j]P=z F_{j-1},\qquad [x^j](wP)=F_{j-1}.
+\]
+The first identity follows by subtracting consecutive coefficients of $F$. If the differential operator is $L_0=\theta(\theta-N)-zw$, then
+\[
+                 L_0P=-z F_{N-1}x^N+O(x^{N+1}).
+\]
+The coefficient of the highest indicated degree is forced because the diagonal factor $j(j-N)$ vanishes at $j=N$.
+
+The folded sum is the following quadratic expression in $P$,
+\[
+             \boxed{ B_N(z) F_{N-1}=[x^N]w^2(1+w)P^2 .}
+\]
+Only coefficients below $N$ occur on the right. The next two pages evaluate it using a parameter that changes the potential in the scalar equation. This parameter is an algebraic device and has no assumed laboratory role.
+
+\pg{4\quad Varying a single coefficient}
+Let $u$ be an auxiliary parameter and use multiplication by $\theta w$ in
+\[
+     L_u=\theta(\theta-N)-zw-u(\theta w).
+\]
+There is a unique polynomial $P_u$ of degree less than $N$ with constant term one such that
+\[
+              L_uP_u=-B(z,u)x^N+O(x^{N+1}).
+\]
+Indeed each of the first $N-1$ nonconstant coefficients is determined by the lower ones as on the preceding page. In particular $P_0=P$ and $B(z,0)=zF_{N-1}$. The polynomial $B$ in two variables is distinct from the transform $B_N$.
+
+\begin{lemma}\label{prod}
+With $u=b(b-1)$ and the branch $b(0)=0$,
+\[
+        B(z,u)=
+       \frac{\displaystyle\prod_{j=0}^{N-1}
+                   \left(z+(j+b)(j+b-N)\right)}
+            {\displaystyle\prod_{j=1}^{N-1}j(j-N)} .
+\]
+\end{lemma}
+To see this write $P_u=(1-x)^b Q$ as a formal series. Conjugation replaces $\theta$ by $\theta-bw$. Since $\theta w=w+w^2$, the coefficient of $w^2$ cancels. After multiplying the equation by $(1-x)^{1-b}$ the result is
+\[
+  \left\{\theta(\theta-N)
+       -x\big[(\theta+b)(\theta+b-N)+z\big]\right\}Q
+                  =-B(z,u)x^N+O(x^{N+1}).
+\]
+Here the brace denotes an operator acting on all of $Q$. For $1\le j<N$ its coefficient equation is
+\[
+      j(j-N)Q_j=\big[(j-1+b)(j-1+b-N)+z\big]Q_{j-1}.
+\]
+Start at $Q_0=1$ and read the last equation at $j=N$. There the left diagonal vanishes and the remaining product is precisely the stated one. \hfill$\square$
+
+No convergence at $x=1$ is required. The fractional power is expanded about zero and the proof uses only degrees through $N$.
+
+\pg{5\quad Two identities from a coefficient pairing}
+Use the bilinear pairing $\langle f,g\rangle=[x^N]fg$. Modulo degrees greater than $N$, the adjoint of $\theta$ is $N-\theta$. Thus $L_u$ is symmetric in this pairing. For any multiplier $g$ write $[g]_u=[x^N]gP_u^2$.
+
+Differentiate the equation in \S4 with respect to $u$ and pair with $P_u$. The term $\langle L_uP_u,\partial_u P_u\rangle$ vanishes since $\partial_u P_u$ has constant term zero. We obtain, using subscripts on $B$ for differentiation,
+\[
+                          B_u=[\theta w]_u .
+\]
+Next commute $\theta$ through $L_u$. If $V=zw+u(\theta w)$, then
+\[
+         L_u(\theta P_u)=\theta(L_uP_u)+(\theta V)P_u .
+\]
+The left side paired with $P_u$ vanishes by the same constant term argument. Hence
+\[
+                     z B_u+u[\theta^2 w]_u=NB.
+\]
+At $u=0$ this gives $B_u=NF_{N-1}$. Differentiating first and then setting $u=0$ gives
+\[
+                    [\theta^2 w]_0=N B_u-z B_{uu}.
+\]
+Finally $\theta^2 w-\theta w=2w^2(1+w)$. Applying \S3 yields
+\[
+        \boxed{2B_N(z)F_{N-1}=(N-1)B_u(z,0)-z B_{uu}(z,0).}
+\]
+
+\hd{Why this removes the two indices}
+The original sum selected two endpoints with an ordering constraint. The coefficient pairing imposed that constraint in a single product. Differentiation and the commutator recovered the needed weight $w^2(1+w)$. The only remaining operation is to differentiate the explicit product in Lemma~\ref{prod}.
+
+\pg{6\quad A sum of simple and double poles}
+In this calculation evaluate the product of Lemma~\ref{prod} as a function of $b$. Write $\widehat B(z,b)=B(z,b(b-1))$. At $b=0$ its logarithmic derivative in $b$ is
+\[
+       \frac{\widehat B_b}{\widehat B}
+           =-\frac Nz+\sum_{j=1}^{N-1}\frac{2j-N}{z-\lambda_j}
+           =-\frac Nz .
+\]
+The last sum vanishes in reflected pairs. The square of this logarithmic derivative cancels a term from $j=0$ upon taking the second derivative,
+\[
+       \frac{\widehat B_{bb}}{\widehat B}
+            =\frac2z+\sum_{j=1}^{N-1}
+             \left(\frac2{z-\lambda_j}
+                         -\frac{(2j-N)^2}{(z-\lambda_j)^2}\right).
+\]
+Since $b'(0)=-1$ and $b''(0)=2$ in the inverse parametrization,
+\[
+  \frac{B_{uu}}B=\frac{2-2N}{z}
+       +\sum_{j=1}^{N-1}\left(\frac2{z-\lambda_j}
+                  -\frac{(2j-N)^2}{(z-\lambda_j)^2}\right)
+       \quad (u=0).
+\]
+Substitution into the last identity of \S5, using $B(z,0)=zF_{N-1}$, proves Theorem~\ref{pair} for the transform. Rational identity extends the generic computation to all regular points. The moment identities follow on the next page. \hfill$\square$
+
+\hd{Poles and interpretation}
+For $j<N/2$, the denominator $\lambda_j-z$ occurs at two cut positions $j$ and $N-j$. There is a genuine double pole from an interval crossing both. When $N$ is even, the central cut has no partner. Its double-pole coefficient vanishes. This algebraic statement concerns the Laplace transform of a distance. These poles should not be read as eigenenergies of either the spin Hamiltonian or the Bose gas.
+
+For $N=2$ there is just one spacing. The formula reduces to $B_2(z)=1/(1-z)$, as required.
+
+\pg{7\quad Moments of every degree}
+For $m\ge2$, expansion at zero gives
+\[
+ [z^m] B_N(z)=\frac{(m-1)N^2}{2}\sum_{j=1}^{N-1}\lambda_j^{-m}
+                +(3-2m)\sum_{j=1}^{N-1}\lambda_j^{1-m}.
+\]
+The partial fraction identity
+\[
+ \sum_{j=1}^{N-1}\lambda_j^{-m}
+      =2\sum_{k=1}^m\binom{2m-k-1}{m-1}\frac{H_k}{N^{2m-k}}
+\]
+follows by taking the principal parts of $[x(N-x)]^{-m}$ at $0$ and $N$ and summing at the integers $1,\ldots,N-1$. The rational function left after subtraction has no poles and vanishes at infinity.
+
+Substitution gives $\E D=2$ from the linear term and $\E D^2=4N H_2/(N-1)$. For $m\ge3$ we obtain
+\[
+ \boxed{\frac{N-1}{2N\,m!}\E D^m
+    =\sum_{k=3}^m
+     \frac{(k-1)(k-2)}{m-2}\binom{2m-k-3}{m-3}\frac{H_k}{N^{m-k}}.}
+\]
+Indeed the binomial coefficient combination before simplification is
+\[
+  (m-1)\binom{2m-k-1}{m-1}
+            -2(2m-3)\binom{2m-k-3}{m-2}
+\]
+for $k<m$, and the last coefficient is $m-1$. In particular $H_1,H_2$ both drop out when $m\ge3$. The first two instances give the moments on page 1.
+
+For fixed $m\ge2$, the limit is
+\[
+                    \lim_{N\to\infty}\E D^m=2(m-1)m!\,\zeta(m).
+\]
+The odd exponents use the absolute distance. This observable is symmetric in the two particles for every $m$. For a signed separation, exchange symmetry removes the odd powers.
+
+\pg{8\quad A static structure factor}
+Let $\rho(k)=\sum_j e^{ikX_j}$ and define the equal-time structure factor with the self term included, normalized per particle,
+\[
+     S_N(k)=\frac1N\E|\rho(k)|^2
+            =1+\frac2N\Re B_N(iNk).
+\]
+The overall position drops out. This is the full static intensity. Subtracting the modulus squared of the internal mean would define a different observable.
+
+Put $y=N^2k^2$. Directly from Theorem~\ref{pair},
+\[
+ S_N(k)=N-\frac2N\sum_{j=1}^{N-1}
+   \left\{\frac{y\lambda_j}{\lambda_j^2+y}
+    +\frac{(N-2j)^2}{2}\frac{y(\lambda_j^2-y)}{(\lambda_j^2+y)^2}\right\}.
+\]
+Thus a single finite sum suffices at each wave number. For high precision at large $k$, the recurrence in \S15 avoids subtracting two large terms.
+
+\hd{Two checks on the normalization}
+At $k=0$ one gets $N$. For fixed $N$ at large $|k|$, write $b=Nk$ and expand the interval products of \S2. Only lengths one and two contribute to the real part at order $b^{-2}$. With $\lambda_0=\lambda_N=0$,
+\[
+ \begin{aligned}
+ \Re B_N(ib)
+    &=\frac{\sum_{j=1}^{N-1}\lambda_j^2-
+              \sum_{j=1}^{N-2}\lambda_j\lambda_{j+1}}{b^2}+O_N(b^{-4})\\
+    &=\frac1{2b^2}\sum_{j=0}^{N-1}(\lambda_{j+1}-\lambda_j)^2+O_N(b^{-4}).
+ \end{aligned}
+\]
+The first differences are $N-1-2j$. Summing their squares gives
+\[
+           S_N(k)=1+\frac{N^2-1}{3N^2k^2}+O_N(k^{-4}).
+\]
+The coefficient is for a static density observable. This computation does not determine a dynamical structure factor or the momentum distribution of individual particles.
+
+\pg{9\quad Fluctuations of the size of the soliton}
+Let $O_2=\sum X_j^2$. A one-body identity derived in Part III, \S17, is
+\[
+                 \E e^{zX_1}=\prod_{j=1}^{N-1}(1-z^2/j^2)^{-1},
+                         \qquad |\Re z|<1 .
+\]
+Indeed at rank $r$ the position is $\sum_{j\ge r}E_j/j-\sum_{j<r}E_j/(N-j)$ with the notation of \S2. Average its transform over ranks and multiply by the displayed denominator. The remaining convolution is $N^{-1}[u^{N-1}](1-u)^{-1+z}(1-u)^{-1-z}=1$.
+
+Thus $\E X_1^2=2H_2$ and $\E X_1^4=12(H_2^2+H_4)$. Since $\sum X_j=0$, expanding fourth powers gives
+\[
+     \sum_{i,j}(X_i-X_j)^4=2N\sum_j X_j^4+6O_2^2 .
+\]
+Taking expectations and using the fourth moment on page 1 yields
+\[
+           \boxed{\Var O_2=4N^2(5H_4-2H_2^2)+16NH_3.}
+\]
+The cancellation $5\zeta(4)=2\zeta(2)^2$ and the first omitted tails give
+\[
+     \Var O_2=\left(\frac{8\pi^2}{3}+16\zeta(3)\right)N
+                    -8\big(1-\zeta(2)\big)+O(1/N).
+\]
+Here $H_2=\zeta(2)-N^{-1}-(2N^2)^{-1}+O(N^{-3})$.
+
+\hd{Relation to earlier work}
+Castin, equations (34)--(39), gives exact finite sums for this variance and derives the leading large-$N$ constant, including $\zeta(3)$. The compact harmonic expression above is obtained here from distances. The program \file{pair.py} independently evaluates the sums in those equations for $2\le N\le38$ and checks exact equality. The appearance of $\zeta(3)$ in the gas alone is therefore established prior work.
+
+\pg{10\quad A two-row spin system}
+Use $N\ge5$ odd block spins and two active spins. Join the block positively and the active pair negatively. For the two rows of signs joining them take the columns
+\[
+       \binom{+}{-},\quad\binom{-}{+},\quad\binom{-}{-}
+       \quad\text{and }(N-3)/2\text{ copies of }\left(\binom{+}{+},\binom{-}{-}\right).
+\]
+Each row has sum $-1$. Compare this with the table obtained by replacing the first two columns by a constant plus column and a constant minus column. The row sums agree and the two-row product sum increases by four. The number of negative triangles increases by two, one per replaced column.
+
+For an edge $ij$ let $\sigma_{ij}$ be its sign. The dimensionless Hamiltonian is
+\[
+       H/J=-\sum_{i<j} w_{ij}\sigma_{ij} Z_iZ_j-g\sum_i X_i^{\rm P},
+        \qquad J>0,\quad g>0.
+\]
+The superscript denotes a Pauli operator, distinct from a particle position. The weights are $\eta$ on the cross edges and one on all others. Let $0<\eta<1$ for now.
+
+At $g=0$ every minimum has a uniform block. Aligning $u$ minority spins saves at least $2u(N-u-2\eta)>0$ since $u\le N/2$. If that block has orientation $\rho=\pm1$ and the two active spins have sum $M$, the energy apart from the block is
+\[
+                       (M^2-2)/2+\eta\rho M .
+\]
+It is minimized precisely at $M=0$. There are two active choices in each orientation. With active spins $+,-$, the field on successive block sites, divided by $\eta$, is the charge vector $(2,-2,0,\ldots,0)$. Interchanging active spins negates it. The table with constant columns has zero charges.
+
+The following calculation concerns the two lowest energies at fixed $N,\eta$ as $g\downarrow0$. The resulting coefficient is expanded in $\eta$ only after this first limit.
+
+\pg{11\quad Reading the tunnelling coefficient}
+Let $A_N=N/[2^{N-1}(N-1)!]$. For the first table of \S10, let $\gamma_N(\eta)$ be the coefficient of $Jg^N$ in the lowest gap.
+\begin{prop}\label{spinpair}
+For $0<\eta<1$,
+\[
+ \boxed{\frac{\gamma_N(\eta)}{2 A_N}
+      =\E\cosh\left(\frac{2\eta D}{N}\right)
+      =\frac{B_N(2\eta)+B_N(-2\eta)}{N(N-1)} .}
+\]
+For the table with constant columns the normalized answer is one.
+\end{prop}
+Project the spin matrix onto its four classical minima and eliminate the complement by a Schur complement at energy $e$ near the common energy $e_0$ in units of $J$. The eliminated resolvent is analytic for small $g$. A shortest sequence of $d$ flips with positive intermediate costs $d_j$ contributes $-g^d\prod_{j<d}d_j^{-1}$ at leading order, by expanding the resolvent at $e_0$.
+
+Within a sector the two ground configurations mix at order two with strictly negative off-diagonal coefficient. Their diagonal terms agree by simultaneous exchange of the rows and of the first two columns. For constant columns exchange the rows alone. Thus the lowest within-sector mode is uniform and separated from the other mode at order $g^2$. Global spin reversal exchanges the sectors.
+
+Changing sectors requires at least $N$ flips. With exactly $N$ the active spins are fixed and all block spins flip once. For a permutation $\pi$ of the sites the intermediate cost starting from $\rho=+1$ is $2(\lambda_j+\eta S_j)$ with $S_j=\sum_{t\le j} b_{\pi(t)}$ and $b=(2,-2,0,\ldots)$. At zero charge the sum of path weights is $N!/\prod_{j<N}(2\lambda_j)=A_N$. Projection onto the two uniform modes leaves the common path sum unchanged. The gap is twice its magnitude. The energy derivative of the effective correction is $O(g^2)$ and higher-mode mixing is $O(g^{2N-2})$, leaving the leading term intact. Finally the rank spacings of \S2 integrate the factors $\lambda_j/(\lambda_j+\eta S_j)$. Exchange of the two labels gives the stated hyperbolic cosine. \hfill$\square$
+
+\pg{12\quad Changing the strength or the number of rows}
+At exactly $\eta=1$, additional minima with $M=-2\rho$ are present. Within each sector the order-$g$ matrix is minus the adjacency of a three-vertex path. The normalized lowest mode places half its probability on the two balanced configurations. Only those can cross in $N$ flips. Thus
+\[
+      \frac{\gamma_N(1)}{A_N}=
+               \lim_{\eta\uparrow1}\frac{\gamma_N(\eta)}{2A_N}.
+\]
+The change of normalization reflects a change in the ground space. It would be incorrect to extrapolate the unnormalized coefficient across this degeneracy.
+
+\hd{Four or more rows}
+Use $h=2a$ active spins, mutually negative, $N>2h$ odd. Take one copy of each column $v\in\{\pm1\}^h$ with $\prod v_i=+1$ for the first table and product $-1$ for the second. Pad both with one all-minus column and as many constant opposite pairs as needed. This requires $N\ge 2^{h-1}+1$. Fix $s\in\{\pm1\}^h$ with $\sum s_i=0$ and put $b_j=s\cdot v_j$.
+
+For $0<\eta<1$ the balanced layer minimizes $(M^2-h)/2+\eta\rho M$. At order two, exchange of an up spin with a down spin has a strictly negative matrix element, and such exchanges connect the layer. Permuting the rows induces a permutation of columns, so the unique positive lowest mode is uniform. Indeed the negative of the second-order operator plus a large scalar is nonnegative and irreducible. The two sectors have the same mode under spin reversal. The argument of \S11 now gives
+\[
+   \frac{\gamma_N(\eta)}{2A_N}
+          =\E\exp\left(-\frac{\eta}{N}\sum_j b_j X_j\right).
+\]
+The charge histogram is independent of the balanced choice $s$. The same formula for the normalized analytic continuation at one holds with $\gamma_N(1)/A_N$ by Part III, \S9. In particular $\eta$-derivatives in this note refer to the continuation of the interior formula to zero.
+
+\pg{13\quad All harmonic sums from two block sizes}
+For the nonconstant two-row table of \S10 let $F_N(\eta)=\gamma_N(\eta)/(2A_N)$ on the open interval, with its analytic continuation to zero. Define for even $m\ge2$
+\[
+    U_m(N)=\frac{N-1}{2N}\left(\frac N2\right)^m[\eta^m]F_N(\eta)
+           =\frac{N-1}{2N\,m!}\E D^m.
+\]
+The degree-two response gives $H_2(N)=U_2(N)$, now showing the size argument explicitly. By \S7
+\[
+              U_4(N)=3H_4(N)+\frac2N H_3(N).
+\]
+For $I_j=N^{-j}+(N+1)^{-j}$ define
+\[
+             V_4=U_4(N+2)-3 I_4-\frac2{N+2}I_3.
+\]
+Then
+\[
+            \boxed{H_3(N)=\frac{N(N+2)}4\big(U_4(N)-V_4\big).}
+\]
+No odd derivative occurs. The fourth-order response at the two sizes combines an even sum with an odd one using different coefficients.
+
+\begin{theorem}\label{inverse}
+For every $a\ge1$, the even responses through degree $2a$ at $N$ and $N+2$ determine all $H_j(N)$ for $2\le j\le 2a$ by triangular linear operations.
+\end{theorem}
+At stage $m=4,6,\ldots,2a$ subtract the already determined contributions in \S7 and the known increments $I_j$ at size $N+2$. The remaining two rows on $(H_{m-1},H_m)$ are
+\[
+          \left(\frac{(m-2)(m-3)}{K},\ m-1\right),
+                    \quad K=N,N+2.
+\]
+Their determinant is $2(m-1)(m-2)(m-3)/(N(N+2))>0$. This proves the claim. \hfill$\square$
+
+The determinant also quantifies loss of precision at large sizes. This algebraic recovery from exact coefficients makes no claim of efficient experimental access.
+
+\pg{14\quad Recovering the third sum at a single size}
+There is also an extraction at fixed $N\ge9$ odd. Use $F_N$ of \S13 and the analogous two functions $F_N^+,F_N^-$ for the four-row tables of \S12. Write $W=\sum b_i X_i$ and $P_j=\sum b_i^j$. Exchangeability of the coordinates implies for $P_1=0$
+\[
+        \E W^4=c_{4,N} P_4+d_{22,N}P_2^2 .
+\]
+Indeed the homogeneous symmetric polynomials of degree four are spanned by products of power sums indexed by partitions of four, and terms containing $P_1$ vanish. For the four-row tables the nonzero charges are $(4,-4)$ and four copies of $(2,-2)$, respectively. Thus $P_2=32$ in both and $\Delta P_4=384$. Consequently
+\[
+           c_{4,N}=\frac{N^4}{16}[\eta^4](F_N^+-F_N^-).
+\]
+For $b=(1,-1,0,\ldots)$ and $b=e_1-\ind/N$, evaluate the same symmetric polynomial. This gives
+\[
+ \begin{aligned}
+ 2c_{4,N}+4d_{22,N}&=\E D^4,\\
+ \frac{(N-1)(N^2-3N+3)}{N^3}c_{4,N}
+     +\frac{(N-1)^2}{N^2}d_{22,N}&=\E X_1^4 .
+ \end{aligned}
+\]
+Substitution from §§7 and 9, with $x=1/N$, gives the exact identity
+\[
+   \boxed{\frac{c_{4,N}}{24}=
+        \frac{H_2^2+H_4-(1-x)(3H_4+2xH_3)}
+                         {(1-x)(1-2x)(1-3x)}.}
+\]
+Thus the two-row quantities $U_2,U_4$ together with the four-row difference give $H_4$ directly from the box, then $H_3=N(U_4-3H_4)/2$. These are the same four-row tables whose first differing negative cycle count is $\Delta b_6=48$. The companion note \file{correction.pdf} treats their unweighted gap at large $N$.
+
+\pg{15\quad Small inputs and independent checks}
+For $N=5$ the fourth-degree responses in \S13 are
+\[
+             U_4(5)=\frac{25625}{6912},\qquad
+             U_4(7)=\frac{15480521}{4320000}.
+\]
+Subtracting the known two endpoint increments in $V_4$ gives $H_3(5)=2035/1728$, the sum of the first four inverse cubes. The larger test $N=9$ gives $H_3(9)=78708473/65856000$, also obtained from the two four-row inputs at the same size.
+
+\hd{The static factor as a function of wave number}
+\begin{center}
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{rrrrrr}
+\toprule
+$N$ & $k=0$ & $k=1$ & $k=2$ & $k=4$ & $k=8$\\
+\midrule
+3&3&1.331361&1.080000&1.018992&1.004661\\
+9&9&1.871298&1.110838&1.021909&1.005221\\
+33&33&3.688600&1.133793&1.022286&1.005287\\
+129&129&10.804666&1.189342&1.022316&1.005292\\
+\bottomrule
+\end{tabular}
+\end{center}
+The tests evaluate both the real formula and the original complex path products with rational arithmetic. Set $v_0=0$ and form
+\[
+         v_j=(1+v_{j-1})\,\lambda_j/(\lambda_j-z).
+\]
+This sums all intervals ending at cut $j$, so $B_N(z)=\sum_{j<N}v_j$. This recurrence already costs $O(N)$ arithmetic operations. The benefit of the pole sum is the explicit dependence on $z$ and the harmonic reduction of its moments.
+
+\hd{What the tests check}
+The script \file{pair.py} compares all distance moments through degree ten for $N=2,\ldots,38$. It checks the deformed equation directly for three rational values of $b$ through $N=24$. Independently \file{invert.py} starts from the shortest spin paths of Part III, with exact formal series and rational coefficients. It recovers degrees 2 through 14 at consecutive odd sizes starting at $5,7$ and ending at $31,33$. The fixed-size comparison uses odd $N=9,\ldots,31$.
+
+\pg{16\quad Sources, limits and reproduction}
+\hd{Physical inputs and prior results}
+\reference{https://doi.org/10.1063/1.1704156}{J. B. McGuire, Study of Exactly Soluble One-Dimensional N-Body Problems, J. Math. Phys. 5 (1964), 622--636.}
+\reference{https://arxiv.org/pdf/0807.2194\#page=2}{Y. Castin, Internal structure of a quantum soliton and classical excitations due to trap opening. Sections 1 and 2 and the appendices give the ordered-coordinate construction, density transforms and the size variance.}
+\reference{https://arxiv.org/pdf/0807.2194\#page=4}{Castin, equations (27)--(38). Static structure factor conventions, the double sum for the pair transform, and the exact finite sums for the variance.}
+\reference{https://arxiv.org/pdf/0807.2194\#page=5}{Castin, equations (39)--(46). The broad-potential coefficient containing $\zeta(3)$ and the leading connected density correlation.}
+
+In our normalization the per-particle intensity includes one for self scattering. A free centre of mass does not affect distances or the intensity. In §9 the variance is in the relative coordinates. The result uses the attractive bound state on a line. It does not replace the correlations of a gas at nonzero temperature or in a finite box.
+
+\hd{Connection to the signed graph work}
+Part III, \file{soliton.pdf}, proves the general correspondence for the unweighted spin system and the negative cycle formula. Here §§10--14 use a continuously variable cross coupling and distinguish its two endpoint normalizations. The coefficient $[\eta^m]$ is in the strength of these bonds. The separate order $g^N$ counts flips in the weak transverse field.
+
+Run \file{python -B pair.py} and \file{python -B invert.py} here using Python 3.10 or newer with assertions enabled. The programs use the standard library and sibling scripts. The text builds with two XeLaTeX passes, shell escape disabled.
+
+\smh{Attribution.}Yuta Shibahara suggested the orthogonality and basis approach, the physical interpretation of signed-graph perturbation theory, and the questions about odd zeta values and finite particle corrections. AI contributed to the derivations, proofs, tests and writing. These are research notes without peer review or a claim of priority.
+\end{document}

@@ -1,0 +1,4 @@
+Orthogonal family, all 511 arithmetic bounds; orbit check through 72 columns; direct counts through 224
+Local counts and partial sums checked for p=2,3,5,7,11,13
+Endpoint interval tests, unique entries 406
+PASS

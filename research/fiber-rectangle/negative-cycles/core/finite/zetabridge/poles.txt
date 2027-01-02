@@ -1,0 +1,8 @@
+offset 0 e 29 order -3 at x^2 + 5*x + 5 support and J verified
+offset 0 e 37 order -3 at x^2 + 5*x + 5 support and J verified
+offset 0 e 38 order -3 at x^2 + 5*x + 5 support and J verified
+offset 0 e 39 order -3 at x^2 + 5*x + 5 support and J verified
+offset 0 e 43 order -3 at x^2 + 5*x + 5 support and J verified
+offset -1 e 4 order -3 at x + 1 support and J verified
+offset -1 e 5 order -3 at x + 1 support and J verified
+offset -1 e 6 order -3 at x + 1 support and J verified

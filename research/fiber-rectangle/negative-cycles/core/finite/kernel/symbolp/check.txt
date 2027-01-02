@@ -1,0 +1,5 @@
+p = 7 all r, alpha OK. For alpha = 0, r in {1,2,5}, delta1 = 0 -> (r,delta2): [(1, 0)]
+p = 11 all r, alpha OK. For alpha = 0, r in {1,2,5}, delta1 = 0 -> (r,delta2): []
+p = 13 all r, alpha OK. For alpha = 0, r in {1,2,5}, delta1 = 0 -> (r,delta2): [(5, 0)]
+p = 17 all r, alpha OK. For alpha = 0, r in {1,2,5}, delta1 = 0 -> (r,delta2): []
+p = 19 all r, alpha OK. For alpha = 0, r in {1,2,5}, delta1 = 0 -> (r,delta2): []

@@ -1,0 +1,6 @@
+den (z - 3)**3*(z - 2)**5*(z + 1)*(z**2 - 2*z - 2)**2
+r 1 first -2*z**3/(3*(z + 2)**2*(z**2 - 2*z - 2)) next z/(z**2 - 2*z - 2) anti-invariant OK
+r 0 first -3*z*(z - 2)*(z - 1)*(z + 2)/((z - 3)**2*(z + 1)**2*(z**2 - 2*z - 2)) next -3*z/(z**2 - 2*z - 2) anti-invariant OK
+r -1 first z*(z + 1)/(3*(z - 1)**3) next 0 anti-invariant OK
+structural stabilization OK
+p = 11 first winding OK

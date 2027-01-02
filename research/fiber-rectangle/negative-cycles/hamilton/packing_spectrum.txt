@@ -1,0 +1,27 @@
+K 2 orbits 2 rank single swaps mod 1009 2 full rank with cycle weights base 2
+K 3 orbits 3 rank single swaps mod 1009 3 full rank with cycle weights base 2
+K 4 single-swap roots [-6, -1, 2, 5, 12]
+K 4 orbits 5 rank single swaps mod 1009 5 full rank with cycle weights base 2
+K 4 circle counts in type order [(), (2,), (2, 2), (3,), (4,)] [1, 110, 88, 824, 1264]
+K 4 all disjoint projectors verified on three signings
+K 5 single-swap roots [-10, -4, 0, 3, 6, 11, 20]
+K 5 orbits 7 rank single swaps mod 1009 7 full rank with cycle weights base 2
+K 6 single-swap roots [-15, -8, -3, 0, 4, 9, 12, 19, 30]
+K 6 orbits 11 rank single swaps mod 1009 9 full rank with cycle weights base 2
+B 2 orbits 2 rank single swaps mod 1009 2 full rank with cycle weights base 2
+B 3 orbits 3 rank single swaps mod 1009 3 full rank with cycle weights base 2
+B 4 single-swap roots [-6, -2, 0, 2, 6]
+B 4 orbits 5 rank single swaps mod 1009 5 full rank with cycle weights base 2
+B 4 circle counts in type order [(), (2,), (2, 2), (3,), (4,)] [1, 17, 4, 52, 36]
+B 4 all disjoint projectors verified on three signings
+B 5 single-swap roots [-10, -5, -2, 0, 2, 5, 10]
+B 5 orbits 7 rank single swaps mod 1009 7 full rank with cycle weights base 2
+B 5 circle counts in type order [(), (2,), (2, 2), (3,), (3, 2), (4,), (5,)] [1, 48, 96, 304, 144, 896, 704]
+B 5 all disjoint projectors verified on three signings
+B 6 single-swap roots [-15, -9, -5, -3, 0, 3, 5, 9, 15]
+B 6 orbits 11 rank single swaps mod 1009 9 full rank with cycle weights base 2
+signed characteristic polynomials from all lengths 33 OK
+prism active matchings, tours, components, bipartite, rank, all minus (3, 3, 1, False, 2, False)
+K6 active matchings, tours, components, bipartite, rank, all minus (15, 60, 1, False, 9, False)
+K3,3 active matchings, tours, components, bipartite, rank, all minus (6, 6, 2, False, 4, False)
+K4,4 active matchings, tours, components, bipartite, rank, all minus (24, 72, 1, True, 9, False)

@@ -1,0 +1,593 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,tikz,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Hamilton cycle signs and the Ising chain}
+\newcommand{\longtitle}{Hamilton cycle signs and the Ising chain}
+\hypersetup{pdftitle={Hamilton cycle signs and the Ising chain},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Qq}{\mathcal Q}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\Dlt}{\Delta}
+\newcommand{\cosec}{\operatorname{csc}}
+\newcommand{\energy}{\mathcal E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ci}{\chi_4}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+\intro{How often do all Hamilton cycles have the same sign? For two explicit families of graphs, an integral of the log probability gives a difference of ground energies of periodic Ising chains. The transform is invertible. An exact value at the critical point alone determines all the block lengths.}
+
+\hd{1. What is counted and what is measured}
+
+A \emph{tour} is an undirected Hamilton cycle, counted once. Give each edge an independent negative sign with probability $p$, and otherwise a positive sign. The sign of a tour is the product on its edges. Write $R(p)$ for the probability that all tours have the same sign. This is the exceptional event in a probabilistic reading of Zaslavsky's Conjecture 6.1.
+
+Our graphs are built from cyclic blocks of lengths $\Pp=(\ell_1,\ldots,\ell_b)$ with sum $T$. We compare two lists $\Pp,\Qq$ of the same total in the same family, and use first minus second throughout. The order of the list is immaterial to the observations here. Put
+\[
+  F_\Pp(t)=\prod_{\ell\in\Pp}(1+t^\ell),\qquad
+  t=t(p)=\frac{1-(1-2p)^4}{1+(1-2p)^4},\qquad 0\le p\le\tfrac12.
+\]
+Write $\energy_\Pp(g)$ for the sum of ground energies of the chains
+\[
+     \sum_{j=1}^\ell (I-Z_jZ_{j+1})-g\sum_{j=1}^\ell X_j,
+       \qquad Z_{\ell+1}=Z_1 .
+\]
+Sections 2--4 derive both the probability and these chains from edge checks.
+
+\begin{theorem}\label{bridge}
+Let $g>0$. For $u\ge0$ let $t_g(u)\in(0,1]$ solve $g(t+t^{-1})=1+g^2+u^2$. Then
+\[
+ \boxed{\displaystyle
+ \Delta\energy(g)=-\frac2\pi\int_0^\infty
+       \log\frac{R_\Pp(p(t_g(u)))}{R_\Qq(p(t_g(u)))}\,\dd u.}
+\]
+Here $p(t)$ is the inverse on $[0,1/2]$. The energy difference for $0<g<1$ determines the entire probability ratio.
+\end{theorem}
+
+Sections 8--14 give orders of perturbation, a sharp separation under balancing and graphs with crossings. Sections 15--18 show how a single exact observation can suffice, and why its precision matters. These conclusions concern the specified families, and do not classify arbitrary graphs.
+
+\pg{2. Tour choices on two tracks}{graphs}
+
+We recall the construction of Sections 5--6 of \file{fixed.pdf}. In each stage put two tracks. In the first family each track is a path of two edges, with entry and exit at its ends. Between consecutive stages of a cyclic block add all four edges from the two exits to the next two entries. We call this set of four edges a gap.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.79cm,dot/.style={circle,fill=ink,inner sep=2.15pt},font=\sffamily\small]
+\foreach \x/\lab in {0/Straight,6.55/Crossed}{
+ \begin{scope}[shift={(\x,0)}]
+  \foreach \y in {0,1.6}{
+   \draw[thick,ink] (0,\y)--(1.55,\y) (3.35,\y)--(4.9,\y);
+   \foreach \u in {0,.775,1.55,3.35,4.125,4.9}{\node[dot] at (\u,\y){};}
+   \foreach \v in {0,1.6}{\draw[dimc,dashed] (1.55,\y)--(3.35,\v);}
+  }
+  \node[font=\sffamily\bfseries,ink] at (2.45,2.2) {\lab};
+  \node[below,dimc] at (.78,-.18){stage $j$};
+  \node[below,dimc] at (4.12,-.18){stage $j+1$};
+ \end{scope}
+}
+\draw[line width=1.5pt,jade] (1.55,0)--(3.35,0) (1.55,1.6)--(3.35,1.6);
+\draw[line width=1.5pt,jade] (8.10,0)--(9.90,1.6) (8.10,1.6)--(9.90,0);
+\end{tikzpicture}
+
+{\small Changing a matching toggles all four edge indicators. The crossing is not a vertex.}
+\end{center}
+The interior vertex of each track forces both track edges. A tour therefore selects one of the two matchings of each gap. The number of crossed matchings must be odd, since a circuit of the block must interchange the two rows. This also suffices. Entry and exit are distinct, even for a one-stage block.
+
+For the cubic bipartite family, insert $K_{3,3}$ with one edge deleted in place of the interior of a track. Connect the ends of that missing edge to the entry and exit. Both links must be used. Each track has four possible spanning paths, and choices on distinct tracks are independent. Their three differences from a fixed path are linearly independent over $\F$. In lexicographic edge order inside the gadget the four binary masks are $185,213,122,206$, with the first edge the least significant bit.
+
+To join $b>1$ blocks choose one forced entry link $x_i y_i$ in each. Replace it by $x_i y_{i+1}$ with cyclic indices. Every block has just two external edges. A tour uses both and traverses a spanning path inside, giving the original block tour on restoring the cut link. All choices assemble conversely.
+
+\begin{center}
+\begin{tabular}{lrrcc}
+\toprule
+Family & vertices & edges & tours & dimension of differences\\
+\midrule
+Two-edge tracks & $6T$ & $8T$ & $2^{T-b}$ & $T-b$\\
+Cubic bipartite & $16T$ & $24T$ & $2^{5T-b}$ & $7T-b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The gap differences in each block are all even words, each bit repeated four times. The cubic family has $2T$ additional disjoint spaces of dimension three. This gives the last column.
+
+\pg{3. Orthogonality and the probability of agreement}{probability}
+
+On a fixed graph identify edge sets with binary words. The edge sign assignment is $x$, with negative edges indicated by ones. For a fixed tour $C$ let $W$ be the binary span of $C+T'$ over all tours $T'$. The character delta is
+\[
+ \ind_{\{x\in W^\perp\}}=\frac1{|W|}\sum_{w\in W}(-1)^{x\cdot w}.
+\]
+A character nontrivial on $W$ cancels by translation by any word on which it is negative. Thus agreement of the tour signs has probability
+\[
+          R(p)=\frac1{|W|}\sum_{w\in W}(1-2p)^{|w|}.
+\]
+In particular the probability for fair signs is $2^{-\dim W}$.
+
+\smh{For the two families.} Put $s=1-2p$, $A=(1+s^4)/2$, $B=(1-s^4)/2$. These are the probabilities of even and odd parity on a gap. Since the gap differences form the even words, agreement requires the same parity on every gap of a block. This is sufficient on the gaps. In the cubic case each track also requires agreement on its four paths. The eight words of its difference space have weights $0,4,4,4,4,4,6,6$, as follows by taking the sums of mask differences in Section 2. Hence
+\[
+ R_\Pp(p)=J_T(p) A^T F_\Pp(B/A),\qquad
+ J_T=\begin{cases}
+ 1 &\text{for two-edge tracks},\\
+ ((1+5s^4+2s^6)/8)^{2T} &\text{for cubic bipartite graphs}.
+ \end{cases}
+\]
+For fixed $T$ and family, the log ratio is therefore
+\[
+        D(t)=\log F_\Pp(t)-\log F_\Qq(t),\qquad
+        p(t)=\tfrac12\left(1-\big((1-t)/(1+t)\big)^{1/4}\right).
+\]
+
+\smh{A first test.} Let $\Pp=(3,5)$ and $\Qq=(4,4)$. The graphs with two-edge tracks each have 48 vertices, 64 edges and 64 tours. At $p=1/2$ the whole joint law of tour signs agrees after relabelling the tours, as the gap choices give an affine space and a forced edge randomizes the reference sign. Both agreement probabilities are $1/64$. At $p=1/4$ their difference is
+\[
+       \frac{(17^3+15^3)(17^5+15^5)-(17^4+15^4)^2}{32^8}
+             =\frac{16581375}{274877906944}.
+\]
+The bias reveals information invisible under fair signs.
+
+\pg{4. A Hamiltonian on the original edges}{operator}
+
+Place a qubit on each edge. On a signing $\ket{x}$ let $Z_e$ multiply by $(-1)^{x_e}$, and $X_e$ flip bit $e$. For a set $S$ write $Z_S=\prod_{e\in S}Z_e$. Denote gap $j$ by $B_j$ within a block. Use the operator
+\[
+ K(\lambda)=\sum_{\rm blocks}\sum_j (I-Z_{B_j}Z_{B_{j+1}})
+           +K_{\rm tr}-\lambda\sum_{e}X_e ,\qquad \lambda\ge0.
+\]
+The indices are cyclic. In the first family $K_{\rm tr}=0$. In the second choose a reference internal path $P_0$ in each track. Add $I-Z_{P+P_0}$ for the other three internal paths $P$ of each track. The diagonal part vanishes exactly for agreement of the tour signs. Each term acts on at most eight edge qubits. This bound is on the number touched by a term, without assuming an embedding of the graph in physical space.
+
+\begin{prop}\label{edge}
+At equal $T$ in the same family, the difference of the lowest eigenvalues of $K(\lambda)$ equals $\Delta\energy(4\lambda)$.
+\end{prop}
+\begin{proof}
+All track and forced-edge terms act on disjoint sets from the gaps. They have identical total ground energy for equal $T$ within a family. For $\lambda>0$ the operator on gap bits has a unique strictly positive ground vector. Indeed a large scalar times the identity minus this operator is an irreducible nonnegative matrix, by the single-edge flips.
+
+Flipping any even set within a gap commutes with the operator and preserves positivity. The ground vector is therefore invariant under these translations. In each gap take the two normalized uniform vectors over the eight strings of each parity. On these vectors $Z_{B_j}$ acts as $Z_j$ and each of the four $X_e$ acts as the same $X_j$. The reduced operator is exactly the chain on page 1 with $g=4\lambda$. It contains the true ground vector. Continuity covers $\lambda=0$.
+\end{proof}
+
+For one site the diagonal term is zero. For two sites the same bond occurs twice. Both conventions follow from the cyclic sum. In particular, for lengths at least three the reduced problem uses only single-site terms and nearest-neighbor couplings on ordinary rings. Changing the choice of checks can change energies. All conclusions below refer to this choice.
+
+\pg{5. The finite chain with its parity fixed}{spectrum}
+
+For a single ring the ground energy is
+\[
+ E_\ell(g)=\ell-\sum_{j=0}^{\ell-1}\sqrt{1+g^2-2g\cos\theta_j},
+ \qquad \theta_j=(2j+1)\pi/\ell,\qquad g\ge0 .
+\]
+This is the usual transverse-field Ising spectrum in the positive parity sector. See Damski and Rams, Sections III--IV, for both odd and even orders. Here is a derivation to specify parity and normalizations.
+
+For $g>0$ positivity gives a unique ground state fixed by $P=\prod_j X_j$. With the usual Pauli matrices put
+\[
+     a_j=\left(\prod_{k<j}X_k\right) Z_j,\qquad
+     b_j=\left(\prod_{k<j}X_k\right) Y_j .
+\]
+These $2\ell$ Hermitian operators square to $I$ and anticommute in distinct positions. Direct multiplication gives $\ii a_j b_j=X_j$, $\ii b_j a_{j+1}=Z_jZ_{j+1}$ inside the ring, and $\ii b_\ell a_1=-P Z_\ell Z_1$. On the positive sector the chain is therefore
+\[
+           \ell I-\ii a^{\mathsf T}(gI-S)b,
+  \qquad S e_j=e_{j+1}\ (j<\ell),\quad S e_\ell=-e_1 .
+\]
+This signed cyclic shift has eigenvalues $\ee^{\ii\theta_j}$. The singular values of $gI-S$ are the displayed square roots. They are all positive since $\det(gI-S)=g^\ell+1$.
+
+Apply a real singular value decomposition, rotating the $a$ and $b$ lists separately. Each transformed list obeys the same relations. The products $\ii a'_j b'_j$ are commuting involutions and their product is $P$, since the product of the determinants of the two rotations is positive. This determinant rule follows by antisymmetrizing the product of each list. The simultaneous $+1$ eigenspace is nonempty. Its projection is $2^{-\ell}\prod_j(I+\ii a'_j b'_j)$ and has trace one, since every nonconstant monomial in the expansion changes sign under conjugation by one of its factors from the two lists. This space lies in the required sector and attains the displayed minimum.
+
+At $g=0$ take the limit from the right. In particular $E_1(g)=-g$ and $E_2(g)=2-2\sqrt{1+g^2}$, in agreement with the short-ring conventions.
+
+\pg{6. A determinant gives the complete integral}{integral}
+
+For $a>0$ one has
+\[
+         \pi a=\int_0^\infty\log(1+a^2/u^2)\,\dd u.
+\]
+Integrating by parts gives $2a^2\int_0^\infty (u^2+a^2)^{-1}\dd u$, proving the formula. It applies to each positive singular value of Section 5. At fixed $u>0$ and $g>0$ define $t=t_g(u)$ by
+\[
+ t+t^{-1}=g+g^{-1}+u^2/g,\qquad
+ t=\frac{1}{v+\sqrt{v^2-1}},\qquad v=\frac{1+g^2+u^2}{2g}.
+\]
+The antiperiodic roots satisfy $\prod_j(1-t\ee^{\ii\theta_j})=1+t^\ell$. Therefore
+\begin{align*}
+ \prod_{j=0}^{\ell-1}(u^2+1+g^2-2g\cos\theta_j)
+   &= (g/t)^\ell\prod_j(1-t\ee^{\ii\theta_j})(1-t\ee^{-\ii\theta_j})\\
+   &= (g/t)^\ell(1+t^\ell)^2 .
+\end{align*}
+The same factor $1+t^\ell$ arose in the probability because the parity had to be constant around a block. In a product over rings the factors $(g/t)^T$ and $u^{-2T}$ cancel between the two lists. The constant energies cancel as well. Thus
+\[
+                \boxed{\quad\Delta\energy(g)=-\frac2\pi
+                  \int_0^\infty D(t_g(u))\,\dd u.\quad}
+\]
+Together with Section 3 this proves the first assertion of Theorem \ref{bridge}. The integrand is bounded at the origin and $O_g(u^{-2})$ at infinity. The value of $t_g(u)$ decreases strictly from $\min(g,g^{-1})$ to zero.
+
+\smh{Consequences.} The sum on page 5 directly gives
+\[
+                 \Delta\energy(g)=g\Delta\energy(1/g).
+\]
+If $D\ge0$ on $(0,1)$ and is not identically zero, the energy difference is strictly negative at every $g>0$. Indeed $D$ is real analytic there, so cannot vanish on the whole interval of integration. The next section recovers $D$ without requiring its sign to be constant.
+
+\pg{7. Inverting the integral and taking the first coefficient}{inverse}
+
+Let $y=g+g^{-1}>2$ with $0<g<1$, and write $t(x)=(x-\sqrt{x^2-4})/2$ for the smaller solution of $t+t^{-1}=x$. Define $f(x)=D(t(x))$. Substituting $u^2=g(x-y)$ gives a right-sided Abel integral
+\[
+ A(y):=-\frac{\pi\,\Delta\energy(g)}{\sqrt g}
+       =\int_y^\infty\frac{f(x)}{\sqrt{x-y}}\,\dd x.
+\]
+The letter $A(y)$ in this section denotes the integral, separate from the even parity probability. For $y>2$ the inverse is
+\[
+               \boxed{\displaystyle f(y)=-\frac1\pi
+                \int_y^\infty\frac{A'(s)}{\sqrt{s-y}}\,\dd s.}
+\]
+Indeed $f(x)=O(x^{-1})$ and $f'(x)=O(x^{-2})$ at infinity. Differentiate with $x-y$ fixed, then integrate again. Interchange the integrals using absolute convergence, since
+$\int_y^x ((x-s)(s-y))^{-1/2}\dd s=\pi$ by the sine substitution. This yields $\pi\int_y^\infty f'(x)\dd x=-\pi f(y)$. Taking the derivative first covers the case where a length one is present. This proves the inverse in Theorem \ref{bridge}.
+
+\smh{The first mismatch.} Let $r$ be the least length with different multiplicities, and $a$ the multiplicity in $\Pp$ minus that in $\Qq$ at $r$. In particular $a\ne0$. Then $D(t)=a t^r+O(t^{r+1})$ as $t\to0$. Uniformly in $u\ge0$, as $g\downarrow0$ we have
+\[
+ t_g(u)=\frac{g}{1+u^2}(1+O(g^2)).
+\]
+This follows from $t_g=g/(1+u^2+g^2-gt_g)$ and $t_g\le g$. Hence
+\[
+   \Delta\energy(g)=-a\frac{\binom{2r-2}{r-1}}{4^{r-1}}g^r+O(g^{r+1}).
+\]
+The integral of $(1+u^2)^{-r}$ is $\frac{\pi}2\binom{2r-2}{r-1}/4^{r-1}$, by $u=\tan v$ and integration by parts. The finite sum of square roots is analytic near zero on the branch from positive $g$.
+
+\pg{8. A rectangle and two different perturbations}{rectangle}
+
+Take positive integers $r,h,k$ and compare
+\[
+             \Pp=(r,r+h+k),\qquad \Qq=(r+h,r+k).
+\]
+The common total is $2r+h+k$. Each pair has identical joint laws of all tour signs for fair independent edge signs after relabelling tours, as in \file{fixed.pdf}. To see this also in the cubic case, use the same ordering of the $2T$ track factors, and identify the two affine spaces of matching choices of dimension $T-2$. The sign of a reference tour is independently fair by a forced edge. The evaluations on a basis of differences are independent fair bits.
+
+\begin{theorem}\label{rect}
+In either family $R_\Pp(p)>R_\Qq(p)$ for $0<p<1/2$, while $\energy_\Pp(g)<\energy_\Qq(g)$ for every $g>0$. For the edge Hamiltonian in Section 4 the first energy difference is
+\[
+        -4\binom{2r-2}{r-1}\lambda^r .
+\]
+\end{theorem}
+\begin{proof}
+Subtract the products in Section 1 and obtain
+\[
+       F_\Pp(t)-F_\Qq(t)=t^r(1-t^h)(1-t^k).
+\]
+This is positive for $0<t<1$. Use Sections 3, 6 and 7 with $a=1$ and $g=4\lambda$.
+\end{proof}
+
+\smh{Why the coefficient depends on the operator.} Let $C_j$ count agreeing signings with $j$ negative edges. Since $t(p)=4p+O(p^2)$ and $R(p)=\sum C_jp^j(1-p)^{m-j}$, the first difference in these counts is $\Delta C_r=4^r$. For the rank-one projector model $I-\ket{\psi_W}\bra{\psi_W}+\lambda\sum_e Z_e$ with uniform state on $W$, Section 3 of \file{fixed.pdf} gives $\Delta e_r=(-1)^{r+1}r!4^r$. Both orders are $r$. The excitation costs and the signs of the perturbations are different.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Lengths & $\Delta C_r$ & projection model & edge checks of Section 4\\
+\midrule
+$(2,4)$ versus $(3,3)$ & 16 & $-32$ & $-8$\\
+$(3,5)$ versus $(4,4)$ & 64 & 384 & $-24$\\
+$(6,8)$ versus $(7,7)$ & 4096 & $-2949120$ & $-1008$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\pg{9. A sharp minimum for transfers toward equal lengths}{balance}
+
+Fix a total $T\ge4$. A balancing step replaces two entries $x,y$ with $x+1,y-1$, where $1\le x\le y-2$. Call two lists comparable here if, up to permutation, one can be obtained from the other by a nonempty sequence of these steps. The number of entries is unchanged within each comparison.
+
+\begin{theorem}\label{bal}
+Put $r=\lfloor(T-2)/2\rfloor$. Among all comparable pairs of total $T$, the smallest positive log probability ratio, for any fixed $0<p<1/2$, is
+\[
+       d_r(t)=\log\left(1+
+                 \frac{t^r(1-t)^2}{(1+t^{r+1})^2}\right),
+          \qquad t=t(p).
+\]
+With the more uneven list first, the least magnitude of the energy difference, for any $g>0$, is
+\[
+                 \frac2\pi\int_0^\infty d_r(t_g(u))\,\dd u .
+\]
+The same pair attains both minima simultaneously for all parameters.
+\end{theorem}
+\begin{proof}
+For $L_j(t)=\log(1+t^j)$, a step has log ratio
+\[
+   L_x+L_y-L_{x+1}-L_{y-1}
+      =\sum_{j=x}^{y-2}(L_j-2L_{j+1}+L_{j+2})
+      =\sum_{j=x}^{y-2}d_j(t).
+\]
+Each $d_j$ is positive and strictly decreasing in $j$ for $0<t<1$. Indeed $z/(1+tz)^2$ is increasing for $0<z<1$, and $z=t^j$ decreases. Since $2x+2\le T$, we have $x\le r$. Just the first summand gives the desired bound. Consecutive steps add in the log ratio. Integrate this pointwise inequality by Section 6.
+
+Use $(r,r+2)$ versus $(r+1,r+1)$. If $T$ is odd, append a single length one to both lists. This realizes the bounds.
+\end{proof}
+
+For a fixed bias the minimum is asymptotic to $(1-t)^2t^r$. It decays exponentially. The energy comparison has a different behavior when the transverse field reaches the critical value.
+
+\pg{10. Exponential decay and the critical power}{rates}
+
+Keep $h,k\ge1$ fixed in the rectangle of Section 8 and send $r$ to infinity. For $0<g<1$,
+\[
+ \boxed{\displaystyle
+  \Delta\energy(g)\ \sim\
+     -\frac{\sqrt{1-g^2}}{\sqrt{\pi r}}\,
+        (1-g^h)(1-g^k)g^r .}
+\]
+Indeed, uniformly for $0<t\le g$ the log ratio is
+\[
+        t^r(1-t^h)(1-t^k)(1+O_g(g^r)).
+\]
+Implicit differentiation of the equation for $t=t_g(u)$ gives
+$\log(t_g(u)/g)=-u^2/(1-g^2)+O_g(u^4)$ near zero. On a sufficiently short fixed interval use $u=v/\sqrt r$ and dominate the scaled integrand by a constant times $\exp(-v^2/(2(1-g^2)))$. On the remaining interval $[\epsilon,\infty)$, bound $t_g(u)^r$ by $t_g(\epsilon)^{r-1}t_g(u)$ and use integrability. The Gaussian integral yields the stated equivalent. For fixed $g>1$ multiply the result at $1/g$ by $g$.
+
+\smh{At the critical value.} The finite ring has no singularity for positive $g$. The term critical refers to the infinite chain. At $g=1$ the square roots on page 5 become $2\sin((2j+1)\pi/(2\ell))$. Summing the geometric progression and taking imaginary parts gives
+\[
+       E_\ell(1)=\ell-2\cosec\frac{\pi}{2\ell}
+          =(1-4/\pi)\ell-\frac{\pi}{6\ell}+O(\ell^{-3}).
+\]
+The terms after the linear term are a convergent power series in $1/\ell$ near zero. Taking the mixed difference of the first inverse power gives
+\[
+ \boxed{\displaystyle
+      \Delta\energy(1)\ \sim\ -\frac{\pi hk}{3r^3}.}
+\]
+For clarity, the mixed difference of $1/r$ equals $\int_0^h\int_0^k 2(r+v+w)^{-3}\dd w\,\dd v$. That of the analytic remainder is $O(r^{-5})$ by two differentiations.
+
+In the 48-vertex example the exact difference at $g=1$ is
+\[
+    4\sqrt{4+2\sqrt2}-6-2\sqrt5
+       \ \in\ (-0.019632235989,-0.019632235988).
+\]
+
+\pg{11. A window around the critical value}{window}
+
+The two regimes can be connected by taking the field to one at a rate depending on the length. Let $g_r=\ee^{-\mu/r}$ with $\mu\in\mathbb R$ fixed. For the rectangle of Section 8 set $v(s)=\sqrt{\mu^2+s^2}$. Then
+\[
+ \boxed{\displaystyle
+  \lim_{r\to\infty}\frac{-r^3\Delta\energy(g_r)}{hk}
+    =\frac2\pi\int_0^\infty
+       \frac{v(s)^2\exp(-v(s))}{(1+\exp(-v(s)))^2}\,\dd s.}
+\]
+The limit is positive for every finite $\mu$ and equals $\pi/3$ at $\mu=0$ by Section 10. It is even in $\mu$.
+
+\begin{proof}
+It suffices to consider $\mu\ge0$ by the reciprocal identity of Section 6. Make the substitution $u=s/r$ there, and write $t_{g_r}(s/r)=\exp(-v_r(s)/r)$. The defining equation becomes
+\[
+       \cosh(v_r/r)=\cosh(\mu/r)+\frac{\exp(\mu/r)s^2}{2r^2}.
+\]
+Thus $v_r\to v$ pointwise by the expansion of the hyperbolic cosine at zero. Use the rectangle formula
+\[
+   D(t)=\log\left(1+\frac{t^r(1-t^h)(1-t^k)}
+                         {(1+t^{r+h})(1+t^{r+k})}\right).
+\]
+The pointwise limit of $r^2D(t)/(hk)$ is the integrand in the box without its constant. To pass to the limit, $\log(1+x)\le x$ and $1-\ee^{-x}\le x$ give the upper bound
+\[
+     v_r^2\exp(-v_r)\le C\exp(-v_r/2).
+\]
+For $r\ge2$ the equation for the hyperbolic cosine implies
+\[
+     v_r\ge 2r\operatorname{arsinh}(s/(2r))
+             \ge 4\operatorname{arsinh}(s/4),
+\]
+where the last inequality follows from concavity of the inverse hyperbolic sine on the positive half-line. This gives an integrable majorant $O((1+s)^{-2})$. Dominated convergence finishes the proof.
+\end{proof}
+
+Thus the loss of exponential decay occurs in a specific scaling range. The power and its coefficient refer to a difference of two graph measurements with the common extensive energy removed.
+
+\pg{12. A pair with two different reversals of order}{cross}
+
+Now use $\Pp=(3,7,9)$ and $\Qq=(4,4,11)$. The first family gives 114 vertices, 152 edges, and $2^{16}$ tours on each graph. Both have agreement probability $2^{-16}$ for fair signs. Every ring has at least three sites. The same length comparison also works on the cubic bipartite family.
+
+\begin{theorem}\label{reverse}
+On $0<p<1/2$ the probability difference is positive, then negative, with just one zero $p_0$. On $0<g<1$ the energy difference is negative, then positive, with just one zero $g_0$. They satisfy
+\[
+ 0.12908749<p_0<0.12908750,\qquad
+ 0.73479578<g_0<0.73479579.
+\]
+For $g>1$ there is just the reciprocal zero $1/g_0$.
+\end{theorem}
+
+\smh{The probability.} Direct multiplication yields
+\[
+  F_\Pp(t)-F_\Qq(t)=t^3(1-t)^2 Q(t),
+\]
+where the coefficients of $Q$ in increasing powers are
+\[
+       (1,0,-1,-2,-2,-3,-3,-2,-2,-1,0,1).
+\]
+There are two variations of sign and $Q(1)<0$. Since $Q(0)=1$, one root lies in $(0,1)$. The coefficients read the same from both ends, so its reciprocal is also a root. Descartes' rule leaves no other positive root. The substitution $t(p)$ is strictly increasing. The bounds on $p_0$ follow from rational substitution at the endpoints.
+
+\smh{The energy.} By the first differing length the energy difference starts with $-3g^3/8$. At $g=1$ the cosecant formula on page 10 gives
+\[
+       0.000392704518<\Delta\energy(1)<0.000392704519 .
+\]
+This proves existence of an interior zero. Section 13 proves uniqueness. The claimed bracket for $g_0$ uses the sum of square roots with interval bounds, as described in Section 19.
+
+The parameter $p$ controls the distribution of signs. The parameter $g$ controls the Hamiltonian. Theorem \ref{bridge} relates the two functions through an integral. It does not identify the two parameters.
+
+\pg{13. Certifying that the energy crosses only once below one}{unique}
+
+Set $z=4g/(1+g)^2$, which increases from zero to one as $g$ goes from zero to one. Write $x_{\ell j}=(1+\cos\theta_j)/2$ and
+\[
+ M_k(\ell)=4^k\sum_{j=0}^{\ell-1}x_{\ell j}^k
+   =\ell\left(\binom{2k}{k}
+       +2\sum_{a=1}^{\lfloor k/\ell\rfloor}(-1)^a\binom{2k}{k-a\ell}\right).
+\]
+Indeed $4^kx_{\ell j}^k=(\ee^{\ii\theta_j/2}+\ee^{-\ii\theta_j/2})^{2k}$. Summing over the roots retains just exponents that are multiples of $\ell$ and gives the sign $(-1)^a$. This is a second character delta in the proof.
+
+By Section 5 and $1-\sqrt{1-v}=\sum_{k\ge1}c_k v^k$ with $c_k>0$,
+\[
+   U(z):=\frac{\Delta\energy(g)}{1+g}
+      =\sum_{k\ge1}\frac{c_k}{4^k}\Dlt M_k\,z^k,
+ \qquad \Dlt M_k=\sum_{\ell\in\Pp} M_k(\ell)-\sum_{\ell\in\Qq} M_k(\ell).
+\]
+All $x_{\ell j}<1$, so this series converges on an open neighborhood of $[0,1]$. The signs for the pair on page 12 are
+\[
+\begin{array}{c|cccc}
+ k &0,1,2& 3,\ldots,7 &8,\ldots,36 &37,38,\ldots\\ \hline
+ \operatorname{sign}(\Dlt M_k)&0&-&+&-
+\end{array}
+\]
+For $k<300$ this follows by the displayed integer sums, implemented in \file{chain.py}. For $k\ge300$, the first list has all 19 values below $970/1000$. Length 11 alone has two values above $979/1000$. The comparisons follow from $\cos^2(\pi/18)<0.970$ and $\cos^2(\pi/22)>0.979$. Now $19\cdot970^{300}<2\cdot979^{300}$.
+
+Divide the derivative of $U(z)/z^7$ by $z^{29}$. The terms for $k<37$ have nonnegative coefficients and strictly negative exponents whenever nonzero. Those for $k\ge37$ have negative coefficients and nonnegative exponents. Thus the quotient is strictly decreasing, positive near zero. Consequently $U(z)/z^7$ first increases and may later decrease. It starts negative and ends positive, so has precisely one zero in $(0,1)$. Section 6 gives the reciprocal zero. This proves Theorem \ref{reverse}.
+
+\pg{14. Prescribing orders and signs at finitely many points}{patterns}
+
+\begin{theorem}\label{patterns}
+Fix $r,q\ge1$, distinct $p_i\in(0,1/2)$ and distinct $g_j\in(0,1]$, with both lists finite. One can find two lists with equal total and equal number of entries such that the probability difference first appears in orders $r$ at zero and $8q$ at $1/2$, the energy difference first appears in order $r$ at zero, and the signs of the probability differences at the $p_i$ and of the energy differences at the $g_j$ are all prescribed independently. This holds for either graph family.
+\end{theorem}
+\begin{proof}
+Put $d=2q$. At each length $s$ consider the signed list with multiplicities $(-1)^j\binom dj$ at $s+j$ for $0\le j\le d$. It preserves total length and number. Write $B_s$ for this difference operator. Its evaluations on $\log(1+t^\ell)$ and $E_\ell(g)$ for the given sample points form a real vector. Append the constant coordinate 1. As $s\to\infty$ the respective leading terms are
+\[
+  (1-t)^d t^s,\qquad
+  -\frac{\sqrt{1-g^2}}{\sqrt{\pi s}}(1-g)^d g^s\quad (g<1),
+  \qquad -\frac{\pi d!}{6s^{d+1}}\quad(g=1).
+\]
+For probability expand the logarithm. For energy apply the remaining $d-2$ differences to Section 10 at $h=k=1$, or take the $d$ differences directly in the convergent critical expansion. The constant and these sequences have distinct asymptotic orders, even if $t=g<1$. Hence the vectors for $s>r$ span the full space. Otherwise the slowest decaying term in a nonzero functional vanishing on all of them could not cancel.
+
+Start with $B_r$. Add a finite real combination of the later vectors to get strict desired signs and a nonzero last coordinate. Approximate the coefficients by rationals and clear denominators. Positive and negative multiplicities give the two lists. No length $r$ was touched by the additions. Section 7 and $t(p)\sim4p$ prove the orders at zero.
+
+For $x=-\log t$ use $\log(1+\ee^{-x\ell})=\log2-x\ell/2+\log\cosh(x\ell/2)$. All even Taylor coefficients of $\log\cosh$ are nonzero, by $y'=1-y^2$ for $y=\tanh$ and induction on alternating signs. Powers below $d$ cancel, and $B_s(\ell^d)=d!$. The last coordinate prevents cancellation there. Since $x\sim2(1-2p)^4$, the order is $4d$.
+\end{proof}
+
+\pg{15. One exact probability suffices at every rational bias}{rational}
+
+Theorem \ref{patterns} gives arbitrarily many reversals of order by choosing alternating signs on a grid. We can nevertheless specify in advance a bias at which two different multisets of lengths never give equal probabilities.
+
+\begin{theorem}\label{rat}
+Fix $T$ and the family. Each of the following alone determines the multiset of lengths.
+\begin{enumerate}
+ \item $R(p)$ at one known $p\in(0,1/2)$ with $t(p)$ rational, in particular at any rational $p$ in that interval.
+ \item $R(p)$ at one known $p\in(0,1/2)$ with $t(p)$ transcendental.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For $t=u/v$ in lowest terms the common factors in Section 3 reduce equality of probabilities to equality of the integers
+\[
+                        \prod_{\ell\in\Pp}(v^\ell+u^\ell).
+\]
+Cancel common lengths. If the largest remaining length $L$ is at least two, use the classical Zsigmondy theorem for $v^{2L}-u^{2L}$. A primitive prime divisor divides $v^L+u^L$ and divides no $v^j+u^j$ with $1\le j<L$, as that would put it in $v^{2j}-u^{2j}$. This contradicts the equality. The exception possible for $2L\ge4$ is $(v,u,L)=(2,1,3)$. In this case factors at lengths $1,2,3$ are $3,5,9$. Equality of products fixes the multiplicity of length two and the sum $m_1+2m_3$ of multiplicities with weights. The total length fixes $m_1+3m_3$ as well. This determines both multiplicities. When only length one remains, $T$ suffices.
+
+For a transcendental $t$, equality forces equality of the integer polynomials $F$. The least differing length gives a nonzero coefficient of their difference by Section 7, which rules this out.
+\end{proof}
+
+In particular any crossing inside the probability interval has algebraic irrational $t$, and the same holds for $p$ by the inverse formula in Section 3. The hypotheses include a known total. The observed number is an exact probability, distinct from one sample of a signing. Precision is discussed in Section 18.
+
+\pg{16. One critical energy and a character projection}{critical}
+
+\begin{theorem}\label{critical}
+At known total $T$, the value $\energy_\Pp(1)$ alone determines the multiset $\Pp$. Equivalently, for fixed $T$ and family the single ground energy of the edge operator at $\lambda=1/4$ suffices.
+\end{theorem}
+
+For a positive integer $\ell$ put $\beta_\ell=\cosec(\pi/(2\ell))$. The critical formula of Section 10 reduces the assertion to a problem of rational linear independence.
+
+\begin{lemma}\label{csc}
+The only rational relation on the numbers $\beta_\ell$, up to scalar multiples and with finite support, is $\beta_3=2\beta_1$.
+\end{lemma}
+
+To prove the lemma, ignore the rational terms at $1,3$ and let $L$ be the largest remaining index with nonzero coefficient. We exhibit a linear operation on the containing cyclotomic field which kills all smaller indices and all rational terms but is nonzero at $L$.
+
+Set $M=4L$ and choose a primitive even Dirichlet character $\chi$ of conductor
+\[
+                 f=\begin{cases}4L& L\text{ even},\\
+                                   L& L\text{ odd}.\end{cases}
+\]
+Here even means $\chi(-1)=1$, and primitive means that the character does not factor through units modulo a proper divisor of $f$. Such a nonprincipal character always exists for these $L$. For an odd prime power $p^a$ its unit group is cyclic. A generator can be assigned a primitive root of order $\varphi(p^a)$ or its square. These choices have opposite parities and full conductor, except that for $3^1$ only the odd choice has full conductor. Indeed for $a>1$ the character must remain nontrivial on the kernel of reduction by one power of $p$. For $2^a$, $a\ge3$, use the direct product generated by $-1$ and $5$ of orders $2$ and $2^{a-2}$. Use full order on 5 and either parity on $-1$. Combine by the Chinese remainder theorem. For odd $L$ the excluded cases $1,3$ are precisely the obstacles to this choice.
+
+With $N$ a common multiple of all relevant $4\ell$, let $\sigma_a$ send $\zeta_N$ to $\zeta_N^a$ for $(a,N)=1$, where $\zeta_N=\exp(2\pi\ii/N)$. The needed operation will be
+\[
+            \mathcal A_\chi(x)=\sum_{a\in(\Z/N\Z)^\times}
+                                         \chi(a)\sigma_a(x).
+\]
+
+\pg{17. Extracting the largest length}{character}
+
+\begin{proof}[Proof of Lemma \ref{csc}]
+For any $\ell<L$, the character on units modulo $N$ does not factor through units modulo $4\ell$. Indeed $f\nmid4\ell$, which follows from the size if $L$ is even and from oddness of $L$ otherwise. By primitivity at each prime power this makes the character nontrivial on the kernel of reduction. Summing over each fiber of that reduction gives zero. Because $\beta_\ell\in\mathbb Q(\zeta_{4\ell})$, we get $\mathcal A_\chi(\beta_\ell)=0$. The same operation kills rationals.
+
+For $L$ use $\beta_L=2\ii/(\zeta_M-\zeta_M^{-1})$ with $M=4L$ and write $\ci(a)=(-1)^{(a-1)/2}$ on odd integers. The Galois action on $\ii$ gives exactly this extra sign. Up to the positive fiber size $\varphi(N)/\varphi(M)$, our projection at $\beta_L$ equals
+\[
+        \sum_{a\in(\Z/M\Z)^\times} \omega(a)\cosec(2\pi a/M),
+                      \qquad \omega=\chi\ci\ \text{on these units}.
+\]
+The character $\omega$ modulo $M$ is odd. It changes sign on replacing $a$ by $a+M/2$. For odd $L$, $\chi$ stays unchanged and $\ci$ changes sign. For even $L$, $\ci$ stays unchanged, and $\chi$ is nontrivial on the order-two kernel of reduction to $M/2$. Its nonidentity member $1+M/2$ sends every odd $a$ to $a+M/2$ modulo $M$.
+
+Use $\cosec(2x)=\cot x-\cot(2x)$. The second cotangents cancel in pairs, leaving
+\[
+ \sum_{a\in(\Z/M\Z)^\times}\omega(a)\cot(\pi a/M)
+                          =\frac{2M}{\pi} L(1,\omega)\ne0 .
+\]
+The equality follows by the symmetric partial fractions of cotangent, grouping integers by residue and using oddness. The last step is Dirichlet nonvanishing at one for nonprincipal characters. Thus the largest remaining coefficient must vanish, a contradiction. Only $\beta_1=1,\beta_3=2$ remain.
+\end{proof}
+
+\smh{Proof of Theorem \ref{critical}.} Equality at the critical point reduces to equality of the sums of the $\beta_\ell$. The lemma leaves multiplicity differences $d_1,d_3$ with $d_1+2d_3=0$. Equal total gives $d_1+3d_3=0$, so both vanish. Section 4 gives the assertion for edge spins. \hfill$\square$
+
+\pg{18. Exact values and finite precision}{precision}
+
+\smh{Other fields.} The difference of the finite sums in Section 5 is algebraic over $\mathbb Q(g)$ and is not identically zero for different multisets, by Section 7. A polynomial equation of least degree in the energy difference, with denominators cleared, has nonzero constant coefficient as a polynomial in $g$. It holds along the full positive real axis by analyticity. Thus every positive field giving equality is algebraic. In particular any positive transcendental field also separates all lists at fixed total.
+
+\smh{A rational sign bias.} Fix a rational $0<p<1/2$ of denominator $d$. With $m$ edges all probabilities are multiples of $d^{-m}$. Section 15 therefore gives a separation of at least $d^{-m}$. On the other hand the pairs of Section 9 have probability difference at most $(AB)^r$ by Section 3 with $h=k=1$, where $0<AB<1$. Hence the worst-case number of binary fractional digits needed for separation with a guaranteed absolute error is of order $T$ at this fixed bias.
+
+\smh{At the critical point.} For comparable pairs, Sections 9--10 give a minimum of order $T^{-3}$. For arbitrary pairs, choose independently $(3j,3j+2)$ or $(3j+1,3j+1)$ at each $1\le j\le k$. The supports for different $j$ are disjoint. We get $2^k$ distinct lists of total $3k^2+5k$ and size $2k$. Append the same positive length to each if necessary to reach any larger total $T$. All critical chain energies lie in $[-T,T]$ by Section 5. Thus two distinct values differ by at most $2T/(2^k-1)$. Taking $k$ maximal shows that at least order $\sqrt T$ fractional bits can be needed even with equal numbers of tours.
+
+Here is a coarse lower bound for every pair. Let $N$ be four times the least common multiple of the lengths in both lists. Each $2\beta_\ell$ is an algebraic integer. Indeed the sine sum on page 10 expresses it as a sum of $\ell$ differences of roots of unity divided by $\ii$. Each conjugate has modulus at most $2\ell$. The nonzero difference is an algebraic integer in $\mathbb Q(\zeta_N)$ with all conjugates of modulus at most $4T$. Its field norm has absolute value at least one. Hence
+\[
+                 |\Delta\energy(1)|\ge (4T)^{1-\varphi(N)} .
+\]
+These general bounds leave a large gap. The exact recovery result is independent of any assumption on the precision of a physical measurement.
+
+\pg{19. Independent checks and reproducibility}{checks}
+
+Run \file{python -B chain.py} alongside \file{fixed.py} with Python 3.10 or newer and assertions enabled. The expected output is in \file{chain.txt}. The programs use the Python standard library.
+
+\smh{Graph counts.} Starting with the edge lists, enumerate tours by path extension, take a binary basis of their differences and count agreement by negative-edge weight. Compare to the block formula at five rational biases on nine graphs, including both families.
+
+\smh{Spin matrices.} On rings of length one through nine at five fields, apply an integer multiple of $2\ell I-H$ repeatedly to a positive vector, where $H$ is the chain from page 1. This matrix is nonnegative. At each check the minimum and maximum component ratios of the matrix action to the trial vector enclose its largest eigenvalue by pairing with a nonnegative eigenvector. Convert back to energy and compare intervals narrower than $10^{-12}$ to the spectral formula. The largest matrix has dimension 512. For a separate check on the first differences through order ten, work in the sector invariant under global bit complement. Normalize the amplitude at the all-equal pair to one. At each order its eigenvalue equation gives the new scalar coefficient. At all other pairs divide by twice the number of disagreeing bonds to obtain the new vector.
+
+\smh{Interval arithmetic.} For $\pi$ use $16\arctan(1/5)-4\arctan(1/239)$ with two successive Taylor truncations. Reduce cosines to the first quadrant and use degrees 38 and 40 with outward rounding. For square roots use the integer square root after scaling by $10^{64}$. These rational enclosures suffice for the example brackets and for separating critical values at each total from 1 through 30. The 28,628 partitions are also compared at $t=1/2,2/3,15/17,41/127$. The proof for all orders is independent of this finite test.
+
+\smh{Integration.} A floating-point check uses $u=\tan v$ and midpoint quadrature with 8,192 terms on $0<v<\pi/2$ for 28 cases. The tolerance on the difference of the two evaluations is $2\cdot10^{-8}$. This comparison is a numerical check only. No claim of certified quadrature accuracy is used in the proof.
+
+\pg{20. Sources, attribution and scope}{sources}
+
+\smh{Signed graphs.} The phrase about most signed graphs in Conjecture 6.1 leaves room for different sampling laws. This note concerns probability of agreement on particular graph families. For separate results on dense graphs, exceptions to the proposed list and sparse conditional laws see \file{README.md} in this directory.
+
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+
+\smh{Spin chains.} The finite periodic Ising solution, its fermionic parity sectors and the distinction between the finite chain and the thermodynamic critical point are classical. Our field $g$ is in units of the bond coupling. A rotation of Pauli axes and an additive constant give the convention on page 1.
+
+\reference{https://arxiv.org/abs/1308.5917}{B. Damski and M. M. Rams, Exact results for fidelity susceptibility of the quantum Ising model: The interplay between parity, system size, and magnetic field, Sections III--IV.}
+
+\smh{Arithmetic.} The proof at a rational bias uses the primitive prime divisor theorem. At the critical point we use character orthogonality, the partial fractions of cotangent and Dirichlet nonvanishing. The references below include related work on cosecant values. No priority is claimed for these underlying methods or for results that may have other formulations in the literature.
+
+\reference{https://mathworld.wolfram.com/ZsigmondyTheorem.html}{Wolfram MathWorld, Zsigmondy theorem, statement and exceptions for differences of powers.}
+\reference{https://dlmf.nist.gov/4.22\#E3}{NIST Digital Library of Mathematical Functions, equation 4.22.3, partial fractions of cotangent.}
+\reference{https://math.mit.edu/classes/18.785/2021fa/LectureNotes19.pdf\#page=12}{A. V. Sutherland, MIT 18.785, Fall 2021, Lecture 19, Theorem 19.16.}
+\reference{https://www.researchgate.net/publication/28641077_Linear_independence_of_cosecant_values}{H. Jager and H. W. Lenstra, Jr., Linear independence of cosecant values (1975).}
+
+\smh{Development.} Yuta Shibahara proposed using cycle-character orthogonality to obtain a Kronecker delta and extracting each coordinate vector by a signed average in the dimension problem. He also proposed exploring connections with arithmetic differences, quantum mechanics and perturbation theory, and applications to Conjecture 6.1. The particular operators, examples, integral transform, arithmetic arguments, computations and text in this note were developed with AI assistance. See \file{../ORIGINS.md}.
+
+This is an unreviewed research draft. No claim about quantum computational speed, measurement cost or a general equivalence of graph theory and quantum mechanics is intended.
+\end{document}

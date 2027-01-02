@@ -1,0 +1,7 @@
+m = 2 normalized parity = [[0, 1], [1, 0]]
+m = 4 normalized parity = [[0, 1], [0, 0]]
+m = 8 normalized parity = [[0, 1], [0, 0]]
+m = 16 normalized parity = [[0, 1], [0, 0]]
+Grid, operator and recurrence agree on the stated samples.
+4536 rectangles checked at depths 1 through 16
+Both general lower bounds and the power-of-two formula PASS

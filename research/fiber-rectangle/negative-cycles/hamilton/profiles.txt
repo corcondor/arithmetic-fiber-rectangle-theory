@@ -1,0 +1,29 @@
+rectangle 4 normalized 8 signings 64 radius 1
+rectangle 5 normalized 64 signings 1024 radius 3
+rectangle 6 normalized 1024 signings 32768 radius 5
+rectangle 7 normalized 32768 signings 2097152 radius 6
+weights 4 profiles 729
+weights 5 profiles 59049
+exchange 6 positions 3
+exchange 7 positions 7
+exchange 8 positions 12
+exchange 9 positions 18
+exchange 10 positions 25
+exchange 11 positions 33
+exchange 12 positions 42
+replace one label 7470
+one center 3 degrees 3
+one center 4 degrees 4
+one center 5 degrees 5
+one center 6 degrees 6
+one center 7 degrees 7
+one center 8 degrees 8
+one center 9 degrees 9
+signed moments 3 signings 15
+optimal switches 3 minimizers 2
+signed moments 4 signings 77
+optimal switches 4 minimizers 14
+signed moments 5 signings 1057
+optimal switches 5 minimizers 232
+signed moments 6 signings 32865
+optimal switches 6 minimizers 1896

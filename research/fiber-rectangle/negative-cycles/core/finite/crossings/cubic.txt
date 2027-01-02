@@ -1,0 +1,18 @@
+theta Tait 6 signed abs 6 Hamilton 3 trace SU2 -3/4
+  mod 3 spin residue 0
+  word/ribbon agreement for N = 2 3 4 5 7 trace SU3 -16/27
+K4 Tait 6 signed abs 6 Hamilton 3 trace SU2 1/160
+  mod 5 spin residue 2
+  word/ribbon agreement for N = 2 3 4 5 7 trace SU3 -16/1215
+prism3 Tait 6 signed abs 6 Hamilton 3 trace SU2 -1/13440
+  mod 7 spin residue 3
+  word/ribbon agreement for N = 2 3 4 5 7 trace SU3 131/153090
+K33 Tait 12 signed abs 0 Hamilton 6 trace SU2 0
+  mod 7 spin residue 0
+  word/ribbon agreement for N = 2 3 4 5 7 trace SU3 20/19683
+cube Tait 24 signed abs 24 Hamilton 6 trace SU2 13/806400
+prism5 Tait 30 signed abs 30 Hamilton 5 trace SU2 -1/3193344
+  mod 11 spin residue 4
+prism6 Tait 72 signed abs 72 Hamilton 8 trace SU2 71/3027024000
+  mod 13 spin residue 9
+all exact checks passed

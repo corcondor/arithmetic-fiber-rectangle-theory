@@ -1,0 +1,22 @@
+n=3 length=3 cycles=1 switching classes=2 size for a single edge=1 minority:frequency:first mask 0:2:0
+n=4 length=3 cycles=4 switching classes=8 size for a single edge=2 minority:frequency:first mask 0:2:0 2:6:1
+n=4 length=4 cycles=3 switching classes=8 size for a single edge=2 minority:frequency:first mask 0:2:0 1:6:1
+n=5 length=3 cycles=10 switching classes=64 size for a single edge=3 minority:frequency:first mask 0:2:0 3:20:1 4:30:3 5:12:13
+n=5 length=4 cycles=15 switching classes=64 size for a single edge=6 minority:frequency:first mask 0:2:0 5:12:13 6:20:1 7:30:3
+n=5 length=5 cycles=12 switching classes=64 size for a single edge=6 minority:frequency:first mask 0:2:0 4:30:3 6:32:1
+n=6 length=3 cycles=20 switching classes=1024 size for a single edge=4 minority:frequency:first mask 0:2:0 4:30:1 6:120:3 8:480:12 10:392:7
+n=6 length=4 cycles=45 switching classes=1024 size for a single edge=12 minority:frequency:first mask 0:2:0 12:30:1 15:12:236 18:140:3 19:180:86
+n=6 length=5 cycles=72 switching classes=1024 size for a single edge=24 minority:frequency:first mask 0:2:0 24:60:1 32:450:12 36:512:3
+n=6 length=6 cycles=60 switching classes=1024 size for a single edge=24 minority:frequency:first mask 0:2:0 20:12:236 24:260:1 28:750:13
+n=7 length=3 cycles=35 switching classes=32768 size for a single edge=5 minority:frequency:first mask 0:2:0 5:42:1 8:210:3 9:140:11 10:210:12
+n=7 length=4 cycles=105 switching classes=32768 size for a single edge=20 minority:frequency:first mask 0:2:0 20:42:1 32:210:3 36:420:7 44:3360:13
+n=7 length=5 cycles=252 switching classes=32768 size for a single edge=60 minority:frequency:first mask 0:2:0 60:42:1 96:420:3 108:630:7 112:2610:94
+n=7 length=6 cycles=420 switching classes=32768 size for a single edge=120 minority:frequency:first mask 0:2:0 120:42:1 168:210:12 176:210:507 180:210:30
+n=7 length=7 cycles=360 switching classes=32768 size for a single edge=120 minority:frequency:first mask 0:2:0 120:42:1 144:420:7 160:1764:95 168:7770:3
+n=8 length=3 cycles=56 switching classes=2097152 size for a single edge=6 minority:frequency:first mask 0:2:0 6:56:1 10:336:3 12:980:11 14:1680:13
+n=8 length=4 cycles=210 switching classes=2097152 size for a single edge=30 minority:frequency:first mask 0:2:0 30:56:1 50:336:3 56:420:12 60:672:7
+n=8 length=5 cycles=672 switching classes=2097152 size for a single edge=120 minority:frequency:first mask 0:2:0 120:56:1 200:336:3 208:420:12 240:672:7
+n=8 length=6 cycles=1680 switching classes=2097152 size for a single edge=360 minority:frequency:first mask 0:2:0 360:56:1 576:420:12 600:336:3 680:840:1184
+n=8 length=7 cycles=2880 switching classes=2097152 size for a single edge=720 minority:frequency:first mask 0:2:0 720:56:1 1056:420:12 1200:1176:3 1296:3920:76
+n=8 length=8 cycles=2520 switching classes=2097152 size for a single edge=720 minority:frequency:first mask 0:2:0 720:56:1 960:420:12 1080:672:7 1104:840:1184
+PASS

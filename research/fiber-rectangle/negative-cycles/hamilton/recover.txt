@@ -1,0 +1,4 @@
+independent interval recurrence against finite sums 336
+derivative round trips with two extra offsets 670 max digits 686
+Taylor round trips with two extra offsets 68 max digits 178
+Taylor order 128 total 8 sample -265654217124673637119333 gives (3, 5)

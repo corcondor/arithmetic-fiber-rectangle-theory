@@ -1,0 +1,26 @@
+11 simple seed [] paired [(6, 6, 2)] special []
+13 simple seed [] paired [(9, 4, 7)] special [(5, 1, 0, 5)]
+17 simple seed [(15, 16)] paired [] special []
+19 simple seed [] paired [] special [(8, 0, 16, 6)]
+23 simple seed [] paired [] special []
+29 simple seed [(14, 15), (25, 10)] paired [] special []
+31 simple seed [(25, 12)] paired [(6, 25, 17), (8, 26, 10), (24, 30, 10)] special [(9, 19, 19, 0)]
+37 simple seed [(18, 27), (23, 20), (33, 16)] paired [(10, 11, 1), (26, 19, 18)] special []
+41 simple seed [] paired [(22, 27, 20), (38, 17, 18)] special []
+43 simple seed [(16, 38)] paired [(3, 38, 24)] special []
+47 simple seed [(18, 2)] paired [] special []
+53 simple seed [(23, 27)] paired [] special []
+59 simple seed [] paired [] special []
+61 simple seed [(22, 59)] paired [(12, 54, 19), (52, 1, 43)] special []
+67 simple seed [] paired [(34, 62, 51), (51, 66, 35)] special []
+71 simple seed [(50, 51), (57, 25)] paired [(27, 38, 9), (35, 20, 62), (59, 10, 2)] special []
+73 simple seed [(30, 32)] paired [] special []
+79 simple seed [(24, 13)] paired [] special []
+83 simple seed [(17, 38)] paired [(42, 77, 12), (65, 33, 13)] special []
+89 simple seed [(35, 49), (80, 17)] paired [(12, 79, 15)] special []
+97 simple seed [] paired [(41, 19, 8)] special []
+13,5 at q=1: derivative after division by 13 is 2
+19,8 even branch: [(15, 2), (8, 10), (15, 18)] odd constant 14
+31,9 odd branch: [(18, 22), (25, 19), (1, 23)] derivative at q=24 is 22 after division by 31
+necessary divisor of m(m+1) for multiplicity >= 2: 10978895066407230594062391177770267
+plus 11 divides m for multiplicity >= 3 by the layer theorem

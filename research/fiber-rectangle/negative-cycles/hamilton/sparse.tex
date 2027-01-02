@@ -1,0 +1,332 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Hamilton cycles with random chords}
+\newcommand{\longtitle}{When do sparse Hamilton cycles have both signs?}
+\hypersetup{pdftitle={When do sparse Hamilton cycles have both signs?},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\begin{document}
+
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\GG}{\mathsf G}
+\newcommand{\mix}{\mathsf B}
+\newcommand{\Poi}{\operatorname{Poisson}}
+\newcommand{\ff}[2]{(#1)_{\underline{#2}}}
+\intro{For a Hamilton cycle with independent extra edges of probability $c/n$ and fair signs, both signs occur on Hamilton cycles with high probability precisely for fixed $c>1/2$. At $c=1/2$ the number of tours stays tight, yet its mean grows as $e^{-1/2}(\log n)/4$. We give the limiting count and binary rank up to and including the boundary, and transfer the law to a graph conditioned to be Hamiltonian.}
+
+\hd{1. Two ways of choosing a sparse graph}
+A tour is an unoriented Hamilton cycle on the labelled vertices $1,\ldots,n$. Write $H$ for the number of tours and $\mix$ for the presence of both tour signs. Let $\GG$ be the law of $G(n,p)$ with $p=c/n$, $c>0$ fixed and $n>c$. In either experiment sign all present edges independently and fairly.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item $\QQ_n$. Plant a uniformly chosen tour $C$, then include every other pair independently with probability $p$. We may fix $C$ for relabelling-invariant statistics.
+\item $\PP_n$. Draw from $\GG$ conditional on $H\ge1$. No tour is distinguished.
+\end{itemize}
+Let $a$ be the binary affine dimension of the tour incidence vectors. A circuit below is an alternating closed trail with no repeated edge. A tour always has distinct vertices. All logarithms are natural.
+
+\begin{theorem}\label{main}
+For $0<c\le1/2$, the pair $(H,a)$ under $\QQ_n$ converges in law to a pair $(H_*,a_*)$ of finite integers constructed in Section 3. Set $\beta=\E[1/H_*]$. Then
+\[
+\begin{aligned}
+\QQ_n(\mix)&\longrightarrow \E[1-2^{-a_*}],\\
+\PP_n(\mix)&\longrightarrow \E[(1-2^{-a_*})/H_*]/\beta,\\
+\GG(H>0)&\sim \beta\,\frac{(n-1)!}{2}\left(\frac cn\right)^n .
+\end{aligned}
+\]
+Both limiting probabilities and $\beta$ lie strictly between 0 and 1. For $c>1/2$ we have $H,a\to\infty$ in $\QQ_n$-probability, $\QQ_n(\mix)\to1$ and the fraction of positive tours tends to $1/2$ in probability.
+\end{theorem}
+The supercritical conclusion is for $\QQ_n$. Transferring a vanishing probability by division by a second vanishing number needs more information. These are specified versions of the frequency question in Zaslavsky's Conjecture 6.1. The original question does not assign a probability measure to \emph{most}.
+
+\newpage
+\hd{2. Three roles for orthogonality}
+For a Hamiltonian host let $\chi_D$ be the sign product around $D$. Distinct tours give distinct characters of the edge signs. The equalities $\chi_D=\chi_C$ constrain the binary sign vector by the space spanned by all $D\triangle C$, of dimension $a$. In a Hilbert space with an orthonormal vector for each tour, apply the signs as phases to the uniform superposition. Its return probability $L$ satisfies
+\[
+ L=\left|\frac{1}{H}\sum_D\chi_D\right|^2,\qquad
+ \Prb(\mix^c\mid G)=2^{-a},\qquad
+ \E[L\mid G]=\frac1H .
+\]
+Indeed $\E[\chi_D\chi_F\mid G]=\delta_{D,F}$. One has $2^{-a}\le1/H$ since all $H$ vectors lie in an affine space of size $2^a$. Equality holds exactly when they fill the affine space. The positive fraction differs from $1/2$ by $\sqrt L/2$.
+
+\smh{A change of measure.}
+Since $\QQ_n$ is the uniform mixture over the events that a specified tour is present, its density on hosts relative to $\GG$ equals $H/\E_{\GG}H$. Put $\beta_n=\E_{\QQ_n}[1/H]$. For any bounded statistic $f$ of hosts and signs with no distinguished tour,
+\begin{equation}\label{tilt}
+ \GG(H>0)=\frac{(n-1)!}{2}p^n\beta_n,\qquad
+ \E_{\PP_n}f=\frac{\E_{\QQ_n}[f/H]}{\beta_n}.
+\end{equation}
+In particular, $\beta_n=\E_{\QQ_n} L$. For an unsigned host statistic $f$ the numerator can also be written $\E_{\QQ_n}[fL]$. Both identities hold at finite $n$. An application to the number of tours gives
+\[
+ \E_{\PP_n} H=1/\beta_n,\qquad
+ \E_{\PP_n} H^2=\E_{\QQ_n}H/\beta_n .
+\]
+Averaging the interference experiment therefore gives the conversion factor between the two counting measures. This is an identity about the specified states. Efficient preparation of those states is not assumed to be available.
+
+\smh{Requiring unbalance.}
+A connected host with $m$ edges is balanced with probability $2^{-(m-n+1)}$, by switching a spanning tree positive. Antibalance has the same probability. Under $\QQ_n$ the probability of their union is at most $(1-p/2)^{n(n-3)/2}$. Under $\PP_n$ the same bound divided by $\beta_n$ suffices. Excluding either or both changes none of the stated limiting sign conclusions in the regimes asserted in Theorem~\ref{main}.
+
+\smh{Why the weighting matters.}
+For $n=4$ with $p=1/2$, ten labelled hosts are Hamiltonian, while four contain a particular tour. The probabilities of seeing both signs are $3/40$ under $\PP_n$ and $3/16$ under $\QQ_n$. The discrepancy persists at fixed sparse $c$ near zero, as Section 9 quantifies.
+
+\newpage
+\hd{3. The limiting experiment with circularly ordered cuts}
+Call the planted edges red and the optional edges blue. A red cut has two endpoints, ordered by a fixed direction of the planted tour. In the limit make the following independent choices for each $s\ge2$.
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item Generate $N_s\sim\Poi(\lambda_s)$ with $\lambda_s=(2c)^s/(2s)$. Each of the $N_s$ objects is called a loop of size $s$.
+\item For each loop take $s$ independent uniform points of the unit circle as cut positions, each with two formal endpoints. The matching $R$ pairs the endpoints of each cut. Choose a uniform matching $M$ of these $2s$ endpoints among those for which $R\cup M$ is a single alternating cycle. There are $b_s=2^{s-1}(s-1)!$ such matchings. Count cyclic orders and orientations of the red pairs, dividing by two for reversal. Set $b_1=b_0=1$.
+\end{enumerate}
+Treat unions of two matchings as multigraphs, so a shared pair makes a component of length two. For any nonempty \emph{finite} subset of the loops keep just its cut positions and let $P$ join the outgoing end of each cut to the incoming end of the next, cyclically. The subset succeeds if $P$ together with its blue pairs forms one cycle. The empty set always succeeds. This uses no ordering of infinitely many points by consecutive neighbours.
+
+Let $H_*$ count the successful subsets, and $a_*$ be the rank over $\F$ of their incidence vectors on the loops. For each finite cut budget $K$ the definitions restricted to total size at most $K$ give $H_*^{(K)}$ and $a_*^{(K)}$. For $c<1/2$ the sum of the means is finite. At $c=1/2$ there are infinitely many loops almost surely, and the finiteness of the number of successes needs a proof.
+
+\smh{Two cuts.}
+Of the two blue matchings on a single size-two loop, one reconnects the tour and one separates the two old paths. This gives a strictly positive chance of $H_*>1$ at every $c>0$. Whenever $H_*<\infty$ almost surely, this implies $0<\beta<1$ and strict bounds on both sign limits.
+
+\smh{A failure of separate tests.}
+For four cuts label the successive pairs $(0,1),(2,3),(4,5),(6,7)$. The two loops with blue pairs
+\[
+ \{(0,5),(1,4)\}\qquad\text{and}\qquad\{(2,7),(3,6)\}
+\]
+each fail alone. With both present, alternating the blue pairs and the path matching gives $0,5,6,3,4,1,2,7,0$. The two successful subsets have rank one. Testing only the individual loops would incorrectly report rank zero.
+
+\newpage
+\hd{4. Fixed cut budgets and the upper side of the threshold}
+At each vertex of $C\triangle D$ the numbers of red and blue edges are equal. Pair opposite colours there to split the edge set into alternating circuits. A size-$s$ circuit uses $s$ distinct red edges. A size-one circuit is impossible. Call a circuit good when the cyclic distances between the indices of any two of its red edges are at least three. Its endpoints are distinct and induce exactly the specified red matching on $C$.
+
+\begin{lemma}\label{local}
+For each fixed $K$, the collection of circuits of size at most $K$ converges to the marked loops of Section 3 through size $K$. With probability tending to one all these circuits are good and vertex-disjoint. The counts and ranks of tours with $|C\setminus D|\le K$ converge jointly to $(H_*^{(K)},a_*^{(K)})$.
+\end{lemma}
+\begin{proof}
+A separated choice of $s$ cuts has $b_s$ matchings, all using genuine chords. The mean count is asymptotic to $\binom ns b_s p^s\sim\lambda_s$. For a fixed ordered tuple of distinct circuits let its $t$ red edges form $u$ runs on the planted cycle. There are $O(n^u)$ placements. Their $t+u$ endpoints must all have blue incidence, so the number $v$ of distinct required blue edges is at least $(t+u)/2$. The contribution is $O(n^{u-v})$. Equality $v=u$ requires $u=t$ and a blue matching. The two matchings then split uniquely into vertex-disjoint alternating cycles. If any two cut indices have distance two, one further power of $n$ is lost.
+
+For disjoint, separated choices, all blue probabilities multiply. The joint falling factorial moments tend to products of the $\lambda_s$ to the corresponding powers. Subdividing the circle into finitely many intervals gives the same calculation for specified positions and matchings, with independent uniform positions and uniform connected matchings. The Poisson laws are determined by their moments. Refining the intervals recovers cyclic order since, for bounded counts, the probability of a tie in an interval tends to zero. The counts are tight. On disjoint circuits, taking a subset gives a 2-factor, with connectivity exactly the test with $P$. The edge vectors of the circuits are linearly independent by disjointness, so the two ranks agree.
+\end{proof}
+
+For $c>1/2$ even the successful single loops suffice. To sample a uniform $R$-connected matching, select a free endpoint and choose a partner, avoiding closure of an $R$-path before the last step. Each allowed choice has the same number of completions. With $2j$ endpoints free at most one further choice closes a $P$-path prematurely. Thus success probability is at least
+\[
+ \prod_{j=2}^s\frac{2j-3}{2j-2}
+ =4^{1-s}\binom{2s-2}{s-1}\asymp s^{-1/2}.
+\]
+The thinned means have divergent sum. Independence of single-loop tests in the limit and Lemma~\ref{local}, taking $n$ first, give arbitrarily many independent successful differences with high probability. Section 2 gives the claimed sign conclusions.
+
+\newpage
+\hd{5. Counting reconnections, including adjacent cuts}
+Let $X_k$ count tours $D$ with $|C\setminus D|=k$. Choose $k$ distinct cuts of $C$. Give each cut two labelled endpoints, even if consecutive cuts meet. The $k$ remaining paths define the matching $P$ of Section 3. An isolated vertex contributes a path of length zero between two labels at the same vertex. A design chooses the cuts and a matching $M$ with $P\cup M$ connected. It is valid if it projects to $k$ distinct genuine chords and yields a tour. Every tour counted by $X_k$ has at least one valid design. Thus for $k\ge2$
+\begin{equation}\label{design}
+ \E_{\QQ_n}X_k\ \le\ B_{n,k}:=\binom nk b_k p^k
+ =\frac{(2c)^k}{2k}\frac{\ff nk}{n^k},\qquad
+ \ff nk=n(n-1)\cdots(n-k+1).
+\end{equation}
+For $c<1/2$ this bound has summable tails. Together with Lemma~\ref{local} it gives the full limit directly. When $c=1/2$, (\ref{design}) only gives a logarithmic bound. In fact the mean diverges.
+
+\begin{prop}\label{mean}
+Under $\QQ_n$ the mean of $H$ tends to $e^{-c}(1-\frac12\log(1-2c))$ for $c<1/2$. At $c=1/2$ it is asymptotic to $(e^{-1/2}/4)\log n$.
+\end{prop}
+\begin{proof}
+A valid design uses no pair of $R$. Prescribing $j<k$ red pairs contracts $j$ steps along the single cycle $P\cup R$, leaving $b_{k-j}$ completions. Prescribing all of them gives one. The number avoiding every red pair is
+\[
+ d_k=\sum_{j=0}^k(-1)^j\binom{k}{j} b_{k-j},
+ \qquad \sum_{k\ge0}\frac{d_k z^k}{k!}=e^{-z}\big(1-\tfrac12\log(1-2z)\big).
+\]
+For cuts with mutual cyclic index distances at least three these designs are all valid and distinct. Such choices have fraction $1-O(k^2/n)$ when $k=o(\sqrt n)$. Hence $B_{n,k}d_k/b_k$ is an upper bound with this relative accuracy in that range. This proves the subcritical formula by domination. For fixed $j$, $\binom{k}{j}b_{k-j}/b_k\to 2^{-j}/j!$. Bonferroni bounds truncated at even and odd $j$ give $d_k/b_k\to e^{-1/2}$.
+
+At criticality sum up to $\sqrt n/\log n$ for the lower bound. The falling-factorial ratio there is $1-o(1)$ uniformly. For the upper bound use the same sum and bound the remainder by
+\[
+ \sum_{k>\sqrt n/\log n}\frac{e^{-k(k-1)/(2n)}}{2k}=O(1+\log\log n).
+\]
+The harmonic sum up to the cutoff is asymptotic to $\tfrac12\log n$. This proves the stated constant.
+\end{proof}
+
+\newpage
+\hd{6. Typical counts of short circuits at criticality}
+From now through Section 8 take $p=1/(2n)$. A tour using many chords tends to create extra short circuits when it is counted with its full multiplicity. We control that effect by first bounding the normal number of such circuits.
+
+Let $Z_l(F)$ count good circuits of sizes $2,\ldots,l$ using no vertex in a fixed set $F$. Write $Z_l=Z_l(\varnothing)$ and $\lambda(l)=\sum_{s=2}^l1/(2s)$. If $l^2+l|F|=o(n)$, direct counting as in Lemma~\ref{local} gives
+\begin{equation}\label{meanZ}
+ \mu=\E Z_l(F)=\lambda(l)\big(1+O((l^2+l|F|)/n)\big).
+\end{equation}
+Indeed each uniformly selected cut hits $F$ with probability at most $2|F|/n$, any two cuts are too close with probability $O(1/n)$, and $\ff ns/n^s=1-O(s^2/n)$.
+
+\begin{lemma}\label{force}
+For $l^3=o(n)$, forcing all blue edges of any one candidate in $Z_l(F)$ creates in expectation at most $\delta=O(l^3/n)$ other new candidates. Thus, writing $Z=Z_l(F)$,
+\[
+ \operatorname{Var} Z\le\mu(1+\delta),\qquad
+ \E z^Z\le e^{-\mu(1-z)}+\delta\quad (0<z<1).
+\]
+\end{lemma}
+\begin{proof}
+A different circuit using only forced blue edges is impossible. The endpoints of the first circuit induce exactly its red matching and the resulting cycle cannot split. Call the forced blues old. A different circuit sharing blue edges must have both old and new blues. Read its blue edges in cyclic order. Suppose there are $h\ge1$ runs of old edges alternating with $h$ runs totalling $u$ new edges. The lengths have at most $l^{2h}$ choices. For each old run choose its first directed edge in at most $2l$ ways. Internal red steps are forced by separation, hence so are the subsequent old edges. The two boundary red edges have at most four joint choices per old run. There remain $u-h$ internal red steps of new runs, each with at most $2n$ choices. All joining blues are determined and the $u$ new edges cost $(2n)^{-u}$. Counting even with overcount gives $\sum_{h\ge1}(4l^3/n)^h=O(l^3/n)$.
+
+Let $Z_i$ be the count after forcing candidate $i$ in the original independent graph. Its law is the conditional law given that $i$ occurs. With $q_i$ the candidate probability, $\E Z(Z-1)=\sum_i q_i\E(Z_i-1)\le\mu(\mu+\delta)$. With probability at least $1-\delta$, $Z_i-1\le Z$. For $f(z)=\E z^Z$ this gives $f'(z)=\sum_i q_i\E z^{Z_i-1}\ge\mu(f(z)-\delta)$. Integrate after multiplication by $e^{-\mu z}$ and use $f(1)=1$.
+\end{proof}
+
+\newpage
+\hd{7. Short circuits seen from a candidate tour}
+Let $K\le k\le n^{3/5}$ with $K$ large, $l=\lfloor k^{1/10}\rfloor$ and $\lambda=\lambda(l)\sim(\log k)/20$. Draw a uniform design as in Section 5, \emph{before} testing validity. Let $F$ contain the vertices incident to its cuts and let $Y$ count the components of $R\cup M$ of sizes $2,\ldots,l$ with mutually separated cut indices within each component. Here separation is measured on the original $n$-cycle and requires distance at least three. Such a component gives a good circuit whenever the design is valid and has its required chords present.
+
+\begin{lemma}\label{inside}
+Under the uniform design, for $1\le j\le4$,
+\[
+ \E\ff Yj=\lambda^j(1+O(l^2/k)),\qquad
+ \Prb(Y\le 4\lambda/5)=O((\log k)^{-2}).
+\]
+The estimates are uniform in the indicated range of $n,k$.
+\end{lemma}
+\begin{proof}
+Fix ordered component sizes $s_1,\ldots,s_j$, with $t=\sum_i s_i\le4l<k$. Before restrictions there are $\ff kt\prod_i b_{s_i}/s_i!$ ways to prescribe the blue pairs on disjoint cut subsets. If they prematurely close a cycle with $P$ there are no completions. Otherwise contracting the resulting paths gives exactly $b_{k-t}$ completions. The probability for any compatible prescription is
+\[
+ \frac{b_{k-t}}{b_k}=\frac{1}{2^t\ff{k-1}{t}} .
+\]
+For a lower bound discard all choices with two selected cuts consecutive among the $k$ cuts. This costs a fraction $O(t^2/k)$ and excludes premature closure because no edge of $P$ then has two prescribed ends. Also discard any two selected cuts too close on $C$. Averaged over the uniform $k$ cuts, the $t$ chosen cuts are uniform as a set on $C$, and this costs $O(t^2/n)$. The unrestricted upper count times the completion probability is
+\[
+ \frac{k}{k-t}\prod_{i=1}^j \frac1{2s_i}.
+\]
+Summing and applying the two bounds gives the factorial moments. Converting to the fourth moment about $\lambda$ gives $3\lambda^2+\lambda+O((1+\lambda)^4 l^2/k)$, by the fourth central moment of the Poisson law or direct expansion. Markov's inequality yields the claim.
+\end{proof}
+
+Independently sample the outside chords, which have no endpoint in $F$. By (\ref{meanZ}) the mean of $Z_l(F)$ is $(1+o(1))\lambda$ uniformly, since $|F|\le2k$. Lemma~\ref{force} with $z=4/5$ gives
+\[
+ \Prb(Z_l(F)\le4\lambda/5)\le
+ (5/4)^{4\lambda/5}(e^{-\mu/5}+O(l^3/n))=O((\log k)^{-2}).
+\]
+Indeed $(4/5)\log(5/4)<1/5$ and $l^3/n\le k^{3/10-5/3}$. This argument uses no conditioning on validity of the design.
+
+\newpage
+\hd{8. A tail bound despite the divergent mean}
+For each $k$ in the preceding range use $l=l(k)=\lfloor k^{1/10}\rfloor$ and $\lambda=\lambda(l)$. First work under the ordinary planted law. With probability $1-O(1/\log K)$,
+\begin{equation}\label{typical}
+ Z_{l(k)}\le 8\lambda(l(k))/5\qquad\text{simultaneously for }K\le k\le n^{3/5}.
+\end{equation}
+To see this, start a grid at $K$, replace $x$ by $\lceil x^{5/4}\rceil$, and stop at $\lfloor n^{3/5}\rfloor$, shortening the last interval. The ratio of upper to lower $\lambda$ in an interval is at most $5/4+o(1)$. The mean at the upper endpoint is at most its $\lambda$ and the variance is $O(\lambda)$ by Lemma~\ref{force}. By monotonicity and Chebyshev's inequality, violation in this interval costs $O(1/\log x)$. These bounds sum geometrically.
+
+For a given valid design, its $k$ required chords all lie inside $F$. When they occur, $Z_l\ge Y+Z_l(F)$. If (\ref{typical}) holds, at least one of the two terms is at most $4\lambda/5$. Taking the union over valid designs, each with probability $p^k$ for the required chords, and then bounding the sum of these two small-count indicators by its sum over \emph{all} designs, gives
+\[
+ \E_{\QQ_n}\!\left[X_k\,\ind_{\{Z_l\le 8\lambda/5\}}\right]
+ \ \le\ B_{n,k}\,O((\log k)^{-2}).
+\]
+The outside probability in this sum is uniform for every set $F$. The inside bound uses the unconditional uniform design of Lemma~\ref{inside}. No independence of the tours counted in $X_k$ is required.
+
+Since $\sum_{k\ge K}1/(k\log^2 k)=O(1/\log K)$ and $\sum_{k>n^{3/5}} B_{n,k}=o(1)$ by (\ref{design}), we obtain
+\begin{equation}\label{tight}
+ \limsup_{n\to\infty}\QQ_n(\exists\, D:\ |C\setminus D|\ge K)
+ \ =\ O(1/\log K).
+\end{equation}
+Apply Lemma~\ref{local} to successes of costs between $K$ and any fixed larger integer, then send the latter to infinity. The same tail bound holds for the limiting experiment. It has only finitely many successes almost surely, because every bounded budget has only finitely many candidates. Truncation now gives joint convergence of $(H,a)$. Applying the bounded functions in Section 2 proves Theorem~\ref{main}.
+
+\smh{Consequences.}
+At $c=1/2$ we have $\E_{\PP_n}H\to1/\beta$ and $\E_{\PP_n}H^2\sim e^{-1/2}\log n/(4\beta)$. Under $\QQ_n$ the mean of $H$ diverges even though a fixed finite cut budget suffices with arbitrarily high probability. Its limiting mean is infinite too, by the nonnegative series in Section 9.
+
+\newpage
+\hd{9. An exact series and two probabilities}
+For $0<c<1/2$ put $T(z)=\exp(\sum_{s\ge2} b_s z^s/s!)=e^{-z}/\sqrt{1-2z}$. The sum of all loop sizes is finite. Given $k$ circularly ordered cuts, consider every matching $M$ avoiding the red pairs. Write $\mathcal M_k$ for this set. Each matching contributes
+\[
+ \frac{c^k}{k!\,T(c)}
+\]
+to the law of the experiment. Indeed a profile of $m_s$ loops of each size on $k$ cuts gives $k!\prod_s[(b_s/s!)^{m_s}/m_s!]$ matchings, equally likely by uniform order and uniform marks. Multiplication of the Poisson probabilities gives the displayed weight. For $k=0$ use the one empty matching. If $f=f(H_*,a_*)$, set
+\[
+ A_f(z)=\sum_{k\ge0}\frac{z^k}{k!}\sum_{M\in\mathcal M_k} f(H(M),a(M)).
+\]
+Here $H(M)$ and $a(M)$ are obtained by the successful subsets of components of $R\cup M$. Equivalently, retain the red pairs on unused components and test with the full $P$. For $b=1-2^{-a}$ and $u=1/H$, the planted and conditioned limits are $A_b/T$ and $A_{bu}/A_u$, respectively. The conversion factor is $A_u/T$.
+
+For the mean of $H_*$, count all selected subsets of total size $k$, ignoring unused loops. Ordered selections from a Poisson variable of mean $\lambda_s$ have factorial moments $\lambda_s^{m_s}$. This cancels the factor $1/T(c)$, and a selected set succeeds in $d_k$ matchings. By nonnegativity,
+\[
+ \E H_*=\sum_{k\ge0} d_k c^k/k!
+\]
+also at $c=1/2$, where $d_k/b_k\to e^{-1/2}$ shows divergence.
+
+\smh{Small $c$.}
+The first differences between the two frequencies appear already in degree two. Exact division gives
+\[
+\begin{aligned}
+ A_b/T&=c^2/4+c^3/3+41c^4/96+37c^5/60+O(c^6),\\
+ A_{bu}/A_u&=c^2/8+c^3/6+41c^4/192+301c^5/960+O(c^6),\\
+ \beta&=1-c^2/4-c^3/3-5c^4/12-143c^5/240+O(c^6).
+\end{aligned}
+\]
+The ratio of the first two probabilities approaches two as $c$ decreases to zero. At the next order, $2A_{bu}/A_u-A_b/T=c^5/96+O(c^6)$. At order two, a size-two loop occurs with mean $c^2$, one of its two matchings succeeds, and half the sign assignments to the difference reverse the sign. Conditioning divides the weight of this two-tour outcome by two to leading order.
+
+\newpage
+\hd{10. Reproduction, error bounds and context}
+The file \file{reconnect.cpp} enumerates all matchings avoiding the red pairs through $k=9$, tests each subset by an alternating walk with $P$, and eliminates its binary vector. Inclusion-exclusion checks the number of matchings. The file \file{sparse.py} checks these results independently through $k=6$, using vertex partitions for connectivity and exhaustive sign parities. It then performs exact rational power series division through degree nine.
+
+\begin{center}
+\begin{tabular}{r r r r r r r}
+\toprule
+$k$ & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+$|\mathcal M_k|$ &2&8&60&544&6040&79008\\
+$d_k$ &1&4&25&208&2121&25828\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $k=8,9$ the numbers of matchings are $1\,190\,672$ and $20\,314\,880$. For a ratio truncated to $x/y$ after degree nine, both numerator and denominator have nonnegative remainders with numerator remainder at most the denominator remainder, itself at most $r=T(c)-T_{\le9}(c)$. The full ratio therefore lies between $x/(y+r)$ and $(x+r)/(y+r)$. The code upper bounds $T(c)$ using the even Taylor sum for $e^{-c}$ through degree 24 and rounding up the reciprocal square root using integer arithmetic. Endpoints below are rounded outwards.
+
+\begin{center}
+\begin{tabular}{c c c}
+\toprule
+$c$ & Planted, both signs & Conditioned, both signs \\
+\midrule
+$1/20$ &$[0.000669544,0.000669545]$ &$[0.000334774,0.000334775]$\\
+$1/10$ &$[0.002883340,0.002883354]$ &$[0.001441731,0.001441745]$\\
+$1/5$ &$[0.013632582,0.013649347]$ &$[0.006819178,0.006836173]$\\
+$1/4$ &$[0.023442278,0.023619841]$ &$[0.011734247,0.011916057]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The same script compares all labelled Hamiltonian hosts and hosts containing a fixed tour through six vertices by edge count, tour count and binary rank. It enumerates their signings directly through five vertices. These finite checks concern the stated counts and algebra. The tail bound in Section 8 is an analytic argument.
+
+\smh{Context and credits.}
+Yuta Shibahara proposed applying character orthogonality to Conjecture 6.1 and relating that calculation to quantum mechanics. The sparse graph analysis, including the critical argument, was developed with AI assistance. This is an unreviewed draft. The threshold $1/2$ and the two-cut alternative also occur in earlier work on inferring a planted cycle. That loss criterion and the tour count, rank and sign distribution studied here are different observables. We make no claim of priority for the underlying model or the threshold value.
+
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://arxiv.org/abs/2503.08984}{J. Gaudio, C. Sandon, J. Xu and D. Yang, Phase Transitions in Planted $k$-Factor Recovery, Appendix C.}
+
+\end{document}

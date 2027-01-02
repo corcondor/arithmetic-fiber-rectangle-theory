@@ -1,0 +1,17 @@
+j | -D | n | (a,b) up to sign
+0 | 3 | 3 | (1, 0)
+3 | 12 | 3 | (1, 0)
+3 | 19 | 19 | (1, 1)
+28 | 7 | 7 | (1, 0)
+28 | 27 | 27 | (-1, 2)
+32 | 11 | 11 | (-1, 1)
+32 | 28 | 7 | (1, 0)
+32 | 67 | 67 | (1, 3)
+d(alpha, beta, delta, gamma, xi)/Omega mod 41: 16 5 27 28 9
+generator of the power 3 4 : []
+generator of the power 3 8 : [(40, -11)]
+generator of the power 11 4 : []
+generator of the power 11 8 : [(14600, 171)]
+H_-108 (constant first): -1879994705688000000000 224179462188000000 -151013228706000 1
+simple root mod 41^2: [1385]
+comparison with -11,-28,-67 mod 41^2: [852, 1672, 1467]

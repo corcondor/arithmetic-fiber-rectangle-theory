@@ -1,0 +1,873 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Three digit sums and two valuations}
+\newcommand{\longtitle}{Brownian fluctuations of a bracket}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={Brownian fluctuations of a bracket},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}THE REPEATED BRACKET}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.16}
+\AtBeginDocument{\fontsize{12.8}{16.1}\selectfont}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Lmb}{\Lambda}
+\newcommand{\vp}{\nu_p}
+\newcommand{\dlog}{\,d\log}
+\newcommand{\teich}[1]{[#1]}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\ffp}{\F_p}
+\newcommand{\lbar}{\overline L}
+\newcommand{\tht}{\theta}
+\newcommand{\al}{\alpha}
+\newcommand{\sg}{\sigma}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\ffrac}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\argg}{\mathcal R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\prm}{\mathfrak p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\hl}[1]{\textcolor{jade}{\textbf{#1}}}
+\newcommand{\ul}[1]{\underline{#1}}
+\newcommand{\pt}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\eql}[1]{\quad\mathrm{(#1)}}
+\newcommand{\vfive}{\nu_5}
+\newcommand{\bm}{\mathbf b}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\op}{\mathsf P}
+\newcommand{\Del}{\mathcal N}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\FF}{\mathbb F_5}
+\newcommand{\ZZ}{\mathbb Z_5}
+\newcommand{\QQ}{\mathbb Q_5}
+\newcommand{\degm}{\mathfrak d}
+\newcommand{\RK}{30}
+\newcommand{\RP}{31}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sn}{s}
+\newcommand{\fr}{\mathcal F}
+\newcommand{\n}{\nu}
+\newcommand{\bmt}{\mathsf W}
+\newcommand{\tvl}{\mathcal V}
+\newcommand{\COV}{\begin{pmatrix}3/8&1/4\\1/4&1/4\end{pmatrix}}
+\newcommand{\Prev}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/b9062f1c5b1a1914d4363d3e79aa81889c8354ec/research/fiber-rectangle/negative-cycles/core/finite/ternary/ternary.pdf\#page=#1}{#2}}
+\begin{document}
+
+\chapnav{1}{01   The two fluctuations}%
+\intro{At a random depth, how many times can one divide the repeated bracket by 5? The factorial in the normalization changes the answer. Two coupled normal laws describe what remains on the logarithmic scale.}
+{\sffamily\small\color{dimc}Original research questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+\hd{1\quad Two fluctuations from one integer}
+Take $L_m=L_m(1)$ for $\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ in the coefficient normalization on page 4. Set
+\[
+       S_m=\frac{L_m}{4^{m-1}(m-1)!},\quad
+       \nu=\nu_5,\quad R=\log_5 X,\qquad
+       \Sigma=\COV.
+\]
+\begin{theorem}
+Fix one of $0,-1,-2$ modulo 5. For $m$ chosen uniformly among positive integers in that class through $X$, as $X\to\infty$,
+\[
+ \boxed{\displaystyle
+ \frac{1}{\sqrt R}\begin{pmatrix}\nu(S_m)-R/2\\ \nu(L_m)-m/4\end{pmatrix}
+       \ \Longrightarrow\ \mathcal N(0,\Sigma).}
+\]
+The same limit holds on every fixed finer residue class modulo a power of 5 contained in one of these classes.
+\end{theorem}
+At a zero of $L_m$ the displayed vector is assigned the value $(0,0)$. Such exceptional indices have density zero. One can instead condition on nonvanishing. The covariance matrix belongs to the limiting law. We claim no convergence of untruncated sample variances.
+
+On the other two classes, $m\equiv1,2\bmod5$, the integers $L_m$ are always units. If all positive depths are allowed, $\nu(L_m)/m$ has a two-point limiting law with masses $2/5$ at zero and $3/5$ at $1/4$.
+\pg{2\quad What fluctuates on one growing sequence?}
+Let $M$ be uniform in one of the three discs in $\ZZ$, using normalized Haar measure. Write $m_j=[M]_j$ for the representative modulo $5^j$ between $0$ and $5^j-1$. Thus one more base-5 digit is revealed at each step. Define
+\[
+ X_j=\begin{pmatrix}
+           \nu(S_{m_j})-j/2\\
+           \nu(L_{m_j})-m_j/4
+      \end{pmatrix}.
+\]
+Use the zero vector when $m_j=0$ or $L_{m_j}=0$, and put $X_0=0$.
+\begin{theorem}
+The polygonal path through $(j/R,X_j/\sqrt R)$, $0\le j\le R$ for integer $R$, converges in law in $C([0,1],\mathbb R^2)$ to Brownian motion with covariance matrix $\Sigma$ per unit time.
+
+For any \emph{fixed} nonzero real vector $h$, the digits and a standard real Brownian motion $\bmt$ can be coupled so that for $\sigma_h^2=h^t\Sigma h$,
+\[
+ h^t X_j=\bmt(\sigma_h^2 j)
+       +O_\omega\big(j^{1/4}(\log(2j))^{3/2}\big)
+                  \quad\text{almost surely}.
+\]
+\end{theorem}
+The coupling in the second assertion can depend on $h$. In particular
+\[
+ \limsup_{j\to\infty}\frac{h^tX_j}{\sqrt{2j\log\log j}}=\sigma_h,
+ \qquad
+ \liminf_{j\to\infty}\frac{h^tX_j}{\sqrt{2j\log\log j}}=-\sigma_h
+\]
+almost surely. Here and below $\log$ without a subscript is natural.
+
+\boxline{Time in this statement counts digits of the depth. The paths are neither spin trajectories nor observations at successive laboratory times. The probability comes entirely from the choice of the depth.}
+\pg{3\quad Where the covariance comes from}
+For a $5$-adic integer $x$ let $s_j(x)$ sum its digits in positions $0,\ldots,j-1$. Each digit of a uniform integer has mean $2$ and variance $2$. The exponent $D$ from the preceding note supplies the following three sums at a depth $m$:
+\[
+    U=s_j(m)-2j,\qquad V=s_j(D-m)-2j,\qquad W=s_j(D)-2j .
+\]
+These variables are linked by addition with carries. In the limit their fluctuations divided by $\sqrt j$ become three independent normal variables of variance 2.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={align=center,font=\sffamily\small},
+input/.style={draw=jade,fill=pale,minimum width=3.2cm,minimum height=.92cm,rounded corners=3pt},
+output/.style={draw=ink,minimum width=5.9cm,minimum height=1.23cm,rounded corners=3pt}]
+\node[input] (a) at (-4,0) {$U$ from $m$};
+\node[input] (b) at (0,0) {$V$ from $D-m$};
+\node[input] (c) at (4,0) {$W$ from $D$};
+\node[output] (s) at (-3.3,-2.35) {With factorial removed\\$(U+V-W)/4$};
+\node[output] (l) at (3.3,-2.35) {Original integer\\$(V-W)/4$};
+\foreach \u/\v in {a/s,b/s,b/l,c/s,c/l}
+     \draw[->,draw=dimc,thick] (\u.south)--(\v.north);
+\end{tikzpicture}
+\end{center}
+The coefficient matrix gives the answer:
+\[
+  T=\tfrac14\begin{pmatrix}1&1&-1\\0&1&-1\end{pmatrix},
+       \qquad 2TT^t=\Sigma,\qquad
+       \rho_{\rm limit}=\sqrt{2/3}.
+\]
+There are two proof tasks. First we must control cancellation in the infinite sum defining the bracket. A small exceptional set cannot simply be ignored at infinitely many successive digit lengths. Second we must show why the digit sums become independent despite their exact algebraic dependence. The curvature of $D$ supplies the required cancellation of additive characters.
+\newpage\chapnav{2}{02   The analytic input}%
+\hd{4\quad What we use from the preceding note}
+Use $\partial=d/dx$, $\Df=x\partial$ and the unique solution $W=x+O(x^2)$ of the first equation below. For clarity $W$ here denotes the original formal series.
+\[
+\begin{aligned}
+ W&=x+W^2 W'-2xW(WW')',\\
+ \op&=\Df+2\partial(W^3\partial\Df),\qquad B=(W\partial)^3 W,\\
+ L_m&=4^{m-1}[x^m]\prod_{i=1}^{m-1}(\op-i)B .
+\end{aligned}
+\]
+The integer normalization starts with $1,-36,1728,144000$. These coefficients enter a test for the top depth of a finite-size correction in a spin tunnelling model. Here the argument concerns these integers themselves.
+
+We cite \Prev{1}{A cubic at infinity and integer zeros}, abbreviated AC. Throughout write $m=\tau+5u$, $\tau\in\{0,-1,-2\}$. For $\tau$ fixed there is an exponent $D=D(m)$ with
+\[
+   S_m=(-1)^m\sum_{k\in\zz} b_k(m)\binom{D(m)+k}{m}.
+\]
+This holds at positive integer indices by \Prev{17}{AC, page 17}. The coefficients $b_k$ are restricted series in $u$ over $\ZZ$, with Gauss valuations at least $c|k|-C$, $c>0$. All binomial coefficients are integral at 5 by continuity. The exponent has integral formal Taylor coefficients in $m-\tau$. For $m$ in the disc, $D(m)$ is divisible by 5.
+
+We also use the bounds on a truncated analytic sum in \Prev{30}{AC, pages 30--33}. They are recorded on page 8 below with the precise range needed here. The argument uses neither the numerical Taylor rank in AC nor the theorem of Siegel.
+\pg{5\quad Three integral coordinate functions}
+Put $a=1$ on the discs $\tau=0,-2$ and $a=2$ at $\tau=-1$. We have
+\[
+   D(\tau+5u)=D(\tau)+5^a(c_1u+5c_2u^2+25u^3f(u)),
+   \qquad c_1,c_2\in\ZZ^\times ,
+\]
+with $f$ integral and restricted, and $5^a\mid D(\tau)$.
+For $\tau=0,-2$ this follows from \Prev{18}{AC, page 18}:
+\[
+ s=m-b_0-D,\quad s^3-4s+3(m+1)=0,\quad
+ D'(\tau)=-2,\quad D''(\tau)=-54s(\tau),\quad s(\tau)=\pm1.
+\]
+Here $b_0=9,4$ respectively. At $\tau=-1$, by \Prev{20}{AC, page 20},
+\[
+       D(-1+n)=5d(n),\quad d(n)\in n\ZZ[[n]],\qquad
+                  d(n)\equiv n+3n^2+O(n^3)\pmod5.
+\]
+Define $r=[\tau]_1$ and $s_0=[-\tau]_1$ and take
+\[
+        F_1=\frac{m-r}5,\quad F_2=\frac{D-m-s_0}5,\quad F_3=\frac{D}{5^a}.
+\]
+These functions of $u$ are integral restricted series, each affine modulo 5 with nonzero slope. For $F_2$ this uses $D'\equiv3$ in the first two cases and $D'\equiv0$ in the last.
+
+Each map preserves distances and is bijective modulo every $5^j$. Indeed the difference quotient is a unit. The digit in position $i$ is an affine permutation of the input digit in position $i$ once lower digits are fixed. This follows by Taylor expansion for $i\ge1$, and by affine reduction for $i=0$. Thus each coordinate separately has independent uniform digits for Haar $u$.
+\pg{6\quad The binomial that carries the fluctuations}
+When $m$ is positive write
+\[
+                   B_m^*=(-1)^m\binom{D(m)}m.
+\]
+We will compare $S_m$ and $B_m^*$ even though their valuations need not agree. Our first claim is the following uniform bound.
+
+\begin{prop}
+Choose $m$ uniformly in $0\le m<5^R$ on one fixed disc, for integer $R$. Given $J_0\le J\le R$, except on a set of probability at most
+\[
+                      C\exp(-c_0\sqrt{J/\log J}),
+\]
+we have $m>0$, $S_mB_m^*\ne0$ and
+\[
+        |\nu(S_m)-\nu(B_m^*)|\le CJ,\qquad
+        0\le \nu(B_m^*)-\sum_{i=1}^{R}\ind_{[D]_i<[m]_i}\le J .
+\]
+Here and below absolute positive constants may be enlarged, and $J_0$ is sufficiently large.
+\end{prop}
+
+The first error measures cancellation in the full bracket. The second counts borrows beyond the observed digits. For any $D\in\ZZ$, counting factors $D-i$, $0\le i<m$, at each precision and subtracting the count from $m!$ gives
+\[
+             \nu\binom Dm=\sum_{i\ge1}\ind_{[D]_i<[m]_i}.
+\]
+The identity includes infinity at a zero of the binomial. This is the base-5 form of the carry rule of Kummer, extended to the integral $5$-adic upper argument.
+
+\boxline{The top digits of $D(m)$ matter. Even though $m$ has only $R$ digits, the last borrow can continue for longer than $R$ steps. To control this we use a complete character sum and a short interval.}
+\pg{7\quad A complete sum and a last borrow}
+Let $e(x)=\exp(2\pi\ii x)$, reducing $5$-adic numerators before division by powers of 5. If $b$ is a unit and $A$ integral, then
+\[
+     \left|\E_{u\bmod 5^l} e\left(\frac{Au+bD(\tau+5u)}{5^l}\right)\right|
+          \le 5^{-(l-a-1)_+/2}.
+\]
+Square the modulus and average over the difference $h$ between two inputs. For $h\ne0$ the difference in $D$, less its value at $u=0$, divided by $5^{a+1}h$ is integral and reduces to $2c_2u$ by page 5. It is a permutation at every precision. The inner sum vanishes unless $5^l\mid5^{a+1}h$. This proves the bound. More generally, if the coefficient of $D$ has conductor $5^s$, use $s$ for $l$ in the bound. A linear term of larger conductor gives zero by translation.
+
+For $1\le H\le R/4$, a borrow through position $R+H$ requires
+\[
+                    [D]_{R+H}<5^R.
+\]
+Take Fourier expansions modulo $5^{R+H}$ of the two interval indicators, for the $5^{R-1}$ successive inputs $u$ and the output interval above. Each has normalized Fourier $\ell^1$ norm $O(R)$ by the geometric sum bound $\min(1,C/|k|)$ for centred nonzero frequencies. The second interval has zero Fourier coefficient at every nonzero character of conductor at most $5^R$, since it contains a whole number of periods.
+
+The constant output term gives $5^{-H}$. All others together cost
+\[
+              O(R^2\,5^{H+1-(R-a)/2})
+\]
+after division by the input density. Once an upper digit stops the borrow no higher one can restart it, since $m<5^R$. Take $H=\min(J,\lfloor R/4\rfloor)$. This proves the second bound of page 6, including exclusion of the zero binomial.
+\newpage\chapnav{3}{03   Controlling cancellation}%
+\hd{8\quad Local size of a finite analytic sum}
+Take $J$ large. For $-J\le k\le J$ put
+\[
+\begin{aligned}
+ H_k&=\prod_{i=1}^{k+J}(D-J+i)
+          \prod_{i=k+J+1}^{2J}(D-J-m+i),\\
+ P_J&=\frac1{(2J)!}\sum_{k=-J}^{J}b_k H_k,\qquad
+ K_J=\frac{H_0}{(2J)!}.
+\end{aligned}
+\]
+The finite sum $P_J$ is denoted $F_J$ in AC. Fix $\ell$ with $5^\ell\asymp\sqrt{J/\log J}$. On every subdisc $m=m_c+5^\ell z$ inside the disc, let $g$ be the Gauss valuation of $P_J$ and $d$ the last index attaining $g$. Then
+\[
+                     g\le C\sqrt{J\log J},\qquad d\le C\sqrt{J\log J}.
+\]
+Here the estimates from \Prev{31}{AC, pages 31--33} apply to the sum itself and are independent of $X$. For clarity, the ingredients are as follows.
+
+On the disc one level larger a pair of consecutive products loses at most one multiple of $5^i$ per level $i<\ell$ compared with $(2J)!$, and at higher levels at most $O(J/5^\ell)$ in total valuation. Hence the coefficient at $z^i$ has valuation $\ge i-O(\ell+J/5^\ell)$ on the smaller disc.
+
+For the other direction AC takes four small positive representatives of that disc which are $1$ modulo 11. Each gives a nonzero integer of logarithmic height $O(5^\ell\log J)$. A third difference ensures that one of their exponents avoids all the small integer factors to precision $3\ell+2$. The exponential tail is then negligible at that witness, and gives $g\le O(5^\ell\log J)$. Together these bounds give the asserted estimates.
+\pg{9\quad A uniform small-ball estimate}
+Fix $\gamma>0$. On the smaller disc of page 8 divide $P_J$ by $5^g$. The $d$-th divided difference at any $d+1$ distinct integers of $\ZZ$ is a unit. Indeed lower terms contribute zero, the term of degree $d$ contributes its unit coefficient, and all higher divided differences of the monomials are integral. This last fact follows by expanding $\prod_{j=0}^d(1-z_j x)^{-1}$, or by the recursion for divided differences.
+
+For a suitably small constant $\delta>0$ take
+\[
+                   b=\left\lfloor\delta\sqrt{J/\log J}\right\rfloor .
+\]
+If $\nu(P_J)\ge\gamma J$ in $d+1$ distinct classes of $z\bmod5^b$, the Lagrange formula for the divided difference has valuation at least
+\[
+                   \gamma J-g-db>0
+\]
+for large $J$. This is impossible. For $d=0$ the series after normalization is a unit everywhere, giving the same conclusion.
+
+Thus under Haar measure the probability on this disc of such a small value is at most $d\,5^{-b}$. The same bound holds for representatives with $R$ digits, since $\ell+b\le R$ for large $J\le R$. Averaging over discs gives
+\[
+ \boxed{\displaystyle
+ \PP\{\nu(P_J)\ge\gamma J\}
+          \le C_\gamma\exp(-c_\gamma\sqrt{J/\log J}) .}
+\]
+
+\hd{Why a witness was needed}
+An upper bound on the last Gauss index alone cannot control small values of unnormalized functions. For instance a nonzero constant tending to zero has last index zero. The height estimate at a small representative, through the upper bound on $g$, is what allows the threshold here to be linear in $J$.
+\pg{10\quad When can a shift change the valuation?}
+For an integer $k$ write the following rational function of the two $5$-adic variables:
+\[
+ Q_k(m,D)=\begin{cases}
+ \displaystyle\prod_{i=1}^k\frac{D+i}{D-m+i} & k\ge0,\\[4pt]
+ \displaystyle\prod_{i=0}^{-k-1}\frac{D-m-i}{D-i} & k<0 .
+ \end{cases}
+\]
+When the divisions are defined, these are the ratios of the shifted binomials to the central one at an ordinary integer $m$. Also $H_k/H_0=Q_k$ identically for $|k|\le J$.
+
+Put $h=\lfloor\delta_1 J\rfloor$, with $\delta_1>0$ small. Fix a large constant $K$. Impose for both $A=D$ and $A=D-m$ the inequalities
+\[
+ \nu(A-i)<h+\lceil3\log_5(2+|i|)\rceil
+                  \qquad(|i|\le KR).
+\]
+Since $D$ and $D-m$ are uniform in fixed cosets by page 5, failure probability for a given $i$ is $O(5^{-h}(2+|i|)^{-3})$. This works for the $R$-digit representatives too: the required precision is less than $R$ for all large $R\ge J$. Summing gives $O(5^{-h})$.
+
+In any consecutive interval of $s$ factors so bounded with $|i|\le k$, the excess valuation of their product over $\nu(s!)$ is between zero and $h+\lceil3\log_5(2+k)\rceil$. Count multiples at each level. Consequently
+\[
+  |\nu Q_k|\le h+O(\log(2+|k|)),\qquad
+  |\nu K_J|\le 2h+O(\log(2+J)).
+\]
+For the second estimate also use $\nu((2J)!)-2\nu(J!)=O(\log(2+J))$. None of these denominators is zero on this event.
+\pg{11\quad Transfer to the whole bracket}
+Use the exponential constant $c$ of page 4. Choose $\gamma,\delta_1$ so small that $\gamma+2\delta_1<c/4$ and $\delta_1<1/4$. Take $K$ with $cK>4+c$. By page 7, off its exceptional set,
+\[
+                 \nu(B_m^*)\le R+J\le2R .
+\]
+On the event of page 10 the central part of the bracket divided by $B_m^*$ is
+\[
+           T_J=\sum_{|k|\le J} b_k Q_k=P_J/K_J .
+\]
+By page 9 and the bound for $K_J$, outside the stated small set
+\[
+                -h-O(\log(2+J))\le\nu(T_J)<cJ/3 .
+\]
+The lower bound uses the termwise estimate on $Q_k$ and integrality of $b_k$.
+
+For $J<|k|\le KR$ the divided terms have valuation at least
+\[
+                 c|k|-C-h-O(\log(2+|k|))>cJ/2
+\]
+for large $J$. Above $KR$ we need no ratio formula at all. The shifted binomial itself is integral, so after division the valuation exceeds $cKR-C-2R>cJ/2$. The tail cannot change the valuation of $T_J$. Thus $\nu(S_m)-\nu(B_m^*)=\nu(T_J)$ on the good set.
+
+This proves the proposition on page 6, including nonvanishing on that set. The omitted value $m=0$ has probability at most $5^{1-R}$. \hfill$\square$
+
+\boxline{The two cutoffs have different jobs. The one at $J$ uses a local estimate on cancellation in an analytic sum. The one at $KR$ lets us stop dividing by rational products before large shifts become hard to control. Both estimates are uniform even on the shifted disc.}
+\pg{12\quad Simultaneous transfer along prefixes}
+Choose Haar $M=\tau+5u$ and use its least nonnegative representatives $m_j$ as on page 2. Define $c_i=\ind_{[D(M)]_i<[M]_i}$ and $c_0=0$. Since $D$ is integral in $m-\tau$, for $i\le j$ the digits defining $c_i$ agree with those at $m_j$. Apply page 6 with $R=j$ and $J=\lceil(\log(2j))^3\rceil$. The exception probabilities are summable, since $\sqrt{J/\log J}/\log j\to\infty$. By the first Borel--Cantelli lemma, almost surely for all sufficiently large $j$ we have $m_j>0$, $L_{m_j}\ne0$ and
+\[
+             \nu(S_{m_j})=\sum_{i=1}^{j} c_i
+                                  +O_\omega((\log(2j))^3).
+\]
+
+\hd{Two cancellations}
+The digit subtraction rule gives
+\[
+          4\sum_{i=1}^j c_i
+             = s_j(M)+s_j(D-M)-s_j(D)-c_j .
+\]
+Indeed at position $i$ the corresponding digit difference is $5c_{i+1}-c_i$. Legendre's formula gives
+\[
+    \nu((m_j-1)!)=\frac{m_j-s_j(M)}4-\nu(m_j).
+\]
+Almost surely, eventually $\nu(m_j)=\nu(M)<\infty$. Thus adding the factorial removes the contribution of the first digit sum, including its mean. With
+\[
+ Y_j=\begin{pmatrix}s_j(M)-2j\\s_j(D-M)-2j\\s_j(D)-2j\end{pmatrix},
+ \qquad T=\tfrac14\begin{pmatrix}1&1&-1\\0&1&-1\end{pmatrix}
+\]
+we have proved $X_j=TY_j+O_\omega((\log(2j))^3)$ simultaneously for all $j\ge1$, enlarging the random constant over finitely many initial values.
+\newpage\chapnav{4}{04   A three-dimensional martingale}%
+\hd{13\quad Restore the leading digits at the end}
+Use $F_1,F_2,F_3$ from page 5 at the same Haar input $u$. Let $\xi_i$ be the three-vector of their digits in position $i$, each less 2. Put $\mathcal F_i=\sigma([u]_i)$. Then
+\[
+ \E(\xi_i\mid\mathcal F_i)=0,\quad
+ \E(\xi_{i,r}^2\mid\mathcal F_i)=2,\qquad
+        Y_j=\sum_{i=0}^{j-1}\xi_i+O(1).
+\]
+Indeed $\xi_i$ is measurable at time $i+1$ and each coordinate permutes the new digit. The shifts in $F_r$ discard at most two fixed digits and add at most two high digits. This changes each centred sum by $O(1)$.
+
+Given the past, the three coordinates at a step are functions of the \emph{same} new digit. There is no conditional independence. We need to control the cross terms in
+\[
+              V_i=\E(\xi_i\xi_i^t\mid\mathcal F_i).
+\]
+We will show, entry by entry, that almost surely
+\[
+ \boxed{\displaystyle
+  \sum_{i<j}V_i=2j I_3+
+          O_\omega\big(\sqrt{j}\,(\log(2j))^2\big).}
+\]
+
+\hd{The mechanism}
+Two different coordinates $F,G$ are affine combinations of $u,D(\tau+5u)$ over $\QQ$, with invertible linear part. For example $F_2$ and $F_3$ differ in the occurrence of $m$. Each matrix of coefficients is rational and has denominator dividing 25. At high positions a low-frequency Fourier test of digits in $F,G$ thus reduces to one of two cases. The character in $u$ is a nontrivial linear one, or the curved coordinate $D$ oscillates rapidly. Both give small expectations.
+\pg{14\quad Fourier analysis of one digit}
+Let $g_i(x)$ be digit $i$ of $x$ minus 2. On $\zz/5^{i+1}\zz$ use centred frequencies, normalized Fourier coefficients, and write
+\[
+        g_i(x)=\sum_h a_{i,h}\,e(hx/5^{i+1}).
+\]
+The constant coefficient vanishes. Each digit level is an interval, so $|a_{i,h}|\le C/|h|$ by the geometric sum formula. For $H\ge2$ retain only $|h|\le H$, calling the result $g_i^{(H)}$. Uniformly in $i$,
+\[
+ \|g_i^{(H)}\|_\infty\le C\log(2H),\qquad
+          \|g_i-g_i^{(H)}\|_2\le C H^{-1/2}.
+\]
+The second norm is for Haar inputs and follows by Parseval. It applies after substitution of any of the coordinates on page 5.
+
+\hd{Test two different coordinates}
+Fix $F,G$ as on page 13 and put $A_i=g_i(F)g_i(G)$. For $0\le i<j$ we claim
+\[
+                        |\E A_i A_j|\le C 5^{-c_1 i}
+\]
+for an absolute $c_1>0$. It suffices to consider large $i$. Replace all four factors by their truncated polynomials with $H=\lfloor5^{i/4}\rfloor$. By telescoping and the two bounds above the error is $O(H^{-1/2}\log^3(2H))$.
+
+In a term of this product the coefficient of $F$ in the phase is
+\[
+            a_F=h_i/5^{i+1}+h_j/5^{j+1},\qquad |h_i|,|h_j|\le H.
+\]
+There is a similar $a_G$. The ordinary absolute values are at most $2H/5^{i+1}$. A complete cancellation to zero is allowed. These exact resonances have to be counted.
+\pg{15\quad Resonances and the second moment}
+For $q=b/5^l$, $b\in\zz$, the phase $e(qx)$ of a $5$-adic input means $e(b[x]_l/5^l)$. This convention is compatible with addition and moving powers of 5 between coefficient and argument whenever the resulting terms are defined. Equivalently use the character trivial on $\ZZ$ of conductor one on $\QQ$.
+
+If the two coefficients $a_F,a_G$ on page 14 are not both zero, write the phase as a constant plus $Au+B D$. At least one of $A,B$ is nonzero, their denominators are powers of 5, and
+\[
+                     |A|+|B|\le C H 5^{-i}
+\]
+in ordinary absolute value. Thus each nonzero coefficient has denominator at least $5^i/(CH)$ in reduced form. If $B=0$ the linear character averages to zero. Otherwise the bound of page 7 applies to the conductor of $B$. The total over these terms is at most
+\[
+                  C\log^4(2H)(H5^{-i})^{1/2}.
+\]
+
+If $a_F=a_G=0$, the same terms survive in a model replacing $F,G$ by two independent uniform inputs. No others survive in that model since the nonzero coefficients are smaller than one. Before truncation the expectation in the independent model is zero: the two digit positions in each variable are distinct. Its truncated expectation is therefore $O(H^{-1/2}\log^3(2H))$. This proves the asserted exponential bound.
+
+\hd{Summing over pairs}
+For any block $I$ of $N$ consecutive indices, the diagonal terms are bounded by $16N$. Each fixed smaller index $i$ occurs in at most $N$ larger-index pairs. Hence
+\[
+                  \E\left|\sum_{i\in I} A_i\right|^2\le C N .
+\]
+This estimate is uniform in the start of the block. It controls the uncentred cross products, without assuming that any single pair of digits is independent.
+\pg{16\quad Predictable covariances}
+For the two coordinates $F,G$, the associated entry of $V_i$ is $B_i=\E(A_i\mid\mathcal F_i)$. The differences $A_i-B_i$ are bounded martingale differences. They are orthogonal in $L^2$ across times. By page 15 and the triangle inequality
+\[
+                   \E\left|\sum_{i\in I}B_i\right|^2\le C|I|
+\]
+for any consecutive block.
+
+For $N=2^k$ each initial interval within $[0,N)$ is a disjoint union of at most $k+1$ dyadic intervals. Applying Cauchy--Schwarz and then summing over all dyadic blocks at each level gives
+\[
+ \E\max_{j\le N}\left|\sum_{i<j} B_i\right|^2
+       \le (k+1)\sum_{\text{dyadic }I\subset[0,N)}
+                      \E\left|\sum_{i\in I}B_i\right|^2
+       \le C N(k+1)^2 .
+\]
+The probability that this maximum in absolute value exceeds $\sqrt N(k+1)^2$ is $O((k+1)^{-2})$. By Borel--Cantelli all three off-diagonal entries obey the desired bound, for all sufficiently large $j$, almost surely. The diagonal entries equal 2. This proves page 13.
+
+\hd{A point about conditioning}
+All the almost-sure statements still hold on fixing any finite prefix of the input having positive probability. Beyond that prefix the new digits are again uniform. This will give convergence on arbitrarily fine fixed progressions and independence of a limiting random correction from the limiting path.
+
+The argument has used curvature only in the two-coordinate estimate of page 15 and the control of the last borrow on page 7. The three-coordinate nonlinear dependence is handled by conditional second moments.
+\newpage\chapnav{5}{05   From digits to a continuous limit}%
+\hd{17\quad Finite-dimensional limits}
+For $j\le R$ put $Z_j=\sum_{i<j}\xi_i$. To test any linear combination of increments over a fixed partition of $[0,1]$, take deterministic vectors $\lambda_i$ which are constant on each block of the corresponding partition of $[0,R)$. Set
+\[
+   Z=\sum_{i<R}\frac{\lambda_i^t\xi_i}{\sqrt R},
+   \qquad
+   A=\frac1R\sum_{i<R}\lambda_i^t V_i\lambda_i .
+\]
+By page 16, $A$ converges almost surely to the deterministic limit
+\[
+                  a_*=2\int_0^1 \|\lambda(s)\|^2\,ds
+\]
+for the step function of the chosen partition. The same is true after any fixed initial digits have been prescribed, omitting the finitely many corresponding terms.
+
+Here is a direct characteristic-function proof. Let
+\[
+ p_i=\E\big(\exp(\ii\lambda_i^t\xi_i/\sqrt R)\mid\mathcal F_i\big)
+       =1-\frac{\lambda_i^t V_i\lambda_i}{2R}+O(R^{-3/2}).
+\]
+The remainder is uniform since the increments are bounded. The product of the exponentials divided by their individual $p_i$ has expectation one by successive conditioning. Its absolute value is bounded independently of $R$ since $|p_i|\ge1-C/R$ for large $R$. The product of the $p_i$ tends to $\exp(-a_*/2)$. Dominated convergence applied to the error therefore gives
+\[
+                         \E e^{\ii Z}\ \longrightarrow\ e^{-a_*/2}.
+\]
+This is precisely the law of independent increments of a Brownian motion with covariance $2I_3$. Moving an endpoint by one digit changes the normalized sum by $O(R^{-1/2})$.
+\pg{18\quad Tightness and arbitrary real cutoffs}
+Each coordinate of $Z_j$ is individually a sum of independent bounded centred digits. For a block of length $l$ the fourth moment of each increment is $O(l^2)$ by expanding the fourth power. The same holds for its vector norm to the fourth power. Thus the polygonal interpolation $P_R$ of $Z_j/\sqrt R$ satisfies
+\[
+                  \E\|P_R(t)-P_R(s)\|^4\le C |t-s|^2 .
+\]
+For $|t-s|\ge1/R$ bound the two partial steps separately. Otherwise use the deterministic slope bound $O(\sqrt R)$. This proves tightness: for $0<\alpha<1/4$ the probability of any dyadic increment at scale $2^{-l}$ exceeding $2^{-\alpha l}$ is $O(2^{-(1-4\alpha)l})$. Sum over fine scales and use dyadic chaining and continuity.
+
+The limit on page 17 now holds for the whole path. Pages 12 and 13 show that the polygonal interpolation of $X_j/\sqrt R$ differs uniformly from $T P_R$ by $o(1)$ almost surely. This proves the path convergence on page 2.
+
+\hd{From a complete period to $m\le X$}
+Take $R=\lfloor\log_5 X\rfloor+1$. Relative to uniform representatives below $5^R$ in the same disc the density of the positive sample through $X$ is bounded by a constant. This remains true after fixing any further finite prefix, with a constant depending on it. Thus the transfer error at $j=R$ stays $o_{\PP}(\sqrt R)$.
+
+Discard the last $\lceil 3\log_5 R\rceil$ digits of $Y_R$. This costs $O(\log R)$ deterministically. On the retained digits the empirical law has total variation distance $O(R^{-3})$ from the corresponding Haar law, by counting complete periods. The digits of $D$ used there are determined by the retained input. This proves Theorem 1 since $R=\log_5 X+O(1)$.
+\pg{19\quad A coupling for a scalar projection}
+Fix $h\ne0$, put $\lambda=T^t h$ and $\sigma^2=2\|\lambda\|^2$. Embed each scalar increment $D_i^*=\lambda^t\xi_i$ into a fresh stretch of a standard Brownian path. Here is the bounded-increment version of the Skorokhod construction.
+
+Condition on the preceding digits. The possible negative values are $-a$ of mass $p_a$ and positive values $b$ of mass $q_b$. Put
+\[
+                       L=\sum a p_a=\sum b q_b.
+\]
+Assign probability $p_a q_b(a+b)/L$ to the interval $(-a,b)$, and put the original mass at zero on a zero waiting time. If $L=0$ use only the latter. Conditional on a chosen interval stop at first exit. The probabilities to exit at $-a,b$ are $b/(a+b),a/(a+b)$, respectively. Summation gives exactly the required masses. From the exit value choose a compatible digit uniformly, using independent randomness for ties. Thus the new digit is conditionally uniform and the scalar increment equals the Brownian displacement.
+
+The intervals are contained in a fixed bounded interval. The waiting times $T_i$ have uniformly bounded conditional second moments: survival over each additional unit of time has conditional probability uniformly below one by a single Gaussian increment. The conditional mean exit time is $ab$ by the stopped martingale $\bmt(t)^2-t$. Hence
+\[
+       \E(T_i\mid\text{past})=\lambda^tV_i\lambda,\qquad
+       \sum_{i<j}D_i^*=\bmt\bigg(\sum_{i<j}T_i\bigg).
+\]
+The past includes the Brownian path up to the preceding stop and all randomizations already used. The strong Markov property justifies the fresh stretch. The choice of the next interval and the tie-breaking randomization are both fresh.
+\pg{20\quad Error of the scalar coupling}
+By orthogonality the sum over any $N$ consecutive centred waiting times has second moment $O(N)$. The dyadic maximal argument of page 16 applies. Combining it with the predictable covariance estimate there gives
+\[
+          \sum_{i<j}T_i=\sigma^2 j
+                    +O_\omega\big(\sqrt j(\log(2j))^2\big)
+              \qquad\text{almost surely}.
+\]
+For each fixed positive integer $K$ put $H_j=K\sqrt j(\log(2j))^2$. By reflection and Gaussian tails, for all large $j$,
+\[
+ \PP\bigg\{\sup_{|s-\sigma^2 j|\le H_j}
+           |\bmt(s)-\bmt(\sigma^2 j)|>A\sqrt{H_j\log j}\bigg\}
+                 \le8 j^{-A^2/2}.
+\]
+The backwards increments over the specified interval have the same law as forward increments. Choose $A=3$, sum over $j$ and intersect the probability-one events for all $K$. We can then take a random $K$ covering the clock error. This gives
+\[
+       \sum_{i<j}D_i^*=\bmt(\sigma^2 j)
+                       +O_\omega\big(j^{1/4}(\log(2j))^{3/2}\big).
+\]
+The error of page 12 is absorbed here. This proves the coupling. The Brownian law of the iterated logarithm applies on this arithmetic time grid as well: reflection and summable Gaussian tails bound each intervening oscillation by $O_\omega(\sqrt{\log(2j)})$. This proves the remaining claims on page 2. \hfill$\square$
+
+\boxline{The almost-sure statement is for one growing base-5 input with all its prefixes. It permits finitely many exceptional prefixes on a typical path. A single specified positive depth is never protected by an almost-sure assertion of this type.}
+\newpage\chapnav{6}{06   A limiting correction in the 5-adic field}%
+\hd{21\quad A second limit at its original scale}
+The difference from the binomial approximation survives as a random correction. For Haar $M$ define
+\[
+   \mathcal T(M)=\sum_{k\in\zz} b_k(M) Q_k(M,D(M)).
+\]
+This converges almost surely to a nonzero element of $\QQ$. If $m_j=[M]_j$, then
+\[
+            \boxed{\displaystyle
+             S_{m_j}/B_{m_j}^*\ \longrightarrow\ \mathcal T(M)
+                         \quad\text{in }\QQ\text{ almost surely}.}
+\]
+In particular the difference $\nu(S_{m_j})-\nu(B_{m_j}^*)$ is eventually constant on almost every prefix sequence.
+
+\hd{Proof of convergence of the limiting series}
+For fixed $h$, apply the estimate of page 10 to \emph{all} integer shifts, with the probability of failure still $O(5^{-h})$ by summation. Therefore almost surely for some finite random $h$ the inequalities there hold for every shift. All ratios are defined and $\nu(Q_k)\ge-h-O(\log(2+|k|))$, proving convergence. By page 9 and Borel--Cantelli, for all sufficiently large $J$ the valuation of $P_J$ is below $cJ/8$. Since $\nu(K_J)=O_\omega(\log(2+J))$, the partial sum $T_J=P_J/K_J$ has valuation strictly below that of its entire tail. This proves nonvanishing.
+
+In these assertions no event $D(M)-i=0$ or $D(M)-M-i=0$ for an integer $i$ needs special treatment. Each has Haar probability zero by the permutation property of page 5 and their union is countable.
+\pg{22\quad The representatives approach the same correction}
+For all sufficiently large $j$, simultaneously for $|i|\le Kj$ the bounds
+\[
+        \nu(A(M)-i)< h+\lceil3\log_5(2+|i|)\rceil
+\]
+are below $j$, for $A=D,D-m$ and the random fixed $h$ on page 21. Since $A(m_j)\equiv A(M)\pmod{5^j}$ the valuations are unchanged. For each fixed $k$ the corresponding ratio term at $m_j$ tends to the term at $M$ by continuity. Through $|k|\le Kj$ its valuation is bounded below by $c|k|-O_\omega(\log(2+|k|))$, uniformly in $j$. This proves convergence of the growing central sum.
+
+By the estimate on page 7 and Borel--Cantelli, $\nu(B_{m_j}^*)\le2j$ eventually. The terms beyond $Kj$ after division by $B_{m_j}^*$ have valuations tending to infinity by the same integral-binomial argument as on page 11. This proves the boxed limit. Convergence to a nonzero value in $\QQ$ implies eventual equality of valuations.
+
+\hd{A tail estimate for the limiting variable}
+Pages 9--11 also apply to Haar $M$ itself after dropping the binomial and the cutoff $KR$: use the all-shift estimate with $h=\lfloor\delta_1 J\rfloor$. The same comparison between the central sum and its tail gives
+\[
+        \PP\{|\nu(\mathcal T(M))|>CJ\}
+                   \le C\exp(-c_0\sqrt{J/\log J}).
+\]
+Thus this limiting \emph{difference} has finite moments of all orders. This does not require any estimate for the finite valuation at a rare individual integer.
+
+\boxline{Two scales coexist. Fluctuations of the carry count grow like the square root of the number of digits. The valuation of the multiplicative correction on a typical sequence eventually stops changing.}
+\pg{23\quad Independence between the two scales}
+Let $P_R^*$ be the polygonal path of page 2, and let $Z_R^*=S_{m_R}/B_{m_R}^*$, with arbitrary fixed values at the exceptional inputs. The following joint conclusion holds under the prefix sampling of that page:
+\[
+       (P_R^*,M,Z_R^*)\ \Longrightarrow\
+                           (\mathcal W,M,\mathcal T(M)).
+\]
+Here $\mathcal W$ has the law of the limiting Brownian path and is independent of the \emph{pair} on its right. In particular the limiting integer-valued difference of valuations is independent of the limiting path.
+
+\hd{Why independence holds}
+For a bounded continuous function $f$ of the path and a bounded measurable function $g$ of the input $M$, we have
+\[
+        \E(f(P_R^*)g(M))\ \longrightarrow\
+                    \E f(\mathcal W)\,\E g(M).
+\]
+This holds for indicators of fixed initial digits by pages 16--18. Their linear combinations approximate bounded measurable functions in $L^1$, since cylinders generate the Borel sets. Apply the conclusion to a bounded test of $(M,\mathcal T(M))$ and use tightness. Pages 21--22 allow replacement by $Z_R^*$. The valuation is continuous at every nonzero value in $\QQ$.
+
+\hd{Arbitrary cutoffs}
+For a positive sample through $X$ one gets the same joint statement for the \emph{endpoint}, using $R=\lfloor\log_5 X\rfloor+1$. Indeed condition the original sample on $1\le m_R\le X$. Its density stays bounded, so the convergence in probability of $Z_R^*-\mathcal T(M)$ to zero and the $L^1$ approximation by cylinders still apply. Each fixed prefix has asymptotically its Haar frequency and page 18 gives the endpoint law on that prefix. One can use $m_R$ in place of $M$ in the tuple since $m_R\to M$ in $\ZZ$.
+\newpage\chapnav{7}{07   Large negative corrections}%
+\hd{24\quad A partial fraction formula}
+In the limiting series of page 21 there are two kinds of small denominator. We determine the asymptotic frequency of large negative corrections, allowing for coincidences and cancellations.
+
+For $k>0$ treat $m$ as fixed and $D$ as a variable. Then
+\[
+\begin{aligned}
+ Q_k&=1+\sum_{i=1}^k \frac{A_{k,i}(m)}{D-m+i},\\
+ A_{k,i}(m)&=(-1)^{i-1}i\binom ki\binom{m-i+k}k,\\
+ Q_{-k}&=1+\sum_{i=0}^{k-1}\frac{B_{k,i}(m)}{D-i},\\
+ B_{k,i}(m)&=(-1)^{k-1-i}(i+1)\binom k{i+1}\binom{i-m}k.
+\end{aligned}
+\]
+Indeed the leading quotient is one. At $D=m-i$ the remaining denominator of $Q_k$ is $(-1)^{i-1}(i-1)!(k-i)!$. At $D=i$ it is $(-1)^{k-1-i} i!(k-1-i)!$ for $Q_{-k}$. Evaluation of the numerators gives the formulas, even if a pole cancels.
+
+\hd{An integral numerator with a small Lipschitz loss}
+Every displayed residue has absolute value at most one on $\ZZ$. The $5$-adic Lipschitz constant in $m$ is at most $k$: in Vandermonde's identity for $\binom{y+h}{k}-\binom yk$ use
+\[
+    \binom hj=\frac hj\binom{h-1}{j-1},
+              \quad 1\le j\le k,\qquad |1/j|_5\le k.
+\]
+For $b_{\pm k}$ the Lipschitz constant on the disc is at most $5^{1+C-ck}$ by the Gauss estimate in $u$. Thus each numerator after multiplication by $b_{\pm k}$ has both norm and Lipschitz constant $O((1+k)5^{-ck})$.
+\pg{25\quad Collect each centre only once}
+For each denominator $F=D-m+i$ or $D-i$ on page 24, the map $F$ is a bijection from the input disc onto a fixed coset of $5^b\ZZ$. Here $b=1$ except for $D-i$ on the shifted disc, where $b=2$. If zero is outside this coset, $|1/F|_5\le5$. Otherwise there is a unique $\alpha$ with $F(\alpha)=0$. Factor
+\[
+                 F(m)=(m-\alpha)U(m).
+\]
+By page 5, $|U|_5=5^{1-b}$ everywhere and $U(\alpha)=F'(\alpha)$. The Lipschitz constant of $U$ is bounded uniformly in $i,\alpha$ by taking the divided difference of the integral series for $F$. The same holds for $1/U$.
+
+Let $N$ be the corresponding numerator including $b_{\pm k}$. Then
+\[
+ \frac{N(m)}{F(m)}=
+ \frac{N(\alpha)/F'(\alpha)}{m-\alpha}
+ +\frac{(N/U)(m)-(N/U)(\alpha)}{m-\alpha}.
+\]
+The second term has norm $O((1+k)5^{-ck})$ uniformly away from the centre. Its value there need not be specified. Add all the first numerators at an identical centre, writing the sum as $r_\alpha$.
+
+\hd{The resulting representation}
+Almost surely on each input disc we have
+\[
+     \mathcal T(M)=G(M)+\sum_{\alpha}\frac{r_\alpha}{M-\alpha},
+     \qquad |G|_5\le C,\qquad
+                 \sum_\alpha |r_\alpha|_5<\infty.
+\]
+Indeed there are $2k$ fractions at index $k$ and their individual residues have norm $O(5^{-ck})$. The uniform remainder bounds give the first estimate. The summable norms also justify rearranging the singular terms, as made explicit on the next page. The centres can accumulate. We make no claim of meromorphy on the full disc.
+\pg{26\quad A sharp tail law}
+\begin{theorem}
+Under Haar sampling on any one of the three discs,
+\[
+     \boxed{\displaystyle
+       \lim_{h\to\infty}5^h\,\PP\{\nu(\mathcal T)\le-h\}
+                      =\kappa_\tau=5\sum_\alpha|r_\alpha|_5 .}
+\]
+The limit is through integers, and $0<\kappa_\tau<\infty$.
+\end{theorem}
+For a single nonzero residue, normalized Haar measure gives exactly
+\[
+ \PP\{\nu(r_\alpha/(M-\alpha))\le-h\}
+           =\min(1,5^{1-h}|r_\alpha|_5).
+\]
+By summing and applying Borel--Cantelli for every fixed integer $h$, only finitely many terms exceed each norm threshold almost surely. This works before as well as after collecting identical centres, proving the asserted rearrangement.
+
+For finitely many \emph{distinct} centres and large enough $h$ the balls in this formula are pairwise disjoint. On each, only the designated term has norm at least $5^h$, hence so does their sum. Off the balls all terms have smaller norm. This proves the formula for a finite list including the uniformly bounded $G$.
+
+The error from omitted centres is at most $5\sum_{\text{omitted}}|r_\alpha|_5$, by the ultrametric inequality and the union bound. This tends to zero, proving the limit. Positivity is verified below.
+
+\hd{The units at a large excursion}
+For any fixed $a\ge1$, conditional on $\nu(\mathcal T)=-h$, the unit $5^h\mathcal T\bmod5^a$ tends to the uniform distribution on units. For a finite list the result is exact for large $h$: on the shell all other terms are uniformly bounded, and inversion of the shell unit is a permutation. For the omitted list use threshold $5^{h-a+1}$ in the preceding bound, losing only a fixed factor. The shell probability is asymptotic to $(4/5)\kappa_\tau5^{-h}$.
+\pg{27\quad An exact computation at depth 15}
+On $m\equiv0$ the distinguished root at $m=15$ is $s=-4$, so
+\[
+   D(15)=10,\qquad D'(15)=47/44,\qquad D'(15)-1=3/44 .
+\]
+Here $B_{15}^*=0$ while $S_{15}\equiv83\bmod125$. Two denominators on page 24 vanish simultaneously, namely $D-m+5$ and $D-10$. Denote by $P_5$ and $N_{10}$ the corresponding \emph{numerators} after summing over all $k$ with their $b_k$ factors, before division by derivatives. We obtain
+\[
+ \begin{aligned}
+     P_5&\equiv219005,& N_{10}&\equiv93500 \pmod{5^8},\\
+     r_{15}&=\tfrac{44}3P_5+\tfrac{44}{47}N_{10},
+         &r_{15}/5&\equiv3\pmod5.
+ \end{aligned}
+\]
+The two contributions have valuations 1 and 3. In particular $\kappa_0\ge1$.
+
+\hd{A check on the sign and the normalization}
+At fixed $m=15$ the derivative at $D=10$ of $(-1)^{15}\binom D{15}$ is $-1/(15\binom{14}{10})=-1/15015$. Their sum must therefore be $-15015 S_{15}$, as can also be seen by multiplying all the shifted binomials by the reciprocal of this derivative. One gets the residue in the \emph{variable $m$} only after dividing each numerator by its own derivative.
+
+On $m\equiv-2$ use the centre $m=-2$ with $D=-5$. Only $D-m+3$ vanishes. The numerator is $41528\bmod5^8$ and $D'-1=-3$. Hence $r_{-2}\equiv4\bmod5$ and $\kappa_{-2}\ge5$. These are auxiliary centres in $\ZZ$. No nonpositive bracket depth is required.
+\pg{28\quad The shifted disc and a precision certificate}
+On $m\equiv-1$ let $\alpha$ be the unique solution of $D(\alpha)-\alpha+4=0$. It is found by the contraction $m\mapsto4+D(m)$ of page 5. Modulo $5^{14}$,
+\[
+              \alpha\equiv4087097404,\qquad
+                     D(\alpha)\equiv4087097400 .
+\]
+The numerator from $D-m+4$ is $9750\bmod5^8$ with valuation three. The derivative $D'-1$ is $-1\bmod5$. If a denominator $D-i$ also vanishes, then $i\ge4087097400$, and all its terms have $b_{-k}\equiv0\bmod5^8$. Division by $D'$ loses only one digit. Consequently
+\[
+            r_\alpha/125\equiv2\bmod5,
+             \qquad\kappa_{-1}\ge 1/25 .
+\]
+
+\hd{Reproducing the three computations}
+The file \file{residues.py} uses the line lift of \Prev{12}{AC, page 12} at precision $5^{14}$ and the exponential of \Prev{17}{AC, page 17}. In forming the primitive, omitted weights $j\ge14$ cost at most $\lfloor\log_5(100j)\rfloor$ digits, leaving at least eight. All retained nonzero integration indices have absolute value $<5^7$. The exponential requires only powers $i$ with $3i<32$, since its argument is divisible by 5 and $\nu(i!)\le i/4$.
+
+At precision $5^8$ the supports of $b_k$ are contained in $[-57,8]$, $[-58,3]$ and $[-52,11]$ at $15,-2,\alpha$ respectively. The $b_k$ lose at most one digit when using the given representative of $\alpha$ by page 24. The binomial numerators lose at most two more. The code also checks the fractions as rational numbers on a separate grid.
+\pg{29\quad Very small errors on the two cubic discs}
+If $\tau=0,-2$, the convergence in the tail law actually satisfies
+\[
+  5^h\PP\{\nu(\mathcal T)\le-h\}
+              =\kappa_\tau+O\big(5^{-c'5^h}\big)
+\]
+for a constant $c'>0$. This estimate concerns the limiting variable, with $h$ tending to infinity \emph{after} passage to the prefix limit.
+
+Indeed all $b_k$ with $k>8$ on the first disc or $k>3$ on the second vanish identically. By \Prev{14}{AC, page 14}, the degrees of $q_3$ are at most 9 and 4. The exponent $\alpha$ there is bounded in degree by zero, so $H$ in \Prev{15}{AC, page 15} has no positive Laurent powers. Also $\theta(\theta a/a)$ has degree at most $-1$ since $a$ has degree one with unit leading coefficient. These statements hold at every precision.
+
+The positive shifts thus supply at most one centre per disc, the ones on page 27. The others have $D$-values at nonnegative integers $i$, and $D$ preserves distances on these discs. For a cutoff $K$ retain all fractions through index $k\le K$. After merging equal centres, their $D$-values are distinct integers between $-5$ and $K+10$. On the two discs the derivatives are units, and every residue is integral. Thus if $K+15<5^h$ all the balls for threshold $5^h$ are disjoint. Use $K=\lfloor 5^h/2\rfloor$. Omitted fractions change the scaled probability by at most $O(5^{-c'5^h})$, by page 26. The same bound holds for the change in the sum of residue norms by the ordinary reverse triangle inequality.
+
+In particular, conditional on $\nu(M-15)=h$ on the first disc, we have $\nu(\mathcal T)=1-h$ except with probability $O(5^{-c''5^h})$. To see this take $K=\lfloor5^{h-2}/2\rfloor$ and apply the same argument at threshold $5^{h-1}$.
+\newpage\chapnav{8}{08   A determinant and two digit counts}%
+\hd{30\quad Return to the matrix in the sixteenth note}
+Write $\Delta_m=\det(I-C_m)$ for the matrix attached to $L_m(t)$ in the \href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/b9062f1c5b1a1914d4363d3e79aa81889c8354ec/research/fiber-rectangle/negative-cycles/core/finite/sixteenth/norms.md}{sixteenth note}. Since $L_m(0)=8^{m-1}((m-1)!)^2(m+1)!/2$, we have the exact formula at nonzero values
+\[
+ \nu(\Delta_m)=3\nu(S_m)-2\nu(L_m)-\nu(m)-\nu(m+1).
+\]
+Here $m\ge2$. On the three discs the last two terms are bounded in probability at arbitrary cutoffs, by counting multiples. Along prefixes each term is eventually constant almost surely. Theorems 1 and 2 therefore give
+\[
+ \boxed{\displaystyle
+   \frac{\nu(\Delta_m)+m/2-3R/2}{\sqrt R}
+                 \ \Longrightarrow\ \mathcal N(0,11/8).}
+\]
+We again assign zero to the displayed variable at a zero determinant. The variance follows from $(3,-2)\Sigma(3,-2)^t=11/8$. The limiting covariances with the normalized $S$ and $L$ coordinates are $5/8$ and $1/4$. The functional limit and the scalar iterated-logarithm law hold with the same substitution $R=j$ along prefixes.
+
+If all depths are sampled, $\nu(\Delta_m)/m$ has limiting masses $2/5$ at $-3/4$ and $3/5$ at $-1/2$. This uses Legendre's formula on the two unit classes.
+
+\boxline{Over an algebraic closure of $\QQ$, the determinant valuation adds the valuations of $1-\lambda$ over the entire spectrum with multiplicity. The law concerns this sum. It does not track individual eigenvalues or energy levels of the spin Hamiltonian.}
+\pg{31\quad Exact transition probabilities on the cubic discs}
+For $\tau=0,-2$ the indicators $c_i$ on page 12 have an exact law even before normalization. Under Haar sampling $c_1$ is respectively $0,1$. For $i\ge1$, conditional on the entire lower prefix, the input digit $x$ is uniform and digit $i$ of $D$ is $(3x+C)\bmod5$, where $C$ depends on that prefix. The next borrow vanishes if
+\[
+                       (3x+C)\bmod 5\ \ge x+c_i .
+\]
+For each $C$ the weak inequality with $c_i=0$ has three solutions by \Prev{26}{AC, page 26}. Equality occurs at one digit since $2$ is invertible. Hence with $c_i=1$ there are two solutions.
+
+The borrow process is therefore a homogeneous Markov chain on $\{0,1\}$ with matrix $P$ and stationary law $(1/2,1/2)$, where
+\[
+          P=\frac15\begin{pmatrix}3&2\\2&3\end{pmatrix},
+  \qquad   \E\,z^{\sum_{i=1}^j c_i}
+       = z^{c_1} e_{c_1}^t(P\,\operatorname{diag}(1,z))^{j-1}
+                        \begin{pmatrix}1\\1\end{pmatrix}.
+\]
+Here $e_0,e_1$ are the coordinate columns. Each path of $j-1$ transitions has the indicated count divided by $5^{j-1}$.
+
+Under stationarity the covariance at lag $k$ is $5^{-k}/4$, by the second eigenvalue. Thus the asymptotic variance per digit is
+\[
+                   \tfrac14\Big(1+2\sum_{k\ge1}5^{-k}\Big)=3/8 .
+\]
+Starting deterministically changes the variance by $O(1)$, since the expectation of the product of two centred states is unchanged and their individual means decay geometrically. This calculation does not cover the shifted branch, where the current digit of $D$ is already fixed by earlier input digits.
+\pg{32\quad The first available digit on the shifted disc}
+On this disc write $m=5u-1$ for $1\le u\le5^{r+1}$. Our statistic is the number $H_r$ of these inputs at which
+\[
+                         \nu(S_m)=2+\nu(m+1).
+\]
+The right hand side is a lower bound everywhere in this progression. By \Prev{28}{AC, page 28}, write $u=5v+j$, $0\le j\le4$, and $\ell(u)=d(5u)/5$. At the first possible digit the test is
+\[
+                 \binom{F_j(x)}{x}\not\equiv0\bmod5,\quad
+  F_j(x)=
+   \begin{cases}
+        \ell(5x+5)-1 &j=0,\\
+        \ell(5x+1) &j=1,\\
+        \ell(5x+j)-1 &2\le j\le4.
+   \end{cases}
+\]
+Here $x=v-1$ for $j=0$ and $x=v$ otherwise. Thus in every case $0\le x<5^r$. By base-5 expansion, success requires each digit of $x$ to be at most the corresponding digit of $F_j(x)$.
+
+\hd{How many children can a prefix have?}
+At a node whose $i$ digits form the integer $x_0$, the next upper digit $C$ is already fixed since $F_j$ has a factor 5 in every nonconstant coefficient. Thus all digits $a$ in $0,\ldots,C$ are allowed. They produce \emph{distinct} next upper digits. In fact
+\[
+     F_j(x_0+5^ia)\equiv F_j(x_0)+5^{i+1}a\pmod{5^{i+2}},
+\]
+by $\ell(u)=d_1u+5d_2u^2+\cdots$ with $d_1\equiv1\bmod5$.
+
+For the five trees the initial states $C_j$ are respectively $4,1,1,2,3$. What happens afterwards can depend on every digit already chosen. The following comparison needs only distinctness, without homogeneity.
+\pg{33\quad A uniform bound from five states}
+Let $J$ be the $5\times5$ matrix indexed by $a,b=0,\ldots,4$ with $J_{ab}=\ind_{a+b\ge4}$. Put
+\[
+     \lambda=\frac1{2\sin(\pi/22)},\qquad w_a=\sin((a+1)\pi/11).
+\]
+Summing the last $a+1$ sine values gives $(Jw)_a=\lambda w_a$. For example, subtract consecutive sums and use the sine difference formula, with the initial value $w_4=\lambda w_0$. All entries of $w$ are positive.
+
+\begin{prop}
+For the shifted disc, with $C_j$ on page 32 and $\mathbf 1$ the column of ones, we have
+\[
+  \sum_{j=0}^4\binom{r+C_j}{C_j}\ \le\ H_r\
+         \le\ \sum_{j=0}^4(J^r\mathbf1)_{C_j}=O(\lambda^r).
+\]
+In particular $H_r/5^{r+1}\to0$ exponentially.
+\end{prop}
+Both comparison vectors start at $\mathbf 1$ and are nondecreasing in the state. At state $a$ there are $a+1$ children with distinct states. Thus the least possible sum of the lower bounds uses states $0,\ldots,a$, giving the new binomial coefficient by summation. For the upper bound take the last $a+1$ states, giving $J$. These operations preserve monotonicity. The sine vector dominates a positive multiple of $\mathbf 1$, proving the growth estimate by comparison.
+
+\hd{What the estimate does and does not count}
+At $r=2$ the bounds are 37 and 59 and the actual count is 55. This is the count independently recovered from the original operator through depth 624 in AC. An input omitted by this test gives higher divisibility, which includes the possibility of zero. The upper bound on $H_r$ is not an upper bound on the number of nonzero evaluations.
+\pg{34\quad Counting without making the large integers}
+Here are the counts $H_r$ from the digit rule, with the lower and upper bounds from page 33. The sample extends to $m=5^{r+2}-1$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$r$&Lower&$H_r$&Upper&$H_r/3^r$\\
+\midrule
+0 & 5 & 5 & 5 & 5.00000\\
+1 & 16 & 16 & 16 & 5.33333\\
+2 & 37 & 55 & 59 & 6.11111\\
+3 & 73 & 148 & 204 & 5.48148\\
+4 & 130 & 433 & 721 & 5.34568\\
+5 & 215 & 1299 & 2528 & 5.34568\\
+6 & 336 & 3981 & 8888 & 5.46091\\
+7 & 502 & 11986 & 31219 & 5.48057\\
+8 & 723 & 35909 & 109692 & 5.47310\\
+9 & 1010 & 107407 & 385374 & 5.45684\\
+10 & 1375 & 322260 & 1353962 & 5.45750\\
+11 & 1831 & 966740 & 4756909 & 5.45728\\
+12 & 2392 & 2899822 & 16712644 & 5.45653\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $r=12$ the five counts at $j=0,1,2,3,4$ are
+\[
+              649091,\ 525892,\ 431469,\ 645907,\ 647463.
+\]
+The computation visits the allowable prefixes, using the congruence on page 32 to sum the last two steps together. For $r\le5$ it also loops over all inputs to compare.
+
+Only $D_1,\ldots,D_r$ from \Prev{38}{AC, page 38} are needed for $\ell\bmod5^r$, because the coefficient of $u^k$ in $\ell$ is $5^{k-1}D_k/5$. The count uses no floating-point comparisons.
+
+\boxline{The last column suggests a question about convergence. The five-state comparison by itself does not establish an asymptotic constant. In particular the exact count $3^r$ on each of the two cubic discs in AC concerns a different digit test.}
+\newpage\chapnav{9}{09   Checks and references}%
+\hd{35\quad How to reproduce the arithmetic}
+Run the scripts in this directory with 64-bit Python 3.10 or newer and assertions enabled. The companion directory \file{../ternary} is required. It contains the trajectory solver and the Taylor coefficients used here. Install \file{python-flint} for the first two commands.
+\begin{quote}\ttfamily\small
+python -B matrix.py\\
+python -B residues.py\\
+python -B digits.py
+\end{quote}
+The driver in the negative-cycle directory compares the complete outputs using \file{python -B check.py --fluctuations}.
+
+\smh{Determinant.}
+The first script constructs $W/x$, its reciprocal, the matrix from the sixteenth note and the determinant over the rationals. It compares the result to a separate triangular product through depth 40. It checks the carry formula on all pairs through four base-5 digits. The covariance it checks is the exact matrix multiplication on pages 3 and 30, not a simulation.
+
+\smh{Residues.}
+The second script checks the partial fractions for both signs and 228 pairs $(k,m)$. It reproduces the three nonzero residues at two precisions and compares $S_{15}$ modulo $5^8$ with the original operator. At precision $5^{14}$ it obtains $r_{15}\equiv243865\bmod5^8$.
+
+\smh{Digit counts.}
+The third script computes all entries on page 34, and compares the Markov count on page 31 with a direct computation of the exponent on all eight-digit representatives of each cubic disc. It includes a numerical check of the trigonometric identity, which was proved algebraically on page 33.
+
+All limit results require the proofs in the text. These finite checks do not extrapolate a normal law, decide an infinite zero set or certify that a particular $5$-adic number is an ordinary integer.
+\pg{36\quad Attribution, context and open questions}
+\smh{Original questions.}
+Yuta Shibahara (corcondor) proposed the connection between $L_3=1728$, the $j$ invariant and complex multiplication. He asked whether the cubic $(x-1)(x-3)(x-4)$ relates both to elliptic curves and to the Ising mean-field equation. He suggested using the two neighbouring curves to explain the discrepancy $-6912$ and to seek modular formulas at general depth. He also proposed investigating imaginary quadratic fields because of the exceptional multiplicity at 41.
+
+The present developments are joint research by Yuta Shibahara and AI. This draft is unreviewed and has no formal proof in a proof assistant.
+
+\hd{Mathematical background}
+\reference{https://www.math.mcgill.ca/darmon/courses/10-11/nt/Granville-appendices.pdf}{A. Granville, Arithmetic properties of binomial coefficients, for the classical rule of Kummer. The extension needed here is proved on page 6.}
+\reference{https://arxiv.org/abs/1803.02178}{M. Drmota and C. Krattenthaler, A joint central limit theorem for the sum-of-digits function, and asymptotic divisibility of Catalan-like sequences. A comparison for sums of digits of linear multiples.}
+\reference{https://www.stat.berkeley.edu/~aldous/205B/bmbook.pdf}{P. M\"orters and Y. Peres, Brownian Motion, draft of 25 May 2008. Strong Markov property, reflection, Skorokhod embedding and the law of the iterated logarithm.}
+
+The nonlinear coordinates here require the curved character sum of page 7. The arithmetic input and zero-count estimates are in \Prev{1}{the companion note AC}. Its proof of density one is independent of the estimates on digit sums.
+
+\boxline{Remaining questions include uniform control of large \emph{positive} corrections and nonvanishing of the original word at every positive depth. The counting measure is on bracket depths. It is unrelated to the thermal distribution of an Ising model or the measurement of an energy splitting.}
+\end{document}

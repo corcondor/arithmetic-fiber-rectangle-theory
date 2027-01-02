@@ -1,0 +1,9 @@
+k = 2 n = 4 support sizes 8 8 TV 1/4 H^2 0.500000000000
+contrast at order k 3.8620553924E-2
+k = 2 n = 14 support sizes 63 63 TV 175/2048 H^2 0.032309140960
+contrast at order k 3.4927670099E-2
+k = 4 n = 12 support sizes 545 545 TV 3/128 H^2 0.033930826176
+contrast at order k -1.3198571226E-3
+k = 4 n = 20 support sizes 3361 3361 TV 135/16384 H^2 0.001648945091
+contrast at order k -1.1219081195E-3
+Exact field and Y-correlation identities and phase tests passed

@@ -1,0 +1,520 @@
+% !TeX program = xelatex
+% Compile twice from reports. Windows: Yu Mincho / Yu Gothic.
+% On other systems use a CJK serif/sans pair such as Noto CJK.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,xeCJK}
+\usepackage{amsmath,amssymb,geometry,booktabs,xcolor,fancyhdr,hyperref}
+\geometry{left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=17pt,headsep=7mm,footskip=11mm}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\IfFontExistsTF{Yu Mincho}{
+\setCJKmonofont{Yu Gothic}
+\setCJKmainfont[BoldFont=Yu Gothic Bold]{Yu Mincho}
+\setCJKsansfont[BoldFont=Yu Gothic Bold]{Yu Gothic}
+}{
+\setCJKmainfont{Noto Serif CJK JP}
+\setCJKsansfont{Noto Sans CJK JP}
+\setCJKmonofont{Noto Sans CJK JP}
+}
+\definecolor{ink}{HTML}{142C42}
+\definecolor{green}{HTML}{006864}
+\definecolor{blue}{HTML}{245683}
+\definecolor{tint}{HTML}{E8F4F2}
+\definecolor{graytxt}{HTML}{425D71}
+\hypersetup{colorlinks=true,linkcolor=green,urlcolor=blue,
+pdftitle={負三角形と特性多項式},pdfsubject={符号付き完全グラフと完全二部グラフの研究ノート}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\chapternamejp}{概要}
+\fancyhead[L]{\sffamily\small\color{ink}負三角形と特性多項式}
+\fancyhead[R]{\sffamily\small\color{green}\chapternamejp}
+\fancyfoot[L]{\sffamily\small\color{graytxt}研究ノート\quad 2026.12.29\qquad 未査読・Lean 未形式化}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength\parindent{0pt}
+\setlength\parskip{4.5pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{4pt}
+\setlength\belowdisplayshortskip{5pt}
+\renewcommand{\arraystretch}{1.14}
+\linespread{1.10}
+\raggedbottom
+\emergencystretch=1.8em
+\newcommand{\head}[1]{{\par\sffamily\bfseries\color{ink}\fontsize{19}{25}\selectfont #1\par}\vspace{2mm}}
+\newcommand{\pg}[3]{\clearpage\renewcommand{\chapternamejp}{#1}\pdfbookmark[1]{#2}{#3}\head{#2}}
+\newcommand{\subh}[1]{\par\vspace{1.4mm}{\sffamily\bfseries\color{green}\large #1\par}\nopagebreak}
+\newcommand{\quiet}[1]{{\small\color{graytxt}#1\par}}
+\providecommand{\strong}{}
+\renewcommand{\strong}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength\fboxsep{8pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\bb}{\boldsymbol b}
+\newcommand{\sg}{\sigma}
+\newcommand{\cy}{\Gamma}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\nc}{\mathrm{NCV}}
+\newcommand{\pa}{\operatorname{conv}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\sep}{\quad\vert\quad}
+\newcommand{\degr}{\operatorname{deg}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\br}[1]{\left(#1\right)}
+\newcommand{\um}{\underline}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bvec}{\boldsymbol b}
+\newcommand{\sect}[2]{\hyperref[#1]{#2}}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{負三角形と特性多項式}{ttitle}
+{\sffamily\bfseries\color{green}\small 符号付き完全グラフ\quad 補論\qquad 2026年12月29日\par}
+\vspace{3mm}
+{\sffamily\bfseries\fontsize{24}{32}\selectfont 負三角形はどの頂点に集まっているか\par}
+\vspace{1mm}
+{\sffamily\large\color{graytxt}頂点の度数表、特性多項式、負閉路数の剰余の分布\par}
+\vspace{4mm}
+
+$K_n$ の各辺に正負の符号を付ける。辺の符号の積が負の無向単純閉路を、長さ $j$ ごとに $b_j$ 個と数える。$\bb=(b_3,\ldots,b_n)$ は全長の記録である。頂点 $v$ に入る負三角形は $t_v$ 個とし、
+\[
+ h(t)=\#\{v:t_v=t\},\qquad T=\sum_v t_v^2=\sum_t t^2 h(t)
+\]
+とおく。$\sum_t h(t)=n$、$\sum_t t h(t)=3b_3$ である。
+
+\subh{8頂点で試す}
+負の辺だけを列挙する。$04$ は頂点0と4を結ぶ辺を表す。この二例は Shibahara の初期稿にある。
+\begin{center}\small
+\begin{tabular}{lcrr}\toprule
+負辺&小さい順に並べた $t_v$&$h(7)$&$T$\\\midrule
+\texttt{04 14 05 25 16 26 36}&$7,8,9,9,11,11,11,12$&1&782\\
+\texttt{04 14 05 25 16 26 46}&$7,7,9,9,11,11,12,12$&2&790\\\bottomrule
+\end{tabular}
+\end{center}
+どちらも $\bb=(26,110,336,840,1440,1264)$ である。頂点を切り替えても三角形の符号は変わらず、頂点の付け替えは $t_v$ を並べ替えるだけである。従って $h(7)$ が違うことから、二つは切替同型ではない。
+
+\panel{\strong{主結果}\quad $S$ は対角が零、その他の成分が辺の符号である行列とし、$p(z)=\det(zI-S)$ とする。$n\ge6$ とし、$n$ が偶数なら $H=16$、奇数なら $H=32$ とおく。次の二つの記録は相互に計算できる。
+\[
+ \bb\bmod H
+ \quad\longleftrightarrow\quad
+ \left(p\bmod 4H,\ \left\lfloor\frac{4T}{H}\right\rfloor\bmod2\right).
+\]
+十分大きい $n$ では、可能な各多項式に対し右端のビットは両方とも現れる。一様に選んだ切替同型類では、各多項式を固定しても二つの確率は指数的に速く半々に近づく。}
+
+\subh{読み方}
+2〜7頁で相互の復元と限界を示す。8頁で8〜13頂点の計算を示す。9頁以降は、道や星を使って残りの桁を動かし、剰余の分布を求める。ここでいう剰余の一致は、整数としての全長の一致より弱い。
+
+\pg{I　復元}{1　特性多項式に最初に現れる局所量}{tdet}
+$\cy_j=(n)_j/(2j)-2b_j$ を長さ $j$ の単純閉路の符号和とする。$(n)_j$ は下降階乗である。二種類の係数を使う。
+\[
+ p(z)=\sum_{k=0}^n c_k z^{n-k},\quad
+ p(z-1)=\sum_{k=0}^n c_k^* z^{n-k},\quad
+ c_k^*=\sum_{i=0}^k(-1)^{k-i}\binom{n-i}{k-i}c_i .
+\]
+平行移動は整数係数で逆にできるので、法を指定しても区別能力は同じである。
+
+\subh{6点までの置換}
+行列式を置換で展開すると、互換は $-1$、長さ3以上の巡回置換は二つの向きで当該閉路の符号の $-2$ 倍になる。従って
+\[
+\begin{aligned}
+ c_0&=1,\quad c_1=0,\quad c_2=-\binom n2,\quad c_3=-2\cy_3,\\
+ c_4&=-2\cy_4+3\binom n4,\qquad c_5=-2\cy_5+2\binom{n-3}{2}\cy_3,\\
+ c_6&=-2\cy_6+2\binom{n-4}{2}\cy_4-15\binom n6+4D .
+\end{aligned}                                                     \tag{1}
+\]
+$D$ は、頂点を共有しない二つの三角形の符号の積を順序なしで足したものとする。$M=\binom{n-1}2$ とおけば
+\[
+ D=\frac{\cy_3^2-\binom n3}{2}
+       -\frac{\sum_v(M-2t_v)^2-nM}{2}+2\cy_4 .
+\]
+全ての対から、共有する頂点ごとに一度引いた。二点を共有する対は二度引かれるので、四角形に対角線を一本選んだものとして一度戻した。
+
+\panel{(1) で $\sum_v(M-2t_v)^2=nM^2-12Mb_3+4T$ を代入し、$c_6^*$ を計算すると
+\[
+     c_6^*=B(n,b_3,b_4,b_5)+4b_6-8T .                              \tag{2}
+\]
+$B$ はこの式の計算で $T=b_6=0$ と置いた項である。$b_3,b_4,b_5$ を $H$ ずつ変えても $B\bmod 4H$ は変わらない。実際、各 $\cy_i$ の変化は $2H$ の倍数で、(1) では少なくとも2倍される。}
+
+\subh{最初の五つの係数}
+(1) は対角係数が4の三角形の関係を与える。従って $c_3,c_4,c_5$ を $4H$ で割った余りと、$b_3,b_4,b_5$ を $H$ で割った余りは相互に計算できる。$n$ は全ての比較で既知とする。
+
+\pg{I　復元}{2　平行移動すると高い次数の項が消える}{tshift}
+負辺だけを残した普通のグラフを $G$、その隣接行列を $A$、全成分1の行列を $J$ とする。$S=J-I-2A$ である。$\ind$ は全成分1の列ベクトルである。
+\[
+ a_j=[x^j]\det(I+xA),\qquad w_i=\ind^{\mathsf T}A^i\ind .
+\]
+$w_0=n$ で、$w_i$ は長さ $i$ の向き付き歩行の数になる。行列式の階数1の更新公式を使うと
+\[
+\begin{aligned}
+ \sum c_k^* t^k&=\det(I+2tA)\left(1-t\sum_{i\ge0}(-2t)^i w_i\right),\\
+ c_k^*&=2^ka_k-2^{k-1}\sum_{i=0}^{k-1}(-1)^i a_{k-1-i}w_i \quad(k\ge1).
+\end{aligned}                                                       \tag{3}
+\]
+形式的べき級数で計算すれば逆行列の収束を考える必要はない。
+
+\subh{2で割り切れる理由}
+$i>0$ なら $w_i$ は偶数である。奇数長では中央の一辺の両端が異なるため歩行と逆向きの歩行が対を作る。偶数長なら $w_{2j}=\|A^j\ind\|^2\equiv w_j\pmod2$ を使う。$a_j$ では長さ3以上の巡回置換の向きを反転できるので、$a_{2j}$ の偶奇は $j$ 本のマッチング数 $m_j$ の偶奇 $\mu_j$ となる。$a_{2j+1}$ は偶数である。
+
+\panel{従って $2^{k-1}\mid c_k^*$ であり、$n$ または $k$ が偶数なら $2^k\mid c_k^*$ である。偶数 $n$ では $k\ge6$ の全ての $c_k^*$ が法64で消える。奇数 $n$ では $k\ge8$ の項が法128で消え、
+\[
+                     c_7^*/64\equiv \mu_3\pmod 2 .
+\]
+残る問題は奇数 $n$ の $c_6^*/64$ の偶奇である。}
+
+\subh{奇数頂点での代表}
+奇数 $n$ では奇次数の頂点全体を切り替えると全次数が偶数になる。実際、部分集合 $U$ の切替による次数の変化は法2で $|U|+\ind_{v\in U}$ である。全次数が偶数の代表同士を移すのは空集合と全体の切替だけで、得られるグラフは一意である。
+
+\quiet{ここまでの行列に関する事実は Greaves--Yatsyna の定理2.4、補題2.6、3.1、3.8と系3.2、3.7に関連する。文献と本稿の区別は最終頁参照。}
+
+\pg{I　復元}{3　5辺の道を両端から数える}{tpaths}
+この頁では $n$ は奇数とし、前頁末の全次数が偶数の代表を使う。$e$ はその辺数、$Z_i$ と $p_i$ は負辺だけのグラフの無向単純 $i$ 閉路数と $i$ 辺の道の数である。以下、合同式は全て法2とする。
+
+\subh{長さ3と長さ5}
+長さ3の道を中央の辺 $uv$ から両側に延ばす。両端が一致する場合を除くと
+\[
+ p_3=\sum_{uv\in E(G)}(d_u-1)(d_v-1)-3Z_3\equiv e+Z_3.
+\]
+さらに
+\[
+                            p_5\equiv p_3+Z_5.                       \tag{4}
+\]
+実際、無向の道 $xuvy$ を一つずつ取り、$x,y$ の外側に一点ずつ足す。$[ij]$ を隣接の指示関数と書く。新しい二点の重複も許せば候補数は
+\[
+ (d_x-1-[xv]-[xy])(d_y-1-[yu]-[xy]).
+\]
+同じ点を足してしまう組の総数は $5Z_5$ である。積を展開したときの定数1以外の寄与は次の通り全て偶数である。
+\begin{itemize}\setlength\itemsep{1pt}
+\item $[xy]$ は四角形ごとに4通り。$[xv]+[yu]$ は三角形に辺を一本付けた形ごとに2通り。
+\item $[xv][yu]$ は中央の辺の向きを固定すれば、二つの異なる共通隣点を交換して対になる。
+\item $[xy]([xv]+[yu])$ は四角形と対角線一本の指定ごとに4通り。
+\end{itemize}
+これは部分グラフの計数なので、ほかに辺があっても変わらない。
+
+\subh{第6係数を道で表す}
+$i\ge2$ の $w_i$ は両側の $A\ind$ が偶数ベクトルなので4の倍数である。$a_5=2(Z_5-Z_{3,1})$ で、$Z_{3,1}$ は三角形とそれに接しない辺の組の数である。三角形の三頂点に接する辺は、その次数和から3を引いた奇数本なので $Z_{3,1}\equiv(e+1)Z_3$。よって (3) から
+\[
+ \frac{c_6^*}{64}\equiv \mu_3+e\mu_2+Z_5+(e+1)Z_3
+                    \equiv p_5+(1+e)\mu_3 .                       \tag{5}
+\]
+最後に $p_3\equiv e\mu_2+\mu_3$ と (4) を使った。前者は辺一本を2本のマッチングに重ねて数えれば、奇数回現れるのが3本のマッチングと3辺の道だけであることによる。
+
+\pg{I　復元}{4　負閉路数だけから相互に復元する}{tinverse}
+$\alpha_j=n-j+1$ とし、$D_j=b_j-\alpha_j b_{j-1}$、
+$E_j=D_j-\alpha_jD_{j-1}$ と置く。$X=D_4/4$、$Y=D_5/4$、$W=E_7/16$ は整数である。$b_7$ がない場合は $W$ を使わない。マッチングの補論1〜5頁の計数から、奇数 $n$ では $u=b_3\bmod2$ とおいて
+\[
+ e\equiv u,\quad \mu_2\equiv [b_3-(n-2)u]/2,\quad
+ \mu_3\equiv X+(1+u)\mu_2,\quad p_5\equiv W \pmod2 .
+\]
+よって (5) から $c_6^*/64\equiv W+(1+u)\mu_3\pmod2$ となる。
+
+\subh{負閉路数からの計算}
+$b_3,\ldots,b_n$ を法 $H$ で知っているとする。まず (1) で $c_0,\ldots,c_5$ が法 $4H$ で分かる。偶数 $n$ では残る $c_k^*$ は全て零、奇数 $n$ も上の式と3頁で残る係数が分かる。平行移動を戻せば $p\bmod 4H$ を得る。(2) を8で割れば $T\bmod(H/2)$ も分かる。
+
+\subh{逆方向の計算}
+$p\bmod4H$ が与えられたら、(1) により $b_3,b_4,b_5$ が法 $H$ で分かる。道の展開から
+\[
+ D_6\equiv
+ \begin{cases}
+ 0\pmod 8 & (n\text{ 偶数}),\\
+ -4(n-5)(n-4)\mu_2\pmod{16} & (n\text{ 奇数})
+ \end{cases}                                                       \tag{6}
+\]
+となる。従って $b_6\bmod H$ の候補は $H/2$ だけ離れた二つに絞れる。(2) に代入すると $T\bmod (H/2)$ の候補も $H/4$ だけ離れる。$\lfloor 4T/H\rfloor$ の偶奇で一方を選べる。
+
+奇数 $n$ では $c_6^*$ と $\mu_3$ から $W\bmod2$ が分かる。これは $E_7\bmod32$ を与える。偶数 $n$ では $E_7\equiv0\pmod{16}$ である。それ以後、$j\ge8$ では常に $E_j\equiv0\pmod{32}$ なので、$b_j$ を順番に求められる。(6) とこれらの差分の計算は10頁で示す。
+
+\panel{全長が同じなら、$p$ の全係数が偶数 $n$ で法64、奇数 $n$ で法128まで一致する。8頁の例から、それぞれの偶奇の全頂点数に共通する法はこれが最大である。個々の $n$ ごとの最大の法を主張しているわけではない。}
+
+\pg{I　復元}{5　奇数頂点で辺の本数を16で割る}{tedges}
+奇数 $n\ge7$ とし、全次数が偶数の代表を使う。$d_v=2l_v$、$L=\sum_v l_v^2$ とする。$t_{ij}$ は辺 $ij$ を通る負三角形の個数とする。法2で $t_{ij}\equiv A_{ij}+d_i+d_j$ なので、代表の負辺数 $e$ は $t_{ij}$ が奇数の辺の総数である。
+
+\subh{頂点の個数を法4で数える}
+$Z_{3,v}$ を $v$ を含む負辺グラフ内の三角形数とする。各三角形の負辺数の偶奇を展開すると
+\[
+ \begin{aligned}
+ t_v&=e+nd_v-d_v^2-2\sum_{w\sim v}d_w+4Z_{3,v}
+       \equiv e+2l_v\pmod4,\\
+ b_3&=(n-2)e-2\sum_v\binom{d_v}2+4Z_3=ne-4L+4Z_3 .
+ \end{aligned}
+\]
+$r=nb_3\bmod4$ は $e$ を4で割った余りである。$C_i=\#\{v:t_v\equiv i\pmod4\}$ とし、添字を法4で読む。$(t_v-r)^2/4$ は $l_v$ が奇数のときに限り法4で1、他は0である。従って
+\[
+            L\equiv C_{r+2}\equiv (T-6rb_3+nr^2)/4\pmod4 .          \tag{7}
+\]
+
+\subh{負辺だけの三角形}
+$p_{2,1}$ は負辺グラフ内の2辺の道と、それと頂点を共有しない辺との組数である。マッチングの補論 (4) より
+\[
+ X+Y\equiv -(n-3)m_2+p_3-(n-3)Z_3+2(p_{2,1}-p_4)\pmod4.
+\]
+4頁の式で $\sum_{uv\in E}(d_u+d_v)=\sum d_v^2\equiv0\pmod4$ だから $p_3\equiv e-3Z_3\pmod4$。また $p_{2,1}\equiv p_4\equiv e+Z_3\pmod2$ である。実際、$p_2\equiv e$ で、辺と2辺の道を重ねると、離れるもののほかに三角形と3本の星が奇数回残り、星は偶数個である。2辺の道の両端を延ばすと、四角形は4回、両端 $x,y$ が隣接するときの不適な延長は $d_x+d_y-3$ 通りあり、後者が法2で $3Z_3$ となる。
+
+\panel{以上から、下の順に計算できる。$n^{-1}$ は法16での逆元である。
+\[
+ Z_3\equiv n\big[r-(n-3)\mu_2-X-Y\big]\pmod4,\qquad
+ e\equiv n^{-1}(b_3+4L-4Z_3)\pmod{16}.
+\]
+11頂点に $e=35,19$ で全長が同じ例があり、法32には上げられない。}
+
+\pg{I　復元}{6　度数表を四つに分けたときの制約}{tvector}
+頂点数の等しい二つの符号付けで $\bb$ が同じとし、$D=(D_0,D_1,D_2,D_3)$ を $C=(C_0,C_1,C_2,C_3)$ の差とする。この頁での $D_i$ は5頁の閉路数の差分とは別である。頂点数は偶奇ごとに全てを動かす。
+
+\panel{\strong{差の張る整数格子}\quad 偶数 $n\ge6$ では全ての差の整数結合が作る集合は
+\[
+ \left\{D\in(2\mathbb Z)^4:
+ \sum_iD_i=0,\quad D_1+D_3\equiv0\pmod8,\quad D_1+D_2\equiv0\pmod4\right\}.
+\]
+奇数 $n\ge7$ では $(4,0,-4,0),(0,4,0,-4)$ の整数結合全体である。従って $C$ に対する、頂点数の偶奇だけを固定した普遍的な線形合同条件はこれで尽くされる。全ての格子点が一組だけの差で実現するとは言っていない。}
+
+\subh{偶数の場合}
+頂点 $v$ を消した後で $i$ 本の負辺マッチング数の偶奇を $\mu_i^v$ とする。$b_3$ は偶数であり、消した後の負三角形数は $b_3-t_v$ なので、法2で
+\[
+ \mu_1^v=t_v\bmod2,\qquad
+ \mu_2^v\equiv [b_3-t_v-(n-3)\mu_1^v]/2.
+\]
+従って $t_v\bmod4$ と二つの偶奇は一対一に対応する。マッチングの補論13頁と15頁から、この二列の内積と自己内積は法2で零であり、$N_i=\sum_v\mu_i^v$ について
+\[
+ N_1\equiv(n+1)b_3+[b_6-(n-5)b_5]/2\pmod8,\qquad N_2\equiv Y\pmod4 .
+\]
+従って四つの $C_i$ は全て偶数である。$N_1=C_1+C_3$ であり、$N_2$ は偶数添字と奇数添字から一つずつ取った和である。$D_1\equiv D_3$、$D_0\equiv D_2$ が法4で成り立つので主張した必要条件を得る。
+
+\subh{奇数の場合と十分性}
+奇数では6頁により $C_r,C_{r+2}$ だけが現れ、(7) が法4での制約を与える。次頁の表は奇数の二つの生成元と偶数の三つの生成元を与える。偶数の場合は $D_3/2$ 倍の第三行を差し引く。次に残る第2成分（添字2）を第二行で消すと、残りは第一行の整数倍である。
+
+\pg{I　復元}{7　反例と全ての重複の比較}{tcounts}
+頂点0に接する辺を正にする。整数の下位ビットから $i=2,\ldots,n-1$ の順に、各 $i$ で $j=1,\ldots,i-1$ の辺 $ij$ に割り当て、1を負とする。各行で全長は一致する。差は左から右を引いたものである。
+\begin{center}\small
+\begin{tabular}{rrrcrr}\toprule
+$n$&左&右&$\Delta C$&$\Delta T$&$\Delta c_6^*$\\\midrule
+8&1968255&201927&$(8,-8,0,0)$&0&0\\
+8&738887&133247&$(-4,0,4,0)$&$-24$&192\\
+10&22034025031&2217093711&$(-2,-2,2,2)$&0&0\\
+9&105059527&5356103&$(4,0,-4,0)$&$-16$&128\\
+9&85203071&18902599&$(0,4,0,-4)$&16&$-128$\\
+8&328271&43591&$(0,0,0,0)$&$-8$&64\\
+11&11555624197183&251270274111&$(0,-4,0,4)$&$-48$&384\\\bottomrule
+\end{tabular}
+\end{center}
+偶数と奇数のどちらも $\Delta c_6^*$ が5頁の法そのものになる。最後の行が6頁の $e$ の例である。$C$ の一致から $T$ の一致は言えず、逆も言えない。
+
+\subh{全長が同じとき、どれだけ残るか}
+切替同型類の相異なる順序なしの対を数える。右の三列は全長の一致に、指定した一条件だけをそれぞれ加えた。
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+$n$&全長が同じ&$C$ も同じ&$T$ も同じ&$h$ 全体も同じ\\\midrule
+8&11&5&2&0\\
+9&22&18&6&0\\
+10&599&388&189&27\\
+11&2\,608&1\,978&1\,536&866\\
+12&39\,068&17\,216&19\,613&5\,140\\
+13&463\,808&294\,598&323\,620&167\,138\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{奇数頂点で長さ7が必要な理由}
+負辺のグラフが七角形に葉を一つ付けて独立な一辺を加えたものと、中心から長さ3の腕を三本出した木を考える。孤立点で奇数 $n\ge11$ にそろえる。マッチングの補論5頁により $b_3,\ldots,b_6$ は一致し、$\mu_5$ は異なる。そこで同補論 (2)、本補論 (2)、(5)、(7) と6頁の $e$ の式を使うと
+\[
+ \frac{\Delta b_7}{16}\equiv\frac{\Delta c_6}{64}\equiv
+ \frac{\Delta T}{8}\equiv\frac{\Delta C_{r+2}}{2}\equiv\frac{\Delta e}{8}
+ \equiv\Delta\mu_5\equiv 1\pmod2 .
+\]
+$n=11$ では $b_7=57\,272,57\,288$、$c_6^*=2624,2560$ になる。
+
+\pg{II　分布}{8　剰余のどこに自由があるか}{tlaw}
+$\bb$ の各成分を一律に $2^h$ で割った余りを $B_h$ とする。以下の $h$ は精度であり、度数表 $h(t)$ とは別である。$n$ が十分大きいときに成り立つ主張では、頂点数の偶奇を固定してよい。確率は切替同型類を一様に選んだものである。各辺に独立な等確率の符号を入れても同じ結論が成り立つ。
+
+\panel{\strong{定理A}\quad $1\le h\le9$ とする。$B_h$ が取り得る値は、次頁の合同式を満たすベクトル全てである。各値の確率は、その個数の逆数に対し相対誤差 $\exp(-\Omega(n))$ である。個数の底2の対数は次の通り。
+\begin{center}\small
+\begin{tabular}{c|rrrrrrrrr}
+$h$&1&2&3&4&5&6&7&8&9\\\hline
+$n$ 偶数&0&1&3&7&11&17&23&31&39\\
+$n$ 奇数&1&2&4&7&12&17&24&31&40
+\end{tabular}
+\end{center}
+従って十分大きな偶数 $n$ で $B_4$ は128通り、奇数 $n$ で $B_5$ は4096通りになる。}
+
+\subh{一般の精度}
+固定した $\eta\in(0,1/2)$ を取り、$1\le h\le(1/2-\eta)\log_2 n$ を許す。$A_h$ を $B_h$ の種類数、$P_h$ を最も確率の高い一種類の確率とする。
+\[
+ \binom h2+\#\{6\le j\le h+2:j\equiv n\bmod2\}
+ \le -\log_2 P_h+o(1)\le \log_2 A_h+o(1)
+ \le \binom h2+O(h).                                                \tag{8}
+\]
+奇数 $n$ なら一番左の辺にさらに1を加えられる。従って $h$ を増やすとき、最も大きい確率と種類数の逆数は、対数を取った先頭項が一致する。一般の $h$ での一様性をここでは仮定しない。
+
+\subh{行列の側でも分布を求める}
+$3\le l\le(1/2-\eta)\log_2 n$ のとき、特性多項式の法 $2^l$ での種類数は $2^{\binom{l-2}{2}+(n\bmod2)}$ で、各値の確率はその逆数の $1+o(1)$ 倍である。$l$ が固定なら誤差は指数的に小さい。固定した法での種類数の公式は Greaves--Phan の定理1.3である。14頁では上界を文献から使い、分布を導くための作用を構成する。
+
+\quiet{これらは全長の各成分を同じ精度で観測する場合である。非常に長い閉路はその精度では新しい情報を与えない。全ての桁を使うときの一意性には直接移せない。}
+
+\pg{II　分布}{9　短い閉路数の間の合同式}{tsteps}
+$P_{i,p}$ を、負辺グラフの $i$ 辺の部分集合で、孤立点を除くと $p$ 本の空でない道になるものの数とする。$Z_j$ は負辺グラフ内の通常の $j$ 閉路数である。Shibahara の包除式に $r=i+p$ を入れると
+\[
+ b_j=(-2)^{j-1}Z_j+
+ \sum_{i,p\ge1,\ r=i+p\le j}(-1)^{i-1}2^{r-2}
+             (n-r)_{j-r}\,(p-1)!\binom{j-r+p-1}{p-1}P_{i,p}.          \tag{9}
+\]
+ここでは代表の全次数が偶数という条件は付けない。
+
+\subh{定理Aの条件}
+$n$ が奇数なら $u=b_3\bmod2$、$m=([b_3-(n-2)u]/2)\bmod2$ とし、偶数なら $m=0$ とする。5頁の $D_j,E_j$ を使う。各条件の法を $2^h$ 以下に切り詰めて読む。
+\[
+\begin{array}{rl}
+ b_3&\equiv0\pmod2 \quad(n\text{ 偶数のみ}),\\
+ D_4&\equiv0\pmod4,\\
+ D_5&\equiv-4(n-4)m\pmod8,\\
+ D_6&\equiv-4(n-5)(n-4)m\pmod{2^{3+(n\bmod2)}},\\
+ E_j&\equiv0\pmod{2^{j-2-\ind_{j\equiv n\bmod2}}}\quad(7\le j\le11),\\
+ E_j&\equiv0\pmod{512}\quad(j\ge12).
+\end{array}                                                        \tag{10}
+\]
+存在する成分だけを使う。最初の四行は (9) から従う。実際、$D_4,D_5$ はマッチングの補論 (4) であり、$D_6$ は法16で $-4(n-5)(n-4)m_2+8(n-5)P_{3,2}$ である。
+
+\subh{二階差分}
+$E_j$ の $r=j$ の項は全て $2^{j-2}$ の倍数である。$r=j-1$ の項は $2^{j-3}(n-j+1)$ の倍数で、$p=1$ 以外にはさらに因子2が付く。$Z_j,Z_{j-1},Z_{j-2}$ の係数はどれも $2^{j-2}$ で割り切れる。
+
+$r\le j-2$ は二項係数の二階差分を取るため $p\le2$ では消える。$p\ge3$ なら $r\ge6$ で、係数は $2^{r-1}(n-r)_{j-r}$ の倍数である。$a=j-r$ とすると2の指数は $j-1-s_2(a)$ 以上である。$s_2$ は2進数字和である。$a\le5$ なら $s_2(a)\le2$ で、$n-j$ が奇数なら $s_2(n-r)-s_2(n-j)\le s_2(\lfloor a/2\rfloor)\le1$ を代わりに使える。$j\ge12$ なら $j-1-\lfloor\log_2(j-5)\rfloor\ge9$ である。
+
+\pg{II　分布}{10　連結な部分グラフで記録を分解する}{tgroup}
+孤立点で変わらないグラフの記録を、有限可換群に値を取る関数 $\Phi$ とする。グラフの直和を群の積に移すものだけを扱う。二つの記録を使う。以下の積は、対のうち多項式の定数項が1の成分では乗法、残りの成分では加法である。
+
+\subh{負閉路数を扱う群}
+$h$ を固定して $2^{h+2}$ を法とする。
+\[
+ \Phi(G)=\left(1+\sum_{i,p\ge1}(-2)^i2^p P_{i,p}x^iy^p,\quad
+                      \sum_{j\ge3}(-2)^j Z_j x^j\right).
+\]
+次数 $h+2$ 以上は消える。第一成分での積は、道の各成分が直和のどちらかに収まることを表す。第二成分は単純閉路の場合である。(9) の元の式では道の項の係数は第一成分の係数に $-(j-i-1)!\binom{n-i-p}{j-i-p}/4$ を、閉路の項は第二成分の係数に $-1/2$ を掛ける。従って $n$ と $\Phi$ から $B_h$ が計算できる。
+
+\subh{特性多項式を扱う群}
+今度は $2^l$ を法にする。(3) の
+\[
+ \Psi(G)=(U,V)=\left(\det(I+2tA),\quad \sum_{i\ge1}(-2t)^i w_i\right)
+\]
+を使う。求める多項式の係数は $U(1-nt-tV)$ である。次数 $l$ 以上は $U,V$ では消える。積、逆元の全てを打ち切った多項式環で計算できる。
+
+\subh{一つの連結グラフに一つの元を対応させる}
+どちらの記録も $\Theta$ と書く。空でない辺集合 $F$ に
+\[
+       g_F=\prod_{B\subseteq F}\Theta(B)^{(-1)^{|F|-|B|}}
+       \quad\text{を対応させると}\quad
+       \Theta(G)=\prod_{F\subseteq E(G),\ F\ne\varnothing} g_F .       \tag{11}
+\]
+$\Theta(B)$ は辺集合 $B$ のグラフの値である。$F$ が非連結なら一方の成分を固定して残りで交代和を取ると $g_F=1$ である。従ってこの積で現れる各同型型の指数は、連結な通常の部分グラフの出現数である。自己同型数を掛けず、各辺集合を一度だけ数える。
+
+\pg{II　分布}{11　指標の平均を小さくする}{tfourier}
+前頁の法を $2^b$ と書く。$d$ 辺の $F$ に対し $g_F$ の各成分は単位元と法 $2^d$ で一致する。特に $d\ge b$ で寄与は消える。加法の成分では $i$ 次の歩行や閉路の辺集合の大きさは $i$ 以下で、(11) で全辺を含む項だけが残る。
+
+乗法の成分も、各辺に変数を置き、その辺を用いるたびに変数を掛ければ同じである。$i$ 次の項には因子 $2^i$ があり、使う辺は高々 $i$ 本である。形式的逆元や積でもこの性質は保たれる。(11) でどの一辺の変数を零としても単位元に戻るため、単位元との差の各項が全ての辺を使う。これで主張を得る。さらに二乗ごとに一致する法の指数が一つ増える。
+
+\subh{互いに交わらない写し}
+$g_F$ が生成する群を $\mathcal G$ とする。上記の多項式の係数の数から $\log|\mathcal G|=O(b^3)$ である。非自明な複素指標 $\chi$ を一つ選び、$\chi(g_F)\ne1$ を満たす辺数 $d$ が最大の $F$ を取る。$\chi(g_F)=\exp(\mathrm i\theta)$ の位数は $2^{b-d}$ 以下である。
+
+$F$ の頂点の交わらない写しを $m=\lfloor n/|V(F)|\rfloor$ 個予約し、予約した辺以外を固定する。各辺の有無は独立な0,1である。(11) の積を位相の和として書くと、予約した変数の次数 $d$ の項は各写しの全辺の積に $\theta$ を掛けたものだけである。全ての予約辺だけでできる連結な $d$ 辺の部分グラフは、そのうち一つの写しに等しいからである。
+
+\subh{混合差分}
+各写しに同じ1から $d$ の辺番号を付け、同じ番号の変数全体を一組にする。各組の独立な二標本で差を取り、コーシー・シュワルツの不等式を $d$ 回使う。低い次数の項は消え、一つの写しの積は $d$ 個の独立な差の積に変わる。これは確率 $2^{-d}$ で非零となり、正負は等確率である。従って
+\[
+ \left|\E\chi(\Theta(G))\right|^{2^d}
+       \le [1-2^{-d}(1-\cos\theta)]^m .
+\]
+$1-\cos\theta\ge 8/4^{b-d}$、$|V(F)|\le b$ である。指標の直交性から、各群要素の確率は $1/|\mathcal G|$ に対し相対誤差
+$\exp\{O(b^3)-\Omega(n/(b4^b))\}$ となる。本稿第16節により、切替不変な出力の各事象を一様な類で測るときの追加の絶対誤差は $2^{-\Omega(n)}$ である。
+
+\pg{II　分布}{12　道と三本の腕で一成分を変える}{ttree}
+前頁から、まず $\mathcal G$ の一様な元を取って $B_h$ に写せばよい。任意の固定元による乗法はこの一様分布を保つ。積の各因子は形式的に使う。実際のグラフに逆元を貼り付けるという操作は必要ない。以下では $L_d$ は $d$ 辺の道、$Y_d$ は長さ $1,1,d-2$ の三本の腕を持つ木である。
+
+\subh{最初の自由な係数}
+11頁の $\Phi$ の第一成分は、重み $i+p$ の項を扱うとき $(-2)^i2^p$ を外して $P_{i,p}$ で説明する。$g_F$ の寄与は、$F$ の全辺を使うものから始まる。従って $d$ 辺のグラフなら $i\ge d$ である。
+\begin{itemize}\setlength\itemsep{1pt}
+\item $g_{L_d}$ では重み $d+1$ の最初の項が $(i,p)=(d,1)$ に係数1で現れる。$d\ge2$ なら $b_{d+1}$ に $(-2)^{d-1}$ を加え、先行する成分は変えない。
+\item $g_{Y_d}$ では重み $d+2$ の最初の項が $(d,2)$ に係数 $-3$ で現れる。全辺を一度ずつ使い二つの道に分ける方法が3通りあり、二つの道は中心を共有する。実際、形式的対数で全辺を一度ずつ使う項を取れば、一つの道の森としての寄与が零、二つに分けた寄与が $-2/2$ ずつである。全辺を使う一次の道は存在しないので、指数関数で戻してもこの項は同じである。
+\end{itemize}
+
+\subh{二つを組み合わせる}
+$j=d+3\ge6$ とし、$g_{Y_d}g_{L_{d+1}}^{-3}$ を掛ける。重み $j-1$ で $b_{j-1}$ に加わる量は $3(-2)^d-3(-2)^d=0$ である。次の $b_j$ では二本の道と一本の道の係数の比に2が現れ、変化は
+\[
+                3(-2)^d(n-j+1)\pmod {2^{d+1}}
+\]
+となる。積を取る相手の非定数項は最低でも重み2なのでこの計算に影響しない。$j\equiv n\pmod2$ なら、一本の道で動かせる量のちょうど半分の刻みを得る。奇数 $n$ の $b_3$ は $g_{L_1}$ で $n-2$ だけ動く。
+
+\subh{定理Aの結論}
+最初の $j-1$ 成分を固定しても、これらの乗法で次の成分は (10) の全候補の間を動く。必要なら $g_{L_{j-1}}$ による平行移動も組み合わせる。よって各成分を順に見ると条件付き分布は一様で、候補数は直前の値によらない。法 $2^h$ で条件の指数が $s$ なら $\max(0,h-s)$ ビットを得る。9頁の表および (8) の左の不等式が従う。
+
+\pg{II　分布}{13　特性多項式の剰余を等確率で動かす}{tlifts}
+$\Psi$ の群の一様な元について $Q=U(1-nt-tV)$ を法 $2^l$ で考える。$e_j$ を $t^j$ の係数位置とする。法を $2^{l-1}$ から $2^l$ に上げるとき、古い値を変えず、添字 $3,\ldots,l-1$ の $l-3$ ビットを動かす。
+
+\subh{全辺を使う最初の項}
+以下の $g$ は $\Psi$ に対する (11) である。$d\ge2$ の道では
+\[
+             g_{L_d}\equiv(1,\,2^{d+1}t^d)\pmod{2^{d+2}} .
+\]
+歩行で全辺を使う最小長は $d$ で、向きが二つある。次の長さでの全歩行数は、各部分グラフで偶数なので交代和でも偶数である。行列式の積と逆元では、道の各辺は互換として二度ずつ使うので次数は $2d$ 以上になる。
+
+$f\ge3$ の閉路では
+\[
+       g_{C_f}\equiv (1+2^{f+1}t^f,\,f2^{f+1}t^f)\pmod {2^{f+2}} .
+\]
+行列式で全辺を使う最小の項は両向きの巡回置換であり、ほかの項は次数が少なくとも $f+2$ である。歩行の先頭は始点と向きで $2f$ 通りになる。
+
+\subh{係数の上の桁を変える}
+$3\le f\le l-2$ について $(g_{C_f}g_{L_f}^{-f})^{2^{l-f-2}}$ は、$Q$ に $2^{l-1}(e_f+(n\bmod2)e_{f+1})$ を加える。実際、$U$ は法2で1、$V$ は零である。偶数 $n$ なら、さらに $g_{L_{l-2}}$ で $e_{l-1}$ の桁を変える。奇数 $n$ なら $g_{L_1}^{2^{l-3}}$ で $e_3$ を変える。後者は $g_{L_1}^2\equiv(1+8t^2,8t)\pmod{16}$ を繰り返し二乗して分かる。
+
+\subh{上界と一致する}
+$l=3$ では偶数なら一種類、奇数なら一辺で $c_3$ が法8で4動き二種類である。$l\ge4$ の上の変化は独立である。Greaves--Yatsyna の上界 $2^{\binom{l-2}{2}+(n\bmod2)}$ と帰納法から、これ以外の自由度はない。上界を形式的な元にも使えるのは12頁の誤差が1未満なら全ての元に実際の代表があるからである。法を下げる群準同型は生成元を対応する生成元に送る全射なので、一様分布を保つ。従って各段階の分布も一様となる。
+
+\quiet{特に1頁では、多項式が偶数で64通り、奇数で2048通りとなる。9頁で得た二倍の種類数と5頁の単射から、各多項式に残る二つのビット値が両方とも現れる。}
+
+\pg{II　分布}{14　長い閉路が加える情報の上限}{tbound}
+(8) の右端を証明する。$s(u)=s_2(u)$ と書く。(9) の道の項の係数は、$a=j-r$ として
+\[
+ \nu_2\ \ge j-2+s(n-j)-s(n-r)+\nu_2((p-1)!)
+         \ \ge j-2-s(a)+\nu_2((p-1)!) .
+\]
+従って $j>J=2h+6$ は法 $2^h$ で消える。以下、$n\ge J$ としてよい。
+
+\subh{対角成分と残りを分ける}
+$j=3,\ldots,J$ の各行で $2^{j-2}$ の倍数を自由に加えると仮定する。法 $2^h$ で得られる種類数の対数は底2で $\binom h2$ である。この仮定は上界を取るためで、任意の整数値で実現できるとは限らない。$Z_j$ および $r=j$ の項は全てこの中に入る。残りについては、各行を $2^{j-2}$ で割ったあとの分数部分の種類を数えればよい。
+
+$2\le r<j\le J$ を覆うため、添字の区間を長さが2のべきになるまで右に広げ、左右半分に再帰的に二分する。各対 $(r,j)$ は、ある一つの区間の左半分と右半分に初めて分かれる。その区間の長さを $2^d$ とする。
+
+\subh{一つの区間の寄与}
+$r$ を左、$j$ を右に限定し、(9) の各列を右半分の行だけに制限する。正規化した各成分は $2^{-d}\mathbb Z$ に入る。$s(j-r)\le d$ だからである。$\nu_2((p-1)!)\ge d$ の列は整数になり捨てられる。従って $p\le2d$ だけを考えればよい。
+
+残る列は行ごとに共通な $1/(2^{j-2}(n-j)!)$ を外すと、定数倍を除き
+\[
+                           (p-1)!\binom{j-r+p-1}{p-1}
+\]
+である。$j$ の次数は $2d-1$ 以下で、列の有理数上の階数は $2d$ 以下である。これらの列の整数結合の群は自由度が高々 $2d$ の自由アーベル群であり、分数部分への像は指数が高々 $2^d$ である。従って像の大きさは $2^{2d^2}$ 以下である。
+
+\panel{長さ $2^d$ の区間は高々 $2J/2^d$ 個ある。区間ごとに独立に選べるとしても、底2の対数の増分は $\sum_{d\ge1}4Jd^2/2^d=O(h)$ にとどまる。これが (8) の上界である。}
+
+\pg{III　範囲と出典}{15　どこまでがこの結果か}{trefs}
+\subh{二つの観測の違い}
+全長を整数で与えると、どの $n$ でも一意に符号付けが決まる、という主張には8頁の反例がある。全長を $2^h$ で割って観測するなら、そもそも $h$ を固定する限り配分先は有限個である。後者のほぼ一様な分布から、整数での全長一致に相手がいる類の割合を推定することはできない。
+
+奇数 $n$ の例では $b_3,\ldots,b_6$ だけで $p\bmod128$ は決まらない。典型的にも、これら四つを法32で固定した後の $b_7\bmod32$ は16だけ違う二値に分かれる。10頁の条件と9頁の一様性から、両方の条件付き確率が $1/2$ に近づく。式 (5) は、この二つを行列のどの桁が区別するかを示している。
+
+\subh{検算の入口}
+\begin{itemize}\setlength\itemsep{2pt}
+\item \file{src/triangle_check.py} は8頁の証明に使った各対と、7〜13頂点の480例で、ニュートンの恒等式からの第6係数、三角形の直接列挙、道の計数、剰余の復元を照合する。
+\item \file{src/triangle_hist.cpp} は全長の一致する8〜13頂点の全ての対について、二通りに計算した $t_v$ を比較した上で8頁の表を作る。元の重複表の完全性は本稿第7〜10節に依存する。
+\item \file{src/residue_law.py} は6、7頂点のラベル付き切替類の全数と、8〜13頂点の631例で1頁の対応を確かめる。小さな木と閉路を使い、13、14頁で動かす量も計算する。漸近定理の証明を数値実験に依存させてはいない。
+\end{itemize}
+
+\subh{先行研究と参照箇所}
+{\small
+\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/main/research/fiber-rectangle/v4/paper/vectors.tex}{Y. Shibahara の初期稿}に1頁の負辺の組と度数表がある。\href{https://doi.org/10.5281/zenodo.25634127}{公開草稿}の道の森の展開を (9) に使った。低次のマッチング数については同梱の \file{parity.pdf}、式 (2) のもとになる行列式の計数は本稿第37.142節も参照。
+
+\href{https://arxiv.org/abs/1806.08323}{G. Greaves and P. Yatsyna, On equiangular lines in 17 dimensions and the characteristic polynomial of a Seidel matrix} は剰余の種類数の上界を与えた。\href{https://arxiv.org/abs/2511.08333}{G. Greaves and H. A. Phan, Characteristic polynomials of $\{\pm1\}$-matrices modulo a power of 2} の定理1.3が、固定した法で十分大きな行列に対する等号を与える。
+
+\href{https://arxiv.org/abs/0904.2436}{P. G. Kolaitis and S. Kopparty, Random Graphs and the Parity Quantifier} の定理2.4と第3節は部分グラフ数の分布と指標の評価に関連する。11〜12頁では必要な形を直接示した。ここでの復元関係や分布の新規性の判定は保留する。
+}
+\end{document}

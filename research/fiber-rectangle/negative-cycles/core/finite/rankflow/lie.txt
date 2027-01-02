@@ -1,0 +1,7 @@
+generator 3 twice the admissible coefficients [('xxy', 2), ('xyy', 2)]
+generator 5 twice the admissible coefficients [('xxxxy', 2), ('xxxyy', 4), ('xxyxy', -11), ('xxyyy', 4), ('xyxxy', 9), ('xyxyy', -11), ('xyyxy', 9), ('xyyyy', 2)]
+depth 1 word counts 30 25 10
+depth 2 word counts 194 126 36
+depth 3 word counts 1824 1515 296
+depth 4 word counts 14820 12630 1780
+PASS

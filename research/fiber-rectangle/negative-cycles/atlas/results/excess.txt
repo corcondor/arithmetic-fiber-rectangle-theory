@@ -1,0 +1,137 @@
+5 order 5 permutations 120 core-orbits 18 subgroup-lists 14 anchor-tests 0
+6 order 6 permutations 720 core-orbits 78 subgroup-lists 42 anchor-tests 308
+6 singletons 3 configurations 324 signed-tests 648 direct 0 forests 0 unresolved 0
+42 order 6 permutations 48 core-orbits 168 subgroup-lists 57 anchor-tests 7
+42 singletons 3 configurations 7 signed-tests 12 direct 0 forests 0 unresolved 0
+33 order 6 permutations 36 core-orbits 176 subgroup-lists 39 anchor-tests 0
+322 order 7 permutations 24 core-orbits 2076 subgroup-lists 390 anchor-tests 48
+322 singletons 2 configurations 80 signed-tests 270 direct 0 forests 0 unresolved 0
+52 order 7 permutations 240 core-orbits 1764 subgroup-lists 154 anchor-tests 7504
+52 singletons 2 configurations 14672 signed-tests 52642 direct 352 forests 0 unresolved 0
+52 singletons 3 configurations 112 signed-tests 312 direct 0 forests 0 unresolved 0
+43 order 7 permutations 144 core-orbits 2610 subgroup-lists 197 anchor-tests 10542
+43 singletons 2 configurations 27254 signed-tests 193084 direct 720 forests 0 unresolved 0
+43 singletons 3 configurations 112 signed-tests 648 direct 0 forests 0 unresolved 0
+422 pending 0,0,0,90,102,0, swaps 0 signs 0 anchor 166:89
+422 pending 0,0,0,90,102,0, swaps 0 signs 1 anchor 166:89
+422 pending 0,0,0,90,102,0, swaps 0 signs 2 anchor 166:89
+422 pending 0,0,0,90,102,0, swaps 0 signs 3 anchor 166:89
+422 pending 0,0,0,90,102,0, swaps 0 signs 0 anchor 166:102
+422 pending 0,0,0,90,102,0, swaps 0 signs 1 anchor 166:102
+422 pending 0,0,0,90,102,0, swaps 0 signs 2 anchor 166:102
+422 pending 0,0,0,90,102,0, swaps 0 signs 3 anchor 166:102
+422 pending 0,0,0,90,102,0, swaps 0 signs 0 anchor 166:150
+422 pending 0,0,0,90,102,0, swaps 0 signs 1 anchor 166:150
+422 pending 0,0,0,90,102,0, swaps 0 signs 2 anchor 166:150
+422 pending 0,0,0,90,102,0, swaps 0 signs 3 anchor 166:150
+422 pending 0,0,0,90,102,0, swaps 0 signs 0 anchor 166:169
+422 pending 0,0,0,90,102,0, swaps 0 signs 1 anchor 166:169
+422 pending 0,0,0,90,102,0, swaps 0 signs 2 anchor 166:169
+422 pending 0,0,0,90,102,0, swaps 0 signs 3 anchor 166:169
+422 pending 12,0,0,90,102,0, swaps 0 signs 0 anchor 166:89
+422 pending 12,0,0,90,102,0, swaps 0 signs 1 anchor 166:89
+422 pending 12,0,0,90,102,0, swaps 0 signs 2 anchor 166:89
+422 pending 12,0,0,90,102,0, swaps 0 signs 3 anchor 166:89
+422 pending 12,0,0,90,102,0, swaps 0 signs 4 anchor 166:89
+422 pending 12,0,0,90,102,0, swaps 0 signs 5 anchor 166:89
+422 pending 12,0,0,90,102,0, swaps 0 signs 6 anchor 166:89
+422 pending 12,0,0,90,102,0, swaps 0 signs 7 anchor 166:89
+422 pending 12,0,0,90,102,0, swaps 0 signs 0 anchor 166:102
+422 pending 12,0,0,90,102,0, swaps 0 signs 1 anchor 166:102
+422 pending 12,0,0,90,102,0, swaps 0 signs 2 anchor 166:102
+422 pending 12,0,0,90,102,0, swaps 0 signs 3 anchor 166:102
+422 pending 12,0,0,90,102,0, swaps 0 signs 4 anchor 166:102
+422 pending 12,0,0,90,102,0, swaps 0 signs 5 anchor 166:102
+422 pending 12,0,0,90,102,0, swaps 0 signs 6 anchor 166:102
+422 pending 12,0,0,90,102,0, swaps 0 signs 7 anchor 166:102
+422 pending 12,0,0,90,102,0, swaps 0 signs 0 anchor 166:150
+422 pending 12,0,0,90,102,0, swaps 0 signs 1 anchor 166:150
+422 pending 12,0,0,90,102,0, swaps 0 signs 2 anchor 166:150
+422 pending 12,0,0,90,102,0, swaps 0 signs 3 anchor 166:150
+422 pending 12,0,0,90,102,0, swaps 0 signs 4 anchor 166:150
+422 pending 12,0,0,90,102,0, swaps 0 signs 5 anchor 166:150
+422 pending 12,0,0,90,102,0, swaps 0 signs 6 anchor 166:150
+422 pending 12,0,0,90,102,0, swaps 0 signs 7 anchor 166:150
+422 pending 12,0,0,90,102,0, swaps 0 signs 0 anchor 166:169
+422 pending 12,0,0,90,102,0, swaps 0 signs 1 anchor 166:169
+422 pending 12,0,0,90,102,0, swaps 0 signs 2 anchor 166:169
+422 pending 12,0,0,90,102,0, swaps 0 signs 3 anchor 166:169
+422 pending 12,0,0,90,102,0, swaps 0 signs 4 anchor 166:169
+422 pending 12,0,0,90,102,0, swaps 0 signs 5 anchor 166:169
+422 pending 12,0,0,90,102,0, swaps 0 signs 6 anchor 166:169
+422 pending 12,0,0,90,102,0, swaps 0 signs 7 anchor 166:169
+422 pending 12,0,0,90,105,0, swaps 0 signs 0 anchor 170:85
+422 pending 12,0,0,90,105,0, swaps 0 signs 1 anchor 170:85
+422 pending 12,0,0,90,105,0, swaps 0 signs 2 anchor 170:85
+422 pending 12,0,0,90,105,0, swaps 0 signs 3 anchor 170:85
+422 pending 12,0,0,90,105,0, swaps 0 signs 4 anchor 170:85
+422 pending 12,0,0,90,105,0, swaps 0 signs 5 anchor 170:85
+422 pending 12,0,0,90,105,0, swaps 0 signs 6 anchor 170:85
+422 pending 12,0,0,90,105,0, swaps 0 signs 7 anchor 170:85
+422 pending 12,0,0,90,105,0, swaps 0 signs 0 anchor 170:106
+422 pending 12,0,0,90,105,0, swaps 0 signs 1 anchor 170:106
+422 pending 12,0,0,90,105,0, swaps 0 signs 2 anchor 170:106
+422 pending 12,0,0,90,105,0, swaps 0 signs 3 anchor 170:106
+422 pending 12,0,0,90,105,0, swaps 0 signs 4 anchor 170:106
+422 pending 12,0,0,90,105,0, swaps 0 signs 5 anchor 170:106
+422 pending 12,0,0,90,105,0, swaps 0 signs 6 anchor 170:106
+422 pending 12,0,0,90,105,0, swaps 0 signs 7 anchor 170:106
+422 pending 12,0,0,90,105,0, swaps 0 signs 0 anchor 170:154
+422 pending 12,0,0,90,105,0, swaps 0 signs 1 anchor 170:154
+422 pending 12,0,0,90,105,0, swaps 0 signs 2 anchor 170:154
+422 pending 12,0,0,90,105,0, swaps 0 signs 3 anchor 170:154
+422 pending 12,0,0,90,105,0, swaps 0 signs 4 anchor 170:154
+422 pending 12,0,0,90,105,0, swaps 0 signs 5 anchor 170:154
+422 pending 12,0,0,90,105,0, swaps 0 signs 6 anchor 170:154
+422 pending 12,0,0,90,105,0, swaps 0 signs 7 anchor 170:154
+422 pending 12,0,0,90,105,0, swaps 0 signs 0 anchor 170:165
+422 pending 12,0,0,90,105,0, swaps 0 signs 1 anchor 170:165
+422 pending 12,0,0,90,105,0, swaps 0 signs 2 anchor 170:165
+422 pending 12,0,0,90,105,0, swaps 0 signs 3 anchor 170:165
+422 pending 12,0,0,90,105,0, swaps 0 signs 4 anchor 170:165
+422 pending 12,0,0,90,105,0, swaps 0 signs 5 anchor 170:165
+422 pending 12,0,0,90,105,0, swaps 0 signs 6 anchor 170:165
+422 pending 12,0,0,90,105,0, swaps 0 signs 7 anchor 170:165
+422 pending 12,0,0,105,90,0, swaps 0 signs 0 anchor 170:85
+422 pending 12,0,0,105,90,0, swaps 0 signs 1 anchor 170:85
+422 pending 12,0,0,105,90,0, swaps 0 signs 2 anchor 170:85
+422 pending 12,0,0,105,90,0, swaps 0 signs 3 anchor 170:85
+422 pending 12,0,0,105,90,0, swaps 0 signs 4 anchor 170:85
+422 pending 12,0,0,105,90,0, swaps 0 signs 5 anchor 170:85
+422 pending 12,0,0,105,90,0, swaps 0 signs 6 anchor 170:85
+422 pending 12,0,0,105,90,0, swaps 0 signs 7 anchor 170:85
+422 pending 12,0,0,105,90,0, swaps 0 signs 0 anchor 170:106
+422 pending 12,0,0,105,90,0, swaps 0 signs 1 anchor 170:106
+422 pending 12,0,0,105,90,0, swaps 0 signs 2 anchor 170:106
+422 pending 12,0,0,105,90,0, swaps 0 signs 3 anchor 170:106
+422 pending 12,0,0,105,90,0, swaps 0 signs 4 anchor 170:106
+422 pending 12,0,0,105,90,0, swaps 0 signs 5 anchor 170:106
+422 pending 12,0,0,105,90,0, swaps 0 signs 6 anchor 170:106
+422 pending 12,0,0,105,90,0, swaps 0 signs 7 anchor 170:106
+422 pending 12,0,0,105,90,0, swaps 0 signs 0 anchor 170:154
+422 pending 12,0,0,105,90,0, swaps 0 signs 1 anchor 170:154
+422 pending 12,0,0,105,90,0, swaps 0 signs 2 anchor 170:154
+422 pending 12,0,0,105,90,0, swaps 0 signs 3 anchor 170:154
+422 pending 12,0,0,105,90,0, swaps 0 signs 4 anchor 170:154
+422 pending 12,0,0,105,90,0, swaps 0 signs 5 anchor 170:154
+422 pending 12,0,0,105,90,0, swaps 0 signs 6 anchor 170:154
+422 pending 12,0,0,105,90,0, swaps 0 signs 7 anchor 170:154
+422 pending 12,0,0,105,90,0, swaps 0 signs 0 anchor 170:165
+422 pending 12,0,0,105,90,0, swaps 0 signs 1 anchor 170:165
+422 pending 12,0,0,105,90,0, swaps 0 signs 2 anchor 170:165
+422 pending 12,0,0,105,90,0, swaps 0 signs 3 anchor 170:165
+422 pending 12,0,0,105,90,0, swaps 0 signs 4 anchor 170:165
+422 pending 12,0,0,105,90,0, swaps 0 signs 5 anchor 170:165
+422 pending 12,0,0,105,90,0, swaps 0 signs 6 anchor 170:165
+422 pending 12,0,0,105,90,0, swaps 0 signs 7 anchor 170:165
+422 order 8 permutations 96 core-orbits 57648 subgroup-lists 3370 anchor-tests 20912
+422 singletons 1 configurations 57359 signed-tests 369115 direct 12091 forests 112 unresolved 112
+422 singletons 2 configurations 5516 signed-tests 29090 direct 178 forests 0 unresolved 0
+422 singletons 3 configurations 26 signed-tests 45 direct 7 forests 0 unresolved 0
+332 order 8 permutations 72 core-orbits 69840 subgroup-lists 1846 anchor-tests 6600
+332 singletons 1 configurations 44386 signed-tests 431430 direct 7374 forests 2 unresolved 0
+332 singletons 2 configurations 3072 signed-tests 33048 direct 0 forests 0 unresolved 0
+3222 order 9 permutations 48 core-orbits 1769856 subgroup-lists 9316 anchor-tests 2699
+3222 singletons 0 configurations 111105 signed-tests 932814 direct 0 forests 0 unresolved 0
+3222 singletons 1 configurations 15438 signed-tests 146118 direct 1944 forests 0 unresolved 0
+3222 singletons 2 configurations 576 signed-tests 2916 direct 0 forests 0 unresolved 0

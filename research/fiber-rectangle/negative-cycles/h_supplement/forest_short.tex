@@ -1,0 +1,32 @@
+% Optional replacement for the end of Section 4.2 and proof in Section 4.3.
+% Keep the path-forest table and its verification. The markings in Figure 1
+% are no longer needed for this argument. Copy the existing lemma header
+% and labels if replacing the proof in a manuscript.
+\paragraph{Distinguishing the signings.}
+More generally, take $a\ge 1$ disjoint copies of the trees in Figure~1,
+of which $r$ are of type $B$, and add $n-12a$ isolated vertices.
+Write $m=11a$ for the number of negative edges. We claim that
+\[
+                         h(m+3n-17)=r .
+\]
+Indeed, let $d_v$ and $N(v)$ denote degree and neighbourhood in the
+negative forest. Switching $N(v)$ makes all edges at $v$ positive,
+so the number of negative triangles through $v$ is
+\[
+ d_-(v)=m+d_v(n-d_v)-2\sum_{u\in N(v)}d_u .
+\]
+Here the cut at $N(v)$ has $d_v(n-d_v)$ edges, of which
+$\sum_{u\in N(v)}d_u$ were negative since $N(v)$ is independent.
+For $d_v\le 2$ the expression is at most $m+2n-8<m+3n-17$.
+At the four vertices of degree three, the sums of neighbour degrees
+are $5,5,5,8$ in $A$ and $4,5,7,7$ in $B$.
+Only the sum $4$ gives the specified value, proving the claim.
+As $h$ is invariant under switching and relabeling, the $a+1$
+choices of $r$ are pairwise switching nonisomorphic.
+
+\paragraph{The linear bound.}
+For $n\ge 12$ take $a=\lfloor n/12\rfloor$.
+The polynomial $1+\sum_{k,p\ge 1}P_{k,p}x^ky^p$ is multiplicative
+under disjoint union. By the table and Lemma~3 the signings above
+therefore have the same negative cycle vector.
+This proves the bound for all $n\ge 12$, and for $n<12$ it is immediate.

@@ -1,0 +1,9 @@
+k,discriminant,class number,norm 1 -96 4 519077479240686865915113643768283136
+k,discriminant,class number,norm 2 -84 4 33210937420313425710116508789444182016
+k,discriminant,class number,norm 3 -64 2 6761167111868754217248
+k,discriminant,class number,norm 4 -36 2 23582314507272192
+valuations 17,79,59,31: [[4, 0, 0, 0], [0, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 2]]
+sign,b5,n0 through n5: 1 7260 [1141152, 7126896, 11432880, 5775312, 853104, 20826]
+sign,b5,n0 through n5: -1 7260 [1142016, 7125456, 11432544, 5776992, 852384, 20778]
+valuations of positive rational ratio: [5760, 672, -3360, 1440]
+PASS

@@ -1,0 +1,12 @@
+center 0 index 2 precision 12 k 1029
+  old variable valuations B, p, c 3 3 3
+  c mod 2^precision 1672
+  all 12 digits agree with the inverse coordinate
+center 1 index 10 precision 14 k 11311
+  old variable valuations B, p, c 9 2 8
+  c mod 2^precision 14080
+  all 14 digits agree with the inverse coordinate
+center 8 index 66 precision 60 k 2210014020270122325
+  old variable valuations B, p, c 53 4 54
+  c mod 2^precision 1098878309078401024
+  all 60 digits agree with the inverse coordinate

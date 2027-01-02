@@ -1,0 +1,474 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{%
+ \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf,Scale=.95]
+ \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf,Scale=.96]
+}{%
+ \setmainfont{Noto Serif CJK JP}[Scale=.95]
+ \setsansfont{Noto Sans CJK JP}[Scale=.96]
+}
+\setmonofont{Latin Modern Mono}[Scale=.95]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .35pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={等重みで残る反復括弧の符号},pdfauthor={柴原勇太とAIの共同研究},pdfsubject={等重みで残る反復括弧の符号}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 単一反復括弧　／　重みの差と相殺}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太と AI の共同研究　　2027 年 1 月 2 日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.44pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.35}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\LARGE #1\hspace{.65em}#3}\par\vspace{3pt}\nopagebreak}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\boldj}[1]{{\sffamily\bfseries #1}}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .5pt\vspace{5pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\cut}{\mathcal D}
+\newcommand{\lam}{\Lambda}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\sg}{\sigma}
+\newcommand{\0}{\boldsymbol0}
+\newcommand{\bt}[1]{\text{\sffamily #1}}
+\newcommand{\capj}[2]{\par\vspace{1pt}{\small\boldj{図 #1}\quad #2}\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\linkto}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\lbl}[1]{\hfill{\footnotesize\sffamily #1}}
+\newcommand{\src}[1]{\par\vfill\hrule height .3pt\vspace{4pt}\noindent{\footnotesize\raggedright #1\par}}
+\tikzset{every node/.style={font=\small},arr/.style={-{Stealth[length=2.4mm]},line width=.67pt},box/.style={draw,line width=.6pt,inner sep=5pt,align=center},heavy/.style={line width=1.05pt}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fil}{\mathop{\rm Fil}}
+\newcommand{\row}[2]{\boldj{#1}\quad #2\par}
+\newcommand{\bkt}[2]{[#1,#2]_0}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\vnu}{\nu_2}
+\newcommand{\kk}{\mathbb F_2}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\oo}{\mathrm o}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\dG}{\nu_{\rm G}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\sref}[2]{\linkto{resonance/#1}{#2}}
+\newcommand{\nd}[1]{[\,#1\,]}
+\newcommand{\uK}{U_k}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\ey}{\mathrm e}
+\newcommand{\sgtwo}{s_2}
+
+\newcommand{\Pa}{\mathsf P}
+\newcommand{\LL}{L_m^{(a,b)}}
+\newcommand{\mi}{\operatorname{sgn}}
+\newcommand{\Wf}{\mathcal W}
+\newcommand{\arc}{\operatorname{arcsin}}
+\begin{document}
+\markboth{研究の見取り図}{}
+\pdfbookmark[1]{等重みで残る反復括弧の符号}{title}
+{\sffamily\small 算術繊維長方形理論\quad 研究ノート\qquad 2027 年 1 月 2 日}\\[8pt]
+{\sffamily\bfseries\LARGE 等重みで残る反復括弧の符号}\\[6pt]
+{\large 二つの重み、有限差分、整数での相殺}\\[6pt]
+\boldj{柴原勇太（corcondor）と AI の共同研究}
+\topr
+異なる奇数 $a,b\ge3$ を生成元の重みとし、$m$ を深さとする。
+\[
+ G_m^{(a,b)}=\ad_{\sg_a}^{\,m-1}\sg_b,\qquad
+ \LL\in\mathbb Z .
+\]
+調べるのは、二次格子を固定し、全ての位置の重みを等しくしたときの整数である。柴原の予想は $a=3,\ b=5$ のまま、全ての $m\ge1$ でこれが零にならないという主張である。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[box,text width=13cm] (x) at (0,0) {等重みのまま非消滅を判定する};
+\node[box,text width=6.1cm] (l) at (-3.55,-1.9) {深さを制限する\\[3pt]$m\le1024$ なら全ての重み対};
+\node[box,text width=6.1cm] (r) at (3.55,-1.9) {外側の重みを制限する\\[3pt]$m\le 2a+1$ なら末尾は任意};
+\draw[arr] (l.north|-x.south)--(l.north);
+\draw[arr] (r.north|-x.south)--(r.north);
+\end{tikzpicture}
+\capj{1}{二つの十分条件。いずれでも $b$ に上限を置かない。}
+\end{center}
+\row{符号も読める領域}{外側の重みの下限を深さの対数まで下げると、少数の倍数が残る。その最初の倍数では、主項だけを見ると符号を取り違える。}
+\row{計算の範囲}{二つの重みの無限部分には既稿の評価を用い、残りの $1\,117\,168\,640$ 組を二つの実装で検証した。}
+\row{未解決}{固定対 $(3,5)$ の全深さ、全ての異なる奇数対の全深さはともに未解決である。}
+\src{未査読の証明案。完全な評価式と再現手順は \sref{README.md}{同梱の研究ノート} に置いた。既稿の定理にも依存する。Lean による形式化は行っていない。}
+
+\pg{02}{問いの区別}{どの情報が消え得るのか}
+\sect{三つの異なる重み}
+$a$ は繰り返し作用する生成元、$b$ は末尾の生成元の重みである。一方、量子模型の混合モーメントに含まれる各位置の重みは、評価のために選ぶ変数である。等重みはこの変数をそろえる操作を意味する。$a=b$ とすると $m\ge2$ では括弧自体が消えるので、これは除く。
+
+既稿の指定した射影を $Q_H$ と書く。$h=(a+1)m+b-a$ 行の符号表に対する式は
+\[
+ Q_H(1)=(-1)^{m+1}\,2(h-2)m!\,\LL .
+\]
+特定の混合モーメントが非零でも、等重みにすると符号の違う係数が加算される。このため、本稿では最初から右辺の整数を追う。
+
+\sect{二番目の差分は何を測るか}
+$m\ge2$ で $S_n=L_m^{(3,2n+1)}$ と置く。$n=0$ は末尾の多項式を定数にした延長とする。境界値 $S_0=S_1=0$ があるため
+\[
+ R_n=S_n-2S_{n+1}+S_{n+2}
+ \quad\Longrightarrow\quad R_0=L_m^{(3,5)} .
+\]
+これは柴原の長方形による着眼点と同じ差分である。深さを増やしたとき、$R_0$ が常に非零かはこの等式だけでは決まらない。
+
+\sect{深さ 3 の基準}
+同じ規格化で $L_3^{(3,5)}=1728$ である。これは柴原が着目した正方格子の $j$ 不変量との一致である。以下の証明は楕円曲線の特殊値に独立性の仮定を置かない。
+\src{\linkto{rectangleperiods/README.md}{長方形による復元}、\linkto{rectangleperiods/elliptic/bridge.md}{楕円曲線との恒等式}、\linkto{rectangleperiods/specialization/region.md}{等重みの規格化}を参照。}
+
+\pg{03}{主定理}{外側の重みを対数まで下げる}
+以後、$\log$ は自然対数とする。記号を
+\[
+ \begin{gathered}
+ d=a-1,\quad e=b-1,\quad s=d+2,\quad T=b-a,\quad r=m-1,\\
+ \alpha=2/s,\quad \delta=T/s,\quad\beta=\delta-\alpha,\quad
+ K=\lceil\delta\rceil\quad(T>0)
+ \end{gathered}
+\]
+と定める。$\alpha$ は格子の係数を表す記号とは独立である。
+\sect{定理 1　四つの符号}
+$m\ge1024,\ d\ge512\log m$ とする。このとき次表の範囲で符号が決まる。
+\begin{center}
+\begin{tabular}{ll}\toprule
+範囲 & $\mi\LL$\\\midrule
+$T<0$ & $+1$\\
+$T\ge r+K$ & $(-1)^r$\\
+$0<T<r+K,\quad\delta\notin\mathbb Z$ & $(-1)^{\lfloor\delta\rfloor}$\\
+$T=s<m$ & $-1$\\\bottomrule
+\end{tabular}
+\end{center}
+この範囲内で表に入らないのは次の整数倍だけである。
+\[
+ \boxed{\quad T=ks,\qquad k\ge2,\qquad k(d+1)<m-1 .\quad}
+\]
+大きな $m$ では、以前の $m/\log m$ に比例した十分条件を大幅に下回る。定数 $512$ は証明の見通しを優先して選んだ。例えば $m=1024$ では前稿の方が強い。
+\sect{系　判定の残る重み対の個数}
+$d<512\log m$ の偶数は高々 $256\log m$ 個。既稿で $T\ge12m$ が解決しているから、各々の末尾は高々 $7m$ 個でよい。残る倍数も $\sum_{d<m}m/(d+1)$ 個以下であり、深さごとに合計 $O(m\log m)$ 個となる。
+\src{仮定と定数は \sref{logarithmic.md}{定理の全文}、無限の末尾の処理は \linkto{weightflow/terminal.md}{前稿} による。}
+
+\pg{04}{二つの三角形}{整数だけで一つの評価を求める}
+\sect{昇順に作る列と降順に作る列}
+$g_1=1$ とし、和は正の添字を走る。
+\[
+ g_M=2\sum_{i+l=M}\binom{M-2}{i-1}i^d(2l-si)g_i g_l .
+\]
+次に、遷移の重みを
+\[
+ W(i,l)=2\{(si+(T-2)l)(i+l)^d-(2i+(T-2)l)l^d\}
+\]
+とし、$Y_m=1$ から逆に
+\[
+ Y_i=\sum_{l=1}^{m-i}\binom{m-i-1}{l-1}W(i,l)\,g_lY_{i+l}
+\]
+を計算する。求める整数は
+\[
+ \boxed{\displaystyle\LL=\sum_{i=1}^m\binom{m-1}{i-1}i^eg_iY_i.}
+\]
+べきと二項係数を用意すれば、固定した一つの深さの算術演算は $O(m^2)$ 回である。整数のビット長の増加は別に考える。
+\sect{証明}
+対角を $1,\ldots,m$、$(i+l,i)$ 成分を $W(i,l)g_l/(l-1)!$ とする下三角行列を $A$ とする。既稿の前進漸化式を残りの階乗で割ると、$v_{n+1}=(A-nI)v_n$、初期成分は $i^e g_i/(i-1)!$ である。固有値 $m$ の左固有ベクトルは $\xi_i=Y_i/(m-i)!$。最後の列ベクトルは最終成分だけが残るので、$\xi v_m=(m-1)!\xi v_1$ が表示式を与える。
+\src{\sref{adjoint.md}{随伴公式}。有理数上で式を導いてから分母を消す。有限体で $(m-1)!$ の逆数を取る必要はない。}
+
+\pg{05}{規格化}{どの和に誤差が入るのか}
+\sect{交代和を残す}
+$u=1-\alpha$ とし、上昇階乗を $(x)_j$ と書く。
+\[
+ \begin{aligned}
+ b_j&=(u)_{j-1}/(j-1)!,&
+ B_j&=(1+\beta)_{j-1}/(j-1)!,\\
+ \gamma_j&=\frac{(-1)^{j-1}g_j}{(2s)^{j-1}((j-1)!)^{d+1}},&
+ C_j&=\gamma_j/b_j,\\
+ D_j&=(2s)^{j-1}(j!)^d B_j,&
+ t_i&=\frac{D_iY_i}{D_m(m-i)!\binom r{i-1}} .
+ \end{aligned}
+\]
+$B_j>0$ であり、$t_m=1$ である。前頁の等式は
+\[
+ \begin{aligned}
+ Z&=\frac{\LL}{r! D_m}
+  =\sum_{j=1}^m(-1)^{j-1}\binom r{j-1}f(j)C_j t_j,\\
+ f(j)&=j^T\,b_j/B_j .
+ \end{aligned}
+\]
+となる。$C_j t_j$ を全て $1$ に置き換えた和を $P=\cut_m f$ と書き、正確な値と比較する。
+\sect{なぜ桁落ちが起きるか}
+$T=ks$ が正の整数倍なら
+\[
+ f(z)=\frac{(u)_k z^{ks}}{(z-\alpha)_k}.
+\]
+多項式部分の次数は $k(d+1)$ である。これが $r$ より小さいと多項式部分はすべて $\cut_m$ で消える。個々の $C_jt_j$ の誤差が小さくても、交代和にしたとき主項より誤差の方が大きいことがある。そこで、どの誤差も可能な限り和を取ってから評価する。
+\src{\sref{adjoint.md}{正規化の検算}。$\cut_m$ は符号を $j=1$ で正に取った $r$ 階差分である。}
+
+\pg{06}{境界の重複}{最初の整数倍で符号が反転する}
+$T=s<m$、すなわち $b=2a+1$ とする。$H(z)=uz^2/(z-\alpha)$ とすると $f(z)=z^d H(z)$。多項式部分を除き、残る一つの極だけを計算すると
+\[
+ P=\frac{u\alpha^{d+2}r!}{\prod_{j=1}^m(j-\alpha)}>0 .
+\]
+しかし、実際の $Z$ は定理 1 の範囲で負である。
+\sect{二回数えると消えてしまう項}
+順方向の列は次の漸化式を満たす。
+\[
+ \gamma_{n+1}=\sum_{i+l=n+1}
+ \frac{i-\alpha l}{n}\binom{n}{l-1}^{-d}\gamma_i\gamma_l .
+\]
+$l=1$ を主項として外すと、二項係数が $n$ になる $l=2,n$ が次に効く。両者は $n=2$ では同じ項である。
+\begin{center}
+\begin{tikzpicture}[x=1.32cm,y=.80cm]
+\foreach \n in {2,3,4,5}{
+\node[anchor=east] at (0,-\n) {$n=\n$};
+\foreach \l in {1,...,\n}{
+\pgfmathtruncatemacro{\v}{factorial(\n)/(factorial(\l-1)*factorial(\n-\l+1))}
+\ifnum\l=2 \node[circle,draw,inner sep=2pt] at (\l,-\n) {$\v$};
+\else\ifnum\l=\n \node[circle,draw,inner sep=2pt] at (\l,-\n) {$\v$};
+\else \node at (\l,-\n) {$\v$};\fi\fi}}
+\node[anchor=west] at (3.15,-2) {二つの端が一致};
+\draw[arr] (3.05,-2)--(2.35,-2);
+\end{tikzpicture}
+\capj{2}{列は $l=1,\ldots,n$。丸を付けた値は端の二項係数である。}
+\end{center}
+$w=(1-2\alpha)/(2-\alpha)$。両端を別々に延長した式から一つを取り除くと、$j\le2$ で $2^{-d}w$ を足す補正が出る。$j=2$ の寄与は $-(m-1)H(2)w$ であり、これが $P$ より大きい。
+\src{\sref{first.md}{端を残した二つの一次展開}。$n=1$ には端の項がなく、定数 $+1$ の補正が別途生じる。}
+
+\pg{07}{第一の倍数}{最初の整数倍に対する明示的な評価}
+\sect{定理 2　中程度の深さでも使える形}
+$m\ge512,\ d+3\le m,\ T=s$ とする。$v=\log m$ として
+\[
+ d\ge D_1(m)=\max\left\{\frac{v^2+20v+30}{\log 2},
+                             \frac{2m}{v-\log 5}\right\}
+\]
+ならば
+\[
+ \boxed{\ \left|\frac Z{C_m}-1+
+ (m-1)\frac{4(1-\alpha)(1-2\alpha)}{(2-\alpha)^2}\right|
+ \le\frac{1600}{d-2}.\ }
+\]
+このとき $C_m>0,\ d\ge279$ であり、$H(2)w>0.96$ だから $Z<0$。この範囲では一様に $Z=2-m+4(m-1)/s+O(m/d^2)$ が成り立つ。
+
+\sect{例　$a=289,\ b=579,\ m=512$}
+$d=288$ は $D_1(512)$ を超える。任意精度の実区間で、規格化前の二つの整数漸化式から独立に計算すると
+\[
+ -502.95291777989764 < Z/C_m < -502.95291777989763 .
+\]
+上の不等式で絶対値を取る前の差は $-0.00723$ 程度になる。有限差分の主項 $P$ は正であるから、この例では主項の符号をそのまま採用できない。
+\sect{注意}
+定理 2 の下限を外すと、同じ整数倍でも符号が変わる。例えば $(a,b)=(9,19)$ では、$m=11$ で負、$m=20$ で正となる。両方とも $L_m\ne0$ である。
+\src{\sref{first.md}{定理 2 の全評価}と、\sref{balls.py}{実区間による計算}。両端は小数点以下14桁で外向きに丸めた。}
+
+\pg{08}{交代和の評価}{和を取った後の誤差を抑える}
+\sect{有限差分と留数}
+複素変数に移すと、$r$ 階差分の大きな二項係数を一つの積で扱える。核を
+\[
+ K_m(z)=\frac{(m-1)!}{\prod_{j=1}^m(j-z)}
+\]
+とすると、$j=1,\ldots,m$ における留数は $-(-1)^{j-1}\binom{m-1}{j-1}$ である。$K_m$ と解析関数の積を縦線で積分し、右側の極をまとめて扱う。これは Nörlund--Rice 積分の使い方である。
+
+\sect{定理 2 の証明の要点}
+$\omega_j=\min(2/3,3/j)$ と置く。$j$ を $4,8,\sqrt m$ で区切ると、二つの下限から $\sum_j\binom r{j-1}\omega_j^d<m^{-13}$ を得る。両端の項を別にすれば、残りはこの評価で足りる。
+\[
+ \frac Z{C_m}
+ =A P+1+2^{-d}w-(m-1)H(2)w-\cut_m\Phi+E .
+\]
+ここで $A$ は級数を無限に延長した差で $|A|<2$、$|E|\le100m^{-8}$。$\Phi$ は端の係数の有理関数とその平行移動の和である。$\Re z=2\alpha$ の右に現れる整数以外の極は $1+\alpha$ のみで、
+\[
+ |\cut_m\Phi|\le2\alpha+\frac{288}{m\pi}+\frac{1392}{d-2}.
+\]
+これに $0<P\le2\alpha^{d+2}/m$ を代入して定理 2 を得る。積分路の位置は $d$ に依存し、評価は固定した $d$ の漸近式と区別している。
+\src{\sref{first.md}{第 4--5 節の級数と積分評価}。積分の背景は Flajolet--Sedgewick, \href{https://doi.org/10.1016/0304-3975(94)00281-M}{Mellin transforms and asymptotics: finite differences and Rice's integrals} (1995)。}
+
+\pg{09}{長い遷移}{経路を最後の長い一歩で分ける}
+\sect{対数の下限まで進むときの難所}
+$t_i$ は $t_{i+l}$ の線形結合である。その係数を $V_{i,l}$ と書く。
+{\small
+\[
+ V_{i,l}=\frac{(-1)^{l-1}\binom{m-i-1}{l-1}\gamma_l B_i}
+ {i\binom{i+l-1}{l-1}^{d+1} B_{i+l}}
+ \left[i+\beta l-(\alpha i+\beta l)\left(\frac l{i+l}\right)^d\right].
+\]}
+$i$ が小さく $l$ が大きいと、分子に深さの指数関数ほどの二項係数が現れる。このため全ての経路の絶対値を先に足す手順では、$d$ を十分に下げられない。
+
+\sect{経路を重複なく分ける規則}
+$i$ から $i+l$ への一歩を、$l\ge i+2$ の場合に長いと呼ぶ。長い一歩のない経路はそのまま取り出す。ほかは、最後に現れる長い一歩を一つ選んで分ける。
+\begin{center}
+\begin{tikzpicture}[x=.73cm,y=1cm]
+\draw (0,.05)--(16,.05);
+\foreach \i in {1,...,15}{\draw (\i,0)--(\i,.1);}
+\foreach \i in {1,4,5,12,14,15}{\fill (\i,.05) circle (2pt);\node[below] at (\i,0) {$\i$};}
+\draw[arr] (1,.1) to[bend left=38] (4,.1);
+\draw[arr] (4,.1) to[bend left=43] (5,.1);
+\draw[arr,heavy] (5,.1) to[bend left=35] (12,.1);
+\draw[arr] (12,.1) to[bend left=42] (14,.1);
+\draw[arr] (14,.1) to[bend left=43] (15,.1);
+\node at (8.5,1.83) {最後の長い一歩};
+\node at (2.8,-.87) {任意の経路};
+\node at (13.5,-.87) {短い一歩のみ};
+\end{tikzpicture}
+\capj{3}{深さ 15 の例。$1\to4$ も長いが、分割点は $5\to12$ に限る。}
+\end{center}
+最後の一歩を足す位置を固定して、その長さ $l$ に関する交代和を作る。現れる二項係数は $\binom{m-i-1}{l-1}$ で、同じ積分法を今度は深さ $m-i$ に適用できる。
+\src{\sref{paths.md}{経路の分割式 (5)}。一歩の定義は、おのおのの出発点に依存する。}
+
+\pg{10}{解析接続}{歩幅の合計を固定してから延長する}
+\sect{無限への延長}
+$C_j$ の極限を $C_\infty$ とする。順方向では増分を逆にたどって $c_j=C_j/C_\infty$ を展開する。逆方向では短い遷移を残し、上端を無限に延長した解を $t^*_j$ とする。両者は有界列上の収縮で一意に決まり、$C_\infty,t^*_m$ は正である。
+
+順方向の二項係数 $\binom np$ では二つの端から近い方までを $p$ とする。逆方向では $p=l-1$ とし、$l=1$ の恒等成分を除いた項だけは 1 と数える。$c_jt^*_{j+h}$ のうち、これらの合計が $q$ の項を $W_{q,h}(j)$ と書く。
+\[
+ W_{0,h}=1,\qquad |W_{q,h}(j)|\le\rho^q,\quad
+ \rho=m^{18}2^{-d}<m^{-335}.
+\]
+$j>8q$ で現れる項だけなら、途中で下側の境界に触れない。この範囲で同じ式が $\Re z\ge8q+1/2$ または $|\Im z|\ge8q$ に延長できる。
+
+\sect{大きな $q$ は積分を使わない}
+$P_0=\cut_m f$ とする。定理 1 の上三行では、正の整数点で $|f(j)|\le m^{20j}|P_0|$ が成り立つ。$12q\ge m$ なら全ての整数点を直接足し、
+\[
+ \sum_{j=1}^m\binom r{j-1}|f(j)W_{q,0}(j)|
+ \le m^{253q}\rho^q |P_0|
+\]
+で十分である。$12q<m$ では下端 $j\le8q$ は直接評価し、残りだけを次頁の積分路で評価する。
+\src{\sref{paths.md}{作用素の収縮と正規収束}、\sref{sum.md}{二つの和の評価}。列全体が一つの解析関数で補間できるとの仮定は用いない。}
+
+\pg{11}{積分路}{右の円と左の二本の半直線}
+$h_0=8q,\ x=h_0+1/2$ と書く。縦線の上下の端から水平に左へ進み、半径 $R_*>m$ の円で正の実軸を通って閉じる。
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.9cm]
+\draw[->] (-6,0)--(6,0) node[right] {$\Re z$};
+\draw[->] (0,-3.7)--(0,3.7) node[above] {$\Im z$};
+\draw[dotted] (0,0) circle (3.06cm);
+\draw[heavy] (-3,1.6)--(1.8,1.6)--(1.8,-1.6)--(-3,-1.6);
+\draw[heavy] (-3,-1.6) arc[start angle=208.0725,end angle=511.9275,radius=3.4];
+\foreach \x in {0.35,0.7,1.05,1.4}{\draw (\x,0) circle (1.8pt);}
+\foreach \x in {2.1,2.45,2.8,3.15}{\fill (\x,0) circle (1.8pt);}
+\node[anchor=east] at (-3.1,1.6) {$+ih_0$};
+\node[anchor=east] at (-3.1,-1.6) {$-ih_0$};
+\node[anchor=west] at (1.82,.58) {$x$};
+\node[anchor=west] at (3.46,-.8) {$R_*>m$};
+\end{tikzpicture}
+\capj{4}{積分路の模式図。黒丸は一括して足す極、白丸は直接扱う極である。縦線の両端は $x^2+h_0^2<m^2$ なので円内にある。}
+\end{center}
+\sect{どの部分で何を見積もるか}
+$f(z)=z^T G(z)$ とすると、
+\[
+ G(z)=\frac{\Gamma(z-\alpha)\Gamma(1+\beta)}
+ {\Gamma(z+\beta)\Gamma(1-\alpha)} .
+\]
+積分路の直線部分では、$|K_m(z)|\le m^{105q}K_m(-|z|)$。この比較を使い、$T<0$ では一様分布の積、$0<T<r+K$ で比が非整数ならベータ積分の部分分数を使う。この二つの場合は、半径を無限大に送る。$T\ge r+K$ は次頁の有限半径を使う。
+\src{\sref{comparison.md}{三つの場合の積分評価}。弧を含む積分路で、差分後の大きさに対して $\int |K_m f|\,|dz|\le m^{160q}|P_0|$ と比較する。}
+
+\pg{12}{三変数の補題}{負の変数一つを正の二つと組ませる}
+\sect{大きな末尾で必要となる係数}
+$T\ge r+K$ では、$n=T-r-K$ として
+\[
+ \mathcal H(w)=\frac{1}
+ {\prod_{j=1}^m(1-jw)\prod_{i=0}^{K-1}(1+(i-\alpha)w)}
+ =\sum_{\ell\ge0}h_\ell w^\ell .
+\]
+負の変数 $-(i-\alpha)$ が含まれる。$d<m,\ T<12m$ の範囲で、$K\le m/(32\log m)$ なので、一つずつ異なる二整数 $x,y\in[m/2,m-1]$ と組ませる余裕がある。
+\sect{三変数だけで使う対称式}
+完全斉次対称式を $h_j(x,y,z)$ とする。$x,y>0,\ c\ge0,\ c/x+c/y\le1$ のとき $z=-c$ として
+\[
+ h_j^2-h_{j-1}h_{j+1}
+ =h_j(xy,-xc,-yc)
+ =(xy)^j \sum_{\ell=0}^j(-1)^\ell h_\ell(c/x,c/y)\ge0.
+\]
+一つ目の等号は三変数での Jacobi--Trudi 恒等式である。最後は絶対値が非増加の交代和である。これで各組の係数が正かつ対数凹と分かる。二次小行列に対する Cauchy--Binet 公式より、積の係数も同じ性質を持つ。
+\sect{半径の選択}
+\[
+ R_*=\left(1+\frac1{n+1}\right)\frac{h_{n+1}}{h_n}>m,\qquad
+ \mathcal H(1/R_*)\le {\rm e}(n+2) h_n R_*^{-n}.
+\]
+係数比が非増加なので最大項と幾何級数で上から抑えられる。弧上の積分と、実際に残る一係数 $h_n$ を比較できる。
+\src{\sref{three.md}{三変数補題と留数の下界}。ここで使う対数凹性と、量子応答の正測度から出る対数凸性は対象が異なる。}
+
+\pg{13}{誤差の合計}{主項より小さいことの確認}
+\sect{長い一歩のある場合}
+最後の長い一歩の出発点を $i$、その後に残る二つの展開の合計を $q$ とする。$B=|P_0|$ と置く。ただし $T=s<m$ のときは $B=1$ とする。一歩の長さについて交代和を取ってから絶対値を付けると、上界は
+\[
+ B\,m^{120(i+q)}2^{-id}\rho^q .
+\]
+出発点の手前の経路は短い範囲内に収まるので、経路の個数と各項を直接評価できる。一歩の長さに対する核は $K_{m-i}$。遷移の逆二項係数が $2^{-id}$ の減衰を生む。$i\ge1,\ q\ge0$ を足しても $B m^{-10}$ より小さい。
+
+\sect{長い一歩のない場合}
+定理 1 の上三行では $q=0$ が $P_0$ である。$12q<m$ で $q\ge1$ の寄与は、直接和と積分を合わせて
+\[
+ \bigl(m^{169q}+m^{160q}\bigr) B\rho^q .
+\]
+第 10 頁の大きな $q$ の評価と合わせると
+\[
+ \left| Z\,\frac{t_m^*}{C_\infty}-P_0\right|
+ < \frac{|P_0|}{m^2}.
+\]
+正の因子を外せば $Z$ と $P_0$ の符号が一致する。
+
+$T=s<m$ の場合は $q=1$ まで残す。$q\ge2$ は $|z|^d$ を含めて $(2/3)^{(q-1)d}$ の減衰を得る。第 6 頁の端の重複が再現し、第 7 頁の式で $Z/C_m$ を $Zt_m^*/C_\infty$ に替えた評価が成り立つ。
+\src{\sref{sum.md}{誤差の合計}。$2^{-id}$ は遷移の逆二項係数から得る。積分核は長さについての交代和を扱う。}
+
+\pg{14}{有限部分}{無限の二方向を閉じてから数える}
+\sect{定理 3　深さ $1024$ までの全重み対}
+$m=1$ は常に $1$。$m\ge2$ のとき、既稿で $d\ge m$ と $T\ge12m$ は全て非零である。残りは $A=d/2,\ B=e/2$ を使って次の範囲になる。
+\[
+ 1\le A\le\left\lfloor\frac{m-1}{2}\right\rfloor,\quad
+ 1\le B<A+6m,\quad B\ne A .
+\]
+$x=\lfloor(m-1)/2\rfloor$ とすると、各深さで $x(6m-2)+x(x+1)/2$ 組。$m\le1024$ の合計は $1\,117\,168\,640$ 組である。全組で少なくとも一つの素数を法に非零となった。
+
+\sect{なぜ最初の $2p$ 行で判定できるか}
+奇素数 $p$ に対して $F_m=L_m/4^{m-1}$ とする。既稿の導分 $\partial$ と行列 $M$ を使うと、前進漸化式の更新は $\partial+M$ になる。標数 $p$ で $\partial^p$ は導分、$(\partial+M)^p-\partial^p$ は多項式環上の線形写像になる。評価点では次数と添字が一致するため、後者は対角行列である。その結果、
+\[
+ F_{m+p}\equiv\lambda_{m\bmod p} F_m\pmod p .
+\]
+同じ剰余類の二項目が非零なら、初項も乗数も非零なので以後ずっと非零である。二項目が零なら以後ずっと零である。この判定は法 $p$ ごとに行う。
+\src{\linkto{rectangleperiods/rows/odd_extension.md}{導分による既稿の合同式}、\sref{finite.md}{検算に用いた規格化、整数の範囲と全コード}。}
+
+\pg{15}{二重の検算}{二つの計算法で突き合わせる}
+\sect{一組ずつと、深さをまとめた計算}
+第一のプログラムは規格化前の整数を用い、前進漸化式と随伴公式を比較しながら組を絞る。第二は $4^{m-1}$ を除いた前進漸化式だけを用い、零になる深さの集合をビット列で表す。算術補題は共有し、計算には互いの出力を使わない。
+\begin{center}
+\begin{tabular}{rrr}\toprule
+素数 & 新たに非零と判定 & 未判定\\\midrule
+5 & $74\,133\,011$ & $1\,043\,035\,629$\\
+19 & $90\,773\,501$ & $74\,704\,631$\\
+31 & $4\,981\,853$ & $2\,432\,689$\\
+47 & $32\,789$ & $7\,792$\\
+61 & $62$ & $13$\\
+67 & $11$ & $2$\\
+71 & $0$ & $2$\\
+73 & $2$ & $0$\\\bottomrule
+\end{tabular}
+\capj{5}{使用した19素数から8段階を抜粋。中間の素数も順に適用した後の件数である。}
+\end{center}
+\sect{最後の二組}
+深さを小さくする合同式を使わず、元の $m$ で随伴公式を直接計算した。$5$ から $71$ までの全素数では零となり、
+\[
+ L_{986}^{(419,11885)}\equiv25,\qquad
+ L_{589}^{(421,2873)}\equiv54\pmod {73}
+\]
+を得た。二組は素数の検査順に対して最後に残った。絶対値が小さいという意味はない。
+\src{\sref{sieve.cpp}{第一の実装}、\sref{forward.cpp}{第二の実装}、\sref{verify.py}{最後の二例の直接検算}。出力の照合と全範囲の再実行は区別する。}
+
+\pg{16}{結論}{全深さで使える条件と未解決の部分}
+\sect{系　$m\le 2a+1$ の全域}
+$m\le1024$ は定理 3 による。これより大きい深さでは
+\[
+ d\ge (m-3)/2,\qquad (m-3)/2>D(m)\ge D_1(m)
+\]
+となる。ここで $v=\log m,\ \kappa=\log(5+2\sqrt6)$ と置いて
+\[
+ D(m)=\max\left\{\frac{v^2+20v+30}{\log2},
+ \frac{\kappa m+v^2+14v+21}{v-\log5}\right\}.
+\]
+二項を $m$ で割るとどちらも減少し、$m=1024$ での代入から不等式を得る。前稿で残った $T=ks,\ k(d+1)<m-1$ は、$k=1$ なら定理 2、$k\ge2$ なら条件が矛盾する。したがって末尾の重みを制限せずに非消滅を得た。
+
+\sect{次に残る相殺}
+第二の倍数 $T=2s$ では、$m=2(d+1)+2$ に沿っても $d=24,30,60,80$ で符号が順に $-,+,-,+$ となる。第一の倍数の負符号をそのまま延長できない。固定対 $(3,5)$ の深さ無制限の問題にも別の論証が必要である。
+
+\sect{着想と分担}
+柴原勇太が研究を主導し、単一反復括弧の非消滅、重みの一般化、長方形差分と追加観測、等重みへの特殊化、分野を越えて証明法を探す方針を提案した。AI が随伴公式、端の補正、積分評価、有限範囲の二つの計算、原稿の作成を担当した。
+\src{\linkto{weightflow/localized.md}{前稿の $D(m)$}、\sref{identity.py}{恒等式の有理数検算}、\sref{balls.txt}{符号の検算}。外部の周期予想は本稿のどの非消滅定理にも使っていない。}
+\end{document}

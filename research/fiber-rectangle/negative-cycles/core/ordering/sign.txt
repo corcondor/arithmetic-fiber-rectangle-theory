@@ -1,0 +1,17 @@
+N   9 bound  244
+N  40 bound  215
+N  41 bound  215
+N  48 bound  214
+Small 23792 histograms. Worst integer bound 214 at N=44
+N  49 bound   61
+N  50 bound   59
+N  80 bound  151
+N 120 bound  183
+N 160 bound  194
+N 200 bound  199
+N 240 bound  202
+N 280 bound  203
+N 320 bound  204
+N 336 bound  205
+Middle. Worst integer bound 59 at N=50
+States checked 248134530. All lower bounds exceed 48.

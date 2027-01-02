@@ -1,0 +1,39 @@
+tail 9
+residue candidates mod 11^12-1 1224720
+period 12 0 0 0 0 0 37 1343 29674 507491 7404981
+period 24 0 0 0 0 0 0 43 2759 104337 3074484
+period 48 0 0 0 0 0 0 0 0 1 84
+period 240 0 0 0 0 0 0 0 0 0 0
+m 8
+residue candidates mod 11^12-1 1632960
+period 12 1 0 0 1 24 436 6009 75542 962125
+period 24 1 0 0 0 0 16 521 12190 274339
+period 48 1 0 0 0 0 0 0 0 8
+period 240 1 0 0 0 0 0 0 0 0
+m+1 3
+survivor 0 1
+survivor 239 1 239 10
+survivor 239 2 239 9
+survivor 239 3 239 8
+survivor 239 4 239 7
+survivor 239 5 239 6
+survivor 239 1 239 1 239 9
+survivor 239 1 239 2 239 8
+survivor 239 1 239 3 239 7
+survivor 239 1 239 4 239 6
+survivor 239 1 239 5 239 5
+survivor 239 2 239 2 239 7
+survivor 239 2 239 3 239 6
+survivor 239 2 239 4 239 5
+survivor 239 3 239 3 239 5
+survivor 239 3 239 4 239 4
+survivor 238 1 238 10 239 10
+survivor 238 2 238 9 239 10
+survivor 238 3 238 8 239 10
+survivor 238 4 238 7 239 10
+survivor 238 5 238 6 239 10
+residue candidates mod 11^12-1 1632960
+period 12 1 1 6 19
+period 24 1 1 5 15
+period 48 1 1 5 15
+period 240 1 1 5 15

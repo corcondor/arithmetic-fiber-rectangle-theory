@@ -1,0 +1,4 @@
+p=13, t=0, equations OK, degree 9, period from a=2 84, k counts including a=1: 80 5 0 0 0 0
+p=13, t=-1, equations OK, degree 9, period from a=2 546, k counts including a=1: 505 37 5 0 0 0
+p=17, t=0, equations OK, degree 15, period from a=2 83504, k counts including a=1: 78593 4610 288 12 2 0 0 0
+p=17, t=-1, equations OK, degree 25, period from a=2 751536, k counts including a=1: 707329 41587 2478 133 10 0 0 0

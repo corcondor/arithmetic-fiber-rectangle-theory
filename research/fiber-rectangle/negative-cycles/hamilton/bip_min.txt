@@ -1,0 +1,114 @@
+2x3 sorted patterns=2 transitions=21
+  length 4 minority 1 edge 2
+3x3 sorted patterns=4 transitions=75
+  length 4 minority 3 edge 4 other 1 example 0 4 2
+  length 6 minority 2 edge 4 other 1 example 0 4 2
+2x4 sorted patterns=3 transitions=36
+  length 4 minority 2 edge 3 other 1 example 0 12
+3x4 sorted patterns=10 transitions=156
+  length 4 minority 6 edge 6 other 1 example 0 12 10
+  length 6 minority 8 edge 12 other 4 example 0 0 12
+4x4 sorted patterns=36 transitions=476
+  length 4 minority 9 edge 9
+  length 6 minority 32 edge 36 other 4 example 0 0 12 12
+  length 8 minority 24 edge 36 other 7 example 0 0 0 12
+2x5 sorted patterns=3 transitions=55
+  length 4 minority 4 edge 4 other 1 example 0 24
+3x5 sorted patterns=10 transitions=280
+  length 4 minority 8 edge 8
+  length 6 minority 24 edge 24 other 2 example 0 0 24
+4x5 sorted patterns=40 transitions=980
+  length 4 minority 12 edge 12
+  length 6 minority 72 edge 72
+  length 8 minority 144 edge 144 other 2 example 0 0 0 24
+5x5 sorted patterns=177 transitions=2730
+  length 4 minority 16 edge 16
+  length 6 minority 144 edge 144
+  length 8 minority 576 edge 576
+  length 10 minority 576 edge 576 other 4 example 0 0 0 0 24
+2x6 sorted patterns=4 transitions=78
+  length 4 minority 5 edge 5
+3x6 sorted patterns=20 transitions=456
+  length 4 minority 10 edge 10
+  length 6 minority 40 edge 40
+4x6 sorted patterns=136 transitions=1800
+  length 4 minority 15 edge 15
+  length 6 minority 120 edge 120
+  length 8 minority 360 edge 360
+5x6 sorted patterns=1159 transitions=5580
+  length 4 minority 20 edge 20
+  length 6 minority 240 edge 240
+  length 8 minority 1440 edge 1440
+  length 10 minority 2880 edge 2880
+6x6 sorted patterns=10537 transitions=14652
+  length 4 minority 25 edge 25
+  length 6 minority 400 edge 400
+  length 8 minority 3600 edge 3600
+  length 10 minority 14400 edge 14400
+  length 12 minority 14400 edge 14400
+2x7 sorted patterns=4 transitions=105
+  length 4 minority 6 edge 6
+3x7 sorted patterns=20 transitions=693
+  length 4 minority 12 edge 12
+  length 6 minority 60 edge 60
+4x7 sorted patterns=148 transitions=3045
+  length 4 minority 18 edge 18
+  length 6 minority 180 edge 180
+  length 8 minority 720 edge 720
+5x7 sorted patterns=1558 transitions=10395
+  length 4 minority 24 edge 24
+  length 6 minority 360 edge 360
+  length 8 minority 2880 edge 2880
+  length 10 minority 8640 edge 8640
+6x7 sorted patterns=19482 transitions=29799
+  length 4 minority 30 edge 30
+  length 6 minority 600 edge 600
+  length 8 minority 7200 edge 7200
+  length 10 minority 43200 edge 43200
+  length 12 minority 86400 edge 86400
+7x7 sorted patterns=244908 transitions=75075
+  length 4 minority 36 edge 36
+  length 6 minority 900 edge 900
+  length 8 minority 14400 edge 14400
+  length 10 minority 129600 edge 129600
+  length 12 minority 518400 edge 518400
+  length 14 minority 518400 edge 518400
+2x8 sorted patterns=5 transitions=136
+  length 4 minority 7 edge 7
+3x8 sorted patterns=35 transitions=1000
+  length 4 minority 14 edge 14
+  length 6 minority 84 edge 84
+4x8 sorted patterns=416 transitions=4840
+  length 4 minority 21 edge 21
+  length 6 minority 252 edge 252
+  length 8 minority 1260 edge 1260
+5x8 sorted patterns=8104 transitions=18040
+  length 4 minority 28 edge 28
+  length 6 minority 504 edge 504
+  length 8 minority 5040 edge 5040
+  length 10 minority 20160 edge 20160
+7x8 sorted patterns=918 transitions=152152
+  length 4 minority 42 edge 42
+  length 6 minority 1260 edge 1260
+  length 8 minority 25200 edge 25200
+  length 10 minority 302400 edge 302400
+  length 12 minority 1814400 edge 1814400
+  length 14 minority 3628800 edge 3628800
+8x8 sorted patterns=3558 transitions=371800
+  length 4 minority 49 edge 49
+  length 6 minority 1764 edge 1764
+  length 8 minority 44100 edge 44100
+  length 10 minority 705600 edge 705600
+  length 12 minority 6350400 edge 6350400
+  length 14 minority 25401600 edge 25401600
+  length 16 minority 25401600 edge 25401600
+2x9 sorted patterns=5 transitions=171
+  length 4 minority 8 edge 8
+3x9 sorted patterns=35 transitions=1386
+  length 4 minority 16 edge 16
+  length 6 minority 112 edge 112
+4x9 sorted patterns=445 transitions=7326
+  length 4 minority 24 edge 24
+  length 6 minority 336 edge 336
+  length 8 minority 2016 edge 2016
+DONE

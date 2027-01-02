@@ -1,0 +1,327 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Local tests and energy gaps}
+\newcommand{\longtitle}{Local tests and two orders of energy splitting}
+\hypersetup{pdftitle={Local tests and two orders of energy splitting},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\sig}{\sigma}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\hyp}{\mathsf{H}}
+\newcommand{\good}{\mathrm{good}}
+\newcommand{\cuts}{\mathcal B}
+\newcommand{\codes}{\mathcal K}
+\newcommand{\weight}{\operatorname{wt}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\X}{\mathsf X}
+\newcommand{\phase}{\mathsf Z}
+\begin{document}
+\intro{One qubit per edge suffices to study when the cycles of a given length have a common sign. A complete set of commuting tests can use at most six qubits per test. Six is sometimes necessary, even for arbitrary local Hamiltonians. A transverse field then separates two different orders, the first loss of degeneracy and the leading power of the spectral gap.}
+
+\hd{1. The sign space to be tested}
+Consider a finite simple graph with $n\ge5$ vertices, $m$ edges and $\delta(G)>n/2$. It is connected, every two vertices have a common neighbour, and every edge belongs to a triangle. Edge sets are binary vectors. Write $\cuts$ for the space of cuts,
+\[
+ \codes=\cuts+\langle\ind\rangle,\qquad
+ E=\codes^\perp .
+\]
+A negative edge vector belongs to $\codes$ precisely if switching makes the signs constant. Call it canonical. Since the graph has a triangle, $\dim\codes=n$. The space $E$ consists of even-size edge sets of even degree at every vertex.
+
+Our companion \file{dirac.pdf} proves that for sufficiently large $n$ the canonical vectors are exactly those with a single common cycle sign at \emph{any fixed} length $5\le j\le n$. At the small orders used here that identification is checked directly. The results below about $\codes$ do not require an asymptotic assumption.
+
+On the computational basis $\ket{x}$ let $\phase_e$ multiply by $(-1)^{x_e}$ and $\X_e$ toggle bit $e$. Write $\phase_F=\prod_{e\in F}\phase_e$. Let $\mathcal V$ be the span of the computational basis states with $x\in\codes$. A Hamiltonian is $r$-local if it is a sum of terms each supported on at most $r$ edge qubits. We allow arbitrary signs and noncommuting terms, with no additional qubits.
+
+\begin{theorem}\label{local}
+The minimum locality of a Hamiltonian with ground space exactly $\mathcal V$ is four if squares span $E$, and six otherwise. Both possibilities occur. It suffices to use $m-n$ independent commuting parity checks.
+\end{theorem}
+
+This is a support bound per term. It gives no claim on the number of gates or on the time taken by a physical experiment. All field expansions in this note take the coupling to zero at a fixed finite graph.
+
+\newpage
+\hd{2. Constructing the local tests}
+Choose a breadth-first spanning tree from any root. It has depth at most two. Its fundamental cycles have lengths three, four and five. Make the following list.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item Select one triangle containing each edge. Include every fundamental triangle as well. Record each fundamental square as a test.
+\item For a fundamental pentagon with a chord, include the triangle from the chord split and test the resulting square. For a chordless pentagon, take a triangle through one edge. Its third vertex is external. Test the hexagon obtained by adding that triangle modulo two to the pentagon.
+\item Join the selected triangles into a connected graph by vertex overlaps. Compare each pair on a spanning tree of this graph by testing its symmetric difference.
+\end{enumerate}
+The overlap graph is connected since the selected triangles cover every edge of the connected graph. Distinct triangles meeting along an edge give a square, and those meeting only at a vertex give six edges. The list has $O(m)$ tests. For instance one may connect the triangles at each vertex to a chosen one there before taking a spanning tree.
+
+Passing all tests means all selected triangles have one common sign, the fundamental squares are positive, and each fundamental pentagon has the triangle sign. After negating all edges if necessary, every fundamental cycle is positive. A switch then makes the signing constant. Conversely every canonical vector passes, since each support lies in $E$. Thus the list spans $E$.
+
+Retain a basis $F_1,\ldots,F_{m-n}$ \emph{from the original supports}. If squares span $E$ one may instead select a basis of squares. Define
+\[
+ H_0=\sum_i (I-\phase_{F_i})/2,\qquad
+ \Pi=\prod_i (I+\phase_{F_i})/2
+     =2^{n-m}\sum_{F\in E}\phase_F .
+\]
+The last equality expands the product by choosing each basis vector zero or one time. Equivalently the diagonal entries are the character sum $2^{n-m}\sum_{F\in E}(-1)^{x\cdot F}=\ind_{x\in\codes}$. This is precisely the orthogonality calculation.
+
+Thus $\ker H_0=\mathcal V$ and $\Pi$ is its projector. Every pattern of test outcomes has $2^n$ preimages. For these independent tests,
+\[
+          \operatorname{Tr}e^{-\beta H_0}=2^n(1+e^{-\beta})^{m-n}.
+\]
+Fewer than $m-n$ binary linear parity equations cannot define $\codes$, by dimension. An arbitrary list of dependent tests has the same kernel if it spans $E$, while its levels above zero can change.
+
+\newpage
+\hd{3. Why five qubits can be insufficient}
+This lower bound applies even when the local terms are not parity checks. If members of $E$ of size at most $r$ fail to span $E$, choose a vector $y\notin\codes$ perpendicular to their span. Compare the two mixed states
+\[
+ \rho_0=2^{-n}\sum_{x\in\codes}\ket x\bra x,\qquad
+ \rho_y=2^{-n}\sum_{x\in\codes}\ket{x+y}\bra{x+y}.
+\]
+For $|F|\le r$ their expectations of $\phase_F$ are equal. Both vanish outside $E$ by character orthogonality, and both equal one inside $E$ by the choice of $y$. The reduced states on every set of at most $r$ qubits therefore coincide. Indeed they are diagonal and their entries are recovered from these parities by the finite Fourier transform.
+
+Every $r$-local Hamiltonian has the same expectation in the two states. If its ground space were $\mathcal V$, the first expectation would be the minimum energy and the second strictly larger, since the supports are orthogonal. This is impossible.
+
+The smallest nonzero even Eulerian sets have four edges, and the only ones with at most five edges are squares. Here $m-n>0$ by the degree bound. Taking $r=3$, then $r=5$ if needed, proves the lower bound in Theorem~\ref{local}.
+
+\smh{A seven-vertex instance.}
+Take two disjoint copies of $K_2$ and three independent vertices, each adjacent to all four clique vertices. Give one of the two clique edges a negative sign and every other edge a positive sign. Every square is positive. Yet a triangle using the first clique edge and one using the second have opposite signs. Choosing the same independent vertex gives a six-edge test with negative product. Here $m=14$, $\delta=4$, and the squares have rank six instead of $m-n=7$. In fact the six-dimensional square space is the even cycle space of the crossing $K_{4,3}$. The new test supplies exactly one more equation.
+
+This obstruction occurs at arbitrarily large orders by the construction in Section 3 of \file{dirac.pdf}. Conversely, at minimum degree greater than $(2n-2)/3$ that section shows that positive squares force canonicity. Hence four qubits per term suffice there.
+
+\smh{What is being minimized.}
+The test on a support concerns its edge qubits, even when the edges meet at fewer graph vertices. The lower bound is for the stated computational ground subspace on these qubits. Ancillas or a different encoding give a different problem.
+
+\newpage
+\hd{4. One probability for an entire range of lengths}
+Prepare the normalized product state
+\[
+  \ket{\psi}=\bigotimes_e\bigl(\sqrt{1-p_e}\ket{0}+\sqrt{p_e}\ket{1}\bigr),
+  \qquad \theta_e=1-2p_e .
+\]
+The probability that every check passes is the canonical mass $P$. The formulas
+\[
+\begin{aligned}
+ P&=\bra{\psi}\Pi\ket{\psi}
+  =2^{n-m}\sum_{F\in E}\prod_{e\in F}\theta_e\\
+  &=2^{-m-1}\!\sum_{\epsilon=\pm1}\ \sum_{s\in\{\pm1\}^n}
+                      \prod_{uv\in G}(1+\epsilon\theta_{uv}s_us_v)
+\end{aligned}
+\]
+follow from Section 2 and the parameterization by vertex signs. Each canonical signing occurs twice in the second sum. For $|\theta_e|<1$ put $J_e=\operatorname{arctanh}\theta_e$. The last expression is
+\[
+        \frac{Z(J)+Z(-J)}{2^{m+1}\prod_e\cosh J_e},\qquad
+        Z(J)=\sum_s\exp\Bigl(\sum_{uv\in G} J_{uv}s_us_v\Bigr).
+\]
+This $Z$ is a classical Ising partition function on the vertices. The qubits in the projective test are on the edges. At $p_e=1/2$ the answer is exactly $2^{n-m}$.
+
+\smh{A uniform estimate including mixed directions of bias.}
+Write $M$ for the probability of the single most probable canonical configuration. Then for arbitrary independent signs, including deterministic edges,
+\[
+                        0\le P-M\le 4e^{-n/32}.
+\]
+Indeed different canonical configurations have Hamming distance at least $D\ge n/4$. For a cut with smaller side $h\le n/2$ its size is at least $h(\delta-h+1)\ge\delta$. The complement of any cut has at least $m-\lfloor n^2/4\rfloor\ge n/4$ edges.
+
+At each coordinate count a deviation from the more probable value, breaking ties arbitrarily. If the mean number is at most $D/8$, the ball of fewer than $D/2$ deviations contains at most one canonical configuration. The upper tail is at most $\exp((e-1)D/8-D/2)$ by the exponential moment at one.
+
+Otherwise select a subset with mean between $D/8$ and $D/8+1/2$ and condition on all other signs. Again the ball in this subset contains at most one admissible configuration, since any two extensions differ on at least $D$ edges. Each atom on the subset has mass at most $e^{-D/8}$. The same tail bound with the extra factor $\exp((e-1)/2)$ proves the displayed estimate after averaging.
+
+\newpage
+\hd{5. A relative estimate for biased signs}
+Suppose that a most probable assignment $x_*$ of the independent edge signs is canonical and the probabilities $q_e$ of disagreeing with it satisfy $q_e\le q<1/2$. Put $u=q/(1-q)$ and
+\[
+  b=m-\MaxCut(G),\qquad k=\lfloor\delta(G)/2\rfloor,\qquad
+  P_*=\prod_e(1-q_e).
+\]
+Here $\MaxCut(G)$ is the maximum \emph{number of edges} in a cut. We have
+\[
+ \boxed{\quad 1\le P/P_*
+         \le (1+u^{b/2})(1+u^{k/2})^{n-1} .\quad}
+\]
+In particular $P=P_*(1+O(e^{-c_q n}))$ for fixed $q<1/2$ and some $c_q>0$, uniformly over the hosts and edge probabilities. The additive estimate of Section 4 does not give such control when $P_*$ itself is exponentially small.
+
+\begin{proof}
+The case $u=0$ is immediate. Translate by $x_*$. Since $\codes$ is a subspace, the ratio is bounded above by $\sum_{w\in\codes}u^{|w|}$. By the cut estimate of Section 4, $G$ has edge connectivity $\delta$. The Nash-Williams--Tutte spanning tree packing theorem yields $k$ edge-disjoint spanning trees $T_1,\ldots,T_k$. Indeed each partition into $r\ge2$ parts has at least $kr$ crossing edges by adding its cut bounds and dividing by two.
+
+For either coset $\mathcal A$ of $\cuts$ in $\codes$ and any $0<v<1$, Hölder's inequality gives
+\[
+ \sum_{w\in\mathcal A}v^{|w|}
+ \ \le\ \prod_{i=1}^k\left(\sum_{w\in\mathcal A}v^{k|w\cap T_i|}\right)^{1/k}
+ \ =\ (1+v^k)^{n-1}.
+\]
+Restriction to a tree is bijective on each coset. A root sign fixes all the remaining vertex signs recursively for any prescription on the tree. Use $v=\sqrt u$ and bound the other half power $u^{|w|/2}$ by $1$ on cuts, $u^{b/2}$ on complements. This proves the claim.
+\end{proof}
+
+For example with homogeneous negative probability $p$ and $mp\to\lambda<\infty$ this gives $P\to e^{-\lambda}$. For $mp\to\infty$ and $p\le1/2$, $M\le(1-p)^m$ and Section 4 gives $P\to0$. In both statements the graph sequence satisfies the degree hypothesis. For other hosts the limiting range can be much wider, as shown in \file{bias.pdf}.
+
+\newpage
+\hd{6. Two different powers in a transverse field}
+Choose any spanning family of checks in $E$. Let $V(x)$ be the number violated by $x$, or any other energy depending only on the outcomes, zero on $\codes$ and strictly positive elsewhere. Add a uniform transverse field,
+\[
+ H(g)\ket{x}=V(x)\ket{x}-g\sum_e\ket{x+e},\qquad g\downarrow0 .
+\]
+Translations by members of $\codes$ commute with $H(g)$. Every character $\chi$ of this additive group labels a sector with one simple eigenvalue branch $E_\chi(g)$ starting at zero. At $g=0$ its vector is $2^{-n/2}\sum_{x\in\codes}\chi(x)\ket x$. Denote the trivial character by $+$.
+
+We use the general-penalty formula in Section 4 of \file{field.pdf}. For $\chi\ne+$ put $d_\chi=\min\{|z|:z\in\codes,\ \chi(z)=-1\}$. Then
+\[
+ E_\chi(g)-E_+(g)=L_\chi g^{d_\chi}+O(g^{d_\chi+1}),
+ \qquad L_\chi>0 .
+\]
+For reference, $L_\chi$ sums over the minimizing sets $z$ and all orders $\pi$ of their edges,
+\[
+ L_\chi=2\sum_{z}\sum_{\pi}
+            \prod_{h=1}^{d_\chi-1}
+               V\bigl(\{\pi_1,\ldots,\pi_h\}\bigr)^{-1}.
+\]
+At minimum length, no proper prefix can return to $\codes$. Otherwise the prefix or its remainder has negative character and is shorter. This is why the denominators exist and all terms have one sign.
+
+\begin{theorem}\label{gap}
+Let $\codes_r=\operatorname{span}_{\F}\{z\in\codes:|z|\le r\}$. The first order $D$ at which the old ground energy splits, and the order $R$ of the spectral gap between the two lowest energies, satisfy
+\[
+\begin{aligned}
+ D &=\min(\delta(G),b),\\
+ R &=\min\{r:\codes_r=\codes\},\\
+ \#\{\chi\ne+:d_\chi>r\}&=2^{n-\dim\codes_r}-1.
+\end{aligned}
+\]
+In particular, $b\le R\le\max(b,\Delta_2)$ where $\Delta_2$ is the second largest vertex degree with ties counted.
+\end{theorem}
+The statements concern the first nonzero powers. All coefficients are taken at a fixed host and with the indicated unit strength of each field term.
+
+\newpage
+\hd{7. Proof of the orders and a complete graph example}
+\begin{proof}[Proof of Theorem~\ref{gap}]
+The characters still agreeing with the trivial one through order $r$ are exactly those trivial on $\codes_r$. Their count, including the trivial character, is the order of the quotient. Therefore the first loss of degeneracy occurs at the minimum weight of a nonzero canonical vector. On cuts the minimum is $\delta$ by Section 4 and a minimum-degree star. On cut complements it is $b$.
+
+For sufficiently small positive $g$ the trivial sector is the unique ground branch, by the positive leading coefficients and finiteness. Branches coming from positive energies remain bounded away. The nearest other branch consequently has the \emph{largest} exponent $d_\chi$, with leading coefficient the least $L_\chi$ among those attaining that exponent. This proves the formula for $R$. To span $\codes$ one must go beyond cuts, giving $R\ge b$. The stars except one at a highest-degree vertex span the cuts since all stars sum to zero. Adding a cut complement of weight $b$ gives the upper bound.
+\end{proof}
+
+For $G=K_n$, $n\ge5$, the balanced bipartition has a largest cut. Hence
+\[
+             D=n-1,\qquad R=b=\lfloor(n-1)^2/4\rfloor .
+\]
+When $n\ge6$, all nontrivial characters except one separate at order $n-1$, since the stars generate the cuts. The last character is negative exactly on cut complements. An odd cycle represents it. At $K_7$ the 127 other sectors separate in groups of 126 at degree 6 and one at degree 9.
+
+\smh{The leading coefficient for all square checks.}
+Use every square with unit penalty and take $\chi(z)=(-1)^{\ind_{e\in z}}$ for one edge $e$. At $n\ge6$ the only minimum sets with this character negative are the two endpoint stars. Indeed larger cuts have at least $2(n-2)$ edges and $b>n-1$. A partial star of $h$ edges violates exactly
+\[
+                         h(n-1-h)(n-3)
+\]
+squares, obtained by choosing one flipped and one unflipped neighbour, and a fourth vertex. The sum over flip orders gives
+\[
+ L_\chi=\frac{4(n-1)!}{(n-3)^{n-2}((n-2)!)^2}
+        =\frac{4(n-1)}{(n-3)^{n-2}(n-2)!}.
+\]
+At $K_6$ this is $5/486$.
+
+\newpage
+\hd{8. Changing the checks and measuring the effect}
+Take $K_6$, label its vertices $0,\ldots,5$ and let $\chi$ read edge $01$. Number the edges in lexicographic order, starting at bit zero. Encode each square as the sum of the corresponding powers of two. Scanning all square masks in increasing order and retaining a mask whenever it increases the rank gives the first row below. Scanning the even positions of that sorted list, starting at position zero, then the odd positions, gives the second.
+\[
+\begin{array}{cl}
+ A&102,\ 170,\ 306,\ 549,\ 1065,\ 2097,\ 4169,\ 8273,\ 16529\\
+ B&102,\ 204,\ 340,\ 549,\ 1065,\ 2097,\ 4169,\ 8273,\ 16649
+\end{array}
+\]
+Both lists are bases of the same nine-dimensional space. With a unit cost for each violated row, the leading coefficients for this fixed character are
+\[
+\begin{array}{lcc}
+\toprule
+\text{energy outside the zero space}&d_\chi&L_\chi\\
+\midrule
+\text{basis }A&5&13421/5400\\
+\text{basis }B&5&341/120\\
+\text{all 45 squares}&5&5/486\\
+\text{constant one}&5&480\\
+\bottomrule
+\end{array}
+\]
+The flat penalty gives $2\cdot2\cdot5!$ immediately. The example concerns one branch. The smallest gap for this graph begins at order six.
+
+A change of coordinates for a fixed operator preserves all its eigenvalues. Here replacing the individual terms in $V$ changes the operator experienced by a physical single-edge flip. The two independent families even have equal unperturbed spectra by Section 2, yet lead to different coefficients for the same character and field.
+
+\smh{Independent check of the arithmetic.}
+Write $Sx$ for the nine outcomes in basis $A$. For each $s$ choose a representative $x_s$. For each energy list evaluate $V(x_s)$, which is constant on the fiber. In the normalized states proportional to $\sum_{Sx=s}(-1)^{y\cdot x}\ket{x}$ the hops are $s\mapsto s+Se$ with sign $(-1)^{y_e}$, where $y$ represents $\chi$. Thus the same 512-dimensional space handles all 45 penalties. Solving the eigenvector equations coefficient by coefficient with zero-outcome amplitude fixed at one gives the same fractions as the ordered sums in Section 6. The script uses rational arithmetic in both calculations.
+
+\newpage
+\hd{9. An intermediate order on an infinite family}
+The upper estimate in Theorem~\ref{gap} can be strict. Put $t\ge1$, $k=2t+1$, $n=4t+3$. Start with $K_{k+1,k}$ on $A,B$ and add a double star $T$ in $A$. Its two adjacent hubs $u,v$ each have $t$ leaves. All degrees are $k+1$ except for the two hubs of degree $3t+2$. The crossing edges form a largest cut by the complete graph bound. Hence $b=k$ and $T$ is a minimum cut complement. We claim
+\[
+             D=2t+1,\qquad R=3t+1<\Delta_2=3t+2 .
+\]
+
+Write $S_a$ for the star at $a$ in the full graph. The $n-2$ non-hub stars, the vector $T$, and $T+S_u$ generate $\codes$. The last vector has weight $k+3t+2-2(t+1)=3t+1$. This proves the upper bound.
+
+For the converse use the character reading the parity on the two-edge path $u,w,v$ through a vertex $w$ of $B$. It vanishes in additive notation on $T$. A cut has negative character precisely when it separates the hubs. A singleton side then costs $3t+2$ edges. If both sides have size at least two, take the smaller size $2\le h\le k$. The cut has at least $h(k+2-h)\ge2k$ edges.
+
+In $T+$ a cut separating the hubs, first count the crossing edges between $A$ and $B$. If both labels occur at least twice in $A$, each vertex of $B$ contributes at least two. Otherwise one hub alone carries its label in $A$. Every vertex of $B$ contributes at least one edge and the $t$ leaf edges at the other hub survive in $T+$ the cut. The total is at least $k+t=3t+1$ in either case. This proves the claim.
+
+Only $T$ has weight $k$ in $\codes$. Indeed the complete bipartite part contributes at least $k$ to any nonempty cut, with equality only for a singleton of $A$ up to complement. Such a star cannot cancel the whole internal tree. For $t\ge2$ the non-hub stars together with $T$ span a space of dimension $n-1$ by order $k+1$. The character just constructed proves the rank is exactly $n-1$. The three groups of nontrivial characters thus have sizes
+\[
+      2^{n-1},\quad 2^{n-1}-2,\quad 1
+      \qquad\text{at orders }2t+1,\ 2t+2,\ 3t+1 .
+\]
+At $t=1$ the last two orders coincide.
+
+\newpage
+\hd{10. Reproduction, interpretation and credit}
+\smh{Arithmetic and graph input.}
+The integer read from a cut is its number of edges. The integer for a cut complement counts the edges of disagreement with a bipartition. Taking their binary span in order of increasing size gives the successive orders of perturbation theory. Taking scalar products modulo two then selects the sectors attaining each order. The sum over ordered flips determines the leading rational numbers. These are three distinct operations.
+
+The original suggestion to use character orthogonality to extract a Kronecker delta and then the standard basis, and the question about an arithmetic interpretation of quantum perturbation theory, were proposed by the author. The graph constructions, deductions and calculations here are an AI-assisted development of that question. The separate history of the vertex statistic $h(t)$, the shorter tree proof and the mathematical correspondence is documented in \file{../ORIGINS.md}. No opinion of a correspondent on this extension is implied.
+
+\smh{Checked examples.}
+Run \file{python -B check.py --locality} in the parent directory. The standard-library script \file{locality.py} uses the recurrence in \file{field.py}. Its output is recorded in \file{locality.txt}.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item For $K_5,K_6,K_7$, the seven-vertex obstruction and the first double star it checks the affine cycle ranks at each length from five through the order of the graph, the test space and biased probabilities.
+\item For $K_5,K_6$ and both seven-vertex noncomplete graphs, 348 nontrivial characters in total, it compares the leading coefficient against the eigenvalue recurrence. The order histograms are also checked on $K_n$ through $n=14$ and the double stars through $n=19$.
+\end{itemize}
+This is a mathematical spin model. No physical implementation, quantum speed advantage, or graph-uniform range of convergence for the perturbation series is assumed. The common-sign result for dense graphs leaves a gap between the finite computations and the unspecified sufficiently large orders in the general theorem.
+
+\smh{Background and companion proofs.}
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://www.math.cmu.edu/users/bwsulliv/21801lecturenotes.pdf\#page=5}{Tree packing, Section 1.3, Nash-Williams--Tutte theorem.}
+See also \file{dirac.pdf} for the fixed-length identification, \file{bias.pdf} for general product measures and \file{field.pdf} for the analytic sector formula. All three are in this directory.
+\end{document}

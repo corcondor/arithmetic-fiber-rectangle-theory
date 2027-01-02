@@ -1,0 +1,14 @@
+subspace and probability cases 1392 PASS
+shifted syndrome probabilities 2823 PASS
+t (3, 3) n 16 m 22 h 4 a 2 active class sizes [6, 6] at p=0.1 0.3982518692
+t (3, 5) n 22 m 30 h 4 a 2 active class sizes [6, 10] at p=0.1 0.34941642
+t (3, 7) n 28 m 38 h 4 a 2 active class sizes [6, 14] at p=0.1 0.32941342
+t (5, 5) n 28 m 38 h 4 a 2 active class sizes [10, 10] at p=0.1 0.306569395
+t (3, 3, 3) n 24 m 33 h 8 a 3 active class sizes [6, 6, 6] at p=0.1 0.2513256036
+t (3, 5, 7) n 42 m 57 h 8 a 3 active class sizes [6, 10, 14] at p=0.1 0.1823919583
+t (3, 3, 3, 3) n 32 m 44 h 16 a 4 active class sizes [6, 6, 6, 6] at p=0.1 0.1586045513
+k 10 pL=1 [0.3874545, 0.41081281, 0.51662547] p=k^(-3/2) 0.00182131 0.10173464
+k 100 pL=1 [0.36973243, 0.4139693, 0.56133823] p=k^(-3/2) 0.0 0.27638612
+k 10000 pL=1 [0.36789784, 0.41482122, 0.56760281] p=k^(-3/2) 0.0 0.47088515
+k 1000000 pL=1 [0.36787963, 0.41483032, 0.56766699] p=k^(-3/2) 0.0 0.49700899
+PASS

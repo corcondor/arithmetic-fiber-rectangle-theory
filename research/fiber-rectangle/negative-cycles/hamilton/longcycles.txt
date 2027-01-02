@@ -1,0 +1,25 @@
+moments 4 normalized signings 8
+moments 5 normalized signings 64
+moments 6 normalized signings 1024
+moments 7 normalized signings 32768
+factorial moments 3 length cases 2
+factorial moments 4 length cases 16
+factorial moments 5 length cases 192
+factorial moments 6 length cases 4096
+circulants degrees 0..32 [224, 1152, 5248] [224, 1408, 7808]
+same histogram 8 incidence 9 negative fours 112 96
+same histogram 16 incidence 36 negative fours 2368 2112
+same histogram 24 incidence 81 negative fours 12960 11664
+same histogram 40 incidence 225 negative fours 106000 96000
+same histogram 80 incidence 900 negative fours 1768000 1608000
+half star 3 trace degrees 4 cycle lengths 1
+half star 5 trace degrees 6 cycle lengths 3
+half star 7 trace degrees 8 cycle lengths 5
+half star 9 trace degrees 10 cycle lengths 7
+half star 15 trace degrees 16 cycle lengths 0
+half star 33 trace degrees 34 cycle lengths 0
+limit 9 mean -0.1428571429 trace 0.3002552390 absolute gap 0.4431123819
+limit 101 mean -0.0101010101 trace 0.3623720179 absolute gap 0.3724730280
+limit 1001 mean -0.0010010010 trace 0.3673277293 absolute gap 0.3683287303
+limit 10001 mean -0.0001000100 trace 0.3678242603 absolute gap 0.3679242703
+limit 100001 mean -0.0000100001 trace 0.3678739230 absolute gap 0.3678839231

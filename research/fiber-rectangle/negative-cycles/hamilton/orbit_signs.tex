@@ -1,0 +1,600 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Hamiltonian signs under symmetry}
+\newcommand{\longtitle}{Hamiltonian signs under symmetry}
+\hypersetup{pdftitle={Hamiltonian signs under symmetry},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\fix}{\operatorname{Fix}}
+\newcommand{\tour}{\mathcal T}
+\newcommand{\grp}{\Gamma}
+\newcommand{\Orb}{\mathrm{orb}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\delta}
+\begin{document}
+
+\intro{Fix a graph and choose one signing up to isomorphism, giving every class equal probability. The fraction of positive Hamilton cycles tends to one half in probability exactly when their total number tends to infinity. The same criterion holds up to switching and isomorphism together. The estimates are uniform in the underlying graph.}
+
+\hd{1. A version of Conjecture 6.1 with a specified law}
+A tour is an unoriented Hamilton cycle of a finite simple graph $G$. A signing is a choice of a sign on each edge. The sign of a tour is the product of its signs. A switch reverses the signs incident with a vertex. A switching class keeps the vertex names. A switching-isomorphism class further identifies classes related by an automorphism of $G$.
+
+Let $\grp\le\Aut(G)$ and let $\tour$ be any nonempty $\grp$-invariant family of tours, $h=|\tour|$. Choose uniformly among the $\grp$-orbits of signings, or among the $\grp$-orbits of switching classes. Put
+\[
+    M=\frac{\#\{\text{positive tours in }\tour\}
+                   -\#\{\text{negative tours in }\tour\}}{h}.
+\]
+The statistic is independent of the chosen representative. Full automorphisms and all tours give the two models in the introduction. The trivial group includes the familiar fair independent signing experiment.
+
+\begin{theorem}[Uniform orbit estimate]\label{main}
+There are absolute constants $c,C>0$ such that for either experiment
+\[
+  \frac1h\ \le\ \mu:=\E_{\Orb} M^2
+       \ \le\ \frac{C}{(1+\log_2 h)^c}.
+\]
+On any sequence of the above data the following are equivalent.
+\begin{enumerate}\setlength\itemsep{0pt}
+\item $h\to\infty$.
+\item The fraction of positive tours in $\tour$ converges to $1/2$ in probability.
+\item The probability that both signs occur in $\tour$ tends to one.
+\end{enumerate}
+\end{theorem}
+
+The result concerns the frequency question in Zaslavsky [1, Conjecture 6.1]. It permits named vertices, specified symmetries and full identification under symmetry. It makes no assumption about how hosts of a given order ought to be sampled. In particular it does not assert that every exceptional signing belongs to the list proposed there. See [3] for explicit exceptions and other models.
+
+The proof uses a separate bound of possible interest. In a connected simple graph with $n$ vertices and $m$ edges, the number $F$ of spanning 2-regular subgraphs satisfies $F^5\le18\cdot24^{m-n}$. No connectivity of the counted subgraphs is required.
+
+\newpage
+\hd{2. The Kronecker delta after passing to orbits}
+All vector spaces in the proof are binary, except for the real character values and averages. Identify edge sets with vectors. Let $\Z$ be the space of even subgraphs, put $k=m-n$, and write
+\[
+ \LL=\F^{E(G)}\quad\text{or}\quad \LL=\Z,\qquad X=\LL^*.
+\]
+In the first case $X$ is the space of sign bits. In the second it is the quotient by the cut space, since a cut meets every even subgraph evenly and the cut space has dimension $n-1$. A spanning tree gives $\dim\Z=m-n+1=k+1$. We equally allow an invariant $\Z\subseteq\LL\subseteq\F^{E(G)}$ with the experiment on $X$.
+
+Use the dual action $(gx)(v)=x(g^{-1}v)$. Define
+\[
+ U_g=(g-I)\LL,\qquad r_g=\dim U_g,\qquad
+ B=\sum_{g\in\grp}2^{-r_g}\ge1,\qquad
+ W=\langle T+T_0:T\in\tour\rangle,\quad a=\dim W,
+\]
+where $T_0\in\tour$. The rank on $X$ is also $r_g$. For $v\in\LL$, write $\chi_v(x)=(-1)^{x(v)}$. Since $\fix_X(g)=\Ann U_g$, averaging on this space gives
+\[
+       \E_{x\in\fix_X(g)}\chi_v(x)=\ind_{\{v\in U_g\}} .          \tag{1}
+\]
+A nontrivial character cancels by translating by an element on which it is negative.
+
+\begin{lemma}[Two orbit averages]\label{avg}
+Let $q_g$ be the probability that two independent uniform members of $\tour$ lie in the same coset of $U_g$. Then
+\[
+ \mu=\frac{\sum_g 2^{-r_g}q_g}{B},\qquad
+ \Prb_{\Orb}(|M|=1)=
+ \frac{\sum_g 2^{-\dim(W+U_g)}}{B}\ \ge\ 2^{-a}.                  \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+Sum a statistic constant on orbits over all pairs $(g,x)$ with $gx=x$. Each orbit has weight $|\grp|$, by orbit-stabilizer. A fixed $g$ gives weight $|X|2^{-r_g}$. Expand $M^2$ as the average of $\chi_{T+T'}$ and apply (1). The event $|M|=1$ requires vanishing on $W$, so inside the fixed points it requires vanishing on $W+U_g$. The inequality follows from subadditivity of dimension.
+\end{proof}
+
+The diagonal pairs give $q_g\ge1/h$. Also $a\le h-1$. Thus the lower estimate and the necessity of $h\to\infty$ follow. For sufficiency it remains to bound $\mu$ from above, since $\Prb(|M|\ge\eps)\le\mu/\eps^2$.
+
+\newpage
+\hd{3. Why the distinction between laws matters}
+In the fair experiment with labels, the only group element in (2) is the identity. The exact mean square is $1/h$ and the probability of a common sign is $2^{-a}$. In an experiment uniform on orbits, a highly symmetric configuration can receive a larger relative weight.
+
+Here are exact values. The order of the three laws in the last columns is labelled, isomorphism, switching-isomorphism. All tours are used. The last graph is the wheel with a rim of length six.
+\[
+\begin{array}{l|rr|rrr}
+            &h&a&\multicolumn{3}{c}{\Prb(|M|=1)}\\
+            &&&\text{labels}&\text{isom.}&\text{switching-isom.}\\ \midrule
+ K_4&3&2&1/4&6/11&2/3\\
+ \text{triangular prism}&3&2&1/4&13/37&1/2\\
+ K_{3,3}&6&4&1/16&3/13&1/3\\
+ \text{wheel}&6&5&1/32&13/207&2/13
+\end{array}
+\qquad
+\]
+\[
+\begin{array}{l|rrr}
+            &\multicolumn{3}{c}{\E M^2}\\
+            &\text{labels}&\text{isom.}&\text{switching-isom.}\\ \midrule
+ K_4&1/3&59/99&19/27\\
+ \text{triangular prism}&1/3&47/111&5/9\\
+ K_{3,3}&1/6&37/117&11/27\\
+ \text{wheel}&1/6&361/1863&32/117
+\end{array}
+\]
+For instance the three switching-isomorphism classes of $K_4$ can be identified by the number of negative triangles, which is 0, 2 or 4. Every even pattern occurs because one may choose the signs of the three triangles through one vertex freely, and these determine the fourth. The cases 0 and 4 give three positive tours. In the middle case two tours are negative, by taking pairs of triangles sharing an edge. Thus the two entries in the last column follow without a computer.
+
+\smh{Strategy.}
+Every group element in (2) groups tours into cosets of a space $U_g$. A large mean square would force many elements with a large part of $\tour$ in one such coset of dimension near $\log_2 h$. From these cosets we select a common family in which every point of the affine span uses two edges at every vertex. In that span, local pairs of edges determine each other.
+
+Two properties of this affine span then compete. First, it supplies many independent linear functionals supported at single vertices that vanish on all differences. Their images force many automorphisms to agree at a starting vertex. Second, once that vertex is chosen, the ranks along a tour control the number of possible initial paths. Counting coincidences at all ranks makes $B$ larger than the orbit formula permits. Sections 4--11 provide the details, including the dependence on the mean square.
+
+\newpage
+\hd{4. Affine families of 2-factors}
+A 2-factor is a spanning subgraph of degree two at every vertex. A tour is a connected 2-factor. We work in a connected simple graph with at least one 2-factor. For an edge set, its restriction to the edges incident with $v$ is its pattern at $v$. All affine dimensions refer to $\F$.
+
+\begin{lemma}[Fixing one pattern]\label{star}
+Let $\mathcal A$ be a nonempty family of 2-factors. Suppose the affine span of its patterns at $v$ has dimension $s$ and contains a pattern whose weight is not two. Then $s\ge2$. The number $b$ of patterns in the family satisfies
+\[
+   b\le 6^{s/3},\qquad
+   \log_2 b\le s-\xi(3s+1),\qquad
+                 \xi=\frac{\log_2(4/3)}{10}.                      \tag{3}
+\]
+If the family is restricted to a most frequent pattern there, it retains at least a fraction $1/b$ of its members and the affine dimension drops by at least $s$.
+\end{lemma}
+\begin{proof}
+A point or a line over $\F$ has no extra points in the span of a spanning subset, and a plane has four points. Thus in the case $s=2$ there are at most three patterns. For $s\ge3$ choose $s$ coordinates giving a bijection from the affine span to $\F^s$ by row reduction. The patterns use at most two of these coordinates, so
+\[
+                      b\le 1+s+\binom{s}{2}.
+\]
+Equality in this last bound is impossible for $s\ge3$. The zero choice in the projection would have a pair of ones outside. Each projected unit changes that pair to a singleton. If two such singletons coincide, the corresponding double choice has the original two outside bits by affinity. If all are distinct, every two singletons must sum to the original pair so that the double choice has no bits outside. This is impossible with three singletons.
+
+Consequently $b\le s(s+1)/2\le6^{s/3}$ for $s\ge3$. The second inequality holds at three and the successive ratios are at most $5/3<6^{1/3}$. For $s\ge3$, $(3s+1)/10\le s/3$ gives the second part of (3) from the first. For $s=2$ both inequalities follow from $b\le3$. The choice of the largest fiber proves the cardinality assertion, and fixing the projected point costs exactly $s$ dimensions in the old affine span, possibly more after taking the span of the surviving members.
+\end{proof}
+
+Repeat this operation while any vertex has an inadmissible pattern in the affine span. Each vertex is used at most once. Write $\mathcal A_*$ for the final family. Every vector in $\aff\mathcal A_*$ is a 2-factor. It may be disconnected even when all the original members were tours.
+
+\newpage
+\hd{5. Two dimension bounds and the number of 2-factors}
+Write $\aff\mathcal A_*=T+V$, $D=\dim V$, $b_0=\dim\aff\mathcal A$. If $s_i$ are the ranks fixed in Section 4, then
+\[
+ \sum_i s_i+D\le b_0,\qquad
+ |\mathcal A|\le2^D\,6^{(b_0-D)/3},\qquad
+ b_0-D\le\frac{3\log_2(2^{b_0}/|\mathcal A|)}{\log_2(4/3)} .      \tag{4}
+\]
+These follow by multiplying the first bounds in (3). Thus a dense set of 2-factors in an affine space has a subfamily whose entire affine span consists of 2-factors, with dimension loss logarithmic in the inverse density.
+
+Call an edge variable if its coordinate is nonconstant on $T+V$. At a vertex, pair the variable edges so that in every member of $T+V$ exactly one edge from each pair occurs. To see that this is possible, write the sum of the sign characters $(-1)^{T_e+v_e}$ of the incident edges for $v\in V$. Its value is always $\deg_G(u)-4$ at vertex $u$. Orthogonality makes the coefficient of each nonconstant character zero. Thus each nonzero linear part occurs equally often with each constant bit. Each pair occupies one selected edge. In particular at most two pairs occur at one vertex.
+
+If $\deg_G(u)=2$ no edge there varies. For degree at least three the number of variable incident edges is at most $2(\deg_G(u)-2)$, using evenness and the bound four. Given the pairing, following successive paired edges partitions the variable edges into closed trails. They alternate in and out of $T$, so have even length at least four by simplicity. Every vector in $V$ is constant on each such trail. At each vertex previously fixed there is no variable edge. Hence
+\[
+  4D\le\#\{\text{variable edges}\}
+     \le 2k-\sum_i(\deg_G(v_i)-2)
+     \le 2k-\sum_i(s_i-1),                                       \tag{5}
+\]
+using even parity at each vertex for $s_i\le\deg_G(v_i)-1$.
+
+\begin{theorem}[A bound in terms of the excess]\label{excess}
+In a connected simple graph the total number $F$ of 2-factors satisfies
+\[
+                       \boxed{F^5\le 18\cdot24^k,\qquad k=m-n.}
+\]
+\end{theorem}
+\begin{proof}
+If $F>0$ start with all 2-factors. Then $b_0\le k+1$ since they are even subgraphs. Apply (3)--(5) to obtain
+\[
+ \log_2 F\le(1-4\xi)\Big(D+\sum_i s_i\Big)
+           +\xi\Big(4D+\sum_i(s_i-1)\Big)
+ \le (1-4\xi)(k+1)+2\xi k .
+\]
+Multiplying by five and exponentiating gives the assertion.
+\end{proof}
+
+\newpage
+\hd{6. A bound for each coset of rotations}
+We now prove the upper bound in Theorem~\ref{main}. Set $d=\log_2 h$, which need not be integral. We may take $d$ arbitrarily large. By Theorem~\ref{excess},
+\[
+        d\le(\log_2 18+k\log_2 24)/5\le0.94k                       \tag{6}
+\]
+for all sufficiently large $d$. Fix $T_0\in\tour$. Its stabilizer in $\grp$ is a subgroup of a dihedral group. Its rotations form a cyclic subgroup $R$ of index at most two in that stabilizer. Therefore $[\grp:R]\le2h$. A chord of $T_0$ has at most a two-element stabilizer among rotations. There are $k>0$ chords, so $|R|\le2k$ and $|\grp|\le4kh$.
+
+\begin{lemma}\label{rot}
+For each left coset of $R$ we have the uniform bound
+\[
+        \sum_{\substack{g\text{ in the coset}\\r_g\le d+0.01k}}
+                                   q_g\le C_0                       \tag{7}
+\]
+for an absolute constant $C_0$.
+\end{lemma}
+\begin{proof}
+A rotation $\tau$ of order $l$ acts on the chords in orbits of size at least $l/2$. Restriction of $\Z$ to the chords is onto, with kernel $\langle T_0\rangle$. Hence $r_\tau$ is at least the rank of the permutation minus identity on the chord space, which is $k$ minus its number of orbits. In particular $r_\tau\ge0.99k$ when $l\ge200$. This also holds when $\LL$ is larger than $\Z$.
+
+Within a coset color two elements differently if the order of their quotient $g^{-1}g'$ is below 200. A cyclic group has at most $j$ elements of order $j$. Greedy coloring thus uses an absolute number of colors. For distinct elements in the same color,
+\[
+  0.99k\le r_{g^{-1}g'}=\rank(g'-g)\le\dim(U_g+U_{g'}).
+\]
+For each element in the sum take a largest cell of $\tour$ in a coset of $U_g$. Its size divided by $h$ is at least $q_g$, since the sum of the squared proportions is at most their maximum. Two chosen cells of one color intersect in at most
+\[
+       2^{r_g+r_{g'}-0.99k}\le 2^{2d-0.97k}\le h\,2^{-0.03k}
+\]
+points, by (6). For a fixed color the sum of the cell sizes is at most the size of their union plus the sum of all pair intersections. There are at most $2k$ cells there. Division by $h$ proves (7).
+\end{proof}
+
+\newpage
+\hd{7. Where a large mean square could come from}
+We give the quantitative argument. It is enough to treat $\mu\ge1/d$ at large $d$. Put $L=\log_2(8/\mu)$. Thus $3\le L\le\log_2(8d)$. The constants in $O(L)$ below are absolute, and may increase at each of the finitely many steps. In particular $2^{O(L)}$ is bounded by a fixed polynomial in $1/\mu$.
+
+Choose $t=L+C_1$ with a sufficiently large absolute $C_1$. For large $d$, $t<0.01k$. Consider the numerator $\mu B$ in (2). The following three parts contribute little.
+\begin{itemize}\setlength\itemsep{3pt}
+\item If $r_g<d-t$, every cell has size at most $2^{r_g}$, so $q_g\le2^{-t}$. This part is at most $2^{-t}B$.
+\item For $d+t<r_g\le d+0.01k$ the contribution is at most $2C_0 2^{-t}$ by (7) and the index bound.
+\item For larger ranks use $|\grp|\le4kh$ and $q_g\le1$ to obtain $4k2^{-0.01k}$. This is $o(1/d)$ by (6).
+\end{itemize}
+Since $B\ge1$, these three bounds sum to at most $\mu B/2$ for a suitable $C_1$ and large $d$. Put $J=\{g:|r_g-d|\le t\}$. We get
+\[
+  \mu B/2 \le \sum_{g\in J}2^{-r_g}q_g \le 2^{t+1} C_0,\qquad
+             B\le 2^{O(L)},\qquad |J|\le h2^t B.                   \tag{8}
+\]
+In particular $\sum_{g\in J}q_g\ge h2^{-t}\mu B/2$. Removing those with $q_g<\mu 2^{-2t}/4$ leaves at least half of this sum. Since $q_g\le1$, there is a set $K$ with
+\[
+       |K|\ge h2^{-O(L)},\qquad |r_g-d|\le t,\qquad
+       q_g\ge\dd:=\mu 2^{-2t}/4\qquad(g\in K).                     \tag{9}
+\]
+For each $g\in K$ take a largest cell
+\[
+             A_g=\tour\cap(T_g+U_g),\qquad |A_g|\ge\dd h .
+\]
+Every such cell is invariant under its own $g$. Indeed $gT+T\in U_g$ for every tour $T$, and $g$ permutes $\tour$. This observation will let us choose both a source and a target for the next counting argument.
+
+\newpage
+\hd{8. Keeping one source and one target}
+Choose a list of cells $A_i$ from (9) by appending any cell having at least $\dd h/4$ points outside the union of the current list. This stops after at most $4/\dd$ additions. Write $F_i=T_i+U_i$ for the corresponding affine spaces. The subscripts in the list designate selected group elements.
+
+For each $g\in K$, at least $\dd h/2$ tours $T\in A_g$ have both $T$ and $gT$ in the union. Indeed $g$ preserves $A_g$, and at most $\dd h/4$ are missed at either end. Some ordered pair $i,j$ consequently has at least $\dd^3 h/32$ witnesses
+\[
+             T\in A_g\cap F_i,\qquad gT\in A_g\cap F_j .            \tag{10}
+\]
+Retain a common pair for at least $|K|\dd^2/16$ group elements. Denote this remaining set by $K_1$. For every $g\in K_1$ we have
+\[
+         \dim(U_i\cap U_g),\ \dim(U_j\cap U_g)\ge d-O(L).          \tag{11}
+\]
+For the second inequality use the distinct images $gT$ in (10). All three dimensions before intersection are at most $d+t$.
+
+Some set $\mathcal A\subseteq\tour\cap F_i$ of size at least $h2^{-O(L)}$ consists of tours with at least $h2^{-O(L)}$ witnesses $g\in K_1$ each. In detail, retain tours with at least $|K_1|\dd^3/64$ such $g$. The discarded tours account for at most half of the pairs guaranteed by (10), and each remaining tour has at most $|K_1|$ partners.
+
+Apply Section 4 to $\mathcal A$, whose dimension is at most $d+t$ and inverse density in its affine span at most $2^{O(L)}$. By (4) choose $C\in\mathcal A_*$ with $\aff\mathcal A_*=C+V$ consisting of 2-factors, where
+\[
+ V\subseteq U_i,\qquad D=\dim V=d+O(L).
+\]
+Keep only witnesses $g$ for this particular $C$, obtaining $K_2$ of size at least $h2^{-O(L)}$. In particular $gC\in F_j$ for all $g\in K_2$.
+
+Two consequences of (11) will be useful. With $Y=\Ann V\subseteq X$,
+\[
+ \rank((g-I)|_Y)\le O(L),\qquad
+          \dim U_j-\dim(U_j\cap gV)\le O(L) \quad(g\in K_2).         \tag{12}
+\]
+For the first, the rank is $\dim U_g-\dim(U_g\cap V)$ by duality, since $U_{g^{-1}}=U_g$. For the second, $U_g\cap V$ has dimension at least $d-O(L)$ and $gU_g=U_g$. Thus $gV$ too meets $U_g$ in dimension at least $d-O(L)$. Intersect once more with $U_j$ inside $U_g$. No invariance of $V$ under the group is required.
+
+\newpage
+\hd{9. Many automorphisms agree at one vertex}
+A branch vertex has degree at least three. Let $\Omega$ be a list of incidences. At every branch vertex include every single incident edge, and at degrees at most 18 also every unordered pair of incident edges. Regard these as functionals $x_e$ or $x_e+x_f$ on $\LL$, keeping the presenting vertex as part of the incidence. Here $x_e$ evaluates the coordinate of $e$. Then $\grp$ permutes the list. Since the sum of branch degrees is at most $6k$, we have $|\Omega|\le57k$.
+
+\begin{lemma}\label{anchor}
+Either $k\le2^{O(L)}$, or there exist vertices $v,w$ with $gv=w$ for at least $h2^{-O(L)}$ elements $g\in K_2$.
+\end{lemma}
+\begin{proof}
+First allow pairs at all degrees. The edge functionals of constant coordinates on $C+V$, and the pair sums of Section 5, lie in $Y$. When choosing constant edges it suffices to use those incident with branch vertices. On $\Z$ the vanishing of these constant-coordinate functionals also forces zero on every chain of degree-two vertices, by parity and connectedness, since $k>0$. A vector of $\Z$ in their common kernel satisfying the pair tests is constant on each variable trail. By (5) this leaves dimension at most $k/2$. Thus these functionals have rank at least $k/2+1$ already on $\Z$.
+
+There are at most $2k/17$ vertices of degree above 18. Removing at most two chosen pairs per such vertex leaves rank at least $k/4$ on $\Z$ and hence on $\LL$. Choose independent $y_1,\ldots,y_b$ in $Y$ with $b\ge k/4$ and a presenting incidence for each.
+
+For every $g\in K_2$ the shifts $gy_i+y_i$ take at most $R_0=2^{O(L)}$ distinct values by (12). At least $b/R_0$ indices share one shift $z$. Only $O(R_0)$ such shifts are possible over all $g$, unless $k\le2^{O(L)}$. Indeed two distinct translates of $\{y_1,\ldots,y_b\}$ intersect in at most two points by independence. Each qualifying translate contains at least $b/R_0$ distinct values from the list $\Omega$. If there were $p=\lceil500R_0\rceil$ such translates, the list would have at least $p b/R_0-p(p-1)$ distinct values. This exceeds $57k$ unless $k=O(R_0^2)$.
+
+Fix a shared shift for at least $h2^{-O(L)}$ elements $g$. For this shift there are at most $|\Omega|$ pairs of an index $i$ and an incidence presenting $y_i+z$, since each incidence determines at most one $i$. Every retained $g$ maps at least $b/R_0$ selected incidences to such targets. Averaging gives one fixed source incidence and one fixed target incidence for $h2^{-O(L)}$ elements. Their presenting vertices give the conclusion.
+\end{proof}
+
+\newpage
+\hd{10. Reading the ranks along a tour}
+Our goal is $d\le2^{O(L)}$. Hence the first alternative of Lemma~\ref{anchor} suffices by (6). Otherwise take $K_3\subseteq K_2$ with
+\[
+        |K_3|\ge h2^{-O(L)},\qquad gv=w\quad(g\in K_3).
+\]
+Orient $C$ starting at $v$. As one reads its successive edges, the rank on $V$ of their coordinate functionals increases by at most one per edge, starting at zero. It ends at $D$. Indeed, at any vertex every variable edge outside $C$ is paired with one in $C$, and they have identical linear parts on $V$. Thus the coordinates of $C$ span $V^*$.
+
+For each $1\le b\le D$ let $P_b$ be the shortest initial path reaching rank $b$. We allow the final return to the starting vertex if needed. Regard each $gP_b$ as a word in vertices, with its reading direction, starting at $w$.
+
+\begin{lemma}[Counting initial paths]\label{prefix}
+There are at most $2^{b+O(L)}$ distinct words $gP_b$ with $g\in K_3$.
+\end{lemma}
+\begin{proof}
+At every interior vertex of $P_b$, both incident edges of $C$ are known. All incident coordinate functionals on $V$ are zero or equal to one of these two by the pairing of Section 5. At the starting vertex they have rank at most two. Consequently the coordinates on the stars of the starting and interior vertices together have rank at most $b+2$ on $V$. For the image path the same bound holds on $gV$. By (12) those stars have rank at most $b+O(L)$ on the fixed space $U_j$.
+
+For each distinct word choose one realizing $g$. In the \emph{same} affine space $F_j$ for all the words, prescribe all the indicated star patterns of $gC$. These prescriptions have a solution by (10) for $C$. They therefore occupy at least a $2^{-b-O(L)}$ fraction of $F_j$.
+
+Each vector of $F_j$ can agree with the prescriptions for at most two distinct words. At the common starting vertex the vector must select exactly two edges. Once the first edge is chosen, successive prescribed stars leave exactly one way forward after the incoming edge. All words have the same length. No condition is needed on unvisited stars of this vector. Summing the fractions proves the result.
+\end{proof}
+
+The use of the entire star is important. Merely prescribing an incoming and an outgoing edge need not exclude a third edge in an arbitrary point of $F_j$. The paired structure bounds the cost of prescribing that every other edge there is absent.
+
+\newpage
+\hd{11. Coincidences at every rank}
+Take independent uniform $g,g'\in K_3$. Let $J_*$ be the largest $b$ for which the words $gP_b$ and $g'P_b$ agree, taking zero when none agree. The initial paths are nested. By Lemma~\ref{prefix} and the sum of squares of the word probabilities,
+\[
+        \Prb(J_*\ge b)\ge2^{-b-O(L)}\qquad(1\le b\le D).
+\]
+Consequently
+\[
+      \E 2^{J_*}=1+\sum_{b=1}^D 2^{b-1}\Prb(J_*\ge b)
+                            \ge (D+1)\,2^{-O(L)}.                 \tag{13}
+\]
+Here every rank contributes. A count involving only the complete word would lose the factor $D+1$.
+
+Write $u=g^{-1}g'$. On the dual space $X$, the map $u-I$ restricted to $Y$ has rank $O(L)$ by (12), since $u-I=g^{-1}((g'-I)-(g-I))$. Thus $\fix_X(u)$ contains a subspace of $Y$ of dimension at least $\dim Y-O(L)$. Moreover every edge of the common initial path in the source is fixed individually by $u$. The corresponding coordinate functionals are fixed in $X$ and have rank $J_*$ modulo $Y$, because $X/Y=V^*$. We obtain
+\[
+                r_u\le D-J_*+O(L).
+\]
+There is no assumption here that $u$ preserves $Y$.
+
+For each fixed $g$, the elements $g^{-1}g'$ over $g'\in K_3$ are distinct. Hence
+\[
+\begin{aligned}
+ B &\ge \frac1{|K_3|}\sum_{g,g'\in K_3}2^{-r_{g^{-1}g'}} \\
+   &\ge |K_3|\,2^{-D-O(L)}\E2^{J_*}
+    \ge (D+1)\,2^{-O(L)} .
+\end{aligned}
+\]
+By (8) we conclude $D+1\le 2^{O(L)}$. Section 8 gives $d=D+O(L)$, so in either alternative of Lemma~\ref{anchor} we have $d\le2^{O(L)}$. All constants used in this estimate are absolute and all assertions for large $d$ were uniform for $L\le\log_2(8d)$. Recalling $L=\log_2(8/\mu)$ gives $\mu\le C(1+d)^{-c}$ for absolute positive constants after enlarging $C$ to cover bounded $d$ and the case $\mu<1/d$. Together with Section 2 this completes the proof of Theorem~\ref{main}. \hfill$\square$
+
+\smh{Rate.}
+The estimate is intentionally weak. Nothing here gives the optimal uniform rate or an asymptotic equivalent. The labelled formula $1/h$ is exact for its own law.
+
+\newpage
+\hd{12. Conditioning, and the meaning of “most”}
+\smh{Hosts chosen by any law.}
+Suppose the graph, the group and the invariant family are first chosen randomly with $\tour\ne\varnothing$. Conditional on these data use either orbit experiment. Then the conclusion of Theorem~\ref{main} holds with $h\to\infty$ interpreted in probability. For the upper bound split at $h\le R$ and use the uniform bound for $h>R$, then let $R$ increase. For the converse, on $h\le R$ the probability of a common sign is at least $2^{1-R}$ by (2). In particular, a law uniform on all switching-isomorphism classes across a set of hosts can be treated by first weighting each host isomorphism type by its number of such classes.
+
+\smh{Unbalanced signings on a fixed host.}
+Take all tours and either full orbit experiment, with $n\to\infty$. Even when conditioned to be unbalanced, the criterion is still $h\to\infty$. Sufficiency follows because balanced signings are a subset of the common-sign event. Here is the converse.
+
+On a subsequence $h\le H$ we have $a\le H-1$. Set $r=k+1$. For sufficiently large $n$ on this subsequence, $r-a\ge1$. Indeed, otherwise $r$ is bounded and there must be a degree-two vertex, since the sum of the degrees minus two per vertex is $2k$. A forced edge there gives a nonzero functional on $\Z$ vanishing on $W$, as it evaluates to one on each tour.
+
+Under switching-isomorphism the single balanced orbit is now one of at least two exceptional orbits. Removing it leaves conditional exceptional probability at least $2^{-a}/2$. Under isomorphism alone, if $k$ is unbounded, the balanced fraction is at most $4kh\,2^{-r}$ for $k>0$, tending to zero as $k$ increases. This follows from at most $2^{n-1}$ balanced signings and at least $2^m/|\grp|$ orbits. For bounded positive $k$ the fraction of unbalanced exceptions among labelled signings is at least $2^{-a}/2$. Division by $|\grp|\le4kH$ gives a positive lower bound on the orbit fraction. When $k=0$ there is only one tour. This treats all subsequences.
+
+\smh{Removing both canonical types.}
+Under switching-isomorphism the balanced and antibalanced classes together form at most two orbits. When further exceptions exist, their conditional probability after removing these types is at least $2^{-a}/3$. For all tours such exceptions exist precisely when $W$ is a proper subspace of the even-cardinality part of $\Z$, by taking annihilators. Thus, provided the conditioned law exists, both signs occur with probability tending to one if and only if $h$ diverges along the indices admitting further exceptions, with the condition vacuous if these indices are finite.
+
+\newpage
+\hd{13. A fixed number of tours and two canonical types}
+A balanced signing is one with all cycle products positive. An antibalanced signing has product $(-1)^s$ on every cycle of length $s$. On the cycle space these are respectively the zero functional and the edge-count parity functional. Either vanishes on $W$. They coincide exactly in a bipartite graph.
+
+The distinction made at the end of Section 12 can persist as the order grows. Start with $K_{3,3}$, delete one edge $uv$ and replace it with a path of length $2s$, $s\ge1$, with new internal vertices. Every tour must include the path. Off the path, writing the parts as $\{u,a,b\}$ and $\{v,c,d\}$, the four possible completions are
+\[
+  u\,c\,a\,d\,b\,v,\qquad u\,c\,b\,d\,a\,v,\qquad
+  u\,d\,a\,c\,b\,v,\qquad u\,d\,b\,c\,a\,v .
+\]
+The restrictions of the four tours to the internal $K_{2,2}$ on $a,b,c,d$ each omit a different edge. Their differences from a fixed one have rank three. Since $\dim\Z=4$ and the order $2s+5$ is odd, the even-cardinality part of $\Z$ has dimension three. Thus $a=3$ in the notation of Section 2 and the only switching classes with a common tour sign are the two canonical ones.
+
+In the fair experiment with labels the exceptional probability is $1/8$. It is $1/15$ conditional on being unbalanced. Conditional on being neither balanced nor antibalanced it is zero, although the number of tours stays four. The last conclusion is independent of whether one further identifies isomorphic configurations.
+
+\smh{Arbitrarily slow growth with the order.}
+For another example take $K_{b,b}$, $b\ge3$, and replace one edge by a path of any length at least two. There are $((b-1)!)^2$ tours, by independently ordering the two lists of the remaining vertices in a path between the endpoints. The cycle-space dimension is $(b-1)^2$. Thus the inserted path can make the order as large as desired with the number of tours unchanged. By (2) the exceptional probability is always at least $2^{-(b-1)^2}$. Taking $b$ to infinity sufficiently slowly defeats any proposed rate to zero depending only on the order and valid whenever $h$ diverges.
+
+\smh{Where a host problem remains.}
+For a random graph with edge probability $c_*/n$ conditioned only on the existence of a tour, the distribution of $h$ still needs analysis. In particular the orbit argument alone does not determine it for $1/2<c_*<12$. A planted tour changes the weighting by a factor proportional to $h$, as detailed in [3].
+
+\newpage
+\hd{14. Projecting onto symmetries in a quantum model}
+Use the orthonormal basis $\{\ket{x}:x\in X\}$ in the Hilbert space of configurations. Let $V_g\ket{x}=\ket{gx}$ and let $\widehat M$ be diagonal with entries $M(x)$. Then
+\[
+  P_{\grp}=\frac1{|\grp|}\sum_g V_g,\qquad
+  \mu=\frac{\tr(P_{\grp}\widehat M^2)}{\tr P_{\grp}} .             \tag{14}
+\]
+Indeed $P_{\grp}$ is the orthogonal projection onto invariant vectors. One orthonormal basis there consists of a normalized uniform sum on each orbit. In this basis $\widehat M$ is diagonal with one copy of the common entry per orbit. Alternatively expanding the trace in the configuration basis gives (2) by (1).
+
+For a fixed configuration $x$ use a second Hilbert space with basis labelled by the $h$ tours. Put
+\[
+  \ket{s}=\frac1{\sqrt h}\sum_{T\in\tour}\ket T,\qquad
+  D_x\ket T=(-1)^{x(T)}\ket T,\qquad
+  K_x(\lambda)=I-\ket s\bra s+\lambda D_x .
+\]
+Since $\bra sD_x\ket s=M(x)$, applying the phase and testing return to $\ket s$ succeeds with probability $M(x)^2$. The probability of leaving that state is $4h_+(x)h_-(x)/h^2$, where $h_\pm$ count the two signs.
+
+The energy near zero at $\lambda=0$ has expansion
+\[
+ E_x(\lambda)=M(x)\lambda-(1-M(x)^2)\lambda^2+O(\lambda^3).
+\]
+For both signs present the span of $\ket s,D_x\ket s$ is invariant and gives the lower eigenvalue
+\[
+      \frac{1-\sqrt{1-4\lambda M(x)+4\lambda^2}}2 .
+\]
+The remaining eigenvalues, when present, are $1\pm\lambda$. For a common sign the energy is just $\lambda M(x)$ near zero, also given locally by the displayed formula. This includes $h=1$.
+
+Thus for the uniform orbit experiment the mean coefficient of $\lambda^2$ is exactly $\mu-1$. By Theorem~\ref{main} it tends to $-1$ precisely when $h$ diverges. On the triangular prism it is $-2/3$ with labels, $-64/111$ up to isomorphism and $-4/9$ up to switching-isomorphism.
+
+Equation (14) averages a separate measurement for each classical sector. Selecting the ground state of a direct sum over all sectors would take a minimum. The analogue with perturbation theory here is an exact calculation for the indicated Hamiltonian. It does not imply efficient preparation of all tour states or an identification with an unspecified physical system.
+
+\newpage
+\hd{15. Finite abelian edge labels}
+Let $A$ be any finite abelian group of order $Q\ge2$, written additively. Give each edge a label in $A$ and take the sum on a tour, without orienting its edges. A change
+\[
+             x_{uv}\ \longmapsto\ x_{uv}+s_u+s_v,\qquad s_u\in A,
+\]
+adds the same value $2\sum_u s_u$ to every tour sum. We may thus consider labels themselves or identify them under these changes. This is the sum of endpoint potentials. It agrees with ordinary switching for signs. No orientation or directed gain convention is used.
+
+In either space take uniform $\grp$-orbits. Write $\rho_b$ for the fraction of tours of sum $b$, and $M_\chi=\sum_{b\in A}\rho_b\chi(b)$ for a character $\chi$ of $A$. A change of potentials translates the distribution, so the absolute values and the distance to uniform are well defined.
+
+\begin{theorem}\label{groups}
+For every nontrivial character, uniformly in all the data,
+\[
+ 1/h\le \E_{\Orb}|M_\chi|^2\le C(1+\log_2 h)^{-c}.
+\]
+If the order of $\chi$ is at least three the right-hand side can be replaced by
+\[
+             C (1+\log_2 h)^{\alpha}h^{\alpha-1},
+                 \qquad \alpha=\log_3 2<1 .                        \tag{15}
+\]
+In particular $\sum_b(\rho_b-1/Q)^2$ tends to zero in probability precisely when $h$ diverges, even with $Q$ varying. For a fixed alphabet, occurrence of every label with probability tending to one is also equivalent to $h\to\infty$.
+\end{theorem}
+\begin{proof}[Consequences of the moment bounds]
+By the character orthogonality identity on $A$, the squared distance equals $Q^{-1}\sum_{\chi\ne1}|M_\chi|^2$. Its expectation lies between $(1-1/Q)/h$ and the uniform upper bound. It is bounded by one, giving the first equivalence. For fixed $Q$, a missing label contributes at least $1/Q^2$. For the converse, equal tour sums impose at most $h-1$ equations in $A$. Even when restricted to the fixed points of any group element their joint kernel has index at most $Q^{h-1}$, since the differences are homomorphisms. By the orbit average the probability of a common sum is at least $Q^{1-h}$.
+\end{proof}
+
+For growing $Q$, small squared distance in this normalization does not guarantee that all labels appear. Indeed $Q>h$ precludes this. We prove the two moment bounds next.
+
+\newpage
+\hd{16. Characters of order at least three}
+Use additive notation also for $\widehat A$. Let $X$ be the group of configurations prior to quotienting by $\grp$. Its character group $\LL$ is $\widehat A^E$ for raw labels. For the potential quotient it is the subgroup with sum zero at every vertex, by evaluating on a change of potentials. Thus $\chi(T-T')\in\LL$, writing $\chi T$ for the edge vector equal to $\chi$ on $T$ and zero elsewhere.
+
+Put $U_g=(g-I)\LL$, $r_g=\log_2|U_g|$, $w_g=2^{-r_g}$ and $B=\sum_g w_g$. The annihilator of $U_g$ is the fixed subgroup in $X$, of relative size $w_g$. The same averaging as in (1)--(2) gives
+\[
+  \E_{\Orb}|M_\chi|^2=\frac1B\sum_g w_g q_g,\qquad
+  q_g=\frac{\#\{(T,T')\in\tour^2:\chi(T-T')\in U_g\}}{h^2}.         \tag{16}
+\]
+This gives the lower bound from the diagonal.
+
+For $\chi$ of order $l\ge3$, any coset of a subgroup $U\le\widehat A^E$ contains at most $|U|^{\log_l 2}$ vectors with coordinates in $\{0,\chi\}$. Indeed, if two vectors differ at a coordinate, the projection there contains a translate of the subgroup generated by $\chi$. Fixing the coordinate yields at most two permitted fibers, each a coset of a kernel of size at most $|U|/l$. Induction gives the claim, with the singleton case immediate. Thus $q_g\le w_g^{-\alpha}/h$.
+
+For any $N$ elements, Hölder's inequality bounds their total contribution to (16) by $N^\alpha/(h B^\alpha)$. If $k\le 10(1+d)$, use $|\grp|\le4kh$ to obtain (15), taking $k=0$ separately. Suppose $k>10(1+d)$. There are only $O(h)$ elements with $r_g<k/3$. To see this, choose an element of prime order $p$ in $\widehat A$. The subgroup $\LL$ contains the unsigned incidence kernel over $\mathbb F_p$ in these coordinates. Its projection to the chords has codimension at most one because the $n$ columns of $T_0$ have rank at least $n-1$. Thus for a rotation of order $j\ge200$ we have $r_\tau\ge0.99k-1$. The inclusion $(g'-g)\LL\subseteq U_g+U_{g'}$ and the coloring in Section 6 allow at most one low-rank element per color per coset.
+
+Apply Hölder to these $O(h)$ elements. The rest contribute at most $4k\,2^{-(1-\alpha)k/3}$, which is $O(h^{\alpha-1})$ for $k>10(1+d)$. This proves (15).
+
+\newpage
+\hd{17. The order-two characters of a larger group}
+Suppose $\chi$ has order two. We spell out why merely projecting a uniformly sampled orbit onto signs is unnecessary. The projected orbits need not have equal weights.
+
+Retain $r_g,w_g,B$ from Section 16. Identify $\F^E$ with the binary subgroup $\{\chi T:T\subseteq E\}$. It contains a copy of $\Z$ inside $\LL$, since every even subgraph has zero incident sum. Define
+\[
+          S_g=\{v\in\F^E:\chi v\in U_g\}.
+\]
+Then $S_g$ is a binary subspace, $\dim S_g\le r_g$, $gS_g=S_g$ and $(g-I)\Z\subseteq S_g$. In (16), $q_g$ is exactly the probability of being in the same coset of $S_g$. Also $\dim(S_g+S_{g'})$ is at least the rank of $g'-g$ on $\Z$. Thus Sections 6--8 apply using the \emph{binary} spaces $S_g$ for the cells and intersections and the \emph{real} exponents $r_g$ for the weights. In particular the intersections in (11) have dimension at least $d-O(L)$, while $r_g\le d+O(L)$ for the retained elements. No upper bound on $Q$ has been used.
+
+For the resulting binary $V$ put $Y=\Ann_X(\chi V)$. Then $|X/Y|=2^D$. The first assertion of (12) becomes
+\[
+        |(g-I)Y|=\frac{|U_g|}{|U_g\cap\chi V|}\le2^{O(L)}.
+\]
+Indeed the annihilator in $\LL$ of $(g-I)Y$ consists of those $z$ with $(g^{-1}-I)z\in\chi V$, and $U_{g^{-1}}=U_g$. The second assertion of (12) holds for $S_j$ as before.
+
+Choose $a_0\in A$ with $\chi(a_0)=-1$ in multiplicative evaluation. Use labels $a_0$ on the one or two edges in each presentation of Section 9 and zero elsewhere, taking their classes in $X$. Restrictions to $\chi\Z$ give the same independent binary tests. The selected $y_i$ belong to $Y$. Use shifts $gy_i-y_i$. The intersection bound for their translates still holds, since restriction to $\chi\Z$ determines the unordered pair from any difference of distinct tests. The list and averaging argument is unchanged.
+
+Finally Section 10 uses only binary spaces. In Section 11 the subgroup fixed inside $Y$ has index at most $2^{O(L)}$ there. The fixed edge labels from the matched path have at least $2^{J_*}$ distinct combinations modulo $Y$ by restriction to $\chi V$. This gives $r_{g^{-1}g'}\le D-J_*+O(L)$ by cardinalities. The conclusion of Section 11 proves the remaining upper bound of Theorem~\ref{groups}. \hfill$\square$
+
+\newpage
+\hd{18. A family with three rates of convergence}
+For $b\ge3$ take $b$ copies of $K_4$ with vertices $u_i,x_i,y_i,v_i$ in block $i$. Add the $b$ links $v_i u_{i+1}$ with indices modulo $b$. A tour must use both links at every block, since these form its edge boundary. It therefore traverses $x_i,y_i$ in either order, independently from block to block. In particular $h=2^b$.
+
+\begin{center}
+\begin{tikzpicture}[line cap=round,line join=round,scale=.88]
+\foreach \a/\b in {0/0,7.6/1}{
+ \begin{scope}[shift={(\a,0)}]
+ \coordinate (u) at (0,0);\coordinate (v) at (4.1,0);
+ \coordinate (x) at (2.05,1.13);\coordinate (y) at (2.05,-1.13);
+ \draw[thin,dimc!55] (u)--(x)--(v)--(y)--cycle (u)--(v) (x)--(y);
+ \draw[jade,line width=1.6pt] (-.7,0)--(u) (v)--(4.8,0);
+ \ifnum\b=0\draw[jade,line width=1.6pt] (u)--(x)--(y)--(v);
+ \else\draw[jade,line width=1.6pt] (u)--(y)--(x)--(v);\fi
+ \foreach \p/\pos/\lab in {u/above left/u,x/above/x,y/below/y,v/above right/v}
+  {\fill[ink] (\p) circle (2.6pt) node[\pos] {$\lab$};}
+ \end{scope}
+}
+\node[font=\sffamily\small,text=dimc] at (5.85,0) {or};
+\end{tikzpicture}
+
+{\small The two traversals of a single block. The crossing is not a vertex.}
+\end{center}
+
+Let $\Delta_i$ be the four-cycle formed by the four edges joining the two terminals to the two inner vertices. If one $\Delta_i$ is negative, changing the order of the two inner vertices there pairs positive and negative tours. Otherwise all tours have the same sign. In particular $\mu$ equals the probability of a common sign, which with labels is $2^{-b}$. The two other laws give
+\[
+    \mu_{\rm iso}\sim(3/5)^b,\qquad
+    \mu_{\rm switching\text{-}iso}\sim(2/3)^b .                    \tag{17}
+\]
+Thus even in this bounded-degree family the labelled estimate up to a constant factor would be false for the other two laws.
+
+\smh{Structure of the automorphisms.}
+Exactly the links lie in no triangle. Removing them recovers the blocks. The induced action on blocks is the dihedral symmetry of a $b$-cycle, of size $2b$. The images of the terminals are prescribed by the images of the links. Independently, the two inner vertices of each block can be interchanged, giving the full group of order $2b\,2^b$.
+
+\smh{Initial paths.}
+Under the subgroup of inner interchanges, the $b$ bits specify a tour starting at $u_0$ and proceeding through block zero. The first rank increase of Section 10 in each block is at its first edge. For two independent interchanges the initial $j$ choices agree with probability $2^{-j}$, so $\E 2^{J_*}=1+b/2$ in (13). The full orbit counts follow on the next page.
+
+\newpage
+\hd{19. Counting the ring by its block colors}
+After identifying the inner interchanges, let $r$ be the number of block colors, $f$ the number fixed when the terminals are exchanged, and $q$ the number of colors of a link. Write $u_t$ and $v_t$ for the numbers of fixed blocks and fixed links of the reflection $i\mapsto t-i$. They count solutions modulo $b$ of $2i=t$ and $2i=t-1$, respectively. The number of colorings up to all remaining symmetries is
+\[
+ N_b(r,f,q)=\frac1{2b}\sum_{t=0}^{b-1}
+ \left((qr)^{\gcd(b,t)}
+      + f^{u_t}r^{(b-u_t)/2} q^{(b+v_t)/2}\right).
+\]
+The terms count fixed colorings of rotations and reflections by their cycles on blocks and links. The identity dominates as $b$ grows for fixed parameters here, since $u_t,v_t\le2$ and every other rotation has at most $b/2$ cycles.
+
+\smh{Raw signings.}
+Record the signs of $uv,xy$ and an unordered pair of columns $(ux,vx),(uy,vy)$, writing edges for their signs. This gives $4\binom52=40$ colors. The two columns must have the same product for positive $\Delta$, leaving $4(3+3)=24$. Under terminal exchange the two constant columns are fixed while the other two are interchanged. Three multisets using only constant columns and one multiset using both nonconstant columns are fixed, all with positive $\Delta$. Hence $f=16$ in both counts. Each link has two signs.
+
+\smh{Switching classes.}
+A cycle basis consists of the three triangles $uvx,uvy,uxy$ in each block and one global cycle using the links and all edges $u_i v_i$. These $3b+1$ independent signs are unconstrained. The block color becomes the unordered signs of the first two triangles and the sign of the third. Of six colors, four have the first two signs equal, precisely the positive-$\Delta$ case. Reversing the terminals multiplies the third sign by the product of the first two, fixing just those four. The global sign is unchanged by every symmetry and cancels in the ratio. This gives
+\[
+ \mu_{\rm iso}=\frac{N_b(24,16,2)}{N_b(40,16,2)},\qquad
+ \mu_{\rm switching\text{-}iso}=\frac{N_b(4,4,1)}{N_b(6,4,1)} .
+\]
+Taking leading terms proves (17). For three blocks the three exact probabilities in order are $1/8$, $1201/5415$ and $2/5$.
+
+The program \file{orbit_rings.py} compares these formulas with the edge actions in (2) for $3\le b\le7$. It also checks the initial-path ranks and the counting argument of Section 10 in this family.
+
+\newpage
+\hd{20. Reproducible checks and context}
+\smh{A four-vertex experiment.}
+On $K_4$ with all three tours, quotient first by the sum of endpoint potentials and then by all vertex permutations. Here are exact counts.
+\[
+\begin{array}{l|rrr}
+ A& \text{orbits}&\text{orbits of common sum}&\text{fraction}\\\midrule
+ \mathbb Z/2&3&2&2/3\\
+ \mathbb Z/3&4&1&1/4\\
+ \mathbb Z/4&7&2&2/7\\
+ (\mathbb Z/2)^2&11&4&4/11\\
+ \mathbb Z/5&7&1&1/7\\
+ \mathbb Z/6&14&2&1/7
+\end{array}
+\]
+The two groups of order four show why a count based only on the number of labels would miss arithmetic information. The checks work over integers with exact rational probabilities.
+
+\smh{Checks.}
+All four programs use Python 3.10 or later and the standard library. Each writes the matching plain-text log when its output is redirected. From the parent folder, one may run \file{python -B check.py --orbits} to compare the outputs.
+\begin{itemize}\setlength\itemsep{2pt}
+\item \file{orbit_tours.py} generates the 443 isomorphism types of simple Hamiltonian hosts of orders three to seven, tests (2) and local ranks, and compares with direct sign-orbit enumeration on all 60 types through order six.
+\item \file{factor_bound.py} checks Theorem~\ref{excess} for connected labelled hosts of orders three to seven by marking the supersets of all 2-factors. It also tests every nonempty set of possible pairs at degrees three through six.
+\item \file{orbit_phases.py} checks (16) by direct enumeration and compares the entire distribution of the evaluated differences for each character. It includes the six groups above, subgroups of graph symmetries and invariant tour families, and checks the example in Section 13.
+\end{itemize}
+
+\smh{Context.}
+Király [2, Theorem 3] gave a bound $h\le c_1(2-\varepsilon_1)^{m-n}$ for Hamilton cycles with $\varepsilon_1$ about $0.0287$. Theorem~\ref{excess} counts all 2-factors of a connected simple host and gives base $24^{1/5}$, about $1.8882$. No optimality or priority claim is made.
+
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf\#page=13}{[1] T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+\reference{https://www.imada.sdu.dk/~btoft/GT2009/Kiraly.pdf}{[2] Z. Király, Maximum Number of Cycles and Hamiltonian Cycles in Sparse Graphs.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/hamilton/README.md}{[3] Companion notes on examples, host laws and the history of the project.}
+
+{\small Yuta Shibahara proposed the character projection and basis extraction in the dimension problem, and exploring perturbations and Conjecture 6.1. These extensions, proofs and checks were developed with AI assistance. This draft has not undergone peer review or formal verification.}
+\end{document}

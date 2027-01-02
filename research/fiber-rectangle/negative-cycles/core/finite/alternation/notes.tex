@@ -1,0 +1,296 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=186mm,paperheight=254mm,top=21mm,bottom=20mm,left=17mm,right=17mm,headheight=16pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 0.9pt
+\definecolor{ink}{HTML}{152D43}
+\definecolor{teal}{HTML}{006F72}
+\definecolor{rust}{HTML}{B24720}
+\definecolor{dim}{HTML}{445F73}
+\definecolor{pale}{HTML}{EBF5F4}
+\definecolor{grid}{HTML}{C5D4DC}
+\hypersetup{pdftitle={有限サイズでの符号交替},urlcolor=teal,linkcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\linespread{1.26}
+\renewcommand{\arraystretch}{1.18}\raggedbottom
+\newcommand\partnamex{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{teal}{算術繊維長方形理論}\quad 第III部　反転経路と閉路差}
+\fancyhead[R]{\small\sffamily\textcolor{dim}{\partnamex}}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}図解ゼミ\quad / \quad 有限サイズでの符号交替}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\pg}[2]{\clearpage\renewcommand\partnamex{#1}\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{ink}\fontsize{17}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}\large #1\par}\nopagebreak}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{\sffamily #1}}\endgroup\par}
+\newcounter{figx}
+\newcommand{\capx}[1]{\par\refstepcounter{figx}\begingroup\small\sffamily\textcolor{teal}{\bfseries 図\thefigx}\quad\textcolor{dim}{#1}\par\endgroup}
+\newenvironment{drawx}{\par\smallskip\begingroup\centering\begin{tikzpicture}[>=Stealth,font=\small]}{\end{tikzpicture}\par\endgroup}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/alternation/#1}{#2}}
+\begin{document}\color{ink}
+
+
+
+\newcommand{\EF}{F_{\mathrm E}}
+\newcommand{\OF}{F_{\mathrm O}}
+\newcommand{\db}{\Delta b_{3a}}
+\newcommand{\EE}{\mathbb E}
+\pg{01　結論}{負閉路は増える。どちらの分裂が大きいか}
+{\small 柴原勇太（corcondor）原案・着想　／　柴原勇太と AI の共同研究\\
+2026 年 12 月 31 日　未査読の計算機援用証明　／　Lean 未形式化}
+
+二つの符号表を $+$ と $-$ で区別し、$\Delta$ はこの順に引く。$h=2a$ 本の行と $N$ 本の列にスピンを置く。符号表は次頁で定める。$\gamma$ は小さな横磁場 $g$ に対し、最低二準位の間隔が $J\gamma g^N$ で開くときの係数である。
+
+\begin{drawx}
+\foreach \i/\h/\l in {0/2/3,1/4/6,2/6/9,3/8/12,4/10/15,5/12/18,6/14/21}{
+ \pgfmathsetmacro{\cx}{1.42*\i+2.25}
+ \node at (\cx,1.9) {\h};
+ \node at (\cx,1.18) {\l};
+ \node[teal] at (\cx,.53) {$+$};
+ \ifodd\i
+ \draw[teal,very thick,->] (\cx,-.2)--(\cx,.28);
+ \node[teal] at (\cx,-.62) {$+$};
+ \else
+ \draw[rust,very thick,->] (\cx,-1.04)--(\cx,-1.52);
+ \node[rust] at (\cx,-.62) {$-$};
+ \fi}
+\draw[grid] (1.5,1.55)--(11.5,1.55);
+
+\foreach \y/\s in {1.9/行数,1.18/閉路長,.53/$\db$,-.62/$\Delta\gamma$}{\node[anchor=east] at (1.3,\y) {\s};}
+\end{drawx}
+\capx{最初に本数の差が出る負閉路の長さと、差の向き。矢印は符号だけを示す。}
+
+\sub{有限サイズで成り立つ不等式}
+$N\ge\max(4,2^{h-1})$ とする。$c_N$ は奇数列で 1、偶数列で 2 とし、$A_N=N/(2^{N-1}(N-1)!)$ とおく。
+\[
+ \db=2^{h-1}(h-1)!(a-1)!,
+ \qquad
+ \boxed{(-1)^a\frac{N^h\,\Delta\gamma}{c_N A_N}>
+ \frac{\db}{4(a-1)!}.}
+\]
+\key{閉路の差の向きは一定である。分裂係数は $h=4,8,12,\ldots$ で $+$ 表の方が大きく、$h=2,6,10,14,\ldots$ では $-$ 表の方が大きい。}
+各系の間隔は正。比較の対象は二つの間隔の差である。各サイズで先に $g\downarrow0$ とする。全磁場での大小はここからは決まらない。\\
+{\small \src{README.md}{定理・仮定と全証明への案内}\qquad\src{check.sh}{再現手順}}
+
+\pg{02　符号表}{行を消すと差が消える}
+長さ $h$ の符号列を作る。負号が偶数個なら $+$ 表、奇数個なら $-$ 表に各 1 本入れる。各表 $2^{h-1}$ 本ずつ。共通の全負列、全正列を交互に足し、それぞれ $N$ 列にする。
+\begin{drawx}
+\foreach \side/\lbl in {0/+,1/-}{
+ \begin{scope}[shift={({6.5*\side},0)}]
+ \node[teal] at (2.65,1.02) {$T_{\lbl}$};
+ \foreach \i in {0,...,7}{
+  \pgfmathtruncatemacro{\a}{mod(floor(\i/4),2)}
+  \pgfmathtruncatemacro{\b}{mod(floor(\i/2),2)}
+  \pgfmathtruncatemacro{\c}{mod(\i,2)}
+  \pgfmathtruncatemacro{\d}{mod(\a+\b+\c+\side,2)}
+  \foreach \r/\v in {0/\a,1/\b,2/\c,3/\d}{
+   \ifnum\r=3 \fill[pale] (.62*\i-.31,-.57*\r-.27)rectangle(.62*\i+.31,-.57*\r+.27);\fi
+   \ifnum\v=0 \node[teal] at (.62*\i,-.57*\r){$+$};
+   \else \node[rust] at (.62*\i,-.57*\r){$-$};\fi}}
+ \draw[grid] (4.65,.32)--(4.65,-2.03);
+ \foreach \r in {0,...,3}{\node[rust] at (5,-.57*\r){$-$};}
+ \end{scope}}
+\end{drawx}
+\capx{4 行 9 列。下段が違う。どの 1 行を消しても、残りの 3 行には 8 種類が各 1 回と共通の列が残る。}
+
+\sub{長方形から負六角形へ}
+符号積が負の長方形は、行の組ごとに、一致する列と不一致の列を 1 本ずつ選ぶ。図の例では $6\times5\times4=120$ 個。行を一つでも使わない閉路では差が消える。全行の積を拾うには、列を経由する 2 辺の道が少なくとも $a$ 個必要になる。
+
+\begin{drawx}
+\foreach \i in {0,1,2,3,4,5}{\coordinate (p\i) at ({2.1*cos(60*\i+30)},{1.46*sin(60*\i+30)});}
+\draw[teal,thick] (p0)--(p1)--(p2) (p3)--(p4)--(p5);
+\draw[rust,ultra thick] (p2)--(p3) (p5)--(p0);
+\foreach \i in {0,2,3,5}{\fill[ink] (p\i) circle (3pt);}
+\foreach \i in {1,4}{\fill[teal] ($(p\i)-(.10,.10)$) rectangle ++(.20,.20);}
+\node[anchor=west,align=left] at (2.6,0) {黒丸は行、緑の四角は列。\\赤の直接辺は負。\\長さ $4+2=6$ で初めて\\差が $50\,320-50\,272=48$。};
+\end{drawx}
+\capx{最短の型。一般に行同士の直接辺と、列を通る道が交互に並ぶ。}
+列を重複させない包除の係数が $(-1)^{a-1}(a-1)!$、直接辺の符号が $(-1)^a$。積は常に負で、負閉路数の差は常に正になる。
+
+\pg{03　量子力学}{二つの谷を結ぶ最短経路}
+行同士を負、列同士を正、群間を符号表の値とする。横磁場は全スピンに共通で、$Z,X$ はパウリ行列とする。
+\[
+ H/J=-\sum_{i<j}\sigma_{ij}Z_iZ_j-g\sum_i X_i.
+\]
+古典極小の二つの谷では列群が全て上向きか、全て下向き。最短経路は平衡行配置 $s$ を保ち、列群を 1 回ずつ反転する。列 $j$ の電荷 $q_j=s\cdot T_j$、反転した電荷の和 $S_t=\sum_{k=1}^t q_{\pi(k)}$ を使う。
+\begin{drawx}
+\draw[grid,->](0,0)--(11.4,0) node[right]{$t$};
+\draw[grid,->](0,0)--(0,3.4)node[above]{$\Delta E/(2J)$};
+\draw[dim,dashed] plot[domain=0:9,samples=50]({1.16*\x},{.12*\x*(9-\x)});
+\draw[teal,very thick] plot[mark=*,mark size=1.7pt] coordinates {(0,0)(1.16,1.44)(2.32,2.16)(3.48,2.64)(4.64,2.88)(5.8,2.4)(6.96,2.16)(8.12,1.68)(9.28,.96)(10.44,0)};
+\node[teal] at (5.15,3.32){$t(N-t)+S_t$};
+\node[dim] at (5.1,1.57){$t(N-t)$};
+\foreach \t in {0,...,9}{\node[below] at (1.16*\t,-.04){$\t$};}
+\end{drawx}
+\capx{13 スピンの一経路。最初に $+4$、5 番目に $-4$ を反転する。横軸は反転回数で、空間座標ではない。}
+
+\sub{全順序で平均する}
+各中間状態のエネルギー差が分母に入る。平衡層への射影を含めると
+\[
+ \gamma=c_N A_N F_q,\qquad
+ F_q=\EE_\pi\prod_{t=1}^{N-1}\frac{t(N-t)}{t(N-t)+S_t}.
+\]
+$s$ に含まれる負号は $a$ 個である。$s$ を各列に掛けると、列積は $(-1)^a$ 倍される。電荷 $h-2j$ が $\binom hj$ 個ずつある列を $j$ 偶数で E、奇数で O と呼ぶ。共通列の電荷は 0 である。
+\key{残る問いは全てのサイズで $\EF>\OF$ かどうか。ここが示せれば、表の対応が入れ替わるたびに $\Delta\gamma$ の符号も変わる。}
+
+
+\pg{04　証明の分担}{無限に多くのサイズをどう覆うか}
+比較のためにどの行数でも同じ規格化を使う。
+\[
+ C=\frac{N^h(\EF-\OF)}{2^h(h-1)!}.
+\]
+全範囲で $C>1/8$ が目標である。列数 $N$ の下限は表を作るのに必要な列の本数で決まる。
+
+\begin{drawx}
+\foreach \i/\n in {2/4,3/8,5/32,7/128,9/512,11/2048,13/8192,15/32768}{
+ \draw[grid] ({.8*\i},0)--({.8*\i},5.4);
+ \node[rotate=50,anchor=east,font=\scriptsize] at ({.8*\i},-.08){\n};}
+\foreach \h/\i/\y in {2/2/5.2,4/3/4.5,6/5/3.8,8/7/3.1,10/9/2.4,12/11/1.7,14/13/1,16/15/.3}{
+ \node[anchor=east] at (1.2,\y){$\h$ 行};
+ \ifnum\h<6 \draw[ink,line width=2pt,->] ({.8*\i},\y)--(13.15,\y);
+ \else\ifnum\h=16 \draw[rust,line width=2pt,->] ({.8*\i},\y)--(13.15,\y);
+ \else\ifnum\h<10 \draw[rust,line width=2pt] ({.8*\i},\y)--(7.2,\y);\fi
+ \draw[teal,line width=2pt,->] ({.8*max(\i,9)},\y)--(13.15,\y);\fi\fi
+ \fill[ink]({.8*\i},\y)circle(2.3pt);}
+\node[anchor=west,fill=white,inner sep=2pt] at (4.25,4.5){既稿の不等式};
+\node[anchor=west,fill=white,inner sep=2pt,text=rust] at (4.48,3.8){480 件};
+\node[anchor=west,fill=white,inner sep=2pt,text=rust] at (5.7,3.1){384 件};
+\node[anchor=west,fill=white,inner sep=2pt,text=teal]at(8,2.4){中央で分割};
+\node[anchor=east] at (11.7,.3){ブラウン運動による評価};
+\end{drawx}
+\capx{横軸は列数の対数目盛。16 行以降は全て $2^{h-1}\ge32\,768$ で、下段と同じ評価が最小サイズから使える。}
+
+\sub{2 行と 4 行の出発点}
+2 行の E は $+2,-2$ が 1 個ずつ、残りは 0。O は全て 0。二つの非零電荷の位置の距離は平均 $(N+1)/3$。これを二次の項に使うと $C>8/9$ となる。4 行では既稿の 8 列の不等式から $C>1/2$ が従う。
+\sub{有限部分を厳密計算にする}
+経路の式で $S_t$ に補助変数 $z$ を掛け、$F_q(z)=\sum c_{2k}z^{2k}$ と展開する。順序を逆にすると $z$ が $-z$ になる。偶数次は指数変数の偶数モーメントなので非負。6、8 行の有限部分では $k\ge8$ で $c_{2k+2}\le0.49c_{2k}$ を示し、残りを全て足しても $49c_{16}/51$ 以下と分かる。
+\key{6 行の 480 件、8 行の 384 件はそれぞれ全整数を検査した。どちらも $C>2$。列数がさらに大きい領域は次頁で一度に扱う。}
+{\small \src{contract.md}{比の評価と証明}\qquad\src{scan.txt}{有限範囲の出力}}
+
+\pg{05　中央での分割}{列数が増えても計算量を増やさない}
+$N=9$ の例で考える。九つの反転に対して分母は八つある。総電荷が 0 なので、後ろの四つの分母は終点から逆向きに電荷を足しても求められる。中央の 1 本は左右のどちらにも入れずに済む。
+\begin{drawx}
+\foreach \i in {1,...,9}{
+ \ifnum\i<5 \def\cc{teal}\else\ifnum\i=5 \def\cc{dim}\else\def\cc{rust}\fi\fi
+ \draw[\cc,thick] (1.26*\i,0) circle(.36);
+ \node[\cc] at (1.26*\i,0){$\i$};}
+\draw[teal,very thick,->] (1.26,.65)--(5.04,.65)node[midway,above]{前半 $S_t$};
+\draw[rust,very thick,->] (11.34,.65)--(7.56,.65)node[midway,above]{後半 $-S_{N-t}$};
+\node[dim] at (6.3,-.86){中央の 1 本};
+\end{drawx}
+\capx{二つの部分で、選んだラベルが重ならないように平均する。電荷が等しいラベルも区別する。}
+
+\sub{列数の逆数を変数にする}
+$z=Ny$ とおく。$t$ 本の部分の順序平均を展開し、指数が $\lambda=(\lambda_1,\ldots,\lambda_\ell)$ の単項式の係数を $a_\lambda(t)$ とする。最後の 1 本を取り除き、単項式に使われていたかを分けると
+\[
+ t a_\lambda(t)-(t-\ell)a_\lambda(t-1)
+ =\frac{\sum_{i=1}^{\ell}a_{\lambda-e_i}(t)}{1-t/N}.
+\]
+左辺に下降階乗 $(t-\ell)_j$ を入れると $\ell+j$ 倍になる。ここから正係数の展開が得られる。中央で分けたので $t/N\le1/2$。次数 $d$ の展開で、$1/N$ の $p_0$ 次以降にしか寄与しない部分は
+\[
+ \sum_{p\ge p_0}\binom{p+d-1}{d-1}2^{-p}
+\]
+で抑えられる。左右を掛け合わせて、列数の下限 $m$ を用い、$x=m/N$ の 0 次から 11 次と一様誤差を計算する。
+\key{各偶奇について $0<x\le1$ 全域を区間評価する。6、8、10、12、14 行の全てで、計算した下界は $C/h>1/10$。}
+{\small \src{slab.md}{下降階乗の漸化式と誤差の導出}\qquad\src{slab.txt}{上下界}}
+
+\pg{06　大きな行数}{ロジスティック分布が符号を決める}
+重心が 0 の $N$ 個の位置 $X_i$ に、密度 $\exp(-\sum_{i<j}|X_i-X_j|/N)$ に比例する確率を入れる。大きい順に並べた隣接間隔は、平均 $N/[t(N-t)]$ の独立な指数変数。積分すると
+\[
+ F_q=\EE\exp\left(\frac1N\sum_i q_i X_i\right).
+\]
+\sub{一つの対数を比較する}
+$D(x)=N^{-1}\sum_i |x-X_i|$、$B(x)$ は原点を通り分散が $2|x|/N$ の独立な両側ブラウン運動とする。$I(z)=\int_{\mathbb R} e^{B(x)-D(x)+zx}\,dx$ とおく。共分散で距離の項を表し、Jensen の不等式を使うと
+\[
+ \log\frac{\EF}{\OF}\ge\EE_{\rm O}
+ \sum_{j=0}^h(-1)^j\binom hj \log I\left(\frac{h-2j}{N}\right).
+\]
+期待値の添字 O は、位置の密度に O の指数重みを掛けて規格化することを表す。右辺は $h$ 階中心差分である。
+\begin{drawx}
+\draw[grid,->](-5.3,0)--(5.3,0)node[right]{$x$};
+\draw[teal,thick,domain=-5:5,samples=100]plot(\x,{10/(2+exp(\x)+exp(-\x))});
+\draw[grid,dashed](0,0)--(0,2.5);
+\node[anchor=west,teal]at(1.4,2.1){$p(x)=1/(4\cosh^2(x/2))$};
+\foreach \x in {-4,-2,0,2,4}{\node[below] at (\x,0){$\x$};}
+\end{drawx}
+\capx{基準となるロジスティック密度。位置もブラウン運動も積分のための変数である。}
+\[
+ \log\int_{\mathbb R}p(x)e^{zx}dx=\log\frac{\pi z}{\sin \pi z}
+ =\sum_{k\ge1}\frac{\zeta(2k)}{k}z^{2k}.
+\]
+規格化 $N^h/[2^h(h-1)!]$ の下で、基準項の中心差分は $2\zeta(h)$ 以上。半径 $0.9$ と $0.25$ の円での評価と例外事象の確率を合わせると、誤差は $15/8$ 未満。従って $C>2-15/8=1/8$ となる。\\
+{\small \src{tail.md}{確率評価と解析接続の証明}\qquad\src{tail.py}{定数の有理数検査}}
+
+
+\pg{07　数値検算}{同じ 8,207 スピンで符号が反転する}
+行を 2 本増やし、列を 2 本減らす。総スピン数を同じにしても、12 行で $\gamma^+>\gamma^-$、14 行で $\gamma^+<\gamma^-$ が確認できる。各行数の中で二系の差率を比べる。
+\begin{drawx}
+\draw[grid] (0,0)--(11,0);
+\foreach \i/\n in {0/-40,2/-38,4/-36,6/-34,8/-32,10/-30}{
+ \draw[grid] (\i,-.1)--(\i,1.85);
+ \node[below] at (\i,-.1){$10^{\n}$};}
+\draw[teal,very thick,->](0,1.35)--(6.552,1.35);
+\draw[rust,very thick,->](0,.54)--(1.522,.54);
+\node[anchor=west,teal] at (6.65,1.35){12 行　正};
+\node[anchor=west,rust] at (1.65,.54){14 行　負};
+\end{drawx}
+\capx{差率の絶対値（パーセント）の対数目盛。矢印の始点は $10^{-40}$。差の符号を色と文字で示した。}
+
+\begin{center}
+\small
+\begin{tabular}{rrr@{\hspace{7mm}}rr}
+\toprule
+$h$ & $N$ & 全数 & $100(\gamma^+/\gamma^--1)$ & $\widehat R_N$\\
+\midrule
+12&2048&2060&$+6.02536709\,10^{-27}$&0.0334407510\\
+12&2049&2061&$+5.99016510\,10^{-27}$&0.0334407013\\
+12&4097&4109&$+1.46452914\,10^{-30}$&0.0333904805\\
+12&8194&8206&$+3.57287271\,10^{-34}$&0.0333658462\\
+12&8195&8207&$+3.56764412\,10^{-34}$&0.0333658432\\
+\midrule
+14&8192&8206&$-3.33173202\,10^{-39}$&$-0.0055606622$\\
+14&8193&8207&$-3.32604300\,10^{-39}$&$-0.0055606617$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$\widehat R_N=N^h\Delta\gamma/(\bar\gamma\,\db)$、$\bar\gamma=(\gamma^++\gamma^-)/2$。反転経路の補助変数を 30 次まで求めた。残りを含めた有理数区間の両端が同じ表示に丸められることを検査した。
+\key{12 行の系では $g^{8195}$、14 行の系では $g^{8193}$ が先頭になる。表はその係数の比較。$2^{8207}$ 次元の直接対角化や実機測定は行っていない。}
+{\small \src{contract.txt}{有理数区間の原票}\qquad\src{contract.cpp}{経路の計算}\qquad\src{contract.py}{誤差と表示桁の検査}}
+
+\pg{08　多重ゼータ値}{二次・三次の補正から 1728 へ}
+符号を調べた量から、次の正の数を作る。
+\[
+ Y_{h,N}=\frac{N^h}{2^{h+1}(h-1)!}\log\frac{\EF}{\OF}.
+\]
+$h$ を固定して $N\to\infty$ とすると $Y_{h,N}\to\zeta(h)$。さらに $h$ を増やし、$N\ge2^{h-1}$ で同時に極限を取ると一様に 1 に近づく。
+\sub{二次補正で三つの根が残る}
+$1/N^2$ の係数をモチーフ版に持ち上げ、積と低い深さなどを除いて二重括弧で調べる。三点 $0,u,u+v$ をとり、$D=u^2+uv+v^2$、$V=uv(u+v)$ とする。
+\begin{drawx}
+\draw[ink,thick](-.5,0)--(10,0);
+\foreach \x/\n in {0/0,3/u,9/u+v}{\fill[teal] (\x,0)circle(3pt);\node[below]at(\x,-.03){$\n$};}
+\draw[teal,<->] (0,.35)--(3,.35)node[midway,above]{$u$};
+\draw[rust,<->] (3,.35)--(9,.35)node[midway,above]{$v$};
+\end{drawx}
+\capx{三根を持つ曲線 $y^2=z(z-u)(z-u-v)$ の $j$ は $256D^3/V^2$。等間隔なら 1728。}
+括弧の交代多項式 $P_{3,2n+5}$ を $\phi=P_{3,5}$ で先に約分すると
+\[
+ \sum_{n\ge0}\frac{P_{3,2n+5}}{\phi D^n}t^n
+ =\frac1{(1-t)^2-256t^3/j}.
+\]
+\sub{検査後の有理数の関係}
+12、14 行の二次の検査値は $D_{3,7}=17\,280$、$D_{5,7}=36\,288$。14 行の三次の検査値は $T_{14}=-435\,456$。所定の格子で
+\[
+ -\frac{T_{14}}{252}
+ =\frac43\left(\frac{D_{3,7}}{480}\right)^2
+ =\frac43\left(\frac{D_{5,7}}{1008}\right)^2=j(i)=1728 .
+\]
+\key{この平方関係は漸近係数に対するもの。有限系の符号は 4〜6 頁の評価で決まる。実数の多重ゼータ値の独立性は仮定しない。}
+{\small \src{elliptic.md}{商・格子・検査値の定義と証明}\qquad\src{joint.md}{二つの極限の証明}}
+\end{document}

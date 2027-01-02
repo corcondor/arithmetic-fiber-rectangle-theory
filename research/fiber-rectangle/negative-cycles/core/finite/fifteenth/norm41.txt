@@ -1,0 +1,7 @@
+Fourier coefficient, norm, ideal relation 984 8064 8364
+alternating square, 193 C^2, N/64 mod 41 3 3 3
+number of unit evaluations 41 L3/48 36
+root, m, Euler value 18 22 1
+root, m, Euler value 24 16 40
+defects divided by 41 mod 41 2 8
+trace, norm, discrepancy mod 41^2 divided by 41 41/8 75/16 29

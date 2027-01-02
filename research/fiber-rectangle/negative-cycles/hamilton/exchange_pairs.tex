@@ -1,0 +1,434 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{What two disjoint negative rectangles detect}
+\newcommand{\longtitle}{Two negative rectangles beyond the cycle counts}
+\hypersetup{pdftitle={What two disjoint negative rectangles detect},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ext}{\partial}
+\newcommand{\indep}{\alpha_{\rm ind}}
+\newcommand{\ok}{\mathcal P}
+\newcommand{\event}{\mathcal H}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\dd}{\bar d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widehat u}
+\newcommand{\af}{\alpha}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cyc}{\mathcal C}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+
+\intro{Two signings of $K_{4,8}$ agree on every negative-cycle count and on the absolute row correlations. They have 340 and 356 disjoint pairs of negative rectangles. The difference is visible both in a Gram determinant and in second-order perturbation theory. In an arithmetic family the number of different values on one fibre grows at least as fast as $n\log\log n$.}
+
+\hd{1. A minimal example on four rows}
+
+Let $S$ be a $k$ by $n$ sign matrix, $n\ge k\ge4$. On $K_{k,n}$ put the entry $s_{ij}$ on the edge from row $i$ to column $j$. Let $b_{2r}$ count negative simple circles of length $2r$, without orientation or starting point. Let $D$ count unordered pairs of negative four-circles with disjoint vertex sets. Both row and column sets must be disjoint. Put $G=SS^{\mathsf T}$.
+\[
+\begin{array}{c@{\qquad}c}
+ S_0&S_1\\
+ \begin{pmatrix}
+ +&+&+&+&+&+&+&+\\
+ +&+&+&-&-&-&-&+\\
+ +&+&-&+&-&-&+&-\\
+ +&+&-&-&-&-&+&+
+ \end{pmatrix}
+ &
+ \begin{pmatrix}
+ +&+&+&+&+&+&+&+\\
+ +&+&+&+&-&-&+&+\\
+ +&+&-&-&-&+&-&+\\
+ +&+&-&-&-&+&+&-
+ \end{pmatrix}
+\end{array}
+\]
+Here $+$ and $-$ mean $1$ and $-1$. Both matrices have
+\[
+ (b_4,b_6,b_8)=(88,672,2512),\qquad
+ \{|G_{ij}|:i<j\}=\{0,0,0,0,4,4\}
+\]
+as multisets in the second formula. Yet the following observables differ.
+\[
+\begin{array}{lrr}
+\toprule
+ &S_0&S_1\\\midrule
+ D&340&356\\
+ \det G&2048&2304\\
+ {}[g^2]E\text{ for the exchange model on page 4}&-214/147&-1126/735\\
+\bottomrule
+\end{array}
+\]
+The negative-cycle vector (NCV) loses the information on these pairs. Thus the two signings cannot be switching isomorphic. We prove the identities, establish minimality of $n=8$ for this distinction on four rows, and construct large fibres both with and without such a distinction.
+
+\pg{2. Regrouping the Sachs formula}{sachs}
+
+For a simple graph $\Gamma$ write $\chi_\Gamma(x)$ for the characteristic polynomial of its ordinary adjacency matrix. Assign unit complex gains to oriented edges, with the reverse gain the conjugate. Write $\chi_s$ for the corresponding Hermitian polynomial. For each simple circle let $z_C$ be the product along either direction. Then
+\[
+ \boxed{\displaystyle
+ \chi_s(x)=\sum_T\prod_{C\in T}|1-z_C|^2\,
+                \chi_{\Gamma-V(T)}(x).}                           \tag{1}
+\]
+The sum is over unordered families of vertex-disjoint simple circles, including the empty family. For the empty graph the polynomial is one. The squared modulus is independent of the orientation.
+
+\smh{Proof.} In the permutation expansion of the characteristic determinant, a fixed point contributes $x$, a transposition along an edge contributes $-1$, and a circle of length at least three contributes $-2\operatorname{Re}z_C$ after pairing its orientations. The last contribution is
+\[
+                -2+|1-z_C|^2 .
+\]
+Choose the second term for the circles in $T$. For the remaining vertices the sum over all choices of disjoint circles, transpositions and fixed points is exactly the unsigned characteristic polynomial. This proves (1), a direct regrouping of the classical coefficient expansion. For real signs every chosen circle must be negative and contributes a factor four.
+
+\smh{Complete graphs.} Put $F_d=\sum_T 4^{|T|}$ over families of negative circles covering exactly $d$ vertices in $K_N$, with $F_0=1$ and $F_{-1}=0$. The unsigned polynomial of $K_h$ at $y-1$ is $y^h-hy^{h-1}$, omitting the second term if $h=0$. Therefore
+\[
+ [y^{N-d}]\chi_s(y-1)=F_d-(N-d+1)F_{d-1}.
+\]
+This formula groups families by their total support. At $d=6$ the new term joins the negative six-circles to the disjoint pairs of negative triangles. More generally, multiple partitions of a support size can contribute to one spectral coordinate.
+
+\smh{Scope.} The circle gains in (1) are directed. On a bipartite host one may orient each matrix entry from row to column and use the conjugate in reverse. The alternating quotient of the two matching products on a circle is then its gain. This convention agrees with ordinary sign products for real entries.
+
+\pg{3. The spectral meaning of the missing count}{gram}
+
+Return to $K_{k,n}$. Define $F_d$ here by counting $d$ rows and $d$ columns, so a family contributes $4^{|T|}$ when its total length is $2d$ and every circle is negative. Again $F_0=1$. Write $e_r(G)$ for the elementary symmetric polynomial of degree $r$ in the eigenvalues of the Gram matrix.
+
+The adjacency matrix is block off-diagonal with blocks $S,S^{\mathsf T}$. Its characteristic polynomial is $x^{n-k}\det(x^2 I_k-G)$. Removing a family counted by $F_d$ leaves the unsigned $K_{k-d,n-d}$, of characteristic polynomial
+\[
+ x^{k+n-2d}-(k-d)(n-d)x^{k+n-2d-2},
+\]
+omitting the second term when a side is empty. Comparing coefficients in (1) gives
+\[
+ \boxed{(-1)^r e_r(G)=F_r-(k-r+1)(n-r+1)F_{r-1}.}                \tag{2}
+\]
+In particular $F_1=0$, $F_2=4b_4$, $F_3=4b_6$, and $F_4=4b_8+16D$. Hence
+\[
+ e_4(G)=4b_8+16D-4(k-3)(n-3)b_6.                                \tag{3}
+\]
+
+\begin{theorem}
+For $K_{4,n}$, each of the following determines the other three once the NCV is fixed. One may specify $D$, the determinant of $G$, the spectrum of $G$, or the spectrum of the signed adjacency matrix.
+\end{theorem}
+Indeed $e_1=4n$ and $e_2,e_3$ are fixed by (2). The only remaining coefficient of the Gram polynomial is $e_4=\det G$. Equation (3) is invertible in $D$. The adjacency and Gram polynomials determine each other for fixed dimensions.
+
+\smh{Back to the example.} At $n=8$ the part contributed by the single-circle counts in (3) is $4(2512)-20(672)=-3392$. Adding $16\cdot340$ or $16\cdot356$ gives the determinants on page 1. For $k>4$ the formula for $e_4$ still holds. Further coefficients can mix other families, so this single additional number need not give the entire spectrum.
+
+\pg{4. A perturbation by row exchanges}{quantum}
+
+Give the injections $J:[k]\hookrightarrow[n]$ an orthonormal basis $|J\rangle$. Use the state and operator
+\[
+ \psi=\frac1{\sqrt{(n)_k}}\sum_J\prod_{i=1}^k s_{i,J(i)}|J\rangle,\qquad
+ Q=\sum_{i<j}\frac{I-U_{ij}}2 .
+\]
+Here $(n)_k=n!/(n-k)!$ and $U_{ij}$ swaps the two row slots. Every term is a projection and $Q$ is independent of $S$. Consider the simple eigenvalue $E(g)$ with $E(0)=0$ of $I-|\psi\rangle\langle\psi|+gQ$. Write $\langle A\rangle=\langle\psi,A\psi\rangle$.
+
+\begin{theorem}
+Put $L=2b_4/(n)_2$. Then
+\[
+ \begin{aligned}
+ {}[g]E &= L,\\
+ {}[g^2]E &= L^2-(2k-3)L+\frac{3b_6}{(n)_3}-\frac{8D}{(n)_4}.
+ \end{aligned}                                                    \tag{4}
+\]
+\end{theorem}
+
+The gap of the unperturbed Hamiltonian is one. The first eigenvector correction orthogonal to the vacuum is $-(I-|\psi\rangle\langle\psi|)Q\psi$. The first two coefficients are therefore $\langle Q\rangle$ and $\langle Q\rangle^2-\langle Q^2\rangle$. The latter is nonpositive. Page 5 evaluates the moments without a choice of basis in the degenerate excited space.
+
+\smh{Purity.} A different state is the normalized amplitude table $s_{ij}/\sqrt{kn}$ on the tensor product of row and column spaces. Its reduced purity is $\mathcal P=\Tr G^2/(kn)^2$. From $e_2=4b_4$ we have
+\[
+ 1-\mathcal P=\frac{8b_4}{k^2n^2}
+              =\frac{4(n-1)}{k^2 n}L.
+\]
+Thus the exchange model's first coefficient reads exactly the original table's purity deficit up to scale. Both matrices on page 1 have purity $5/16$ and $L=22/7$, while their second coefficients differ by $8/105$. This is an exact finite-dimensional calculation. The projector preparing the state can be nonlocal.
+
+\pg{5. Why the pair appears in second order}{moments}
+
+Let $C_2,C_3,C_{22}$ be the sums of the slot permutations in the respective classes of one transposition, one three-cycle and two disjoint transpositions, fixing all remaining positions. Write $l=\binom k2$. Then
+\[
+ Q=(lI-C_2)/2,\qquad C_2^2=lI+3C_3+2C_{22}.
+\]
+Equal transpositions cancel. A three-cycle factors into two transpositions in three ordered ways, and a disjoint pair in two. Averaging products of matching signs gives
+\[
+\begin{aligned}
+ \langle C_2\rangle&=l-2L,\\
+ \langle C_3\rangle&=2\binom k3-\frac{4b_6}{(n)_3},\\
+ \langle C_{22}\rangle&=3\binom k4-2\binom{k-2}2 L
+                                      +\frac{16D}{(n)_4}.
+\end{aligned}
+\]
+Indeed, the columns in any specified $d$ slots are uniform among $(n)_d$ choices. Every negative rectangle gives two ordered assignments with opposite sign after the swap, contributing $2/(n)_2$ to $\langle Q\rangle$. Every negative six-circle has two choices of the initial alternating matching. The permutation to the other matching is then unique, and its sign product costs two relative to $+1$.
+
+For two disjoint swaps expand $(1-2a)(1-2b)$ with $a,b$ the indicators of negative rectangles. Each swap has $\binom{k-2}2$ disjoint partners. In the cross term, a fixed disjoint pair has $2^2$ possible assignments and a factor of four from the product. This yields $16D/(n)_4$. Inserting the three expressions gives
+\[
+              \langle Q^2\rangle=(2k-3)L-\frac{3b_6}{(n)_3}
+                                      +\frac{8D}{(n)_4}.
+\]
+This proves (4).
+
+\smh{Two different experiments.} In \file{rect_orders.pdf} first pad the smaller part to a square, allowing moves only on the original rows and columns. A register tracking at most $r$ occupied rectangles gives $[g^4](E_2-E_1)=-8D/(n)_4$. In (4) no such register is used. Two row exchanges already act inside the same matching space. Their second-order contribution includes the identical term as well as the terms from overlapping swaps.
+
+\pg{6. The four-row coordinates}{coordinates}
+
+Normalize the first entry of each column to $+1$ by switching. Let $x_i$ and $y_i$ count the columns whose remaining signs are $v_i$ and $-v_i$, respectively, where
+\[
+ (v_1,v_2,v_3,v_4)=
+ ((1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)).
+\]
+Put $X=\sum x_i$, $Y=\sum y_i$, $n=X+Y$ and $h=X-Y$. Here $h$ is a scalar four-row product sum. The vertex histogram $h(t)$ from the complete-graph problem is a separate function. Define
+\[
+ \begin{gathered}
+ t=\sum_i x_iv_i,\qquad u=\sum_i y_iv_i,\qquad
+ A=\|t\|^2+\|u\|^2,\qquad B=t_1t_2t_3+u_1u_2u_3,\\
+ z_i=t_i^2-u_i^2,\qquad Z=\sum_i z_i,\qquad
+ W=\sum_{i<j}(z_i-h)(z_j-h).
+ \end{gathered}
+\]
+Since $v_i\cdot v_j=4\delta_{ij}-1$, inversion is exact,
+\[
+               x_i=(X+v_i\cdot t)/4,\qquad y_i=(Y+v_i\cdot u)/4.
+\]
+The formula in the project's four-row atlas (Theorem 1) is
+\[
+ \begin{aligned}
+ b_4&=(3n^2-A)/2,\\
+ b_6&=2(n^3-3n^2-B+A),\\
+ b_8&=\{3(n)_4-W+12B-10A+18n\}/2.
+ \end{aligned}                                                    \tag{5}
+\]
+At fixed $n$ the NCV and $(A,B,W)$ determine one another. For convenience we supply the short derivation on page 7.
+
+\smh{The extra coordinate.} Write $R=G-nI$. For each of the three partitions into opposite row pairs the two correlations are $t_i-u_i$ and $t_i+u_i$. Their product is $z_i$. In the determinant of $R$ only double transpositions and four-cycles survive. Therefore
+\[
+ \det R=2\sum_i z_i^2-Z^2=Z^2-4W-8hZ+12h^2.                       \tag{6}
+\]
+The determinant of $G$ is $n^4-2An^2+8Bn+\det R$ by expanding in principal minors. In particular on a fixed fibre $\det R$ and $16D$ differ by a constant.
+
+\pg{7. The single-circle formulas and an overlap check}{derivation}
+
+For each pair of rows $a,b$ write $r_{ab}=G_{ab}$. Let $c_j$ be the sum of signs of length-$j$ circles. Summing over distinct columns in a rectangle gives $c_4=\sum_{a<b}(r_{ab}^2-n)/2=A-3n$. On a row triple the six-circle sign sum is
+\[
+ r_{ab}r_{bc}r_{ca}-r_{ab}^2-r_{bc}^2-r_{ca}^2+2n.
+\]
+This follows by excluding equal columns from the unrestricted product. The four triangle products sum to $4B$ by multiplying $t_i\pm u_i$ with the appropriate signs. Thus $c_6=4B-4A+8n$.
+
+Use the three unoriented cyclic orders on four rows. Assign a column to each consecutive row pair. To force distinct columns, a partition of the four positions into equality blocks contributes weight $\prod_L(-1)^{|L|-1}(|L|-1)!$. After summing over the orders the contributions to $c_8$ are
+\[
+\begin{array}{lr}
+\toprule
+\text{equality blocks}&\text{contribution}\\
+\midrule
+ 1+1+1+1&\sum_{i<j}z_i z_j\\
+ 2+1+1\text{ with adjacent positions}&-12B\\
+ 2+1+1\text{ with opposite positions}&-2hZ\\
+ 2+2&2A+3h^2\\
+ 3+1&8A\\
+ 4&-18n\\
+\bottomrule
+\end{array}
+\]
+An adjacent merge cancels the common row. A single opposite merge leaves the four-row product sum $h$. Two adjacent pairs repeat a diagonal correlation and a triple merge repeats the remaining row pair. Summation gives $c_8=W-12B+10A-18n$. The numbers of all circles are $3(n)_2,4(n)_3,3(n)_4$. Subtracting $c_j$ and dividing by two gives (5).
+
+\smh{A second route to $D$.} In one partition into opposite pairs write $a,b$ for the correlations. Within each row pair a negative rectangle joins opposite column products. Multiply the two choices, subtract one count for each shared column and add back each identical column pair. The contribution is
+\[
+ \frac{(n^2-a^2)(n^2-b^2)}{16}
+ -\frac{n^3-n(a^2+b^2)+abh}{4}
+ +\frac{n^2-a^2-b^2+h^2}{8}.                                    \tag{7}
+\]
+For the middle term sum $(n-ar_j)(n-bq_j)/4$ over columns, where $r_j,q_j$ are the two row products. For the last term count pairs opposite in both products by multiplying their two indicators.
+
+\pg{8. The first split and its dilations}{minimality}
+
+Summing (7) over the three partitions, or substituting (5)--(6) into (3), yields
+\[
+ 16D=3n^4-12n^3+6n^2-2(n^2-4n+2)A+\det R+2W.                    \tag{8}
+\]
+This also checks the coefficients of the terms involving $h$ in (6). The first two matrices have the normalized multiplicities
+\[
+ m_0=(2,1,1,0\mid 2,1,1,0),\qquad
+ m_1=(2,2,0,0\mid 1,1,1,1).
+\]
+Both have $h=0$, $A=16$ and $B=W=0$. Their $z$ vectors are $(0,0,0)$ and $(16,0,0)$, so $\det R$ is $0$ and $256$. In the first case two nonzero correlations meet in a row. In the second they occur on disjoint row pairs. The absolute values without their positions conceal this distinction.
+
+\begin{prop}
+Among $K_{4,n}$ the smallest $n$ at which $D$ can vary on an NCV fibre is eight. At $n=8$ only the NCV on page 1 splits, into exactly two possible values of $D$.
+\end{prop}
+For $n<4$ no pair can be disjoint. For $4\le n\le8$ enumerate every nondecreasing list of $n$ indices in $\{1,\ldots,8\}$, which specifies a normalized multiplicity vector. Group (8) by (5) and retain the set of values. The finite proof uses the following exhaustive table. Switching or row permutations may cause repetitions, which do not affect these sets.
+\[
+\begin{array}{rrrr}
+\toprule
+ n&\binom{n+7}{7}&\#\text{ NCVs}&\#\text{ fibres split by }D\\
+\midrule
+4&330&10&0\\5&792&17&0\\6&1716&35&0\\7&3432&54&0\\8&6435&93&1\\
+\bottomrule
+\end{array}
+\]
+
+\smh{An infinite extension.} Replace both $m_i$ by $a m_i+b\mathbf1$ for integers $a\ge1,b\ge0$. The new size is $8(a+b)$. The vectors $t,u$ scale by $a$, with $h=B=W=0$ still. The NCVs agree again. Equation (8) gives $D_1-D_0=16a^4$.
+
+\pg{9. Many different determinants on a single fibre}{fibre}
+
+A fibre means the set of signings of a fixed graph with a specified NCV. The next result counts values of an invariant on one fibre, so each value also forces a different switching isomorphism class.
+
+\begin{theorem}
+For every sufficiently large multiple $n$ of four, some NCV of $K_{4,n}$ supports at least $c n\log\log n$ distinct values of $D$, with an absolute constant $c>0$. Equivalently one gets this many different Gram spectra or different second-order exchange coefficients on that same fibre.
+\end{theorem}
+
+\smh{Construction.} Set $M=\lfloor n/20\rfloor$, $\epsilon=(n/2)\bmod 4\in\{0,2\}$ and $X=Y=n/2$. Choose
+\[
+ 1\le b<a\le M,\quad 1\le c\le M,\quad
+ v=4a+\epsilon,\quad w=4b+\epsilon,\quad s=4c.
+\]
+Use $t=(v,s,0)$ and $u=(w,s,0)$ on page 6. The inverse coordinates are nonnegative since $v+s,w+s\le8M+2\le n/2$ for large $n$. They are integral since $X,Y$ equal $\epsilon$ modulo four and $\epsilon=-\epsilon$ modulo four. Directly
+\[
+ A=v^2+w^2+2s^2,\quad h=B=W=0,\qquad
+ \det R=(v^2-w^2)^2.                                              \tag{9}
+\]
+Thus $A$ fixes the NCV. On each level set $D$ is equivalent to the positive integer $v^2-w^2$.
+
+The construction requires two counts. First we concentrate lattice points on relatively few level sets using a congruence as in the project's earlier three-square construction. Then we remove collisions that do not change the extra coordinate. A large number of points alone would give no lower bound on the number of distinct determinants.
+
+\smh{Finite check.} For $n=2048$, in the box above, $A=154432$ occurs at 90 triples and gives 86 different values of $D$. The four missing units of multiplicity illustrate why the second count is needed. This numerical example is illustrative and plays no role in the asymptotic proof.
+
+\pg{10. Concentration by small odd primes}{crt}
+
+First allow $1\le a,b,c\le M$ without the ordering. Put
+\[
+           L=\sqrt{\log M},\qquad Q_0=\prod_{3\le p\le L,\ p\ {\rm prime}}p.
+\]
+Then $Q_0\le L^L=M^{o(1)}$. Require $A\equiv-2\pmod {Q_0}$.
+
+\begin{lemma}
+At every odd prime $p$ there are $p^2+p$ solutions to $v^2+w^2+2s^2=-2$ over $\mathbb F_p$.
+\end{lemma}
+
+Write $\chi$ for the quadratic character with $\chi(0)=0$. For $u\ne0$ the equation $v^2+w^2=u$ has $p-\chi(-1)$ solutions. Indeed $\sum_v\chi(v^2-u)=-1$ by counting $(v-y)(v+y)=u$. For $u=0$ the count is $p+(p-1)\chi(-1)$. The value $u=-2-2s^2$ vanishes for exactly $1+\chi(-1)$ values of $s$. Summing gives $p(p-\chi(-1))+p\chi(-1)(1+\chi(-1))=p^2+p$.
+
+Since four is invertible modulo each such prime, the affine changes from $a,b,c$ are bijective locally. Tile the large cube with complete cubes of side $Q_0$ and ignore the boundary. The Chinese remainder theorem gives at least
+\[
+ \left\lfloor M/Q_0\right\rfloor^3
+       \prod_{p\mid Q_0}(p^2+p)
+       \gg\frac{M^3}{Q_0}\prod_{p\mid Q_0}(1+1/p)
+       \gg\frac{M^3}{Q_0}\log\log M                              \tag{10}
+\]
+solutions. For the last step factor each $1+1/p=(1-p^{-2})/(1-p^{-1})$. The numerator product is bounded below by a positive constant since $\sum p^{-2}$ converges. The inverse denominator product includes the reciprocal sum over all odd integers up to $L$, which is $\gg\log L$.
+
+Discarding the diagonal $a=b$ costs at most $M^2$ solutions. The exchange $a\leftrightarrow b$ then retains exactly half on imposing $a>b$. The number of possible levels $A\ll M^2$ in this residue class is $O(M^2/Q_0)$. We next check that identifying equal determinants does not remove the gain in (10).
+
+\pg{11. Removing collisions of the determinant}{collisions}
+
+Suppose two triples in the ordered box give the same $A$ and $\det R$. Positivity of $v^2-w^2$ implies equality of the unsquared differences. Combining this with (9) gives
+\[
+               v^2-v'^2=w^2-w'^2=s'^2-s^2=d.                     \tag{11}
+\]
+If $d=0$, all coordinates agree by positivity. Otherwise $0<|d|\ll M^2$. At a given nonzero $d$ the number of representations $x^2-y^2=d$ in positive integers is at most $\tau(|d|)$, by factoring $(x-y)(x+y)=d$ and interchanging $x,y$ if needed. Thus the number of ordered collisions between distinct triples is at most
+\[
+                 2\sum_{j\le C M^2}\tau(j)^3=M^{2+o(1)}.         \tag{12}
+\]
+For completeness, for any fixed $\eta>0$ and large enough prime $p$ one has $e+1\le2^e\le p^{\eta e}$. For the finitely many remaining primes the supremum of $(e+1)p^{-\eta e}$ is finite. Multiplication gives $\tau(j)\ll_\eta j^\eta$, proving the upper estimate in (12). The sum is also bounded below by a constant times $M^2$.
+
+Within a cell of multiplicity $h$ it costs $h-1\le h(h-1)$ to retain one point. Consequently (12) bounds all losses, even before restricting to $A\equiv-2\bmod Q_0$. It is negligible relative to (10) since $Q_0=M^{o(1)}$.
+
+By pigeonholing the surviving pairs $(A,\det R)$ over their $O(M^2/Q_0)$ levels we obtain $\gg M\log\log M$ different determinants on one level. Equations (3)--(6) prove the theorem on page 9.
+
+\smh{Upper bound in this box.} For any $s$, the positive integer $v^2+w^2=A-2s^2$ has at most $4\tau(A-2s^2)$ ordered signed representations when the right side is positive. This follows from unique factorization in $\mathbb Z[i]$ by distributing exponents of split primes between conjugates. Each inert or ramified prime has at most one allowed distribution. Summing over $s$ gives $n^{1+o(1)}$ points on any one level of this construction. This is a restricted upper bound and makes no assertion about every NCV fibre.
+
+\pg{12. Many classes invisible to every exchange coefficient}{blind}
+
+On the other hand, the earlier three-square family used for Supplementary Theorem E.16 in the project has the following additional property.
+
+\begin{prop}
+For every sufficiently large multiple $n$ of four, there is also a fibre containing $\gg n\log\log n$ different switching isomorphism classes with a common $D$, a common Gram spectrum and identical exchange energy branches in all orders near zero.
+\end{prop}
+
+Choose $X$ a multiple of four nearest $n/2$, let $Y=n-X$ and use
+\[
+       t=4q,\qquad u=-4q,\qquad 0\le q_i\le n/40,\qquad q_i\in\mathbb Z.
+\]
+The inverse coordinates $X/4+v_i\cdot q$ and $Y/4-v_i\cdot q$ are nonnegative integers for large $n$. Now $A=32\|q\|^2$, $B=0$, all $z_i=0$, $W=3h^2$ with $h=X-Y$ fixed. Thus $\det R=0$ and (5), (8) fix the NCV and $D$ on each sphere.
+
+Use the argument of page 10 with $q_1^2+q_2^2+q_3^2\equiv-1$ in place of (9). The local count is again $p^2+p$ because the last coordinate has $1+\chi(-1)$ exceptional values. A sphere contains $\gg n\log\log n$ points. Distinct triples give distinct normalized multiplicities. After column normalization, column permutations have no further effect and the group of row sign changes and permutations has size at most $2^3 4!=192$ on these coordinates. Here $n>4$ so the sides cannot be interchanged. The order of the lower bound therefore survives passing to classes.
+
+The companion \file{packing_spectrum.pdf}, pages 3--8, shows that on four rows the tuple $(b_4,b_6,b_8,D)$ is equivalent to the four nonconstant spectral coordinates for the exchange model. It determines the whole local branch. This gives the last assertion, with no additional hypothesis about the Gram matrix.
+
+\smh{Explicit example.} At $n=40$ take $X=Y=20$ and $q=(3,0,0),(2,2,1)$. Both give $(2256,118976,3288960)$ and $D=380688$. The largest absolute off-diagonal row correlations are 24 and 16, respectively. These are distinct switching invariants when the sides are distinguished by size. Direct inversion verifies the same distinction for every multiple of four at least 40, using $X=4\lfloor n/8\rfloor$.
+
+\pg{13. What this does and does not say about a limit}{limits}
+
+The NCV can miss a growing number of different spectral responses. A full energy series for the operator in (4) can also miss a growing number of switching classes. These two statements are compatible because the constructed subfamilies have different geometry. In (9) the difference of two squares varies even on one level. In the family on page 12 all three opposite-pair products vanish identically.
+
+For either of the two multisets of parameters used in the proofs we can say more. Restrict to the box of page 9, count distinct switching classes in that box once each, and divide the number of distinct vectors by that count. There are $\Theta(n^3)$ classes, since the inverse map is injective and a class occurs at most 192 times. There are $O(n^2)$ levels and at most $n^{1+o(1)}$ points per level. Thus the ratio for the NCV alone is $n^{-1+o(1)}$. On adjoining $D$ the ratio tends to one, with an upper bound $n^{-1+o(1)}$ on the deficit. Indeed (12) bounds the loss by $n^{2+o(1)}$, and passage to classes cannot increase that loss.
+
+In the box on page 12 adjoining $D$ changes no level at all. There are again $\Theta(n^3)$ classes. The same two-square estimate, now with the zero right-hand side handled by the single pair $(0,0)$, gives at most $n^{1+o(1)}$ points on one sphere. There are $O(n^2)$ possible squared norms. Thus both ratios are $n^{-1+o(1)}$ there.
+
+\begin{cor}
+In one explicit sequence of four-row families the extra exchange coefficient takes a ratio tending to zero to a ratio tending to one. In another it leaves the ratio tending to zero.
+\end{cor}
+
+The sampling domains in this corollary are specified subsets of the switching classes. It gives no limit for the ambient $K_{4,n}$ or $K_n$. In particular an extremal fibre bound by itself does not compute the average surplus of classes over observed vectors. That surplus is the quantity needed in a question about their ratio.
+
+\smh{A further distinction.} If a measurement also records the maximum absolute row correlation, it separates the pair on page 12. It fails on the pair on page 1. No reconstruction of all switching classes is asserted.
+
+\pg{14. References and finite checks}{sources}
+
+\smh{Reproduction.} Run \file{python -B exchange_pairs.py} with Python 3.10 or later and assertions enabled. The output is \file{exchange_pairs.txt}. It enumerates 12,705 normalized multiplicity tables for $4\le n\le8$ and evaluates (5)--(8) on them. It also evaluates the four by four Gram determinant by its signed permutation expansion, checking (3) independently of (6). Only the minimality and uniqueness statement on page 8 relies on that finite enumeration.
+
+For the two displayed matrices the code independently traverses simple circles, counts disjoint negative rectangles by vertex masks, and applies the exchange operator to all injection amplitudes using rational arithmetic for the normalized moments. Further small tests include five and six rows. It checks the arithmetic construction in six boxes through $n=2048$, and the two explicit undistinguished examples for every multiple of four from 40 to 200. The growth estimates and limiting statements are proved analytically.
+
+The separate program \file{packing_spectrum.py} tests (1) on 28 signed graphs by the Newton identities, and (2) on five bipartite graphs. The proof in this note uses the Sachs expansion directly, including its standard extension to complex unit gains.
+
+\smh{Background.} The first reference gives the coefficient formula in the general gain setting. The two internal sources give the original single-circle coordinates and the sphere construction used here.
+\reference{https://research.tilburguniversity.edu/en/publications/spectral-characterizations-of-complex-unit-gain-graphs/}{P. Wissing, Spectral characterizations of complex unit gain graphs, Tilburg University, Chapter 1, Harary--Sachs formula.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/dde7567d61c56417ca589d2940b7686a9ff43421/research/fiber-rectangle/negative-cycles/atlas/reports/k4.tex}{Project atlas, first two sections on the eight normalized column types and their NCVs.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/dde7567d61c56417ca589d2940b7686a9ff43421/research/fiber-rectangle/negative-cycles/atlas/reports/circles.tex}{Project atlas, Sections 28.4CN--CO, Supplementary Theorem E.16.}
+
+\smh{Credit and scope.} Yuta Shibahara proposed the Kronecker-delta argument and the extraction of standard basis vectors for the dimension problem, and the search for a connection between arithmetic and perturbation theory. The present models and derivations were developed with AI assistance. See \file{../ORIGINS.md}. The earlier lower bound for the sphere family is reused explicitly. These notes have no external review or Lean verification, and priority has not been established.
+\end{document}

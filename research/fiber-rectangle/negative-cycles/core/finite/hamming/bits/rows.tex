@@ -1,0 +1,293 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\setmainfont{Noto Serif CJK JP}[Scale=.95]
+\setsansfont{Noto Sans CJK JP}[Scale=.94]
+\setmonofont{DejaVu Sans Mono}[Scale=.85]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .45pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Hurwitz 係数と反復括弧の二進相殺},pdfauthor={柴原勇太の研究に基づくAI共同研究ノート}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily 単一反復括弧の非消滅予想}
+\fancyhead[R]{\small\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太（corcondor）　／　AI 共同研究ノート　　2027年1月2日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}\linespread{1.28}\raggedbottom
+\newcommand{\pg}[2]{\clearpage\markboth{#1}{}\pdfbookmark[1]{#1}{pg\thepage}{\sffamily\bfseries\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\st}[1]{{\sffamily\bfseries #1}}
+\newcommand{\old}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/c6a10b2533f4e575843639129f10b94582a05744/research/fiber-rectangle/negative-cycles/core/finite/#1}{\underline{#2}}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tb}{\widetilde\beta}
+\newcommand{\dn}{\old{hamming/dyadic.md}{二進解析の既稿}}
+\begin{document}
+\pg{01　主結果}{Hurwitz 係数と反復括弧の二進相殺}
+{\small 問題設定・情報理論による着眼　柴原勇太　／　補遺・改訂版　検証と拡張　ChatGPT}
+
+$G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ の整数評価 $L_m$ を考える。目標は各 $m$ での非消滅である。ここでは奇数の深さで最初の桁に残る項と相殺の条件を分類する。全次数非消滅は未解決である。
+\[
+ v=\nu_2,\quad v(0)=+\infty,\quad s(n)=s_2(n),\quad
+ c_m=\frac{L_m}{4^{m-1}(m-1)!},\qquad h_m=\frac{mL_m}{8^{m-1}}.
+\]
+\sect{定理 1　奇数の全深さでの判定}
+奇数 $m\ge1$ を $M=m+1=AN$, $N=2^q$, $q\ge1$, $A=8t+r$, $r\in\{1,3,5,7\}$ と一意に書く。第3頁の二進整数 $R(m)$ を使い
+\[
+ u=m^2 A R(m)/4,\qquad b=[r\ge5],\qquad
+ B=\binom{u-1-t}{t}\bmod 2
+\]
+と置く。$u$ は奇数である。角括弧は条件が真のとき1、偽のとき0を表す。
+\[
+ \boxed{\quad v(h_m)\ge -s(t)+b.\quad}
+\]
+第2頁の双対和で付値 $-s(t)$ に達する項は $B=0$ なら空集合、$B=1$ なら下表の通り。下界で等号になる必要十分条件は右列である。
+\begin{center}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{cccc}
+\toprule
+$r$ & $B=1$ のときの添字 $k$ & $v(h_m)$ の下界 & 下界で等号となる条件 \\
+\midrule
+1 & $N-1$ & $-s(t)$ & $B=1$\\
+3 & $3N-1$ & $-s(t)$ & $B=1$\\
+5 & $N-1,\ 5N-1$ & $1-s(t)$ & $D_*=1$, $t$ が奇数\\
+7 & $3N-1,\ 7N-1$ & $1-s(t)$ & $D_*=1$, $t$ が偶数\\
+\bottomrule
+\end{tabular}
+\end{center}
+ここで $D_*=\binom{t-(u+1)/2}{\lfloor t/2\rfloor}\bmod2$。二進整数を上に持つ二項係数は連続延長で定める。偶奇の判定には、下の整数のビット長に等しい桁数だけ上の整数を下位から読めばよい。
+
+\sect{例　最小の二項を見分ける}
+$m=21$ なら $M=22=11\cdot2$, $r=3$, $t=1$。$k=5$ のみが付値 $-1$ を取る。$m=13$ なら $M=14=7\cdot2$, $r=7$, $t=0$。$k=5,13$ が付値0で並び、和の付値は1。$m=39$ では $k=7,39$ が付値0で並び、和の付値は10まで上がる。
+\par\smallskip\hrule\smallskip
+{\small 改訂版。第7頁の除外剰余を $-2$ に訂正し、第6頁の乗法恒等式を明確にした。主論文では $B=D_*$ を示し、この判定を偶数にも広げる。}
+\pg{02　分割べき基底}{双対和にはどの項が現れるか}
+$D=x\partial_x$ とし、$W=x+O(x^2)$ と $f$ を次で決める。
+\[
+ W=x+W^2W'-2xW(WW')',\qquad f=(W\partial_x)^3 W,\qquad K=W^3/x^2 .
+\]
+$P=D+2\partial_x(W^3\partial_xD)$ の左固有行を $\beta_{m,k}$ とし、末尾 $\beta_{m,m}=1$ とする。$P$ の対角は $1,\ldots,m$。第 $m$ 行の定義と評価は
+\[
+ (m-k)\beta_{m,k}=2k^2\sum_{\ell=k+1}^m(\ell+1)K_{\ell-k}\beta_{m,\ell},
+ \qquad c_m=\sum_{k=1}^m\beta_{m,k} f_k .
+\]
+添字は通常の冪級数の係数である。最後の式は反復作用 $\prod_{1\le j<m}(P-j)$ の $x^m$ 係数を $(m-1)!$ で割れば従う。
+
+\sect{全係数で使うのは奇数性}
+変数を $\xi=2x$ とし、$U(\xi)=2W(x)$, $F(\xi)=2f(x)$ と置く。$U,F$ の $\xi^{[n]}=\xi^n/n!$ 係数を $u_n,v_n$ と書く。$\xi$ に関する微分をプライムで表すと
+\[
+ U=\xi+(U^2/2)U'-\xi U(UU')',\qquad F=(U\partial_\xi)^3U.
+\]
+定数項が零なので $U^2/2$ は整数の分割べき級数で、各次数はそれより低い次数で決まる。$E=e^\xi$ と置くと法2で $E^2=1$。$U=1+E$ を試すと $U^2/2$ は法2で $1+E+\xi$ となる。実際、$n\ge1$ の係数は $2^{n-1}-1$ と合同である。右辺は
+\[
+ \xi+(1+E+\xi)E+\xi(1+E)E=1+E .
+\]
+ゆえに $U\equiv1+E$。さらに $UU'\equiv U$ より $F\equiv U$。特に $v_n$ は正の添字で全て奇数で、$v(f_n)=s(n)-1$。
+
+\sect{規格化}
+\[
+ \tb_{m,k}=\frac{m!}{k!\,2^{m-k}}\beta_{m,k},\qquad
+ h_m=\sum_{k=1}^m\tb_{m,k}v_k,\qquad
+ v(h_m)=v(c_m)+1-s(m).
+\]
+提示された法16の議論には二つの補正が要る。$U_0=\sin\xi+\cos\xi-1$ で右辺から左辺を引くと、第3分割べき係数は $15-(-1)=16$ である。また4で割る項では $9^j\equiv1+8j\pmod{64}$ を使う。二項展開で直ちに従う。本稿の証明には法16の閉形式を仮定しない。
+
+\sect{Hurwitz 基底での検算式}
+$g_j=[\xi^{[j]}]U^3$ とすれば、元の双対行から階乗を直接消して
+\[
+ (m-k)\tb_{m,k}=k\sum_{\ell=k+1}^m\binom{\ell+1}{k-1}g_{\ell+2-k}\tb_{m,\ell}
+\]
+を得る。
+\pg{03　双対行の展開}{双対行を一つの級数で読む}
+$p(X)=2X^2(X+1)$ とする。$Z(0)=1$, $DZ=p(m-D)(KZ)$ で形式級数 $Z$ を定める。第2頁の漸化式に代入すると、$i=k+1$, $M=m+1$ について
+\[
+ \beta_{m,k}=\frac{M}{i}[x^{M-i}]Z,\qquad
+ \boxed{\,v(\tb_{m,k}v_k)=s(i)-s(M)+v([x^{M-i}]Z)\,}.                 \tag{1}
+\]
+二つ目は $v(n!)=n-s(n)$ による。これで、提示された補助量が
+\[
+ \Phi(k)=v(\tb_{m,k})-s(k+1)=v([x^{m-k}]Z)-s(m+1)
+\]
+と書ける。全ての正整数 $m$ で成り立ち、$k$ ごとの帰納を一列の係数抽出に変える。
+
+\sect{既稿の対数微分と留数}
+\dn{} の第2、3節を使う。$x=z(1-z)$, $Y=1-z$, $z(0)=0$ とし、$w=W/z$ と置く。$a=p(m)$, $\phi(d)=-2(3m^2+2m-(3m+1)d+d^2)$ に対して
+\[
+ G=1+\phi(D+aV)V,\quad V=KG,\quad
+ H=-(1-2z)w^3GY^{-2},\quad R(m)=[Y^0]H .
+\]
+ここで $G$ は双対行を計算する補助級数である。$H\,d\log Y=V\,d\log x$ なので、$H_j=[Y^j]H$ とすれば
+\[
+ I=\sum_{j\ne0}H_j(Y^j-1)/j,\qquad
+ Z=T_0Y^\lambda,\quad T_0=G\exp(aI),\quad \lambda=aR(m).
+\]
+実際 $p(m-D)=a+D\phi(D)$ を使うと $Z$ の定義式が戻る。法 $2^{l+1}$ で $H$ の指数は $[-2l-2,5l-2]$ に入る。従って $2I$ は整で、$4\mid a$ より $Z$ も二進整である。以後 $Y=Y(x)$ として係数を取る。
+
+\sect{必要な低い桁}
+全 $m$ で $R(m)\equiv20\pmod{32}$。奇数 $m$ で $\lambda=8Nu$ となる。直接代入で得る $T_0$ の法8の表を示す。有限計算の再現法は第6頁および同梱の検算に記した。
+\[
+\begin{array}{c|l}
+m\bmod 8&T_0\bmod8\\ \hline
+1&5+4Y^2+4Y^{-2}+4Y^{-4}\\
+3&3+4Y^2+4Y^{-1}+6Y^{-2}\\
+5&5+4Y^2\\
+7&3+4Y^2+4Y^{-1}+2Y^{-2}+4Y^{-4}
+\end{array}
+\]
+法4では $q=1$ で $T_0\equiv1$、$q\ge2$ で $T_0\equiv1+2\sum_{j\ge2}x^{2^j-2}$。これは $Y^{-1}=z/x$ と $z\equiv\sum_{j\ge0}x^{2^j}\pmod2$ から従う。
+\pg{04　候補の分類}{最初の桁で並ぶ添字の決定}
+(1) で $s(M)=s(t)+s(r)$。したがって $n=M-i$ として $s(i)+v(Z_n)\le s(r)$ を満たす $2\le i\le M$ を全て求めればよい。$Z_n=[x^n]Z$ と書く。
+
+\sect{付値0と1の係数}
+法2では $Z\equiv Y(x^{8N})^u$。従って $Z_n$ が奇数なら $i\equiv rN\bmod8N$。$s(i)\le s(r)$ を満たすのは $i=rN$ だけである。そこでの偶奇は
+\[
+ [x^t]Y^u\equiv\binom{u-1-t}{t}=B\pmod 2 .
+\]
+実際、Lagrange 反転より $n>0$ で $[x^n]Y^w=(-1)^n(w/n)\binom{w-1-n}{n-1}$。$t$ が奇数なら上段 $u-1-t$ が奇数なので下段 $t-1$ を $t$ に変えてよい。正の偶数なら同値な式 $(-1)^tu\binom{u-t}{t}/(u-t)$ を使い、奇数の上段を1減らす。$t=0$ は明らか。
+
+法4では $Y^\lambda\equiv Y(x^{4N})^{2u}$。法2の一致を二乗すればよい。$s(i)\le s(r)-1$ とすると $4N\mid n$ の場合は $r=5,7$ で $i=(r-4)N$ のみ。そこで
+\[
+ \tfrac12[x^{2t+1}]Y^{2u}\equiv\binom{2u-2-2t}{2t}\equiv B\pmod2 .
+\]
+$T_0$ からの追加候補は $q\ge2$ で $i+2^j\equiv rN+2\bmod8N$ ($j\ge2$)。右辺の桁和 $s(r)+1$ は左辺の上限 $s(r)$ を超える。
+
+\sect{残る $r=7$, $i=2^j$ では $8\mid Z_n$}
+$j\ge1$。法8では $Y^\lambda\equiv Y(x^{2N})^{4u}$ なので寄与には $j=q$ が必要。このとき指数 $4t+3$ の係数は上の反転式で8の倍数となる。上段 $4u-4-4t$ の下位2桁は零で、下段 $4t+2$ の第2桁は1である。法4での二因子の交差項も $q\ge2$ で $2^j+2^l\equiv3N+2$ または $7N+2\bmod8N$ を要して不可能である。
+
+最後に $T_0$ の正次数 $d\equiv7N-2^j\bmod8N$ を調べる。$d$ は正の偶数で、二冪ではない。$4Y^2,4Y^{-1}$ は寄与せず、$q=1$ ではこれで終わる。$q\ge2$ で $[x^d]Y^{-2}$ は Catalan 数 $C_{d+1}$ で付値 $s(d+2)-1$。$j=1$ なら $s(d+2)\ge3$、$j\ge2$ なら $4\mid d$ で $s(d)\ge2$。残る $4Y^{-4}$ は $q\ge3$ のときだけ現れ、$d+4$ が二冪でなければ消える。しかし $7N+4$ は下位 $q+3$ 桁に1を四つ持つ。以上で候補が尽きる。
+
+\begin{center}
+\begin{tikzpicture}[x=1.08cm,y=.65cm,font=\small]
+\foreach \b/\it in {0/0,1/1,2/2,3/3,4/4,5/5,6/6,7/7}{
+\node at (\b,1.2) {$\it$};
+\draw[thin,gray!70] (\b,.83)--(\b,-1.37);}
+\node[anchor=east] at (-.62,1.2) {$i/N$};
+\node[anchor=east] at (-.62,0) {$r=3$};
+\node[anchor=east] at (-.62,-1) {$r=7$};
+\draw (-.26,0)--(7.26,0) (-.26,-1)--(7.26,-1);
+\fill (3,0) circle (3pt) (7,-1) circle (3pt);
+\draw[fill=white,thick] (3,-1) circle (3pt);
+\node[anchor=west] at (7.7,0) {一項が残る};
+\node[anchor=west] at (7.7,-1) {二項が相殺};
+\end{tikzpicture}
+
+{\small $B=1$ の例。黒丸は $v(Z_n)=0$、白丸は $v(Z_n)=1$。添字は $k=i-1$。}
+\end{center}
+\pg{05　相殺後の一桁}{二進の引き算で次の桁を決める}
+前頁までで $r=1,3$ の主張は従う。$r=5,7$ で $B=1$ なら最低の二項が打ち消し合う。$B=0$ でも下界 $1-s(t)$ は同じである。その桁が残るかどうかを決める。
+
+\sect{補題　低い桁で十分な二項係数近似}
+\[
+ T=2M-3-8Nu,\quad l=M-2,\quad e=q-2+s(r)+b,\qquad C_0=\binom{T}{l}.
+\]
+全ての奇数 $m$ で
+\[
+ \boxed{\quad c_m\equiv C_0\pmod {2^{e+1}}.\quad}                       \tag{2}
+\]
+この精度までの証明を次頁に示す。$s(m)=q+s(t)+s(r)-1$ だから、$v(h_m)=-s(t)+b$ は $v(C_0)=e$ と同値となる。
+
+\sect{下位 $q+4$ 桁から出る借り}
+$T$ から $l$ を二進で引く。$j$ 桁目までで出る借りは $[T\bmod2^j<l\bmod2^j]$。Kummer の公式は上段を任意に高い精度で近似する正整数を通して二進整数にも使える。$T\equiv(2r-8)N-3\bmod16N$ である。$1\le j\le q$ では $j=1$ に借りがなく、$j=2,\ldots,q$ に各一回。続く4桁は次の通りで、$t$ の偶奇に依存しない。
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{c|cccc|cc}
+\toprule
+$r$ & $q+1$ & $q+2$ & $q+3$ & $q+4$ & 合計 $e$ & 最後の借り $b$\\
+\midrule
+1 &0&0&0&0&$q-1$&0\\
+3 &0&1&0&0&$q$&0\\
+5 &0&0&1&1&$q+1$&1\\
+7 &0&1&1&1&$q+2$&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+残りの上段と下段はそれぞれ $H_*=t-(u+1)/2+b$ と $\lfloor t/2\rfloor$。$b=1$ なら追加の借りを避けるために $H_*$ が奇数でなければならない。そのとき最下位で借りを吸収でき、さらに上で借りがない条件は $D_*=1$ となる。$u\equiv5r\pmod8$ だから $H_*$ の奇数性は $r=5$ なら $t$ が奇数、$r=7$ なら $t$ が偶数と同値。これで第1頁の右列が従う。
+
+\sect{計算例　$m=13$}
+$N=2$, $A=7$, $u\equiv3\bmod8$。$T=25-16u\equiv41\bmod64$, $l=12$ である。下位5桁では $01001$ から $01100$ を引くので、右から第3、4、5桁で借りが出る。第6桁は上段が1、下段が0なので直前の借りを吸収する。従って $v(c_{13})=3$ であり、$s(13)=3$ より $v(h_{13})=1$。
+\pg{06　近似の証明}{誤差が判定桁に届かない理由}
+$C+2\partial_x(W^3\partial_x C)=f$ を解き、$\mathcal A(z)=(1-2z)C(x)/z=\sum a_jz^j$ とする。\dn{} の第2～4節の係数恒等式は $q$ の大小によらず使える。
+\[
+ E=\sum E_jY^j=\mathcal A(z)\big((1-2mM V)\exp(aI)-1\big).
+\]
+\[
+ c_m-C_0=\sum_{j=1}^l a_j\binom{T-j}{l-j}+\sum_j E_j\binom{T-j}{l}.
+\]
+\old{sixth/unit.md}{静的係数評価}より $v(a_j)\ge\max(j/5,1+\lfloor\log_2j\rfloor)$ ($j\ge1$)。
+\sect{必要な Laurent 係数}
+$E/N$ は整であり $e\le q+2$ なので法8まででよい。第3頁の指数範囲から $2I$ の法8に残る非定数項は $v(H_j)\le v(j)+1$、従って $-2v(j)-4\le j\le5v(j)+3$、特に $|j|<32$。$H$ を法64で計算すれば
+\[
+ 2I\equiv2Y^{-8}+4Y^{-6}+Y^{-4}+\eta Y^{-2}-(7+\eta)\pmod8,
+ \quad\eta=\begin{cases}7&m\equiv1\bmod4,\\3&m\equiv3\bmod4.\end{cases}
+\]
+$D_0=m^2 A(2I)$ とすれば $aI=ND_0$。法 $8N$ で $q\ge2$ なら指数関数は二次まででよい。$q=1$ は $Q=Y^{-2}-1$, $P_0=2D_0-\log(1+2Q)$ と置く。$4\mid P_0$ なので $(1+2Q)(1+P_0+P_0^2/2)$ を使う。対数は四次までで足りる。
+
+\sect{二つの和を評価する}
+$q\ge5$ で $j\ge2N-2$ の静的項は $j/5>q+2$。比は分母の消えない乗法恒等式として使い、$C_0=0$ も許す。残りの乗数の付値は $\sum_{i=1}^j v((m-i)/(2m-\lambda-i))\ge1-v(j+2)$。実際 $i+2<2N$ より分母の付値は $v(i+2)$、分子は $v(i+1)$ 以上。従って $a_j$ を掛けると付値が上がる。
+
+$q\ge4$ では $E/N\bmod8$ は $q=4$ と同じで、指数は $-8,-6,-4,-2,-1,0,1$ に限る。$q\ge5$ なら既稿第4節の積を使うと、乗数の付値は $j=-1,-2$ で $1-q$、他は非負。よって両和とも全項の付値が $e$ を超える。
+
+$q=1,\ldots,4$ では $a_j\bmod128$, $E_j/N\bmod8$ を用いる。各 $r$ と $t\bmod2$ について各項の係数の付値と下位 $q+4$ 桁の借りの個数の和が $e$ を超えることを検査した。全32通りの有限恒等式は \texttt{low\_borrows.py} に収録した。これで (2) が従う。
+
+\st{検算の仕方。} 各組で $T$ を $(2r-8)N-3$、$l$ を $(r+8(t\bmod2))N-2$ に置き換える。第1和の各 $j$ では $T-j,l-j$、第2和では $T-j,l$ について前頁の指示関数を足す。$l-j$ が負で元の項が存在しない場合にも、剰余について同じ下界を検査できる。係数計算では $w$ と $G$ の方程式へ再代入して法128での一致も確認した。
+\pg{07　全指数の適用例}{単独で残る系列と相殺の深い系列}
+\sect{奇数の深さ}
+定理1に $t=0,1,2$ を代入する。$t=1$ で $B=1$。$A=17$ では $u\equiv5\bmod8$、従って $t=2$ でも $B=1$。$A=7$ では $D_*=1$ かつ $t=0$。このほか $A=5,15$ の正確な値も次の方法で求まる。表の値を $3(m-1)$ に加えたものが $v(L_m)$ である。
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{c|cccccc}
+\toprule
+$m=A2^q-1$ & $q=1$ & $q=2$ & $q=3$ & $q=4$ & $q=5$ & $q\ge6$\\
+\midrule
+$A=1,3$ & 0&0&0&0&0&0\\
+$A=5$ & 2&3&10&4&4&4\\
+$A=7$ & 1&1&1&1&1&1\\
+$A=9,11,17$ & $-1$&$-1$&$-1$&$-1$&$-1$&$-1$\\
+$A=15$ &2&2&4&3&3&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+$A=5,15$ の $q\le7$ は第2頁の漸化式で計算した。$q\ge8$ は \dn{} の第4、5節を使う。$P_*(X)=2(X-1)^2R(X-1)$ とすると $P_*(M)\equiv P_*(0)\equiv72936\bmod256$。二項係数 $C_0$ の付値から $s(m)-1$ を引くと
+\[
+ \sum_{A\le d<2A}\left(v\big(d-AP_*(M)\big)-v(d)\right)
+\]
+になる。$8\mid d$ の項だけ調べればよい。$A=5$ は $d=8$ で $7-3=4$。$A=15$ は $d=16,24$ で $(3-4)+(7-3)=3$。いずれも $v(C_0)\le q+5<q-2+2^{q-1}/10$ より既稿の判定が適用できる。
+
+\sect{偶数の深さで $m=34$ を含む無限族}
+$b'\ge1$, $m=2^{b'}+2^{2b'+3}$ とする。任意の $k$ に対し第3頁の $\beta_{m,k}$ は二進整で、$\beta_{m,k}\equiv[x^{m-k}]Y^\lambda\bmod2$。これは既稿第2節の初期値を $x^k$ に替えると、$C\equiv x^k$、指数因子以外が法2で消去できるためである。
+$v(\lambda)=2b'+3$ より奇数係数には $2^{2b'+3}\mid m-k$ が必要。$s(k)=1$ でこれを満たすのは $k=2^{b'}$ のみで、該当係数は $-\lambda/2^{2b'+3}\bmod2=1$。よって $c_m$ は奇数、$v(h_m)=-1$、$v(L_m)=3(m-1)-b'-1$。
+
+\sect{一般の $A=2^c-1$ に対する一つの判定}
+$c\ge3$, $q\ge7$ とする。$a_*=AP_*(M)$, $d_*=2^c+(a_*\bmod2^c)$ と置く。上の和で $2^c$ までの各法では $d$ と $d-a_*$ の倍数の個数が同じである。区間を右に一つ延ばすと長さ $2^c$、除いた右端の剰余は $-2$。法2では $a_*$ は偶数で、法4以上では $8\mid a_*$ より除いた点はどちらの倍数の計数にも影響しない。より高い桁に寄与し得るのは $d=2^c,d_*$ だけ。従って $v(d_*-a_*)<2^{q-1}/10$ なら $v(h_m)=v(d_*-a_*)-c$。条件外は未判定である。
+\pg{08　モチーフ Lie 代数}{一次元性が成立する範囲}
+$\mathfrak d_{m,w}$ を深さ $m$、重み $w$ の深さ次数付きモチーフ Lie 代数とする。深さ1の元が生成する部分代数で $w=3m+2$ なら、重みは3が $m-1$ 個、5が1個である。同じ文字だけの部分括弧は長さ2以上で零なので、この成分は $G_m$ が張る。
+
+\sect{一般の反復括弧の非消滅}
+\old{fifth/fixed.py}{第5稿の挿入規約}を使う。$S(P)=P(z,1,0,\ldots,0)$ とする。深さ2以上で $P(z,0,\ldots,0)=0$ のとき、挿入式に代入すると
+\[
+ S(\{\sigma_a,P\})=(1-z^{a-1})S(P).
+\]
+実際、左からの挿入は第2位置のみが残り、逆の挿入は第1位置の $z^{a-1}S(P)$ が残る。端点積は消える。新しい元も $P(z,0,\ldots,0)=0$ の性質を保つ。
+異なる奇数 $a,b'\ge3$に対し $p=a-1$, $h=b'-1$ とすると
+\[
+ S(\{\sigma_a,\sigma_{b'}\})
+ =((z-1)^p-1)z^h-((z-1)^h-1)z^p+(z-1)^h-(z-1)^p .
+\]
+最高次 $z^{p+h-1}$ の係数は $h-p$。従って反復括弧そのものは全深さで非零である。これにより冒頭の成分の次元はちょうど1となる。
+
+\sect{全空間では $m\ge5$ の全てで次元が2以上}
+Brown の \href{https://arxiv.org/pdf/1301.3053\#page=24}{\underline{Example 8.4}} は重み12・深さ4の例外元 $E$ がモチーフ的であることを示す。\par\old{fourth/seeds.py}{第4稿の規格化}で $S(E)=-z(z^2-1)^3$。また $S(G_2)=z(z-2)(z^2-1)(2z-1)$ なので
+\[
+ K_5=G_5-2\{E,\sigma_5\},\qquad S(K_5)=5z^2(z^2-1)^4 .
+\]
+$S(G_5)$ は次数11、$S(K_5)$ は次数10。両者を $\sigma_3$ とさらに $m-5$ 回括弧に入れると、同じ非零多項式 $(1-z^2)^{m-5}$ が掛かる。よって独立性が全 $m\ge5$ で保存される。
+
+\old{fifth/fifth.tex}{第5稿}で $L_F=[x^{m-1}]P_F(0,A_1,\ldots,A_m)$、$A_i+xA_i(m+1-A_i)=i$, $A_i(0)=i$ と明示されている。実際 $10871G_5-1284\{E,\sigma_5\}$ は非零で $L$ による値が零である。特殊化 $S$ と格子評価 $L$ には別々の証明が必要である。
+
+\sect{出典と検算}
+{\small F. Brown, \textsf{Depth-graded motivic multiple zeta values}, arXiv:1301.3053, Example 8.4。本文中の下線部はプロジェクトの固定版または原論文にリンクしている。二進解析と格子評価は既稿の定義に従う。本稿の証明は整数評価についてのもので、実数としての多重ゼータ値の線形独立性を仮定しない。
+
+添付資料では \texttt{low\_borrows.py} が第6頁の有限証明、\texttt{check.py} が第3頁の係数と第7頁の初期値の検算を行う。プログラムによる全証明の形式化は行っていない。}
+\end{document}

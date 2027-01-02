@@ -1,0 +1,12 @@
+spectrum m 5 remaining -1/32 -1/48 1/96 1/24 1/16
+spectrum m 6 remaining -1/32 -1/80 -1/80 -1/160 -1/320 0 1/240 1/80 1/40
+11 extra 1/8064 R_D 571/32256 R_V 1/1568
+13 extra 1667/725760 R_D 1727771/8870400 R_V 2423/45360
+partition products through m=20 and rational coefficients through n=201 OK
+four-point tests 40000
+order 5 cases 64 OK
+order 7 cases 64 OK
+order 9 cases 32 OK
+order 11 cases 16 OK
+order 13 cases 12 OK
+all checks passed

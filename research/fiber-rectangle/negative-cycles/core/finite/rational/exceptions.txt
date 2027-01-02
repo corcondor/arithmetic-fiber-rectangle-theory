@@ -1,0 +1,83 @@
+Newton branch at 79 verified
+Newton digit 1 165 166
+Newton digit 2 489 490
+Newton digit 3 979 980
+case kernel
+variation 955 796
+lift 1260 1102
+lift 2600 2362
+lift 5040 4724
+input 12255 11939
+variation digit 1988 1750
+case seed
+variation 552 472
+lift 171 170
+lift 499 498
+lift 997 996
+input 4950 4949
+variation digit 1260 1102
+degree 11939 radical 10 power 60
+layer 2 10 14 [0, 737, 3707, 1594, 6011]
+degree 4949 radical 9 power 60
+layer 2 9 14 [0, 2450, 5430, 3180, 488]
+degree 11939 radical 10 power 90
+layer 3 10 34 [0, 175485, 172214, 482151, 318061]
+degree 4949 radical 9 power 90
+layer 3 9 34 [0, 158475, 17912, 28144, 31693]
+degree 11939 radical 10 power 120
+layer 4 10 66 [0, 13980577, 33205827, 17245477, 9192763]
+degree 4949 radical 9 power 120
+layer 4 9 66 [0, 37136400, 8892614, 35526952, 10385512]
+degree 5825 radical 10 power 42
+layer 5 10 14 [0, 5097, 4689, 5843, 5432]
+degree 4853 radical 10 power 42
+layer 5 10 14 [0, 1342, 702, 5865, 2082]
+  0 kernel preperiod 2 period 2 first coefficients [1, 27, 26, 29]
+  0 seed preperiod 1 period 2 first coefficients [40, 2, 1]
+weighted last degrees 472 473
+triple 49 42 48 [439646, 5823, 184627, 464603, 39863] [54, 74, 35, 40, 67] [2, 72, 5, 1, 38]
+triple 61 52 65 [306410, 360175, 138264, 345460, 220489] [15, 70, 45, 9, 63] [13, 32, 20, 38, 71]
+triple 26 73 64 [108230, 36972, 171351, 327692, 370273] [62, 70, 27, 76, 73] [68, 53, 10, 42, 20]
+triple 78 5 20 [282583, 72127, 49217, 54510, 138171] [65, 29, 51, 39, 19] [55, 38, 6, 54, 64]
+triple 78 48 76 [211957, 234946, 466732, 12719, 105939] [52, 20, 75, 7, 69] [15, 63, 65, 75, 1]
+triple 78 62 39 [300595, 455119, 377067, 240476, 418700] [41, 39, 43, 13, 71] [38, 55, 45, 50, 70]
+triple 1 0 0 [158475, 309511, 89934, 345808, 433634] [78, 42, 54, 69, 40] [0, 47, 61, 10, 45]
+triple 7 0 0 [9347, 365448, 362395, 482063, 4384] [66, 22, 70, 70, 16] [47, 34, 48, 4, 61]
+triple 3 1 0 [75021, 336950, 357799, 382171, 40048] [33, 68, 74, 36, 78] [1, 51, 28, 13, 67]
+triple 4 14 16 [290317, 197819, 356758, 56329, 61822] [49, 15, 77, 71, 17] [35, 54, 66, 30, 16]
+triple 3 41 15 [480016, 289774, 77479, 419257, 478705] [49, 69, 5, 10, 33] [64, 26, 3, 58, 41]
+third (49, 42, 48) [(143543, 1), (374460, 456095), (24964, 154916)]
+normalized and denominator [(143543, 1), (374460, 456095), (24964, 154916)]
+quadratic 23 44 72 roots [10, 64]
+third (61, 52, 65) [(430629, 1), (62410, 2655), (224676, 277494)]
+normalized and denominator [(430629, 1), (62410, 2655), (224676, 277494)]
+quadratic 69 17 3 roots []
+third (26, 73, 64) [(0, 1)]
+third (78, 5, 20) [(199712, 1)]
+third (78, 48, 76) [(137302, 1)]
+third (78, 62, 39) [(280845, 1)]
+third (1, 0, 0) [(152234, 1)]
+third (7, 0, 0) [(84239, 1)]
+third (3, 1, 0) [(213271, 1)]
+third (4, 14, 16) [(404322, 1)]
+third (3, 41, 15) [(215828, 1)]
+fourth [0, 31591573, 12572212, 5421547, 24653379, 32084363] [27225375, 6939518, 25809379, 29416993, 31924769, 33280093]
+  0 kernel preperiod 2 period 2 first coefficients [1, 27, 26, 29]
+  0 seed preperiod 1 period 2 first coefficients [40, 2, 1]
+weighted last degrees 480 479
+degree 499 radical 15 power 3
+normalized and denominator [(24651950, 1), (23665872, 12099193), (15777248, 1807292)]
+quadratic 50 5 72 roots []
+fourth [0] [26043795]
+  0 kernel preperiod 2 period 2 first coefficients [1, 27, 26, 29]
+  0 seed preperiod 1 period 2 first coefficients [40, 2, 1]
+weighted last degrees 480 479
+degree 499 radical 15 power 3
+fourth direct comparison 162266 2995782
+fourth [0] [8265865]
+  0 kernel preperiod 2 period 2 first coefficients [1, 27, 26, 29]
+  0 seed preperiod 1 period 2 first coefficients [40, 2, 1]
+weighted last degrees 480 479
+degree 499 radical 15 power 3
+fourth direct comparison 655305 20959980
+p-adic zeros at heights up to two 5656

@@ -1,0 +1,6 @@
+b=1, low-borrow cases=16
+b=2, low-borrow cases=32
+b=3, low-borrow cases=64
+b=4, low-borrow cases=128
+b=5, low-borrow cases=256
+All even Laurent identities and inequalities passed.

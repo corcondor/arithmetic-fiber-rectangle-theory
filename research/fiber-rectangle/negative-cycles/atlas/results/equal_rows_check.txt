@@ -1,0 +1,3 @@
+192 operations on 8 types, through n= 40 cases 321 inputs 204372
+Distribution identities 35
+PASS

@@ -1,0 +1,457 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{%
+ \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf,Scale=.95]
+ \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf,Scale=.96]
+}{%
+ \setmainfont{Noto Serif CJK JP}[Scale=.95]
+ \setsansfont{Noto Sans CJK JP}[Scale=.96]
+}
+\setmonofont{Latin Modern Mono}[Scale=.95]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .35pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={反復括弧の二進付値をどこまで予測できるか},pdfauthor={柴原勇太とAIの共同研究},pdfsubject={A conditional local limit and information in the low bits}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 単一反復括弧　／　予測と情報量}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太と AI の共同研究　　2027 年 1 月 1 日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.44pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.35}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\LARGE #1\hspace{.65em}#3}\par\vspace{3pt}\nopagebreak}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\boldj}[1]{{\sffamily\bfseries #1}}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .5pt\vspace{5pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\cut}{\mathcal D}
+\newcommand{\lam}{\Lambda}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\sg}{\sigma}
+\newcommand{\0}{\boldsymbol0}
+\newcommand{\bt}[1]{\text{\sffamily #1}}
+\newcommand{\capj}[2]{\par\vspace{1pt}{\small\boldj{図 #1}\quad #2}\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\linkto}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\lbl}[1]{\hfill{\footnotesize\sffamily #1}}
+\newcommand{\src}[1]{\par\vfill\hrule height .3pt\vspace{4pt}\noindent{\footnotesize\raggedright #1\par}}
+\tikzset{every node/.style={font=\small},arr/.style={-{Stealth[length=2.4mm]},line width=.67pt},box/.style={draw,line width=.6pt,inner sep=5pt,align=center},heavy/.style={line width=1.05pt}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fil}{\mathop{\rm Fil}}
+\newcommand{\row}[2]{\boldj{#1}\quad #2\par}
+\newcommand{\bkt}[2]{[#1,#2]_0}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\vnu}{\nu_2}
+\newcommand{\kk}{\mathbb F_2}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\oo}{\mathrm o}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\dG}{\nu_{\rm G}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\sref}[2]{\linkto{carrylaw/#1}{#2}}
+\newcommand{\nd}[1]{[\,#1\,]}
+\newcommand{\uK}{U_k}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\ey}{\mathrm e}
+\newcommand{\sgtwo}{s_2}
+\begin{document}
+\markboth{問題と答え}{}\pdfbookmark[1]{問題と答え}{title}
+{\sffamily\bfseries\fontsize{21}{30}\selectfont 反復括弧の二進付値をどこまで予測できるか\par}
+\vspace{4pt}{\sffamily\large 下位桁の情報量と、整数加算後の局所極限定理\par}
+\vspace{7pt}{\sffamily 原案・着想　柴原勇太（corcondor）\hfill 柴原勇太と AI の共同研究}
+\topr
+整数 $L_m$ は、符号グラフの量子トンネル分裂で、多重ゼータ値の深さ $m$ を一つの反復括弧で検出する問題から生じた。$m$ の一部の桁しか知らないとき、$L_m$ を割り切る 2 の個数について何が分かるだろうか。
+
+$1\le m\le X$ を一様に選び、$L=\lceil\log_2 X\rceil$ とする。$\nu_2(L_m)$ には $3(m-1)$ という大きな傾向がある。予測するのは次の整数である。
+\[
+                  \boxed{D=\nu_2(L_m)-3(m-1)}
+\]
+\begin{center}
+\begin{tikzpicture}[x=.68cm,y=.68cm]
+\foreach \i in {0,...,15}{
+ \ifnum\i<8
+ \draw[densely dashed] (\i,0) rectangle +(1,1);
+ \node at (\i+.5,.5){$?$};
+ \else
+ \draw[fill=black!9] (\i,0) rectangle +(1,1);
+ \fi}
+\foreach \v [count=\i from 8] in {1,0,1,1,0,0,0,1}
+  \node at (\i+.5,.5){$\v$};
+\draw[heavy] (0,-.15)--(7.94,-.15) (8.06,-.15)--(16,-.15);
+\node at (4,-.68){未知の上位 $j$ 桁};
+\node at (12,-.68){観測した下位 $k$ 桁};
+\end{tikzpicture}
+\end{center}
+\sect{答え}
+上位の未知桁数 $j=L-k$ が無限に増えるとき、下位 $k$ 桁から $D$ を一度で当てる最良の成功確率は $1/\sqrt{\pi j}$ に漸近する。下位桁から計算する簡単な引き算が、この精度を達成する。
+
+下位の半分を知って得られる情報は極限で \boldj{0.5 ビット}。さらに、二項係数による予測と実際の付値の差 $E$ を教えても、増える情報は 0 ビットに近づく。
+
+\topr
+零点は特別な記号として扱う。全次数での非消滅は未解決である。結論は個々の添字に対する保証とは異なり、固定した等差数列から選んでも成立する。
+\src{2027 年 1 月 1 日。未査読の証明案。Lean 未形式化。詳しい証明と検算は \sref{README.md}{研究記録} に収録した。}
+
+\pg{1}{予測問題}{予測の対象を決める}
+反復括弧は $G_m=\ad_{\sigma_3}^{m-1}\sigma_5$。規格化は以前と同じで、最初の値は $L_1=1,\ L_2=-36,\ L_3=1728$ となる。$r=m-1$ と置く。
+\[
+ c_m=\frac{L_m}{4^r r!},\qquad
+ C=\nu_2(c_m),\qquad R=s_2(r).
+\]
+$s_2$ は二進表示に含まれる 1 の数である。$\nu_2(r!)=r-s_2(r)$ から $D=C-R$ となる。特に $D<0$ でも、整数 $L_m$ の付値が負になるわけではない。例えば $m=3$ なら $1728=2^6\cdot27$ で、$D=6-3\cdot2=0$。この例で消えるのは基準からのずれである。
+
+\sect{何を知ってよいか}
+$[a]_k$ は $a$ を $2^k$ で割った最小非負剰余とする。二進整数にも同じ記法を使う。$[a]_0=0$。既知の入力は $U_k=[m]_k$ とする。前稿で定義した動く留数 $\Lambda$ から
+\[
+ s=m-\Lambda(m),\quad S=m-\Lambda(m)/2,\quad
+ B_m=\binom{r+s}r,\quad E=C-\nu_2(B_m)
+\]
+を作る。$E$ は二項係数による予測の誤差であり、$D$ とは区別する。
+
+\sect{使う予測式}
+\[
+       \boxed{P_k=s_2([s]_k)-s_2([s+r]_k)}
+\]
+$\Lambda$ は整数係数をもつ制限べき級数なので、右辺は下位 $k$ 桁だけで定まる。例えば $m=1$ では $r=0$ なので常に $P_k=0$ である。$m$ が $2^k$ の倍数なら $[s]_k=0,\ [r]_k=2^k-1$ より $P_k=-k$ となる。
+
+\sect{確率空間}
+任意の固定した $d\ge1$ と剰余類 $u$ を選び、$1\le m\le X,\ m\equiv u\pmod d$ から一様に選ぶ。$X=2^L$ では全ゼロの語で $m=2^L$ を表す。$L_m=0$ なら $D$ は別記号とし、$E$ は両方の付値が有限のときだけ通常の整数として定義する。
+\src{\linkto{binaryresidue/README.md}{前稿の規格化と極の定理}。前稿の正規化された係数 $S_m$ を本稿では $c_m$ と書く。}
+
+\pg{2}{全体の分布}{三つの揺らぎを同時に測る}
+$r$ と $s$ の同じ位置に 1 が立つ個数を $G=s_2(r\mathbin{\&}s)$ とする。$s$ が二進整数でも $r$ の桁数は有限なので $G$ は有限である。
+\[
+ \boxed{\frac1{\sqrt L}\begin{pmatrix}C-L/2\\G-L/4\\R-L/2\end{pmatrix}
+ \ \Longrightarrow\
+ \mathcal N\left(0,\frac1{16}
+ \begin{pmatrix}12&4&4\\4&3&2\\4&2&4\end{pmatrix}\right)}
+\]
+これは弱収束である。定義されない値の確率は 0 に近づくから、ここでは任意の有限値で補ってよい。この結論に実際の $C$ の全モーメントの収束は仮定しない。
+
+\sect{二つの読み方}
+\row{整数自体の付値}{$D/\sqrt{L/2}$ は標準正規分布に近づく。実際、上の共分散行列で $C-R$ の分散係数は $(12+4-8)/16=1/2$。}
+\row{何桁目で 1 が出るか}{前稿の桁検査では $2^G$ を取り除く。残りの最下位に並ぶ 0 の個数は $C-G$。中心は $L/4$、分散係数は $(12+3-8)/16=7/16$ である。}
+\[
+            \frac{C-G-L/4}{\sqrt{7L/16}}\Longrightarrow\mathcal N(0,1).
+\]
+
+\sect{一点の頻度は別に示す必要がある}
+正規分布の極限だけから $D=0$ の確率が 0 に近づくことは分かる。しかし偶数にだけ質量を置いた分布でも、縮尺を変えれば同じ正規極限をもつ。個々の整数にある確率を求めるには、高い周波数でのフーリエ係数を抑える必要がある。
+
+本稿では、最初に中央付近の分布を求め、次いで高い周波数の評価を追加する。最後に添字の一部を知った場合に戻る。
+\src{\sref{gaussian.md}{同時中心極限定理と付値差からの漸近独立性}。記号 $G$ は括弧 $G_m$ と区別する。}
+
+\pg{3}{入力の制御}{動く極を有限個まで減らす}
+前稿から必要な解析的事実を明示する。$\Lambda=8f$ で、制限級数 $f$ は係数ごとに $x^3+x^2\bmod2$ である。$s=m-8f(m)$ と $S=m-4f(m)$ は二進距離を保ち、各剰余環を置換する。
+
+$D_0=2^{L-1}$ で極に当たらない場合、前稿の固定留数表示は
+\[
+     \frac{c_m}{B_m}=U_{D_0}(m)+
+        \sum_{a=1}^{D_0}\frac{\rho_a}{S-a},
+   \qquad q_a=\nu_2(\rho_a)\ge\max(5,7a/8+1/2).
+\]
+右辺の $U_{D_0}(m)$ は単数関数であり、下位語の記号 $U_k$ とは別である。分母が消える箇所では前稿の多項式による扱いに従う。
+
+\sect{二つの誤差に分ける}
+$r+s$ の初めの $L$ 桁から出る繰上がりの個数を $C^*$ とし、その後の個数を $U$ とする。二進二項係数に対する繰上がりの公式から $C=C^*+U+E$。
+
+$u_1=4,\ u_{i+1}=\lfloor2^{u_i/2}\rfloor+1$ とし、$W_t=(t-4)\#\{i:u_i<t\}$ と置く。$4\le t\le L$、$K\ge1$ に対して
+\[
+                  n=4(W_t+L+K+2)
+\]
+とする。レベル $t$ の剰余類を高々 $2n$ 個除くと、$U<K$ の深さについて、$E$ は各剰余類で一定であり
+\[
+                         -t\le E\le W_t
+\]
+を満たす。証明では先頭 $n$ 個の極に対して、分子の最小付値の最終次数が正になる円板と、分母に零点が入る円板だけを除外する。
+\src{\linkto{hamming/syndromes/sharp.md}{固定留数}、\linkto{hamming/syndromes/disks.md}{円板の次数}、\sref{precision.md}{打切り誤差と除外数の証明}。}
+
+\pg{4}{例外集合}{同じ桁数で例外を絞る}
+$a>(m-1)/2$ では対応する分子の二項係数が消え、除去する項全体に $3a/8-3/2$ 以上の付値がある。それ以外では $B_m$ の分子に $2(S-a)$ が現れる。$U<K$ ならその付値は $L+K$ 以下で、$a>n$ の残りは先頭部分の判定を変えない。
+
+\sect{最後の繰上がり}
+$U\ge K$ なら $[s]_{L+K}\ge2^{L+K}-2^L$ である。全 $2^L$ 個を標本とし、次頁の完全和評価で二つの区間の指示関数を展開すると
+\[
+       \Prb(U\ge K)\ \le\ 2^{-K}+O\left(L^2 2^{K-(L+K)/4}\right)
+       \qquad(1\le K\le L).
+\]
+周波数 $b\ne0$ では、区間の正規化フーリエ係数に $2^{\nu_2(b)/4}$ を掛けても絶対和は $O(L)$ である。両区間のこの和と完全和評価を使う。固定した等差数列への制限は定数倍で済む。
+
+\sect{二通りの使い方}
+$t=K=\lceil(A+4)\log_2 L\rceil$ なら、$O_A(L^{-A})$ の例外確率を除き $|C-C^*|=O_A(\log L(1+\log^*L))$。一方 $t=\lfloor L/4\rfloor,\ K=\lfloor L/10\rfloor$ では、指数的に小さい確率を除き $E$ が下位 $t$ 桁から定まる。
+
+\sect{極端に長い相殺}
+前稿の独立な単項式による近似点の評価と組み合わせると
+\[
+ \boxed{\#\{m\le2^L:C>\lceil12W_L/13\rceil+L+1\}
+          =O_\eps(2^{(1/13+\eps)L}).}
+\]
+以前の閾値 $W_L+L+1+400(L+2)$ でも成立する。$\eps>0$ は任意に固定する。単独の零点の存在はこれで否定できない。
+\src{\sref{precision.md}{桁数の閾値と証明}。この $1/13$ の評価には、正種数の場合の追加仮説を使わない。}
+
+\pg{5}{完全和}{二つの入力は一つの添字で決まる}
+$e(x)=\exp(2\pi i x)$ とする。$a,b$ の少なくとも一方が奇数なら
+\[
+  \left|2^{-n}\sum_{m\bmod 2^n}e\left(\frac{a r+b s}{2^n}\right)\right|
+                          \ll 2^{-n/4}.
+\]
+二進整数を指数に入れるときは指定の有限剰余を取る。$u=\lfloor n/2\rfloor$ と置き、$m$ を法 $2^{n-u}$ の各類に分ける。二次以上の項は法 $2^n$ で消えるので、直交性により
+\[
+                 a+b-8bf'(m)\equiv0\pmod{2^u}
+\]
+の類だけが残る。$u>3$ のとき $b$ は奇数で、$f'(m)$ は法 $2^{u-3}$ で固定される。
+
+\sect{なぜ二つの剰余類で済むか}
+$f'(x)$ は二次係数が奇数で、それより高い係数は偶数である。従って三点での二階差商は奇数である。$l=\lceil(u-3)/2\rceil$ とし、解が法 $2^l$ の三つ以上の類に分かれたと仮定する。異なる類の代表 $x_1,x_2,x_3$ を選び、共通の値を $c$ とすると、二階差商
+\[
+                \sum_{i=1}^3
+                 \frac{f'(x_i)-c}{\prod_{j\ne i}(x_i-x_j)}
+\]
+の各項の付値は $u-3-2(l-1)>0$ 以上となって矛盾する。従って残る比率は高々 $2^{1-l}$ である。
+
+\sect{固定した等差数列へ}
+区間と等差数列の指示関数を法 $2^L$ で展開すると係数絶対和は $O_d(1+L)$ である。$s$ の周波数が既約分母 $2^n$ をもつとき、展開で変わるのは $r$ の周波数だけであり、$O_d((1+L)2^{-n/4})$ が従う。
+\src{\sref{gaussian.md}{完全和と不完全和の証明}。二階差商が奇数という点に、元の非線形漸化式の情報が入る。}
+
+\pg{6}{桁の比較}{繰上がりを独立ビットで近似する}
+$i$ 桁を残したときの $x_i=[r]_i/2^i,\ y_i=[s]_i/2^i$ に対し、
+\[
+     C_i=\one_{x_i+y_i\ge1},\quad
+     G_i=\one_{x_i\ge1/2,\ y_i\ge1/2},\quad R_i=\one_{x_i\ge1/2}.
+\]
+$C_i$ は下位全体の繰上がりである。$G_i$ はその桁だけから確実に発生する繰上がりを数える。確かに $r$ と $s$ は同じ $m$ から決まり、下位三桁では $s\equiv r+1\bmod8$ である。
+
+\sect{中央の固定個数の桁での比較}
+両端 $\lceil(\log_2 L)^2\rceil$ 桁ずつを除く。任意の固定個数の指示関数の積をとり、各指示関数をフェイェール核で平滑化する。次数 $H=\lceil L^{2M+8}\rceil$ とし、幅 $2H^{-1/2}$ の境界の近くを除けば誤差は $O(H^{-1/2})$。両座標は一様であり $r+s=2S-1$ は奇数格子上で一様だから、境界帯の確率も小さい。
+
+展開の非定数項は有効分母の指数が少なくとも $(\log_2 L)^2-O(\log L)$。$s$ 側の周波数が非零なら前頁の評価を使う。$r$ 側だけが残るときは等比級数の和を使う。従って比較誤差は任意の固定べき $O(L^{-M})$ にできる。
+
+\sect{独立モデルでの計算}
+独立な二つの公平なビットに対して、繰上がりの状態は $00$ で 0、$11$ で 1、残りでは前の値を保つ。三つの和の母関数は $(1,0)T^L(1,1)^\top$ で
+\[
+ T=\frac14\begin{pmatrix}2+e^w&e^{u+v+w}\\
+                         1&e^u(1+e^w+e^{v+w})\end{pmatrix}.
+\]
+原点での固有値は $1,1/2$。主固有値の対数の二階微分で第 2 節の行列が得られる。固定次数のモーメントを移し、両端と付値誤差を戻す。
+\src{\sref{gaussian.md}{モーメント比較と固有値計算}。前頁の完全和だけでは個々の整数の頻度はまだ分からない。}
+
+\pg{7}{上位桁の直交性}{桁和のフーリエ係数を二段ずつ束ねる}
+$|\,\theta\,|\le1/2$ とし、法 $2^n$ 上で $g(x)=e(\theta s_2([x]_n))$ と置く。正規化したフーリエ係数の絶対値は
+\[
+        F_n(a)=|\widehat g(a)|=\prod_{i=1}^n
+                        |\cos\pi(\theta-a/2^i)|.
+\]
+各節点から二つの子に進むとき、倍率は余弦と正弦の絶対値である。
+\begin{center}
+\begin{tikzpicture}
+\node (o) at (0,0){$F_l(a)$};
+\node (a) at (-3,-1.2){$|\cos\pi v|$};
+\node (b) at (3,-1.2){$|\sin\pi v|$};
+\draw[arr] (o)--(a);\draw[arr] (o)--(b);
+\foreach \x/\s/\c in {-4.65/{|\cos\pi w|}/a,-1.65/{|\sin\pi w|}/a,1.65/{|\cos\pi(w-1/4)|}/b,4.8/{|\sin\pi(w-1/4)|}/b}{
+ \node (m) at (\x,-2.55){$\s$};\draw[arr] (\c)--(m);}
+\end{tikzpicture}
+\end{center}
+\capj{1}{$v=\theta-a/2^{l+1},\ w=\theta-a/2^{l+2}$。二段目の右の引数は左と $1/4$ ずれる。各辺の先にその辺の倍率を記した。}
+\sect{一段では消えない損失が二段で現れる}
+四つの孫への倍率の二乗和は 1 であり、絶対和は高々 2。等号にはすべての分岐が均等であることが必要だが、二段目の二つの引数がどちらも $1/4+\frac12\mathbb Z$ に入ることはない。コンパクト性から絶対定数 $\kappa>0$ について
+\[
+         \sum_a F_n(a)\ll 2^{(1/2-\kappa)n}.
+\]
+また連続する二つの余弦の引数を $\theta-z,\theta-2z$ と書けば、整数までの距離の二乗和は $\theta^2/5$ 以上。従って
+\[
+ \sum_{t\equiv a\ (2^l)}F_n(t)^2=F_l(a)^2,\qquad
+                         F_l(a)\ll 2^{-c l\theta^2}.
+\]
+\src{\sref{local.md}{フーリエ係数の積公式と一様評価}。ここで必要なのは係数の大きさで、変換の回路計算量とは別の量である。}
+
+\pg{8}{傾きの平均}{二つの桁和を一次式として扱う}
+まず $b=\lceil2L/3\rceil,\ n=L+K-b$ とし、$1\le K\le L/10$ とする。$m=u+2^b x$ と分けると、$n\le b$ なので $s$ と $s+r$ の上位 $n$ 桁は法 $2^n$ で
+\[
+     Ax+v,\qquad(A+1)x+w,\qquad A=s'(u)=1-8f'(u)
+\]
+となる。定数項 $v,w$ は下位の語 $u$ で決まる。二つの桁和の差に対する周波数 $a$ の係数は、直交性により
+\[
+ \sum_{At+(A+1)z\equiv a\ (2^n)} F_n(t)\,F_n(-z)
+\]
+で上から押さえられる。$a$ を固定したまま $u$ を平均する。
+
+\sect{共鳴する項}
+$l=\lfloor\alpha n\rfloor$ とし、$0<\alpha\le\min(\kappa/4,1/64)$。$2^l\mid t+z$ なら $z\equiv a,\ t\equiv-a\bmod 2^l$。$z$ から $t$ は一意で、$t$ から $z$ は高々二つ。コーシー・シュワルツの不等式と前頁の二乗和で、この部分は $\sqrt2 F_l(-a)^2$ 以下である。
+
+\sect{残りの項}
+$t+z$ の付値が $l$ 未満なら $A$ は法 $2^{n-l}$ で固定される。$f''(u)/2$ は二進距離を保つので、その付値が $l$ 以上の語を確率 $2^{-l}$ で除外できる。残りでは法 $2^{l+1}$ の各類内で $f'$ の差商の付値は高々 $l$。従って、指定した $A$ に入る確率は $2^{4+3l-n}$ 以下である。
+
+係数の絶対和を二つ掛けて $O(2^{3l-2\kappa n})$。平均後の上界は $O(2^{-c_1n\theta^2})$ となる。$c_1>0$ は絶対定数である。
+\src{\sref{local.md}{傾きの平均と定数の扱い}。上限は定数項に一様であり、周波数 $a$ の上限を平均の内側で取る必要はない。}
+
+\pg{9}{局所極限定理}{周波数に応じて余分な桁を選ぶ}
+$U<K$ なら最上位で繰上がりが止まり
+\[
+         D=E+s_2([s]_{L+K})-s_2([s+r]_{L+K})
+\]
+となる。$K$ を大きくすると失う確率は減るが、和を完全な一周期に戻す費用は増す。この二つを釣り合わせる。
+
+\sect{区間の端で対数を失わない工夫}
+$Y=2^{L-b}$ と置く。上位 $x$ の区間を、長さ $V=Y2^{-K}$ の確率一様区間で畳み込む。失う量は $O_d(2^{-K})$ である。等差数列を表す $d$ 個の指標で周波数を平行移動しても、正規化したフーリエ係数の絶対和はパーセバルの等式から $\sqrt{Y/V}=2^{K/2}$ 以下となる。
+
+周期長と標本長の比 $O_d(2^K)$ を掛け、前頁の評価を使う。下位 $b$ 桁と $E$ だけから決まる任意の複素数 $|\omega|\le1$ に対して
+\[
+ |\E\,\omega e(\theta D)|\ll_d
+       2^{-K}+2^{-cL}+2^{3K/2-c_1 n\theta^2}.
+\]
+$K=1+\lfloor\eps L\theta^2\rfloor$ とし、$\eps>0$ を小さく取ると右辺は $O_d(2^{-c_2L\theta^2})$。未定義の指数関数はここで 0 とする。
+
+\sect{一点の確率}
+$\theta=v/\sqrt L$ と変数変換する。低周波では第 2 節の極限から $e^{-\pi^2 v^2}$ が得られ、高周波では上の可積分な上界が使える。反転公式により整数 $a$ に一様に
+\[
+        \sqrt{\pi L}\,\Prb(D=a)=\exp(-a^2/L)+o(1).
+\]
+特に全区間で $D=0$ となる深さの個数は $X/\sqrt{\pi\log_2 X}$ に漸近する。さらに任意の固定整数 $q>1$ を法とする $D$ の剰余は等分布し、誤差は $X$ の負べきで抑えられる。
+\src{\sref{local.md}{局所極限と合同類の分布}。等差数列に制限した個数はその標本数に相対頻度を掛ける。}
+
+\pg{10}{条件付き分布}{既知の桁数も増やす}
+$j=L-k\to\infty$ だけを仮定する。観測 $T$ は $U_k$ または $(U_k,E)$ である。結論は
+\[
+ \boxed{\E\sup_{a\in\mathbb Z}\left|
+     \sqrt{\pi j}\Prb(D=P_k+a\mid T)-\exp(-a^2/j)\right|
+              \longrightarrow0.}
+\]
+各下位語ごとに最大の誤差を求めた後で平均する。すべての下位語で一様に誤差が消えるという主張はしていない。
+
+\sect{上位の文字列を比較する}
+$Y=P_L-P_k$ と置く。$n>k$、$A,B$ の少なくとも一方が奇数なら
+\[
+ \E\left|\E\left(e\left(\frac{As+B(s+r)}{2^n}\right)
+                             \Bigm| U_k\right)\right|
+     \ll_d 2^{-(n-k)/4}+2^{n-L}.
+\]
+実際、$h=\max(k,\lceil n/2\rceil)$ として下位 $h$ 桁まで条件を細かくすると、上位の変数に対して位相は一次式になる。等比級数が残る共鳴条件は $(A+B)s'(u)+B$ の高い二進可除性である。第 5 節の二階差商の議論でこの確率を抑え、他の等比級数から第二項を得る。
+
+第 6 節と同じ比較を、上位 $j$ 桁の両端を除いた部分に適用する。$Y/\sqrt j$ は条件付きの各固定モーメントが平均絶対誤差で分散 $1/2$ の正規分布に近づく。$D-P_k=Y+E+U-C_L$ で、最後の三項は確率的に有界である。
+
+\sect{高周波と既知の誤差}
+作業用の切れ目を $b=L-\lfloor j/3\rfloor$ に移し、$K=1+\lfloor\eps j\theta^2\rfloor$ と置く。第 9 節の計算で $O_d(2^{-c j\theta^2})$ が得られる。$E$ の任意精度での近似に固定個数の下位桁で足りることは前稿で示した。これで両方の観測について反転できる。
+\src{\sref{entropy.md}{既知の桁数を動かす証明}。$U$ は追加の繰上がり、$U_k$ は観測した下位語を表す。}
+
+\pg{11}{情報量}{最良の予測と条件付きエントロピー}
+前頁の式で $a=0$ とし、次に観測値ごとに $a$ を動かして最大確率を取ると
+\[
+  \Prb(D=P_k)\sim\sup_g\Prb(D=g(T))\sim\frac1{\sqrt{\pi j}}.
+\]
+$g$ の計算量に制限はない。$E$ を知った観測者が最良の表を用いても、この主項を変えられない。
+
+\sect{情報量を出すには裾の処理が要る}
+\[
+       H_2(D\mid T)=\frac12\log_2(\pi\,\mathrm e\,j)+o(1).
+\]
+下界は $|a|\le M\sqrt j$ で局所極限をリーマン和に変換し、$M$ を無限にする。除外した観測値は、最大条件付き確率の平均に対する前段の評価とイェンセンの不等式で制御する。
+
+上界では $k\ge\lfloor L/4\rfloor$ の場合に $E$ の下位語による予測を引き、それ以外では $j$ が十分大きいことを使う。除外事象の確率を $O_d(L^{-4})$ に抑えると、残りの二次モーメントは $(1/2+o(1))j$ 以下である。長さ 1 の一様な揺らぎを足し、正規分布の最大エントロピー性を用いる。除外の費用は標本の大きさが高々 $2^L$ なので $o(1)$ で済む。
+
+\sect{質問への答え}
+\[
+ \boxed{\begin{aligned}
+   I_2(D;U_k)&=\tfrac12\log_2(L/j)+o(1),\\
+   I_2(D;E\mid U_k)&=o(1).
+ \end{aligned}}
+\]
+例えば $k/L\to1/2$ なら最初の式は $1/2$ ビットとなる。$k/L\to3/4$ なら 1 ビット。全桁を知れば完全に決まるが、その場合は $j\to\infty$ を満たさない。
+\src{\sref{entropy.md}{一回の予測の成功率と条件付きエントロピー}。$H_2,I_2$ の添字は対数の底を表す。}
+
+\pg{12}{有限計算}{104 万 8576 個の深さを数える}
+$m=1,\ldots,2^{20}$ のすべてについて、二進整数 $S$ の下位 62 桁を計算した。極の分母の付値は最大 40。分母の付値が 20 以上になりうる候補は $a=[S]_{20}$ の一つだから、全組を調べる必要はない。
+
+極の添字が 65 以上なら分母を引いた後の付値は少なくとも 18。先頭 64 個と単数部分に対し、下位語が共通なら値が変わらない精度を算出し、曖昧な類だけを二分する。最後に 344 個の類、99 個の代表点計算で足りた。
+
+\begin{center}
+\begin{tikzpicture}[x=.49cm,y=.33cm]
+\foreach \h in {0,4,8,12}{\draw[black!25] (-12.4,\h)--(12.4,\h);
+\node[left] at (-12.5,\h){$\h$};}
+\foreach \a/\b in {-12/0.0138,-11/0.0390,-10/0.1192,-9/0.4720,-8/0.9355,-7/1.7089,-6/2.9978,-5/4.7556,-4/6.7769,-3/9.0993,-2/11.1245,-1/12.2545,0/12.2616,1/11.0692,2/8.9060,3/6.6058,4/4.4472,5/2.7802,6/1.6304,7/0.9190,8/0.5048,9/0.2735,10/0.1412,11/0.0739,12/0.0367}{\fill[black!37] (\a-.42,0) rectangle (\a+.42,\b);}
+\draw[black,heavy] plot[smooth] coordinates {(-12,0.0094) (-11.5,0.0169) (-11,0.0297) (-10.5,0.0509) (-10,0.0850) (-9.5,0.1384) (-9,0.2198) (-8.5,0.3404) (-8,0.5142) (-7.5,0.7576) (-7,1.0887) (-6.5,1.5257) (-6,2.0854) (-5.5,2.7800) (-5,3.6144) (-4.5,4.5834) (-4,5.6686) (-3.5,6.8376) (-3,8.0441) (-2.5,9.2298) (-2,10.3288) (-1.5,11.2733) (-1,12.0004) (-0.5,12.4589) (0,12.6157) (0.5,12.4589) (1,12.0004) (1.5,11.2733) (2,10.3288) (2.5,9.2298) (3,8.0441) (3.5,6.8376) (4,5.6686) (4.5,4.5834) (5,3.6144) (5.5,2.7800) (6,2.0854) (6.5,1.5257) (7,1.0887) (7.5,0.7576) (8,0.5142) (8.5,0.3404) (9,0.2198) (9.5,0.1384) (10,0.0850) (10.5,0.0509) (11,0.0297) (11.5,0.0169) (12,0.0094)};
+\draw (-12.5,0)--(12.5,0);
+\foreach \a in {-12,-8,-4,0,4,8,12}\node[below] at (\a,0){$\a$};
+\node[anchor=west] at (-12.4,14){割合（\%）};
+\node[anchor=east] at (12.2,14){横軸　$D$};
+\end{tikzpicture}
+\end{center}
+\capj{2}{灰色は $L=20$ の頻度、黒線は $\exp(-a^2/20)/\sqrt{20\pi}$。中心の前後 12 までを示す。範囲外も全数に含めている。}
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+条件 & 集計値 & 漸近主項を代入した値\\\midrule
+$D=0$ & 128\,572 & 約 132\,285\\
+$D=-\nu_2(m)$ & 147\,085 & 約 132\,285\\
+\bottomrule
+\end{tabular}
+\end{center}
+深さ 715954 では $\nu_2(B_m)=16$ に対して $\nu_2(c_m)=29$。初めの 28 桁では区別できず、精度を増して判定した。有限桁で 0 というだけで、係数そのものを 0 としていない。
+\src{\sref{census.md}{精度と被覆の根拠}、\sref{census.py}{計算手順}、\sref{census.txt}{全出力}。最初の 128 項は別途、整数のリー漸化式と照合した。}
+
+\pg{13}{有限計算}{半分の桁を知ったとき}
+20 桁の標本について、$U_k$ ごとに最も多い $D$ を選ぶ。さらに $E$ を知る場合は $(U_k,E)$ ごとに同じ操作を行う。得られた最大頻度の合計が最良の的中数である。
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & 引き算 $P_k$ & 最良 & $E$ も既知 & $I_2(D;U_k)$\\\midrule
+0 & 128572 & 128572 & 131806 & 0.00000\\
+2 & 138409 & 140957 & 143924 & 0.11117\\
+4 & 143389 & 146241 & 148893 & 0.16638\\
+6 & 152805 & 157846 & 159818 & 0.26538\\
+8 & 162413 & 172884 & 173759 & 0.38245\\
+10 & 177713 & 197192 & 197698 & 0.52154\\
+12 & 196093 & 236806 & 237068 & 0.73101\\
+14 & 225058 & 303692 & 303806 & 1.06694\\
+15 & 246577 & 355634 & 355716 & 1.32245\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[x=.71cm,y=2.1cm]
+\foreach \h in {0,.5,1,1.5}{\draw[black!25] (0,\h)--(15.3,\h);
+\node[left] at (0,\h){$\h$};}
+\foreach \i in {0,2,4,6,8,10,12,14,15}\node[below] at (\i,0){$\i$};
+\draw[thick,densely dashed] plot[smooth] coordinates {(0,0.00000) (0.5,0.01826) (1,0.03700) (1.5,0.05624) (2,0.07600) (2.5,0.09632) (3,0.11723) (3.5,0.13877) (4,0.16096) (4.5,0.18387) (5,0.20752) (5.5,0.23197) (6,0.25729) (6.5,0.28352) (7,0.31074) (7.5,0.33904) (8,0.36848) (8.5,0.39918) (9,0.43125) (9.5,0.46481) (10,0.50000) (10.5,0.53700) (11,0.57600) (11.5,0.61723) (12,0.66096) (12.5,0.70752) (13,0.75729) (13.5,0.81074) (14,0.86848) (14.5,0.93125) (15,1.00000)};
+\draw[heavy] plot[mark=*,mark size=1.6pt] coordinates {(0,0) (2,0.1111744) (4,0.1663762) (6,0.2653827) (8,0.3824473) (10,0.5215424) (12,0.7310122) (14,1.0669408) (15,1.3224489)};
+\node[anchor=west] at (.3,1.32){情報量（ビット）};
+\node[anchor=west] at (.3,1.06){横軸　既知の桁数 $k$};
+\end{tikzpicture}
+\end{center}
+\capj{3}{実線と点は標本での情報量、破線は主項 $\tfrac12\log_2(20/(20-k))$。未知桁が少ない側では有限長の効果が大きい。}
+
+$k=10$ では情報量は約 0.52154 ビットであり、$E$ を追加したときの上乗せは約 0.00294 ビット。引き算と最良表の的中数には差が残る。漸近主項の一致から、20 桁の段階で両者が同じとはいえない。
+\src{\sref{census.txt}{全 9 通りの観測}。的中数は整数での数え上げ。情報量の小数値は浮動小数点での丸め表示である。}
+
+\pg{14}{検証と限界}{全次数の非消滅へ何が残るか}
+本稿は、正方向のローラン項を整数として足したあと、初めて 1 が現れる桁と、そこから得られる情報を調べた。答えを支えたのは二つの異なる直交性である。
+
+\row{剰余環の加法指標}{中間の桁に現れる二つの文字列を、独立なビット列のモーメントと比較した。非線形項の二階差商が奇数であることが、共鳴する剰余類を限定した。}
+\row{上位桁のフーリエ展開}{一次化された二つの引数の傾きが 1 だけ異なる。周波数の和の付値で場合を分けると、少数の整数の頻度と予測の成功率まで計算できた。}
+
+\sect{確かめた範囲}
+\begin{itemize}
+\item 繰上がりの共分散を有理数の漸化式と直接列挙で照合。原始周波数について完全和の消滅を整数計数で調べた。
+\item 一次式への置き換えは計 327\,680 点、傾きの差商は 170\,154 組。フーリエ係数の照合 3072 件と区間平滑化 51 件の許容誤差は $10^{-10}$。
+\item 百万件の集計は前稿の解析的評価に依存する。全件を元のリー漸化式から独立に計算したわけではない。
+\end{itemize}
+
+\sect{予想への射程}
+$\nu_2(L_m)=3(m-1)$ と $\nu_2(L_m)=3(m-1)-\nu_2(m)$ がどちらも無限に多く成り立つことを、同じ漸近式で記述できた。どの固定等差数列でも成り立つ。しかし、条件付き局所極限は下位語の平均を取る。特定の例外円板の二進根が自然数に一致しないという結論は、ここからは出ない。
+
+\topr
+\boldj{研究の帰属}　情報理論による着眼、正方向のローラン項と整数加算後の指定桁を結ぶ方針は柴原勇太（corcondor）による。AI が共同でフーリエ評価と証明案を導出し、実装、検算、文章化を行った。
+\src{\sref{moments.py}{モーメント検算}、\sref{blocks.py}{上位桁の検算}、\sref{README.md}{証明と文献の索引}。以前の原稿と同じ記号の変更は本稿第 1 節を参照。}
+\end{document}

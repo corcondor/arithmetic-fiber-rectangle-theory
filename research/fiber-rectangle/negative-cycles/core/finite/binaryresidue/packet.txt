@@ -1,0 +1,20 @@
+unit factorial and Kummer checks OK
+requested bits 6 residue classes 64 samples per class 12
+all integer depths 1..128 match, exceptional index in range 93
+no set bit within the requested window [39, 84, 92, 93]
+extended m,g,digits,index,first absolute bit 39 3 11264 14 13
+extended m,g,digits,index,first absolute bit 84 2 1920 40 9
+extended m,g,digits,index,first absolute bit 92 3 9792 56 9
+extended m,g,digits,index,first absolute bit 93 2 7040 10 9
+extended m,g,digits,index,first absolute bit 2013 4 5248 10 11
+direct Laurent outside sample range 1027 1 61 38
+direct Laurent outside sample range 1138 2 12 4
+direct Laurent outside sample range 2013 4 0 10
+direct Laurent outside sample range 4096 0 39 0
+direct Laurent outside sample range 4905 3 32 2
+compiled example m,g,digits,index 4294967337 2 8 2
+compiled example m,g,digits,index 17592186044466 1 24 4
+compiled example m,g,digits,index 576460752303423485 26 0 10
+compiled example m,g,digits,index 4611686018427387905 0 41 50
+cached (class, precision) pairs 68
+polynomial identity at and off singular arguments OK

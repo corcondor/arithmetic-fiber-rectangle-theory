@@ -1,0 +1,3 @@
+triples 1117168640 identical rows 19 remaining 0
+direct check 419 11885 986 L mod 73 25
+direct check 421 2873 589 L mod 73 54

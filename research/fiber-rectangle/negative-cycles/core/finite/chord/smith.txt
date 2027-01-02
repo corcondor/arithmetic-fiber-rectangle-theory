@@ -1,0 +1,19 @@
+binary forms checked 1325
+through r 2 collapsed Smith 90 full convergent Smith 90
+through r 3 collapsed Smith 132 full convergent Smith 132
+through r 4 collapsed Smith 152 full convergent Smith 142
+through r 5 collapsed Smith 161 full convergent Smith 143
+through r 6 collapsed Smith 163 full convergent Smith 143
+(3, 5) g 1
+(3, 7) g 2
+(3, 9) g 3
+(5, 3) g 1
+(5, 7) g 1
+(5, 25) g 5
+(7, 15) g 2
+(7, 25) g 3
+(9, 3) g 3
+(11, 121) g 11
+(13, 169) g 13
+(41, 1681) g 41
+(1681, 41) g 41

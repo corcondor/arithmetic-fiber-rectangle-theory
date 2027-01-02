@@ -1,0 +1,23 @@
+seed 1 exceptions to eventual sign []
+seed 2 exceptions to eventual sign []
+seed 3 exceptions to eventual sign []
+seed 4 exceptions to eventual sign [4]
+seed 5 exceptions to eventual sign [6]
+seed 6 exceptions to eventual sign [4]
+seed 7 exceptions to eventual sign [4, 6, 8]
+seed 8 exceptions to eventual sign [6, 8]
+seed 9 exceptions to eventual sign [4, 10]
+9 x 34 exact nonzero tests and the p >= 72 inequality
+r h w | primitive | L | graph pairing
+1 4 3 | ad_A^0 sigma_3 | 1 | -16
+2 10 8 | ad_A^1 sigma_5 | -36 | -320
+3 14 11 | ad_A^2 sigma_5 | 1728 | 12096/5
+1 16 15 | ad_A^0 sigma_15 | 1 | -4/45
+2 16 14 | ad_A^1 sigma_11 | -4032 | 7168/15
+3 16 13 | ad_A^2 sigma_7 | 60288 | -80384/5
+4 16 12 | ad_A^0 E | -27520 | 352256/15
+10 42 32 | ad_C^1 (ad_A^0 sigma_5) | 30639844949933158661373570897149952 | 6447778819430378506181307006976/230945
+11 48 37 | ad_C^1 (ad_A^1 sigma_7) | -5129769021114906692251548877137641472000 | 1199440942086351171963044537303040/205751
+13 52 39 | ad_C^1 (ad_A^0 E) | -20415055720803314000505454379495500598476800 | 4477711039075880743281147198828445696/735471
+13 58 45 | ad_C^1 (ad_A^3 sigma_9) | -18133252580770824598980392159980224831632808345600 | -25002434555187302732691006865681980325888/72747675
+nonzero rational tests 1790

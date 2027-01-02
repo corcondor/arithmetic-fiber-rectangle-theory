@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=15pt,footskip=22pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=accent]{hyperref}
+\definecolor{accent}{HTML}{135766}
+\definecolor{soft}{HTML}{536371}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}SIGNED GRAPHS\quad / \quad QUESTIONS 6.1 AND 6.3}
+\fancyhead[R]{\small\sffamily\color{soft}31 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{soft}AI-assisted research draft \quad$\cdot$\quad Unrefereed}
+\fancyfoot[R]{\footnotesize\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\newcommand{\heading}[1]{\par\medskip{\large\sffamily\bfseries\color{accent}#1\par}\smallskip}
+\newcommand{\subh}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\F}{\mathbb F_2}
+\hypersetup{pdftitle={A positive cycle with two deletion properties}}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries A positive cycle with two deletion properties\par}
+{\small\color{soft}A note on two questions of Thomas Zaslavsky\par}
+
+\newcommand{\VV}{V(C)}
+\newcommand{\ord}[1]{|V(#1)|}
+\subh{Theorem 1.} Let $G$ be a finite simple 3-connected graph on at least six vertices with $\delta(G)\ge4$. For every signing $\sigma:E(G)\to\{+1,-1\}$ there is a simple cycle $C$ satisfying all three conditions
+\[
+\boxed{\ \sigma(C)=+1,\quad G-V(C)\text{ is nonempty and connected},\quad
+ G-E(C)\text{ is 2-connected}.\ }
+\]
+In addition, no three chords of $C$ form a triangle.
+
+Here $\sigma(C)$ is the product of its edge signs. Connectivity is vertex connectivity in the underlying graph. Edge deletion retains every vertex. A chord joins two vertices of a cycle and is not an edge of it.
+
+This answers the positive, 2-connected part of Zaslavsky's Question 6.3 [1] under the hypotheses of Conlon [2, Theorem 1.2]. The all-negative signing recovers that theorem. We use Conlon's extremal block choice and his additional condition on chords. We give the signed argument in full, including the reduction that requires the extra condition. Sections 8--9 discuss the negative sign, Question 6.1 and the meaning of \emph{most} in Conjecture 6.1.
+
+\heading{1\quad An extremal positive cycle}
+We argue by strong induction on $n=\ord{G}$. The only use of induction, in Section 7, reduces $n$ by two and treats smaller orders directly. A \emph{block} can be a maximal 2-connected subgraph, a bridge with its ends, or an isolated vertex. We use the usual block--cut tree of a connected graph, with incidence between blocks and cut vertices. An end block in a graph with several blocks has exactly one cut vertex.
+
+A theta consists of three internally disjoint, distinct paths with the same two distinct endpoints. Its three cycle signs multiply to $+1$. A graph with no positive cycle therefore has only bridges, isolated vertices and negative cycles as blocks. Indeed, any 2-connected block strictly larger than a cycle in it contains a chord or an outside path joining two distinct vertices of the cycle, giving a theta. In particular, a graph of minimum degree at least three contains a positive cycle, by considering an end block.
+
+For any vertex $w$, the graph $G-w$ has minimum degree at least three. Thus a positive cycle with nonempty vertex complement exists. Over all such cycles $C$ and all blocks $B$ of $G-V(C)$, maximize lexicographically
+\[
+               \big(\ord B,\ \ord H\big),\qquad
+  H=\text{the component of }G-V(C)\text{ containing } B .
+\]
+Write $k=\ord C$. Enlarging the block outside a positive cycle contradicts the first choice. With $B$ retained we may instead enlarge its component.
+\newpage
+\heading{2\quad The vertex complement and the possible cuts}
+\subh{The complement is connected.}
+Switch vertices so that every edge of $C$ is positive. This is possible because the cycle product is positive. Switching reverses the signs of all edges incident with a vertex and preserves every cycle sign.
+
+Suppose $D$ is a second component of $G-V(C)$. Each of $H,D$ has at least three distinct neighbours on $C$, since removing at most two cannot separate it from the rest of $C$. Choose three such neighbours of $D$ and join each by one edge to a spanning tree of $D$. In the resulting tree, two of the three added leaves have paths of equal sign from a fixed root. The common initial segment contributes twice, so the path between those leaves is positive and has interior in $D$. Of the two arcs on $C$ joining these leaves, choose one omitting a neighbour of $H$ distinct from the leaves. The resulting positive cycle misses $H$ and that neighbour. This increases the second coordinate, a contradiction. Hence
+\[
+                             H=G-V(C).
+\]
+
+\subh{Chords.}
+There is no positive cycle on a proper subset of $\VV$. Indeed its complement would contain $H$ and retain $B$, so either the extremal pair improves or this new cycle is also a maximizer. In the latter case its complement is connected by the preceding argument, so its component is strictly larger.
+
+Every chord is therefore negative, as either arc and a positive chord would form a shorter positive cycle. Two chords sharing an endpoint would give a shorter positive cycle by taking the arc between their other endpoints avoiding the common one. Two disjoint chords with nonalternating ends in cyclic order give a positive cycle omitting the interiors of the two arcs between paired ends. For alternating ends one can use either pair of opposite arcs with the chords. If $k>4$, at least one of the four arcs has an internal vertex, which can be omitted. Thus chords form a matching and for $k\ge5$ there is at most one.
+
+\subh{The cut to be studied.}
+Call edges from $C$ to $H$ \emph{spokes}. Since $\delta(G)\ge4$, every vertex on $C$ has at least one spoke, and an unchorded vertex at least two. Hence $\ord H\ge2$, since $\ord H=1$ would require $k\ge5$ and every vertex on $C$ to be chorded.
+
+Put $F=G-E(C)$. It is connected and deleting any one vertex of $C$ leaves it connected. If it has no cut vertex, $C$ proves Theorem 1. Otherwise choose a cut vertex $z\in V(H)$. For each $t\in V(H)$, every component of $H-t$ has at least two distinct neighbours on $C$, since deleting $t$ and a possible sole neighbour would separate it from the rest of $C$. Each component of $F-z$ meeting $H$ thus contains at least two vertices of $C$. Any component missing $H$ must be a chord with both ends having $z$ as sole neighbour in $H$, by the matching property and minimum degree. In particular $k\ge4$.
+
+We first bound attachments to $C$. Sections 4 and 5 treat cuts with two components meeting $H$. The remaining possibility is a component consisting of a chord, treated in Sections 6 and 7.
+\newpage
+\heading{3\quad Attachments of an end block}
+Assume $H$ has a cut vertex. Let $D\ne B$ be an end block of $H$, with cut vertex $d$. Such a block is available in each component of $H-t$ disjoint from $B-t$ when $t$ is a cut vertex. Indeed, in the block--cut tree rooted at $B$, follow that branch to an end block. Its noncut vertices lie in the specified component.
+
+\subh{First bound, valid also for $k=4$.}
+Let $W$ be the component of $H-d$ containing the remaining vertices of $B$. The graph induced by $V(W)\cup\VV$ is 2-connected. After deletion of any vertex $s$ of this graph, each surviving vertex of $W$ reaches $C-s$ in $G-\{d,s\}$, necessarily staying in $W$ until first hitting $C$. The surviving part of $C$ is connected. This gives a 2-connected graph with at least $\ord B-1+k>\ord B$ vertices, disjoint from $D$. Consequently $D$ contains no positive cycle. It is a bridge or a negative cycle.
+
+\subh{Suppose now that $k\ge5$.}
+No noncut vertex $p$ of $D$ has two equally signed spokes. Otherwise they and a shorter arc of $C$ form a positive cycle of length at most $\lfloor k/2\rfloor+2<k$. The unused interior of the other arc contains at least two consecutive vertices. One is unchorded and so has a neighbour in $H-p$. This connected graph retains $B$ and gains the entire unused interior, more than compensating for $p$. This contradicts the choice in Section 1.
+
+A leaf of $H$ in $D$ would have at least three spokes. Hence $D$ is a negative cycle and each noncut vertex has precisely two spokes of opposite signs. Choose adjacent noncut vertices $p,q$ on $D$. Pair their spokes so that each pair, together with $pq$, has positive product. This gives a bijection between the two sets of spokes.
+
+Let $l$ be the distance on $C$ between the ends of a matched pair. Closing through a shorter arc gives a positive cycle of length $l+3$, including a triangle if $l=0$. If $l+3<k$, the $k-l-1$ unused vertices on $C$ form a connected path with at least three spokes in total, since two consecutive vertices cannot both be chorded. At most two of these spokes go to $p,q$. The unused path joins $H-\{p,q\}$, which is connected and retains $B$ since the removed vertices are consecutive noncut vertices of $D$. This again increases the component order. Thus
+\[
+                   k-3\le l\le\lfloor k/2\rfloor,\qquad k\le6.
+\]
+The neighbour sets of $p,q$ on $C$ cannot coincide. Otherwise the four spokes form a positive four-cycle, and every unused vertex of $C$ still has a spoke to $H-\{p,q\}$. This again improves the extremal pair. Thus the union of the sets has at least three vertices for $k=5$. For $k=6$ it consists of two distinct antipodal pairs, since each endpoint has a unique antipode and the sets differ.
+\newpage
+\heading{4\quad Two components meeting $H$, with $k\ge5$}
+Suppose at least two components of $F-z$ meet $H$. The vertices of $B-z$ belong to one component. Choose a different component $X$ meeting $H$ and put $S=V(X)\cap\VV$. Section 2 gives
+\[
+                           2\le |S|\le k-2.
+\]
+A component of $H-z$ in $X$ contains the noncut vertices of an end block $D\ne B$ of $H$. Apply Section 3 to consecutive noncut vertices $p,q$ of $D$. Their spokes go to $S$. We have $k=5$ or $6$, and the bounds in Section 3 force $|S|=k-2$. Thus the attachments of $p,q$ exhaust $S$, and $F-z$ has just two components.
+
+\subh{Choosing two consecutive vertices to leave unused.}
+We construct a positive cycle $C'$ through $pq$, two matched spokes and a shorter arc of $C$. Exactly two vertices of $C$ will remain, an unchorded vertex $c\in S$ with only one spoke to $\{p,q\}$, and a neighbour $u'\in\VV\setminus S$.
+
+For $k=5$, the two attachment sets intersect in one vertex $s$. Since neither matched pair has equal ends, $s$ is paired with each of the other two vertices of $S$, both at distance two. Write the cyclic order as
+\[
+                         s,\ u,\ b,\ c,\ u'.
+\]
+As $b,c$ are consecutive, at most one is chorded. Reverse the order if necessary so that $c$ is unchorded. Use the matched pair ending at $s,b$ and the arc $sub$.
+
+For $k=6$, the set $S$ consists of two antipodal pairs and its complement is the third pair. Choose an unchorded $c\in S$, possible since there is at most one chord. Use the matched pair not containing $c$ and the arc between its ends that avoids $c$. Each open arc between those ends contains one member of each of the other two pairs, as required.
+
+\subh{Enlarging the block.}
+Let $a=z$ if $z\in V(B)$. Otherwise let $a$ be the cut vertex of $B$ towards $z$ in the block--cut tree. The component $W$ of $H-a$ containing $B-a$ avoids $z$ and lies in the other component of $F-z$. It has no neighbour in $S$, so by Section 2 it has both vertices of $\VV\setminus S$ as neighbours.
+
+Since $c$ has at least two spokes and only one to $\{p,q\}$, a surviving one takes it to $V(X)\cap V(H)$ or to $z$. From there a path in $H-\{p,q\}$ reaches $a$ without meeting $W$. Indeed this graph is connected, a path from the $X$ side must pass through $z$, and the first vertex of $B$ it reaches is $a$. Meanwhile $u'$ reaches $B-a$ through $W$. Join these paths by $cu'$ and stop at the first hits of $B$. This gives a path outside $V(C')$ with distinct ends in $B$ and new interior vertices. Adjoining it to $B$ enlarges the block, since deleting any one vertex leaves the union connected. This contradicts Section 1.
+\newpage
+\heading{5\quad Two components meeting $H$, with $k=4$}
+Again let $X$ be a component of $F-z$ meeting $H$ and missing $B-z$. There are exactly two components, each with two vertices of $C$. Write $S=\VV\cap V(X)=\{a,b\}$. Choose an end block $D\ne B$ as in Section 4, on the $X$ side.
+
+By Section 3, $D$ is a bridge or a negative cycle. A leaf in $D$ would need at least three neighbours in $S$. Thus $D$ is a negative cycle, and each of its noncut vertices has exactly two spokes, one to $a$ and one to $b$. Choose consecutive noncut vertices $p,q$ of $D$.
+
+\subh{The two triangles.}
+The triangles $apqa$ and $bpqb$ are both negative. If either were positive, its deletion would leave the connected graph $H-\{p,q\}$ containing $B$ and a path of three old cycle vertices attached to it. Indeed, both vertices of $C$ outside $S$ have spokes, none going to $p$ or $q$. This would increase the component order by one. Consequently
+\[
+              \sigma(paqbp)=\sigma(apqa)\sigma(bpqb)=+1 .
+\]
+If $D$ is a triangle, $p,q$ are adjacent vertices of degree four with the same three outside neighbours, namely $a,b$ and the cut vertex of $D$. The reduction of Section 7 applies.
+
+\subh{Suppose $\ord D\ge4$.}
+Use $C'=paqbp$. The vertex complement is connected since $H-\{p,q\}$ is connected and each vertex of $C$ outside $S$ has a spoke into it. The graph $G-E(C')$ retains $H$ and $C$ intact. We check deletion of one further vertex.
+
+If a vertex on $C$ is removed, a spoke from at least one of the two vertices outside $S$ still connects the remaining path to $H$. If a noncut vertex of $H$ is removed, $H$ remains connected and a spoke survives. In fact a third noncut vertex of $D$ has spokes to $S$, and there is a spoke from a vertex in the opposite component of $F-z$ to $C$ outside $S$. Their ends in $H$ are distinct.
+
+Finally suppose a cut vertex $t$ of $H$ is removed. The component of $H-t$ containing $p,q$ contains a third noncut vertex of $D$, even if $t$ is the cut vertex of $D$. This gives a surviving spoke. Every other component retains all its spokes and has at least two attachments on $C$ by Section 2. Thus the edge complement is 2-connected.
+
+This covers every possible further vertex deletion. The four-cycle $C'$ cannot have a triangle of chords. This proves the result in this case, subject only to the reduction in Section 7.
+\newpage
+\heading{6\quad A component consisting of a chord}
+Let $x,y$ be the two ends of a chord forming a component of $F-z$. Both have $z$ as sole neighbour in $H$. Put $S=\VV\setminus\{x,y\}$. For every $t\in V(H)$,
+\[
+       \text{each component of }H-t\text{ has a neighbour in }S. \tag{1}
+\]
+Indeed, a component $U$ without such a neighbour must contain $z$ by Section 2. Then $G-\{t,z\}$ forces $U=\{z\}$, giving $d_G(z)\le3$, impossible.
+
+Another useful observation applies if $H-z$ is disconnected. Every component of $H-z$ has at least two neighbours in $S$. When $k=4$ these are all of $S$. When $k\ge5$, every component avoiding $B-z$ meets all of $S$ by spokes. Its end block from Section 3 has consecutive noncut vertices whose contacts avoid $x,y$ and number at least $k-2$. In this case $k\le6$.
+
+\subh{If $xyzx$ is positive, use this triangle.}
+Its edge complement contains $H,C$ and every spoke to $S$. Removing a vertex of $H$ leaves it connected by (1). Removing a vertex of $C$ leaves at least one vertex of $S$ with a spoke. For the vertex complement, the preceding observation joins all of $H-z$ and $S$ if $H-z$ is disconnected. If $H-z$ is connected, all unchorded vertices of $S$ still have spokes to it. For $k\ge5$ this covers $S$. For $k=4$, if the other chord is present, it joins the two vertices of $S$ and (1) supplies a spoke to $H-z$.
+
+\subh{If $xyzx$ is negative, $xzy$ is a positive path} because $xy$ is negative. For $k=4$ the vertices $x,y$ have degree four and the same three outside neighbours. Apply Section 7. Otherwise $k\ge5$ and every vertex in $S$ has at least two spokes.
+
+Close $xzy$ by a shorter $x$--$y$ arc of $C$. Denote its interior by $L$ and the other arc interior by $R$, so $|R|\ge2$. If $H-z$ is connected, $R$ meets it by spokes. Otherwise all components avoiding $B-z$ meet $R$ by the observation above. The remaining component has at least two neighbours in $S$. Since $k\le6$ in this case, $|L|\le1$ unless both arcs have length three, when we choose between them so that this component meets $R$. This proves vertex-complement connectivity.
+
+The edge complement contains $H$, all spokes to $S$, and the cycle consisting of $xy$ and the arc through $R$. Deleting one vertex of $C$ is safe since this last cycle still has a connected remainder meeting $R$. For $t\in V(H)$, each vertex of $S$ still has a spoke and (1) holds. If $H-t$ is disconnected, take an end block in a component avoiding $B-t$. Its noncut vertices $p,q$ from Section 3 differ from $z$, since $z$ has two equally signed spokes. Their spokes thus cover $S$, joining all the components. Finally the only possible chords of the new cycle are $xy$ and edges from $z$ to $L$, which form no triangle.
+\newpage
+\heading{7\quad Reduction of two adjacent vertices}
+Suppose $x,y$ are adjacent, of degree four, with common outside neighbours $A=\{a,b,c\}$. Let $J=G-\{x,y\}$. It is connected. For every $t\in V(J)$, each component of $J-t$ contains at least two members of $A$. A component with none contradicts connectivity of $G-t$. One with just $a$, say, must consist of $a$ alone by connectivity of $G-\{a,t\}$, giving $d_G(a)\le3$. Thus $J$ is 2-connected.
+
+If a triangle $xuyx$ with $u\in A$ is positive, use it. Its vertex complement is $J-u$ and its edge complement adds to $J$ two paths between the other two members of $A$, one through each of $x,y$. Otherwise switch so that all six edges from $x,y$ to $A$ are positive and $xy$ is negative. This is possible by first making $xy$ and the three edges from $x$ to $A$ positive and then switching $y$.
+
+\subh{If $A$ contains an edge, say $bc$,} exactly one of $bxcb,bxycb$ is positive. Both have connected vertex complement since $J-\{b,c\}$ is connected by 3-connectivity of $G$ (the pair $x,y$ would attach only at $a$). The first edge complement contains $J$ with $bc$ subdivided by $y$ and the added path $yxa$. The second is $J-bc$ with the path $byaxc$. It is connected after deleting $x$ or $y$ since $J-bc$ is connected, and after deleting any old vertex other than $a$ since the path replaces $bc$ or stays attached at its other end. Also $J-a-bc$ is connected. Otherwise $bc$ is a bridge of $J-a$. Any additional vertex on the $b$ side is cut off from $c$ in $G-\{a,b\}$, and similarly on the other side. This would give $\ord J=3$, impossible.
+
+\subh{If $A$ is independent,} add a negative triangle (all edges negative) on $A$ to $J$, obtaining $G'$. Minimum degree remains at least four. After any two or fewer vertex deletions in $G'$, passages through $x,y$ in $G$ can be replaced by triangle edges between surviving terminals. Hence $G'$ is 3-connected. For $\ord{G'}\ge6$ use induction to get $C'$ satisfying all conclusions. It uses at most two triangle edges.
+
+\textbf{Zero.} Keep $C'$. Some member of $A$ lies outside $C'$ by the chord condition. In the vertex complement replace any remaining triangle edge $uv$ by $uxv$. The surviving terminal joins $x$ to the complement and $xy$ attaches $y$. After edge deletion and any one vertex deletion, at least one of $x,y$ joins all surviving terminals in place of the triangle.
+
+\textbf{One.} Replace $bc$ by $bxyc$. In the edge complement the two surviving triangle edges $ba,ac$ become $bya,axc$. \textbf{Two.} Replace $bac$ by $bxayc$. The surviving edge $bc$ becomes $byxc$. Both replacements preserve the sign and leave the vertex complement unchanged. The edge complements are subdivisions of 2-connected graphs. No chord triangle arises. Old chords are inherited, and the chord neighbours of each new cycle vertex are nonadjacent or joined by a cycle edge.
+
+\textbf{Small order.} Otherwise $G'=K_5$ with remaining vertices $u,v$ outside $A$. Two paths among $xau,xbu,xcu$ have equal sign, say the first two. Their union is positive, leaving the path $ycv$ after vertex deletion. The edge complement contains $K_{2,3}$ on $\{y,v\},A$ with the added paths $yxc,vuc$. This proves Theorem 1. \hfill$\square$
+\newpage
+\heading{8\quad Limits of the conclusion and Hamiltonian examples}
+\subh{Sharpness of the order and degree assumptions.}
+In the all-negative $K_5$ each positive cycle has length four. Removing its edges leaves the fifth vertex as a cut vertex. In a cubic graph, for instance the 3-connected triangular prism, every cycle leaves vertices of degree one after edge deletion.
+
+\subh{The negative sign in Question 6.3.}
+Join two disjoint cliques of order $t\ge5$ by three independent edges, and make just one joining edge negative. Deleting two vertices leaves the cliques connected and at least one joining edge, so the graph is 3-connected. The minimum degree is $t-1$. A negative Hamiltonian cycle exists, using the negative edge, one other joining edge and a spanning path in each clique. But every negative cycle uses exactly two of the three joining edges, by parity across the cut. The remaining joining edge is a bridge. Thus no negative cycle has 2-connected edge complement, even for arbitrarily high minimum degree.
+
+For comparison, no cycle at all need make the edge complement disconnected or give it a vertex cut of size one or two. In $K_t$ for $t\ge7$ deleting the cycle edges and then at most two vertices leaves at least five vertices, each missing at most two neighbours. Two nonempty parts with no edges between them would both have size at most two.
+
+\subh{Question 6.1.}
+Now use cliques of orders $r,s\ge3$ joined as above. Make all edges of the first clique negative, all others positive. A Hamiltonian cycle exists and each crosses the cut exactly twice. Its part inside the first clique is a spanning path, so the Hamiltonian sign is always $(-1)^{r-1}$. The two cliques contain triangles of opposite signs. Hence the signing is neither balanced (all cycles positive) nor antibalanced (the sign of each cycle of length $j$ is $(-1)^j$).
+
+For $(r,s)=(3,3)$ all three Hamiltonian cycles are positive. For $(4,3)$ all six are negative. These counts follow by choosing two of the three joining edges and ordering the internal vertices of each spanning path. In either graph, deleting any one vertex leaves at least two of the joins and the negative four-cycle through their four ends. In an unbalanced necklace of balanced blocks as defined in [1, Section 1.1], deleting a joining vertex breaks the ring into balanced pieces meeting along cut vertices, leaving no negative cycle. Thus neither example belongs to the proposed list of exceptions in Conjecture 6.1.
+
+\subh{A qualification about necklaces.}
+The definition in [1] permits a single edge as one block. On $K_4$ make only edge $12$ negative. The positive diamond $K_4-12$ and the edge $12$ form such a necklace, yet $13241$ is positive and $12341$ is negative. Each cycle using more than one block traverses the whole ring. All such cycles have the same sign, since paths between the two terminals of a balanced block agree in sign. This sign must be negative because the necklace is unbalanced. A positive Hamiltonian cycle must lie within one block. For simple graphs with at least two blocks in the ring this is possible precisely for two blocks, one a single edge and the other containing a Hamiltonian cycle. Indeed a third joining vertex or any interior vertex of another block would be omitted.
+\newpage
+\heading{9\quad Two meanings of most in Conjecture 6.1}
+\subh{Fixed graph, independent fair signs.}
+Suppose there are $h\ge1$ Hamiltonian cycles, counted as distinct edge sets. Fix one $Q$. With edge indicator vectors over $\F$, set
+\[
+ d=\dim\operatorname{span}\{\mathbf1_{Q'}+\mathbf1_Q: Q'\text{ Hamiltonian}\}.
+\]
+All Hamiltonian signs agree exactly when the indicator of the negative edges is orthogonal to this space. Thus the probability of seeing both signs is $1-2^{-d}$. Since the space contains $h$ distinct vectors and is generated by $h-1$ nonzero vectors,
+$\log_2 h\le d\le h-1$. Along a sequence of Hamiltonian graphs, the probability tends to one exactly when $h\to\infty$.
+
+\subh{A typical underlying graph, simultaneously for every signing.}
+Suppose $\delta(G)\ge n/2+2$ and every triple has a common neighbour. We claim that monochromatic Hamiltonian signs imply balance or antibalance.
+
+We use the elementary fact that minimum degree at least $(m+1)/2$ on $m$ vertices guarantees a spanning path between any two prescribed ends. Add missing edges until the graph is complete, then undo one edge $xy$ at a time. If the current path $v_1\cdots v_m$ uses $x=v_i,y=v_{i+1}$, there exists $j\ne i$ with $xv_j,yv_{j+1}$ edges after undoing the addition. Indeed the two index sets in $\{1,\ldots,m-1\}$ have combined size at least $m-1$ and both miss $i$. Replace $xy,v_jv_{j+1}$ by these edges, reversing the intervening segment. This preserves the ends.
+
+For a four-cycle $uvwxu$ choose a common neighbour $z$ of $u,w$ outside it, possible since they have at least four common neighbours. Delete $u,w,z$. The remaining graph has minimum degree at least $(n-2)/2$, so has a spanning $v$--$x$ path. Close it by $vuzwx$ or $vwzux$. Equality of signs forces $uvwxu$ positive.
+
+Thus $f(u,v)=\sigma(uz)\sigma(zv)$ is independent of the common neighbour $z$. For any triple its three $f$-values multiply to $+1$ by using the same neighbour. Fixing a base vertex gives $f(u,v)=s_us_v$ with $s_u\in\{\pm1\}$. Switching by these labels makes every two-edge path positive. Consequently all incident signs agree at every vertex and, by connectivity, all edge signs agree. Both constant signings clearly work.
+
+In the uniform labelled model with each pair independently absent, positive or negative with probability $1/3$ each, the underlying graph is $G(n,2/3)$. The degree bound holds with probability tending to one by binomial concentration and a union bound. The probability of a triple with no common neighbour is at most $\binom n3(1-8/27)^{n-3}$. Hence with high probability the only monochromatic signings are the two switching classes above. The graph is Hamiltonian with high probability by closing a spanning path between adjacent vertices. For such typical graphs with $m$ edges the two classes are distinct by the presence of a triangle and each has $2^{n-1}$ signings by connectivity. Thus the conditional failure probability given the graph is $2^{n-m}=o(1)$. Conditioning on Hamiltonicity preserves the high-probability conclusion.
+\newpage
+\heading{10\quad Independent checks and scope}
+\subh{An exact test for the universal signing claim.}
+For a fixed graph, let $\mathcal C$ be the family of cycles passing both deletion tests and the chord test, before any signing is chosen. Let $M$ have their edge indicator vectors as rows over $\F$. For a signing vector $s$ marking negative edges, a counterexample is equivalent to
+\[
+                                 Ms=\mathbf1 .
+\]
+This system is inconsistent precisely when an odd number of distinct rows sum to zero. Equivalently, there is an odd family of admissible cycles using each edge an even number of times. Multiplying their signs verifies the implication for any signing directly. This also gives a consequence of Theorem 1 for graphs of arbitrary order under its hypotheses.
+
+The accompanying \texttt{check.cpp} generates complements with maximum degree $n-5$ or less, retaining all labellings in nondecreasing complement-degree order. Every graph has such a labelling. It filters for 3-connectivity by deleting vertex pairs. It enumerates simple cycles in increasing order of length, checks both deletion conditions and excludes triangles among chords. Binary elimination stops upon finding an odd dependence, whose original edge vectors are then summed again. These are counts of degree-ordered graphs, with possible isomorphic repetitions.
+
+\begin{center}
+\begin{tabular}{r|rrrr}
+$n$ & Generated & 3-connected & Certified & Largest witness found\\ \hline
+6 & 20 & 20 & 20 & 3\\
+7 & 923 & 923 & 923 & 3\\
+8 & 70,041 & 70,021 & 70,021 & 9
+\end{tabular}
+\end{center}
+Only triangles and four-cycles were needed in these checks. No restriction to these lengths is made in Theorem 1. The separate script \texttt{examples.py} enumerates the Hamiltonian cycles and all signings of the three small graphs in Section 8 concerning Question 6.1, and compares the counts with the rank calculation. Sections 1--9 do not use computation.
+
+\subh{Scope.}
+The vertex complement in the theorem is required to be connected. We do not claim 2-connectivity of that complement or a classification for all variants of Question 6.3. The two probability statements use explicit distributions. A counterexample to an exhaustive list does not refute a high-probability statement.
+
+\subh{References.}
+[1] T. Zaslavsky, \href{https://doi.org/10.1016/j.akcej.2018.01.011}{Negative (and positive) circles in signed graphs: A problem collection}, Sections 1.1 and 6. \href{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf}{Author's copy}.
+
+[2] J. G. Conlon, \href{https://doi.org/10.1002/jgt.10156}{Even cycles in graphs}, J. Graph Theory \textbf{45} (2004), 163--223, especially Theorem 1.2 and Sections 2--3.
+
+{\small\color{soft}\textbf{Provenance.} Yuta Shibahara proposed investigating Questions 6.1 and 6.3 and required both deletion properties for the same cycle. ChatGPT developed the signed proof using Conlon's approach, drafted this note and wrote the checks. The Hamiltonian examples and probability arguments build on the project's earlier AI-assisted notes. This is a research draft without a claim of priority.}
+\end{document}

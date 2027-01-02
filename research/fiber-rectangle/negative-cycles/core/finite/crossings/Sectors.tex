@@ -1,0 +1,441 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{%
+ \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf,Scale=.95]
+ \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf,Scale=.96]
+}{%
+ \setmainfont{Noto Serif CJK JP}[Scale=.95]
+ \setsansfont{Noto Sans CJK JP}[Scale=.96]
+}
+\setmonofont{Latin Modern Mono}[Scale=.95]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .35pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={符号をいつ観測できるか},pdfauthor={柴原勇太とAIの共同研究},pdfsubject={符号をいつ観測できるか}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 符号付きグラフ　／　閉路と交換相互作用}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太と AI の共同研究　　2027 年 1 月 2 日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.44pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.35}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\LARGE #1\hspace{.65em}#3}\par\vspace{3pt}\nopagebreak}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\boldj}[1]{{\sffamily\bfseries #1}}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .5pt\vspace{5pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\cut}{\mathcal D}
+\newcommand{\lam}{\Lambda}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\sg}{\sigma}
+\newcommand{\0}{\boldsymbol0}
+\newcommand{\bt}[1]{\text{\sffamily #1}}
+\newcommand{\capj}[2]{\par\vspace{1pt}{\small\boldj{図 #1}\quad #2}\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\linkto}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\lbl}[1]{\hfill{\footnotesize\sffamily #1}}
+\newcommand{\src}[1]{\par\vfill\hrule height .3pt\vspace{4pt}\noindent{\footnotesize\raggedright #1\par}}
+\tikzset{every node/.style={font=\small},arr/.style={-{Stealth[length=2.4mm]},line width=.67pt},box/.style={draw,line width=.6pt,inner sep=5pt,align=center},heavy/.style={line width=1.05pt}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fil}{\mathop{\rm Fil}}
+\newcommand{\row}[2]{\boldj{#1}\quad #2\par}
+\newcommand{\bkt}[2]{[#1,#2]_0}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\vnu}{\nu_2}
+\newcommand{\kk}{\mathbb F_2}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\oo}{\mathrm o}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\dG}{\nu_{\rm G}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\sref}[2]{\linkto{crossings/#1}{#2}}
+\newcommand{\nd}[1]{[\,#1\,]}
+\newcommand{\uK}{U_k}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\ey}{\mathrm e}
+\newcommand{\sgtwo}{s_2}
+
+\newcommand{\HH}{\mathsf H}
+\newcommand{\TV}{\mathcal T}
+\newcommand{\ham}{\operatorname{Ham}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Newt}{\operatorname{Newt}}
+\newcommand{\ope}{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Paired-states-and-Hamiltonian-cycles-in-cubic-bipartite-planar-graphs-September-24-2026/build/paper.tex}{OpenAI の対状態の原稿}}
+\begin{document}
+\markboth{研究の見取り図}{}
+\pdfbookmark[1]{符号をいつ観測できるか}{title}
+{\sffamily\small 算術繊維長方形理論\quad 研究ノート\qquad 2027 年 1 月 2 日}\\[9pt]
+{\sffamily\bfseries\LARGE 符号をいつ観測できるか}\\[6pt]
+{\large ハミルトン閉路、量子交換相互作用、フーリエ変換}\\[6pt]
+\boldj{柴原勇太（corcondor）と AI の共同研究}
+\topr
+低次の統計が一致する二つの配置を、何個の観測で区別できるか。柴原の問いを三つの場面で調べる。要点は、何に対して符号を付け、どの演算のあとに和を取るかにある。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\nam/\dat/\val in {0/{対状態}/{最小閉路被覆の成分数}/{初めて異なる周辺分布},-1.5/{辺の符号}/{最小 $T$ 結合の辺数}/{古典・量子の質問数},-3/{交換作用素}/{順序を持つ辺の積}/{温度展開の初出次数}}{
+\node[box,text width=2.5cm] (a) at (0,\y){\nam};
+\node[box,text width=4.3cm] (b) at (4.45,\y){\dat};
+\node[box,text width=4.15cm] (c) at (9.78,\y){\val};
+\draw[arr](a)--(b);\draw[arr](b)--(c);}
+\end{tikzpicture}
+\capj{1}{同じ直交性でも検出の意味が違う。どの統計で相殺が起きるかを個別に決める。}
+\end{center}
+\row{02--06　ハミルトン閉路}{OpenAI の対状態の議論を座標別に展開する。最初に差が現れる次数を決め、任意の次数で下界を達成するグラフを作る。}
+\row{07--12　量子交換相互作用}{同時に作用させる場合と、順番に作用させる場合を分ける。星と三正則グラフでは、局所次元 2 と 3 の差を整数計算で追える。}
+\row{13--15　計算量と整数論}{数え上げへの帰着、全フーリエ係数を復元する回路、実数の複数の桁を同時に数える条件付き評価を扱う。}
+\src{研究主導、符号・基底・直交性、情報理論と量子論の着想は柴原勇太。数学的な拡張、証明案・検算・記述は AI が担当。未査読・未形式化。理論模型の解析であり、物理実験は行っていない。}
+
+\pg{02}{対状態}{何か所を同時に見れば符号が分かるか}
+$T$ を分離三角形のない単純な球面三角形分割とし、全頂点の次数が偶数とする。面を白黒に塗り、外側の黒面の三頂点を根とする。内側の黒面集合 $A$ と根以外の頂点集合 $X$ は共に $N=|V(T)|-3$ 個。
+\sect{OpenAI の原稿から使う構成}
+各黒面 $t$ にその上の頂点 $s(t)$ を割り当てた全単射 $s:A\to X$ を状態という。全座標で異なる二状態 $r,s$ を組にすると $r(t)$ と $s(t)$ を結ぶ辺が $X$ を覆う。根を通らず各黒面から一本ずつ使う閉路被覆を $D$ とする。
+\[
+ c=\min_D c(D),\qquad c(D)=D\text{ の閉路成分数}.
+\]
+各閉路は奇数長である。被覆の成分ごとに独立に向きを選べるので、各 $D$ は $2^{c(D)}$ 組の順序付き状態対を与える。
+\sect{成分を一斉に調べる}
+各 $s(t)$ の対辺が作るグラフが森であり、かつ相手のある状態を残す。集合を $\mathcal S$ とする。相手は一意に定まる。進行方向の左に黒面がある辺を $+1$、他を $-1$ と数え、総和の三分の一を $J$ とする。反時計回りの一成分は $J=-1$ を与え、$\epsilon_s=i^{N+J}=\pm1$ が定まる。これは元のグラフの辺符号とは別に定める。
+\[
+ \boxed{\ \begin{gathered}
+  c-1\text{ か所以下のどの指定でも正負が同数}\\
+  c\text{ か所のある指定では個数が異なる}
+ \end{gathered}\ }
+\]
+さらに $\HH(G)$ を双対三正則グラフ $G$ の無向ハミルトン閉路の個数とすると
+\[
+                 \HH(G)\ \ge\ 3|\mathcal S|\ \ge\ 3\cdot2^c .
+\]
+正の循環による初出次数と状態対の消去法は原稿に由来する。ここでは独立な座標を導入し、周辺分布、状態の数、等号時の構造を読む。
+\src{\ope　／　\sref{pairs.md}{拡張の証明と符号の定義}　／　\sref{pairs.py}{状態対の直接列挙}}
+
+\pg{03}{対状態}{長方形差分から立方体が現れる}
+各接続 $(t,v)$ に変数 $a(t,v)$ を与え、$a(s)=\sum_t a(t,s(t))$ とする。
+被覆の各辺を黒面の中心経由の二辺に替え、閉路 $C$ に沿って反時計回りに足した量を $I_C(a)$ とする。中心から頂点へ向かうときが正。
+\[
+ \boxed{\ [\deg c]\sum_{s\in\mathcal S}\epsilon_s \ee^{a(s)}
+   =(-1)^{(N-c)/2}\sum_{D:\,c(D)=c}\prod_{C\subset D} I_C(a).\ }
+\]
+各成分の向きを反転した二項を合わせると二方向の到着点の重み和 $L_+,L_-$ について $-i(\ee^{L_+}-\ee^{L_-})$ になり、定数が消える。共通因子は $i^N$。よって $c$ 次より前は全て零。各内部面の循環を正にすれば右辺に相殺はなく、次数は厳密に $c$。異なる座標から一つずつ選んだ積の係数が、指定を満たす状態の正負の個数差になる。
+\sect{なぜ少なくとも $2^c$ 個必要か}
+値が変化する座標で切れば二つ以上の部分に分かれる。各部分ではさらに $c-2$ 座標まで正負同数である。帰納的に各部分に少なくとも $2^{c-1}$ 個が必要となる。
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.86cm]
+\foreach \a in {0,1}{\foreach \b in {0,1}{
+\draw (\a*2,\b*2)--++(.95,.72);
+\foreach \k in {0,1}{
+\pgfmathtruncatemacro\q{mod(\a+\b+\k,2)}
+\node[fill=white,circle,draw,inner sep=1.5pt] at (2*\a+.95*\k,2*\b+.72*\k){\ifnum\q=0 $+$\else $-$\fi};}}}
+\foreach \k in {0,1}{\begin{scope}[shift={(\k*.95,\k*.72)}]\draw (.28,0)--(1.72,0) (.28,2)--(1.72,2) (0,.28)--(0,1.72) (2,.28)--(2,1.72);\end{scope}}
+\node[anchor=west,align=left,text width=8cm] at (4.1,1.38) {等号のときは差が出る $c$ 座標に射影すると、全てのセルに一つずつ状態があり、符号が一方向ごとに反転する。};
+\end{tikzpicture}
+\capj{2}{$c=3$ では一面だけ見ても二座標の指定でも、正負は相殺する。}
+\end{center}
+外面の一辺を固定すると、森の状態を双対の閉路に単射で移せる。閉路の補集合からその辺を外し、根への向きを復元すれば状態が戻る。外側の三辺の選択は互いに重ならない。
+\src{\sref{pairs.md}{向きの係数と等号時の全座標}　／　\sref{pairs.txt}{検算結果}}
+
+\pg{04}{無限族}{任意の検出次数で等号を達成する}
+$k\ge2$ とし、二つの極 $b,d$ の間に $k$ 本の道 $bz_id$ を置く。隣接する二つの道の間は図の四角形で埋める。添字を $k$ で巡回させる。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate(b)at(0,1.9);\coordinate(d)at(0,-1.9);\coordinate(l)at(-2.2,0);\coordinate(r)at(2.2,0);
+\coordinate(x)at(0,.6);\coordinate(y)at(0,-.6);
+\draw[heavy] (b)--(l)--(d)--(r)--cycle;
+\draw (b)--(x)--(y)--(d) (l)--(x)--(r) (l)--(y)--(r);
+\foreach \p/\s/\v in {b/above/b,d/below/d,l/left/z_i,r/right/z_{i+1},x/right/x_i,y/right/y_i}{\fill (\p)circle(2.1pt)node[\s,fill=white,inner sep=1.5pt,xshift=1pt]{$\v$};}
+\node[anchor=west,align=left,text width=7.3cm]at (3.6,.15){一つの区画に六つの三角形。\\全体の頂点数は $3k+2$、\\双対グラフ $G_k$ の頂点数は $6k$。\\[6pt]極は次数 $2k$、$z_i$ は次数 6、\\$x_i,y_i$ は次数 4。};
+\end{tikzpicture}
+\capj{3}{区画を横に連結する。$k=2$ でも $z_0,z_1$ は異なる点である。}
+\end{center}
+\sect{検出に必要な座標数}
+$b z_0 x_0$ を根の三角形に選ぶ。黒面は $b z_i x_i,\ d z_i y_i,\ x_i y_i z_{i+1}$ の三種。第一種は $i>0$ で $z_i x_i$、残る二種は $i=0$ で $d y_0$ と $y_0 z_1$ を強制する。$z_1$ は埋まったので $d y_1$ が選ばれ、極 $d$ も埋まる。従って $i\ge2$ では $z_i y_i$ を使い、$i>0$ の全てで $x_i y_i$ を使う。被覆は五角形一つと $k-2$ 個の三角形に限られる。よって $c=k-1$。向きの全選択が $2^c$ 個で、前頁の下界から全てが異なる森の状態になる。
+\sect{実際の閉路数}
+双対の閉路は誘導木二本への分割に対応する。極が別々なら $z_i$ の選び方が自由で $2^k$ 通り。同じなら二つの極を結ぶ区画を一つ選び、残りに二通りずつの選択がある。
+\[
+              \boxed{\ \HH(G_k)=2^k+k2^{k-1}=(k+2)2^{k-1}.\ }
+\]
+等号を達成したのは状態数の下界である。閉路への単射が全射であることまでは意味しない。
+\src{\sref{rings.md}{被覆の強制と木の分割}　／　\sref{rings.py}{双対上の直接探索}}
+
+\pg{05}{切替と相殺}{閉路が多くても符号和は消える}
+$G_k$ の辺を一様独立に符号付けし、ハミルトン閉路の正の本数から負の本数を引いた値を $S$ とする。各面の周囲の負辺数の偶奇 $\eta_v$ は切替類を記述する。全和零という一つの制約がある。ここでの切替は頂点の置換を含まない。
+\sect{閉路の符号を二次形式で読む}
+$p_i=\eta_{x_i},\ \delta_i=p_i+\eta_{y_i},\ v_i=\eta_{z_i}+p_i+p_{i-1}$ と置き、$B=\eta_b$ を加えると独立な $3k+1$ ビットになる。極が別の木にある閉路の符号和は
+\[
+ S_1=(-1)^{B+\sum_i\delta_i}
+ \sum_{u\in\kk^k}(-1)^{\sum_i(v_i u_i+\delta_i u_i u_{i+1})}.
+\]
+極が同じ木にある寄与 $S_2$ は、$\delta_i=1$ が二つ以上なら零。一つ以下なら残りの自由な符号を数える。$S_1$ の二次形式は輪あるいは道の集まりで、各奇数頂点の道が一つずつ核の次元を増やす。
+\[
+  \boxed{\ \Prb(S\ne0)\ \sim\
+                  \left(\frac{1+\sqrt{33}}8\right)^k\ }\qquad(k\to\infty).
+\]
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+$k$& 閉路数 & $\Prb(S=0)$ & 正負混在時の最小少数比\\
+\midrule
+3&20&$11/32$&$1/5$\\
+6&256&$138747/262144$&$1/8$\\
+一般&$(k+2)2^{k-1}$&下記の厳密式を参照&$1/(k+2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+全閉路が同符号の切替類は二つだけ。両符号が出るときは $|S|\le k2^{k-1}$ で等号例がある。閉路数、符号和の消滅、少数側の割合は異なる振る舞いを示す。
+\src{\sref{rings.md}{符号和の分解と有限 $k$ の確率式}　／　\sref{rings.txt}{$2\le k\le6$ の全切替類との照合}}
+
+\pg{06}{整数格子}{全ての閉路で一定になる面の重み}
+一般の偶数次数三角形分割 $T$ に戻る。頂点数を $n$、双対のハミルトン閉路の片側にある誘導木の頂点集合を $A$ とする。両側を区別して記録する。木の辺と境界辺の数から
+\[
+ w_v=\deg_T(v)/2-1,\qquad \sum_{v\in A}w_v=n-3 .
+\]
+この制約が整数上の全ての情報を与える条件は
+\[
+ \boxed{\ \operatorname{span}_{\mathbb Z}
+   \{\one_A-\one_{A'}\}=\ker_{\mathbb Z}w^{\mathsf t}.\ }\tag{1}
+\]
+実際、次数 4 の頂点では $w_v=1$ なので、(1) は任意のアーベル群 $B$ について「和が一定の面重み全体 $I_B$ は $Bw$」と同値になる。向き付き閉路の辺の和に戻すときは、さらに全面の和を零とする。
+\sect{分解してから検査する}
+分離三角形で二分したとき、両側で境界の色をそろえて木を貼り合わせる。各片の重みを外側で零に延長して
+\[
+       I_B(T)=I_B(T_1)\oplus I_B(T_2).
+\]
+従って分離後の $s$ 片が (1) を満たせば、$\kk$ では同符号の切替類が $2^s$ 個ある。境界の色を実現できることに OpenAI の結果を使う。
+\sect{四頂点を固定しても残る自由度}
+一辺の両端と両側の対頂点を固定し、同じ境界値の中だけで差を取る。残りの座標上で整数核を生成するという強い検査を、$n\le22$ の分離三角形のない全 54,173 図、全 3,172,335 辺で確認した。この性質は所定の円板を三枚以上巡回状に貼る操作で保存される。有限検査から任意のグラフについて (1) を主張することはできない。
+\src{\sref{splitting.md}{直和と貼り合わせの証明}　／　\sref{boundary.txt}{境界検査}　／　\href{https://users.cecs.anu.edu.au/~bdm/plantri/}{plantri}}
+
+\pg{07}{観測の最小回数}{三角形一つを一回の質問とする}
+行頂点に符号 $w_u$ を置く。列を一つ固定し、行間の辺は負、行と列の符号を $w_u$ とする。行対 $e=uv$ の三角形は $X_e=w_uw_v=1$ のとき負である。質問できる行対のグラフを $G=(V,E)$、$h=|V|$ とする。
+\[
+ \chi_T(w)=\prod_{u\in T} w_u,\qquad
+ 2^{-h}\sum_w\chi_T(w)\prod_{e\in A}X_e=\one_{\partial A=T}.
+\]
+$\partial A$ は奇数次数の頂点の集合。このクロネッカーのデルタが、柴原の直交性による方法と $T$ 結合をつなぐ。各連結成分に $T$ が偶数個ずつあると仮定し、$t=\min_{\partial A=T}|A|$ と置く。
+\begin{center}
+\begin{tikzpicture}[x=.78cm,y=.78cm]
+\foreach \i in {0,...,6}{\draw[heavy] (\i,0)--(\i,1.35);\fill (\i,0)circle(2pt) (\i,1.35)circle(2pt);}
+\node at(3,-.6){完全マッチング　$t=7$};
+\begin{scope}[xshift=8.8cm,yshift=.69cm]
+\foreach \i in {0,...,12}{\draw(0,0)--({360*\i/13}:1.15);\fill({360*\i/13}:1.15)circle(2pt);}
+\fill(0,0)circle(2pt);\node at(0,-1.75){星　$t=13$};
+\end{scope}
+\end{tikzpicture}
+\capj{4}{$T=V$ の 14 行。同じ全行積を、異なる質問グラフから復元する。}
+\end{center}
+\sect{正解を得る最小質問数}
+古典的には $t$ 回、辺の値を重ね合わせで質問できる量子ビットオラクルでは $\lceil t/2\rceil$ 回である。二辺の積は位相に移すと一回で分かる。逆に $q$ 回後の平均出力は辺の値の高々 $q$ 次、量子では高々 $2q$ 次の多項式である。上の直交性で次数が $t$ 未満なら無相関。従って一様な入力で正答率が半分を少しでも超えるためにも同じ回数が要る。
+\src{\sref{geometry.md}{質問の模型と帰着}　／　\href{https://arxiv.org/abs/quant-ph/9802049}{量子質問の多項式法}　／　\sref{geometry.txt}{検算}}
+
+\pg{08}{交換相互作用}{なぜ中心化で次数が三倍になるか}
+各頂点に $\mathbb C^N$ を置く。$N\ge2$ とし、二頂点を交換する作用素 $P_e$ と、その規格化トレースを引いた $K_e=P_e-I/N$ を比べる。$\tau=N^{-h}\Tr$ として
+\[
+ R_T^Q=2^{-h}\sum_w\chi_T(w)\,
+   \tau\exp\Big(\sum_e J_e\beta^{d_e}X_e Q_e\Big),\qquad Q=P,K.
+\]
+$d_e$ は正整数で、$t$ を最小 $T$ 結合の費用 $\sum d_e$ に読み替える。結合強度 $J_e$ は独立変数とする。$T$ は空でないとする。
+\sect{交換 $P$ なら $t$ 次}
+各語の辺の出現回数を $n_e$ とする。前頁の直交性で、奇数回現れる辺は $T$ 結合である。交換を掛けたものは置換であり、その作用のトレースは正。最小結合を一回ずつ使う語に相殺はない。
+\sect{中心化した交換 $K$ なら少なくとも $3t$ 次}
+一回の出現を多重グラフの辺一本とする。橋があれば巡回性でその橋を先頭に移し、両側を端点まで部分トレースする。ユニタリ対称性からそれぞれスカラーとなり、$\tau K_e=0$ が残る。
+\[
+  |U\cap T|\equiv1\pmod2
+       \quad\Longrightarrow\quad
+      \sum_{e\in\delta U} n_e\ \text{は奇数かつ 3 以上}.
+\]
+従って $n/3$ は全ての奇カット制約を満たす。Edmonds と Johnson の $T$ 結合多面体定理により $\sum_e d_e n_e\ge3t$。ここまでの議論は積の順序によらない。
+\sect{等号に要るもの}
+最小結合の一つが $s$ 辺なら、$N$ に $3s$ より大きい素因数があるとき同時指数の $3t$ 次は非零多項式となる。小さい $N$ では色の縮約で消える場合がある。
+\src{\sref{exchange.md}{語のトレースと奇カットの証明}　／　\sref{joins.txt}{多重グラフの検査}}
+
+\pg{09}{順序と強度}{辺を一つずつ作用させると何が変わるか}
+辺の順序をあらかじめ決め、同時指数を
+$\prod_e \exp(\beta^{d_e}J_e X_e K_e)$ に替える。和を取る前に順序を指定する操作であり、一般にこの積はエルミート作用素ではない。
+\sect{森では一辺の計算に帰着する}
+葉を部分トレースするとその隣にはスカラーだけが残る。森に支えを持つ積の規格化トレースは一辺の関数の積になる。
+\[
+ f_N(z)=\ee^{-z/N}(\cosh z+N^{-1}\sinh z),\quad
+ [z]f_N=0,\qquad c_N=[z^3]f_N=\frac{1-N^2}{3N^3}.
+\]
+正の費用では最小結合 $F$ は閉路を含まない。よって $3t$ 次の $\prod_{e\in F}J_e^3$ の係数は $c_N^{|F|}\ne0$。どの $N\ge2$ でも $3t$ 次に達する。
+\sect{強度を別々に変える意味}
+最小結合の指示ベクトルの凸包を $\mathcal J$ とし、非零単項式の指数ベクトルの凸包を $\Newt$ と書く。前頁の奇カットの議論は、全ての候補の指数ベクトルが $3\mathcal J$ に入ることも示している。従って
+\[
+ \boxed{\ \Newt([\beta^t]R_T^P)=\mathcal J,\qquad
+       \Newt([\beta^{3t}]R_T^{\rm ord})=3\mathcal J.\ }
+\]
+同時指数でも $T=V$、単位費用、完全マッチングが存在する場合には、各最小結合の全ての辺が互いに素で可換なので同じ凸包になる。
+\sect{等重みに戻すときの注意}
+多項式が零でなくても $J_e=1$ にそろえると単項式同士の差が消える。元の反復括弧で、特定位置に大きな重みを置いた混合モーメントと、等重み評価 $L_m$ を別に調べる理由もここにある。
+\src{\sref{geometry.md}{凸包の両包含と条件}　／　\sref{exchange.md}{森の部分トレース}　／　\linkto{weightflow/spinbasis.md}{等重みと追加観測}}
+
+\pg{10}{星形の四体模型}{同じグラフで二次元と三次元を比べる}
+中心のスピンが $1/2$、葉のスピンが $b_i/2$ の星で、辺符号を $\epsilon_i$、全結合の大きさを等しくする。
+\[
+ X_\epsilon=4S_0\cdot\sum_i\epsilon_i S_i,\qquad
+ u_b(z)=\frac1{b+1}\sum_{j=0}^b\ee^{(b-2j)z}.
+\]
+正負二群の角運動量の和をそれぞれ $A,B$、全角運動量を $J=S_0+A+B$ とすると $X_\epsilon^2=8(A^2+B^2)-4J^2+3$。両群のスピンを先に固定してから中心を加えると、重複度 2 の全スピンでは二つの固有値が相殺する。両端の寄与を足すと
+\[
+ \boxed{\ \tau\sinh(zX_\epsilon)=
+ -\sinh^2z\sum_i\epsilon_i u'_{b_i}(z)\prod_{j\ne i}u_{b_j}(z).\ }
+\]
+右辺は符号について一次である。従って奇数本かつ三本以上の辺の積に対応するフーリエ係数は、同時指数では全次数で消える。
+\sect{葉が三つで強度が $a,b,c>0$ の場合}
+今度は全点を $\mathrm{SU}(N)$ の基本表現にし、$K_e$ を使う。$y=N^2$ と置く。全辺積の同時指数での九次係数は
+\[
+ (abc)^3\,\frac{(y-1)(y-4)(40+20y-3y^2)}{4320 N^9}.
+\]
+$N\ge3$ では非零。$N=2$ では九次と十一次が零で、十三次の係数は
+\[
+ \frac{(abc)^3}{425779200}
+   \big((a^2-b^2)^2+(b^2-c^2)^2+(c^2-a^2)^2\big).
+\]
+正の範囲でこれが消えるのは $a=b=c$ のときに限る。ところが順序を保つ積ならば $N=2$ でも九次で $-(abc)^3/512$ となる。等強度で失う相関を、強度の変化と作用の順序が別々に回復する。
+\src{\sref{star.md}{角運動量の合成と整数証明}　／　\sref{star.py}{置換環での検証}　／　\sref{spins.txt}{異なるスピンでの検算}}
+
+\pg{11}{色の縮約とゼータ値}{演算の順序を積分すると偶数ゼータ値が出る}
+ループのない三正則グラフに $h$ 頂点、$r=3h/2$ 本の辺があるとする。ここで見るのは全辺を一度ずつ使う係数だけである。
+\[
+       D_N(G)=[\prod_e x_e]\,\tau\exp\Big(\sum_e x_e K_e\Big).
+\]
+辺に一様独立な時刻を付けると、全 $r!$ 通りの順序の平均を積分で表せる。各頂点で三時刻の順列符号は
+\[
+ V(a,b,c)=K(a,b)+K(b,c)+K(c,a),\quad
+ K(u,v)=\operatorname{sgn}(v-u)-2(v-u).
+\]
+この二変数の $K$ は実数値の核。どちらの変数の積分も零なので、一端だけで選択された辺は消え、閉路が残る。非定数フーリエ基底 $\ee^{2\pi i n t}$ の固有値は $i/(\pi n)$。偶数長 $\ell$ の閉路の寄与には
+\[
+          b_\ell=\frac{2\zeta(\ell)}{\pi^\ell}
+                =\frac{2^\ell |B_\ell|}{\ell!}
+\]
+が現れる。奇数長では正負の周波数が相殺する。
+\sect{局所的な色の因子}
+$\Tr(T^aT^b)=\delta_{ab}/2$ と規格化すれば
+$K_e=2\sum_a T^a\otimes T^a$、$\Tr(T^aT^bT^c)=(d^{abc}+if^{abc})/4$。
+頂点を共有しない偶数閉路族 $\mathcal C$ 上で入辺、出辺、残る辺の順に $f$、その外では $d$ を置く。辺ごとに色添字を縮約した値を $T_N(\mathcal C)$ とすると
+\[
+ \boxed{\ 2^{h/2}N^hD_N(G)=
+   \sum_{\mathcal C}T_N(\mathcal C)\prod_{C\in\mathcal C} b_{|C|}.\ }
+\]
+空の族も含む。素粒子論のグルーオン振幅と共有するのは色テンソルである。このトレースには外線の運動量や散乱条件は入らない。
+\src{\sref{cubic.md}{順序積分の導出と記号}　／　\href{https://arxiv.org/abs/1912.13302}{Haber の群恒等式}　／　\href{https://arxiv.org/abs/hep-ph/9910563}{散乱振幅の色分解}}
+
+\pg{12}{符号相殺を避ける観測}{二組の時刻から閉路数を取り出す}
+平面三正則グラフで $P(G)$ を三色のラベル付き適正辺彩色数とする。$N=2$ では対称テンソル $d$ が零となり、全頂点を通る偶数閉路族だけが残る。平面で巡回順を取ると符号がそろう。特に $p=h+1$ が素数なら
+\[
+              p\,2^rD_2(G)\equiv-P(G)\HH(G)\pmod p .
+\]
+非平面の $K_{3,3}$ は $P=12$、$\HH=6$ でも $D_2=0$、$D_3=20/19683$ である。
+\sect{各頂点で同じ辺対を二回使う}
+辺ごとに独立に $q$ 通りの一様なラベル $a_e$ と、独立な二時刻 $t_e,t'_e$ を与える。各頂点 $v$ で接続辺の無順序対について和を取る。
+\[
+ X_v=\sum_{\{e,f\}\subset E(v)}\one_{a_e=a_f}K(t_e,t_f)K(t'_e,t'_f).
+\]
+二組の積分を別々に取る。偶数閉路だけからなる全域二正則部分グラフ $F$ の成分数を $c(F)$ とすると
+\[
+       q^h\E\prod_v X_v=W_G(q)
+         =\sum_F q^{c(F)}\prod_{C\subset F} b_{|C|}^2 .
+\]
+\sect{二進付値が成分を分離する}
+二進の桁和を $s_2$ とすると $\nu_2(b_\ell)=s_2(\ell)-1$。$q=2^{k+2}$、$k\ge1$ とすれば、各項を $q b_h^2$ で割った付値は
+$k(c(F)-1)+2(\sum_C s_2(|C|)-s_2(h))$ となる。繰上がりはこの値を下げない。
+\[
+ \boxed{\ \frac{W_G(2^{k+2})}{2^{k+2}b_h^2}
+            \equiv\HH(G)\pmod{2^k}.\ }
+\]
+平面性は不要。さらに $p=h+1$ が素数なら $p^2W_G(1)\equiv\HH(G)\pmod p$。$K_{3,3}$ では $6\bmod7$ を回復する。
+\src{\sref{clocks.md}{平方と桁和の証明}　／　\sref{clocks.txt}{八例の検算}　／　\sref{cubic.txt}{色の縮約の照合}}
+
+\pg{13}{計数への応用}{最小の検出器はいくつあるか}
+単位費用で $t$ 本の最小 $T$ 結合の個数を $a_t$ とする。各強度を独立に、確率 $2/3$ で $-1$、確率 $1/3$ で $2$ に選ぶ。$\E J_e=0$、$\E J_e^3=2$ より、平均後に奇数回現れる辺は少なくとも三回使う。ちょうど $3t$ 回で残るのは最小結合を三回ずつ使う項だけである。
+\[
+ \boxed{\ [\beta^{3t}]\E_JR_T^{\rm ord}=(2c_N)^t a_t .\ }
+\]
+$T=V$、$h$ 偶数なら、同時指数でも $3h/2$ 次は $(2c_N)^{h/2}$ 倍の完全マッチング数になる。期待値を取ったことが重要である。
+\sect{完全マッチングへの帰着}
+$m=|E|$ とし $A_T(x)=\sum_{\partial F=T}x^{|F|}$ とする。各点を三角形の輪に置き換え、各辺にはダイヤモンドを $R$ 個並べる。局所的に二通りの完成と、使わない辺ごとに $2^R$ 通りの完成を持つ最大次数 3 の単純グラフ $B_R$ が得られる。
+\[
+         \#\mathrm{PM}(B_R)=2^{h+Rm}A_T(2^{-R}).
+\]
+$0<\epsilon<1$ に対し $R=m+\lceil\log_2(4/\epsilon)\rceil$ とすれば
+\[
+ 0\le 2^{-h-R(m-t)}\#\mathrm{PM}(B_R)-a_t\le 2^{m-R}\le\epsilon/4 .
+\]
+従って一般グラフの完全マッチング数について OpenAI 第 113 項の乱択近似定理を用いれば、最小 $T$ 結合の数にも相対誤差 $\epsilon$ の乱択近似が得られる。グラフ変換と誤差の不等式はこの外部定理に依存しない。
+\src{\sref{matching.md}{グラフ構成、定理の出典と仮定}　／　\sref{joins.py}{有限例の直接列挙}。外部の乱択アルゴリズムは実装していない。}
+
+\pg{14}{フーリエ計算量}{温度だけを変えても全変換が必要か}
+$G$ の連結成分数を $c$、$r=h-c\ge1$、$M=2^r$ とする。
+\[
+ \mathcal X=\{(w_u w_v)_{uv\in E}:w\in\{\pm1\}^V\}\simeq\kk^r.
+\]
+辺符号 $x$ ごとの規格化トレースを $f_x(\beta)$ とする。入力はこの $M$ 個の値だけ。求めるのは全ての許される $T$ についての $M^{-1}\sum_x\chi_T(x)f_x(\beta)$ である。
+\sect{一次元の曲線が空間全体を張る}
+単位費用で強度を正の一般の値に固定する。除外するのは真の代数集合である。$P,K$ の同時指数と順序積の四通りで、任意の開区間 $I$ について
+\[
+        \operatorname{span}_{\mathbb C}
+        \{(f_x(\beta))_x:\beta\in I\}=\mathbb C^M .
+\]
+証明では指数関数の指数 $\gamma\sum y_e J_e$ を $y\in\mathcal X$ ごとに選ぶ。例えば中心化した同時指数では $\gamma=1-1/N$。$x\ne y$ のとき不一致の辺だけを残すと、$K_e$ に固有値 $-\gamma$ がないので一般の強度でその指数は出ない。$x=y$ では全対称テンソルがこの指数を持つ。従って係数行列は正則な対角行列である。等強度ではこの結論が破れる。三葉の星は具体例である。
+\sect{どの計算模型での更新か}
+$\beta$ に依存しない二入力線形回路なら、曲線上で正しい回路は空間全体でウォルシュ変換に一致する。OpenAI 第 379 項の下界と Alman の別稿の上界を用いれば、この模型での大きさは
+\[
+                         \Theta(M\sqrt r).
+\]
+一方、OpenAI 第 130 項の $O(n(\log n)^{1-10^{-13}})$ は準備や添字処理を含む厳密演算機上の離散フーリエ変換である。いずれからも個々のトレースを計算する時間や、浮動小数点での安定性は分からない。
+\src{\sref{fourier.md}{四通りの証明と外部定理へのリンク}　／　\sref{fourier.txt}{有理数上の階数検算}　／　\href{https://hexagonmath.org/2612.12732v1}{Alman 第 1 版}}
+
+\pg{15}{曲線周期と桁}{同じ実数の複数の桁をどう比較するか}
+収束する多重ゼータ値の反復積分は、しばしば特異点を端点に取る。OpenAI 第 382 項の曲線周期体を使うには、経路をその定義に合わせる必要がある。基点 $1/2$ に戻る閉路から正規化した解を一語ずつ復元できる。詳しい証明を別稿にまとめた。
+\sect{条件付きの同時分布}
+実曲線周期体の元 $\alpha_i$ と $1$ は有理数上一次独立とする。各 $\alpha_i$ ごとに、固定した底 $b_i$ と固定個数の桁位置 $k_{ij}$ を取り、$b_i^{k_{ij}}\le H^C$ とする。トーラス上の一様確率測度を次の写像で移したものを $\nu$ と置く。
+\[
+             \Phi(x)=(b_i^{k_{ij}}x_i\bmod1)_{ij}.
+\]
+第 382 項の整数に関する部分空間定理（実係数は曲線周期体、有限素点の係数は代数的）を仮定すると、長さ $H$ の任意の連続整数区間 $I$ と弧の直積 $B$ に対して
+\[
+ \boxed{\ \#\{n\in I:\Phi(n\alpha)\in B\}
+       =H\nu(B)+O_{\epsilon}(H^\epsilon).\ }
+\]
+定数は固定した実数や底、窓の数、$C$ にも依存する。開始位置と許された桁位置には一様である。
+\sect{確率を単純に掛けてはいけない理由}
+例えば一つの実数から二進の第 1 桁を二度読むと、二回とも零になる一様基準の確率は $1/2$ である。異なる窓が重なる場合も一致条件を残す必要がある。フーリエ展開で周波数がちょうど零になる項を全て残すと、この $\nu$ が出る。
+ここで変えるのは整数倍 $n\alpha$ の $n$ である。固定された一つの展開の正規性や、二進解析で得た根の非整数性を証明する式ではない。
+\src{\sref{digits.md}{窓の重複度と誤差評価}　／　\sref{periods.md}{曲線周期の仮定}　／　\linkto{weightflow/onepath.md}{基点を一つにした復元}　／　\sref{windows.txt}{有限例}}
+
+\pg{16}{検証と残る問題}{整数で証明できた範囲を区別する}
+\sect{ハミルトン閉路の両側を使う整数検査}
+plantri で生成した単純な四連結の偶数次数三角形分割について、6 頁の (1) を検査した。次数 4 の頂点に対応する座標を落として整数の単数ピボットで消去する。必要な $n-1$ 本を得れば全整数格子が生成される。
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$n$ & 双対の頂点数 & 図の数 & 調べた木の分割数 & 検査法\\
+\midrule
+22&40&37,231&9,342,198&全列挙\\
+23&42&114,560&36,926,300&全列挙\\
+24&44&384,053&101,440,531&早期終了\\
+25&46&1,244,056&420,135,749&早期終了\\
+26&48&4,193,857&1,787,069,725&早期終了\\
+\bottomrule
+\end{tabular}
+\end{center}
+$6\le n\le26$ で未認証の図は零。早期終了の行は、証明に十分な分割が集まった時点で各図の探索を終えた。閉路の総数はこの三行からは読めない。四頂点を固定する強い検査は $n\le22$ までである。
+\sect{元の予想には何が必要か}
+二時刻の観測では $b_\ell^2$ の付値から、連結成分を増やしたときに追加費用が生じた。これが 12 頁の一回の評価からハミルトン閉路数を取り出せる理由である。一方、単一反復括弧では同じ付値の項の和にも繰上がりがある。混合モーメントが非零でも、等重みの点で消えないという結論には独自の評価が要る。
+\sect{次に調べる命題}
+どの四連結偶数次数三角形分割でも (1) が成立するか。成立すれば全ハミルトン閉路が同符号となる切替類数を、分離三角形による分解だけで決定できる。この一般命題と全深さの $L_m\ne0$ は未解決である。
+\src{\sref{partitions.cpp}{整数検査}　／　\sref{partitions.txt}{全出力}　／　\sref{README.md}{再現方法と出典}　／　\linkto{weightflow/RecoveryMap.pdf}{別稿　反復括弧への応用}}
+\end{document}

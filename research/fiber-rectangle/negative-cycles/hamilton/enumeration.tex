@@ -1,0 +1,321 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Counting exceptions to both tour signs}
+\newcommand{\longtitle}{Counting the exceptions in Conjecture 6.1}
+\hypersetup{pdftitle={Counting the exceptions in Conjecture 6.1},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\begin{document}
+
+\newcommand{\Mono}{\mathcal M}
+\newcommand{\Other}{\mathcal X}
+\newcommand{\Neck}{\mathcal N}
+\newcommand{\Omit}{\mathcal U}
+\newcommand{\propG}{\mathcal R}
+\newcommand{\expsim}{\mathrel{\stackrel{\mathrm{exp}}{\sim}}}
+\newcommand{\err}{O(e^{-\Omega(n)})}
+\newcommand{\dd}{\mathrm d}
+\intro{In the uniform three-state model on $n$ labelled vertices the number of Hamiltonian signed graphs with all tours of one sign is asymptotic to $2^{\binom n2+n}$. After removing balanced and antibalanced signings the main term is $4n\binom{n-1}{2}2^{\binom n2}$. A single vertex of degree two accounts for almost the entire remainder. We also examine the two-block case in the definition of a necklace.}
+
+\hd{1. The frequency question and the proposed list}
+All graphs are finite and simple. A tour is a Hamilton cycle without orientation or starting point. A cycle sign is the product of the edge signs. We count signed graphs with at least one tour. The following four families separate two assertions in Zaslavsky's Conjecture 6.1.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item $\Mono$ consists of graphs in which all tours have a common sign.
+\item $\Other$ consists of members of $\Mono$ that are neither balanced nor antibalanced. Balanced means all cycles are positive. Antibalanced means each cycle of length $j$ has sign $(-1)^j$. We call the union of these two types canonical.
+\item $\Neck$ consists of Hamiltonian unbalanced necklaces of balanced blocks in the sense of Section 1.1 of the source. Their tours need not have a common sign.
+\item $\Omit=\Other\setminus\Neck$ consists of exceptions to the occurrence of both signs that lie outside the entire proposed list.
+\end{itemize}
+
+\begin{theorem}\label{uniform}
+Put $N=\binom n2$ and write $a_n\expsim b_n$ for $a_n/b_n=1+O(e^{-\gamma n})$ with some $\gamma>0$. For labelled signed graphs, allowing each pair to be absent, positive or negative,
+\[
+ \begin{aligned}
+ |\Mono|&\expsim 2^{N+n}, &
+ |\Other|&\expsim 4n\binom{n-1}{2}2^N,\\
+ |\Neck|&\expsim \binom n2 2^{N+n-2},&
+ |\Omit|&\expsim 2n\binom{n-1}{2}2^N.
+ \end{aligned}
+\]
+In particular, the proportion of $\Neck$ whose tours have one sign is asymptotic to $8(n-2)2^{-n}$. Almost all Hamiltonian unbalanced necklaces have tours of both signs.
+\end{theorem}
+
+With all $3^N$ signed graphs equally likely, Hamiltonicity itself has probability $1-\err$. Thus the conditional exception probability is asymptotic to $2^n(2/3)^N$. The same proportion holds when isomorphism classes or switching-isomorphism classes are sampled uniformly, as explained in Section 10. The word \emph{most} in the problem is not assigned a probability law.
+
+\newpage
+\hd{2. The exceptional role of a single-edge block}
+The source defines a necklace by joining at least two balanced blocks in a ring, using two distinct terminals in each. A block may be a single edge. The product around the ring is required to be negative. The two-terminal path sign in each balanced block is well-defined. Proposition 4.2 of the source characterizes these unbalanced blocks by the existence of at least two balancing vertices, meaning vertices whose deletion leaves a balanced graph. Every Hamiltonian graph is a block.
+
+\begin{prop}\label{neckdet}
+In a Hamiltonian unbalanced necklace all tours are negative if there are at least three blocks, or if there are two blocks each with a nonterminal vertex. In the remaining simple-graph case the blocks are a single edge $ab$ and a balanced block $B$. Positive tours are exactly the tours in $B$. Negative tours correspond bijectively to spanning $a$--$b$ paths in $B$.
+\end{prop}
+\begin{proof}
+A tour meeting a nonterminal vertex and also a vertex outside a block must pass through that block as a spanning path between its two terminals. Indeed a cycle visiting both sides of a separating pair uses a path on each side. For three or more blocks any tour contained in just one block misses a terminal on the other side. A cycle not contained in a single block must go all the way round the ring, since the only exits of a block are its two terminals. Such a tour is negative. For two blocks one can stay inside one block only when the other contributes no new vertex. Simplicity then makes the other block a single edge, and deleting that edge from a tour using it gives the asserted bijection.
+\end{proof}
+
+\smh{Examples under the literal definition.}
+A positive square with one negative diagonal has just one tour, positive. Adding the other diagonal positively gives one positive and two negative tours. In either case the endpoints of the negative diagonal are balancing vertices. For an all-positive-tour example outside both canonical types, give $K_4$ a single negative edge $ab$ and add $z$ joined positively just to $a,b$. The two tours avoid $ab$. There are triangles of both signs, and deleting either $a$ or $b$ leaves a balanced graph.
+
+\smh{Outside the list.}
+Make all edges of the $K_4$ negative instead and give $za,zb$ opposite signs. The two tours are still positive. Deleting any vertex leaves a negative triangle, and an odd positive tour excludes antibalance. At order six take the triangular prism and negate the three edges on one face for an all-positive example with minimum degree three. For an all-negative example of order six, take an all-negative $K_4$ and add a positive path of three edges between $a,b$ through two new vertices. Every tour uses that path and a three-edge path in $K_4$. There is a negative triangle after any deletion. The negative even tour excludes antibalance.
+
+Section 11 checks minimality for the two signs outside the list. These examples concern the classification clause under a literal reading of the source.
+
+\newpage
+\hd{3. The exact leading terms with biased probabilities}
+Let the probabilities of absence, positive and negative be $p_0,p_+,p_->0$, fixed, with sum one, independently on the $N$ pairs. Use
+\[
+ p=p_++p_-,\quad A=\max(p_+,p_-),\quad B=\min(p_+,p_-),
+ \quad \lambda=p_0+A,\quad \xi=p_0+B .
+\]
+The factor $g_m$ is $2^m$ if $A=B$ and $1$ otherwise. Put $D=p^2-\lambda(A^2+B^2)>0$.
+
+\begin{theorem}\label{weighted}
+For the unconditioned probabilities, where membership in $\Mono$ or $\Other$ already includes Hamiltonicity,
+\[
+\begin{aligned}
+ \Prb(\Mono)&\expsim g_n\lambda^N,\\
+ \Prb(\Other)&\expsim n\binom{n-1}{2}\,g_{n-1}
+ \,p_0^{n-3}\lambda^{\binom{n-1}2-1}D.
+\end{aligned}
+\]
+Conditioning on Hamiltonicity preserves both equivalents. In $\Other$ with conditional probability $1-\err$ there is just one degree-two vertex $z$, all other vertices have degree at least $\epsilon n$ for a fixed $\epsilon>0$, and deleting $z$ and the possible edge between its neighbours leaves a canonical signed graph.
+\end{theorem}
+
+\smh{Templates.}
+On $m$ vertices prescribe a sign $d s_i s_j$ to every present edge $ij$, with $d=\pm1$, $s_i=\pm1$ and the $s_i$ identified under simultaneous negation. This is a canonical signing. Conversely, switch along a spanning tree (one per component) to see that every canonical signing has this form. On a connected nonbipartite graph the template is unique, since a cycle of odd length determines $d$ and connectivity determines the relative $s_i$.
+
+Write $W_m$ for the sum of the template probabilities, with multiplicity. For $A=B$ this is exactly $2^m\lambda^{\binom m2}$. For $A>B$ let $\rho=\xi/\lambda<1$. The template prescribing the majority sign everywhere contributes $\lambda^{\binom m2}$. For its value of $d$, all other contributions relative to this one sum to at most
+\[
+ \sum_{j=1}^{\lfloor m/2\rfloor}\binom mj\rho^{j(m-j)}=O(e^{-\Omega(m)}).
+\]
+For the opposite $d$ at least $\binom m2-m^2/4$ minority prescriptions remain. Even summing over $2^{m-1}$ choices gives an exponentially small relative contribution. Hence $W_m\expsim g_m\lambda^{\binom m2}$ for $m$ proportional to $n$. Removing $b$ pairs from the constraints can increase this sum by at most $\xi^{-b}$. We will use these bounds on the large part of a graph.
+
+\newpage
+\hd{4. A density condition under a rare event}
+Fix a small $\eta>0$ as below. For any fixed sufficiently small $\delta>0$, let $k=\lceil\delta n\rceil$. Property $\propG$ requires at least $\eta |S||T|$ edges between any two disjoint sets $S,T$ of sizes at least $k$.
+
+\begin{lemma}\label{hole}
+One can choose $\eta>0$ depending only on the three probabilities so that
+\[
+ \Prb(\Mono\cap\propG^c)\le\lambda^N\exp(-\Omega_{\delta}(n^2)).
+\]
+\end{lemma}
+\begin{proof}
+We use the four-cut array bound in Sections 4--5 of the companion \file{frequency.pdf}, and detail the change of weights. Take $\theta>0$ small so that $\lambda_0=p_0+Ae^{-\theta}>\sqrt{p_0}$. This is possible since $\lambda\ge(1+p_0)/2>\sqrt{p_0}$. On an arbitrary set $J$ of pairs multiply both present weights by $e^{-\theta}$ and leave the absent weight unchanged. Write $\lambda_e=\lambda_0$ on $J$ and $\lambda$ elsewhere. The total modified weight of $\Mono$ is at most
+\begin{equation}\label{weightedarray}
+ \exp(o(n^2))\prod_e\lambda_e
+\end{equation}
+uniformly in $J$. Here are the details that ensure uniformity.
+
+Fix a cyclic order and its signs. In two intervals take disjoint oriented tour edges as row and column cuts. Switch the tour positive except possibly at the closing edge, unused as a cut. Entries $X_{ij},Y_{ij}$ join starts and ends respectively. A present four-chord reconnection forces $X_{ij}Y_{kj}X_{kl}Y_{il}\ge0$ with zero for absence. For each ordered pair of rows record a witness column of a nonzero product $X_{ij}Y_{kj}$ and its sign, or its absence. Discard witness columns. The two direction bits on each row pair give four colours. In a homogeneous set of $t$ rows of a remaining column, a missing direction orders the supports and forces at least $t-1$ zeros for one of at most $t+1$ thresholds. Its weight is at most $(t+1)p_0^{t-1}$. With both directions, a nonempty support on both sides gives at most four sign assignments by the reverse witnesses. This uses that a complete bipartite graph minus a matching has at most two components when both parts are nonempty. An empty side costs at most $2p_0^t$. Therefore the weight is at most $4(t+2)$ times the product of the $2t$ local $\lambda_e$, since $p_0\le\lambda_0^2$ and $\lambda_0$ can be chosen above $1/2$.
+
+For clarity, use consecutive blocks of $2a$ vertices with $a=\lfloor n^{1/3}\rfloor$, pairing the rows consecutively. Pair each suffix starting first at position 1 and then at position 2 as two separate arrays. They use disjoint pairs of vertices as \emph{edges}, by equal versus opposite local parities. The earlier block identifies the unique array pair for each covered edge.
+
+\newpage
+\hd{5. Closing the estimate and forcing squares}
+For fixed $t$, repeated use of the finite four-colour Ramsey theorem leaves fewer than $R_4(t)$ rows in each array. The discarded columns number at most $a^2$ per array. Within blocks, at interval ends, and in discarded rows and columns, the total number of uncovered variables is
+\[
+ O(na+n+na^2+n^2 R_4(t)/a)=o(n^2).
+\]
+Ignoring each costs at most a factor $\lambda_0^{-1}$. The orders, tour signs and records have total log count $O(n\log n+na\log n)$. Homogeneous groups cost at most $N\log(4(t+2))/(2t)$ in the logarithm. Letting $n$ and then $t$ tend to infinity proves (\ref{weightedarray}).
+
+Apply this to $J=S\times T$ for fixed disjoint $k$-sets. If at most $\eta k^2$ edges are present there, restoring the original weights costs at most $\exp(\theta\eta k^2)$. Choose $\eta$ small enough that $\theta\eta+\log(\lambda_0/\lambda)<0$ and $\eta< B/(4\xi)$. A union bound over at most $3^n$ pairs of sets suffices. Averaging over $k$-subsets extends the density guarantee to all larger sets.
+\end{proof}
+
+We now work deterministically with $\propG$. Fix small $\epsilon>0$ with $\epsilon<\eta/10$ and choose $0<1000\delta<\epsilon\eta$. All subsequent assertions about these constants hold for sufficiently large $n$. Let $Z$ be the vertices of degree less than $\epsilon n$, and put $t=|Z|$. Then $t<k$, since $k$ such vertices violate the density bound against their complement.
+
+\begin{lemma}\label{paths}
+Every induced subgraph with minimum degree at least $6k$ has a spanning path between any two distinct specified vertices.
+\end{lemma}
+\begin{proof}
+Removing at most $3k$ vertices leaves the graph connected, since every remaining component would have more than $k$ vertices and $\propG$ forbids two such components. Take a longest path between the two specified ends, of length at least two by this connectivity. If an outside component exists, its neighbours on the path cannot be consecutive, since one could insert a detour. They separate it from at least one remaining path vertex and so number more than $3k$. The successors of these neighbours in path order are independent. An edge between two successors permits a longer path, using a detour through the outside component between the two predecessors, then reversing the intervening path segment and taking the successor edge. At most one predecessor lacks a successor. The resulting independent set contains two disjoint $k$-sets, a contradiction.
+\end{proof}
+
+In particular, for independent edges with probabilities bounded below by $B/\xi$, the density condition and minimum degree at least $2\epsilon n$ both hold with probability $1-\err$ by binomial lower tails and union bounds. The same holds on $n-O(1)$ vertices, even after deleting a bounded number of prescribed edges, by using a little slack in the constants.
+
+\newpage
+\hd{6. Which signs are forced by a common tour sign?}
+Take any tour $C$ in a member of $\Mono$ satisfying $\propG$. Freeze its edges incident with $Z$. They form a disjoint union of at most $t$ paths. Let $D_2$ consist of outside vertices with two frozen edges and $D_1$ of those with one. Put $U=V\setminus(Z\cup D_1\cup D_2)$. If $t\ge1$ then $|D_2|\le t-1$, and $|D_1|\le2t$. Indeed each frozen path starts and ends outside $Z$ and has at least one more vertex of $Z$ than internal vertices outside $Z$. With $h$ paths we have $|D_1|=2h$ and $|D_2|\le t-h$, hence at most $3t$ vertices outside $U$.
+
+\begin{lemma}\label{core}
+There is a single template giving the signs of all edges within $U$ and from $D_1$ to $U$.
+\end{lemma}
+\begin{proof}
+Every square $xyzwx$ with $x\in U\cup D_1$ and $y,z,w\in U$ is positive. Construct disjoint paths $x$ to $z$ and $y$ to $w$ covering the graph. Put all frozen paths in sequence on the first path, starting with the one at $x$ when $x\in D_1$. Use $x$ itself as the initial singleton otherwise, and end at $z$. Join successive ends by a path of three edges using two unused vertices in $U$ and reserving $y,w$. Each end has at least $\epsilon n-5t-O(1)>2k$ available neighbours, so one can take disjoint $k$-sets and use $\propG$. After this construction the remaining graph is induced on vertices in $U$ and has minimum degree at least $\epsilon n-5t-O(1)>6k$. Apply Lemma~\ref{paths} from $y$ to $w$. The two ways to close the paths with opposite pairs of square edges yield tours differing by the square.
+
+For $x,y\in U$ sharing a neighbour in $U$, let $r_{xy}$ be the product along a two-edge path there. It is well-defined by square positivity. Call a pair good if it has at least $4k$ common neighbours there. Each $x$ misses fewer than $k$ other vertices in this good-pair graph. Otherwise take $k$ such vertices $S$ and use $\propG$ against $N_U(x)\setminus S$, whose size is at least $\epsilon n-4k$. Its density forces more than $4k$ neighbours on average, impossible.
+
+On any triangle of good pairs, the product of the three $r$'s is positive. For each pair fewer than $k$ vertices outside its common neighbourhood avoid that neighbourhood, by $\propG$. In fact fewer than $k$ vertices \emph{in total} can avoid it, since from $4k$ common neighbours we can discard all $k$ candidate avoiders. Choose one auxiliary vertex $u$ distinct from the triangle and adjacent into each common neighbourhood. For each pair we have $r_{xy}=r_{xu}r_{yu}$ by using the same intermediate vertex twice. Multiplication proves the claim.
+
+\newpage
+\hd{7. Recovering a template and treating one low vertex}
+Fix an anchor $o\in U$. Set $s_o=1$. For $x\ne o$ define $s_x=r_{ou}r_{ux}$ with $u$ a common good neighbour of $o$ and $x$. Any two choices are joined through a third choice good to both, since fewer than $k$ neighbours are missing at every vertex and $|U|>6k$. The triangle identities give independence of the choice. Using a common good neighbour of $o,x,y$ shows $r_{xy}=s_xs_y$ on good pairs.
+
+After switching by these signs, any two edges from a vertex in $U$ to good-paired neighbours in $U$ have equal signs. Every two of its neighbours can be linked by at most two good pairs inside its neighbourhood. All incident signs in $U$ agree, and $G[U]$ is connected by Lemma~\ref{paths}. This yields one constant $d$ in the switched graph. The same comparison works for the neighbours in $U$ of $x\in D_1$, using the already proved positive squares with $x$ on them and a common neighbour in $U$ of each good pair. Each such $x$ can thus be switched to the prescribed $d$.
+\end{proof}
+
+For $t=0$ we have proved that the entire signing is canonical. The case $t=1$ needs only one possible missing edge.
+
+\begin{prop}\label{one}
+Suppose $\propG$ holds and $Z=\{z\}$. If the graph is in $\Other$, then $z$ has degree exactly two. Writing $a,b$ for its neighbours, the signing on $G-z-ab$ is canonical. Conversely, such a canonical core makes all tours have one sign whenever a tour exists.
+\end{prop}
+\begin{proof}
+For any two neighbours $a,b$ of $z$, Lemma~\ref{paths} on $G-z$ gives a tour through $azb$. Applying Lemma~\ref{core} to it gives a template on $G-z-ab$. If $z$ has three or more neighbours, two different choices of the pair suffice to cover all edges of $G-z$. Their common restriction is connected and nonbipartite. Indeed after deleting $z$ and up to two edges, connectivity follows from the degree bound and $\propG$, and a vertex with more than $2k+2$ neighbours has an adjacent pair among them, even after these deletions. Thus the templates agree.
+
+Switch this common template to constant $d$. For each pair of neighbours the product of the two spokes is the common tour sign times $d^{n-2}$. Three or more spokes with constant pair products have a single common sign, so a switch at $z$ would extend the template. This contradicts membership in $\Other$. A tour requires at least two neighbours. If there are exactly two, every tour uses both spokes and cannot use $ab$ for $n>3$. Its remaining $n-2$ edges are in the canonical core, proving the converse.
+\end{proof}
+
+\newpage
+\hd{8. Summing the exceptional probabilities}
+The total weight of canonical Hamiltonian signings is $\expsim g_n\lambda^N$. For the upper bound sum templates. For the lower bound retain the leading templates of Section 3. Under each, conditional edge presence is independent with probability $A/\lambda$. The graph is connected, contains a triangle and is Hamiltonian with probability $1-\err$ by Section 5. Its template is unique.
+
+For $Z=\{z\}$ fix its neighbours $a,b$ as in Proposition~\ref{one}. For a leading template on $n-1$ vertices the probability of all prescriptions away from $ab,z$ is $\lambda^{\binom{n-1}2-1}$. All $n-3$ other edges at $z$ must be absent. The two spokes must both be present. Of their weight $p^2$, the part which extends the template, including the test at $ab$, has weight $\lambda(A^2+B^2)$. Indeed the two switched spoke signs must agree, and $ab$ must be absent or consistent. This calculation works for fair signs with arbitrary switch, and for biased signs with the uniform majority prescription. The remaining weight is exactly $D$.
+
+The leading core templates have a unique representation and the graph on $n-1$ vertices minus $ab$ has a spanning path between every two distinct vertices, up to relative error $\err$, by Section 5. The full graph then satisfies $\propG$ with slack and has just one low vertex, except with exponentially small probability. For the density assertion, removing $z$ from a set of size $k$ loses at most one vertex. The binomial lower-tail estimate still applies to sets of size at least $k-1$ with one prescribed edge missing. Nonleading templates cost a relative $\err$ by Section 3. This gives the second main term of Theorem~\ref{weighted} with no multiple counting on the good cases.
+
+\smh{Two or more low vertices.}
+Fix $t\ge2$ and the sets $Z,D_2,D_1$, using at most $\exp(O(t\log n))$ choices including the choice of their sizes. Put $r=t+|D_2|\le2t-1$, $m=n-r$. On these $m$ remaining vertices Lemma~\ref{core} forces a template except within $D_1$, at a cost at most $W_m\xi^{-\binom{2t}{2}}$. These constraints use no edges at $Z$. Each vertex of $Z$ has at most $\epsilon n$ edges to the $m$ vertices. The separate tests are independent and each has probability at most
+\[
+ p_0^m(n+1)\exp(n f(\epsilon)),\qquad
+ f(x)=-x\log x-(1-x)\log(1-x)+x\max(0,\log(p/p_0)).
+\]
+This follows by summing binomial terms using $\binom{m}{j}\le\binom{n}{j}$. In particular $f(\epsilon)\to0$ as $\epsilon\downarrow0$.
+
+\newpage
+\hd{9. Why the second term dominates, and how many are omitted}
+Divide the weight for $t\ge2$ by $g_n\lambda^N$. As $\binom n2-\binom m2\le rn$, the bound from Section 8 is at most
+\begin{equation}\label{penalty}
+ \left(\frac{p_0}{\lambda}\right)^n
+ \left(\frac{p_0}{\lambda^2}\right)^{(t-1)n}
+ \exp\{nt f(\epsilon)+O(t\log n+t^2)\}.
+\end{equation}
+Here $p_0<\lambda^2$ is strict. The constants in the last $O$ can be fixed using the three probabilities alone. Choose $\epsilon$ small first and then $\delta$ small so that the last exponential absorbs less than half the decay of the second factor for $2\le t<k$. This is possible since $t\le2(t-1)$ and $t/n\le\delta+1/n$. Summing gives $O((p_0/\lambda)^n e^{-\gamma n})$ for some $\gamma>0$. Lemma~\ref{hole} is negligible on this scale too. The main term for $t=1$ divided by $g_n\lambda^N$ has order $n^3(p_0/\lambda)^n$. This proves Theorem~\ref{weighted}, including the degree assertion. The unconditional graph is Hamiltonian with probability $1-\err$ by Section 5.
+
+\smh{Substitution and the omitted half.}
+For $p_0=p_+=p_-=1/3$ we get $\lambda=2/3$, $D=8/27=\lambda^3$ and $g_m=2^m$. Multiply the probabilities by $3^N$ to get the first two counts of Theorem~\ref{uniform}. The good degree-two cases have equal weights for $d=+1$ and $d=-1$. In the former case $a,b$ are both balancing vertices. In the latter case deleting any vertex leaves a negative triangle in the switched core, by its degree and density with slack. Proposition 4.2 of the source puts just the former cases in $\Neck$. This proves the count for $\Omit$.
+
+Of the twelve possibilities on the two present spokes and the optional $ab$, eight remain after removing the canonical cases. Six have opposite switched spoke signs and two have equal switched spoke signs. Each tour has sign $d^{n-2}$ times the spoke product. Thus in $\Omit$ the positive proportion tends to $1/4$ along even orders and $3/4$ along odd orders. Within $\Other\cap\Neck$ it tends to $1/4$ along both parities.
+
+A Hamiltonian antibalanced graph with a balancing vertex becomes bipartite on deleting that vertex. Counting bipartitions gives at most $n 2^{2n}2^{(n-1)^2/4+n}$ such signed graphs. Balanced graphs never belong to $\Neck$. Thus $|\Mono\cap\Neck|\expsim|\Other|/2$.
+
+\newpage
+\hd{10. Counting necklaces and removing labels}
+Fix two balancing vertices $a,b$ of a Hamiltonian unbalanced graph. Let $R$ be the remaining $r=n-2$ vertices. If the support on $R$ is connected, switch it positive. Each of $a,b$ must have constant sign to $R$, by balance after deleting the other. Each meets $R$ by Hamiltonicity. Switch these signs positive too. Unbalance now requires $ab$ to be present and negative. This gives at most
+\[
+ 2^{N-1}\,2^{n-1}=2^{N+n-2}
+\]
+possibilities per pair, choosing the support away from $ab$ and switching back. For a proportion $1-\err$ of the supports, the graph without $ab$ has a tour and a spanning $a$--$b$ path, and stays connected on deleting any vertex, by Section 5. We can also require connectivity on $R$. The two signs occur, the only balancing vertices are $a,b$, and the factor $2^{n-1}$ is exact. In fact a path between $a,b$ after deleting any third vertex forms a negative cycle with $ab$.
+
+If the graph on $R$ has $j\ge2$ components, on a fixed support it admits at most $2^{r-j}$ balanced signings. From each of $a,b$ there is at most one independent sign per component, and $ab$ contributes at most a factor two. Thus there are at most $2^{n-1+j}$ signings. For uniform simple support on $R$,
+\[
+ \E 2^j=\sum_{s=0}^{r}\binom rs 2^{-s(r-s)}=2+O(r2^{-r}).
+\]
+Indeed $2^j$ counts unions of components. For $j\ge2$ we have $2^j\le2(2^j-2)$, so the disconnected contribution is exponentially small. This proves the remaining count in Theorem~\ref{uniform} and the asserted proportion in $\Neck$.
+
+\smh{Other uniform conventions.}
+For each of the four families in Theorem~\ref{uniform}, divide its main term by $n!$ for isomorphism classes, by $2^{n-1}$ for switching classes on fixed labels, and by $2^{n-1}n!$ for switching-isomorphism classes. Relative errors remain exponentially small. Here is a verification that rare symmetric supports do not dominate these estimates.
+
+On a random simple graph of order $m$ with fixed edge probability $q\in(0,1)$, the expected number of nonidentity automorphisms is exponentially small. A permutation moving $u\ge2$ vertices moves at least $u(m-u/2-1)$ unordered pairs. The probability of agreeing on each orbit of size $j\ge2$ is $q^j+(1-q)^j\le(q^2+(1-q)^2)^{j/2}$. Sum over at most $m^u$ permutations. The same estimate holds for an induced unrestricted set of $m$ vertices. Requiring one prescribed edge to be present or absent costs only a constant factor.
+
+\newpage
+\hd{10.1. The stabilizers in the exceptional families}
+Write $A(G)$ for the number of automorphisms of the support. The preceding estimate also gives $\E(A(G)-1)^2=e^{-\Omega(m)}$ as an upper bound, by summing the square roots of the permutation probabilities and squaring. Indeed the probability of two permutations both preserving the graph is at most the geometric mean of their individual probabilities. For a connected support the stabilizer under signing switches modulo the global switch and permutations injects into its support automorphisms. A switch alone acts freely in this quotient. The same upper bound on the stabilizer holds for permutations alone.
+
+For canonical templates the support is uniform in the three-state count after the signs have been fixed by the template. For the $t=1$ term, the unique low vertex is fixed by every automorphism. The support on the other vertices is uniform except for the one possible edge $ab$. For $t\ge2$ in (\ref{penalty}), allow a factor $n^{3t}$ to specify the images of $Z\cup D_1\cup D_2$. The pointwise stabilizer acts faithfully on $U$. The support there is uniform in the upper bound obtained by summing templates, independently of the low-edge tests, so its expected automorphism count is bounded. The extra factor is absorbed by $O(t\log n)$. When assigning the constants in Section 9 the factor can be included from the start. For failure of $\propG$ even a factor $n!$ is harmless by Lemma~\ref{hole}.
+
+For the connected-$R$ necklace count, fixing a pair gives unrestricted support away from $ab$, with $ab$ forced present. In the disconnected case bound the stabilizer by $n^2 A(G[R])$. The additional multiplicity $2^j$ is harmless by Cauchy--Schwarz. Indeed $\E 4^j=O(1)$, since $4^j$ counts four-colourings constant on components. Grouping by a largest colour class of size $r-s$ bounds this expectation by
+\[
+ 4\sum_{s\le3r/4}\binom rs3^s 2^{-s(r-s)}
+ \ \le\ 4(1+3\cdot2^{-r/4})^r .
+\]
+Hence $\E[2^j(A(G[R])-1)]$ is exponentially small, while $\E[2^j\ind_{j\ge2}]$ was already estimated in Section 10. The same reasoning for the full Hamiltonian population uses support probability $2/3$ and its exponentially likely Hamiltonicity.
+
+In each case the sum of stabilizers thus has the same main term as the labelled count. Dividing by the acting group order, by the orbit-stabilizer formula, proves the claimed conversions. The sign-specific subfamilies with positive limiting share inherit the conclusion.
+
+\smh{An implication.}
+Uniformly among the Hamiltonian signed graphs left after removing \emph{all} three types in the list, the probability of a single tour sign is asymptotic to $2n\binom{n-1}{2}(2/3)^N$. The denominator is asymptotic to $3^N$ in labelled counts, since each removed family is exponentially negligible there.
+
+\newpage
+\hd{11. Independent finite checks and provenance}
+Here are exact counts on labelled vertices. The fourth column includes the two canonical types, the fifth excludes them, and the last excludes necklaces as well. The second and third columns count only supports and signings with at least one tour.
+\begin{center}
+\small
+\begin{tabular}{r r r r r r}
+\toprule
+$n$ & Hosts & Signed & $|\Mono|$ & $|\Other|$ & $|\Omit|$ \\
+\midrule
+3 &1&8&8&0&0\\
+4 &10&304&256&120&0\\
+5 &218&33408&18496&11520&2400\\
+6 &10078&10534656&3115712&2481600&1235520\\
+7 &896756&8996269056&969568768&854784000&612971520\\
+8 &151676112&21456763852800&601330493568&562530945536&485243179008\\
+\bottomrule
+\end{tabular}
+\end{center}
+The asymptotic estimates are not meant to approximate these small orders. For instance, only $74\,228\,560\,896$ of the $562\,530\,945\,536$ members of $\Other$ at order eight admit a degree-two vertex with the canonical deletion property of Proposition~\ref{one}. At order five every member of $\Omit$ has only positive tours. At order six $585\,120$ members have only positive tours and $650\,400$ only negative tours. Thus the earliest positive-only example outside the list has five vertices, and the earliest negative-only one has six.
+
+\smh{Method A.}
+The program \file{exceptions.cpp} visits every host through a fixed tour to order eight. Switch the first $n-1$ tour edges positive. The allowed remaining sign bits are the kernel of the binary tour differences. Test balance and antibalance, then use Proposition 4.2 by checking each vertex deletion along the remaining spanning path. The degree-two test generates the two possible core templates with both spoke parities and a free base edge. To recover labelled totals multiply by $2^{n-1}$ for the signings and by $(n-1)!/(2H)$ for the distinguished tour, where $H$ is the tour count. Grouping by $H$ gives integer divisions.
+
+\smh{Method B.}
+The program \file{small_exceptions.py} computes every simple cycle product on every signing of every Hamiltonian support through order six, using bit sets. It independently tests both canonical types, the two balancing vertices and deletion of a degree-two vertex and the optional base edge. All compared columns in \file{exceptions.txt} agree. At order four the necklace counts by positive only, negative only and mixed are $48,120,48$. At order six they are $466080,845280,1341120$.
+
+\smh{Credits and context.}
+Yuta Shibahara proposed applying the character argument to Conjecture 6.1. The subsequent counting argument and computations were developed with AI assistance. This unreviewed draft uses a four-cut estimate from \file{frequency.pdf}. Work on the span of Hamilton cycles in typical random graphs addresses a related question. The counts here weight even rare supports by the number of their exceptional signings.
+\reference{https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Sections 1.1, 4 and 6.}
+\reference{https://arxiv.org/abs/2506.19731}{D. Hefetz and M. Krivelevich, The Hamilton cycle space of random graphs.}
+\reference{https://arxiv.org/abs/2611.30619}{H. Zhang, W. Sun and P. Cheng, The Hamilton cycle space in the Erdős--Rényi random graph process.}
+
+\end{document}

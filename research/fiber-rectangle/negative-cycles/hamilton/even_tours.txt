@@ -1,0 +1,19 @@
+orders outside the two prime constructions below 64 16 28 36 40 50 52 56
+coherence upper bounds in millionths 407348 323068 388923
+variance sum at least 736697/749952 coefficient 8649/8000 margin 147241/5040000
+rational bounds through 1000 and partition products through m=20 OK
+extend 4 star rows 8 hits 2
+extend 6 star rows 32 hits 0
+extend 6 triangle rows 32 hits 0
+extend 8 star rows 128 hits 0
+extend 8 triangle rows 128 hits 0
+order 4 anchored ordinary graphs 4 maximum hits 2 zero residual hits 4
+order 6 anchored ordinary graphs 34 maximum hits 8 zero residual hits 14
+order 8 anchored ordinary graphs 1044 maximum hits 10 zero residual hits 22
+order 10 example 0 first -1/9 second -5/324 residual 0
+order 10 example 1 first 0 second -1/8 residual 0
+order 10 example 2 first 1/3 second -211/756 residual 5/189
+order 10 example 3 first 2/405 second -16111/9185400 residual 4339/34020
+order 10 example 4 first 2/945 second -5759/3572100 residual 8521/68040
+order 10 example 5 first -4/2835 second -206699/128595600 residual 1847/15120
+order 10 example 6 first -2/945 second -1676/893025 residual 8251/68040

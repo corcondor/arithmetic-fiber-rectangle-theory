@@ -1,0 +1,9 @@
+p unequal-square opposite equal order mark disc resultant character square
+13 0 1 0 80 1 12 1 1 1
+17 0 1 0 104 4 8 2 1 1
+19 2 0 1 227 13 10 3 -1 0
+23 2 0 1 273 6 17 13 1 0
+29 4 2 0 584 6 23 22 1 1
+31 8 0 2 931 22 14 29 -1 0
+41 12 3 0 1728 37 9 36 1 1
+43 14 4 3 2587 27 28 18 -1 0

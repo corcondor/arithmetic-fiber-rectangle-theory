@@ -1,0 +1,9 @@
+residue comparisons 924
+vertices rank dimensions cycles final_sums 78 9 3 119 4
+vertices rank dimensions cycles final_sums 93 10 4 119 10
+vertices rank dimensions cycles final_sums 123 11 4 258 5
+vertices rank dimensions cycles final_sums 174 15 4 856 10
+vertices rank dimensions cycles final_sums 71 7 5 40 8
+signed graphs 112
+cycles 62088
+PASS

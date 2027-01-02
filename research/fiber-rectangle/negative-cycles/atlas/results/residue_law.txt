@@ -1,0 +1,40 @@
+h 1 NCV bits (even,odd) 0 1
+h 2 NCV bits (even,odd) 1 2
+h 3 NCV bits (even,odd) 3 4
+h 4 NCV bits (even,odd) 7 7
+h 5 NCV bits (even,odd) 11 12
+h 6 NCV bits (even,odd) 17 17
+h 7 NCV bits (even,odd) 23 24
+h 8 NCV bits (even,odd) 31 31
+h 9 NCV bits (even,odd) 39 40
+finite difference bounds PASS
+lifts through power 3 PASS
+lifts through power 4 PASS
+lifts through power 5 PASS
+lifts through power 6 PASS
+lifts through power 7 PASS
+lifts through power 8 PASS
+lifts through power 9 PASS
+lifts through power 10 PASS
+lifts through power 11 PASS
+lifts through power 12 PASS
+lifts through power 13 PASS
+lifts through power 14 PASS
+lifts through power 15 PASS
+lifts through power 16 PASS
+lifts through power 17 PASS
+lifts through power 18 PASS
+lifts through power 19 PASS
+lifts through power 20 PASS
+lifts through power 21 PASS
+lifts through power 22 PASS
+triangular shifts through 17 PASS
+bidirectional 6 signings 1024 distinct 16
+bidirectional 7 signings 32768 distinct 54
+bidirectional 8 signings 180 distinct 60
+bidirectional 9 signings 180 distinct 150
+bidirectional 10 signings 180 distinct 77
+bidirectional 11 signings 38 distinct 37
+bidirectional 12 signings 38 distinct 33
+bidirectional 13 signings 15 distinct 15
+PASS

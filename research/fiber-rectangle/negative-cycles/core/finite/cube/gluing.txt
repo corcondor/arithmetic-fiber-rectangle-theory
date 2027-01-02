@@ -1,0 +1,12 @@
+product rotation (0, -1, 1, -1) polarization (2, -1, -1, 2)
+possible compressed reductions of rank at most one [(0, 0, 0, 0), (1, 1, 1, 1)]
+all graphs 4 degree-two identifications 4 diagonalizations 16
+degree 1 twisted first trace -10 second trace 8 full product False
+degree 2 twisted first trace 18 second trace -18 full product False
+degree 3 twisted first trace 230 second trace -472 full product False
+degree 4 twisted first trace -3038 second trace -3038 full product True
+degree 5 twisted first trace 20950 second trace -4952 full product False
+degree 6 twisted first trace -84942 second trace 84942 full product False
+degree 7 twisted first trace -9530 second trace 882568 full product False
+degree 8 twisted first trace 3577922 second trace 3577922 full product True
+checked exponents through 256

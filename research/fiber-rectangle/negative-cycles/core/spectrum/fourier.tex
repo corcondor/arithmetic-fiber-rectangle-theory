@@ -1,0 +1,1255 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{The nonreal spectrum}
+\newcommand{\longtitle}{How many eigenvalues leave the real axis?}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={How many eigenvalues leave the real axis?},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}FOURIER COEFFICIENTS AND SQUARE ROOTS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.112}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\uu}{u_{\rm A}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\atanh}{arctanh}
+\DeclareMathOperator{\sign}{sgn}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dg}{\delta}
+\newcommand{\dd}{\Delta}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\ts}{\tau}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\bk}[1]{\langle#1\rangle}
+\newcommand{\ex}{\mathrm e}
+\newcommand{\id}{\mathbf1}
+\newcommand{\ch}{\mathcal E}
+\newcommand{\op}{\mathcal O}
+\newcommand{\herm}{\mathrm h}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\iii}{\mathrm i}
+\newcommand{\pmom}{\mathcal M}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\wh}{\widehat}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\mK}{\mathfrak k}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\logg}{\operatorname{log}}
+\newcommand{\tco}{\mathcal T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\rw}{\mathcal W}
+\newcommand{\vS}{V_{\square}}
+\newcommand{\vT}{V_{\triangle}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\HHr}{\mathcal H_r}
+\newcommand{\rR}{\mathcal R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\qh}{q_{\rm H}}
+\newcommand{\bh}{\beta_{\rm H}}
+\newcommand{\Te}{\mathcal E}
+\newcommand{\OQ}{\mathscr O}
+\newcommand{\Delt}{\Delta}
+\newcommand{\hX}{\mathsf X}
+\newcommand{\az}{\mathsf A}
+\newcommand{\Ps}{\Psi}
+\newcommand{\Jp}{\mathrm J}
+\newcommand{\Gm}{\mathrm G}
+\newcommand{\ssq}{{\square}}
+\newcommand{\str}{{\triangle}}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\avp}{\overline p}
+\newcommand{\Et}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\tg}{\mathsf T}
+\newcommand{\ttg}{\mathsf T'}
+\newcommand{\Jg}{\mathcal J}
+\newcommand{\pv}{P_{\rm m}}
+\newcommand{\clg}{\operatorname{Cl}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pr}{\mathfrak p}
+\newcommand{\Ff}{\mathbb F}
+\newcommand{\nm}{\operatorname{N}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Oo}{\mathcal O}
+\newcommand{\vp}{\nu_p}
+\newcommand{\pfrac}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\Dg}{\mathsf{D}}
+\newcommand{\gp}{\mathsf{G}}
+\newcommand{\Tt}{\mathsf{T}}
+\newcommand{\Jcal}{\mathcal J}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\Impart}{\operatorname{Im}}
+\newcommand{\trr}{\operatorname{Tr}}
+\newcommand{\VS}{\mathcal V}
+\newcommand{\bd}{\mathsf b}
+\newcommand{\ppref}{P}
+\newcommand{\uj}{\mathsf u}
+\newcommand{\Sc}{\mathsf S}
+\newcommand{\lp}{d}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\at}{\varrho}
+\newcommand{\nmA}{\mathcal A}
+\newcommand{\lpct}{\ell}
+\newcommand{\qf}{\mathcal F}
+\newcommand{\ro}{\mathcal R}
+\newcommand{\negat}{\mathrm{neg}}
+\newcommand{\ule}{\mathsf u}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\mreal}{N_{\rm nr}}
+\newcommand{\dmu}{\mathrm d}
+\newcommand{\yker}{\mathcal V}
+\newcommand{\sneg}{\operatorname{neg}}
+\newcommand{\wt}{\mathsf w}
+\newcommand{\ac}{\mathcal C}
+\newcommand{\ti}{\mathbf t}
+\begin{document}
+
+\chapnav{1}{01   What is forced by the spectrum?}%
+\intro{For the arithmetic matrix $C_m$ of Part XVI, at least $\sqrt{m-1}/2$ eigenvalues are nonreal at every order $m\ge5$. A cosine expansion isolates a simple decay rate and recovers the entire sequence of limiting traces. The resulting profile fails a positivity test for imaginary-time correlations.}
+{\sffamily\small\color{dimc}Original questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+
+\hd{1\quad Two questions about a determinant}
+
+Can increasing the order leave just a few nonreal eigenvalues? Can the resulting trace have the interpretation of a positive sum of decaying exponentials? We give negative answers to both questions.
+
+The key input is a uniform estimate for principal minors. At large occupation number $k$ the initial segment dominates, and the first correction comes from a single detached site. A fractional power $k^{3/2}$ controls the count of nonreal modes, the boundary of an auxiliary gas and the low frequencies of the transformed trace.
+
+The original nonvanishing question asks whether an eigenvalue can equal 1. Our lower bound excludes many candidates and leaves that question open. The sign certificates apply to the original normalization of the matrix throughout.
+
+\hd{Guide to the argument}
+\begin{tabular}{@{}ll@{}}
+\chapgo{2}{2--4\quad Matrix and sites}&\chapgo{5}{5--9\quad Nonreal eigenvalues}\\
+\chapgo{10}{10--15\quad Uniform estimates}&\chapgo{16}{16--20\quad The lattice gas}\\
+\chapgo{21}{21--24\quad Fourier coefficients}&\chapgo{25}{25--27\quad The limiting profile}\\
+\chapgo{28}{28--33\quad Isolating a rate}&\chapgo{34}{34--37\quad Moments and positivity}\\
+\chapgo{38}{38--42\quad Exact certificates}&\\
+\end{tabular}
+
+The gas and the profile are mathematical constructions. The variable in the profile measures a Fourier frequency on the scale $\sqrt{m-1}$.
+\newpage\chapnav{2}{02   The matrix and its coefficients}%
+\hd{2\quad The bracket and the matrix}
+
+Use the original normalizations, with $\partial=d/dx$, $D=x\partial$. The series is formal at zero. Its coefficient recursion is triangular.
+\[
+\begin{aligned}
+ W&=x+W^2 W'-2xW(WW')',\qquad W_t=W(tx)/t,\\
+ B_t&=(W_t\partial)^3 W_t,\qquad P_t=D+2\partial(W_t^3\partial D),\\
+ L_m(t)&=4^{m-1}[x^m]\prod_{j=1}^{m-1}(P_t-j)B_t.
+\end{aligned}
+\]
+The integer of interest is $L_m(1)$. Fix $m\ge2$ and put $n=m-1$. With $a=(x/W)^3$, $F_0(x)=x((W')^2/W+2W'')$, define
+\[
+ (C_m)_{ij}=\frac{m-j}{2(j+1)j^2}
+ \big([x^{i+1-j}]a-\id_{j=1}[x^i]F_0\big),\quad 1\le i,j\le n .
+\]
+Part XVI gives the determinant identity
+\[
+  \frac{L_m(t)}{L_m(0)}=\det(I-tC_m),\qquad
+  L_m(0)=8^n(n!)^2(m+1)!/2 .
+\]
+For an independent proof see pages 6--7 of the companion paper on directed graphs. Throughout, eigenvalues $\lambda$ refer to $C_m$, counted with algebraic multiplicity. Principal powers and arguments are taken off the nonpositive real axis.
+
+\hd{Two useful parameters}
+In $D_m(z)=\det(I-zC_m/m)$ the original point is $z=m$. In
+\[
+ H_m(p)=\det((1-p)I+p C_m)
+\]
+the segment $0\le p\le1$ samples positive weights. In particular the endpoint $p=1$ gives $\det C_m$. It should be distinguished from the bracket evaluation $t=1$.
+\pg{3\quad Consecutive occupied sites}
+
+Write $w_j=(-1)^j[x^{j+1}]W$. The two run weights are
+\[
+ K_j=(-1)^j[x^j](W/x)^3,\qquad
+ B_j^*=\frac{2(-1)^j}{j+2}[x^{j+1}]B_1 ,
+\]
+where the subscript on $B_1$ denotes $t=1$. Both weights start at 1 and are strictly positive by the recurrence on page 10.
+
+Choose $I\subseteq\{1,\dots,n\}$. Each maximal run of consecutive sites $s+1,\dots,s+j$ has weight $X_j=B_j^*$ when $s=0$, and $X_j=K_j$ otherwise. Give each occupied site the additional weight
+\[
+    d_{i,m}=\frac{1-i/m}{2(i+1)i^2}.
+\]
+The product of all run and site weights equals the principal minor of $C_m/m$ indexed by $I$.
+
+\begin{proof}
+A vacant site separates two diagonal blocks of a block lower triangular matrix. After extracting the $d_{i,m}$, first-column expansion in an interior block gives determinants with generating series $1/a(-x)$. In the block beginning at site 1 this becomes $F_0(-x)/a(-x)$ because $F_0(0)=1$. These are the required generating series. For the second identity, writing $V=WW'$, use
+\[
+      (W^2V'-V^2/2)'=B_1,\qquad
+      (2W^2V'-V^2)/x^2=F_0/a .
+\]
+\end{proof}
+
+Thus $D_m(-z)$ is a sum of products of positive weights times $z^{|I|}$. Its degree is exactly $n$. This justifies the branch choices on page 2, since $C_m$ is invertible and has no negative real eigenvalue.
+\pg{4\quad The coefficient estimate used in the proof}
+
+Average the principal minors of the unscaled matrix at fixed size:
+\[
+ g_{m,k}=\frac{[z^k]\det(I+z C_m)}{\binom nk}
+ =\frac{k![z^k]D_m(-z)}{\prod_{i=1}^k(1-i/m)},\qquad g_{m,0}=1 .
+\]
+The last quotient cancels the depletion factors of a fully occupied initial segment. With $K\sim\operatorname{Bin}(n,p)$ one has
+\[
+ H_m(p)=\sum_{k=0}^n \binom nk p^k(1-p)^{n-k}g_{m,k}
+       =\E g_{m,K}.
+\]
+This use of a binomial law is an exact change of basis.
+
+\begin{theorem}[Uniform coefficient bounds]
+There is a constant $0.572<\kappa<0.578$, independent of $m$, such that, for $0\le k\le n$,
+\[
+\begin{aligned}
+ 2\kappa k^{3/2}&\le g_{m,k}\le 2\kappa(k+4/3)^{3/2},\\
+ 1+\frac32 k &\le g_{m,k}\le
+      (1+14k/15)\sqrt{1+25k/16}.
+\end{aligned}
+\]
+In fact, uniformly for $m\ge k+1$ as $k\to\infty$,
+\[
+ \boxed{\displaystyle
+ g_{m,k}=2\kappa k^{3/2}
+    \left(1+\frac{9}{8k}-\frac{3}{4m}+O(k^{-2})\right).}
+\]
+\end{theorem}
+
+We prove the inequalities on pages 10--15 and the expansion on pages 16--17. We first show how the inequalities control a signed sum of spectral contributions. This will give an explicit count valid at every order. The expansion will also describe how an occupied site can separate from the initial segment.
+\newpage\chapnav{5}{03   Counting nonreal eigenvalues}%
+\hd{5\quad An integral for the principal square root}
+
+For $\lambda$ off the nonpositive real axis,
+\[
+ \sqrt\lambda-1=\frac1\pi\int_0^\infty
+            \log\frac{t^2+\lambda}{t^2+1}\,\dmu t .
+\]
+For positive $\lambda$, differentiate the integral and use its value at 1. Local uniform convergence gives the complex identity. Conjugate pairing now yields
+\[
+  \sum_{\lambda}(\sqrt\lambda-1)
+      =\frac1\pi\int_0^\infty\log H_m\big((1+t^2)^{-1}\big)\,\dmu t .
+\]
+Set $\alpha=14/15$, $\beta=25/16$ and $\mu=np$. From page 4 and Cauchy--Schwarz,
+\[
+ H_m(p)^2\le \E(1+\alpha K)^2\,\E(1+\beta K)
+ \le\big((1+\alpha\mu)^2+\alpha^2\mu\big)(1+\beta\mu).
+\]
+Factor this upper bound as $\prod_{a\in A}(1+a\mu)$, where $A$ consists of $\beta$ and the two roots of
+$X^2-(2\alpha+\alpha^2)X+\alpha^2=0$. Both roots exceed $1/4$.
+
+With $y=\sqrt n$, another application of the integral gives
+\[
+ \begin{aligned}
+ \sum_{\lambda}(\sqrt\lambda-1)
+ &\le\tfrac12\sum_{a\in A}\big(\sqrt{1+an}-1\big)\\
+ &\le c\,y-\tfrac32+2/y,\\
+ c&=\tfrac12\big(\sqrt{\beta}+\sqrt{4\alpha+\alpha^2}\big)<1.698 .
+ \end{aligned}
+\]
+The second inequality uses $\sqrt{1+x}\le\sqrt x+1/(2\sqrt x)$. The estimate involves the real part of the principal root, even when the eigenvalue is far from the real axis.
+\pg{6\quad The reciprocal cancels the first variation}
+
+Applying the integral to $1/\lambda$ gives
+\[
+ \sum_{\lambda}(\lambda^{-1/2}-1)
+ =\frac{1}{\pi}\int_0^\infty
+     \log\frac{H_m(p)}{H_m(1)}\,\dmu t,\qquad p=\frac{t^2}{1+t^2}.
+\]
+By page 4, $g_{m,k}\le g_{m,n}$ for $k\le n-2$. The only index needing extra room is $n-1$, where we enlarge the shift to $5/3$ for convenience,
+\[
+ \frac{g_{m,n-1}}{g_{m,n}}\le (1+2/(3n))^{3/2}\le 1+2/n .
+\]
+Keep just this possible excess in the binomial average. The integrand is at most $2p^{n-1}(1-p)$. With $t=\tan\phi$ we get
+\[
+ \sum_\lambda(\lambda^{-1/2}-1)\le
+ \frac2\pi\int_0^{\pi/2}\sin^{2n-2}\phi\,\dmu\phi
+ =\frac{\binom{2n-2}{n-1}}{4^{n-1}}\le\frac1{\sqrt n}.
+\]
+The last inequality follows by induction using the ratio $(2n-1)/(2n)$.
+
+\hd{A test sensitive to the angle}
+Write $\lambda=r\ex^{\ii\theta}$ with $|\theta|<\pi$. Then
+\[
+\begin{aligned}
+ T(\lambda)&=\Real\big(\sqrt\lambda+1/\sqrt\lambda-2\big)\\
+ &= (\sqrt r+1/\sqrt r-2)\cos(\theta/2)
+              -2(1-\cos(\theta/2)).
+\end{aligned}
+\]
+Real eigenvalues contribute nonnegatively. A nonreal eigenvalue can remove at most $2(1-\cos(\theta/2))$. In particular, many eigenvalues close to the positive axis have little effect. Pages 5 and 6 give
+\[
+           \sum_\lambda T(\lambda)<1.698y-3/2+3/y .
+\]
+\pg{7\quad Seven positive eigenvalues force a deficit}
+
+\begin{lemma}
+For $n\ge4900$ the signs of $D_m(z)$ at the following points alternate. The first sign is positive.
+\[
+ (z_0,\ldots,z_7)=(0,\quad 7/10,\quad 29/10,\quad 36/5,
+             \quad15,\quad26,\quad42,\quad64) .
+\]
+\end{lemma}
+The interval estimates and the integer verification of this lemma are given in the final section. Only one sign per nonzero point is needed.
+
+\begin{theorem}
+Let $\mreal(m)$ count eigenvalues outside $\R$ with algebraic multiplicity. At every $m\ge5$,
+\[
+             \boxed{\mreal(m)\ \ge\ \tfrac12\sqrt{m-1}.}
+\]
+For $n\ge4900$ we have the stronger angular bound
+\[
+ \mreal(m)\ \ge\ \sum_\lambda(1-\cos(\arg\lambda/2))
+       >0.595\sqrt n-6.25-1.5/\sqrt n .
+\]
+\end{theorem}
+\begin{proof}
+For each $1\le j\le7$ take one root in $(z_{j-1},z_j)$. The corresponding eigenvalue exceeds $m/z_j$. These seven distinct eigenvalues contribute in total more than
+\[
+       \sqrt m\sum_{j=1}^7 z_j^{-1/2}-14>2.888\,y-14
+\]
+to $\sum T$. The remaining terms are bounded below by the negative angular contributions on page 6. Comparing with the upper bound there proves the second assertion. For $y\ge70$ its right side exceeds $y/2$. Page 8 supplies the finite part.
+\end{proof}
+
+The first two eigenvalues alone already exceed $1.698\,y$ asymptotically. The other five give the constant in the displayed bound.
+\pg{8\quad A finite test using at most 45 coefficients}
+
+For $4\le n\le4900$ set $d=\min(n,44)$ and use
+\[
+ J_{m,d}(x)=\sum_{k=0}^d
+      [t^k]L_m(t)\binom{n-k}{d-k}x^k .
+\]
+Indeed, apply $n-d$ derivatives to $x^n L_m(1/x)$, divide by $(n-d)!$ and reverse the polynomial. The constant and leading coefficients at each stage are nonzero. By Rolle's theorem, with multiplicities counted, a derivative cannot increase the number of nonreal roots. Reversal preserves this number. All real roots of $J_{m,d}$ are positive by its signs.
+
+\hd{How the bound is certified}
+For a polynomial $f$ of degree $d$, split its positive axis at 1. In the right interval use $f(1+x)$ and in the left interval use $(1+x)^d f(x/(1+x))$. Descartes' rule bounds each root count by the sign variations. Repeating this operation five times is sufficient. Stop early at zero or one variation. The signs are certified by integer intervals, including the endpoints at every split.
+
+Let $v$ be $d$ less the sum of the resulting upper bounds. The verifier checks $4v^2\ge n$ at each of the 4897 orders. The last section gives the positive recurrence for computing the input coefficients without forming the large matrices.
+
+\boxline{Only an upper bound on the real count of the smaller polynomial is needed. No search for a small imaginary part or numerical equality of two nearly coincident roots enters the certificate.}
+
+For $m=2,3,4$ all eigenvalues are positive real, by the exact small-order calculation in the graph paper. Thus one cannot extend a positive lower bound further down in order.
+\pg{9\quad A conditional linear bound and the root at 1}
+
+The same roots test an additional hypothesis about the left half-plane. For $\lambda$ off the nonpositive axis write
+\[
+  b(\lambda)=\max(0,-\Real(\lambda+\lambda^{-1})).
+\]
+The direct trace and the estimate on page 6 give
+\[
+\begin{aligned}
+ \tr C_m/n
+   &\le 7/4+\tfrac32\sum_{j\ge1}\frac1{j^2(j+1)}
+      =7/4+\tfrac32(\zeta(2)-1)<2.718,\\
+ \tr C_m^{-1}&=n\, g_{m,n-1}/g_{m,n}\le n+2 .
+\end{aligned}
+\]
+For the first inequality use $(m-j)/n\le1$ and the diagonal entries, with the extra $7n/4$ at site 1. The numerical bound follows by summing to 100 and bounding the remaining sum by $\int_{100}^\infty x^{-3}\dmu x$.
+
+For $n\ge4900$ the seven roots give more than $2.056m-14$ to the trace of $C_m+C_m^{-1}-2I$, since $\sum_{j=1}^7 z_j^{-1}>2.056$. All other real eigenvalues contribute nonnegatively. Hence
+\[
+  \boxed{\displaystyle 2\mreal(m)+\sum_\lambda b(\lambda)
+                     >0.338n-13.944>n/3.}
+\]
+In particular if all eigenvalues have nonnegative real part, more than one sixth of them are nonreal. We do not assume this half-plane condition elsewhere.
+
+\hd{What remains for the integer problem}
+At these orders the seven positive eigenvalues exceed 1. Thus the multiplicity of 1 is at most $n-7-\mreal(m)$. Existence of a real eigenvalue \emph{equal} to 1 remains undecided in general. Neither a nonreal pair nor a gap between consecutive large eigenvalues answers that question.
+\newpage\chapnav{10}{04   Uniform coefficient estimates}%
+\hd{10\quad The normalized velocity coefficients}
+
+Put $d_k^*=2^k(k!)^2$ and $u_k=w_k/d_k^*$. Substitution into the equation for $W$ gives $u_0=1$ and
+\[
+ u_k=\sum_{i+j+l=k-1}
+ \frac{(2j+2l+1)(l+1)}{2k^2\binom{k-1}{i,j,l}^2}\,u_i u_j u_l.
+\]
+Thus $u_1=1/2$. For $k\ge2$ the three vertices of the summation triangle contribute exactly $(1+1/(2k))u_{k-1}$. In particular the sequence increases from index 1.
+
+\hd{An elementary initial bound}
+We use $u_k\le(k+1)/4$ for all $k\ge1$. Here and below the verifier checks the base range $1\le k\le80$ with integers. In the induction step put $b=k-1\ge80$. Choose a largest index $b-t$ and sum over the other two, using
+\[
+ \sum_{j=0}^t\frac{(j+1)(t-j+1)}{\binom tj^2}\le3(t+1)
+\]
+by the two endpoints and $\binom tj\ge t$ in the interior. At $t=1$ the exact sum is 4. With the largest $u$ bounded by $k/4$ and three choices of its position, the nonvertex sum is at most
+\[
+ \frac{3k}4\left(\frac4{b^2}+\frac{6b(b+3)}{b^2(b-1)^2}\right)
+ <\frac18 .
+\]
+Indeed for $2\le t\le2b/3$ use $\binom bt\ge\binom b2$ and sum up to $b$. The vertices contribute at most $k/4+1/8$, proving the bound.
+
+Overcounting a tie between largest indices is harmless here. The same decomposition gives a sharper estimate if we isolate the six terms at distance one from a vertex.
+\pg{11\quad The constant and the first correction}
+
+At $k\ge81$ the terms with $t=1$ contribute
+\[
+ \frac{u_{k-2}}{k^2}\left(1+\frac{3}{2b}+\frac{5}{2b^2}\right).
+\]
+This follows by summing the six permutations of $(b-1,1,0)$. Bound the largest $u$ in the remaining terms by $u_{k-1}$. Dividing by this value, $t=2$ and $t\ge3$ contribute at most
+\[
+ \frac{108}{b^2(b-1)^2}
+ +\frac{81}{(b-1)^2(b-2)^2}.
+\]
+For the second fraction use $\binom bt\ge\binom b3$ and
+$\sum_{3\le t\le 2b/3}(t+1)\le b^2/4$. Therefore
+\[
+  1+\frac1{2k}+\frac1{2k^2}
+ \ \le\ \frac{u_k}{u_{k-1}}\ \le\
+  1+\frac1{2k}+\frac{1.1}{k^2}.
+\]
+For the lower bound induct using $u_{k-1}/u_{k-2}\le2$, starting at $k=81$. The upper error after multiplication by $k^2$ is largest at $b=80$ by inspection of the rational functions.
+
+Multiplying the ratio by $\sqrt{1-1/k}$ bounds the result between $1$ and $1+0.725/k^2$. Thus $\kappa=\lim u_k/\sqrt k$ exists and
+\[
+  \kappa\sqrt k(1-0.725/k)\le u_k\le\kappa\sqrt k
+       \qquad(k\ge80).
+\]
+Use $\sum_{i>k} i^{-2}\le1/k$ in the logarithm. The check at 80 gives $0.572<\kappa<0.578$, and the upper estimate holds down to 1. Finally the exact distance-one term makes the logarithmic increment $5/(8k^2)+O(k^{-3})$. Summing the tail gives
+$u_k=\kappa\sqrt k(1-5/(8k)+O(k^{-2}))$.
+\pg{12\quad Products and three differentiations}
+
+For $k\ge2$ put
+\[
+ E_k=\sum_{j=1}^{k-1}
+        \sqrt{j(k-j)/k}\,\binom kj^{-2},\qquad E_1=0.
+\]
+Then $E_k\le1/2$, and $E_k\le3/k^2$ for $k\ge81$. For $k\ge4$ separate $j=1,k-1$ and bound the rest by
+$2(k-3)\sqrt k/(k^2(k-1)^2)$. The two smaller cases are immediate.
+
+If $v_0=1$ and $|v_j|\le C d_j^*\kappa\sqrt j$ for $j\ge1$, convolution with $w$ changes the constant to at most $1+1.29C$. Indeed the endpoints give $1+C$ and the interior gives $C\kappa E_k$. Applying this twice from $C=1$ proves
+\[
+                    K_k\le4d_k^*\kappa\sqrt k,\qquad k\ge1.
+\]
+For the initial run use the exact recursion
+\[
+ b_k^{(0)}=w_k,\qquad
+ b_k^{(d+1)}=\sum_{i+j=k}w_i(j+1)b_j^{(d)},\qquad
+ B_k^*=\frac{2b_k^{(3)}}{k+2}.
+\]
+Divide $b_k^{(d)}$ by $d_k^*\kappa\sqrt k(k+1)^d$ for $k\ge1$ and denote this quotient by $C_{k,d}$. If $C_{k,d}\le C_d$ uniformly, then
+\[
+  C_{k,d+1}\le C_{k,d}+(k+1)^{-d-1}+0.58 E_k C_d .
+\]
+The second term uses $b_0^{(d)}=1$. We may take $C_0,\dots,C_3=1,1.8,2.59,3.5$. At a fixed $k\ge81$ sum the sharper inequalities for $d=0,1,2$. The geometric terms total at most $1/k$ and the interior terms at most $10/k^2$.
+\pg{13\quad Packing the sites}
+
+Set $Q_j=d_j^*(j+1)!$. In the product of site weights without depletion, the denominator of a run beginning after $s$ sites is $Q_{s+l}/Q_s$. In particular the occupied prefix $1,\ldots,k$ contributes
+\[
+              P_k^*=\frac{B_k^*}{d_k^*(k+1)}
+\]
+to $g_{m,k}$. We first claim that for $k\ge81$
+\[
+       1\le\frac{P_k^*}{2\kappa k^{3/2}}\le 1+\frac1k+\frac{12}{k^2}.
+\]
+The upper bound follows on multiplying the estimate for $C_{k,3}$ by $(k+1)^2/(k(k+2))$. For the lower bound keep both endpoints in the first differentiation and then just the terms $i=0$. Thus $b_k^{(3)}\ge w_k(k+1)^2(k+2)$ and the normalized lower bound is $(1-0.725/k)(1+1/k)>1$.
+
+\hd{A gap before the last run}
+For any configuration with $k$ sites the ratio of depletion products in $g_{m,k}$ is at most 1. List the runs from the left. If a run of length $l$ is the last and $s=k-l$ sites precede it, its start is $s+1+h$. Relative to the packed sites $s+1,\dots,k$, its weight without depletion has ratio
+\[
+ A_{k,l}(h)=\frac{Q_{s+h}Q_k}{Q_s Q_{k+h}}
+        \le (1+h/(k+1))^{-3l}.
+\]
+One has $h\ge1$ unless the configuration is the occupied prefix. The actual shifts of successive runs are strictly increasing. We may ignore that constraint when bounding the total contribution. This is useful because it gives a bound independent of $m$.
+\pg{14\quad A scalar majorant}
+
+Two decreasing-integral estimates give
+\[
+ \sum_{h\ge1}A_{k,l}(h)\le \frac{k+1}{3l-1},\qquad
+ \sum_{h\ge1}A_{k,l}(h)\le
+ S_{k,l}:=\frac{(s+1)^2(s+2)}{(k+1)^2(k+2)}
+        \left(1+\frac{k+2}{3l-1}\right).
+\]
+For the latter, keep $h=1$ and compare the ratio to that first value with $(1+(h-1)/(k+2))^{-3l}$. The value $S_{k,l}$ is also at most $(k+1)/(3l-1)$. Indeed
+$A_{k,l}(1)\le(1+1/(k+1))^{-3l}\le (k+1)/(k+1+3l)$.
+
+Start with $V_0=1$ and define
+\[
+ V_k=\frac{B_k^*}{d_k^*}
+ +\sum_{l=1}^k V_{k-l}\frac{ K_l\,S_{k,l}}{d_l^*\binom kl^2}.
+\]
+Then $(k+1)g_{m,k}\le V_k$. To see this, factor out the no-depletion weight $1/Q_k$ of the packed sites. Each shifted last run contributes $K_l A_{k,l}(h)$ times the product of the earlier ratios and run weights. Division by $d_k^*$ introduces $d_{k-l}^*/d_k^*=1/(d_l^*\binom kl^2)$. The first term is the initial segment.
+
+\hd{The induction}
+We prove $V_k\le(k+1)2\kappa(k+4/3)^{3/2}$. Through $80$ the verifier checks the claim with $0.572$ in place of $\kappa$, for $k\ge1$. The bound at zero is immediate. Divide the recurrence for $k\ge81$ by $(k+1)2\kappa k^{3/2}$. The first term was estimated on page 13.
+\pg{15\quad Closing the uniform bounds}
+
+In the normalized recurrence on page 14 the single shifted run, $l=k$, contributes at most $2/(k(3k-1))\le1/k^2$. For $l=1$ we have $K_1=3$ and the inductive bound gives at most
+\[
+       \frac{3}{4k}(1+2/(3k))^{3/2}<0.77/k .
+\]
+For $2\le l<k$ use
+\[
+ \frac{K_l S_{k,l}}{d_l^*}
+ \le \frac{4\kappa\sqrt l(k+1)}{3l-1}\le 0.67\,k .
+\]
+The earlier factor $V_{k-l}/((k+1)2\kappa k^{3/2})$ is at most 1. For $2\le l\le k-2$ the sum is therefore at most
+$0.67k(k-3)/\binom k2^2<3/k^2$. At $l=k-1$ the earlier factor is at most $2(8/3)^{3/2}/((k+1)k^{3/2})$, so this term costs at most $1/k^2$.
+
+Altogether the quotient is at most
+\[
+   1+1.77/k+17/k^2\le 1+2/k\le(1+4/(3k))^{3/2} .
+\]
+This proves the first upper bound. Page 13 gives both lower bounds for $k\ge81$. The check through 80 uses the packed term alone.
+
+\hd{The second upper bound}
+For $1\le k\le120$ check $V_k/(k+1)$ directly against the desired bound by squaring. For larger $k$ relax the shift to $5/3$ and use
+\[
+ 4(0.578)^2(k+5/3)^3\le (1+14k/15)^2(1+25k/16).
+\]
+Expanding the difference, right side minus left side, in $k-120$ gives nonnegative coefficients. This completes all four inequalities on page 4.
+\newpage\chapnav{16}{05   First correction and the lattice gas}%
+\hd{16\quad One detached site supplies the correction}
+
+Uniformly for $m\ge k+1$, the packed term has the expansion
+\[
+             P_k^*=2\kappa k^{3/2}\big(1+3/(8k)+O(k^{-2})\big).
+\]
+Indeed page 12 gives
+\[
+ b_k^{(d+1)}=(k+1)b_k^{(d)}+w_k+O(k^{d-1}w_k)
+\]
+by the interior bound, for $d=0,1,2$. Hence $b_k^{(3)}/w_k=k^3+4k^2+O(k)$ and page 11 supplies the $-5/8$ correction.
+
+The estimates on page 15 leave a single possible contribution of relative order $k^{-1}$. The last run has length 1 and the earlier $k-1$ sites form the prefix. In fact $V_{k-1}-B_{k-1}^*/d_{k-1}^*$ is only $O(1/k)$ times the earlier packed contribution, and multiplying by the last-run bound costs another $1/k$.
+
+\begin{center}
+\begin{tikzpicture}[x=.72cm,y=.84cm]
+\foreach \y in {0,1} {
+  \draw[dimc!65] (1,\y)--(13,\y);
+  \foreach \x in {1,...,13}
+    \draw[fill=white,dimc] (\x,\y) circle (2.5pt);
+}
+\foreach \x in {1,...,7}\fill[jade] (\x,1) circle (3pt);
+\foreach \x in {1,...,6}\fill[jade] (\x,0) circle (3pt);
+\fill[rust] (11,0) circle (3.6pt);
+\node[anchor=east,ink] at (.6,1) {\small packed};
+\node[anchor=east,ink] at (.6,0) {\small detached};
+\node[below,ink] at (7,-.1) {\small $k$};
+\node[below,rust] at (11,-.1) {\small $s$};
+\end{tikzpicture}
+\end{center}
+Moving the last site to $s>k$ leaves a vacant site at $k$. Its new run weight is $K_1=3$. Relative to the packed configuration the entire class has weight
+\[
+         \frac{3 B_{k-1}^*}{B_k^* d_{k,m}}
+                 \sum_{s=k+1}^{m-1}d_{s,m}.
+\]
+\pg{17\quad Uniformity up to full occupation}
+
+For $s\ge k$ write $d_{s,m}=f(s)/(1+1/s)$ where
+\[
+ f(x)=\frac{1-x/m}{2x^3},\qquad
+ \int_k^m f(x)\,\dmu x=\frac{(1-k/m)^2}{4k^2}.
+\]
+The function decreases to zero. The right sum differs from the integral by at most $f(k)$, and the factors $(1+1/s)^{-1}$ cost a further relative $O(1/k)$. Dividing by $d_{k,m}$, which is positive even at $k=m-1$, gives
+\[
+       \frac1{d_{k,m}}\sum_{s=k+1}^{m-1}d_{s,m}
+             =\tfrac k2(1-k/m)+O(1).
+\]
+Since $B_{k-1}^*/B_k^*=(2k^2)^{-1}(1+O(1/k))$, the ratio on page 16 is
+\[
+                    \frac{3(1-k/m)}{4k}+O(k^{-2}).
+\]
+Adding the packed correction proves the expansion on page 4. This calculation also handles the empty sum at $m=k+1$.
+
+\hd{Location of a detached site}
+Use the positive weights of page 3, conditional on $k$ occupied sites. Suppose $k/m\to p\in(0,1)$. Given the detached configuration, the conditional probability of position $s$ is proportional to $d_{s,m}$. A Riemann sum gives the limiting density of $s/m$,
+\[
+        \frac{2p^2}{(1-p)^2}\frac{1-t}{t^3}\,\id_{p<t<1}.
+\]
+The probability of such a configuration is $3(1-k/m)/(4k)+O(k^{-2})$. All other departures from a contiguous initial block have total probability $O(k^{-2})$. Conditioning is done at fixed $k$, before introducing any fluctuating particle count.
+\pg{18\quad Binomial averaging}
+
+For $\mu=np$ and $0\le p\le1$ the first inequality on page 4 implies
+\[
+   \max(1+3\mu/2,2\kappa\mu^{3/2})
+    \le H_m(p)\le 2\kappa(\mu+2)^{3/2}.
+\]
+Use Jensen below and Cauchy--Schwarz above, since
+we can enlarge the shift to $5/3$ and $(\mu+5/3)((\mu+5/3)^2+\mu)\le(\mu+2)^3$.
+
+\begin{prop}
+As $\mu\to\infty$, uniformly including $p=1$,
+\[
+ \boxed{\displaystyle
+ H_m(p)=2\kappa\mu^{3/2}
+ \left(1+\frac{3(4-3p)}{8\mu}+O(\mu^{-2})\right).}
+\]
+\end{prop}
+\begin{proof}
+For $K$ binomial let $Y=K-\mu$ and $q=1-p$. Then
+$\E Y^2=\mu q$, $\E Y^3=\mu q(1-2p)$, and $\E Y^4=3\mu^2q^2+O(\mu)$. The tails $|Y|>\mu/2$ cost exponentially little even with fixed polynomial weights. Indeed
+$\E \ex^{tY}\le\exp(\mu(\ex^t-1-t))$ and one may use small fixed $t$ of both signs.
+
+Taylor expansion through the cubic gives
+\[
+  \E K^{3/2}=\mu^{3/2}(1+3q/(8\mu)+O(\mu^{-2})).
+\]
+Likewise $\E K^{1/2}=\mu^{1/2}(1+O(\mu^{-1}))$. Average the formula of page 4. The two terms from the weights add $9/(8\mu)-3/(4m)$. Since $1/m=p/\mu+O(\mu^{-2})$, this proves the result.
+\end{proof}
+The $3/2$ in the power law will reappear as a Fourier coefficient and a shift of the particle number.
+\pg{19\quad A lattice gas with a fluctuating boundary}
+
+Take fugacity $\rho>0$, $p=\rho/(1+\rho)$. The positive weights of page 3 multiplied by $(m\rho)^{|I|}$ define an auxiliary lattice gas. Its partition function and particle-count law are
+\[
+ \begin{aligned}
+ Z_m(\rho)&=\det(I+\rho C_m)=(1+\rho)^n H_m(p),\\
+ \Prob_\rho(|I|=k)&=\Prob(K=k)\,g_{m,k}/H_m(p).
+ \end{aligned}
+\]
+The interaction is determined by runs, so the individual site occupancies are far from independent. For fixed $0<p<1$ and $q=1-p$,
+\[
+\begin{aligned}
+ \E_\rho |I| &= np+\tfrac32 q+O(n^{-1}),\\
+ \var_\rho |I| &= npq-\tfrac32 pq+O(n^{-1}).
+\end{aligned}
+\]
+
+\begin{proof}
+Write $a=3/2$, $b=9/8-3p/4$, $Y=K-\mu$. Use the weights divided by $2\kappa\mu^a$, with expansion
+\[
+ (1+Y/\mu)^a+\frac{9}{8\mu}(1+Y/\mu)^{a-1}
+       -\frac{3}{4m}(1+Y/\mu)^a+O(\mu^{-2})
+\]
+on the central event. Their mean is $1+(b+\binom a2q)/\mu+O(\mu^{-2})$. Multiplication by $Y$ gives mean $a q+O(\mu^{-1})$. Multiplication by $Y^2$ gives
+\[
+  \mu q+a q(1-2p)+3\binom a2 q^2+b q+O(\mu^{-1}).
+\]
+Use the cubic Taylor term and fourth-order remainder. Here $\E Y^5=O(\mu^2)$ and $\E Y^6=O(\mu^3)$ by centering independent summands. Normalize and subtract the squared mean shift to get the stated variance.
+\end{proof}
+\pg{20\quad A physical distinction visible in the zeros}
+
+The count $|I|$ is within $O(n^{-1/2})$ in total variation of a binomial random variable at fixed $p$. Indeed the expected absolute deviation of $g_{m,K}/H_m(p)$ from 1 is $O(n^{-1/2})$ by the central expansion and $\E |Y|\le\sqrt{\mu q}$. Hence its centered fluctuations on the $\sqrt{npq}$ scale converge to a standard normal law.
+
+At the same time, with probability $1-O(1/n)$ the occupied sites are exactly $1,\ldots,|I|$. By pages 16--18 the probability of one detached site is $3(1-p)/(4np)+O(n^{-2})$. To get the stated error use $\E_\rho[\id_{|I|\ge1}/\max(1,|I|)]=1/(np)+O(n^{-2})$ by Taylor expansion and page 19. The remaining exceptions have probability $O(n^{-2})$.
+
+Thus a site with index $\lfloor pn+x\sqrt{npq}\rfloor$ has limiting occupation probability
+\[
+              \int_x^\infty\frac{\ex^{-s^2/2}}{\sqrt{2\pi}}\,\dmu s .
+\]
+The boundary fluctuates collectively, even though the count alone has the usual extensive variance.
+
+\hd{An obstruction to independent fermion levels}
+Independent levels of real energies with one occupation per level would give $Z(\rho)=\prod_j(1+\rho\ex^{-\beta E_j})$ up to a constant, with all zeros negative and real. The same root constraint holds for a sum of independent Bernoulli counts at any fixed positive fugacity. At $m\ge5$ the zeros $-1/\lambda$ violate it. The lower bound on page 7 counts these violations, with multiplicity.
+
+This construction concerns a classical gas specified by the principal minors. Its fugacity has no prescribed identification with a physical transverse field in the motivating spin problem.
+\newpage\chapnav{21}{06   Fourier analysis of the determinant}%
+\hd{21\quad A half-integer from the cosine coefficients}
+
+Write $p=\sin^2(\theta/2)$, $0<\theta\le\pi$, and
+\[
+ R_m(\theta)=\log\frac{H_m(p)}{2\kappa(np)^{3/2}},\qquad
+ R_{m,j}=\frac1\pi\int_0^\pi R_m(\theta)\cos(j\theta)\,\dmu\theta.
+\]
+The logarithmic singularity at zero is integrable. By page 18
+\[
+ 0\le R_m(\theta)\le \tfrac32\log(1+2/(np))\le 3/(np).
+\]
+Put $w(\lambda)=(\sqrt\lambda-1)/(\sqrt\lambda+1)$, so that $|w|<1$. The identity
+\[
+ 1-p+p\lambda
+   =\frac{(1+\sqrt\lambda)^2}{4}
+      (1-w\ex^{\ii\theta})(1-w\ex^{-\ii\theta})
+\]
+gives, for every integer $j\ge1$,
+\[
+ \boxed{\displaystyle
+ \sum_{\lambda} w(\lambda)^j=\frac32-jR_{m,j}.}
+\]
+Indeed the cosine integral of the logarithm of the determinant equals $-\sum w^j/j$ by conjugate pairing, the power series for the logarithm and
+$\frac2\pi\int_0^\pi\cos(j\theta)\cos(k\theta)\dmu\theta=\delta_{jk}$ for $j,k\ge1$. The corresponding integral of $\log p$ is $-1/j$. This follows by taking the radial limit in the same series, with the absolute logarithm bounded by a constant plus $2|\log\theta|$ near zero.
+
+The endpoint exponent $3/2$ is therefore visible in a sum of powers of individual eigenvalues after a change of variable. No eigenvalue has been assigned a fractional multiplicity.
+\pg{22\quad Explicit uniform bounds for the Fourier error}
+
+The mean obeys
+\[
+ 0\le R_{m,0}\le3\operatorname{arsinh}\sqrt{2/n}\le3\sqrt{2/n}.
+\]
+To integrate the logarithm, differentiate the mean of $\log(1+a^2/p)$ for $a>0$. Substitution $t=\tan(\theta/2)$ gives derivative $2/\sqrt{1+a^2}$ and the mean vanishes at $a=0$. Consequently $\sum w^j\to3/2$ uniformly for $j=o(\sqrt n)$. Also
+\[
+ 0\le R_{m,0}-R_{m,j}\le
+ \frac{3}{n\pi}\int_0^\pi\frac{1-\cos(j\theta)}{\sin^2(\theta/2)}\,\dmu\theta
+ =6j/n
+\]
+by squaring a geometric sum.
+
+For $y=\sqrt n\ge1$, use $t=y\theta/2$ and integrate only $0<t<3/2$. There $np\le t^2$, and $(1+3x/2)x^{-3/2}$ decreases. Page 18 implies
+\[
+ y R_{m,0}\ge
+  \frac2\pi\int_0^{3/2}\log\frac{1+3t^2/2}{1.16t^3}\,\dmu t>17/8 .
+\]
+For the last bound let $T=3/2$, $V=(1+3T^2/2)/(1.16T^3)$. Before multiplication by $2/\pi$ the integral equals
+\[
+ T(1+\log V)+2\sqrt{2/3}\arctan(T\sqrt{3/2}).
+\]
+Use $\log V\ge(V-1)/V$, $\arctan(1/u)=\pi/2-\arctan u$ with $u=\sqrt{8/27}$ and the upper bound $u-u^3/3+u^5/5$ for $\arctan u$. The verifier uses $3.14<\pi<22/7$.
+\pg{23\quad A second count using only two large roots}
+
+The Fourier identity gives an alternative proof of growth. It uses just the two large roots in the companion graph paper and avoids the seven-point test. Define, for $|z|<1$,
+\[
+      K_J(z)=1+2\sum_{k=1}^J(1-k/(J+1))\Real z^k.
+\]
+On the unit circle it is $|1+z+\cdots+z^J|^2/(J+1)$, the Fejér kernel. Its mean is 1. By harmonic extension $K_J(z)\ge(1-|z|)/(1+|z|)$ using the minimum of the Poisson kernel.
+
+\hd{The loss at an individual eigenvalue}
+For real $\lambda>0$, $K_J(w^2)\ge1$. More generally,
+\[
+  1-K_J(w^2)\le\min(1,\tan^2(\arg\lambda/2)).
+\]
+Here are details for the second bound. Write $w^2=r\ex^{\ii\phi}$, $r>0$. If $1-K_J(w^2)>0$, then
+\[
+  1 < (1-\cos\phi)
+     \frac{\sum_{k=1}^J (1-k/(J+1)) r^k k^2}
+          {\sum_{k=1}^J (1-k/(J+1)) r^k}
+  \le (1-\cos\phi)\frac{1+r}{(1-r)^2}.
+\]
+The first step uses $1-\cos(k\phi)\le k^2(1-\cos\phi)$. The second drops decreasing weights against increasing $k^2$ in a geometric law, by pairing two independent copies. Now
+$1-\cos\phi=2(\Impart w)^2/r$ and $2\Impart w/(1-r)=\tan(\arg\lambda/2)$. Thus $2r/(1+r)<\tan^2(\arg\lambda/2)$. Apply the Poisson lower bound. The case $r=0$ has zero loss.
+\pg{24\quad A finite Fourier sum over the remaining roots}
+
+For $m\ge5$ the two largest eigenvalues in modulus satisfy $\lambda_1>4m/3$, $\lambda_2>m/3$, and both exceed 1. This is the only previous spectral result needed for this second argument. Since $0<w_i=w(\lambda_i)<1$,
+\[
+ w_1^{2k}+w_2^{2k}\ge 2-2k\cdot3\sqrt3/y .
+\]
+Subtract these terms from the identity on page 21 with $j=2k$. Page 22 gives
+\[
+ \sum_{\lambda\ne\lambda_1,\lambda_2} w(\lambda)^{2k}
+ \le -\tfrac12+\frac{2k}{y}\big(3\sqrt3-17/8\big)+24k^2/n .
+\]
+Use the Fejér weights, with $2(3\sqrt3-17/8)/3<41/20$. The total loss from the remaining roots is at least
+\[
+ \tfrac J2-\frac{41 J(J+2)}{20y}
+             -\frac{4J(J+1)(J+2)}{n}.
+\]
+For $y\ge100$ take $J=\lfloor y/10\rfloor-1$, $x=(J+1)/y\in[0.09,0.1]$. After division by $y$ the lower bound exceeds
+\[
+  x/2-(41/20)x^2-4x^3-1/200 > 1/50 ,
+\]
+by concavity and the endpoints. Therefore
+\[
+  \sum_\lambda\min(1,\tan^2(\arg\lambda/2))>\frac{\sqrt n}{50}
+                       \qquad(n\ge10000).
+\]
+This is weaker numerically than page 7. It isolates the mechanism. A sum of even powers of the two real modes alone is close to 2, but the full sum is close to $3/2$ for a growing range of frequencies. Orthogonality makes the resulting discrepancy quantitative.
+\newpage\chapnav{25}{07   A scaling limit for the Fourier trace}%
+\hd{25\quad Dilute occupation and an entire function}
+
+For fixed $k$, let $g_k=\lim_{m\to\infty}g_{m,k}$. This limit exists by monotonicity and page 4. Indeed if the occupied sites are $i_1<\cdots<i_k$, the only dependence on $m$ once $m>i_k$ is through
+\[
+         \prod_{\ell=1}^k\frac{m-i_\ell}{m-\ell},
+\]
+a nondecreasing product. Equivalently, $g_k/k!$ is the sum of all weights in the infinite array with the depletion factors omitted. Define
+\[
+    F(z)=\sum_{k\ge0}g_k\frac{z^k}{k!},\qquad
+    \xi_k=-k[z^k]\log F(-z)\quad(k\ge1).
+\]
+The bounds imply convergence locally uniformly in the complex plane,
+\[
+ D_m(-z)\longrightarrow F(z),\qquad
+ H_m(z/n)\longrightarrow \ex^{-z}F(z).
+\]
+For the second limit factor out $(1-z/n)^n$ and evaluate $D_m$ at $-mz/(n-z)$. For the first apply dominated convergence coefficientwise with the majorant from page 4. Consequently
+\[
+                    \xi_k=\lim_{m\to\infty}\tr\big((C_m/m)^k\big)
+\]
+These are the limiting traces from Part XVII.
+
+\hd{The positive ray}
+For real $s>0$, $\ex^{-s}F(s)$ is the expectation of $g_K$ for a Poisson variable of mean $s$. Pass to the limit in the uniform estimates on page 18 at $p=s/n$. This yields
+\[
+ \ex^{-s}F(s)=2\kappa s^{3/2}\left(1+\frac{3}{2s}+O(s^{-2})\right)
+ \qquad(s\to+\infty).
+\]
+In particular $F$ has order one and type one, since $|F(z)|\le F(|z|)$.
+\pg{26\quad Infinitely many nonreal zeros survive rescaling}
+
+It is possible in principle for nonreal eigenvalues to accumulate only at zero after division by $m$. The fractional power on page 25 rules out this possibility for the full sequence.
+
+\begin{theorem}
+The entire function $F$ has infinitely many nonreal zeros. For each fixed $d$ there is a constant $c_d>0$ for which $C_m$ has at least $d$ nonreal eigenvalues of modulus exceeding $c_d m$ for all sufficiently large $m$.
+\end{theorem}
+\begin{proof}
+Suppose the nonreal zeros are finite in number. Collect them in a real polynomial $P$, with $P(0)=1$. By positivity the remaining zeros are $-r_\ell$ with $r_\ell>0$. Hadamard factorization for order one gives
+\[
+ F(s)=P(s)\ex^{a s}\prod_\ell (1+s/r_\ell)\ex^{-s/r_\ell}.
+\]
+Here $a$ is real by differentiation at zero. For $s>0$ each factor in the product is at most 1. Keep any finite subset and take $s^{-1}\log F(s)\to 1$. It follows that the sum of reciprocals over this subset is at most $a-1$. Thus the full reciprocal sum converges.
+
+Absorb the exponential factors into $\ex^{b s}$. Now
+$s^{-1}\sum_\ell\log(1+s/r_\ell)\to0$ by domination by $1/r_\ell$, so $b=1$. If the product is infinite, $F(s)\ex^{-s}$ grows faster than every fixed power by keeping finitely many factors. If finite it is a polynomial. Both conclusions contradict the positive asymptotic $2\kappa s^{3/2}$.
+
+Choose finitely many small disjoint closed disks around nonreal zeros, avoiding the real line and all zeros on the boundaries. Apply Rouché's theorem using page 25. Taking reciprocal roots gives the assertion for $C_m$.
+\end{proof}
+
+The argument counts zeros persisting on the scale of $m$. Page 7 gives a quantitative bound with no lower cutoff on the modulus.
+\pg{27\quad From orthogonality to a continuous profile}
+
+Put $T_m(j)=\sum_{\lambda}w(\lambda)^j$ and $y=\sqrt n$. The integer $j$ will grow with $m$. Introduce
+\[
+     B(t)=\log\frac{\ex^{-t^2}F(t^2)}{2\kappa t^3},\qquad t>0.
+\]
+This function is nonnegative, is $O(1+|\log t|)$ near zero and is $3/(2t^2)+O(t^{-4})$ at infinity.
+\begin{theorem}
+For integers $j\ge1$ with $j/y\to x\ge0$,
+\[
+ \boxed{\displaystyle
+ T_m(j)\ \longrightarrow\ \Phi(x)=
+ \frac32-\frac{2x}\pi\int_0^\infty B(t)\cos(2xt)\,\dmu t .}
+\]
+Convergence to $\Phi(j/y)$ is uniform on bounded intervals of $j/y$.
+\end{theorem}
+\begin{proof}
+Use $t=y\theta/2$ in the identity on page 21, extending the integrand by zero beyond $\pi y/2$. On this interval
+\[
+ 4t^2/\pi^2\le n\sin^2(t/y)\le t^2 .
+\]
+Thus the rescaled logarithm converges pointwise to $B(t)$ by page 25 and is bounded by $\tfrac32\log(1+\pi^2/(2t^2))$. This majorant is integrable. The $L^1$ convergence of the kernels proves both assertions.
+\end{proof}
+
+In particular $\Phi(0)=3/2$, while the exact zeroth trace is $T_m(0)=n$. This distinction at a single index produces a first-moment correction below. The initial slope is
+\[
+ \Phi'(0+)=-\frac2\pi\int_0^\infty B(t)\,\dmu t,\qquad
+             -3\sqrt2\le\Phi'(0+)\le-17/8
+\]
+by page 22. The parameter $x$ measures scaled Fourier frequency.
+\newpage\chapnav{28}{08   Isolating one rate in a complex strip}%
+\hd{28\quad Absolute binomial weights off the real axis}
+
+Let $n\ge4900$, $\theta=\alpha+\ii b/y$, with $\alpha,b$ real and $|b|\le1.70$. Write
+\[
+ p=\sin^2(\theta/2),\quad z=np,\quad
+ A=|p|+|1-p|=\cosh(b/y),\quad r=n|p|/A.
+\]
+The absolute binomial weights have sum $A^n$ and become the ordinary $\operatorname{Bin}(n,r/n)$ law on division by this sum. We have
+\[
+ 1\le A\le1.001,\qquad A^n\le \ex^{b^2/2}<4.25,\qquad
+ \Real z=A^2r-\tfrac n2(A^2-1)\ge r-1.447 .
+\]
+Indeed $2|p|=A-\cos\alpha$, and $\cosh u\le\ex^{u^2/2}$ by the power series. Use $\sinh u/u\le(1-u^2/6)^{-1}$ for $|u|<1$.
+
+\hd{The main estimate}
+Assume first $r\ge4.9$. Set
+\[
+  d=r+2/3,\qquad U=(z+2/3)/d,\qquad M(U)=(3U^2+6U-1)/8.
+\]
+We claim
+\[
+ \frac{H_m(p)}{2\kappa d^{3/2}}
+    = M(U)+\frac{3z(1-p)}{8d^2}+E,\qquad |E|<0.871 .
+\]
+To prove this, replace $g_{m,k}/(2\kappa)$ by $(k+2/3)^{3/2}$. Page 4 and the mean value theorem give an error at most $\sqrt{k+4/3}$. After taking absolute weights, Jensen bounds the corresponding part of $|E|$ by
+\[
+              A^n\sqrt{r+4/3}\,/d^{3/2}.
+\]
+The main polynomial comes from centering at the mean of the absolute law, while averaging its Taylor terms with the original complex weights.
+\pg{29\quad Uniform exclusion away from the first roots}
+
+For $v\ge-1$,
+\[
+  \big|(1+v)^{3/2}-1-\tfrac32v-\tfrac38v^2\big|
+        \le |v|^3/8.
+\]
+With $s=\sqrt{1+v}$ this is $3s+1\le(s+1)^3$ after cancellation. Apply it at $v=(k-r)/d$. The complex first and second moments about $r$ are $z-r$ and $(z-r)^2+z(1-p)$, giving the expression on page 28. For the absolute law, Cauchy--Schwarz and the fourth central moment give $\E|K-r|^3\le r\sqrt{3r+1}$. Thus
+\[
+ |E|\le4.25\left(\frac{\sqrt{r+4/3}}{d^{3/2}}
+             +\frac{r\sqrt{3r+1}}{8d^3}\right)<0.871 .
+\]
+Both terms decrease for $r\ge4.9$. At the endpoint they are less than $0.1902$ and $0.0142$.
+
+\hd{The main term stays larger}
+Since $|z|=Ar$ and $\Real z\ge r-1.447$,
+\[
+ 0.968^2<1-\frac{4(1.447)}{3d^2}\le|U|^2\le1.001^2,\qquad
+ \cos(\arg U)>0.738 .
+\]
+For $\phi=\arg U$,
+\[
+ |M(\ex^{\ii\phi})|^2=1-\tfrac3{16}(1-\cos\phi)^2>0.993^2 .
+\]
+Along the radial segment $|M'|<1.501$. Also $|3z(1-p)/(8d^2)|\le 3A^2r/(8d^2)<0.060$. Consequently the combined main term has modulus greater than
+\[
+       0.993-1.501(0.032)-0.060>0.884 .
+\]
+It follows that $|H_m(p)|>0.013\cdot 2\kappa d^{3/2}$. All decimal comparisons in this strip argument use rational bounds.
+\pg{30\quad The slowest transformed mode is simple}
+
+\begin{theorem}
+For $n\ge4900$, writing $w_1=w(\lambda_1)$, we have
+\[
+       \boxed{1>w_1>\ex^{-1.68/y},\qquad
+         |w(\lambda)|<\ex^{-1.70/y}\quad(\lambda\ne\lambda_1).}
+\]
+\end{theorem}
+\begin{proof}
+For $r<4.9$ one has $|mp/(1-p)|=mr/(n-r)<5$. Factor
+\[
+ H_m(p)=(1-p)^n D_m(-mp/(1-p)).
+\]
+The graph paper, pages 11--13, gives exactly two zeros of $D_m$ in $|z|\le5$, simple and real. Their intervals, sharpened for the first root by page 7, are $(3/5,7/10)$ and $(5/2,29/10)$.
+
+By page 21 a zero in the upper half of the strip is equivalent to $\ex^{\ii\theta}=w(\lambda)$ for some $\lambda$, so only $w_1,w_2$ are possible. They are positive and
+\[
+ -y\log w_i=2y\atanh(1/\sqrt{\lambda_i}).
+\]
+Using $v<\atanh v\le v/(1-v^2)$ gives a first rate below $1.68$ and a second above $3.15$. Page 29 excludes every other zero in the closed upper half-strip. Count one period in the real direction.
+\end{proof}
+
+\hd{The limiting first root}
+Let $\rho$ be the first positive zero of $F(-z)$. The same two simple zeros persist in the limit. Indeed the disk and cut estimates of the graph paper apply at zero depletion as well, as do the strict signs proved below. Equivalently pass to the limit with their uniform lower bounds on the circle and at the indicated points. Thus $m/\lambda_1\to\rho$ and
+\[
+        3/5<\rho<7/10,\qquad -y\log w_1\to 2\sqrt\rho.
+\]
+The modulus separation applies to the transformed matrix. It does not assert a gap about the eigenvalue 1 of $C_m$.
+\pg{31\quad A contour estimate uniform in the matrix size}
+
+Simply summing the modulus bound on page 30 introduces a factor of $n$. To remove it let
+\[
+   U_m(\theta)=H_m(\sin^2(\theta/2)),\qquad V_m=U_m'/U_m,\qquad b_0=1.70 .
+\]
+We will prove
+\[
+ \int_{-\pi}^{\pi}|V_m'(\alpha+\ii b_0/y)|\,\dmu\alpha=O(y).
+\]
+
+\hd{Away from the origin}
+For any fixed $B$, in the wider region $|b|\le B$ we have $A^n=O_B(1)$,
+\[
+ 1+r\asymp_B 1+n\alpha^2\quad(|\alpha|\le\pi),\qquad
+ z=r+O_B(1+\sqrt r).
+\]
+Indeed $r=n(A-\cos\alpha)/(2A)$ and $\Impart z=n\sin\alpha\sinh(b/y)/2$. Use periodic distance near the ends of the interval.
+
+Use the same Taylor estimate as on pages 28--29 with $A^n\le\exp(B^2/2)$ in place of 4.25. Now $U=1+O_B(r^{-1/2})$, so $M(U)=U^{3/2}+O_B(r^{-3/2})$ for large $r$. It follows that, uniformly there,
+\[
+                 U_m(\theta)=2\kappa z^{3/2}(1+O_B(1/r)).
+\]
+Take $B=b_0+1$. On disks of radius $1/y$ centered on the contour with $y|\alpha|$ large, $r$ is comparable to its central value. The error in the logarithm is analytic on the disk with an $O(1/r)$ bound. Cauchy's estimate bounds its second derivative by $O(n/r)$. The second derivative of $\log z$ is $-1/(2p)$, of the same order. Thus $|V_m'|=O(n/(1+n\alpha^2))$ on this part of the contour.
+\pg{32\quad The leading exponential has coefficient one}
+
+On compact sets of $u=y\alpha$,
+\[
+ U_m((u+\ii b_0)/y)\to G(u+\ii b_0),\qquad
+ G(v)=\ex^{-v^2/4}F(v^2/4),
+\]
+locally uniformly with derivatives in the complex variable. This limit has no zeros on that line. When $|v|^2/4\le4.9$, use page 30. The two upper zeros in that region are purely imaginary with heights below 1.68 and above 3.15, respectively. For $|v|^2/4>4.9$ use the uniform lower bound on page 29, since $r\to |v|^2/4$.
+
+Thus $|V_m'|=O(n)$ on the remaining interval of length $O(1/y)$. The finitely many smaller sizes in this argument have no zeros on the contour by page 30. Integration proves the asserted estimate.
+
+\begin{theorem}
+Uniformly for $n\ge4900$ and integers $j\ge1$,
+\[
+ \boxed{\displaystyle
+ T_m(j)=w_1^j+O\left((y/j)\ex^{-1.70j/y}\right).}
+\]
+In particular
+\[
+    \Phi(x)=\ex^{-2x\sqrt\rho}+O(\ex^{-1.70x}/x)\qquad (x\to\infty).
+\]
+\end{theorem}
+\begin{proof}
+The factorization on page 21 gives
+$T_m(j)=(2\pi\ii)^{-1}\int_{-\pi}^{\pi}\ex^{\ii j\theta}V_m(\theta)\,\dmu\theta$.
+Move up by $\ii b_0/y$. The vertical integrals cancel. The unique pole crossed is simple with residue 1 for $V_m$, giving $w_1^j$. On the new line integrate by parts once and use page 31. For the second statement take $j/y\to x>0$.
+\end{proof}
+
+There is an absolute $c$ such that $T_m(j)>0$ whenever $j\ge c\sqrt n$ and $n\ge4900$. This conclusion uses the gap in rates and does not require the error constant to be small.
+\pg{33\quad Each further zero gives a decay rate}
+
+The same argument allows any fixed upper contour in the limit. For each zero $F(-s)=0$ let $\sigma_s=2\sqrt s$, choosing the branch with positive real part and repeating each zero by its multiplicity.
+
+\begin{theorem}
+For $B>0$, only finitely many $\sigma_s$ satisfy $\Real\sigma_s\le B$. If none lies on the boundary, then for $x>0$,
+\[
+ \boxed{\displaystyle
+ \Phi(x)=\sum_{\Real\sigma_s<B}\ex^{-x\sigma_s}
+                  +O_B(\ex^{-Bx}/x).}
+\]
+\end{theorem}
+\begin{proof}
+Page 31 excludes zeros with $0\le b\le B$ and $y|\alpha|$ sufficiently large, uniformly in $m$. The same estimate passes to $G(u+\ii b)$ at fixed large $|u|$ with $r\to|u+\ii b|^2/4$. Hence only a compact rectangle remains in the scaled variable. The upper zeros of $G$ are precisely $\ii\sigma_s$. None is real.
+
+Choose a rectangle with top height $B$ containing the relevant zeros strictly inside. By local uniform convergence, the zeros of $U_m(v/y)$ group around them with their total multiplicities. On the upper edge, derivatives through order two converge and the limit stays away from zero. Use pages 31--32 with a wider auxiliary strip of height $B+1$. The integral error is $O_B((y/j)\ex^{-Bj/y})$ for all sufficiently large $m$.
+
+In each group the sum of the residues of $\ex^{\ii j\theta}V_m(\theta)$ tends to the multiplicity times $\ex^{-x\sigma_s}$ as $j/y\to x>0$. This proves the formula.
+\end{proof}
+
+By page 26 infinitely many nonreal rates occur, in conjugate pairs. This is an expansion with a finite cutoff and a remainder at every admissible height. No claim of absolute convergence as $B\to\infty$ is needed.
+\newpage\chapnav{34}{09   All moments from the decay profile}%
+\hd{34\quad A discrete integral with one exceptional term}
+
+Define
+\[
+  T_{m,k}(j)=\sum_\lambda(\lambda/m)^k w(\lambda)^j,\qquad j,k\ge0 .
+\]
+For a zeroth power use the value 1. Since $|w|<1$ and
+\[
+   \lambda=\left(\frac{1+w}{1-w}\right)^2
+                   =1+4\sum_{\ell\ge1}\ell w^\ell ,
+\]
+we have the exact recursion
+\[
+ \boxed{\displaystyle
+ T_{m,k+1}(j)=\frac1m T_{m,k}(j)
+            +\frac4m\sum_{\ell\ge1}\ell T_{m,k}(j+\ell).}
+\]
+No positivity of the summands is used.
+
+\hd{The limiting operator}
+For each fixed $k$, uniformly over $n\ge4900$ and $j\ge1$,
+\[
+                |T_{m,k}(j)|\le C_k\ex^{-j/y}.
+\]
+For $k=0$, use page 22 for $j\le y$ and page 32 for $j>y$. Indeed $-y\log w_1>2\sqrt{3n/(5m)}>1$ by page 30. Induct using $\sum_{\ell\ge1}\ell\ex^{-\ell/y}=O(n)$.
+
+Put $\Phi_0=\Phi$. For $j\ge1$ and $j/y\to x\ge0$ this gives
+\[
+ T_{m,k}(j)\longrightarrow\Phi_k(x),\qquad
+ \Phi_{k+1}(x)=4\int_0^\infty v\Phi_k(x+v)\,\dmu v.
+\]
+Indeed the first term tends to zero and the second is a Riemann sum with mesh $1/y$, times $n/m\to1$. The exponential bound controls its tail. Convergence is uniform on compact intervals by the same argument or the sequential criterion. At the omitted index $j=0$ the first term requires separate treatment.
+\pg{35\quad The original traces and the first correction}
+
+\begin{theorem}
+For every integer $k\ge1$ the profile determines the limiting trace by
+\[
+ \boxed{\displaystyle
+ \xi_k=\id_{k=1}+\frac{4^k}{(2k-1)!}
+                     \int_0^\infty x^{2k-1}\Phi(x)\,\dmu x.}
+\]
+\end{theorem}
+\begin{proof}
+Use page 34 at $j=0$. The left side $T_{m,k}(0)$ converges to $\xi_k$ by page 25. The isolated term on the right is $T_{m,k-1}(0)/m$. It is $n/m$ at $k=1$ and tends to zero for every $k\ge2$. The sum tends to $\Phi_k(0)$, since its indices are strictly positive. Iterating the integral gives the formula by absolute convergence and
+$\int_0^t v(t-v)^a\dmu v=t^{a+2}/((a+1)(a+2))$.
+\end{proof}
+
+\hd{A sine transform}
+For $|\Impart u|<\sqrt{\rho}$ the equivalent analytic identity is
+\[
+ \boxed{\displaystyle
+  2u\int_0^\infty\Phi(x)\sin(2ux)\,\dmu x
+              =u^2\left(\frac{F'(u^2)}{F(u^2)}-1\right).}
+\]
+Expand at zero using page 32 and $\log F(z)=\sum_{k\ge1}(-1)^{k-1}\xi_k z^k/k$ near zero. Continue inside the strip. The left side is analytic there, and the right side has no pole there by pages 29--32. For $u>0$ the right side is the excess mean occupancy of the limiting tilted Poisson law on page 25 over its unweighted mean $u^2$.
+
+Thus the same transform links a Fourier trace, a fluctuation of a positive ensemble and every fixed closed-walk length. The term $-1$ is fixed by the exact zeroth trace.
+\pg{36\quad A positive mixture of real decays is impossible}
+
+The first rate is positive and simple. Nevertheless, even a continuous positive distribution of real rates cannot give $\Phi$. To test this suppose
+\[
+       \Phi(x)=\int_{[0,\infty)}\ex^{-sx}\,\nu(\dmu s),
+       \qquad \nu\ge0 .
+\]
+There can be no atom at zero, by the decay. The mass is $3/2$. Map $s$ to $X=4/s^2$. Tonelli's theorem and page 35 force the moments of $X$ to be
+\[
+           M_0=3/2,\qquad M_k=\xi_k-\id_{k=1}\quad(k\ge1).
+\]
+The integral of $(1-X)^4$ would then be
+\[
+ \boxed{\displaystyle
+   \mathcal N=\tfrac{11}{2}-4\xi_1+6\xi_2-4\xi_3+\xi_4
+                         \in(-0.037,-0.035).}
+\]
+Page 37 certifies this negative interval. It contradicts positivity. Equivalently, at fixed $j\ge1$,
+\[
+ \lim_{m\to\infty}\sum_\lambda w(\lambda)^j (1-\lambda/m)^4
+                    =\mathcal N ,
+\]
+by page 34. Even $j$ gives a nonnegative test on every real eigenvalue.
+
+\hd{Connection to quantum mechanics}
+A vector autocorrelation in imaginary time for a nonnegative self-adjoint Hamiltonian has positive weights by the spectral theorem. Thus no such autocorrelation equals this profile, in any dimension. This statement also applies to a finite-temperature two-point function if it admits the stipulated positive measure on nonnegative rates.
+
+Our profile is a trace of powers after a specific transformation of the arithmetic matrix. Its scaled Fourier index is not the laboratory time in the signed Ising model. The obstruction concerns this proposed interpretation only.
+\pg{37\quad Certifying the negative square by two formulas}
+
+Write $a_j=[x^j]a$ as on page 2. Let $p_k$ be the trace of the $k$th power of the leading $128$ by $128$ block of $C_m/m$ at zero depletion. Use the walk bound from the graph paper, page 16,
+\[
+ |\xi_k-p_k|\le
+ \frac{k[X^k](\sum_{j=0}^k|a_j|X^j)^k}
+            {2^k(3k-1)(129-k)^{3k-1}},\qquad 1\le k\le4 .
+\]
+A walk leaving the block has smallest vertex at least $130-k$ because each downward step has size at most one. Rotate to this minimum $i$, allowing a factor $k$, bound each site factor by $1/(2i^3)$ and sum by the integral test. The omitted walks have no exceptional first column. The retained combination is between $-0.036053$ and $-0.036052$, with total error below $0.000184$.
+
+\hd{A single-zeta expression}
+The same quantity is
+\[
+\begin{aligned}
+ \mathcal N={}&\frac{9454759}{1080}
+ -\frac{3200971}{576}\zeta(2)+\frac{210923}{192}\zeta(3)
+ -\frac{34019}{32}\zeta(4)\\
+ &+\frac{3135}{16}\zeta(5)+\frac{657}{8}\zeta(6)
+ -\frac{297}{4}\zeta(7)+\frac{81}{16}\zeta(8).
+\end{aligned}
+\]
+For reproducibility enumerate ordered height tuples of length $k$ with minimum 0, maximum below $k$ and cyclic drops at most one. Translate by $i\ge1$. The uncorrected weight is
+\[
+  \frac{\prod_j a_{1+v_{j+1}-v_j}}{2^k\prod_d(i+d)^{2n_d+n_{d-1}}},
+  \qquad n_d=\#\{j:v_j=d\}.
+\]
+Correct the columns of height zero at $i=1$ separately. Expand at each pole $-d$ and sum over $i$ by subtracting the first $d$ terms of each zeta sum. Simple-pole coefficients sum to zero. The verifier prints all four rows.
+\newpage\chapnav{38}{10   Integer certificates and references}%
+\hd{38\quad A recurrence for the finite test}
+
+To implement page 8, after the first $r-1$ factors in the product of page 2 set
+\[
+ h^{(r)}_{d,k}=\frac{\big|[x^{r+d}t^{d+k}]\prod_{j=1}^{r-1}(P_t-j)B_t\big|}
+                   {\prod_{j=1}^{r-1}2(j+2)j^2}.
+\]
+Start with $h^{(1)}_{d,0}=b_d^{(3)}$ and zero elsewhere. All entries of the same $t$ degree have the same sign $(-1)^{d+k}$. Applying $P_t-r$ gives
+\[
+\begin{aligned}
+ 2(r+2)r^2h^{(r+1)}_{d,k}
+   ={}&(d+1)h^{(r)}_{d+1,k-1}\\
+     &+2(r+d+2)\sum_{i=0}^d (r+i)^2 K_{d-i}\,h^{(r)}_{i,k}.
+\end{aligned}
+\]
+Indeed $D-r$ gives the first term and the differentiated product gives the second. Negative indices vanish. This proves the sign by induction and preserves the truncation $d+k\le44$. At $r=m$,
+\[
+             h^{(m)}_{0,k}=|[t^k]L_m(t)|/L_m(0).
+\]
+The positive recurrence allows exact outward rounding to multiples of $2^{-192}$ at every division. Restore the alternating sign and multiply by the binomial coefficient on page 8. The two substitutions used there have nonnegative coefficients as linear maps on coefficient lists. A sign is accepted only if the entire interval lies strictly on one side of zero.
+
+The implementation calls \file{prefix}, \file{countjet} and \file{leaves}. It checks the interval inclusions against complete independent polynomials through $m=29$. The full loop is $4\le n\le4900$. It covers the common endpoint with the seven-root argument as well.
+\pg{39\quad The signed prefixes at the seven arguments}
+
+Fix $R$ from page 7, $q=4900$ and $0\le u\le1/q$. Let $P_j(R,u)$ be the sum of run weights on the first $j$ sites with site factors $-R(1-iu)/(2i^2(i+1))$. Here $i$ is the site index. In particular $P_n(R,1/m)=D_m(R)$. Use $Q_j=2^j(j!)^2(j+1)!$ and set
+\[
+ Y_j=\frac{Q_jP_j}{\prod_{i=1}^j(1-iu)},\qquad Y_0=1 .
+\]
+Distinguishing the last vacant site $s$ (or full occupation) gives
+\[
+ Y_j=(-R)^jB_j^*
+      +\sum_{s=1}^j(-R)^{j-s}K_{j-s}
+           \frac{Q_s}{Q_{s-1}}\frac{Y_{s-1}}{1-su}.
+\]
+Take Taylor coefficients through $D=\lfloor9R/5\rfloor+18$ at zero and recover $c_l=[u^l]P_j(R,u)$ through this order. For $R=a/b$ multiply $Y_j$ by $b^j$ to use integers. The computation also tracks $A_j=P_j(-R,0)$.
+
+\hd{The remaining Taylor terms}
+For $j\le N$ in the table below, each configuration contains at most $j$ factors $1-iu$, $i\le j$. Hence
+\[
+ |P_j(R,u)-c_0|\le\sum_{l=1}^D |c_l|q^{-l}
+        +2 A_j\binom{j}{D+1}(j/q)^{D+1}=:\delta_j .
+\]
+The omitted terms are bounded by the binomial sum with the ratio at most $j^2/(q(D+2))\le1/2$ whenever $j>D$. Put $M_j=|c_0|+\delta_j$, with $M_0=1$. We retain the signed cancellations in each prefix before taking this upper bound.
+\pg{40\quad Isolating runs across the cut}
+
+At $u=1/m$ write $D_m(R)=P_N T+E$ where $T$ uses only the sites to the right of $N$, with interior run weights $K_j$. All depletion factors are in $[0,1]$. Allow also the infinite interval at $u=0$, which gives $F(-R)$.
+
+A single run of length $j$ after the cut, shifted by $h\ge0$, has absolute weight bounded by $K_j R^j Q_N/Q_{N+j}$ times $(1+h/(N+j+1))^{-3j}$. Summing the latter by the integral test costs at most $N+j+2$. Thus put
+\[
+   U=\sum_{j\ge1} K_jR^j\frac{Q_N}{Q_{N+j}}(N+j+2).
+\]
+Dropping all compatibility conditions, lists with at least one run give $|T-1|\le U/(1-U)$ when $U<1$.
+
+\hd{The effect of joining two runs}
+Only simultaneous occupancy of $N,N+1$ changes a weight in $P_N T$. A crossing run with $a$ sites on the left and $j$ on the right changes $X_aK_j$ to $X_{a+j}$, with $X=B^*$ for $a=N$ and $X=K$ otherwise. The unused left prefix has length $s=\max(0,N-a-1)$, because of the vacancy next to a maximal run. Use
+\[
+ V=\sum_{a=1}^N\sum_{j\ge1} M_s
+      |X_{a+j}-X_a K_j|R^{a+j}\frac{Q_{N-a}}{Q_{N+j}}
+\]
+with $M_s$ replaced by $A_N$ for $a+j>H$ as explained on page 41. The unused right part costs at most $1/(1-U)$. Hence $|E|\le V/(1-U)$.
+
+If $\sigma P_N\ge b>0$ for $\sigma=\pm1$ and $V<b(1-2U)$, then $\sigma D_m(R)>0$. The same strict estimate applies at zero depletion.
+\pg{41\quad The final rational comparisons}
+
+Truncate by total length $l$ of the run at $H=N+\lfloor R\rfloor+25$. In the longer runs the actual unused left prefix is bounded by $A_N$ simply by dropping all signs and depletion. The elementary bounds
+\[
+ K_l\le9d_l^*(l+1),\quad B_l^*\le54d_l^*(l+1)^3,\quad
+     d_l^* Q_s/Q_{s+l}\le1/l!
+\]
+follow from pages 12--13 and factorials. Also $d_a^*d_{l-a}^*\le d_l^*$. For $l>H>N$ the length-$l$ contribution to $U$, or to $V$ after extracting $A_N$, is at most
+$540(l+1)^5 R^l/l!$. This includes the sum over $a$. The ratio of successive bounds is below $1/2$ from $l=H+1$. Thus add
+\[
+        1080(H+2)^5 R^{H+1}/(H+1)!
+\]
+to the truncated $U$, and $A_N$ times this quantity to the truncated $V$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$R$&$N$&$H$&$D$&$\sigma$&lower bound for $10^6 b$\\
+\midrule
+$7/10$ &21&46&19&$-$&878\\
+$29/10$&32&59&23&$+$&210\\
+$36/5$ &45&77&30&$-$&1394\\
+15&68&108&45&$+$&1284\\
+26&104&155&64&$-$&374\\
+42&156&223&93&$+$&147\\
+64&228&317&133&$-$&55\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $b=\sigma P_N(R,0)-\delta_N$. With exact fractions all seven rows have $U<0.006$ and $V/b<5\cdot10^{-8}$. These bounds prove the strict inequalities on page 7. The signs and the cut computations use no floating-point decisions.
+\pg{42\quad Reproduction and scope}
+
+Run \file{python -B fourier.py} alongside \file{spectrum.py} with assertions enabled. Both programs use only the Python standard library. The file \file{fourier.txt} records the comparisons. Decimal outputs are for display. All decisions use integers and rational intervals.
+
+\begin{itemize}
+ \item \file{bounds} checks the induction bases and the coefficient envelopes. \file{constants} and \file{fourier} check the square-root and Fourier comparisons.
+ \item \file{strip} checks the complex contour constants. \file{forbidden_square} constructs the single-zeta rows and bounds the sign independently by truncating the walks.
+ \item \file{crosscheck} compares the triangular and site formulas and the Taylor bounds with full small polynomials. \file{exterior} and \file{finite} give the two parts of the count.
+\end{itemize}
+
+\hd{Sources}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/94ea419e7da7d033bf19d93609532e7ff399b154/research/fiber-rectangle/negative-cycles/core/finite/sixteenth/norms.md}{Part XVI. Matrix definition and determinant identity.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/d7117d5addcf498ee5cf5b692c6b1ad0b6891a1d/research/fiber-rectangle/negative-cycles/core/finite/seventeenth/spectrum.md}{Part XVII. The infinite interval determinant and the single-zeta sums.}
+\reference{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/e2c010217b9890949f8f0203a5421a9a316321a4/research/fiber-rectangle/negative-cycles/core/spectrum/spectrum.pdf}{A directed graph for every bracket order. Pages 8--16 and 17--22.}
+\reference{https://people.math.harvard.edu/~elkies/M229.09/prod.pdf}{N. Elkies, notes on product formulas for entire functions. Hadamard factorization used on page 26.}
+\reference{https://www2.math.upenn.edu/~gressman/analysis/08b-summability.html}{P. Gressman, Fourier summability notes. The Fejér kernel used on page 23.}
+
+\hd{Attribution}
+Yuta Shibahara (corcondor) proposed using orthogonality to select a basis and relating this approach to quantum perturbation theory. His questions about $1728$, the cubic, the two curves and the prime 41 are recorded in \file{../../ORIGINS.md}. This investigation of the resulting determinant is joint work of Yuta Shibahara and AI. It is a research draft with computational certificates, without formal proof verification or experimental data.
+\end{document}

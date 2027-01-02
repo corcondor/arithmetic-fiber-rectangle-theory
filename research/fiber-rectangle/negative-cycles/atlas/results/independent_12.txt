@@ -1,0 +1,3 @@
+n 12 groups 23334 representatives 46889
+weighted 2:38134 3:162 4:73 5:1 colliding classes 77051 deficit 38681
+All lengths, all representatives, all within-group pairs checked.

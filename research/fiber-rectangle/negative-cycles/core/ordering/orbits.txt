@@ -1,0 +1,50 @@
+Class polynomial, constant first modulo 41:
+[35, 7, 6, 28, 11, 9, 22, 28, 0, 38, 4, 6, 29, 29, 13, 23, 1]
+H(0), H(1728), H(54000) mod 41: 35 18 30
+Class labels and forms: [((0, 0), (1, 1, 841)), ((0, 1), (29, 1, 29)), ((1, 0), (11, -5, 77)), ((1, 1), (13, 11, 67)), ((2, 0), (7, 5, 121)), ((2, 1), (21, 9, 41)), ((3, 0), (23, -15, 39)), ((3, 1), (31, -27, 33)), ((4, 0), (19, 19, 49)), ((4, 1), (3, 3, 281)), ((5, 0), (23, 15, 39)), ((5, 1), (31, 27, 33)), ((6, 0), (7, -5, 121)), ((6, 1), (21, -9, 41)), ((7, 0), (11, 5, 77)), ((7, 1), (13, -11, 67))]
+Character 0 1 square = 177 * 995586846817062053251933027781917212611428576027575391191652113700519145472000 ^2; residue 15 11
+Character 1 1 square = 1121 * 395606097863267372237989102602467301174125862232462445780844965133673328640000 ^2; residue 24 20
+Character 1 0 square = 57 * 1754398937464477585307838619753949049618211418875383200017192141769012023296000 ^2; residue 36 22
+trace 9 factor [38, 25, 11, 32, 1] alternating square [14]
+trace 19 factor [11, 13, 2, 22, 1] alternating square [19]
+trace 34 factor [18, 21, 10, 7, 1] alternating square [30]
+trace 38 factor [29, 13, 37, 3, 1] alternating square [6]
+orbit count 4
+9 111150604 [3, 946, 7670, 1110406, 26542255] 23
+19 58151959 [13, 1366, 16495, 2359809, 13662853] 33
+34 74874804 [26, 1461, 31719, 1892586, 58407806] 35
+38 54740418 [7, 458, 35759, 1207416, 1207416] 11
+principal power: N,d,u,v 9 1 0 1
+principal power: N,d,u,v 57 2 7 1
+principal power: N,d,u,v 25 4 9 95
+principal power: N,d,u,v 41 4 504 55
+N 9 degree 1 H [31, 1]
+N 25 degree 4 H [27, 14, 23, 14, 23, 4, 9, 39, 8, 23, 38, 1, 1]
+trace 26 factor [38, 21, 1, 15, 1] alternating square 11
+trace 36 factor [17, 8, 30, 5, 1] alternating square 22
+trace 19 factor [26, 28, 25, 22, 1] alternating square 27
+N 57 degree 2 H [31, 21, 21, 3, 33, 9, 19, 8, 35, 35, 11, 8, 34, 36, 1]
+trace 15 factor [12, 26, 1] alternating square 13
+trace 40 factor [7, 1, 1] alternating square 14
+Quadratic inverse square [3, 823, 64701, 1925568, 41486222]
+trace 21 factor [33, 20, 1] alternating square 22
+trace 31 factor [19, 10, 1] alternating square 24
+trace 22 factor [12, 19, 1] alternating square 26
+trace 9 factor [23, 32, 1] alternating square 30
+trace 31 factor [37, 10, 1] alternating square 34
+N=17, forms [(1, 1, 145), (3, 3, 49), (5, -1, 29), (5, 1, 29), (7, -3, 21), (7, 3, 21), (11, -9, 15), (11, 9, 15)]
+H_-579 mod 41, low first [20, 34, 2, 0, 23, 12, 4, 13, 1]
+8-point sum divided by sqrt(193): 48687403563100565745406365302784
+8-point square mod 41^2, scaled square mod 41^2 977 331
+u modulo 41^j for j=1,...,9 [20, 1332, 31590, 582958, 79704266, 1006553874, 39007387802, 3739338591541, 75603665653630]
+256 Y^2 - 481 divided by 41^2 mod 1681: 575
+Power traces verified 222 largest n 982145803181884
+Signed traces times 192/n, mod 41^13: [984, 142545215758206776032, 781771356201496609414, 846748339949323233396, 771641550147134558858, 172502155587359559580, 427626309039389278282, 711582475107457822533, 327444953803090955651, 304559319679281111946]
+N base 17 unit order at 41 20
+Pell points through odd index 409 OK
+N base 41 unit order at 41 1
+Pell points through odd index 409 OK
+Squares mod 41^2 [1438, 1151, 946, 823] inverse coordinates / 41 mod 41 [1, 9, 3, 24]
+Ratio with first digit 3, mod 41^2 and mod 41^7: 1602 32556990994
+Signed trace at N=41: primitive inverse square 3 mod 41^2.
+v1 mod 41^2, v2 mod 41, v41 mod 41^2: 984 37 287

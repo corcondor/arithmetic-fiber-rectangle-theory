@@ -1,0 +1,7 @@
+Tree Fourier identity checked on 12 boxes.
+Moving prefixes: uniform injections and bounded changes at all 5 lengths.
+complete 4 faces 4 ('cancelled', 6) ('connected', 11) ('nonzero_covers', 19) ('ranks', 92)
+complete 5 faces 4 ('cancelled', 210) ('connected', 482) ('nonzero_covers', 2770) ('ranks', 48410)
+complete 5 faces 6 ('cancelled', 6430) ('connected', 9756) ('nonzero_covers', 61012) ('ranks', 61012)
+complete 6 faces 4 ('cancelled', 3510) ('connected', 10727) ('nonzero_covers', 113115) ('ranks', 113115)
+All finite checks passed.

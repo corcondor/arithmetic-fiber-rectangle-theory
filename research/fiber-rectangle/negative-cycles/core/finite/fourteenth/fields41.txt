@@ -1,0 +1,23 @@
+D -32231 h(D) 242 distinct successive classes 242
+1 41 35 204
+2 48 -37 175
+11 51 35 164
+22 31 3 260
+121 90 13 90
+242 1 1 8058
+D -4 h(D) 1
+D -164 h(D) 8
+D -167 h(D) 11
+D -6724 h(D) 20
+checked norms 1 through 100000 against divisor sums and linear cancellation
+p 2 chi 1 classes [6, 236] B_p 3
+p 5 chi 1 classes [75, 167] B_p 4
+p 7 chi 1 classes [94, 148] B_p 3
+p 11 chi -1 classes [] B_p 0
+p 13 chi 1 classes [65, 177] B_p 1
+p 41 chi 1 classes [1, 241] B_p 1
+p 167 chi 0 classes [121] B_p 0
+p 193 chi 0 classes [121] B_p 0
+p 9043 chi 1 classes [36, 206] B_p 9
+primes 9592 [('inert', 4789), ('order 11', 394), ('order 121', 4383), ('ramified', 2), ('trivial value', 24)]
+inert primes above 32000 through 100000 3014

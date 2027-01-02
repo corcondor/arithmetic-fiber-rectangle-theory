@@ -1,0 +1,573 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{%
+ \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf,Scale=.95]
+ \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf,Scale=.96]
+}{%
+ \setmainfont{Noto Serif CJK JP}[Scale=.95]
+ \setsansfont{Noto Sans CJK JP}[Scale=.96]
+}
+\setmonofont{Latin Modern Mono}[Scale=.95]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .35pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={多重ゼータ値を読むのに必要な積分の長さ},pdfauthor={柴原勇太とAIの共同研究},pdfsubject={多重ゼータ値を読むのに必要な積分の長さ}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 曲線の周期と積分の長さ　／　スピン模型への帰結}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太と AI の共同研究　　2027 年 1 月 2 日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.44pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.35}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\LARGE #1\hspace{.65em}#3}\par\vspace{3pt}\nopagebreak}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\boldj}[1]{{\sffamily\bfseries #1}}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .5pt\vspace{5pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\cut}{\mathcal D}
+\newcommand{\lam}{\Lambda}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\sg}{\sigma}
+\newcommand{\0}{\boldsymbol0}
+\newcommand{\bt}[1]{\text{\sffamily #1}}
+\newcommand{\capj}[2]{\par\vspace{1pt}{\small\boldj{図 #1}\quad #2}\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\linkto}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\lbl}[1]{\hfill{\footnotesize\sffamily #1}}
+\newcommand{\src}[1]{\par\vfill\hrule height .3pt\vspace{4pt}\noindent{\footnotesize\raggedright #1\par}}
+\tikzset{every node/.style={font=\small},arr/.style={-{Stealth[length=2.4mm]},line width=.67pt},box/.style={draw,line width=.6pt,inner sep=5pt,align=center},heavy/.style={line width=1.05pt}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fil}{\mathop{\rm Fil}}
+\newcommand{\row}[2]{\boldj{#1}\quad #2\par}
+\newcommand{\bkt}[2]{[#1,#2]_0}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\vnu}{\nu_2}
+\newcommand{\kk}{\mathbb F_2}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\oo}{\mathrm o}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\dG}{\nu_{\rm G}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\sref}[2]{\linkto{pathlength/#1}{#2}}
+\newcommand{\nd}[1]{[\,#1\,]}
+\newcommand{\uK}{U_k}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\ey}{\mathrm e}
+\newcommand{\sgtwo}{s_2}
+
+\newcommand{\Pa}{\mathsf P}
+\newcommand{\LL}{L_m^{(a,b)}}
+\newcommand{\mi}{\operatorname{sgn}}
+\newcommand{\Wf}{\mathcal W}
+\newcommand{\arc}{\operatorname{arcsin}}
+
+\newcommand{\bpage}[2]{\pg{#1}{#2}{#2}}
+\newcommand{\vt}{\nu_2}
+\newcommand{\Se}{S_m}
+\newcommand{\Hh}{h_m}
+\newcommand{\Mhit}{\min\{2b-2,b+8190\}}
+\newcommand{\Gk}{G_{\rm gap}}
+\newcommand{\hit}{\mathsf{H}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\mt}{^{\mathfrak m}}
+\newcommand{\ui}{^{\mathfrak u}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ddg}{\operatorname{gr}}
+\newcommand{\sfp}{\mathfrak p}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\bin}{\binom}
+\newcommand{\cl}[1]{\left\lceil#1\right\rceil}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\thedisplay}{\textstyle}
+\newcommand{\headtitle}[3]{\markboth{#1}{}\pdfbookmark[1]{#1}{first}
+{\sffamily \small \bfseries 算術繊維長方形理論　／　負閉路と多体相関}\par\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{32}\selectfont #2}\par
+{\sffamily\large #3}\par\vspace{3pt}
+{\sffamily 柴原勇太（corcondor）と AI の共同研究}\par\topr}
+\begin{document}
+
+\newcommand{\pz}{\zeta^{\mathfrak m}}
+\newcommand{\lgc}{\log 2}
+\newcommand{\zz}{\overline{\mathbb Q}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ttau}{2\pi i}
+\newcommand{\depth}{\mathcal D}
+\newcommand{\poly}{\mathcal P}
+\newcommand{\sct}[2]{\linkto{pathlength/#1}{#2}}
+\headtitle{多重ゼータ値を読むのに必要な積分の長さ}
+{多重ゼータ値を読む積分の長さ}
+{端点を動かす構成、短い閉路で失う情報、量子多体系への応用}
+
+$\zeta(5,3)$ を、端点にも途中にも極が来ない反復積分だけを使って計算したい。積分を何回重ねれば足りるだろうか。以下の二つの図で、必要な長さは 1 だけ違う。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\begin{scope}[xshift=-3.35cm]
+\draw[arr](-1.6,0)--(1.95,0);
+\draw[heavy,-{Stealth}](-1.25,0)--(0,1.25);
+\draw[heavy,-{Stealth}](0,1.25)--(1.25,0);
+\fill (-1.25,0)circle(1.8pt)node[below]{$0$};
+\fill (1.25,0)circle(1.8pt)node[below]{$1$};
+\fill (0,1.25) circle(1.8pt)node[above]{$(1+i)/2$};
+\foreach \a in {-.85,-.6,.64,1.53}{\draw[fill=white](\a,0)circle(2pt);}
+\node at (0,-1.23){端点が異なる道};
+\node at (0,-1.85){長さ $8$};
+\end{scope}
+\begin{scope}[xshift=2.85cm]
+\draw[arr](-1.62,0)--(2.55,0);
+\draw[heavy](1.04,0)--(1.04,1.04)--(-1.04,1.04)--(-1.04,-1.04)--(1.04,-1.04)--cycle;
+\draw[arr,heavy](1.04,.27)--(1.04,.82);
+\fill(1.04,0)circle(1.8pt)node[above right]{$1/2$};
+\draw[fill=white](0,0)circle(2pt)node[below]{$0$};
+\draw[fill=white](2.08,0)circle(2pt)node[below]{$1$};
+\node at (0,-1.46){正方形の閉路};
+\node at (0,-2.08){長さ $9$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\capj{1}{白丸は除いた点、黒丸が通常の点。左の白丸の位置は模式的に示した。長さとは積分する一形式の個数で、線分の長さではない。}
+
+\sect{無条件の部分と外部の定理を採用する部分}
+上記の長さで作れることは、端点の変換と分割の反転だけで証明する。これより短い長さでは不可能という数値の主張には、OpenAI の研究稿二つから明記した入力 O、D を採用する。さらに、符号グラフと量子トンネル分裂から来た成分が別の行数でどう残るかを調べる。
+
+\src{原案、研究主導、算術繊維長方形理論、順序積の着想と OpenAI の研究を証明に使う方針は柴原勇太。AI は調査、導出、検算、執筆を担当した。未査読・Lean 未形式化。全文と原典は \sct{README.md}{研究ノート}。}
+
+\bpage{1}{どのような計算を許すか}
+
+代数的な数を係数に使い、滑らかなアフィン代数曲線上で、正則な代数的一形式を代数的な通常の点の間で順に積分する。曲線と形式は $\zz$ 上のもので、複素数への埋め込みを一つ固定する。$n$ は、一回の反復積分に含まれる一形式の個数の上限である。
+
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+体 & $\zz$ に付け加えるもの\\\midrule
+$A_n$ & 長さ $n$ 以下の全ての道の積分\\
+$B_n$ & 長さ $n$ 以下で、始点に戻る道の全ての積分\\
+$Z$ & 全ての多重ゼータ値と $\tau=2\pi i$\\
+$Z_{<n}$ & 重み $n$ 未満の多重ゼータ値と $\tau$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{主張}
+以下に示す構成と、外部入力 O、D を採用した下界を合わせると、$n\ge2$ で
+\[
+           \boxed{B_n\cap Z=Z_{<n},\qquad
+                         A_{n-1}\cap Z=Z_{<n}.}
+\]
+生成できる値は四則演算を許した体の中で考えている。短い積分をいくつ集めても左辺の上限は変わらない。短い積分に代数関数を許した場合にも同じ結論を得る。
+
+\sect{重みが大きくても短く読める場合}
+$\zeta(2j)$ は $\pi^{2j}$ の有理数倍だから最長の閉路積分の長さは 1 で足りる。$\zeta(3)^2$ なら長さ 4 でよい。消えずに残る、積に分解できない生成元の重みが重要である。
+
+\src{\sct{theorem.md}{定理と仮定 O、D}　／　\sct{readout.md}{最長部分で測る個数}。非定数有理式の最短長を述べるとき、不要な変数は約分して除く。}
+
+\bpage{2}{通常の点から出発するための障害}
+
+一形式 $\mathrm dx/(x-a)$ を文字 $a$ で表す。語の左から、遅い時刻で積分する文字を並べる。例えば $0^4 1\,0^2 1$ は $[0,1]$ 上の長さ 8 の反復積分で
+\[
+            \zeta(5,3)=\sum_{n>m\ge1}\frac{1}{n^5m^3}
+\]
+を表す。積分が収束しても、点 0 と 1 はそれぞれの一形式の極なので、そのままでは $A_8$ の定義に入らない。
+
+\sect{接ベクトルで正則化した値}
+端を $\epsilon$ と $1-\delta$ で切り、$\log\epsilon,\log\delta$ を独立に見て定数項を取る。これを $I(a_1,\ldots,a_w)$ と書く。端を固定してほかの極を動かし、等しいものは一緒に動かす。
+\[
+ \begin{aligned}
+ &a_0=1,\qquad a_{w+1}=0,\qquad
+             \lambda_j=\mathrm d\log(a_j-a_{j+1}),\\
+ &\boxed{\mathrm dI(a)=
+        \sum_{j=1}^w(\lambda_{j-1}-\lambda_j)I(a\setminus j).}
+ \end{aligned}
+\]
+恒等的に同じ位置にある二点の $\lambda_j$ は零と定義する。両端の正則化を行う前に、各文字の変分を部分積分すれば隣の二文字の寄与だけが残る。端の誤差は対数の冪に切り幅を掛けた量で抑えられ、定数項には残らない。
+
+\sect{失われるもの}
+この式だけでは、実際の位置には依存せず、どの文字とどの文字が同じかだけで決まる部分が分からない。長方形差分に境界値が必要になるのと同じ問題が生じる。
+
+\src{\sct{ordinary.md}{微分の証明と切り幅による誤差}。多重ゼータ値を添字の降順で定めると、符号は深さ $d$ について $(-1)^d$ である。}
+
+\bpage{3}{同じ文字をまとめて動かす}
+
+初めの表示を $A_j$、移動先を $B_j$ とする。0 と 1 を含めて等しい文字の組が一致し、端以外の文字は実数で $[0,1]$ の外にあるとする。パラメータ $t$ を
+\[
+           \gamma:0\longrightarrow(1+i)/2\longrightarrow1
+\]
+に沿って動かし、各点を $a_j=(1-t)A_j+tB_j$ とする。途中で異なる二点が衝突することはない。実係数一次式の零点が実数になるからである。極を動かしているときはその点自身も実軸を離れている。
+
+\sect{変数を $t$ に移す}
+前頁の非零の一形式は $\mathrm dt/(t-p)$ となり、
+\[
+           p=\frac{A_j-A_{j+1}}{A_j-A_{j+1}-(B_j-B_{j+1})}.
+\]
+ここで $p\ne0,1$。従って $I(B)-I(A)$ は、$\gamma$ 上の通常の積分と、以前の文字列を短くした値の積の整数和である。
+
+\sect{長さを保存する}
+一歩ごとに一文字を削除し、代わりに一文字を通常の積分に移す。長さは合計で $w$ のままである。短い初期値を先に処理し、最後に同じ道の積はシャッフル積で一つの積分の和にすればよい。この段階では、各等号のパターンごとに、初期値が一つ残る。
+
+\src{\sct{ordinary.md}{通常の道に沿う等号ごとの差の証明}。$A,B$ はどちらも実数の文字列であり、第一節の体 $A_n,B_n$ と区別した。}
+
+\bpage{4}{標識を一つ足して等号の型を記録する}
+
+$z$ を零の文字数、$d=w-z$ とする。零以外の $d$ 箇所に、動かない標識 1 を足して、同じ値の位置をまとめる。標識を含まない組が $k$ 個なら、その代表には初出順に $2^2,\ldots,(k+1)^2$ を用いる。この規約で書いた語を $A$ とする。
+
+\sect{平方写像}
+$x=u^2$ によって、零の文字は 2 倍される。$j^2$ の文字は $j$ と $-j$ の二文字の和になる。同じ親から出ても、現れる箇所ごとに符号を独立に選ぶ。こうして出来る語を $B$ とする。語が 1 で $\ell$ 文字続いて始まるとき
+\[
+ \boxed{
+ I(A)+\sum_{q=1}^{\ell}\frac{\log^q 2}{q!}
+                  I(A_{q+1},\ldots,A_w)=2^z\sum_B I(B).
+ }
+\]
+$1-(1-\delta)^2=\delta(2-\delta)$ のため、左辺に端での補正が生じる。$\log^q2/q!$ は道 $\gamma$ で $-1$ を $q$ 回読む値なので別途与える必要はない。
+
+\sect{標識を省けない理由}
+子の文字を二乗すると親を復元できる。分割は細かくなるか、そのままのどちらかである。親と同じ分割に戻る符号の選択は $2^k$ 通り。標識の組は全て正のままである必要がある。実際に現れた 1 を全て $-1$ に替えても、標識との間が分かれるので、これは分割が変わる例である。
+
+\src{\sct{ordinary.md}{平方写像と両端の規格化}。収束する最初の語で補正項がなくても、一文字削除した語には補正項が現れ得る。}
+
+\bpage{5}{三角形に並ぶ方程式を解く}
+
+$[B]$ を、子の語を同じ等号の型の代表へ置き直したもの、$b(A)$ を前頁左辺の補正の和とする。親と同じ型に戻る項を集めれば
+\[
+ \begin{aligned}
+ (2^{z+k}-1)I(A)={}&b(A)-2^z\sum_B\big(I(B)-I([B])\big)\\
+                   &-2^z\sum_{[B]\ne A} I([B]).
+ \end{aligned}
+\]
+差の部分は第 3 節により短い語から求まり、最後の和は組数が増えている。従って各長さで $k=d,d-1,\ldots,0$ の順に解ける。対角係数が零なのは $z=k=0$ のときだけであり、空語なら 1、純粋な 1 の語なら 0 と分かっている。
+
+\sect{例を二つ}
+$01$ に平方写像を施すと $I(01)=-2I(0,-1)$ となる。$J=I(0,4),\ \delta_j=I(0,j)-J$ と置くと
+\[
+     3J=-2(\delta_2+\delta_{-2}),\qquad
+                  \zeta(2)=2(J+\delta_{-1}).
+\]
+$\zeta(5,3)$ では $z=6,\ d=2$。同じ長さの対角成分として $63,\ 127,\ 255$ が現れ、どれも二進単数である。
+
+\sect{結論}
+全ての重み $w$ で、極を通らない同一の道 $\gamma$ 上、ちょうど長さ $w$ の反復積分の線形結合が得られる。係数の分母に 2 は現れない。
+
+\src{\sct{plan.py}{必要な短い語の列挙}　／　\sct{ordinary.py}{数値の再構成}。二進単数であることは変換係数の性質で、実数の無理数度に関する結論ではない。}
+
+
+\bpage{6}{必要な極の数を深さだけで抑える}
+
+$d$ を扱う深さの上限、$D=d+1$ とする。零と 1 を固定し、ほかの極を一斉にではなく、次の二段階で動かす。各段では同じ $\gamma$ を使う。
+
+\sect{平方を外す}
+$j^2\mapsto j$ を同時に行う。$j,k$ の二つの文字から生じる非定数の対数微分の極は
+\[
+            \frac{j+k}{j+k-1},\qquad
+                       2\le j+k\le2D-1.
+\]
+削除後の語でも同じ一覧が使える。
+
+\sect{隣り合う場所を交換する}
+$-D,\ldots,-1,2,\ldots,D$ に空き場所を含め、必要な割当てを隣接交換で実現する。跳ぶ距離は 1 または 3。二点が互いに動く場合は $1/2$、一つだけ動く場合は $m$ または $m/3,\ |m|\le2D$ が候補である。分子または分母が動かない場合も第 3 節の同じ式を使う。0 と 1 は除ける。
+\[
+      \boxed{\#\{\text{極}\}\le10(d+1),\qquad
+                  \text{高さ}\le2(d+1).}
+\]
+高さは既約分数の分母と分子の絶対値の大きい方である。
+
+\sect{何が一定になるか}
+深さを決めておけば、重みが大きくなっても同じ一形式の一覧が使える。語の個数や数値評価の時間はこの評価で抑えていない。別の構成で代数的な端点と極を許せば、全ての深さについて二形式で足りる。
+
+\src{\sct{alphabet.md}{極の個数の証明と小さな次数の選び方}　／　\linkto{chord/theorem.md}{別稿の二形式による構成}。二形式は $\mathrm dz/z,\mathrm dz/(z-1)$ で、道は $-1$ から $i$ までの線分である。}
+
+\bpage{7}{標識付き分割の整数固有基底}
+
+標識付き分割を細かくなる向きに $\pi\le\sigma$ と順序付け、$k(\pi)=|\pi|-1$ とする。分割を持ち上げたときに $\sigma$ となる割当ての数を $D_N(\pi,\sigma)$ と置く。$U_{\pi,\sigma}=\one_{\pi\le\sigma}$ とすれば
+\[
+       \boxed{D_N U=U\,\operatorname{diag}
+                       (N^{k(\sigma)})_{\sigma}.}
+\]
+実際、細かい分割の各組に根を割り当てる。標識の組だけ固定すればよく、同じ親のある組に同じ根を割り当てても構わない。割当てが実際に与える等号の型で場合分けしたものが左辺である。
+
+\sect{失われる桁の正確な個数}
+$U$ とその逆行列は整数行列。固有値が法 $p$ で一致してもこの事実は変わらない。対角値 $N^j$ への射影 $P_j$ の階数は第二種スターリング数 $\left\{\begin{smallmatrix}d+1\\j+1\end{smallmatrix}\right\}$ である。従って $N^zD_N-I$ が法 $p^s$ で持つ核の位数は
+\[
+ p^{\sum_j \min(s,\nu_p(N^{z+j}-1))
+                 \left\{\begin{smallmatrix}d+1\\j+1\end{smallmatrix}\right\}} .
+\]
+$z=0$ では既知の最初の成分を取り除く。$\zeta(5,3)$ の場合、$N=2,\ p=3,\ s\ge2$ なら位数は $27$、$N=3$ なら $1$ である。
+
+\src{\sct{projectors.md}{射影の式、法 $p^s$ の核、整数による復元}。重み方向のシフト作用で現れた固有値 $j^2$ とは、作用させる対象が違う。}
+
+\bpage{8}{係数を整数に限るとどうなるか}
+
+代表の値の列を $F$、$N$ 乗写像で得た端点補正から移動分の和の $N^z$ 倍を引いた列を $E_N$ とする。すると $E_N=(N^zD_N-I)F$。既知成分を除いた $a=z+j>0$ だけを考える。
+\[
+         F=\sum_j\frac{P_j E_N}{N^{z+j}-1}.
+\]
+$M$ を必要な $2^a-1$ の最小公倍数とする。$M>1$ であれば
+\[
+             \boxed{F=\sum_j
+             \left(\frac{M^{z+j}}{2^{z+j}-1}P_j E_2-P_j E_M\right)}
+\]
+だから二つの写像を使えば整数係数に出来る。$M=1$ では平方だけでよい。
+
+\sect{一般の有理関数の対数微分}
+代数閉体 $\zz$ 上の射影直線で、$f$ を零でない有理関数とする。$\mathrm d\log f$ は、零点と極での位数を係数とする対数微分の整数和である。引き戻し、経路の連結、端で接ベクトルを替える操作も、積の長さを合計したまま整理できる。従って非零の代数的接ベクトルを端で許した積分も
+\[
+      \int_{0<t_w<\cdots<t_1<1}\prod_{j=1}^w
+               \frac{\mathrm dt_j}{t_j-p_j},\qquad
+                         p_j\in\zz\setminus[0,1]
+\]
+の整数係数の和に出来る。極が代数的な点へ広がることを許した主張である。
+
+\src{\sct{integral.md}{道の取り替え、接ベクトルの規格化、整数での証明}。ここでの係数の小ささや $M$ の計算効率は保証しない。}
+
+\bpage{9}{一つの正方形の閉路で読む}
+
+頂点 $(\pm1\pm i)/2$ の正方形を $1/2$ から上向きに一周する。文字は $0,1$ の二つ。各語 $v$ の値 $M_v$ を非可換級数 $M$ にまとめる。$M_0=\tau$。小さい円を往復の道で挟むと、$D=(\log M)/\tau$ は文字 $e_0$ の共役になる。
+
+\sect{共役を解く}
+$Dg=g e_0$ とし、$g$ の定数を 1、純粋な零文字だけの非定数項を 0 とする。右端に一文字加えて係数を比べれば、長さ $w$ の $g$ は長さ $w+1$ までの $M$ から決まる。$0,1$ の文字を交換する写像を $\iota$ とすれば、反射により両端の輸送が得られ、収束する語では $\iota(g)^{-1}g$ に欲しい値が出る。
+
+\sect{一番長い座標は一つの和でよい}
+$v=0^l s$、$s$ が 1 で始まり 1 で終わるとする。$Q_w$ を長さ $w$ 以下の正方形の座標から生成する体とする。$d$ は 1 の個数である。
+\[
+  \boxed{(-1)^d\tau\zeta(\mathbf n)\equiv
+       \sum_{j=0}^l M_{0^{l-j}s0^{j+1}}-M_{\iota(v)0}
+                                      \pmod {Q_w}.}
+\]
+これは差が $Q_w$ に属するという加法的な意味。$\zeta(5,3)$ なら $v=00001001$、長さ 9 の五つの項を足し、$M_{111101100}$ を引く。短い項の補正も必要である。
+
+\src{\sct{readout.md}{係数の比較による証明}　／　\linkto{weightflow/onepath.md}{閉路と反射の構成}。基点を移動する二つの閉路を別々に与える必要はない。}
+
+\bpage{10}{数値で経路を照合する}
+
+通常の道の計算では、全ての語を別々に作らず、同時に必要な短い語を記録する。各小区間を $t=c+hs,\ 0\le s\le1$ とし、全ての極 $p$ について $q_p=h/(c-p)$ の絶対値が $1/8$ 以下となるまで有理数演算で二分する。
+
+\sect{誤差を含めて進める}
+微分式の各行には長さ $j-1$ の語が絶対係数和 $2j$ 以下で現れる。$|s|\le4$ で各核 $q_p/(1+q_p s)$ は $1/4$ 以下。初期値の絶対値和を $b_j$ とすれば $B_0=b_0,\ B_j=b_j+2j B_{j-1}$ がこの円板上の各成分を抑える。従って次数 $T$ で切ったテイラー級数の誤差は
+\[
+                       \frac{B_j}{3\cdot4^T}
+\]
+以下である。実部と虚部の両方にこの幅を足してから次に進む。
+
+\sect{通常の道と正方形の閉路}
+長さ 8 の計算では 280 ビット、$T=104$ を用いた。結果の区間全体で次の桁の切り捨てが確定し、正方形の計算と一致した。
+\[
+ \begin{aligned}
+ \zeta(5,3)&=0.0377076729848475440113047822\ldots,\\
+ C_{2,\infty}^{(3,5)}&=0.083476731990114945660592\ldots .
+ \end{aligned}
+\]
+後者は順序積の対数で $XY$ の係数を読んだもので、
+$(\zeta(3,5)-\zeta(5,3))/2$ である。単独の二重和とは値が異なる。
+
+\src{\sct{numerical.md}{厳密な誤差の上界}　／　\sct{ordinary.txt}{出力}　／　\linkto{weightflow/onepath.txt}{別経路からの出力}。この照合は無理数度や独立性を決めるものではない。}
+
+
+\bpage{11}{なぜ閉路で一段の差が生じるか}
+
+任意の滑らかな連結アフィン曲線 $C$ と相異なる通常の点 $a,b$ を取る。$X=C^j$ で、次の列の隣り合う二点が等しくなる $j+1$ 個の因子の和を $D$ とする。
+\[
+                       a,t_1,\ldots,t_j,b
+\]
+全ての等号を同時に課すと空になり、$s$ 個だけなら $C^{j-s}$ が残る。これらは独立な差で定義され、$D$ は単純正規交差となる。$H^j(X,D)$ の中に、一形式の外積と順序の付いた時間領域から長さ $j$ の積分が実現される。
+
+\sect{重み零の直線}
+交わりを使うスペクトル系列は
+\[
+          E_1^{s,t}=\bigoplus_{|S|=s}H^t(C^{j-s}).
+\]
+$t=0$ の行は単体の境界の増大複体で、最後の列に重み零の直線が一つある。ほかの行の重みは $t$ から $2t$ の間。これは曲線の一次コホモロジーが重み 1 と 2 を持つことによる。ここでは幾何学的 Frobenius の固有値の絶対値を $q^{i/2}$ としたときの $i$ を重みと呼ぶ。
+
+\sect{二つの道の差}
+時間領域の頂点は $a$ と $b$ の並びで決まり、途中の道には依存しない。二つの道の差は重み零の直線を消す。閉路を一方の道の始めに追加して差を取ると、欲しい長さ $j$ の閉路積分と、より短い積分の積が残る。必要な系の重みは別々に $[1,2j]$ と $[0,2j-2]$ に収まる。両方の幅が $2j$ より小さい。
+
+\src{\sct{relative.md}{一般の曲線での相対コホモロジーと整合的表示}。初めから $a=b$ と置くと全交叉が空であることを失うため、二点を分けたまま扱う。}
+
+\bpage{12}{数値の下界で使う二つの外部入力}
+
+\sect{O　周期の軌道}
+OpenAI の原稿 \textsf{Monodromy and algebraic relations among periods} の定理 7.3 を、整合的に表示された比較系に対して採用する。逆比較行列上で成立する代数係数の多項式関係は、二進の代数的モノドロミー群の単位成分による軌道上でも成立する。直和と部分商に対する適用が必要である。
+
+\sect{D　接点を含む対象での稠密性}
+同じ集成の \textsf{Algebraic independence of odd zeta values} における三点を除いた射影直線の対象 $V_N$ を用いる。長さ $N$ までの接点付きの道と別の Tate 直線である。その表示と、算術的像がモチーフの群で稠密であるという部分を、有限拡大後も含めて採用する。
+
+\sect{なぜ二つ必要か}
+重みが $n$ 以上の成分を変化させて、補助となる短い閉路は全て固定したい。D は必要な方向が実際に算術的な像で得られること、O は関係式をその方向へ動かせることに対応する。実数の Hoffman 語の一次独立性だけから、任意の曲線の短い閉路を許した下界は導けない。
+
+\sect{検証の範囲}
+本稿は二つの原稿の証明全体を独立に検証していない。これらを必要としない構成を先に示した。数値の最短性を引用する場合は、二つの外部入力を仮定した結論であることを併記する。
+
+\src{\sct{theorem.md}{固定した版の原稿、定理番号、該当行}　／　\linkto{crossings/sources.md}{OpenAI の文献と適用範囲}。本稿の命題は OpenAI の研究稿の主張と区別する。}
+
+\bpage{13}{短い閉路を固定して長い語を動かす}
+
+有限個の閉路を選び、必要な系と $V_N$ の直和を取る。前頁の O で使う群を $G$、$V_N$ に対する群を $H_N$、補助系の全てを固定する部分群を $K$ と置く。$N\ge n$ とする。D のもとで $G\to H_N$ は全射である。重要なのは
+\[
+          \operatorname{im}(K\to H_N)\ \supset\
+                          \ker(H_N\to H_{n-1})
+\]
+となることである。
+
+\sect{重みの幅で調べる}
+共通の良い素点を選び、剰余体の位数を $q$ とする。$H_N$ のリー環では次数 $j$ のユニポテント方向が重みを $2j$ 動かす。対応する随伴作用の固有値は $q^{-j}$。$j\ge n$ の一般化固有空間を $G$ のリー環へ持ち上げる。
+
+各補助系の自己準同型空間での固有値は、その系の固有値どうしの比である。第 11 節により重みの幅は $2n$ より小さい。従って持ち上げた方向はそこに作用できず、$K$ のリー環に入る。この議論では、全ての積に同じ幅の上限を課していない。個別の系が固定されるので、それらの積や有理式も固定される。
+
+\sect{リー環から群へ}
+Brown のモチーフ版の定理により、次数 $j\le N$ の零でない方向は長さ $j$ の語のどれかで検出される。従って上の核は、次数 $n$ から $N$ の方向を持つ連結なユニポテント群である。標数零でのリー環の包含から主張が従う。
+
+\src{\sct{theorem.md}{一般化固有空間、群の比較と基礎体の変更}。Frobenius が半単純であるという仮定は不要である。}
+
+\bpage{14}{体の共通部分と読み出す個数}
+
+重み $j\ge3$ でモチーフ版の多重ゼータ値を正の重みの積で割った基底を取り、その個数を $d_j$ とする。Brown のシャッフル代数の記述により、
+\[
+            \prod_{j\ge3}(1-t^j)^{d_j}
+                    =1-\frac{t^3}{1-t^2}.
+\]
+重み 2 の Tate 成分は $\tau$ で別に扱う。
+
+\sect{下界の導出}
+O と D により、比較点は $V_N$ の比較の空間で一般点になる。$\tau$ と選んだ生成元は独立で、その個数は空間の次元に等しい。低い座標は $V_{n-1}$ を通じて決まる。従って高い座標の微分は、低い座標を固定した繊維で必要な階数を持つ。これは最大の小行列式が消えない開集合上の主張であり、一般点には適用できる。
+
+$B_n$ 上の関係式があれば、有限個の補助積分しか使わない。分母を払うと、前頁の群によって補助積分を固定したまま関係式が繊維全体に移る。高い座標の像が稠密なので、非自明な式があるという仮定と矛盾する。
+
+\sect{結論}
+重み $n$ 以上の選んだ全生成元は $B_n$ 上で同時に代数的独立となる。$A_{n-1}\subseteq B_n$ と構成による逆向きの包含を合わせて第 1 節の等式を得る。短い積分を全て与えたとき、重み $w\ge3$ の新しい部分には $d_w$ 個のスカラーが必要で、第 9 節の和を基底ごとに取れば足りる。
+
+\src{\sct{theorem.md}{全ての重みでの証明}　／　\sct{readout.md}{最高段の個数の解釈}。個々のスカラーを作るのに必要な加算回数の下界ではない。}
+
+
+\bpage{15}{深さの浅いデータを全て与えた場合}
+
+$\mathcal H$ を通常のモチーフ版多重ゼータ値の代数とし、$T=6\pz(2)$、$D_r$ を文字 1 が $r$ 個以下のフィルトレーションとする。次の二つの空間を分ける。
+\[
+ \depth_r=\Q[T]D_r\mathcal H,\qquad
+ \poly_{<r}=\Q[T,\text{深さが }r\text{ 未満の全ての値}].
+\]
+後者では浅いデータの積を何回取ってもよい。前者では明示的な $T$ の冪だけを別にして深さの上限を課す。
+
+\sect{最も深い部分への射影}
+積を除いた基底を深さに合わせて選び、重み $w$、深さ $r$ の元を $z_{w,r,l}$、双対リー元を $F_{w,r,l}$ とする。$\partial_F$ は余作用にこの方向を当てた微分である。$S\in\depth_r$ に対し
+\[
+       S=S_{<r}+\sum_{w,l}
+             (\partial_{F_{w,r,l}} S)\,z_{w,r,l},
+       \quad S_{<r}\in\poly_{<r}.
+\]
+係数は $\Q[T]$ に入る。実際、最も深い生成元へその双対を当てれば、生成元に関する偏微分になる。$r$ より深い方向は $S$ に作用せず、深さ $r$ の微分は $T$ の多項式を残すので、上式は線形になる。
+
+\sect{なぜこの区別が要るか}
+全ての積を捨てると $T\zeta\mt(5,3)$ は消える。これに対し浅い値の全てを既知とする場合でも、二重ゼータの新しい成分には同じ微分が作用する。$T$ 倍になっても情報が残る。
+
+\src{\sct{budgets.md}{深さと積分長の同時制約}。外部入力 O、D を加えると、第 14 節の係数体に任意の重みの浅い値を含めても、残りの独立性が保たれる。}
+
+\bpage{16}{同じ成分を大きな符号グラフで検出する}
+
+$h=2a\ge4$。列の符号積が正の表と負の表を比較し、両方に全負列一本と共通の全正・全負の列対を加える。行内は負、列内は正とする。列数を奇数 $N>2h$ とする。横磁場を $g$ と書き、まず系のサイズを固定して、分裂を結合定数で割った量の $g^N$ の係数 $\gamma_N$ を取る。
+
+\sect{二つの規格化}
+続いて行数 $h$ を固定し、$\varepsilon=1/N$ で展開する。次のどちらかを選び、$\varepsilon^r$ の係数に既稿で指定したモチーフ版を施したものを $S_{h,r}$ とする。
+\[
+   \frac{N^h\Delta\gamma_N}{A_N\Delta b_{3a}},
+   \qquad \frac{N^h\Delta\gamma_N}{\bar\gamma_N\Delta b_{3a}},
+   \qquad A_N=\frac{N}{2^{N-1}(N-1)!}.
+\]
+バーは算術平均で、差は正の表から負の表を引く。\par
+$c_h=(-1)^a2h/(a-1)!$、
+$M(z)=\pi z/\sin(\pi z)$、$Q_k(z)=M(kz)/M(z)^k$ と置く。
+
+\sect{行数を増やす公式}
+重み $w$、深さ $r$ の双対リー元 $F$ に対して
+\[
+ \boxed{\partial_F S_{h,r}=-c_h\frac{2\,r!}{r+1}
+               (w+r-2)L_F\,[z^{h-w-r}]Q_{r+1}(z).}
+\]
+負の次数は零とする。$L_F$ は二次格子上での従来の等重みの評価であり、観測位置の重みは変えていない。
+
+\src{\sct{transfer.md}{転送公式と仮定する旧稿の漸近展開}。計算の順序を固定した理論模型の主張で、実験によるエネルギー測定値は使っていない。}
+
+\bpage{17}{並進の積分を残す}
+
+$k=r+1$ とする。既稿の有限粒子数展開で、$r$ 次に達する連結項に使える粒子は $k$ 個まで。境界で粒子が重なる場合、あるいは和に同じ添字が生じる場合は深さが下がる。二つ以上の低い次数の積は第 15 節の $\poly_{<r}$ に含まれる。
+
+\sect{捨ててはいけない二つの因子}
+零次で割る因子は $M(z)^{-k}$。並進積分は $M(kz)/(kz)$。積を全て除く規約なら、二つを合わせた $Q_k$ は定数項だけでよかった。今回はこの全体を残す。
+
+\sect{格子の二つの向き}
+$A_i+x A_i(k-A_i)=i,\ A_i(0)=i$ とし、$F$ をこの格子へ代入した結果を $F_*(x)$ とする。旧稿の二次格子の展開は
+\[
+           F_*(x)=L_F x^{r-1}-(w+r-2)L_F x^r+O(x^{r+1}).
+\]
+二方向の和 $F_*(-x)+(-1)^r F_*(x)$ は最初の項を消す。$x=\varepsilon z$ とすれば、この段階で $\varepsilon$ の次数を全て使い切る。残る $z$ の冪と $k!$ 個の領域を合わせると前頁の係数になる。
+
+\sect{符号が消えない理由}
+$\log Q_k(z)=\sum_{i\ge1}(k^{2i}-k)\zeta(2i)z^{2i}/i$ なので、$Q_k$ の偶数次の係数は全て正である。$L_F\ne0$ なら $h=w+r$ から先の偶数行でずっと見える。$L_F=0$ なら行数だけを変えても戻らない。
+
+\src{\sct{transfer.md}{衝突面、補間係数、和の規約を含む証明}。$Q_k$ に現れる $\pi^{2i}$ はモチーフ版では $T^i$ と読む。}
+
+\bpage{18}{10 行の二重ゼータ値を 20 行まで追う}
+
+深さ 2 の $\zeta(5,3)$ の成分を、その元を含む深さに沿った基底で読む。$10$ 行での係数 $-64$ を出発点に、上式を使えば次の表になる。旧稿の二重和を直接切る計算でも、同じ係数を得た。
+
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+行数 $h$ & $\zeta\mt(5,3)$ に掛かる係数\\\midrule
+$4,6,8$ & $0$\\[2pt]
+$10$ & $-64$\\[2pt]
+$12$ & $384T/25$\\[2pt]
+$14$ & $-3136T^2/1125$\\[2pt]
+$16$ & $207104T^3/496125$\\[2pt]
+$18$ & $-14776T^4/275625$\\[2pt]
+$20$ & $127088T^5/21049875$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{行数ごとに現れる新しい情報}
+$Q_k(0)=1$ なので、$S_{h,r}/c_h$ を行数方向に並べ、$Q_k^{-1}$ の係数で畳み込むと、重み $w=h-r$ の切断だけを取り出せる。これより低い重みの項の値を知らなくても、三角形の消去で一段ずつ復元できる。
+
+\sect{残る問題}
+同じ $F$ による等重みの値 $L_F$ が消えれば、この操作でも零である。そこで次稿では、指定した一つの反復括弧と、同じ重み・深さで使える全方向を分けて問題を立てる。
+
+\src{\sct{check_second.py}{旧稿の二重和から直接検算}　／　\sct{transfer.txt}{転送と逆変換}　／　\linkto{raising/README.md}{別のリー方向を構成する証明}。表は各補正の一成分である。}
+
+\bpage{19}{どの結論に何が必要か}
+
+\sect{経路について}
+重み $w$ の多重ゼータ値を、極を通らない通常の道で長さ $w$、一つの正方形の閉路では長さ $w+1$ までの積分から構成した。これは数値の超越性を仮定しない。長さを下げられないという結果は、積で消えない成分を持つとき、外部入力 O と D を採用して得られる。
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+入力 & 通常の道 & 閉路\\\midrule
+$\zeta(3)$ & 3&4\\
+$\zeta(5,3)$ & 8&9\\
+$\zeta(5,3,3)$ & 11&12\\
+$\zeta(8,2,1,1)$ & 12&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{無理数度について}
+実数が短い積分から代数的に作れないことと、良い有理近似の指数が 2 であることは異なる主張である。後者には別の外部入力である曲線周期の部分空間定理を使う。未知の二進根を代数的な係数としてそこに代入することは出来ない。
+
+\sect{読み合わせる文献}
+Goncharov と Panzer の移動する文字の微分、Deligne の相対コホモロジー、Brown のモチーフ版の多重ゼータ値、OpenAI の周期軌道と算術的稠密性を別々に用いた。各補題を使う場所に原典と節番号を記した。
+
+\src{\sct{README.md}{証明、原典、再現手順}　／　\linkto{crossings/sources.md}{無理数度、量子論、グラフ理論の調査}　／　\linkto{chord/README.md}{有理係数と分母に関する別稿}。単一反復括弧の全次数非消滅については未解決である。}
+\end{document}

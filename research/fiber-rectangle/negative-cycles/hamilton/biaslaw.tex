@@ -1,0 +1,431 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Unequal sign probabilities on Hamilton cycles}
+\newcommand{\longtitle}{Hamilton cycles with unequal sign probabilities}
+\hypersetup{pdftitle={Unequal sign probabilities on Hamilton cycles},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\newcommand{\bi}{\mathcal L}
+\newcommand{\col}{P_{\rm eq}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#1}{#2}\hd{#1}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ext}{\partial}
+\newcommand{\indep}{\alpha_{\rm ind}}
+\newcommand{\ok}{\mathcal P}
+\newcommand{\event}{\mathcal H}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\dd}{\bar d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widehat u}
+\newcommand{\af}{\alpha}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cyc}{\mathcal C}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{\runtitle}{top}
+
+
+\intro{Condition a random graph to contain a Hamilton cycle. Edge signs have different prescribed probabilities, even zero and one. When will both signs occur? When will their proportions be nearly equal? These questions have different answers. The second one detects how the exceptional edges concentrate at vertices.}
+
+\hd{1. Two sources of randomness}
+
+Choose $G$ on $[n]$ from the independent-edge law $\BB_p=G(n,p)$ conditioned on the event $H>0$, where $H$ counts undirected Hamilton cycles, called tours. Denote the conditioned law by $\PP_p$ and put $c=np$. We also use $\PP_p$ for the joint law including independent signs. Before choosing $G$, prescribe symmetric real numbers $W_{ij}\in[-1,1]$ on all pairs. Take independent signs $\xi_e$ with means $W_e$, independent of $G$. Only signs on present edges affect the observation. Write
+\[
+ M=\frac1H\sum_{T\subseteq G}\chi_T,\qquad
+ \chi_T=\prod_{e\in T}\xi_e,\qquad X=\frac{1-M}{2},
+\]
+where sums indexed by $T$ are over tours. Thus $X$ is the fraction of negative tours in the realized signed graph. Put $\mathcal B=\{|M|<1\}$, the event that both signs occur.
+
+\smh{A small experiment.} Let $p=1$ and make one particular edge negative with certainty, keeping every other edge positive. For $n\ge4$ both signs always occur, but $X=2/(n-1)\to0$. Give every edge probability $1/\binom n2$ of being negative instead. The expected number of negative edges is unchanged. The probability of both signs now tends to $1-\ee^{-1}$. In both cases the limiting negative fraction is zero.
+
+\smh{The question.} Zaslavsky's Conjecture 6.1 uses the word \emph{most} without specifying a probability measure. Our results are for the labelled model defined above. The deterministic assertion about an exhaustive list of exceptions and the case of signs uniform on isomorphism classes are treated separately in this directory.
+
+\pg{2. Changing signs without changing the event}{switch}
+
+Choose a sign $\delta$ and vertex signs $x_i$ minimizing the expected number of negative signs on the complete set of pairs after the change
+\[
+ \xi'_{ij}=\delta x_i x_j\xi_{ij},\qquad
+ r_{ij}=\Pr(\xi'_{ij}=-1)=\frac{1-\delta x_i x_j W_{ij}}2,
+ \qquad R=\sum_{i<j}r_{ij}.
+\]
+Choose any minimizer using the data before sampling. Write $W'_{ij}=1-2r_{ij}$ off the diagonal. On a tour the new sign is the old sign multiplied by $\delta^n$, because every vertex sign occurs twice. Thus $M'=\delta^n M$, $X'=(1-M')/2$, and $\mathcal B$ is unchanged. These changes are used only to analyze the data.
+
+Put
+\[
+  N=\binom n2,\quad \Lambda=\frac{2R}{n-1},\quad
+  u_i=\frac{2}{n-1}\sum_{j\ne i}r_{ij},\quad
+  \theta=pR,\quad V=\prod_{i<j}(1-pr_{ij}).
+\]
+The quantity $\Lambda$ is the expected number of residual negatives met by one uniform complete tour. The quantity $\theta$ is the expected number present before conditioning the host. In fact
+\[
+ \frac RN=\frac{\Lambda}{n},\qquad
+ \theta=\frac{c}{2}(1-1/n)\Lambda,\qquad
+ \sum_i u_i=2\Lambda,\qquad 0\le u_i\le1.
+\]
+The final bound follows since changing $x_i$ alone cannot decrease $R$. Individual probabilities $r_{ij}$ may exceed $1/2$. If every $W_{ij}$ is nonnegative the all-positive choice already minimizes each term.
+
+Let $K$ count present residual negative edges. If $K=0$ then $M'=1$. If $K>0$, the event $\mathcal B$ need not occur in a finite host. A negative edge may be absent from every tour, or it may be in every tour. The product $V$ is the probability of $K=0$ before conditioning, including the possibility that there is no tour at all.
+
+Section 12 gives tests using only triangle products or $2n$ trial sign changes. These tests avoid a search through all vertex switches.
+
+\pg{3. The two criteria}{criteria}
+
+\begin{theorem}\label{both}
+For every sequence of prescribed arrays and $c=np\ge17/2$,
+\[
+ \boxed{\quad \PP_p(\mathcal B)\to0\ \Longleftrightarrow\ \theta\to0,\qquad
+           \PP_p(\mathcal B)\to1\ \Longleftrightarrow\ V\to0.\quad}
+\]
+If $c\to\infty$, then $\PP_p(\mathcal B)=1-V+o(1)$, uniformly in the arrays. In this last assertion the error is $o(1-V)$ when $V<1$, and the probability is exactly zero when $V=1$.
+\end{theorem}
+
+When $pr_{ij}\le1-\eps$ for some fixed $\eps>0$, $V\to0$ is equivalent to $\theta\to\infty$. In general one must allow a factor to tend to zero even at bounded $\theta$. For example the first experiment of Section 1 has $V=0$ with $\theta=1$.
+
+\begin{theorem}\label{balance}
+Under the same assumptions $X\to1/2$ in probability if and only if
+\[
+           \boxed{\quad\ee^{-\Lambda}
+                     \big(1-\max_i u_i+1/c\big)\to0.\quad}
+\]
+For $c\to\infty$ we have, in mean square,
+\[
+    M'-g\to0,\qquad g=\ee^{-2\Lambda}\prod_i[(1-u_i)\ee^{u_i}]^2.
+\]
+Equivalently, $M-\mu_n(W)\to0$ in mean square, where $\mu_n(W)$ is the mean product of $W$ on all complete tours.
+\end{theorem}
+
+Both statements allow sequences that alternate between different kinds of arrays. For $c$ bounded above, the balance criterion reduces to $\Lambda\to\infty$. For $c\to\infty$ it is possible for a single vertex to force balance while $\Lambda$ is bounded. An example is a star of fair signs with all remaining edges positive.
+
+We prove a distributional refinement in Section 13. All limits are as $n\to\infty$. The constant $17/2$ comes from a sufficient condition on the host. We do not assert optimality.
+
+\pg{4. Orthogonality with unequal probabilities}{delta}
+
+Let $T,U$ be independent uniform tours conditional on $G$, independent of the signs once $G$ is given. Because $\xi_e^2=1$ and the signs are independent,
+\[
+    \E_\xi[\chi_T\chi_U\mid T,U,G]
+                   =\prod_{e\in T\triangle U} W_e .
+\]
+When all edge means are zero this is the Kronecker delta $\ind_{\{T=U\}}$, with the empty product equal to one. In particular $\E_\xi[M^2\mid G]=1/H$ for fair signs.
+
+For arbitrary means, the graph $F=T\triangle U$ has maximum degree four, even degrees and an even number of edges. The product on it is unchanged by our transformation. Its distribution as an edge set is invariant under permutations of the vertex names. We can apply an independent uniform permutation $\pi$ to $F$ after drawing the pair. Write
+\[
+ P(F)=\E_\pi \prod_{ij\in F}W_{\pi(i)\pi(j)} .
+\]
+The probability of $H>0$ may be small, but conditioning on this event preserves permutation invariance. One uniform tour from the random host is uniform on the complete set of tours. Consequently
+\[
+         \E M=\mu_n(W),\qquad \E M^2=\E_{G,T,U} P(T\triangle U).
+\]
+For the second identity, use the same signs on the two tours. Resampling the signs separately would incorrectly insert a factor $W_e^2$ for every common edge.
+
+\smh{The rectangle.} Let $D=1-\mu_4(W)$, where $\mu_4$ is the mean product on a uniform four-cycle. Sections 4--6 of \file{longcycles.pdf}, Lemmas 4 and 5, give
+\[
+ \Lambda/n\le D\le8\Lambda/n,\qquad
+ |P(F)|\le 2\ee^{-a|F|D},\qquad
+ 1-|P(F)|\ge b\min(|F|D,1)
+\]
+for the last two bounds when $n,|F|$ are large and $F$ has maximum degree at most four. Here $|F|$ counts edges and $a,b>0$ are absolute. The first inequality uses a minimizing switch. The estimate for $P$ exchanges two labels with disjoint neighborhoods. Products before and after an exchange pair into four-edge rectangles.
+
+\pg{5. How far apart are the two tours?}{separation}
+
+We use two estimates proved in this directory. For $c\to\infty$, Theorem 1 of \file{growth.pdf} gives, writing $m=|E(G)|$ and $q_e$ for the fraction of tours using a present edge,
+\[
+ \frac{2m}{cn}\to1,\qquad
+ \frac1n\sum_{e\in G}|q_e-n/m|\to0,\qquad
+ \frac1n\sum_{e\in G}q_e^2\to0
+\]
+in probability. The last two variables are bounded by two and one respectively, so the conclusions hold in mean too. The last expression is the conditional expectation of $|T\cap U|/n$. Thus $|T\cap U|/n\to0$ in mean and $F=T\triangle U$ has degree four outside $o_{\Pr}(n)$ vertices.
+
+For $17/2\le c\le C$ with $C$ fixed, Theorem 1 of \file{half.pdf} gives $H\ge\ee^{b_0n}$ with probability tending to one for some $b_0>0$. Also $m\le C_1 n$ with high probability by the planted comparison in Section 8 below. For any fixed tour, the number of edge sets within symmetric difference distance $\rho n$ is then at most
+\[
+     \sum_{j\le\rho n}\binom mj\le(n+1)(\ee C_1/\rho)^{\rho n}.
+\]
+Choose $\rho>0$ small enough to make this at most $\ee^{b_0 n/2}$ for large $n$. Thus $|F|\ge\rho n$ with probability tending to one, also in this regime.
+
+\begin{lemma}\label{large}
+If $c\ge17/2$ and $\Lambda\to\infty$, then $\E M^2\to0$. If $\Lambda$ stays bounded below by a positive constant, then $\liminf\PP_p(\mathcal B)>0$.
+\end{lemma}
+\begin{proof}
+Pass to subsequences with $c$ bounded or tending to infinity. On $|F|\ge\rho n$, Section 4 gives $|P(F)|\le2\ee^{-a\rho\Lambda}$ and $1-|P(F)|\ge b\min(\rho\Lambda,1)$. Use $\PP_p(\mathcal B)\ge1-\E M^2$ for the second claim. If a conclusion failed, a violating subsequence would contain one of the two indicated types.
+\end{proof}
+
+\pg{6. One formula for degrees two and four}{factor}
+
+Suppose $\Lambda$ is bounded, $0\le u_i\le1$, and an edge set $F$ has bounded maximum degree and degree $d$ at all but $o(n)$ vertices. For this calculation use the transformed edge means $W'$ and write $P'(F)$ for the mean product under uniform labelling. The array need not be optimal. Put $f(v)=(1-v)\ee^v$.
+
+\begin{lemma}\label{factor}
+For fixed $d\ge1$,
+\[
+             P'(F)=\ee^{-d\Lambda}\prod_i f(u_i)^d+o(1).
+\]
+\end{lemma}
+\begin{proof}
+Order the rows by decreasing $u_i$. Take $J\to\infty$ sufficiently slowly that $J^2/n\to0$ and $J$ times the fraction of exceptional degrees tends to zero. Formula (1) in Sections 13--14 of \file{longcycles.pdf}, with the active fraction equal to one, gives
+\[
+ P'(F)=\exp\left[-d\Big(\Lambda-\sum_{i\le J}u_i\Big)_+\right]
+                  \prod_{i\le J}(1-u_i)^d+o(1).
+\]
+In brief, the first $J$ row labels occupy positions with disjoint closed neighborhoods except with probability $o(1)$. Their marks among incident edges have approximate laws $\Bin(d,u_i/2)$ independently. The other edges give a Poisson contribution from the remaining mass after those rows are removed.
+
+The overcount from edges internal to the first $J$ rows is at most $J^2/(n-1)$, so removing the positive part in the exponent costs $o(1)$. Recombine the first $J$ factors. Since $u_{J+1}\le 2\Lambda/(J+1)$,
+\[
+   \sum_{i>J}u_i^2\le2\Lambda u_{J+1}=o(1),\qquad
+   0\le1-f(v)\le\ee v^2/2\quad(0\le v\le1).
+\]
+The remaining product of $f(u_i)^d$ tends to one. There is no division by a factor that might vanish.
+\end{proof}
+
+This estimate also holds after averaging over a random shape with the exceptional fraction going to zero in probability. Restrict to shapes with that fraction below some deterministic bound tending to zero. A failure of uniformity on this set would supply a deterministic countersequence, and the complement has probability $o(1)$.
+
+\pg{7. A law for the observed fraction}{concentration}
+
+Let $c\to\infty$. If $\Lambda$ stays bounded, take $d=2$ in Lemma \ref{factor} for one tour, and $d=4$ for $T\triangle U$ using Section 5. The product with degree four is the square of the one with degree two. Section 4 now gives
+\[
+           \E M'=g+o(1),\qquad \E (M')^2=g^2+o(1),
+           \qquad \E(M'-g)^2=o(1).
+\]
+For $\Lambda\to\infty$ the last conclusion follows from Lemma \ref{large} and $0\le g\le\ee^{-2\Lambda}$. These arguments apply along a further subsequence of every subsequence, hence give the assertion uniformly, including when $\Lambda$ oscillates.
+
+Since $\E M=\mu_n(W)$, the same proof yields the following calculation directly from all the prescribed pair means. Let $m_i$ be the mean of $W_{ij}W_{jl}W_{li}$ on the triangles through vertex $i$. Put
+\[
+ \mu_3=\frac1n\sum_i m_i,\qquad \sigma=\sgn(\mu_3),\qquad
+                w_i=\min(1,1-\sigma m_i)
+\]
+with ties positive. By the weighted form of Theorem 1 in \file{longcycles.pdf},
+\[
+ \boxed{\
+    M=\sigma^n\exp[-n(1-|\mu_3|)/3]\prod_{i=1}^n f(w_i)+o_{L^2}(1).\
+ }
+\]
+These are triangles on the complete array of means specified before sampling. Counting just the triangles present in a sparse realization would give a different statistic.
+
+For bounded $\Lambda$, if $\max u_i\to1$ then $g\to0$. If $\max u_i\le1-\eps$, then $\log f(v)\ge -C_\eps v^2$ for all the arguments and $\sum u_i^2\le2\Lambda$, so $g$ stays bounded away from zero. This proves the balance criterion of Theorem \ref{balance} for $c\to\infty$. A separate argument for bounded $c$ is essential. One fair star can have no negative present edges at all with probability bounded away from zero in that case.
+
+\pg{8. Planted and conditioned graphs}{planted}
+
+Let $\QQ_p$ select a uniform complete tour $C$ and add all other edges independently with probability $p$. Use the same law of signs independently in each model. For increasing functions of the host, the following stochastic order holds after forgetting the marked tour,
+\[
+                      \BB_p\ \preceq\ \PP_p\ \preceq\ \QQ_p.
+\]
+For the first comparison use positive correlation of increasing functions under a product measure, applied to conditioning on $H>0$. For the second, mark a uniform tour of the graph under $\PP_p$. Its marginal is uniform. Given $C$, the conditional density on the other edges relative to independent chords is proportional to $1/H$, decreasing in the chords. This follows by writing the joint mass of graph and mark as the conditioned graph mass divided by $H$. Use the same correlation inequality with one function decreasing. The product inequality follows by induction, conditioning on the last bit and applying the two-point covariance identity.
+
+The comparisons hold also after conditioning on the signs, even if those signs are deterministic. Let $K_0$ be a sum of independent Bernoulli variables with probabilities $pr_{ij}$, the residual count under $\BB_p$. Then
+\[
+ \theta\le\E K\le\theta+(1-p)\Lambda,\qquad
+ V\,\E_C\prod_{e\in C}(1-r_e)\ \le\ \PP_p(K=0)\ \le V .
+\]
+For the mean, planting forces a uniform tour and adds expected count $(1-p)\Lambda$. For the lower bound, in the planted model the probability of zero given $C$ is
+\[
+       \prod_{e\in C}(1-r_e)\prod_{e\notin C}(1-pr_e).
+\]
+Inserting the missing factors of $V$ can only decrease it.
+
+Since $K$ stochastically dominates $K_0$, putting their quantiles on the same uniform variable gives ordered copies. The probability of a difference in that coupling is at most the difference of means, so
+\[
+ d_{\rm TV}\big(\mathcal L(K),\mathcal L(K_0)\big)\le(1-p)\Lambda .
+\]
+Finally $m$ is bounded above in stochastic order by $n+\Bin(N-n,p)$. This gives the edge bound in Section 5. When $c\to\infty$ we have $\E|2m/(cn)-1|=o(1)$ by Section 5 and the bounded second moments from the upper comparison.
+
+\pg{9. The case of bounded expected degree}{bounded}
+
+Let $17/2\le c\le C$ and suppose first that $\Lambda\le L$ for constants $C,L$. Then $\theta$ is bounded. Since $p\to0$, for large $n$ we have
+\[
+                  V\ge\ee^{-2\theta}.
+\]
+The other factor in the lower bound of Section 8 is a complete tour product with means $1-r_e$. Apply Lemma \ref{factor} at $d=2$ to probabilities $r_e/2$. The new $\Lambda$ and $u_i$ are half of the original ones. This gives
+\[
+          \E_C\prod_{e\in C}(1-r_e)
+                 =\ee^{-\Lambda}\prod_i f(u_i/2)^2+o(1).
+\]
+It stays bounded below by a positive constant depending on $L$. In fact $u_i/2\le1/2$ and $-\log f(u_i/2)\le u_i^2$ by the logarithmic series. This argument still works when some $r_e=1$, so it does not require every individual tour to have positive probability of avoiding negatives.
+
+Consequently $\PP_p(K=0)$ stays bounded away from zero. On this event $|M|=1$. It follows that the two signs cannot occur with probability tending to one, and that $X$ cannot converge to a half in probability.
+
+If $\Lambda\to\infty$, Lemma \ref{large} instead gives $\E M^2\to0$, which implies both conclusions. If $\theta\to0$ then $\PP_p(\mathcal B)\le\E K\le\theta+\Lambda\to0$. When $\theta$ stays away from zero, so does $\Lambda$ for bounded $c$, and Lemma \ref{large} shows the occurrence probability stays positive. For bounded $c$, $\theta$ and $\Lambda$ are comparable, and $V\to0$ is equivalent to $\theta\to\infty$.
+
+This proves the criteria on bounded intervals by passage to subsequences. Together with Section 7 it completes Theorem \ref{balance}, because a sequence where the equivalence fails has a violating subsequence with $c$ bounded or tending to infinity. It remains to prove the more precise occurrence formula for $c\to\infty$.
+
+\pg{10. Rare residual edges and a relative estimate}{rare}
+
+Suppose $c\to\infty$ and $\Lambda\to0$. For a realized graph and signs put
+\[
+      Z=\sum_{e\in G} q_e\ind_{\{\xi'_e=-1\}} .
+\]
+This is the average number of residual negatives on a tour. By exchangeability of the host, independence of signs and Section 5,
+\[
+ \E|Z-(n/m)K|
+ \le \frac RN \E\sum_{e\in G}|q_e-n/m|=o(\Lambda).
+\]
+Similarly, since $\E[K\mid m]=mR/N$ by permutation invariance, Section 8 gives
+\[
+        \E|(n/m)K-2K/c|
+        =\frac RN \E|n-2m/c|=o(\Lambda).
+\]
+
+For an integer $y\ge0$ we have $0\le y-\ind_{\{y\ {\rm odd}\}}\le y(y-1)$. For a uniform tour on the complete graph, a specified pair of distinct edges occurs together with probability at most $4/((n-1)(n-2))$. Contract the two edges as paths, using four orientations when they are disjoint and two when adjacent. Since a single marked tour is uniform unconditionally,
+\[
+      0\le\E(Z-X')\le\frac{4R^2}{(n-1)(n-2)}=O(\Lambda^2).
+\]
+We have therefore proved
+\[
+             \boxed{\qquad \E\left|\,cX'/2-K\,\right|=o(\theta).\qquad}
+\]
+Here and below an estimate relative to a zero parameter is interpreted as exact zero. This comparison keeps its scale even when $\theta\to0$ arbitrarily fast.
+
+For example, when $\theta\to\lambda<\infty$ and $\max pr_e\to0$, $K_0$ converges to $\Poi(\lambda)$ by multiplying the probability generating functions. Section 8 transfers the limit to $K$, and the displayed estimate transfers it to $cX'/2$. A single deterministic edge at $p=1$ gives a constant limit one for this last variable instead.
+
+\pg{11. From the count to the occurrence event}{occurrence}
+
+\begin{proof}[Completion of Theorem \ref{both}]
+Assume $c\to\infty$. We prove the relative formula whenever $V<1$. If $V=1$, then $R=0$ and the residual signs are all positive almost surely.
+
+If $\Lambda$ stays bounded below by $\lambda>0$, then $V\le\ee^{-\theta}\to0$. Since $g\le\ee^{-2\lambda}<1$, Section 7 implies $\PP_p(|M|=1)\to0$. Thus both sides tend to one.
+
+Now let $\Lambda\to0$. First take $\theta$ bounded and positive, possibly tending to zero. Outside the event $\mathcal B$ we have $X'=0$ or $X'=1$. By Section 10,
+\[
+    \PP_p(K\ge1,\ X'=0)\le \E|K-cX'/2|=o(\theta).
+\]
+Also $\PP_p(X'=1)\le\E X'\le\E Z=\Lambda=o(\theta)$. Since $\mathcal B$ implies $K\ge1$, Section 8 gives
+\[
+          \left|\PP_p(\mathcal B)-(1-V)\right|
+                    \le o(\theta)+(1-p)\Lambda=o(\theta).
+\]
+For bounded $\theta$, $1-\ee^{-\theta}\le1-V\le\theta$, and the lower bound is comparable to $\theta$.
+
+If instead $\theta\to\infty$ while $\Lambda\to0$, then $K_0/\theta\to1$ in probability by the variance bound $\Var(K_0)\le\theta$. Sections 8 and 10 give $K/\theta\to1$ and $X'/\Lambda\to1$ in probability. Hence $0<X'<1$ with high probability and $V\to0$.
+
+Every sequence contains further subsequences of the types just considered. This establishes the uniform relative formula. Finally $1-V\to0$ if and only if $\theta\to0$. The two criteria follow by combining this case with Section 9.
+\end{proof}
+
+The argument shows why setting a threshold just on $\theta$ for convergence to one would miss deterministic or nearly deterministic sign changes on a few very likely edges.
+
+\pg{12. Computing the criteria from the input}{compute}
+
+\smh{Occurrence.} Put $s_{ij}=\sgn(W_{ij})$, with zero rounded to $+1$. For each anchor $a$ and $\gamma\in\{-1,1\}$ try $y_a=1$, $y_i=\gamma s_{ai}$ for $i\ne a$. Use the template $\gamma y_i y_j$ in place of $\delta x_i x_j$. Choose the lowest cost among these $2n$ trials. Denote the cost by $\widehat R$, and use hats also on $\theta,V$ computed at the winning trial.
+\[
+     R\le\widehat R\le(5-4/n)R,\qquad \widehat R=R\quad\text{if }4R<n .
+\]
+Indeed any sign $s_{ij}$ disagreeing with a minimizing template costs at least $1/2$ in that template. There are at most $2R$ such pairs. Some anchor is incident to $t\le4R/n$ disagreements. At $\gamma=\delta$ its trial differs from the minimizer, up to negating all vertex signs, at just those $t$ vertices. At most $t(n-t)\le t(n-1)$ pair costs change, each by at most one. If $4R<n$ we have $t=0$.
+
+For Theorem \ref{both} one may replace $\theta,V$ by $\widehat\theta,\widehat V$ throughout. When $c\to\infty$ and $\theta$ is bounded, $R=o(n)$ and the trial is itself optimal. When $\theta\to\infty$ both products vanish. For $c$ bounded, both products tend to zero exactly when $\theta\to\infty$. This also shows how to handle ties by choosing the minimizing switch used in the proof to agree with the trial whenever the latter is optimal.
+
+\smh{Balance.} Write $w_i$ as in Section 7 and $B=n(1-|\mu_3|)$. One may replace the test in Theorem \ref{balance} by
+\[
+               \ee^{-B}(1-\max_i w_i+1/c)\to0.
+\]
+Indeed $\Lambda/2\le B\le6\Lambda$ by the triangle and rectangle bounds in Sections 4 and 15 of \file{longcycles.pdf}. When $\Lambda$ is bounded, Section 15 there gives $1-w_i=(1-u_i)^2+o(1)$ uniformly. Apply these facts on subsequences with $\Lambda$ bounded or tending to infinity. Both tests on this page cost $O(n^3)$ arithmetic operations.
+
+\pg{13. The distribution across all tours in one graph}{distribution}
+
+Let $Y_T$ count the residual negative edges on tour $T$. Form the random probability measure
+\[
+            \nu(j)=H^{-1}\#\{T\subseteq G:Y_T=j\},\qquad j\ge0.
+\]
+\begin{theorem}\label{marks}
+Suppose $c\to\infty$, $\Lambda\to L<\infty$, and in decreasing order $u_i\to a_i$ for every fixed index. In probability, $\nu$ approaches in total variation the law of the independent sum
+\[
+          \Poi\left(L-\sum_i a_i\right)
+                     +\sum_{i\ge1}\Bin(2,a_i/2).
+\]
+\end{theorem}
+
+The sum of the $a_i$ is at most $L$ by the internal-edge bound in Section 6, first with any fixed number of rows and then by taking that number to infinity. The independent sum is therefore finite almost surely.
+
+\begin{proof}[Generating-function calculation]
+For $0<z<1$ write $Y(z)=\sum_j\nu(j)z^j$, $t=(1-z)/2$. A single tour uses factors $1-2tr_e$, so Lemma \ref{factor} applied to probabilities $tr_e$ gives
+\[
+        \E Y(z)=\ee^{-2t\Lambda}\prod_i f(tu_i)^2+o(1).
+\]
+In the second moment, edges of $T\triangle U$ have the same factors. Each shared edge instead has factor $1-(1-z^2)r_e$. Dropping those factors costs at most $(R/N)\E |T\cap U|=o(1)$ after averaging over vertex names, since $\Lambda$ is bounded. By degree four in Lemma \ref{factor}, the second moment agrees with the square of the first up to $o(1)$.
+
+Truncating the product past row $J$ costs $O_L(1/J)$ by Section 6. Thus $Y(z)$ converges in probability to
+\[
+  \exp\left[(z-1)\Big(L-\sum_i a_i\Big)\right]
+                         \prod_i(1-(1-z)a_i/2)^2 .
+\]
+This is the generating function of the asserted law. The passage to total variation is justified on the next page.
+\end{proof}
+
+\pg{14. Convergence and two profiles with equal mass}{profiles}
+
+\smh{Completing the distributional argument.} From each subsequence take a further subsequence along which the generating functions converge almost surely at every rational $z$ in $(0,1)$. For any realization with this property,
+\[
+            \sum_{j\ge J}\nu(j)\le\frac{1-Y(z)}{1-z^J}.
+\]
+First take a rational $z$ near one so that the limiting numerator is small, then choose $J$ large. This gives tightness. All pointwise subsequential limits are probability measures with the displayed generating function, hence agree by uniqueness of power series. Coordinate convergence plus tightness gives total variation convergence by splitting the sum at $J$. The subsequence argument proves convergence in probability. This finishes Theorem \ref{marks}.
+
+\smh{Spread throughout the graph.} Set $r_e=1/n$ on all pairs. Then $R=(n-1)/2$, $\Lambda=1$ and $u_i=2/n$. These probabilities are already minimizing. For $c\to\infty$, the limiting law of $Y_T$ in the empirical distribution is $\Poi(1)$, and
+\[
+          M\to\ee^{-2},\qquad X\to(1-\ee^{-2})/2 .
+\]
+
+\smh{One vertex.} Put $r_e=1/2$ on the $n-1$ edges at one vertex and zero elsewhere. Again these probabilities are minimizing, with $R=(n-1)/2$ and $\Lambda=1$. Now the central row has $u_1=1$ and all the rest have $u_i=1/(n-1)$. The limiting empirical law is $\Bin(2,1/2)$, so
+\[
+                       M\to0,\qquad X\to1/2 .
+\]
+Both examples satisfy $\PP_p(\mathcal B)\to1$. The expected number of negatives met by one tour is the same. Its distribution carries the difference.
+
+Although total variation convergence also implies convergence of the parity average, Section 7 applies to unbounded $\Lambda$ and needs no convergence of the sorted row parameters.
+
+\pg{15. Checks, sources and scope}{scope}
+
+Run \file{python -B biaslaw.py} under Python 3.10 or newer, with assertions enabled, and compare with \file{biaslaw.txt}. The finite checks use integer and rational arithmetic. Only the final display of the diffuse example is rounded.
+\begin{itemize}
+\item For all $3^6$ arrays with raw probabilities in $\{0,1/2,1\}$ on four vertices, sum over all ten labelled hosts with a tour and all sign masks of positive weight. Use $p=1/3,1/2,4/5,1$. Repeat for nine arrays on five vertices, including asymmetric and deterministic ones, over all 218 eligible hosts.
+\item Compare the two signed moments with the product formulas of Section 4 on every host, and the first moment with the complete tour mean within each edge-count layer. Check the bounds on $K$ and its zero probability, and the exchangeability estimate for edge frequencies. These are finite identities and inequalities, meaningful even at orders below the asymptotic sufficient condition.
+\item Compare the trial switches of Section 12 with exhaustive minimization on 15,625 arrays on four vertices, 59,049 on five and 32,768 on six. The trial can be suboptimal. The script checks its bound and exactness in the stated small-cost range.
+\end{itemize}
+
+\smh{Relation to the companion notes.} The host growth and overlap estimates are in \file{growth.pdf} and \file{half.pdf}. The label exchange and bounded-mass sampling arguments are in \file{longcycles.pdf}. The earlier \file{conditioned.pdf} has a quantitative additive estimate for prescribed reversal probabilities at most one half. Here arbitrary signs are included, as well as relative estimates for rare events and the distribution across tours. We do not decide the whole intervening range of fixed $c$ between $1/2$ and $17/2$.
+
+\reference{https://doi.org/10.1016/j.akcej.2018.01.011}{T. Zaslavsky, Negative (and positive) circles in signed graphs, Section 6.}
+
+\smh{Credit.} Yuta Shibahara proposed the Kronecker delta and standard basis method, the local triangle histogram, and exploring the links to quantum mechanics, perturbation theory, arithmetic and Conjecture 6.1. The further calculations, proofs, checks and writing here were developed with AI assistance. See \file{../ORIGINS.md}. This discussion draft has not undergone peer review or formal verification.
+\end{document}

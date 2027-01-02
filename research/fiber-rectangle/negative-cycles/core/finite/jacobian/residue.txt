@@ -1,0 +1,6 @@
+weight 39 val0 True
+weight 40 val0 True
+degree-6 branch, ord(A),ord(B),ord(J) -2 -3 -41
+residue at generator 1 15 28
+conjugate product x^6 + 25*x^5 + 15*x^4 + 2*x^3 + 40*x^2 + 13*x + 24
+Phi_3 and Phi_6 both detected

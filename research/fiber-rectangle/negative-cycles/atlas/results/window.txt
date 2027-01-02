@@ -1,0 +1,18 @@
+kernel 2 2 2 E9 1396096 incl zeros 4969953 M*Fejer 58816197 positive 1500392 shifts 11776 11776
+kernel 3 3 3 E9 23844288 incl zeros 62689153 M*Fejer 1051980931 positive 35046077 shifts 202688 202688
+kernel 4 4 4 E9 167291200 incl zeros 379688793 M*Fejer 8475985353 positive 323473784 shifts 1406528 1406528
+kernel 5 4 5 E9 642408000 incl zeros 1441245809 M*Fejer 41923292391 positive 1708360211 shifts 3156768 3156768
+kernel 6 4 6 E9 2236350912 incl zeros 4624141777 M*Fejer 161017240077 positive 7020562368 shifts 8499488 8499488
+kernel 7 4 7 E9 5639990528 incl zeros 11454866473 M*Fejer 469127030907 positive 21271514403 shifts 20176864 20176864
+kernel 8 4 7 E9 14355970432 incl zeros 27996747297 M*Fejer 1258585970569 positive 58591939342 shifts 42321984 46711328
+kernel 10 4 7 E9 55125122560 incl zeros 104341891065 M*Fejer 6143383911109 positive 299089590418 shifts 96597088 111936256
+kernel 12 4 7 E9 177131845376 incl zeros 322247783601 M*Fejer 22562106642985 positive 1133522951716 shifts 230937344 281700416
+join unsigned coordinates 3 3 3 ('t=0', 1316) ('u!=0', 312) ('u=0', 140) ('zero difference', 744)
+join unsigned coordinates 4 4 4 ('t=0', 6610) ('u!=0', 2568) ('u=0', 952) ('zero difference', 3724)
+join unsigned coordinates 5 4 5 ('t=0', 19586) ('u!=0', 11584) ('u=0', 3684) ('zero difference', 11460)
+join unsigned coordinates 6 4 6 ('t=0', 49118) ('u!=0', 37928) ('u=0', 10544) ('zero difference', 29988)
+join unsigned coordinates 8 4 6 ('t=0', 182444) ('u!=0', 199880) ('u=0', 45704) ('zero difference', 113936)
+bins 5 4 ('D=0', 28732) ('all cross', 51120) ('first', 10548) ('first special', 876) ('regular', 1456)
+bins 3 9 ('D=0', 4444) ('all cross', 2960) ('first', 1208) ('first special', 80) ('regular', 660) ('second', 40)
+integer interpolation ((1, 2, 's'), 48) ((2, 2, 't'), 1) ((2, 4, 's'), 6) ((2, 6, 's'), 3) ((3, 3, 's'), 1)
+PASS

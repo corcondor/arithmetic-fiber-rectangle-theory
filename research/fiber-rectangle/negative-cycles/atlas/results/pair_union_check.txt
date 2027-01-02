@@ -1,0 +1,8 @@
+n 120 I 1944193 V 1897878 J 1865553 reflected 9662 additional 36653 max 20
+n 122 I 2167055 V 2108031 J 2063957 reflected 17263 additional 41761 max 11
+n 240 I 56813211 V 55953913 J 55336109 reflected 216482 additional 642816 max 43
+n 242 I 60069933 V 59072383 J 58310716 reflected 327913 additional 669637 max 16
+n 360 I 418488054 V 413874512 J 410492047 reflected 1290618 additional 3322924 max 62
+n 362 I 434479136 V 429287675 J 425264215 reflected 1834875 additional 3356586 max 19
+Union K>0. Checked 60 tables, 192-action orbits through 26
+PASS

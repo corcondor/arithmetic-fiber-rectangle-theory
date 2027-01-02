@@ -1,0 +1,1058 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{The energy and its tangent multiplier}
+\newcommand{\longtitle}{Three CM orders at the pole over 41}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={Three CM orders at the pole over 41},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}COMPLEX MULTIPLICATION}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.16}
+\AtBeginDocument{\fontsize{12.8}{16.1}\selectfont}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Lmb}{\Lambda}
+\newcommand{\vp}{\nu_p}
+\newcommand{\dlog}{\,d\log}
+\newcommand{\teich}[1]{[#1]}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\ffp}{\F_p}
+\newcommand{\lbar}{\overline L}
+\newcommand{\tht}{\theta}
+\newcommand{\al}{\alpha}
+\newcommand{\sg}{\sigma}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\ffrac}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\argg}{\mathcal R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\prm}{\mathfrak p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\hl}[1]{\textcolor{jade}{\textbf{#1}}}
+\newcommand{\ul}[1]{\underline{#1}}
+\newcommand{\pt}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\eql}[1]{\quad\mathrm{(#1)}}
+\newcommand{\vfive}{\nu_5}
+\newcommand{\bm}{\mathbf b}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\op}{\mathsf P}
+\newcommand{\Del}{\mathcal N}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\FF}{\mathbb F_5}
+\newcommand{\ZZ}{\mathbb Z_5}
+\newcommand{\QQ}{\mathbb Q_5}
+\newcommand{\degm}{\mathfrak d}
+\newcommand{\RK}{30}
+\newcommand{\RP}{31}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sn}{s}
+\newcommand{\fr}{\mathcal F}
+\newcommand{\n}{\nu}
+\newcommand{\bmt}{\mathsf W}
+\newcommand{\tvl}{\mathcal V}
+\newcommand{\COV}{\begin{pmatrix}3/8&1/4\\1/4&1/4\end{pmatrix}}
+\newcommand{\Prev}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/5e11b5544ca2c7f4a938528fa3935c9399cb87b0/research/fiber-rectangle/negative-cycles/core/finite/cusp/cusp.pdf\#page=#1}{#2}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\bas}{\boldsymbol{\omega}}
+\newcommand{\Hdg}{\mathsf H}
+\newcommand{\Pry}{\mathcal P}
+\newcommand{\four}{\mathsf U}
+\newcommand{\GP}{\mathsf G}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Cx}{\mathbb C}
+\newcommand{\frc}[1]{\mathfrak{#1}}
+\newcommand{\co}{\mathrel{:=}}
+\newcommand{\tref}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/5e11b5544ca2c7f4a938528fa3935c9399cb87b0/research/fiber-rectangle/negative-cycles/core/#1}{#2}}
+\newcommand{\Zer}{\mathcal Z}
+\newcommand{\ru}{\mathfrak m}
+\newcommand{\ph}{\varphi}
+\newcommand{\Hd}{\mathcal H}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\SE}{\mathsf E}
+\newcommand{\bkr}[1]{\left(#1\right)}
+\newcommand{\old}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/5e11b5544ca2c7f4a938528fa3935c9399cb87b0/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\ncv}[1]{\Prev{#1}{Cusp, p.\,#1}}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Frob}{\mathsf F}
+\newcommand{\ssg}{\mathsf S}
+\newcommand{\vpole}{\lambda}
+\newcommand{\Detp}{\Delta_p}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\fg}{\mathsf L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\Vect}{\mathcal V}
+\newcommand{\bx}[1]{\old{branches/branches.pdf\#page=#1}{Six poles, p.\,#1}}
+\newcommand{\cl}{\operatorname{Cl}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\red}{\operatorname{red}}
+\newcommand{\Mlat}{\mathcal M}
+\newcommand{\ptwo}{\mathfrak r}
+\newcommand{\pirel}{\varpi}
+\newcommand{\om}{\Omega}
+\newcommand{\ddif}{\partial}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\calU}{\mathcal U}
+\begin{document}
+
+\chapnav{1}{01   The question at 41}%
+\intro{A pole of the equation of motion has a label and a slope. At 41 both are tangent multipliers of one endomorphism of square $-67$. We recover it from two smaller complex multiplications and compare their integral structures.}
+{\sffamily\small\color{dimc}Original research questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+\hd{1\quad A way to recognize an exceptional prime}
+In the Fourier expansion of $-\Theta\log(j-1728)$ the first positive coefficient is $984=24\cdot41$. The use of the second coefficient at 41 led Shibahara to ask about imaginary quadratic fields. We follow that question from the auxiliary Hamiltonian to a trace-zero elliptic curve.
+
+Write $\pi$ for its Frobenius endomorphism and $\ddif$ for the scalar on the tangent line. We find actual endomorphisms satisfying
+\[
+ \alpha^2=-11,\qquad \beta^2=-7,\qquad
+                       \alpha\beta=-6+\pi .
+\]
+The order marked by $\beta$ has discriminant $-28$. Put $\gamma=3\alpha-4\beta$. Then $\gamma^2=-67$. With compatible signs the two local parameters are
+\[
+             \boxed{\qquad h=-\ddif\gamma,\qquad
+                               \lambda_h=3\ddif\gamma .\qquad}
+\]
+We classify the simultaneous test on all thirteen rational singular moduli without a bound on the prime. A separate comparison with a two-state observable uses the metric and basis fixed in the earlier work.
+
+\boxline{The tangent identities are in characteristic 41. The endomorphism relations and the two-state probabilities below are exact in their respective settings. The calculation does not decide all integer zeros of the original bracket.}
+\pg{2\quad Where the label and slope come from}
+The question originated in a signed spin construction. In one normalization the coefficient of the single bracket
+$G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ is denoted by $L_m$. For the chosen motivic lift the depth-$m$ test in the $4m+2$ row problem gives
+\[
+ \langle G_m,[\varepsilon^m]X^{\mathfrak m}_{4m+2,N}\rangle
+     =-\frac{16m\,m!}{m+1}L_m,\qquad \varepsilon=1/N.
+\]
+See the \old{eighteenth/cross.md}{selection formula}. The coefficient is computed using the formal solution of
+\[
+ W=x+W^2W'-2xW(WW')',\qquad W=x+O(x^2).
+\]
+With $x=\rho^2$ and $W=-d\rho/du$, this leads to
+$\rho''=2\rho-2u\rho^2$. For a prime $p\ge13$ write $d=(p-1)/2$ and
+\[
+ \begin{aligned}
+ F_h(X)&=4X^3-X/3+h, & j_h&=\frac{1728}{1-729h^2},\\
+ H(h)&=[X^{p-1}]F_h^d, & J(h)&=[X^{p-2}]F_h^d .
+ \end{aligned}
+\]
+At a pole of $u\rho$ on the characteristic-$p$ trajectory, a local parameter $t$ gives
+\[
+ H(h)=0,\qquad 1/u=\frac{q_h(t^p)}{1+tq_h(t^p)},\qquad
+ q_h(w)=\lambda_h w+O(w^3),\qquad \lambda_h=J(h)/3 .
+\]
+The pole construction is proved on \bx{11} through page 17 of that paper. At 41 all six labels belong to the component containing the original formal solution. For other primes our tests use the cubic coefficients, with no assumption about the global component.
+\pg{3\quad Which comparison uses which data?}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={align=center,font=\sffamily\small,text=ink},
+box/.style={draw=jade,fill=pale,rounded corners=3pt,minimum height=1.23cm},
+arr/.style={->,draw=dimc,thick}]
+\node[box,text width=5.45cm] (a) at (-3.13,0) {Hamiltonian trajectory\\$H(h)=0,\quad \lambda_h=J(h)/3$};
+\node[box,text width=5.45cm] (b) at (3.13,0) {Reductions of CM orders\\$D=-11,-28,-67$};
+\node[box,text width=11.74cm] (c) at (0,-1.95) {$j=32$ in $\F_{41}$\qquad $\gamma=3\alpha-4\beta$\\$h=-\ddif\gamma,\quad\lambda_h=3\ddif\gamma$};
+\node[box,text width=5.45cm] (d) at (-3.13,-3.9) {Tangent of the cubic at $j=0$\\An action of order three};
+\node[box,text width=5.45cm] (e) at (3.13,-3.9) {A norm and a return trace\\$N=77,\quad b=40$};
+\node[box,text width=11.74cm] (f) at (0,-5.85) {Comparison with the original matrix and its marked metric\\$P_{\perp}=(3/4)(b/N)^2$ for the first marked vector};
+\draw[arr] (a.south)--++(0,-.34)--(a.south |- c.north);
+\draw[arr] (b.south)--++(0,-.34)--(b.south |- c.north);
+\draw[arr] (d.north|-c.south)--(d.north);
+\draw[arr] (e.north|-c.south)--(e.north);
+\draw[arr] (d.south)--(d.south|-f.north);
+\draw[arr] (e.south)--(e.south|-f.north);
+\end{tikzpicture}
+\end{center}
+\begingroup\renewcommand{\arraystretch}{1.29}
+\begin{tabular}{@{}ll@{}}
+\chapgo{2}{4--8}&The three endomorphisms and their differentials\\
+\chapgo{3}{9--14}&The two norm lattices, their markings and the class group\\
+\chapgo{4}{15--19}&A differential formula and two explicit quotients\\
+\chapgo{5}{20--25}&Eight steps, an order-three operation and its conductor\\
+\chapgo{6}{26--30}&Two finite classifications over all primes\\
+\chapgo{7}{31--35}&The original matrix and the choice of initial state\\
+\chapgo{8}{36 onward}&Checks, inputs and limitations
+\end{tabular}\endgroup
+
+The arrow to a probability compares quantities computed separately. It does not assign probabilities to finite field elements.
+\newpage\chapnav{2}{02   Three endomorphisms}%
+\hd{4\quad The six labels and two kinds of Frobenius}
+In characteristic 41 the two coefficients on page 2 are
+\[
+ \begin{aligned}
+ H(h)&=30(h^2-32)(h^2-10)(h^2-15),\\
+ J(h)&=35h+6h^3+4h^5+34h^7 .
+ \end{aligned}
+\]
+For $\Omega^2=3$ in $\F_{41^2}$, we have $\Omega^{41}=-\Omega$. There are three pairs of labels, with matching choices of signs within each row.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+ $j_h$ & $h$ & $\lambda_h$ & $D$ with $j_D\equiv j_h$\\
+\midrule
+ $3$ & $\pm14$ & $\mp5$ & $-12,-19$\\
+ $28$ & $\pm16$ & $\pm20$ & $-7,-27$\\
+ $32$ & $\pm13\Omega$ & $\pm2\Omega$ & $-11,-28,-67$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column uses the thirteen rational CM values. The remaining supersingular invariant at this prime is $0$, coming from $D=-3$. It does not occur at finite $h$. The square lattice value $1728$ reduces to $6$.
+
+\hd{Notation}
+On a trace-zero model $E/\F_p$ write $\pi$ for the elliptic Frobenius endomorphism. Its square is $[-p]$. Write $\Frob$ for the linear action $v\mapsto v^p$ on a space of coefficients over $\F_p$. On the two lines obtained from the last row, $\Frob^2=-12I$ as recalled on page 31.
+
+For the last row use the rational model
+\[
+                         E_*:\quad Y^2=4X^3+8X+10 .
+\]
+It has $42$ points over $\F_{41}$. We give an explicit change to the pole model on page 19. Its geometric endomorphisms and their scalar differentials are independent of which isomorphism is used.
+\pg{5\quad Reducing the CM actions}
+For a negative order discriminant $D$ let
+\[
+ n_D=\begin{cases}|D|&D\text{ odd},\\ |D|/4&D\text{ even}.\end{cases}
+\]
+The trace-zero submodule of the order has a generator $z_D$ with $z_D^2=-n_D$. For odd $D$ the order contains $(1+z_D)/2$.
+
+\begin{lemma}
+Suppose $p\ge5$, $j_D$ is rational with reduction different from $0,1728$, and $-n_D$ is nonsquare modulo $p$. On any model over $\F_p$ with that reduced invariant the CM generator gives a geometric endomorphism $z$ satisfying
+\[
+                           z^2=-n_D,\qquad \pi z=-z\pi .
+\]
+\end{lemma}
+\begin{proof}
+With $k=j_D/(1728-j_D)$ take $y^2=x^3+3kx+2k$ over $\Q$. Its discriminant is a unit at $p$. The action on an invariant differential embeds the endomorphism algebra in $\overline{\Q}$ in characteristic zero. A lift of arithmetic Frobenius sends $\sqrt{-n_D}$ to its negative. Faithfulness, followed by good reduction, gives $z^{(p)}=-z$. Now $\pi z=z^{(p)}\pi$. An isomorphism to another rational model changes under Frobenius by an automorphism, necessarily $1$ or $-1$. These signs cancel under conjugation.
+\end{proof}
+
+We use injectivity and preservation of degrees under reduction, as in \href{https://math.rice.edu/~av15/Files/Deuring.pdf\#page=64}{Várilly, Theorem 6.2}. The same argument applies to any element of the order. In particular, integral halves remain integral. The restriction on the two exceptional invariants matters when transporting the endomorphisms between models.
+\pg{6\quad The product belongs to a quadratic ring}
+Let $p\equiv1\bmod4$ and let $E/\F_p$ be supersingular of trace zero. All endomorphisms are geometric unless a field is specified. The trace and norm are reduced trace and reduced norm. The norm of an actual endomorphism is its degree. We omit brackets on scalar endomorphisms.
+
+The rational endomorphism algebra has dimension four. If $z\ne0$ anticommutes with $\pi$, then $1,\pi,z,\pi z$ form a basis. Indeed $\Q(\pi)$ and $\Q(\pi)z$ meet only in zero since nonzero elements in the second summand anticommute with $\pi$. Consequently
+\[
+ \begin{aligned}
+ \{a:a\pi=\pi a\}&=\Q(\pi),\\
+ \{a:a\pi=-\pi a\}&=\Q(\pi)z .
+ \end{aligned}
+\]
+The second space has trace zero by conjugation by $\pi$. In the first space the integral endomorphisms are exactly $\zz[\pi]$, since this is the full ring of integers of $\Q(\sqrt{-p})$.
+
+\hd{Two elements of the second space}
+If $z,w$ are integral and anticommute with $\pi$, their product commutes with $\pi$. Duality reverses the order and negates each factor. Hence
+\[
+ \begin{aligned}
+   zw&=-a+b\pi,& wz&=-a-b\pi,& a,b&\in\zz,\\
+   (\deg z)(\deg w)&=a^2+pb^2,&
+   \tfrac12[ z,w]&=b\pi .
+ \end{aligned}
+\]
+Here $[z,w]=zw-wz$. In particular the norm pairing
+$\langle z,w\rangle=-\Tr(zw)/2=a$ is integral. All such products take place in characteristic zero inside the endomorphism algebra of a curve in characteristic $p$.
+\pg{7\quad The missing third order}
+The CM values $-32^3$ and $255^3$ reduce to 32 at 41. Apply page 5 to the orders of discriminants $-11$ and $-28$. We obtain $\alpha,\beta$ of squares $-11,-7$, with $(1+\alpha)/2$ integral. The product on page 6 satisfies
+\[
+                      77=a^2+41b^2 .
+\]
+It follows that $|a|=6$ and $|b|=1$. Choose signs for $a=6$.
+
+\hd{Orientation}
+Simultaneously negating $\alpha,\beta$ fixes their product. It does not change $b$. We may label one of the two Frobenius signs by $\pirel$ so that
+\[
+  \boxed{\quad \pirel=\alpha\beta+6=\pm\pi,\qquad
+               \pirel^2=-41,\qquad \beta\alpha=-6-\pirel.\quad}
+\]
+Replacing a rational model by its quadratic twist reverses the sign of its transported Frobenius. We write $\pi$ for actual Frobenius. The maps on pages 20--23 will determine the sign on $E_*$.
+
+\hd{A third endomorphism}
+Take $\gamma=3\alpha-4\beta$. Then
+\[
+ \gamma^2=-99-112+144=-67,\qquad
+ (1+\gamma)/2=3(1+\alpha)/2-1-2\beta .
+\]
+This gives the full order of discriminant $-67$. Its CM value is $-5280^3$, which also reduces to 32. On page 12 we prove uniqueness of this trace-zero element up to sign by enumerating a binary quadratic form.
+\pg{8\quad The differential that gives the energy}
+For an endomorphism $a$ denote by $\ddif a$ the scalar with $a^*\omega=(\ddif a)\omega$ on invariant differentials. This is a ring homomorphism to $\overline{\F}_{41}$. We extend it to fractions with denominators prime to 41. It kills $\pirel$.
+
+Fix the simultaneous sign by requiring $\ddif\alpha=16\Omega$. Since $(16\Omega)^2=-11$ and $(16\Omega)(5\Omega)=-6$, we have
+\[
+  \ddif\beta=5\Omega,\quad \ddif\gamma=28\Omega,\quad
+  \ddif(2\alpha-\beta)=27\Omega .
+\]
+The last row of page 4 proves the following statement.
+\begin{theorem}
+For $h=13\Omega$ the energy and the first coefficient of $q_h$ are $-\ddif\gamma$ and $3\ddif\gamma$. Simultaneous negation gives the other pole.
+\end{theorem}
+
+\hd{The integral correction before taking a differential}
+Set $\delta=2\alpha-\beta$ and $\xi=\delta/3$. Then
+\[
+   \delta^2=-27,\qquad \xi^2=-3,\qquad
+           \boxed{\ \gamma+6\xi=-\pirel\beta\ } .
+\]
+Indeed $\pirel\beta=-7\alpha+6\beta$. The displayed difference is a nonzero endomorphism of degree $41\cdot7$ even though its differential vanishes. Thus
+\[
+           h=6\ddif\xi,\qquad \lambda_h=-18\ddif\xi,\qquad
+           \ddif\xi=9\Omega .
+\]
+Below we realize $\xi$ by transporting the action on a cubic with $j=0$. The denominator three is forced by the norm lattice.
+\newpage\chapnav{3}{03   Two lattices and their markings}%
+\hd{9\quad A full lattice of endomorphisms}
+For a curve of trace zero define the anti-commuting lattice
+\[
+      \Mlat(E)=\{z\in\End(E):\pi z=-z\pi\},
+         \qquad Q(z)=\deg z .
+\]
+On $E_*$, $\alpha,\beta$ have Gram matrix
+\[
+                   \mat{11}{6}{6}{7}
+                     \quad\text{of determinant }41 .
+\]
+The lattice has rank two by page 6. The pairing is integral. The square of the index of the span divides 41, so the displayed vectors give a basis of the full lattice. In particular
+\[
+                    Q(a\alpha+b\beta)=11a^2+12ab+7b^2 .
+\]
+
+\hd{An equivalent reduced form}
+Set $e=\beta,\ f=\beta-\alpha$. Then
+\[
+     e^2=-7,\quad f^2=-6,\quad ef=-1+\pirel,\qquad
+     Q_7(a,b)=7a^2+2ab+6b^2 .
+\]
+Its minimum is 6 by $7Q_7=(7a+b)^2+41b^2$. For a root of $H$ with $j_h=32$ we get the integer identity followed by a reduction
+\[
+             -\Tr(\alpha\beta)=2\min Q_7=12
+                              \equiv\lambda_h^2\bmod41 .
+\]
+The minimum uses all the integral anti-commuting endomorphisms. The property that a particular vector supplies a half-integral generator of a CM order needs more information. The missing mark can be read on two-torsion.
+\pg{10\quad What changes under a rational quotient of degree two}
+\begin{theorem}
+Let $p\ge5$, $p\equiv1\bmod4$, and let $E/\F_p$ have trace zero. Its unique rational subgroup $H_2$ of order two defines a quotient $\phi:E\to E'$. Conjugation $z\mapsto z'=\phi z\phi^{-1}$ identifies $\Mlat(E)$ with $\Mlat(E')$ isometrically. If $Q(z)$ is odd, exactly one of $(1+z)/2$ and $(1+z')/2$ is integral.
+\end{theorem}
+\begin{proof}
+The group has $p+1\equiv2\bmod4$ rational points. On geometric two-torsion $\pi^2=1$ and $\pi\ne1$, so $\pi$ is a single Jordan block with its unique fixed line $H_2$. Every $z$ in the lattice commutes with this block modulo two. It preserves $H_2$, so descends to $E'$. Its degree is preserved. Doing the same with the dual isogeny gives the inverse identification.
+
+Call $z$ marked when $z=1$ on $E[2]$. This is equivalent to integrality of $(1+z)/2$ by descent through $[2]$. If both elements were marked, $t=(1+z)/2$ would preserve $H_2$, since $\phi t=t'\phi$. But $t\pi=\pi(1-t)$, impossible on this rational line.
+
+For odd degree the action of $z$ on two-torsion is invertible. The centralizer in $\mathrm{GL}_2(\F_2)$ consists of $1,\pi$. If $z$ is unmarked, $\pi z$ is marked. Its transport $\pi' z'$ is then unmarked, so $z'$ is marked.
+\end{proof}
+
+In particular every odd degree here is $3\bmod4$. For the marked member this follows from the integral degree $(1+Q(z))/4$.
+\pg{11\quad The two pairs of models}
+For the pair with $j=32,28$ start on $E_*$. The vector $\alpha$ is marked and $\beta$ is not. Indeed if both halves were integral, the product would have trace $(2-12)/4$, impossible. On $E_*[2]$ the actions are $1,\pi$, respectively. Since $f=\beta-\alpha$, an odd-degree vector $ae+bf$ has $a$ odd and is marked exactly for $b$ odd. The quotient from $j=28$ on page 19 reverses this last condition.
+
+\hd{The pair with $j=3,0$}
+On $Y^2=4X^3-X/3+14$, use the reductions of discriminants $-19,-12$ with pure generators $a_0,b_0$ of norms 19 and 3. As $57=4^2+41$, choose signs so that
+\[
+        b_0 a_0=-4+\pirel_0,\qquad \pirel_0=\pm\pi .
+\]
+The element $a_0$ is marked. If $b_0$ were marked, $(1+b_0)/2$ would be an automorphism of order six, impossible at $j=3$. With $e=b_0,\ f=a_0-b_0$ we obtain
+\[
+       ef=-1+\pirel_0,\qquad Q_3(a,b)=3a^2+2ab+14b^2 .
+\]
+The determinant again gives a full basis. The rational quotient has $j=0$. The criterion for odd degree is summarized below.
+\begin{center}
+\begin{tabular}{rccc}
+\toprule
+form & $a$ & marked at even $b$ & marked at odd $b$\\
+\midrule
+$Q_7$ &odd&$j=28$&$j=32$\\
+$Q_3$ &odd&$j=0$&$j=3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All markings refer to the displayed rational models or a transport as on page 10.
+\pg{12\quad Reading the rational CM list from the marks}
+For $u=7,3$ we have
+\[
+                  uQ_u(a,b)=(ua+b)^2+41b^2 .
+\]
+For each of the thirteen discriminants use $Q_u=n_D$. One need only take $0\le b\le\sqrt{u n_D/41}$ up to sign. For a primitive order embedding at odd $D$ we need a marked vector. At even $D$ adjoining the half must fail if it would give a larger order.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$j$&$D$&$n_D$&$(a,b)$ up to sign&marked\\
+\midrule
+0&$-3$&3&$(1,0)$&yes\\
+3&$-12$&3&$(1,0)$&no\\
+3&$-19$&19&$(1,1)$&yes\\
+28&$-7$&7&$(1,0)$&yes\\
+28&$-27$&27&$(-1,2)$&yes\\
+32&$-11$&11&$(-1,1)$&yes\\
+32&$-28$&7&$(1,0)$&no\\
+32&$-67$&67&$(1,3)$&yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here primitive means the intersection of the endomorphism ring with the generated quadratic field is the indicated order. In particular the vector $(3,0)$ of $Q_3$ on the $j=0$ model gives an order strictly contained in the one from $(1,0)$. Degrees $1,2,4$ do not occur. The other possible proper enlargements on this list have index two or three and are detected by the same half or division tests.
+
+The table agrees with direct reduction of the thirteen integers. We have classified embeddings reversed by Frobenius in these lattices for the given list. We make no claim that all geometric embeddings of arbitrary orders satisfy this extra condition.
+\pg{13\quad An ideal class defined by the lattice}
+In this section write $\pi_K=\sqrt{-41}$ and $\oo=\zz[\pi_K]$. Use the orientation $\pi_K\mapsto\pirel$ for left action on the first lattice. From page 7,
+\[
+              \pirel\alpha=-6\alpha+11\beta,\qquad
+              \pirel\beta=-7\alpha+6\beta .
+\]
+Thus the correspondence
+\[
+ \alpha\longmapsto11,\quad \beta\longmapsto6+\pi_K,\qquad
+        I=(11,6+\pi_K)
+\]
+identifies this lattice with $I$ as an $\oo$-module. Its degree is the field norm divided by 11. In the reduced bases of pages 9 and 11, the ideals are equivalently
+\[
+           (7,1+\pi_K)\quad\text{and}\quad
+           J_3=(3,1+\pi_K)
+\]
+using $e\mapsto u,\ f\mapsto1+\pi_K$ and dividing the norm by $u$. Reversing the orientation conjugates the ideal.
+
+\hd{The relation between the two classes}
+Put $K_7=(7,-1+\pi_K)$ and $\ptwo=(2,1+\pi_K)$. Factoring elements of norms 77 and 42 gives
+\[
+ I K_7=(6+\pi_K),\qquad
+ \ptwo J_3\overline K_7=(1+\pi_K).
+\]
+The ramified class $[\ptwo]$ has order two, since there is no element of norm two. On page 14 we show $[I]$ has order eight and generates. Consequently
+\[
+                 [\overline K_7]=[I],\qquad
+                 [J_3]=[I]^3 .
+\]
+In particular the two pairs of invariants realize the two odd powers of a generator up to inversion.
+\pg{14\quad The class number is eight}
+\begin{prop}
+The class group of $\oo$ is cyclic of order eight. Both $I$ and $J_3$ give generators.
+\end{prop}
+\begin{proof}
+Each class has an integral ideal of norm at most
+$2\sqrt{164}/\pi_{\rm circ}<9$, by the imaginary quadratic Minkowski bound. Here $\pi_{\rm circ}$ denotes the circular constant. Equivalently a lattice ideal $L$ of covolume $\sqrt{41}\Nm L$ has a nonzero element of norm at most $4\sqrt{41}\Nm L/\pi_{\rm circ}$ by applying the lattice point theorem to a disk. Divide its principal ideal by $L$.
+
+The ideals of norms through eight give the following possible classes. There are the identity and $[\ptwo]$, both classes over 3, both over 5, both products of $[\ptwo]$ with a class over 3, and the two classes over 7. The latter already occur by the factorization of $1+\pi_K$. This gives at most eight.
+
+For the reverse bound, the element $14600+171\pi_K$ has norm $11^8$, belongs to $I$ and does not belong to $\overline I$. Thus
+\[
+                        I^8=(14600+171\pi_K).
+\]
+If $I^4$ were principal we would have $x^2+41y^2=11^4$. Testing $0\le |y|\le18$ gives only $y=0$ and $x=\pm121$, which lie in both primes. This proves the assertion using page 13.
+\end{proof}
+
+As an independent check $J_3^8=(40-11\pi_K)$. This follows immediately from the norm $3^8$ and the test at the two primes over 3. Its conjugate will occur in the differential-normalized return on page 21.
+\newpage\chapnav{4}{04   Transporting the slope}%
+\hd{15\quad The adjacent coefficient under an isogeny}
+Work over an algebraic closure of $\F_p$, $p\ge5$. Write
+\[
+ F=4X^3+A X+B,\quad E:Y^2=F,\quad
+ \omega=dX/Y,\quad \eta=X\omega .
+\]
+Assume the cubic is smooth, $d=(p-1)/2$ and $H=[X^{p-1}]F^d=0$. Put $J=[X^{p-2}]F^d$. The vanishing of $H$ is the usual supersingularity criterion. It is preserved by isogeny.
+
+\begin{theorem}
+Let $\phi:E\to E'$ be an isogeny of degree $n$ prime to $p$, with both cubics in the indicated coordinates. If $\phi^*\omega'=c\omega$, then
+\[
+            \boxed{\qquad J(E')=\frac{n}{c^{p+1}}J(E) .\qquad}
+\]
+This also holds for $\lambda(E)=J(E)/3$, whether or not $A=-1/3$.
+\end{theorem}
+
+For a change $X'=X/c^2,\ Y'=Y/c^3$ the formula follows immediately by extracting a coefficient. The result for a quotient of higher degree requires a trace over the kernel. We give the argument on pages 16--17 to fix the exponent $p+1$ and its direction.
+
+\hd{Consequences for the model}
+A map with $c=1$ multiplies the coefficient by the degree. On a short model with $A\ne0$, taking $c^4=-3A$ brings us to the normalization of the Hamiltonian. The new label and slope satisfy
+\[
+                 h=B/c^6,\qquad
+                 \lambda_h=\lambda(E)/c^{p+1}.
+\]
+\pg{16\quad A primitive with one pole}
+We recall the argument of \bx{19} for an arbitrary short cubic. In the parameter $z=X^{-1/2}$ with $Y=-2z^{-3}+\cdots$ at the origin $O$, the forms begin with $dz$ and $z^{-2}dz$. In
+\[
+              X F^d\,dX=Y^p\eta
+\]
+compare the coefficient of $z^{-2p-1}dz$. It gives $[z^{p-1}](\eta/dz)=J$.
+
+As $\deg F^d<2p-1$ and $H=0$, choose a polynomial $P$ with $P'=F^d$ and degree at most $3d+1$. Choose $B_0$ of degree at most two with $B_0(b)^p=P(b)$ at each of the three roots $b$ of $F$. The rational function
+\[
+                     R=(P(X)-B_0(X)^p)/Y^p
+\]
+satisfies $dR=\omega$. It is regular at the roots of $F$ since $P(X)-P(b)$ vanishes there to order at least $d+1$ in $X-b$, which is itself of order two on the curve.
+
+The pole at $O$ has order at most $p$. Only the term at $-p$ has derivative zero among the possible negative powers. Oddness gives
+\[
+                       R=c_0z^{-p}+z+O(z^2).
+\]
+The differential $R\eta$ has just one possible pole, hence residue zero there. Consequently $c_0 J+1=0$ and
+\[
+                         c_0=-1/J .
+\]
+In particular $J$ cannot vanish. This argument also works at $A=0$, which we shall need at the start of a chain of maps.
+\pg{17\quad Summing the kernel residues}
+\begin{proof}[Proof of the transport theorem]
+On the source elliptic curve the difference $R'\circ\phi-cR$ has zero differential, where $R'$ denotes the primitive on the target. Over the perfect constant field it is $g^p$ for a rational function $g$. Indeed the subfield of $p$th powers has index $p$ in the function field, and the kernel of the differential is a proper intermediate field containing this subfield.
+
+At a kernel point $P$ take the translate of $z$ by $-P$ as parameter. Invariant differentials have the same initial coefficient there. The target parameter begins with $c$ times the source parameter, so the first term of $R'\circ\phi$ is $c'_0 c^{-p}z_P^{-p}$. The subtracted term contributes to the principal part only at $O$.
+
+The only possible poles of $g$ are these $n$ points and they are simple. Summing the residues of $g\omega$ gives
+\[
+                0=n(c'_0)^{1/p}/c-(c c_0)^{1/p} .
+\]
+Raise to the $p$th power. The result is
+\[
+                      n c'_0=c^{p+1}c_0 .
+\]
+Inserting $c_0=-1/J(E)$ and its counterpart on $E'$ proves the theorem.
+\end{proof}
+
+\hd{A consistency check on a single curve}
+An endomorphism of degree prime to $p$ therefore satisfies
+$(\ddif z)^{p+1}=\deg z$. For $\alpha$ at 41 this gives
+$(16\Omega)^{42}=11$. It also follows from Frobenius negating the differential and $(16\Omega)^2=-11$. The proof for a map to a different curve keeps the scale of both equations.
+\pg{18\quad Quotients with a prescribed differential}
+Here are the formulas used in both finite calculations. For the model on page 15 set $a=A/4,\ b=B/4$ and $g(X)=X^3+aX+b$. All quotient maps below have
+\[
+ X'=X+\frac{t}{X-u}+\frac{v}{(X-u)^2},\qquad
+ Y'=Y\,\frac{dX'}{dX}.
+\]
+The coefficients on the target are
+\[
+                   A'=A-20t,\qquad B'=B-28(ut+v).
+\]
+\smh{Degree two}Take $g(u)=0$, $t=g'(u)$ and $v=0$.
+
+\smh{Degree three}Take $g(u)\ne0$ and
+\[
+     3u^4+6au^2+12bu-a^2=0,\qquad
+     t=2g'(u),\qquad v=4g(u) .
+\]
+The quartic is the condition that the tangent at either point over $u$ meets the cubic there with multiplicity three. It is equivalent to $g'(u)^2=12u g(u)$.
+
+\hd{Verification}
+Substitution gives $Y'^2=4X'^3+A'X'+B'$. For example, expand in $s=X-u$ using
+$g(X)=g(u)+g'(u)s+3us^2+s^3$. In degree three use $g'(u)^2=12u g(u)$ after clearing $s^6$. In degree two use $g(u)=0$. In both cases the polar points of $X'$ are $O$ and the kernel points above $u$. The function $X'$ has degree two or three in $X$, giving the same degree for the map of curves. It fixes the origin and pulls back $dX'/Y'$ to $dX/Y$.
+
+For the actual maps over $\F_{41}$ the cleared identity of degree at most nine is also tested at all 40 values different from $u$.
+\pg{19\quad The two rational quotients at 41}
+For $A=-1/3$ one has
+\[
+              A'=4(1/3-15u^2),\qquad B'=8u/3-88u^3 .
+\]
+The two examples of degree two are
+\begin{center}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$h$ & $j$ & $\lambda$ & $u$ & $A'$ & $B'$ & $j'$ & $\lambda'$\\
+\midrule
+14&3&$-5$&20&0&37&0&$-10$\\
+16&28&20&3&8&10&32&$-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves the pairings used on page 11. In the first example the target is outside the finite energy chart. In the second, the target is $E_*$.
+
+\hd{A second determination of the conjugate slope}
+Choose $c$ with $c^2=19\Omega$. Then
+\[
+             c^4=17=-3\cdot8,\qquad c^6=-5\Omega,\qquad
+             c^{42}=34\Omega .
+\]
+On scaling by $c$ as on page 15 we obtain
+\[
+                    h=10/c^6=13\Omega,\qquad
+                    \lambda_h=-1/c^{42}=2\Omega .
+\]
+In particular the normalized square is $1/17^{21}=12$.
+
+\boxline{Starting at $j=28$, the quotient doubles the coefficient. The subsequent fourth-root scaling changes a rational coefficient into one of two conjugate slopes. This explains the change of fields in the last row on page 4.}
+
+We next determine the same scaling from the $j=0$ cubic by using one additional quotient. This route also fixes the sign of Frobenius in the endomorphism relation.
+\newpage\chapnav{5}{05   The return trace and the order of conductor six}%
+\hd{20\quad Eight rational classes in one cycle}
+Start at $E_0:Y^2=4X^3-X/3+16$. Take the quotient by the subgroup of rational points of order dividing three, each time using the differential of page 18. Trace zero is preserved. Each group of rational points has order 42 and contains one such subgroup. Let $u_3$ be the abscissa of either generator and $u_2$ that of the rational point of order two.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$i$ & $A_i$ & $B_i$ & $j_i$ & $\lambda_i$ & $u_3$ & $u_2$\\
+\midrule
+0&27&16&28&20&28&3\\
+1&18&38&32&19&19&9\\
+2&19&28&3&16&27&18\\
+3&7&23&3&7&7&28\\
+4&2&9&32&21&13&3\\
+5&38&22&28&22&14&9\\
+6&0&1&0&25&0&18\\
+7&0&14&0&34&3&28\\
+8&27&16&28&20&28&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\lambda_i=J(E_i)/3=20\cdot3^i$ in $\F_{41}$. The coefficient of $X^{39}$ at $i=7$ is the single term
+$\binom{20}{13}4^{13}14^7$. Dividing by three gives 34 and hence the entire column, including $20$ at the next step.
+
+The first eight rows are pairwise nonisomorphic over $\F_{41}$. The degree-two quotient advances four places up to rational isomorphism. Testing all $41^2$ pairs of coefficients shows that the 160 nonsingular short models of trace zero are precisely the scalings of these eight rows. Here $E_0$ denotes the first row, not the curve with $j=0$.
+\pg{21\quad The sign of the return map}
+\begin{theorem}
+Let $\Psi_8$ be the composite of the eight degree-three maps in the table, starting in the first row. With the actual Frobenius $\pi$,
+\[
+                \Psi_8=-40-11\pi,\qquad
+                \deg\Psi_8=3^8,\quad \Tr(\Psi_8)=-80 .
+\]
+\end{theorem}
+\begin{proof}
+The endomorphism is rational over $\F_{41}$, hence is $x+y\pi$ with $x,y\in\zz$. The normalized differential implies $x\equiv1\bmod41$. The norm equation is
+\[
+                         x^2+41y^2=6561 .
+\]
+Up to signs the only solutions are $(81,0)$ and $(40,11)$, as one sees for $0\le |y|\le12$.
+
+On geometric three-torsion the Frobenius eigenvalues are $1,-1$ and the two lines are distinct. Every map kills the $+1$ line and is injective on the $-1$ line, carrying it to the next $-1$ line. Thus the composite is not divisible by $[3]$ and $x+y\equiv0\bmod3$. These conditions select $x=-40$ and $y=-11$.
+\end{proof}
+
+\hd{An ideal interpretation}
+With $\pi_K$ sent to the actual $\pi$, the principal ideal of this map is $\overline J_3^8$ by page 14. The least return on isomorphism classes also has length eight. Both the ideal computation and the curve computation specify this length, but it is the differential and the kernel together that specify the endomorphism including its sign.
+\pg{22\quad Transporting the automorphism of order three}
+Consider the two maps
+\begin{center}
+\begin{tikzpicture}[every node/.style={align=center,font=\sffamily\small,text=ink},
+box/.style={draw=jade,fill=pale,rounded corners=3pt,minimum height=1.42cm,text width=2.92cm}]
+\node[box] (a) at (0,0) {$E_7,\ j=0$\\$(A,B)=(0,14)$};
+\node[box] (b) at (4.58,0) {$E_0,\ j=28$\\$(A,B)=(27,16)$};
+\node[box] (c) at (9.16,0) {$E_*,\ j=32$\\$(A,B)=(8,10)$};
+\draw[->,draw=dimc,thick] (a) -- node[above] {$\phi_3$} node[below] {$u=3$} (b);
+\draw[->,draw=dimc,thick] (b) -- node[above] {$\phi_2$} node[below] {$u=3$} (c);
+\end{tikzpicture}
+\end{center}
+On $E_7$ let $\zeta$ be either automorphism $(X,Y)\mapsto(\zeta_3 X,Y)$ for a primitive cube root $\zeta_3$. Set $\xi_0=1+2\zeta$. Then $\xi_0^2=-3$ and $\pi\xi_0=-\xi_0\pi$ since $41\equiv-1\bmod3$.
+
+\begin{prop}
+For a choice of $\zeta$, the rational isogeny $\Psi=\phi_2\phi_3$ satisfies
+\[
+           \Psi\xi_0\Psi^{-1}=\xi=\frac{2\alpha-\beta}{3}
+           \quad\text{in }\End(E_*)\otimes\Q .
+\]
+\end{prop}
+\begin{proof}
+On $E_0$ the element $\phi_3\xi_0\widehat\phi_3$ is integral, has norm 27 and anticommutes with Frobenius. Transport by $\phi_2$ preserves this property by page 10. The form $Q_7$ has only two vectors of norm 27, differing by sign. They are $\pm(2\alpha-\beta)$. Dividing by three and choosing the automorphism proves the assertion.
+\end{proof}
+
+Both maps have differential one. The identity $\ddif\xi=9\Omega$ also specifies the primitive cube root by $\zeta_3=(-1+9\Omega)/2$.
+\pg{23\quad Determining the Frobenius sign on the pole model}
+The quotient description determines the sign left open on page 7. On $E_0[3]$ the kernel of $\widehat\phi_3$ is the $-1$ eigenspace for Frobenius. Indeed it is the image of $E_7[3]$ under $\phi_3$, and $\phi_3$ kills precisely the $+1$ line there.
+
+Consequently $\delta=2\alpha-\beta$ kills the $-1$ eigenspace on $E_*[3]$. To see this, transport the integral identity of page 22 via $\phi_2$, whose degree is prime to three. On the other hand
+\[
+              \pirel\beta=-7\alpha+6\beta,\qquad
+                           7\delta=(5-2\pirel)\beta .
+\]
+Write $\pirel=\epsilon\pi$ with $\epsilon=\pm1$. On the $-1$ line, $\beta$ is injective since it has degree seven. It takes this line to the $+1$ line. Hence $5-2\epsilon\equiv0\bmod3$, which forces $\epsilon=1$.
+
+\begin{cor}
+On the specified model, with signs such that $\Tr(\alpha\beta)=-12$,
+\[
+        \boxed{\quad\alpha\beta+6=\pi,\qquad
+          [\alpha,\beta]=2\pi,\qquad \gamma+6\xi=-\pi\beta.\quad}
+\]
+\end{cor}
+There are two orientations related by simultaneous negation of $\alpha,\beta$. Both have the same ordered product. A direct norm calculation alone could give only $\pm\pi$. This is why it was necessary to specify the rational model and which of the two order-three lines is used.
+
+\boxline{The energy identity follows by applying a differential to a relation in the integral lattice. Its right side vanishes on the tangent line but does not vanish in the endomorphism ring.}
+\pg{24\quad Which order acts integrally?}
+Let $K_3=\Q(\sqrt{-3})$ act by sending $\sqrt{-3}$ to $\xi_0$ and transporting along the chain of page 22. Put $\mathord{\mathcal U}=(\xi-1)/2$ on the final model. It is the transport of $\zeta$ and satisfies $\mathcal U^2+\mathcal U+1=0$.
+
+\begin{prop}
+The orders obtained by intersection with the respective integral endomorphism rings have conductors $1,3,6$ in that order. The associated discriminants are $-3,-27,-108$.
+\end{prop}
+\begin{proof}
+The first assertion is immediate from $\zeta$. On the second curve, three times the transported $\zeta$ is integral by use of the dual. There is no automorphism of order three at $j=28$.
+
+On the third curve $6\mathcal U=\delta-3$ is integral. But $3\mathcal U=(\delta-3)/2$ is not, since $\delta=2\alpha-\beta$ is unmarked. Also $2\mathcal U=\xi-1$ is not integral, since there is no norm-three vector in $\Mlat(E_*)$. Every order in $K_3$ is $\zz+f\zz\zeta$ for some $f\ge1$. The minimum allowed multiplier is therefore six.
+\end{proof}
+
+\hd{The same constraint on an isogeny}
+Any isogeny transporting $\zeta$ to this very $\mathcal U$ must have degree divisible by six. Its degree times $\mathcal U$ is integral by composition with the dual. The map of page 22 attains the bound. This statement fixes the embedding, not just the abstract field.
+
+The smaller degree of the differential calculation can obscure this distinction. Passing to characteristic 41 on a tangent line inverts both two and three.
+\pg{25\quad A lift of discriminant $-108$}
+Take the complex CM value $j=-12288000$ of discriminant $-27$. The three degree-two quotients have multipliers of conductor six. Indeed the lattice with multiplier order of conductor three is maximal at two, where $X^2+X+1$ is irreducible modulo two. None of the three lines is stable under the full local order. Multiplying that order by two and adding scalars preserves every line. At odd primes the quotient does not change the local order.
+
+The polynomial in $Y$ of the three quotient invariants is
+\[
+\begin{aligned}
+ H_{-108}(Y)={}&Y^3-151013228706000 Y^2\\
+               &+224179462188000000 Y\\
+               &-1879994705688000000000 .
+\end{aligned}
+\]
+To check it use $X=j$ in the \href{https://math.mit.edu/~drew/ClassicalModPolys.html}{classical modular polynomial}
+\[
+\begin{aligned}
+ \Phi_2(X,Y)={}& X^3+Y^3-X^2Y^2+1488XY(X+Y)\\
+ &-162000(X^2+Y^2)+40773375XY\\
+ &+8748000000(X+Y)-157464000000000 .
+\end{aligned}
+\]
+The three lattices are distinct up to homothety. An equivalence would preserve their common extension to the order of conductor three, and its only units are $\pm1$. Conversely every lattice of conductor six extends to one of conductor three with index two. There is one class at conductor three.
+
+\hd{A separation at the next digit}
+Modulo 41 the polynomial is $(Y-32)(Y-28)^2$. Its simple root lifts uniquely to $1385\bmod41^2$. The values at $D=-11,-28,-67$ reduce to $852,1672,1467$ modulo $41^2$. All four lifts through 32 are distinct already at the second digit.
+\newpage\chapnav{6}{06   Two classifications without a prime cutoff}%
+\hd{26\quad A test using just one CM value}
+No second CM value is required in this test. Let $D$ run over the thirteen imaginary quadratic order discriminants with rational singular modulus $j_D$. Put $n=n_D$ as on page 5.
+\begin{theorem}
+For primes $p\ge5$ and smooth $F_h$ with $j_h\ne0,1728$, the conditions
+\[
+  j_h=j_D\bmod p,\quad h^2=-n,\quad H(h)=0,\quad
+                            \lambda_h=\pm 3h
+\]
+hold simultaneously precisely for
+\[
+                  \boxed{(p,D,j_h)=(41,-67,32).}
+\]
+In that case $\lambda_h=-3h$ for either choice of $h$.
+\end{theorem}
+
+\hd{A finite list of divisors}
+The first two equations imply
+\[
+                    p\mid g_D=j_D(1+729n)-1728 .
+\]
+None of these thirteen integers vanishes. Use the following input, as in \href{https://arxiv.org/pdf/1410.1806\#page=3}{Bilu, Luca and Pizarro-Madariaga, Table 1}.
+\begin{center}\small
+\begin{tabular}{rr@{\hspace{10mm}}rr}
+\toprule
+$|D|$&$j_D$&$|D|$&$j_D$\\
+\midrule
+3&0&4&1728\\
+7&$-15^3$&8&$20^3$\\
+11&$-32^3$&12&54000\\
+16&$66^3$&19&$-96^3$\\
+27&$-12288000$&28&$255^3$\\
+43&$-960^3$&67&$-5280^3$\\
+163&$-640320^3$&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $p=5,7,11$ this is solely a coefficient test. The local pole theorem on page 2 was stated starting at 13.
+\pg{27\quad All the supersingular candidates}
+Factor $|g_D|$ by trial division, skipping primes below five and the two excluded invariants. There are 19 pairs $(p,D)$. Exactly ten have vanishing $H$. The following table uses the ring $\F_p[h]/(h^2+n)$, with coefficients reduced after division by three.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$|D|$ & $p$ & $j_D\bmod p$ & $\lambda_h$\\
+\midrule
+12&17&8&$16h$\\
+19&79&64&$51$\\
+28&16453&13204&$15771h$\\
+43&1536049&28224&$1463837h$\\
+67&\textbf{41}&\textbf{32}&$\mathbf{38}h$\\
+67&43&41&$28$\\
+67&1304603&404490&$97913$\\
+163&16901&13855&$11406h$\\
+163&295601&257371&$37756h$\\
+163&821101&24876&$623741h$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row $-n$ is nonsquare. The three constant entries cannot be $\pm3h$. Of the remaining seven entries only $38\bmod41$ is $3$ or $-3$ in its field. The discarded rows have nonzero $H$ at either sign of $h$, since $H$ has definite parity and $h\ne0$.
+
+The largest prime tested is $18802627$ for $D=-27$. Its coefficient $H=1669h$ rules it out. The program \file{single.py} prints the factorization of each of the thirteen integers and both coefficients for every candidate. Page 28 gives a short integer algorithm for the table, completing the finite proof.
+
+\boxline{The constant three in this comparison is fixed by the differential identities on page 8. The theorem classifies that test. It is not a uniqueness claim for other choices of slope or arbitrary CM orders.}
+\pg{28\quad A coefficient test in constant storage}
+Let $k=p-1$ or $p-2$ and put $s=-n$ in $\F_p$. In the coefficient of $X^k$, the exponents of $4X^3,-X/3,h$ are $a,b,c$ with
+\[
+                b=k-3a,\qquad c=d-k+2a .
+\]
+Thus $a$ starts at $\lceil(k-d)/2\rceil$, $c$ starts at zero or one, and all terms have the same remaining factor $h^{c\bmod2}$. After removing it the scalar summand is
+\[
+   T_a=\frac{d!}{a!b!c!}4^a(-3)^{-b}s^{\lfloor c/2\rfloor}.
+\]
+As long as $b\ge3$ the quotient of consecutive terms is
+\[
+     \frac{T_{a+1}}{T_a}=
+     \frac{-108s\,b(b-1)(b-2)}{(a+1)(c+1)(c+2)} .
+\]
+All denominator factors are units. When the first $b$ is negative there is no term.
+
+\hd{One accumulating denominator}
+Start with a common denominator for the first term and the sum. Given a new ratio $l/v$, multiply the current numerator by $l$, the old sum numerator by $v$, and add the new numerator to it. Multiply the common denominator by $v$. Only the last division is needed to recover the sum.
+
+The test uses a bounded number of field elements and $O(p)$ arithmetic operations per pair. For a separate check we expanded the cubic by multinomials for every $s$, both coefficients and every prime from 5 to 199. All 8444 comparisons agreed. For $s=0$ one uses the numerator recurrence without dividing by a summand.
+
+The classification includes primes much larger than the ones obtained by comparing two CM values. This is why a second way to compute the coefficients was useful.
+\pg{29\quad A different test using two CM orders}
+Suppose now that $D_1\ne D_2$ are from the list on page 26 and
+\[
+ \begin{gathered}
+ p\ge13,\quad p\equiv1\bmod4,\quad
+ j_{D_1}\equiv j_{D_2}\equiv j\ne0,1728\bmod p,\\
+              s=(j-1728)/(729j)\ \text{nonsquare}.
+ \end{gathered}
+\]
+Write $h^2=s$. At each candidate $H(h)=0$ and both $-n_{D_i}$ are nonsquare. Reduce the two pure generators to $z_1,z_2$ as on page 5.
+\begin{theorem}
+The condition $\lambda_h^2=\pm\Tr(z_1z_2)\bmod p$ holds exactly in the following two cases, listed with absolute values of the two coefficients in $z_1z_2=-a+b\pi$.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$p$&$j$&$|D_1|$&$|D_2|$&$|a|$&$|b|$&$\lambda_h^2$\\
+\midrule
+17&8&27&163&7&16&14\\
+41&32&11&28&6&1&12\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular adding $\deg([z_1,z_2]/2)=p$ leaves only the second case.
+\end{theorem}
+
+The sign in the trace test allows either sign of a pure generator. The extra condition distinguishes a half-commutator equal to $\pm\pi$ from a larger multiple. At 17 its degree is $256p$.
+
+While the preceding theorem compared a single CM generator to the energy, the present one only uses the slope and two actions. Neither test uses a specified numerical value of $C_3$ as input.
+\pg{30\quad Proof of the two-order test}
+Factor the 78 nonzero differences of the thirteen integers, keeping primes at least 13. As on \bx{8} there are 80 distinct $(p,j)$, 70 after the two exclusions. The two additional conditions on $p$ and $s$ leave 21 invariants at 18 primes, and 36 unordered pairs of discriminants. The finite checks of supersingularity and nonsquareness are in \file{joint.py}.
+
+For a product with $n=n_{D_1}n_{D_2}$ the trace test is simply
+\[
+                         \lambda_h^4=4n\bmod p ,
+\]
+by page 6. For the two passing pairs list $a^2+p b^2=n$ with $a,b\ge0$. The possibilities are
+\[
+\begin{array}{c|r|l}
+p& n & (a,b)\\ \hline
+17&4401&(24,15),(7,16)\\
+41&77&(6,1) .
+\end{array}
+\]
+When both discriminants are odd the trace of
+$(1+z_1)(1+z_2)/4$ is integral, so $a$ is odd. This removes $(24,15)$. These checks prove the theorem independently of any choice of signs.
+
+\hd{A check on the whole table}
+The program also recovers $|a|,|b|$ for every other pair by the same norm and parity test. The proportional case $b=0$ occurs as a numerical candidate only for $p=17$ and $|D_i|=12,27$. It would give $z_2=\pm3z_1$. Integrality of $(1+z_2)/2$ then implies integrality of $(1+z_1)/2$, producing an automorphism of order six at $j=8$. Thus it cannot occur. One solution remains in each row.
+
+The test concerns coincidences of rational singular moduli with the two specified local conditions. It makes no assertion about arbitrary supersingular curves having the same trace value.
+\newpage\chapnav{7}{07   The matrix and the initial state}%
+\hd{31\quad A tangent realization of the third bracket}
+Take $\lambda_h=2\Omega$ and choose $v^{40}=\lambda_h$ as in the additive equations of \bx{25}. The ordered basis $(v,\Frob v)$ of its plane gives
+\[
+                  [\Frob]=\mat{0}{-12}{1}{0},\qquad
+                  \Frob^2 v=\lambda_h^{42}v=-12v.
+\]
+Now use $\F_{41^2}$ as a two-dimensional vector space in the tangent line of $E_*$. In the basis $(1,18\Omega)$ multiplication by $2\ddif\xi$ has exactly this matrix because $2\ddif\xi=18\Omega$ and $(18\Omega)^2=-12$.
+
+\hd{The prescribed matrix}
+The original third matrix of \old{sixteenth/README.md}{Note XVI} is
+\[
+       C_3=\mat{5}{1/24}{-195/2}{1/8},\qquad
+       A=C_3\bmod41=\mat{5}{12}{5}{36},\quad A^2=3I.
+\]
+With $T=\mat{1}{8}{0}{8}$ and $i=9$ in the prime field,
+\[
+ T\Frob T^{-1}=2i A,\quad
+ T\left(-\frac I2+\frac{\Frob}4\right)T^{-1}
+                      =\frac{-I+9A}{2}=Z .
+\]
+The term in parentheses represents multiplication by $\ddif\calU$ on the tangent plane. Thus the operator $Z$ is an order-three action transported from $j=0$. The endomorphism $\pi$ of $E_*$ itself has zero differential. It is the action of $2\xi$ on this tangent plane that represents coefficient Frobenius.
+\pg{32\quad Lifting the change of basis}
+Put $D=16C_3-41I$, $d_*=481$, $\Delta=i\sqrt{1443}$ over $\Cx$ and
+\[
+ G=\mat{9009}{117}{117}{2},\qquad
+ \Hdg=D/\sqrt{d_*},\qquad \mathsf Z=\frac{-I+3D/\Delta}{2}.
+\]
+Here $i$ is the complex imaginary unit. We have $D^2=d_* I$, $GD=D^t G$, $G>0$ and $\mathsf Z=\exp(-2\pi_{\rm circ} i\Hdg/3)$. The metric was fixed by the holomorphic differentials and their marking in \old{cube/cube.pdf\#page=15}{the earlier calculation}. It is not chosen to fit a transition probability.
+
+Write $F_0=\mat{0}{-12}{1}{0}$ over the integers and take the two columns
+\[
+           P=\big(e_1,\ (6D/\Delta)e_1\big),\qquad e_1=(1,0)^t .
+\]
+Then $P$ is invertible, and
+\[
+     P F_0P^{-1}=6D/\Delta,\quad
+     P(-I/2+F_0/4)P^{-1}=\mathsf Z .
+\]
+Indeed $(6D/\Delta)^2=-12I$. At the place $\Delta\mapsto19$ modulo 41 we have $P\mapsto T$ and $\mathsf Z\mapsto Z$. This is a characteristic-zero lift of the marked comparison.
+
+\hd{A necessary shift}
+The unshifted $C_3$ has trace $41/8$. Its trace vanishes modulo 41 but not modulo $41^2$. Even after multiplication by a unit it cannot be conjugate to a traceless operator modulo $41^2$. The shift in $D$ makes the exact lift possible.
+\pg{33\quad Two probabilities for two preparations}
+For a nonzero vector $w$ let $\langle A\rangle_w=w^\dagger GA w/(w^\dagger G w)$. Initialize the two-level system in $w$ normalized in the $G$ metric. After one third of the period, the probability of finding the state in its $G$-orthogonal complement is
+\[
+ \begin{aligned}
+     P_\perp(w)
+       &=1-|\langle\mathsf Z\rangle_w|^2\\
+       &=\frac34\left(1-\langle\Hdg\rangle_w^2\right).
+ \end{aligned}
+\]
+This follows from $\mathsf Z=-I/2-i\sqrt3\,\Hdg/2$ and the reality of the expectation of $\Hdg$.
+
+\begin{prop}
+In the original marked coordinates $e_1=(1,0)^t$, $e_2=(0,1)^t$,
+\[
+            P_\perp(e_1)=\frac{1200}{5929},\qquad
+            P_\perp(e_2)=\frac34 .
+\]
+\end{prop}
+\begin{proof}
+Direct evaluation gives
+\[
+         \langle D\rangle_{e_1}=\frac{1443}{77},\qquad
+         \langle D\rangle_{e_2}=0,\qquad
+         1-\langle\Hdg\rangle_{e_1}^2=\frac{40^2}{77^2}.
+\]
+\end{proof}
+
+The two coordinate vectors are not orthogonal. The two experiments project onto different final lines. In the orthonormal basis of the previous paper the Hamiltonian is the Pauli matrix $\sigma_x$ and $e_2$ lies on a basis line. The probability $3/4$ from that calculation is unchanged.
+
+This is the unitary dynamics on two modes of a marked cover. Its time is an angle. We make no identification with laboratory time or the transverse field of the many-spin problem.
+\pg{34\quad Reading the same two integers from the curves}
+The product and the return on pages 7 and 21 supply
+\[
+ N=\deg(\alpha\beta)=77,\qquad b=\tfrac12|\Tr(\Psi_8)|=40 .
+\]
+Putting $u=N+b$ gives exact factorizations of the fixed matrices,
+\[
+ \boxed{\quad
+       G=\mat{Nu}{u}{u}{2},\qquad
+       48C_3-3\cdot41I=\mat{u}{2}{-bu}{-u}.\quad}
+\]
+In particular $\det G=N^2-b^2=9\cdot481$. Each factorization follows by substitution. We give a general algebraic identity to make clear which part of the comparison depends on these numbers.
+
+\hd{An elementary two-state identity}
+For real $N>b>0$ let $G_0,M_0$ be the two right-hand matrices. Then $G_0$ is positive and
+\[
+    M_0^2=(N^2-b^2)I,\qquad G_0M_0=M_0^tG_0,\qquad
+    \frac{(G_0 M_0)_{11}}{(G_0)_{11}}=\frac{N^2-b^2}{N}.
+\]
+Thus for the involution $M_0/\sqrt{N^2-b^2}$ the probability of page 33 equals $3(b/N)^2/4$ on the first vector. The two numbers can be recovered from the metric entries as $N=G_{11}/G_{12}$ and $b=G_{12}-N$, in the normalization $G_{22}=2$.
+
+\boxline{This is an exact comparison for the previously specified matrix and metric. The two-parameter formulas were found by comparing their entries. We do not have a functorial derivation from a family of curves to spin Hamiltonians for varying primes.}
+\pg{35\quad An inverse test for the return ratio}
+\begin{theorem}
+Let $p\equiv1\bmod4$ be prime. Assume an elliptic curve over $\F_p$ of trace zero has a rational nonscalar endomorphism $g$ of degree $3^8$. If some positive integer $N$ gives
+\[
+            \frac34\left(\frac{|\Tr g|}{2N}\right)^2
+                         =\frac{1200}{5929},
+\]
+then $p=41$, $N=77$ and $|\Tr g|=80$. At 41 the product $\alpha\beta$ and the return $\Psi_8$ realize these data.
+\end{theorem}
+\begin{proof}
+Write $g=x+y\pi$. The centralizer calculation gives $x,y\in\zz$ and $y\ne0$. The reduced ratio is $|x|/N=40/77$, so $|x|=40t$ and $N=77t$. From $x^2+py^2=3^8=6561$ we have $t=1$ or 2. The two remainders are
+\[
+     6561-40^2=41\cdot11^2,\qquad
+     6561-80^2=7\cdot23 .
+\]
+Only the first is a prime times a square. This determines $p,N$ and $|y|=11$.
+\end{proof}
+
+The degree assumption is essential to this inference. Without a prescribed return degree the same algebraic probability can be written down for every prime by freely assigning a metric and a Hamiltonian. Nor is a measurement with error equivalent to an equality of exact rational numbers.
+
+\hd{The Kronecker delta}
+In either characteristic, for the order-three action $Z$ or its lift $\mathsf Z$ we get $(1+\tr Z^\ell)/3=\ind_{3\mid\ell}$. This is Shibahara's orthogonality argument on the three characters of the cyclic group, with the constant character restored.
+\newpage\chapnav{8}{08   Verification and credits}%
+\hd{36\quad What the finite checks establish}
+The scripts use exact integers, rational numbers and finite fields. Run them with assertions enabled. They are grouped in the repository test \file{python -B check.py --trace41}. Each script has its full text output in a file of the same stem.
+
+\smh{\file{lattices.py}}The norm test is the completed square on page 12. It exhausts the indicated thirteen orders in each marked lattice. It tests the trace-zero products, the differential identities and the generators of the fourth and eighth powers. It also checks the polynomial at conductor six and its simple root to the next digit.
+
+\smh{\file{cycle.py}}For all eight curves the program computes the adjacent coefficient from the cubic. It reproduces the two degrees of quotient maps as polynomial identities and checks isomorphism classes by testing all prime-field scalings. It counts all trace-zero models separately. The verification of the eighth return includes both its differential and its kernel.
+
+\smh{\file{single.py}}All divisors, including large ones, are found from the thirteen input integers on page 26. The test uses the same table of rational singular moduli as the preceding paper. The new recurrence uses neither its coefficient formula nor a table of supersingular invariants for the main calculation.
+
+\smh{\file{joint.py}}The input list is rebuilt from the 78 differences using \file{../branches/cm_pairs.py}. The trace and commutator tests are applied to every remaining pair.
+
+\smh{\file{spin.py}}The comparison in the marked basis is rational or modulo 41. The two probabilities and both alternatives in the inverse test are evaluated exactly. No diagonalization of a many-body spin system is involved.
+\pg{37\quad Mathematical inputs and earlier work}
+The following standard results are used in addition to the calculations in this note.
+
+\hd{Elliptic curves and complex multiplication}
+\reference{https://arxiv.org/pdf/1410.1806\#page=3}{Y. Bilu, F. Luca and A. Pizarro-Madariaga, Table 1.}
+The thirteen rational singular moduli and their discriminants.
+
+\reference{https://math.rice.edu/~av15/Files/Deuring.pdf\#page=64}{A. Várilly, Singular and Supersingular Moduli, Theorem 6.2.}
+Reduction of homomorphisms at a place of good reduction.
+
+\reference{https://math.mit.edu/classes/18.783/2021/LectureNotes5.pdf}{A. Sutherland, Elliptic Curves, Lecture 5.}
+Kernels and quotients. We also use
+\href{https://math.mit.edu/classes/18.783/2021/LectureNotes6.pdf}{Lecture 6} on duality and trace,
+\href{https://math.mit.edu/classes/18.783/2021/LectureNotes13.pdf}{Lecture 13} on supersingularity, and
+\href{https://math.mit.edu/classes/18.783/2021/LectureNotes15.pdf}{Lecture 15} on complex lattices. The normalization of the modular polynomial is the classical one in
+\href{https://math.mit.edu/~drew/ClassicalModPolys.html}{Sutherland's tables}.
+
+\hd{Ideals}
+\reference{https://math.mit.edu/classes/18.785/2019fa/LectureNotes14.pdf\#page=6}{A. Sutherland, Number Theory I, Theorem 14.17.}
+The Minkowski bound used on page 14.
+
+\hd{The marked model and the pole expansion}
+The earlier \old{cube/cube.pdf\#page=12}{calculation of the third bracket and its metric} uses the cubic covering and the holomorphic differentials. The \old{branches/branches.pdf\#page=4}{pole paper} also explains how to specialize a class sum of discriminant $-32231$ to one choice of $\Omega$. This use of a different quadratic field is optional. Neither the norm lattice of discriminant $-164$ nor the primes in the finite classifications depend on that choice.
+\pg{38\quad What the identities do and do not determine}
+\smh{A marked order}The discriminant $-67$ supplies the energy and slope at $j=32$. The order of discriminant $-108$ supplies a transported action of order three after denominators are allowed. The cubic of invariant $1728$ is different from both at 41.
+
+\smh{A representation}On the coefficient plane, Frobenius is represented by the differential of $2\xi$. On the elliptic curve, Frobenius is $\alpha\beta+6$. These are two different objects, one linear over $\F_{41}$ and the other an integral endomorphism of degree 41.
+
+\smh{A question for higher depth}The comparison recovers the prescribed $C_3$ from specified arithmetic data. For higher $C_m$ the analogous arithmetic construction, if any, remains unknown. In particular we have no proof here of $1\notin\Spec(C_m)$ for all $m$.
+
+\hd{Original questions}
+Yuta Shibahara (corcondor) proposed investigating $L_3=1728$ through the $j$-invariant and complex multiplication, comparing $R(X)$ with elliptic curves and Ising self-consistency, explaining the difference $-6912$ by using both marked curves and seeking modular representations at higher depths, and asking whether $m_{41}=2$ reflects an imaginary quadratic field. The choice of an orthogonality identity and the subsequent extraction of a basis were also Shibahara's suggestions.
+
+The development, proofs, comparisons and computations presented here are joint work by Yuta Shibahara and AI. The
+\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/5e11b5544ca2c7f4a938528fa3935c9399cb87b0/research/fiber-rectangle/negative-cycles/ORIGINS.md}{research history} records the questions separately from the later calculations.
+
+\boxline{This research draft has not been peer reviewed or formalized in Lean. The finite checks verify the indicated calculations. No physical experiment has been performed.}
+\end{document}

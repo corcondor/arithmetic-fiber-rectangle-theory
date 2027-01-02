@@ -1,0 +1,8 @@
+95 decimal digits, 96 circular samples, radius 1/(16r)
+r   rounded real coefficient   observed relative complex error
+3 1728 7.725e-62
+4 144000 1.913e-61
+5 35500032 3.267e-61
+6 4090576896 1.883e-60
+7 -37650421776384 1.868e-61
+8 -187894830012825600 4.088e-62

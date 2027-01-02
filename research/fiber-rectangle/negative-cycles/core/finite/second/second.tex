@@ -1,0 +1,463 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\usetikzlibrary{plotmarks}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Finite particle corrections for signed graphs}
+\newcommand{\longtitle}{Three-particle correlations and double zeta values}
+\hypersetup{pdftitle={Three-particle correlations and double zeta values},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}PART III  /  SECOND CORRECTION}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{24}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\R}{\widehat R}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lh}{\Lambda}
+\newcommand{\pg}[1]{\clearpage\pdfbookmark[1]{#1}{sec\thepage}\hd{#1}}
+\newcommand{\refpaper}{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/26c39f0b0a9a7411196ecca1ef1baba00cd7c10e/research/fiber-rectangle/negative-cycles/core/soliton.pdf}{Part III}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+
+\newcommand{\C}{\mathcal C}
+\newcommand{\T}{\Theta}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\Z}{\zeta(2)}
+\newcommand{\bbar}[1]{\overline{#1}}
+\newcommand{\wi}{\widetilde}
+\begin{document}
+\pdfbookmark[0]{Three-particle correlations and double zeta values}{start}
+\intro{At order $N^{-2}$ two consecutive gaps between three ordered particles produce ordered double sums. Ten rows give the first surviving motivic depth-two component. In the normalized spin contrast its coefficient is $-64$ in front of $\zeta(5,3)$, with indices in decreasing summation order.}
+{\small\sffamily\color{dimc} Research note extending Yuta Shibahara's \refpaper\quad / \quad Derived and checked with AI}
+\hd{1\quad What is being expanded?}
+For $h=2a\ge2$ fixed and $N>2h$ odd, take two $h\times N$ sign tables $T,T'$ of row sum $-1$. Their column multisets agree on deletion of any row and differ on all rows taken together. On the complete graph use negative row edges, positive column edges and cross signs $T_{ij}$. With Pauli matrices $X_i^{\rm spin},Z_i$ and $J>0$, write
+\[
+ H/J=-\sum_{i<j}\sigma_{ij}Z_i Z_j-g\sum_i X_i^{\rm spin},\qquad
+ (E_1-E_0)/J=\gamma_N(T)g^N+O_N(g^{N+1}).
+\]
+Take $g\downarrow0$ first. Let $b_j$ count negative unoriented simple cycles of length $j$ and $\Delta$ denote the first table minus the second. Write $\bar\gamma_N$ for their arithmetic mean of $\gamma_N$. We study both
+\[
+ R_N=\frac{N^h\Delta\gamma_N}{A_N\Delta b_{3a}},\qquad
+ \R_N=\frac{N^h\Delta\gamma_N}{\bar\gamma_N\Delta b_{3a}},\qquad
+ A_N=\frac{N}{2^{N-1}(N-1)!}.
+\]
+\hd{The four-row example}
+Use each product-positive column once for $T$ and each product-negative column once for $T'$. Append a common all-minus column, then all-plus and all-minus pairs. The first cycle difference is $\Delta b_6=48$. The second coefficient for the relative contrast is
+\[
+\begin{aligned}
+\R_N &= 4\zeta(4)+\frac{48\zeta(4)-16\zeta(2)-16\zeta(3)}N
+ +\frac{B_4}{N^2}+O(N^{-3}),\\
+B_4 &=8\left(1-13\zeta(2)-10\zeta(3)+\tfrac{61}2\zeta(4)
+                  +\tfrac{20}3\zeta(6)\right)\\
+&=59.1074704597\ldots .
+\end{aligned}
+\]
+Changing the added pairs to a one-minus column and its opposite changes $B_4$ by $128(\zeta(4)+2\zeta(5)-3\zeta(6))$. The normalization that removes the table dependence at first order leaves a two-label term at second order.
+
+\pg{2\quad The second correction for arbitrary tables}
+Choose $s$ uniformly on $\{\pm1\}^h$ with $\sum_i s_i=0$. Let $q_j=s\cdot T_{\cdot j}$, $P_r=\sum_j q_j^r$, $v=P_2/N$. A bar denotes the mean of both tables at fixed $s$. Set
+\[
+ \nu_N=\E_s\bbar v,\quad
+ \eta_N=\E_s\bbar{v^2},\quad
+ d_N=\Delta v,\qquad
+ c_h=(-1)^a\frac{2h}{(a-1)!},\quad u_a=\frac{\zeta(2a)}a .
+\]
+Here $d_N=0$ for $h\ge4$ and $d_N=-2\delta/N$ for $h=2$, where $\delta=\Delta\sum_j\prod_i T_{ij}$. In either case it is independent of $s$. Let
+\[
+\begin{aligned}
+ B(z)&=\frac{\tan(\pi z)}{\pi z},\qquad S(z)=\sum_{j\ge1}j\zeta(2j+1)z^{2j},\\
+ \beta_a&=[z^{2a}]\left(\frac{B(z)-1}{2}-z^2B(z)(1+2S(z))\right),\\
+ k_{h,2}&=4\big(\zeta(h)+a\zeta(h+1)-(a+1)\zeta(h+2)\big).
+\end{aligned}
+\]
+\begin{theorem}\label{ratios}
+Let $\theta_a=[z^{2a}]\T(z)$, with the explicit two- and three-particle integral in (5) below. Define
+\[
+ H_{h,N}=\theta_a+\frac{h(h+1)(h+2)}6u_{a+1}
+      +k_{h,2}\nu_N-\frac{u_a\zeta(2)^2}{12}d_N^2 .
+\]
+Uniformly for admissible tables at fixed $h$,
+\[
+\boxed{\begin{aligned}
+\R_N/c_h&=u_a+\frac{\beta_a}N+\frac{H_{h,N}}{N^2}+O_h(N^{-3}),\\
+R_N/c_h&=u_a+\frac{\beta_a+u_a\Z\nu_N}N\\
+&\quad+\frac{H_{h,N}+\beta_a\Z\nu_N+
+       u_a(\beta_1\nu_N+\zeta(2)^2\eta_N/2)}{N^2}+O_h(N^{-3}).
+\end{aligned}}
+\]
+\end{theorem}
+These are uniform expansions with bounded table statistics. One must retain the actual $\nu_N$ in the first correction of $R_N$. For instance $\nu_N=32/N$ in the four-row example, so its contribution moves to second order.
+\begin{theorem}\label{depth}
+Every $\theta_a$ is a rational combination of single zeta products and double zeta values times powers of $\pi^2$. Through $h=8$ it reduces to single zeta products. The formula at $h=10$ has the form
+\[
+ \theta_5=\tfrac{384}5\zeta(5,3)+P,\qquad
+ P\in\mathbb Q[\zeta(2),\zeta(3),\zeta(5),\zeta(7),\zeta(9)].
+\]
+The indicated motivic lift has a nonzero class modulo the single-zeta subalgebra at weight eight. No independence claim for real periods is required.
+\end{theorem}
+
+
+\pg{3\quad An exact representation using two sets of ranks}
+We use the cycle and spin identities of \refpaper, \S\S5, 9 and 16. For a uniform permutation $\pi$ let $S_t=\sum_{i\le t} q_{\pi(i)}$. The independent random variables $U_t$ have the unit exponential law. Define
+\[
+ X_{\pi(i)}=\sum_{t\ge i}^{N-1}\frac{U_t}t-
+                  \sum_{t<i}\frac{U_t}{N-t},\qquad W=\sum_j q_j X_j .
+\]
+Then $\sum_j q_j=0$ and
+\[
+ \Delta b_{3a}=\tfrac12(h-1)!(a-1)!\delta,\qquad
+ \frac{\gamma_N}{A_N}=\E_{s,\pi}\prod_{t=1}^{N-1}
+     \frac{t(N-t)}{t(N-t)+S_t}=\E_s\E e^{-W/N}. \tag{1}
+\]
+The $X_j$ are centred internal positions, with decreasing ranks. All transforms below are local at zero for a fixed number of marked labels.
+\hd{Marking distinct particles}
+Consider the joint transform $\E\exp(\sum_{i=1}^k z_i X_i)$. Condition on the order of the marked labels and relabel the arguments in that order. Write $Z=\sum_i z_i$, $A_l=\sum_{i\le l}z_i$. Let $\alpha_l$ solve
+\[
+ \alpha_l(N+Z-\alpha_l)=N A_l,\qquad
+ \alpha_l=A_l+O(N^{-1}),\qquad d_l=\alpha_l-\alpha_{l-1}.
+\]
+Thus $\alpha_0=0,\alpha_k=Z$. At a cut with $l$ marks on its left the denominator after integrating $U_t$ is $(t-\alpha_l)(N-t+Z-\alpha_l)$. Telescoping the gamma functions at the marked ranks $j_1<\dots<j_k$ gives the conditional transform
+\[
+ \frac{\Gamma(N)^2}{\Gamma(N-Z)\Gamma(N+Z)}
+ \prod_{l=1}^k\frac{\Gamma(j_l-\alpha_l)}{\Gamma(j_l-\alpha_{l-1})}
+ \frac{\Gamma(N+1-j_l+Z-\alpha_{l-1})}{\Gamma(N+1-j_l+Z-\alpha_l)} .
+\]
+Draw two independent samples of $N$ uniforms. In each, select the same uniform $k$-subset of increasing ranks. Write $x_l,y_l$ for the selected order statistics. Successive ratios of uniform order statistics are independent beta variables, as follows by a triangular change of variables in their constant density. Taking their moments, reversing the second sample, gives the exact rank average
+\[
+ (1-Z^2/N^2)\E[f(x)g(y)],\qquad
+ f(x)=\prod_l x_l^{-d_l},\quad g(y)=\prod_l (1-y_l)^{d_l}. \tag{2}
+\]
+Indeed the two moment prefactors are $\Gamma(N+1)/\Gamma(N+1\mp Z)$. The remaining ratio gives $1-Z^2/N^2$. For unequal arguments average (2) over their orders.
+
+\pg{4\quad Expanding the rank average without endpoint losses}
+Write $u$ for the $k+1$ spacings of $x$ including both ends, so $x_i=\sum_{j\le i}u_j$. Generate $u$ from the uniform Dirichlet law, then count $n=N-k$ independent uniforms in its gaps. Given these counts $C$, the spacings of $y$ have the Dirichlet law with parameters $\mathbf 1+C$. This is (2) by the uniform order-statistic density.
+
+For any positive integer parameter vector $\lambda$ with total $A$, use the same construction with prior $\mu_\lambda=\mathrm{Dir}(\lambda)$ and posterior $\mathrm{Dir}(\lambda+C)$. Let $B_n^\lambda(f,g)$ be the coupled expectation. Equivalently, it is the mean product of the two posterior means. Write $D_{ij}=\partial_{u_i}-\partial_{u_j}$ for an edge derivative.
+\hd{A telescoping difference}
+Define $E_0^n=B_n^\lambda(f,g)$. To obtain $E_r^n$, sum over ordered lists of $r$ edges $i<j$, differentiate both functions along those edges, add one parameter at each endpoint per edge, and multiply the coupled mean by the original Dirichlet moment of $\prod u_i u_j$ over that list. Use $E_r^\infty$ when both arguments are evaluated at the same point. Then
+\[
+ E_r^m-E_r^{m-1}=\frac{E_{r+1}^{m-1}}{(m+A+2r)(m+A+2r-1)}.
+\]
+Indeed, after $m-1$ draws let the posterior parameters be $b$ of total $B$. The extra draw contributes the covariance of updated means. It is a sum over $i<j$ of differences of means multiplied in pairs with weights $b_i b_j/B^2$. For either function the difference after drawing $i$ versus $j$ equals $\E_{b+e_i+e_j}D_{ij}f/(B+1)$ by beta integration by parts. Reweighting by $b_i b_j/[B(B+1)]$ is exactly insertion of $u_i u_j$ in the prior. This gives the difference above.
+
+Summing the differences to infinity three times, using $n+A=N+1$ in the uniform case, gives
+\[
+ B_n^{\bf1}= E_0^\infty-\frac{E_1^\infty}{N+1}
+       +\frac{E_2^\infty}{2(N+1)(N+2)}+O_k(N^{-3}). \tag{3}
+\]
+The scalar sums use $\sum_{j\ge n}1/[(j+A)\cdots(j+A+r)]=1/[r(n+A)\cdots(n+A+r-1)]$. The remainder is bounded by $\sup_m|E_3^m|/[6(N+1)(N+2)(N+3)]$.
+\hd{Justifying singular powers}
+First smooth the bases by adding $\epsilon>0$. A derivative along $i<j$ can hit $x_l$ only for $i\le l<j$. It costs at most a constant times $1/x_i$ on the first side and $1/(1-y_{j-1})$ on the second. For $|d_l|\le\rho$ multiply these bounds by $\prod x_l^{-\rho}$ and $\prod(1-y_l)^{-\rho}$ respectively. The first envelope decreases and the second increases in cumulative coordinates. Their joint expectation is bounded by the product of their means, as justified next.
+
+\pg{5\quad Turning the expansion into interactions of at most three labels}
+For the preceding bound, the cumulative coordinates on both sides are increasing functions of independent inputs. Generate the first Dirichlet vector by successive independent beta fractions of the remaining mass. Cumulative counts are increasing in the cumulative coordinates and in reflected uniform draws. Generate the second vector using the corresponding integer ranks of fresh uniform order statistics. The covariance inequality follows by conditioning one independent input at a time. In each marginal, bound $1/x_i$ by $1/u_i$ and the right derivative factor by the reciprocal of gap $j$ on the second side. The raised Dirichlet parameters pay for each reciprocal. For small enough $\rho$ the bounds persist to a power $1+\epsilon'$ with $\epsilon'>0$. This gives uniform integrability. As $m\to\infty$ posterior variance vanishes. Thus the limits used in (3), removal of smoothing, and coefficient extraction on a small fixed polydisc are justified.
+
+\hd{Evaluating the first two derivatives}
+Write $Y_i=\log((1-x_i)/x_i)$, in decreasing order, and $Q_{ij}=\min(x_i,x_j)(1-\max(x_i,x_j))$. The edge sum contracts two gradients against $Q$ because the contributing edges span both indices. For two edges it contracts two Hessians against two copies of $Q$. Put
+\[
+ T_{ij}=\frac{Q_{ij}}{x_i(1-x_j)}
+ =\begin{cases}1&i\le j,\\ e^{Y_i-Y_j}&i>j,\end{cases}
+ \qquad G=\sum_{i,j}d_i d_j T_{ij}.
+\]
+After division by $fg$, the integrand of $E_1^\infty$ is $G$. At $d_i=z$ that of $E_2^\infty$ is
+\[
+ G^2+z^3\sum_i\left[\left(\sum_jT_{ij}\right)^2-
+              \left(\sum_jT_{ji}\right)^2\right]-z^2\sum_{ij}T_{ij}^2.
+\]
+This follows by differentiating the powers twice. The diagonal Hessian coefficients on the two sides are $z(z+1)$ and $z(z-1)$.
+
+Now use equal arguments $z_i=z$, and $m(z)=\pi z/\sin(\pi z)$. Expanding the small roots gives
+\[
+ d_i=z+\frac{z^2}{N}c_i+\frac{z^3}{2N^2}(3c_i^2+1-k^2)+O_k(N^{-3}),
+ \qquad c_i=2i-k-1.
+\]
+For the product of powers, the first variation of $\log(fg)$ is $-z^2\sum_{i<j}(Y_i-Y_j)/N$. Its second coefficient is $2z^3\sum_{i<j<l}(Y_i-2Y_j+Y_l)$, by counting the occurrences of each rank in each slot. The base density after dividing by $m(z)^k$ is the ordered law of independent draws from
+\[
+ p_z(y)=\frac{e^{(1+z)y}}{(1+e^y)^2m(z)}.
+\]
+
+
+\pg{6\quad The single power sum and its second correction}
+Use $b(u)=1+u+e^{-u}$, $D(u)=1-e^{-u}$ for $u\ge0$. For a triple in decreasing order let $u,v$ be its successive gaps. Define
+\[
+ V(u,v)=2(u-v)+(3-e^{-u-v})(e^{-u}-e^{-v}),\qquad
+ F(u,v)=b(u)b(v)+b(u+v)(b(u)+b(v)).
+\]
+In any sample of $k$ points put $B_k=k+\sum_{\rm pairs} b(\text{gap})$. Let $M_{k,N}(z)=\E e^{z(X_1+\cdots+X_k)}$. Substitution in (2)--(3) gives
+\[
+\begin{aligned}
+ \frac{M_{k,N}}{m^k}
+ &=1-\frac{z^2}N\E B_k+\frac{1}{N^2}\E\left[
+ \frac{z^4}2 B_k^2-\frac{z^2}2\left(k^2+\sum_{\rm pairs} D^2\right)
+ +z^3\sum_{\rm triples} V\right]+O_k(N^{-3}).
+\end{aligned} \tag{4}
+\]
+To check the cubic term, $-G$ contributes $(c_i+c_j)D(Y_i-Y_j)$ per pair after division by $z^3$ in the variation. On a triple the sum is $2(e^{-u}-e^{-v})$. The row versus column square difference on page 5 contributes $(1-e^{-u-v})(e^{-u}-e^{-v})$ after the factor $1/2$. The other term comes from $\log(fg)$. The quadratic term uses $G-z^2 k^2-z^2\sum T_{ij}^2/2$ at equal arguments.
+
+\hd{Projecting onto a single power sum}
+In the symmetric expansion of $\E e^{\sum t_jX_j}$ retain terms linear in the power sums $\sum_j t_j^p$, and set the retained power sum to $z^p$. Call this series $C_N(z)$. Equivalently take the coefficient of $k$ after setting $k$ arguments to $z$ and the others to zero. Through fixed degree $p$, this is polynomial interpolation in $k=0,\ldots,p$, valid for $N\ge p$. It gives the same linear term in the logarithm.
+
+Write $\langle\cdot\rangle_2,\langle\cdot\rangle_3$ for averages over the gaps of two or three independent $p_z$ draws. In the square of the pair sum the three multiplicities are $\binom k2,6\binom k3,6\binom k4$ for identical, overlapping and disjoint pairs. The sum of the three products on a triple is $F$. Using $[k]\binom kj=(-1)^{j-1}/j$ and $M_{0,N}=1$ yields
+\[
+ C_N=\log m+\frac{z^2(\langle b\rangle_2/2-1)}N+
+                 \frac{\T(z)}{N^2}+O_p(N^{-3}),
+\]
+\[
+\boxed{\displaystyle
+ \T(z)=\tfrac14\langle z^2D^2-z^4b^2\rangle_2
+       +\tfrac{z^3}{3}\langle V+zF\rangle_3
+       -\tfrac{3z^4}{4}\langle b\rangle_2^2 .} \tag{5}
+\]
+Here and below the error for series means each coefficient through the specified degree.
+
+
+\begin{center}
+\begin{tikzpicture}[font=\small\sffamily]
+\definecolor{oxide}{HTML}{AD4724}
+\draw[very thick,jade] (0,0) to[bend left=33] (2.2,0);
+\draw[very thick,oxide] (0,0) to[bend right=33] (2.2,0);
+\draw[very thick,jade] (4.4,0)--(5.9,.55);
+\draw[very thick,oxide] (5.9,.55)--(7.4,0);
+\draw[very thick,jade] (9.4,0)--(10.8,0);
+\draw[very thick,oxide] (11.55,0)--(12.95,0);
+\foreach \x in {0,2.2,4.4,7.4,9.4,10.8,11.55,12.95}
+   \fill[ink] (\x,0) circle(2.7pt);
+\fill[ink] (5.9,.55) circle(2.7pt);
+\node[dimc] at (1.1,-.85){same pair};
+\node[dimc] at (5.9,-.85){one shared label};
+\node[dimc] at (11.2,-.85){disjoint pairs};
+\node[ink] at (1.1,-1.47){$\langle b^2\rangle_2$};
+\node[ink] at (5.9,-1.47){$\langle F\rangle_3/3$};
+\node[ink] at (11.2,-1.47){$\langle b\rangle_2^2$};
+\end{tikzpicture}
+\end{center}
+{\small\color{dimc}The two factors in the squared pair sum can use two, three or four distinct labels. Disjoint pairs factorize. Only the middle case needs a new three-label integral.}
+
+
+\pg{7\quad The mixed two-label kernel}
+For unequal arguments the first variation of the rank exponents in (2) is a sum over pairs. Indeed $\alpha_i=A_i-A_i(Z-A_i)/N+O(N^{-2})$. In the logarithm of the joint transform, the first correction is therefore
+\[
+ \frac1N\left(-\sum_i z_i^2+\sum_{i<j}K(z_i,z_j)\right),
+ \qquad K(z,w)=-zw\E b(|Y_z-Y_w|),
+\]
+where the two positions are independent with densities $p_z,p_w$. We evaluate this kernel explicitly. First take $z,w>0$ small. Write $b_0=z+w$, $P_s=\pi/\sin(\pi s)$ in this section only, $R=m(b_0)/(m(z)m(w))$ and $k_z(y)=e^{zy}/(1+e^y)$. Then $m(z)p_z=(z-\partial_y)k_z$. For $t>0$, substitution of $e^y$ and partial fractions give
+\[
+ J_{zw}(t)=\int_{\mathbb R}k_z(y)k_w(y-t)\,\dd y
+ = P_{b_0}\frac{e^{-wt}-e^{-(1-z)t}}{1-e^{-t}}.
+\]
+Integrate the two derivatives onto $b(|t|)$, which is twice continuously differentiable. On $t>0$ the result is
+\[
+ (zw-(z-w)\partial_t-\partial_t^2)b(t)
+   =zw t+(2zw-1)-(z-1)(w+1)(1-e^{-t}).
+\]
+For $t<0$ use the formula with arguments interchanged and $t$ replaced by $|t|$. The unweighted integral of $J_{zw}+J_{wz}$ on the positive axis is $P_zP_w$. The integral of $(1-e^{-t})J_{zw}$ is $P_{b_0}(1/w-1/(1-z))$. The geometric expansion gives
+\[
+ \int_0^\infty t(J_{zw}+J_{wz})\,\dd t
+ =P_{b_0}\left(\frac1{z^2}+\frac1{w^2}
+           -4\frac{S(z)}z-4\frac{S(w)}w\right).
+\]
+Multiplying the integrated result by $-zw/(m(z)m(w))$ gives
+\[
+ K(z,w)=(2zw-1)(R-1)+4zwR\,\frac{wS(z)+zS(w)}{z+w}.
+\]
+The apparent pole at $z=-w$ is removable. In particular $-z^2-K(z,z)/2$ is the generating function for $\beta_a$ on page 2. Expanding around $w=0$ gives
+\[
+ [w^2]K(z,w)=2z\,m'(z)/m(z)-m''(z)/(2m(z))+\Z+4S(z).
+\]
+Using $m'/m=1/z-\pi\cot(\pi z)$ yields $[z^h w^2]K=k_{h,2}$. The correction for a product of power sums is therefore expressed entirely through ordinary zeta values.
+
+\pg{8\quad Return to the spin contrast}
+The multiplicity difference of column $\epsilon$ is $2^{-h}\delta\prod_i\epsilon_i$ by Fourier inversion on the sign cube. Thus $\delta\ne0$, $|\Delta P_r|\le h^r|\delta|$, and a changed monomial uses each row an odd number of times. In particular
+\[
+ \Delta P_r=0\ (r<h),\quad \Delta P_h=(-1)^a h!\delta,\qquad
+ \frac{\Delta P_{h+2}}{\Delta P_h}=\frac{h(h+1)(h+2)}6 .
+\]
+In the last formula one row occurs three times and every other row occurs once.
+
+The mixed kernel on page 7 contributes to the log transform the expression
+\[
+ \frac1{2N}\sum_{r,s\ge1}[z^r w^s]K(z,w)\,(P_rP_s-P_{r+s})
+\]
+at first order, with the powers of a common Taylor parameter suppressed. At each fixed degree $p$ it suffices to work with $p$ nonzero arguments because the power-sum products for partitions of $p$ are independent in $p$ variables. Thus the errors are coefficientwise $O_p(N^{-2})$, including when the eventual charge list has length $N$.
+
+Exponentiate the log transform. The two single coefficients needed are $[z^h]C_N$ through second order and $[z^{h+2}]C_N=u_{a+1}+O_h(N^{-1})$. With $Z_2=\zeta(2)$, the only other coefficients needed before substituting the factor $-1/N$ per degree are
+\[
+ \begin{aligned}
+ {}[P_hP_2]&=\frac{u_aZ_2+(\beta_aZ_2+u_a\beta_1+k_{h,2})/N}
+                 {1+\mathbf1_{h=2}}+O_h(N^{-2}),\\
+ {}[P_hP_2^2]&=\frac{u_a Z_2^2}{2+4\mathbf1_{h=2}}+O_h(N^{-1}).
+ \end{aligned}
+\]
+For $h=2$, $\Delta(P_2^2)=2\bbar{P_2}\Delta P_2$ and
+$\Delta(P_2^3)=\Delta P_2(3\bbar{P_2^2}-(\Delta P_2)^2/2)$. This last term explains the correction involving $d_N^2$.
+
+To control the truncation, coefficients at fixed degree are bounded by (2)--(3). Since $P_1=0$ and $P_r=O_{r,h}(N)$, $\E W^{4h+12}=O_h(N^{2h+6})$. Also $|S_t|\le h\min(t,N-t)$ gives $\E e^{2|W|/N}\le(1-4h/N)^{1-N}$ for $N>4h$. Cauchy--Schwarz in the Taylor remainder after degree $2h+5$ gives $O_h(N^{-h-3})$. Odd moments vanish by reflection. In a product at degree $p$ one changed factor needs at least $h$ slots. All other factors need at least two, so the difference is $O_h(|\delta|N^{(p-h)/2})$. This leaves exactly the four displayed types up to the required order.
+
+Use $\Delta P_h/\Delta b_{3a}=c_h$ in (1). Averaging the products gives the stated $R_N$. Divide by $\bar\gamma_N/A_N=1+Z_2\nu_N/N+(\beta_1\nu_N+Z_2^2\eta_N/2)/N^2+O_h(N^{-3})$, from degrees two and four. This proves Theorem~\ref{ratios}.
+
+
+\pg{9\quad From ordered gaps to double sums}
+Let $0<z<1/3$, $t=e^{-u},r=e^{-v}$. With $k_z$ from page 7, the three-point integral is
+\[
+ \begin{aligned}
+ J_3(u,v)&=\int_{\mathbb R} k_z(y+u)k_z(y)k_z(y-v)\,\dd y\\
+ &=\frac{\pi}{\sin(3\pi z)}
+ \left\{\frac{t^{2z}r^z}{(1-t)(1-tr)}
+ -\frac{t^{1-z}r^z}{(1-t)(1-r)}
+ +\frac{t^{1-z}r^{2-2z}}{(1-r)(1-tr)}\right\}.
+ \end{aligned}
+\]
+This follows by partial fractions in $e^y$. The residues at the three simple poles give the three fractions. To integrate the tilted densities against the test functions in (5), first integrate by parts on the full space of labelled points, then order them. For three points the operator acting on the test function is
+\[
+ \mathcal L_3=(z+\partial_u)(z-\partial_u+\partial_v)(z-\partial_v).
+\]
+Indeed, on each ordering chamber the derivatives in the three labelled coordinates are $\partial_u,-\partial_u+\partial_v,-\partial_v$. The symmetric extensions of $F,V$ are $C^2$ across a simple tie. For $F$ use $b'(0)=0$. For $V$ check $(2\partial_u-\partial_v)V(0,v)=0$ and its reflected counterpart. The derivatives up to order two agree from both chambers by reflection and tangential differentiation, also at the triple tie by continuity. Thus the third weak derivatives have no boundary mass. Exponential decay controls infinity. The triple average equals the integral over $u,v>0$ of the transformed test times $6J_3/m(z)^3$. For pairs use $\mathcal L_2=z^2-\partial_u^2$ and $2J_{zz}/m(z)^2$. The even tests $b,b^2,D^2$ have first derivative zero at zero.
+
+\hd{An explicit rule for each monomial}
+For $u^i v^j t^A r^B$ in the transformed triple test set $p=i+1,q=j+1$. Apart from the prefactor $i!j!\,\pi/\sin(3\pi z)$, integration gives the finite part of
+\[
+\begin{aligned}
+ &\sum_{n\ge m\ge0}\frac1{(n+A+2z)^p(m+B+z)^q}\\
+ &-\sum_{n,m\ge0}\frac1{(n+1+A-z)^p(m+B+z)^q}\\
+ &+\sum_{n\ge m\ge0}\frac1{(n+2+B-2z)^q(m+1+A-z)^p}.
+\end{aligned} \tag{6}
+\]
+Here $m$ is a summation index. The triangular regions come from the geometric factor $1/(1-tr)$. A pair has one summation index and thus only ordinary zeta values. Page 10 justifies (6), including the cases $p=1$ or $q=1$.
+
+\pg{10\quad A finite-part rule and the first surviving weight}
+Cut both gap integrals off below $\epsilon>0$ before expanding the geometric factors. Integrating a monomial gives
+\[
+ \int_\epsilon^\infty u^i e^{-\lambda u}\,\dd u
+ =i!e^{-\lambda\epsilon}\sum_{j=0}^i
+       \frac{\epsilon^j}{j!\lambda^{i+1-j}}.
+\]
+For fixed $0<z<1/3$ all terms with a positive explicit power of $\epsilon$ vanish, since each sum grows at worst as $O((1+|\log\epsilon|)^2)$. Finite shifts in the damping exponent also disappear. Retain the constant term in $-\log\epsilon$ using $e^{-(n+m)\epsilon}$. The unsplit integral is finite, so logarithms cancel. Terms with zero integer denominator are separated before Taylor expansion. On positive indices the expansions are geometric derivatives. They converge normally on smaller discs after separating the $1/n$ and $1/m$ tails. Equivalently the cutoff argument is uniform on compact circles $0<|z|<1/3$ for the rational sums after the zero modes are removed. This gives the Laurent coefficients of (6) by analytic continuation.
+
+Integer translations of the triangular indices change only finitely many rows, columns and diagonal strips. A diagonal strip gives products of two shifted powers of a single index, reduced by partial fractions. For the unshifted sums use decreasing indices
+\[
+ Z_{p,q}=\sum_{n>m\ge1}n^{-p}m^{-q}\quad(p\ge2),\qquad Z_j=\zeta(j)\quad(j\ge2).
+\]
+For the finite parts set $Z_1=0$, $Z_{1,1}=-Z_2/2$ and $Z_{1,q}=-Z_{q,1}-Z_{q+1}$ for $q>1$. This follows from the product identity with the same damping and $\sum e^{-n\epsilon}/n=-\log\epsilon+o(1)$. This proves the depth bound of Theorem~\ref{depth}.
+
+\hd{Keeping only depth two modulo single-zeta products}
+For this projection integer shifts can be dropped. Accordingly, \emph{after} differentiation, put $t=r=1$ in $\mathcal L_3(z^3 V+z^4 F)$. The resulting polynomial is
+\[
+ \begin{aligned}
+ W={}&z^7(u^2+3uv+v^2)+(8z^7-4z^5)(u+v)\\
+    &+2z^6(u-v)+12z^7-12z^5+4z^3 .
+ \end{aligned}
+\]
+Write $Y_j=[Z_{j,w-j}]$ in weight $w$ modulo single-zeta products, $Y_1=Y_{w-1}=0$. For $u^i v^j$ in $W$ multiply its coefficient by
+\[
+ \frac{2m(3z)i!j!}{3zm(z)^3}\!
+ \sum_{\substack{l+s=w\\l>i,\ s>j}}\!
+ \binom{l-1}{i}\binom{s-1}{j}
+ \big[(-2z)^{l-i-1}(-z)^{s-j-1}Y_l+
+ z^{l-i-1}(2z)^{s-j-1}Y_s\big]. \tag{7}
+\]
+This is the binomial expansion of the first and last sums in (6). The middle sum factors.
+
+\pg{11\quad The ten-row coefficient}
+Use stuffle $Y_j+Y_{w-j}=0$ and the shuffle of two depth-one integrals
+\[
+ \sum_{i=0}^{p-1}\binom{q+i-1}i Y_{q+i}
+ +\sum_{i=0}^{q-1}\binom{p+i-1}i Y_{p+i}=0,\qquad p+q=w,\ p,q\ge2.
+\]
+The endpoint $Z_{w-1,1}$ reduces by Euler's formula. Up to weight seven these equations leave zero. At weight eight they give
+\[
+ (Y_1,\ldots,Y_7)=(0,-1,5/2,0,-5/2,1,0)\,Y_6 .
+\]
+For instance the shuffle with $(p,q)=(2,6)$ gives $5Y_6+2Y_5=0$. For the constant terms of (7) the even-weight sum is proportional to $\sum_{l=1}^{w-1}2^{l-1}Y_l$. It vanishes at $w=8$ by the vector above, and at $w=10$ by the analogous vector $(0,-1,7/2,-7/2,0,7/2,-7/2,1,0)Y_8$. For the symmetric linear term $u+v$ the two triangular contributions cancel on interchanging $i,j$ and $l,s$ at even weight. Odd weights make only odd powers of $z$ in (7). The quadratic and antisymmetric linear terms start at degree $w+2$ for weight $w$. The leading weight-eight contributions at $z^{10}$ are
+\[
+\begin{array}{c|rrrr|r}
+ & z^7u^2 & 3z^7uv & z^7v^2 & 2z^6(u-v) &\text{total}\\ \hline
+ \text{multiple of }Y_6 &30&-180&30&-72&-192 .
+\end{array}
+\]
+Thus the coefficient is $-192Y_6=(384/5)Y_5$. With $c_{10}=-5/6$, both graph normalizations have the weight-eight term $-64Z_{5,3}$ at second order, treating the table statistics as rational data. For a concrete family take every column of the prescribed product once per table ($512$ columns), one common all-minus column, then constant pairs. Here $\Delta b_{15}=2^9\,9!\,4!$.
+
+\hd{The full single-zeta part}
+With $Z_j=\zeta(j)$, the rational reduction in \texttt{periods.py} gives $\theta_5=(384/5)Z_{5,3}+P$ with
+\[
+\begin{aligned}
+P={}&56\pi^2 Z_3^2+656 Z_3 Z_5
+  +\left(\tfrac{604}{15}\pi^4-\tfrac{11828}{945}\pi^6\right)Z_3\\
+ &+\left(256\pi^2-\tfrac{1276}{15}\pi^4\right)Z_5+
+ (1356-516\pi^2)Z_7-2728Z_9\\
+ &-\tfrac{4309}{1750}\pi^8+\tfrac{2678}{945}\pi^6+\tfrac{206021}{467775}\pi^{10}.
+\end{aligned}
+\]
+In Brown's increasing-index convention the corresponding motivic value is $\zeta^{\mathfrak m}(3,5)$. Its image is $-5f_5 f_3$ in his chosen alphabet, whereas $\zeta^{\mathfrak m}(3)\zeta^{\mathfrak m}(5)$ gives the symmetric shuffle. This proves the nonzero motivic class of this reduction. Injectivity of the period map is not assumed.
+
+
+\pg{12\quad Independent finite-size tests}
+\smh{Marked ranks.} Use $M_{l,N}$ from (4), with $M_{0,N}=1$. Lagrange interpolation for the coefficient linear in the number of labels gives
+\[
+ [z^h]C_N=\sum_{l=1}^{h}\frac{(-1)^{l-1}}{l}\binom hl [z^h]M_{l,N}.
+\]
+For a uniform $l$-subset of ranks, if $j$ of the first $t$ ranks are marked, multiply the series by $(1-z(j/t-(l-j)/(N-t)))^{-1}$ at cut $1\le t<N$. The next rank is marked with probability $(l-j)/(N-t)$. This recursion uses the original exponential spacings. With 65 decimal digits, \texttt{check.py} computes $N^2([z^h]C_N-u_a-\beta_a/N)$ at $N=2^j+1$ for $j=6,\ldots,13$. At $N=17$ it also checks against rational arithmetic.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+ $h$ & last finite value & $\theta_a$ from (5)--(6) & extrapolation minus theory\\
+\midrule
+2 & 0.144931413943 & 0.144934066848226436 & $-2.49\,10^{-25}$\\
+4 & 0.606171463919 & 0.606146727566828313 & $-3.64\,10^{-24}$\\
+6 & 1.119717951226 & 1.119645629096424561 & $-5.86\,10^{-24}$\\
+8 & 1.577513244423 & 1.577409402903202387 & $2.14\,10^{-22}$\\
+10 & 1.962636731316 & 1.962535822526824647 & $3.08\,10^{-21}$\\
+12 & 2.298012450419 & 2.297942284589688789 & $3.08\,10^{-20}$\\
+14 & 2.609975891435 & 2.609947314451521671 & $2.04\,10^{-19}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For ten rows, $(5/384)(\theta_5-P)$ from the extrapolation gives $0.0377076729848475440$. Direct summation with an Euler--Maclaurin tail gives $0.0377076729848475440113\ldots$. The decimal match is a check of the full expression.
+
+\smh{Flip paths.} The script \texttt{paths.py} computes the normalized graph ratios directly with integer lower and upper bounds. The six-point extrapolations of $N^2(\R_N-c_h(u_a+\beta_a/N))$ for constant pairs agree with the limiting coefficients below.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+ $h$ & largest $N$ & extrapolation & predicted limit\\
+\midrule
+2 & 32769 & $-9.23832213708$ & $-9.23832213708$\\
+4 & 32769 & $59.10747045971$ & $59.10747045971$\\
+6 & 4097 & $-91.06037169519$ & $-91.06037169521$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The logs include one-minus pairs and a repeated two-row example with $d_N$ bounded away from zero. Both extrapolations are polynomial interpolation in $1/N$ at zero. Interval bounds cover finite flip sums only. No laboratory measurement, fixed-field spectral limit or certified extrapolation is claimed.
+
+{\footnotesize\color{dimc}\textbf{References.} \refpaper, \S\S5, 9, 16--21 for the cycle and spin model.
+B. R. Draganov, \emph{Strong converse inequalities for the weighted multivariate Bernstein--Durrmeyer operator on the simplex via multipliers}, \S2 for the operator background. The proof on page 4 uses posterior means.
+F. Brown, \href{https://arxiv.org/pdf/1102.1310\#page=17}{\emph{On the decomposition of motivic multiple zeta values}}, Eq.~(6.2), and Conjecture 1 for the distinction between motivic and numerical claims.}
+\end{document}

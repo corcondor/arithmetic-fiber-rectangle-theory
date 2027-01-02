@@ -1,0 +1,10 @@
+n 8 read 19 pairs 11
+n 9 read 44 pairs 22
+n 10 read 1007 pairs 599
+n 11 read 5150 pairs 2608
+n 12 read 46889 pairs 39068
+n 13 read 488492 pairs 463808
+gcd of differences 128 128 128 256
+directions 493947
+tried 372049 coefficients 11 -10 18 15 min gap 256 max gap 5464629888
+PASS

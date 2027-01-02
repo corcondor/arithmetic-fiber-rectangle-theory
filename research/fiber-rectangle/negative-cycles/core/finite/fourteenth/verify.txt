@@ -1,0 +1,25 @@
+p r sign delta2 where delta1 vanishes
+5 3 1 0
+7 1 1 0
+43 3 -1 38
+349 3 1 136
+443 2 1 286
+619 3 1 583
+9043 1 1 7134
+first discrepancies 28770 primes 9590
+32000<p<=100000, sign -1 primes 3014
+row 1 delta1 zero, both zero 0 0
+row 2 delta1 zero, both zero 0 0
+row 3 delta1 zero, both zero 0 0
+32000<p<=100000, sign 1 primes 3146
+row 1 delta1 zero, both zero 0 0
+row 2 delta1 zero, both zero 0 0
+row 3 delta1 zero, both zero 0 0
+original U through 2p, checked rows through p=151 102
+first two inert primes above 32000, r, delta1, L_(2p+r) mod p^2, mod p
+32009 1 13638 196598664 31395
+32009 2 19865 954105029 12766
+32009 3 20923 244895666 26816
+32027 1 29558 128895062 18414
+32027 2 5423 298349149 17644
+32027 3 12356 410659848 9654

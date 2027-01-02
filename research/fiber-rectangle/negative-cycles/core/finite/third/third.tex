@@ -1,0 +1,435 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\usetikzlibrary{plotmarks}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Finite particle corrections for signed graphs}
+\newcommand{\longtitle}{Four particles and the depth of multiple zeta values}
+\hypersetup{pdftitle={Four particles and the depth of multiple zeta values},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}PART III  /  THIRD CORRECTION}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 30 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.065}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{24}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\R}{\widehat R}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lh}{\Lambda}
+\newcommand{\pg}[1]{\clearpage\pdfbookmark[1]{#1}{sec\thepage}\hd{#1}}
+\newcommand{\refpaper}{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/26c39f0b0a9a7411196ecca1ef1baba00cd7c10e/research/fiber-rectangle/negative-cycles/core/soliton.pdf}{Part III}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+
+
+\newcommand{\C}{\mathcal C}
+\newcommand{\Z}{\zeta(2)}
+\newcommand{\D}{\mathcal D}
+\newcommand{\e}{\varepsilon}
+\newcommand{\bbar}[1]{\overline{#1}}
+\newcommand{\prior}{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/ec7f7b040f44a600eb20fbf2925af058dd51d4f1/research/fiber-rectangle/negative-cycles/core/finite/second/second.pdf}{the second addendum}}
+\newcommand{\mot}{\mathfrak m}
+\begin{document}
+\pdfbookmark[0]{Four particles and multiple zeta values}{top}
+\intro{For a fixed even number of rows we derive the cubic finite-size correction with a uniform fourth-order remainder. Its four-particle part has a nonzero motivic depth-three class at fourteen rows. We also give a depth bound at every order and show its sharpness when the row count may vary.}
+{\small\sffamily\color{dimc} A research note extending Yuta Shibahara's \refpaper\quad / \quad Derived and checked with AI}
+\hd{1\quad What changes at the third correction?}
+Let $h=2a\ge2$ be fixed and $N>2h$ odd. Two $h\times N$ sign tables $T,T'$ have row sums $-1$. Their column multisets agree on deleting any row, but differ in full. Give the complete graph negative row edges, positive column edges and cross signs from the table. For $J>0$ let
+\[
+ H/J=-\sum_{i<j}\sigma_{ij}Z_i Z_j-g\sum_i X_i^{\rm spin},\qquad
+ (E_1-E_0)/J=\gamma_N(T)g^N+O_N(g^{N+1}),
+\]
+with Pauli operators. First take $g\downarrow0$ for each graph. Then expand the coefficients in $\e=1/N$. Use $\Delta$ for subtraction in table order and bars for the arithmetic mean. Write $b_j$ for the number of negative unoriented simple $j$-cycles. Define
+\[
+ R_N=\frac{N^h\Delta\gamma_N}{A_N\Delta b_{3a}},\qquad
+ \R_N=\frac{N^h\Delta\gamma_N}{\bar\gamma_N\Delta b_{3a}},\qquad
+ A_N=\frac{N}{2^{N-1}(N-1)!}.
+\]
+\hd{A concrete family}
+Use each column of product $+1$ once in $T$ and each of product $-1$ once in $T'$. Append one common all-minus column, then common pairs of constant opposite columns. At four rows the cycle difference is $48$ and
+\[
+\begin{aligned}
+ \R_N &\simeq 4.329292934845+6.399659698010\,\e\\
+ &\quad +59.107470459705\,\e^2+251.861070469316\,\e^3 .
+\end{aligned}
+\]
+These numbers round the coefficients of an expansion with remainder $O_h(\e^4)$. At fourteen rows the same construction starts at $N=8193$. Its full cubic coefficient is $-24.471321572492\ldots$. In its weight-eleven motivic projection, modulo products and lower depth, the contribution is
+\[
+ \boxed{-\frac{12096}{25}\,\zeta^\mot(5,3,3).}
+\]
+Our summation indices decrease. This is a statement about a specified motivic lift. We do not assume that the period map to real numbers is injective.
+
+\pg{2\quad A theorem for the order and the depth}
+Write $P_j=\sum_l q_l^j$ for power sums of the charges defined below. For each $r\ge0$ set
+\[
+ \D_r=\operatorname{span}_{\mathbb Q[\pi^2]}
+ \{1,\zeta(s_1,\ldots,s_d):1\le d\le r,\ s_1\ge2,\ s_i\ge1\}.
+\]
+Thus $\D_0=\mathbb Q[\pi^2]$. The harmonic product gives $\D_i\D_j\subseteq\D_{i+j}$. Depth here counts nested indices after taking out powers of $\pi^2$.
+\begin{theorem}\label{order}
+For every fixed cutoff $R$, both ratios admit expansions through $\e^R$ with errors $O_{h,R}(\e^{R+1})$, uniform in the two tables. At order $r$, keeping bounded rational table statistics as parameters, the period coefficients belong to $\D_r$. A connected term of order $r$ needs at most $r+1$ particle labels.
+\end{theorem}
+\begin{theorem}\label{sharp}
+Use the lift specified on pages 8--9. For every fixed $r\ge2$ and every sufficiently large odd $b$, put $w=3(r-1)+b$ and $h=w+r$. In the constant-pair family the weight-$w$ component at order $r$ has nonzero motivic depth $r$ modulo products and lower depth. For $r=3$ the first even row count with a new depth-three generator is $14$. At order one the odd value $\zeta(3)$ already occurs for $h=4$.
+\end{theorem}
+The threshold for sufficiently large $b$ may depend on $r$. The finite check at $b=5$ through $r=10$ on page 12 is a stronger choice of row count in those cases only.
+\hd{Starting identities}
+Let $s\in\{\pm1\}^h$ be uniform subject to $\sum_i s_i=0$. Put $q_j=s\cdot T_{\cdot j}$, so $P_1=0$. Let $\delta=\Delta\sum_j\prod_i T_{ij}$, $c_h=(-1)^a 2h/(a-1)!$. From \refpaper, \S\S5, 9 and 16,
+\[
+ \Delta b_{3a}=\tfrac12(h-1)!(a-1)!\delta,\qquad
+ \gamma_N/A_N=\E_s\E\exp(-\e W),\qquad W=\sum_j q_jX_j .
+\]
+For a uniform permutation $\pi$ and independent mean-one exponentials $U_t$,
+\[
+ X_{\pi(i)}=\sum_{t=i}^{N-1}U_t/t-\sum_{t<i}U_t/(N-t).
+\]
+The only changed column character is the full product. Consequently $\Delta P_j=0$ for $j<h$, $|\Delta P_j|\le h^j|\delta|$, $\Delta P_h=(-1)^a h!\delta=c_h\Delta b_{3a}$ and $\Delta P_{h+2}/\Delta P_h=h(h+1)(h+2)/6$. In the last count exactly one row occurs three times.
+
+\pg{3\quad A coefficient formula with a controlled remainder}
+Mark $k$ distinct labels and let $M_N(z_1,\ldots,z_k)=\E\exp(\sum z_iX_i)$. Condition on their order, relabelling the arguments in decreasing position order. Put $Z=\sum z_i$, $A_i=\sum_{j\le i}z_j$ and solve
+\[
+ \alpha_i+\e\alpha_i(Z-\alpha_i)=A_i,\quad
+ \alpha_i=A_i+O(\e),\qquad d_i=\alpha_i-\alpha_{i-1}.
+\]
+The expansion in \prior, pp.~3--5, extends to every fixed $R$ as follows. Draw $k$ uniform order statistics $x_1<\cdots<x_k$, write $Y_i=\log((1-x_i)/x_i)$ and $T_{ij}=\exp(-\max(0,Y_j-Y_i))$. For each list $L$ of $l$ ordered pairs of particle labels let $a_i,b_i$ denote the outdegree and indegree, including loops. Use rising and falling factorials. The conditional transform through $R$ is
+\[
+\boxed{\begin{aligned}
+ &(1-\e^2 Z^2)\sum_{l=0}^{R}
+ \frac{(-\e)^l}{l!\prod_{j=1}^l(1+j\e)}
+ \sum_{L\in([k]^2)^l}
+ \left(\prod_i d_i^{\overline{a_i}}d_i^{\underline{b_i}}\right)\\[-2pt]
+ &\hspace{28mm}\times
+ \E_x\left[\exp\left(\sum_i d_iY_i\right)\prod_{(i,j)\in L}T_{ij}\right]
+ +O_{k,R}(\e^{R+1}).
+\end{aligned}}\tag{1}
+\]
+Average over label orders. The empty product is one. For equal arguments all orders agree.
+
+\smh{Justification.} Telescoping the independent spacings gives exactly $(1-\e^2 Z^2)B_{N-k}(f,g)$ with $f=\prod x_i^{-d_i}$ and $g=\prod(1-y_i)^{d_i}$. In $B_n$ take uniform Dirichlet gaps of $x$, count $n$ more uniforms in the gaps, then draw the gaps of $y$ from their Dirichlet posterior. For total prior mass $A$, let $E_l^n$ denote the edge derivative sums of \prior, p.~4, with $E_0^n=B_n$. One more observation and beta integration by parts give
+\[
+ E_l^m-E_l^{m-1}=\frac{E_{l+1}^{m-1}}{(m+A+2l)(m+A+2l-1)}.
+\]
+Tail summation gives coefficients $(-1)^l/(l!(n+A)^{\overline l})$ on $E_l^\infty$, with remainder at most $\sup_{m\ge n}|E_{R+1}^m|/((R+1)!(n+A)^{\overline{R+1}})$. Here $n+A=N+1$. The edge contractions at coincident evaluation give $\min(x_i,x_j)(1-\max(x_i,x_j))$. Divide by $x_i(1-x_j)$ from the derivatives to get $T_{ij}$. The two derivative signs cancel. The full endpoint estimate for arbitrary $R$ is in the accompanying \texttt{depth.md}, \S1.
+
+
+\hd{The first four connected contributions}
+Let $m_j=M_N(z,\ldots,z)$ on $j$ marks. To see the four-particle subtraction in the numerical script, define
+\[
+ A=m_2/m_1^2-1,\quad B=m_3/m_1^3-1-3A,\quad
+ D=m_4/m_1^4-1-6A-4B-3A^2 .
+\]
+These are the normalized joint cumulants on distinct labels. Their orders are at least $1,2,3$, respectively, by the connected count on page 4 applied to the subset cumulant. In the combination for $C_N$ on page 7, expansion gives
+\[
+ C_N=\log m_1-A/2+B/3-D/4-3A^2/4+2AB-5A^3/2+O(\e^4).
+\]
+The three pairings in $D$ remove products of two disjoint pairs.
+
+\pg{4\quad Why connected order r uses at most r plus one labels}
+Divide (1) by $\prod_i m(z_i)$ with $m(z)=\pi z/\sin(\pi z)$. Averaging over orders now uses independent labelled variables with densities
+\[
+ p_{z_i}(y)=\frac{e^{(1+z_i)y}}{m(z_i)(1+e^y)^2}.
+\]
+The leftover exponential uses $d_i-z_i$. At order $n$, a monomial in $d_i$ has degree $n+1$ in the arguments and contains $z_i$, since $z_i=0$ makes its two roots equal. Its coefficient depends only on the induced order on its support, by setting unused arguments to zero. Join the other labels to $i$ at a cost of at most $n$ edges. The same rule applies in the exponential. Each derivative contraction joins its labels at cost one. The prefactor $1-\e^2Z^2$ can be exponentiated via its logarithm, in which a term at order $2j$ uses at most $2j$ labels.
+
+\hd{A scalar factor that links contractions}
+For the logarithm of a marked transform one must also account for the common denominator in (1). Give the $l$ contractions separate names. Then
+\[
+ \log\prod_{j=1}^l(1+j\e)^{-1}
+ =\sum_{p\ge1}\frac{(-1)^p\e^p}p\sum_{j=1}^l j^p .
+\]
+The polynomial in $l$ at order $p$ has zero constant and degree $p+1$. In the binomial basis it is a sum of weights on subsets of at most $p+1$ contractions. Exponentiation inserts these subsets with factorial denominators. One such subset can merge at most $p+1$ components at cost $p$.
+
+To make the cancellation precise, treat named contractions, exponential insertions and the last subsets as occurrences in a labelled expansion with the usual inverse factorials. Join occurrences that share a particle or are linked by an inserted subset. On disjoint components all local factorials of degrees, induced orders and position integrals factor. The $1/l!$ cancels interlacings of the contraction names, and the same applies to other occurrence types. Equivalently attach a formal marker to each local type. On two disjoint groups of labels, after setting crossing types to zero, the series factors, so its logarithm contains no mixed monomial of those groups. Thus the logarithm retains only connected contributions. Starting with singletons, a total cost $r$ can join at most $r+1$ labels.
+
+For equal marks, summing over the labels consequently gives a polynomial in the number $k$ of marks of degree at most $r+1$ in $[\e^r]\log M_N$. This also holds with several families of equal marks, with total degree in the multiplicities at most $r+1$. The independent term $\sum_i\log m(z_i)$ is linear at order zero.
+
+\pg{5\quad Integrating the common translation}
+Consider a connected integral on $k$ labels, on one ordering chamber $Y_1>\cdots>Y_k$. Denote by $I(\mathbf p,\mathbf s)$ the integral in these coordinates of
+$\prod_i e^{s_iY_i}/(1+e^{Y_i})^{p_i}$. In (1) initially
+\[
+ p_i=2,\qquad s_i=1+d_i+\sigma_i .
+\]
+Each edge $i\to j$ with $i>j$ adds $+1$ to $\sigma_i$ and $-1$ to $\sigma_j$. The order-statistic expectation is $k!I$. Equivalently expand the analytic $d_i$ first and differentiate the integrals in their exponents. When shifting integer parts we use meromorphic continuations, with the following elementary recursions.
+
+\smh{Reduce denominators.} Write $K_p(s;y)=e^{sy}/(1+e^y)^p$. For $p\ge2$,
+\[
+ K_p(s)=\frac{(s-1)-\partial_y}{p-1}K_{p-1}(s-1).
+\]
+A derivative integrates to the upper neighbour minus the lower neighbour. At a contact add the two $s$'s and the two denominator powers. Infinite endpoints contribute zero in a convergence domain. Next use $K_1(s+1)+K_1(s)=e^{sy}$. An isolated exponential integrates to its contact difference divided by $s$. This removes integer shifts with rational factors and shorter integrals. For one variable use the beta integral directly. Each identity first holds on an open set of exponents where its terms converge, then by continuation. Such domains can be chosen separately for each identity. For example a pure exponential can have a small exponent of the sign required at the infinite endpoint. The individual meromorphic continuations also follow by splitting the chamber at zero and using exponential tail expansions on either end.
+
+\smh{Simple kernels.} With every $p_i=1$, let $S=\sum s_i$, $B_j=\sum_{i\le j}s_i$. For $s_i>0$ small, set $u_j=Y_j-Y_{j+1}$. Partial fractions in $e^{Y_k}$ and the beta integral give after translation integration
+\[
+ \frac{\pi}{\sin\pi S}\sum_{l=1}^k(-1)^{l-1}
+ \frac{\prod_{j<l}e^{-(j-B_j)u_j}\prod_{j\ge l}^{k-1}e^{-(S-B_j)u_j}}
+ {\prod_{i<l}(1-e^{-(Y_i-Y_l)})\prod_{i>l}(1-e^{-(Y_l-Y_i)})}.
+ \tag{2}
+\]
+Cut every gap off at $\delta>0$ before geometric expansion. On the left the rates are $n_j-B_j$ with $1\le n_1<\cdots<n_{l-1}$. On the right they are $n_j+S-B_j$ with $n_l\ge\cdots\ge n_{k-1}\ge0$. Thus at most $k-1$ nested indices occur across the two groups.
+
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\draw[dimc,->] (-.4,0)--(12.1,0) node[right] {$Y$};
+\foreach \p/\i in {0.4/4,3.1/3,7.3/2,11.3/1}{
+ \draw[ink,thin] (\p,-.10)--(\p,.84);
+ \fill[jade] (\p,0) circle (2.9pt);
+ \node[below=4pt] at (\p,0) {$Y_{\i}$};
+}
+\foreach \l/\r/\i in {.4/3.1/3,3.1/7.3/2,7.3/11.3/1}{
+ \draw[jade,<->,thick] (\l+.045,.63)--(\r-.045,.63) node[above,midway] {$u_{\i}$};
+}
+\draw[ink,->,thick] (.4,-.92)--(1.95,-.92);
+\node[anchor=west,ink,font=\small\sffamily] at (2.1,-.92) {One common translation is integrated out.};
+\end{tikzpicture}
+
+{\small Four particles leave three positive gaps. At the last pivot the three rates are indexed by $1\le n_1<n_2<n_3$. It is the order of these integers that gives a depth-three sum.}
+\end{center}
+\pg{6\quad Why no new constants enter through the cutoff}
+Each positive gap integral with rate $\lambda$ is $e^{-\delta\lambda}/\lambda$. For gap moments take derivatives. Separate zero modes on the right of (2) first. On positive indices expand the denominators at zero. Integer shifts have already been removed on page 5. A chain of weak inequalities is a sum of strict chains by merging ties. Each merged index appearing $d$ times has damping $e^{-d\delta n}$ and decay $O(n^{-d})$.
+
+The finite part is ordinary harmonic regularization with $\zeta^*(1)=0$. Indeed, after splitting off the $1/n$ leading term of each letter, only a singleton $e^{-\delta n}/n$ can diverge. Its sum is $-\log\delta+O(\delta)$. A word starting with decay $O(n^{-2})$ converges with damped error $O(\sqrt\delta)$ using $1-e^{-x}\le\sqrt x$ and an inner bound by a power of $1+\log n$. Multiply a singleton by a word with one fewer initial ones. The harmonic product inserts it in every slot and merges it with each existing letter. If there are $j$ leading ones, $j$ insertions produce the desired word. The remaining terms have fewer leading ones. A merger always decays at least quadratically. This proves the polynomial in $-\log\delta$ by induction, with vanishing errors times powers of the logarithm. Positive powers cancel since the unsplit integral converges. The argument is locally uniform in the small exponents after zero modes are separated. Derivatives or Laurent extraction are therefore legitimate.
+
+Alternatively, the proof in \texttt{depth.md}, \S\S3--5, retains the exponential test on the chamber throughout and removes shifts by telescoping. It avoids analytic continuation of individual shifted densities. Both computations count at most $k-1$ summation indices. The sine prefactor contributes Laurent coefficients in $\mathbb Q[\pi^2]$. For several formal marks choose positive integral multiples of a common variable and recover the fixed-degree polynomials by interpolation.
+
+\hd{From the logarithm to the two graph ratios}
+A term of order $r$ in the log transform belongs to $\D_r$ by pages 4--5. Exponentiation, products and series inversion with constant term one preserve this filtration. In the difference of a degree-$p$ monomial with $l$ power sums one changed factor needs at least $h$ slots, and each other factor at least two. After division by $\Delta b_{3a}$ and rescaling by $N^h$ its cost is at least $p-h-l+1\ge(p-h)/2$. Use $P_j/N$ and $\Delta P_j/\Delta b_{3a}$ as bounded data.
+
+For the absolute Taylor tail put $D=2(h+R+1)$ and truncate after $D-1$. Bounded fixed-degree coefficients and $P_1=0$ give $\E W^{2D}=O_{h,R}(N^D)$. The spacings give $\E e^{2|W|/N}\le (1-4h/N)^{1-N}$ for $N>4h$. Cauchy--Schwarz gives the required $O_{h,R}(N^{-R-1})$ after rescaling. This proves Theorem~\ref{order}.
+
+
+\pg{7\quad The full cubic correction for arbitrary tables}
+Write $L_{k,l}=\log M_N(z,\ldots,z,w,\ldots,w)$ with $k,l$ copies. At fixed Taylor degree define $C_N(z)=[k]L_{k,0}$, the coefficient linear in the number of marks. It selects the term with one power sum since $P_j$ specializes to $kz^j$. Write
+\[
+ [z^h]C_N=u_a+\beta_a\e+\theta_a\e^2+\phi_a\e^3+O_h(\e^4),
+ \qquad u_a=\zeta(h)/a .
+\]
+By the degree bound on page 4, interpolation gives the exact finite formulas
+\[
+\begin{aligned}
+ (u_a,\beta_a,\theta_a,\phi_a)
+ &=\left([\e^jz^h]\sum_{k=1}^4\frac{(-1)^{k-1}}{k}
+ \binom4k L_{k,0}\right)_{j=0}^3,\\
+ K_h\e+\ell_h\e^2
+ &=[z^hw^2]\big(3L_{1,1}-(L_{2,1}+L_{1,2})/2\big)\pmod{\e^3}.
+\end{aligned}\tag{3}
+\]
+Use (1) through the indicated order. The second line extracts $[kl]$, twice the coefficient of $P_2^2$ for $h=2$. From \prior,
+$K_h=4(\zeta(h)+a\zeta(h+1)-(a+1)\zeta(h+2))$.
+Put $\rho=h(h+1)(h+2)/6$, $v=P_2/N$, $d=\Delta v$, $Z_2=\zeta(2)$,
+\[
+ (\mu,\eta,\xi,\omega)=\E_s\big(\bar v,\bbar{v^2},\bbar{v^3},\bbar{P_4}/N\big),
+ \qquad V=\eta-d^2/4-\mu^2.
+\]
+Then $d$ is independent of $s$ and vanishes for $h>2$. The answer is
+\[
+\boxed{\begin{aligned}
+ \R_N/c_h&=u_a+\beta_a\e+H\e^2+J_3\e^3+O_h(\e^4),\\
+ H&=\theta_a+\rho u_{a+1}+K_h\mu-u_aZ_2^2 d^2/12,\\
+ J_3&=\phi_a+\rho\beta_{a+1}+\ell_h\mu+Z_2K_h V-\beta_a Z_2^2d^2/4.
+\end{aligned}}\tag{4}
+\]
+To recover $R_N$ multiply by
+\[
+\begin{aligned}
+ \frac{\bar\gamma_N}{A_N}
+ &=1+Z_2\mu\e+(\beta_1\mu+Z_2^2\eta/2)\e^2\\
+ &\quad+\left(\theta_1\mu+u_2\omega+(Z_2\beta_1+K_2/2)\eta+
+ Z_2^3\xi/6\right)\e^3+O_h(\e^4).
+\end{aligned}
+\]
+\smh{Proof.} At fixed $s$ put $F_s=\E e^{-\e W}$. An $l$-factor term of the logarithm starts at order $l-1$ by page 4. Adding the degree cost of page 6 leaves only $P_h,P_{h+2},P_hP_2$ through order three in $\Delta\log F_s/(\e^h\Delta P_h)$. Odd total degrees vanish by reflection. Thus (3) gives (4) locally with $\bar v$ for $\mu$, omitting $V$ and $d^2$. The next page completes the passage to the ratio.
+
+\pg{8\quad Averaging and isolating the highest depth}
+Since $\Delta F_s/\bar F_s=2\tanh(\Delta\log F_s/2)$, subtract the cube of $\Delta\log F_s$ divided by twelve. After scaling, this affects the answer only for $h=2$, when $\e^h\Delta P_h=\e d$ and $u_1=Z_2$. Expanding the cube gives precisely the two $d^2$ terms of (4). Average this local ratio with weights $\bar F_s/\E_s\bar F_s$. The weights are $1+\e Z_2(\bar v-\mu)+O_h(\e^2)$. The only nonconstant term they affect is $K_h\bar v\e^2$, giving $Z_2K_h\operatorname{Var}_s(\bar v)\e^3$ as claimed. Exponentiating the individual logarithms through degree three in $\e$ gives the stated mean. The tail estimate on page 6 applies before these bounded operations.
+
+For the family of page 1, $\mu=h2^{h-1}\e$ by the full-cube average, $V=0$ and $d=O_h(\e)$. Collecting all terms of the same order gives the constant cubic coefficient
+\[
+ [\e^3]\R_N=c_h\left(\phi_a+\rho\beta_{a+1}+h2^{h-1}K_h\right).
+ \tag{5}
+\]
+Taking just the limit of $J_3$ would miss the last term.
+
+\hd{Specifying the motivic lift}
+For the single power sum interpolate $[\e^r]\log M_N$ at $0,\ldots,r+1$ equal marks. Use the chamber integral (1) at the target order and express all lower orders by their own connected expansions. Use (2) and harmonic regularization as on page 6. Equivalently, convert to shuffle regularization first by Ihara--Kaneko--Zagier, Theorem~1, and replace the resulting convergent values by motivic ones, $\pi^2$ by $6\zeta^\mot(2)$. We use the latter prescription. At top depth the conversion only adds products or terms of smaller depth, since its correcting series starts in degree two. No conjecture on real periods is needed for this choice.
+
+At weight $w$ take the quotient by products of positive weights and depth below $r$ ($r\ge2$). Only the single power sum of degree $h$ can survive from the graph, by the degree cost on page 6. The interpolation weight at $k=r+1$ is $(-1)^r/k$. All smaller chambers have fewer than $r$ gaps. Dividing the target moment by its independent term changes nothing here, since the reciprocal has constant one and all higher terms contain $\pi^2$.
+
+In the $k$-particle term retain no contacts on page 5. A derivative reduction then supplies $d_i+\sigma_i$ at each label. Removing an integer shift contributes $(-1)^{\sigma_i}$ and the signs multiply to one. In (2) retain only the two end pivots. Interior pivots give products or fewer indices. Ties and zero indices likewise lower depth. This leaves a strict chain of $r$ positive indices.
+
+
+
+\hd{A check at two rows}
+The spacing law gives $[z^2]M_N(z)=\sum_{j<N}1/j^2$ by averaging the rank of a single mark (see \refpaper, \S17). Since $\sum X_i=0$, the coefficient of $P_2$ is $N/(N-1)$ times this, by exchangeability. Euler--Maclaurin summation now gives
+\[
+ [z^2]C_N=Z_2+(Z_2-1)\e+(Z_2-3/2)\e^2+(Z_2-5/3)\e^3+O(\e^4).
+\]
+This tests all four orders without higher-depth constants.
+
+\pg{9\quad A rational test for the primitive component}
+Use Brown's infinitesimal coaction [1, \S4]. In each odd weight $m\ge3$ choose a functional on the left indecomposables taking value one on the single zeta. Denote the resulting derivation by $\partial_m$. Let $D_{\mathbf m}$ apply cuts in written order. For a repeated odd $t$ (usually $3$) and an odd $b\ge3$ use the Lie combination
+\[
+ \lh_{r,b}=\sum_{j=0}^{r-1}(-1)^j\binom{r-1}j
+ D_{(t^{r-1-j},\,b,\,t^j)},\qquad w=(r-1)t+b ,
+\]
+where exponents denote repetition. It is a derivation of weight $-w$ and kills products of positive weights at weight $w$. Each cut drops depth by at least one. To reach a scalar from depth $r$ all cuts must remove exactly one letter 1. Hence the answer is independent of the other choices in the functionals.
+
+For decreasing indices $\mathbf p$, frame the word $10^{p_r-1}\cdots10^{p_1-1}$ by $0,1$. For a cut of $m$ consecutive letters with one 1 and $a$ preceding zeros within the cut, multiply by
+\[
+ (\text{right neighbour}-\text{left neighbour})\,(-1)^a\binom{m-1}a.
+\]
+This is the depth-one shuffle identity moving the initial zeros past the 1, with reversal for opposite endpoints. Delete the cut and iterate. For the polynomial $P_{\mathbf m}(\mathbf y)$ sum these answers over positive $\mathbf p$ of weight $\sum m_i$ and length $s=\#\mathbf m$, with monomials $\prod_{j=1}^s y_j^{p_{s+1-j}-1}$. Put $y_0=0$, $P_\varnothing=1$. Then
+\[
+ P_{(m,\mathbf n)}(\mathbf y)=\sum_{i=1}^s
+ \Big((y_i-y_{i-1})^{m-1}-{\bf1}_{i<s}(y_{i+1}-y_i)^{m-1}\Big)
+ P_{\mathbf n}(\mathbf y_{\widehat i}).
+ \tag{6}
+\]
+Indeed the positive endpoint term distributes $m-1$ zeros between the preceding and deleted blocks. The negative term starts immediately after a retained 1, distributing zeros between that block and the following one. The binomial theorem gives the two differences, with no preceding block at the first site.
+
+\hd{A grid of arguments}
+With $k=r+1$ equal marks, set $x=\e z$ and $\alpha_i=z\,A_i(x)$, reusing $A_i$ only hereafter for the rescaled root. Thus
+\[
+ A_i+xA_i(k-A_i)=i,\qquad A_i(0)=i,\quad
+ k-A_{k-i}(x)=A_i(-x).
+\]
+Let $F(x)=P_{\lh_{r,b}}(A_1(x),\ldots,A_r(x))$ by linearity. In (2) the pivot $k$ gives $(-1)^rF(x)$ while pivot 1 gives $F(-x)$, since $w-r$ is even. Both supply the same $z^{w-r}$ from the geometric expansions of the denominators.
+
+\pg{10\quad The first depth-three term}
+Write the remaining scalar from the $k$-label integral as
+\[
+ B_r=(1-\e^2 k^2z^2)\sum_{l=0}^r
+ \frac{(-\e)^l}{l!\prod_{j=1}^l(1+j\e)}
+ \sum_{L\in([k]^2)^l}
+ \prod_i d_i^{\overline{a_i}}d_i^{\underline{b_i}}(d_i+\sigma_i).
+\]
+It equals $z^k$ at $\e=0$ and is divisible by $z^k$ throughout. For $\sigma_i\ne0$ at least one factorial contains $d_i$. Combining the weight $(-1)^r/k$, the chamber factor $k!$ and the pole $1/(kz)$ in (2) gives the cut on the weight-$w$ part of $[\e^r z^h]C_N$ in the form
+\[
+ \boxed{\frac{(-1)^r r!}{r+1}\,[\e^rz^h]\,
+ z^{w-r-1} B_r\left(F(-x)+(-1)^rF(x)\right).}
+ \tag{7}
+\]
+The graph ratios add the factor $c_h$. In either ratio all other terms have smaller depth or are products, by the cost on page 6.
+
+\smh{Four particles.} For $r=3$, $t=3$, $b=5$, equation (6) gives
+\[
+\begin{aligned}
+ (A_1,A_2,A_3)&=(1,2,3)+(-3,-4,-3)x+(6,0,-6)x^2\\
+ &\hspace{24mm}+(-3,16,-3)x^3+O(x^4),\\
+ F(x)&=1728x^2-20736x^3+O(x^4).
+\end{aligned}
+\]
+Thus the end pivots leave $41472x^3$ through order three. Only $B_3(0,z)=z^4$ is needed. The first nonzero result is $-62208$ at $h=14$. On $\zeta^\mot(5,3,3)$ the cut is $-5$, by (6). Brown [2, (7.10)] gives generation in depth three by triple brackets of odd generators. At weight 11 the only possible multiset is $(3,3,5)$ and its bracket span has dimension at most one. Our nonzero evaluation gives equality. Hence in weight 11 modulo products and lower depth,
+\[
+ \phi_7^\mot\equiv\frac{62208}{5}\zeta^\mot(5,3,3),\qquad
+ c_{14}\phi_7^\mot\equiv-\frac{12096}{25}\zeta^\mot(5,3,3).
+\]
+Lower weights and even weights give no such class since three identical generators bracket to zero. For higher odd weights (7) requires $h\ge w+1$ by oddness. At $w=13$ both choices $(t,b)=(3,7),(5,3)$ have $[x]F=0$ by (6), excluding them at $h=14$ too. This proves minimality. The real numerical value of the entire correction includes many other terms.
+
+
+\hd{One cut calculation}
+For $(5,3,3)$ start from $100\,100\,10000$. With the two frame letters implicit, the length-three cut at the first 1 has neighbours $0,1$ and contributes $+1$ times the shorter word. A cut through three zeros contributes zero. Iterating all admissible cuts yields
+\[
+\begin{array}{c|rrr|r}
+ \mathbf p&D_{(3,3,5)}&D_{(3,5,3)}&D_{(5,3,3)}&\lh_{3,5}\\\hline
+ (5,3,3)&0&0&-5&-5\\
+ (3,5,3)&0&-5&0&10\\
+ (3,3,5)&1&6&6&-5
+\end{array}
+\]
+All $45$ compositions of weight eleven are listed in \texttt{independent.txt}, with the cut value and chamber coefficient for each.
+
+\pg{11\quad Sharpness for every fixed order}
+Fix $r\ge2$, take $t=3$ and let $b$ grow through odd integers. Put $h=w+r$. In the recurrence (6) the only interval of initial length $r$ is $[0,A_r]$ after all interior points have gone. The power $b-1$ can act there only in the last cut, with coefficient one in the bracket. Its contribution to $F$ is $A_r^{b-1}G_r(A)$, where $G_r$ sums over orders of deleting the interior points, multiplying at each deletion the left gap squared minus the right gap squared. All other terms through degree $r$ are $O_r((1+b)^r(r-1)^{b-1})$ coefficientwise by the binomial theorem.
+
+\smh{The deletion sum.} On the grid $Y_j-\lambda Y_j^2=j$, $Y_j(0)=j$, we claim
+\[
+ G_n(Y)=g_n\lambda^{n-1}(1+4n(n-1)\lambda+O_n(\lambda^2)),\quad g_1=1.
+\]
+Put $D_i=1-2\lambda Y_i$. The interval based at $i$ has
+$Y_{i+l}-Y_i=Y_l(\lambda/D_i^2)/D_i$. Reversal gives
+$Y_n-Y_{n-l}=Y_l(-\lambda/D_n^2)/D_n$.
+Thus $G_n(Y(-\lambda/D_n^2))D_n^{-2(n-1)}=(-1)^{n-1}G_n(Y(\lambda))$. Once the leading term is known, comparing the next coefficient gives the claimed multiplier.
+
+Group the orders by their last deleted point $i$, put $j=n-i$, and interleave the two smaller orders in $\binom{n-2}{i-1}$ ways. The product of the two smaller sums starts with $g_i g_j\lambda^{n-2}$ and has first relative coefficient
+$4i(i-1)+4j(j-1)+8i(j-1)$ by the interval identity. Multiply by
+\[
+ Y_i^2-(Y_n-Y_i)^2=i^2-j^2+(2i^3-2j^3-4ij^2)\lambda+O(\lambda^2).
+\]
+The constant cancels under $i\leftrightarrow j$. Averaging the next coefficients gives
+\[
+ g_n=-2n\sum_{i+j=n,\ i,j\ge1}\binom{n-2}{i-1}g_i g_j
+ \big(ij+2(i-j)^2\big).
+\]
+Inductively $(-1)^{n-1}g_n>0$. Finally $A_j=Y_j(x/(1+kx)^2)/(1+kx)$, so $G_r(A)=g_rx^{r-1}(1-4(r-1)x+O_r(x^2))$. Since $A_r=r(1-x+O_r(x^2))$, the parity sum kills $x^{r-1}$ and the longest interval contributes only at $x^r$ through this order. Thus (7) is
+\[
+ -\frac{2r!}{r+1}g_r r^{b-1}(b-1+4(r-1))
+ +O_r((1+b)^r(r-1)^{b-1}).
+\]
+It is nonzero for all sufficiently large odd $b$. This proves Theorem~\ref{sharp}, using also $\beta_2= \pi^4/15-\pi^2/3-2\zeta(3)$ from the first correction.
+
+
+
+\hd{Smallest example of the interval recurrence}
+At $n=2$ the only deletion has weight $Y_1^2-(Y_2-Y_1)^2=-4\lambda+O(\lambda^2)$.
+At $n=3$ the two possible last points have $(i,j)=(1,2),(2,1)$. Each contributes $-6\cdot(-4)\cdot(2+2)=96$ to the leading coefficient after symmetrization. This gives $g_3=192$. The sign argument in the recurrence concerns this longest interval. Shorter intervals still enter the finite-$b$ result in (7).
+
+\pg{12\quad Numerical and exact checks}
+For $h=2,4,\ldots,14$ evaluate (1) by recursion on the ordered integrals, then use (3). Separately, sum the finite marked ranks with the recurrence of the first addendum. At $N=2^j+1$, $6\le j\le13$, form
+\[
+ T_h(N)=N^3\left([z^h]C_N-u_a-\beta_a/N-\theta_a/N^2\right).
+\]
+Interpolate these eight values as a polynomial in $1/N$ and evaluate at zero. The first three coefficients subtracted here are those of the chamber calculation. The last column is the absolute difference of the extrapolation and $\phi_a$.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$h$ & $T_h(8193)$ & $\phi_a$ from chambers & difference\\
+\midrule
+2  &$-0.0217352522$ &$-0.021732599818440$ &$7.21\cdot10^{-25}$\\
+4  &$ 0.2026649316$ &$ 0.202673292821911$ &$7.83\cdot10^{-25}$\\
+6  &$ 0.5925352041$ &$ 0.592579811783622$ &$5.65\cdot10^{-23}$\\
+8  &$ 0.8507735702$ &$ 0.850994817730844$ &$3.80\cdot10^{-22}$\\
+10 &$ 0.8267457067$ &$ 0.827372367207436$ &$3.54\cdot10^{-22}$\\
+12 &$ 0.5748686389$ &$ 0.576112573169416$ &$2.72\cdot10^{-20}$\\
+14 &$ 0.2341312231$ &$ 0.236113214686719$ &$1.79\cdot10^{-19}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smh{Graph checks.} The script \texttt{graph.py} also uses a separate flip-path recursion for seven families at $h=2,4,6$. It subtracts (4) at the actual $N$ through order two and divides by $c_h\e^3$. For the two ratios the largest absolute difference after six-point extrapolation is below $1.30\cdot10^{-6}$. For the varying spin variance test, common pairs of $\pm(1,1,-1,-1)$ give $V=(512/9)(1-9/N)^2$. At $h=14$ we checked the universal coefficient and evaluated (5). We did not sum all paths of the fourteen-row graphs. Extrapolation errors here are empirical. There are no laboratory data.
+
+\smh{Exact checks.} \texttt{projection.py} sums binary-word cuts and \texttt{independent.py} expands the differentiated chamber polynomial. Both give $-62208$. For the stronger specialization $b=5$, $h=4r+2$, \texttt{higher.py} verifies nonvanishing for $2\le r\le10$ by integer recurrence. The proof for unbounded $r$ allows larger $b$.
+
+\hd{References and reproducibility}
+{\small
+[1] F. Brown, \href{https://arxiv.org/abs/1102.1310}{On the decomposition of motivic multiple zeta values}, \S4.\\
+{}[2] F. Brown, \href{https://arxiv.org/abs/1301.3053}{Depth-graded motivic multiple zeta values}, \S7, especially (7.10).\\
+{}[3] K. Ihara, M. Kaneko and D. Zagier, \href{https://doi.org/10.1112/S0010437X0500182X}{Derivation and double shuffle relations for multiple zeta values}, Compos. Math. 142 (2006), 307--338, Theorem 1.\par
+The repository includes the first two corrections, \texttt{depth.md}, scripts, output tables and instructions in \texttt{README.md}. Results are conditional on the starting identities of \refpaper.}
+\end{document}

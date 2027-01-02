@@ -1,0 +1,11 @@
+R 1 at d+2m mod 32: 16
+R 2 at d+2m mod 32: 20
+R 3 at d+2m mod 32: 16
+R 4 at d+2m mod 32: 0
+R 5 at d+2m mod 32: 0
+T equation, terminal coefficients and five products verified.
+N = 4 final residues [4, 4, 4, 4]
+N = 5 final residues [4, 4, 4, 4]
+N = 6 final residues [4, 4, 4, 4]
+N = 7 final residues [4, 4, 4, 4]
+The 16 indices with t=3 all have normalized valuation 2.

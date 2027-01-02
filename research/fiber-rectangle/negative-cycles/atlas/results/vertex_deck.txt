@@ -1,0 +1,12 @@
+n 11 stored pairs 74
+first 6 weighted pairs 74 example row 81
+n 12 stored pairs 158
+first 6 weighted pairs 205 example row 143
+first 7 weighted pairs 29 example row 361
+first 8 weighted pairs 42 example row 998
+first 9 weighted pairs 3 example row 15474
+n 13 stored pairs 13846
+first 6 weighted pairs 24172 example row 43
+first 7 weighted pairs 2296 example row 243
+first 8 weighted pairs 56 example row 2280
+PASS

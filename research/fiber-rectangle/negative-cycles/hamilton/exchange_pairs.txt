@@ -1,0 +1,27 @@
+n 4 tables 330 NCV 10 split vectors 0
+n 5 tables 792 NCV 17 split vectors 0
+n 6 tables 1716 NCV 35 split vectors 0
+n 7 tables 3432 NCV 54 split vectors 0
+n 8 tables 6435 NCV 93 split vectors 1
+  (88, 672, 2512) pair counts [340, 356]
+K4,8 (2, 1, 1, 0, 2, 1, 1, 0) NCV (88, 672, 2512) pairs 340 det R 0 det Gram 2048 abs Gram (0, 0, 0, 0, 4, 4)
+++++++++
++++----+
+++-+--+-
+++----++
+purity, first, second 5/16 22/7 -214/147
+K4,8 (2, 2, 0, 0, 1, 1, 1, 1) NCV (88, 672, 2512) pairs 356 det R 256 det Gram 2304 abs Gram (0, 0, 0, 0, 4, 4)
+++++++++
+++++--++
+++---+-+
+++---++-
+purity, first, second 5/16 22/7 -1126/735
+independent path and swap checks through K6,6 OK
+box n 64 A 112 triples 1 distinct pair counts 1
+box n 100 A 648 triples 4 distinct pair counts 4
+box n 256 A 2368 triples 6 distinct pair counts 6
+box n 516 A 10792 triples 28 distinct pair counts 27
+box n 1024 A 36928 triples 40 distinct pair counts 38
+box n 2048 A 154432 triples 90 distinct pair counts 86
+K4,40 indistinguishable by class sums ((2256, 118976, 3288960), 380688, 0, (0, 0, 0, 0, 0, 24)) ((2256, 118976, 3288960), 380688, 0, (0, 0, 0, 8, 16, 16))
+local densities, scaling and invisible family OK

@@ -1,0 +1,9 @@
+base primes 450 simple branches 445
+second discrepancy tests 256 at 205 primes; failures [(13, 5), (509, 56)]
+parity 0 additional primes 105 total 555 digits in product 1946
+parity 1 additional primes 98 total 548 digits in product 1933
+common degree 17 K 30 no root mod 11 Taylor tests 2104
+parity 0 nonzero through 10^745 with margin > 10^59
+parity 1 nonzero through 10^740 with margin > 10^61
+exceptional degree 20 K 20 no root mod 3 Taylor tests 1401
+parity 1 nonzero through 10^819 with margin > 10^4

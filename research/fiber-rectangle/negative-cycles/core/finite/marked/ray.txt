@@ -1,0 +1,21 @@
+reduced forms: [(1, 0, 41), (2, 2, 21), (3, -2, 14), (3, 2, 14), (5, -4, 9), (5, 4, 9), (6, -2, 7), (6, 2, 7)]
+I^8, J^8, I*K, I^3*bar(J) factorizations verified
+form 7 even b j 28 pair [7, 9] odd b j 32 pair [1, 15]
+form 3 even b j 0 pair [3, 13] odd b j 3 pair [5, 11]
+imaginary valuations at powers 2^t for t=1..64: t+3
+conductor 2 ring class number 16 order of I 16
+conductor 4 ring class number 32 order of I 16
+conductor 8 ring class number 64 order of I 16
+conductor 16 ring class number 128 order of I 16
+conductor 32 ring class number 256 order of I 32
+conductor 64 ring class number 512 order of I 64
+conductor 128 ring class number 1024 order of I 128
+conductor 256 ring class number 2048 order of I 256
+conductor 512 ring class number 4096 order of I 512
+ratio modulus 8 units in image 2
+ratio modulus 5 units in image 4
+ratio modulus 41 units in image 20
+ratio modulus 1681 units in image 820
+modulus 1640 allowed prime residues 160
+modulus 67240 allowed prime residues 6560
+modulus 2756840 allowed prime residues 268960

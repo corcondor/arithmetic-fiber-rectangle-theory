@@ -1,0 +1,236 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=186mm,paperheight=254mm,top=21mm,bottom=20mm,left=17mm,right=17mm,headheight=16pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,colorlinks=true]{hyperref}
+% Use local Japanese OTFs from https://github.com/notofonts/noto-cjk
+% when supplied alongside this file, or the installed families.
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{
+  \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf]
+  \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf]
+}{
+  \setmainfont{Noto Serif CJK JP}
+  \setsansfont{Noto Sans CJK JP}
+}
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 0.9pt
+\definecolor{ink}{HTML}{152D43}
+\definecolor{teal}{HTML}{006F72}
+\definecolor{rust}{HTML}{B24720}
+\definecolor{dim}{HTML}{445F73}
+\definecolor{pale}{HTML}{EBF5F4}
+\definecolor{grid}{HTML}{C5D4DC}
+\hypersetup{pdftitle={なぜ反復括弧の係数は1728になるのか},urlcolor=teal,linkcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\linespread{1.18}
+\renewcommand{\arraystretch}{1.18}\raggedbottom
+\newcommand\partnamex{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{teal}{算術繊維長方形理論}\quad 第III部}
+\fancyhead[R]{\small\sffamily\textcolor{dim}{\partnamex}}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}図解ゼミ\quad / \quad 反復括弧と虚数乗法}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\pg}[2]{\clearpage\renewcommand\partnamex{#1}\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{ink}\fontsize{17}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}\large #1\par}\nopagebreak}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{\sffamily #1}}\endgroup\par}
+\newcounter{figx}
+\newcommand{\capx}[1]{\par\refstepcounter{figx}\begingroup\small\sffamily\textcolor{teal}{\bfseries 図\thefigx}\quad\textcolor{dim}{#1}\par\endgroup}
+\newenvironment{drawx}{\par\smallskip\begingroup\centering\begin{tikzpicture}[>=Stealth,font=\small]}{\end{tikzpicture}\par\endgroup}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/tenth/#1}{#2}}
+\begin{document}\color{ink}
+\thispagestyle{empty}
+{\small\sffamily\bfseries\color{teal}算術繊維長方形理論　／　第III部　証明ゼミ\hfill 2026.12.31}
+\par\vspace{3mm}
+{\fontsize{20}{26}\selectfont\bfseries なぜ反復括弧の係数は 1728 になるのか\par}
+{\sffamily\large 三点の楕円曲線と四点の差分を結ぶ恒等式}
+\par\vspace{2mm}
+{\small 柴原勇太（corcondor）原案・着想　／　柴原勇太と AI の共同研究　／　未査読}\par
+{\footnotesize 柴原勇太が $L_3=1728$ から $j$ 不変量と虚数乗法との関係を調べることを提案した。\par}
+\par\vspace{4mm}
+\key{元の反復括弧 $G_3=\operatorname{ad}_{\sigma_3}^2\sigma_5$ と二次格子に対して、次が成り立つ。%
+\[
+ \boxed{\displaystyle L_3=\frac16 J_L''(0)=\frac16 J_R''(0)=J_L(0)=j(i)=1728}
+\]
+$J_L,J_R$ は格子内の三点で決まる楕円曲線の $j$ 不変量。微分は元の格子変数 $x$ について取る。}
+\sub{四点から二つの三点を取り出す}
+四点 $A_0,A_1,A_2,A_3$ を $A_k+xA_k(4-A_k)=k,\ A_k(0)=k$ で定める。左の三点と右の三点のどちらも、反復括弧の計算で実際に使う。
+\begin{drawx}
+\draw[grid,very thick] (.45,1.7)--(12.8,1.7);
+\draw[teal,very thick] (1,2.1)--(1,2.45)--(8,2.45)--(8,2.1);
+\draw[rust,very thick] (4.5,1.3)--(4.5,.95)--(11.5,.95)--(11.5,1.3);
+\node[teal] at (4.5,2.94){左の三点に $\infty$ を加える};
+\node[rust] at (8,.45){右の三点に $\infty$ を加える};
+\foreach \i in {0,1,2,3}{
+\fill[ink](1+3.5*\i,1.7)circle(3.2pt);
+\node[fill=white,inner sep=1pt] at(1.52+3.5*\i,1.7){$A_{\i}$};}
+\end{drawx}
+\capx{図は $x=0$。どちらの三点も等間隔で、中心を原点に移すと根は $-1,0,1$ となる。}
+左の曲線は $Y^2=(X-A_0)(X-A_1)(X-A_2)$ である。右も同様。$X$ は曲線上の座標、$x$ は三点を動かす変数である。
+\sub{証明の二つの条件}
+正方格子の虚数乗法によって $J(0)$ が決まる。逆関数が二次式であることにより、反復括弧の係数が $J''(0)/6$ と一致する。さらに元の座標の規格化で $J''(0)/6=J(0)$ が従う。
+\par\small\sffamily\src{bridge.md}{全証明}\quad\src{README.md}{研究記録と検算手順}\quad\src{marks.md}{楕円曲線と補助力学系}
+\par\small\rmfamily 前稿の四点を一度に分岐点とした曲線は $j=35152/9$ を持つ。本稿で三点と無限遠点を使う理由を次頁で示す。\normalsize
+
+\pg{01　深さ 2}{三点の削除が虚数乗法を検出する}
+\sub{第一歩　辺の重みだけで計算する}
+順に並べた三点を $0,a,a+b$ とする。$a,b>0$ とし、辺の重みを長さの二乗 $U=a^2,\ V=b^2,\ T=(a+b)^2$ とする。深さ1の初期値は辺の重みの二乗。点を一つ除くときは、その点の左と右の重みの差を掛ける。
+\begin{drawx}
+\draw[teal,thick] (1,0)--(5.2,2.25)--(11,0);
+\draw[rust,thick] (11,0)--(1,0);
+\foreach \p in {(1,0),(5.2,2.25),(11,0)} \fill[ink]\p circle(3pt);
+\node[below] at (1,0){$0$};\node[above] at (5.2,2.25){$a$};
+\node[below] at (11,0){$a+b$};
+\node[teal,above left] at (3.1,1.12){$U$};
+\node[teal,above right] at (8.1,1.12){$V$};
+\node[rust,below] at (6,0){$T$};
+\end{drawx}
+\capx{三角形は巡回順を示す。実際の長さは数直線上で測る。}
+三通りの和は次のように因数分解できる。
+\[
+ \begin{aligned}
+ \phi(a,b)&=(T-U)V^2+(U-V)T^2+(V-T)U^2\\
+ &=ab(a+b)(a-b)(2a+b)(a+2b).
+ \end{aligned}
+\]
+\sub{第二歩　三点を根とする三次式に移す}
+$M=ab(a+b),\ D=a^2+ab+b^2$ とする。三点の平均を引くと、三次式は
+\[
+ X^3-\frac{D}{3}X+\frac{(a-b)(2a+b)(a+2b)}{27}.
+\]
+定数項は $\phi/(27M)$ である。楕円曲線の標準公式から $c_4=16D,\ c_6=-32\phi/M,\ \Delta=16M^2$。従って
+\[
+ \boxed{J-1728=\frac{c_6^2}{\Delta}=
+ \left(\frac{8\phi}{M^2}\right)^2.}
+\]
+等間隔では $\phi=0$。その曲線は複素数上で $Y^2=X^3-X$ と同型で、$(X,Y)\mapsto(-X,iY)$ が位数4の自己同型を与える。
+\par\small\sffamily\href{https://johncremona.github.io/book/fulltext/chapter3.pdf}{Cremona, Chapter 3　不変量の規約}\quad\src{marks.md}{三点の計算}
+\normalsize\rmfamily
+
+\pg{02　深さ 3}{四点の削除と、逆関数の三次項}
+\sub{一度、二次格子という条件を外す}
+$f(z)=z+\alpha z^2+\beta z^3+O(z^4)$ と置き、四点を $v_i=f(ih)/h$ とする。中央の間隔 $B=v_2-v_1$ で三つの間隔を割り、$a,1,c$ と書く。
+\[
+ a=1+e-w,\qquad c=1+e+w,\qquad
+ e=3\beta h^2+O(h^3),\quad w=2\alpha h+O(h^2).
+\]
+四点のうち一つを消して、残る三点に前頁の $\phi$ を用いる。$T=a+1+c$ とし、深さ3の削除多項式を $\Phi_3$ と書く。元の大きさに戻すには $B^8$ を掛ける。
+\[
+ \begin{aligned}
+ B^{-8}\Phi_3
+ &= (T^2-a^2)\phi(1,c)+(a^2-1)\phi(a+1,c)\\
+ &\quad +(1-c^2)\phi(a,1+c)+(c^2-T^2)\phi(a,1)\\
+ &=192e+144w^2+O(e^2,ew^2,w^4).
+ \end{aligned}
+\]
+左右反転で $w$ の符号が変わるため奇数次は消える。$e=0$ で外側二点の削除は $-792w^2$、内側二点は $936w^2$ を与える。$B=1+O(h)$ から
+\[
+ [h^2]\Phi_3=576(\alpha^2+\beta).
+\]
+\sub{同じ四点の中で二つの曲線を動かす}
+三点の間隔を左から $\ell,r$ とし $d=(r-\ell)/(r+\ell)$。どちらの三点でも $d=\alpha h+O(h^2)$ である。前頁の不変量を $d$ で書くと
+\[
+ J(d)=64\frac{(3+d^2)^3}{(1-d^2)^2}
+ =J(0)\big(1+3d^2+O(d^4)\big).
+\]
+$[h^2]J/3$ を引き、$f^{-1}(z)=z-\alpha z^2+(2\alpha^2-\beta)z^3+\cdots$ を使う。
+\key{差を与える恒等式は
+\[
+ \boxed{[h^2]\Phi_3-\tfrac13[h^2]J=-576[z^3]f^{-1}(z).}
+\]
+逆関数の三次項が消えることが、一致の必要十分条件である。}
+\par\small\sffamily\src{bridge.md}{係数の導出と逆定理}\quad\src{bridge.py}{有理数による独立検算}
+\normalsize\rmfamily
+
+\pg{03　証明の結論}{元の二次格子が選ぶ値}
+\sub{反復括弧を楕円曲線から計算する}
+$f$ を $g(z)=z-z^2$ の原点での逆関数とする。元の四点は正確に
+\[
+ h=\frac{x}{(1+4x)^2},\qquad A_i=\frac{1}{1+4x}\frac{f(ih)}{h}
+\]
+と表せる。実際に $A_i+xA_i(4-A_i)=i$ に代入すればよい。$h=x+O(x^2)$ であり、$\Phi_3$ は二次から始まるので共通倍率も二次係数を変えない。
+\par
+今度は $[z^3]g=0$。従って前頁の恒等式から $L_3=[x^2]J/3$ が導かれる。さらに $f(z)=z+z^2+O(z^3)$ なので $d'(0)=1$。よって
+\[
+ \boxed{\displaystyle
+ L_3=\frac13[x^2]J=\frac16 J''(0)=J(0)=64\cdot3^3=1728.}
+\]
+\sub{逆に、この一致がいつでも起きる格子は何か}
+$C^3$ 級で $f'\ne0$ の関数をとり、各点 $z$ で四点を
+\[
+ v_i=\frac{f(z+ih)-f(z)}{h f'(z)}
+\]
+と正規化する。前頁の公式に $\alpha=f''/(2f'),\,\beta=f'''/(6f')$ を代入すると
+\[
+ [h^2]\Phi_3-\tfrac13[h^2]J
+ =-96 f'(z)^3(f^{-1})'''(f(z)).
+\]
+\key{ある区間のすべての点で一致することと、その像で逆関数が二次以下の多項式になることは同値である。}
+\sub{どこまで一致するか}
+元の変数では $\Phi_3=1728x^2-20736x^3+\cdots$、$J_L-1728=5184x^2-41472x^3+\cdots$。差 $\Phi_3-(J_L-1728)/3$ は三次で $-6912x^3$ を持つ。二次で証明した等式を級数全体には広げられない。
+\par\small\sffamily\src{bridge.txt}{三次までの検算結果}\quad\src{bridge.md}{逆関数がアフィンの場合を含む証明}
+\normalsize\rmfamily
+
+\pg{04　力学系への接続}{補助ハミルトニアンの同じ曲線を取り出す}
+元の非線形微分方程式 $W=x+W^2W'-2xW(WW')'$ に対し $r=\sqrt x,\ u=(1-WW')/r,\ v=-W$ と置く。$u$ を時刻とする補助力学系は
+\[
+ \frac{dr}{du}=v,\qquad \frac{dv}{du}=2r(1-ur),\qquad
+ H=\frac12v^2-r^2+\frac23ur^3.
+\]
+$u>0$ を固定したエネルギー曲線に $Z=2ur-1,\ Y=\sqrt{-6}\,uv,\ A=1+6u^2H$ を用いると $Y^2=Z^3-3Z-2A$ を得る。
+\sub{三点の間隔からエネルギーを復元する}
+左と右の間隔が $\ell,r_0$ の三点を $-\ell,0,r_0$ に移す。$B=(\ell+r_0)/2,\ d=(r_0-\ell)/(r_0+\ell)$ とし、横座標 $y$ を $Z=(3y-2Bd)/(B\sqrt{3+d^2})$ に移す。三次式の二次項が消え、同じ形を得る。
+\[
+ A(d)=\frac{d(9-d^2)}{(3+d^2)^{3/2}},
+ \qquad J=\frac{1728}{1-A(d)^2}.
+\]
+\begin{drawx}
+\begin{scope}[x=5cm,y=2.05cm]
+\draw[->,dim](-1.12,0)--(1.13,0)node[right]{$d$};
+\draw[->,dim](0,-1.25)--(0,1.25)node[above]{$A$};
+\draw[grid,dashed] (-1,0)--(-1,-1)--(0,-1) (1,0)--(1,1)--(0,1);
+\draw[teal,very thick,domain=-1:1,samples=100]plot(\x,{(\x)*(9-(\x)^2)/(3+(\x)^2)^1.5});
+\draw[rust,dashed,thick](-.56,-.96995)--(.56,.96995);
+\fill[rust](0,0)circle(2.7pt);
+\node[rust] at (-.43,.65){$A'(0)=\sqrt3$};
+\node[teal] at (.62,-.64){$A(0)=0$};
+\node[above] at(-1,0){$-1$};\node[below] at(1,0){$1$};
+\end{scope}
+\end{drawx}
+\capx{三点の形と固定したエネルギーの対応。端点では曲線が特異になる。}
+中心で $A'(0)^2=3$ になることが $J$ の二次変化の係数3を与える。ここで同定したのは曲線の族である。格子の変数を実際のスピンの時間とは同定していない。
+\par\small\sffamily\src{marks.md}{実数上の枝と符号}\quad\src{marked.md}{反射対称性と次数2の商曲線}
+\normalsize\rmfamily
+
+\pg{05　必要な条件}{虚数乗法だけで決まる範囲を調べる}
+\sub{同じ力学系で最後の生成元だけを変える}
+$G_{3,b}=\operatorname{ad}_{\sigma_3}^2\sigma_b$ で $b\ge5$ は奇数とする。$W$ の方程式はすべて同じである。三点の削除に現れる余分な因子を等間隔で評価すると
+\[
+ H_b=\frac{4^k-3k-1}{9},\qquad k=\frac{b-1}{2}.
+\]
+反復する生成元を $H_b$ で割り、深さ2の一次変化をそろえる。深さ3では二回作用するので $H_b^2$ で割る。
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$b$ & $H_b$ & $L_{3,b}$ & $L_{3,b}/H_b^2$\\
+\midrule
+5 & 1 & 1,728 & $1728$\\
+7 & 6 & 60,288 & $5024/3$\\
+9 & 27 & 859,968 & $95552/81$\\
+\bottomrule
+\end{tabular}
+\end{center}
+この比は $b$ とともに狭義単調に減少する。すべての奇数 $b\ge5$ で上限 $1728$ に届くのは元の $b=5$ に限る。
+\sub{逆に生成元を固定し、格子を有限に動かす}
+四点の間隔を $Ba,B,Bc$ と置き、左右の形を $p=(1-a)/(1+a),\ q=(c-1)/(c+1)$ とする。元の格子で $p=xB^2a,\ q=xB^2c$ となる。$x\ge-1/4$ の実数の枝では、$x=0$ に連続延長して次の不等式が成り立つ。
+\[
+ \boxed{\displaystyle 0<\frac{L_{3,b}}{H_b^2}
+ \le j(i)=L_3\le\max(J_L,J_R)\le\frac{\Phi_3}{B^8pq}.}
+\]
+左の等号は $b=5$、右の二つの等号は等間隔の場合に限る。右辺の分母は $x^2+O(x^3)$ で始まる。
+\key{正方格子の対称性に加えて、二次格子、変数の尺度、元の反復括弧を固定した結果である。一般の CM 曲線だけから任意の括弧の係数が決まるという主張は反例を持つ。}
+\par\small\sffamily\src{seed.md}{奇数生成元の全次数の証明}\quad\src{bridge.md}{有限の変形に対する証明}\quad\src{README.md}{再現手順}
+\end{document}

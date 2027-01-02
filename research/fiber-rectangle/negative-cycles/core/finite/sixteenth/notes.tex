@@ -1,0 +1,286 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=186mm,paperheight=254mm,top=21mm,bottom=20mm,left=17mm,right=17mm,headheight=16pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\setmonofont{Latin Modern Mono}
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus 0.9pt
+\definecolor{ink}{HTML}{152D43}
+\definecolor{teal}{HTML}{006F72}
+\definecolor{rust}{HTML}{B24720}
+\definecolor{dim}{HTML}{445F73}
+\definecolor{pale}{HTML}{EBF5F4}
+\definecolor{grid}{HTML}{C5D4DC}
+\hypersetup{pdftitle={全次数のノルムと素数 41},urlcolor=teal,linkcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\linespread{1.26}
+\renewcommand{\arraystretch}{1.18}\raggedbottom
+\newcommand\partnamex{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{teal}{算術繊維長方形理論}\quad 第III部}
+\fancyhead[R]{\small\sffamily\textcolor{dim}{\partnamex}}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}図解ゼミ\quad / \quad 全次数のノルムと素数 41}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\pg}[2]{\clearpage\renewcommand\partnamex{#1}\pdfbookmark[1]{#2}{p\thepage}
+{\sffamily\bfseries\color{ink}\fontsize{17}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}\large #1\par}\nopagebreak}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-16pt}{\sffamily #1}}\endgroup\par}
+\newcounter{figx}
+\newcommand{\capx}[1]{\par\refstepcounter{figx}\begingroup\small\sffamily\textcolor{teal}{\bfseries 図\thefigx}\quad\textcolor{dim}{#1}\par\endgroup}
+\newenvironment{drawx}{\par\smallskip\begingroup\centering\begin{tikzpicture}[>=Stealth,font=\small]}{\end{tikzpicture}\par\endgroup}
+\newcommand{\src}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/sixteenth/#1}{#2}}
+\begin{document}\color{ink}
+
+\pg{01　研究の地図}{三次のノルムはどこまで続くか}
+{\small 柴原勇太（corcondor）原案・着想。\quad 柴原勇太と AI の共同研究。\\
+2026 年 12 月 31 日　算術繊維長方形理論　第 16 稿。未査読・Lean 未形式化。}
+
+\sub{三次で見えていたもの}
+符号グラフのトンネル分裂に由来する有限粒子数補正のうち、元の反復括弧
+$G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ を固定する。その整数評価を $L_m(1)$ とし、非線形項に変数 $t$ を掛けた多項式を $L_m(t)$ と書く。第 15 稿の出発点は
+\[
+ \frac{L_3(t)}{3072}
+ =\left(1-\frac{41+\sqrt{481}}{16}t\right)
+  \left(1-\frac{41-\sqrt{481}}{16}t\right).
+\]
+共役な二つの式の積がノルムである。これを全ての $m$ で問う。
+
+\begin{drawx}
+\foreach \y/\l/\r in {0/{次数に応じた代数}/{全ての $m\ge2$ で行列式になる},
+-1.18/{法 41 の二次拡大}/{5 本の等差数列が残る},
+-2.36/{41 進の不分岐二次拡大}/{5 個の添字だけが残る},
+-3.54/{有理数上の $\sqrt{481}$}/{定数を除くと $m=3$ だけが残る}}{
+\draw[grid] (0,\y-.5)--(13.9,\y-.5);
+\node[anchor=west,font=\sffamily\bfseries,text=teal] at (0,\y){\l};
+\node[anchor=west] at (6.25,\y){\r};}
+\end{drawx}
+\capx{法 41 では零多項式を除く。有理数上と 41 進体上の判定では、定数倍を許しても除外の結論は変わらない。}
+
+\key{全次数で成り立つのは、微分方程式から作る階数 $m-1$ の代数のノルムである。三次と同じ二次体を使い続けると、四次から先は全て除外できる。}
+
+ここでの次数は括弧の添字 $m$ を指す。$t$ の多項式次数は $m-1$。元の整数が消えるかどうかは第 8 頁で別に考える。
+
+\pg{02　微分方程式}{元の括弧を多項式にする}
+\sub{三角形の計算}
+$D=x\partial_x$ とし、定数項が 0 の形式的べき級数を使う。
+\[
+ \begin{aligned}
+ W_t &= x+t\{W_t^2 W_t'-2xW_t(W_t W_t')'\},\\
+ B_t &=(W_t\partial_x)^3W_t,\qquad
+ P_t=D+2\partial_x(W_t^3\partial_xD),\\
+ L_m(t)&=4^{m-1}[x^m](P_t-m+1)\cdots(P_t-1)B_t .
+ \end{aligned}
+\]
+$W=W_1$ とすれば $W_t=W(tx)/t=x-tx^2+10t^2x^3+\cdots$。$P_t$ は $x^j$ を次数 $j$ 以上へ送り、対角成分が $j$ になる。
+
+\begin{drawx}
+\foreach \i in {1,...,4}{
+\node[teal,font=\sffamily] at (0,1-\i){$x^{\i}$};
+\foreach \j in {1,...,4}{
+\ifnum\i<\j \node[grid] at (1.12*\j,1-\i){$0$};
+\else\ifnum\i=\j \fill[pale] (1.12*\j-.44,1-\i-.42) rectangle +(0.88,.84);
+\node[teal] at (1.12*\j,1-\i){$\i$};
+\else\node[rust] at (1.12*\j,1-\i){$\ast$};\fi\fi}}
+\draw[ink] (.75,.45)--(.55,.45)--(.55,-3.45)--(.75,-3.45);
+\draw[ink] (4.85,.45)--(5.05,.45)--(5.05,-3.45)--(4.85,-3.45);
+\node[anchor=west,text width=7cm,align=left] at (6,-1.55){$P_t-1$ で 1 行目が消える。\\続いて $P_t-2$ で 2 行目が消える。\\最後に $P_t-3$ を掛けると、\\第 4 行の係数だけが残る。};
+\end{drawx}
+\capx{$m=4$ の打ち切り。星印は次数が上がる項であり、対角項だけを掛ける近似は使っていない。}
+
+\sub{最初の四つを計算する}
+\[
+ \begin{aligned}
+ L_1(t)&=1,\qquad L_2(t)=24-60t,\\
+ L_3(t)&=3072-15744t+14400t^2,\\
+ L_4(t)&=1105920-8616960t+15939840t^2-8284800t^3 .
+ \end{aligned}
+\]
+$L_4(1)=144000$。二次体の多項式ノルムは次数が偶数なので、三次式 $L_4(t)$ をその形で表すことはできない。次頁では行列の大きさを変える。
+
+\pg{03　行列式}{全次数を一つの構成で扱う}
+\sub{方程式から直接、行列を作る}
+$W=W_1$ の係数から次を定める。負の添字の $a_i$ は 0 とする。
+\[
+ a_i=[x^i](x/W)^3,\quad F_i=[x^i]x\big((W')^2/W+2W''\big),
+ \qquad d_j=\frac{m-j}{2(j+1)j^2}.
+\]
+$1\le i,j<m$ で $(C_m)_{ij}=d_j(a_{i+1-j}-\mathbf1_{j=1}F_i)$ とすると
+\[
+ \boxed{\displaystyle
+ \frac{L_m(t)}{L_m(0)}=\det(I-tC_m)
+ =N_{\mathbb Q[C_m]/\mathbb Q}(1-tC_m)} .
+\]
+ここで $L_m(0)=8^{m-1}((m-1)!)^2(m+1)!/2$。代数のノルムはその元を掛ける線形写像の行列式を意味する。
+
+\sub{証明の仕組み}
+$e_i=x^i$ とする。$B_t,(P_t-m)e_1,\ldots,(P_t-m)e_{m-1}$ を列に並べた行列の行列式は $L_m(t)/4^{m-1}$ になる。両者は第 1 列の線形関数で、$P_t-m$ の像で 0 となり、$e_m$ に対して $(m-1)!$ を返すからである。
+
+第 $j$ 行から $(j+1)/2$、第 $i+1$ 列から $4i^2$ をくくり、対角行列 $\mathrm{diag}(1,t,\ldots,t^{m-1})$ で共役変換する。得られた下三角部分を逆行列で消すと、最初の列は $e_1$、残る小行列は $I-tC_m$ になる。
+
+$C_m$ は上側の隣接成分が全て非零で、その上は全て 0。最後の基底ベクトルに $C_m$ を順に作用させると基底ができ、代数の次元は $m-1$ になる。
+
+\sub{三次の 41 が再現される}
+\[
+ C_3=\begin{pmatrix}5&1/24\\-195/2&1/8\end{pmatrix},
+ \qquad \operatorname{tr} C_3=41/8,\qquad \det C_3=75/16.
+\]
+$192\operatorname{tr} C_3=984=[q](E_4^2/E_6)$。一般の $m$ では対数の $t^n$ 係数が $-\operatorname{tr}(C_m^n)/n$ になる。\quad\src{norms.md}{行列変換の全計算}
+
+\pg{04　有限体}{法 41 では五つの等差数列が残る}
+\sub{類群の交代和から出発する}
+第 15 稿では判別式 $-32231$ の特異モジュラスを類群の順に並べ、交代和の還元 $\Omega$ が $\Omega^2=3$ を満たすことを確認した。法 41 で 3 は平方でない。従って $\Omega^{41}=-\Omega$ である。
+\[
+ (1+t\Omega)(1-t\Omega)=1-3t^2,\qquad
+ \overline L_3(t)=N\big(\Omega(1+t\Omega)\big).
+\]
+上線は係数を法 41 で還元する記号。$3072\equiv-3=N(\Omega)$ を使った。大きい $m$ では $L_m(0)$ で割れないことがあるので、還元の前に規格化しない。
+
+\sub{41 段進めると同じ因子が掛かる}
+$m=r+41q,\ 1\le r\le41$ と書く。作用素の連続した 41 個の因子の積は法 41 で $P_t^{41}-P_t$。これが次数を少なくとも 41 上げるので、先頭係数だけを追えば
+\[
+ \overline L_{r+41q}(t)=\overline L_r(t)M_r(t)^q .
+\]
+特に $m=3+82a$ では $\overline L_m=N(\Omega(1+t\Omega)M_3^a)$ になる。
+
+\begin{drawx}
+\foreach \i in {1,...,41}{
+\draw[grid] ({.333*\i},0)--++(0,-.24);}
+\draw[grid] (.333,0)--(13.653,0);
+\foreach \i in {1,3,9,27,39}{
+\fill[teal] ({.333*\i},0) circle (3pt);
+\node[teal,above] at ({.333*\i},.12){$\i$};}
+\foreach \i in {4,19}{
+\fill[rust] ({.333*\i},-.24) circle (3pt);
+\node[rust,below] at ({.333*\i},-.35){$\i$};}
+\end{drawx}
+\capx{上段は二次拡大で $q$ が偶数のときの全剰余。下段は三次拡大で $3\mid q$ のときに $r=1$ に加わる剰余。}
+
+\sub{他の剰余をどう排除するか}
+法 41 の既約因子の次数を $e$、重複度を $b$ とする。拡大次数 $d$ のノルムになる条件は、全因子で $d\mid eb$ が成り立つこと。これは各因子が拡大先で $\gcd(e,d)$ 個に分かれるためである。全 41 行をこの条件で検査した。
+
+\key{零多項式を除くと、二次拡大の条件は $m\equiv1,3,9,27,39\bmod82$。類群の全軌道に対応する $d=242$ では $m\equiv1\bmod9922$。}
+
+\pg{05　有限精度}{桁を増やすと、どの例が脱落するか}
+$L_m(t)\equiv a(t)^2-3b(t)^2\bmod 41^k$ が多項式として解けるかを問う。前頁の 5 行に限り、$q$ は偶数とする。下の図では $r=3$ に固定した。
+
+\begin{drawx}
+\foreach \i/\q/\m in {0/0/3,1/2/85,2/4/167,3/6/249,4/8/331,5/10/413}{
+\node at (3.2+\i*1.78,0){$\q$};
+\node at (3.2+\i*1.78,-.7){$\m$};}
+\node at (1.25,0){$q$};\node at (1.25,-.7){$m$};
+\draw[grid] (0,-1.12)--(13.3,-1.12);
+\foreach \j/\t in {1/{法 $41$},2/{法 $41^2$},3/{法 $41^3$},4/{41 進体}}{
+\node at (1.25,-.65-\j*.91){\t};
+\foreach \i in {0,...,5}{
+\pgfmathtruncatemacro{\yes}{(\j==1)||(\i==0)||((\j==2)&&(\i!=1))||((\j==3)&&(\i!=1)&&(\i!=3))}
+\ifnum\yes=1 \fill[teal] (3.2+\i*1.78,-.65-\j*.91) circle (4pt);
+\else\node[rust,font=\large] at (3.2+\i*1.78,-.65-\j*.91){$\times$};\fi}}
+\end{drawx}
+\capx{塗り丸は構成可能、交差印は不可能。$q=4$ は $q=6$ より小さくても 3 桁目を通る。ほかの 4 行も同じ図になる。}
+
+\sub{85 と 249 はなぜ違うのか}
+$L_{85}(6)/41\equiv26\bmod41$。$a^2-3b^2$ が 41 で割れれば $a,b$ ともに 41 の倍数になるから、$41^2$ でも割れるはずである。これで 85 は 2 桁目で落ちる。
+
+249 では値だけでは足りない。$g_j=[X^j]L_{249}(6+X)$ とする。3 桁目を通れば、拡大体のある元のトレースとノルムがそれぞれ
+\[
+ S=\frac{g_4}{41g_6}\equiv38,\qquad
+ P=\frac{g_2}{41^2g_6}\equiv10\pmod{41}
+\]
+になる。だが $S^2-4P=10\bmod41$ は $16^2$ と等しい非零平方である。共役な二元の差の二乗は 0 または非平方なので、これは不可能である。
+
+\key{167 では実際に $a^2-3b^2$ の形を作れる。証明ではこの二次形式と、互いに素な共役因子を持つ別のノルムとの積を構成する。\quad\src{lift.md}{構成と全係数の確認}}
+
+\pg{06　精度と次数}{有限の桁をいくら増やしても例が残る}
+\sub{精度を先に決める}
+$p=41$ とし、$r=1,3,9,27,39$ のいずれかを選ぶ。任意の精度 $k\ge1$ で、偶数 $q\ge4(k-1)$ ならノルムを構成できる。$q=0$ は全精度で成立する。
+
+\begin{drawx}
+\foreach \i in {0,...,8}{\node at (1.6+1.27*\i,0){$\the\numexpr2*\i\relax$};}
+\node at (.15,0){$q$};
+\foreach \j in {1,2,3,4,5}{
+\node at (.15,-.74*\j){$k=\j$};
+\foreach \i in {0,...,8}{
+\pgfmathtruncatemacro{\pass}{(\i==0)||(\i>=2*(\j-1))}
+\ifnum\pass=1 \fill[teal] (1.6+1.27*\i,-.74*\j) circle (3.5pt);
+\else\draw[grid] (1.6+1.27*\i,-.74*\j) circle (3.5pt);\fi}
+\draw[->,teal] (12.2,-.74*\j)--(13,-.74*\j);}
+\end{drawx}
+\capx{塗り丸は一様な十分条件だけで通る範囲。白丸は個別判定が必要な位置を表す。前頁の $q=4,k=3$ は白丸の中の成功例である。}
+
+\sub{係数 4 の由来}
+逆向き漸化式の指数関数を整係数の部分と残りに分ける。長さ $i$ の項を $n_i$ 個選び、残りを $b$ とすると
+\[
+ q=b+\sum_i i n_i,\qquad h=b+\sum_i(i-1)n_i,\qquad n_1\ge q-2h .
+\]
+この項は少なくとも $p^h$ を含む。法 $p^k$ では $h\le k-1$ の項だけが残る。長さ 1 の因子を $u$ とし、互いに素な部分を分けると、残る因子は
+\[
+ u^q+\sum_{h=1}^{k-1}p^hu^{q-2h}D_h .
+\]
+平方根を二項展開したときの $u$ の指数は $q/2-2h$。これが負にならない条件が $q\ge4(k-1)$ である。分母は奇素数 $p$ で問題にならない。
+
+\key{固定した $k$ では該当する添字の自然密度は $5/82$。一方、全ての桁で通る同一の添字は 5 個しかない。次頁でその理由を示す。}
+
+\pg{07　重複度}{固定した次数でノルムが壊れる理由}
+\sub{変数を拡大して、消えていた係数を読む}
+$t=p^sX$ とし、各係数に共通な $p$ を全て取り除いてから還元する。二次体の不分岐ノルムなら、その結果の一次因子はどれも偶数回現れる。基礎体にある根が片方の因子にあれば、共役な因子にも同じ回数だけ現れるからである。
+
+$m=r+pq,\ 1\le r\le p-2,\ q>0$ とする。第 3 頁の $d_j$ の分母に $p$ が残る列は $pa-1,pa$ の組に限られる。$h=\nu_p(pa)$ とすれば、分母の $p$ の指数は左が $h$、右が $2h$ である。
+
+\begin{drawx}
+\foreach \i/\l in {0/{$s<h$},1/{$s=h$},2/{$h<s<2h$},3/{$s=2h$},4/{$s>2h$}}{
+\node at (2.35*\i+3,0){\l};}
+\foreach \y/\a/\b/\c/\d/\e/\labelx in {-1/2/1/0/0/0/{$pa-1$},-2/2/2/2/1/0/{$pa$}}{
+\node at (.65,\y){\labelx};
+\foreach \i/\v in {0/\a,1/\b,2/\c,3/\d,4/\e}{
+\ifcase\v \node[dim] at (2.35*\i+3,\y){$I$};
+\or\fill[pale] (2.35*\i+2.05,\y-.4) rectangle +(1.9,.8);
+\node[teal] at (2.35*\i+3,\y){$I-XA$};
+\or\node[rust] at (2.35*\i+3,\y){$-XA$};\fi}}
+\end{drawx}
+\capx{各列で残る項の模式図。$I$ は単位行列の列、$A$ は単元を掛けた行列の列。両項が残る場所で非零の根を判定できる。}
+
+\sub{最後に一度だけ現れる根}
+$Q_s=\lfloor q/p^{s-1}\rfloor$ とする。左の列から出る一次因子は
+\[
+ 1-\frac{11(r+1)}{2b}X,\qquad 1\le b\le Q_s,\quad p\nmid b .
+\]
+右の列は偶数の $s$ でのみ寄与し、その重複度は $s/2$ で数えた個数の和になる。従って $s=1$ から順に、各剰余の個数は全て偶数でなければならない。しかし最後の $1\le Q_s<p$ では $b=1$ が一度だけ現れる。
+
+\key{この矛盾は $p\ge5,\ p\ne11$ で共通。例外の $r=0,-1$ は両端の列を別に数える。\quad\src{scales.md}{例外行の証明}\quad\src{split.md}{二次体の分解条件}}
+
+\pg{08　元の整数}{全次数非消滅に何が残るか}
+\sub{多項式のノルムと、一点での値}
+元の量子多体系から選んだ評価は $t=1$ である。例えば $m=85$ は法 $41^2$ の多項式ノルムにならないが、$L_{85}(1)\equiv6\cdot4^2=14\bmod41$ なので非零である。一般には
+\[
+ L_m(1)=0\quad\Longleftrightarrow\quad
+ 1\text{ が }C_m\text{ の固有値である}\qquad(m\ge2).
+\]
+この行列は整数評価のための行列で、スピン系のハミルトニアンとは役割が異なる。
+
+\sub{41 進の根を数える}
+$1\le r\le39$ に限ると、$t\equiv1\bmod41$ の近くに根があり得る行は $22,38$ だけである。$m=r+41q$ とし、代数閉包で $\nu_{41}(t-1)>0$ の根を重複込みで数える。該当する行では $q$ 個あり、次のように分かれる。
+
+\begin{drawx}
+\draw[->,dim] (.35,0)--(13.2,0) node[above left] {$\nu_{41}(t-1)$};
+\draw[teal,very thick] (2,0)--(4.2,0);
+\draw[rust,very thick,->] (9,0)--(12.5,0);
+\foreach \x/\t in {2/{1/2},4.2/{21/40},9/{1}}{
+\draw[ink] (\x,.14)--(\x,-.14) node[below]{$\t$};}
+\node[teal,above] at (3.1,.2){$2\lfloor q/2\rfloor$ 個};
+\node[rust,above] at (10.2,.2){$q$ が奇数なら 1 個};
+\end{drawx}
+\capx{区間の長さは模式的。左側の根の分布は $q$ の 41 進各桁から求まる。右側の根だけが $t=1$ と一致し得る。}
+
+$q=1+2T$ と書けば、$t=1$ で消えるためには $r=22$ で $T\equiv155$、$r=38$ で $T\equiv1621\pmod{1681}$ が必要である。
+
+\sub{11 進での別の制限}
+$\nu_{11}(m(m+1))\le2$ の全範囲で、整数零点の個数は高々 147 個。これは存在数の上界である。11 進の補間根が非負整数かという問題は残る。
+
+\key{証明したのは全次数のノルム表示と分類である。$L_m(1)\ne0$ の全次数証明、実数の多重ゼータ値の独立性、物理実験の結果は含まない。\\
+\src{slopes41.md}{根の分布}\quad\src{structural.md}{11 進の上界}\quad\src{README.md}{全証明・再現コード}}
+\end{document}

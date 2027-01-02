@@ -1,0 +1,11 @@
+E with 0 outer A, depth 4 last two terms (-27520, 385280)
+E with 1 outer A, depth 5 last two terms (589824, -10616832)
+E with 2 outer A, depth 6 last two terms (3631939584, -79902670848)
+E with 3 outer A, depth 7 last two terms (4581174018048, -119110524469248)
+E with 4 outer A, depth 8 last two terms (3426996329644032, -102809889889320960)
+E with 5 outer A, depth 9 last two terms (-18460053305347276800, 627641812381807411200)
+Mixed depth 5 last two terms (300561408, -6011228160)
+Mixed depth 6 last two terms (-2323464192, 55763140608)
+Mixed depth 7 last two terms (-59477469954048, 1665369158713344)
+Mixed depth 8 last two terms (-39466704768860160, 1262934552603525120)
+Direct polynomial checks passed.

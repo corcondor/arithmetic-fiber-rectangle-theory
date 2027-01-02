@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一つの格子から何が読めるか</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#151e27,#e5eaf1));--fine:var(--muted-foreground,light-dark(#596371,#adbacc));--line:var(--border,light-dark(#d8dee4,#46505e));--teal:var(--chart-2,light-dark(#087c73,#71d1bf));--blue:var(--chart-1,light-dark(#3858ae,#9db2fe));--hot:var(--chart-4,light-dark(#a45710,#f2b672));--quiet:color-mix(in srgb,var(--fine) 9%,transparent);--bend:var(--radius,9px)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:14px/1.65 var(--font-sans,"Yu Gothic UI",sans-serif);font-variant-numeric:tabular-nums}main{max-width:900px;margin:auto}header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:3px 0}header strong{font-size:15px;letter-spacing:.025em}small,footer,.tip{color:var(--fine);font-size:12px}
+nav,.buttons{display:flex;flex-wrap:wrap;gap:5px}nav{border-bottom:1px solid var(--line);padding:9px 0}button{background:transparent;color:var(--ink);padding:5px 9px;min-height:31px;border:1px solid var(--line);font:inherit;cursor:pointer;border-radius:var(--bend);font-size:13px;line-height:1.35}button[aria-pressed=true]{border-color:color-mix(in srgb,var(--teal) 60%,var(--line));color:var(--teal);background:color-mix(in srgb,var(--teal) 8%,transparent);font-weight:650}button:hover{background:var(--quiet)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+section{padding:15px 0 6px}section[hidden]{display:none}h2{font-size:18px;line-height:1.5;margin:0 0 3px;font-weight:680}p{margin:6px 0}p.formula{font-family:Georgia,"Yu Mincho",serif;font-size:16px;line-height:1.6}sub,sup{line-height:0}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:12px 0 7px;padding:8px 0;gap:8px}.metrics output{display:block;font-size:clamp(16px,3.3vw,23px);font-weight:640;line-height:1.45;letter-spacing:-.025em;overflow-wrap:anywhere}.metrics div+div{border-left:1px solid var(--line);padding-left:12px}.teal{color:var(--teal)}.blue{color:var(--blue)}.hot{color:var(--hot)}
+.control{display:flex;align-items:center;gap:15px;margin:11px 0}.control label{font-size:13px;min-width:102px;font-weight:630}.control input{width:100%;min-width:0;margin:0;accent-color:var(--teal);height:22px;cursor:pointer}
+.chart{height:199px;width:100%;display:block;overflow:visible}.chart text{font-size:11px;font-family:var(--font-sans,sans-serif);fill:var(--fine)}.chart .value{font-size:12px;font-weight:700;fill:var(--ink)}.callout{border-left:3px solid var(--teal);padding:1px 0 1px 11px;margin:12px 0 6px;font-size:13px}.under{font-size:12px;color:var(--fine);min-height:21px}.read{font-weight:620;font-size:13px;margin-right:5px}footer{padding:8px 0;border-top:1px solid var(--line);margin-top:11px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}.metricnote{display:flex;gap:17px;flex-wrap:wrap;font-size:12px;margin:4px 0}.dot{background:currentColor;display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.seq{font:14px/1.6 var(--font-mono,monospace);overflow-wrap:anywhere}.link{color:var(--fine);text-underline-offset:3px}.micro{font-size:12px;line-height:1.5;color:var(--fine)}
+@media(max-width:510px){body{font-size:13px}header small{font-size:11px}h2{font-size:17px}.metrics{gap:4px}.metrics small{font-size:11px}.metrics div+div{padding-left:6px}button{padding:5px 7px}nav button{font-size:12px}.control{gap:9px}nav{gap:4px}.metricnote{gap:10px}}
+</style>
+</head><body><main>
+<header><strong>算術繊維長方形理論</strong><small>柴原勇太 × AI　研究ノート</small></header>
+<nav aria-label="検算例"><button type="button" aria-pressed="true">楕円曲線</button><button type="button">位置の差分</button><button type="button">閉路の相殺</button><button type="button">二進付値</button><button type="button">ゼータの桁</button><button type="button">交換の順序</button></nav>
+<section>
+<h2>二次格子上で、磁化の周期を読む</h2>
+<p class="tip">格子の変数 t で分岐点を移す。縦軸は集団磁化の平均場での周期、横軸は t。</p>
+<div class="metrics"><div><small>不変量 j</small><output id="jval"></output></div><div><small>磁場 Γ₊</small><output id="field" class="teal"></output></div><div><small>周期 T₊</small><output id="per" class="teal"></output></div></div>
+<div class="metricnote"><span class="teal"><i class="dot"></i>2K(λ₊)</span><span class="blue"><i class="dot"></i>2K(λ₋)</span><span id="lams"></span></div>
+<svg class="chart" id="cg" role="img" aria-label="格子の変化と相補的な二つの周期"></svg>
+<div class="control"><label for="tg">t = <span id="tval"></span></label><input id="tg" type="range" min="0" max="4900" step="1" value="4800"></div>
+<div class="buttons" id="tpick"><button data-v="0">0　正方格子</button><button data-v="4800">6/49　三次式 R</button><button data-v="4900">1/8　格子の分岐点</button></div>
+<div class="callout" id="tnote"></div>
+<p class="micro">K は母数表示。Γ₊ = √λ₊ / 2。時間とは異なる t を用い、平均場の運動方程式を数値化した。有限量子系の測定値は含まない。</p>
+</section>
+<section hidden>
+<h2>一文字を移すと、長方形差分が現れる</h2>
+<p class="tip">m 個の 3 のうち一つを 5 にした多重ゼータの語。i は 5 の右にある 3 の個数。</p>
+<div class="metrics"><div><small>深さ m</small><output id="mval"></output></div><div><small>重み 3m + 2</small><output id="wv"></output></div><div><small>選択した係数</small><output id="ival" class="teal"></output></div></div>
+<svg class="chart" id="dg" role="img" aria-label="例外文字の位置による符号付き二項係数"></svg>
+<div class="under" id="word"></div>
+<div class="control"><label for="mg">深さ m</label><input id="mg" type="range" min="3" max="13" value="3"></div>
+<div class="control"><label for="ig">右側の個数 i</label><input id="ig" type="range" min="0" max="2" value="1"></div>
+<div class="callout" id="dnote"></div>
+<p class="micro">積と低い深さを除いた、モチーフ版の最高深さでの比。通常の実数値の比や、元の等重み Lₘ の値ではない。</p>
+</section>
+<section hidden>
+<h2>ハミルトン閉路が多くても符号の和は消える</h2>
+<p class="tip">二極の間に k 区画を並べた例。横軸は正の閉路数から負の閉路数を引いた S。棒の高さは切替類数の割合。</p>
+<div class="metrics"><div><small>頂点数 6k</small><output id="vh"></output></div><div><small>閉路総数</small><output id="hh"></output></div><div><small>相殺 S = 0</small><output id="fh" class="teal"></output></div></div>
+<svg class="chart" id="hg" role="img" aria-label="閉路の符号和の離散分布、観測された値を等間隔に配置"></svg>
+<div class="under" id="hread"></div>
+<div class="control"><label for="kh">区画 k = <span id="kval"></span></label><input id="kh" type="range" min="2" max="6" step="1" value="6"></div>
+<div class="callout" id="hnote"></div>
+<p class="micro">全切替類を列挙。出現する値だけを等間隔で表示。頂点の置換による同一視は行わない。母数は 2<sup>3k+1</sup>。</p>
+</section>
+<section hidden>
+<h2>等重みの整数 Lₘ の付値はどれだけずれるか</h2>
+<p class="tip">横軸は D = ν₂(Lₘ) − 3(m−1)。深さ 1 から 2²⁰ までの集計。</p>
+<div class="metrics"><div><small>深さの数</small><output>1,048,576</output></div><div><small>選択した D</small><output id="dv"></output></div><div><small>該当する個数</small><output id="dhits" class="teal"></output></div></div>
+<div class="metricnote"><span class="teal"><i class="dot"></i>整数集計</span><span class="blue"><i class="dot"></i>局所極限の主項</span></div>
+<svg class="chart" id="bg" role="img" aria-label="二進付値のずれの度数と局所極限の主項"></svg>
+<div class="control"><label for="db">ずれ D</label><input id="db" type="range" min="-20" max="25" value="0"></div>
+<div class="callout" id="bnote"></div>
+<p class="micro">前稿 carrylaw の全数集計。曲線は 2²⁰ exp(−D²/20) / √(20π)。漸近式の比較であり、各深さの零点を排除する一様な不等式ではない。</p>
+</section>
+<section hidden>
+<h2>ζ(3) と ζ(5,3) から六桁を一緒に読む</h2>
+<p class="tip">nζ(3) の小数部の二進第 2・3 桁と第 20・21 桁、nζ(5,3) の第 5・6 桁をつなぐ。</p>
+<div class="metrics"><div><small>整数倍の個数</small><output>65,536</output></div><div><small>基準個数</small><output>1,024</output></div><div><small>選択した個数</small><output class="teal" id="whits"></output></div></div>
+<svg class="chart" id="zg" role="img" aria-label="64語の出現個数から1024を引いた値"></svg>
+<div class="control"><label for="zw">語 <span id="zword" class="seq"></span></label><input id="zw" type="range" min="0" max="63" value="0"></div>
+<div class="callout" id="znote"></div>
+<p class="micro">閉路積分の区間の両端で桁を確認。これは n を変えた有限集計。固定された実数の桁展開が正規数であるとは結論できない。</p>
+</section>
+<section hidden>
+<h2>強度と作用の順序が検出次数を変える</h2>
+<p class="tip">三葉の星の中心化交換 K = P − I/N。三辺の符号積を含む最初の次数を比べる。</p>
+<div class="metrics"><div><small>強度 (1, 1, c)</small><output id="ch"></output></div><div><small>SU(2) 同時</small><output id="s2" class="teal"></output></div><div><small>SU(3) 同時</small><output>9 次</output></div></div>
+<svg class="chart" id="sg" role="img" aria-label="三種類の模型で最初に相関を検出する次数"></svg>
+<div class="control"><label for="cs">三辺目 c</label><input id="cs" type="range" min="10" max="50" step="1" value="10"></div>
+<div class="buttons" id="cpick"><button data-v="10">等しい三辺</button><button data-v="20">一本を 2 倍</button><button data-v="40">一本を 4 倍</button></div>
+<div class="callout" id="snote"></div>
+<p class="micro">同時指数 exp(Σ xₑKₑ) と順序積 ∏ exp(xₑKₑ) は異なる観測量。特殊化で消えた相関を強度の変更や順序指定で検出する例である。</p>
+</section>
+<footer><span>未査読・検算用　2027年1月2日</span><span id="origin"></span></footer>
+</main><script>
+'use strict';
+const data = {"h":[[[-8,1],[-4,28],[0,70],[4,28],[8,1]],[[-12,22],[-8,48],[-4,260],[0,352],[4,280],[8,48],[12,12],[20,2]],[[-48,1],[-32,34],[-16,255],[-8,1088],[-4,1536],[0,2364],[4,1536],[8,1088],[16,255],[32,34],[48,1]],[[-80,74],[-48,300],[-32,320],[-16,5790],[-8,10752],[0,31104],[8,10752],[16,5720],[32,320],[48,342],[80,60],[112,2]],[[-256,1],[-192,132],[-128,772],[-64,2684],[-32,24576],[-16,37888],[-8,57344],[0,277494],[8,57344],[16,37888],[32,24576],[64,2684],[128,772],[192,132],[256,1]]],"z":[1030,1024,1027,1020,1018,1019,1032,1021,1027,1021,1020,1024,1031,1027,1019,1023,1021,1029,1020,1018,1018,1026,1035,1023,1022,1015,1026,1031,1027,1022,1018,1030,1033,1018,1011,1034,1032,1035,1015,1015,1015,1034,1028,1018,1013,1014,1040,1033,1014,1028,1033,1024,1028,1012,1021,1035,1038,1027,1016,1021,1018,1033,1025,1011],"b":[[-20,1],[-19,1],[-18,2],[-17,4],[-16,8],[-15,16],[-14,32],[-13,64],[-12,145],[-11,409],[-10,1250],[-9,4949],[-8,9809],[-7,17919],[-6,31434],[-5,49866],[-4,71061],[-3,95413],[-2,116649],[-1,128498],[0,128572],[1,116069],[2,93386],[3,69267],[4,46632],[5,29152],[6,17096],[7,9636],[8,5293],[9,2868],[10,1481],[11,775],[12,385],[13,215],[14,107],[15,51],[16,29],[17,14],[18,7],[19,4],[20,4],[21,1],[24,1],[25,1]]};
+const $=s=>document.getElementById(s),put=(id,t)=>$(id).textContent=t,fmt=x=>x.toLocaleString('en-US'),num=id=>Number($(id).value);
+const C='var(--teal)',D='var(--blue)',L='var(--line)',M='var(--fine)',A='var(--hot)';
+function graph(id){
+ const s=$(id),w=Math.max(222,Math.floor(s.getBoundingClientRect().width)),h=199;
+ let html='';
+ const add=str=>html+=str;
+ function line(x,y,X,Y,c=L,v=1,d=''){add('<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+v+'" stroke-dasharray="'+d+'"/>')}
+ function rect(x,y,X,Y,c,title,op=1){add('<rect x="'+x+'" y="'+y+'" width="'+Math.max(.1,X)+'" height="'+Math.max(.2,Y)+'" rx="1.7" fill="'+c+'" fill-opacity="'+op+'"><title>'+title+'</title></rect>')}
+ function text(x,y,t,anchor='middle',b=false){add('<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="'+(b?'value':'')+'">'+t+'</text>')}
+ function dot(x,y,c){add('<circle cx="'+x+'" cy="'+y+'" r="4.2" fill="'+c+'"/>')}
+ function curve(points,c,v=2.3){add('<path d="M'+points.map(p=>p.join(' ')).join(' L')+'" fill="none" stroke="'+c+'" stroke-width="'+v+'" stroke-linejoin="round"/>')}
+ function done(){s.setAttribute('viewBox','0 0 '+w+' '+h);s.innerHTML=html;}
+ return {w,h,add,line,rect,text,dot,curve,done};
+}
+function ell(x){let a=1,b=Math.sqrt(1-x);for(let j=0;j<10;j++)[a,b]=[(a+b)/2,Math.sqrt(a*b)];return Math.PI/a}
+function point(t){
+ const v=Math.sqrt(1-4*t),d=(v-Math.sqrt(Math.max(0,1-8*t)))/(1+v),l=(1+d)/2;
+ return {l,j:64*(3+d*d)**3/(1-d*d)**2,T:ell(l),t:ell(1-l)};
+}
+function ppick(id,v){$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v))}
+function periods(){
+ const v=num('tg'),t=v/39200,f=point(t),g=graph('cg'),xl=37,xr=g.w-15,x=z=>xl+(xr-xl)*8*z,y=z=>171-157*(z-3.35)/.88;
+ put('jval',f.j.toFixed(2));put('field',(Math.sqrt(f.l)/2).toFixed(5));put('per',f.T.toFixed(6));put('tval',v===4800?'6/49':v===4900?'1/8':v===0?'0':t.toFixed(5));put('lams','λ₊ = '+f.l.toFixed(4)+'　λ₋ = '+(1-f.l).toFixed(4));
+ [3.4,3.6,3.8,4,4.2].forEach(n=>{g.line(xl,y(n),xr,y(n));g.text(xl-8,y(n)+4,n.toFixed(1),'end')});
+ [0,1,2,3,4].forEach(n=>g.text(x(n/32),190,['0','1/32','1/16','3/32','1/8'][n]));
+ const arr=Array.from({length:281},(_,i)=>(1-(1-i/280)**2)/8);g.line(x(t),12,x(t),170,M,1,'3 3');
+ for(let [k,c] of [['t',D],['T',C]]){g.curve(arr.map(t=>[x(t),y(point(t)[k])]),c);g.dot(x(t),y(f[k]),c)}
+ g.done();ppick('tpick',v);
+ put('tnote',v===0?'等間隔の三点で j = 1728。元の規格化では、二次の変化 J″(0)/6 から L₃ = 1728 を復元できる。':v===4800?'λ₊ = 2/3、Γ₊ = 1/√6、j = 21952/9。磁化を X = 4 − 3m² に移すと (dX/dτ)² = 4R(X)/3、R(X) = (X−1)(X−3)(X−4)。':v===4900?'λ₊ = 1/√2、j = 2432 + 384√2。変数 t の平方根分岐が現れるが、楕円曲線は非特異のまま。':'二つの分岐点の印を入れ替えると j は同じでも実周期は変わる。今の差は '+(f.T-f.t).toFixed(7)+'。')
+}
+function choose(n,i){let a=1;for(let j=1;j<=i;j++)a=a*(n+1-j)/j;return Math.round(a)}
+function diff(){
+ const m=num('mg'),r=m-1;$('ig').max=r; const i=Math.min(r,num('ig'));$('ig').value=i;
+ let v=Array.from({length:m},(_,k)=>(k%2?-1:1)*choose(r,k)),b=Math.max(...v.map(Math.abs)),g=graph('dg'),dx=(g.w-14)/m;
+ put('mval',m);put('wv',3*m+2);put('ival',v[i]);g.line(2,90,g.w-2,90,M);
+ v.forEach((y,k)=>{let x=7+dx*(k+.5),z=90-65*y/b;g.rect(x-.34*dx,Math.min(z,90),.68*dx,Math.abs(z-90),k===i?C:D,'i = '+k+'　'+y,k===i?1:.48);if(g.w/m>33||k===i)g.text(x,z+(y>0?-7:15),y,'middle',k===i);g.text(x,192,k,'middle',k===i)});
+ g.done();put('word','i = '+i+'　　 ζᵐ('+Array.from({length:m},(_,j)=>j===r-i?5:3).join(', ')+')');
+ put('dnote','位置を同じ重みで足すと総和は 0。位置 i の '+r+' 乗で重み付けすると '+fmt(Array.from({length:r},(_,k)=>-k-1).reduce((s,u)=>s*u,1))+' 倍になる。深さ '+m+' では '+r+' 階差分が最高深さの成分を決める。')
+}
+function signs(){
+ let k=num('kh'),a=data.h[k-2],n=2**(3*k+1),sum=a.find(([s])=>s===0)[1],g=graph('hg'),x0=40,dx=(g.w-x0-7)/a.length;
+ put('vh',6*k);put('hh',(k+2)*2**(k-1));put('kval',k);put('fh',(100*sum/n).toFixed(2)+'%');
+ [0,20,40,60].forEach(p=>{let y=168-2.46*p;g.line(x0,y,g.w-4,y);g.text(x0-5,y+4,p+'%','end')});
+ a.forEach(([s,z],i)=>{let x=x0+dx*(i+.5),y=246*z/n;g.rect(x-.34*dx,168-y,.68*dx,y,s?D:C,'S = '+s+'　'+fmt(z)+' 類',s ? .7 : 1);if(!s||dx>31||i===0||i===a.length-1)g.text(x,188,s,'middle',!s)});
+ g.done();put('hread','完全相殺　'+fmt(sum)+' / '+fmt(n)+' 類');put('hnote','どの '+(k-2)+' 座標を見ても対状態の符号差は零。'+(k-1)+' 座標で初めて差が出る。閉路に正負が混じる場合、少ない側の最小比率は 1/'+(k+2)+'。');
+}
+function bits(){
+ const v=num('db'),g=graph('bg'),hist=new Map(data.b),n=hist.get(v)||0,dx=(g.w-56)/46,x=k=>47+dx*(k+20.5),y=u=>167-147*u/140000,approx=k=>1048576*Math.exp(-k*k/20)/Math.sqrt(20*Math.PI);
+ put('dv',v);put('dhits',fmt(n));[0,40000,80000,120000].forEach(u=>{g.line(47,y(u),g.w-6,y(u));g.text(43,y(u)+4,u===0?'0':u/10000+'万','end')});
+ g.line(x(v),11,x(v),169,M,1,'2 3');for(let k=-20;k<=25;k++){let h=hist.get(k)||0;if(h)g.rect(x(k)-.41*dx,y(h),dx*.82,167-y(h),k===v?A:C,'D = '+k+'　'+fmt(h),k===v?1:.76);if(k%5===0)g.text(x(k),188,k,'middle',k===v)}
+ g.curve(Array.from({length:226},(_,i)=>[x(i/5-20),y(approx(i/5-20))]),D,2);g.done();
+ put('bnote','D = '+v+' の実測比率は '+(100*n/1048576).toFixed(5)+' %。主項からの予測は約 '+fmt(Math.round(approx(v)))+' 個。'+(v===0?'D = 0 は Lₘ が零という意味ではなく、付値がちょうど 3(m−1) になることを表す。':'個数 0 の階級も有限範囲での観測に限る。'))
+}
+
+function zetaWindows(){
+ const w=num('zw'),g=graph('zg'),n=data.z[w],xl=39,dx=(g.w-xl-5)/64,x=i=>xl+dx*(i+.5),y=t=>93-4.35*t;
+ for(let u of [-16,-8,0,8,16]){g.line(xl,y(u),g.w-3,y(u),u?L:M);g.text(xl-7,y(u)+4,u>0?'+'+u:u,'end')}
+ g.line(x(w),8,x(w),170,M,1,'2 3');data.z.forEach((v,i)=>{let z=y(v-1024);g.rect(x(i)-dx*.41,Math.min(z,93),dx*.82,Math.abs(z-93),w===i?A:v>=1024?C:D,i.toString(2).padStart(6,'0')+'　'+v);if(i%16===0||i===63)g.text(x(i),191,i)});
+ g.done();put('whits',fmt(n));put('zword',w.toString(2).padStart(6,'0'));put('znote','横軸は六桁の語の整数値、縦軸は個数 − 1,024。語 '+w+' の差は '+(n>1024?'+':'')+(n-1024)+'。全 64 語の個数は '+fmt(Math.min(...data.z))+' から '+fmt(Math.max(...data.z))+'。')
+}
+function spin(){
+ const v=num('cs'),c=v/10,g=graph('sg'),x0=94,x1=g.w-38,scale=(x1-x0)/13;
+ put('ch',c.toFixed(1));put('s2',v===10?'全て 0':'13 次');ppick('cpick',v);
+ for(let k of [0,3,6,9,12,13]){let x=x0+k*scale;g.line(x,13,x,161);if(k!==12||scale>24)g.text(x,185,k)}
+ ;[['SU(2) 同時',v===10?0:13,C],['SU(3) 同時',9,D],['SU(2) 順序積',9,A]].forEach(([l,n,color],i)=>{let y=39+i*48;g.text(0,y+4,l,'start');if(n){g.rect(x0,y-9,n*scale,18,color,l+'　'+n);g.text(x0+n*scale+7,y+4,n+'次','start',true)}else{g.line(x0,y,x1,y,M,1,'2 4');g.text(x0+12,y-7,g.w>367?'全ての次数で消滅':'全次数で零','start',true)}});
+ g.done();let a=(c**3)*2*(1-c*c)**2/425779200,b=c**3*40*(-23)/(4320*3**9);put('snote','三辺の積が現れる係数は、SU(2) 同時の 13 次が '+(v===10?'0':a.toExponential(5))+'、SU(3) 同時の 9 次が '+b.toExponential(5)+'。SU(2) の順序積では 9 次が '+(-(c**3)/512).toExponential(5)+'。')
+}
+const tabs=Array.from(document.querySelectorAll('nav button')),panes=Array.from(document.querySelectorAll('section')),render=[periods,diff,signs,bits,zetaWindows,spin],sources=['curve.md','dual.md','rings.txt','carrylaw / census.txt','windows.txt','star.md'];let active=0;
+function show(i){
+ active=i;tabs.forEach((t,j)=>{t.setAttribute('aria-pressed',j===i);panes[j].hidden=j!==i});
+ render[i]();put('origin',sources[i])
+}
+for(let i=0;i<tabs.length;i++)tabs[i].onclick=()=>show(i);
+for(let e of document.querySelectorAll('input'))e.oninput=()=>render[active]();
+for(let [s,e] of [['tpick','tg'],['cpick','cs']])$(s).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(e).value=b.dataset.v;render[active]()});
+window.addEventListener('resize',()=>render[active]());
+show(0);
+</script>
+</body></html>

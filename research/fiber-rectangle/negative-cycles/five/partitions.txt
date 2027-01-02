@@ -1,0 +1,12 @@
+n 15 negative {3: 15, 4: 15} positive {3: 15, 4: 15}
+unrestricted 35 frustration 36 gap 5
+n 45 negative {3: 90, 4: 180} positive {3: 180, 4: 111, 6: 1}
+unrestricted 330 frustration 324 gap 54
+n 75 negative {3: 225, 4: 525} positive {3: 525, 4: 300}
+unrestricted 925 frustration 900 gap 150
+n 105 negative {3: 420, 4: 1050} positive {3: 1050, 4: 576, 6: 1}
+unrestricted 1820 frustration 1764 gap 294
+n 135 negative {3: 675, 4: 1755} positive {3: 1755, 4: 945}
+unrestricted 3015 frustration 2916 gap 486
+positive partitions checked for every odd r from 3 to 31
+all partitions, packings and tour signs verified

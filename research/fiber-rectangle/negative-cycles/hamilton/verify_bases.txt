@@ -1,0 +1,6 @@
+pair 10 edges 27 tours 18 decision 17 rank 17
+cut 14 edges 54 tours 39 decision 39 rank 38
+half 14 edges 70 tours 37 decision 36 rank 36
+complete 20 edges 190 tours 171 decision 170 rank 170
+Kronecker entries 31929
+all explicit certificates passed

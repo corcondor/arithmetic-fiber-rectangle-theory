@@ -1,0 +1,260 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Long paths and the first separating order}
+\newcommand{\longtitle}{How long can an exchange evade all low-degree tests?}
+\hypersetup{pdftitle={How long can an exchange evade all low-degree tests?},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}SIGNED GRAPHS}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Discussion draft\quad 29 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\dsum}{\displaystyle\sum}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\begin{document}
+
+\newcommand{\bh}[2]{C_{#1}\vee C_{#2}}
+\newcommand{\vp}{\varnothing}
+\newcommand{\sg}{\sigma}
+\newcommand{\ssg}{\operatorname{sgn}}
+\newcommand{\wh}{\widehat}
+\newcommand{\supp}{\operatorname{supp}}
+\intro{For every $n\ge11$ there are two signings of $K_n$ with the same negative cycle counts at every length. They agree on every switching- and relabelling-invariant polynomial of degree below $d=\lceil n/2\rceil$. At degree $d$ the trace of the signed adjacency matrix power detects them. A transverse-field Ising model first detects them at exactly the same order. We give formulas for both differences.}
+
+\hd{1. The construction}
+Draw just the negative edges. Use two five-vertex rooted graphs. For $A$, join a new root to all vertices of a three-leaf star. For $B$, join it to all vertices of a triangle and an isolated vertex. Append a path of $t$ edges at the root, with new vertices, to get $A_t$ or $B_t$. At $t=0$ the path is empty.
+
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=0.83cm,every node/.style={font=\small\sffamily},
+  core/.style={draw=ink,line width=1.1pt},spoke/.style={draw=dimc,line width=.75pt},
+  tail/.style={draw=jade,line width=1.5pt}]
+\foreach \side/\off/\lab in {0/0/A,1/7.6/B}{
+ \begin{scope}[xshift=\off cm]
+ \coordinate (r) at (2.7,0);
+ \ifnum\side=0
+   \coordinate (a) at (0,0);
+   \coordinate (b) at (1.2,1.25);
+   \coordinate (c) at (1.2,.45);
+   \coordinate (d) at (1.2,-1.25);
+   \draw[core] (b)--(a)--(c) (a)--(d);
+ \else
+   \coordinate (a) at (0,0);
+   \coordinate (b) at (1.25,1.15);
+   \coordinate (c) at (1.25,.36);
+   \coordinate (d) at (1.25,-1.25);
+   \draw[core] (a)--(b)--(c)--cycle;
+ \fi
+ \foreach \v in {a,b,c,d}{\draw[spoke] (r)--(\v);}
+ \foreach \v in {a,b,c,d}{\fill[ink] (\v) circle[radius=2.7pt];}
+ \draw[tail] (r)--(5.7,0);
+ \foreach \z in {2.7,3.7,4.7,5.7}{\fill[jade] (\z,0) circle[radius=2.7pt];}
+ \node[above,text=jade] at (2.7,.1) {root};
+ \node[below,text=ink] at (4.25,-.15) {$\lab_3$};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+For $0\le a<b$ take $X$ and $Y$ with negative graphs
+\[
+      X:\ A_a\sqcup B_b,\qquad Y:\ A_b\sqcup B_a.
+\]
+Every other edge is positive. Extra isolated vertices of the negative graph may be added equally. Write $\Delta$ for $X$ minus $Y$, $S$ for the zero-diagonal signed adjacency matrix, $b_j$ for the number of negative simple $j$-cycles up to reversal and rotation, and $d=a+6$.
+
+\begin{theorem}\label{main}
+All $b_j$ agree. The multisets of induced signed subgraphs agree up to isomorphism for every order at most $d-2$. All switching- and relabelling-invariant polynomials of degree below $d$ agree. With $p_H$ the sum of sign products over distinct edge sets isomorphic to $H$ and $\vee$ denoting identification at one vertex only, put $D=3(-2)^{d-1}$. Then
+\[
+  \boxed{\Delta p_{\bh3{d-3}}=D,\qquad \Delta\tr(S^d)=4dD.}       \tag{1}
+\]
+Thus order $d-1$ suffices for the induced subgraph multiset even up to switching isomorphism. The first separating invariant degree is $d$. In the model of Section 4 the first ground-energy difference is also at $d$.
+\end{theorem}
+
+Taking $a=\lfloor(n-11)/2\rfloor$ and $b=n-10-a$ gives $b=a+1$ or $a+2$ and $d=\lceil n/2\rceil$. Thus no fixed-degree collection of additional polynomials can repair the loss of information in all the $b_j$, even if one can measure every polynomial of those degrees.
+
+\newpage
+\hd{2. Why the whole cycle vector is unchanged}
+For a graph $R$ let $P_R(x,y)$ count edge subsets forming a forest of paths, with $x$ per selected edge and $y$ per nonempty component. Unused vertices are ignored. For a rooted graph retain three separate polynomials according as the selected degree at the root is zero, one or two.
+
+\begin{lemma}\label{rooted}
+The three rooted polynomials agree between $A$ and $B$. In particular $P_{A_t}=P_{B_t}$ for every $t$.
+\end{lemma}
+\begin{proof}
+The two four-vertex bases have the same polynomial $1+3xy+3x^2y$. Selecting all three edges would give a vertex of degree three in the star and a cycle in the other base. Neither is a path forest. For a selection of $k$ edges in $p$ components there are $z=4-k-p$ unused vertices and $2p$ ends. Each admissible choice of new edges from the root goes to these vertices. The following table gives the number of choices and the change in $p$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Neighbours selected for the root & Choices & Change in $p$\\\midrule
+None & $1$ & $0$\\
+One unused vertex & $z$ & $1$\\
+One end & $2p$ & $0$\\
+Two unused vertices & $\binom z2$ & $1$\\
+One unused vertex and one end & $2pz$ & $0$\\
+Ends of different paths & $\binom{2p}2-p$ & $-1$\\\bottomrule
+\end{tabular}
+\end{center}
+Each row is determined by $(k,p)$ and gives the same selected degree at the root on both sides. Appending a path only uses that degree. If a selected initial segment meets the root, degree two is forbidden, degree zero creates a new path and degree one extends a path. All other segments are unaffected.
+\end{proof}
+
+\smh{The completion argument.}
+Write $\sigma_e=1-2x_e$ with $x_e$ indicating a negative edge. In the signed sum over $j$-cycles, a selected subset $L$ of negative edges has weight $(-2)^{|L|}$ times the number of cycles completing it. A proper selection must be a path forest. For $k$ edges and $p$ nontrivial paths the number is zero if $k+p>j$, and otherwise is
+\[
+          \binom{n-k-p}{j-k-p}\,2^{p}(j-k-1)!/2 .
+\]
+Contract oriented paths and order the blocks around a circle to see this. Disjoint union multiplies the path-forest polynomials, so the lemma handles all proper selections. A selection equal to a full cycle lies entirely inside a core, since each tail edge is a bridge in the negative graph. Both negative graphs contain one of each core. The signed sums agree, hence so do all $b_j$.
+
+\smh{What is being exchanged.}
+The two cores themselves have different numbers of triangles. Matching only their path-forest polynomials would not justify replacing one core in isolation. Keeping one of each fixes all the full-cycle terms. The long tails delay detection of which core is attached to which path.
+
+\newpage
+\hd{3. Why the first degree is sharp}
+\smh{A subgraph count.}
+Work first with ordinary, non-induced copies inside the negative graph. Compare connected selections on at most $d-1=a+5$ vertices. Selections wholly in cores or wholly in paths give equal totals. A connected selection meeting both a core edge and a tail edge uses an initial segment of that tail, of length $t\ge1$. Terms with $t\le a$ cancel by comparing each core with itself. For $t>a$ compare the two long tails. Both have a root adjacent to all four base vertices.
+
+If at most two edges of the four-vertex base are used, the counts of every shape agree. Indeed, for zero, one or two edges the possibilities there are the empty set, one edge or two adjacent edges, with the same multiplicities. Include unused base vertices in this comparison. The root is connected to all four, so transporting the subset and the selected spokes by a permutation preserves the shape. A difference must use all three base edges.
+
+For the star these require four base vertices. For the triangle they require three. There is also the root and there are $t$ tail vertices. Thus nothing differs below $a+5$ vertices. At exactly $a+5$, only the triangle can contribute, with $t=a+1$. The root must be joined to one, two or three vertices of this triangle. With one spoke the selection is a triangle with a path of length $a+2$ attached at a vertex. It occurs three extra times in $X$. With two spokes the selection has $d$ edges and a leaf. With three it has $d+1$ edges.
+
+\smh{Disconnected selections and induced subgraphs.}
+Equality for connected shapes through order $s=d-2$ implies equality of all subgraph counts through that order. To see this, first pass from injective maps to all edge-preserving maps by partitioning the source vertices according to equal images. Loops give zero and repeated edges can be coalesced. A connected image is connected. Counts of all maps multiply on disjoint unions. Subtract collisions in order of increasing source size to recover injective counts. This also proves equality for \emph{disconnected} shapes of order $s+1$, since every proper component and each collision uses at most $s$ vertices. Isolates are harmless. Inclusion and exclusion on missing edges gives the induced assertion through order $s$.
+
+\smh{Returning to signs.}
+Averaging against edge-sign characters shows that every invariant is a linear combination of $p_H$ for simple even graphs $H$ without isolates, including the empty term. Switching forces even degrees and permutations force equal coefficients on every orbit. All tests on at most $d-2$ vertices agree. With at most $d-1$ edges an even graph on more vertices must be a union of cycles on $d-1$ vertices. For a single cycle use Section 2. For several cycles, expand the product of their separate orbit sums. Contributions where cycles intersect have fewer vertices, and the disjoint term has a positive multiplicity. This proves agreement below degree $d$.
+
+At degree $d$, a connected even graph other than a cycle on at least $d-1$ vertices must consist of two cycles joined at one vertex. Expand its sign product in negative selections. The only possible difference is the three extra one-spoke selections above. The two-spoke selection cannot itself be even. There is exactly one completion of each one-spoke selection, joining its two odd vertices. They are distinct and nonadjacent in the selection since $a+2\ge2$. This yields precisely $\bh3{d-3}$ and the first formula of (1).
+
+\newpage
+\hd{4. A trace and an energy}
+In $\tr(S^d)$ every closed walk with a repeated edge reduces by $\sigma_e^2=1$ to a term of degree at most $d-2$. Their sum is invariant. A walk with all edges distinct has connected even support. The only differing orbit sum is the one in (1). Each such joined pair has $4d$ closed Euler tours counted with starting point and direction. Indeed, start at the junction and take the first of two fixed cycles, with two choices of orientation for each one, then rotate the resulting word in $d$ ways. This proves the second formula of (1) and the asserted sharpness for both tests.
+
+Now place a spin on each vertex. Use the Pauli operators $X_v,Z_v$ and the Hamiltonian
+\[
+ H(x)=\sum_v (I-Z_v)/2-\sum_{uv}x_{uv} X_uX_v,\qquad
+ E(g\sg)=\sum_{j\ge1} e_j(\sg)g^j ,
+\]
+where $E(x)$ denotes the analytic ground-energy branch near zero. Set $x_e=g\sg_e$ in the second formula. The vacuum at zero coupling is the all-up vector. Each coefficient of order $j$ is a switching-invariant polynomial in the signs of degree at most $j$. Indeed $Z_v$ negates the couplings incident with $v$ by conjugation. Relabellings also act by conjugation. A nonzero monomial has connected support, because upon setting all other bonds to zero the energies on different components add. These facts are also proved in \file{spin.pdf}.
+
+Write $w_{i,j}$ for the coefficient in $E(x)$ of the product of all distinct bonds of $\bh{i}{j}$. Define $\kappa_j=2^{1-j}\binom{2j-2}{j-1}$.
+
+\begin{theorem}[Two cycles meeting at one site]\label{two}
+For $i,j\ge3$,
+\[
+ \boxed{w_{i,j}=-2\left[\kappa_{i+j}
+       -\left(3-\frac1i-\frac1j\right)\kappa_i\kappa_j\right]<0.}       \tag{2}
+\]
+In the construction of Section 1,
+\[
+       \Delta e_k=0\quad(k<d),\qquad
+       \boxed{\Delta e_d=D w_{3,d-3}\ne0.}                           \tag{3}
+\]
+\end{theorem}
+
+For (3), repeated bonds at order $d$ reduce to lower-degree sign monomials. By connectedness and Section 3 the only remaining difference is the orbit of $\bh3{d-3}$. Its coefficient for each individual edge set is (2). This gives (3) and completes the proof of Theorem~\ref{main} subject to the computation of (2).
+
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}\toprule
+$n$ &$a,b$ &$d$ &$D$ &$\Delta\tr(S^d)$ &$\Delta e_d$\\\midrule
+11&0,1&6&$-96$&$-2304$&504\\
+13&1,2&7&192&5376&$-2064$\\
+15&2,3&8&$-384$&$-12288$&8160\\\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\hd{5. Computing the joined-cycle coefficient}
+\smh{Ordered spin flips.}
+Write $Z_T(x)=\langle\vp|\exp(-T H(x))|\vp\rangle$ for the vacuum matrix element, where $T>0$. For a fixed finite graph, coefficientwise near zero,
+\[
+               E(x)=-\lim_{T\to\infty}T^{-1}\log Z_T(x).
+\]
+For clarity, at zero the simple eigenvalue is separated by a gap of one. In a sufficiently small complex polydisc the spectral projection for that eigenvalue is analytic and its vacuum overlap is near one. Contours enclosing the remaining spectrum may be chosen in $\Re z>1/2$ while $|E(x)|<1/4$. The resolvent formula for the exponential gives $Z_T=e^{-TE(x)}(c(x)+O(e^{-T/4}))$ uniformly there, with $c(0)=1$. Use the logarithm at the origin and Cauchy's formula on a smaller polydisc. This justifies the coefficient limit without taking a thermodynamic limit.
+
+For a set of distinct bonds, iterate the integral formula for the exponential about the diagonal part. In an ordered sequence each bond flips its two endpoints. Between insertions a basis vector with $k$ reversed spins contributes $\exp(-k\,\Delta t)$. The final state must be the vacuum. The sum over all orders is the integral over the cube of bond times in $[0,T]$, with weight $\exp(-\sum_v L_v)$, where $L_v$ is the time spin $v$ is reversed. There is no factorial because the labels are distinct.
+
+For two cycles sharing one site, the only proper nonempty even subsets are the two cycles themselves. Taking the logarithm therefore subtracts exactly the product of their separate contributions. In each cycle the two bond times at the junction define an interval, say $I$ and $J$. At the junction the difference of weights is
+\[
+              e^{-|I\triangle J|}-e^{-|I|-|J|}.
+\]
+It is nonnegative and strictly positive on overlapping intervals of positive intersection length. Other vertices have two incident times and contribute $f(t-s)=e^{-|t-s|}$ each.
+
+\smh{From bond times to two integrals.}
+Put $g_k=f^{*k}$, the $k$-fold convolution on $\mathbb R$. Fix an endpoint of the first interval as the time origin. Division by $T$ and integration over common translation leave a factor $(1-\mathrm{span}/T)_+$ tending increasingly to one, with span the full range of relative times. Monotone convergence applies to the nonnegative integrand. The two orientations of each interval give a factor of four. For lengths $x,y\ge0$, integration of the remaining times along the other vertices of the cycles gives $g_{i-1}(x)g_{j-1}(y)$. To integrate the relative displacement, put $m=\min(x,y)$. The overlap has two linear ramps and a plateau of width $|x-y|$. The resulting integral is
+\[
+\begin{aligned}
+ e^{-(x+y)}\left[|x-y|(e^{2m}-1)+2\int_0^m(e^{2s}-1)\,ds\right]
+ &=g_2(x-y)-g_2(x+y),
+\end{aligned}
+\]
+since $g_2(u)=(1+|u|)e^{-|u|}$. This integral is strictly positive for $x,y>0$.
+
+\newpage
+\hd{6. Evaluation and extensions}
+Define $A_-$ and $A_+$ by
+\[
+ A_\pm=\int_0^\infty\!\!\int_0^\infty
+             g_{i-1}(x)g_{j-1}(y)g_2(x\pm y)\,dx\,dy .
+\]
+We have just proved $-w_{i,j}=4(A_--A_+)>0$. By evenness, $2(A_-+A_+)=g_{i+j}(0)$. The value of $g_k(0)$ for $k\ge1$ is $\kappa_k$. For instance the transform $\int f(x)e^{-itx}dx=2/(1+t^2)$ gives
+\[
+   g_k(0)=\frac{2^k}{2\pi}\int_{\mathbb R}(1+t^2)^{-k}\,dt
+          =2^{1-k}\binom{2k-2}{k-1}.
+\]
+The last integral follows by integration by parts starting at $k=1$. In particular all the integrals above are finite. To evaluate the plus sign, put
+\[
+ p_k=\int_0^\infty g_{k-1}(x)e^{-x}dx=\frac{\kappa_k}{2},\qquad
+ q_k=\int_0^\infty xg_{k-1}(x)e^{-x}dx=\frac{k-1}{2k}\kappa_k .
+\]
+For the last equality scale $f$ to $e^{-c|x|}$. Its $k$-fold convolution at zero is $c^{1-k}\kappa_k$. Differentiate at $c=1$ and sum over the $k$ equivalent factors. Thus $A_+=p_ip_j+q_ip_j+p_iq_j$, and $4(A_--A_+)=2\kappa_{i+j}-8A_+$. This proves (2).
+
+\smh{More than two pieces.}
+Fix a multiset of tail lengths and the total numbers of $A$ and $B$ cores. All assignments have the same full cycle vector. In two assignments let $a$ be the shortest length at which the number of $B$ cores differs. Define $r$ as the difference in the number of $B$ cores with tails strictly longer than $a$. Then $r\ne0$. The same proof gives (1) and (3) with $d=a+6$ and $D=3r(-2)^{d-1}$. In fact the counts of cores reaching a segment of length $t$ first differ at $t=a+1$, with difference $r$ for $B$. With $m$ distinct lengths $L,\ldots,L+m-1$ and $\lfloor m/2\rfloor$ copies of $B$, this gives $\binom m{\lfloor m/2\rfloor}$ different classes on $m(5+L)+\binom m2$ vertices, indistinguishable through degree $L+5$ even with the full vector.
+
+\smh{Checks and context.}
+\file{tails.py} checks the two rooted polynomials, all cycle counts at orders 11--14 by a simple-path recurrence, the energies at 11--15 directly in the spin basis, (1) for traces at 11--40 and all 16 joined weights with $i+j\le12$ by a labelled recurrence. At $n=25$ the statistic $J$ of \file{degree.pdf} is $231737008721376$ on both graphs, but $\Delta\tr(S^{13})=638976$. This is an explicit limitation of the finite test.
+
+{\small Yuta Shibahara proposed connecting cycle-character orthogonality and arithmetic differences to quantum perturbation theory. These constructions and calculations were developed with AI assistance. See \file{../ORIGINS.md}. For background on transverse-field methods, see \href{https://arxiv.org/abs/1709.03609}{Singh and Young, Section III} and the \href{https://www.statslab.cam.ac.uk/~grg1000/papers/qimfinalUS.pdf}{continuous-time setting of Björnberg and Grimmett}. The coefficient proof above is finite-dimensional and self-contained.}
+
+\end{document}

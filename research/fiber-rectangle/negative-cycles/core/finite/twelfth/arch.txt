@@ -1,0 +1,11 @@
+Borel kernel agrees with every monomial column through s^44
+Transmutation integral vs direct interval leading terms: 1..22
+F coefficients 1..6 1 -3/2 3/5 25/168 107/2100 1321/297000
+8 0.6391246836
+16 0.7316599498
+32 0.8294259083
+64 0.8737472131
+96 0.9098231390
+128 0.9228496014
+160 0.9269629638
+Sign changes through 160 at 2 3 7 14 25 41 62 88 122

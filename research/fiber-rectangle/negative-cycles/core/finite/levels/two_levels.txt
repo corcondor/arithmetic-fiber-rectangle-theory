@@ -1,0 +1,7 @@
+two copies, N = 82 sites in trial square 6888
+lower 0.27756039043262472129023177458126 width 10^-32 integer residual OK
+one-coordinate central moments 1 0 72 0 7776 -5184 912384
+12d times the reduced inverse moment 1 1/2 3/4 3/2 181/48 407/36 67183/1728 386179/2592 38653945/62208
+threshold divided by 12d exp(-2d) 1 -1/2 -1/2 -7/8 -53/24 -995/144 -43057/1728 -1033105/10368 -26770483/62208
+p+2 <= 5000 pairs 125 both good 311 1289 joint energy floor x10^6 9473937
+p+2 <= 10000 pairs 204 both good 311 1289 5279 joint energy floor x10^6 6923229

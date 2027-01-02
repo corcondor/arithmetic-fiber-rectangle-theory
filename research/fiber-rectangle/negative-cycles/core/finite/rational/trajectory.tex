@@ -1,0 +1,1266 @@
+% Standalone. Run XeLaTeX twice with shell escape disabled.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=17pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xcolor,booktabs,fancyhdr,hyperref}
+\usepackage{tikz}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.92]{Latin Modern Mono}
+\definecolor{ink}{HTML}{182F46}
+\definecolor{jade}{HTML}{026762}
+\definecolor{dimc}{HTML}{425B70}
+\definecolor{pale}{HTML}{ECF5F2}
+\newcommand{\runtitle}{Rational trajectories and prime powers}
+\newcommand{\longtitle}{Rational trajectories and two 79-adic limits}
+\hypersetup{pdfauthor={Yuta Shibahara and AI},bookmarksopen=true,bookmarksopenlevel=0,pdftitle={Rational trajectories and two 79-adic limits},colorlinks=true,linkcolor=jade,urlcolor=jade,citecolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}\runtitle}
+\fancyhead[R]{\sffamily\small\color{jade}THE REPEATED BRACKET}
+\fancyfoot[L]{\sffamily\footnotesize\color{dimc}Research draft\quad 31 December 2026\qquad Not peer reviewed}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.112}
+\emergencystretch=2em
+\raggedbottom
+\newtheoremstyle{ncv}{8pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{jade}}{.}{.45em}{}
+\theoremstyle{ncv}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hd}[1]{{\par\medskip\sffamily\bfseries\color{ink}\large #1\par}\nopagebreak}
+\newcommand{\smh}[1]{{\sffamily\bfseries\color{jade}#1}\enspace}
+\newcommand{\intro}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{18.5}{23}\selectfont\longtitle\par}\vspace{3pt}\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\D}{\mathcal D}\newcommand{\K}{\mathcal K}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\pg}[1]{\newpage\hd{#1}}
+\newcommand{\tagline}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\cut}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reference}[2]{\par{\small\href{#1}{#2}\par}}
+\definecolor{rust}{HTML}{AB482E}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\E}{\mathbb E}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Lmb}{\Lambda}
+\newcommand{\vp}{\nu_p}
+\newcommand{\dlog}{\,d\log}
+\newcommand{\teich}[1]{[#1]}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\chapnav}[2]{\pdfbookmark[0]{#2}{part#1}\hypertarget{parttop#1}{}}
+\newcommand{\chapgo}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\ffp}{\F_p}
+\newcommand{\lbar}{\overline L}
+\newcommand{\tht}{\theta}
+\newcommand{\al}{\alpha}
+\newcommand{\sg}{\sigma}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\ffrac}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\argg}{\mathcal R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\prm}{\mathfrak p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\hl}[1]{\textcolor{jade}{\textbf{#1}}}
+\newcommand{\ul}[1]{\underline{#1}}
+\newcommand{\pt}[2]{\hyperlink{parttop#1}{#2}}
+\newcommand{\eql}[1]{\quad\mathrm{(#1)}}
+\begin{document}
+\chapnav{1}{01   Two limits at 79}%
+\intro{The same equation controls a time-dependent cubic Hamiltonian and a sequence of Lie brackets. Its distinguished trajectory becomes rational at exactly three primes $p\ge5$. A pair of conjugate poles lets the parity of a large exponent survive in the bracket, even at arbitrarily high precision.}
+{\sffamily\small\color{dimc}Original questions by Yuta Shibahara (corcondor). Joint research by Yuta Shibahara and AI.}
+\hd{1\quad A numerical distinction that persists}
+Write $L_m=L_m(1)$ for the original repeated bracket and put
+\[
+ S_m=\frac{L_m}{4^{m-1}(m-1)!},\qquad
+ (L_1,L_2,L_3,L_4)=(1,-36,1728,144000).
+\]
+At $p=79$ split $S_{k p^a}$ by the parity of $a$. Even and odd exponents have limits in $\zz_{79}$ for every fixed positive integer $k$. Here are two examples. The table gives residues of the limits.
+\begin{center}
+\begin{tabular}{rlrrr}
+\toprule
+$k$ & Exponents & $\bmod 79$ & $\bmod 79^2$ & $\bmod 79^3$\\
+\midrule
+1 & even & 1 & 2450 & 164716\\
+1 & odd  & 2 & 1424 & 369643\\
+12 & even & 22 & 812 & 25776\\
+12 & odd  & 22 & 3814 & 265936\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $1\le k<79$ the limits are always distinct. The first digit suffices except at $k=12$. There the even limit minus the odd limit, divided by 79, is $41+40\cdot79$ modulo $79^2$. We identify which pole pairs supply the two digits.
+
+At 37 there is just one limit for each $k$. We prove exact valuations, hence nonvanishing, for both primes throughout $1\le k<p$, $a\ge1$. The argument also gives information on integer zeros away from these sequences. We do not assume that any zero exists.
+
+\newpage\chapnav{2}{02   Normalization and scope}%
+\hd{2\quad The integer and its normalization}
+Let $\partial=d/dx$, $D=x\partial$ and define formal series and operators by
+\[
+ \begin{aligned}
+ W&=x+W^2W'-2xW(WW')',\qquad V=WW',\\
+ B&=(W\partial)^3 W,\qquad
+ P_{\rm op}=D+2\partial(W^3\partial D),\\
+ L_m&=4^{m-1}[x^m]\prod_{j=1}^{m-1}(P_{\rm op}-j)\,B .
+ \end{aligned}
+\]
+The first equation determines $W\in x\zz[[x]]$ one coefficient at a time. The operator has diagonal $1,2,\ldots$ on the positive monomials, and its off-diagonal part raises degree. The normalization $S_m$ removes the factorial incurred when projecting onto degree $m$.
+
+The bracket in this series of papers is $\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$. The order $m$ is its depth. The power of the transverse field and the number of spins in the original model are different indices. We use the coefficient realization above as our starting definition. No independence conjecture for real multiple zeta values enters the proof.
+
+\hd{A valuation theorem}
+\begin{theorem}
+For $p\in\{37,79\}$, $1\le k<p$, $m=kp^a$, $a\ge1$,
+\[
+ \vp(L_m)-\vp((m-1)!)=
+ \begin{cases}
+ 1&p=37,\quad k\in\{17,28,29,\ldots,36\},\\
+ 1&p=79,\quad 2\mid a,\quad k\in\{33,34,38,78\},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+Here $\vp(p)=1$. In particular the nonzero first correction at $k=12$ distinguishes two \emph{unit} limits. It is a different test from the vanishing of one branch modulo 79. The proof combines a uniform congruence with finite calculations in small rings.
+
+\pg{3\quad The path formula}
+Put $K=W^3/x^2$ and use square brackets for coefficients, for example $K[j]=[x^j]K$. In degrees $1,\ldots,m$,
+\[
+ (P_{\rm op})_{ij}= i\,\id_{i=j}+2(i+1)j^2 K[i-j].
+\]
+Eliminating in increasing degree gives
+\[
+ c_i=B[i]+2(i+1)\sum_{0<j<i}\frac{j^2}{m-j}K[i-j]c_j,\qquad
+ S_m=c_m .
+\]
+Indeed the row functional $B\mapsto c_m$ has last entry 1 and annihilates $(m-P_{\rm op})$ by substitution. The last row of the normalized product defining $S_m$ has these properties by the characteristic polynomial. They determine the row by descending triangular substitution.
+
+\hd{Freezing the denominators}
+Let $p$ be a prime and $m=kp^a$, $k\ge1$, $b=\lfloor\log_p k\rfloor$, $a>b$. Then $m<p^{a+b+1}$, so in $\Q_p$ we have
+\[
+ \frac{j^2}{m-j}=-j-m+\frac{m^2}{m-j}\equiv-j
+     \pmod{p^{a-b}}\qquad (0<j<m).
+\]
+Consequently $S_m\in\zz_p$ and
+\[
+ S_m\equiv C[m]\pmod{p^{a-b}},\qquad
+ C+2\partial(W^3\partial C)=B .
+\]
+The frozen equation acts triangularly with diagonal 1. This gives $C\in x\zz[[x]]$. In particular the only approximation in this step has an explicit precision, uniform over every possible intermediate vertex. When $a=1$ and $1\le k<p$ it yields just the first digit.
+
+For later use define $C^*=(D+1)^{-1}C$ and $\beta=(D+1)^{-1}B$. Direct differentiation gives
+\[
+ \beta=(W^2 V'-V^2/2)/x,\qquad
+ C^*=\beta-2K D(D+1)C^*.
+\]
+At odd primes the factor $1/2$ causes no loss of precision.
+
+\newpage\chapnav{3}{03   The Hamiltonian trajectory}%
+\hd{4\quad A time-dependent cubic Hamiltonian}
+Take $u$ as time. Hamilton's equations for
+\[
+ \mathcal H(u,\rho,v)=\tfrac12v^2-\rho^2+\tfrac23u\rho^3
+\]
+are $\dot\rho=v$, $\dot v=2\rho-2u\rho^2$. A dot denotes $d/du$. At infinity prescribe $\rho=u^{-1}+O(u^{-3})$ and odd powers of $u^{-1}$. For $t=u^{-2}$, $\theta=t\,d/dt$, write $\rho=a(t)/u$. Substitution gives
+\[
+ a-a^2=t(1+\theta)(1+2\theta)a,\quad a(0)=1,\qquad
+ a_j=-j(2j-1)a_{j-1}-\sum_{0<i<j}a_i a_{j-i}.
+\]
+This is a unique integral formal trajectory, $a=1-t+5t^2+\cdots$. We need no analytic summability of its expansion at infinity.
+
+\hd{The coordinate conversion}
+Put $X=t a(t)^2$ and make the substitution $x=X=\rho^2$. We have
+\[
+ W(X)=-\dot\rho=t(a+2\theta a),\qquad
+ V(X)=\frac{\ddot\rho}{2\rho}=1-a,\qquad
+ W\partial=-\frac1{2\rho}\frac{d}{du}.
+\]
+Indeed $\partial_x=(2\rho\dot\rho)^{-1}d/du$ gives the second formula from the first. Differentiating $1-u\rho$ shows $2V'=1/W-(1-V)/x$. This is precisely the defining equation on page 2, and $X=t+O(t^2)$ has an integral compositional inverse.
+
+The potential varies with time. Freezing $u$ in a level curve of $\mathcal H$ discards part of this differential equation. Our calculation keeps the time dependence throughout. The trajectory serves as a formal auxiliary system for the integer sequence. We make no identification of $u$ with laboratory time in the original spin problem.
+
+\pg{5\quad A single differential for the limit}
+Here is a short verification of the static reduction in Part IX, included to fix the sign and normalization. Write $D_W=W\partial$ and $A=WC$. From
+\[
+ D_W(W^2D_W C)=W D_W^2 A-(D_W V)A,\qquad
+ 1-2D_W V=W(1-V)/x
+\]
+we get $(1-V)A+2xD_W^2 A=xD_W^2 V$. In terms of the operator
+$\mathcal J Y=\ddot Y-(v/\rho)\dot Y+2u\rho Y$, this says
+\[
+ \mathcal J A=\tfrac12\mathcal J V-u\rho(1-u\rho).
+\]
+The Hamilton equations give $\mathcal J1=2u\rho$, $\mathcal Jv=-2\rho^2$ and $\mathcal J(u^2v-2u\rho)=4u\rho-10u^2\rho^2$. Hence
+\[
+ 10 A=2-3u\rho-u^2 v=3V-1+W(1-V)^2/x.
+\]
+The last expression is $2D_W(W-V+V^2/2)$. Dividing by $W$ gives a series with zero constant term. Uniqueness in the triangular static equation now proves $10 C=(2W-2V+V^2)'$.
+
+Multiplying $2V'=1/W-(1-V)/x$ by $xV$ gives $D(W-V^2)=V-V^2$, so $W-V=(D-1)(V^2-W)$. In particular
+\[
+ 10 C[m]=(m+1)[x^{m+1}]\big((2m+1)V^2-2mW\big).
+\]
+Put $F=V^2/x$. Combining with page 3 for $m=kp^a$ gives
+\[
+ \boxed{10S_{kp^a}\equiv F[kp^a]\pmod{p^{a-b}}}\qquad
+ (b=\lfloor\log_p k\rfloor<a).
+\]
+In every numerical valuation theorem below $10$ is a unit. This formula transfers our trajectory calculation back to the moving path sum without changing a digit in the indicated range.
+
+\newpage\chapnav{4}{04   Rational reduction}%
+\hd{6\quad Which primes admit rational motion?}
+\begin{theorem}
+For a prime $p\ge5$, the distinguished $a(t)$ reduced modulo $p$ is a rational function over $\overline{\F}_p$ exactly when $p=5,37,79$.
+\end{theorem}
+The three solutions $P/Q$ are as follows. Entries are read modulo the indicated prime. Their constant terms agree and are nonzero.
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+$p$ & $P$ & $Q$\\
+\midrule
+5 & $1-t$ & $1$\\
+37 & $-6(t+8)$ & $(t+10)^2$\\
+79 & $2(t+24)(t^2+46t+63)$ & $(t^2+48t+41)^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For verification put $U=PQ+2(Q\theta P-P\theta Q)$. Clearing denominators in
+\[
+ PQ-P^2=tU+tQ^2\theta(U/Q^2)
+\]
+gives a polynomial equality in each case. This holds since $(1+2\theta)(P/Q)=U/Q^2$. Uniqueness of the expansion at zero proves sufficiency.
+
+\hd{Restrictions from a finite pole}
+Suppose that $\rho(u)=a(u^{-2})/u$ is rational. At a nonzero pole $\alpha$, the order of $\rho^2$ must be at most the order of $\rho$ plus two. A simple pole is impossible since the second derivative then has a nonzero cubic pole. Thus the pole is double with leading coefficient $-3/\alpha$, by balancing $\ddot\rho=-2u\rho^2+2\rho$.
+
+At zero a pole has order at most three. Oddness and the second derivative exclude a simple pole. If present its principal part is
+\[
+ -6/u^3+6/(11u).
+\]
+Indeed comparing orders five and three gives the leading coefficient $-6$ and the equation $11c=6$ for the residue. At $p=11$ such a pole is impossible.
+
+\pg{7\quad The obstruction at order six}
+Write $z=u-\alpha$ and $T=\alpha^2$. For a nonzero pole expand
+\[
+ \rho=\sum_{j\ge0} A_j(T)\frac{z^{j-2}}{\alpha^{j+1}},\qquad A_0=-3.
+\]
+Equating the coefficient of $z^{j-4}$ in $\ddot\rho-2\rho+2u\rho^2=0$ gives
+\[
+ (j-2)(j-3)A_j-2T A_{j-2}
+ +2\sum_{v=0}^j A_vA_{j-v}+2\sum_{v=0}^{j-1}A_v A_{j-1-v}=0
+\]
+with negative indices omitted. For $j>0$ the multiplier of $A_j$ is $(j-6)(j+1)$. At $j=1$ we get $-10 A_1+18=0$, which rules out a nonzero pole at $p=5$. At all larger primes the system up to $j=5$ is invertible. Its solution is
+\[
+\begin{aligned}
+ A_1&=9/5,& A_2&=-63/50+T/2,\\
+ A_3&=261/250-T/2,&
+ A_4&=-2727/2500+3T/5-T^2/20,\\
+\end{aligned}
+\]
+\[
+ A_5=(66663-40500T+4625T^2)/37500.
+\]
+At $j=6$ the unknown coefficient drops out. The remaining expression is
+\[
+ -\frac{3}{3125}(1250T^2-9375T+14553)=0 .
+\]
+This forces every nonzero pole into at most two opposite pairs. We only need necessity, so no assumption about higher resonances is required.
+
+Since the rational function vanishes at infinity, its principal parts give the whole function. Combining the poles $\pm\alpha$ with the same $T$ gives
+\[
+ -\frac{12u}{(u^2-T)^2}+\frac{18u}{5T(u^2-T)}.
+\]
+There is no remaining polynomial part. The coefficients of this pair at $u^{-1}$ and $u^{-3}$ are $18/(5T)$ and $-42/5$.
+
+\pg{8\quad A finite list from two Laurent coefficients}
+For $p>5$ let $e$ be 1 if zero is a pole and 0 otherwise, and let $s$ be the number of nonzero pairs. Comparing the first two coefficients with $\rho=u^{-1}-u^{-3}+O(u^{-5})$ gives
+\[
+ 1=\frac{6e}{11}+\frac{18}{5}\sum_T\frac{1}{T},\qquad
+ 5=30e+42s\quad\text{in }\ffp .
+\]
+At 11, omit the first term, since $e=0$. The second equality already makes the list short.
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+ & $s=0$ & $s=1$ & $s=2$\\
+\midrule
+$|5-30e-42s|$ for $e=0$ & 5 & 37 & 79\\
+$|5-30e-42s|$ for $e=1$ & 25 & 67 & 109\\
+\bottomrule
+\end{tabular}
+\end{center}
+For 67, the first equality forces $T=198/25$. But
+\[
+ 1250\cdot198^2-9375\cdot198\cdot25+14553\cdot25^2
+ \not\equiv0\pmod{67}.
+\]
+For 109 both roots of the obstruction are required, so their reciprocal sum is $9375/14553$. This contradicts the required $25/198$, since
+\[
+ 9375\cdot198-25\cdot14553\not\equiv0\pmod{109}.
+\]
+Together with the verified solutions on page 6, this completes the classification. The calculations of the obstruction and the candidate primes use only the short recurrence on page 7.
+
+\hd{The remaining two primes}
+We now take $p=37$ or $79$. At 37 the zeros and poles of $a$ split over $\ffp$. At 79 they split over $\F_{p^2}$. We will also meet the zeros of a linearized determinant, so the pole field of $a$ alone does not yet settle the period. The argument below controls that extra source of poles to all precisions.
+
+\newpage\chapnav{5}{05   Uniform precision}%
+\hd{9\quad A period independent of precision}
+Define $d=1$ at 37 and $d=2$ at 79.
+\begin{theorem}
+For all $n\ge1$ we have
+\[
+ F[p^d n]\equiv F[n]\pmod{p^{\vp(n)}} .
+\]
+Consequently, for $k\ge1$, $b=\lfloor\log_p k\rfloor$ and $a>b$,
+\[
+ \boxed{S_{kp^{a+d}}\equiv S_{kp^a}\pmod{p^{a-b}}.}
+\]
+Each residue class of $a$ modulo $d$ has a limit, with error in $p^{a-b}\zz_p$. The estimates do not require $p\nmid k$.
+\end{theorem}
+The second statement follows from the first and page 5. At the first few exponents denominators may matter. The assertions of integrality and error are made only in the displayed range.
+
+\hd{Pulling back the logarithmic differential}
+Since $x=X=t a^2$, define
+\[
+ R=\frac{t}{X}=a^{-2},\qquad
+ F(X)\dlog X=g(t)\dlog t,\qquad
+ g=\frac{(1-a)^2(a+2\theta a)}{t\,a^3}.
+\]
+In particular $g(0)=0$. Invariance of a formal residue under a change of parameter with unit linear coefficient gives the exact equality
+\[
+ F[n]=[t^n]\,g(t)R(t)^n.
+\]
+One can see the invariance by substituting into each monomial $x^k\dlog x$ in characteristic zero. For $k\ne0$ it is an exact differential, and for $k=0$ the residue is one. All the resulting coefficient identities are integral and can be reduced modulo $p^e$.
+
+Write $\Lambda f=\sum_{j\ge0} f[pj]t^j$. The main task is to prove that $\Lambda^d g-g$ has an integral primitive with respect to $\theta$.
+
+\pg{10\quad New poles from the linear equation}
+Let $q=\deg Q$ and write
+\[
+ \mathcal N(a)=a^2-a+t(1+\theta)(1+2\theta)a.
+\]
+Correcting one $p$-adic digit of the solution $\mathcal N(a)=0$ requires the linearization at $P/Q$. Multiplying by $Q$ gives the operator
+\[
+ \mathcal L=2P-Q+tQ(1+\theta)(1+2\theta).
+\]
+Over $\ffp$, $\theta$ annihilates $y=t^p$. In the basis $1,t,\ldots,t^{p-1}$ over $\ffp[y]$, column $j$ is the residue-class decomposition of
+\[
+ t^j\big(2P-Q+(j+1)(2j+1)tQ\big),\qquad 0\le j<p .
+\]
+All exponent displacements lie between $0$ and $q+1$. In a determinant term their sum equals $p$ times its degree in $y$, so the determinant has degree at most $q+1$. Evaluating at $0,1,\ldots,q+1$ gives
+\[
+\begin{array}{c|l}
+p&\det\mathcal L\\ \hline
+37&6(y+10)(y+14)\\
+79&75(y^2+28y+49)(y^2+48y+41).
+\end{array}
+\]
+The calculation uses the columns above, finite-field elimination and interpolation. The supplied program verifies all coefficients. Both determinants have degree $q$, are squarefree and are units at zero.
+
+Let $\mathcal S$ consist of the roots of $P Q$ and of $(\det\mathcal L)(t)$, counted once. Every root is nonzero and lies in $\F_{p^d}$. In particular the extra pair $t^2+28t+49$ at 79 first arises from the linear equation. It has no root in $\F_{79}$.
+
+The determinant proves rational invertibility over $\ffp(y)$. In the ordinary Taylor recursion the constant diagonal of $\mathcal L$ is $P(0)$, so a rational solution regular at zero agrees with the required formal solution.
+
+\pg{11\quad A small pole-order estimate}
+For a rational function over $\F_{p^d}$ say it has bound $J$ if it is regular away from $\mathcal S$ and infinity, with pole order at most $J$ at each allowed point. We allow polynomials of degree at most $J$.
+
+\begin{lemma}
+If $v$ has bound $J$, then $\mathcal L^{-1}v$ has bound $J+2p$.
+\end{lemma}
+\textit{Proof.}
+Multiply $v$ by
+\[
+ E(t)=\prod_{\alpha\in\mathcal S}(t-\alpha)^{p\lceil J/p\rceil}.
+\]
+This multiple is a polynomial of degree at most $\deg E+J$, and $E$ commutes with $\mathcal L$ because $E$ is a polynomial in $t^p$.
+
+In the basis of page 10 apply the adjugate to $Ev$. Its output, reassembled as a polynomial in $t$, has degree at most
+\[
+ \deg E+J+(p-1)(q+1).
+\]
+Indeed a cofactor taking a term of residue $i$ to one of residue $j$ uses the $p-1$ columns other than $j$ and the rows other than $i$. The sum of their displacements is $j-i$ plus $p$ times the degree of the monomial in $y$. Each displacement is at most $q+1$.
+
+Now divide by $E(\det\mathcal L)(t^p)$. At infinity this costs $\deg E+pq$ in degree. At finite points the new order is at most $p\lceil J/p\rceil+p$ since the determinant is squarefree as a polynomial in $y$. This proves the estimate. \hfill$\square$
+
+\hd{Choice of integral lifts}
+Work in the integers of the unramified extension of degree $d$ of $\Q_p$. Lift each nonzero root to the unique root of $z^{p^d}=z$ in its residue class. This follows by simple-root lifting, since the derivative of $z^{p^d}-z$ is $-1$ modulo $p$. These fixed lifts will be used for every digit.
+
+\pg{12\quad Lifting the nonlinear solution}
+Use the same bound for integral rational functions with poles at the fixed lifts. These form a finite free module at each bound. Indeed a common denominator is the product of the lifted linear factors to power $J$, and the numerator has degree at most the denominator degree plus $J$. If the Taylor series vanishes modulo $p^i$, one can divide by $p^i$ without increasing the bound, by first multiplying by that denominator. Reduction and lifting in this module are coefficientwise.
+
+Choose $a_0$ by lifting the roots of $P,Q$ as on page 11, keeping their multiplicities and adjusting the constant to make $a_0(0)=1$. Both $a_0$ and $a_0^{-1}$ have bound 2, and $a_0^{-1}$ even has bound 1. We claim a digit expansion
+\[
+ a=\sum_{i\ge0}p^i a_i,\qquad
+ \operatorname{bound}(a_i)\le Mi-B_0\quad(i\ge1),\qquad
+ B_0=2p+6,\quad M=4p+20.
+\]
+Here $a_i$ denotes a rational digit in this section only. The digits after the first have constant term zero.
+
+Suppose $a_{<i}$ solves $\mathcal N=0$ modulo $p^i$. The residual needed for the next digit has bound at most
+\[
+ J_i=\max\{5,\,M(i-1)-B_0+3,\,Mi-2B_0\}.
+\]
+A derivative $\theta$ raises the order by at most one and multiplication by $t$ costs at most one at infinity. Two positive digit indices in a product sum to at most $2i-2$, possibly exceeding $i$. In taking the residual \emph{modulo $p^{i+1}$}, first discard products whose indices sum to more than $i$. The remaining divisible numerator has the stated bound.
+
+The correction solves $\mathcal L a_i=-Q\,\mathcal N(a_{<i})/p^i$ modulo $p$ with that truncation. Multiplication by $Q$ costs at most 4, and $J_i+4+2p\le Mi-B_0$. The lemma and an integral lift complete the induction. The constant remains zero in the correction by the diagonal at zero.
+
+\pg{13\quad Why the digits suffice}
+Expand
+\[
+ g=\sum_{i\ge0}p^i g_i
+  =t^{-1}(1-a)^2(a+2\theta a)a^{-3}
+\]
+using the lifted digits. For the reciprocal take the geometric expansion of $(1+(a-a_0)/a_0)^{-3}$ and multiply by $a_0^{-3}$. All coefficients used are integers. We claim the bound
+\[
+ J_i=(M+1)i+11\quad\text{for }g_i.
+\]
+Each positive-index digit costs at most $M$ times its index. Each occurrence in the geometric expansion can add one more from $a_0^{-1}$, and there are at most $i$ occurrences. The two factors $1-a$ together cost at most 4 beyond this budget. The derivative factor costs at most 3 and the prefactor $a_0^{-3}$ at most 3. The apparent pole at zero is removable term by term since both factors $1-a$ vanish there.
+
+\hd{Partial fractions over the pole field}
+Over the integral ring of page 11, $g_i$ is a sum of a polynomial of degree at most $J_i$ and terms
+\[
+ \frac{c}{(1-\lambda t)^r},\qquad
+ 1\le r\le J_i,\quad \lambda^{p^d}=\lambda .
+\]
+All coefficients are integral. Distinct lifted points have distinct residues, so the differences needed to separate the principal parts are units.
+
+For both primes the estimate implies
+\[
+ \lfloor\log_p J_i\rfloor\le i .
+\]
+Indeed $J_0=11<p$, $J_1=4p+32<p^2$ and $J_{i+1}<pJ_i$ for $i\ge1$. This inequality compensates for the powers of $p$ lost when integrating terms of high pole order. Rationality modulo $p$ by itself would give no such control over the later digits.
+
+\pg{14\quad A primitive with no denominators}
+Let $l>0$ and $a=\vp(l)$. For $r\le J_i$ and $i<a$,
+\[
+ \binom{l+r-1}{r-1}=\prod_{j=1}^{r-1}(1+l/j)
+ \equiv1\pmod{p^{a-i}} .
+\]
+The same congruence holds at $p^d l$. The two powers $\lambda^{p^d l}$ and $\lambda^l$ coincide. The polynomial part on page 13 has degree $J_i<p^{i+1}\le l$. Thus $p^i(\Lambda^d g_i-g_i)[l]$ is divisible by $p^a$. This is automatic when $i\ge a$. At index zero the difference is zero. Summing and dividing the positive coefficients by their indices gives
+\[
+ \Lambda^d g-g=\theta J,\qquad J\in t\zz_p[[t]] .
+\]
+The series lies in the base ring because $g$ does, even when some partial fractions required the quadratic ring.
+
+\hd{Return to the moving exponent}
+Write $a=\vp(n)$. Reduction modulo $p$ gives $R(t)^{p^d}\equiv R(t^{p^d})$. Raising congruent integral units to power $n$ improves this to precision $p^{a+1}$ by the binomial theorem. Hence
+\[
+ \begin{aligned}
+ F[p^d n]-F[n]
+ &\equiv[t^n](\Lambda^d g-g)R^n\pmod{p^{a+1}}\\
+ &=[t^n](\theta J)R^n\\
+ &=n[t^n]J\,(1-\theta R/R)R^n .
+ \end{aligned}
+\]
+The last equality applies $\theta$ to $JR^n$ and uses coefficient extraction. The result is zero modulo $p^a$. This proves the theorem on page 9.
+
+The same argument works with other integral logarithmic differentials whenever their digit expansions satisfy the pole-field and order conditions of page 13. Here those conditions were derived from the specific nonlinear equation.
+
+\newpage\chapnav{6}{06   The residue split}%
+\hd{15\quad A residue formula to every precision}
+The proof of the congruence gives more information than a period. For a lifted pole $\lambda^{-1}$ write $c_{i,\lambda,r}$ for the coefficients of the principal parts on page 13 and set
+\[
+ \kappa_\lambda=\sum_{i\ge0}p^i\sum_{r\ge1} c_{i,\lambda,r}.
+\]
+These are the negatives of the residues of $g_i\dlog t$ at the indicated point, summed with weights $p^i$. Indeed $(1-\lambda t)^{-r}/t$ has residue $1$ at zero and no residue at infinity. For $\ell\ge e\ge1$, uniformly in the positive coefficient index, the binomial argument gives
+\[
+ \Lambda^\ell g\equiv
+ B_\ell(t):=\sum_\lambda \kappa_\lambda
+ \frac{\lambda^{p^\ell}t}{1-\lambda^{p^\ell}t}
+ \pmod{p^e}.
+\]
+Both sides have zero constant term. This also proves independence of the chosen digit expansion, since the limiting rational function on each parity is unique and its partial fractions separate the distinct points.
+
+Choose any integral lift $R_0$ of $(Q/P)^2$ that is a unit at zero. Put $a=\ell+e-1$ with $\ell\ge e$ and $a\ge b+e$. Then
+\[
+ \boxed{10S_{kp^a}\equiv[t^{k p^{e-1}}]\,
+   B_\ell(t)R_0(t)^{k p^{e-1}}\pmod{p^e}.}
+\]
+Indeed $R^{p^\ell}\equiv R_0(t^{p^\ell})\bmod p$. Raising to $kp^{e-1}$ and taking a section proves the assertion. We can take $\ell$ as large as necessary without changing its class modulo $d$.
+
+The formula separates a finite collection of residues from the change of coordinate. Omitting the factor $R_0^{k p^{e-1}}$ generally changes the answer. In particular residue data alone do not give the limit at an arbitrary $k$.
+
+\pg{16\quad Three pairs that can change sign}
+At 79 the roots of $P Q\det\mathcal L$ consist of one rational point and the three pairs of roots of
+\[
+ D_1=t^2+46t+63,\quad
+ D_2=t^2+48t+41,\quad D_3=t^2+28t+49 .
+\]
+The first pair comes from zeros of $a$ and the second from poles, while the third enters through the linearization. Call the monic polynomials of their lifted roots $\widehat D_i$. The difference $B_0-B_1$ has the unique form
+\[
+ B_0-B_1=\sum_{j=1}^3 u_j\,t/\widehat D_j(t),\qquad u_j\in\zz_{79}.
+\]
+Indeed Frobenius permutes the two denominators in each pair. Subtracting the two simple fractions cancels the quadratic numerator. The rational point is fixed. The coefficients are integral by the unit differences of distinct roots and lie in the base field by uniqueness.
+
+\hd{An exact calculation modulo $79^3$}
+Modulo $493039=79^3$, the monic lifts $t^2+c_j t+d_j$ and the weights for \emph{even minus odd} section number are
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+$j$ & $c_j$ & $d_j$ & $u_j$\\
+\midrule
+1 & 171713 &484333 &53807\\
+2 & 431862 &347404 &230804\\
+3 & 457122 &402633 &139198\\
+\bottomrule
+\end{tabular}
+\end{center}
+To find a lift, raise both roots of an integral representative to $79^2$. Their residue classes are unchanged and their non-Teichmüller unit factors vanish at this precision. For $t^2+ct+d$ the sum of the powers follows from $s_0=2,s_1=-c$, $s_n=-c s_{n-1}-d s_{n-2}$. The product is $d^{79^2}$. The weights follow by clearing the three denominators against $\Lambda^4 g-\Lambda^3 g$. We check the complete numerator identity.
+
+\pg{17\quad Why a 41 appears when $k=12$}
+Let $\Delta_k$ be the even limit minus the odd limit at 79. Take $e=3$ on page 15. Then $\ell=a-2$ has the parity of $a$, and the contribution from pair $j$ is
+\[
+ \Delta_{k,j}\equiv
+ [t^{k79^2}]\frac{u_jt}{10\widehat D_j(t)}
+      \left(\frac{Q}{P}\right)^{2k79^2}\pmod{79^3}.
+\]
+The powers of $Q/P$ use any unit lift. The two examples on page 1 give the following residues.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & Pair 1 & Pair 2 & Pair 3 & $\Delta_k$\\
+\midrule
+1 &249952 &303284 &227915 &288112\\
+12 &145963 &428999 &170956 &252879\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $k=12$ the first two entries reduce to $50$ and $29$ modulo 79. Their sum vanishes there. The last entry is divisible by 79 already at the level of its weight. Division gives
+\[
+\begin{aligned}
+ (\Delta_{12,1}+\Delta_{12,2})/79&\equiv 10+13\cdot79,\\
+ \Delta_{12,3}/79&\equiv 31+27\cdot79,\\
+ \Delta_{12}/79&\equiv 41+40\cdot79 \pmod{79^2}.
+\end{aligned}
+\]
+\boxline{The directed graph with matrix $\left(\begin{smallmatrix}10&2\\5&31\end{smallmatrix}\right)$ from the companion study on quadratic fields has the same leading split $10+31$. Both next digits are nonzero. The two contributions are therefore unequal to the two integer loop counts in $\zz_{79}$.}
+The arithmetic observation depends on our normalization and on the order of subtraction. This calculation supplies no CM explanation of the exceptional multiplicity at 41. It supplies a way to test, and rule out, an exact lift of this numerical coincidence.
+
+\newpage\chapnav{7}{07   Exact valuations}%
+\hd{18\quad Certifying a finite calculation}
+We explain how the short computation in the valuation theorem covers unbounded exponents. Work modulo $p^e$. A rational pair $G,H$ represents $G/H$ with $H(0)$ a unit. The following identity uses only polynomial arithmetic.
+\[
+ \Lambda\!\left(\frac{G}{H}\right)=
+ \sum_{j=1}^{e}(-1)^{j-1}\binom ej
+ \frac{\Lambda(G H^{pj-1})}{H(t)^j}\pmod{p^e}.
+\]
+Indeed $1-H(t)^p/H(t^p)$ is divisible by $p$. Subtract its $e$th power from 1, expand and use $\Lambda(v(t)w(t^p))=w(t)\Lambda(v(t))$. The formula also holds for $\Lambda_d v=\sum_i v[pi+d]t^i$.
+
+\hd{How a candidate becomes a proof}
+Starting at $a=P/Q$ modulo $p$, use the recurrence on page 4 to obtain a Taylor segment at the next precision. For a known rational lift $G/H$ modulo $p^j$, reconstruct $(a-G/H)/p^j$ modulo $p$ by the Euclidean algorithm against $t^N$. If the candidate is $r/s$, replace
+\[
+ (G,H)\longmapsto(Gs+p^jHr,Hs)
+\]
+using coefficient lifts to the next ring. In each final pair check the exact identity on page 6, the constant term and invertibility. Uniqueness then verifies the entire rational expression in that ring, regardless of how many initial coefficients were used for discovery.
+
+For precision two, the correction degrees in numerator and denominator are $(40,41)$ at 37 and $(165,166)$ at 79. At precision three the next pair at 79 has degrees $(489,490)$. Substitute the result into $g$ on page 9 and apply the finite section formula. All subsequent comparisons are modular equalities. No root-finding with rounded complex numbers is used.
+
+\pg{19\quad The table that proves the valuation theorem}
+For $e=2$ and $a\ge2$, page 5 and one use of Frobenius give
+\[
+ S_{kp^a}\equiv
+ \frac1{10}[t^{kp}](\Lambda^{a-1}g)\,R_0^{kp}
+ \pmod{p^2},\qquad 1\le k<p .
+\]
+It suffices to evaluate this for $a=2$ at 37 and for $a=2,3$ at 79 by page 9. For $a=1$ the same right side gives $S_{kp}$ only modulo $p$. The list below records every $k$ where the first digit is zero, followed by the actual second digits in the same order.
+\begin{center}
+{\small\begin{tabular}{rlll}
+\toprule
+$p$& $a$ & $k$ & $S_{kp^a}/p\bmod p$\\
+\midrule
+37 & 1 & $17,28,\ldots,36$ & $17,17,15,20,18,9,27,6,33,9$\\
+37 & $\ge2$ & $17,28,\ldots,36$ & $5,28,31,1,1,10,29,10,32,11$\\
+79 & odd & none & \\
+79 & even & $33,34,38,78$ & $53,2,33,29$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+The first row uses the actual recursion on page 3 or its reversal, since the frozen congruence has only one digit here. The other rows use the uniform reduction on page 9. No entry in the last column is zero. This proves the theorem on page 2.
+
+For the limits modulo $p^2$, the row at $a=2$ at 37 gives $S_{37^a}\equiv1111$ for $a\ge2$. The two rows $a=2,3$ at 79 have the same first digit at precisely one $k$, namely 12. Their second digits differ there. The full residue lists are included in the reproduction files.
+
+An order $m$ with a single nonzero base-$p$ digit has now been treated at both primes. For longer digit strings, the tail of a path can carry additional information. The next part addresses arbitrary positive integers at 79.
+
+\newpage\chapnav{8}{08   Integer zeros at 79}%
+\hd{20\quad The distinction between two kinds of zero}
+From now on $p=79$. The next theorem concerns the integer $L_m$ of page 2, with no deformation and no upper bound on $m$.
+\begin{theorem}
+In the following disjoint sets the indicated numbers are upper bounds for positive integer zeros. Each number also counts exactly the roots in $\zz_{79}$ of the local functions constructed on pages 21--23, over the stated set of progressions.
+\end{theorem}
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Progressions & Local roots\\
+\midrule
+$79\nmid m(m+1)$ & 1\\
+$\nu_{79}(m+1)=1$ & 1\\
+$\nu_{79}(m+1)=2$ & 0\\
+$\nu_{79}(m)=1$ & 52\\
+$\nu_{79}(m)=2$ & 5602\\
+\midrule
+$\nu_{79}(m(m+1))\le2$ & 5656\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every $h=\nu_{79}(m+1)\ge1$, the corresponding counts are periodic.
+\[
+\begin{array}{c|rrrrrr}
+ h\bmod6 &1&2&3&4&5&0\\ \hline
+ \text{Local roots}&1&0&3&0&1&0
+\end{array}
+\]
+All the local roots counted here are simple. Their existence does not imply that any $L_m$ vanishes. A $79$-adic root must be an ordinary nonnegative integer in its progression parameter to give an integer zero. In particular
+\[
+ \#\{1\le m\le X:p\mid m+1,\ L_m=0\}
+ \le 5\left\lceil\frac{\log_p(X+1)}6\right\rceil .
+\]
+For $p\mid m$ at general heights we also give a rank test, together with explicit examples where its lowest digit is lost.
+
+\pg{21\quad Reversing the path}
+Put $f(i)=2i^2(i+1)$. Dividing the row recursion on page 3 by $i+1$ and expanding gives
+\[
+ z_0=1,\qquad z_j=\frac{f(m-j)}{j}\sum_{i<j}K[j-i]z_i,\qquad
+ \frac{S_m}{m+1}=\sum_{i<m} \beta[m-i]z_i .
+\]
+The path runs from distance zero back toward the initial seed. A positive jump of length $n$ carries $K[n]$. A visited point $j>0$ carries $f(m-j)/j$. The seed at the end of the path is $\beta[m-j]$. Only $j<m$ occurs.
+
+\hd{Three cases}
+Fix $m=r+P_*q$ with $P_*=pd$ and choose the data as follows. We use $P_*$ to distinguish this period from the polynomial $P(t)$.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Case & $d$ & $r$ & Conditions\\ \midrule
+Ordinary & $1$ & $r$ & $1\le r\le p-2$\\
+$p\mid m+1$ & $p^h$ & $bd-1$ & $1\le b<p$\\
+$p\mid m$ & $p^{2h}$ & $bp^h+cd$ & $1\le b<p^h,\ p\nmid b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $h\ge1$, $0\le c<p$, $q\in\zz_{\ge0}$. These choices partition the positive integers, and $d=p^{\vp(f(m))}$.
+
+Cut a path at the multiples of $P_*$ that it \emph{visits}. A jump may cross a multiple without visiting it. For integers $j\le q$ put $Y_j=p^j j!z_{jP_*}$. The strategy is to prove every $Y_j$ a unit, then interpolate the last part of the path after dividing by $z_{qP_*}$. This removes the growing denominator without changing the integer zero test.
+
+We give the construction in detail since the exact normalization matters for the quadratic tests below. It is the ratio interpolation of Parts XII and XVI.
+
+\pg{22\quad Visited multiples and the unit condition}
+For $l\ge1$ define $A_l(J,q)$ on a block from $(J-l)P_*$ to $JP_*$ as follows. Sum over all sequences of jumps of total length $lP_*$. No interior partial distance may be divisible by $P_*$. Multiply the jump weights, and at each interior partial distance $u$ multiply by
+\[
+ \frac{f(r+(q-J+l)P_*-u)}{(J-l)P_*+u}.
+\]
+Use $f(r+(q-J)P_*)/d$ at the endpoint. This differs from the original endpoint factor by the multiplier $pJ$.
+
+For $l\ge0$ define $D_l(q)$ on a tail from $(q-l)P_*$. Use paths of length $v<r+lP_*$ including the empty path. No positive partial distance may be divisible by $P_*$. The multiplier at each positive partial distance $u$, including the last one, and the final seed are
+\[
+ \frac{f(r+lP_*-u)}{(q-l)P_*+u},\qquad
+ \beta[r+lP_*-v].
+\]
+With $pJ,pq$ viewed as variables, these are integral power series. Indeed $p^{\vp(u)}\mid d$ at an allowed point. In the $m+1$ case this factor cancels against the last factor $i+1$ of $f(i)/2$ at index $i$. In the $m$ case the first two factors provide at least $2\min(h,\vp(u))\ge\vp(u)$ powers. The remaining denominator has unit constant. The endpoints have the same divisibility with $d$.
+
+\hd{The unit condition}
+We will verify $A_1(0,0)\not\equiv0\bmod p$ throughout. Define a ratio by
+\[
+ \mathcal R(J,q)= A_1(J,q)+\sum_{l\ge2}
+ \frac{\prod_{i=1}^{l-1}(pJ-pi)\,A_l(J,q)}
+ {\prod_{i=1}^{l-1}\mathcal R(J-i,q)} .
+\]
+The map on the right preserves the nonzero constant modulo $(p,pJ,pq)$. Each shift preserves this ideal and each summand gains $l-1$ powers. Iteration therefore gives a unique unit solution in $\zz_p[[pJ,pq]]$.
+
+\pg{23\quad A restricted power series for each progression}
+Define
+\[
+ \mathcal F(q)=\sum_{l\ge0}
+ \frac{\prod_{i=0}^{l-1}(pq-pi)\ D_l(q)}
+      {\prod_{i=0}^{l-1}\mathcal R(q-i,q)}.
+\]
+This is a series in $pq$ over $\zz_p$. As a series in $q$ its coefficient of $q^j$ is divisible by $p^j$. It converges on all of $\zz_p$. For integers $q\ge0$, splitting the path at the previous visited multiple gives inductively
+\[
+ \mathcal R(j,q)=Y_j/Y_{j-1}\quad(1\le j\le q).
+\]
+Indeed the block ending at $j$ and starting at $j-l$ multiplies $Y_{j-l}$ by $A_l(j,q)\prod_{i=1}^{l-1}(pj-pi)$. Terms with $l>j$ vanish. This proves all $Y_j$ are units. Splitting instead at the last visited multiple gives
+\[
+ \boxed{\mathcal F(q)=\frac{S_{r+qP_*}}{(r+qP_*+1)z_{qP_*}}.}
+\]
+The denominator is nonzero. This formula at nonnegative integers is the link to $L_m$. On $\zz_p$ we use the series definition.
+
+\hd{What its first coefficients imply}
+Let $\bar F(Z)$ denote reduction modulo $p$ in the formal variable $Z=pq$. If its order is $j$, the coefficient of $q^j$ has valuation $j$ and all higher coefficients have larger valuation. There are at most $j$ zeros in $\zz_p$. Indeed division by $q-a$ for an integral root $a$ lowers the last index of a coefficient of minimal valuation by one, by summing the convergent tails.
+
+If the order is 1, $\mathcal F/p$ reduces to a linear polynomial of nonzero slope. Its root lifts uniquely by successive digits. For order 2 with $\mathcal F(0)$ divisible by $p^2$, reduce $\mathcal F/p^2$ and test the resulting quadratic. A simple root again lifts uniquely. If the constant has valuation 1 in this case there is no root.
+
+\newpage\chapnav{9}{09   Ordinary and shifted progressions}%
+\hd{24\quad The ordinary progressions}
+For $1\le r\le p-2$, compute $A_1(0,0)$ by running the recurrence on page 21 with $m=r$ through distance $p$. Extend $f$ polynomially to negative indices for this auxiliary calculation. At $j=p$ omit the denominator $p$. This gives $A_1(0,0)$ modulo $p$ since no interior multiple is encountered and the residue of the endpoint index is $r$.
+
+For each $r$, compute $\mathcal F(0)$ from the ordinary tail at $m=r$. The finite calculations in \file{local.py} give
+\[
+ \prod_{r=1}^{p-2} A_{1,r}(0,0)\ne0\pmod p,\qquad
+ \{r:\mathcal F_r(0)=0\bmod p\}=\{24\}.
+\]
+Here the subscript only identifies the progression. At 24,
+\[
+ A_{1,24}(0,0)=34\bmod79,\quad
+ \mathcal F_{24}(0)\equiv4p,\quad
+ \mathcal F_{24}(1)\equiv35p\pmod{p^2}.
+\]
+The last evaluation uses $m=103$. Keep $z_j$ for $j<p$ and $p z_j$ thereafter. At $j=p$ the scaling cancels its denominator. Divide the final scaled tail by $p z_p$ as a unit modulo $p^2$. This computes the actual normalized quantity of page 23.
+
+Hence $\mathcal F_{24}/p\equiv4+31q\bmod p$. Its only root has $q\equiv33\bmod79$ and is simple. This proves the ordinary count and, for any integer zero in these progressions, the condition
+\[
+ m\equiv 2631\pmod{6241}.
+\]
+It also illustrates why even an exact count of local roots leaves an arithmetic question. The parameter $33$ gives just the first digit. Existence of an ordinary integer requires the later digits to be eventually zero.
+
+\pg{25\quad Solving the four equations at once}
+Write $H_\tau,G_\tau$ for the solutions of
+\[
+ Y+2K(D+\tau)(D+2\tau+1)Y=
+ \begin{cases}
+ K & (Y=H_\tau),\\
+ \beta & (Y=G_0),\\
+ x\beta & (Y=G_{-1}).
+ \end{cases}
+\]
+Here $\tau=0,-1$, $G_0=C^*$ and $G_{-1}=x(\beta-2KD^2(G_{-1}/x))$. All four solutions have zero constant term. The factor $x$ on the last seed aligns lengths on the $m+1$ side.
+
+Use $a=P/Q$, $A=PQ$, $T=Q\theta P-P\theta Q$, $U=A+2T$ in the working ring. The conversion $D=(A/U)\theta$ and $K=tU^3/(P^4Q^2)$ turns the equation on $Y(X(t))$ into
+\[
+ \begin{aligned}
+ (a_0+a_1\theta+a_2\theta^2)Y&=b,\\
+ a_0&=P^4Q^2+2\tau(2\tau+1)tU^3,\\
+ a_1&=2tA\big(U\theta A-A\theta U+(3\tau+1)U^2\big),\\
+ a_2&=2tA^2 U .
+ \end{aligned}
+\]
+The right side is $tU^3$ for $H_\tau$. For $G_0$ it is $-UTPQ-(Q-P)^2P^2Q^2/(2t)$. For $G_{-1}$ multiply that expression by $X=tP^2/Q^2$. Clear denominators in the latter case.
+
+The constant of $a_0$ is a unit and $a_1(0)=a_2(0)=0$. Reconstruct rational candidates using the method on page 18 and verify the entire cleared equation. Record the pullbacks $Y(X)\,U/A$, in units of $dt/t$. These are the inputs to the section algorithm, since $d\log X=(U/A)d\log t$. At precision one, section in this representation agrees exactly with section of $Y$ in $x$ by page 9 and Frobenius.
+
+\pg{26\quad Six steps on one side and two on the other}
+For $Y=H_0,G_0,H_{-1},G_{-1}$ the program iterates the logarithmic section of page 18 modulo $p$. It compares full reduced rational pairs, with denominator normalized to 1 at zero. The table lists $Y[p^i]$ from $i=0$ through the step preceding the first return. The column $a$ gives the first state on the cycle and $l$ the period.
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+$Y$ & $a$ & $l$ & $Y[p^i]$\\\midrule
+$H_0$ &2&2&$1,27,26,29$\\
+$G_0$ &1&2&$40,2,1$\\
+$H_{-1}$ &1&6&$1,77,56,65,15,39,3$\\
+$G_{-1}$ &1&6&$0,11,29,78,67,52,55$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Successive entries for each kernel are distinct modulo $p$, including across the return. This is the unit condition used below. The full return implies equality of \emph{all} section coefficients. Equality at the single index displayed would not suffice.
+
+\hd{Formal reduction}
+Reduce the block functions modulo $p$ with $pJ=pq=Z$ as formal variables. All integer shifts of $J,q$ disappear under this reduction. The two equations of pages 22--23 become
+\[
+ \bar R=\sum_{l\ge1}(Z/\bar R)^{l-1}\bar A_l,\qquad
+ \bar F=\sum_{l\ge0}(Z/\bar R)^l\bar D_l .
+\]
+If $\bar A_1(0)\ne0$, the first equation determines $\bar R$ term by term. The first $j+1$ coefficients of $\bar F$ use only the tails through $l=j$. In particular an order test requires only finitely many polynomial operations. We now derive the reduced blocks on the two sides separately.
+
+\pg{27\quad The shifted case $p\mid m+1$}
+Take $d=p^h$, $r=bd-1$ and write $H_i=H_{-1}[id]$, $C_i=G_{-1}[id]$, over $\ffp$. At an interior vertex of relative distance $v$ let $i$ denote its remaining forward index. Use base weight $-2i^2$. When $d\nmid v$, reduction of $f(i)$ divided by the absolute distance gives this base weight since $i+1$ is the difference between $m+1$ and the absolute distance. When $v=jd$, add the following corrections to the base.
+\[
+ B_j=\begin{cases}
+ 2(b+Z)/(j+Z) & p\nmid j,\\
+ 2 & p\mid j .
+ \end{cases}
+\]
+Indeed the true weight in the first case is $2(b-j)/(Z+j)$ and the base is $-2$. In the second case the visit is forbidden, so its total weight is zero. The block endpoint has factor $2b$.
+
+Expand each factor into its base and its correction. Between two consecutive chosen corrections, a forward index at distance $u$ from the far end is $u-1$ modulo $p$. Thus the base interior factors give $H_{-1}$ of page 25. The terminal segment ending with the seed has the series $G_{-1}$, with its single shift. Consequently
+\[
+ \begin{aligned}
+ V_0&=1,\qquad V_j=B_j\sum_{i<j}H_{j-i}V_i,\\
+ \bar A_l&=2b\sum_{i<lp}H_{lp-i}V_i,\qquad
+ \bar D_l=\sum_{i=0}^{b+lp}C_{b+lp-i}V_i .
+ \end{aligned}
+\]
+The last term in the tail vanishes since $C_0=0$. These are ordinary convolutions over $\ffp[[Z]]$. Checking all 78 values of $b$ at each of the six states gives $\bar A_1(0)=2b(H_p-H_1)\ne0$. Iterating through the quadratic term now gives the full list on page 28.
+
+\pg{28\quad The exceptional shifted progression}
+The only pairs with $\bar F(0)=0$ are listed below. Each row represents the entire indicated congruence class of heights.
+\begin{center}
+\begin{tabular}{rrrl}
+\toprule
+$h\bmod6$ & $b$ & $[Z]\bar F$ & $[Z^2]\bar F$\\
+\midrule
+1 &71&16&33\\
+2 &32&0&78\\
+3 &37&8&60\\
+3 &74&73&54\\
+3 &75&54&74\\
+5 &60&33&61\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every nonzero slope gives exactly one simple local root. To prove the shifted count it remains to rule out the entire second row. We do this by evaluating the actual $\mathcal F(0)$ modulo $p^2$.
+
+Put $e=p^{h-1}$ and $k=bp$ with $b=32$. At $q=0$ the last distance is less than $P_*$. At distance $v>0$, $i=bd-1-v$ and the difference between true and base weights is
+\[
+ \frac{2i^2(i+1)}v+2i^2=\frac{2i^2bd}{v}.
+\]
+Only $v=je$ can contribute. For these positions $i\equiv-1\bmod p$ and $i\equiv-1\bmod p^2$ if $p\mid j$. Thus the increment is
+\[
+ w_j=\begin{cases}2bp/j & p\nmid j,\\ 2b/(j/p)&p\mid j.\end{cases}
+\]
+The first case costs a factor $p$. Between selected positions, any shift by a multiple of $e$ may be ignored modulo $p$ in a segment adjacent to such an increment. Otherwise all relevant shifts are multiples of $d$, hence zero modulo $p^2$. It follows that the unshifted series $H_{-1},G_{-1}$ again evaluate the intervening segments.
+
+\pg{29\quad All the shifted layers at precision two}
+Write $H'_j=H_{-1}[je]$ and $C'_j=G_{-1}[je]$. Compute modulo $p^2$
+\[
+ V_0=1,\quad V_j=w_j\sum_{i<j}H'_{j-i}V_i\quad(1\le j<k),\qquad
+ \mathcal F(0)=\sum_{j=0}^{k-1} C'_{k-j}V_j.
+\]
+Only the entries at multiples of $p$ require two digits. For a nonmultiple, at least one end of the segment carries a factor $p$. In the final sum use $p\mid k$.
+
+Let $g_Y$ be the verified lift modulo $p^2$ of $Y(X)U/A$ from page 25. With $s=h-1$ and $Y=H_{-1}$ or $G_{-1}$, compute
+\[
+ Y[jp^s]\equiv [t^j]\,(\Lambda^s g_Y) R_0^j
+ \begin{cases}
+ \pmod{p} & p\nmid j,\\
+ \pmod{p^2} & p\mid j .
+ \end{cases}
+\]
+This uses $R^{p^s}\equiv R_0(t^{p^s})\bmod p$ and the extra power when $p\mid j$. The exact rational pairs at precision two have section state 8 equal to state 2 for both series. This is checked by page 18 with a common fixed denominator. Thus $s=1$ and $s=7$ exhaust $h=2\bmod6$.
+
+The two evaluations give the same residue.
+\[
+ \boxed{\mathcal F(0)\equiv4819=61\cdot79\pmod{6241}}.
+\]
+As the slope in $Z$ vanishes modulo 79, the full function at every integral $q$ has this residue. This proves the zero-free assertion. As a check, \file{direct.py} uses the unmodified reversal at $m=199711$ without changing the variable or selecting correction sites. It gives the same residue.
+
+\newpage\chapnav{10}{10   The unshifted layers}%
+\hd{30\quad The case $p\mid m$}
+Put $h=\vp(m)$, $d=p^{2h}$, $r=bp^h+cd$, $w=2b^2$. Use
+\[
+ H_i=H_0[id],\qquad g_i=G_0[bp^h+id]\qquad\text{over }\ffp .
+\]
+Here $H_0$ in $H_0[id]$ denotes the kernel of page 25. The zero-index coefficient is zero. Since $G_0=C^*$, the $g_i$ equal the corresponding coefficients of $C$ modulo $p$.
+
+Use base weights $-2i(i+1)$ at forward index $i$. At absolute distance $a'$ the increment is exactly $2m i(i+1)/a'$. Its leading reduction is supported at relative distances $jd$. At $p\nmid j$ it equals $w/(j+Z)$, while at a forbidden positive multiple of $P_*$ the base is already zero modulo $p$. To see this, substitute $i=m-a'$ and use
+\[
+ \frac{2m i(i+1)}{a'}=\frac{2m^2(m+1)}{a'}+2m(a'-1)-4m^2 .
+\]
+In the formal reduction of page 26, $m/p^h\equiv b$ even with $pq$ indeterminate. The endpoint contributes $w$. As on page 27 we obtain
+\[
+\begin{aligned}
+ V_0&=1,\quad V_j=
+ \begin{cases}
+ \dfrac{w}{j+Z}\sum_{i<j}H_{j-i}V_i &p\nmid j,\\
+ 0 & p\mid j,\ j>0 ,
+ \end{cases}\\
+ \bar A_l&=w\sum_{i<lp}H_{lp-i}V_i,\qquad
+ \bar D_l=\sum_{i=0}^{c+lp}g_{c+lp-i}V_i .
+\end{aligned}
+\]
+The base segments use the pair $H_0,G_0$ because the endpoint indices here are zero modulo $p$. By the cycle of $H_0$, the sequence $(H_i)$ is independent of $h$. For the 39 nonzero values of $w$, the computation gives $\bar A_1(0)=w(29-26)\ne0$.
+
+\pg{31\quad A change of variable for the order test}
+A formal substitution avoids computing $\bar R$ separately for every test. Let $Z=Z(T)$ be the unique solution of
+\[
+ Z=T^p\bar R(Z).
+\]
+It has leading term $\bar R(0)T^p$ and belongs to $T^p\ffp[[T^p]]$. Define
+\[
+ E(T)=\sum_{j\ge0}V_j(Z(T))T^j,\qquad H(T)=\sum_{i\ge1}H_i T^i.
+\]
+The positive coefficients of $E$ at multiples of $p$ are zero and $E(0)=1$. We claim
+\[
+ (T\partial_T+Z(T))E=wHE.
+\]
+At exponents prime to $p$ this follows from the recurrence on page 30 since $T\partial_T$ kills $Z(T)$. At multiples of $p$ the left side is $Z(T)$. On the right it is $\sum_{l\ge1}T^{lp}\bar A_l(Z(T))=Z(T)$ by the defining equation for $\bar R$.
+
+For any unit $E$ with constant one over $\ffp$, $T E'/E$ has equal coefficients at indices $i$ and $pi$. Indeed, successively factor $E$ into terms $(1-a_j T^j)$ by canceling one coefficient at a time. Each term contributes $-j\sum_{v\ge1}a_j^vT^{jv}$ to the logarithmic derivative. Terms with $p\mid j$ vanish and $a_j^p=a_j$. Consequently
+\[
+ \frac{T E'}E=w\sum_{i\ge1} H_{i/p^{\vp(i)}} T^i.
+\]
+This is a forward recursion for the nonmultiples of $p$. The other coefficients of $E$ have already been specified. In particular $E$ depends on $b$ only through $w\bmod p$. This reduces all possible kernels at every height to 39 short coefficient lists for the rank test below.
+
+\pg{32\quad Seven coordinates for the digits}
+Write $G(T)=\sum_{i\ge0}g_iT^i$. By page 26,
+\[
+ \bar F(Z(T))=\sum_{l\ge0}T^{pl}\,[U^{c+lp}]
+ \left(G(U)\sum_{j\ge0}V_j(Z(T))U^j\right).
+\]
+The coefficient of $T^{pl}$ on the left is therefore $[T^{c+lp}]G(T)E(T)$. This uses $0\le c<p$ and $V_j(Z(T))\in\ffp[[T^p]]$. If the first nonzero coefficient is at $l$, the order of $\bar F$ in $Z$ is $l$.
+
+\hd{A digit in the trajectory coordinate}
+Use $R=(Q/P)^2$ in $\ffp(t)$. For a logarithmic pullback $A=g/h$ of $Y$, the logarithmic pullback of $\Lambda_v Y$ is
+\[
+ \Lambda_v(A R^v),\qquad 0\le v<p .
+\]
+Indeed $Y[pi+v]=[t^{pi+v}]A R^v R(t^p)^i$ by the formal residue formula. The case $v=0$ was used on page 26.
+
+Write $b=\sum_{i=0}^{h-1}b_i p^i$ including leading zeros. Take $h$ zero digits on $G_0$, then $b_0,\ldots,b_{h-1}$ in that order. The output is the series $G$. After the first nonzero digit, all these pullbacks have the form
+\[
+ (u_0+u_1t+\cdots+u_6 t^6)/P^2 .
+\]
+For either initial state of the cycle and $1\le v<p$, and for each basis numerator and all digits, form $g P^{2p-2v}Q^{2v}/h$. In every case the quotient is polynomial of degree below $v+7p$, as checked by division. Its coefficients at $v+jp$, $0\le j\le6$, are precisely the new coordinates since $P(t)^p=P(t^p)$.
+
+\pg{33\quad The rank certificate and its limits}
+Let $U_j(T)$ be the series represented by $t^j/P^2$, $0\le j\le6$, in the logarithmic convention. For each $w=2b_0^2$ and $c=0,\ldots,78$ form the matrix
+\[
+ M_{ij}=[T^{c+ip}]\,E(T)U_j(T),\qquad 0\le i\le8.
+\]
+The first time its rows have rank seven is as follows.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Rows used & 7 & 8 & 9\\
+\midrule
+Number of pairs $(w,c)$ &3034 &44 &3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each rank uses exact elimination over $\F_{79}$. The sum is $39\cdot79=3081$. By page 32 we have proved the following result at \emph{all} heights.
+\begin{prop}
+If the digit section $G(T)$ is nonzero modulo $79$, its progression has at most eight integral local zeros, counted with multiplicity.
+\end{prop}
+Indeed its seven-vector is nonzero, so one of the first nine coefficients in the order test is nonzero. Apply page 23.
+
+\hd{Why the hypothesis matters}
+Write $M_v$ for a digit map acting on row coordinates. Direct multiplication gives $M_v M_{70}=0$ for $60\le v\le78$. These are the only zero products of length two. Hence an occurrence of such a digit pair after the initial digit kills the vector, whatever preceded it. Among all admissible $b$ at height $h$, the fraction surviving is at most
+\[
+ \left(1-\frac{19}{79^2}\right)^{\lfloor(h-1)/2\rfloor}.
+\]
+Use disjoint consecutive pairs of the $h-1$ free digits. Thus a proof relying only on this nonzero-vector test would leave a fraction tending to one untreated. Vanishing of the reduced vector says nothing by itself about vanishing of the integer.
+
+\newpage\chapnav{11}{11   Lifting the missing sections}%
+\hd{34\quad Heights one and two}
+There are $78$ choices of $b$ at height one and $78\cdot79$ at height two. No complete digit section vanishes at height one. At height two, initial digits 38 and 78 each kill the vector for all 79 second digits. Another 30 two-digit strings kill it at the second step, giving $188$ vanished vectors.
+
+For these 188 choices use $h=2$, $d=p^4$, $n_i=bp^2+id$, $w=2b^2$. Form
+\[
+ B_i=G_0[n_i]+pw
+ \sum_{\substack{a\ge1\\p\nmid a}}
+ \frac{H_0[ap^3]}{a}\,G_0[n_i-ap^3]\pmod{p^2},
+ \qquad g_i^*=B_i/p\bmod p .
+\]
+Negative subscripts give zero. The digit section vanishes identically modulo $p$, so division is well defined. We claim that for the order test on page 32 we may replace $G(T)$ by $\sum_i g_i^*T^i$ after dividing the first four tails by $p$.
+
+\hd{Why four tails suffice}
+With $Z=pq$ indeterminate and $0\le l\le3$, use the exact increment of page 30 on a tail starting at $(q-l)P_*$. Forbidden vertices have base weight zero modulo $p^2$. At relative distance $v$ with $P_*\nmid v$, the increment modulo $p^2$ is $wd/((q-l)P_*+v)$. This follows from $m^2\equiv b^2d\bmod p^6$ coefficientwise and $\vp(v)\le4$.
+
+Only distances divisible by $p^3$ matter. Call a chosen increment full if $d\mid v$. Otherwise it costs a factor $p$. Between chosen positions the base segments give $H_0$ and the terminal segment gives $G_0$, since all shifts in the forward index at a selected endpoint are zero modulo $p^2$.
+
+\pg{35\quad What remains after division by $p$}
+After the last full increment, or from the start when none was chosen, the terminal contribution with no further increment is $G_0[n_i]$, divisible by $p$. A single further increment at distance $ap^3$ from that point costs $pw/a$ modulo $p^2$ for $p\nmid a$. This gives precisely $B_i$. Two such increments disappear. A nonfull increment preceding a full one also disappears since the tail already contributes a factor $p$.
+
+Thus each of the first four exact tails $D_l$ is divisible by $p$ as a formal series in $Z$. Modulo $p$, $D_l/p$ is computed as on page 30 with $g_i^*$ in place of $g_i$. In the first four terms of $\mathcal F/p$, all the arguments in the ratio reduce to $Z$ and each factor $pq-pi$ to $Z$. The omitted terms of $\mathcal F$ are divisible by $p^4$ as series in $q$. Therefore, for a first nonzero order $j\le2$, the coefficient of $q^j$ in $\mathcal F$ has valuation $1+j$ and all higher ones have greater valuation. In particular the order and lifting tests on page 23 apply with this one-digit shift. No assumption on division of an infinite series in $Z$ is needed.
+
+\hd{Exhaustive orders from the rank calculation}
+The numbers of progressions by first nonzero order are
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Test &0&1&2&3\\
+\midrule
+Height one &6108&52&2&0\\
+Height two, ordinary section &466470&5419&56&1\\
+Height two, lifted section &14667&181&4&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last row, computing $3p$ entries covers every $c$ and $j\le2$. All 188 sections recover at this precision. Order zero gives no root, order one gives a unique simple root. Orders two and three need more work for the exact count.
+
+\pg{36\quad Fifty-seven exclusions at precision two}
+Index the progressions at height one by $(b,c)$ and those at height two by $(b_0,b_1,c)$, where $b=b_0+p b_1$. In the first two rows of page 35 the order is at least two in 59 cases. For these, a nonzero $\mathcal F(0)\bmod p^2$ excludes every local root.
+
+At height one, compute directly as on page 21. For $q=0$ and $m=bp+cp^2$, every denominator $j$ has valuation at most two. If $p\mid j$ it cancels against $(m-j)^2$. The results are
+\[
+ \begin{array}{c|r|r}
+ (b,c)&m&\mathcal F(0)\bmod p^2\\ \hline
+ (7,43)&268916&47p\\
+ (9,63)&393894&15p
+ \end{array}
+\]
+At height two use $B_i$ of page 34, now without requiring $G_0[n_i]\equiv0$. Compute modulo $p^2$
+\[
+ V_0=1,\quad
+ V_j=\frac wj\sum_{i<j}H_0[(j-i)d]V_i,\quad
+ \mathcal F(0)=\sum_{i=0}^{c}V_i B_{c-i}.
+\]
+Here $1\le j\le c<p$. To justify this formula, the only additional contribution to consider is a nonfull increment inside a step of length $jd$ between two full increments or between the start and the first full increment. It is
+\[
+ pw\sum_{\substack{0<a<jp\\p\nmid a}}\!
+ H_0[ap^3]H_0[(jp-a)p^3]/a .
+\]
+The sum vanishes modulo $p$ by pairing $a$ with $jp-a$. This proves the formula. Of the 57 cases at height two, only $(49,42,48)$ and $(61,52,65)$ survive. Both have order two. In particular the single cubic case is excluded already.
+
+\newpage\chapnav{12}{12   Quadratic tests}%
+\hd{37\quad The last six progressions}
+Use the two surviving rows from page 36 and the four order-two rows that required division by $p$ on page 35. The modular evaluations of the next pages give
+\begin{center}
+\begin{tabular}{lrrrl}
+\toprule
+$(b_0,b_1,c)$ & $u$ & $v$ & $\mathcal F(0)/p^v$ & Reduced polynomial\\
+\midrule
+$(49,42,48)$ &0&2&23&$23+44q+72q^2$\\
+$(61,52,65)$ &0&2&69&$69+17q+3q^2$\\
+$(26,73,64)$ &1&3&50&$50+5q+72q^2$\\
+$(78,5,20)$ &1&2&32&\\
+$(78,48,76)$ &1&2&22&\\
+$(78,62,39)$ &1&2&45&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $u=1$ indicates a lifted section. All quotients in the table are residues modulo $p$. In the last three rows the lower valuation $v=u+1$ rules out a zero, since the variable coefficients have valuation at least $u+2$.
+
+For the first three rows the numbers
+\[
+  \big(\mathcal F(0),\mathcal F(1),\mathcal F(2)\big)/p^{u+2}\bmod p
+  =(23,60,4),\ (69,10,36),\ (50,48,32)
+\]
+determine the displayed quadratics. Terms of degree at least three vanish after reduction, by pages 23 and 35. Only the first polynomial has roots modulo 79. They are the two simple roots $10,64$.
+
+Thus at height two the exact local count is $5419+181+2=5602$. At height one it is 52. Together with the ordinary and shifted cases this proves the table on page 20, subject to the finite modular evaluations justified next.
+
+\pg{38\quad An exact split of the interior weight}
+Here $m=p^2(b+cp^2+p^3 q)$, $q\in\{0,1,2\}$, and the precision is $p^e$ with $e=3$ or 4. We calculate the recurrence directly at these arguments. Separate its factor at distance $v$ into two parts
+\[
+ \frac{f(m-v)}v=
+ \underbrace{-2v^2+2v+m(6v-4)-6m^2}_{\text{polynomial}}
+ +\underbrace{\frac{p^4\omega}{v}}_{\text{selected}},
+ \qquad \omega=2(m/p^2)^2(m+1).
+\]
+Expand over the vertices taking the selected factor. The polynomial part is integral. At a selected position with $\vp(v)=j$ the cost in valuation is $4-j$. The only negative cost occurs at multiples of $p^5$, and there are at most $q$ of these. For the coefficient at the end multiply by $p^q$. For any earlier prefix of length $v$ multiply by $p^{\lfloor v/p^5\rfloor}$. Hence estimates obtained by adding just the positive costs are valid for the scaled quantities, including the scaled denominator at distance $qp^5$.
+
+\hd{Ordinary segments}
+For a segment ending at $s$, use $i=s-v$ as its internal index measured from that end. Its polynomial weight is
+\[
+ -2i(i+1)+(4s-6m)i+2s-4m-2s^2+6ms-6m^2.
+\]
+If it ends at a selected position $s$, then $\vp(s)$ plus the positive cost at $s$ is at least four. Thus every term containing $s$ disappears at the required precision. The effective weight is $-2i(i+1)-m(6i+4)$. A terminal segment to the seed instead ends at $s=m$ and the effective weight is $-2i(i+1)-2m(i+1)$. The seed itself is unchanged.
+
+\pg{39\quad Two first variations}
+Let $H=H_0$ and $G=G_0=C^*$ from page 25. Put $\mathcal D_0=1+2K D(D+1)$. Define two more integral series by
+\[
+ \mathcal D_0 H^{(1)}=-2K(3D+2)H,\qquad
+ \mathcal D_0 G^{(1)}=-2K(D+1)G.
+\]
+The weight calculation on page 38 shows that an ordinary segment of length $n$ between selected sites has coefficient
+\[
+ H[n]+m H^{(1)}[n].
+\]
+A terminal segment has $G[n]+mG^{(1)}[n]$. Indeed the base convolutions are $\mathcal D_0 H=K$ and $\mathcal D_0 G=\beta$. Insert the linear-in-$m$ weight once at an interior point and sum all possible choices. A second insertion vanishes since $p^4\mid m^2$. These are congruences for the scaled path, with the endpoint factors included when estimating the error.
+
+\hd{The sites that must be retained}
+Keep every selected site divisible by $p^3$. Among others, only a single site, of valuation 2 or 1, could matter, since two cost at least four. We show such a site cancels inside any step between retained sites, counting the start as a retained site.
+
+Let the step go from $s$ to $t$ and the exceptional site be $s+v$. Its partner is $t-v$. Their two ordinary factors are $H[v]H[t-s-v]$, since terms involving $m$ cost two more powers. Their selected weights add up to
+\[
+ p^4\omega\,\frac{s+t}{(s+v)(t-v)}.
+\]
+Both denominators have the same valuation $j\le2$. For $j=1$ the sum vanishes even before endpoint costs. For $j=2$ it does so if $p^4$ divides both endpoints. Otherwise an endpoint has cost one, making the total at least four. There is no unpaired midpoint of valuation below three.
+
+\pg{40\quad The unpaired terminal site}
+If $s$ is the last retained site, possibly zero, its distance to the end is $L=m-s$. An extra site $s+v$ of valuation $j=1,2$ has weight $p^4\omega/(s+v)$. Replacing this by $p^4\omega/v$ costs an error of valuation at least $4+\vp(s)-2j$ for $s\ne0$. If $j=2$ and $\vp(s)=3$ we still have the additional unit of cost at $s$. Thus the replacement holds for all these paths.
+
+Define
+\[
+ U_j(y)=
+ \left(\sum_{\substack{a\ge1\\p\nmid a}}\frac{H[p^j a]}a\,y^a\right)
+ \left(\sum_{i\ge0}G[p^j i]\,y^i\right).
+\]
+The full terminal factor is
+\[
+ \mathcal T(L)=G[L]+mG^{(1)}[L]
+      +\omega\sum_{j=1,2}p^{4-j}U_j[L/p^j].
+\]
+Indeed the two ordinary segments on the sides of the extra site receive different weights. Their sum over its admissible locations is exactly the coefficient of this product. This time there is no reflection cancellation. At precision three the term with $j=1$ disappears.
+
+\hd{Precision needed in a step}
+Write $\mathcal K(L)=H[L]+mH^{(1)}[L]$ for an interior step. A retained site of valuation three contributes one power of $p$. If one endpoint of an interior step has this valuation, precision $e-1$ suffices in the step. Thus only step lengths divisible by $p^4$ need full precision. The terminal factor needs full precision only for $p^4\mid s$, so only for $L\equiv bp^2\bmod p^4$. These observations save a factor of $p$ in the number of values needed at the highest precision.
+
+At no stage is a power of $p$ inverted in a composite residue ring. All negative costs were assigned to the scaling factors on page 38.
+
+\pg{41\quad The finite recurrence and its endpoint}
+Put $n=b_1+p(c+pq)$ so that $m=b_0p^2+np^3$. For $0\le j\le n$ set $s_j=\lfloor j/p^2\rfloor$. The prefix ending in the selected part at $jp^3$ is given after scaling by
+\[
+ Z_0=1,\qquad
+ Z_j=\frac{p\omega}{j}\sum_{a<j}
+     p^{s_j-s_a}Z_a\,\mathcal K((j-a)p^3).
+\]
+For $j$ divisible by $p^2$ the factor $p^{s_j-s_a}$ always cancels at least one more $p$ in the denominator. The only possibilities are $j=p^2,2p^2$. Therefore this is an integral recurrence at the stated precision.
+
+\hd{Restoring the last weight}
+For $q>0$ the prefix $Z_{qp^2}$ includes just the selected part of the weight at $qp^5$. To recover $p^q z_{qp^5}$ use
+\[
+ \eta_q=\frac{f(m-qp^5)}{p^4\omega}
+ =\frac{(b+cp^2)^2(1+m-qp^5)}{(m/p^2)^2(1+m)}
+ \equiv1\bmod p^3.
+\]
+The formula also gives $\eta_0=1$. Consequently the exact expression at the desired precision is
+\[
+ \boxed{\displaystyle
+ \mathcal F(q)\equiv
+ \frac{\sum_{a=0}^{n}p^{q-s_a}Z_a\,\mathcal T(m-ap^3)}
+      {\eta_q Z_{qp^2}}\pmod{p^e}.}
+\]
+The denominator is a unit by page 23 since $q\le2$. In the four-digit samples on page 37 the numerator is zero modulo $p$, so omitting $\eta_q$ would give the same quotient. The check computes the corrected denominator and tests this extra agreement.
+
+For efficiency split the recursion into blocks of length $p^2$. In a block, solve the left half, add its contribution by one convolution, then solve the right half. Between blocks use the displayed powers of $p$.
+
+\newpage\chapnav{13}{13   Coefficient algorithms}%
+\hd{42\quad Extracting high indices at four-digit precision}
+For $Y=H,G,H^{(1)},G^{(1)}$ let $g_Y=Y(X)\,U/A$ in the notation of page 25. Then
+\[
+ Y[l]=[t^l]g_Y R^l,\qquad R=a^{-2}.
+\]
+Reconstruct $a,H,G$ modulo $p^4$ and the two variations modulo $p^2$ as in page 18. Concretely for a linear equation use its residual divided by $p^j$ to solve for the next digit modulo $p$. Inserting a rational function into each differential equation and checking the cleared numerator to the target precision verifies the whole series. The known constant diagonal proves uniqueness. In particular there is no reliance on an empirical degree bound.
+
+\hd{The exponent correction}
+Use $R_0=(Q/P)^2$ for the fixed lift of the reduced pair on page 6. Here the program lifts each coefficient of the reduced polynomials to $0,\ldots,p-1$. For targets $l$ divisible by $p^2$, $R_0^l$ agrees with $R^l$ modulo $p^3$. Write
+\[
+ r_1=(R/R_0-1)/p\equiv-2\,\frac{a-P/Q}{p}\frac{Q}{P}\pmod p.
+\]
+At precision four
+\[
+ R^l\equiv R_0^l(1+p^3(l/p^2)r_1)\pmod{p^4}.
+\]
+This follows by raising $1+pr_1$ first to the power $p^2$. Thus the only extra term in the four-digit calculation on page 41 is
+\[
+ p^3 b_0\,[t^l]\,g_G r_1 R_0^l\quad
+ (l=bp^2+jp^4).
+\]
+The step lengths for $H$ are divisible by $p^3$. The variations and the weighted sums use lower precision. For the last formula compute $r_1$ with precisely the same lift $P,Q$, verify its residual, and use the ordinary digit maps modulo $p$.
+
+\pg{43\quad A digit map for higher precision}
+In the ring modulo $p^e$ represent a coefficient sequence by
+\[
+ Y[n]=[t^n]R_0^n\sum_{j=0}^{e-1}\binom nj A_j(t),\qquad p^j\mid A_j.
+\]
+Initialize with $A_0=g_Y$ and all other entries zero, to compute the uncorrected part of page 42. For a digit $0\le v<p$ define, for $i=0,\ldots,e-1$,
+\[
+ B_i=R_0^{-i}\Lambda_v
+   \left(R_0^{pi+v}\sum_j\binom{pi+v}{j}A_j\right).
+\]
+Take the new $A_j$ to be the $j$th forward difference at zero of $B_i$. This represents $Y[pn+v]$ for all $n$.
+
+\hd{Proof}
+Define $B_n$ by the same expression at any nonnegative integer. Move $R_0^{-n}$ under the section as $R_0(t^p)^{-n}$. The varying factor becomes
+\[
+ R_0^v\left(R_0(t)^p/R_0(t^p)\right)^n
+ =R_0^v\sum_{s<e}\binom ns p^s C^s
+\]
+for an integral series $C$. A summand with indices $s,j$ has polynomial degree at most $s+j$ in $n$ and is divisible by $p^{s+j}$. Its other factor $\binom{pn+v}{j}$ is integer-valued. By finite differences every such product of binomials has integral coefficients in the basis $\binom n i$, with $i\le s+j$. The terms with $s+j\ge e$ disappear.
+
+Thus $B_n$ has degree below $e$ in this basis and the coefficient of $\binom n i$ is divisible by $p^i$. Interpolation proves the rule. Finally $[t^n]R_0^nB_n$ is the requested subsequence by definition. This proof uses no division by a nonunit.
+
+\pg{44\quad Rational arithmetic for the sections}
+In \file{digits.py} each $A_j$ uses the same denominator $D^k$ where $D$ contains $P,Q$ and lifts of every other factor of the initial denominator modulo $p$. Choose $k$ large enough for the initial conversion. All polynomial divisions used in these conversions are tested for zero remainder. The constant coefficients of the denominators are units.
+
+Let $r$ satisfy $rp\ge k+2(pe-1)$. In the formula for $B_i$ take the common denominator $(D^r)^p$ under the section. For a numerator $g$ and $h=D^r$, page 18 gives
+\[
+ \Lambda_v(g/h^p)\equiv
+ \sum_{s=1}^e(-1)^{s-1}\binom es
+ \frac{\Lambda_v(g h^{p(s-1)})}{h^s}\pmod{p^e}.
+\]
+Multiplication by $R_0^{-i}$ requires at most $2(e-1)$ extra powers of $D$. The next common denominator is therefore $D^{re+2(e-1)}$. The code checks divisibility by $p^j$ after the forward differences. The remaining small index is evaluated by direct multiplication of truncated series.
+
+\hd{Two digits with less work}
+For page 34 every target is divisible by $p^2$. The first zero digit can be taken as $\Lambda g_Y$, because $R^{p}\equiv R_0(t^p)\bmod p$ and the remaining exponent is divisible by $p$. After this shortcut, use the two entries $A,B$ for $A+nB$. Since $p\mid B$,
+\[
+ \begin{aligned}
+ A'&=\Lambda_v\big((A+vB)R_0^v\big),\\
+ B'&=R_0^{-1}\Lambda_v\big((A+vB)R_0^{v+p}\big)-A'.
+ \end{aligned}
+\]
+This is the two-digit specialization used in \file{plus.py}. Before using the higher precision entries the program also reduces them and compares with independent shorter sections.
+
+\pg{45\quad Weighted products and the carry}
+The last coefficient required is $U_j$ on page 40. Over $\ffp$ first take $j$ zero digits of $H,G$. Applying $D^{p-2}$ to the first series multiplies its coefficient at a unit index by the inverse index and kills the rest. Multiply by the second series. These operations can be performed on rational functions, undoing the logarithmic factor before differentiation. In the height-two calculation of page 34 we can also substitute the inverse of $X$ directly to the needed order and multiply truncated series.
+
+At precision two we need $U_2[b_0+pl]$. Split the unit indices into $v+pi$, $1\le v<p$. Put
+\[
+ H_v[i]=H[p^2(v+pi)],\quad G_d[i]=G[p^2(d+pi)].
+\]
+Write $d$ for the least nonnegative residue of $b_0-v$ modulo $p$. The desired series in the index $l$ is
+\[
+ \sum_{v=1}^{p-1}y^{\id_{v>b_0}}
+ (v^{-1}-pv^{-2}D_y)H_v(y)\,G_d(y),
+ \qquad D_y=y\partial_y.
+\]
+Indeed $(v+pi)^{-1}\equiv v^{-1}-pi/v^2$ and $v+d=b_0+p\id_{v>b_0}$. This accounts for the carry when the digit wraps.
+
+For rational arithmetic take $X_0=t/R_0$ and $J_0=\theta X_0/X_0$. With two logarithmic entries $A+nB$ the first operation replaces them by $A/v,\ B/v-pA/v^2$ since $pB=0$. For either factor, entries $A+nB$ have a single logarithmic representative
+\[
+ A+\theta(B/J_0).
+\]
+In fact $D_y$ becomes $\theta/J_0$ on substitution $y=X_0$, and the logarithmic factor multiplies by $J_0$ again. Multiply two such representatives and divide by $J_0$, using $X_0$ for the carry. Apply page 43 to the result. The program checks the reduction of the weighted values against the ordinary calculation.
+
+\pg{46\quad Reproduction and independent checks}
+Use Python with \file{python-flint} and assertions enabled. The repository includes the complete text outputs. All equality and rank tests in this note are exact.
+\begin{center}
+{\small\begin{tabular}{lp{102mm}}
+\toprule
+Program & Task\\
+\midrule
+\file{branches.py}& Laurent recursion, the three solutions, determinants and logarithmic sections.\\
+\file{limits.py}& Valuation table, limits to three digits and the three pairs.\\
+\file{local.py}& Ordinary classes, the six shifted layers and their lift.\\
+\file{plus.py}& The 3081 rank tests, digit products and the first two heights on the $m$ side.\\
+\file{digits.py}& Arithmetic used by the next program, including lifts, residuals and sections.\\
+\file{exceptions.py}& The six progressions and all three quadratic tests.\\
+\file{direct.py}& Checks in the original $x$ coordinate without logarithmic pullbacks.\\
+\bottomrule
+\end{tabular}}
+\end{center}
+The last program computes $W,V$ directly and checks both series equations through degree $m$. It reverses the path on page 21 without selecting sites. All eight tests use $q=0$ and need no endpoint adjustment. The first three check pages 29 and 36. The last five compare with the accelerated calculation of pages 38--45.
+\begin{center}
+\small\begin{tabular}{rrr}
+\toprule
+$m$ & Modulus & $\mathcal F(0)$\\
+\midrule
+199711 & $79^2$ &4819\\
+268916 & $79^2$ &3713\\
+393894 & $79^2$ &1185\\
+6241 & $79^3$ &152234\\
+43687 & $79^3$ &84239\\
+511762 & $79^3$ &213271\\
+162266 & $79^4$ &2995782\\
+655305 & $79^4$ &20959980\\
+\bottomrule
+\end{tabular}
+\end{center}
+These comparisons test the path transformation on additional inputs. The large-index calculation itself is certified by polynomial identities, finite differences and the scaled recurrence.
+
+\pg{47\quad What remains open}
+\smh{Rationality and periods.}
+Our pole argument classifies reductions of a specified formal solution. It does not classify all rational solutions without the condition at infinity. At 79 the two limiting residues in the exponent already differ at $k=1$. At 37 the one-step congruence holds uniformly at every precision. For $p=5$ the factor 10 prevents direct transfer of the same precision, and the valuation theorem makes no assertion there.
+
+\smh{Zeros.}
+The original question asks if $1$ can be an eigenvalue of the matrix in Part XVI. Every exclusion of $L_m=0$ for $m\ge2$ here excludes that eigenvalue at the same index. The $5656$ simple local roots are exact counts for the specified $79$-adic functions. None is proved here to be a nonnegative integer. For large $\nu_{79}(m)$ the loss of a digit on page 33 need not be rare. The two-height calculation does not automatically give an all-height theorem on that side.
+
+\smh{Provenance.}
+Yuta Shibahara (corcondor) asked whether $L_3=1728$ reflects the elliptic invariant and complex multiplication, whether $(X-1)(X-3)(X-4)$ is connected with elliptic curves and the Ising mean-field equation, whether the cubic discrepancy $-6912$ can be understood using two adjacent curves to give modular expressions for higher brackets, and whether the exceptional choice $m_{41}=2$ is related to imaginary quadratic fields. The calculations and arguments in this note are joint work by Yuta Shibahara and AI.
+
+\hd{Earlier notes and navigation}
+The same directory tree contains Part IX, \file{static.md}, on the auxiliary system, Part XI, \file{layers.md}, and Part XII on local interpolation, Part XVI on the determinant and Part XVII, \file{cartier.md}, on section methods. For the directed graph of page 17 see \file{core/spectrum/fields.md}. The proofs here use the coefficient realization on page 2. They are independent of a physical implementation.
+
+\small\chapgo{1}{Limits}\quad\chapgo{2}{Normalization}\quad\chapgo{3}{Motion}\quad\chapgo{4}{Poles}\quad\chapgo{5}{Precision}\quad\chapgo{6}{Residues}\quad\chapgo{7}{Valuations}\\
+\chapgo{8}{Zeros}\quad\chapgo{9}{Shift}\quad\chapgo{10}{Digits}\quad\chapgo{11}{Lifting}\quad\chapgo{12}{Quadratics}\quad\chapgo{13}{Algorithms}
+\end{document}

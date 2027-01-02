@@ -1,0 +1,3 @@
+n 12 input rows 2564 pairs 2608 weighted 2608
+row extensions 5341184 filter 450908 through4 35580 through5 18156
+PASS

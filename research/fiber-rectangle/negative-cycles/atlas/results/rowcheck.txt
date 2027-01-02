@@ -1,0 +1,2 @@
+AVX2
+11->12: 14788 tests, 12->13: 118404 tests. All row sets agree.
