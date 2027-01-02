@@ -4,6 +4,8 @@
 
 [長方形と反復括弧](core/finite/rectangleperiods/README.md)は `bash core/finite/rectangleperiods/verify.sh` で16本の出力を照合します。Python 3.10 以上、SymPy 1.14.0、mpmath 1.3.0、Bash と g++（C++17）を使用します。[有限領域を検査すれば十分な理由](core/finite/rectangleperiods/specialization/region.md) と [二進係数の周期の証明](core/finite/rectangleperiods/rows/README.md) を併記しています。
 
+[二つの共鳴](core/finite/forcing/README.md)は `python -B -X utf8 check.py --forcing` で座標変換、法 227、追加の 26 素数の全ラベルと群を検証する。前稿 `--forcing` と同じ依存関係を使う。日本語稿の再生成は `forcing` 内で `xelatex -no-shell-escape Force.tex` を 2 回実行する。
+
 [留数と曲率](core/finite/orbittrace/README.md)は `python -B -X utf8 check.py --orbittrace` で記号計算、全ラベル、有限の極、複数の留数、階数低下、判別式を照合する。`sympy`、`python-flint` と C++17 のコンパイラが必要。日本語稿の再生成は `orbittrace` 内で `xelatex -no-shell-escape Orbit.tex` を 2 回実行する。
 
 [二係数定理と復元](core/finite/twoheights/README.md)は、負閉路研究のルートで `python -B -X utf8 check.py --twoheights` として 10 本の保存出力を照合する。日本語稿は原稿のあるフォルダで `xelatex -no-shell-escape Heights.tex` を 2 回実行する。

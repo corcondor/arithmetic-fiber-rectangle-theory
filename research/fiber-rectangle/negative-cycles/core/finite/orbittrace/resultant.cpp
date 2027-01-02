@@ -55,15 +55,15 @@ E result(V a,V b) {
 // Entries indexed by the exponents of v, rho and u.
 using Cube=vector<vector<vector<int>>>;
 Cube zero(){
-    return Cube(m+1,vector<vector<int>>(n+1,vector<int>(n+1,0)));
+    return Cube(m+3,vector<vector<int>>(n+1,vector<int>(n+1,0)));
 }
 pair<Cube,Cube> equations(){
     auto a=zero(),b=zero();
     a[0][1][0]=1;
     for(int l=0;l<=p;++l) {
-        for(int j=0;j<=m;++j)for(int i=0;i<=n;++i)fill(b[j][i].begin(),b[j][i].end(),0);
+        for(int j=0;j<=m+2;++j)for(int i=0;i<=n;++i)fill(b[j][i].begin(),b[j][i].end(),0);
         // The two weights bound the support. No parity restriction on k alone.
-        for(int j=0;j<=m;++j)for(int i=0;2*i+3*j<=l+2;++i){
+        for(int j=0;j<=m+2;++j)for(int i=0;2*i+3*j<=l+2;++i){
             for(int k=0;2*k+j<=l;++k){
                 int x=a[j][i][k];
                 if(!x)continue;
@@ -75,18 +75,24 @@ pair<Cube,Cube> equations(){
                 }
             }
         }
-        for(int j=0;j<=m;++j)for(int i=0;2*i+3*j<=l+3;++i)
+        for(int j=0;j<=m+2;++j)for(int i=0;2*i+3*j<=l+3;++i)
             for(int k=0;2*k+j<=l+1;++k)b[j][i][k]=red(b[j][i][k]);
         if(l!=p)a.swap(b);
+    }
+    // Verify the smaller support at every u, not only in the selected fibres.
+    for(int j=0;j<=m+2;++j)for(int i=0;i<=n;++i)for(int k=0;k<=n;++k) {
+        if(2*i+3*j>3*m)assert(!a[j][i][k]);
+        if(2*i+3*j>3*m+1)assert(!b[j][i][k]);
     }
     return {std::move(a),std::move(b)};
 }
 struct Eq {
     vector<vector<int>> h;
-    Eq(const Cube& a,int u):h(m+1,vector<int>(n+1)){
-        for(int j=0;j<=m;++j)for(int i=0;2*i+3*j<=p+3;++i){
+    Eq(const Cube& a,int u):h(m+3,vector<int>(n+1)){
+        for(int j=0;j<=m+2;++j)for(int i=0;2*i+3*j<=p+3;++i){
             int r=0;
             for(int k=n;k>=0;--k)r=red(r*u+a[j][i][k]);
+            if (j>m || 2*i+3*j>3*m+1) assert(!r);
             h[j][i]=r;
         }
     }
@@ -115,7 +121,7 @@ V line(const Eq& A,const Eq& B,int b){
 }
 vector<int> interpolate(const Eq& A,const Eq& B){
     // For a sample line, rho^p-rho = -2b sqrt(t).
-    int bound=(m*(2*p+5)-3*m*m)/2;
+    int bound=(m*(3*m+1))/2;
     vector<V> rows;
     V at;
     for(int b=0;b*p*2<=bound+p;++b){
@@ -156,8 +162,8 @@ vector<int> interpolate(const Eq& A,const Eq& B){
 }
 int main(){
     while(cin>>p){
-        assert(13<=p&&p<=600&&p%6==1);
-        m=(p+2)/3;n=(p+3)/2;
+        assert(13<=p&&p<=600&&(p%6==1||p%6==5));
+        m=(p%6==1?p+2:p-2)/3;n=(p+3)/2;
         rec.assign(p,0);rec[1]=1;
         for(int j=2;j<p;++j)rec[j]=mult(p-p/j,rec[p%j]);
         for(t=2;t<p;++t)if(E(t).pow((p-1)/2).x==p-1)break;

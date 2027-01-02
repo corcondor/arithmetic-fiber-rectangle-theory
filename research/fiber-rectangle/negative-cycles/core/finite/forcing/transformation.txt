@@ -1,0 +1,9 @@
+g = -(625*y**20 - 1250*y**10 + 891)/(3750*y**28)
+g'' = -2*(1250*y**20 - 9375*y**10 + 14553)/(3125*y**42)
+disc(P),disc(Q),res = 15125625 -665000 21437135156250
+Q-pole simple coefficient times alpha^2: -30 + 6*z/(z-1)
+p mod 6 = 1 gap = (5*p + 1)/(6*p)
+p mod 6 = 5 gap = (p - 15)/(6*p)
+p=227: least charged weight over the common roots = 454
+global checks for one copy of the -6 equilibrium: 1 0 0
+global checks for one copy of the -6 equilibrium: 5 0 0

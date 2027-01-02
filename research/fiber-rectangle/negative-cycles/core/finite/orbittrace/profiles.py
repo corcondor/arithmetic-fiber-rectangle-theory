@@ -40,7 +40,7 @@ def patterns(p,N):
         v=[2,9375*pow(1250,-1,p)%p]
         for k in range(2,N):v.append((9375*v[-1]-14553*v[-2])*pow(1250,-1,p)%p)
         for i in range(n+1): yield (i,i),tuple((c[k]+(12*k-18*m)*i*v[k-1])%p for k in range(2,N+1))
-def possibilities(p,vals):
+def possibilities(p,vals,patterns=patterns):
     # Ignore the origin constraint, specialize only k>=2.
     N=len(vals[0])
     targets=list(patterns(p,N))

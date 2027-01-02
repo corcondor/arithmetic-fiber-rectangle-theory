@@ -57,7 +57,7 @@ def interpolate(p,row):
 
 
 def independent(p,u,r):
-    m=(p+2)//3
+    m=(p+2 if p%6==1 else p-2)//3
     rows=[]
     for y in zip(*(taylor(p,u,r,v) for v in range(m+1))):
         f=interpolate(p,y)
@@ -66,17 +66,16 @@ def independent(p,u,r):
     return int(Mat(rows,p).det())
 
 
-def main():
-    assert list(FIBRES)==[p for p in primerange(13,258) if p%6==1 and p not in (37,79)]
-    z=iter(run("resultant",([p,*pair,0] for p,pair in FIBRES.items())))
-    print("p degree_without_zero u(+) disc(+) u(-) disc(-) SHA256 of both coefficient lists")
-    for p,pair in FIBRES.items():
+def certify(fibres,octets):
+    z=iter(run("resultant",([p,*pair,0] for p,pair in fibres.items())))
+    print("p degree_without_zero u(+) disc(+) u(-) disc(-) SHA256 of both coefficient lists"+(" (uint16 little-endian)" if octets==2 else ""))
+    for p,pair in fibres.items():
         digest=hashlib.sha256()
         out=[p,1+p*(p//6)]
         for u,sgn in zip(pair,(1,-1)):
             data=list(map(int,next(z).split()))
             assert all(0<=v<p for v in data)
-            digest.update(bytes(data))
+            digest.update(b"".join(x.to_bytes(octets,"little") for x in data))
             f=P(data,p)
             assert f.degree()==out[1]+1 and not f[0] and f[1]
             d=int(f.discriminant())
@@ -101,4 +100,5 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    assert list(FIBRES)==[p for p in primerange(13,258) if p%6==1 and p not in (37,79)]
+    certify(FIBRES,1)

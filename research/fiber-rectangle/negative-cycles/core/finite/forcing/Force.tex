@@ -1,0 +1,578 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=23mm,headheight=16pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,fontspec,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\IfFileExists{NotoSerifCJKjp-Regular.otf}{%
+ \setmainfont{NotoSerifCJKjp-Regular.otf}[BoldFont=NotoSerifCJKjp-Bold.otf,Scale=.95]
+ \setsansfont{NotoSansCJKjp-Regular.otf}[BoldFont=NotoSansCJKjp-Bold.otf,Scale=.96]
+}{%
+ \setmainfont{Noto Serif CJK JP}[Scale=.95]
+ \setsansfont{Noto Sans CJK JP}[Scale=.96]
+}
+\setmonofont{Latin Modern Mono}[Scale=.95]
+\XeTeXlinebreaklocale "ja"
+\XeTeXlinebreakskip=0pt plus .35pt
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={二つの共鳴と有限時刻の極},pdfauthor={柴原勇太とAIの共同研究},pdfsubject={二つの共鳴と有限時刻の極}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily 算術繊維長方形理論　／　二つの共鳴}
+\fancyhead[R]{\footnotesize\sffamily \nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily 柴原勇太と AI の共同研究　　2027 年 1 月 2 日　　未査読}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.35}\raggedbottom
+\newcommand{\pg}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{sec#1}{\sffamily\bfseries\LARGE #1\hspace{.65em}#3}\par\vspace{3pt}\nopagebreak}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\boldj}[1]{{\sffamily\bfseries #1}}
+\newcommand{\topr}{\par\vspace{4pt}\hrule height .5pt\vspace{5pt}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\capj}[2]{\par\vspace{1pt}{\small\boldj{図 #1}\quad #2}\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\linkto}[2]{\href{https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/research/ncv-orthogonality-hamilton/research/fiber-rectangle/negative-cycles/core/finite/#1}{#2}}
+\newcommand{\src}[1]{\par\vfill\hrule height .3pt\vspace{4pt}\noindent{\footnotesize\raggedright #1\par}}
+\tikzset{every node/.style={font=\small},arr/.style={-{Stealth[length=2.4mm]},line width=.67pt},box/.style={draw,line width=.6pt,inner sep=5pt,align=center},heavy/.style={line width=1.05pt}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\row}[2]{\boldj{#1}\quad #2\par}
+\newcommand{\res}{\operatorname{Res}}
+
+
+
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\headtitle}[3]{\markboth{#1}{}\pdfbookmark[1]{#1}{first}
+{\sffamily \small \bfseries 算術繊維長方形理論　／　多体相関と整数論}\par\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{32}\selectfont #2}\par
+{\sffamily\large #3}\par\vspace{3pt}
+{\sffamily 柴原勇太（corcondor）と AI の共同研究}\par\topr}
+\newcommand{\BB}{\mathbb F_p}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\of}[2]{\linkto{forcing/#1}{#2}}
+\newcommand{\proofref}[2]{\src{\of{#1}{#2}\quad 算術繊維長方形理論 \enspace / \enspace 反復括弧から得た曲線}}
+
+\begin{document}
+\headtitle{01　結論}{二つの共鳴と有限時刻の極}{反復括弧の微分方程式を、留数から調べる}
+
+元の形式解を素数で還元したとき、他のどの枝と同じ代数曲線に載るのか。無限遠に現れる候補を、有限時刻の極から絞る。外力を $g$ として、極の出方は二つに分かれる。
+
+\begin{center}
+\begin{tikzpicture}
+\node[box,minimum width=4.3cm] (eq) at (0,0) {$\ddot X=6X^2+g(\tau)$};
+\node[box,minimum width=5.7cm,fill=black!6] (a) at (-3.4,-1.74) {$\ddot g=0$　通常の極\\全素数で現れる};
+\node[box,minimum width=5.7cm] (b) at (3.4,-1.74) {$g=0$　別の尺度の極\\$p\equiv5\pmod6$ で現れる};
+\draw[arr] (eq.south) -- (a.north);\draw[arr] (eq.south) -- (b.north);
+\end{tikzpicture}
+\end{center}
+
+\sect{全ての素数での上限}
+$p\ge13$ を素数、$f=\lfloor p/6\rfloor$ とする。最初の非零差の番号 $j(r)$ は、$r\notin\{0,-1\}$ で有限なら
+\[
+ \boxed{\displaystyle j(r)\le \frac{p^2-1}{6}-1-2f.}
+\]
+前稿に比べて $2f$ 段下がる。全ての整数 $L_m$ の非消滅は、なお未解決である。
+
+\sect{有限範囲での完全な分類}
+$13\le p\le257$ の50素数のうち、37と79で主枝は有理関数となる。残る48素数では次数が $1+pf$ に達し、幾何学的ガロア群は対称群となる。今回はこのうち26素数を扱う。
+
+\src{原案と研究主導　柴原勇太（corcondor）\qquad 導出・検算・執筆支援　AI\quad 未査読・未形式化}
+
+\pg{02}{出発点}{等重みに戻したときの相殺}
+柴原勇太が提案した高次相関の検出では、低次の観測が一致する二つの符号表を比較する。異なる重みなら検出できる差が、全ての重みをそろえると消え得る。固定した反復括弧の問題はここにある。
+
+\sect{どの整数を調べるか}
+$G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ の格子評価を $L_m$ と書く。元の規格化では
+\[
+ L_1=1,\quad L_2=-36,\quad L_3=1728,\quad L_4=144000 .
+\]
+既稿の作用素表示で、$W=x+O(x^2)$ は
+\[
+ W=x+W^2W'-2xW(WW')'
+\]
+を満たす。$D=x\partial_x$、$K_0=W^3/x^2$、$\mathcal P=D+2(D+1)K_0D^2$ とすれば
+\[
+ L_m=4^{m-1}[x^m]\prod_{i=1}^{m-1}(\mathcal P-i)
+             (W\partial_x)^3 W .
+\]
+積の空の場合は恒等作用素とする。
+
+\sect{今回の対象}
+法 $p$ で作用素を調べるため、$x=\rho^2,\ W=-\rho'$ として得る運動方程式を使う。原点の形式解を含む成分が主成分である。追加する観測量は、同じ曲線上の複数の微分形式の留数である。
+
+\src{\linkto{twoheights/Heights.pdf}{等重みと複数の観測}\quad
+\linkto{orbittrace/Orbit.pdf}{前稿「留数で選ぶ微分方程式の枝」}\quad \of{README.md}{本稿の資料}}
+
+\pg{03}{差の定義}{係数の差をどこまで調べるか}
+素体 $\BB$ の元 $r\ne0,-1$ を一つ選ぶ。$b_*(z)=2z^2(z+1)$ とし、
+\[
+ \varphi_r(z)=\frac{b_*(r-z)-b_*(r)}{z}
+\]
+と置く。$K_0$ は定数項を持たないので
+\[
+ U_*=K_0\{1+\varphi_r(D+b_*(r)U_*)U_*\}
+\]
+は低次から決まる。作用素の中で $U_*$ は乗算を表す。以下で極の形を表す $U$ とは区別する。
+
+\sect{最初の差}
+\[
+ j(r)=\min\{i\ge1:[x^{pi}]U_*\ne [x^i]U_*\}.
+\]
+集合が空なら $j(r)=\infty$ と約束する。既稿によれば $6r+1\ne0$ のときは有限である。残る第三候補は $r=-1/6$ である。
+
+\sect{一様な上限は何に使えるか}
+有限の $j(r)$ が上限を超えないことを証明すると、その範囲で差が見つからなければ全ての係数が一致すると判定できる。上限を与える議論と、実際にどの $r$ で差が出るかを決める議論は分ける。
+
+この検査は整数 $L_m$ に対する局所的な必要条件の解析に使われる。最初の差の上限が、整数零点の深さの上限になるわけではない。
+
+\src{\linkto{thirteenth/curvature.md}{作用素と係数の差}\quad
+\linkto{orbittrace/height.md}{無限遠だけを用いた上限}\quad \of{bound.md}{今回の上限}}
+
+\pg{04}{共役の候補}{無限遠で何が分かっているか}
+$k=\overline{\mathbb F}_p$ とする。時間を $u$、速度を $v$ として
+\[
+ \rho'=v,\quad v'=2\rho-2u\rho^2,\quad
+ \D=\partial_u+v\partial_\rho+(2\rho-2u\rho^2)\partial_v .
+\]
+$\D^p\rho=\D^pv=0$ のうち時間とともに動く成分を考える。$s=1/u$ と置くと、主点では
+\[
+ \rho=s\sum_{j\ge0}c_j s^{2j},\quad c_0=1,\quad
+ c_j=-j(2j-1)c_{j-1}-\sum_{i=1}^{j-1}c_i c_{j-i}.
+\]
+これが $x=0$ で選んだ形式解に対応する。
+
+\sect{極を区別する文字}
+無限遠の残りの非自明な点は次の多項式の相異なる $f$ 根 $h$ に対応する。
+\[
+ H(h)=[X^{p-1}](4X^3-X/3+h)^{(p-1)/2}.
+\]
+各点の分岐指数は $p$ である。従って主成分に属する根の集合を $S$ と書くと、主成分の次数は
+\[
+ \boxed{1+p|S|}.
+\]
+零解は別の成分である。$S$ はフロベニウス作用で不変だが、全ての根を含むとは限らない。37と79では空集合になる。
+
+\src{\linkto{branches/branches.pdf}{無限遠での全解の分類　11–17頁}\qquad
+\of{normalize.md}{一般の時刻での単純性}\quad \of{recovery.md}{集合の復元}}
+
+\pg{05}{外力}{二つの二次式を同じ方程式から得る}
+局所的に $u$ の五乗根を選び、
+\[
+ \tau=\frac57u^{7/5},\qquad
+ \rho=-3u^{-1/5}X+\frac1{2u}-\frac3{50u^3}
+\]
+と変形する。点は $\tau$ による微分、プライムは $u$ による微分を表す。
+\[
+ \boxed{\ddot X=6X^2+g(\tau)},\qquad
+ g=-\frac{Q(u^2)}{3750u^{28/5}},\qquad
+ \ddot g=-\frac{2P(u^2)}{3125u^{42/5}} .
+\]
+ここで
+\[
+ Q(z)=625(z-1)^2+266,\qquad
+ P(z)=1250z^2-9375z+14553 .
+\]
+$A=-3u^{-1/5}$ として $2A'\tau'+A\tau''=0$ が一次微分を消す。さらに平行移動の二項が $X$ の一次項を消す。係数は \code{transformation.py} で有理数として確認できる。
+
+\sect{古典的な共鳴と正標数}
+通常のローラン展開では最高極から六段目で $\ddot g=0$ が必要になる。Kruskal、Joshi、Halburd の特異点解析に現れる条件である。ここでは $g$ が一次式であるとは仮定しない。
+
+正標数の有限個の係数を環状に結ぶと、もう一つの条件 $g=0$ が出る。これが $p\equiv5\pmod6$ を扱う鍵になる。
+
+\src{\href{https://www.ucl.ac.uk/~ucahrha/Publications/Pond-97.pdf\#page=16}{Kruskal・Joshi・Halburd　式 (2.17)–(2.19)}
+\qquad\of{transformation.py}{座標変換の検算}}
+
+\pg{06}{極の拡大}{零時刻も含めて調べる}
+有限時刻で $u^3\rho,u^4v$ のいずれかが有界でないと仮定する。$\tau^2 X,\tau^3\dot X$ も同様である。$\nu\lambda>0$ を選び、$\lambda^2\tau^2 X,\lambda^3\tau^3\dot X$ を整にし、少なくとも一方を単数にする。必要なら付値を拡張する。
+
+\sect{時間の微小移動}
+$\epsilon^p=0$ でのテイラー解を $\widehat X$ とし、
+$R=\epsilon/(\lambda\tau),\ Z=(\lambda\tau)^2\widehat X$ と置く。この頁ではプライムを $R$ による微分とする。
+\[
+ Z''=6Z^2+\lambda^4 G(\lambda R),\qquad
+ G(t)=\tau^4 g(\tau(1+t)).
+\]
+$z=u^2$ と書けば $G$ は
+\[
+ -\frac{(5/7)^4}{3750}
+ \left(\frac{625z^2}{(1+t)^{8/7}}
+ -\frac{1250z}{(1+t)^{18/7}}
+ +\frac{891}{(1+t)^4}\right).
+\]
+従って零時刻でも係数は整である。分数べきは定数項が1になる根を取る。
+
+\sect{還元すると自律系になる}
+剰余体で $\overline Z'{}^2=4\overline Z^3+h$ を得る。$h\ne0$ を排除できれば、初期値の一意性から
+\[
+ \overline Z=(R+c_0)^{-2},\qquad c_0\ne0 .
+\]
+次頁では二つの異なる係数でこの排除を行う。
+
+\proofref{normalize.md}{二階方程式への変換と極の拡大}
+
+\pg{07}{三次曲線}{隣り合う二つの係数を使う}
+$F=4X^3+2aX+h$、$d=(p-1)/2$ とする。ここでの $H_F,J_F$ は
+\[
+ H_F=[X^{p-1}]F^d,\qquad J_F=[X^{p-2}]F^d.
+\]
+$Y^2=F$ の微分 $\partial X=Y,\ \partial Y=6X^2+a$ は
+$\partial^p=H_F\partial$ を満たす。非定数の正確な打ち切り解では $H_F=0$ かつ $[R^{p-1}]X=J_F$ となる。
+
+\sect{第一の合同類}
+$h\ne0$ と仮定する。$p=6f+1$ では $a=0$ として
+$H_F=\binom{3f}{2f}4^{2f}h^f\ne0$。$R$ 微分の $p$ 乗が零であることに反する。
+
+\sect{第二の合同類}
+$p=6f+5$ では代わりに
+$J_F=\binom{3f+2}{2f+1}4^{2f+1}h^{f+1}\ne0$。
+法 $\lambda^5$ で $a=\lambda^4G_0$、$G_i=[t^i]G$ とすると、$H_F$ に残る項は非零定数倍の $\lambda^4G_0 h^f$。よって還元した $G_0$ は零になる。一方
+\[
+ (Z'^2-4Z^3-2\lambda^4G(\lambda R)Z)'
+   =-2\lambda^5G'(\lambda R)Z
+\]
+の $R^{p-1}$ 係数を取り、$\lambda^5$ で割って還元すると $G_1J_F=0$。しかし $Q$ の根は全て単純かつ非零なので $G_0,G_1$ は同時に消えない。従って両方の合同類で $h=0$ となる。
+
+\src{\of{normalize.md}{係数の恒等式と冪零元を含む環での計算}\quad
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa79/aa7911.pdf\#page=2}{Voloch　特性 $p$ での二係数}}
+
+\pg{08}{循環する行}{中心を定めて二つの行を残す}
+$\tau_c=\tau/(1+b)$、$u_c=u(1+b)^{-5/7}$、$z=u_c^2$ とする。$b/\lambda$ の還元が前々頁の $c_0$ になるように取る。ここからは中心の時刻で $G$ を評価する。
+\[
+ bT=b+\epsilon/\tau_c,\quad T^p=1,\quad U=(bT\tau_c)^2\widehat X .
+\]
+$U$ の還元は1である。$T^{p-1}$ の係数を零にする。中心を動かしたときのこの係数の微分は $2/c_0\ne0$ となり、中心が一意に決まる。
+
+\sect{未決定の二行}
+$\theta=T\partial_T$ とすると方程式は
+\[
+ \mathcal F=(\theta-2)(\theta-3)U-6U^2-b^4T^4G(bT)=0.
+\]
+$U=1$ のまわりの線形部は第 $j$ 行で $(j-6)(j+1)$ 倍となる。$Y=[T^6]U$ と置き、$6,p-1$ 以外の全ての行を解く。
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \j in {0,1,2,3,4,5,6,7,8,9,10,11,12}{
+ \ifnum\j=6 \fill[black!25] (\j,0) rectangle +(1,.79);\fi
+ \ifnum\j=12 \fill[black!25] (\j,0) rectangle +(1,.79);\fi
+ \draw (\j,0) rectangle +(1,.79);
+ \node at (\j+.5,.4){\j};
+}
+\draw[arr](12.5,-.04)--(12.5,-.4)--(.5,-.4)--(.5,-.04);
+\end{tikzpicture}
+\end{center}
+\capj{1}{法13で残る二行。$T^{13}=1$ なので次の行は0へ戻る。}
+第 $j$ 行に入る $b^aY^d$ は $a+6d\equiv j\pmod p$ を満たす。正の $b$ 次数は4から始まる。
+\proofref{chart.md}{中心と次数の合同式}
+
+\pg{09}{二つの障害}{一方の式をエネルギーに置き換える}
+$A_*=[T^{p-1}]\mathcal F$ と置く。$A_*=0,\ b\ne0$ の下では第6行を
+\[
+ B_*=[T^1]G'(bT)U=0
+\]
+に置き換えられる。実際、$Z=U/T^2$ とおき、$Z'^2-4Z^3-2b^4G(bT)Z$ の $T$ 微分を取る。$T^{p-1}$ 係数が零であることを使えば第6行が単数 $-4U_0$ 倍で現れる。
+
+\sect{外力がない面を見る}
+$p=6f+1$ なら $[Y^f]A_*(0,Y)\ne0$。これに対して $p=6f+5$ では $e=f+1$ として
+\[
+ \begin{aligned}
+ A_*(0,Y)&=0,\\
+ [T^1]U(0,Y)&=d_1Y^e+O(Y^{e+1}),\\
+ [b^4Y^f]A_*&=d_2G_0,\qquad d_1d_2\ne0 .
+ \end{aligned}
+\]
+第1式は $y^2=4x^3+h$ の時間変数を形式的に積分して得る。$x=s^{-2}$ のとき分母は $6i+1$、$0\le i\le(p-1)/2$。範囲内に $p$ の倍数はない。逆変換して中心を定めた後、前々頁の $J_F$ が第2式を与える。
+
+第3式は定数外力を一次だけ残し、二乗を零にして求める。このとき第 $p-1$ 行の障害は $H_F$ の一次項で検出できる。詳細は証明補足に記した。
+\proofref{chart.md}{自律系からの二つの非零係数}
+
+\pg{10}{通常の極}{第一の尺度で現れる極を数える}
+まず $\nu Y\ge6\nu b$ の場合を扱う。$p=6f+1$ ではこれが必須である。逆の場合に $A_*$ の $Y^f$ 項がただ一つ最小付値を持つからである。
+
+\sect{二つの多項式}
+$E=Y/b^6$ と置いて第 $j$ 行を $b^j$ で割ると、残るのは $b^p$ の級数である。$b=0$ における二行は
+\[
+ G_2=0,\qquad H_z(E)=0 .
+\]
+第1式が $P(z)=0$ を与える。第2式は $a_0=1,\ a_6=E$ として
+\[
+ (i-6)(i+1)a_i=6\sum_{\ell=1}^{i-1}a_\ell a_{i-\ell}+G_{i-4}
+\]
+の第 $p-1$ 行の右辺に負号を付けたもの。負の添字は零とする。$H_z$ は前頁の非零係数から原則として次数 $f$ を持つ。法227の一つの根だけは次数が一つ落ちる。
+
+\sect{重複度を含む個数}
+$z=\alpha^2$ の $P$ における重複度を $l$ とする。$\alpha$ の上にある通常の極の分岐指数の和は、全成分を合わせて
+\[
+ l\deg H_z
+\]
+に等しい。$P$ に重根を持つ法2689も含む。次頁でこの等号が重要になる理由を述べる。
+\proofref{chart.md}{通常の極の重複度}
+
+\pg{11}{重複度}{特殊な時刻の重根から何枚の枝が出るか}
+有限の極を上から数えるだけなら、主成分に入り得る極を絞れる。しかし検査上限を下げるためには、全成分にわたって少なくとも何枚が必要かも知らなければならない。
+
+\sect{局所環の長さ}
+根 $E_0$ に注目し、基底変数 $u-\alpha$ と二つの変数 $u_c-\alpha,\ E-E_0$ の形式的な近傍を取る。$b=(u/u_c)^{7/5}-1$ である。
+
+$u=\alpha$ に制限すると、第1式は単数倍を除き $(u_c-\alpha)^l$ となる。補正は $b^p$ の倍数で $p>l$ だからである。さらに $u_c=\alpha$ では第2式が $H_{\alpha^2}(E)$ になる。この二式で割った特殊ファイバーの長さは
+\[
+ l\,\operatorname{mult}_{E_0} H_{\alpha^2}.
+\]
+二式が正則列をなすため、基底変数を戻した完備局所環はこの長さを階数とする有限自由加群となる。
+
+\sect{一般点での単純性}
+無限遠の各解で中心を固定し、時刻を固定した一次変分を取ると、全ての変分が消える。この結果は一般点のヤコビ行列の正則性を与える。従って上で数えた長さは一般点での相異なる枝の数に一致する。各根について足せば前頁の式を得る。
+
+\src{\of{normalize.md}{無限遠を用いた単純性の証明}\quad
+\of{chart.md}{局所環の計算と一般点への移行}}
+
+\pg{12}{もう一つの尺度}{外力そのものが消える場所}
+$p=6f+5$、$e=f+1$ とし、$0<\nu Y<6\nu b$ を考える。第 $p-1$ 行で最小付値になり得るのは $b^4Y^f$ 項のみだから、その係数 $d_2G_0$ の還元が消える。従って $Q(z)=0$ であり、$G_1$ は単数である。
+
+\sect{二つの比}
+局所的な記号として
+\[
+ x=b^6/Y,\qquad W=Y^e/b
+\]
+を使う。$x$ は小さく、$W$ は整である。後者が成り立たなければ $B_*$ で $d_1G_1Y^e$ の項だけが最小付値になる。
+
+$a+6d=p-1+\ell p$ の項は $b^4Y^f$ で割ると
+$W^\ell x^{(a-4+\ell)/6}$ となる。同様に $B_*$ の項を $b$ で割れる。よって二つの式は $x=0$ で
+\[
+ \boxed{d_2G_0=0,\qquad 2G_2+d_1G_1 W=0 .}
+\]
+$z,W$ に関するヤコビ行列は三角で対角成分は非零である。従って $Q$ の根ごとに $z(x), W(x)$ がただ一通り決まる。
+
+\sect{合流の手掛かり}
+$P,Q$ が同じ根を持つときだけ $W(0)$ が消える。そこで必要なのは $W$ の最初の非零項の決定である。
+\proofref{scale.md}{第二の尺度と二変数の陰関数}
+
+\pg{13}{法227}{両方の条件が同時に成立する点}
+二つの二次式の終結式は
+\[
+ \res(P,Q)=2\cdot3^3\cdot5^8\cdot11^2\cdot37\cdot227 .
+\]
+$p\ge13,\ p\equiv5\pmod6$ の場合に残るのは227だけである。法37は第一の合同類であり、追加の極は出ない。
+
+\sect{次数を決める短い計算}
+法227では $f=37$、共通根は $z=186$。
+\[
+ (G_0,G_1,G_2,G_3,G_4)=(0,127,0,11,175).
+\]
+10頁の $H_{186}$ は高々37次である。前進差分を $\Delta$ として、$E=0,1,\ldots,37$ の38点から
+\[
+ \Delta^{35}H_{186}(0)=31,\quad
+ \Delta^{36}H_{186}(0)=187,\quad
+ \Delta^{37}H_{186}(0)=0
+\]
+を得る。36次係数は $187/36!\ne0$。従って通常の枝の枚数は37から36に減る。
+
+\sect{消えた一枚はどうなるか}
+この係数は前頁の第1式で $W=0$ としたときの $x$ の一次係数でもある。従って $z'(0)\ne0$。第2式では $z$ を固定すると $W=0$ の下で $x$ の一次項がない。$G_2$ は $z$ に関して単純に消えるから $W'(0)\ne0$ が従う。次頁でこれを分岐指数に換算する。
+\src{\of{collision.py}{38点の検算コード}\quad \of{collision.txt}{全出力}\quad\of{scale.md}{一次係数の証明}}
+
+\pg{14}{分岐指数}{合流すると分岐指数が一つ増える}
+$l=\operatorname{ord}_x W(x)$ とする。通常は $l=0$、共通根のときは $l=1$。新しい変数 $\xi$ を取り
+\[
+ x=\xi^p,\quad w(\xi)^p=W(\xi^p),\qquad
+ b=\xi^e w(\xi),\quad Y=\xi w(\xi)^6 .
+\]
+すると $u_c^2=z(\xi^p)$、$u=u_c(1+b)^{5/7}$ であり、
+\[
+ E'=\ord_\xi(u-\alpha)=e+l,\quad d'=\ord_\xi Y=1+6l.
+\]
+$6E'-d'=p$ で、$E'$ は $p$ と互いに素である。$b$ は中心の一意性から解の完備体に属する。$x=\xi^p$ と $b$ の位数は互いに素なので、これ以上の重複はない。
+
+\begin{center}
+\begin{tikzpicture}[x=.14cm,y=1cm]
+\node[anchor=east] at (-1,1.05){別々のとき};
+\node[anchor=east] at (-1,0){合流したとき};
+\fill[black!7] (0,.68) rectangle (37,1.42);
+\fill[black!25] (37,.68) rectangle (75,1.42);
+\draw(0,.68)rectangle(75,1.42);\draw(37,.68)--(37,1.42);
+\node at (18.5,1.05){通常 37};\node at (56,1.05){追加 38};
+\fill[black!7] (0,-.37) rectangle (36,.37);
+\fill[black!25] (36,-.37) rectangle (75,.37);
+\draw(0,-.37)rectangle(75,.37);\draw(36,-.37)--(36,.37);
+\node at (18,0){通常 36};\node at (55.5,0){追加 39};
+\end{tikzpicture}
+\end{center}
+\capj{2}{法227で、符号を一つ固定した場合。上段は根が異なるときの基準値。合流時にも和は75である。}
+共通根では $(E',d')=(39,7)$ となる。通常の極を一枚失った分を、追加の極の分岐指数の増加で回収できる。
+\proofref{scale.md}{正規化と分岐指数の計算}
+
+\pg{15}{留数}{分数べきの中から必要な項を選ぶ}
+$\alpha\ne0$、$\delta=u-\alpha$ とする。通常の極では
+\[
+ \rho=-\frac3{\alpha\delta^2}+\frac9{5\alpha^2\delta}+O(1).
+\]
+追加の極では分数べきが入る。どの項が留数に寄与するかを調べる。
+
+\sect{一次まで残す}
+\[
+ Y^{E'}/b^{d'}=W(x)/x^l
+\]
+は法 $\xi^p$ で非零定数になる。従って $Y$ はその精度で定数倍の $b^{d'/E'}$ である。$b^{1/E'}$ を局所変数とすると、底の時刻だけに依存する係数は必要な次数まで $b$ の整数べきである。0と1の間の分数べきは留数に寄与しない。
+
+$U(1)$ に現れる一次項は $-2G_2 b/G_1$。合流時は $7\nmid39$ なので一次項はなく、同じ式の右辺も零になる。
+
+\sect{単純極の係数}
+$\rho$ の整数べき部分における $\delta^{-1}$ の係数に $\alpha^2$ を掛けると、$z=\alpha^2$ について
+\[
+ \frac95+\frac{42}{5}\frac{G_2}{G_1}
+ =-30+\frac{6z}{z-1}\qquad (Q(z)=0).
+\]
+微分形式の留数にはさらに $E'=1/6+l$ を掛ける。ここで等号は標数 $p$ での等号である。合流分の $l$ は通常の一枚と同じ寄与になる。
+\proofref{scale.md}{分数べきと二種類の留数の証明}
+
+\pg{16}{復元}{一つの曲線に載るための五つの検査}
+主成分上で微分形式 $u^{2j}\rho\,\mathrm du$ の留数を足す。$j\ge2$ では零時刻に留数はない。無限遠の主点は $-c_j$、各候補 $h$ は前稿の $T_{2j}(h)$ を与える。
+
+\sect{未知量の個数を抑える}
+$P$ の根を $z_i$、$Q$ の根を $y_i$ とする。各符号で通常の枚数を $m_i$、追加の点があるかどうかを $\epsilon_i$ とする。合流時にはその $\epsilon_i$ を通常の枚数の側にも足す。従って
+$0\le m_i\le f,\ \epsilon_i\in\{0,1\}$。
+主点の時間反転対称性により正負の枚数は等しい。共役な二根では対応する未知量が一致する。
+
+\sect{大域留数定理}
+$p\equiv5\pmod6$ の場合に
+\[
+ \begin{aligned}
+ \sum_{h\in S}T_{2j}(h)={}&c_j+(12j-18/5)\sum_i m_i z_i^{j-1}\\
+ &+2\sum_i\epsilon_i
+   \left(j+5-\frac{y_i}{y_i-1}\right)y_i^{j-1}.
+ \end{aligned}
+\]
+全ての非自明成分を合わせた選択は必ず満たす。従ってこの式を満たす候補が一つしかなければ、全てが主成分に入る。$S$ の候補はフロベニウス軌道の和集合だけを調べる。
+\src{\of{recovery.md}{有限の寄与と復元の証明}\qquad
+\linkto{orbittrace/global.md}{無限遠での $T_{2j}$ の計算式}}
+
+\pg{17}{検算}{四億通りを超える候補を分ける}
+法251では無限遠の41個の根が25軌道に分かれる。各軌道を含むかどうかと、有限時刻の極の情報を同時に決める。表は左から順に観測を追加した後の生存数である。
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{r@{\quad}rrrrr}
+\toprule
+$p$&$T_4$&$T_6$&$T_8$&$T_{10}$&$T_{12}$\\
+\midrule
+41 &28&2&2&1&---\\
+101 &2,948&32&3&2&1\\
+191 &11,241,292&58,942&299&3&1\\
+227 &13,342,776&58,774&268&2&1\\
+239 &224,632,881&940,878&3,866&16&1\\
+251 &471,558,398&1,878,392&7,446&28&1\\
+257 &45,280&179&1&---&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sect{同じ値を与える選択は別々に数える}
+軌道を左右に分け、それぞれの部分和の出現回数を $A(v),B(w)$ とする。右辺の候補 $t$ ごとに
+\[
+ \sum_w A(t-w)B(w)
+\]
+を足す。部分和が等しくても、その値を作る選択の数だけ数える。乱数は使わない。
+
+追加の26素数すべてで五つ以内の観測により唯一の候補が残った。表の数は条件を通った選択の個数であり、異なる代数曲線がそれだけあるという意味ではない。
+\src{\of{scenarios.py}{候補計数のコード}\qquad \of{scenarios.txt}{26素数の全出力}}
+
+\pg{18}{置換群}{一つの軌道だけを動かす}
+各根 $h$ について、$H$ の係数の一つ手前を $J(h)$ とし
+$\gamma_h^{p-1}=J(h)/3$ と選ぶ。無限遠の分岐に由来する置換のうち、各 $p$ 個の組を平行移動するものは、$\gamma_h$ の素体上の線形汎関数で記述できる。
+
+\sect{全ての独立性は要求しない}
+根を一つ除くと階数が一つ落ちれば、その根だけで値1、残りで値0を取る汎関数がある。これにより一つの $p$ 巡回置換が得られる。法257では42個の根の階数は40であるが、この条件は満たされる。
+
+主点を含むブロックの大きさは $1+pc$ である。$0<c<f$ なら $1+pf$ を割れない。従って群は原始的であり、Jordan の定理から交代群を含む。
+
+\sect{奇置換の存在}
+$v$ を終結式で消去した多項式の判別式を異なる二時刻で調べる。幾何学的ガロア群が交代群なら、判別式は定数倍を除いて平方となり、同一の有限体で非零な値の平方指標は一致する。
+
+法17では $\eta^2=3$ とし、時刻 $\eta,4+\eta$ でそれぞれ $9,7+14\eta$ を得た。144乗は $1,-1$ に分かれる。他の25素数では素体上で二つの符号を確認した。従って群は対称群である。
+\src{\of{groups.md}{群の証明と計算方法}\quad\of{quadratic.py}{法17}\quad\of{phase.txt}{残る25素数}
+\quad\href{https://arxiv.org/pdf/1209.5169}{Jones　定理1.1}}
+
+\pg{19}{検査上限}{一つの成分に限定しない}
+整数の係数の差に戻る。$s=1/u,\ a=u\rho,\ b_0=uv$ と置く。$p$ 乗体上での微分作用素の行列式を
+\[
+ D_r=\det\left(\partial_u^3+\frac v\rho\partial_u^2+
+ \left(2-\frac{v^2}{\rho^2}\right)\partial_u+4r\rho\right)
+\]
+とする。既稿で $a^pD_r/s^2$ の各点での位数と、許される単項式の最小位数の差を調べた。この非負の量の総和は
+\[
+ V=p(p^2+p-5)/3
+\]
+以下である。この評価は、各成分で恒等的に零とならない許容多項式を別々に選んでも成立する。
+
+\sect{無限遠で既に使った分}
+主成分では $j(r)$ が有限と仮定する。主点から $(2j(r)+1)p-2$、無限遠にある全ての極から少なくとも $(2p-2)f$ を得る。他の成分では必要に応じて $r=1$ を選ぶ。
+
+\sect{有限時刻で残る計算}
+時間の分岐指数を $m$ とすると、$\rho,v$ の位数は $-2m,-3m$。単項式の最小位数は $-(5p-2)m$。従って有限の極での寄与は
+\[
+ \nu(b^{3p}D_r)-2m
+\]
+となる。ここで $b$ は8頁の中心のずれであり、$\nu b=m$ とする。
+\src{\linkto{orbittrace/height.md}{許容単項式と混合体積の評価}\quad
+\of{bound.md}{有限の極を使う検査上限}}
+
+\pg{20}{行列式}{行を一周すると次数に制約が付く}
+テイラー展開で $T^p=1$ の環に作用素を移す。行列全体を $b^3$ 倍し、$b$ は係数体の定数として扱う。$b\partial_u$ と $b^2\rho$ は、それぞれ
+\[
+ \frac{u_c^{2/5}}{\tau_c}(1+bT)^{2/7}\partial_T,\quad
+ -\frac{3u_c^{-1/5}(1+bT)^{-1/7}U}{\tau_c^2 T^2}
+    + b^2 B(u_c(1+bT)^{5/7})
+\]
+となる。$B(u)=1/(2u)-3/(50u^3)$ である。
+
+\sect{一つの置換に沿って積を取る}
+$b^aY^d$ に注目すると、第 $j$ 列から第 $i$ 行に移る項では
+$a+6d\equiv i-j+3\pmod p$。
+行列式では行番号の和と列番号の和が同じであり、定数入力の列では少なくとも一度 $b$ が掛かる。従って
+\[
+ \boxed{a\ge1,\qquad a+6d\equiv0\pmod p .}
+\]
+通常の極では $\nu Y\ge6m$ なので位数は $pm$ 以上。追加の極では $6(ae+d)=ap+a+6d$ より位数は $p$ 以上となる。
+
+合流時は $39a+7d$ が正の227の倍数である。227に等しいとすれば $a\equiv6\pmod7$ かつ $1\le a\le5$ で矛盾する。ここだけは位数が $2p$ 以上になり、失った一枚を補う。
+\proofref{bound.md}{行列の次数と全ての極の下界}
+
+\pg{21}{全素数での結論}{四つの時刻をまとめて足す}
+各二次式は符号まで含めると重複度込みで四つの時刻を与える。有限の非零時刻から得る下界は
+\[
+ 4f(p-2)+\mathbf1_{\{p\equiv5\ (6)\}}\;4(p-2e).
+\]
+法227で両式の根が重なる場合も、前頁の評価により同じ式になる。法2689で $P$ が重根を持つ場合は11頁の重複度で数える。
+
+\sect{整数部分を取る}
+無限遠の寄与と足して
+\[
+ (2j(r)+1)p-2+(2p-2)f+4f(p-2)
+ +\mathbf1_{\{p\equiv5\ (6)\}}\;4(p-2e)\le V .
+\]
+$j(r)$ について解くと、第1頁の上限と余りが得られる。余りはそれぞれ $(5p+1)/(6p)$ と $(p-15)/(6p)$ であり、どちらも0と1の間にある。
+
+\sect{法181の例}
+最初の二重の重み付けだけなら上限は5489、無限遠を入れると5459、今回の有限時刻の極を加えると5399になる。
+
+第三候補 $r=-1/6$ では、前稿の無限遠の係数に応じてさらに差し引ける。法181の30個の根のうち29個が四次、一つが六次で初めて検出される。従って追加分は $29+2=31$ で、上限は5368となる。
+\src{\of{bound.md}{上限の証明}\quad \of{transformation.txt}{整数部分の計算}\quad
+\linkto{orbittrace/local.md}{第三候補に対する追加分}}
+
+\pg{22}{射程と再現}{次に残る二つの問題}
+\sect{整数零点の排除}
+今回の上限は、固定した素数における係数列の一致を有限の検査に帰着する。整数列そのものの全次数非消滅には、各局所条件を満たす添字が正整数になる可能性を一様に排除する論証が要る。密度や有限の探索だけでは埋まらない箇所である。
+
+\sect{さらに大きな素数への一般化}
+無限遠のラベルの選択を決める式は大きな素数にも使える。ただし五個の観測で全ての素数を扱えるという主張はしていない。有理関数となる二例は、全ての共役が主成分に入るという一律の推測を既に退ける。
+
+\sect{再現方法}
+\code{negative-cycles} で次を実行する。
+\begin{center}
+\code{python -B -X utf8 check.py --orbittrace --forcing}
+\end{center}
+法227の差分、候補の個数、階数と判別式を含む。必要なライブラリと前稿の証明へのリンクは同梱の \code{README.md} にある。
+
+\topr
+研究原案・主導は柴原勇太。複数の観測、ハミング距離、1728と虚数乗法、三次式と平均場、左右の楕円曲線、41と二次体という問いは同氏が提案した。AIは本稿の局所座標、証明案と検算を担当した。証明は未査読であり、物理実験や形式検証は行っていない。
+\src{\of{README.md}{資料一覧と再現手順}\qquad
+\of{recovery.md}{観測量の選定}\qquad \of{groups.md}{有限範囲の群の証明}}
+\end{document}
