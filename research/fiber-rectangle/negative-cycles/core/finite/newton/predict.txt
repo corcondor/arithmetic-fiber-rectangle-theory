@@ -1,0 +1,9 @@
+Theta* = -1.60803 -6.26066 i
+range m = 60..330, predicted constants: k = -0.825, relative rms 2.71e-04
+   best free pair on a grid: decay 1.5000, frequency 6.2525, k = -1.250, relative rms 3.91e-05
+range m = 100..330, predicted constants: k = -0.700, relative rms 3.43e-05
+   best free pair on a grid: decay 1.5250, frequency 6.2600, k = -1.150, relative rms 1.24e-05
+range m = 180..330, predicted constants: k = -0.800, relative rms 1.94e-07
+   best free pair on a grid: decay 1.5000, frequency 6.2600, k = -1.325, relative rms 3.26e-07
+sign changes of L_m, first index with the new sign, m <= 330: [2, 3, 7, 14, 25, 41, 62, 88, 122, 163, 212, 271]
+sign changes of the model, m <= 1200:                        [3, 7, 14, 25, 41, 62, 88, 122, 163, 212, 271, 339, 418, 508, 610, 725, 853, 996, 1154]

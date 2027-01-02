@@ -1,0 +1,12 @@
+y0 (actual)      sign changes before m = [2, 3, 7, 14, 25, 41, 62, 88, 122]
+   values at m = 20, 40, 80, 130: 2.176e-03, -2.176e-05, -3.399e-05, -5.633e-06
+1/j              sign changes before m = [9, 25, 55, 103]
+   values at m = 20, 40, 80, 130: -2.310e-03, 5.714e-04, -6.003e-05, 9.150e-06
+1/(j+1)^2        sign changes before m = [7, 27, 64, 125]
+   values at m = 20, 40, 80, 130: -2.272e-03, 5.845e-04, -5.692e-05, 2.211e-06
+1/(j^2+1)        sign changes before m = [7, 31, 92]
+   values at m = 20, 40, 80, 130: -1.380e-02, 2.518e-03, 2.676e-04, -1.033e-04
+1/(j^2-3j/2+1)   sign changes before m = [9, 98]
+   values at m = 20, 40, 80, 130: -2.300e-01, -1.029e-01, -8.085e-03, 3.257e-03
+1/(j^2+9)        sign changes before m = [3, 11, 27, 56, 107]
+   values at m = 20, 40, 80, 130: 1.940e-03, -9.301e-04, 3.791e-04, -1.539e-04

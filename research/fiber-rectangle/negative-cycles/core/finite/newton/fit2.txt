@@ -1,0 +1,14 @@
+fit range n = 100..330
+  free (grid search)                                   gamma 1.5250 omega 6.26000 kappa -1.150  relative rms 1.24e-05
+  cube roots of unity with omega = 2 pi                gamma 3.6276 omega 6.28319 kappa 3.000  relative rms 9.15e-04
+  zeta(2s) law (|c| = 3 pi^(2/3), angle 60 degrees)    gamma 3.2175 omega 5.57295 kappa 0.950  relative rms 1.68e-03
+  |c| = 3 pi^(2/3), omega = 2 pi                       gamma 1.3899 omega 6.28319 kappa -1.650  relative rms 9.66e-05
+  gamma = 3/2, omega = 2 pi                            gamma 1.5000 omega 6.28319 kappa -1.250  relative rms 8.90e-05
+fit range n = 180..330
+  free (grid search)                                   gamma 1.5500 omega 6.26000 kappa -1.100  relative rms 3.48e-07
+  cube roots of unity with omega = 2 pi                gamma 3.6276 omega 6.28319 kappa 3.000  relative rms 4.86e-05
+  zeta(2s) law (|c| = 3 pi^(2/3), angle 60 degrees)    gamma 3.2175 omega 5.57295 kappa 2.550  relative rms 7.11e-05
+  |c| = 3 pi^(2/3), omega = 2 pi                       gamma 1.3899 omega 6.28319 kappa -1.900  relative rms 9.65e-06
+  gamma = 3/2, omega = 2 pi                            gamma 1.5000 omega 6.28319 kappa -0.600  relative rms 5.93e-06
+y_k > 0 for all k < 330: True   increasing: True
+y_k / k^1.5 at k = 50, 100, 200, 329: ['0.75571', '0.74293', '0.73656', '0.73407']
