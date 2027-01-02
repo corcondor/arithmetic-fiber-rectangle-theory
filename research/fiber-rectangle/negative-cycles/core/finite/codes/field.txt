@@ -1,0 +1,11 @@
+r = 2 : recursion agrees with the interpolated symbol; eta has 1 terms
+r = 3 : recursion agrees with the interpolated symbol; eta has 2 terms
+r = 4 : recursion agrees with the interpolated symbol; eta has 1 terms
+r = 5 : recursion agrees with the interpolated symbol; eta has 4 terms
+r = 6 : recursion agrees with the interpolated symbol; eta has 6 terms
+gamma_2 = 2*w1
+gamma_3 = -6*(w0*w2 - 8*w1**2)
+gamma_4 = 16*(3*w0**2*w3 - 78*w0*w1*w2 + 272*w1**3)
+eta_2 = 18*w1
+eta_3 = -48*(2*w0*w2 - 9*w1**2)
+eta_4 = -18000*w1**3
