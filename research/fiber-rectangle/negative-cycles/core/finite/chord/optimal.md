@@ -14,10 +14,12 @@ Write $\tau$ for the Tate period with complex value $2\pi i$. For
 a class of inputs let the lattice be the group of rational $c$ for
 which $c\tau^w$ is an integer linear combination of the indicated
 weight-$w$ inputs. Set
+
 $$
- a_p(w)=r+\nu_p(r!),\quad r=\lfloor w/(p-1)\rfloor,\qquad
- M_w=\prod_p p^{a_p(w)}.
+a_p(w)=r+\nu_p(r!),\quad r=\lfloor w/(p-1)\rfloor,\qquad
+M_w=\prod_p p^{a_p(w)}.
 $$
+
 Only primes $\le w+1$ contribute to $M_w$. In particular
 $a_2(w)=w+\nu_2(w!)$.
 
@@ -26,11 +28,13 @@ $a_2(w)=w+\nu_2(w!)$.
 * With only convergent, ordinary motivic MZVs the answer is
   $M_w^{-1}\mathbb Z$ for even $w$ and zero for odd $w$.
   In fact, with maximum depth $d$ and even $w$,
-  $$
-      \nu_p(c)\ \ge\
-      -\min\{a_p(w),\ \nu_p(w!)+\kappa_p\min(d,w/2)\},
-      \quad \kappa_2=2,\quad \kappa_p=1\ (p>2).                 \tag{1}
-  $$
+
+$$
+\nu_p(c)\ \ge\
+-\min\{a_p(w),\ \nu_p(w!)+\kappa_p\min(d,w/2)\},
+\quad \kappa_2=2,\quad \kappa_p=1\ (p>2).                 \tag{1}
+$$
+
   We do not assert optimality of (1) at each fixed depth.
 * For the punctured-line path inputs of [§1 of the denominator
   lemma](tate.md), but over $\mathbb Q$, including rational
@@ -84,11 +88,12 @@ formula. For identical input words the permutations of the labelled
 copies act freely on the placements and do not change the output word.
 When all inputs are admissible MZV words, the outputs are admissible.
 
-For each odd unramified prime $p\le w+1$, take $k=p-1$, $r=\lfloor
-w/k\rfloor$. The motivic even zeta formula is
+For each odd unramified prime $p\le w+1$, take $k=p-1$, $r=\lfloor w/k\rfloor$. The motivic even zeta formula is
+
 $$
-   \zeta^{\mathfrak m}(k)/\tau^k=-B_k/(2k!).
+\zeta^{\mathfrak m}(k)/\tau^k=-B_k/(2k!).
 $$
+
 See [Brown, §2](https://arxiv.org/pdf/1102.1312#page=8) for the
 motivic Euler relation, with constants from
 [DLMF 25.6](https://dlmf.nist.gov/25.6). The
@@ -108,11 +113,13 @@ word of $w$ copies of $dz/z$. Its value is
 $\tau^w/(p^{w\nu_p(N)}w!)$. The logarithm identity follows
 motivically by the power map. At unrestricted 2 write $w=2s+t$
 with $0\le t\le1$. On $0\to1/2$ with unit tangent at zero,
+
 $$
- P=\operatorname{Li}_2^{\mathfrak m}(1/2)
-      +\tfrac12(\log^{\mathfrak m}2)^2
-    =\zeta^{\mathfrak m}(2)/2=-\tau^2/48 .
+P=\operatorname{Li}_2^{\mathfrak m}(1/2)
++\tfrac12(\log^{\mathfrak m}2)^2
+=\zeta^{\mathfrak m}(2)/2=-\tau^2/48 .
 $$
+
 In fact splitting the admissible word $01$ at $1/2$ and reversing
 the upper segment with $z\mapsto1-z$ gives exactly $2P$.
 Both summands of $P$ are integral words, since the square divided
@@ -154,9 +161,11 @@ $i,j$ have product of degree $i+j$ (zero if truncated).
 Write $H_\gamma$ for the resulting series of a path $\gamma$, with
 later steps on the left. Thus its homogeneous component $m$ is the
 top class of
+
 $$
-       \prod_{j=0}^{m-1}\frac{g-u^j}{u^m-u^j}\,\gamma .         \tag{2}
+\prod_{j=0}^{m-1}\frac{g-u^j}{u^m-u^j}\,\gamma .         \tag{2}
 $$
+
 The series has constant 1, is multiplicative, and satisfies
 $H_{g\gamma}(X,Y)=H_\gamma(uX,uY)$. The two positive small loops
 at their own tangents have series $\exp X,\exp Y$. For instance
@@ -188,17 +197,21 @@ along the chosen tangent is 1, its value at the other end is 1,
 and the path uses the positive real branches at every level.
 Hence $f-1$ has **both** letters in every word. With our order
 of composition,
+
 $$
- H(uX,uY)=H\,f\big(e^X-1,\ H^{-1}(e^Y-1)H\big).                 \tag{3}
+H(uX,uY)=H\,f\big(e^X-1,\ H^{-1}(e^Y-1)H\big).                 \tag{3}
 $$
+
 This is the stable-associator recursion in the present convention.
 
 For odd $p$, (2) immediately supplies $a_p(m)$ as in (1).
 At every prime we now prove for every word $W$ of length $m$
 with $i$ occurrences of $X$ and $j$ of $Y$,
+
 $$
-    \nu_p[W]H\ \ge\ -\nu_p(m!)-\kappa_p\min(i,j).              \tag{4}
+\nu_p[W]H\ \ge\ -\nu_p(m!)-\kappa_p\min(i,j).              \tag{4}
 $$
+
 For $p=2$, $2\min(i,j)\le m$, so this gives the missing
 $a_2(m)$ bound as well. It suffices to prove (4) with $j$ and
 with $i$ separately.
@@ -212,10 +225,12 @@ Multiply by $p^{\kappa_p j}m!$. If $B$ is the total length
 from the $Y$ exponential blocks, pick one of these of length
 $b\ge1$. Besides the integral normalized coefficients of the
 shorter series there are
+
 $$
-       p^{\kappa_p B}\quad\text{and}\quad
-       \binom{m}{b,\ \text{all other lengths}} .
+p^{\kappa_p B}\quad\text{and}\quad
+\binom{m}{b,\ \text{all other lengths}} .
 $$
+
 The multinomial has valuation at least $\nu_p(m)-\nu_p(b)$
 by marking a place in the block of length $b$. Thus the available
 valuation is at least
@@ -248,10 +263,12 @@ simultaneously, with each exponential conjugated by the transport
 to the corresponding auxiliary tangent. Normalize by $2^m m!$.
 If the positive exponential lengths are $b_1,\ldots,b_l$, they
 supply at least
+
 $$
-        \nu_2(m)+\sum_j (b_j-\nu_2(b_j!))
-        =\nu_2(m)+\sum_j s_2(b_j).
+\nu_2(m)+\sum_j (b_j-\nu_2(b_j!))
+=\nu_2(m)+\sum_j s_2(b_j).
 $$
+
 Indeed the falling factorial from the total exponential length
 contains $m$, and the multinomial on the remaining lengths is
 integral. For $l\ge2$ this suffices. At $l=1$ the missing factor

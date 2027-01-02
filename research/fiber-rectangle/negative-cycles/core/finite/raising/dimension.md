@@ -11,8 +11,7 @@ period conjecture or conjectural depth table is needed.
 
 Let $\mathfrak g_{w,r}$ be the weight-$w$, depth-$r$ component of
 the depth-graded motivic Lie algebra for ordinary multiple zeta values.
-Take the direct sum over $r$ with fixed $w$. Set $D_w=\sum_r\dim
-\mathfrak g_{w,r}$. This counts **Lie directions**, not all periods.
+Take the direct sum over $r$ with fixed $w$. Set $D_w=\sum_r\dim \mathfrak g_{w,r}$. This counts **Lie directions**, not all periods.
 By [Brown's motivic theorem](https://arxiv.org/abs/1102.1312) and
 the faithful Lie realization and depth conventions in
 [Brown, §§1–3](https://arxiv.org/abs/1301.3053), forgetting depth
@@ -25,14 +24,16 @@ Regularization gives no extra directions. These are the usual
 depths on motivic multiple zeta values and the dual Lie space.
 
 PBW therefore gives
+
 $$
- \prod_{j\ge3}(1-z^j)^{D_j}=\frac{1-z^2-z^3}{1-z^2},\qquad
- D_w\sim\rho^w/w,\quad \rho^3=\rho+1,\quad\rho>1.             \tag{1}
+\prod_{j\ge3}(1-z^j)^{D_j}=\frac{1-z^2-z^3}{1-z^2},\qquad
+D_w\sim\rho^w/w,\quad \rho^3=\rho+1,\quad\rho>1.             \tag{1}
 $$
+
 For the asymptotic, let $a_w$ be the sum of $w$-th powers of all
 three roots of $x^3-x-1$. The other two roots have modulus
 $\rho^{-1/2}$. Logarithmic differentiation gives
-$\sum_{j\mid w}jD_j=a_w-2\mathbf1_{2\mid w}$. Proper divisors
+$\sum_{j\mid w}jD_j=a_w-2\mathbf{1}_{2\mid w}$. Proper divisors
 contribute $O(w\rho^{w/2})$. This calculation does not assume
 the Broadhurst–Kreimer dimension conjecture.
 
@@ -46,18 +47,22 @@ The $h^i$ coefficient has weight $i$ in $a_j$ of weight $j-1$.
 Its rank in a fixed depth is at most the partition number $p(i)$.
 Using any number of grids does not increase this coefficient rank.
 Consequently
+
 $$
- D_w\le R\sum_{i\le k_w}p(i),\qquad
- \frac{3\log^2\rho}{2\pi^2}\le
- \liminf_{w\to\infty}\frac{k_w}{w^2}
- \le\limsup_{w\to\infty}\frac{k_w}{w^2}\le\frac14.           \tag{2}
+D_w\le R\sum_{i\le k_w}p(i),\qquad
+\frac{3\log^2\rho}{2\pi^2}\le
+\liminf_{w\to\infty}\frac{k_w}{w^2}
+\le\limsup_{w\to\infty}\frac{k_w}{w^2}\le\frac14.           \tag{2}
 $$
+
 For the lower bound use
+
 $$
- \log\sum_{i\le K}p(i)
- \le tK+\sum_{\ell\ge1}\frac{1}{\ell(e^{t\ell}-1)}
- \le tK+\frac{\zeta(2)}t ,
+\log\sum_{i\le K}p(i)
+\le tK+\sum_{\ell\ge1}\frac{1}{\ell(e^{t\ell}-1)}
+\le tK+\frac{\zeta(2)}t ,
 $$
+
 and minimize over $t>0$. For the upper bound use
 $\max_{1\le r\le R}(r-1)(w-r)=(R-1)(w-R)$ for $w\ge3$.
 The exponent two is thus sharp, even though the constants in (2)
@@ -82,31 +87,39 @@ nonzero exponent pairs $(a,b)$, padding to length $r$ with $(0,0)$.
 At given $j$ these multisets for different depths are disjoint because
 $\sum b=r-1+2j$. Counting by $a+2b=k$ gives $1+\lfloor k/2\rfloor$
 available pairs. Put
+
 $$
- B(M)=\sum_{i\le M}[z^i]\prod_{k\ge1}
-             (1-z^k)^{-1-\lfloor k/2\rfloor}.
+B(M)=\sum_{i\le M}[z^i]\prod_{k\ge1}
+(1-z^k)^{-1-\lfloor k/2\rfloor}.
 $$
+
 Dropping the length constraint only enlarges the count. Thus
+
 $$
- D_w-\dim\mathcal K_{J+1,w}
- \le (J+1) B(w+2R-3+6J).                                    \tag{3}
+D_w-\dim\mathcal K_{J+1,w}
+\le (J+1) B(w+2R-3+6J).                                    \tag{3}
 $$
+
 This counts polynomial data, not the number of formally distinct
 probe sequences. No length of such a sequence can overcome (3).
 
 With $t>0$ as before, sum the geometric series and its derivative.
 Using $e^{-x}/(1-e^{-x})^2=(2\sinh(x/2))^{-2}\le x^{-2}$ gives
+
 $$
- \log B(M)\le tM+\frac{\zeta(2)}t+\frac{\zeta(3)}{2t^2}
- \le \tfrac32\zeta(3)^{1/3}M^{2/3}+O(M^{1/3})
+\log B(M)\le tM+\frac{\zeta(2)}t+\frac{\zeta(3)}{2t^2}
+\le \tfrac32\zeta(3)^{1/3}M^{2/3}+O(M^{1/3})
 $$
+
 where the last estimate chooses $t=(\zeta(3)/M)^{1/3}$.
 In particular for $J=o(w^{3/2})$ the visible fraction is at most
 $\exp(-w\log\rho+o(w))$. And
+
 $$
- \liminf_{w\to\infty}\frac{j_w}{w^{3/2}}
- \ \ge\ \frac{(2\log\rho/3)^{3/2}}{6\sqrt{\zeta(3)}}.         \tag{4}
+\liminf_{w\to\infty}\frac{j_w}{w^{3/2}}
+\ \ge\ \frac{(2\log\rho/3)^{3/2}}{6\sqrt{\zeta(3)}}.         \tag{4}
 $$
+
 The direct upper bound from the selector is
 $\lfloor(R-1)(R-2)/4\rfloor$. The optimal growth in weight
 for **motivic** probes and targets is not settled by (4).
@@ -137,10 +150,12 @@ There is a different sharp exponent for the larger class of
 weight may be arbitrarily large. Let $H_r$ be the least shift
 *power* in the independent mode experiment that suffices uniformly
 on this class. Then
+
 $$
- \boxed{\quad
- \binom{H_r+r-1}{r-1}\ge(r-1)!,\qquad H_r\le\binom r2 .\quad}    \tag{5}
+\boxed{\quad
+\binom{H_r+r-1}{r-1}\ge(r-1)!,\qquad H_r\le\binom r2 .\quad}    \tag{5}
 $$
+
 In particular $\liminf H_r/r^2\ge e^{-2}$, by
 $\binom{H+k}{k}\le(H+k)^k/k!$ and Stirling.
 For the original grid with probes this means that the least

@@ -23,8 +23,8 @@
 ここでは頂点ごとにスピンを一つ置きます。$N_v=(I-Z_v)/2$ は反転している状態への射影です。$g=0$ で一つ反転するためのエネルギーを1とします。
 
 $$
- H_\sigma(g)=\sum_v N_v-g\sum_{uv\in E}\sigma_{uv} X_uX_v,\qquad
- E_\sigma(g)=\sum_{j\ge1}e_j(\sigma)g^j .
+H_\sigma(g)=\sum_v N_v-g\sum_{uv\in E}\sigma_{uv} X_uX_v,\qquad
+E_\sigma(g)=\sum_{j\ge1}e_j(\sigma)g^j .
 $$
 
 $E_\sigma$ は零から出る基底エネルギーです。入力はグラフと辺の符号です。閉路の一覧をあらかじめハミルトニアンに入れる必要はありません。スピン反転の基底を使うと、辺を1回選ぶたびに両端の状態が反転します。初期状態へ戻れるのは、各頂点を偶数回使ったときです。
@@ -32,9 +32,9 @@ $E_\sigma$ は零から出る基底エネルギーです。入力はグラフと
 独立で等確率の辺符号に関して、固定した長さ $j$ の閉路 $C$ と $\chi_C=\prod_{e\in C}\sigma_e$ について
 
 $$
- \mathbb E_\sigma[\chi_C e_k]=0\quad(k<j),\qquad
- \mathbb E_\sigma[\chi_C e_j]=-\kappa_j,\qquad
- \kappa_j=2^{1-j}\binom{2j-2}{j-1}.
+\mathbb E_\sigma[\chi_C e_k]=0\quad(k<j),\qquad
+\mathbb E_\sigma[\chi_C e_j]=-\kappa_j,\qquad
+\kappa_j=2^{1-j}\binom{2j-2}{j-1}.
 $$
 
 左側は指標の直交性です。右側の大きさは、閉路から辺を一本抜くと道になり、道の途中の辺を抜くと二本に分かれることから、カタラン数の漸化式で決まります。直交性はどの項が残るか、摂動論は残った項がいくつになるかを与えます。
@@ -44,7 +44,7 @@ $$
 $v$ を通る三角形の総数を $m_v$、そのうち負の数を $t_v$ とすると、規格化した基底状態で
 
 $$
- \langle N_v\rangle_g=\frac{\deg(v)}4 g^2+(m_v-2t_v)g^3+O(g^4).
+\langle N_v\rangle_g=\frac{\deg(v)}4 g^2+(m_v-2t_v)g^3+O(g^4).
 $$
 
 $K_{12}$ で $t_v=30$ に対応する3次係数は $55-60=-5$ です。[12頂点の木](../h_supplement/trees.pdf)の A では0個、B では1個です。このように全頂点から $h(t)=\#\{v:t_v=t\}$ が得られます。頂点を基底にした[別の模型](../h_supplement/quantum.pdf)で同じ情報を与える値は $-10$ です。そこでの観測量は固有値で、ここでは一つのスピンの反転確率です。
@@ -53,9 +53,9 @@ $K_{12}$ で $t_v=30$ に対応する3次係数は $55-60=-5$ です。[12頂点
 
 $$
 \begin{aligned}
- [p^j g^j]\,\mathbb E_A E_{\sigma,A}(g)&=-\kappa_j S_j,\\
- [p^j g^j]\,\mathbb E_A\langle N_v\rangle&=\frac{j-1}{j}\kappa_j S_{j,v},\\
- [p^j g^{j-1}]\,\mathbb E_A\,\sigma_e\langle X_u X_v\rangle&=\kappa_j S_{j,e}.
+[p^j g^j]\,\mathbb E_A E_{\sigma,A}(g)&=-\kappa_j S_j,\\
+[p^j g^j]\,\mathbb E_A\langle N_v\rangle&=\frac{j-1}{j}\kappa_j S_{j,v},\\
+[p^j g^{j-1}]\,\mathbb E_A\,\sigma_e\langle X_u X_v\rangle&=\kappa_j S_{j,e}.
 \end{aligned}
 $$
 
@@ -66,13 +66,13 @@ $j$ 回の辺選択と $j$ 頂点の使用を同時に指定すると、連結�
 $T=\sum_v t_v^2=\sum_t t^2h(t)$ とします。完全グラフで $b_3,b_4$ が同じ二つを比較すると
 
 $$
- \Delta e_6=\frac{63}{4}\Delta b_6-\frac{21}{2}\Delta T .
+\Delta e_6=\frac{63}{4}\Delta b_6-\frac{21}{2}\Delta T .
 $$
 
 [第XVIII部の代表を正辺で埋める場合](https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/18e4d3054753b46b3ded08ec02aa552105022a9d/research/fiber-rectangle/v18/six-cycles/NCV_rectangles_and_six_cycles.tex)は、$G=\mathbb F_2^m,\ q=2^m$ に対して列の原点だけを複製し、$f(0)=0$ とします。混合差分の値が1であるアフィン二平面を、原点を含めば2回、ほかは1回数えたものを $D$ とします。差の向きは $f$ から零関数の値を引く向きです。
 
 $$
- \Delta b_6=-6qD,\qquad \Delta T=-3qD,\qquad \Delta e_6=-63qD.
+\Delta b_6=-6qD,\qquad \Delta T=-3qD,\qquad \Delta e_6=-63qD.
 $$
 
 $D=0$ と $f$ が線形であることは同値です。$q=4$ で一対を交換すると $D=2$ です。
@@ -106,11 +106,11 @@ $P_j=S^j$ は通常の行列積によるべきです。二重和は順序付き�
 
 $$
 \begin{aligned}
- F_1&=\sum_u P_3(u,u)P_8(u,u),\\
- F_2&=\sum_{u,v}P_2(u,v)^2P_3(u,v)P_4(u,v),\\
- F_3&=\sum_{u,v}P_3(u,u)P_1(u,v)P_3(u,v)P_5(v,v),\\
- F_4&=\sum_{u,v}P_2(u,v)P_3(u,v)^2P_4(u,v),\\
- J&=11F_1-10F_2+18F_3+15F_4 .
+F_1&=\sum_u P_3(u,u)P_8(u,u),\\
+F_2&=\sum_{u,v}P_2(u,v)^2P_3(u,v)P_4(u,v),\\
+F_3&=\sum_{u,v}P_3(u,u)P_1(u,v)P_3(u,v)P_5(v,v),\\
+F_4&=\sum_{u,v}P_2(u,v)P_3(u,v)^2P_4(u,v),\\
+J&=11F_1-10F_2+18F_3+15F_4 .
 \end{aligned}
 $$
 
@@ -120,10 +120,10 @@ $$
 
 ## 5　固定次数が必ず失敗する例
 
-負辺だけを描きます。三葉星と「三角形と孤立点」に、それぞれ全4頂点と隣接する根を1頂点加えたものを A、B とします。根に長さ $t$ の道をつないだものを $A_t,B_t$ とします。$0\le a<b$ で
+負辺だけを描きます。三葉星と「三角形と孤立点」に、それぞれ全4頂点と隣接する根を1頂点加えたものを A、B とします。根に長さ $t$ の道をつないだものを $A_t,B_t$ とします。$0\le a< b$ で
 
 $$
- X=A_a\sqcup B_b,\qquad Y=A_b\sqcup B_a,\qquad d=a+6
+X=A_a\sqcup B_b,\qquad Y=A_b\sqcup B_a,\qquad d=a+6
 $$
 
 を完全グラフの負辺集合とし、ほかは全て正にします。二つの4頂点のグラフで、辺数と非自明な成分数で分けた道の森の母関数はともに $1+3xy+3x^2y$ です。根の追加後も対応が続きます。全ての負辺が選ばれた閉路の項も、A と B を一つずつ残すことで一致します。
@@ -135,15 +135,15 @@ $$
 二つの閉路の長さを $i,j$ とし、1頂点だけ共有するとき、イジング模型のエネルギーで各辺の結合を1回ずつ使う係数は
 
 $$
- w_{i,j}=-2\left[\kappa_{i+j}-
- \left(3-\frac1i-\frac1j\right)\kappa_i\kappa_j\right]<0.
+w_{i,j}=-2\left[\kappa_{i+j}-
+\left(3-\frac1i-\frac1j\right)\kappa_i\kappa_j\right]<0.
 $$
 
 共有頂点のスピンが反転している二つの時間区間の重なりが、係数が零にならない理由です。$D_*=3(-2)^{d-1}$、差を $X-Y$ とすると
 
 $$
- \Delta\operatorname{tr}(S^d)=4dD_*,\qquad
- \Delta e_d=D_*w_{3,d-3}.
+\Delta\operatorname{tr}(S^d)=4dD_*,\qquad
+\Delta e_d=D_*w_{3,d-3}.
 $$
 
 25頂点では $a=7,b=8$ です。$J$ は両方で $231737008721376$、13乗のトレースは差が $638976$ です。道を何本も並べる拡張は[証明の6頁](tails.pdf)にあります。

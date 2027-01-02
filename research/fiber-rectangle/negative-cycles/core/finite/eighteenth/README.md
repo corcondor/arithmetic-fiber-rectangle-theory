@@ -18,8 +18,8 @@
 $h=4,N=9$ では、積が正の列全 8 種と全負列 1 本、または積が負の列全 8 種と全負列 1 本を用いる。負長方形は両方 120 個。負三角形 114、負四角形 944、負五角形 7260 は一致する一方、負六角形は 50320 と 50272。行スピンの和が 0 のときの列電荷 $q_j=\sum_i s_iT_{ij}$ は二乗和 32 が共通で、四乗和は 512 と 128。二つの差は同じ全行積から出る。
 
 $$
- \Delta\sum_j q_j^h=\frac{(-1)^a2h}{(a-1)!}\,\Delta b_{3a},
- \qquad 384=8\cdot48 .
+\Delta\sum_j q_j^h=\frac{(-1)^a2h}{(a-1)!}\,\Delta b_{3a},
+\qquad 384=8\cdot48 .
 $$
 
 古典最低エネルギーは両方 $-38J$。列群の全上向きと全下向きの二つの谷をつなぐ最短経路は 9 回の反転を要する。$\Omega=(E_1-E_0)/J$ として $\Omega^\pm(1,g)=\gamma_N^\pm g^N+O_N(g^{N+1})$、$g$ は無次元横磁場。$\gamma_9^+/\gamma_9^-=48547267998125/46324644585351$。二準位の[平均エネルギー差が 3 次](../../centre.pdf)という別の結果とも両立する。
@@ -29,12 +29,12 @@ $$
 群間の結合比を $\eta$ とする。二つの基底が等しくなる値を $\eta_0$、二つの第一励起が等しくなる値を $\eta_1$ とする。$\Delta$ は二系の差、上線は二系の平均。$\lambda=\sqrt{a(a+1)}$ と置く。[交点の定理](../../ordering/ordering.pdf)から、各 $N$ で弱磁場極限を取ると
 
 $$
- \boxed{
- X_{h,N}=\lim_{g\downarrow0}\frac{g(\eta_0-\eta_1)}{\lambda N\bar\Omega(1,g)}
- =\frac{(-1)^a(a-1)!}{h}
- \prod_{j=0}^h\left(1+\frac{2j-h-1}{N}\right)
- \frac{N^h\Delta\gamma_N}{\bar\gamma_N\Delta b_{3a}} .
- }
+\boxed{
+X_{h,N}=\lim_{g\downarrow0}\frac{g(\eta_0-\eta_1)}{\lambda N\bar\Omega(1,g)}
+=\frac{(-1)^a(a-1)!}{h}
+\prod_{j=0}^h\left(1+\frac{2j-h-1}{N}\right)
+\frac{N^h\Delta\gamma_N}{\bar\gamma_N\Delta b_{3a}} .
+}
 $$
 
 反転経路の分母を指数積分に変えると、一次元引力ボース気体の内部束縛状態での相対位置の期待値になる。一粒子の極限母関数 $\pi z/\sin(\pi z)$ の対数から $\zeta(2a)$ が現れる。従って $N$ を増やすと $X_{h,N}\to4\zeta(h)/h$。先に $g\downarrow0$、次に $N\to\infty$。対応しているのは期待値である。[導出と仮定](cross.md)
@@ -59,9 +59,9 @@ $$
 各 $h$ で所定の積の列を各 1 本、全負列を 1 本、以後は全正と全負の対を共通に追加する。$N=2^{h-1}+1+2u$ とする。有限粒子数展開の $N^{-m}$ に対する連結した寄与は最大 $m+1$ 粒子で、平行移動を除くと間隔は最大 $m$ 個。[順序付き和の議論](../third/depth.md)が多重ゼータ値の深さの上限 $m$ を与える。係数ごとのモチーフ版を用い、積・低深さ・$\zeta^{\mathfrak m}(2)$ を除く商で検査する。上の積因子の定数項は 1 なので、最高深さへの寄与は有理定数倍で移る。
 
 $$
- G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5,\qquad
- \boxed{K_m=\left\langle G_m,[N^{-m}]X_{4m+2,N}^{\mathfrak m}\right\rangle
-       =-\frac{16m\,m!}{m+1}L_m .}
+G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5,\qquad
+\boxed{K_m=\left\langle G_m,[N^{-m}]X_{4m+2,N}^{\mathfrak m}\right\rangle
+=-\frac{16m\,m!}{m+1}L_m .}
 $$
 
 ここで $[N^{-m}]$ は指定した漸近展開の係数。$G_m$ の重み $3m+2$ に深さ $m$ を加えた行数が必要となる。[他のリー元を許す場合の最小行数](../fourth/README.md)とは区別する。
@@ -79,7 +79,7 @@ $$
 $A_i+x A_i(m+1-A_i)=i,\ A_i(0)=i$ で定まる格子を使う。$m=3$ の隣接三点ずつを根とする二曲線の $j$ 不変量を $J_L,J_R$ とすると
 
 $$
- L_3=J_L''(0)/6=J_R''(0)/6=j(i)=1728,\qquad K_3=-72j(i).
+L_3=J_L''(0)/6=J_R''(0)/6=j(i)=1728,\qquad K_3=-72j(i).
 $$
 
 等間隔の三根の値に加えて、正規化した格子の逆写像が $z-z^2$ で三次項をもたず、間隔の非対称度の速度が 1 であることを使う。[一般の変形で生じる補正項](../tenth/bridge.md)
@@ -98,22 +98,22 @@ $$
 深さを $r$ と書く。$D=x\partial_x$ として
 
 $$
- W=x+W^2W'-2xW(WW')',\quad V=WW',\quad K=W^3/x^2,\quad
- \beta=(W^2V'-V^2/2)/x,\quad f(z)=2z^2(z+1).
+W=x+W^2W'-2xW(WW')',\quad V=WW',\quad K=W^3/x^2,\quad
+\beta=(W^2V'-V^2/2)/x,\quad f(z)=2z^2(z+1).
 $$
 
 **標数ゼロ。** $B_r=r-D-Kf(D)$ に対し $L_r=0$ と $B_ry=\beta$ の有理係数の形式的べき級数解の存在は同値。$i=r$ の式に残る値を $s_r$ とおくと
 
 $$
- s_r=\frac{L_r}{4^{r-1}(r-1)!(r+1)},\qquad K_r=-4^{r+1}(r!)^2s_r .
+s_r=\frac{L_r}{4^{r-1}(r-1)!(r+1)},\qquad K_r=-4^{r+1}(r!)^2s_r .
 $$
 
 **素数での計算。** $p\ge5,\ 1\le r\le p-2$。$U=KG,\ M=f(r)U,\ T=D+M,\ G=1-(6r^2+4r)U+(6r+2)TU-2T^2U$ とし、$\delta_j=[x^{jp}]U-[x^j]U\bmod p$ とする。$R=D+M-r,\ b=G\beta$ で作る接続の曲率は
 
 $$
- \mathcal A=\begin{pmatrix}R&b\\0&D\end{pmatrix},\qquad
- \boxed{\mathcal A^p-\mathcal A=\begin{pmatrix}\Gamma&-C\\0&0\end{pmatrix},\qquad
- \Gamma=-f(r)\sum_{j\ge1}\delta_j x^{jp},\quad C=(1-R^{p-1})b .}
+\mathcal A=\begin{pmatrix}R&b\\0&D\end{pmatrix},\qquad
+\boxed{\mathcal A^p-\mathcal A=\begin{pmatrix}\Gamma&-C\\0&0\end{pmatrix},\qquad
+\Gamma=-f(r)\sum_{j\ge1}\delta_j x^{jp},\quad C=(1-R^{p-1})b .}
 $$
 
 - $\Gamma$ から元の三成分の曲率の固有値 $\lambda_0=(2v/\rho)^p\Gamma$ が全項で得られる。$x=\rho^2$ とする。[固有値の証明](eigen.md)
@@ -123,19 +123,19 @@ $$
 特に $p\nmid L_r$ のもと、[整数の付値との対応](../fourteenth/sampling.md)により
 
 $$
- \boxed{p^2\nmid L_{2p+r}\iff
- B_ry=\beta\text{ が極の次数 }2p-r\text{ 以下の解をもつ}.}
+\boxed{p^2\nmid L_{2p+r}\iff
+B_ry=\beta\text{ が極の次数 }2p-r\text{ 以下の解をもつ}.}
 $$
 
 **具体的な有限判定**　$q=r-2p$ から $i=r$ まで、
-$(r-i)y_i=\beta_i+\sum_{q\le j<i} k_{i-j} f(j)y_j$ を解けばよい。$k_i=[x^i]K$、負の添字で $\beta_i=0$。$2p+1$ 本の式の整合性だけで、指定した上限内の無限級数解の存在まで判定できる。[別の経路和による検査](affine.md#4-a-return-series-using-only-the-nonlinear-equation)では $W$ だけで計算できる。
+$(r-i)y_i=\beta_i+\sum_{q\le j< i} k_{i-j} f(j)y_j$ を解けばよい。$k_i=[x^i]K$、負の添字で $\beta_i=0$。$2p+1$ 本の式の整合性だけで、指定した上限内の無限級数解の存在まで判定できる。[別の経路和による検査](affine.md#4-a-return-series-using-only-the-nonlinear-equation)では $W$ だけで計算できる。
 
 ## 6　残る一点
 
 [格子と符号付きモーメント](moment.md)で $F_r(x)=P_{G_r}(A_1,\ldots,A_r)$ とする。標数 0 または $p>r+1$ で $F_r$ は $r$ 個の平方根が作る拡大体全体を生成し、[代数次数がちょうど $2^r$](degree.md) になる。複素数上で収束半径は $1/(r+1)$。従って $F_r$ が恒等的に消えることは全次数で排除できた。$r\ge3$ で
 
 $$
- r-1\le d_r=\operatorname{ord}_x F_r\le (r-1)2^r-r-1,\qquad d_r\equiv r-1\pmod2 .
+r-1\le d_r=\operatorname{ord}_x F_r\le (r-1)2^r-r-1,\qquad d_r\equiv r-1\pmod2 .
 $$
 
 **元の一つの括弧の予想**は $d_r=r-1$、すなわち $L_r\ne0$ が全正整数 $r$ で成立すること。これは [行列 $C_r$](../sixteenth/norms.md) の固有値 1 を排除する問題と $r\ge2$ で同値。[第 17 稿](../seventeenth/README.md)の有限範囲は $10^{1153}$ まで。[別稿の零点数上界](../ternary/README.md)は $Z(X)\ll_\varepsilon X^{1/31+\varepsilon}$。いずれも全ての零点を排除する主張には届かない。

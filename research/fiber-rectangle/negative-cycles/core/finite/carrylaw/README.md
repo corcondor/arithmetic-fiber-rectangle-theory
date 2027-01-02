@@ -9,7 +9,7 @@
 正の整数 $m$ を $X$ 以下から一様に選ぶ。固定した任意の等差数列内で選んでもよい。整数 $L_m$ は反復括弧 $\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ の従来の規格化で、$L_1=1,L_2=-36,L_3=1728$。$L=\lceil\log_2 X\rceil$ と置き、$L_m$ を割る 2 の個数のずれを調べる。
 
 $$
- D=\nu_2(L_m)-3(m-1),\qquad U_k=m\bmod 2^k,\qquad j=L-k.
+D=\nu_2(L_m)-3(m-1),\qquad U_k=m\bmod 2^k,\qquad j=L-k.
 $$
 
 観測した下位 $k$ 桁だけから、$D$ をどの程度当てられるか。さらに、実際の付値と二項係数による予測との差 $E$ を教えたらどの程度改善するか。
@@ -19,23 +19,23 @@ $$
 $[a]_k$ は法 $2^k$ の最小非負剰余、$s_2$ は 1 の桁数とする。前稿の動く留数 $\Lambda$ を使い、
 
 $$
- r=m-1,\qquad s=m-\Lambda(m),\qquad
- P_k=s_2([s]_k)-s_2([s+r]_k)
+r=m-1,\qquad s=m-\Lambda(m),\qquad
+P_k=s_2([s]_k)-s_2([s+r]_k)
 $$
 
 と置く。$P_k$ は $U_k$ だけから決まる。$j\to\infty$ であれば $k$ も動かしてよい。$T=U_k$ と $T=(U_k,E)$ の両方に対して
 
 $$
- \boxed{\mathbb E\sup_{a\in\mathbb Z}\big|
- \sqrt{\pi j}\Pr(D=P_k+a\mid T)-e^{-a^2/j}
- \big|\longrightarrow0.}
+\boxed{\mathbb E\sup_{a\in\mathbb Z}\big|
+\sqrt{\pi j}\Pr(D=P_k+a\mid T)-e^{-a^2/j}
+\big|\longrightarrow0.}
 $$
 
 従って
 
 $$
- \Pr(D=P_k)\sim\max_g\Pr(D=g(T))\sim(\pi j)^{-1/2},\quad
- H_2(D\mid T)=\tfrac12\log_2(\pi e j)+o(1).
+\Pr(D=P_k)\sim\max_g\Pr(D=g(T))\sim(\pi j)^{-1/2},\quad
+H_2(D\mid T)=\tfrac12\log_2(\pi e j)+o(1).
 $$
 
 特に下位半分の桁を知って得られる情報は極限で **0.5 ビット**、さらに $E$ を教えて増える情報は $o(1)$ ビットである。$k=0$ なら、$D=0$ の深さが $X/\sqrt{\pi\log_2 X}$ に漸近する（全区間での個数）。$D=-\nu_2(m)$ も同じ主項をもつ。合計するときは共通部分に注意する。$\nu_2(L_m)$ 自体は任意の固定した法で等分布になる。

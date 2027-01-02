@@ -5,14 +5,14 @@ These supplementary checks on Yuta Shibahara's problem use the same unequal mark
 Let $A=\partial^2 U$. The companion $K_m$ is determined by $\partial K_m=[G_m,U]$. Since $K_A=[\partial U,U]$, its recurrence in the mixed-moment paper reads
 
 $$
- K_1=[\partial^3 U,U]-[\partial^2 U,\partial U],\quad
- K_{m+1}=D_A K_m-[\partial^2 K_m,U]+[\partial K_m,\partial U].
+K_1=[\partial^3 U,U]-[\partial^2 U,\partial U],\quad
+K_{m+1}=D_A K_m-[\partial^2 K_m,U]+[\partial K_m,\partial U].
 $$
 
 Use the leading symbol without dividing the bracket coefficient by two. Put $U=p+\eta p^t$, $\eta^2=0$. On $i$ labels the exponent of the shift coefficient is $4i-4$ for an iterated $D_A$ acting on $U$ and $4i-3$ for one acting on a companion. Multiplication by $\partial$ raises the exponent by one, each bracket adds two to the sum of exponents. Apply the ordinary bracket rule in the mixed-moment paper to the displayed formulas and use Leibniz to distribute additional applications of $D_A$. Multiplying the coefficient of $\eta$ by $m!$ restores the labelled sum. Thus, by (8) of that paper,
 
 $$
- V_m(t)=\frac{(-1)^m}{2^{m+1}mt}[\eta]K_m(p+\eta p^t)
+V_m(t)=\frac{(-1)^m}{2^{m+1}mt}[\eta]K_m(p+\eta p^t)
 $$
 
 where the evaluation of shifts and coefficient variable is at one. The code only evaluates positive integer $t$.

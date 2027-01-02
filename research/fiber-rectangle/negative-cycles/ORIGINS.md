@@ -220,27 +220,27 @@ $$
 単純グラフの閉路は向きと始点を忘れ、辺集合で区別します。各辺の符号を独立に等確率で選び、閉路 $C$ の符号を $\chi_C=\prod_{e\in C}\sigma_e$ とします。長さ $j$ の閉路を集めた集合を $\mathcal C_j$、その個数を $N_j$ と書くと、負閉路数は
 
 $$
- b_j(\sigma)=\frac12\left(N_j-\sum_{C\in\mathcal C_j}\chi_C(\sigma)\right).
+b_j(\sigma)=\frac12\left(N_j-\sum_{C\in\mathcal C_j}\chi_C(\sigma)\right).
 $$
 
 **第一段階。** 異なる辺集合なら、対称差の中の一つの辺を反転するだけで積が打ち消し合います。同じ長さの別の閉路もここで消えます。
 
 $$
- \mathbb E[\chi_D\chi_C]=\mathbb E[\chi_{D\triangle C}]=\delta_{D,C}.
+\mathbb E[\chi_D\chi_C]=\mathbb E[\chi_{D\triangle C}]=\delta_{D,C}.
 $$
 
 **第二段階。** 固定した閉路 $D$ の符号をベクトル全体に掛けて平均します。$\mathbb E\chi_D=0$ なので、長さの添字のデルタだけが残ります。
 
 $$
- -2\mathbb E[\chi_D b_j]=\delta_{j,|D|},
- \qquad
- -2\mathbb E[\chi_D b]=e_{|D|}.
+-2\mathbb E[\chi_D b_j]=\delta_{j,|D|},
+\qquad
+-2\mathbb E[\chi_D b]=e_{|D|}.
 $$
 
 言い換えると、$D$ が負のときと正のときで平均を取り分け、その差を取ると一つの座標だけがちょうど1変わります。
 
 $$
- \mathbb E[b\mid\chi_D=-1]-\mathbb E[b\mid\chi_D=+1]=e_{|D|}.
+\mathbb E[b\mid\chi_D=-1]-\mathbb E[b\mid\chi_D=+1]=e_{|D|}.
 $$
 
 各長さにつき一つ閉路を選べば十分です。したがって負閉路数ベクトルの実線形包の次元は、出現する異なる閉路長の数です。全辺正で零ベクトルが出るため、アフィン次元も同じです。閉路がなければどちらも0です。[4頂点の全64配置で試す](h_supplement/delta-and-h.html)と、この平均と $h(t)$ の役割を見比べられます。
@@ -256,8 +256,8 @@ $$
 一方、頂点を基底にした模型 $H_v(g)=|v\rangle\langle v|+gS$ では、$S$ が符号付き隣接行列です。完全グラフ上で1から出る固有値の3次係数は
 
 $$
- [g^3]E_v(g)=(S^3)_{vv}=(n-1)(n-2)-4t_v,\qquad
- h(t)=\#\{v:t_v=t\}.
+[g^3]E_v(g)=(S^3)_{vv}=(n-1)(n-2)-4t_v,\qquad
+h(t)=\#\{v:t_v=t\}.
 $$
 
 $K_{12}$ の木の対で $t=30$ に対応する係数は $-10$ です。一方の木で出現数は0、他方で1です。2頂点を選ぶと縮退があり、その部分空間上で摂動を対角化する必要が出ます。多変数に移ると、各変数を一度ずつ使う混合係数から単純閉路の符号和を取り出せます。[量子力学との対応を導く14頁](h_supplement/quantum.pdf)に計算を示しました。

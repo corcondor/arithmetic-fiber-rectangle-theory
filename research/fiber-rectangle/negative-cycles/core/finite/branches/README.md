@@ -15,9 +15,9 @@
 反復括弧 $G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ の係数 $L_m$ を計算する級数と、補助ハミルトニアンの位置 $\rho$ には
 
 $$
- W=x+W^2W'-2xW(WW')',\qquad
- \frac{d^2\rho}{du^2}=2\rho-2u\rho^2,\qquad
- x=\rho^2,\quad W=-\frac{d\rho}{du}
+W=x+W^2W'-2xW(WW')',\qquad
+\frac{d^2\rho}{du^2}=2\rho-2u\rho^2,\qquad
+x=\rho^2,\quad W=-\frac{d\rho}{du}
 $$
 
 という関係があります。$W'$ は $x$ での微分です。$\rho=1/u-1/u^3+\cdots$ を選びます。
@@ -25,17 +25,17 @@ $$
 素数 $p\ge13$ で係数を還元し、時間 $u$ が無限遠に近づくときにこの方程式の別の枝を調べます。以下で「極」と呼ぶのは規格化した位置 $u\rho$ が発散する点です。$\rho$ 自体はそこで 0 に近づきます。
 
 $$
- F_h(X)=4X^3-X/3+h,\quad
- H(h)=[X^{p-1}]F_h^{(p-1)/2},\quad
- J(h)=[X^{p-2}]F_h^{(p-1)/2}.
+F_h(X)=4X^3-X/3+h,\quad
+H(h)=[X^{p-1}]F_h^{(p-1)/2},\quad
+J(h)=[X^{p-2}]F_h^{(p-1)/2}.
 $$
 
 極の目印になるのは $H(h)=0$ の根です。極の近くで適切な座標 $t$ を取ると、隣の係数 $J$ が最初の変化を決めます。
 
 $$
- \frac1u=\frac{q_h(t^p)}{1+tq_h(t^p)},\qquad
- q_h(w)=\lambda_h w+O(w^3),\qquad
- \lambda_h=\frac{J(h)}3,\qquad u\rho\sim-\frac3{t^2}.
+\frac1u=\frac{q_h(t^p)}{1+tq_h(t^p)},\qquad
+q_h(w)=\lambda_h w+O(w^3),\qquad
+\lambda_h=\frac{J(h)}3,\qquad u\rho\sim-\frac3{t^2}.
 $$
 
 [導出 11–17 頁](branches.pdf#page=11)では、時間微分を $p$ 回繰り返して得た二つの方程式について、各根に分岐指数 $p$ の点が一つずつ対応することを示します。一般の素数では元の級数が属する成分だけに限ると、根の一部しか使わない可能性があります。**41 では六つの根をすべて使う**ことを、後述の既約性から証明しました。
@@ -53,7 +53,7 @@ $\Omega^2=3$、$\Omega^{41}=-\Omega$ です。[第 XV 稿](../fifteenth/orbit41.
 $\gamma_h^{40}=\lambda_h$ を満たす元を一つ取ります。40 乗根が出るのは、$\mu^{20}=1/u$ と置くと、各極での分岐が
 
 $$
-                 y^{41}-y=\gamma_h\mu^{-21}
+y^{41}-y=\gamma_h\mu^{-21}
 $$
 
 というアルティン・シュライアー方程式で記述できるためです。$\gamma_h$ の選び方を変えても、それが張る $\mathbb F_{41}$ 上の直線は同じです。[証明 24–30 頁](branches.pdf#page=24)
@@ -61,30 +61,30 @@ $$
 最後の二つの極に対応する平面で、$F(z)=z^{41}$、$\gamma=\gamma_{13\Omega}$ とします。基底 $(\gamma,F\gamma)$ では
 
 $$
- F^2=-12I,\qquad
- F=\begin{pmatrix}0&-12\\1&0\end{pmatrix}.
+F^2=-12I,\qquad
+F=\begin{pmatrix}0&-12\\1&0\end{pmatrix}.
 $$
 
 一方、[第 XVI 稿](../sixteenth/README.md)の $C_3$ は法 41 で
 
 $$
- A=\begin{pmatrix}5&12\\5&36\end{pmatrix},
- \qquad A^2=3I .
+A=\begin{pmatrix}5&12\\5&36\end{pmatrix},
+\qquad A^2=3I .
 $$
 
 ここで $i=9$ と置くと $i^2=-1$ です。[三乗写像のノート](../cube/cube.pdf#page=14)の位数 3 の作用を $Z$ として、次の等式を得ます。
 
 $$
- T=\begin{pmatrix}1&8\\0&8\end{pmatrix},\qquad
- \boxed{TFT^{-1}=2iA=2(2Z+I)},\qquad
- Z=\begin{pmatrix}22&13\\2&18\end{pmatrix}.
+T=\begin{pmatrix}1&8\\0&8\end{pmatrix},\qquad
+\boxed{TFT^{-1}=2iA=2(2Z+I)},\qquad
+Z=\begin{pmatrix}22&13\\2&18\end{pmatrix}.
 $$
 
 $Z^2+Z+I=0$ なので、定数方向を一つ戻すと
 
 $$
-                 \frac{1+\operatorname{tr} Z^\ell}{3}
-                    =\mathbf 1_{3\mid\ell}.
+\frac{1+\operatorname{tr} Z^\ell}{3}
+=\mathbf 1_{3\mid\ell}.
 $$
 
 右辺は 3 を法とするクロネッカーのデルタです。複素数上では以前の二準位模型の時間発展を使って同じ等式が成立します。正規直交基底を選ぶと、ハミルトニアンはパウリ行列 $\sigma_x$、一回の遷移確率は $3/4$ です。この確率を定めているのは複素数上のユニタリー作用です。有限体の成分には確率の意味を与えていません。[証明 5–10 頁](branches.pdf#page=5) ｜ [行列の検算](action.txt)
@@ -98,11 +98,11 @@ $$
 $p\ge13$ では 48 素数で 80 組の $(p,j)$ がありました。$j=0,1728$ を除いた 70 組では、$h^2=(j-1728)/(729j)$ としてすべて $H(h)=0$ を満たします。この範囲で
 
 $$
- \boxed{
- \lambda_h^2=12
- \iff (j^2=-1\ \text{かつ}\ h\notin\mathbb F_p)
- \iff (p,j)=(41,32) .
- }
+\boxed{
+\lambda_h^2=12
+\iff (j^2=-1\ \text{かつ}\ h\notin\mathbb F_p)
+\iff (p,j)=(41,32) .
+}
 $$
 
 $j^2=-1$ だけで残るのは $(13,5),(41,32),(61,50)$ の三つです。41 だけが二次拡大を必要とします。
@@ -131,7 +131,7 @@ $k$ を $\mathbb F_{41}$ の代数閉包とします。$\rho$ と $W$ が同じ�
 **証明の要点**　速度を $v$ とし、時間微分を
 
 $$
- \mathcal D=\partial_u+v\partial_\rho+(2\rho-2u\rho^2)\partial_v
+\mathcal D=\partial_u+v\partial_\rho+(2\rho-2u\rho^2)\partial_v
 $$
 
 と書きます。$\mathcal D^{41}\rho=\mathcal D^{42}\rho=0$ から $v$ を消すと、定数倍と $\rho u^{14}$ を除いて、$\rho,u$ の次数が順に 247、353 の多項式が残ります。$u=3,5$ の二つの断面の因子次数はそれぞれ $(1,36,210)$ と $(2,3,55,187)$ です。どちらでも作れる部分和は 0 と 247 しかないので、時間を変数とする多項式は既約です。あとは符号を同時に反転する対称性を使って、$x$ と $u\rho$ の関係を取り出します。[証明 31–38 頁](branches.pdf#page=31)
@@ -141,18 +141,18 @@ $$
 ここで使う行列式は $L_m(t)/L_m(0)$ と異なり、素数 $p$ を固定して、すべての深さ $m$ に共通の微分作用素から作るものです。[前稿](../cusp/README.md)の記号で
 
 $$
- D=x\frac d{dx},\qquad K=\frac{W^3}{x^2},\qquad
- P=D+2(D+1)K D^2,\qquad
- \Delta_p(r)=\det(rI-P).
+D=x\frac d{dx},\qquad K=\frac{W^3}{x^2},\qquad
+P=D+2(D+1)K D^2,\qquad
+\Delta_p(r)=\det(rI-P).
 $$
 
 行列の大きさは $p$ です。$p\ge13$ で各極において
 
 $$
- \boxed{\displaystyle
- q_h^{\,p-3}\Delta_p(r)
- \equiv-\frac{3J(h)}{2(1/3+9h)}\,r(r+1)(6r+1)
- \pmod{w}}
+\boxed{\displaystyle
+q_h^{\,p-3}\Delta_p(r)
+\equiv-\frac{3J(h)}{2(1/3+9h)}\,r(r+1)(6r+1)
+\pmod{w}}
 $$
 
 が成立します。分数の係数は常に非零です。巨大な行列式を展開せずに済むのは、次数 0 と 5 の二行を残して消去し、残った係数を楕円曲線の微分とロンスキアンで計算できるためです。
@@ -160,13 +160,13 @@ $$
 元の枝では $\Delta_p(r)$ は有限です。一方、$r\notin\{0,-1,-1/6\}$ では、すべての極で位数 $p(p-3)$ の発散があります。この差から、$k=\overline{\mathbb F}_p$ として
 
 $$
- k(u,\Delta_p(r))=k(u,\rho,v)
+k(u,\Delta_p(r))=k(u,\rho,v)
 $$
 
 を得ます。$p=41$ ではさらに
 
 $$
- k(x,\Delta_{41}(r))=k(x,W).
+k(x,\Delta_{41}(r))=k(x,W).
 $$
 
 したがって **$r$ を一つ固定した行列式の値から、基準変数と有理演算を使って軌道を復元できる**ことになります。値は変数に依存する代数関数として扱います。一点での数値から軌道を決めたわけではありません。[証明 39–46 頁](branches.pdf#page=39)

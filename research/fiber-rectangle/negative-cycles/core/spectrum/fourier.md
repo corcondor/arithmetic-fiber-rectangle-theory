@@ -11,42 +11,42 @@
 $C_m$ の実数でない固有値の個数を、代数的重複度を含めて $N_{\rm nr}(m)$ とします。前稿で [5 次から必ず非実固有値がある](README.md)と分かりました。今回は個数に下界が付きます。
 
 $$
-      \boxed{N_{\rm nr}(m)\ge \tfrac12\sqrt{m-1}\qquad(m\ge5).}
+\boxed{N_{\rm nr}(m)\ge \tfrac12\sqrt{m-1}\qquad(m\ge5).}
 $$
 
 - $5\le m\le4901$ では特性多項式を繰り返し微分し、次数を 44 以下に下げます。実根数を係数の符号で抑え、元の多項式の非実根の下界を得ました。全 4,897 件で整数区間を使いました。
 - $n\ge4900$ では、七つの正の固有値から生じる寄与と、行列式の積分による上界を比べます。さらに強い不等式が得られます。
 
 $$
- N_{\rm nr}(m)\ \ge\ \sum_{\lambda\in\operatorname{Spec} C_m}
-  (1-\cos(\arg\lambda/2))
-       >0.595\sqrt n-6.25-1.5/\sqrt n .
+N_{\rm nr}(m)\ \ge\ \sum_{\lambda\in\operatorname{Spec} C_m}
+(1-\cos(\arg\lambda/2))
+>0.595\sqrt n-6.25-1.5/\sqrt n .
 $$
 
 同じ七つの実根から、もし全固有値が閉右半平面に入るなら $N_{\rm nr}(m)>n/6$ という**条件付き**の下界も出ます。この半平面の仮定は上の平方根の下界には不要です。[証明 5〜9 頁](fourier.pdf#page=5)
 
 ## 2　なぜ $3/2$ が現れるのか
 
-$g_{m,k}$ を $C_m$ の大きさ $k$ の主小行列式の平均とします。各主小行列式は正で、選んだ添字の連続区間ごとに因数分解できます。先頭から詰めて $k$ 個を取る配置が主項、末尾の 1 個だけを離す配置が最初の補正を与えます。ある定数 $0.572<\kappa<0.578$ で、
+$g_{m,k}$ を $C_m$ の大きさ $k$ の主小行列式の平均とします。各主小行列式は正で、選んだ添字の連続区間ごとに因数分解できます。先頭から詰めて $k$ 個を取る配置が主項、末尾の 1 個だけを離す配置が最初の補正を与えます。ある定数 $0.572< \kappa<0.578$ で、
 
 $$
- g_{m,k}=2\kappa k^{3/2}
-   \left(1+\frac{9}{8k}-\frac{3}{4m}+O(k^{-2})\right)
+g_{m,k}=2\kappa k^{3/2}
+\left(1+\frac{9}{8k}-\frac{3}{4m}+O(k^{-2})\right)
 $$
 
 が $m\ge k+1$ で一様に成立します。$K\sim\operatorname{Bin}(n,p)$ を使うと
 
 $$
- H_m(p)=\det((1-p)I+pC_m)=\mathbb E g_{m,K}.
+H_m(p)=\det((1-p)I+pC_m)=\mathbb E g_{m,K}.
 $$
 
-この平均を格子気体の分配関数に使えます。活量を $p/(1-p)$ とし、主小行列式を配置の重みとすると、固定した $0<p<1$ に対し粒子数の平均と分散は
+この平均を格子気体の分配関数に使えます。活量を $p/(1-p)$ とし、主小行列式を配置の重みとすると、固定した $0< p<1$ に対し粒子数の平均と分散は
 
 $$
- \begin{aligned}
- \mathbb E|I|&=np+\tfrac32(1-p)+O(n^{-1}),\\
- \operatorname{Var}|I|&=np(1-p)-\tfrac32p(1-p)+O(n^{-1}).
- \end{aligned}
+\begin{aligned}
+\mathbb E|I|&=np+\tfrac32(1-p)+O(n^{-1}),\\
+\operatorname{Var}|I|&=np(1-p)-\tfrac32p(1-p)+O(n^{-1}).
+\end{aligned}
 $$
 
 境界の位置は $\sqrt{np(1-p)}$ の尺度で正規分布に近づきます。先頭から隙間なく詰まっている確率は $1-O(n^{-1})$ なのに、粒子数だけを見ると二項分布に近づくわけです。ただし $m\ge5$ で分配関数には非実零点があるので、有限個の独立な実エネルギーのフェルミ準位で同じ分配関数を作ることはできません。[格子気体の証明](fourier.pdf#page=16)
@@ -56,9 +56,9 @@ $$
 $p=\sin^2(\theta/2)$、$w(\lambda)=(\sqrt\lambda-1)/(\sqrt\lambda+1)$ とします。平方根は主値です。余弦関数の直交性から全ての整数 $j\ge1$ で
 
 $$
- T_m(j)=\sum_\lambda w(\lambda)^j
-       =\frac32-\frac j\pi\int_0^\pi
-        \log\frac{H_m(p)}{2\kappa(np)^{3/2}}\cos(j\theta)\,d\theta .
+T_m(j)=\sum_\lambda w(\lambda)^j
+=\frac32-\frac j\pi\int_0^\pi
+\log\frac{H_m(p)}{2\kappa(np)^{3/2}}\cos(j\theta)\,d\theta .
 $$
 
 $\log p$ の第 $j$ 余弦積分を $\pi$ で割ると $-1/j$ になるので、主項のべき指数 $3/2$ がそのまま残ります。$j=o(\sqrt n)$ で $T_m(j)\to3/2$。固有値の重複度が半整数になったわけではありません。
@@ -66,14 +66,14 @@ $\log p$ の第 $j$ 余弦積分を $\pi$ で割ると $-1/j$ になるので、
 $y=\sqrt n$ と置きます。$n\ge4900$ では最大絶対値の固有値 $\lambda_1$ だけが
 
 $$
- 0<-y\log w(\lambda_1)<1.68,\qquad
- |w(\lambda)|<e^{-1.70/y}\quad(\lambda\ne\lambda_1)
+0<-y\log w(\lambda_1)<1.68,\qquad
+|w(\lambda)|<e^{-1.70/y}\quad(\lambda\ne\lambda_1)
 $$
 
 という分離を満たします。複素関数の積分路を動かして、残りの固有値の個数を掛けずに
 
 $$
- T_m(j)=w(\lambda_1)^j+O((y/j)e^{-1.70j/y})
+T_m(j)=w(\lambda_1)^j+O((y/j)e^{-1.70j/y})
 $$
 
 を得ました。誤差定数は $j,m$ に依存しません。[複素領域での評価](fourier.pdf#page=28)
@@ -83,9 +83,9 @@ $$
 正の引数で主小行列式を足し上げ、
 
 $$
- F(z)=\lim_{m\to\infty}\det(I+zC_m/m),\qquad
- \xi_k=\lim_{m\to\infty}\operatorname{tr}((C_m/m)^k)
-      =-k[z^k]\log F(-z)
+F(z)=\lim_{m\to\infty}\det(I+zC_m/m),\qquad
+\xi_k=\lim_{m\to\infty}\operatorname{tr}((C_m/m)^k)
+=-k[z^k]\log F(-z)
 $$
 
 とします。$F$ は整関数です。正の実軸で $e^{-s}F(s)\sim 2\kappa s^{3/2}$ となるため、アダマールの因数分解から $F$ 自身に非実零点が無限個あることも示せます。[証明 25〜26 頁](fourier.pdf#page=25)
@@ -93,14 +93,14 @@ $$
 $j\ge1,\ j/\sqrt n\to x\ge0$ とした極限は
 
 $$
- \Phi(x)=\lim T_m(j)=\frac32-\frac{2x}{\pi}\int_0^\infty
-     \log\frac{e^{-t^2}F(t^2)}{2\kappa t^3}\cos(2xt)\,dt .
+\Phi(x)=\lim T_m(j)=\frac32-\frac{2x}{\pi}\int_0^\infty
+\log\frac{e^{-t^2}F(t^2)}{2\kappa t^3}\cos(2xt)\,dt .
 $$
 
-$F(-s)$ の最初の正の零点を $\rho$ とすると、$0.6<\rho<0.7$ であり、
+$F(-s)$ の最初の正の零点を $\rho$ とすると、$0.6< \rho<0.7$ であり、
 
 $$
-  \Phi(x)=e^{-2\sqrt\rho\,x}+O(e^{-1.70x}/x)\qquad (x\to\infty).
+\Phi(x)=e^{-2\sqrt\rho\,x}+O(e^{-1.70x}/x)\qquad (x\to\infty).
 $$
 
 さらに、任意の固定した高さ $B$ までの減衰率は、$F(-s)=0$ から得る $2\sqrt{s}$ のうち実部が $B$ 未満のものです。境界に根がなければ、重複度込みの有限和に対して誤差は $O_B(e^{-Bx}/x)$。無限和への交換はしていません。
@@ -108,9 +108,9 @@ $$
 **逆向きにも情報を読めます。** [第 17 稿](../finite/seventeenth/spectrum.md)で単一ゼータ値の線形結合として計算した全ての $\xi_k$ が、一つの曲線 $\Phi$ の積分で得られます。
 
 $$
- \boxed{\xi_k=\mathbf1_{k=1}+
-       \frac{4^k}{(2k-1)!}\int_0^\infty x^{2k-1}\Phi(x)\,dx
-         \qquad(k\ge1).}
+\boxed{\xi_k=\mathbf{1}_{k=1}+
+\frac{4^k}{(2k-1)!}\int_0^\infty x^{2k-1}\Phi(x)\,dx
+\qquad(k\ge1).}
 $$
 
 一次だけに 1 を加える理由は $\lambda=1+4\sum_{\ell\ge1}\ell w^\ell$ の定数項です。$j=0$ の厳密な値は $T_m(0)=n$。これを $m$ で割ると 1 に近づきます。正の $j$ から極限を取った $\Phi(0)=3/2$ と混同するとこの項を失います。
@@ -118,8 +118,8 @@ $$
 同じ関係を実数 $u$ に対する正弦変換で書くと
 
 $$
- 2u\int_0^\infty \Phi(x)\sin(2ux)\,dx
-   =u^2\left(\frac{F'(u^2)}{F(u^2)}-1\right).
+2u\int_0^\infty \Phi(x)\sin(2ux)\,dx
+=u^2\left(\frac{F'(u^2)}{F(u^2)}-1\right).
 $$
 
 右辺は、確率を $g_k u^{2k}/(k!F(u^2))$、$g_k=\lim_m g_{m,k}$ としたときの平均粒子数と $u^2$ の差です。[積分公式の証明](fourier.pdf#page=34)
@@ -129,9 +129,9 @@ $$
 $\Phi(x)=\int_0^\infty e^{-sx}\,\nu(ds)$ と正の測度で表せるなら、$X=4/s^2$ として次の左辺は非負です。実際に 4 次までのトレースで計算すると
 
 $$
- \int(1-X)^4\,\nu(ds)
-   =\frac{11}{2}-4\xi_1+6\xi_2-4\xi_3+\xi_4
-   \ \in\ (-0.037,-0.035).
+\int(1-X)^4\,\nu(ds)
+=\frac{11}{2}-4\xi_1+6\xi_2-4\xi_3+\xi_4
+\ \in\ (-0.037,-0.035).
 $$
 
 したがって、そのような正の測度は存在しません。符号は先頭 128 サイトの閉歩道と、そこから外に出る歩道の厳密な誤差評価で決めました。別に $\zeta(2)$ から $\zeta(8)$ までの線形結合も求めています。[二つの表示](fourier.pdf#page=37)

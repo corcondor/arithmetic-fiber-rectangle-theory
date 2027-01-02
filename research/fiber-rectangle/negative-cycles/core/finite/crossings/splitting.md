@@ -15,9 +15,11 @@ Hamilton cycles, called tours, of the plane cubic dual.
 ## 1. Full integral span and switching
 
 Define $w_v=\deg_T(v)/2-1$. Then
+
 $$
- w(V)=2(n-3),\qquad w(A)=n-3.                              \tag{1}
+w(V)=2(n-3),\qquad w(A)=n-3.                              \tag{1}
 $$
+
 Indeed the $n-2$ monochromatic edges are a forest with two
 components and each triangle has one. Counting vertex degrees
 over $A$ gives $2(|A|-1)+(2n-4)$, since the cut is a tour
@@ -31,10 +33,12 @@ Use the count of monochromatic edges to conclude.
 For any abelian group $B$ write $I_B(T)$ for weights $y_v\in B$
 with $\sum_{v\in A}y_v$ independent of the admissible side.
 Say that $T$ has full span if
+
 $$
- \mathop{\rm span}_{\mathbb Z}
- \{\mathbf1_A-\mathbf1_{A'}\}=\ker_{\mathbb Z}(w^t).          \tag{2}
+\mathop{\rm span}_{\mathbb Z}
+\{\mathbf{1}_A-\mathbf{1}_{A'}\}=\ker_{\mathbb Z}(w^t).          \tag{2}
 $$
+
 Equivalently $I_B(T)=Bw$ for **every** $B$. In fact there
 is a degree-four vertex (at least six, by Euler), giving
 a weight-one coordinate. Projecting off it identifies the
@@ -65,9 +69,11 @@ on admissible sides. This contradicts (2) over the integers.
 Split at a separating triangle into pieces $T_1,T_2$, each
 retaining the triangle, and extend weights by zero outside
 their piece. Then
+
 $$
-                 I_B(T)=I_B(T_1)\oplus I_B(T_2).             \tag{3}
+I_B(T)=I_B(T_1)\oplus I_B(T_2).             \tag{3}
 $$
+
 We use occurrence of all nonmonochromatic prescriptions on
 each piece, by [OpenAI, *Paired states and Hamiltonian cycles in cubic bipartite
 planar graphs*, 24 September 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Paired-states-and-Hamiltonian-cycles-in-cubic-bipartite-planar-graphs-September-24-2026/build/paper.tex), theorem on two induced
@@ -93,10 +99,12 @@ Iterate until the pieces have no separating triangle. If each
 has full span then every invariant is uniquely
 $\sum_{i=1}^t c_i w^{(i)}$. In particular oriented constant flux
 is characterized exactly by
+
 $$
-     2\sum_i(n_i-3)c_i=0,\qquad
-     \text{common flux}=\sum_i(n_i-3)c_i .                  \tag{4}
+2\sum_i(n_i-3)c_i=0,\qquad
+\text{common flux}=\sum_i(n_i-3)c_i .                  \tag{4}
 $$
+
 There are exactly $2^t$ single-sign switching classes among
 $2^{n-1}$, split equally between positive and negative if
 some $n_i$ is even, otherwise all positive. As $n=3+\sum(n_i-3)$
@@ -172,10 +180,12 @@ triangulation with no separating triangle. In fact any triangle
 using $bd$ must be one of the added faces by the complete
 common-neighbor list, and any old triangle remains facial.
 We have
+
 $$
- n=2+\sum_i(n_i-3),\qquad
- \sum_i w^{(i)}=w+\mathbf e_b+\mathbf e_d.                   \tag{5}
+n=2+\sum_i(n_i-3),\qquad
+\sum_i w^{(i)}=w+\mathbf e_b+\mathbf e_d.                   \tag{5}
 $$
+
 At a joint $z_i$ the two copies count the two pole edges twice.
 At a pole the excess degree sum is $2l$, from these overlaps
 and the cap edges. This proves the second identity.
@@ -248,18 +258,22 @@ subscripts and write $f=a+pz+qz'$. At $b=d=1$ the ordinary
 value $L$ is also constant, by placing the opposite choice
 elsewhere. Complementation now gives all ten prescriptions.
 Their values are represented by the affine function
+
 $$
- C+(a-C)b+(L-a)d+pz+qz',\qquad C=Y-p-q-L .
+C+(a-C)b+(L-a)d+pz+qz',\qquad C=Y-p-q-L .
 $$
+
 Subtract these four weights. What remains is constant on
 admissible sides of the cap, hence is $\lambda_i w^{(i)}$
 by its full span. On assembling, the remaining weights at the
 joints cancel by varying one joint at a time with $b=1,d=0$.
 Thus
+
 $$
-              y=\sum_i\lambda_i w^{(i)}
-                         +\beta\mathbf e_b+\gamma\mathbf e_d .
+y=\sum_i\lambda_i w^{(i)}
++\beta\mathbf e_b+\gamma\mathbf e_d .
 $$
+
 Comparison of the two directions with different pole bits gives
 $\beta=\gamma$. For an opposite choice in disk $j$, class 1
 has weight $n_j-2$ under $w^{(j)}$. Indeed on restoring $bd$
@@ -385,10 +399,12 @@ Call the fixed-boundary integer test of §5 at an edge $e$ property
 $D(e)$. It is equivalent to the following statement for every
 abelian group. Any weights whose sums on admissible sides
 depend only on the four marked bits of $e$ are of the form
+
 $$
-          \lambda w+\text{weights on the four marked vertices}.
-                                                               \tag{6}
+\lambda w+\text{weights on the four marked vertices}.
+\tag{6}
 $$
+
 Use the argument after (2) on the unmarked coordinates, with
 the quotient by the subgroup of differences within prescriptions
 for the converse. Euler's formula gives at least two unmarked

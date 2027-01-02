@@ -5,92 +5,120 @@
 $D=x\partial_x,\ W=x+W^2W'-2xW(WW')',\ K=W^3/x^2,\ P_\alpha=D+2(D+1)KD(D+\alpha),\ P=P_0,\ B=(W\partial_x)^3W$ とする。$W=x+O(x^2)$ の枝を用いる。この証明は微分ガロア群の計算には依存しない。
 
 [固有基底展開](../dual/README.md)から
+
 $$
- S_m=\frac{L_{G_m}}{4^{m-1}(m-1)!}
+S_m=\frac{L_{G_m}}{4^{m-1}(m-1)!}
 $$
+
 は固有値 $m$ の方向での適合条件である。$m=1,2$ では $L_{G_m}=1,-36$。以下 $m\ge3$ は任意の整数とする。実際に解が存在する場合を含め、常に意味を持たせるために
+
 $$
- (P-m)Y=B-S_m x^m,\qquad Y\in\mathbb C[[x]] \tag{1}
+(P-m)Y=B-S_m x^m,\qquad Y\in\mathbb C[[x]] \tag{1}
 $$
+
 を考える。固有基底の $m$ 成分は $x^m$ に対して1なので、(1) は $[x^m]Y$ を任意に指定して一意に解ける。元の右辺に対する正則形式解があれば、ちょうど (1) の解全体になる。
 
 **定理。** $\delta=m-5/2,\ u_n=[x^n]Y/[x^n]B$（$n\ge1$）とする。
 
 1. $u_n$ が有界な解はちょうど一つであり、$c=-1/\delta$ とすると
+
 $$
- u_n=c-\frac{9c}{4(\delta+1)n}+O(n^{-2}).
+u_n=c-\frac{9c}{4(\delta+1)n}+O(n^{-2}).
 $$
+
 2. 他の全ての解ではある複素数 $A\ne0$ に対して $u_n=A n^\delta(1+o(1))$ である。$A$ は自由係数のアフィン一次関数である。
 3. 全ての解は厳密に Gevrey 次数2である。特に実数係数の解は十分先で符号が交代し、複素数係数を許しても係数の消滅は有限回しか起きない。次の変換は収束半径が2で、実軸上 $\xi\uparrow 2$ での挙動が決まる。
+
 $$
- \widehat Y(\xi)=\sum_{j\ge0}\frac{(-1)^j[x^{j+1}]Y}{(2j)!}\xi^j
- \ \sim\ C a\,\Gamma(5+d)(1-\xi/2)^{-5-d}.
+\widehat Y(\xi)=\sum_{j\ge0}\frac{(-1)^j[x^{j+1}]Y}{(2j)!}\xi^j
+\ \sim\ C a\,\Gamma(5+d)(1-\xi/2)^{-5-d}.
 $$
+
 ここで $C>0$ は [第9稿](../../ninth/borel.md) の $W$ の定数で、$(a,d)$ は順に $(c,0)$ または $(A,\delta)$。この主張は半径上での漸近で、円の外への解析接続は仮定しない。
 
 ## 1　なぜ正の重みが現れるか
 
 $\Delta_j=(j+1)(2j)!/2^j,\ k_n=(-1)^{n-1}[x^n]K,\ b_n=(-1)^{n-1}[x^n]B$ と書く。$W$ の交代符号と $W\partial_x$ の繰り返しから $k_n,b_n$ は正である。[第17稿の式 (2)](../../seventeenth/spectrum.md) より
+
 $$
- k_n=O(\Delta_{n-1}),\qquad b_n=Cn^3\Delta_{n-1}(1+O(1/n)).
+k_n=O(\Delta_{n-1}),\qquad b_n=Cn^3\Delta_{n-1}(1+O(1/n)).
 $$
+
 [例外の固有方程式](../dual/README.md) $P_{3/2} B=B$ の $n$ 次係数を取ると
+
 $$
- p_{ni}=\frac{2(n+1)i(i+3/2)k_{n-i}b_i}{(n-1)b_n}>0,\qquad
- \sum_{i=1}^{n-1}p_{ni}=1 \qquad(n\ge2).
+p_{ni}=\frac{2(n+1)i(i+3/2)k_{n-i}b_i}{(n-1)b_n}>0,\qquad
+\sum_{i=1}^{n-1}p_{ni}=1 \qquad(n\ge2).
 $$
+
 元の $P_0$ との違いは $a_i=i/(i+3/2)$ の一因子だけになる。(1) の $n>m$ での式は
+
 $$
- u_n=\frac1{n-m}+\frac{n-1}{n-m}\sum_{1\le i<n}p_{ni}a_i u_i .\tag{2}
+u_n=\frac1{n-m}+\frac{n-1}{n-m}\sum_{1\le i<n}p_{ni}a_i u_i .\tag{2}
 $$
 
 重みは直前の項に集中する。実際
+
 $$
- \frac{\Delta_j\Delta_{l-j}}{\Delta_l}
- =\frac{(j+1)(l-j+1)}{(l+1)\binom{2l}{2j}}
- \le\frac{\min(j,l-j)+1}{\binom lj^2}.
+\frac{\Delta_j\Delta_{l-j}}{\Delta_l}
+=\frac{(j+1)(l-j+1)}{(l+1)\binom{2l}{2j}}
+\le\frac{\min(j,l-j)+1}{\binom lj^2}.
 $$
+
 従って $p_{ni}\ll(i/n)^5\min(i,n-i)/\binom{n-2}{i-1}^2$。$i=1,2,3$ と $n-i=2,3$ を個別に取り、残りでは二項係数を $\binom{n-2}3$ で下から抑えると
+
 $$
- \sum_{i\le n-2}p_{ni}=O(n^{-2}),\qquad
- \sum_{i<n/2}p_{ni}=O(n^{-4}),\qquad
- p_{ni}=O_i(n^{-2i-3})\quad(i\text{ 固定}).
- \tag{3}
+\sum_{i\le n-2}p_{ni}=O(n^{-2}),\qquad
+\sum_{i<n/2}p_{ni}=O(n^{-4}),\qquad
+p_{ni}=O_i(n^{-2i-3})\quad(i\text{ 固定}).
+\tag{3}
 $$
 
 ## 2　同次方向とただ一つの有界解
 
-(2) の非斉次項を外して $h_i=0$（$i<m$）、$h_m=1$ で解いた列を $h_n$ とする。$n\ge m$ なら $h_n>0$。直前項の倍率
+(2) の非斉次項を外して $h_i=0$（$i< m$）、$h_m=1$ で解いた列を $h_n$ とする。$n\ge m$ なら $h_n>0$。直前項の倍率
+
 $$
- \lambda_n=\frac{n-1}{n-m}p_{n,n-1}a_{n-1}
- =1+\frac{\delta}{n}+O(n^{-2})
+\lambda_n=\frac{n-1}{n-m}p_{n,n-1}a_{n-1}
+=1+\frac{\delta}{n}+O(n^{-2})
 $$
+
 は十分大きい $n$ で1を超える。従って $h_n$ は最終的に増加し、積による下界から無限大に向かう。やがて過去の最大値も超えるので、(3) から $h_n/h_{n-1}=\lambda_n+O(n^{-2})$。対数を足し合わせると、ある $H>0$ で
+
 $$
- h_n=H n^\delta(1+O(n^{-1})).
+h_n=H n^\delta(1+O(n^{-1})).
 $$
+
 $n\ge m$ で $z_n=u_n/h_n$ とし、$n>m$ で
+
 $$
- q_{ni}=\frac{n-1}{n-m}p_{ni}a_i h_i/h_n\quad(m\le i<n)
+q_{ni}=\frac{n-1}{n-m}p_{ni}a_i h_i/h_n\quad(m\le i<n)
 $$
-と置く。これらの和は1である。$i<m$ からの寄与をまとめると
+
+と置く。これらの和は1である。$i< m$ からの寄与をまとめると
+
 $$
- z_n-z_{n-1}=\frac1{(n-m)h_n}+
- \sum_{m\le i\le n-2}q_{ni}(z_i-z_{n-1})+O(n^{-5-\delta}). \tag{4}
+z_n-z_{n-1}=\frac1{(n-m)h_n}+
+\sum_{m\le i\le n-2}q_{ni}(z_i-z_{n-1})+O(n^{-5-\delta}). \tag{4}
 $$
+
 $z_n$ は過去の凸結合と絶対総和可能な列の和なので有界である。(3) より (4) の右辺は絶対総和可能で、極限 $z_\infty$ が存在する。$u_m$ を1動かすと $z_n$ は全て1動くから、極限が零となる選び方はただ一つ。極限が非零なら第2の結論が従う。
 
 極限が零の解を取る。$0\le b\le\delta$ で $z_i=O(i^{-b})$ が分かれば、$h_i z_i=O(i^{\delta-b})$ から (4) の和は $O(n^{-2-b})$。無限遠から足し戻すと $z_n=O(n^{-\delta}+n^{-1-b})$ である。$b=0$ から有限回繰り返せば $b=\delta$ まで得る。従って
+
 $$
- z_n=-\sum_{j>n}\frac1{(j-m)h_j}+O(n^{-1-\delta})
- =-\frac{n^{-\delta}}{H\delta}+O(n^{-1-\delta}).
+z_n=-\sum_{j>n}\frac1{(j-m)h_j}+O(n^{-1-\delta})
+=-\frac{n^{-\delta}}{H\delta}+O(n^{-1-\delta}).
 $$
+
 これで $u_n=c+O(n^{-1})$ が従う。
 
 さらに $s_n=c+c_1/n$ を (2) に代入し両辺に $n-m$ を掛ける。(3) から平均 $\sum p_{ni}a_i s_i$ と $a_{n-1}s_{n-1}$ の差は $O(n^{-3})$。また $(n-1)a_{n-1}=n-5/2+9/(4n)+O(n^{-2})$ である。左辺から右辺を引いた残差は
+
 $$
- -\delta c-1+\frac{-9c/4-(\delta+1)c_1}{n}+O(n^{-2}).
+-\delta c-1+\frac{-9c/4-(\delta+1)c_1}{n}+O(n^{-2}).
 $$
+
 従って $c_1=-9c/(4(\delta+1))$ と取れば、(2) の形では残差は $O(n^{-3})$。$(u_n-s_n)/h_n=O(n^{-1-\delta})$ に (4) の差分を使うと、和の各 $h_i(z_i-z_{n-1})$ に相当する部分は $i\ge n/2$ で $O(n^{-1})$、それより前では有界。従って右辺は $O(n^{-3-\delta})$ となり、無限遠からの和で $u_n-s_n=O(n^{-2})$ を得る。
 
 最後に変換の係数は $Ca\,2^{-j}(j+1)^{4+d}(1+o(1))$。$\sum_{j\ge1} j^{4+d}e^{-tj}$ に $t^{5+d}$ を掛けた極限は積分のリーマン和で $\Gamma(5+d)$ となる。これで第3の結論が従う。□

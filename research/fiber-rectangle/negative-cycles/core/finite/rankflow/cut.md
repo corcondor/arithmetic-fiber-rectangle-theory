@@ -13,18 +13,22 @@ a depth-graded class on arbitrary higher-depth lifts would be ambiguous.
 Let $G_m$ be its leading depth in the convention of
 [Positive moments, pp. 7–9](../momenttransfer/Positive_moments.pdf#page=7).
 Write $F_m$ for its gap polynomial. Explicitly $F_1(a)=a^4$ and
+
 $$
 \begin{split}
- F_{n+1}(a)&=\sum_{i=1}^n(a_i^2-a_{i+1}^2)F_n(a^{(i)})\\
- &\quad+(a_{n+1}^2-s^2)F_n(a_1,\ldots,a_n)
-          +(s^2-a_1^2)F_n(a_2,\ldots,a_{n+1}),
+F_{n+1}(a)&=\sum_{i=1}^n(a_i^2-a_{i+1}^2)F_n(a^{(i)})\\
+&\quad+(a_{n+1}^2-s^2)F_n(a_1,\ldots,a_n)
++(s^2-a_1^2)F_n(a_2,\ldots,a_{n+1}),
 \end{split}                                                       \tag{1}
 $$
+
 where $a^{(i)}$ merges positions $i,i+1$ by addition and $s=\sum a_i$.
 Define
+
 $$
- K_m(a)=\frac{F_m(a_1,\ldots,a_m)-F_m(a_2,\ldots,a_k)}{\sum a_i}.
+K_m(a)=\frac{F_m(a_1,\ldots,a_m)-F_m(a_2,\ldots,a_k)}{\sum a_i}.
 $$
+
 The division is exact. With $\partial R=[R,T]$, the numerator represents
 $[G_m,U]$ and the quotient represents a Lie element $K_m$ with
 $\partial K_m=[G_m,U]$. A factor $\partial^j U$ in a word stands for
@@ -36,23 +40,29 @@ $D_R K_S-D_S K_R$ by Jacobi. In particular $K_m$ is a Lie word
 combination of length $k$ in the gap letters, of total gap degree $2m+1$.
 
 For $k$ marks $a_1,\ldots,a_k$ and an ordering $\pi$, put $Y_0=0$ and
+
 $$
- Y_i+xY_i(s-Y_i)=\sum_{j=1}^i a_{\pi(j)},\qquad
- \delta_i=Y_i-Y_{i-1}.                                            \tag{2}
+Y_i+xY_i(s-Y_i)=\sum_{j=1}^i a_{\pi(j)},\qquad
+\delta_i=Y_i-Y_{i-1}.                                            \tag{2}
 $$
+
 Use the branch regular at $x=0$. Define
+
 $$
- H_m(a)=(-1)^m\left(\prod_i a_i\right)
-           [x^m]\sum_{\pi\in S_k} K_m(\delta_1,\ldots,\delta_k).
-                                                                    \tag{3}
+H_m(a)=(-1)^m\left(\prod_i a_i\right)
+[x^m]\sum_{\pi\in S_k} K_m(\delta_1,\ldots,\delta_k).
+\tag{3}
 $$
+
 This is $Q_m$ of the mixed-moment paper, with **all** constants
 included. In particular
+
 $$
- H_m(\mathbf1)=(-1)^{m+1}8m\,m!L_m,\qquad
-       \prod_i a_i^2\mid H_m(a).
-                                                                    \tag{4}
+H_m(\mathbf{1})=(-1)^{m+1}8m\,m!L_m,\qquad
+\prod_i a_i^2\mid H_m(a).
+\tag{4}
 $$
+
 One derivation of (4) is formula (8) of that paper and
 [the symbol calculation](../squareprobe/kernel.md). Only vanishing
 when one argument is zero, immediate in (3), is needed for the
@@ -63,24 +73,30 @@ collision identity.
 We spell out the test so the argument is independent of conventions
 for time ordering. For a free Lie polynomial $P$ write $d_P X=0$,
 $d_P Y=[Y,P]$. Use
+
 $$
- \{P,Q\}_+=[P,Q]+d_P Q-d_Q P.
+\{P,Q\}_+=[P,Q]+d_P Q-d_Q P.
 $$
+
 Let $J=[X,Y]$, and set
+
 $$
 \begin{split}
- p_3&=[X+Y,J],\\
- U(X,Y)&=\operatorname{ad}_X^4Y+
-       2\operatorname{ad}_X^2[Y,J]-\tfrac32[J,[X,J]],\\
- p_5&=U(X,Y)-U(Y,X),\qquad
- \psi_m=\operatorname{ad}_{p_3,+}^{m-1}p_5.
+p_3&=[X+Y,J],\\
+U(X,Y)&=\operatorname{ad}_X^4Y+
+2\operatorname{ad}_X^2[Y,J]-\tfrac32[J,[X,J]],\\
+p_5&=U(X,Y)-U(Y,X),\qquad
+\psi_m=\operatorname{ad}_{p_3,+}^{m-1}p_5.
 \end{split}
 $$
+
 Here $\operatorname{ad}_X Y=[X,Y]$. On the column transport
 of [rank.md, (6)](rank.md) the primitive test inserts
+
 $$
-                    (-1)^m\psi_m(\bar A,-\bar A-C).             \tag{5}
+(-1)^m\psi_m(\bar A,-\bar A-C).             \tag{5}
 $$
+
 Boundary factors are rational and stay outside this operation.
 
 Here is a normalization check. In the convention of
@@ -104,9 +120,11 @@ on a Lie element of weight $w$ multiplies it by $(-1)^{w-1}$, giving
 motivic interpretation. See [lie.py](lie.py).
 
 Put $Z=-X-Y$. Both displayed generators satisfy
+
 $$
-                 [Y,p(X,Y)]+[Z,p(X,Z)]=0.                      \tag{6}
+[Y,p(X,Y)]+[Z,p(X,Z)]=0.                      \tag{6}
 $$
+
 This is checked by expanding the two small polynomials.
 Condition (6) says that $d_p$ commutes with swapping $Y,Z$.
 It is preserved by the bracket because
@@ -117,18 +135,22 @@ $\partial$ and the recursion in (1) uses the negative of the plus
 bracket.
 
 Now let $P(X,C)=\psi_m(X,-X-C)$. By (6),
+
 $$
-                  [X+C,P]=[C,\psi_m(X,C)].
+[X+C,P]=[C,\psi_m(X,C)].
 $$
+
 The right side starts in $C$-degree $m+1$. Degree by degree, any
 earlier term of $P$ must commute with $X$. In the free associative
 algebra a polynomial commuting with $X$ contains only powers of $X$
 (compare the words beginning in the other letter, then strip the
 initial $X$). In our weight there is no such Lie term. The same
 argument and $\partial K_m=[G_m,U]$ give
+
 $$
- \boxed{(-1)^m P(X,C)=-K_m(X,C)+O(C^{m+2}).}                    \tag{7}
+\boxed{(-1)^m P(X,C)=-K_m(X,C)+O(C^{m+2}).}                    \tag{7}
 $$
+
 In particular the change of puncture forces **one additional**
 multiplication letter. This constraint uses the actual generators.
 
@@ -140,10 +162,12 @@ operators of orders $d_i$ has order at most $\sum d_i-(w-1)$.
 Negative order means zero. For a monomial of (5) with $q\ge k$
 copies of $C$ at total mark degree $j$ and $\epsilon$-degree $n$,
 the two bounds of that section give, separately,
+
 $$
-      \operatorname{ord}\le j-q-(w-1),\qquad
-      \operatorname{ord}\le n+1-q.
+\operatorname{ord}\le j-q-(w-1),\qquad
+\operatorname{ord}\le n+1-q.
 $$
+
 Each $C$ has order zero and mark degree one. Thus (5) begins at
 least in $z^h\epsilon^m$. Rational boundary factors have no negative
 degrees and do not change this statement. At **exactly** degree $h$
@@ -151,10 +175,12 @@ we must have $q=k$, and only the top differential orders of the
 $\bar A$ letters can contribute. The resulting operator is
 multiplication. Replacing any one of those letters by a smaller
 order makes it zero. One can consequently compute it with
+
 $$
-                  T=f_\epsilon(A)=
-                    \frac{1-\sqrt{1-4\epsilon A}}{2\epsilon}    \tag{8}
+T=f_\epsilon(A)=
+\frac{1-\sqrt{1-4\epsilon A}}{2\epsilon}    \tag{8}
 $$
+
 in place of $\bar A$, retaining every power of $\epsilon$. The
 boundary factors at this degree are exactly $\ell$ and $1$.
 The scalar $-zS$ in $C$ vanishes in a Lie word. In (8) one may also
@@ -168,21 +194,23 @@ Change coordinates to $y_i=x_i/(1-\epsilon\sum x_j)$. The inverse
 is $x_i=y_i/(1+\epsilon\sum y_j)$. Both maps preserve the square
 ideal. Direct differentiation gives $A y_I=z c_I y_I$. After dropping
 the central constant, the other letter acts by multiplication by
+
 $$
- zG=z\sum_{T\ne\varnothing}(-\epsilon)^{|T|-1}(|T|-1)!\,c_T y_T,
-              \qquad c_T=\sum_{i\in T} c_i.                    \tag{9}
+zG=z\sum_{T\ne\varnothing}(-\epsilon)^{|T|-1}(|T|-1)!\,c_T y_T,
+\qquad c_T=\sum_{i\in T} c_i.                    \tag{9}
 $$
+
 The terminal row satisfies, for $t=|T|$,
+
 $$
-  \ell y_T=\frac{N^t}{(N-b+t)_{\underline t}}
-          =\frac{N^t(N-b)!}{(N-b+t)!}.                         \tag{10}
+\ell y_T=\frac{N^t}{(N-b+t)_{\underline t}}
+=\frac{N^t(N-b)!}{(N-b+t)!}.                         \tag{10}
 $$
+
 For example expand the inverse power in $y_T$ and sum
-$\sum_{j=0}^{b-t}\binom{b-t}j t^{\overline j}\epsilon^j
-N^{t+j}/(N)_{\underline{t+j}}$, where the overline denotes a rising
+$\sum_{j=0}^{b-t}\binom{b-t}j t^{\overline j}\epsilon^j N^{t+j}/(N)_{\underline{t+j}}$, where the overline denotes a rising
 factorial. After clearing denominators, use the rising-factorial convolution
-$\sum_j\binom{b-t}j t^{\overline j}(N-b+1)^{\overline{b-t-j}}
- =(N-b+1+t)^{\overline{b-t}}$.
+$\sum_j\binom{b-t}j t^{\overline j}(N-b+1)^{\overline{b-t-j}} =(N-b+1+t)^{\overline{b-t}}$.
 
 A nonzero chain of $k$ multiplications (9) uses disjoint nonempty
 blocks of some set $T$. Its diagonal differences in (8), reading
@@ -196,8 +224,7 @@ Extract their multilinear coefficient and then sum. Alternatively
 use the pure square root first and note the leading coefficient
 is unchanged by normalizing the grid.
 
-The operator is $-K_m$ by (7). Each letter $\partial^a U=[\ldots
-[U,T],\ldots,T]$ contributes **input minus output** to the power
+The operator is $-K_m$ by (7). Each letter $\partial^a U=[\ldots [U,T],\ldots,T]$ contributes **input minus output** to the power
 $a$, giving $(-1)^{2m+1}$. Reading the gap letters right to left
 contributes $(-1)^{k-1}$ since $K_m$ is Lie in those letters. With
 the outer minus the total is $(-1)^m$, as in (3). The $k$ multipliers
@@ -205,17 +232,19 @@ and $2m+1$ gap powers use $z^w$. Thus $[z^h]$ takes exactly the term
 $x^m$, contributing $\epsilon^m$. Every order of the $k$ blocks is
 included, even when their sums coincide. Multiplication by (10)
 yields the promised finite formula, with $(N)_{\underline 0}=1$:
+
 $$
- \boxed{\displaystyle
- (N)_{\underline b}\,\mathcal G_m [z^h]M_N=
- N\sum_{T\subseteq[b]}(N)_{\underline{b-|T|}}
-  \sum_{\substack{\pi\vdash T\\|\pi|=k}}
-    \prod_{B\in\pi}(-1)^{|B|-1}(|B|-1)!\,
-                  H_m((c_B)_{B\in\pi}).}                        \tag{11}
+\boxed{\displaystyle
+(N)_{\underline b}\,\mathcal G_m [z^h]M_N=
+N\sum_{T\subseteq[b]}(N)_{\underline{b-|T|}}
+\sum_{\substack{\pi\vdash T\\|\pi|=k}}
+\prod_{B\in\pi}(-1)^{|B|-1}(|B|-1)!\,
+H_m((c_B)_{B\in\pi}).}                        \tag{11}
 $$
+
 Here $\pi\vdash T$ means an unordered set partition and the product
 multiplies a **single** $H_m$. Both sides are expansions at infinity.
-In particular they vanish for $b<k$ and for $b=k$ the cut is
+In particular they vanish for $b< k$ and for $b=k$ the cut is
 $N H_m(c)/(N)_{\underline k}$. For every fixed $b$ the
 $\epsilon^m$ coefficient is $\sum_{|T|=k}H_m(c_T^{\rm list})$,
 where the superscript denotes the list of individual marks.

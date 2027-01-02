@@ -11,7 +11,7 @@
 [最初の差の上限](height.md)で定義した $j(r)$ は、通常の層で $[x^{ip}]U$ と $[x^i]U$ が初めて異なる添字である。全ての素数 $p\ge13$、$r\in\mathbb F_p\setminus\{0,-1\}$ に対して
 
 $$
- j(r)<\infty\quad\Longrightarrow\quad j(r)\le\frac{p^2-1}{6}-1.
+j(r)<\infty\quad\Longrightarrow\quad j(r)\le\frac{p^2-1}{6}-1.
 $$
 
 [従来の上限](../theta/extension/uniform/cone/README.md)の整数部分から $\lfloor p/6\rfloor$ を引いた。指定した成分に含まれない点の寄与も数える。第三候補 $r=-1/6$ では、有限の残差次数に応じてさらに改良できる。これは整数零点の最大添字を与える定理ではない。
@@ -19,7 +19,7 @@ $$
 [無限遠の留数](local.md)については、全ての $p\ge13$ とラベル $h$ で
 
 $$
- T_4(h)+T_4(-h)=246 .
+T_4(h)+T_4(-h)=246 .
 $$
 
 [有限の極](finite.md)では $p\equiv1\bmod6,\ p\ge13,\ p\ne2689$ のもと、零でない極の時刻 $\alpha$ の二乗は $1250z^2-9375z+14553$ の根に限られる。各時刻における極の分岐指数の和は $(p-1)/6$ 以下。これらを使って[大域留数の連立条件](global.md)を得る。各ラベルとその負が同じ成分にあるとは仮定しない。

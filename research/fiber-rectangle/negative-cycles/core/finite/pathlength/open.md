@@ -16,9 +16,11 @@ entries are used for any one formula.
 **Theorem.** Let $d\le 8$, $s_i\ge1$, $w=\sum_i s_i$.
 Let $P_1,\ldots,P_d$ be arbitrary roots of unity, not necessarily
 distinct. With $\omega_a=dz/(z-a)$, use the word
+
 $$
-     0^{s_1-1}(1/P_1)\ \cdots\ 0^{s_d-1}(1/P_d).
+0^{s_1-1}(1/P_1)\ \cdots\ 0^{s_d-1}(1/P_d).
 $$
+
 The regularized integral from the unit tangent at 0 to any ordinary
 algebraic point belongs to $A_w$. In particular this covers
 $\operatorname{Li}_{s_1,\ldots,s_d}(xP_1,P_2/P_1,\ldots,P_d/P_{d-1})$
@@ -37,7 +39,7 @@ This distinction is important for transferring the result to the
 Fix $w$. Work throughout in the **additive** quotient
 $\mathbb C/A_w$, viewed as a rational vector space. All calculations
 with products below are done in $\mathbb C$ first. An integral of
-length $<w$ from the tangent at 0 to an ordinary endpoint already
+length $< w$ from the tangent at 0 to an ordinary endpoint already
 belongs to $A_w$. Indeed conjugate a small positive loop at 0 by
 the path, take its logarithm divided by $\tau=2\pi i$, and use the
 [recursion for the conjugator](../weightflow/onepath.md). Through
@@ -52,11 +54,13 @@ poles to a common alphabet when using products.
 
 Let $T_{\mathbf s}(P)$ denote the class of $(-1)^d$ times the indicated
 word to any ordinary endpoint. Its radial series is
+
 $$
- \sum_{n_1>\cdots>n_d>0}
-   \frac{(xP_1)^{n_1}\prod_{j>1}(P_j/P_{j-1})^{n_j}}
-        {\prod_j n_j^{s_j}} .
+\sum_{n_1>\cdots>n_d>0}
+\frac{(xP_1)^{n_1}\prod_{j>1}(P_j/P_{j-1})^{n_j}}
+{\prod_j n_j^{s_j}} .
 $$
+
 In particular common rescaling of the $P_j$ by a root of unity does not
 change the class. The endpoints used in the series products can be
 chosen on the unit circle provided **every cumulative product** of
@@ -75,23 +79,27 @@ is the exponential of a logarithm. In a shuffle product of integral
 words both factors of positive length less than $w$ can be discarded
 after taking the product. In a harmonic (series) product, any
 coinciding indices merge the exponents by addition and the arguments
-by multiplication. They have depth $<d$ at weight $w$, hence disappear
+by multiplication. They have depth $< d$ at weight $w$, hence disappear
 by induction whenever their prefixes are allowed. We shall always
 arrange that *every* interleaving, including simultaneous advances,
 has allowed prefixes. The remaining relation is an ordinary shuffle
 of the **increments** $(s_i,u_i)$,
+
 $$
- u_1=xP_1,\qquad u_i=P_i/P_{i-1}\quad(i>1).
+u_1=xP_1,\qquad u_i=P_i/P_{i-1}\quad(i>1).
 $$
+
 By contrast the integral shuffle acts on individual **pole letters
 and zeros**. Keeping these two actions separate is essential.
 
 We also use the distribution relation for each $N\ge2$,
+
 $$
- T_{\mathbf s}(P)=N^{w-d}
-     \sum_{R_i^N=P_i}T_{\mathbf s}(R).
- \tag{1}
+T_{\mathbf s}(P)=N^{w-d}
+\sum_{R_i^N=P_i}T_{\mathbf s}(R).
+\tag{1}
 $$
+
 It follows either by $z\mapsto z^N$ or by summing the series at a
 small ordinary endpoint whose $N$-th power is the old endpoint.
 Averaging over the $N$-th roots forces all the consecutive differences
@@ -101,10 +109,12 @@ explains both the exponent and the independent choices of lifts.
 ## 3. Two kinds of freedom
 
 In either shuffle, modulo the discarded terms, the elementary identity
+
 $$
- [U a V]=(-1)^{|U|}[a(\operatorname{rev} U\shuffle V)]
- \tag{2}
+[U a V]=(-1)^{|U|}[a(\operatorname{rev} U\shuffle V)]
+\tag{2}
 $$
+
 holds for a designated letter. To see exactly what products are needed,
 write $U=u_1\cdots u_l$ and sum, with sign $(-1)^{l-i}$ for
 $0\le i\le l$, the shuffles of $u_1\cdots u_i$ with
@@ -227,9 +237,11 @@ product is $xP_pP_q/P_i$, including the boundary $q=i$. For $p=0$
 it is $P_q/P_i$ and is separated from all the other values by the
 choice of $x$. Hence the only tests beyond equality of labels are
 equalities of two ratios of labels. In additive notation they are
+
 $$
-             v_i-v_j=v_k-v_l .                 \tag{3}
+v_i-v_j=v_k-v_l .                 \tag{3}
 $$
+
 A list of distinct **representatives** that retains all true
 equalities may impose extra ones. If every other labeled shuffle of
 the representatives has proved pattern, its actual pattern is the

@@ -34,9 +34,9 @@ $h=2a$ とする。全ての $h$ 成分の符号列を列内の符号積で二�
 各グラフを固定して先に横磁場 $g\downarrow0$ の極限で $(E_1-E_0)/J=\gamma_N g^N+O_N(g^{N+1})$ から係数を取る。$b_j$ は負の無向単純 $j$ 閉路数、$\Delta$ は符号積が正の側から負の側を引いた差、上線は二つの平均。次に $h$ を固定して $\varepsilon=1/N$ で展開する。
 
 $$
- \widehat R_N=\frac{N^h\Delta\gamma_N}{\bar\gamma_N\Delta b_{3a}},
- \qquad R_N=\frac{N^h\Delta\gamma_N}{A_N\Delta b_{3a}},
- \qquad A_N=\frac{N}{2^{N-1}(N-1)!}.
+\widehat R_N=\frac{N^h\Delta\gamma_N}{\bar\gamma_N\Delta b_{3a}},
+\qquad R_N=\frac{N^h\Delta\gamma_N}{A_N\Delta b_{3a}},
+\qquad A_N=\frac{N}{2^{N-1}(N-1)!}.
 $$
 
 どちらの比も、次数 $r$ の深さ $r$ の新成分には、べき和が一つだけの項 $c_h[\varepsilon^r z^h]C_N$ が寄与する。ここで $c_h=(-1)^a 2h/(a-1)!$、$C_N$ は異なる $k$ 粒子の同じ引数 $z$ に対する同時母関数の対数から $k$ の一次を取ったもの。[還元の根拠](fourth.pdf#page=2) ｜ [前稿の解析的な評価](../third/depth.md)
@@ -46,15 +46,15 @@ $$
 重み $w$、深さ $r$ の双対のリー元 $F$ を取り、対応する多項式 $P_F$ を次の二次方程式で決める点に代入する。
 
 $$
- A_i+xA_i(r+1-A_i)=i,\qquad A_i(0)=i,\qquad
- L_F=[x^{r-1}]P_F(A_1,\ldots,A_r).
+A_i+xA_i(r+1-A_i)=i,\qquad A_i(0)=i,\qquad
+L_F=[x^{r-1}]P_F(A_1,\ldots,A_r).
 $$
 
 交換子を一段作るごとに、区間の始点について最高次の項が相殺される。反転対称性を使うと続く一項も決まる。両端からの寄与を足すと $x^{r-1}$ が消え、$x^r=(\varepsilon z)^r$ が残る。このため
 
 $$
- \left\langle F,[\varepsilon^r z^h]C_N^{\mathfrak m}\right\rangle
- =-\mathbf1_{h=w+r}\frac{2r!}{r+1}(w+r-2)L_F .
+\left\langle F,[\varepsilon^r z^h]C_N^{\mathfrak m}\right\rangle
+=-\mathbf{1}_{h=w+r}\frac{2r!}{r+1}(w+r-2)L_F .
 $$
 
 これで **$h=w+r$ 以外では消える**。等号のときは $L_F\ne0$ を示す必要がある。[導出](fourth.pdf#page=3)
@@ -64,13 +64,13 @@ $$
 [Brown の重み12の例外元](https://arxiv.org/abs/1301.3053) $E$ を使う。符号は $[y_3 y_4^7]P_E=1$ で固定する。直接代入で
 
 $$
- P_E(A_1,\ldots,A_4)=-27520x^3+385280x^4+O(x^5).
+P_E(A_1,\ldots,A_4)=-27520x^3+385280x^4+O(x^5).
 $$
 
 上式に $r=4,w=12$ を入れると $3698688$。これに $c_{16}=32/7!$ を掛ける。降順添字の規約で、両方の比の $N^{-4}$ 係数は重み12・深さ4の商で
 
 $$
- \boxed{\frac{352256}{15}\,\zeta^{\mathfrak m}(8,2,1,1)}
+\boxed{\frac{352256}{15}\,\zeta^{\mathfrak m}(8,2,1,1)}
 $$
 
 となる。これは商に残る部分の式。$N^{-4}$ 係数全体には低い深さや積の項もあり得る。[多項式の明示式](fourth.pdf#page=4) ｜ [直接代入の出力](direct.txt)

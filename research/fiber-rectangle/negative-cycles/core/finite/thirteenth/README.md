@@ -17,11 +17,11 @@
 $D=x\partial_x$、$f(r)=2r^2(r+1)$、$\phi_r(t)=(f(r-t)-f(r))/t$ とし、
 
 $$
- \begin{aligned}
- W&=x+W^2W'-2xW(WW')',\qquad W(0)=0,\qquad K=W^3/x^2,\\
- U&=K\{1+\phi_r(D+f(r)U)U\},\qquad
- \delta_j=[x^{jp}]U-[x^j]U\pmod p
- \end{aligned}
+\begin{aligned}
+W&=x+W^2W'-2xW(WW')',\qquad W(0)=0,\qquad K=W^3/x^2,\\
+U&=K\{1+\phi_r(D+f(r)U)U\},\qquad
+\delta_j=[x^{jp}]U-[x^j]U\pmod p
+\end{aligned}
 $$
 
 とする。対象は $p\ge5$、$1\le r\le p-2$、従って $s=\nu_p(f(r))=0$ の場合である。
@@ -33,8 +33,8 @@ $$
 **一般の素数での判定**　最初の非零の位置を $k$ とすると、
 
 $$
- k\le\left\lfloor\frac{5(p+2)(p+3)-6}{12}\right\rfloor
- \quad\text{または}\quad k=\infty .
+k\le\left\lfloor\frac{5(p+2)(p+3)-6}{12}\right\rfloor
+\quad\text{または}\quad k=\infty .
 $$
 
 [階数 3 の接続の証明](curvature.md) では、$p$ 曲率の行列式の先頭が $4f(r)\delta_k s^{(2k+1)p}$ になる。ここだけ $s$ は軌道の変数。四差の同時消滅は行列式の位数が $11p$ 以上となる条件に一致する。[独立計算](curvature.py) では 252 組で二つの漸化式を照合し、69 組で曲率の行列を直接計算した。[結果](curvature.txt)
@@ -44,7 +44,7 @@ $$
 | 対象 | 検査した組数 | 第 1 で初めて非零 | 第 2 | 第 3 | 全差が零 |
 |---|---:|---:|---:|---:|---:|
 | $5\le p\le10000$ の全対象剰余 |5,733,937|5,732,712|1,221|2|2|
-| $10000<p\le32000$、$1\le r\le24$ |52,872|52,869|3|0|0|
+| $10000< p\le32000$、$1\le r\le24$ |52,872|52,869|3|0|0|
 
 第 3 が初出となる組は $(13,5),(509,56)$ で、値は $5,379$。下段の第 2 が初出となる 3 組は $(11423,15),(19543,15),(26489,20)$ で、値は順に $4760,13614,8183$。上段は既存の全素数表を第 1 の判定に使い、残った全組を再計算した。下段の範囲外の剰余については主張しない。
 
@@ -52,7 +52,7 @@ $$
 
 **必要条件**　仮に $L_m=0$ なら、$r=1,\ldots,24$ の各 $m-r$ に、奇数乗で現れる互いに異なる素数 $p_r>32000$ がある。これらは $p_r\nmid L_r$ と所定の二次指標 $\chi_r(p_r)=-1$ を満たす。24 個すべてで第 1、少なくとも 12 個で第 2 まで、4 個で第 3 まで、2 個で第 4 までが消える。[証明と残る十分条件](scan.md) ｜ [指標の生成](upgrade.py) ｜ [全 24 行](upgrade.txt)
 
-[補間多項式の最高次係数](slopes.md) も導いた。$m=r+p(e+kT)$、$0\le e<k$ に対して、同稿の条件下で $[T^e]\overline F_e=C_0\Lambda^e/e!$。$C_0\Lambda\ne0$ なら剰余類全体で零点は高々 $k(k-1)/2$ 個。上記の 3 組では各 1 個以下。[傾き](slopes.txt) ｜ [低次の直接計算](reductions.txt)
+[補間多項式の最高次係数](slopes.md) も導いた。$m=r+p(e+kT)$、$0\le e< k$ に対して、同稿の条件下で $[T^e]\overline F_e=C_0\Lambda^e/e!$。$C_0\Lambda\ne0$ なら剰余類全体で零点は高々 $k(k-1)/2$ 個。上記の 3 組では各 1 個以下。[傾き](slopes.txt) ｜ [低次の直接計算](reductions.txt)
 
 ## 3　上限を外せた範囲と残る 11 進根
 
@@ -77,12 +77,12 @@ $c$ 自体に上限はない。例えば $c=2^A3^B5^C7^D$ の指数は任意で�
 $r\ge5$ とする。中心をそろえた削除多項式から、正方格子で三つの値のうち一つだけを残す重み付き和を作った。レベル 1 の正則形式 $F_r$ と重さ 2 の有理型形式 $H_r$ を $L_r$ を入力せずに構成できる。$V=E_4^2/E_6$、$h_n=[q^n]H_r$、$v_n=[q^n]V$ とすると
 
 $$
- \begin{aligned}
- L_r=0&\iff E_6^2\mid F_r,\\
- L_r&=[q^0]H_r=-\operatorname{Res}_{j=1728}(H_r\,dq/q)\\
-    &=\lim_{n\to\infty}h_n/v_n
-     =\lim_{a\to\infty}h_{m_p p^a}/v_{m_p p^a}\quad\text{（最後は }\mathbb Q_p\text{）}.
- \end{aligned}
+\begin{aligned}
+L_r=0&\iff E_6^2\mid F_r,\\
+L_r&=[q^0]H_r=-\operatorname{Res}_{j=1728}(H_r\,dq/q)\\
+&=\lim_{n\to\infty}h_n/v_n
+=\lim_{a\to\infty}h_{m_p p^a}/v_{m_p p^a}\quad\text{（最後は }\mathbb Q_p\text{）}.
+\end{aligned}
 $$
 
 $m_p=1$ だが $p=41$ のみ $m_p=2$。留数はモジュラー曲線上の値。$r=17$ では法 121 で $h_{1331}=11$、$v_{1331}=16$、$L_{17}=99$ となり、前稿の傾きと合わせて $\alpha\equiv3\bmod11$ を再現した。

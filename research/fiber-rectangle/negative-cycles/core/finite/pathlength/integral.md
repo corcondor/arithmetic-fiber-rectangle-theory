@@ -9,12 +9,14 @@ the punctured projective line over $\overline{\mathbb Q}$, with
 ordinary algebraic points or nonzero algebraic tangents as endpoints,
 is already generated **over $\mathbb Z$** by the length-$w$ ordinary
 integrals
+
 $$
- \int_{0<t_w<\cdots<t_1<1}
-            \prod_{i=1}^w\frac{dt_i}{t_i-p_i},\qquad
-              p_i\in\overline{\mathbb Q}\setminus[0,1].
+\int_{0<t_w<\cdots<t_1<1}
+\prod_{i=1}^w\frac{dt_i}{t_i-p_i},\qquad
+p_i\in\overline{\mathbb Q}\setminus[0,1].
 \tag{1}
 $$
+
 Here $f$ is a nonzero rational function, and paths are taken in the
 complement of its zeros and poles for all letters. Tangential data
 use the standard logarithmic normalization. Products of total length

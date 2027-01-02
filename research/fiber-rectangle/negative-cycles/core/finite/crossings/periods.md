@@ -20,18 +20,22 @@ thrice-punctured sphere can be fixed independently of $w$.
 
 **Proof.** Work with noncommuting $e_0,e_1$, modulo words of length
 $>w+1$, on $\mathbb A^1-\{0,1\}$. Use
+
 $$
-   dG=(e_0\,dz/z+e_1\,dz/(z-1))G .
+dG=(e_0\,dz/z+e_1\,dz/(z-1))G .
 $$
+
 Let $G_i$ be the canonical solution at $i$, normalized on $(0,1)$ by
 $G_0=H_0 z^{e_0}$, $G_1=H_1(1-z)^{e_1}$, with $H_i$ holomorphic and
 $H_i(i)=1$. Put $g_i=G_i(1/2)$. For conventions and coefficient
 identification see [Furusho, §1, Proposition 1.13](https://www.math.nagoya-u.ac.jp/~furusho/paper/aprecis.pdf).
 A positive simple loop from $1/2$ around just $i$, deformable to a small
 circle with stem on the interval, gives left transport
+
 $$
-   M_i=g_i\exp(2\pi\mathrm i e_i)g_i^{-1}.
+M_i=g_i\exp(2\pi\mathrm i e_i)g_i^{-1}.
 $$
+
 Indeed the continued solution at the base point is both $M_i g_i$
 and $g_i\exp(2\pi\mathrm i e_i)$. The paths may be the boundaries of the
 squares of side one centered at 0 and 1. Every coefficient of $M_i$ is
@@ -45,10 +49,12 @@ coefficients $(g_i)_{c^a}=\log(1/2)^a/a!$ are known by setting the
 other letter to zero. This logarithm is a regular integral on
 $\mathbb G_m$. For a word $v$ containing the other letter, take the
 coefficient of $vc$ in $D_i g_i=g_i c$. Then
+
 $$
-   (g_i)_v={\bf1}_{v=cu}(g_i)_{uc}
-       +\sum_{\substack{ab=vc\\ |a|\ge2}}(D_i)_a(g_i)_b .
+(g_i)_v={\bf1}_{v=cu}(g_i)_{uc}
++\sum_{\substack{ab=vc\\ |a|\ge2}}(D_i)_a(g_i)_b .
 $$
+
 In the indicator term move the initial $c$ to the end. Each move
 shortens the initial run, and all terms of the sum use shorter words.
 This gives the claimed reconstruction by induction. Thus $g_1^{-1}g_0$
@@ -64,9 +70,11 @@ This proves the lemma.
 rational series through length eight, then computes both loops without
 using a zeta table. On a segment $z=z_0+\delta t$ the local Taylor
 coefficient $u_{iv,n+1}$ is
+
 $$
-     \frac{\delta}{z_0-i}\frac{u_{v,n}-n u_{iv,n}}{n+1}.
+\frac{\delta}{z_0-i}\frac{u_{v,n}-n u_{iv,n}}{n+1}.
 $$
+
 Divide each square side into eight equal pieces. The ratio
 $|\delta/(z_0-i)|$ is at most $1/4$ for both letters. Hence the maximum
 magnitude over the suffix-closed set of words contracts by at least
@@ -129,20 +137,24 @@ Suppose $1,\alpha_1,\ldots,\alpha_d$ are rationally independent real
 elements of $K$. Let $S_0$ be any fixed finite set of primes and write
 $[u]_{S_0}=|u|\prod_{p\in S_0}|u|_p$ for a nonzero integer $u$. For
 $q\ge1$ and $|q\alpha_i-p_i|\le1$ for all $i$, S implies
+
 $$
- [q]_{S_0}\prod_{i=1}^d\left(
- |q\alpha_i-p_i|\prod_{\ell\in S_0}|p_i|_\ell
- \right)\gg_{\epsilon} q^{-\epsilon}
+[q]_{S_0}\prod_{i=1}^d\left(
+|q\alpha_i-p_i|\prod_{\ell\in S_0}|p_i|_\ell
+\right)\gg_{\epsilon} q^{-\epsilon}
 $$
+
 for all sufficiently large $q$. Use the real forms $q,q\alpha_i-p_i$
 and coordinate forms at finite places. Any infinite sequence of
 exceptions with $q\to\infty$ has projective limit
 $(1,\alpha_1,\ldots,\alpha_d)$, outside every proper rational subspace.
 An immediate weaker bound is
+
 $$
-  \max_i|q\alpha_i-p_i|\gg_\epsilon
-       [q]_{S_0}^{-1/d} q^{-\epsilon}.
+\max_i|q\alpha_i-p_i|\gg_\epsilon
+[q]_{S_0}^{-1/d} q^{-\epsilon}.
 $$
+
 For $q$ supported on $S_0$ this excludes any fixed power saving in $q$.
 The [digit-block theorem](digits.md) uses a dual form of the argument
 and allows simultaneous windows at multiple positions of the same number.

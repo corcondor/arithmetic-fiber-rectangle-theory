@@ -18,8 +18,8 @@ $$
 
 $$
 \begin{aligned}
- F_h(X)&=4X^3-X/3+h,&j_h&=1728/(1-729h^2),\\
- H(h)&=[X^{p-1}]F_h^d,&\lambda_h&=[X^{p-2}]F_h^d/3 .
+F_h(X)&=4X^3-X/3+h,&j_h&=1728/(1-729h^2),\\
+H(h)&=[X^{p-1}]F_h^d,&\lambda_h&=[X^{p-2}]F_h^d/3 .
 \end{aligned}
 $$
 

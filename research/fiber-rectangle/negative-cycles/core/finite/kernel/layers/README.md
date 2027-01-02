@@ -5,8 +5,8 @@
 本稿は元の $G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ のみを扱う。既稿 [第11稿](../../eleventh/layers.md) の指数表示と [第7稿](../../seventh/seven.md) の有理パラメータを使う。以下、$v=v_7$ とする。
 
 $$
- T_m=\frac{L_{G_m}}{4^{m-1}(m-1)!(m+1)},\qquad m=t+7^h k,\qquad
- \begin{cases}t=0,& h\ge1,\\ t=-1,& h\ge2.\end{cases}
+T_m=\frac{L_{G_m}}{4^{m-1}(m-1)!(m+1)},\qquad m=t+7^h k,\qquad
+\begin{cases}t=0,& h\ge1,\\ t=-1,& h\ge2.\end{cases}
 $$
 
 $k$ は任意の正整数とする。$7\mid k$ でもよい。
@@ -15,7 +15,7 @@ $k$ は任意の正整数とする。$7\mid k$ でもよい。
 
 * $m=7^h(1+7^d)$、$h>d\ge1$ なら $T_m\equiv1\bmod7$。
 * $m=7^h k-1$、$h\ge2$ で $k\equiv4,5,6\bmod7$ なら常に $T_m\equiv0\bmod7$。これは整数評価の消滅を意味しない。
-* 任意の整数 $a\ge1$ に対し、ある $a<k\le5a$、$7\nmid k$ が存在して、**全ての** $h\ge2$、$7^h>k$ で $T_{7^h k-1}$ が単元となる。
+* 任意の整数 $a\ge1$ に対し、ある $a< k\le5a$、$7\nmid k$ が存在して、**全ての** $h\ge2$、$7^h>k$ で $T_{7^h k-1}$ が単元となる。
 
 単元のとき $v(L_{G_m})=v((m-1)!)+v(m+1)$ で、核の傾き $c_m$ も非零となる。一般の非単元での非消滅は結論していない。[一次変分の根との結合](../frequency/README.md)ではこの整性を根の付値の和に応用する。
 
@@ -24,26 +24,26 @@ $k$ は任意の正整数とする。$7\mid k$ でもよい。
 $B=\{1,-1,2,-2,3\}$ と置く。次の $X$ は表示通りの有理数係数の式を固定して使う。
 
 $$
- X=\frac{-2z(z-3)^5(z+1)}{3(z-1)^3(z+2)^4},\qquad Y=z/X,\qquad f(m)=2m^2(m+1).
+X=\frac{-2z(z-3)^5(z+1)}{3(z-1)^3(z+2)^4},\qquad Y=z/X,\qquad f(m)=2m^2(m+1).
 $$
 
 第2節の $U$ を使い、$c_b(m)=-\operatorname{Res}_{z=b} U(X)\,d\log X$ と定める。記号 $c_b(m)$ はここだけの留数で、核の傾きとは異なる。各精度で有理関数にして得る留数の極限である。$c_b(m)$ は $m$ に関して合同を保つ。$b=1,-1,2,-2,3$ の順に
 
 $$
- c_b(0)\equiv (4,1,0,5,4),\qquad c_b(-1)\equiv (2,3,0,1,1)\pmod7 .
+c_b(0)\equiv (4,1,0,5,4),\qquad c_b(-1)\equiv (2,3,0,1,1)\pmod7 .
 $$
 
 次の式は $\mathbb F_7$ で読む。7進指数では二項級数を還元する。
 
 $$
- \boxed{\displaystyle T_m\equiv[z^k]\,\psi_{t,h}(z)\,Y(z)^k
- \prod_{b\in B}(1-z/b)^{-f(m)c_b(m)/7^h}\pmod7 .}\tag{1}
+\boxed{\displaystyle T_m\equiv[z^k]\,\psi_{t,h}(z)\,Y(z)^k
+\prod_{b\in B}(1-z/b)^{-f(m)c_b(m)/7^h}\pmod7 .}\tag{1}
 $$
 
 $$
- \psi_{0,1}=\frac{z(z-2)}{2(z-3)^2(z+1)(z+2)},\quad
- \psi_{0,h\ge2}=\frac{-3z^2}{(z-3)(z+1)(z+2)},\quad
- \psi_{-1,h\ge2}=\frac{-2z}{(z-1)(z+2)}.
+\psi_{0,1}=\frac{z(z-2)}{2(z-3)^2(z+1)(z+2)},\quad
+\psi_{0,h\ge2}=\frac{-3z^2}{(z-3)(z+1)(z+2)},\quad
+\psi_{-1,h\ge2}=\frac{-2z}{(z-1)(z+2)}.
 $$
 
 指数の第 $j$ 桁は次数 $7^j$ 以上にしか影響しない。このため $k$ に必要な精度の留数だけを求めればよい。
@@ -53,19 +53,19 @@ $$
 $x$ での微分を $\partial$、$E=x\partial$ とし、$W=x+W^2\partial W-2xW\partial(W\partial W)$、$V=W\partial W$、$K=W^3/x^2$、$\beta=(W^2\partial V-V^2/2)/x$ とする。既稿の指数表示は
 
 $$
- \begin{aligned}
- U&=K\left[1-2\left((3m^2+2m)U-(3m+1)\Theta U+\Theta^2 U\right)\right],\quad
- \Theta=E+f(m)U,\\
- T_m&=[x^m]\,\beta\frac{U}{K}\exp\left(f(m)\int U\,d\log x\right).
- \end{aligned}\tag{2}
+\begin{aligned}
+U&=K\left[1-2\left((3m^2+2m)U-(3m+1)\Theta U+\Theta^2 U\right)\right],\quad
+\Theta=E+f(m)U,\\
+T_m&=[x^m]\,\beta\frac{U}{K}\exp\left(f(m)\int U\,d\log x\right).
+\end{aligned}\tag{2}
 $$
 
 $\Theta$ の第二項は掛け算であり、積分定数は零。$K$ の定数項が零なので $U\in x\mathbb Z[m][[x]]$ となる。$x=X$ とし、以下 $w=W(X)$、$D=w\partial=w(X')^{-1}d/dz$、他の系列も合成後の記号で書く。法7では $q=z^2-2z-2$ として
 
 $$
- w_0=\frac{z(z-3)^2q}{(z-1)^2(z+2)^3},\quad
- V_0=\frac{-z(z^3-z^2-z-3)}{3(z-3)(z-1)(z+2)^2},\quad
- H_0=\frac{-z(z-1)^2(z+2)^2}{(z-3)^2(z-2)},\quad D_0=H_0\,d/dz .
+w_0=\frac{z(z-3)^2q}{(z-1)^2(z+2)^3},\quad
+V_0=\frac{-z(z^3-z^2-z-3)}{3(z-3)(z-1)(z+2)^2},\quad
+H_0=\frac{-z(z-1)^2(z+2)^2}{(z-3)^2(z-2)},\quad D_0=H_0\,d/dz .
 $$
 
 $D_0X=w_0$、$D_0w_0=V_0$、$D_0V_0=g(X,w_0,V_0)$、$g=1/2+w(V-1)/(2X)$ を直接確認できる。$X,w_0$ の一次係数はともに法7で3なので所要の枝である。
@@ -73,10 +73,10 @@ $D_0X=w_0$、$D_0w_0=V_0$、$D_0V_0=g(X,w_0,V_0)$、$g=1/2+w(V-1)/(2X)$ を直�
 次の二作用素を法7で使う。右辺では添字0を省いた。
 
 $$
- \begin{aligned}
- \mathcal D&=2wD^2-(2V+w^2/X)D+1,\\
- \mathcal P_t&=2wD^2-2(V+3t w^2/X)D+1+2(3t^2+2t)K.
- \end{aligned}
+\begin{aligned}
+\mathcal D&=2wD^2-(2V+w^2/X)D+1,\\
+\mathcal P_t&=2wD^2-2(V+3t w^2/X)D+1+2(3t^2+2t)K.
+\end{aligned}
 $$
 
 $w-X-w^2\partial w+2Xw\partial(w\partial w)$ の $w$ による一次変分は $Xw^{-2}\mathcal D(w\delta w)$。式 (2) を左辺に移したときの $U$ による一次変分は、$f(t)=0$ により $\mathcal P_t\delta U$ となる。
@@ -102,9 +102,9 @@ $y=z^7$、$\Delta=(y-3)(y-2)^3(y^2-2y-2)$ とする。$\mathbb F_7(y)$ 上の基
 具体的に、$w=\sum 7^j w_j$、$U=\sum 7^j U_j$ で
 
 $$
- \operatorname{ht}(w_0)\le3,\quad
- \operatorname{ht}(w_j)\le180j-95\quad(j\ge1),\qquad
- \operatorname{ht}(U_j)\le180j+10\quad(j\ge0)\tag{3}
+\operatorname{ht}(w_0)\le3,\quad
+\operatorname{ht}(w_j)\le180j-95\quad(j\ge1),\qquad
+\operatorname{ht}(U_j)\le180j+10\quad(j\ge0)\tag{3}
 $$
 
 を帰納的に示す。$X,X^{-1}$ の高さは5以下。$X'H_0/w_0=2(19z^3+8z^2+3z+6)/(3(z-2)q)=1+7\lambda$ で $\lambda$ の高さは1以下。よって $\partial=(X')^{-1}d/dz$ の第 $i$ 桁は $(H_0/w_0)(-\lambda)^i d/dz$ と取れ、高さの損失は $5+i$ 以下である。
@@ -123,14 +123,14 @@ $q=0$ では固定した $X$ による $w_j$ に極を許した。ここでは�
 $D=H\,d/dz$ として $DX=w$、$Dw=V$、$DV=g$ を用いる。$w$ 固定の変分 $(u,v)=(\delta X,\delta V)$ で $\delta H/H=v/V$。第0桁で $V,X,H$ は単元。この二変数の作用素は
 
 $$
- (u,v)\mapsto (Du+wv/V,\ Dv+gv/V-g_X u-g_V v).
+(u,v)\mapsto (Du+wv/V,\ Dv+gv/V-g_X u-g_V v).
 $$
 
 分数体上で $(R,S)=(-Vu,wv-gu)$ に共役すると
 
 $$
- (R,S)\mapsto
- \left(DR-S,\ DS-(V/w+w/(2X))S+R/(2w)\right).
+(R,S)\mapsto
+\left(DR-S,\ DS-(V/w+w/(2X))S+R/(2w)\right).
 $$
 
 これは $Dg=g_Xw+g_w V+g_V g$ による。$S$ を消去すると行列式は符号を除き $\det\mathcal D/(2w)^7$。第2節の表で $q^7$ がちょうど相殺される。従って元の二変数作用素は局所整環上で可逆で、各桁の $X,V,H$ は正則となる。ここでは法7の局所整環を局所座標の7乗の冪級数環上の階数7の加群として扱う。
@@ -138,20 +138,20 @@ $$
 次に $\nabla=D+f(m)wU/X$、$P=\nabla U$、$Q=\nabla P$ と置く。(2) の $U$ 方程式は
 
 $$
- F=C U-2B_*P+2wQ-K=0,\quad
- C=1+2(3m^2+2m)K,\quad B_*=V+3m w^2/X.
+F=C U-2B_*P+2wQ-K=0,\quad
+C=1+2(3m^2+2m)K,\quad B_*=V+3m w^2/X.
 $$
 
 これは $\Theta=(X/w)\nabla$ を代入すれば得られる。$F$ に $\nabla$ を施し、$\nabla U=P$、$\nabla P=Q$ として $2w$ で割った式は
 
 $$
- J=\frac{(DC)U+(C-2DB_*)P+(2V-2B_*)Q+2w\nabla Q-\nabla K}{2w}=0.
+J=\frac{(DC)U+(C-2DB_*)P+(2V-2B_*)Q+2w\nabla Q-\nabla K}{2w}=0.
 $$
 
 $1-2DV=w(1-V)/X$、$K=w^3/X^2$ なので式の全係数は割った後も正則である。$F,\nabla P-Q,J$ の一次変分を法7で取る。$f(m)\equiv0$ なので、この線形系の行列式は符号を除き
 
 $$
- (C/(2w))^7\det\mathcal P_t .
+(C/(2w))^7\det\mathcal P_t .
 $$
 
 実際、法7で $DF-2wJ=C(DU-P)-2B_*(DP-Q)$ であり、$DU-P,DP-Q$ を使って消去すればよい。$C$ は $q$ で単元で、表からこの行列式も単元となる。従って $U,P,Q$ も変換後は全桁が正則である。
@@ -163,14 +163,14 @@ $$
 $U\,d\log X$ の各桁を部分分数にする。$q$ の根を含む不分岐拡大上で異なる極の差は単元なので、部分分数係数は整である。第 $j$ 桁で単純極以外の積分の分母は第3節から
 
 $$
- 1\le n\le180j+22<7^{j+2}.
+1\le n\le180j+22<7^{j+2}.
 $$
 
 従って $v(n)\le j+1$。$7^j$ を掛け戻したときの付値は $-1$ 以上で、実際には $j-\lfloor\log_7(180j+22)\rfloor\to\infty$ である。各原始関数の定数は原点で消えるよう選ぶ。単純極は第4節から $B$ のみが残り、
 
 $$
- \int U\,d\log X=-\sum_{b\in B}c_b(m)\log(1-z/b)+R,\qquad
- R\in 7^{-1}z\mathbb Z_7[[z]] .
+\int U\,d\log X=-\sum_{b\in B}c_b(m)\log(1-z/b)+R,\qquad
+R\in 7^{-1}z\mathbb Z_7[[z]] .
 $$
 
 対象の両系列で $v(f(m))\ge2$ だから $\exp(f(m)R)\equiv1\bmod7$。残る二項級数も指数が7進整数なので整である。従って (2) の指数因子それ自体が全係数で整になる。$X$ は一次係数が単元なので $x$ に戻しても同じである。
@@ -178,14 +178,14 @@ $$
 $\mathcal C\sum a_i z^i=\sum a_{7i}z^i$ とする。法7で
 
 $$
- \theta=zU X'/X,\qquad \Phi_t=\theta\beta X^{-t}/K
+\theta=zU X'/X,\qquad \Phi_t=\theta\beta X^{-t}/K
 $$
 
 と置くと、検算コードの有理恒等式は
 
 $$
- \mathcal C^2\theta=\sum_{b\in B} c_b(t)\frac{z}{b-z},\qquad
- \mathcal C^h\Phi_t=\psi_{t,h}.
+\mathcal C^2\theta=\sum_{b\in B} c_b(t)\frac{z}{b-z},\qquad
+\mathcal C^h\Phi_t=\psi_{t,h}.
 $$
 
 前者では $\theta\,dz/z$ の各極の位数が49未満である。実際、$(1-z/b)^{-r}$ の $49n$ 次係数は $1\le r<49$ なら法7で $b^{-n}$ となり、$dz/z$ を掛けたときの留数は $-1$。これが第1節の符号と数値を与える。後者では $\mathcal C^2\Phi_t$ が $\mathcal C$ で固定される。$A/B$ に対する $\mathcal C$ は分子 $AB^6$ の7の倍数次を取り、$B$ で割れば得られる。
@@ -197,7 +197,7 @@ $$
 $t=0$、$k<7^h$ では (1) の積が必要な次数まで1となる。$h>d\ge1$、$k=1+7^d$ なら $\psi=\psi_{0,h}$ として
 
 $$
- T_m\equiv [z]\mathcal C^d(\psi Y/z)Y=1 .
+T_m\equiv [z]\mathcal C^d(\psi Y/z)Y=1 .
 $$
 
 実際 $\mathcal C(\psi Y/z)$ は $\mathcal C$ で固定され、定数項0、一次係数3、$Y(0)=5$ である。
@@ -205,8 +205,8 @@ $$
 $t=-1$ では $k$ の制約なしに、$f(m)/7^h\equiv2k\bmod7$。留数の表と $Y$ の因子から、(1) の右辺は
 
 $$
- [z^k]\psi_{-1,h}\left(\frac{(1+z/2)^2}{1-z}\right)^e A(z^7),
- \qquad e=k\bmod7,\quad 0\le e\le6
+[z^k]\psi_{-1,h}\left(\frac{(1+z/2)^2}{1-z}\right)^e A(z^7),
+\qquad e=k\bmod7,\quad 0\le e\le6
 $$
 
 の形になる。$A$ は $k,h$ に依存してよい。$e\ge1$ で $A$ より前の部分は
@@ -218,8 +218,8 @@ $k=e=1,2,3$ では $A(0)=Y(0)^e=5^e$ だから $T_{7^h k-1}$ は順に $5,4,2\bm
 さらに $k<7^h$ なら $c_b(m)\equiv c_b(-1)\bmod7^h$、$f(m)/7^h\equiv2k\bmod7^h$ だから
 
 $$
- T_{7^h k-1}\equiv [z^k]\psi_{-1,h}\,(z/F)^k,\qquad
- F=X\prod_{b\in B}(1-z/b)^{2c_b(-1)}\quad\text{（法7）}.
+T_{7^h k-1}\equiv [z^k]\psi_{-1,h}\,(z/F)^k,\qquad
+F=X\prod_{b\in B}(1-z/b)^{2c_b(-1)}\quad\text{（法7）}.
 $$
 
 $F$ は $k,h$ に依存しない。$J=zF'/F$ は指数の最下位桁だけで決まり、$J=2(1+z)/((1-z)(z+2))$。$x=F(z)$ で $\phi(x)=z/(1+z)$ と定義すると $\psi_{-1,h}=J\phi(F)$ であり、留数変換から上の右辺は $[x^k]\phi$ に等しい。変数変換の公式は標数零の整な持ち上げを経て還元してもよい。
@@ -227,27 +227,29 @@ $F$ は $k,h$ に依存しない。$J=zF'/F$ は指数の最下位桁だけで�
 $D_x=x\,d/dx$ とすると、連鎖律で
 
 $$
- P=D_x\phi=\phi(2\phi-1)(\phi-2)/2=(\phi-2)^3-4(\phi-2).
+P=D_x\phi=\phi(2\phi-1)(\phi-2)/2=(\phi-2)^3-4(\phi-2).
 $$
 
 $Q=D_x P$ と置くと $Q=P(3(\phi-2)^2-4)$ であり、消去により
 
 $$
- 27P^5=(Q+4P)(Q-8P)^2\quad\text{in }\mathbb F_7[[x]] .
+27P^5=(Q+4P)(Q-8P)^2\quad\text{in }\mathbb F_7[[x]] .
 $$
 
-$P$ は一次係数が非零で、7の倍数次の係数は全て零。任意の $a\ge1$ で $a<k\le5a$ に $P$ の非零係数がないとする。$a$ 次までの切断を $P_a$ と置くと、$P_a,D_xP_a$ は上式を次数 $5a$ まで満たす。両辺の次数は高々 $5a$ なので多項式恒等式となる。しかし $n=\deg P_a\ge1$ に対し左辺の次数は $5n$、右辺は高々 $3n$。これは矛盾であり、定理の最後の主張を得た。
+$P$ は一次係数が非零で、7の倍数次の係数は全て零。任意の $a\ge1$ で $a< k\le5a$ に $P$ の非零係数がないとする。$a$ 次までの切断を $P_a$ と置くと、$P_a,D_xP_a$ は上式を次数 $5a$ まで満たす。両辺の次数は高々 $5a$ なので多項式恒等式となる。しかし $n=\deg P_a\ge1$ に対し左辺の次数は $5n$、右辺は高々 $3n$。これは矛盾であり、定理の最後の主張を得た。
 
 この方法は、二つの系列で同じ指数因子の整性と単元判定を与える。法7で非単元となる無限系列も実際に存在し、そのような深さで整数としての零を排除するには別の議論が必要である。
 
 ## 7. $7\mid m$ 側でも倍率の間隔を一様に抑える
 
-任意の正整数 $a$ に対し、ある $a<k\le 7a+7$、$7\nmid k$ が存在し、**全ての $h\ge2,\ 7^h>k$ で $T_{7^h k}$ が単元**となる。前節と合わせて、どちらの系列でも任意の倍率から出発しその定数倍以内に、以後の全ての十分高い層で非消滅となる倍率がある。二系列で選ぶ $k$ は同一とは限らない。
+任意の正整数 $a$ に対し、ある $a< k\le 7a+7$、$7\nmid k$ が存在し、**全ての $h\ge2,\ 7^h>k$ で $T_{7^h k}$ が単元**となる。前節と合わせて、どちらの系列でも任意の倍率から出発しその定数倍以内に、以後の全ての十分高い層で非消滅となる倍率がある。二系列で選ぶ $k$ は同一とは限らない。
 
 **証明。** 前節の $t=0,k<7^h$ の式は $[z^k]\psi_{0,h}Y^k$ である。法7で $J=zX'/X$、$\Phi(X(z))=\psi_{0,h}/J$ と置けば、留数変換からこれは $[x^k]\Phi(x)$ に等しい。ここで $\Phi$ は $k,h$ に依存しない。直接微分で
+
 $$
- P(X(z))=\frac{z}{J}\frac{d}{dz}\frac{\psi_{0,h}}{J}
- =\frac{-3z^2(z-3)(z-1)(z+1)(z+2)(z^3+z^2-z-2)}
- {(z-2)^3(z^2-2z-2)^3},\qquad P=x\Phi'(x).
+P(X(z))=\frac{z}{J}\frac{d}{dz}\frac{\psi_{0,h}}{J}
+=\frac{-3z^2(z-3)(z-1)(z+1)(z+2)(z^3+z^2-z-2)}
+{(z-2)^3(z^2-2z-2)^3},\qquad P=x\Phi'(x).
 $$
+
 右辺は $z=2$ に極を持つが $X$ はそこで正則である。$P$ の $a$ 次切断を $P_a$ とし、差 $P(X)-P_a(X)$ を通分する。分母には右辺の分母と $X$ の分母の $a$ 乗を使える。分子は次数高々 $9+7a$ の非零多項式であり、$z=3,-1$ では両項とも零となる。従って原点での位数は $7a+7$ 以下。$X$ の一次係数は単元なので元の $P-P_a$ の位数も同じである。$P$ の正の7の倍数次の係数は全て消えるので、最初の非零係数の位置が必要な $k$ を与える。□

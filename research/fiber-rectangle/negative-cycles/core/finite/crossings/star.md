@@ -15,27 +15,33 @@ Use angular momentum in units with $\hbar=1$, and let
 $V_b=\operatorname{Sym}^b\mathbb C^2$ have spin $b/2$. Put spin $1/2$
 at the center and spins $b_i/2$ at $n\ge1$ leaves. All $b_i$ are
 nonnegative integers. Use Pauli matrices $\sigma=2S_0$, and set
+
 $$
- X_\epsilon=4 S_0\cdot\sum_{i=1}^n\epsilon_i S_i,\qquad
- \chi_b(z)=\sum_{k=0}^b e^{(b-2k)z},\qquad
- u_b(z)=\chi_b(z)/(b+1).
+X_\epsilon=4 S_0\cdot\sum_{i=1}^n\epsilon_i S_i,\qquad
+\chi_b(z)=\sum_{k=0}^b e^{(b-2k)z},\qquad
+u_b(z)=\chi_b(z)/(b+1).
 $$
+
 Write $\tau$ for normalized trace. The edge signs
 $\epsilon_i=w_0w_i$ are independent under uniform vertex signs on
 a star. For all complex $z$,
+
 $$
- \boxed{\tau\sinh(z X_\epsilon)=
- -\sinh^2 z\,\sum_i \epsilon_i\, u'_{b_i}(z)
-                               \prod_{j\ne i} u_{b_j}(z).}    \tag{1}
+\boxed{\tau\sinh(z X_\epsilon)=
+-\sinh^2 z\,\sum_i \epsilon_i\, u'_{b_i}(z)
+\prod_{j\ne i} u_{b_j}(z).}    \tag{1}
 $$
+
 Consequently every Walsh coefficient of $\tau\exp(z X_\epsilon)$
 on an **odd** set of three or more edges vanishes for all $z$.
 Indeed changing all edge signs selects its odd part for such a
 coefficient. With all leaves qubits this becomes
+
 $$
-  \tau\sinh(z X_\epsilon)=
-       -\left(\sum_i\epsilon_i\right)\sinh^3 z\cosh^{n-1}z.     \tag{2}
+\tau\sinh(z X_\epsilon)=
+-\left(\sum_i\epsilon_i\right)\sinh^3 z\cosh^{n-1}z.     \tag{2}
 $$
+
 Here $4 S_0\cdot S_i=2P_{0i}-I=2K_{0i}$, so $z=\beta J/2$
 in the notation of [the exchange note](exchange.md).
 This is a trace of a simultaneous exponential at zero applied
@@ -50,9 +56,11 @@ groups, respectively. Empty groups have label 0. On
 $V_1\otimes V_u\otimes V_v$ write $J=S_0+A+B$ and $X=2\sigma\cdot(A-B)$.
 Using the Pauli product identity and
 $[A_i-B_i,A_j-B_j]=i\varepsilon_{ijk}(A_k+B_k)$ gives
+
 $$
-                 X^2=8(A^2+B^2)-4J^2+3.                    \tag{3}
+X^2=8(A^2+B^2)-4J^2+3.                    \tag{3}
 $$
+
 Thus its square is scalar at each fixed total spin. The
 [Clebsch–Gordan rule, §10.19](https://www.physics.rutgers.edu/~gmoore/618Spring2022/GTLect1-AbstractGroupTheory-2022.pdf#page=291)
 gives intermediate labels $l=|u-v|,|u-v|+2,\ldots,u+v$ for $A+B$,
@@ -61,9 +69,11 @@ Each final label occurs twice except the top $u+v+1$ and, when
 $u\ne v$, the bottom $|u-v|-1$.
 
 For $l>0$ the compression of $A-B$ to $V_l$ is
+
 $$
-           \frac{u(u+2)-v(v+2)}{l(l+2)}(A+B).
+\frac{u(u+2)-v(v+2)}{l(l+2)}(A+B).
 $$
+
 Indeed the vector representation occurs once in
 $\operatorname{End}(V_l)=V_l\otimes V_l^*$, and dotting with
 $A+B$ gives $A^2-B^2$. At $l=0$ the compression is zero.
@@ -78,16 +88,20 @@ The top has dimension $u+v+2$ and eigenvalue $u-v$. The bottom,
 when present, has dimension $|u-v|$ and eigenvalue
 $-\operatorname{sgn}(u-v)(u+v+2)$. With $a=u+1$, $b=v+1$,
 the unnormalized odd trace is therefore
+
 $$
- (a+b)\sinh((a-b)z)-(a-b)\sinh((a+b)z)
- =\left.\frac12\partial_s\big(4\sinh(a(s+z))\sinh(b(s-z))\big)
-                                                       \right|_{s=0}.
+(a+b)\sinh((a-b)z)-(a-b)\sinh((a+b)z)
+=\left.\frac12\partial_s\big(4\sinh(a(s+z))\sinh(b(s-z))\big)
+\right|_{s=0}.
 $$
+
 Summing the characters with their multiplicities turns the
 differentiated expression inside parentheses into
+
 $$
-  4\sinh(s+z)\sinh(s-z)\prod_i\chi_{b_i}(s+\epsilon_i z).
+4\sinh(s+z)\sinh(s-z)\prod_i\chi_{b_i}(s+\epsilon_i z).
 $$
+
 This follows from $\sinh z\,\chi_u(z)=\sinh((u+1)z)$.
 The first two factors together have zero derivative at $s=0$.
 Divide the result by $2\prod_i(b_i+1)$ and use evenness of the
@@ -106,11 +120,13 @@ Put spin $d/2$ at the center, and take three nonzero leaf labels
 $b_1,b_2,b_3$. Let $X_\epsilon$ still denote the operator with factor
 4 above. Let $\mathcal W$ denote the Walsh coefficient on all three
 edge signs, and set $C=d(d+2)$. Then
+
 $$
- [z^9]\mathcal W\tau\exp(zX_\epsilon)
-       =-\frac4{315}\, C(C-3)(5C-36)
-                         \prod_{i=1}^3\frac{b_i(b_i+2)}3.    \tag{4}
+[z^9]\mathcal W\tau\exp(zX_\epsilon)
+=-\frac4{315}\, C(C-3)(5C-36)
+\prod_{i=1}^3\frac{b_i(b_i+2)}3.    \tag{4}
 $$
+
 All earlier coefficients vanish. Thus the response first occurs
 in degree nine for **every** $d\ge2$. The case $d=1$ vanishes in
 all degrees by (1). The trivial representation $d=0$ gives zero.
@@ -132,17 +148,21 @@ the completely symmetrized word and induct on length. For the
 symmetrized trace, polarize the moments of one linear combination
 of generators. By rotation and homogeneity these moments come
 from $\chi_d(t)/(d+1)$. Its series is the quotient
+
 $$
- \frac{\sinh((d+1)t)}{(d+1)t}\frac{t}{\sinh t}.
+\frac{\sinh((d+1)t)}{(d+1)t}\frac{t}{\sinh t}.
 $$
+
 Odd terms vanish and the coefficient at order $2j$ is a polynomial
 of degree at most $j$ in $(d+1)^2=C+1$. Length nine gives the claim.
 
 Thus **five rational matrix calculations** suffice. With all three
 leaves qubits they give, in order $d=0,1,2,3,4$,
+
 $$
-     0,\quad0,\quad -128/63,\quad-624/7,\quad-2688/5.
+0,\quad0,\quad -128/63,\quad-624/7,\quad-2688/5.
 $$
+
 These are the values of (4) at $C=0,3,8,15,24$. For reproducibility
 the matrices in [spins.py](spins.py) use
 $R^z e_j=(d-2j)e_j$, $S^+e_j=j e_{j-1}$ and
@@ -158,9 +178,11 @@ Now all sites carry the fundamental representation of SU(N).
 Return to $K=P-I/N$ and use strengths $a,b,c>0$ on the three
 edges. For $y=N^2$ the coefficient of $\beta^9$ in the all-edge
 Walsh response is
+
 $$
-       (abc)^3\frac{(y-1)(y-4)(40+20y-3y^2)}{4320 N^9}.      \tag{5}
+(abc)^3\frac{(y-1)(y-4)(40+20y-3y^2)}{4320 N^9}.      \tag{5}
 $$
+
 The minimum join in the star has three edges. The graph bound
 is nine, and (5) attains it for every integer $N\ge3$. Varying
 $N$ in (5) changes the group. Varying $d$ in (4) changes a
@@ -168,10 +190,12 @@ representation of SU(2). The two coefficients need not agree
 in the same site dimension.
 
 For $N=2$, degrees nine and eleven vanish and degree thirteen is
+
 $$
- \boxed{\frac{(abc)^3}{425779200}
-       \big((a^2-b^2)^2+(b^2-c^2)^2+(c^2-a^2)^2\big).}       \tag{6}
+\boxed{\frac{(abc)^3}{425779200}
+\big((a^2-b^2)^2+(b^2-c^2)^2+(c^2-a^2)^2\big).}       \tag{6}
 $$
+
 Thus for positive strengths the first degree is thirteen unless
 all three strengths coincide, in which case no order detects
 the full sign by (2).
@@ -185,9 +209,11 @@ the same permutation and add $N$ times that coefficient on the
 right-transposed permutation. Evaluate the trace of each permutation
 as $N^{\#\text{cycles}}$ and keep the monomials with all exponents
 odd. The [integer calculation](star.py) gives at degree nine
+
 $$
- 84N^4(160-120y-72y^2+35y^3-3y^4)(abc)^3.
+84N^4(160-120y-72y^2+35y^3-3y^4)(abc)^3.
 $$
+
 Divide by $N^{4+9}9!$ for (5). At $N=2$, degree eleven gives zero.
 At degree thirteen the only exponent triples are permutations
 of $(7,3,3)$ and $(5,5,3)$ with unnormalized integer coefficients
@@ -196,10 +222,12 @@ and collecting terms proves (6). All even terms vanish by parity.
 
 An independent bit-basis matrix calculation gives spectra of $A$
 at unit strengths for signs $+++$ and $++-$, respectively,
+
 $$
- \{3^{[5]},1^{[6]},(-5)^{[3]},(-3)^{[2]}\},\quad
- \{1^{[5]},(-1)^{[3]},3,-5,(\sqrt{17})^{[3]},(-\sqrt{17})^{[3]}\}.
+\{3^{[5]},1^{[6]},(-5)^{[3]},(-3)^{[2]}\},\quad
+\{1^{[5]},(-1)^{[3]},3,-5,(\sqrt{17})^{[3]},(-\sqrt{17})^{[3]}\}.
 $$
+
 Brackets denote multiplicities. The first sixteen power sums
 determine each multiset by Newton's identities. Their odd traces
 have ratio three whenever the second is nonzero, as required by

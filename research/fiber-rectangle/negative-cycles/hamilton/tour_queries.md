@@ -31,7 +31,7 @@ $$
 
 $$
 F(f)=\tfrac12[g^n x_1\cdots x_n]E_v
-    =h-2b_n(f)=\sum_T\chi_T(f),\qquad
+=h-2b_n(f)=\sum_T\chi_T(f),\qquad
 \chi_L(f)=(-1)^{|f\cap L|}
 $$
 
@@ -41,7 +41,7 @@ $$
 
 $$
 2^{-m}\sum_f \chi_L(f)P(f)^t
- =\#\{(U_1,\ldots,U_t)\in\mathcal A^t\mid U_1+\cdots+U_t=L\}.
+=\#\{(U_1,\ldots,U_t)\in\mathcal A^t\mid U_1+\cdots+U_t=L\}.
 $$
 
 ここがクロネッカーのデルタの一つ目の使い所です。一致した項は全て正の重みで残ります。このフーリエ変換は全ての符号付けを動かした数学的な恒等式です。未知の一つの $f$ で $F(f)$ を知るだけでは左辺は計算できません。

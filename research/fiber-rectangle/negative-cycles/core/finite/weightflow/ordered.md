@@ -15,20 +15,24 @@ a separate question.
 ## 1. Set-up
 
 Fix $m\ge2$, $r=m-1$, and an even $D$. For positive even $p,q,d,e$
-with $p<q,\ d<e$ and $rp+q=rd+e=D$, let
+with $p< q,\ d< e$ and $rp+q=rd+e=D$, let
+
 $$
- H_p=\operatorname{ad}_{\sigma_{p+1}}^{r}\sigma_{q+1},\qquad
- Z_d=\zeta^{\mathfrak m}(\{d+1\}^{r},e+1).
+H_p=\operatorname{ad}_{\sigma_{p+1}}^{r}\sigma_{q+1},\qquad
+Z_d=\zeta^{\mathfrak m}(\{d+1\}^{r},e+1).
 $$
+
 Here $q$ depends on $p$ and $e$ on $d$. The weight is $w=D+m$.
 In a sum defining a multiple zeta value we take the indices in
 strictly **decreasing** order.
 
 Another choice of observable is
+
 $$
- C_d=[X^rY]\log\left(\prod_{j=\infty,\ldots,1}
-            \exp(X/j^{d+1}+Y/j^{e+1})\right).
+C_d=[X^rY]\log\left(\prod_{j=\infty,\ldots,1}
+\exp(X/j^{d+1}+Y/j^{e+1})\right).
 $$
+
 This notation means the limit of finite descending products. Every
 coefficient converges absolutely before expanding the logarithm, by
 comparison with the exponential of the sum of the two single zetas.
@@ -41,29 +45,33 @@ under depth-$m$ primitive tests. These are two choices **per column**.
 ## 2. All cross entries
 
 Write $M_{pd}=-\langle H_p,Z_d\rangle$. Then
+
 $$
- \boxed{
- M_{pd}=
- \begin{cases}
- \big(\binom qd-\binom pd\big)\left(\binom pd\right)^{r-1},&p\ge d,\\[2pt]
- \big(\binom qd-\binom qe\big)
-             \displaystyle\prod_{i=1}^{r-1}\binom p{i(d-p)},
-                    &p<d,\ r(d-p)<d,\\[3pt]
- 0,                 &p<d,\ r(d-p)\ge d.
- \end{cases}}                                                  \tag{2}
+\boxed{
+M_{pd}=
+\begin{cases}
+\big(\binom qd-\binom pd\big)\left(\binom pd\right)^{r-1},&p\ge d,\\[2pt]
+\big(\binom qd-\binom qe\big)
+\displaystyle\prod_{i=1}^{r-1}\binom p{i(d-p)},
+&p<d,\ r(d-p)<d,\\[3pt]
+0,                 &p<d,\ r(d-p)\ge d.
+\end{cases}}                                                  \tag{2}
 $$
+
 In the first case the last factor denotes the $(r-1)$-st power of
 the binomial coefficient. Every entry in the first two cases is
 strictly positive. For the second, $q=e+r(d-p)$ and
-$q-e<d<e$, so $\binom q{q-e}<\binom qd$.
+$q-e< d< e$, so $\binom q{q-e}< \binom qd$.
 
 **Proof.** Write a target for the cut rule in reverse order. The
 initial word is $(e,d,\ldots,d)$. The commutator gives the sum
 of the successive cuts
+
 $$
- (p^s,q,p^{r-s})\quad\text{with multipliers}\quad
-             (-1)^{r-s}\binom rs\qquad (0\le s\le r),
+(p^s,q,p^{r-s})\quad\text{with multipliers}\quad
+(-1)^{r-s}\binom rs\qquad (0\le s\le r),
 $$
+
 where powers in a word mean repetition. For clarity a cut of size $u$
 at a letter $v\le u$ removes it and subtracts $u-v$ from a neighbor.
 The coefficient is $+\binom uv$ to the left or $-\binom uv$ to the
@@ -81,7 +89,7 @@ requires $E\ge d$ to rule out two-$d$ terms individually; in fact
 the equal-letter terms always cancel. On the last letter a cut
 of precisely its size acts by one.
 
-For $p\ge d$ and $s<r$, successive early $p$ cuts leave first
+For $p\ge d$ and $s< r$, successive early $p$ cuts leave first
 exponent $e-s(p-d)=q+(r-s)(p-d)$ with multiplier
 $\left(\binom pd\right)^s$. The $q$ cut contributes $\binom qd$ including the
 boundary case $p=d$. After that the leading exponent is
@@ -89,7 +97,7 @@ $d+(r-s)(p-d)$. Each further $p$ cut except the last contributes
 $\binom pd$. For $s=r$ the answer before the commutator multiplier
 is $\left(\binom pd\right)^r$. Summing gives the negative of the first line.
 
-For $p<d$, the first cut must be $q$. Put $\Delta=d-p$.
+For $p< d$, the first cut must be $q$. Put $\Delta=d-p$.
 If $r\Delta\ge d$ the result vanishes, including equality
 where $\binom qd=\binom qe$. Otherwise the multiplier is
 $\binom qd-\binom qe$, and the new first exponent is $d-r\Delta$.
@@ -103,22 +111,24 @@ This proves (2). It also explains the exact boundary of the zero region.
 ## 3. Binary ordering and independence
 
 Hereafter $m\ge3$. Take any finite set $I$ of distinct positive
-even integers $p$ with $mp<D$, and use the same list for rows and
+even integers $p$ with $mp< D$, and use the same list for rows and
 columns. Order the indices by reading binary digits **from the
 least significant end**, with zero before one at the first difference.
 Modulo two the matrix (2) is lower triangular in this order. Indeed,
 for $p>d$ an odd entry requires $\binom pd$ odd, since $r-1\ge1$.
 Thus each bit of $d$ is a bit of $p$, by the expansion of
-$(1+x)^p$ over the binary field. For $p<d$ an odd entry requires
+$(1+x)^p$ over the binary field. For $p< d$ an odd entry requires
 $\binom p{d-p}$ odd, from the $i=1$ factor. The least set bit of
 $d-p$ is a set bit of $p$, which flips to zero when adding $d-p$.
 In either case at the first differing bit $p$ has one and $d$ has zero.
 
 Consequently
+
 $$
- \det M_{I,I}\equiv\prod_{p\in I}
-                 \left(1+\binom{D-rp}p\right)\pmod 2.         \tag{3}
+\det M_{I,I}\equiv\prod_{p\in I}
+\left(1+\binom{D-rp}p\right)\pmod 2.         \tag{3}
 $$
+
 In particular each of the following yields an odd determinant.
 
 * Take $p\equiv2\pmod4$ and $D\equiv2r\pmod4$. Then $q\equiv0\pmod4$.
@@ -130,16 +140,16 @@ In particular each of the following yields an odd determinant.
   $\nu_2(D)>\max_{p\in I}\nu_2(p)$.
 
 A separate integral criterion, valid without congruences, comes
-from ordering the list by ordinary size. If consecutive $p<d$
+from ordering the list by ordinary size. If consecutive $p< d$
 satisfy $r(d-p)\ge d$, the matrix is triangular already over
 the integers with nonzero diagonal. This works in particular for
-the entire initial segment $p\le2r$ with $mp<D$.
+the entire initial segment $p\le2r$ with $mp< D$.
 
 For any fixed list $I$ and $m\ge3$, the determinant is nonzero for
 **all sufficiently large even $D$**, without residue restrictions.
 In fact multiply column $d$ by $d!$ and regard it as a polynomial
 column in $D$. In the second case of (2) write
-$\binom qe=\binom q{r(d-p)}$ with $r(d-p)<d$. The leading
+$\binom qe=\binom q{r(d-p)}$ with $r(d-p)< d$. The leading
 degree-$d$ coefficient in the scaled column is then respectively
 $\left(\binom pd\right)^{r-1}$, $\prod_{i=1}^{r-1}\binom p{i(d-p)}$, or zero.
 Its matrix is lower triangular modulo two in the same binary order
@@ -158,18 +168,22 @@ relation. At depth two a **single** diagonal column is always nonzero.
 In all the full-rank cases, the $H_p$ are independent **as depth-graded
 Lie elements**. In particular, for the first family in §3, impose
 also
+
 $$
-       2^{\max(2,\lfloor\log_2m\rfloor)}\mid D+2m-2 .
+2^{\max(2,\lfloor\log_2m\rfloor)}\mid D+2m-2 .
 $$
+
 By [the row criterion](../rectangleperiods/rows/README.md),
 $\nu_2 L_{H_p}=3r-\nu_2(m)$ for every $p$. Equal weights therefore
 leave an exact kernel of dimension $|I|-1$ over $\mathbb Q$, with
 basis
+
 $$
- 2^{-(3r-\nu_2(m))}
- \big(L_{H_{p_0}} H_p-L_{H_p}H_{p_0}\big),\qquad
-   p\in I\setminus\{p_0\} .
+2^{-(3r-\nu_2(m))}
+\big(L_{H_{p_0}} H_p-L_{H_p}H_{p_0}\big),\qquad
+p\in I\setminus\{p_0\} .
 $$
+
 These are genuine linear combinations of the brackets. In every
 nonzero element of this kernel the real polynomial $Q(t)$
 of the marked measurement has $Q(1)=Q'(1)=0$ by homogeneity
@@ -181,7 +195,7 @@ There is no counterexample here to nonvanishing for one bracket.
 
 For every distinct odd pair $a,b\ge3$ and every $m\ge2$, the
 single ordered coefficient $C_{m,\infty}^{(a,b)}$ has nonzero
-depth-$m$ primitive test. For $a<b$ use (2), and for $a>b$
+depth-$m$ primitive test. For $a< b$ use (2), and for $a>b$
 use the other case of [formula (9) and its audit](../rectangleperiods/order/audit.md).
 It gives $(1-\binom{a-1}{b-1})^{m-1}$.
 A single column can therefore be chosen at each such bidegree,

@@ -33,9 +33,9 @@ Zaslavsky の[問7.1](https://people.math.binghamton.edu/zaslav/Tpapers/npc.pdf#
 どの長さを選んでも、$M=o(r)$ と $m=o(r)$ が同値で、そのとき $M=m+O(m^2/r)$ です。[1〜4頁](count_bands.pdf#page=1)に次の有限の判定があります。
 
 $$
- r\ge32,\quad M\le r/512
- \quad\Longrightarrow\quad
- M\le m\le\min\left(\frac54 M,\ M+\frac{4M^2}{r-2}\right).
+r\ge32,\quad M\le r/512
+\quad\Longrightarrow\quad
+M\le m\le\min\left(\frac54 M,\ M+\frac{4M^2}{r-2}\right).
 $$
 
 とくに最後の誤差が1未満なら $m=\lceil M\rceil$ です。候補の $m$ が複数でも、孤立点を除くと高々 $2m$ 頂点の負辺グラフを調べれば、その本数が実現可能かを判定できます。$1/512$ は証明で使う十分条件です。
@@ -45,7 +45,7 @@ $$
 完全グラフの閉路の連続した4頂点 $a,u,v,b$ で、中央の2頂点を入れ替えます。閉路の符号が変わるのは次の積が負のときです。
 
 $$
- \sigma_{au}\sigma_{vb}\sigma_{av}\sigma_{ub}.
+\sigma_{au}\sigma_{vb}\sigma_{av}\sigma_{ub}.
 $$
 
 頂点を共有しないブロックをいくつか取り、交換で符号が変わるブロックの数を $Z$ とします。$Z>0$ なら最初の一か所で交換することで、正と負の閉路の並びを一対一にできます。二部グラフでは、連続する3行の間の2列を交換します。
@@ -53,24 +53,24 @@ $$
 各並びを基底とし、閉路の符号を振幅の符号とする等重みの状態を $\psi$ とします。交換を $U_i$、その反対称部分への射影の和を $Q=\sum_i(I-U_i)/2$ とします。[13頁](count_bands.pdf#page=13)では、$\psi$ で $Q$ を測った値の分布が $Z$ の分布と一致することを示しています。
 
 $$
- \lambda_{\min}(I-|\psi\rangle\langle\psi|+gQ)
-   =\alpha g+\beta g^2+O(g^3),\qquad
- \alpha=\mathbb E Z,\quad\beta=-\operatorname{Var}Z.
+\lambda_{\min}(I-|\psi\rangle\langle\psi|+gQ)
+=\alpha g+\beta g^2+O(g^3),\qquad
+\alpha=\mathbb E Z,\quad\beta=-\operatorname{Var}Z.
 $$
 
 したがって $\alpha>0$ なら
 
 $$
- \frac{\min(b,N-b)}N\ \ge\ \frac{\alpha^2}{2(\alpha^2-\beta)}.
+\frac{\min(b,N-b)}N\ \ge\ \frac{\alpha^2}{2(\alpha^2-\beta)}.
 $$
 
 例えば $K_8$ で負辺を1本にすると、ハミルトン閉路での一次係数は $2/7$、二次係数は $-10/49$。式が保証する少数側の割合は $1/7$ 以上、実際は $2/7$ です。この不等式は[予想6.1](README.md)の正負の出現を個別のグラフ上で定量化します。実験装置での測定や計算時間の短縮については主張していません。
 
 ## 3　区間が初めて重なる位置
 
-$m<r/2$ に限り、$m$ ごとに $M$ の最小値と最大値を両端にする区間 $I_m$ を作ります。$I_m$ の上端が $I_{m+1}$ の下端に初めて届くか超えるときの $m$ を $J$ とします。
+$m< r/2$ に限り、$m$ ごとに $M$ の最小値と最大値を両端にする区間 $I_m$ を作ります。$I_m$ の上端が $I_{m+1}$ の下端に初めて届くか超えるときの $m$ を $J$ とします。
 
-- **負4閉路を数える二部グラフ**　$r\ge10$ では $J(J-1)<r\le J(J+1)$ となる唯一の整数が $J$ です。[10頁の定理](count_bands.pdf#page=10)は区間の端点も決めます。
+- **負4閉路を数える二部グラフ**　$r\ge10$ では $J(J-1)< r\le J(J+1)$ となる唯一の整数が $J$ です。[10頁の定理](count_bands.pdf#page=10)は区間の端点も決めます。
 - **ハミルトン閉路**　$K_r$ と $K_{r,r}$ のどちらでも $J\sim\sqrt r$ です。
 - **半分の長さの近く**　$k-r/2=o(r^{2/3})$、二部グラフではさらに $s-r=o(r^{2/3})$ のとき、$J\sim (3/2)^{1/3}r^{2/3}$ となります。
 
@@ -83,8 +83,8 @@ $m<r/2$ に限り、$m$ ごとに $M$ の最小値と最大値を両端にする
 $K_r$ で $\xi=2k-r-3$、$K_{r,s}$ で $\xi=2k-s-2$ と置きます。$\xi$ と二部グラフの $s-r$ を固定したとき、$x=(2r/3)^{1/3}$ として
 
 $$
- z(r)=\frac32 x^2-\frac34x+\frac{21}{40}+\frac{\xi}{2},
- \qquad J=\left\lceil z(r)-\frac{c}{x}+O(x^{-2})\right\rceil .
+z(r)=\frac32 x^2-\frac34x+\frac{21}{40}+\frac{\xi}{2},
+\qquad J=\left\lceil z(r)-\frac{c}{x}+O(x^{-2})\right\rceil .
 $$
 
 完全グラフでは $c=(341+160\xi)/240$、完全二部グラフでは $c=(261+160\xi)/240$ です。$\xi=-2$ では補正の符号まで逆になります。誤差は切り上げの内側にあります。
@@ -99,7 +99,7 @@ $$
 [14〜17頁](count_bands.pdf#page=14)で6辺までの寄与を計算しました。[18頁](count_bands.pdf#page=18)で、$r\le R$ のうち $k$ が整数になるものを数えると、$J\ne\lceil z(r)\rceil$ となる個数は
 
 $$
- \sim \frac{3|c|}{4}(3/2)^{1/3}R^{2/3}
+\sim \frac{3|c|}{4}(3/2)^{1/3}R^{2/3}
 $$
 
 と示しました。$z(r)$ が整数を横切る実数解を並べ、その位置を2で割った端数の分布をフーリエの指数関数で調べます。有限個の符号積を平均してクロネッカーのデルタを得た次元の証明と、極限で非定数の周波数が消える今回の議論の違いもここにあります。表の4例には別途、[19頁の有限の証明](count_bands.pdf#page=19)があります。

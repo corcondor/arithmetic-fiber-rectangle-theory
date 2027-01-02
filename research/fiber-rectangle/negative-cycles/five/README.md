@@ -16,7 +16,7 @@
 | 15スピンの最低励起エネルギー | $\frac38Jg^3+O(Jg^4)$ | 1組の3スピンが順に反転する全6経路 |
 | 一様な縦磁場に応答する最初の準位差 | $\frac94Jg^3+O(Jg^4)$ | 5組の置換対称性で最低励起への遷移が消える |
 
-続きの[第II部](../core/threshold.pdf)では、$\nu<\ell$ が最初に可能になる境界と、そのときの符号配置を求めます。[第III部](../core/soliton.pdf)と[第IV部](../core/centre.pdf)では、その形を使い、15スピンの例とは異なる理由で三次が出る場合を調べます。[日本語解説](../core/README.md)
+続きの[第II部](../core/threshold.pdf)では、$\nu< \ell$ が最初に可能になる境界と、そのときの符号配置を求めます。[第III部](../core/soliton.pdf)と[第IV部](../core/centre.pdf)では、その形を使い、15スピンの例とは異なる理由で三次が出る場合を調べます。[日本語解説](../core/README.md)
 
 ## どの予想に答えたか
 
@@ -56,7 +56,7 @@ $$
 任意の符号付き完全グラフで、頂点を共有しない三角形の最大本数を符号別に $t_\pm$ とすれば、閉路に広げた最大本数は
 
 $$
- p_-=t_-,\qquad p_+=\left\lfloor\frac{n+t_+}{4}\right\rfloor
+p_-=t_-,\qquad p_+=\left\lfloor\frac{n+t_+}{4}\right\rfloor
 $$
 
 です。負閉路を三角形に分けると弦が2回ずつ現れるので少なくとも1個は負です。正閉路の側では、任意の4頂点上の三つの四角形の符号積は必ず正なので、少なくとも一つが正です。最大個数の正三角形を取った残りを4点ずつにまとめます。
@@ -65,8 +65,8 @@ $$
 
 $$
 \begin{aligned}
- t_+&=\min\left(\left\lfloor n/3\right\rfloor,\sum_i\left\lfloor a_i/2\right\rfloor\right),\\
- t_-&=\min\left(\left\lfloor n/3\right\rfloor,\left\lfloor(n-a_1)/2\right\rfloor,n-a_1-a_2\right).
+t_+&=\min\left(\left\lfloor n/3\right\rfloor,\sum_i\left\lfloor a_i/2\right\rfloor\right),\\
+t_-&=\min\left(\left\lfloor n/3\right\rfloor,\left\lfloor(n-a_1)/2\right\rfloor,n-a_1-a_2\right).
 \end{aligned}
 $$
 
@@ -79,8 +79,8 @@ $$
 符号付き隣接行列を $S$、飛び移りのエネルギーを $t$、1点 $v$ の局所準位を $\Delta>0$ として、$H=\Delta|v\rangle\langle v|+tS$ とします。$+tS$ という符号の規約で、$|t|\|S\|\ll\Delta$ のとき、$\Delta$ から続く孤立固有値は
 
 $$
- E=\Delta+(5r-1)\frac{t^2}{\Delta}
- +(r^2-15r+2)\frac{t^3}{\Delta^2}+O(t^4/\Delta^3).
+E=\Delta+(5r-1)\frac{t^2}{\Delta}
++(r^2-15r+2)\frac{t^3}{\Delta^2}+O(t^4/\Delta^3).
 $$
 
 二歩の往復では同じ符号を二度掛けます。三歩で戻ると初めて三角形を回り、符号が残ります。三次係数は $(S^3)_{vv}$ です。
@@ -92,7 +92,7 @@ $$
 $J>0$、$g=\Gamma/J>0$ とします。$X,Z$ は固有値 $\pm1$ のパウリ行列です。
 
 $$
- H_z=-J\sum_{uv}\sigma_{uv}Z_uZ_v,\qquad H=H_z-\Gamma\sum_v X_v .
+H_z=-J\sum_{uv}\sigma_{uv}Z_uZ_v,\qquad H=H_z-\Gamma\sum_v X_v .
 $$
 
 違反を表す射影を $D_e=(1-\sigma_{uv}Z_uZ_v)/2$ と書くと、閉路上では $\prod_{e\in C}(1-2D_e)=\sigma(C)\mathbf 1$ です。負閉路の上では最低1本の違反が必要です。$B_3$ の負閉路30本からは $E_0(H_z)\ge-45J$ が出ます。実際には $E_0(H_z)=-33J$ です。差の $12J$ は、同時に満たせない結合6本分です。
@@ -100,13 +100,13 @@ $$
 組ごとの磁化 $M_i=\sum_{v\in i}Z_v$ と全磁化 $M=\sum_iM_i$ を使うと
 
 $$
- H_z/J=(5r+M^2-2\sum_i M_i^2)/2.
+H_z/J=(5r+M^2-2\sum_i M_i^2)/2.
 $$
 
 各 $M_i$ ごとに上に凸な二次式なので、最小値では全組がそれぞれ整列します。5組を2対3に分ける20通りが基底状態です。$g>0$ で最低準位の分裂を起こすには、多数派の1組を丸ごと反転させます。$j$ 個反転した途中のエネルギー費用は $2Jj(r-j)$、順序は $r!$ 通りです。固定した $r$ で
 
 $$
- E_1-E_0=J\,\frac{r}{2^{r-1}(r-1)!}\,g^r+O(Jg^{r+1}).
+E_1-E_0=J\,\frac{r}{2^{r-1}(r-1)!}\,g^r+O(Jg^{r+1}).
 $$
 
 したがって1、3、5、9人の組では一次、三次、五次、九次になります。ここで数えている歩数はスピン配置の間の距離です。1粒子の三角形とは由来が違います。[縮退摂動論の計算](packing.pdf#page=12)
@@ -129,7 +129,7 @@ $$
 長さ $k$ の正の本数から負の本数を引いたものを $F_k$ とします。行列のべきの跡には頂点を繰り返す歩道が入ります。誘導部分グラフ $S_W$ について包除を取ると
 
 $$
- 2kF_k=\sum_{|W|\le k}(-1)^{k-|W|}\binom{n-|W|}{k-|W|}\operatorname{tr}(S_W^k).
+2kF_k=\sum_{|W|\le k}(-1)^{k-|W|}\binom{n-|W|}{k-|W|}\operatorname{tr}(S_W^k).
 $$
 
 $B_3$ のハミルトン閉路は正21,636,688,896本、負21,952,456,704本です。5組のまま $r$ を増やすと、ハミルトン閉路の符号の平均の絶対値は $O(r^2(3/5)^{5r})$ に抑えられます。一方、長さ $k$ を固定した符号平均の極限は $4(2/5)^k+(-3/5)^k$ です。何を固定した極限かが重要です。これは特定の符号配置での閉路の割合で、負閉路数ベクトルの個数と切替同型類数の比とは別の問題です。

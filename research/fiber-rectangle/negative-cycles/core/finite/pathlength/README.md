@@ -17,12 +17,14 @@
 ## 符号グラフから来る係数
 
 横磁場の最初の分裂係数を固定したグラフで取り出した後、行数 $h$ を固定して $N^{-r}$ の係数を取る。その指定されたモチーフ版を $S_{h,r}$ とする。[移行式](transfer.md)では、深さ $r$、重さ $w$ の方向 $F$ に沿う微分が
+
 $$
- \partial_F(S_{h,r}/c_h)=
- -\frac{2r!}{r+1}(w+r-2)L_F
- [z^{h-w-r}]\frac{\mathcal M((r+1)z)}{\mathcal M(z)^{r+1}},
- \qquad \mathcal M(z)=\frac{\pi z}{\sin(\pi z)} .
+\partial_F(S_{h,r}/c_h)=
+-\frac{2r!}{r+1}(w+r-2)L_F
+[z^{h-w-r}]\frac{\mathcal M((r+1)z)}{\mathcal M(z)^{r+1}},
+\qquad \mathcal M(z)=\frac{\pi z}{\sin(\pi z)} .
 $$
+
 右端の級数は全ての非負偶数次で正である。消えた方向は行数を増やしても同じ次数では戻らない。一度残った方向はその後の全ての偶数行で残る。この違いは [Lie 方向を替える方法](../raising/README.md)と[一つ括弧を加える方法](../onebracket/README.md)で使う。
 
 ## 検算

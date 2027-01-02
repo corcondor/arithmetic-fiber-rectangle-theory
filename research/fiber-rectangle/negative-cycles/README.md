@@ -1,6 +1,8 @@
 # 負閉路数、算術的な長方形と量子力学
 
-2026年12月31日　柴原勇太（Yuta Shibahara）の研究記録。未査読、Lean 未形式化です。各主張に対応する証明、検算用の入力、プログラム、出力をまとめました。[English guide](GUIDE.md) ｜ [発想と帰属](ORIGINS.md) ｜ [再現手順](REPRODUCE.md) ｜ [研究全体の要約 PDF](atlas/output/pdf/summary.pdf) ｜ [先行公開稿](https://doi.org/10.5281/zenodo.25634127)
+2027年1月2日　柴原勇太（Yuta Shibahara）の研究記録。各主張に対応する証明、検算用の入力、プログラム、出力をまとめました。[分野横断統合論文（英文 14 頁・日本語 9 頁）](unified/README.md) ｜ [English guide](GUIDE.md) ｜ [3 論文日本語要約](papers/README_ja.md) ｜ [発想と帰属](ORIGINS.md) ｜ [再現手順](REPRODUCE.md) ｜ [研究全体の要約 PDF](atlas/output/pdf/summary.pdf) ｜ [先行公開稿](https://doi.org/10.5281/zenodo.25634127)
+
+**[統合論文：符号付きグラフの負閉路数・量子トンネル分裂・反復 Ihara 括弧の数論幾何](unified/README.md)**（2027年1月2日）　[英文 amsart・14頁](unified/paper/main.pdf) ｜ [日本語学術版・9頁](unified/paper/main_ja.pdf) ｜ [検算・図版生成コード](unified/scripts/generate_figures.py)。符号付きグラフの $\mathbb{F}_2$-フーリエ解析（Zaslavsky 問 6.1・6.3、$K_{4,8}$、パリティ分離族 $T_\pm$ の Walsh–Hadamard 証明）、横磁場イジング模型のトンネル分裂とモチーフ多重ゼータ値、非自励三次ハミルトン系による区間零点上界と $\mathbb{Z}/p\mathbb{Z}$ ガウス和による類数符号定理の 10 行証明、および $C_m$ の非エルミート・スペクトルと閉歩道オイラー積を 1 編の査読誌水準論文に統合した。
 
 [反復 Lie 括弧の完全相殺が強制する二進語](core/finite/hamming/words/README.md)（2027年1月2日）　[日本語稿・17頁](core/finite/hamming/words/Bit_windows.pdf) ｜ [二進展開と検算表](core/finite/hamming/words/windows.txt) ｜ [再現](core/finite/hamming/words/reproduce.py)。柴原勇太の情報理論的着想から、平方根と一次変分が指定する最初の不一致桁を求めた。元の二枝では任意の連続2026指数（開始指数9以上）の4052臨界点中、少なくとも4051点が非零。正規性と全次数非消滅は未証明。
 
@@ -152,7 +154,7 @@ $S_m=L_m/(4^{m-1}(m-1)!)$ と置くと、$S_{41^a}\bmod41$ の最小の最終周
 
 [日本語解説](core/finite/rational/README.md) ｜ [英文証明 47 頁](core/finite/rational/trajectory.pdf) ｜ [桁の検算](core/finite/rational/limits.txt)
 
-補助ハミルトニアンの形式解が法 $p$ で有理関数になる素数 $p\ge5$ を分類しました。37 と 79 では $1\le k<p$、$a\ge1$ に対して $L_{kp^a}$ の付値が決まります。$\nu_{79}(m(m+1))\le2$ で 79 進の局所根は 5,656 個です。正整数の零点にはこれが上界になります。
+補助ハミルトニアンの形式解が法 $p$ で有理関数になる素数 $p\ge5$ を分類しました。37 と 79 では $1\le k< p$、$a\ge1$ に対して $L_{kp^a}$ の付値が決まります。$\nu_{79}(m(m+1))\le2$ で 79 進の局所根は 5,656 個です。正整数の零点にはこれが上界になります。
 
 ## 41 元のフーリエ測定と虚数乗法
 
@@ -244,7 +246,7 @@ $R(X)=(X-1)(X-3)(X-4)$ の3根を一様な磁石の隣接確率が等しくな�
 
 [2頁の英文要約](core/brief.pdf) ｜ [日本語で計算をたどる](core/README.md) ｜ [全8192状態の検算](core/spectrum.txt) ｜ [磁化を直接計算](core/magnetism.txt)
 
-[最初に詰め込みが失敗する値](core/threshold.pdf)を求めました。完全グラフで切替後の最小負辺数を $\ell$、辺を共有しない負閉路の最大本数を $\nu$ とします。$\nu<\ell$ となる最小の $\ell$ は、偶数 $n\ge86$ では $3n/2-4$、奇数 $n\ge109$ では $2n-6$ です。この値を実現する符号も全て記述できます。$0<\ell=o(n^2)$ なら $\nu/\ell\to1$ です。
+[最初に詰め込みが失敗する値](core/threshold.pdf)を求めました。完全グラフで切替後の最小負辺数を $\ell$、辺を共有しない負閉路の最大本数を $\nu$ とします。$\nu< \ell$ となる最小の $\ell$ は、偶数 $n\ge86$ では $3n/2-4$、奇数 $n\ge109$ では $2n-6$ です。この値を実現する符号も全て記述できます。$0< \ell=o(n^2)$ なら $\nu/\ell\to1$ です。
 
 その形で作った13頂点の2例は、負の長方形120個、$\ell=20$、$\nu=18$ まで一致し、負6閉路で48個ずれます。[横磁場の摂動論](core/centre.pdf)では、最低2準位の平均の差は3次、[準位間のトンネル分裂](core/soliton.pdf)は9次です。結合の一部を半分にすると平均の差は2次になります。分裂の係数を1次元ボース気体の相対位置の積分で表すと、[負閉路数の差との比にゼータ関数の偶数値が現れます](core/soliton.pdf#page=23)。
 
@@ -365,8 +367,8 @@ $q=2^m$ として、アフィン標構の列だけに異なる重複度を持た
 次に、原点を一つ複製した別の代表を取り、同じ側を正辺で埋めます。混合差分が1のアフィン二平面を、原点を含むものは二重に数え、その和を $D$ とします。基準値を引いた差は
 
 $$
- \Delta b_6=-6qD,\quad \Delta\sum_t t^2 h(t)=-3qD,\quad
- \Delta e_6=-63qD .
+\Delta b_6=-6qD,\quad \Delta\sum_t t^2 h(t)=-3qD,\quad
+\Delta e_6=-63qD .
 $$
 
 第3項は横磁場イジング模型の基底エネルギーです。[長方形の別冊](atlas/output/pdf/afrt.pdf)に算術と相殺の議論を、[摂動係数の補論](ising/spin.pdf)に三つの差の関係を収録しました。完全二部グラフから完全グラフへ同じ下界を移す際には、どの代表に正辺を足すかが効きます。

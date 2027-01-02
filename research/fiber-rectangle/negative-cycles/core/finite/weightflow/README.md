@@ -11,7 +11,7 @@
 $m\ge2$、相異なる奇数 $a,b\ge3$ に対し、$L_m^{(a,b)}$ は $\operatorname{ad}_{\sigma_a}^{m-1}\sigma_b$ を従来の二次格子・従来の規格化で評価した整数。$d=a-1,\ T=b-a$ とする。**固定対 $(3,5)$ の全深さ非消滅は未解決**である。
 
 1. [末尾の重み](terminal.md)について、$T\ge12m$ なら $(-1)^{m-1}L_m^{(a,b)}>0$。対数因子が不要になる。小さい $m$ では[先行稿の条件](../rectangleperiods/specialization/linear.md)とも併用できる。
-2. [誤差が起きる位置の評価](localized.md)によって、$m\ge512$ で $d\ge D(m)$ なら $T=k(d+2)$、$k\ge1$、$k(d+1)<m-1$ という場合を除いて符号まで決まる。明示した $D(m)$ は $4m/\log m$ 未満、漸近的には $\log(5+2\sqrt6)m/\log m$ に等しい。従って、各深さで零の可能性が残る順序対は合計 $O(m^2/\log m)$ 個。例外のない [$a>m$ の定理](../rectangleperiods/specialization/all-depths.md)も使用できる。
+2. [誤差が起きる位置の評価](localized.md)によって、$m\ge512$ で $d\ge D(m)$ なら $T=k(d+2)$、$k\ge1$、$k(d+1)< m-1$ という場合を除いて符号まで決まる。明示した $D(m)$ は $4m/\log m$ 未満、漸近的には $\log(5+2\sqrt6)m/\log m$ に等しい。従って、各深さで零の可能性が残る順序対は合計 $O(m^2/\log m)$ 個。例外のない [$a>m$ の定理](../rectangleperiods/specialization/all-depths.md)も使用できる。
 3. [奇素数での判定](odd.md)は $p-1\mid a-1$ の下で第二種スターリング数と繰り上がりを使う。$\rho=((a+1)(m-1)+b-1)/2$ として $m\le p^{1+\nu_p(\rho)}$ を扱う。例えば $(31,5)$ の $m=5,16,500,1831,\ldots$ で $\nu_{11}(L_m^{(31,5)})=\nu_{11}((m-1)!)$。合同式で零が出たときに分かるのは付値の下界である。
 
 [楕円曲線の旧表](../rectangleperiods/elliptic/bridge.md)を引用する場合は [c6a10b2 の改訂](https://github.com/corcondor/arithmetic-fiber-rectangle-theory/commit/c6a10b2533f4e575843639129f10b94582a05744)に従う。$(5,7)$ は $L_3=263808,\ K=63360$、比は $229/165$。$L_3\ge3K\ge1728$ の二つの等号は $(3,5)$ に限る。この特徴付けは先行稿の成果である。
@@ -21,7 +21,7 @@ $m\ge2$、相異なる奇数 $a,b\ge3$ に対し、$L_m^{(a,b)}$ は $\operatorn
 $Z_i=\zeta^{\mathfrak m}(\{a\}^{m-1-i},b,\{a\}^{i})$、$r=m-1$ とする。積と深さ $m$ 未満で割ると
 
 $$
- \Big[\sum_i v_i Z_i\Big]=(-1)^r(\Delta^r v)_0[Z_0].
+\Big[\sum_i v_i Z_i\Big]=(-1)^r(\Delta^r v)_0[Z_0].
 $$
 
 調和積で隣接する位置の比が決まる。重みを全て等しくすると差分が零になる。$v_i=i^r$ に替えると $(-1)^rr!$ 倍が残る。**この位置の和と二次格子の $L_m$ は別々の写像**である。

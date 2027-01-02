@@ -15,10 +15,12 @@ $r=|E|=3h/2$. Edges are individually labeled. At each vertex put
 the fundamental space $\mathbb C^N$ for $N\ge2$. On the tensor product
 let $P_{uv}$ swap two sites, $K_e=P_{uv}-I/N$, and
 $\tau(A)=N^{-h}\operatorname{Tr} A$. The coefficient we compute is
+
 $$
- D_N(G)=[\prod_{e\in E} x_e]\,\tau\exp\left(\sum_e x_e K_e\right).
-                                                               \tag{1}
+D_N(G)=[\prod_{e\in E} x_e]\,\tau\exp\left(\sum_e x_e K_e\right).
+\tag{1}
 $$
+
 The exponential uses a plus sign, equivalently the Hamiltonian is
 $-\sum_e J_eK_e$ for $x_e=\beta J_e$. For $x_e=\beta J_e w_u w_v$ the
 displayed monomial carries the full character $\prod_v w_v$, since
@@ -30,9 +32,11 @@ All statements about $D_N$ keep the separate edge variables.
 Choose a reference order of incident edges at each vertex. Use
 Hermitian generators $T^a$ with $\operatorname{tr}(T^a T^b)=\delta_{ab}/2$.
 Write
+
 $$
- \operatorname{tr}(T^a T^b T^c)=\tfrac14(d^{abc}+i f^{abc}).
+\operatorname{tr}(T^a T^b T^c)=\tfrac14(d^{abc}+i f^{abc}).
 $$
+
 Here $d$ is completely symmetric and $f$ completely alternating. In
 this convention $K=2\sum_a T^a\otimes T^a$ by completeness after
 adding $I/\sqrt{2N}$ to the basis. See [Haber (2019), §§2–3](https://arxiv.org/pdf/1912.13302).
@@ -47,20 +51,24 @@ cycle in either direction. Form $T_N(\mathcal C)$ by putting
 Use one common adjoint index on the two ends of every edge and sum
 over all edge indices from $1$ to $N^2-1$. Reversing any selected
 cycle preserves the contraction, since the length is even. Define
+
 $$
- b_\ell=\frac{2\zeta(\ell)}{\pi^\ell}
-       =\frac{2^\ell|B_\ell|}{\ell!}
-                   \quad(\ell=2,4,6,\ldots),                 \tag{2}
+b_\ell=\frac{2\zeta(\ell)}{\pi^\ell}
+=\frac{2^\ell|B_\ell|}{\ell!}
+\quad(\ell=2,4,6,\ldots),                 \tag{2}
 $$
+
 where $B_\ell$ denotes a Bernoulli number. The first values are
 $1/3,1/45,2/945,1/4725$.
 The second equality is [DLMF 25.6.2](https://dlmf.nist.gov/25.6.E2).
 
 **Theorem.** For every such graph and every $N\ge2$,
+
 $$
- \boxed{2^{h/2}N^h D_N(G)=
-  \sum_{\mathcal C} T_N(\mathcal C)\prod_{C\in\mathcal C} b_{|C|}.}  \tag{3}
+\boxed{2^{h/2}N^h D_N(G)=
+\sum_{\mathcal C} T_N(\mathcal C)\prod_{C\in\mathcal C} b_{|C|}.}  \tag{3}
 $$
+
 All quantities in (3) are rational, including the color contractions.
 The even zeta values record an integration over orders. No assertion
 about irreducible multiple zeta values follows from (3).
@@ -76,10 +84,12 @@ constants in (3).
 
 At three incident edges with times $a,b,c$ in reference order, the
 sign of their time permutation equals
+
 $$
- V(a,b,c)=K(a,b)+K(b,c)+K(c,a),\qquad
- K(a,b)=\operatorname{sgn}(b-a)-2(b-a).                      \tag{4}
+V(a,b,c)=K(a,b)+K(b,c)+K(c,a),\qquad
+K(a,b)=\operatorname{sgn}(b-a)-2(b-a).                      \tag{4}
 $$
+
 The two uses of the letter $K$ in this note are distinguished by
 arguments. The kernel with two time arguments is scalar. To verify (4),
 the linear corrections telescope and the remaining sum is the sign
@@ -116,21 +126,25 @@ multiplicity.
 Expand each $d$ as twice the sum of two oppositely ordered traces of
 three generators and each $f$ as $-2i$ times their difference.
 In the two-index contraction on an edge use
+
 $$
- \sum_a (T^a)_{ij}(T^a)_{kl}
- =\tfrac12(\delta_{il}\delta_{jk}-N^{-1}\delta_{ij}\delta_{kl}).
+\sum_a (T^a)_{ij}(T^a)_{kl}
+=\tfrac12(\delta_{il}\delta_{jk}-N^{-1}\delta_{ij}\delta_{kl}).
 $$
+
 Take the vertex rotations $R$ given by the chosen cyclic orders or
 their reverses. Let $B$ be the set of edges using the second term.
 Let $\tau_B$ swap the half-edges on edges outside $B$ and fix both
 half-edges on each edge of $B$. Each cycle of $R\tau_B$ represents
 one freely summed fundamental index. For $U$ the set of vertices
 carrying $f$, the contraction equals
+
 $$
- 2^{h-r}(-1)^{|U|/2}
- \sum_R (-1)^{\#\{\text{reversed vertices in }U\}}
- \sum_B(-1)^{|B|}N^{\#\operatorname{cyc}(R\tau_B)-|B|}.       \tag{5}
+2^{h-r}(-1)^{|U|/2}
+\sum_R (-1)^{\#\{\text{reversed vertices in }U\}}
+\sum_B(-1)^{|B|}N^{\#\operatorname{cyc}(R\tau_B)-|B|}.       \tag{5}
 $$
+
 Terms with an edge of $B$ incident to $U$ sum to zero upon reversal
 at that vertex, because inserting the identity makes the two
 cyclic traces equal. Equation (5) shows rationality and integrality
@@ -147,20 +161,24 @@ spanning families of even cycles contribute. Each is the complement
 of a perfect matching $M$. Put $s(M)=\pm1$ equal to the product of
 the signs of the local permutations changing the reference orders
 to incoming, outgoing, matching. Let
+
 $$
- A=\sum_{\kappa}\prod_{v\in V}
-   \varepsilon_{\kappa(e_{v1})\kappa(e_{v2})\kappa(e_{v3})}
+A=\sum_{\kappa}\prod_{v\in V}
+\varepsilon_{\kappa(e_{v1})\kappa(e_{v2})\kappa(e_{v3})}
 $$
+
 sum over proper edge colorings by three labeled colors. This is the
 signed trivalent color contraction in the Penrose formalism. See
 [Kauffman, *Spin Networks and the Bracket Polynomial*, §3](https://homepages.math.uic.edu/~kauffman/spinnet.pdf).
 Every coloring with color 3 on $M$ has sign
 $(-1)^{h/2}s(M)$, since colors 1 and 2 alternate around each cycle.
 Writing $c(M)$ for the number of cycles in the complement gives
+
 $$
- A=(-1)^{h/2}\sum_M s(M)2^{c(M)},\qquad
- 2^rD_2(G)=A\sum_M s(M)\prod_{C\subseteq G-M} b_{|C|}.       \tag{6}
+A=(-1)^{h/2}\sum_M s(M)2^{c(M)},\qquad
+2^rD_2(G)=A\sum_M s(M)\prod_{C\subseteq G-M} b_{|C|}.       \tag{6}
 $$
+
 Here and below these sums are restricted to complements made up
 entirely of even cycles, and products are over cycle components.
 
@@ -177,10 +195,12 @@ This applies also to a digon and to nested components.
 
 Let $P(G)$ be the number of labeled proper 3-edge-colorings.
 For a planar cubic graph we obtain
+
 $$
- \boxed{(-1)^{h/2}2^r D_2(G)=P(G)
-             \sum_M \prod_{C\subseteq G-M} b_{|C|}.}        \tag{7}
+\boxed{(-1)^{h/2}2^r D_2(G)=P(G)
+\sum_M \prod_{C\subseteq G-M} b_{|C|}.}        \tag{7}
 $$
+
 In particular $D_2(G)\ne0$ if and only if $P(G)>0$ in this class.
 For $K_{3,3}$, $P=12$ but $A=0$. Interchanging two vertices on one
 side changes the sign at the three opposite vertices, so the signed
@@ -194,11 +214,13 @@ $D$ denotes the local Hilbert space dimension, not a p-adic valuation.
 Assume $p=h+1$ is prime, $p\nmid N$. Let $A_N$ be the all-$f$ color
 contraction with reference orders. For a Hamiltonian cycle $H$
 write $s(H)$ for the same local sign as in §4. Then
+
 $$
- p\,2^{h/2}N^h D_N(G)\equiv
-   (-1)^{h/2+1} A_N\sum_H s(H)\pmod p.                     \tag{8}
+p\,2^{h/2}N^h D_N(G)\equiv
+(-1)^{h/2+1} A_N\sum_H s(H)\pmod p.                     \tag{8}
 $$
-For even $\ell<h$, $b_\ell$ is integral at $p$, and
+
+For even $\ell< h$, $b_\ell$ is integral at $p$, and
 $p b_h\equiv(-1)^{h/2+1}\pmod p$. Indeed the recurrence
 $\sum_{j=0}^{n}\binom{n+1}{j}B_j=0$ for $n\ge1$ gives
 $pB_{p-1}\equiv-1$ and integrality at all smaller indices by
@@ -207,9 +229,11 @@ Thus the only pole of (3) can come from a single spanning cycle.
 Formula (5) makes this argument valid for the color factors too.
 
 In particular for a **planar** graph at $N=2$,
+
 $$
-        p\,2^r D_2(G)\equiv-P(G)\,\#\mathrm{Ham}(G)\pmod p.  \tag{9}
+p\,2^r D_2(G)\equiv-P(G)\,\#\mathrm{Ham}(G)\pmod p.  \tag{9}
 $$
+
 Cycles here are unoriented, unrooted and distinguished by their edge
 sets. For $K_4$, $p=5$, $P=6$, the left side is 2, so the count is
 3 modulo 5. There are at most three by the three complementary

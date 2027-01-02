@@ -8,7 +8,7 @@
 
 [微分方程式から素数 41 へ](../fifteenth/README.md) では三次の括弧と類群の交代和を法 41 のノルムで結んだ。惰性素数で二つのフロベニウス差の一次独立性を証明し、元の二差の同時消滅を 20 万まで排除した。11 進根を 768 桁まで求めた。全素数での排除、根の非整数性、全次数非消滅は未証明。[図解 11 頁](../fifteenth/notes.pdf)
 
-**今回の結論**　指定された二差の同時消滅は、元の整数が $p^2$ で割れることと同値である。$32000<p\le100000$ では、対象の 3014 素数すべてで第一の差が非零だった。10 万を超す全対象素数での排除、11 進根の非整数性、元の反復括弧単独での全次数非消滅は未証明である。
+**今回の結論**　指定された二差の同時消滅は、元の整数が $p^2$ で割れることと同値である。$32000< p\le100000$ では、対象の 3014 素数すべてで第一の差が非零だった。10 万を超す全対象素数での排除、11 進根の非整数性、元の反復括弧単独での全次数非消滅は未証明である。
 
 **続稿**　[二つの CM 点と理想気体](../cm_modes/README.md)では本稿の 41 進評価と六角格子の 31 進評価を併せて示し、正の振動子数を持つ別の単元分母を構成した。三次変形のノルムと交代和は[第 XV 稿](../fifteenth/README.md)を参照。
 
@@ -20,33 +20,33 @@ $D=x\partial_x$、$f(r)=2r^2(r+1)$、$\phi_r(z)=(f(r-z)-f(r))/z$ と置き、局
 
 $$
 \begin{aligned}
- W&=x+W^2W'-2xW(WW')',\qquad W(0)=0,\\
- U&=\frac{W^3}{x^2}\{1+\phi_r(D+f(r)U)U\},\\
- \delta_j(p,r)&=[x^{jp}]U-[x^j]U\pmod p .
+W&=x+W^2W'-2xW(WW')',\qquad W(0)=0,\\
+U&=\frac{W^3}{x^2}\{1+\phi_r(D+f(r)U)U\},\\
+\delta_j(p,r)&=[x^{jp}]U-[x^j]U\pmod p .
 \end{aligned}
 $$
 
 **定理**　$p\ge5$、$1\le r\le p-2$、$p\nmid L_r$ とする。$\Psi_r$ は [前稿の階数 3 の接続の $p$ 曲率](../thirteenth/curvature.md)。恒等的な零の位数は無限大とする。
 
 $$
- \boxed{\delta_1(p,r)=\delta_2(p,r)=0
- \iff \operatorname{ord}_s\det\Psi_r\ge7p
- \iff p^2\mid L_{2p+r}.}
+\boxed{\delta_1(p,r)=\delta_2(p,r)=0
+\iff \operatorname{ord}_s\det\Psi_r\ge7p
+\iff p^2\mid L_{2p+r}.}
 $$
 
 特に $r=1$ では
 
 $$
- L_{2p+1}\equiv256\delta_1^2\pmod p,\qquad
- \delta_1=0\ \Longrightarrow\
- L_{2p+1}/p\equiv64\delta_2\pmod p.
+L_{2p+1}\equiv256\delta_1^2\pmod p,\qquad
+\delta_1=0\ \Longrightarrow\
+L_{2p+1}/p\equiv64\delta_2\pmod p.
 $$
 
 分母を Artin–Hasse 指数で分離すると、第一の桁には二重に選ばれた $R_1$ が残り、第一の差が零のときは第二の桁に $R_2$ が一度だけ現れる。さらに、最初の非零差が第 $j\le(p-1)/2$ 項なら $j\mid a$ の任意の正整数に対して
 
 $$
- \nu_p(L_{r+ap})
- =\nu_p((r+ap-1)!)-a/j-\nu_p((a/j)!).
+\nu_p(L_{r+ap})
+=\nu_p((r+ap-1)!)-a/j-\nu_p((a/j)!).
 $$
 
 $a$ には上限がない。四差についても $p>32000,\ 1\le r\le24,\ p\nmid L_r$ の下で同時消滅と $p^{10}\mid L_{r+12p}$ が同値になる。[一般の証明](sampling.md) ｜ [小素数での直接展開と独立検算](sampling.txt)
@@ -54,15 +54,15 @@ $a$ には上限がない。四差についても $p>32000,\ 1\le r\le24,\ p\nmi
 ## 2　指標を入れたモジュラー形式
 
 $$
- \chi(n)=\left(\frac n{167}\right)\left(\frac n{193}\right),\qquad
- V=E_4^2/E_6,\qquad J_m=(H_m-H_m^\chi+V+V^\chi)/2 .
+\chi(n)=\left(\frac n{167}\right)\left(\frac n{193}\right),\qquad
+V=E_4^2/E_6,\qquad J_m=(H_m-H_m^\chi+V+V^\chi)/2 .
 $$
 
 $H_m$ は [元の格子のトレースから構成した重さ 2 の有理型形式](../thirteenth/trace.md)。上付きの $\chi$ は各 $q^n$ の係数に $\chi(n)$ を掛ける捻りである。$J_m$ はレベル $32231^2$ で扱える。上の定理の仮定と $p>32000$ の下で
 
 $$
- \boxed{[q^{p^5}]J_{2p+r}\equiv0\bmod p^2
- \iff \chi(p)=-1\ \text{かつ}\ \delta_1(p,r)=\delta_2(p,r)=0.}
+\boxed{[q^{p^5}]J_{2p+r}\equiv0\bmod p^2
+\iff \chi(p)=-1\ \text{かつ}\ \delta_1(p,r)=\delta_2(p,r)=0.}
 $$
 
 指数 5 を使うのは $\chi(p^5)=\chi(p)$ となるため。偶数の 4 では符号を失う。$H_m-L_m V$ は $j$ の多項式の対数微分作用素 $\Theta=q\,d/dq$ による微分で、この添字なら分母で失う精度は高々 2 桁となる。$V$ の側の係数は単元である。従ってこの式が成り立つ。形式は $p$ とともに変わるため、固定した正則固有形式の係数の議論をそのまま適用できない。[詳細](sampling.md) ｜ [重さ 1 の形式と二つの Hecke 係数による別の判定](fields41.md)
@@ -72,8 +72,8 @@ $$
 **正方格子**　$V=\sum v_nq^n$ とすると $v_1=j(i)-744=984=24\cdot41$。ガウス整数で $41=(5+4i)(5-4i)$。導手 $41^b$ の各格子類における $j-744$ の和を $\tau_b$ とすると
 
 $$
- v_{41^a}=(a+1)984+2\sum_{b=1}^a(a-b+1)\tau_b,
- \qquad \nu_{41}(v_{41^a})=1\quad(a\ge0).
+v_{41^a}=(a+1)984+2\sum_{b=1}^a(a-b+1)\tau_b,
+\qquad \nu_{41}(v_{41^a})=1\quad(a\ge0).
 $$
 
 また $(3503I-6T_2)V/24$ はすべての素数べきの添字で対応する素数の単元を与える。正規化から 41 の例外を取り除けた。[証明と文献](fourier41.md) ｜ [指数 $41^3$ までの検算](fourier41full.txt)
@@ -81,8 +81,8 @@ $$
 **指標の体**　平方剰余の相互法則から $\chi(p)=(-32231/p)$。負符号は $K=\mathbb Q(\sqrt{-32231})$ での惰性に一致する。$\omega=(1+\sqrt{-32231})/2$、$\mathfrak p=(41,\omega-18)$ と置くと
 
 $$
- \boxed{\operatorname{Cl}(K)=\langle[\mathfrak p]\rangle
- \simeq\mathbb Z/242\mathbb Z,\qquad 242=2\cdot11^2.}
+\boxed{\operatorname{Cl}(K)=\langle[\mathfrak p]\rangle
+\simeq\mathbb Z/242\mathbb Z,\qquad 242=2\cdot11^2.}
 $$
 
 被約形式 242 個の全列挙に加え、$\mathfrak p^{22},\mathfrak p^{121}$ が非主、$\mathfrak p^{242}$ が主となることを確認した。11 は惰性、41 は分解する。この類を原始 121 乗根 $\zeta$ に送る類群指標で重さ 1 の CM 固有形式を作ると、$a_{11}=0$、$a_{41}=\zeta+\zeta^{-1}$、$\nu_{11}(a_{41}-2)=1/55$ である。[証明と文献](fields41.md) ｜ [計算記録](fields41.txt)
@@ -96,8 +96,8 @@ $L_m=0$ なら $m$ は法 41 で $-1,0,22,38$ のいずれか。従って $m-1$ 
 さらに法 41 の後二者で補間関数の一次式を計算すると、**11 進根が非負整数なら**
 
 $$
- \alpha\equiv16,29\pmod{41}\quad\text{または}\quad
- \alpha\equiv427,1613\pmod{1681}
+\alpha\equiv16,29\pmod{41}\quad\text{または}\quad
+\alpha\equiv427,1613\pmod{1681}
 $$
 
 が必要。法 1681 の候補は 84 個になる。一般の 11 進整数を法 41 に還元する操作は定義されない。ここでは通常の非負整数という仮定を先に置いている。[証明](branch41.md) ｜ [全剰余からの再計算](branch41.py) ｜ [検算記録](branch41.txt)
@@ -113,8 +113,8 @@ $L_m=0$ なら、$r=1,2,3$ それぞれについて $m-r$ に奇数乗で現れ�
 **無限範囲での上界**　19 の正の全付値層で 12 項以内の非零差を証明した。11、13、17 と合わせて
 
 $$
- Z(X)=\#\{1\le m\le X:L_m=0\}
- =O\big(X^{3/7}(\log(2X))^{4/7}\big)
+Z(X)=\#\{1\le m\le X:L_m=0\}
+=O\big(X^{3/7}(\log(2X))^{4/7}\big)
 $$
 
 を得た。以前の指数は $1/2$。この評価は孤立した零点を許す。[補間と階数の証明](nineteen.md) ｜ [検証器](nineteen.cpp) ｜ [各 360 通りの検算](nineteen.txt)
@@ -124,8 +124,8 @@ $$
 | 範囲 | 素数 | $r=1,2,3$ の組数 | 第一の差が零 | 二差が零 |
 |---|---:|---:|---:|---:|
 | $5\le p\le32000$ 全体 | 3430 | 10290 | 7 | 2 |
-| $32000<p\le100000$ 負符号 | 3014 | 9042 | 0 | 0 |
-| $32000<p\le100000$ 正符号 | 3146 | 9438 | 0 | 0 |
+| $32000< p\le100000$ 負符号 | 3014 | 9042 | 0 | 0 |
+| $32000< p\le100000$ 正符号 | 3146 | 9438 | 0 | 0 |
 
 [全 28770 組](residues.txt) ｜ [集計と独立な剰余](verify.txt) ｜ [計算方法](scan.md) ｜ [検算コード](verify.py)
 

@@ -70,26 +70,29 @@ injection into tours need not be onto.
 Represent a signing by the parities $\eta_v$ of the negative
 edges around primal faces (vertices of $T$). They are uniform
 subject to zero sum, since the boundaries of all but one face
-form a binary cycle basis. A tour sign is $(-1)^{\sum_{v\in A}
-\eta_v}$ on either side $A$. Take the following $3k+1$ independent
+form a binary cycle basis. A tour sign is $(-1)^{\sum_{v\in A} \eta_v}$ on either side $A$. Take the following $3k+1$ independent
 fair bits, with indices on the $k$-cycle.
+
 $$
- p_i=\eta_{x_i},\quad \delta_i=p_i+\eta_{y_i},\quad
- v_i=\eta_{z_i}+p_i+p_{i-1},\quad B=\eta_b .
+p_i=\eta_{x_i},\quad \delta_i=p_i+\eta_{y_i},\quad
+v_i=\eta_{z_i}+p_i+p_{i-1},\quad B=\eta_b .
 $$
+
 All bit formulas are modulo two. In particular
 $\eta_d=B+\sum(v_i+\delta_i)$. For the signed sum $S$
 of the $H$ tours let $S=S_1+S_2$ in the order of §1. Put
 $s_i=(-1)^{p_i}$. Then
+
 $$
 \begin{aligned}
- S_1&=(-1)^{B+\sum\delta_i}
- \sum_{u\in\mathbb F_2^k}(-1)^{\sum_i(v_i u_i+\delta_i u_i u_{i+1})},\\
- S_2&=(-1)^{\sum(v_i+\delta_i)}
-       \sum_j(-1)^{\delta_j}
-       \prod_{i\ne j}s_i(1+(-1)^{\delta_i}).                 \tag{1}
+S_1&=(-1)^{B+\sum\delta_i}
+\sum_{u\in\mathbb F_2^k}(-1)^{\sum_i(v_i u_i+\delta_i u_i u_{i+1})},\\
+S_2&=(-1)^{\sum(v_i+\delta_i)}
+\sum_j(-1)^{\delta_j}
+\prod_{i\ne j}s_i(1+(-1)^{\delta_i}).                 \tag{1}
 \end{aligned}
 $$
+
 The first equality is obtained by collecting the terms in
 $u_i$ from the two adjacent sectors. The second chooses the unique
 sector $j$ joining the poles. In particular one must retain
@@ -130,18 +133,22 @@ have a bound of one third.
 
 Put $a_\pm=(1\pm\sqrt{33})/4$. Define $E_k=0$ for odd $k$,
 and for even $k$ put
+
 $$
- E_k=2^{-3k}\left((2^k-1)\binom{k}{k/2}+\binom{k}{k/2-1}\right).
+E_k=2^{-3k}\left((2^k-1)\binom{k}{k/2}+\binom{k}{k/2-1}\right).
 $$
+
 Then
+
 $$
 \begin{aligned}
- \Pr(S\ne0)
- &=\frac{a_+^k+a_-^k-1-(-1)^k+2^{-\gcd(k,2)}}{2^k}\\
- &\qquad+\frac{1+k-(1+6k)2^{-k}}{2^k}-E_k\\
- &\sim \left(\frac{1+\sqrt{33}}{8}\right)^k .               \tag{2}
+\Pr(S\ne0)
+&=\frac{a_+^k+a_-^k-1-(-1)^k+2^{-\gcd(k,2)}}{2^k}\\
+&\qquad+\frac{1+k-(1+6k)2^{-k}}{2^k}-E_k\\
+&\sim \left(\frac{1+\sqrt{33}}{8}\right)^k .               \tag{2}
 \end{aligned}
 $$
+
 For the first line average $2^{r-k}$ over the defect strings.
 For the complete cycle, the radical is 2-periodic and has
 dimension $\gcd(k,2)$. Otherwise it is one-dimensional on
@@ -152,10 +159,12 @@ them. The clockwise gaps are a composition into $l$ positive
 parts, with factor $1/2$ for each odd part. Divide the $k$
 starting positions by the $l$ choices of mark. Thus their total
 weight is
+
 $$
- -k[z^k]\log\left(1-\frac{z/2+z^2}{1-z^2}\right)
-       =a_+^k+a_-^k-1-(-1)^k.
+-k[z^k]\log\left(1-\frac{z/2+z^2}{1-z^2}\right)
+=a_+^k+a_-^k-1-(-1)^k.
 $$
+
 At exactly one defect replace $2^{2-k}$ by $1-2^{1-k}$.
 At zero defects replace $2^{-k}$ by $1$, then subtract the
 null outcomes from §3. These consist of $v\ne0$ and $j=k/2$,

@@ -11,9 +11,9 @@ $\mathcal L_m$ を $Z_1,\ldots,Z_m$ を各1回使う自由リー代数の多重�
 **定理。** $m\ge2$、$n=m-1$、$K=m^3$ とし、$b_i=2Ki\ (1\le i\le n)$ とする。十分大きな偶数 $d$ を一つ固定してよい。このとき
 
 $$
- \mathcal L_m\longrightarrow\mathbb Q^{n!},\qquad
- F\longmapsto
- \Big(L_{F(X_{b_{\rho(1)}},\ldots,X_{b_{\rho(n)}},X_d)}\Big)_{\rho\in S_n}
+\mathcal L_m\longrightarrow\mathbb Q^{n!},\qquad
+F\longmapsto
+\Big(L_{F(X_{b_{\rho(1)}},\ldots,X_{b_{\rho(n)}},X_d)}\Big)_{\rho\in S_n}
 $$
 
 は同型である。代入後の括弧は Ihara 括弧とする。全ての成分が同じ深さ $m$、同じ重み $m+d+Kn(n+1)$ に属する。従って **全ての深さ1の代入に対し評価を恒等的に消す多重線形式は、反対称性と Jacobi 恒等式から従うものに限る**。
@@ -25,8 +25,8 @@ $$
 次の $n!$ 個が基底になる。
 
 $$
- R_\pi=\operatorname{ad}_{Z_{\pi(1)}}\cdots
-           \operatorname{ad}_{Z_{\pi(n)}}Z_m,\qquad \pi\in S_n .
+R_\pi=\operatorname{ad}_{Z_{\pi(1)}}\cdots
+\operatorname{ad}_{Z_{\pi(n)}}Z_m,\qquad \pi\in S_n .
 $$
 
 実際、$Z_m$ を含む部分を右側に置き、$\operatorname{ad}_{[U,V]}=[\operatorname{ad}_U,\operatorname{ad}_V]$ を繰り返せば張ることが分かる。自由結合代数内で各交換子を展開すると、末尾が $Z_m$ の語は $Z_{\pi(1)}\cdots Z_{\pi(n)}Z_m$ だけで係数は1である。よって独立である。
@@ -34,7 +34,7 @@ $$
 第 $\rho$ 行・第 $\pi$ 列をこの基底の評価とする行列を $M(d)$ とする。各成分は前稿の定理1により $\sum_{i=1}^m i^d P_i(d)$ で書ける。底1の多項式の $d^n$ 係数を並べた行列は
 
 $$
- C_{\rho,\pi}=2^n\prod_{j=1}^n\left[(m-j+1)^{2K\rho(\pi(j))}-1\right].
+C_{\rho,\pi}=2^n\prod_{j=1}^n\left[(m-j+1)^{2K\rho(\pi(j))}-1\right].
 $$
 
 ### 最高次係数行列は可逆
@@ -42,14 +42,14 @@ $$
 正数 $Q=\prod_{r=2}^m r^{2K(r-1)}$ で規格化する。各行で $r=m-j+1$ に $\rho(\pi(j))=r-1$ を対応させる列は一意で、行ごとに異なる。これを対角に並べる。$C/(2^n Q)$ の対角成分は
 
 $$
- \prod_{r=2}^m(1-r^{-2K(r-1)})\ge
- \prod_{r=2}^m(1-r^{-2})=\frac{m+1}{2m}>\frac12 .
+\prod_{r=2}^m(1-r^{-2K(r-1)})\ge
+\prod_{r=2}^m(1-r^{-2})=\frac{m+1}{2m}>\frac12 .
 $$
 
 他の列では、$r$ を小さい順に並べたときに対応する指数に少なくとも一つ逆転がある。隣り合う逆転の指数を交換すれば、$-1$ を除いた積は少なくとも $(m/(m-1))^{2K}$ 倍になる。逆転を全て除くと積は $Q$ になるから、規格化した各非対角成分は $((m-1)/m)^{2K}$ 以下である。それらの行和は
 
 $$
- (n!-1)(1-1/m)^{2K}\le m^m e^{-2m^2}<1/2 .
+(n!-1)(1-1/m)^{2K}\le m^m e^{-2m^2}<1/2 .
 $$
 
 最後は $\log m\le m$ による。従って狭義対角優位であり、最大絶対値の座標に注目すれば核は零である。

@@ -13,28 +13,36 @@
 ## 1　任意の添字で成り立つノルム
 
 $t$ を固定して係数だけを共役に移す。元の非線形項を一括して変形し、
+
 $$
- \begin{aligned}
- W_t&=x+t\{W_t^2 W_t'-2xW_t(W_t W_t')'\},\quad W_t(0)=0,\\
- D&=x\partial_x,\quad P_t=D+2\partial_x(W_t^3\partial_x D),\\
- L_m(t)&=4^{m-1}[x^m]\prod_{j=1}^{m-1}(P_t-j)(W_t\partial_x)^3 W_t
- \end{aligned}
+\begin{aligned}
+W_t&=x+t\{W_t^2 W_t'-2xW_t(W_t W_t')'\},\quad W_t(0)=0,\\
+D&=x\partial_x,\quad P_t=D+2\partial_x(W_t^3\partial_x D),\\
+L_m(t)&=4^{m-1}[x^m]\prod_{j=1}^{m-1}(P_t-j)(W_t\partial_x)^3 W_t
+\end{aligned}
 $$
-と定める。$W=W_1$ から $a_i=[x^i](x/W)^3$、$F_i=[x^i]x((W')^2/W+2W'')$ を求め、$a_i=0$ （$i<0$） と置く。$1\le i,j<m$ に対して
+
+と定める。$W=W_1$ から $a_i=[x^i](x/W)^3$、$F_i=[x^i]x((W')^2/W+2W'')$ を求め、$a_i=0$ （$i<0$） と置く。$1\le i,j< m$ に対して
+
 $$
- (C_m)_{ij}=\frac{m-j}{2(j+1)j^2}
- \big(a_{i+1-j}-\mathbf 1_{j=1}F_i\big).
+(C_m)_{ij}=\frac{m-j}{2(j+1)j^2}
+\big(a_{i+1-j}-\mathbf 1_{j=1}F_i\big).
 $$
+
 任意の $m\ge2$ で次が成立する。
+
 $$
- \boxed{\frac{L_m(t)}{L_m(0)}
- =\det(I-tC_m)=N_{\mathbb Q[C_m]/\mathbb Q}(1-tC_m)}.
+\boxed{\frac{L_m(t)}{L_m(0)}
+=\det(I-tC_m)=N_{\mathbb Q[C_m]/\mathbb Q}(1-tC_m)}.
 $$
+
 $L_m(0)=8^{m-1}((m-1)!)^2(m+1)!/2$。$C_m$ は上ヘッセンベルク行列で、生成する代数の次元は $m-1$。体であることを仮定しない。三次では
+
 $$
- C_3=\begin{pmatrix}5&1/24\\-195/2&1/8\end{pmatrix},\qquad
- 192\operatorname{tr}(C_3)=984=[q](E_4^2/E_6)
+C_3=\begin{pmatrix}5&1/24\\-195/2&1/8\end{pmatrix},\qquad
+192\operatorname{tr}(C_3)=984=[q](E_4^2/E_6)
 $$
+
 となり、二つの固有値 $(41\pm\sqrt{481})/16$ が前稿の二次体を再現する。一般のトレースについて得た公式は $-n[t^n]\log(L_m(t)/L_m(0))=\operatorname{tr}(C_m^n)$ である。全てのトレースを同じモジュラー形式のフーリエ係数と同定する主張はしていない。
 
 [全次数の行列式と証明](norms.md) ｜ [元の三角作用素による再計算](norms.py) ｜ [結果](norms.txt)
@@ -42,14 +50,17 @@ $$
 ## 2　法 41 で類群の交代和を使う全ての例
 
 $L_m(t)$ 自体を還元する。[前稿の交代和](../fifteenth/orbit41.md)を $\Omega$ とすれば、$\Omega^2=3$、$\Omega^{41}=-\Omega$。$m=r+41q$、$1\le r\le41$ と書くと、41 個の連続する作用素の積が $P_t^{41}-P_t$ であることから
+
 $$
- \overline L_{r+41q}(t)=\overline L_r(t)M_r(t)^q.
+\overline L_{r+41q}(t)=\overline L_r(t)M_r(t)^q.
 $$
+
 非零多項式で二次拡大からのノルムになる必要十分条件は **$m\equiv1,3,9,27,39\bmod82$**。しかも次の具体式が全ての $n\ge0$ に使える。
+
 $$
- \boxed{\overline L_{r+82n}(t)=
- N_{\mathbb F_{41^2}/\mathbb F_{41}}
- \big((A_r(t)+\Omega B_r(t))M_r(t)^n\big)}.
+\boxed{\overline L_{r+82n}(t)=
+N_{\mathbb F_{41^2}/\mathbb F_{41}}
+\big((A_r(t)+\Omega B_r(t))M_r(t)^n\big)}.
 $$
 
 | $r$ | $\overline L_r(1)$ | $M_r(1)^2$ | $L_{r+82n}(1)\bmod41$ |
@@ -79,11 +90,13 @@ $L_m(t)\equiv a(t)^2-3b(t)^2\bmod41^k$ かつ法 41 の還元が非零、とい�
 任意の $k\ge1$ でも偶数 $q\ge4(k-1)$ は全て通る。一方で正の偶数 $q$ を固定すれば $s=1+\nu_{41}(q/2)$ として遅くとも $k=1+2sq$ で通らなくなる。従って各精度での自然密度は $5/82$ なのに、全精度の共通部分は 5 個となる。
 
 **41 進体上の分類**　非零定数倍を許し、有理関数も認める。$d>1$ 次の不分岐拡大からのノルムになるのは次で尽きる。法 41 で零多項式になる行もここでは除外していない。
+
 $$
- m=1,\qquad
- (d=2,\ m\in\{3,9,27,39\}),\qquad
- (d=3,\ m\in\{4,19\}).
+m=1,\qquad
+(d=2,\ m\in\{3,9,27,39\}),\qquad
+(d=3,\ m\in\{4,19\}).
 $$
+
 証明の要点は $t=41^sX$ と置き、係数に共通な 41 のべきを除いてから還元すること。$41a-1,41a$ 列に現れる $2\times2$ 小行列の行列式 $33$ によって、隠れていた一次因子の重複度を読める。
 
 [有限精度の構成と障害](lift.md) ｜ [3 桁の検算](lift16.txt) ｜ [41 進体上の全行の証明](scales.md) ｜ [198 件の照合](scales.txt)
@@ -91,12 +104,14 @@ $$
 ## 4　二次体を固定する場合の限界
 
 有理数上で $L_m(t)$ が二次体 $E$ からのノルムの定数倍なら、$5\le p\le m,\ p\ne11$ の素数は全て $E$ で分解しなければならない。これを示すには、拡大の次数を固定したまま変数の拡大率 $p^s$ を変える。対象の 24 素数の検査と $m\le103$ の既約因子の証明を合わせて
+
 $$
- |\operatorname{disc}E|<285369159,\quad m\ge2
- \quad\Longrightarrow\quad
- \big(L_m\in\mathbb Q^\times N_{E/\mathbb Q}(E(t)^\times)\big)
- \iff \big(m=3,\ E=\mathbb Q(\sqrt{481})\big)
+|\operatorname{disc}E|<285369159,\quad m\ge2
+\quad\Longrightarrow\quad
+\big(L_m\in\mathbb Q^\times N_{E/\mathbb Q}(E(t)^\times)\big)
+\iff \big(m=3,\ E=\mathbb Q(\sqrt{481})\big)
 $$
+
 を得た。上式の $L_m$ は多項式 $L_m(t)$。境界の $-285369159$ は 24 個の分解条件を初めて全て通る基本判別式で、ノルムの実例を与えるとは限らない。
 
 特に $\mathbb Q(\sqrt{481})$ と $\mathbb Q(\sqrt{193})$ の両方で $m\ge4$ は全て不可能。判別式に制限を付けない場合でも、各固定二次体で可能な $m$ は有限個である。任意の二次体を $m$ ごとに選び直す場合の完全分類は残る。
@@ -108,12 +123,14 @@ $$
 全次数の行列式から $L_m(1)=0\iff 1\in\operatorname{Spec}(C_m)$ を得る。$C_m$ は評価を計算する行列であり、スピンのハミルトニアンと同一視しない。
 
 **41 進の局所根**　$41\nmid m(m+1)$ なら $L_m(1)=0$ の候補は $m=63+82T,79+82T$ に限られる。$t=1+41V$ へ動かすと、零点の分枝はそれぞれ
+
 $$
- \begin{aligned}
- T&\equiv32+3V+41(3+36V^2),\\
- T&\equiv22+3V+41(39+5V+13V^2)\pmod{1681}.
- \end{aligned}
+\begin{aligned}
+T&\equiv32+3V+41(3+36V^2),\\
+T&\equiv22+3V+41(39+5V+13V^2)\pmod{1681}.
+\end{aligned}
 $$
+
 両方とも第 1 桁の傾きは $3=\Omega^2$ で、第 2 桁から異なる。傾きの一致を CM から導いたとは主張しない。$V=0$ では $T\equiv155,1621\bmod1681$ がそれぞれ必要。ほかの近接根の付値と個数は $q$ の 41 進各桁から全次数で求まる。
 
 **11 進の上界**　添字の大きさに上限を課さず、$\nu_{11}(m(m+1))\le2$ の範囲で元の整数評価の零点は高々 147 個である。
@@ -130,7 +147,7 @@ $$
 
 [全単元での零点の上界](eleven.md) ｜ [11 の倍数とその直前の添字](structural.md) ｜ [41 進の根の分布と証明](slopes41.md) ｜ [桁ごとの検証](digits41.txt) ｜ [境界での直接計算](boundary41.txt)
 
-続編の[最少 48 辺の有向グラフ](../../spectrum/README.md)では、全ての $m\ge2$ について $L_m(1/m)<0<L_m(0)$ を証明し、判別式によらず全ての虚二次体からのノルム表示を除外した。二つの大きな正の固有値が 1 と異なることも分かる。残る固有値の判定は未解決。[英文証明](../../spectrum/spectrum.pdf)
+続編の[最少 48 辺の有向グラフ](../../spectrum/README.md)では、全ての $m\ge2$ について $L_m(1/m)<0< L_m(0)$ を証明し、判別式によらず全ての虚二次体からのノルム表示を除外した。二つの大きな正の固有値が 1 と異なることも分かる。残る固有値の判定は未解決。[英文証明](../../spectrum/spectrum.pdf)
 
 ## 6　再現方法
 

@@ -11,8 +11,8 @@ Write $h=2a$, $M=2^{h-1}$ and $N\ge M$. Use one copy of every column of a prescr
 Fix one charge list $q$. For a uniform permutation $\pi$ of distinct labels set $I_t=\{\pi(1),\ldots,\pi(t)\}$, $S_t=\sum_{i\in I_t}q_i$, $d_t=t(N-t)$. Define
 
 $$
- F_q(z)=\mathbb E_\pi\prod_{t=1}^{N-1}(1-zS_t/d_t)^{-1}
-       =1+\sum_{k\ge1}c_{2k}(q)z^{2k}.
+F_q(z)=\mathbb E_\pi\prod_{t=1}^{N-1}(1-zS_t/d_t)^{-1}
+=1+\sum_{k\ge1}c_{2k}(q)z^{2k}.
 $$
 
 Reversing $\pi$ replaces $S_t$ by $-S_{N-t}$, so only even degrees occur. In particular $F_q(1)=F_q(-1)$. The variable $z$ controls the charges in the path denominators and is distinct from the transverse field. For $A_N=N/(2^{N-1}(N-1)!)$, the leading coefficient is $A_N F_q(1)$ for the odd-block family and $2 A_N F_q(1)$ for the even-block family. Thus the percentage in the table is $100(F_+(1)/F_-(1)-1)$ in both families.
@@ -22,24 +22,24 @@ Reversing $\pi$ replaces $S_t$ by $-S_{N-t}$, so only even degrees occur. In par
 For a partition $\mu$ of $k$ with $\ell$ parts define
 
 $$
- D_\mu(I)=\sum_{\substack{i_1,\ldots,i_\ell\in I\\\text{all distinct}}}
-             q_{i_1}^{\mu_1}\cdots q_{i_\ell}^{\mu_\ell},
- \qquad Q_\mu(I)=D_\mu(I)/(|I|)_\ell ,
+D_\mu(I)=\sum_{\substack{i_1,\ldots,i_\ell\in I\\\text{all distinct}}}
+q_{i_1}^{\mu_1}\cdots q_{i_\ell}^{\mu_\ell},
+\qquad Q_\mu(I)=D_\mu(I)/(|I|)_\ell ,
 $$
 
-where $(t)_\ell$ is a falling factorial. Parts label ordered positions even when equal. For the empty partition use 1. Terms with $\ell>|I|$ are omitted. Define $H_{t,k}(I)$ as the order-averaged coefficient of $z^k$ from the first $t$ factors on the fixed $t$-set $I$, ordered uniformly. Set $H_{t,0}=1$ and $H_{0,k}=0$ for $k>0$. For $1\le t<N$ and $k\ge1$,
+where $(t)_\ell$ is a falling factorial. Parts label ordered positions even when equal. For the empty partition use 1. Terms with $\ell>|I|$ are omitted. Define $H_{t,k}(I)$ as the order-averaged coefficient of $z^k$ from the first $t$ factors on the fixed $t$-set $I$, ordered uniformly. Set $H_{t,0}=1$ and $H_{0,k}=0$ for $k>0$. For $1\le t< N$ and $k\ge1$,
 
 $$
- H_{t,k}(I)=\frac1t\sum_{i\in I} H_{t-1,k}(I\setminus\{i\})
-              +\frac{\sum_{i\in I}q_i}{d_t}H_{t,k-1}(I).
+H_{t,k}(I)=\frac1t\sum_{i\in I} H_{t-1,k}(I\setminus\{i\})
++\frac{\sum_{i\in I}q_i}{d_t}H_{t,k-1}(I).
 $$
 
 This follows by multiplying by $1-z S_t/d_t$ and conditioning on the last label. The average over a deletion sends $Q_\mu$ to itself on the larger set, by uniformity of the retained ordered labels. The other operation uses
 
 $$
- \Big(\sum_{i\in I}q_i\Big)Q_\nu(I)
-  =(t-\ell(\nu))Q_{\nu\cup(1)}(I)
-    +\sum_{i=1}^{\ell(\nu)} Q_{\nu+e_i}(I),
+\Big(\sum_{i\in I}q_i\Big)Q_\nu(I)
+=(t-\ell(\nu))Q_{\nu\cup(1)}(I)
++\sum_{i=1}^{\ell(\nu)} Q_{\nu+e_i}(I),
 $$
 
 where the appended term is omitted if $t=\ell(\nu)$. The new label is either distinct from all selected labels or equal to one of them. Sort resulting exponents into partitions, retaining multiplicities. This yields $H_{t,k}=\sum_{\mu\vdash k}g_{t,\mu}Q_\mu$ with nonnegative rational coefficients. The coefficient introduced by the second term is exactly $r_{t,\mu}=g_{t,\mu}-g_{t-1,\mu}\ge0$.
@@ -50,10 +50,10 @@ where the appended term is omitted if $t=\ell(\nu)$. The new label is either dis
 For the full $N$-set abbreviate $Q_\lambda=Q_\lambda(\{1,\ldots,N\})$. For $2k\le N$ we claim
 
 $$
- \boxed{
- c_{2k}(q)=(-1)^k\sum_{t=1}^{N-1}
- \sum_{\mu,\nu\vdash k} r_{t,\mu}g_{N-t,\nu}\,Q_{\mu\cup\nu}.}
- \tag{1}
+\boxed{
+c_{2k}(q)=(-1)^k\sum_{t=1}^{N-1}
+\sum_{\mu,\nu\vdash k} r_{t,\mu}g_{N-t,\nu}\,Q_{\mu\cup\nu}.}
+\tag{1}
 $$
 
 Expand the product as a sum over weakly increasing indices $t_1,\ldots,t_{2k}$ between 1 and $N-1$. Split it at $t=t_k$. The first $k-1$ indices are at most $t$, and the $k$th factor is fixed at $t$. Their expected product on $I_t$ is the second term of the prefix recurrence, with coefficients $r_{t,\mu}$. The final $k$ indices are at least $t$. Reverse the order on the complementary set $J_t$. Since $S_j$ equals minus the sum on the last $N-j$ labels and $d_j=d_{N-j}$, the last $k$ factors give $(-1)^k H_{N-t,k}(J_t)$. Equality of adjacent insertion indices across the split is allowed. The two orders are independent conditional on the subset. Upon averaging over $I_t$, two ordered samples from its two complementary sets concatenate to a uniform ordered sample of distinct labels. Thus $\mathbb E[Q_\mu(I_t)Q_\nu(J_t)]=Q_{\mu\cup\nu}$, proving (1).
@@ -61,10 +61,10 @@ Expand the product as a sum over weakly increasing indices $t_1,\ldots,t_{2k}$ b
 The signed quantities are computed over the integers using $p_j=\sum_i q_i^j$ and
 
 $$
- D_{(j)\cup\nu}=p_j D_\nu-\sum_{i=1}^{\ell(\nu)}D_{\nu+j e_i}.
+D_{(j)\cup\nu}=p_j D_\nu-\sum_{i=1}^{\ell(\nu)}D_{\nu+j e_i}.
 $$
 
-Each forbidden coincidence is subtracted once. This recursion is memoized and uses integer powers only. Power sums below $h$ are identical between the two tables by the binomial difference, giving the same coefficients for $2k<h$.
+Each forbidden coincidence is subtracted once. This recursion is memoized and uses integer powers only. Power sums below $h$ are identical between the two tables by the binomial difference, giving the same coefficients for $2k< h$.
 
 ## 4. Rounding enclosure
 
@@ -73,9 +73,9 @@ Each forbidden coincidence is subtracted once. This recursion is memoized and us
 For $2k$ fixed use common denominator $S^2(N)_{2k}$. In that denominator the numerator and error bound are
 
 $$
- v=\sum_\lambda W_\lambda B_\lambda,\qquad
- e=E\max_\lambda |B_\lambda|,\qquad
- B_\lambda=(-1)^kD_\lambda (N-\ell(\lambda))_{2k-\ell(\lambda)}.
+v=\sum_\lambda W_\lambda B_\lambda,\qquad
+e=E\max_\lambda |B_\lambda|,\qquad
+B_\lambda=(-1)^kD_\lambda (N-\ell(\lambda))_{2k-\ell(\lambda)}.
 $$
 
 Although the $B_\lambda$ can have either sign, every exact product before multiplication by $B_\lambda$ is at least its lower product. Therefore the sum of the absolute errors in those unsigned products is at most $E$ in scaled units. The true coefficient lies between $(v-e)/(S^2(N)_{2k})$ and $(v+e)/(S^2(N)_{2k})$. Each data row gives the degree, denominator and the two $(v,e)$ pairs. The calculation uses GMP integers. Ordinary machine integers index partitions, set sizes, small weights and the positive denominators $d_t$. The build assumes a 64-bit long.
@@ -87,8 +87,8 @@ For one permutation put $u_t=S_t/d_t$ and $Y=\sum_t u_t Z_t$ with independent me
 For any real polynomial $P$ of total degree at most $k$ and nonnegative weights $w_t$ set $A=\mathbb E P^2$, $B=\mathbb E \sum_t w_t Z_t P^2$. Then
 
 $$
- B\le A\Big(\sum_t w_t+2\sqrt{k(\max w_t)B/A}\Big)\quad(A>0).
- \tag{2}
+B\le A\Big(\sum_t w_t+2\sqrt{k(\max w_t)B/A}\Big)\quad(A>0).
+\tag{2}
 $$
 
 Indeed, the operator $\sum_t[(Z_t-1)\partial_t-Z_t\partial_t^2]$ preserves that finite polynomial space, is symmetric by integration by parts against the product exponential density, and is triangular on monomials with their total degrees on the diagonal. Its quadratic form is $\sum_t\mathbb E Z_t(\partial_tP)^2\le kA$. The identity $\mathbb E Z_tP^2=\mathbb E P^2+2\mathbb E Z_tP\partial_tP$, summed with weights and followed by Cauchy–Schwarz, proves (2).
@@ -99,28 +99,35 @@ Use $P=Y^k$, $w_t=u_t^2$, so $A=m_{2k}$. In the nonzero case we have two useful 
 * For all weights together, $2\sqrt{kU^2B/A}\le B/(2A)+2kU^2$ gives $B/A\le2M_2+4kU^2$.
 
 One more integration by parts gives
+
 $$
- m_{2k+2}=\left(\sum_tu_t\right)m_{2k+1}+(2k+1) B .
+m_{2k+2}=\left(\sum_tu_t\right)m_{2k+1}+(2k+1) B .
 $$
+
 Using $|m_{2k+1}|\le\sqrt{m_{2k}m_{2k+2}}$, the ratio $R=m_{2k+2}/[(2k+2)(2k+1)m_{2k}]$ satisfies
+
 $$
- R\le\frac{M_1}{2k+1}\sqrt R+
- \min\left(2M_2,\ \frac{2M_2}{2k+1}+2U^2\right).
+R\le\frac{M_1}{2k+1}\sqrt R+
+\min\left(2M_2,\ \frac{2M_2}{2k+1}+2U^2\right).
 $$
-Thus if at $k=K$ the right-hand side evaluated at $R=\rho$ is less than $\rho$, then $R<\rho$ for every $k\ge K$, by dividing by $R$ and using monotonicity. A zero polynomial $Y$ contributes no tail. Averaging proves $c_{2k+2}\le\rho c_{2k}$ for $k\ge K$. In particular for $0\le z\le1$,
+
+Thus if at $k=K$ the right-hand side evaluated at $R=\rho$ is less than $\rho$, then $R< \rho$ for every $k\ge K$, by dividing by $R$ and using monotonicity. A zero polynomial $Y$ contributes no tail. Averaging proves $c_{2k+2}\le\rho c_{2k}$ for $k\ge K$. In particular for $0\le z\le1$,
+
 $$
- 0\le F_q(z)-\sum_{k=0}^K c_{2k}z^{2k}
- \le z^{2K+2}\frac{\rho}{1-\rho}c_{2K}. \tag{3}
+0\le F_q(z)-\sum_{k=0}^K c_{2k}z^{2k}
+\le z^{2K+2}\frac{\rho}{1-\rho}c_{2K}. \tag{3}
 $$
 
 ## 6. Exhaustion of the two small-row ranges
 
-[scan.py](scan.py) uses $K=8,\ \rho=49/100$ for $h=6,\ 32\le N\le511$ and $h=8,\ 128\le N\le511$. It checks the second bound in the ratio inequality separately on each charge table. Let $d_j^-$ be the lower interval endpoint of $(-1)^a(c_j^+-c_j^-)$ where the superscripts on the coefficients denote the two tables. Degrees below $h$ cancel exactly. Dividing by $z^h$, keeping the first term and only negative lower contributions above it, and bounding the subtracted tail by (3), gives for $0<z\le1$,
+[scan.py](scan.py) uses $K=8,\ \rho=49/100$ for $h=6,\ 32\le N\le511$ and $h=8,\ 128\le N\le511$. It checks the second bound in the ratio inequality separately on each charge table. Let $d_j^-$ be the lower interval endpoint of $(-1)^a(c_j^+-c_j^-)$ where the superscripts on the coefficients denote the two tables. Degrees below $h$ cancel exactly. Dividing by $z^h$, keeping the first term and only negative lower contributions above it, and bounding the subtracted tail by (3), gives for $0< z\le1$,
+
 $$
- \frac{(-1)^a(F_+(z)-F_-(z))}{z^h}
- \ \ge\ d_h^-+\sum_{h<j\le16,\ 2\mid j}\min(d_j^-,0)
-       -\frac{49}{51}\max_{\pm} c_{16,\mathrm{upper}}^\pm .
+\frac{(-1)^a(F_+(z)-F_-(z))}{z^h}
+\ \ge\ d_h^-+\sum_{h<j\le16,\ 2\mid j}\min(d_j^-,0)
+-\frac{49}{51}\max_{\pm} c_{16,\mathrm{upper}}^\pm .
 $$
+
 The lower bound is strictly positive in **all 864 rows**, by integer and rational arithmetic. In [the output](scan.txt), the normalized lower bound includes the factor $N^h/\Delta b_{3h/2}$. Its minimum over each interval occurs at $N=511$ and is about $2.045249343635$ and $0.674360116919$, respectively. This assertion about minima concerns the computed lower bound.
 
 

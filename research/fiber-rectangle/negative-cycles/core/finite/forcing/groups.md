@@ -6,7 +6,7 @@ Yuta Shibahara (corcondor) and AI, 2 January 2027. Unrefereed.
 
 ## 1. Alternating subgroup
 
-Apply [the rank and primitivity proof](../orbittrace/groups.md) with the label set recovered in [the residue theorem](recovery.md). Briefly, infinity inertia fixes one letter and has $f$ orbits of size $p$. A block containing the fixed letter would have size $1+pc$ dividing $1+pf$, impossible for $0<c<f$ by reducing the quotient modulo $p$. Thus the transitive group is primitive. For wild translations write $\gamma_h^{p-1}=J(h)/3$ with $J(h)=[X^{p-2}](4X^3-X/3+h)^{(p-1)/2}$. A linear functional on their prime-field span gives a simultaneous translation by its values on $\gamma_h$, by [Branches, pp. 25–31](../branches/branches.pdf).
+Apply [the rank and primitivity proof](../orbittrace/groups.md) with the label set recovered in [the residue theorem](recovery.md). Briefly, infinity inertia fixes one letter and has $f$ orbits of size $p$. A block containing the fixed letter would have size $1+pc$ dividing $1+pf$, impossible for $0< c< f$ by reducing the quotient modulo $p$. Thus the transitive group is primitive. For wild translations write $\gamma_h^{p-1}=J(h)/3$ with $J(h)=[X^{p-2}](4X^3-X/3+h)^{(p-1)/2}$. A linear functional on their prime-field span gives a simultaneous translation by its values on $\gamma_h$, by [Branches, pp. 25–31](../branches/branches.pdf).
 
 [shapes.py](shapes.py) uses Moore ranks to show some $\gamma_h$ can be separated from the span of the others in every case. [shapes.txt](shapes.txt) records the prime, degree, rank, number of orbits and the list of degrees of factors whose deletion lowers the rank by the full degree. Every list is nonempty. There is an element acting by one $p$-cycle and fixing the other letters. At least three are fixed since $f\ge2$. Apply [Jordan's theorem, Jones Theorem 1.1](https://arxiv.org/pdf/1209.5169#page=1).
 
@@ -15,12 +15,15 @@ Apply [the rank and primitivity proof](../orbittrace/groups.md) with the label s
 Put $F=\mathcal D^p R$, $G=\mathcal D^{p+1}R$ with
 $\mathcal D=\partial_u+V\partial_R+(2R-2uR^2)\partial_V$.
 Here $m=(p-2)/3$ differs from the value in the first congruence class. Compute
+
 $$
- P_*(R,u)=\operatorname{Res}_{V;m,m}(F,G)
+P_*(R,u)=\operatorname{Res}_{V;m,m}(F,G)
 $$
+
 with padding to the given degrees. For the 26 primes, the support of $R^iV^ju^k$ in the two inputs satisfies $2i+3j\le3m,3m+1$ respectively. This is **checked** over the polynomial ring in $u$ at each prime by direct differentiation, using the general induction bounds $2i+3j\le l+2,\ 2k+j\le l$ at step $l$. The degree-five case $m=5$ uses a dictionary with no imposed cuts. The leading $V^m$ coefficient of $F$ is independent of $R$ and nonzero in the tested fibers. Each Sylvester term has $m$ entries from each input, with total $V$ indices $m^2$, so
+
 $$
- \deg_R P_*\le \left\lfloor m(3m+1)/2\right\rfloor.
+\deg_R P_*\le \left\lfloor m(3m+1)/2\right\rfloor.
 $$
 
 The finite roots in $R$ over the generic base are the coordinates of the solutions, since the leading coefficient of $F$ rules out an extra root at $V=\infty$. There is the fixed zero and a single nontrivial orbit of $n=1+pf$ by (12). The coordinates distinguish the conjugates: $v$ is the derivative of $\rho$, hence belongs to $k(u,\rho)$ by separability. Thus the nontrivial factor has degree $n$. It occurs just once since $2n+1$ exceeds the bound. The zero occurs just once by existence of a squarefree specialization with nonvanishing derivative at zero. Thus $P_*$ has degree $n+1$ and the tested fibers below have full degree.

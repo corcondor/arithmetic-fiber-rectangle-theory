@@ -9,31 +9,31 @@
 $r=m-1,\ v=\nu_2$ とし、次の正整数を置く。
 
 $$
- K_1=1,\qquad K_m=(3m)^3(90m)^{m-1}((m-1)!)^2\quad(m\ge2),
- \qquad Q_m=1+\lfloor\log_2 K_m\rfloor-v(r!).
+K_1=1,\qquad K_m=(3m)^3(90m)^{m-1}((m-1)!)^2\quad(m\ge2),
+\qquad Q_m=1+\lfloor\log_2 K_m\rfloor-v(r!).
 $$
 
 このとき
 
 $$
- \boxed{ c_m\equiv0\pmod{2^{Q_m}}\quad\Longleftrightarrow\quad L_m=0 . }
+\boxed{ c_m\equiv0\pmod{2^{Q_m}}\quad\Longleftrightarrow\quad L_m=0 . }
 $$
 
-すなわち全ての $m$ で、$v(c_m)<Q_m$ か $v(c_m)=+\infty$ の二択である。$Q_m=3m\log_2 m+O(m)$。[短縮した指定桁公式](sharp.md) の $q=\max(1,Q_m-g)$ を使えば、後者も有限個の二項係数から判定できる。精度は実用上の最小値を意図していない。
+すなわち全ての $m$ で、$v(c_m)< Q_m$ か $v(c_m)=+\infty$ の二択である。$Q_m=3m\log_2 m+O(m)$。[短縮した指定桁公式](sharp.md) の $q=\max(1,Q_m-g)$ を使えば、後者も有限個の二項係数から判定できる。精度は実用上の最小値を意図していない。
 
 ## 証明
 
 $D=x\partial_x,\ P=(1+2\partial_x W^3\partial_x)D,\ f=(W\partial_x)^3W$ とする。整数
 
 $$
- I_m=[x^m]\,(P-r)\cdots(P-1)f=r!\,c_m=L_m/4^r
+I_m=[x^m]\,(P-r)\cdots(P-1)f=r!\,c_m=L_m/4^r
 $$
 
 を評価する。$m=1$ では $I_1=1$。以下 $m\ge2$ とする。$a_n=18^{n-1}((n-1)!)^2$ と置く。$b\ge0$ で
 
 $$
- \sum_{i=0}^b\binom bi^{-2}\le3,\qquad
- \sum_{i+j+k=b}\binom b{i,j,k}^{-2}\le9 .
+\sum_{i=0}^b\binom bi^{-2}\le3,\qquad
+\sum_{i+j+k=b}\binom b{i,j,k}^{-2}\le9 .
 $$
 
 第一式は両端以外で $\binom bi\ge b$、第二式は第一式の反復である。
@@ -41,26 +41,26 @@ $$
 $W=x+W^2W'-2xW(WW')'$ より $w_n=[x^n]W$ は整数で、$n\ge2$ では添字 $i+j+k=n+1,\ i,j,k\ge1$ の各積 $w_iw_jw_k$ に $k(1-2(j+k-1))$ が掛かる。この絶対値は $2(n-1)^2$ 以下である。三項係数の評価を $b=n-2$ に適用すると、帰納法で
 
 $$
- |w_n|\le 2(n-1)^2\cdot9\cdot18^{n-2}((n-2)!)^2=a_n .
+|w_n|\le 2(n-1)^2\cdot9\cdot18^{n-2}((n-2)!)^2=a_n .
 $$
 
 次数 $1,\ldots,m$ で $\|u\|=\max_n |[x^n]u|/a_n$ を用いる。$W\partial_x$ の第 $n$ 行の重み付き絶対和は
 
 $$
- \sum_{k=1}^n k\,a_{n+1-k}a_k/a_n\le 3m.
+\sum_{k=1}^n k\,a_{n+1-k}a_k/a_n\le 3m.
 $$
 
-従って $\|f\|\le(3m)^3$。同じ三項係数評価で $|[x^{d+2}]W^3|\le9 a_d$ が $d\ge1$ で従う。$P-j$ の第 $n$ 行、$k<n$ の重み付き成分は
+従って $\|f\|\le(3m)^3$。同じ三項係数評価で $|[x^{d+2}]W^3|\le9 a_d$ が $d\ge1$ で従う。$P-j$ の第 $n$ 行、$k< n$ の重み付き成分は
 
 $$
- 2k^2(n+1)|[x^{n+2-k}]W^3|\,a_k/a_n
- \le(n+1)\frac{k^2}{(n-1)^2}\binom{n-2}{k-1}^{-2}.
+2k^2(n+1)|[x^{n+2-k}]W^3|\,a_k/a_n
+\le(n+1)\frac{k^2}{(n-1)^2}\binom{n-2}{k-1}^{-2}.
 $$
 
 従って非対角部の行和は $3(n+1)$ 以下。対角成分は $|n-j|\le m-1$ で、$1\le j\le r$ の各作用素のノルムは $4m+2\le5m$ 以下となる。結局
 
 $$
- |I_m|\le a_m(5m)^r(3m)^3=K_m .
+|I_m|\le a_m(5m)^r(3m)^3=K_m .
 $$
 
 もし $v(c_m)\ge Q_m$ なら整数 $I_m$ は $K_m$ より大きい 2 の冪で割り切れる。絶対値が $K_m$ 以下なので $I_m=0$。逆は直ちに従う。
@@ -70,8 +70,8 @@ $$
 [円板の式 (2)](disks.md) の場合、$A=v(b_0/(S(m)-a))+w$ は有限な整数である。上の命題により
 
 $$
- L_m=0\quad\Longleftrightarrow\quad
- m\equiv\alpha_{a,L}\pmod {2^{\max(0,Q_m-A)}}.
+L_m=0\quad\Longleftrightarrow\quad
+m\equiv\alpha_{a,L}\pmod {2^{\max(0,Q_m-A)}}.
 $$
 
 指数が零なら合同条件は空である。単純根を無限桁まで追う必要はない。しかし**この有限合同がすべての該当する正整数で失敗する**という別の主張が、なお必要である。印の付いた円板にも命題本体は使える。

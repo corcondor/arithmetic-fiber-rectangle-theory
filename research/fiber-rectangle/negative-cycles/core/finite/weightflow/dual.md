@@ -10,10 +10,12 @@ is a difference of two placements of a third, fixed, cut of weight 3.
 
 For $m\ge3$ and **all ordered pairs** of distinct odd integers $a,b\ge3$,
 take the motivic lift $C_{m,\infty}^{(a,b)}$ of
+
 $$
- [X^{m-1}Y]\log\prod_{j=\infty,\ldots,1}
-                     \exp(X/j^a+Y/j^b).
+[X^{m-1}Y]\log\prod_{j=\infty,\ldots,1}
+\exp(X/j^a+Y/j^b).
 $$
+
 Independently at each index one may replace this by
 $\zeta^{\mathfrak m}(\{a\}^{m-1},b)$.
 As in [the cross-matrix computation](ordered.md), indices are decreasing
@@ -41,7 +43,7 @@ It does not assign a value to that determinant.
 
 In fact for a given label one may put $b$ in **any** position.
 Write $Z_i=\zeta^{\mathfrak m}(\{a\}^{r-i},b,\{a\}^i)$ for $0\le i\le r$.
-Modulo products and depth $<m$, the harmonic product of $\zeta^{\mathfrak m}(a)$
+Modulo products and depth $< m$, the harmonic product of $\zeta^{\mathfrak m}(a)$
 with the analogous word having one fewer initial $a$ gives
 $
    (r-i)Z_i+(i+1)Z_{i+1}=0\quad (0\le i<r).
@@ -76,20 +78,24 @@ of a letter at fixed weight, not the difference in the terminal
 ## 2. A cut of weight three at a movable position
 
 Set $r=m-1$, $D=w-m$. The entire label set in weight $w$ is
+
 $$
- \mathcal D=\{d\in 2\mathbb Z_{\ge1}: e=D-rd\ge2,\ e\ne d\}.
+\mathcal D=\{d\in 2\mathbb Z_{\ge1}: e=D-rd\ge2,\ e\ne d\}.
 $$
+
 At label $d$ the word is $(e,d^r)$ in reversed exponent notation,
 $a=d+1,\ b=e+1$. Use the abbreviation $s_i=\sigma_{i+1}$ for an even
 positive $i$, and put $q=e+d-2$. Define the following depth-$m$ test
 of weight $w$:
+
 $$
- \begin{split}
- A_d&=[s_2,\operatorname{ad}_{s_d}^{r-1}s_q],\\
- B_d&=\operatorname{ad}_{s_d}^{r-1}[s_2,s_q],\\
- F_d&=\begin{cases}A_d& d=2,\\ A_d-B_d& d>2.\end{cases}
- \end{split}                                                    \tag{1}
+\begin{split}
+A_d&=[s_2,\operatorname{ad}_{s_d}^{r-1}s_q],\\
+B_d&=\operatorname{ad}_{s_d}^{r-1}[s_2,s_q],\\
+F_d&=\begin{cases}A_d& d=2,\\ A_d-B_d& d>2.\end{cases}
+\end{split}                                                    \tag{1}
 $$
+
 If $e=2$, then $A_d=0$ but the second term survives. If $d=2$,
 the two expressions coincide, which explains the separate convention.
 These formulas denote the images of the brackets in the associated
@@ -99,14 +105,16 @@ depth grading. They can be evaluated with the ordinary Ihara cuts by
 For labels $d,j$ write
 $P_{dj}=\langle F_d,\zeta^{\mathfrak m}(\{j+1\}^{r},D-rj+1)\rangle$.
 With increasing labels, $P$ is lower triangular. Its diagonal is
+
 $$
- \boxed{\begin{aligned}
- P_{22}&=1-\binom e2 &&(2\in\mathcal D),\\
- P_{dd}&=\left(\binom qd-\binom qe\right)
-                  \bigl(X^{r-1}-(X-Y)^{r-1}\bigr) &&(d>2),\\
- X&=1-\binom de,\qquad Y=1-\binom d2 .
- \end{aligned}}                                                  \tag{2}
+\boxed{\begin{aligned}
+P_{22}&=1-\binom e2 &&(2\in\mathcal D),\\
+P_{dd}&=\left(\binom qd-\binom qe\right)
+\bigl(X^{r-1}-(X-Y)^{r-1}\bigr) &&(d>2),\\
+X&=1-\binom de,\qquad Y=1-\binom d2 .
+\end{aligned}}                                                  \tag{2}
 $$
+
 The first formula means the row with **label** $2$ at this weight.
 
 ## 3. Proof
@@ -114,9 +122,11 @@ The first formula means the row with **label** $2$ at this weight.
 For a cut $u$ on $(E,j,\ldots,j)$ with at least two letters, all
 contributions between adjacent $j$'s cancel. The updated leading
 exponent is $E+j-u$. If nonnegative, the multiplier is
+
 $$
- \binom uj-\binom uE+\mathbf1_{u=E}.                             \tag{3}
+\binom uj-\binom uE+\mathbf{1}_{u=E}.                             \tag{3}
 $$
+
 An out-of-range lower argument gives zero. This includes a cut smaller
 than $j$ and a cut at the initial boundary. Negative updated exponents
 are forbidden. At equality $u=E+j$, the binomials coincide and the
@@ -128,10 +138,12 @@ If $j>2$, (3) says that a cut 2 in any position except the last
 kills the word, even at $E=2$. For $d>2$ the only surviving terms
 of $A_d-B_d$ on such a target are therefore the formal sum of cut
 sequences
+
 $$
- -\sum_{i=0}^{r-1}(-1)^{r-1-i}\binom{r-1}i
-             (d^i,q,d^{r-1-i},2) \ +\ (d^{r-1},q,2).              \tag{4}
+-\sum_{i=0}^{r-1}(-1)^{r-1-i}\binom{r-1}i
+(d^i,q,d^{r-1-i},2) \ +\ (d^{r-1},q,2).              \tag{4}
 $$
+
 This is a sum before evaluating each sequence. In particular the
 sequence with $q$ immediately before the final 2 cancels. The
 calculation is valid also for $q=d$, with coincident words added.
@@ -153,20 +165,21 @@ by summing the $r+1$ terms of $\operatorname{ad}_{s_2}^rs_e$.
 For $d>2$, the upper binomial row in (2) is strictly unimodal up
 to reflection. Equality of its two entries would require $d=e$ or
 $d+e=q$, both excluded. When $e>d$, $X=1$ and $X-Y=\binom d2>1$.
-When $e<d$, $2\le e\le d-2$ gives $X\le Y<0$, so
+When $e< d$, $2\le e\le d-2$ gives $X\le Y<0$, so
 $|X-Y|<|X|$. Thus the difference of powers is never zero, for
 either parity of $r-1$. The diagonal at $d=2$ is negative.
 This proves triangular detection with no fixed-pair hypothesis.
 
 For example at $m=3,w=23$ the pairs are $(3,17),(5,13),(7,9),(9,5)$.
 The full matrix is
+
 $$
- \begin{pmatrix}
- -119&0&0&0\\
- 455&-4550&0&0\\
- 924&0&-6006&0\\
- 1215&8820&-6930&4455
- \end{pmatrix}.
+\begin{pmatrix}
+-119&0&0&0\\
+455&-4550&0&0\\
+924&0&-6006&0\\
+1215&8820&-6930&4455
+\end{pmatrix}.
 $$
 
 ## 4. Algebraic and Diophantine consequences
@@ -184,16 +197,19 @@ This proves the theorem.
 In particular the lower bound on primitive dimension at $(w,m)$,
 and also on the number of independent measurements at that bidegree,
 is exactly the number of displayed columns, namely
+
 $$
- \max\!\left(0,\left\lfloor\frac{D-2}{2(m-1)}\right\rfloor
-             -\mathbf1_{2m\mid D}\right)
+\max\!\left(0,\left\lfloor\frac{D-2}{2(m-1)}\right\rfloor
+-\mathbf{1}_{2m\mid D}\right)
 $$
+
 for even $D\ge2$. This is **not** an upper bound for all primitive
 words. Summing over $D$ gives the contribution of our family
 at fixed $m$ as
+
 $$
- x^m\left(\frac{x^{2r+2}}{(1-x^{2r})(1-x^2)}
-                   -\frac{x^{2m}}{1-x^{2m}}\right).
+x^m\left(\frac{x^{2r+2}}{(1-x^{2r})(1-x^2)}
+-\frac{x^{2m}}{1-x^{2m}}\right).
 $$
 
 Under the external **H** in [periods.md](../crossings/periods.md),

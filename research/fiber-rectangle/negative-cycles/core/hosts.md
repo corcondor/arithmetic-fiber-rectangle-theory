@@ -9,14 +9,14 @@
 [第III部](soliton.pdf)の4行の二つの符号表を使います。積が正の8列と、積が負の8列をそれぞれ用意し、両方に全負の1列と定数の正負列対を加えます。4行の間は負辺です。列に対応する正辺のグラフ $G$ に次の変更を加えます。
 
 1. 共通の列を完全グラフにします。列の総数を奇数 $N$ とします。
-2. 初めの8列の頂点どうしは結びません。どの頂点も、完全グラフの同じ $\lfloor\alpha(N-8)\rfloor$ 頂点に正辺で結びます。$0<\alpha\le1$ は固定します。
+2. 初めの8列の頂点どうしは結びません。どの頂点も、完全グラフの同じ $\lfloor\alpha(N-8)\rfloor$ 頂点に正辺で結びます。$0< \alpha\le1$ は固定します。
 
 負閉路数が初めて異なるのは長さ6で、差は常に48です。弱い横磁場による最低2準位の差を $J\gamma_G g^N+O_G(Jg^{N+1})$ と書き、ブロックだけの経路和 $A(G)$ で規格化します。すると
 
 $$
- \lim_{N\to\infty}\frac{N^4\Delta\gamma_G}{48 A(G)}
- =4\zeta(4,\alpha),\qquad
- \zeta(s,\alpha)=\sum_{j=0}^\infty(j+\alpha)^{-s}.
+\lim_{N\to\infty}\frac{N^4\Delta\gamma_G}{48 A(G)}
+=4\zeta(4,\alpha),\qquad
+\zeta(s,\alpha)=\sum_{j=0}^\infty(j+\alpha)^{-s}.
 $$
 
 $\alpha=1$ では $4\zeta(4)$ です。$\alpha=1/2$ では奇数の逆数べきだけを拾うため $60\zeta(4)$ になります。どちらも辺密度は1に近づきます。違いを生むのは、符号表の違いを置いた8頂点の次数です。有限サイズでは収束に時間がかかり、半分の例で $N=515$ の値は約69.68、極限は約64.94です。[数表](hosts.pdf#page=21)
@@ -26,14 +26,14 @@ $\alpha=1$ では $4\zeta(4)$ です。$\alpha=1/2$ では奇数の逆数べき�
 $C(S)$ を $S$ から補集合へ渡る辺数とし、全ての $S$ で $C(S)\ge c|S|(N-|S|)$ を仮定します。$c>0$ は $N$ に依存しません。さらに
 
 $$
- d_N=\frac{2|E(G)|}{N^2}\to d>0,\qquad
- v_N=\frac1N\sum_i\left(\frac{\deg i}{N}-d_N\right)^2\to0
+d_N=\frac{2|E(G)|}{N^2}\to d>0,\qquad
+v_N=\frac1N\sum_i\left(\frac{\deg i}{N}-d_N\right)^2\to0
 $$
 
 を仮定します。少数の頂点の次数が平均から大きく外れることは許されます。順列 $\pi$ の最初の $t$ 頂点を $S_t$ とすると
 
 $$
- A(G)=2^{1-N}\sum_\pi\prod_{t=1}^{N-1}\frac1{C(S_t)}.
+A(G)=2^{1-N}\sum_\pi\prod_{t=1}^{N-1}\frac1{C(S_t)}.
 $$
 
 行数 $h=2a$ を固定します。各行和は $-1$ です。どの1行を消しても二つの表の列多重集合が一致し、全行積の総和に差 $\delta\ne0$ があるとします。次の二つの置き方で結果が得られます。
@@ -44,9 +44,9 @@ $$
 どちらでも $\Delta b_{3a}=(h-1)!(a-1)!\delta/2$ で、それより短い負閉路数の差はゼロです。各グラフで先に $g\downarrow0$ の係数を取り、その後 $N$ を増やすと
 
 $$
- \boxed{\lim_{N\to\infty}
- \frac{(Nd_N)^h\Delta\gamma_G}{A(G)\Delta b_{3a}}
- =R_h(\alpha)=\frac{4(-1)^a}{(a-1)!}\zeta(2a,\alpha).}
+\boxed{\lim_{N\to\infty}
+\frac{(Nd_N)^h\Delta\gamma_G}{A(G)\Delta b_{3a}}
+=R_h(\alpha)=\frac{4(-1)^a}{(a-1)!}\zeta(2a,\alpha).}
 $$
 
 平均の比を取っています。異なる次数の頂点に列を固定すると、4行でも $N^{-2}$ から違いが出る例があります。指定頂点の次数が混在する場合の平均には分散の項が残ります。[配置と反例](hosts.pdf#page=19)

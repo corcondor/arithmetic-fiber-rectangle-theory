@@ -16,18 +16,22 @@ Use the ordered product of individual centered exponentials in
 $R_T^{\rm ord}$ and the simultaneous centered exponential in $R_T^K$.
 
 **Theorem.** For every $N\ge2$ and for any fixed order of the gates,
+
 $$
- \begin{aligned}
- [\beta^k]\,\mathbb E_J R_T^{\rm ord}&=0\qquad(k<3t),\\
- [\beta^{3t}]\,\mathbb E_J R_T^{\rm ord}&=(2c_N)^t a_t .       \tag{1}
- \end{aligned}
+\begin{aligned}
+[\beta^k]\,\mathbb E_J R_T^{\rm ord}&=0\qquad(k<3t),\\
+[\beta^{3t}]\,\mathbb E_J R_T^{\rm ord}&=(2c_N)^t a_t .       \tag{1}
+\end{aligned}
 $$
+
 In fact the first line holds for the simultaneous model too. When
 $T=V$, $h=|V|$ is even, then regardless of feasibility,
+
 $$
- [\beta^{3h/2}]\,\mathbb E_J R_V^K
-          =(2c_N)^{h/2}\,\#\{\text{perfect matchings of }G\}. \tag{2}
+[\beta^{3h/2}]\,\mathbb E_J R_V^K
+=(2c_N)^{h/2}\,\#\{\text{perfect matchings of }G\}. \tag{2}
 $$
+
 There is no assumption of planarity, bipartiteness or random
 matrix statistics. The expectation is a signed-coupling ensemble,
 not a claim about one fixed all-positive sample.
@@ -60,14 +64,15 @@ all 729 assignments with multiplicity and, separately, the moments.
 Let $h=|V|$, $m=|E|$ and
 $A_T(x)=\sum_{\partial F=T}x^{|F|}$. For any integer $R\ge0$
 construct a simple graph $B_R$ of maximum degree three with
+
 $$
-        \boxed{\#\mathrm{PM}(B_R)=2^{h+Rm} A_T(2^{-R}).}       \tag{3}
+\boxed{\#\mathrm{PM}(B_R)=2^{h+Rm} A_T(2^{-R}).}       \tag{3}
 $$
 
 Start with the [triangle decoration of the Fisher correspondence,
 see Fig. 1 and the high-temperature expansion](https://arxiv.org/pdf/1612.09082#page=7).
 At $v$ choose the least $d_v\ge\max(3,\deg v)$ with
-$d_v\equiv\mathbf1_{v\in T}\bmod 2$. Form a ring of $d_v$
+$d_v\equiv\mathbf{1}_{v\in T}\bmod 2$. Form a ring of $d_v$
 triangles, labeled left, right and port. Connect the right node to
 the next left node around the ring. Assign one port per incidence,
 leaving padded ports without an external edge. Connect the two
@@ -93,12 +98,14 @@ Distinct ports ensure simplicity even if $G$ has parallel edges.
 
 **Consequences of the OpenAI input.** Take the
 [OpenAI (2026/09), FPRAS for perfect matchings, main theorem](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/A-Fully-Polynomial-Randomized-Approximation-Scheme-for-Perfect-Matchings-in-General-Graphs-September-23-2026/build/main.tex)
-as an input. For $0<\epsilon<1$ choose
+as an input. For $0< \epsilon<1$ choose
 $R=m+\lceil\log_2(4/\epsilon)\rceil$. Then
+
 $$
- 0\le 2^{-h-R(m-t)}\#\mathrm{PM}(B_R)-a_t\le2^{m-R}
-                                                    \le\epsilon/4. \tag{4}
+0\le 2^{-h-R(m-t)}\#\mathrm{PM}(B_R)-a_t\le2^{m-R}
+\le\epsilon/4. \tag{4}
 $$
+
 At most $2^m$ subsets contribute to the tail. Compute $t$ exactly
 by shortest paths and minimum-weight perfect matching on the
 terminals in each component. In one direction a join decomposes
@@ -130,7 +137,7 @@ Minimum **cardinality**, inclusion-minimality and a cap on each
 vertex are distinct tasks. Given $T$ and caps $u_v\ge0$, we can
 find an inclusion-minimal $T$-join respecting the caps if one
 exists. First assume the input graph is simple.
-Let $a_v=\mathbf1_{v\in T}$, and take $f_v$ to be the largest
+Let $a_v=\mathbf{1}_{v\in T}$, and take $f_v$ to be the largest
 integer at most $\min(u_v,\deg v)$ congruent to $a_v\bmod 2$.
 Reject if $f_v<0$. At $v$ attach $(f_v-a_v)/2$ disjoint pairs of
 new vertices, making a triangle on each pair and $v$. Demand

@@ -13,17 +13,21 @@
 **2027年1月1日。** 柴原勇太（corcondor）が研究を主導し、ハミング距離と情報理論からの着想、楕円曲線と反復括弧の接続、二次逆関数と二進・七進解析の併用を提案した。今回の証明案、記号計算、検算、記述は ChatGPT による。全稿未査読、Lean 未形式化。
 
 1. **二つの曲線で深さ5を復元。** $f=t+t^2+Bt^3+Ct^4+\cdots$ とし、$J_c$ を $0,f(t),f(ct),\infty$ の曲線の不変量とする。$U=[t^3]J_2,V=[t^4]J_{-1}$ のとき
+
 $$
- \ell_5(f)=\frac{11}{864}U^2+512U+34947072-1056V .
+\ell_5(f)=\frac{11}{864}U^2+512U+34947072-1056V .
 $$
+
 2. **一桁の必要十分条件。** 七進整な二格子で $J_2$ の全係数が法 $7^q$ で等しいとき、$V$ が一致することと全深さ・全重みの評価が同じ法で一致することは同値。$J_2$ だけが同じ法で一致する場合、格子の四次係数が一桁だけ不定。$2^3-1=7$ が原因である。$J_3$（三倍の点を使う配置）なら単独で足りる。一般の $p\ge5$ に対しても配置を選べる。[証明と反例](elliptic/recovery.md)。
 3. **原格子での相殺。** 逆関数を $t-t^2$ に固定して [対角項の二進付値](elliptic/jdigits.md) を全次数で決定した。$m=2^a,\ a\ge4$ では減算でちょうど $2a-6$ 桁消える。[同時評価](elliptic/joint.md) は、二進で長く相殺しながら七進では最後の係数をどの整数に替えても消えない深さを二系列の各層で数える。定理3の43状態は $m=7^hk,\ h\ge2,\ k<7^h$ という範囲で使う。
 4. **元の二次格子での一般重み。** 任意の $m\ge2$、異なる奇数 $a,b\ge3$ について
+
 $$
- a>m\quad\Longrightarrow\quad
- \operatorname{sgn}L_m^{(a,b)}
- =\begin{cases}1&b-a<m,\\(-1)^{m-1}&b-a\ge m.\end{cases}
+a>m\quad\Longrightarrow\quad
+\operatorname{sgn}L_m^{(a,b)}
+=\begin{cases}1&b-a<m,\\(-1)^{m-1}&b-a\ge m.\end{cases}
 $$
+
 [全深さでの証明](specialization/all-depths.md) は [大きな深さの解析](specialization/alltails.md) と小さな側の整数・有理数による有限証明を合わせる。[さらに小さな重みでの十分条件](specialization/sublinear.md) は $a-1\ge96m/\log m$ で特定の直線以外を扱う。[全素数での整除性と固定した重みの無限族](rows/odd_extension.md) は、任意の $p\ge5$ で重みを選べることと、元の対で7を選ぶ理由を区別する。
 
 **訂正と限界。** 前の会話で示した深さ3の $(5,7)$ は $L_3=263808,K=63360,L_3/(3K)=229/165$ が正しい。[監査表](elliptic/jdigits.md) と [付録Aの係数上界の明確化](specialization/sublinear.md) を参照。元の対では $7\mid m$ と $49\mid m+1$ の全て、および [二つの七進根](../kernel/roots/README.md) が非負整数になる可能性を排除するには至らない。一般の対でも $a\le m$ の全域を覆わない。従って両予想とも未解決である。
@@ -37,8 +41,8 @@ $$
 $f(z)=z+\alpha z^2+\beta z^3+\cdots$、格子 $v_i=f(ih)/h$、$J(h)$ は三点 $v_0,v_1,v_2$ と無限遠を分岐点とする曲線の不変量とする。ここでの $h$ は格子間隔。深さ3の $h^2$ 係数を $\mathcal L_{a,b}(f)$、その $\beta$ に関する傾きを $K_{a,b}$ とすると、異なる奇数 $a,b\ge3$ について
 
 $$
- \mathcal L_{a,b}(f)=\frac{L_3^{(a,b)}}{5184}[h^2]J(h)-K_{a,b}[z^3]f^{-1}(z),
- \qquad L_3^{(a,b)}\ge3K_{a,b}\ge1728.
+\mathcal L_{a,b}(f)=\frac{L_3^{(a,b)}}{5184}[h^2]J(h)-K_{a,b}[z^3]f^{-1}(z),
+\qquad L_3^{(a,b)}\ge3K_{a,b}\ge1728.
 $$
 
 両不等式の等号はそれぞれ $(3,5)$ に限る。$L_3^{(a,b)}/(3K_{a,b})$ は各生成元の非零定数倍に不変である。全ての異なる奇数対で $\mathcal L_{a,b}(f)>0$ となる必要十分条件は $\beta+\alpha^2>0$。証明は補遺1–4頁。[記号計算と格子上の確認](elliptic/sharp.py) ｜ [出力](elliptic/sharp.txt) ｜ [二つの不変量と枝の検算](elliptic/bridge.py) ｜ [出力](elliptic/bridge.txt)
@@ -54,9 +58,9 @@ $$
 3. [行数条件](rows/README.md) と [繰り上がりによる強化](rows/carry.md)　$a\equiv3,\ b\equiv1\bmod4$ とする。$u=\nu_2(h-2)-1,\ v=\min(u,\nu_2(m(m+1))),\ \ell_0=\lfloor\log_2m\rfloor$ とすれば
 
 $$
- u\ge\ell_0-1\quad\text{または}\quad(v\ge2,\ u+v\ge\ell_0)
- \quad\Longrightarrow\quad
- \nu_2 L_m^{(a,b)}=3(m-1)-\nu_2(m).
+u\ge\ell_0-1\quad\text{または}\quad(v\ge2,\ u+v\ge\ell_0)
+\quad\Longrightarrow\quad
+\nu_2 L_m^{(a,b)}=3(m-1)-\nu_2(m).
 $$
 
 特に $(3,5)$ で $m=2^t q$、$q$ が奇数のとき、$q\le7$ または $t\ge2,\ m<2^{2t+2}$ なら成り立つ。$m=1$ は $L_1=1$。条件外での付値が同じとは限らない。例えば深さ9の付値は26である。

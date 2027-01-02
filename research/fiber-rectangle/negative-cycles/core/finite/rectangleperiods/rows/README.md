@@ -7,9 +7,9 @@ The question about information loss at equal weights and the proposed informatio
 Let $m\ge2$, let $a,b\ge3$ be odd, and let $a\equiv3\pmod4$. Denote by $h=(a+1)m+b-a$ the number of rows. Then
 
 $$
- \boxed{\ 2^{\max(2,\lfloor\log_2 m\rfloor)}\mid h-2
-  \quad\Longrightarrow\quad
- \nu_2 L_m^{(a,b)}=3(m-1)-\nu_2(m).\ } \tag{1}
+\boxed{\ 2^{\max(2,\lfloor\log_2 m\rfloor)}\mid h-2
+\quad\Longrightarrow\quad
+\nu_2 L_m^{(a,b)}=3(m-1)-\nu_2(m).\ } \tag{1}
 $$
 
 At each depth this tests all the indicated pairs on a common row count. In particular $b\equiv1\bmod4$ follows from the hypothesis, so the two generators are different. Since the physical equal-weight projection multiplies $L$ by $(-1)^{m+1}2(h-2)m!$, it is also nonzero, with valuation obtained by adding $1+\nu_2(h-2)+\nu_2(m!)$.
@@ -21,18 +21,18 @@ For each $m$ take $a=3$, set $\ell=\lfloor\log_2 m\rfloor$, and take $k$ to be t
 Use $a=2A+1$, $b=2B+1$, $d=2A$, $e=2B$, $C=A+1$, $E=B-C$. In particular $C$ and $B$ are even. The input equations in the previous general-bracket manuscript are
 
 $$
- \begin{aligned}
- W&=x+W V^{d-1}W-CxV^d W,\qquad V=W\partial_x,\quad D=x\partial_x,\\
- \mathcal A u&=V^d(Wu)-(V^dW)u,\qquad P=D+\mathcal A(CD+E),\\
- L_m^{(a,b)}&=4^{m-1}[x^m]\prod_{r=1}^{m-1}(P-r)V^e x .
- \end{aligned}
+\begin{aligned}
+W&=x+W V^{d-1}W-CxV^d W,\qquad V=W\partial_x,\quad D=x\partial_x,\\
+\mathcal A u&=V^d(Wu)-(V^dW)u,\qquad P=D+\mathcal A(CD+E),\\
+L_m^{(a,b)}&=4^{m-1}[x^m]\prod_{r=1}^{m-1}(P-r)V^e x .
+\end{aligned}
 $$
 
 Change variables to $t=2x$ and use the basis $t^{[n]}=t^n/n!$. A coefficient indexed by $n$ below always refers to this basis. Its multiplication law is $t^{[i]}t^{[j]}=\binom{i+j}i t^{[i+j]}$. Differentiation shifts the coefficient sequence by one. Let $f=2W(t/2)$ and $V=f\partial_t$ in the new variable. Then
 
 $$
- 2f=2t+f V^{d-1}f-Ct V^d f,\qquad
- 2\mathcal A u=V^d(fu)-(V^d f)u. \tag{2}
+2f=2t+f V^{d-1}f-Ct V^d f,\qquad
+2\mathcal A u=V^d(fu)-(V^d f)u. \tag{2}
 $$
 
 The coefficients of $f$ are 2-adic integers. Indeed, in characteristic two the square of **any** divided-power series of zero constant term is zero, since every positive central binomial coefficient is even and cross terms cancel. Hence $f V^{d-1}f$ is even because the first $V$ supplies another $f$. This proves integrality recursively, as the order $n$ nonlinear terms require only indices below $n$. To see that the recursion is well-defined modulo $2^s$ after division by two, write $f V^{d-1}f=f^2\partial_t V^{d-2}f$. The map $f\mapsto f^2/2$ respects the congruence on zero-constant series, by expanding $(f+2^s w)^2/2$ for $s\ge1$.
@@ -48,7 +48,7 @@ Let $M_{ji}$ be the coefficient at $j$ of $\mathcal A t^{[i]}$. It vanishes for 
 Here is a finite proof of these assertions with [proof.py](proof.py). Over the divided-power ring, $V^2=f' V\bmod2$, and $V^3=V\bmod2$ because $(f')^2=1\bmod2$. Thus $V^e t\equiv V(f)\bmod2$ for every even $e>0$. More generally, for $q\ge s$,
 
 $$
- V^{q+2^s}\equiv V^q\pmod {2^s}.
+V^{q+2^s}\equiv V^q\pmod {2^s}.
 $$
 
 Expand $(1+(V^2-1))^{2^{s-1}}-1$ and multiply by $V^q$. The $j$th term gains $\min(q,j)$ powers from $V(V^2-1)$ and at least $\max(0,s-1-\nu_2(j))$ from the binomial coefficient.
@@ -60,7 +60,7 @@ For the second equation of (2), now reducing modulo 8, use $q=6+((d-6)\bmod8)$ i
 | Index difference $l$ | Residue |
 |---|---|
 | $l\le0$ | $0\bmod 8$ |
-| $l>0$ odd | $2\mathbf1_{k\le2}\bmod4$ |
+| $l>0$ odd | $2\mathbf{1}_{k\le2}\bmod4$ |
 | $l\equiv2\bmod4$ | $0\bmod4$ |
 | $l>0$ divisible by four | $0\bmod8$ |
 
@@ -77,23 +77,23 @@ For $r>0$ periodic factors the coefficient of their product at index $n$ is a fi
 Work up to degree $m$. Write $T=I+C\mathcal A$, $K=T^{-1}\mathcal A$, $\rho=Cm+E=(h-2)/2$. The inverse is integral since $\mathcal A$ strictly raises order. By assertion 3, $\mathcal A^2=0\bmod2$. Therefore $K\equiv\mathcal A\bmod4$ and both assertions 2 and 3 also hold for $K$. We have
 
 $$
- P-m=T(D-m)+\rho\mathcal A.
+P-m=T(D-m)+\rho\mathcal A.
 $$
 
 Let $\beta P=m\beta$ be the unique left eigenvector with $\beta_m=1$ on positive indices. Define $\gamma=\beta T$. Then
 
 $$
- \gamma_m=1,\qquad (m-i)\gamma_i=\rho\sum_{j>i}\gamma_j K_{ji}.
+\gamma_m=1,\qquad (m-i)\gamma_i=\rho\sum_{j>i}\gamma_j K_{ji}.
 $$
 
-We claim that $\gamma_i$ is even for every $i<m$. Indeed, let $\ell=\lfloor\log_2m\rfloor$, $u=\nu_2\rho\ge\max(1,\ell-1)$ and $v_i=\nu_2(m-i)\le\ell$. Use descending induction. For $v_i=0$ the valuation of $\gamma_i$ is at least $u$, and at least $u+1$ if $i$ is even by assertion 3. For $1\le v_i\le \ell-1$ the sum gains one digit. The final term gains it from $K_{mi}$ and the intermediate terms from $\gamma_j$. Consequently $\nu_2\gamma_i\ge u+1-v_i\ge1$.
+We claim that $\gamma_i$ is even for every $i< m$. Indeed, let $\ell=\lfloor\log_2m\rfloor$, $u=\nu_2\rho\ge\max(1,\ell-1)$ and $v_i=\nu_2(m-i)\le\ell$. Use descending induction. For $v_i=0$ the valuation of $\gamma_i$ is at least $u$, and at least $u+1$ if $i$ is even by assertion 3. For $1\le v_i\le \ell-1$ the sum gains one digit. The final term gains it from $K_{mi}$ and the intermediate terms from $\gamma_j$. Consequently $\nu_2\gamma_i\ge u+1-v_i\ge1$.
 
 If $v_i=\ell=1$, the same one digit suffices. If $v_i=\ell\ge2$, the sum gains two digits. The final term gains two from $K_{mi}$. Intermediate terms with $j-i$ even gain one digit from each factor. When $j-i$ is odd, $v_j=0$. Either $i$ is even and $K_{ji}$ is even, or $j$ is even and $\gamma_j$ has valuation at least $u+1$. This finishes the induction.
 
 It follows that $\beta=\gamma T^{-1}$ reduces to the last coordinate projection modulo two. By triangularity, the product $\prod_{r=1}^{m-1}(P-r)$ on this space equals $(m-1)!\,t^{[m]}\beta$. Changing from $x$ to $t$ therefore gives
 
 $$
- \frac{m L_m^{(a,b)}}{8^{m-1}}=\beta(V^e t)\equiv1\pmod2.
+\frac{m L_m^{(a,b)}}{8^{m-1}}=\beta(V^e t)\equiv1\pmod2.
 $$
 
 This is the stated valuation. The last projection identity also shows that replacing $V^e t$ by **any** integral seed in this basis leaves the parity equal to that of its $m$th coefficient under the same row-count hypothesis. This conclusion relies on the actual operator.

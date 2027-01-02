@@ -7,29 +7,35 @@
 ## 結果
 
 $W=x+W^2W'-2xW(WW')'$、$V=WW'$、$D=x\partial_x$ とし
+
 $$
- Q=\partial_x W^3\partial_x,\qquad P_\alpha=D+2Q(D+\alpha),\qquad
- P=P_0,\qquad B=(W\partial_x)^3W
+Q=\partial_x W^3\partial_x,\qquad P_\alpha=D+2Q(D+\alpha),\qquad
+P=P_0,\qquad B=(W\partial_x)^3W
 $$
+
 を使う。$\alpha=0,1,3/2$ は順に右端の重み $5,9,11$ の作用素である。$B$ は $P_{3/2}$ の例外的な固有関数。$K=\mathbb C(x,W,V)$、$t^2=x$、$F=K(t)$ とする。
 
 **定理1。** 任意の正の実数 $m$ に対し、$F$ 上で
+
 $$
 \begin{array}{c|c}
- \text{方程式} & \text{微分ガロア群}\\ \hline
- (P-m)Y=0 & \mathrm{SL}_3(\mathbb C)\\
- (P-m)Y=B & \mathbb G_a^3\rtimes\mathrm{SL}_3(\mathbb C)
+\text{方程式} & \text{微分ガロア群}\\ \hline
+(P-m)Y=0 & \mathrm{SL}_3(\mathbb C)\\
+(P-m)Y=B & \mathbb G_a^3\rtimes\mathrm{SL}_3(\mathbb C)
 \end{array}
 $$
+
 となる。下の行は特解一つと同次基本解系を合わせた Picard–Vessiot 拡大を指す。従って定数体を増やさない微分体の中で、どの非斉次解についても $Y,\partial_xY,\partial_x^2Y$ は $F$ 上代数的に独立である。同次基本解を全て加えた体の上でも独立である。代数拡大・積分・指数積分を有限回使っても特解を構成できない。
 
 **定理2。** 元の枝 $W=x+O(x^2)$ で形式 Laurent 級数体 $\mathbb C((t))$ に基礎体を広げると、正整数 $m$ に対する上記の非斉次方程式の微分ガロア群は
+
 $$
- \boxed{\begin{cases}
- \mathbb G_m & L_{G_m}=0,\\
- \mathbb G_m\times\mathbb G_a & L_{G_m}\ne0.
- \end{cases}}
+\boxed{\begin{cases}
+\mathbb G_m & L_{G_m}=0,\\
+\mathbb G_m\times\mathbb G_a & L_{G_m}\ne0.
+\end{cases}}
 $$
+
 従って予想の焦点はこの局所的な加法群が全ての正整数で現れるかである。大域群を最大と示しても、局所群がどちらであるかは直ちには決まらない。例えば $m=1/2$ では同じ $B$ と同じ大域群のまま、正則な形式解が存在する。第6節では正整数のまま右辺だけを替えた例も示す。
 
 証明では [van der Put–Singer, *Galois Theory of Linear Differential Equations*, §§1–2](https://link.springer.com/book/10.1007/978-3-642-55750-7) の Picard–Vessiot 理論を用いる。具体的には基本解行列からの微分ガロア群の構成、固定体、部分拡大への制限と、係数体の定数体が代数閉ならば拡大が微分同型を除き一意であることを使う。
@@ -37,67 +43,86 @@ $$
 ## 1　有理的な対数微分を双対の二行で排除する
 
 [代数解の分類](../dual/resonance.md)と同じく
+
 $$
- v=W,\quad V=1+tr,\quad T=W\partial_x,\quad
- \partial=2tT=\partial_r+v\partial_t+(2t+2rt^2)\partial_v
+v=W,\quad V=1+tr,\quad T=W\partial_x,\quad
+\partial=2tT=\partial_r+v\partial_t+(2t+2rt^2)\partial_v
 $$
+
 とすると $F=\mathbb C(t,v,r)$。微分を体の非零元倍に取り替えても微分自己同型群は変わらない。$A=\mathbb C[t,v,r]$ で定数以外の $g\mid\partial g$ はないことを前稿第1節で示した。従って定数体は $\mathbb C$ である。
 
 **補題。** 以下の二つの方程式には、$\partial Y/Y\in F$ を満たす非零解がない。
+
 $$
- (P_0-m)Y=0,\qquad (P_1+1+m)Y=0.\tag{1}
+(P_0-m)Y=0,\qquad (P_1+1+m)Y=0.\tag{1}
 $$
+
 証明のため $P_\alpha Y=\lambda Y$ と書く。$\alpha=0,1$ で
+
 $$
- P_\alpha=2T^2(t^2 T)-trT+2\alpha\{vT^2+2(1+tr)T\}.
+P_\alpha=2T^2(t^2 T)-trT+2\alpha\{vT^2+2(1+tr)T\}.
 $$
+
 $4t(P_\alpha-\lambda)$ は $\partial$ に関してモニックな三階作用素であり、$t$ 以外で係数に極はない。対数微分 $a=\partial Y/Y$ が $g\ne t$ なる既約因子で極を持てば単純極である。二重以上なら $\partial^3 Y/Y=\partial^2a+3a\partial a+a^3$ の末項だけが最大の極位数を持つ。単純極では $c=ga/(\partial g)\bmod g$ が $c(c-1)(c-2)=0$ を満たす。$g=t$ では二階以下の係数の極位数が順に高々 $1,2,3$ なので同じく単純極に限る。この場合の指標多項式は
+
 $$
- c(c-2)(c+2\alpha).
+c(c-2)(c+2\alpha).
 $$
+
 実際 $P_\alpha t^c$ の $t^{c-4}$ の係数は $v^3c(c-2)(c+2\alpha)/4$ となる。これらは $\partial g$ が $g$ で割れないために有効な比較である。
 
 各極から $c\partial g/g$ を引き去れば
+
 $$
- a=\partial f/f+b,\quad b\in A,\quad
- f\in t^{-2\alpha} A\setminus\{0\}.
+a=\partial f/f+b,\quad b\in A,\quad
+f\in t^{-2\alpha} A\setminus\{0\}.
 $$
+
 重みを $(t,v,r)=(2,3,0)$ とする。$\partial$ は重みを高々1増やす。モニック作用素の $\partial^j$ 係数は $j<3$ で重みが高々 $3-j$。従って $\deg b>1$ なら $\partial$ を $\partial+b$ に替えて $f$ に作用させたとき、$b^3 f$ の最高重みが消えない。よって $b=b(r)$ は多項式である。
 
 ## 2　最高重みの二式
 
 $T$ を $T+b/(2t)$ に替えた $P_\alpha$ の、重みを1増やす部分を $M_\alpha$、重みを変えない部分を $N_\alpha$ と書く。$M_\alpha$ は $T$ を $D_0=v\partial_t/(2t)+tr\partial_v$、$1+tr$ を $tr$ に替えた作用素である。$k=v^2-4rt^3/3$ とすれば $D_0r=D_0k=0$。$f$ の最高重みを $n$ として
+
 $$
- M_\alpha f_n=0,\qquad
- M_\alpha f_{n-1}=\lambda f_n-N_\alpha f_n.\tag{2}
+M_\alpha f_n=0,\qquad
+M_\alpha f_{n-1}=\lambda f_n-N_\alpha f_n.\tag{2}
 $$
 
 $t^i v^j$（$i\ge-2\alpha,\ j=0,1$）を $\mathbb C[r,k]$ 上の基底に取り、無限遠の次数を $l=2i+3j$ とする。[最高次数の計算](../tower/infinite.md)と同様、$t=rs^2/12,\ v\sim r^2s^3/36$ の展開で $D_0=(1+O(s^{-6}))\partial_s$。次数 $l$ の先頭項は $M_\alpha$ により
+
 $$
- \frac{r^2}{72}l(l+5)(l+4\alpha)
+\frac{r^2}{72}l(l+5)(l+4\alpha)
 $$
+
 倍され、次数が1増える。この倍率が零のときは別に扱う。許される次数に $-5$ はなく、$M_\alpha 1=0$、$M_1(t^{-2})=0$。異なる基底元の次数は全て異なり、各次数は重みと法6で一致する。従って
+
 $$
- f_n=F(r,k)\quad\text{または}\quad
- f_n=t^{-2}F(r,k)\ (\alpha=1),\qquad F=f_*(r)k^d,\quad d\ge0 .
+f_n=F(r,k)\quad\text{または}\quad
+f_n=t^{-2}F(r,k)\ (\alpha=1),\qquad F=f_*(r)k^d,\quad d\ge0 .
 $$
+
 以下 $J=F_r+bF$ と略す。積の微分により
+
 $$
 \begin{aligned}
- N_0F&=-kJ/(4t^3)-rJ/3-8kF_k/3-50rt^3 F_k/9,\\
- N_1F&=-3kJ/(4t^3)+rJ-4kF_k-10rt^3F_k,\\
- N_1(t^{-2}F)&=3kJ/(4t^5)-F/t^2-2rt F_k/3 .
+N_0F&=-kJ/(4t^3)-rJ/3-8kF_k/3-50rt^3 F_k/9,\\
+N_1F&=-3kJ/(4t^3)+rJ-4kF_k-10rt^3F_k,\\
+N_1(t^{-2}F)&=3kJ/(4t^5)-F/t^2-2rt F_k/3 .
 \end{aligned}
 $$
+
 同じく
+
 $$
 \begin{aligned}
- M_0(tv)&=-k^2/(4t^3)+19rk/3+125r^2t^3/9,\\
- M_1(tv)&=-3k^2/(4t^3)+11rk+25r^2t^3,\\
- M_1(v/t^2)&=-rk/(2t^3)-2r^2/3,\\
- M_1(v/t)&=3k^2/(4t^5)+5r^2t/3 .
+M_0(tv)&=-k^2/(4t^3)+19rk/3+125r^2t^3/9,\\
+M_1(tv)&=-3k^2/(4t^3)+11rk+25r^2t^3,\\
+M_1(v/t^2)&=-rk/(2t^3)-2r^2/3,\\
+M_1(v/t)&=3k^2/(4t^5)+5r^2t/3 .
 \end{aligned}
 $$
+
 以上の恒等式は [check.py](check.py) で記号的にも確認できる。
 
 * $\alpha=0$ では (2) の右辺の次数が高々6なので $f_{n-1}=tvH$ に限る。$t^{-3},t^3$ を比較して $-kH=J,\ 5rH=2F_k$。ゆえに $5r(f_*'/f_*+b)+2d=0$。$r=0$ で $5\operatorname{ord}_0 f_*+2d=0$ だから $d=0$。従って $J=H=0$、定数項から $\lambda=0$。
@@ -109,26 +134,34 @@ $H,I$ はいずれも $r,k$ の多項式で零を許す。上記で $n-1$ にお
 ## 3　既約性と一つの局所変換
 
 (1) の第一式の解空間を $S$ とし、微分ガロア群を $G$ とする。$G$ に不変な直線があればその生成元の対数微分は固定体 $F$ に入り、補題と矛盾する。不変な平面があれば双対表現に不変直線が生じる。$d x$ に関する随伴を使えば双対は $(P^*-m)Z=0$ の解空間である。実際、$L=\sum_{j=0}^3 a_j\partial_x^j=P-m$ に対し
+
 $$
- \sum_{j=1}^3\sum_{i=0}^{j-1}(-\partial_x)^i(a_j Z)\,\partial_x^{j-1-i}Y
+\sum_{j=1}^3\sum_{i=0}^{j-1}(-\partial_x)^i(a_j Z)\,\partial_x^{j-1-i}Y
 $$
+
 の微分は $ZLY-YL^* Z$ であり、最高係数から非退化な定数値双線形対が得られる。$P^*=-(D+1)(1+2Q)$ なので $Z\mapsto(1+2Q)Z$ は双対から $P_1$ の固有値 $-1-m$ の解空間への単射である。これは不変直線を移すので (1) の第二式に反する。従って $G$ は既約である。また $4t(P-m)$ は
+
 $$
- \partial^3+(v/t)\partial^2+(2-v^2/t^2)\partial-4mt .\tag{3}
+\partial^3+(v/t)\partial^2+(2-v^2/t^2)\partial-4mt .\tag{3}
 $$
+
 Wronskian は定数倍を除き $1/t$ であるから $G\subseteq\mathrm{SL}_3$。
 
 次に $G$ が階数1の $N$ で $N^2=0$ となる $1+N$ を含むことを示す。元の $x$ での形式枝とは別に、$r=u,\ t(0)=0,\ v(0)=1$ として
+
 $$
- \frac{dt}{du}=v,\qquad \frac{dv}{du}=2t+2ut^2
+\frac{dt}{du}=v,\qquad \frac{dv}{du}=2t+2ut^2
 $$
+
 を形式的に解く。この代入は $F\to\mathbb C((u))$ の微分体埋め込みになる。まず多項式環からの写像の核が高さ1なら、生成元は前稿が排除した微分で保たれる因子となる。高さ2以上なら $t(u),v(u)$ は $\mathbb C(u)$ 上代数的である。しかし $t''=2t+2ut^2$ の非零代数解はない。実際、無限遠で代数関数を Puiseux 展開し、$t\sim c u^a$ を代入すると右辺の先頭同士が消える必要があり $t\sim-1/u$。従って $x=t^2,\ W=v$ に直したとき $W\sim x$ である。$V=1+ut$ とすれば $V=WW'$、$W=x+W^2W'-2xW(WW')'$ が従う。先頭が $x$ の Puiseux 解は一意である。二解の差の次数を $b>1$ とすると非線形部の差の次数は $b+1$ 以上だからである。よって $W$ は元の形式枝に等しく、その超越性に反する。
 
 $\delta=u\,d/du$ とすると、(3) に $u^3$ を掛けたものは
+
 $$
- \delta^2(\delta-2)+u^2\mathbb C[[u]]\delta^2+
- u^2\mathbb C[[u]]\delta+u^4\mathbb C[[u]]
+\delta^2(\delta-2)+u^2\mathbb C[[u]]\delta^2+
+u^2\mathbb C[[u]]\delta+u^4\mathbb C[[u]]
 $$
+
 の形である。従って $u^2$ から始まる解が一つある。また $u^z\sum_{i\ge0}c_i(z)u^i$, $c_0=1$ を代入し、$i\ge1$ の項を零とする。$z=0$ で分母が消えるのは $i=2$ のみで、分母は単純零点、分子は $z$ の倍数である。従って全ての $c_i$ は $z=0$ で正則。残る $z^2(z-2)u^z$ の項は二重に消え、$z=0$ で値と一階微分を取ると $f_0=1+O(u^2)$ と $f_0\log u+g(u)$ の二解が得られる。
 
 以上の三解は $\mathbb C((u))(\log u)$ にあり、その定数体は $\mathbb C$。実際 $\log u$ を不定元として無限遠で展開し、定数の最高次数を $j$ とすれば係数は複素定数、次項の微分では $1/u$ の留数から $j=0$。定数項を引いて同じ議論を適用すればよい。従って三解と微分を $F$ に加えた体は Picard–Vessiot 体であり、$\log u\mapsto\log u+1$ の制限で所要の $1+N$ を得る。
@@ -140,9 +173,11 @@ $G^\circ$ を単位連結成分とする。$1+jN$ は全ての整数 $j$ で $G$
 Lie 環 $\mathfrak g$ は $N=x\otimes\ell$ とその共役を含む。$G^\circ$ は既約多様体であり、表現の既約性から $\ell(gx)\ell(g^{-1}x)\ne0$ となる $g\in G^\circ$ がある。各因子が非零となる開集合が交わるからである。$U=\langle x,gx\rangle$ と $L=\ker\ell\cap\ker(\ell g^{-1})$ は直和をなし、$N,gNg^{-1}$ は $U$ 上の上下の基本行列の非零倍で $L$ では零。よって $\mathfrak g$ は左上の $\mathfrak{sl}(U)$ を含む。
 
 随伴作用で $\mathfrak{sl}_3$ はこの左上の部分、$\operatorname{diag}(1,1,-2)$ の直線、非対角の二つのブロック $U,U^*$ に分解する。連結群の表現の既約性から Lie 環の作用も既約なので、$\mathfrak g$ は両ブロックへ非零な射影を持つ。対角元 $\operatorname{diag}(1,-1,0)$ の随伴作用の固有値 $\pm1$ の和がちょうど両ブロックであり、そこへの射影は $\mathfrak g$ を保つ。どちらの射影も全射である。ブロック部分が全体より小さければ、既約性から二つの標準加群の間の同型のグラフであり、ある非零定数 $c$ と交代行列 $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ を用いて
+
 $$
- \begin{pmatrix}0&z\\cz^tJ&0\end{pmatrix}\quad (z\in U)
+\begin{pmatrix}0&z\\cz^tJ&0\end{pmatrix}\quad (z\in U)
 $$
+
 となる。基底の二元に対するこの行列の括弧は $\operatorname{diag}(1,1,-2)$ の非零倍である。その随伴作用は二つのブロックに $3,-3$ と作用するので、グラフは保存されず矛盾。従って両ブロックが全て含まれ、その括弧から対角成分も揃う。ゆえに $G=\mathrm{SL}_3$。
 
 非斉次解 $Y$ を一つ加えると、群 $\widetilde G$ は $S\rtimes G$ の部分群で $G$ へ全射となる。これは $(\partial-\partial B/B)\circ(P-m)$ の Picard–Vessiot 拡大に同次基本解系が含まれることによる。射影の核は $G$ で安定な平行移動の部分群なので零か全体である。零なら、$G$ の原始三乗根のスカラー行列に対応する元が中心にあり、特解全体のアフィン空間でただ一つの固定点を持つ。その固定点は $\widetilde G$ 全体の固定点であり $F$ 上の特解となる。これは [代数解の分類](../dual/resonance.md)に反する。従って平行移動の全体が現れる。
@@ -154,26 +189,32 @@ $$
 ## 5　元の形式枝で局所群を計算する
 
 ここから $m\ge1$ は整数。$E=\mathbb C((t))$ とすると元の枝では $v=t^2+O(t^4),\ \partial=v\,d/dt$ である。同次方程式には $h_m=x^m+O(x^{m+1})$ という解がある。$a^2=-2$ とし、(3) の残る解を
+
 $$
- \exp(\pm ar)t^\rho(1+O(t))
+\exp(\pm ar)t^\rho(1+O(t))
 $$
+
 の形で構成する。指数記号は形式的なもので、$\partial r=1$。定数項の指標式は $a^3+2a=0$、一次式は $(3a^2+2)\rho+a^2-4m=0$。従って $\rho=-m-1/2$。第 $j\ge1$ 係数を決める $t^{j+1}$ での倍率は $(3a^2+2)j=-4j$ で、一意に進む。
 
 $U=\exp(ar)t^\rho$ とすれば $\partial U/U=a+\rho v/t$。もう一方の因子は $t^{-2m-1}/U$ でよい。$E$ の非零元の対数微分は $O(t)$ なので、$a+\rho v/t$ の非零整数倍はそのようには書けない。従って $U$ を超越変数として加えた $E(U)$ は定数を増やさない。実際 $U$ の冪で展開すれば、定数の各非零次数の係数に対数微分の矛盾が生じる。これが同次 Picard–Vessiot 体である。
 
 $[P,\log x]=1+2(W^3/x^2)D^2+4(D+1)(W^3/x^2)D$ なので、$[P,\log x]h_m$ の先頭項は $x^m$。固有基底での $B$ の第 $m$ 成分を消すように選べば、特解は
+
 $$
- Y=Y_0+\frac{L_{G_m}}{4^{m-1}(m-1)!}h_m\log x,
- \qquad Y_0\in\mathbb C[[x]]
+Y=Y_0+\frac{L_{G_m}}{4^{m-1}(m-1)!}h_m\log x,
+\qquad Y_0\in\mathbb C[[x]]
 $$
+
 となる。$\partial\log x=2v/t$ は $E(U)$ 内に原始関数を持たない。もしあれば $U$ の零次係数を取り、$v$ で割ると $E$ で $2/t$ を積分できてしまう。従って $\log x$ をさらに不定元として加えても定数体は変わらない。これは第3節と同じ最高次数の比較による。$U$ の非零定数倍と $\log x$ の定数平行移動は独立に行え、後者は対数項がある場合だけ必要である。これで定理2を得る。
 
 ## 6　局所群を大域群だけから判定できないこと
 
 [前稿第4節](../dual/resonance.md) の
+
 $$
- B_*=B-\frac27\left(\frac{V^2-2V}{2x}+1\right)
+B_*=B-\frac27\left(\frac{V^2-2V}{2x}+1\right)
 $$
+
 で $m=1$ とする。$B$ と $B_*$ はともに代数特解を許さないので、上の大域群はどちらも $\mathbb G_a^3\rtimes\mathrm{SL}_3$ である。同次作用素も完全に一致するため、同次方程式の $p$ 曲率は還元できる全ての素数で一致する。しかし $B_*$ は $x^2$ から始まるので局所群は $\mathbb G_m$、元の $B$ では $L_{G_1}=1$ から $\mathbb G_m\times\mathbb G_a$ となる。
 
 この例の $B_*$ は $P_{3/2}B=B$ の例外固有関数ではない。したがってこの比較は、初期値自身を使った議論、特に [非斉次項を含む曲率](../dual/curvature.md) による解決の可能性を否定しない。
@@ -181,36 +222,48 @@ $$
 ## 7　特解の最小微分方程式の階数と発散の強さ
 
 **定理3。** $m>0$ とする。元の右辺 $B$ に対する特解 $Y$ の $\mathbb C(x)$ 上での代数微分方程式の最小階数は厳密に5である。正則な形式解 $Y=\sum y_n x^n$ がある場合、Gevrey 次数も厳密に2である。すなわち
+
 $$
- |y_n|\le C^{n+1}(n!)^2
+|y_n|\le C^{n+1}(n!)^2
 $$
+
 がある $C$ で成り立ち、2を任意に小さくすれば、どの $C$ を選んでも成立しない。特に収束冪級数解は存在しない。
 
 **証明。** $Y_i=\partial_x^iY$ とする。$v=W,\ V=WW'$ の微分は
+
 $$
- v'=V/v,\qquad V'=1/(2v)+(V-1)/(2x).
+v'=V/v,\qquad V'=1/(2v)+(V-1)/(2x).
 $$
+
 定理1から $v,V,Y_0,Y_1,Y_2$ は $\mathbb C(x)$ 上代数的に独立である。また
+
 $$
- Y_3=A Y_2+C Y_1+\frac{mY_0+B}{2xv^3},\quad
- A=-2/x-3V/v^2,\quad C=-1/(2v^3)-3V/(xv^2)
+Y_3=A Y_2+C Y_1+\frac{mY_0+B}{2xv^3},\quad
+A=-2/x-3V/v^2,\quad C=-1/(2v^3)-3V/(xv^2)
 $$
+
 である。$Y_4$ での $Y_2$ の係数は $A'+A^2+C$。$u=V/v^2$ を使って $v,u$ を独立変数に取ると
+
 $$
- A'+A^2+C=6/x^2+15u^2+15u/(2x)+3/(2xv^2)-2/v^3 .
+A'+A^2+C=6/x^2+15u^2+15u/(2x)+3/(2xv^2)-2/v^3 .
 $$
+
 よって $\partial(Y_3,Y_4)/\partial(u,v)$ の行列式の $Y_2^2$ 係数は $9/(xv^3)-18/v^4\ne0$。標数零のヤコビ判定から $Y_0,\ldots,Y_4$ が代数的に独立となる。しかも全微分は超越次数5の微分体 $\mathbb C(x,v,V,Y_0,Y_1,Y_2)$ に属する。これで階数はちょうど5であり、$W$ は $\mathbb C(x,Y_0,\ldots,Y_4)$ 上代数的である。
 
 $W$ の Gevrey 次数は [第9稿](../../ninth/borel.md) または [塔の定理2](../tower/README.md) の正係数漸化式からちょうど2である。後者を用いると、$a_n=[z^n] (-W(-z)/z)$ について $(n!)^2\le a_n$。逆向きは $a_n\le M^n(n!)^2$ を帰納する。漸化式の倍率が $O(n^2)$ であり、$\sum_{i+j+k=n-1}(i!j!k!)^2\le 9((n-1)!)^2$ なので $M$ を大きく取ればよい。二項和では端以外の二項係数が総次数以上である。従って $B$ と $W^3/x^2=\sum K_i x^i$ も同じ上界を適当な定数で満たす。
+
 $$
- (n-m)y_n=[x^n]B-2(n+1)\sum_{i=1}^{n-1} K_i(n-i)^2 y_{n-i}.
+(n-m)y_n=[x^n]B-2(n+1)\sum_{i=1}^{n-1} K_i(n-i)^2 y_{n-i}.
 $$
+
 $n>2m+2$ で $2(n+1)/(n-m)$ は有界で、$(n-i)^2/\binom ni^2\le1$。$|K_i|\le M^{i+1}(i!)^2$ とし、$C$ を十分大きくとって $\sum_{i\ge1}M(M/C)^i$ を十分小さくすると $|y_n|\le C^{n+1}(n!)^2$ の帰納法が閉じる。
 
-逆に $Y$ が $1\le\sigma<2$ の Gevrey 上界を持つとする。この上界は微分や有限積で保たれ、さらにこの上界を持つ級数を係数とする非自明な多項式の形式冪級数根にも引き継がれる。最後の点を確認する。根を $Z$、多項式を $H$ とし、必要なら $H$ を根の変数で微分して $H_Z(Z)\ne0$ とする。$h=\operatorname{ord}H_Z(Z)$、$N>h$ として $Z=Z_{<N}+x^N U$ を代入し $x^{N+h}$ で割ると
+逆に $Y$ が $1\le\sigma<2$ の Gevrey 上界を持つとする。この上界は微分や有限積で保たれ、さらにこの上界を持つ級数を係数とする非自明な多項式の形式冪級数根にも引き継がれる。最後の点を確認する。根を $Z$、多項式を $H$ とし、必要なら $H$ を根の変数で微分して $H_Z(Z)\ne0$ とする。$h=\operatorname{ord}H_Z(Z)$、$N>h$ として $Z=Z_{< N}+x^N U$ を代入し $x^{N+h}$ で割ると
+
 $$
- U=A(x)+x\sum_{j=1}^d A_j(x)U^j
+U=A(x)+x\sum_{j=1}^d A_j(x)U^j
 $$
+
 の形に書ける。ここで係数は同じ上界を満たす。$\sum_{i=0}^n(i!(n-i)!)^\sigma\le3(n!)^\sigma$ を繰り返すと、$|U_i|\le C_0 M^i(i!)^\sigma$ の帰納で、右辺の和の寄与は $C_1 M^{n-1}(n!)^\sigma$ 以下になる。$C_0$ は $A$ の上界を十分覆うように固定し、その後に $M$ を係数の指数定数より十分大きく取れば、$C_1$ は $M,n$ に依存しない。これで引き継ぎが従う。$W$ の代数関係の分母を払って適用すると $W$ も同じ上界を持つことになり矛盾する。□
 
 これらは有限の検査上限に依存しない必要条件である。最大の大域群、微分階数5、厳密な Gevrey 次数2はいずれも発散する形式冪級数の存在とは両立する。正整数の全てで局所群に加法群が現れるという主張は未証明である。

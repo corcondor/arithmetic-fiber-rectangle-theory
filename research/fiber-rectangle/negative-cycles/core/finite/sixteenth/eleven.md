@@ -3,9 +3,11 @@
 Original idea by Yuta Shibahara (corcondor). Research developed jointly with AI. 31 December 2026. Unrefereed.
 
 Use the [same deformation](../fifteenth/pencils.md)
+
 $$
- W_t=x+t\{W_t^2W_t'-2xW_t(W_tW_t')'\}=W(tx)/t.
+W_t=x+t\{W_t^2W_t'-2xW_t(W_tW_t')'\}=W(tx)/t.
 $$
+
 Here $L_m(t)$ is the depth-$m$ polynomial obtained by using $W_t$ in the original triangular construction. Thus $L_m(1)=L_{G_m}$ for the original iterated bracket. We study all positive indices $m$ **outside the two classes $0,-1\bmod p$**.
 
 **Theorem.** For every fixed unit $t\in\mathbb Z_p^\times$ the number of positive integer indices in this domain with $L_m(t)=0$ is at most **5 at 11** and **6 at 41**. The bound is zero on the entire discs $t\equiv2\bmod11$ and $t\equiv5,9,33,38,40\bmod41$, respectively. For $t\equiv1\bmod p$ the bounds are 1 at 11 and 2 at 41.
@@ -23,28 +25,36 @@ For example $\alpha_6(Z)\equiv3+6Z\bmod11$. In particular every $T\ge0$ occurs o
 ## 1. Common coordinates
 
 Set $D=x\partial_x$, $f(m)=2m^2(m+1)$,
+
 $$
- K_t=W_t^3/x^2,\quad V_t=W_tW_t',\quad
- \beta_t=(W_t^2V_t'-V_t^2/2)/x,\quad
- S_m(t)=L_m(t)/(4^{m-1}(m-1)!).
+K_t=W_t^3/x^2,\quad V_t=W_tW_t',\quad
+\beta_t=(W_t^2V_t'-V_t^2/2)/x,\quad
+S_m(t)=L_m(t)/(4^{m-1}(m-1)!).
 $$
+
 Both $[x^i]K_t$ and $[x^i]\beta_t$ scale from $t=1$ by $t^{i-1}$, with coefficients integral at odd primes. The [reversed recursion](../eighth/method.md) and its [exponential factorization](../eleventh/layers.md) are algebraic in these inputs. They give
+
 $$
- z_0=1,\qquad jz_j=f(m-j)[x^j](K_t z),\qquad
- \frac{S_m(t)}{m+1}=[x^m]\beta_t z,\qquad
- z=G\exp\Big(\sum_{i\ge1}N_i(m,t)x^i/i\Big).
+z_0=1,\qquad jz_j=f(m-j)[x^j](K_t z),\qquad
+\frac{S_m(t)}{m+1}=[x^m]\beta_t z,\qquad
+z=G\exp\Big(\sum_{i\ge1}N_i(m,t)x^i/i\Big).
 $$
+
 Here $\phi_m(u)=(f(m-u)-f(m))/u$,
+
 $$
- G=1+\phi_m(D+f(m)U)U,\qquad U=K_tG,\qquad N_i(m,t)=f(m)[x^i]U.
+G=1+\phi_m(D+f(m)U)U,\qquad U=K_tG,\qquad N_i(m,t)=f(m)[x^i]U.
 $$
+
 The series $U,G$ have coefficients in $\mathbb Z[m,t]$ by triangularity.
 
 Take $1\le r\le p-2$, $1\le t_0\le p-1$ and $t=t_0+pZ$. Define
+
 $$
- C_r(t)=\frac{S_r(t)}{r+1},\quad C_0=C_r(t_0)\bmod p,\quad
- \delta_j=([x^{jp}]U-[x^j]U)_{m=r,\,t=t_0}\bmod p .
+C_r(t)=\frac{S_r(t)}{r+1},\quad C_0=C_r(t_0)\bmod p,\quad
+\delta_j=([x^{jp}]U-[x^j]U)_{m=r,\,t=t_0}\bmod p .
 $$
+
 Write $k$ for the first $j$ with $\delta_j\ne0$. At 11 and 41 every pair here has $k\le3$. For $k>1$ every seed $C_0$ is nonzero. These two statements follow from the finite calculation in Section 5.
 
 All reductions of analytic functions below are coefficientwise. A restricted integral series has integral coefficients tending to zero as their total degree tends to infinity. A nonzero reduction of degree $d$ in one variable bounds the number of distinct integral roots by $d$. Indeed at a root $u$ the quotient by $T-u$ has coefficients $b_i=\sum_{j>i}a_j u^{j-i-1}$, still integral and restricted. Reducing the product lowers the degree of the quotient by one.
@@ -54,52 +64,65 @@ All reductions of analytic functions below are coefficientwise. A restricted int
 ### A unit first discrepancy
 
 If $k=1$, write $m=r+pT$. The [path interpolation](../eighth/lift.md), with the [full tail convention](../twelfth/minus.md), gives an integral restricted series $F(T,Z)$ satisfying
+
 $$
- F(T,Z)=\frac{S_m(t)}{(m+1)z_{pT}},\quad
- \nu_p L_m(t)=\nu_p F(T,Z)\quad(T\in\mathbb Z_{\ge0}),\qquad F(0,Z)=C_r(t).
+F(T,Z)=\frac{S_m(t)}{(m+1)z_{pT}},\quad
+\nu_p L_m(t)=\nu_p F(T,Z)\quad(T\in\mathbb Z_{\ge0}),\qquad F(0,Z)=C_r(t).
 $$
-To see the extra variable is legitimate, use the ring of series in the path variable $J,T,Z$ whose coefficient of total degree $d$ is in $p^d\mathbb Z_p$. Every jump and terminal weight belongs to this ring by $t=t_0+pZ$. At an intermediate vertex the denominator has unit constant and linear coefficient divisible by $p$. Split paths at visited multiples of $p$. The final tail after the last visited multiple $(T-l)p$ may have any length $0\le b<r+lp$ provided no positive partial distance is divisible by $p$. Jumps can cross unvisited multiples. The leading block is a unit modulo $p$ since its residue is $f(r)\delta_1$ by the [composition identity](../fifteenth/pencils.md). In the interpolated ratio equation, substitution of integral affine shifts and inversion of units preserve this ring and are nonexpanding for the uniform coefficient metric. All terms involving an unknown ratio carry $p^{l-1}$ for $l\ge2$, so the contraction still applies. The terminal sum carries $p^l$, and the output retains the degree bound. Thus $F\equiv C_0$ and, if $C_0=0$, $F/p$ reduces to an affine polynomial in $T,Z$.
+
+To see the extra variable is legitimate, use the ring of series in the path variable $J,T,Z$ whose coefficient of total degree $d$ is in $p^d\mathbb Z_p$. Every jump and terminal weight belongs to this ring by $t=t_0+pZ$. At an intermediate vertex the denominator has unit constant and linear coefficient divisible by $p$. Split paths at visited multiples of $p$. The final tail after the last visited multiple $(T-l)p$ may have any length $0\le b< r+lp$ provided no positive partial distance is divisible by $p$. Jumps can cross unvisited multiples. The leading block is a unit modulo $p$ since its residue is $f(r)\delta_1$ by the [composition identity](../fifteenth/pencils.md). In the interpolated ratio equation, substitution of integral affine shifts and inversion of units preserve this ring and are nonexpanding for the uniform coefficient metric. All terms involving an unknown ratio carry $p^{l-1}$ for $l\ge2$, so the contraction still applies. The terminal sum carries $p^l$, and the output retains the degree bound. Thus $F\equiv C_0$ and, if $C_0=0$, $F/p$ reduces to an affine polynomial in $T,Z$.
 
 ### Later first discrepancies
 
-For $k=2,3$ put $a=kp$, $m_0=r+ep$, $m=m_0+aT$ with $0\le e<k$. We extend the [one-variable slope proof](../thirteenth/slopes.md). The product
+For $k=2,3$ put $a=kp$, $m_0=r+ep$, $m=m_0+aT$ with $0\le e< k$. We extend the [one-variable slope proof](../thirteenth/slopes.md). The product
+
 $$
- H=\prod_{1\le i<a}\mathcal A(x^i)^{(N_i(m_0,t_0)-N_{i/p}(m_0,t_0))/i},
- \qquad
- \mathcal A(x)=\exp\Big(\sum_{l\ge0}x^{p^l}/p^l\Big)
-$$
-uses $N_{i/p}=0$ for nonintegral subscripts. The exponents are integral by the vanishing discrepancies below $k$ and $a<p^2$. Artin–Hasse integrality gives integral coefficients of $H$. Set
-$$
- h_i=[x^i]D\log H,\qquad E_i=(N_i(m,t)-h_i)/i,\qquad
- \sigma=p E_a,\qquad R=\beta_t G H\exp\Big(\sum_{i\ne a,\,i\ge1} E_i x^i\Big).
-$$
-Telescoping gives $h_i=N_i(m_0,t_0)$ for $i<a$ and $h_{jp}=N_j(m_0,t_0)$ for $k\le j<p$. Thus $\sigma$ has constant reduction $\sigma_0=f(r)\delta_k/k\ne0$ and restricted integral inverse. Define
-$$
- F_e(T,Z)=\sum_{\ell\ge0}
- p^\ell T_{\underline\ell}\sigma^{-\ell}[x^{m_0+a\ell}]R ,
- \quad T_{\underline\ell}=T(T-1)\cdots(T-\ell+1).
-$$
-For nonnegative integer $T$ this terminates. Restoring the missing exponential gives
-$$
- F_e=p^T T!\sigma^{-T}\frac{S_m(t)}{m+1},\quad
- \nu_p L_m(t)=\nu_p((m-1)!)-T-\nu_p(T!)+\nu_p F_e .
- \tag{1}
+H=\prod_{1\le i<a}\mathcal A(x^i)^{(N_i(m_0,t_0)-N_{i/p}(m_0,t_0))/i},
+\qquad
+\mathcal A(x)=\exp\Big(\sum_{l\ge0}x^{p^l}/p^l\Big)
 $$
 
-For $i<a$ prime to $p$ the entire coefficient $E_i$ is divisible by $p$. For $i=jp<a$ its reduction is
+uses $N_{i/p}=0$ for nonintegral subscripts. The exponents are integral by the vanishing discrepancies below $k$ and $a< p^2$. Artin–Hasse integrality gives integral coefficients of $H$. Set
+
 $$
- E_{jp}\equiv\big(kT\partial_m N_{jp}+Z\partial_t N_{jp}\big)(r,t_0)/j .
+h_i=[x^i]D\log H,\qquad E_i=(N_i(m,t)-h_i)/i,\qquad
+\sigma=p E_a,\qquad R=\beta_t G H\exp\Big(\sum_{i\ne a,\,i\ge1} E_i x^i\Big).
 $$
+
+Telescoping gives $h_i=N_i(m_0,t_0)$ for $i< a$ and $h_{jp}=N_j(m_0,t_0)$ for $k\le j< p$. Thus $\sigma$ has constant reduction $\sigma_0=f(r)\delta_k/k\ne0$ and restricted integral inverse. Define
+
+$$
+F_e(T,Z)=\sum_{\ell\ge0}
+p^\ell T_{\underline\ell}\sigma^{-\ell}[x^{m_0+a\ell}]R ,
+\quad T_{\underline\ell}=T(T-1)\cdots(T-\ell+1).
+$$
+
+For nonnegative integer $T$ this terminates. Restoring the missing exponential gives
+
+$$
+F_e=p^T T!\sigma^{-T}\frac{S_m(t)}{m+1},\quad
+\nu_p L_m(t)=\nu_p((m-1)!)-T-\nu_p(T!)+\nu_p F_e .
+\tag{1}
+$$
+
+For $i< a$ prime to $p$ the entire coefficient $E_i$ is divisible by $p$. For $i=jp< a$ its reduction is
+
+$$
+E_{jp}\equiv\big(kT\partial_m N_{jp}+Z\partial_t N_{jp}\big)(r,t_0)/j .
+$$
+
 For $i>a$ each coefficient has valuation at least $-\nu_p(i)$. Put $c=1/(p-1)$ and $\theta=k(1+c)/(k+1)$. The factorial loss per factor of an exponential is at most $c$. Below $a$ the worst cost per unit of $x$-degree, multiplied by $a$, is at most $ck\le\theta$. Above $a$ it is at most $(\nu_p(i)+c)a/i\le\theta$ by considering $\nu_p(i)=0,1,\ge2$. Hence the $\ell$th summand has valuation at least $(1-\theta)\ell-\theta m_0/a>-1$. This proves restricted integrality, and the bound is positive from $\ell=k+1$ since $p>(k+1)^2$ in all cases here.
 
-In the remaining terms the required degree is below $k(k+1)p<p^2$. Only factors at $jp$ with $j\ge k+1$ can lose a digit, and no such multiplicity reaches $p$. Exactly $\ell$ such losses are needed modulo $p$, since an additional factor would exceed the available degree. The remaining degree is at most $r+(e-\ell)p$, allowing at most $e-\ell$ linear terms at smaller multiples of $p$. This proves $\deg\overline F_e\le e$ in both variables together. For equality all costly factors must be at $(k+1)p$ and all smaller linear ones at $p$, leaving the degree-$r$ coefficient $C_0$. The binomial sum over $\ell$ yields the homogeneous part
+In the remaining terms the required degree is below $k(k+1)p< p^2$. Only factors at $jp$ with $j\ge k+1$ can lose a digit, and no such multiplicity reaches $p$. Exactly $\ell$ such losses are needed modulo $p$, since an additional factor would exceed the available degree. The remaining degree is at most $r+(e-\ell)p$, allowing at most $e-\ell$ linear terms at smaller multiples of $p$. This proves $\deg\overline F_e\le e$ in both variables together. For equality all costly factors must be at $(k+1)p$ and all smaller linear ones at $p$, leaving the degree-$r$ coefficient $C_0$. The binomial sum over $\ell$ yields the homogeneous part
+
 $$
- [\overline F_e]_{\deg e}
- =\frac{C_0}{e!}(\Lambda T+\Xi Z)^e,\quad
- \Lambda=k\partial_m N_p(r,t_0)+\frac{k\delta_{k+1}}{(k+1)\delta_k},\qquad
- \Xi=\partial_t N_p(r,t_0)=f(r)\partial_t\delta_1(t_0).
- \tag{2}
+[\overline F_e]_{\deg e}
+=\frac{C_0}{e!}(\Lambda T+\Xi Z)^e,\quad
+\Lambda=k\partial_m N_p(r,t_0)+\frac{k\delta_{k+1}}{(k+1)\delta_k},\qquad
+\Xi=\partial_t N_p(r,t_0)=f(r)\partial_t\delta_1(t_0).
+\tag{2}
 $$
+
 The derivative is taken on the polynomial before evaluation. In particular $\overline F_0=C_0$.
 
 ## 3. Simple branches and polynomial norms
@@ -124,14 +147,17 @@ Explicitly, $t_*=t_0+41Z_*$ with $Z_*\equiv-(A+BT)/C\bmod41$. Formula (1) preser
 ## 4. Singular reductions and completion of the square
 
 There are only two rows with $B=0$. For $(p,t_0,r)=(41,10,33)$ the affine reduction is 21, giving no zero. For $(11,5,8)$ we have $k=2$, $\delta_2=9$, $\overline F_1=10Z$. A root requires $Z=11Y$. In fact
+
 $$
- \boxed{F_1(T,11Y)/11\equiv 9+9T^2-Y\pmod{11}.} \tag{3}
+\boxed{F_1(T,11Y)/11\equiv 9+9T^2-Y\pmod{11}.} \tag{3}
 $$
 
-To certify the degree needed for (3), give series in $T,Z$ the weighted valuation $\inf(\nu_{11}(\text{coefficient})-d/4)$ over total degrees $d$. Here $a=22$, $m_0=19$, $\theta=11/15$. The coefficients of $\beta_t,G,\sigma,\sigma^{-1}$ have nonnegative weighted valuation. For $i<a$ prime to 11, $E_i$ has weighted valuation at least $3/4$, and $E_{11}$ at least $-1/4$. Thus $2(c+1/4)=7/10<\theta$ still suffices below $a$, while the bound above $a$ is unchanged. Counting also the weight of the falling factorial, the $\ell$th summand has weighted valuation at least
+To certify the degree needed for (3), give series in $T,Z$ the weighted valuation $\inf(\nu_{11}(\text{coefficient})-d/4)$ over total degrees $d$. Here $a=22$, $m_0=19$, $\theta=11/15$. The coefficients of $\beta_t,G,\sigma,\sigma^{-1}$ have nonnegative weighted valuation. For $i< a$ prime to 11, $E_i$ has weighted valuation at least $3/4$, and $E_{11}$ at least $-1/4$. Thus $2(c+1/4)=7/10< \theta$ still suffices below $a$, while the bound above $a$ is unchanged. Counting also the weight of the falling factorial, the $\ell$th summand has weighted valuation at least
+
 $$
- (1-\theta-1/4)\ell-\theta\,19/22=\ell/60-19/30 .
+(1-\theta-1/4)\ell-\theta\,19/22=\ell/60-19/30 .
 $$
+
 For $d\ge7$, $d/4-19/30>1$, so these coefficients vanish modulo $121$. After $Z=11Y$ and division by 11, the only $Y$-term modulo 11 comes from $10Z$. For $Y=0$, the seven values at $T=0,\ldots,6$ are $9,7,1,2,10,3,3$. They determine the polynomial of degree at most six and prove (3).
 
 At 41 there are four rows with $k=3$. All have $B\ne0$. The reductions for $e=2$ have the following coefficients and discriminant in $T$.
@@ -144,13 +170,17 @@ At 41 there are four rows with $k=3$. All have $B\ne0$. The reductions for $e=2$
 |$(36,2)$|$14,36,20,17,28,26$|$16$|
 
 There is also an exact local description for all these quadratics. Write $P(T,Z)$ for the restricted series in question, using $Y$ instead of $Z$ in (3), and $u$ for the displayed unit coefficient of $T^2$. Its derivative in $T$ reduces to an affine function of slope $2u$. The simple-branch argument gives its unique analytic critical point $b(Z)$. Expanding around $b$ gives
+
 $$
- P(b+V,Z)=P(b,Z)+u V^2(1+pR(V,Z))
+P(b+V,Z)=P(b,Z)+u V^2(1+pR(V,Z))
 $$
+
 with $R$ restricted integral. The square root of $1+pR$ is a restricted series congruent to 1, by contraction or binomial expansion. Therefore $S=V\sqrt{1+pR}$ is a bijective analytic isometry in $V$ at fixed $Z$. The exact root test becomes
+
 $$
- S^2=-P(b(Z),Z)/u .
+S^2=-P(b(Z),Z)/u .
 $$
+
 The right side reduces to the discriminant divided by $4u^2$. Whenever this is affine with unit slope, it is itself a bijective analytic isometry of the parameter. This includes (3), where the reduction is $(Y-9)/9$. In the final 41-adic row the reduction is always a nonzero square, giving exactly two distinct 41-adic roots for every parameter on that disc. These counts concern the interpolated variable, with no inference that either root is a nonnegative integer.
 
 ## 5. Exact certificate and count

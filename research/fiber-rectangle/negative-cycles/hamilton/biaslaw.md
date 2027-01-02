@@ -15,31 +15,31 @@
 符号を $\xi_{ij}=\pm1$、その平均を $W_{ij}$ とします。全ての符号を一括反転しても、頂点で切り替えても、両符号が現れるかどうかと、半々からのずれの絶対値は保存されます。そこで $\delta,x_i\in\{\pm1\}$ を選び、変換後の符号 $\xi'_{ij}=\delta x_i x_j \xi_{ij}$ について
 
 $$
- r_{ij}=\frac{1-\delta x_i x_j W_{ij}}2,\qquad
- R=\sum_{i<j}r_{ij}
+r_{ij}=\frac{1-\delta x_i x_j W_{ij}}2,\qquad
+R=\sum_{i<j}r_{ij}
 $$
 
 の $R$ を最小にします。最小にしても $r_{ij}>1/2$ の辺が残ることがあります。最初から全て $W_{ij}\ge0$ ならそのまま使えます。さらに
 
 $$
- \theta=pR,\quad V=\prod_{i<j}(1-pr_{ij}),\qquad
- \Lambda=\frac{2R}{n-1},\quad u_i=\frac{2}{n-1}\sum_{j\ne i}r_{ij}
+\theta=pR,\quad V=\prod_{i<j}(1-pr_{ij}),\qquad
+\Lambda=\frac{2R}{n-1},\quad u_i=\frac{2}{n-1}\sum_{j\ne i}r_{ij}
 $$
 
 とします。1頂点だけの切替で改善できないので $0\le u_i\le1$ です。$\theta$ は条件付け前のグラフ全体での負辺の期待本数、$\Lambda$ は一様なハミルトン閉路1本の上での期待本数です。
 
 ## 二つの必要十分条件
 
-$X$ を実際に得た符号付きグラフでの負のハミルトン閉路の割合とし、$\mathcal B=\{0<X<1\}$ とします。$c\ge17/2$ なら、[定理1・2](biaslaw.pdf#page=3)は次のようになります。
+$X$ を実際に得た符号付きグラフでの負のハミルトン閉路の割合とし、$\mathcal B=\{0< X<1\}$ とします。$c\ge17/2$ なら、[定理1・2](biaslaw.pdf#page=3)は次のようになります。
 
 $$
- \Pr(\mathcal B)\to0\iff\theta\to0,\qquad
- \Pr(\mathcal B)\to1\iff V\to0,
+\Pr(\mathcal B)\to0\iff\theta\to0,\qquad
+\Pr(\mathcal B)\to1\iff V\to0,
 $$
 
 $$
- X\xrightarrow{\Pr}\frac12\iff
-       e^{-\Lambda}(1-\max_i u_i+1/c)\to0.
+X\xrightarrow{\Pr}\frac12\iff
+e^{-\Lambda}(1-\max_i u_i+1/c)\to0.
 $$
 
 全ての $pr_{ij}$ が1から一定以上離れていれば、$V\to0$ は $\theta\to\infty$ と同値です。確率1の辺を許すと最初の例のように違います。
@@ -47,37 +47,37 @@ $$
 $c\to\infty$ なら、両符号が現れる確率を $1-V$ で近似できます。$1-V>0$ なら**相対誤差**も0に近づきます。$V=1$ なら確率は厳密に0です。さらに符号平均について
 
 $$
- \delta^n(1-2X)
-     =e^{-2\Lambda}\prod_i\big[(1-u_i)e^{u_i}\big]^2+o_{L^2}(1)
+\delta^n(1-2X)
+=e^{-2\Lambda}\prod_i\big[(1-u_i)e^{u_i}\big]^2+o_{L^2}(1)
 $$
 
-となります。右辺の誤差の二乗平均は0に収束します。いずれも $17/2$ は[閉路本数の定理](half.md)が与える十分条件です。$1/2<c<17/2$ の全域に対する主張はしていません。
+となります。右辺の誤差の二乗平均は0に収束します。いずれも $17/2$ は[閉路本数の定理](half.md)が与える十分条件です。$1/2< c<17/2$ の全域に対する主張はしていません。
 
 ## クロネッカーのデルタがどこに入るか
 
 同じグラフからハミルトン閉路 $T,U$ を独立一様に選びます。辺の符号積を $\chi_T$ とすると
 
 $$
-  \mathbb E_\xi[\chi_T\chi_U\mid T,U,G]
-       =\prod_{e\in T\triangle U} W_e .
+\mathbb E_\xi[\chi_T\chi_U\mid T,U,G]
+=\prod_{e\in T\triangle U} W_e .
 $$
 
 公平な符号ではこれが柴原勇太の次元の証明に用いたクロネッカーのデルタ $\mathbf 1_{\{T=U\}}$ です。不公平な場合も対称差の積として残ります。$c\to\infty$ では[二つの閉路の重なり](growth.pdf#page=13)は頂点数に比べて小さく、対称差はほとんどの頂点で次数4です。一つの閉路は次数2です。同じ[長方形の交換と頂点ごとの計算](longcycles.pdf#page=13)を両方に使うと、次数4の答えが次数2の答えの二乗に近づき、符号平均の分散が消えます。
 
 ## 切替を全探索せずに判定できる
 
-- **両符号の出現**　各頂点 $a$ と両方の $\gamma=\pm1$ について、$y_a=1$、$y_i=\gamma\operatorname{sgn}(W_{ai})$ とし、$\gamma y_i y_j$ で変換します。0の符号は正とします。この $2n$ 通りの中の最小値 $\widehat R$ は $R\le\widehat R\le(5-4/n)R$ を満たし、$4R<n$ なら厳密に $R$ です。上の出現判定と相対誤差の式にはこの候補を使えます。
+- **両符号の出現**　各頂点 $a$ と両方の $\gamma=\pm1$ について、$y_a=1$、$y_i=\gamma\operatorname{sgn}(W_{ai})$ とし、$\gamma y_i y_j$ で変換します。0の符号は正とします。この $2n$ 通りの中の最小値 $\widehat R$ は $R\le\widehat R\le(5-4/n)R$ を満たし、$4R< n$ なら厳密に $R$ です。上の出現判定と相対誤差の式にはこの候補を使えます。
 - **半々になる条件と負の割合**　頂点 $i$ を含む全三角形で $W_{ij}W_{jl}W_{li}$ の平均 $m_i$ を取ります。$\mu_3=\sum_i m_i/n$、$\sigma=\operatorname{sgn}(\mu_3)$、$w_i=\min(1,1-\sigma m_i)$ とすると、半々になる条件を $e^{-n(1-|\mu_3|)}(1-\max_i w_i+1/c)\to0$ と書けます。$c\to\infty$ での割合も[前稿の $h(t)$ の式](longcycles.md)の重み付き版で得られます。ここでの三角形は、グラフの抽出前に指定した全頂点対の平均値から計算します。
 
 どちらも算術演算 $O(n^3)$ 回で済みます。[第7節](biaslaw.pdf#page=7)と[第12節](biaslaw.pdf#page=12)に根拠があります。
 
 ## 閉路上の負辺本数の分布まで分かる
 
-$c\to\infty$、$\Lambda\to L<\infty$ とし、$u_i$ を大きい順に並べて各順位の値が $a_i$ に収束するとします。実際に得たグラフの全ハミルトン閉路について、変換後の負辺を何本通るかの度数分布を取ると、[定理5](biaslaw.pdf#page=13)の独立な和
+$c\to\infty$、$\Lambda\to L< \infty$ とし、$u_i$ を大きい順に並べて各順位の値が $a_i$ に収束するとします。実際に得たグラフの全ハミルトン閉路について、変換後の負辺を何本通るかの度数分布を取ると、[定理5](biaslaw.pdf#page=13)の独立な和
 
 $$
- \operatorname{Poi}(L-\textstyle\sum_i a_i)
-       +\sum_i\operatorname{Bin}(2,a_i/2)
+\operatorname{Poi}(L-\textstyle\sum_i a_i)
++\sum_i\operatorname{Bin}(2,a_i/2)
 $$
 
 の分布に、全変動距離で確率収束します。

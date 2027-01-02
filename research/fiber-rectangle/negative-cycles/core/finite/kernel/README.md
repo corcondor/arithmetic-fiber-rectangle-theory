@@ -13,14 +13,17 @@
 ## 1　どの核を調べるか
 
 $A=\sigma_3,\ B=\sigma_5$、$E$ は [Brown の例8.4](https://arxiv.org/abs/1301.3053) の重み12・深さ4の例外元で、符号は第4稿の式 (3) に合わせる。$aF=\{A,F\}$ は Ihara 括弧。重み $w$、深さ $m$ の斉次なリー元に対して
+
 $$
- A_i+xA_i(m+1-A_i)=i,\quad A_i(0)=i,\qquad
- L_F=[x^{m-1}]P_F(A_1,\ldots,A_m)
+A_i+xA_i(m+1-A_i)=i,\quad A_i(0)=i,\qquad
+L_F=[x^{m-1}]P_F(A_1,\ldots,A_m)
 $$
+
 と置く。$A_i$ は格子座標である。問うのは
+
 $$
- K_{w,m}=\{F:L_F=0\},\qquad
- K^\infty_{w,m}=\{F:L_{a^nF}=0\text{ for all }n\ge0\}.
+K_{w,m}=\{F:L_F=0\},\qquad
+K^\infty_{w,m}=\{F:L_{a^nF}=0\text{ for all }n\ge0\}.
 $$
 
 | 問い | この稿の結論 |
@@ -37,37 +40,47 @@ $$
 ## 2　なぜ $G_m$ が自然に現れるか
 
 [第4稿の選択則](../fourth/fourth.pdf#page=3) では、指定のモチーフ版で積と低い深さなどを除いたとき、二つの符号表の弱磁場でのトンネル分裂係数と負閉路数の差を結ぶ母関数 $C_N$ の評価は
+
 $$
- \left\langle F,[\varepsilon^m z^h] C_N^{\mathfrak m}\right\rangle
- =-\mathbf1_{h=w+m}\frac{2m!}{m+1}(w+m-2)L_F .
+\left\langle F,[\varepsilon^m z^h] C_N^{\mathfrak m}\right\rangle
+=-\mathbf{1}_{h=w+m}\frac{2m!}{m+1}(w+m-2)L_F .
 $$
+
 従って $h=4m+2$ 行では $w=3m+2$。深さ一の奇数重み $3,5,7,\ldots$ の生成元だけで括弧を作る場合、各文字の重みから3を引いた和が2なので、**$\sigma_5$ が一つ、残りは全て $\sigma_3$** と決まる。$\sigma_5$ を含まない側の部分木は葉を二つ以上持つと消える。従って符号を除き唯一の候補が
+
 $$
- G_m=a^{m-1}B .
+G_m=a^{m-1}B .
 $$
+
 実際にリー元として非零であることは [二つの間隔への制限](basis.md) が示す。この一意性は深さ一の生成元だけに限る。$E$ を許せば同じ重みと深さで別の独立な方向がある。実数周期の代数的独立性や実機での観測に関する主張は含まない。
 
 ## 3　元の予想に残る一点
 
 $m\ge5$ では $H_m$ の非消滅と独立性から
+
 $$
- K_{3m+2,m}\cap\operatorname{span}\{G_m,H_m\}
- =\mathbb Q(G_m+c_m H_m),\qquad c_m=-\frac{L_{G_m}}{L_{H_m}}.
+K_{3m+2,m}\cap\operatorname{span}\{G_m,H_m\}
+=\mathbb Q(G_m+c_m H_m),\qquad c_m=-\frac{L_{G_m}}{L_{H_m}}.
 $$
+
 第5稿の $10871G_5-1284H_5$ はこの直線の最初の例である。全ての $m\ge5$ で $c_m\ne0$ なら予想は従う。$m=1,2,3,4$ の値は順に $1,-36,1728,144000$。
 
 [7進の証明](slopes/README.md) により、$7\mid m$ または $49\mid m+1$ の二系列を除くと、正整数の零点は全体で高々二つである。候補は
+
 $$
- m=29+49\kappa_{29},\qquad m=13+49\kappa_{13},
- \qquad \kappa_{29},\kappa_{13}\in6+7\mathbb Z_7 .
+m=29+49\kappa_{29},\qquad m=13+49\kappa_{13},
+\qquad \kappa_{29},\kappa_{13}\in6+7\mathbb Z_7 .
 $$
+
 二つの7進根が非負整数になるかは未決定。二系列の外での個数の結論であり、全整数で零点が高々二つという結論ではない。
 
 [一次変分の定理](jet.md) は全ての深さに適用できる。元の先頭記号に周波数5を $z$ だけ加えた多項式を $P_m(z)$ とすると
+
 $$
- P_m(0)=2^{1-m}L_{G_m},\qquad
- (P_m(0),P'_m(0))\ne(0,0)\pmod7.
+P_m(0)=2^{1-m}L_{G_m},\qquad
+(P_m(0),P'_m(0))\ne(0,0)\pmod7.
 $$
+
 これで重根を一様に排除した。$z$ は評価の入力を動かす補助変数である。特に $m\ge8$、$m\equiv0,\pm1\bmod7$ では、$7\mathbb Z_7$ に一つある単純根が $7^{\lfloor(m-1)/7\rfloor}\mathbb Z_7$ に入る。元の問題はこの根が厳密に $0$ かどうかを問う。どの固定精度の合同式でも、この近さだけから両者を区別することはできない。
 
 ## 4　再現

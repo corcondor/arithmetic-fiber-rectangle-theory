@@ -9,14 +9,16 @@ bits**, and even allow disclosure of the exact cancellation error.
 
 Use the [same sampling](local.md) in any fixed arithmetic progression,
 $1\le m\le X$, $L=\lceil\log_2 X\rceil$. Write
+
 $$
- \begin{gathered}
- D=\nu_2(L_m)-3(m-1),\qquad E=\nu_2(c_m)-\nu_2(B_m),\\
- U_k=[m]_k,\qquad j=L-k,\qquad
- P_k=s_2([s]_k)-s_2([s+r]_k),\qquad
- r=m-1,\qquad s=m-\Lambda(m).
- \end{gathered}
+\begin{gathered}
+D=\nu_2(L_m)-3(m-1),\qquad E=\nu_2(c_m)-\nu_2(B_m),\\
+U_k=[m]_k,\qquad j=L-k,\qquad
+P_k=s_2([s]_k)-s_2([s+r]_k),\qquad
+r=m-1,\qquad s=m-\Lambda(m).
+\end{gathered}
 $$
+
 Thus $P_k$ is determined by $U_k$, even for $k=0$ where $P_0=0$.
 A word of $L$ bits represents $m$ modulo $2^L$, with the all-zero
 word denoting $2^L$ when present. Let $0\le k\le L$ be arbitrary
@@ -25,24 +27,30 @@ and vary with $X$, subject only to $j\to\infty$. Let $T$ denote
 [separate symbols](local.md).
 
 **Theorem.** The following conditional local limit holds in mean:
+
 $$
- \boxed{\,
- \mathbb E\sup_{a\in\mathbb Z}
- \left|\sqrt{\pi j}\Pr(D=P_k+a\mid T)-e^{-a^2/j}\right|\to0 .\ } \tag{1}
+\boxed{\,
+\mathbb E\sup_{a\in\mathbb Z}
+\left|\sqrt{\pi j}\Pr(D=P_k+a\mid T)-e^{-a^2/j}\right|\to0 .\ } \tag{1}
 $$
+
 The supremum is inside the expectation. This gives, with no
 computational restriction on the predictor $g$,
+
 $$
- \boxed{\quad
-   \Pr(D=P_k)\sim\sup_g\Pr(D=g(T))\sim \frac1{\sqrt{\pi j}},
-   \qquad H_2(D\mid T)=\tfrac12\log_2(\pi e j)+o(1).
- \quad}                                                         \tag{2}
+\boxed{\quad
+\Pr(D=P_k)\sim\sup_g\Pr(D=g(T))\sim \frac1{\sqrt{\pi j}},
+\qquad H_2(D\mid T)=\tfrac12\log_2(\pi e j)+o(1).
+\quad}                                                         \tag{2}
 $$
+
 In particular $H_2(D)=\tfrac12\log_2(\pi e L)+o(1)$, and
+
 $$
- I_2(D\,;\,U_k)=\tfrac12\log_2(L/j)+o(1),\qquad
- I_2(D\,;\,E\mid U_k)=o(1).                                    \tag{3}
+I_2(D\,;\,U_k)=\tfrac12\log_2(L/j)+o(1),\qquad
+I_2(D\,;\,E\mid U_k)=o(1).                                    \tag{3}
 $$
+
 For any fixed known fraction $k/L\to\alpha<1$, the information is
 $\tfrac12\log_2(1/(1-\alpha))$ bits in the limit. In particular the
 low half contributes **one half bit**. These are results about a
@@ -55,23 +63,27 @@ cover a bounded number of unknown bits.
 
 Write $\Delta_i=s_2([s]_i)-s_2([s+r]_i)$ and $Y=\Delta_L-P_k$.
 We first prove that for each real $v$
+
 $$
- \mathbb E\left|
-   \mathbb E(e(vY/\sqrt j)\mid U_k)-e^{-\pi^2v^2}
- \right|\longrightarrow0,\qquad
-               \mathbb E Y^2/j\longrightarrow1/2.               \tag{4}
+\mathbb E\left|
+\mathbb E(e(vY/\sqrt j)\mid U_k)-e^{-\pi^2v^2}
+\right|\longrightarrow0,\qquad
+\mathbb E Y^2/j\longrightarrow1/2.               \tag{4}
 $$
+
 Here $e(t)=\exp(2\pi i t)$. The two strings above the cut have a
 conditional joint moment comparison with two *independent* strings.
 It is important to average over the low word, since the slope at
 a fixed low word can be exceptional.
 
 Let $n>k$ and $A,B$ be integers, not both even. The key bound is
+
 $$
- \mathbb E\left|\mathbb E\left(
-       e((A s+B(s+r))/2^n)\mid U_k\right)\right|
-  \ll_d 2^{-(n-k)/4}+2^{n-L},\qquad n\le L .                    \tag{5}
+\mathbb E\left|\mathbb E\left(
+e((A s+B(s+r))/2^n)\mid U_k\right)\right|
+\ll_d 2^{-(n-k)/4}+2^{n-L},\qquad n\le L .                    \tag{5}
 $$
+
 Refine to $U_h$ with $h=\max(k,\lceil n/2\rceil)$ by conditional
 Jensen. On $m=u+2^h x$ the phase is affine in $x$ modulo one,
 with slope $((A+B)s'(u)+B)/2^{n-h}$. The allowed $x$ form an
@@ -102,9 +114,11 @@ $O_d(j^{-M-4}+2^{-i})$ by uniformity on the full or odd grid, and
 the kernel tail has the bound in [§3 of the joint proof](gaussian.md).
 Expand the product. In either of the two coordinates a nonintegral
 combined frequency has exact denominator $2^a$ with
+
 $$
- k+D_j-O_{p,M}(\log j)\ \le a\le L-D_j
+k+D_j-O_{p,M}(\log j)\ \le a\le L-D_j
 $$
+
 by the size of the frequency and the original denominators.
 Each nonconstant term is negligible to every fixed power by (5).
 The polynomial number of terms is harmless. The constant terms
@@ -127,9 +141,11 @@ determinate. Bounded convergence gives (4) on this further
 subsequence, hence on the original sequence.
 
 The finite carry identity is
+
 $$
-                 D-P_k=Y+E+U-C_L,                              \tag{6}
+D-P_k=Y+E+U-C_L,                              \tag{6}
 $$
+
 where $U$ counts extra carries beyond $L$ and $C_L$ is the carry
 out of bit $L$. It holds when the valuations are finite. The sign
 of $C_L$ follows by subtracting the output bit above position $L$
@@ -154,11 +170,13 @@ Then let the approximation error tend to zero.
 ## 3. Inversion, including a moving cutoff
 
 We need the following version of (5) of [the local proof](local.md):
+
 $$
- \mathbb E\left|\mathbb E(e(\theta(D-P_k))\mid T)\right|
-                         \ll_d 2^{-c j\theta^2}
-            \qquad(|\theta|\le1/2).                             \tag{7}
+\mathbb E\left|\mathbb E(e(\theta(D-P_k))\mid T)\right|
+\ll_d 2^{-c j\theta^2}
+\qquad(|\theta|\le1/2).                             \tag{7}
 $$
+
 The expression is the supremum of a weighted expectation over
 tests of modulus at most one on $T$. Choose a working cut
 $b=L-\lfloor j/3\rfloor\ge\max(k,\lceil2L/3\rceil)$ in place of
@@ -199,9 +217,11 @@ $\tfrac12\log j$ normalization,
 $-p_a\log(\sqrt j\,p_a)$, is nonnegative. The window contributes
 in the limit $-\int_{-M}^M \phi\log\phi$. On the omitted set of
 probability $p$, the normalized entropy contributes at least
+
 $$
-                -p\log(\mathbb E(\sqrt j\,h_T)/p)
+-p\log(\mathbb E(\sqrt j\,h_T)/p)
 $$
+
 by Jensen applied to $-\log(\sqrt j\,h_T)$. This tends to zero
 as $p\to0$. Letting $M\to\infty$ gives the lower bound
 $\tfrac12\log(\pi e)$ after normalization.
@@ -212,7 +232,7 @@ of $E$ from the low word in [§2 of the local proof](local.md).
 Discard its exponentially rare failures and $U\ge\lfloor L/10\rfloor$.
 By (6) the residual is $Y+U-C_L$. The truncated second moment of
 $U$ is bounded by summing the tail estimate (1) of
-[precision.md](precision.md) to $L/10$. If $k<\lfloor L/4\rfloor$
+[precision.md](precision.md) to $L/10$. If $k< \lfloor L/4\rfloor$
 then $j>3L/4$ and we subtract only $P_k$. By (3) of that same
 proof, outside a set of probability $O_d(L^{-4})$, the residual
 differs from $Y$ by $O_d(\log L(1+\log^*L))=o(\sqrt j)$.

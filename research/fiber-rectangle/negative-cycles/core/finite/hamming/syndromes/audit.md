@@ -19,7 +19,7 @@ For the covering argument on page 4, before the first common bit of $u,v$ there 
 On page 5 the quotient $(m+1-D)B/(m+1)$ is initially used only at positive integers. For the adjoint argument one also needs $m=-1$ in the two-adic parameter space. Define $Z$ directly by $Z=EG$ and $B=Z+2(m-D)^2(KZ)$. One then has
 
 $$
- (m+1-D)B=(m+1)Z-DZ+F(m-D)(KZ)=(m+1)Z .
+(m+1-D)B=(m+1)Z-DZ+F(m-D)(KZ)=(m+1)Z .
 $$
 
 Thus the identity used in the adjoint proof requires no division by $m+1$ at any parameter. In turn $DZ=F(m-D)(KZ)$ follows by differentiating $Z=E+\phi(D)(KZ)$ with $DE=F(m)KZ$. The unchanged equation for $DB$ follows directly from the last two identities. This checks the reversal including its exceptional parameter.
@@ -46,7 +46,7 @@ For (D), the finite polynomial lift suffices modulo $2^{12}$. In the intermediat
 
 ### Further manuscript checks
 
-On page 7 the ratio identities are used only when $h<\infty$. For $1\le l<2^a$ the factor valuations telescope to $a-v(l)$ and $a+1-v(l)$. In (12), the multiples of $Y^2$ at $24,32,40$ have valuation changes $1,-2,u$ respectively, including the possibility $u=+\infty$. On page 8 the two allowed low words are complementary above the last bit, so their Hamming distance is $t-1$. The affine product code has minimum distance three when $t\ge4$. On page 9, $D_0\rho^2=5$ and $y_i\equiv\rho\equiv1\bmod4$ give $v(y_i+\rho)=1$. The linear correction cancels the cubic perturbation through precision $2i-1$, since $v(x_i(y_i^3-\rho^3))=2i-1$. The surviving square has valuation $2i-2$ before division by $2D_0\rho$. These inequalities justify the three-row determinant estimate.
+On page 7 the ratio identities are used only when $h< \infty$. For $1\le l<2^a$ the factor valuations telescope to $a-v(l)$ and $a+1-v(l)$. In (12), the multiples of $Y^2$ at $24,32,40$ have valuation changes $1,-2,u$ respectively, including the possibility $u=+\infty$. On page 8 the two allowed low words are complementary above the last bit, so their Hamming distance is $t-1$. The affine product code has minimum distance three when $t\ge4$. On page 9, $D_0\rho^2=5$ and $y_i\equiv\rho\equiv1\bmod4$ give $v(y_i+\rho)=1$. The linear correction cancels the cubic perturbation through precision $2i-1$, since $v(x_i(y_i^3-\rho^3))=2i-1$. The surviving square has valuation $2i-2$ before division by $2D_0\rho$. These inequalities justify the three-row determinant estimate.
 
 ## 2. Arithmetic checks
 

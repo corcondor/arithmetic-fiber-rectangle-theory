@@ -5,9 +5,9 @@
 以下は標準格子での一般括弧に対する既出の作用素表示と整数漸化式を出発点とする。どちらの結論も等重み評価に関するものである。元の $(3,5)$ に対して第1節で使う検査と、重みを選んで第4節で使う検査は適用範囲が異なる。
 
 $$
- A=(a-1)/2,\quad B=(b-1)/2,\quad C=A+1,\quad E=B-C,\quad
- d=2A,\quad e=2B,\qquad
- F_m=\frac{L_m^{(a,b)}}{4^{m-1}},\quad c_m=\frac{F_m}{(m-1)!}.
+A=(a-1)/2,\quad B=(b-1)/2,\quad C=A+1,\quad E=B-C,\quad
+d=2A,\quad e=2B,\qquad
+F_m=\frac{L_m^{(a,b)}}{4^{m-1}},\quad c_m=\frac{F_m}{(m-1)!}.
 $$
 
 $a,b$ は 3 以上の異なる奇数とする。
@@ -17,8 +17,8 @@ $a,b$ は 3 以上の異なる奇数とする。
 任意の素数 $p$、任意の重みの対について、$p$ 個の定数 $\lambda_i\in\mathbb F_p$ が存在し
 
 $$
- F_{m+p}\equiv\lambda_{m\bmod p}F_m\pmod p \qquad(m\ge1)
- \tag{1}
+F_{m+p}\equiv\lambda_{m\bmod p}F_m\pmod p \qquad(m\ge1)
+\tag{1}
 $$
 
 となる。元の $(3,5)$ では以下の通りである。左欄の値は $m=1$ から、乗数は剰余 $0$ から並べた。
@@ -35,10 +35,10 @@ $$
 **(1) の証明。** 添字は $\mathbb Z/p$ に取る。$Z_i$ を不定元として、多項式環上の導分 $\delta$ と行列 $M$ を
 
 $$
- \begin{split}
- \delta Z_h&=\sum_{i+l=h}i^d(l-Ci)Z_i Z_l,\\
- (MH)_h&=\sum_{i+l=h}\big((Ci+El)(i+l)^d-(i+El)l^d\big)H_i Z_l
- \end{split}
+\begin{split}
+\delta Z_h&=\sum_{i+l=h}i^d(l-Ci)Z_i Z_l,\\
+(MH)_h&=\sum_{i+l=h}\big((Ci+El)(i+l)^d-(i+El)l^d\big)H_i Z_l
+\end{split}
 $$
 
 で定める。$H_{1,i}=i^e Z_i$、$H_{m+1}=(\delta+M)H_m$ とする。$Z_1=1$、他は 0 の点を $z_*$ とする。$H_m$ の各項は全次数 $m$、添字の和が成分の添字に等しい。従って $H_m(z_*)$ で残り得る成分は $m\bmod p$ のみで、この値は $F_m$ の還元である。
@@ -46,14 +46,14 @@ $$
 最後の同一視は、$g_n=(\delta^{n-1}Z_n)(z_*)$、$h_{r,j}=(\delta^j H_r)_{r+j}(z_*)$ とおいて積の微分則を使えば、既出の整数漸化式そのものになることから従う。具体的には $g_1=1$ として
 
 $$
- \begin{split}
- g_n&=\sum_{i=1}^{n-1}\binom{n-2}{i-1}i^d(n-i-Ci)g_i g_{n-i},\\
- h_{1,j}&=(1+j)^e g_{1+j},\\
- h_{r+1,n}&=h_{r,n+1}+\sum_{j=0}^n\binom nj
- \big((Ci+El)(i+l)^d-(i+El)l^d\big)h_{r,j}g_l,
- \quad i=r+j,\quad l=n-j+1,\\
- F_r&=h_{r,0}.
- \end{split}
+\begin{split}
+g_n&=\sum_{i=1}^{n-1}\binom{n-2}{i-1}i^d(n-i-Ci)g_i g_{n-i},\\
+h_{1,j}&=(1+j)^e g_{1+j},\\
+h_{r+1,n}&=h_{r,n+1}+\sum_{j=0}^n\binom nj
+\big((Ci+El)(i+l)^d-(i+El)l^d\big)h_{r,j}g_l,
+\quad i=r+j,\quad l=n-j+1,\\
+F_r&=h_{r,0}.
+\end{split}
 $$
 
 $\delta^p$ は導分で、$z_*$ での値は $\gamma\sum_i Z_i\partial_{Z_i}$ の値と一致する。実際 $\delta^pZ_i$ は全次数 $p+1$ なので $i=1$ だけが残り $\gamma=g_{p+1}$ である。$Q=(\delta+M)^p-\delta^p$ は積の微分則により多項式環上で線形である。行列要素の全次数は $p$、添字の和は出力と入力の添字の差なので $Q(z_*)$ は対角行列である。従って $\lambda_i=i\gamma+Q(z_*)_{ii}$ で (1) を得る。対角要素は定数列ベクトル $\mathbf e_i$ を初期入力とし、同じ漸化式で $h_{i,0}=1$、$h_{i,j}=0$ ($j>0$) から $p$ 段進めれば求められる。[検算コード](odd_extension.py) は表をこの方法で計算する。
@@ -63,9 +63,9 @@ $\delta^p$ は導分で、$z_*$ での値は $\gamma\sum_i Z_i\partial_{Z_i}$ �
 $\nu_p(0)=+\infty$ とする。任意の素数 $p$ と $m\ge1$ に対して
 
 $$
- \boxed{\displaystyle
- \nu_p(F_m)\ \ge\ \sum_{r=1}^{\nu_p(m(m+1))}
- \left\lfloor\frac{m-1}{p^r}\right\rfloor .}\tag{2}
+\boxed{\displaystyle
+\nu_p(F_m)\ \ge\ \sum_{r=1}^{\nu_p(m(m+1))}
+\left\lfloor\frac{m-1}{p^r}\right\rfloor .}\tag{2}
 $$
 
 特にどの重みの対でも、有限個の素数に固定の精度をいくら指定しても、$F_m$ が一斉にその精度で零となる正整数 $m$ が無限に存在する。指定した有限集合に属する素数の積の十分大きな倍数を取ればよい。ここでの限界は $F_m$ 自身の固定精度の単数検査に関する。既知の因子を割り、深さ依存の精度で別の量を検査する余地は残る。
@@ -73,22 +73,22 @@ $$
 **証明。** 作用素表示の $V=W\partial_x$、$D=x\partial_x$、
 
 $$
- \mathcal A g=V^d(Wg)-(V^d W)g,\qquad P=D+\mathcal A(CD+E)
+\mathcal A g=V^d(Wg)-(V^d W)g,\qquad P=D+\mathcal A(CD+E)
 $$
 
 を使う。$W\in x\mathbb Z[[x]]$ と $\mathcal A(1)=0$ より $\mathcal A=R\partial_x$ と書け、$R$ は整数係数の形式微分作用素である。形式随伴について $V^*=-W^{-1}VW$ なので、$d$ が偶数であることから $(V^d\circ W)^*=V^d\circ W$ が従う。よって $\mathcal A=\mathcal A^*=-\partial_x R^*$ でもある。従って $j>i$ のとき
 
 $$
- i\mid P_{ji},\qquad j+1\mid P_{ji},\qquad P_{ji}=[x^j]P(x^i).
+i\mid P_{ji},\qquad j+1\mid P_{ji},\qquad P_{ji}=[x^j]P(x^i).
 $$
 
 二つの因子の積で割り切れることは仮定しない。
 
-$P$ の左固有ベクトルを降順に展開すると $F_m$ は $1\le i_0<\cdots<i_q=m$ にわたる次の項の和である。空積も含める。
+$P$ の左固有ベクトルを降順に展開すると $F_m$ は $1\le i_0< \cdots< i_q=m$ にわたる次の項の和である。空積も含める。
 
 $$
- (m-1)!\,[x^{i_0}]V^e x\,
- \prod_{s=0}^{q-1}\frac{P_{i_{s+1},i_s}}{m-i_s}.
+(m-1)!\,[x^{i_0}]V^e x\,
+\prod_{s=0}^{q-1}\frac{P_{i_{s+1},i_s}}{m-i_s}.
 $$
 
 $h=\nu_p(m(m+1))$ とする。各 $1\le r\le h$ について $p^r\mid m-i_s$ となる分母を数える。$p^r\mid m$ なら対応する出発点 $i_s$ が $p^r$ の倍数なので、同じ本数の分子が $p^r$ の倍数になる。$p^r\mid m+1$ なら各対象出発点は $-1\bmod p^r$ であり、到着点の列は出発点列の先頭を取り除いて $m$ を加えたものなので、該当する到着点数は出発点数以上である。この場合は到着点側の整除性を使う。$r>h$ では分母の本数は高々 $\lfloor(m-1)/p^r\rfloor$ である。これを階乗の付値から差し引けば、各経路で (2) を得る。
@@ -98,33 +98,33 @@ $h=\nu_p(m(m+1))$ とする。各 $1\le r\le h$ について $p^r\mid m-i_s$ と
 [奇素数の行数条件](odd.md) の証明を用いる。$p$ は奇素数、$m\ge2$、$n=m-1$ とする。ある $j\ge1$ に対して
 
 $$
- m\le p^j,\qquad p^j\mid Cn+B,\qquad d=k(p-1)
- \tag{3}
+m\le p^j,\qquad p^j\mid Cn+B,\qquad d=k(p-1)
+\tag{3}
 $$
 
 を仮定する。この節では $p\mid m$ も許し、$e$ は任意とする。$e=t(p-1)+r$、$1\le r\le p-1$ と分ける。$q_{1,0}=1$、範囲外を 0 として
 
 $$
- q_{l+1,i}=(1-l-i)q_{l,i}+(l+i-1)q_{l,i-1},\qquad
- H=\frac{(p+1)n+r}{1-p}\in\mathbb Z_{(p)} .
+q_{l+1,i}=(1-l-i)q_{l,i}+(l+i-1)q_{l,i-1},\qquad
+H=\frac{(p+1)n+r}{1-p}\in\mathbb Z_{(p)} .
 $$
 
-$\binom{z}{s}$ の法 $p$ での値は $s<p^j$ なら $z$ の法 $p^j$ の最小非負剰余を上側とする二項係数から計算する。この解釈は $(1+X)^{p^j}\equiv1+X^{p^j}$ による。
+$\binom{z}{s}$ の法 $p$ での値は $s< p^j$ なら $z$ の法 $p^j$ の最小非負剰余を上側とする二項係数から計算する。この解釈は $(1+X)^{p^j}\equiv1+X^{p^j}$ による。
 
 $$
- \begin{split}
- c_m\equiv{}&(-A)^n\sum_{i=0}^{r-1}q_{r,i}\binom{H+i-1}{n}\\
- &+\mathbf1_{p\mid m} C(-A)^{n-1}\sum_{i=0}^{r-1}q_{r,i}\binom{H+i-2}{n-1}
- \pmod p .\tag{4}
- \end{split}
+\begin{split}
+c_m\equiv{}&(-A)^n\sum_{i=0}^{r-1}q_{r,i}\binom{H+i-1}{n}\\
+&+\mathbf{1}_{p\mid m} C(-A)^{n-1}\sum_{i=0}^{r-1}q_{r,i}\binom{H+i-2}{n-1}
+\pmod p .\tag{4}
+\end{split}
 $$
 
-**検証と証明。** 先の議論では $T=I+C\mathcal A$、$K=T^{-1}\mathcal A$ が整数行列であり、左固有ベクトル $\beta$ に対し $\gamma=\beta T$ の最後以外の成分を消すのに $\nu_p(m-i)<j$ だけを使う。$m=p^j$ でも $i\ge1$ なのでこの不等式は保たれる。従って $c_m\equiv[x^m]T^{-1}V^e x$。標数 $p$ における $U=1-AxU^{pk+1}$ について、先の行列式計算は $p$ が奇数なので巡回置換の符号が正であり、$V^p=U^pV$ を与える。$V=UD$ と $U^{-1}=1+AxU^{pk}$ により $V(x+Ax^2U^{pk}/2)=x$。従って $V^{k(p-1)}$ は $V$ の像上で $U^{pk}$ の乗算である。このことから $W=xU$ の方程式が満たされ、$\mathcal A g=-U^{pk}[xg]_0$ を得る。$[\cdot]_0$ は指数が $p$ の倍数の項を残す射影である。$\mathcal A^2=0$、従って $T^{-1}=I-C\mathcal A$ である。
+**検証と証明。** 先の議論では $T=I+C\mathcal A$、$K=T^{-1}\mathcal A$ が整数行列であり、左固有ベクトル $\beta$ に対し $\gamma=\beta T$ の最後以外の成分を消すのに $\nu_p(m-i)< j$ だけを使う。$m=p^j$ でも $i\ge1$ なのでこの不等式は保たれる。従って $c_m\equiv[x^m]T^{-1}V^e x$。標数 $p$ における $U=1-AxU^{pk+1}$ について、先の行列式計算は $p$ が奇数なので巡回置換の符号が正であり、$V^p=U^pV$ を与える。$V=UD$ と $U^{-1}=1+AxU^{pk}$ により $V(x+Ax^2U^{pk}/2)=x$。従って $V^{k(p-1)}$ は $V$ の像上で $U^{pk}$ の乗算である。このことから $W=xU$ の方程式が満たされ、$\mathcal A g=-U^{pk}[xg]_0$ を得る。$[\cdot]_0$ は指数が $p$ の倍数の項を残す射影である。$\mathcal A^2=0$、従って $T^{-1}=I-C\mathcal A$ である。
 
 $V(xU^s)=x((1-s)U^{s+1}+sU^{s+2})$ より
 
 $$
- V^e x=x\sum_{i=0}^{r-1}q_{r,i}U^{pt+r+i}.
+V^e x=x\sum_{i=0}^{r-1}q_{r,i}U^{pt+r+i}.
 $$
 
 各項に対し $[x^m]$ を取ると、最初の和では $[x^n]U^{pt+r+i}$、補正項では $p\mid m$ のときに限り $C[x^{n-1}]U^{pk+pt+r+i}$ が現れる。前稿の除算を伴わないラグランジュ反転により、二項係数の上側はそれぞれ $(pk+1)n+pt+r+i-1$ とその 1 小さい数になる。$(p-1)(kn+t)=2(Cn+B)-2n-r$ から (4) が得られる。
@@ -132,7 +132,7 @@ $$
 特に $r=2$ では $q_{2,1}=1$ だけが残る。$p\mid m$ なら上側の最下位桁は順に $1,0$、下側は $p-1,p-2$ なので両項とも消える。従って全ての $m$ で
 
 $$
- c_m\equiv(-A)^n\binom{((p+1)n+2)/(1-p)}{n}\pmod p.\tag{5}
+c_m\equiv(-A)^n\binom{((p+1)n+2)/(1-p)}{n}\pmod p.\tag{5}
 $$
 
 $p=3$ では (3) のもとで常に $r=2$、かつ (5) は常に零になる。実際、$n$ の最初の非零桁の位置を $i$ とすると、その位置の上側の桁は $n_i+2\bmod3$ となり $n_i$ より小さい。ここで $2/(1-3)=-1$ の下位桁は全て 2 である。
@@ -142,23 +142,23 @@ $p=3$ では (3) のもとで常に $r=2$、かつ (5) は常に零になる。�
 $p\ge5$ を素数、$g=(p-1)/2$ とする。$\ell\ge4$、$u\ge1$ を
 
 $$
- \ell\equiv u\equiv1\pmod g,\qquad u\not\equiv1\pmod p
+\ell\equiv u\equiv1\pmod g,\qquad u\not\equiv1\pmod p
 $$
 
 となるように選ぶ。例えば $\ell=p$、$u=g+1$ でよい。固定した重みを
 
 $$
- C=u\frac{p^\ell-1}{p-1},\qquad
- B=u\frac{p^2+1}{2},\qquad a=2C-1,\qquad b=2B+1
+C=u\frac{p^\ell-1}{p-1},\qquad
+B=u\frac{p^2+1}{2},\qquad a=2C-1,\qquad b=2B+1
 $$
 
 とすると、全整数 $s\ge1$ に対し
 
 $$
- \boxed{\displaystyle
- m=1+g(1+p^2)\sum_{i=0}^{s-1}p^{\ell i}
- \quad\Longrightarrow\quad
- c_m\equiv(3/8)^{2s}\not\equiv0\pmod p .}
+\boxed{\displaystyle
+m=1+g(1+p^2)\sum_{i=0}^{s-1}p^{\ell i}
+\quad\Longrightarrow\quad
+c_m\equiv(3/8)^{2s}\not\equiv0\pmod p .}
 $$
 
 したがって $\nu_p(L_m^{(a,b)})=\nu_p((m-1)!)$ である。例として $p=5,\ell=5,u=3$ は $(a,b)=(4685,79)$、初めの深さは 53 となる。
@@ -166,9 +166,9 @@ $$
 **証明。** $C\equiv B\equiv1\pmod g$ より (5) の重み条件が成り立つ。$A=C-1\equiv u-1\not\equiv0\pmod p$ であり、$n=m-1$ は $p-1$ の倍数である。$Cn+B=Bp^{\ell s}$、$m\le p^{\ell s}$ なので (3) が成り立つ。$S=\sum_{i=0}^{s-1}p^{\ell i}$ とおくと
 
 $$
- \frac{(p+1)n+2}{1-p}\equiv
- \left(2\sum_{j=0}^{\ell-1}p^j-\frac{(p+1)(p^2+1)}2\right)S
- \pmod{p^{\ell s}}.
+\frac{(p+1)n+2}{1-p}\equiv
+\left(2\sum_{j=0}^{\ell-1}p^j-\frac{(p+1)(p^2+1)}2\right)S
+\pmod{p^{\ell s}}.
 $$
 
 括弧内の $\ell$ 桁は下から $(g+2,1,g+2,1,2,\ldots,2)$ である。$\ell=4$ では末尾の 2 はない。$n$ の各組は $(g,0,g,0,0,\ldots,0)$ である。桁別の積は 1 組ごとに $\binom{g+2}{g}^2\equiv(3/8)^2\pmod p$ となる。これで主張が従う。

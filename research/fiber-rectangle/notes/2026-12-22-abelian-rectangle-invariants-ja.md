@@ -77,7 +77,7 @@ $
 =\omega_{\Phi(u,v)}\!\bigl(\partial_u\Phi,\partial_v\Phi\bigr)\,du\wedge dv.
 $
 
-つまり、パラメータ平面の小長方形の二辺を微分 $D\Phi$ で写し、その二辺に $\omega$ を作用させる。$\omega=dx\wedge dy$ なら係数は2行2列のヤコビアン行列式。$\mathbb R^d$ 上で $\omega=\sum_{i<j}\omega_{ij}\,dx_i\wedge dx_j$ なら、係数は対応する2次小行列式に $\omega_{ij}$ を掛けて足したものになる。もう一度パラメータを取り替える場合の規則は $(\Phi\circ\Psi)^*\omega=\Psi^*(\Phi^*\omega)$。これが引き戻しのチェーンルールであり、同じ式が任意の次数の微分形式で成り立つ。領域 $R$ にわたる積分は $\int_R\Phi^*\omega$。$\Phi$ が向きを保って一対一に面を張る場合、これは像の面上の積分に等しい。
+つまり、パラメータ平面の小長方形の二辺を微分 $D\Phi$ で写し、その二辺に $\omega$ を作用させる。$\omega=dx\wedge dy$ なら係数は2行2列のヤコビアン行列式。$\mathbb R^d$ 上で $\omega=\sum_{i< j}\omega_{ij}\,dx_i\wedge dx_j$ なら、係数は対応する2次小行列式に $\omega_{ij}$ を掛けて足したものになる。もう一度パラメータを取り替える場合の規則は $(\Phi\circ\Psi)^*\omega=\Psi^*(\Phi^*\omega)$。これが引き戻しのチェーンルールであり、同じ式が任意の次数の微分形式で成り立つ。領域 $R$ にわたる積分は $\int_R\Phi^*\omega$。$\Phi$ が向きを保って一対一に面を張る場合、これは像の面上の積分に等しい。
 
 符号なしのユークリッド面積を測りたい場合の倍率は $\sqrt{\det((D\Phi)^{\mathsf T}D\Phi)}$。三次元なら $\|\Phi_u\times\Phi_v\|$ に一致する。球面以外の例として、鞍面 $\Phi(u,v)=(u,v,uv)$ では $dS=\sqrt{1+u^2+v^2}\,du\,dv$。同じ手順で任意の正則なパラメータ表示に使える。
 

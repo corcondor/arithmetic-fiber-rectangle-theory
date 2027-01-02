@@ -10,9 +10,11 @@ Let $A_w$ have [the usual meaning](theorem.md) and fix $w\ge2$.
 All that follows also works with the smaller field using just ordinary
 paths on punctured projective lines. Write $X,Y,Z=-X-Y$ for the
 residues at $0,1,\infty$ of
+
 $$
-             X\,dz/z+Y\,dz/(z-1).
+X\,dz/z+Y\,dz/(z-1).
 $$
+
 For each puncture $j$ choose an algebraic tangent and a path from
 that tangent to a common ordinary algebraic base point. Denote the
 transport by $g_j$ with the later letter on the left. Write $T_j$
@@ -28,9 +30,10 @@ tangent. For tangent changes, powers of the logarithm of a nonzero
 algebraic number, including changes of branch by $\tau=2\pi i$, are
 already in $A_w$. Permute the punctures by $1/z$, $1-z$ and
 $z/(z-1)$ respectively. We obtain
+
 $$
- T_\infty=T_0(Z,Y),\qquad T_1=T_0(Y,X),\qquad
- T_0(X,Y)=T_0(X,Z).
+T_\infty=T_0(Z,Y),\qquad T_1=T_0(Y,X),\qquad
+T_0(X,Y)=T_0(X,Z).
 $$
 
 Only terms with at least nine $Y$'s can occur in $T_0$. This follows
@@ -51,9 +54,11 @@ is $g_j(\exp(\tau P)-1)g_j^{-1}$. Hence through weight $w$ it uses
 only the known shorter transports. In weight $w+1$ its only unknown
 class is $\tau[T_j,P]$. Take that degree in the product and divide
 by $\tau$ to find
+
 $$
-                 [T_0,X]+[T_1,Y]+[T_\infty,Z]=0 .
+[T_0,X]+[T_1,Y]+[T_\infty,Z]=0 .
 $$
+
 Here division by $\tau$ is permitted in the specified scalar field.
 The first and third brackets have at least nine $Y$'s. Thus each part
 of $T_1$ with fewer than eight $Y$'s commutes with $Y$. A homogeneous

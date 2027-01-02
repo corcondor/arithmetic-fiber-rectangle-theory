@@ -11,14 +11,14 @@
 頂点 $i$ を含む負三角形の本数を $t_i$ とし、
 
 $$
- h(t)=\#\{i:t_i=t\}
+h(t)=\#\{i:t_i=t\}
 $$
 
 とします。[旧稿の定義](https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/1a1e5fa797bb63265453f35a9423ba1b64f45dcc/research/fiber-rectangle/v4/paper/vectors.tex#L61-L69)と同じです。閉路を向きと始点によらず1本と数え、長さ $k$ の全閉路数、負閉路数、符号平均をそれぞれ $N_k,b_k,\mu_k$ とします。
 
 $$
- n=\sum_t h(t),\quad b_3=\frac13\sum_t t h(t),\quad
- N_k=\binom nk\frac{(k-1)!}{2},\quad \mu_k=1-\frac{2b_k}{N_k}.
+n=\sum_t h(t),\quad b_3=\frac13\sum_t t h(t),\quad
+N_k=\binom nk\frac{(k-1)!}{2},\quad \mu_k=1-\frac{2b_k}{N_k}.
 $$
 
 [定理1](longcycles.pdf#page=1)の計算手順は次のとおりです。
@@ -30,8 +30,8 @@ $$
 この三つで
 
 $$
- \boxed{\quad \frac{b_k}{N_k}
-   =\frac{1-\sigma^k e^{-k(1-|\mu_3|)/3}\Phi_h(k/n)}2+o(1).\quad}
+\boxed{\quad \frac{b_k}{N_k}
+=\frac{1-\sigma^k e^{-k(1-|\mu_3|)/3}\Phi_h(k/n)}2+o(1).\quad}
 $$
 
 誤差は $k\to\infty,\ k\le n$ の範囲で全ての符号配置について一様です。したがって同じ $h(t)$ を持つ2配置の負閉路の割合は、どの長さの列 $k\to\infty$ を選んでも差が消えます。誤差を $N_k$ 倍すると整数1を大きく超えることがあります。有限の本数を正確に復元する保証や、[Schaefer–Zaslavsky の第5.5節](https://arxiv.org/abs/1706.09041)の完全グラフの比についての結論は含みません。
@@ -41,8 +41,8 @@ $$
 $S_{ij}=(-1)^{g(i,j)}$ と書き、相異なる4頂点 $a,b,j,l$ を取ると、長方形の符号は
 
 $$
- S_{aj}S_{bj}S_{al}S_{bl}
-       =(-1)^{g(a,j)+g(b,j)+g(a,l)+g(b,l)}
+S_{aj}S_{bj}S_{al}S_{bl}
+=(-1)^{g(a,j)+g(b,j)+g(a,l)+g(b,l)}
 $$
 
 です。これは行と列で1回ずつ差を取ったものです。円周上で互いに十分に離れた2位置の頂点名を交換すると、交換前後の閉路の符号積は、このような長方形2個の符号積に分解されます。[第4〜6節](longcycles.pdf#page=4)ではこの交換を、互いに近傍が重ならない位置で繰り返します。
@@ -50,13 +50,13 @@ $$
 $r$ を頂点切替と全符号の一括反転を許して最小にした負辺の割合とすると、任意の $n\ge4$ で
 
 $$
- r\le 2b_4/N_4\le 8r.
+r\le 2b_4/N_4\le 8r.
 $$
 
 [定理2](longcycles.pdf#page=2)によると、復元式の指数因子を $e^{-k b_4/(2N_4)}$ に置き換えても同じ結論になります。特に $k\to\infty$ かつ $k/n\to0$ では
 
 $$
- \mu_k=\sigma^k e^{-k b_4/(2N_4)}+o(1).
+\mu_k=\sigma^k e^{-k b_4/(2N_4)}+o(1).
 $$
 
 偶数長では $\sigma$ も不要です。長さが頂点数に比例する場合に、頂点ごとの集中を測る $\Phi_h$ の役割が現れます。
@@ -66,10 +66,10 @@ $$
 符号付き隣接行列 $S$ の対角を0とし、$A=S/(n-1)$ をハミルトニアンに取ります。$\hbar=1$ として $U(z)=e^{-\mathrm i z A}$ とします。ここでのトレースは $n$ で割りません。
 
 $$
- \mathrm i^3 U_{ii}^{(3)}(0)=(A^3)_{ii}
-     =\frac{2(B-2t_i)}{(n-1)^3},
- \qquad
- \mathrm i^k(\operatorname{tr}U)^{(k)}(0)=\operatorname{tr}(A^k).
+\mathrm i^3 U_{ii}^{(3)}(0)=(A^3)_{ii}
+=\frac{2(B-2t_i)}{(n-1)^3},
+\qquad
+\mathrm i^k(\operatorname{tr}U)^{(k)}(0)=\operatorname{tr}(A^k).
 $$
 
 各頂点で元の状態に戻る振幅の3階微分を並べると、元の $h(t)$ が厳密に得られます。振幅の絶対値の二乗を取ると別の観測量になります。
@@ -77,13 +77,13 @@ $$
 トレースの高次係数は頂点を繰り返す歩道も数えます。単純閉路だけの答えに変換する式は
 
 $$
-       \mu_k=\operatorname{tr}(A^k)\,\Phi_h(k/n)+o(1).
+\mu_k=\operatorname{tr}(A^k)\,\Phi_h(k/n)+o(1).
 $$
 
 こちらは $3\le k\le n$ の全てに一様です。$k=o(n)$ なら補正を除いても誤差が消えます。$k/n\to s$ のとき、補正を省いた符号平均の最大絶対誤差は
 
 $$
- \max_{j=0,1,2,\ldots}\{e^{-js}-(1-s)^j\}
+\max_{j=0,1,2,\ldots}\{e^{-js}-(1-s)^j\}
 $$
 
 に近づきます。全ての長さにわたる最大誤差の極限は **$1/e$** です。負の割合では半分の $1/(2e)$ です。これは漸近値で、有限の例がこの値を超えることがあります。
@@ -91,8 +91,8 @@ $$
 [第8〜9節](longcycles.pdf#page=8)はこの差を摂動論から見ます。切替と全符号の反転で残った負辺の数を $R$、頂点ごとの残った負次数を $d_i^-$ とし、$\Lambda=2R/(n-1)$、$u_i=2d_i^-/(n-1)$ と置きます。$\Lambda/n\to0$ のとき、変換後の行列の1に近い固有値は
 
 $$
- 1-\frac{2\Lambda}{n}+\frac{\sum_i u_i^2}{n}
-     +O\big((\Lambda/n)^{3/2}+\Lambda/n^2\big).
+1-\frac{2\Lambda}{n}+\frac{\sum_i u_i^2}{n}
++O\big((\Lambda/n)^{3/2}+\Lambda/n^2\big).
 $$
 
 一様ベクトルに沿った一次項だけでは負辺の集中を見落とします。その直交補空間を通る二次項が $\sum u_i^2$ を生み、$w_{t_i}$ が $2u_i-u_i^2$ に近いことが、頂点ごとの観測量への橋渡しになります。直交補空間内の基底を変えても答えは同じです。

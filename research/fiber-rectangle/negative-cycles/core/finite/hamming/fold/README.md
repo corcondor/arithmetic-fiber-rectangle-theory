@@ -21,10 +21,10 @@ $G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$、$L_m=L_{G_m}$ とする。$s_
 以下のリンクは [既稿の固定版](https://github.com/corcondor/arithmetic-fiber-rectangle-theory/tree/55258d92b041d575b64a90161e2deda216f9e792/research/fiber-rectangle/negative-cycles/core/finite) を参照する。[第5稿のスカラー合同式](https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/55258d92b041d575b64a90161e2deda216f9e792/research/fiber-rectangle/negative-cycles/core/finite/fifth/scalar.md) より、素数 $p\ge5$ と $1\le j\le p-2$ について
 
 $$
- L_{j+kp}\equiv\lambda_p(j)^k L_j\pmod p\qquad(k\ge0).
+L_{j+kp}\equiv\lambda_p(j)^k L_j\pmod p\qquad(k\ge0).
 $$
 
-$U_p=\{j:p\mid L_j\}$、$W_p=\{j:\lambda_p(j)=0\}$ をこの範囲で取る。整数零点なら全ての対象素数で $m\bmod p\in R_p=\{0,p-1\}\cup U_p\cup W_p$ である。特に $m<p$ で $W_p$ だけに入る場合も候補に残す。この緩め方によって零点を取りこぼすことはない。
+$U_p=\{j:p\mid L_j\}$、$W_p=\{j:\lambda_p(j)=0\}$ をこの範囲で取る。整数零点なら全ての対象素数で $m\bmod p\in R_p=\{0,p-1\}\cup U_p\cup W_p$ である。特に $m< p$ で $W_p$ だけに入る場合も候補に残す。この緩め方によって零点を取りこぼすことはない。
 
 | 周期 | $p$ | $U_p$ | $W_p$ |
 |---|---:|---|---|

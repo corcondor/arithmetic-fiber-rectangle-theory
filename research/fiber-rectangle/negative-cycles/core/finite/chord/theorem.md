@@ -11,10 +11,12 @@ or numerical independence statement is needed in this file.
 ## 1. A two-letter example
 
 On the straight segment from $-1$ to $i$ take just two forms
+
 $$
-               \omega_0=\frac{dz}{z},\qquad
-               \omega_1=\frac{dz}{z-1}.
+\omega_0=\frac{dz}{z},\qquad
+\omega_1=\frac{dz}{z-1}.
 $$
+
 Use every word of length $w$, with the latest integration on the left.
 These $2^w$ words give a basis over $\mathbb Q$ of the weight-$w$
 **effective motivic periods** of mixed Tate motives over
@@ -28,11 +30,13 @@ $1-i$. Neither endpoint needs regularization. The two letters are
 independent of weight, depth and which MZV is requested. For real
 MZVs one can take the real part after evaluation. Equivalently one
 can work on $[0,1]$ with four rational forms: at $u-iv$ use
+
 $$
- \frac{(t-u)\,dt}{(t-u)^2+v^2},\qquad
- \frac{-v\,dt}{(t-u)^2+v^2},\qquad
-             (u,v)=(1/2,1/2),(1,1).
+\frac{(t-u)\,dt}{(t-u)^2+v^2},\qquad
+\frac{-v\,dt}{(t-u)^2+v^2},\qquad
+(u,v)=(1/2,1/2),(1,1).
 $$
+
 In expanding a real part only terms with an even number of
 imaginary components remain. This change is over $\mathbb Q$.
 The earlier [moving-pole construction](../pathlength/ordinary.md)
@@ -46,9 +50,11 @@ the ambient period algebra.
 Let $p=2$ or 3, $D=6-p$, $m\ge0$, $q=p^m$, $N=Dq$. Put
 $K=\mathbb Q(\xi)$ for a primitive $N$-th root $\xi$. Take the
 alphabet of $q+1$ logarithmic forms $\omega_a=dz/(z-a)$ at
+
 $$
-       a\in\{0\}\cup\mu_q.
+a\in\{0\}\cup\mu_q.
 $$
+
 Our ambient effective motivic algebra is
 $\mathcal H_N$ for $\mathrm{MT}(\mathbb Z[\mu_N,1/p])$ with the
 specified complex embedding, in the convention of
@@ -119,20 +125,24 @@ needed below are already in the permitted unit space.
 
 Use the coradical filtration $C$ on $\mathcal A_N$. The standard
 cofree identification by repeated cuts is
+
 $$
- \mathrm{gr}^C_r\mathcal A_{N,w}
-   \simeq\bigoplus_{\substack{n_1+\cdots+n_r=w\\ n_i\ge1}}
-              V_{n_1}\otimes\cdots\otimes V_{n_r},
- \qquad V_n=\mathrm{gr}^C_1\mathcal A_{N,n}.
-                                                        \tag{1}
+\mathrm{gr}^C_r\mathcal A_{N,w}
+\simeq\bigoplus_{\substack{n_1+\cdots+n_r=w\\ n_i\ge1}}
+V_{n_1}\otimes\cdots\otimes V_{n_r},
+\qquad V_n=\mathrm{gr}^C_1\mathcal A_{N,n}.
+\tag{1}
 $$
+
 Use [Hirose's Lemma 22](https://arxiv.org/pdf/2408.15975#page=10)
 in depth one. In our orientation of the integral let
+
 $$
- B_n(t)=I^{\mathfrak u}_{0\to t}(0^{n-1}1)
-       =-\mathrm{Li}^{\mathfrak u}_n(t),\qquad
- e_c=B_n(\xi\eta^{-c}),\quad c\in\mathbb Z/q.
+B_n(t)=I^{\mathfrak u}_{0\to t}(0^{n-1}1)
+=-\mathrm{Li}^{\mathfrak u}_n(t),\qquad
+e_c=B_n(\xi\eta^{-c}),\quad c\in\mathbb Z/q.
 $$
+
 The $q$ vectors $e_c$ are a basis in each $V_n$. Reversing the
 choice of representative in a primitive inverse pair just gives
 the factor $(-1)^{n-1}$. In particular (1) has dimension
@@ -142,20 +152,24 @@ by $\tau$; this gives dimension $(q+1)^w$ in weight $w$.
 Set $B_n(0)=0$ and $B_1(1)=0$ by regularization.
 
 Here are the reduction rules in these coordinates:
+
 $$
- B_n(t^{-1})=(-1)^{n-1}B_n(t),\qquad
- B_n(t^s)=s^{n-1}\sum_{\lambda^s=1} B_n(\lambda t).
-                                                        \tag{2}
+B_n(t^{-1})=(-1)^{n-1}B_n(t),\qquad
+B_n(t^s)=s^{n-1}\sum_{\lambda^s=1} B_n(\lambda t).
+\tag{2}
 $$
+
 Use the second formula only away from the divergent value when
 $n=1$. These are unipotent identities for roots of unity. The
 unipotent logarithms of roots are zero. For $x\ne1$ of order
 $N/p^v$, lift $x$ to its $p^v$ primitive preimages, using (2) then
 inversion. For the value 1 and $n>1$ use
+
 $$
- B_n(1)=\frac{p^{n-1}}{1-p^{n-1}}
-               \sum_{x\in\mu_p\setminus\{1\}}B_n(x).
+B_n(1)=\frac{p^{n-1}}{1-p^{n-1}}
+\sum_{x\in\mu_p\setminus\{1\}}B_n(x).
 $$
+
 In this paragraph the order formula includes the possible case
 $x=-1$ at $p=2$. Inversion can then identify pairs of preimages.
 All coefficients for nonprimitive $x\in\mu_N$ are $p$-integral,
@@ -171,11 +185,13 @@ $\eta^c$ a color $c$. To compute the image in (1), repeatedly
 remove a contiguous block containing **one** color and any adjacent
 zeros. A block $0^l\,\eta^c\,0^k$ between surviving neighbors
 $x$ on the left and $y$ on the right contributes the factor
+
 $$
- (-1)^k\binom{l+k}{k}
-       \big(B_n(x\eta^{-c})-B_n(y\eta^{-c})\big),
-                   \qquad n=l+k+1.                         \tag{3}
+(-1)^k\binom{l+k}{k}
+\big(B_n(x\eta^{-c})-B_n(y\eta^{-c})\big),
+\qquad n=l+k+1.                         \tag{3}
 $$
+
 Use $x=\xi$ or $y=\alpha$ at exposed boundaries, and 0 for a
 surviving zero letter. Tensor factors are listed in order of
 removal. Sum over all choices which exhaust the word in $r$ steps.
@@ -198,10 +214,12 @@ subspace by (2), and restriction to the period algebra in §2 gives
 do not change this quotient calculation.
 
 Consider the square matrix of successive cuts on words
+
 $$
-      0^{a_1}\eta^{c_1}\cdots 0^{a_r}\eta^{c_r},
-          \qquad a_j\ge0,\quad \sum a_j=w-r.                 \tag{4}
+0^{a_1}\eta^{c_1}\cdots 0^{a_r}\eta^{c_r},
+\qquad a_j\ge0,\quad \sum a_j=w-r.                 \tag{4}
 $$
+
 Rows are indexed by $(n_j-1,c'_j)_{j=1}^r$ from (1), columns by
 $(a_j,c_j)_{j=1}^r$ from (4), with the same order of labels.
 All entries lie in $\mathbb Z_{(p)}$. We prove the determinant is
@@ -214,10 +232,12 @@ qualification.
 ## 5. A single filtration for the three kinds of terms
 
 Identify both the color space and every $V_n$ modulo $p$ with
+
 $$
- \mathscr R=\mathbb F_p[X]/(X^q-1)
-     =\mathbb F_p[Z]/Z^q,\qquad Z=X-1,\qquad c\leftrightarrow X^c .
+\mathscr R=\mathbb F_p[X]/(X^q-1)
+=\mathbb F_p[Z]/Z^q,\qquad Z=X-1,\qquad c\leftrightarrow X^c .
 $$
+
 Use the decreasing filtration $Z^j\mathscr R$, with **total**
 degree on tensor products. Say that a map raises if it takes
 degree $\ge j$ to degree $\ge j+1$. Each permutation of tensor
@@ -234,9 +254,11 @@ When $n>1$ this map is zero modulo $p$ by §3.
 
 For $n=1$ write $\theta(c)=B_1(\eta^{-c})$. Replace just the
 internal value at zero by
+
 $$
- \widetilde\theta(0)=-\sum_{c\ne0}\theta(c).
+\widetilde\theta(0)=-\sum_{c\ne0}\theta(c).
 $$
+
 This is a correction to a **single side** of (3), never to a
 zero-letter neighbor. It does not change the sum of cuts. At two
 equal adjacent colors, removing either member leaves exactly the
@@ -245,11 +267,13 @@ cancellation behind [Hirose's modification](https://arxiv.org/pdf/2408.15975#pag
 It matters in characteristic three. The modified map kills
 $\sum_{c=0}^{q-1}X^c=Z^{q-1}$.
 
-For $0\le l<m$ put $t_l=q-q/p^l$, with $t_0=0$. In characteristic
+For $0\le l< m$ put $t_l=q-q/p^l$, with $t_0=0$. In characteristic
 $p$ we have the exact group-ring identity
+
 $$
-      Z^{t_l}=\sum_{j=0}^{p^l-1}X^{j q/p^l}.                   \tag{5}
+Z^{t_l}=\sum_{j=0}^{p^l-1}X^{j q/p^l}.                   \tag{5}
 $$
+
 Indeed multiply the geometric polynomial in $X^{q/p^l}$ out, or
 use $(Y-1)^{p^l-1}=(Y^{p^l}-1)/(Y-1)$ before taking the quotient.
 Thus $Z^{t_l}\mathscr R$ is spanned by translates of this sum.
@@ -280,7 +304,7 @@ $X^c\mapsto B_n(\alpha\eta^{-c})$ is zero modulo 2.
 For $n=1$ the same subgroup sum (5) on the translate by $c$
 gives $B_1((\alpha\eta^{-c})^{2^l})$, with no collision when
 $l\le m$. This has $v=l+1$. It belongs to the next filtration
-piece for $l<m$, and is $B_1(-1)=\log^{\mathfrak u}2=0\bmod2$
+piece for $l< m$, and is $B_1(-1)=\log^{\mathfrak u}2=0\bmod2$
 at $l=m$. This map raises as well.
 
 ### The starting endpoint at the right, $p=3$
@@ -291,14 +315,18 @@ its inverse as needed expresses $B_n(x)$ by an affine permutation
 $c\mapsto a\pm c$ and a sign independent of $c$. Such a
 permutation preserves the filtration. Write the resulting primitive
 representative as $y=\xi\eta^{-b}$. Now
+
 $$
-       B_n(-y)=(-2)^{1-n}B_n(y^{-2})-B_n(y).
+B_n(-y)=(-2)^{1-n}B_n(y^{-2})-B_n(y).
 $$
+
 In colors $y^{-2}$ corresponds to $1-2b$. Modulo 3 the prefactor
 is 1. Thus the remaining operator sends a polynomial $f(X)$ to
+
 $$
-                       Xf(X^{-2})-f(X).
+Xf(X^{-2})-f(X).
 $$
+
 On $Z^j$ the two leading coefficients are $(-2)^j$ and $1$,
 equal modulo 3. The map raises, including at $j=q-1$. No use of
 a weight-one logarithm of 2 occurs.
@@ -317,12 +345,14 @@ On the associated graded of total augmentation degree only the
 exposed left boundary in §5 survives, at every step. The colors
 exit in their original order. The matrix on zero runs is the
 coefficient matrix
+
 $$
- M_{\mathbf b,\mathbf a}=
- [x_1^{a_1}\cdots x_r^{a_r}]
-             \prod_{j=1}^r(x_j-x_{j+1})^{b_j},
- \qquad b_j=n_j-1,\quad x_{r+1}=0.                         \tag{6}
+M_{\mathbf b,\mathbf a}=
+[x_1^{a_1}\cdots x_r^{a_r}]
+\prod_{j=1}^r(x_j-x_{j+1})^{b_j},
+\qquad b_j=n_j-1,\quad x_{r+1}=0.                         \tag{6}
 $$
+
 Indeed the first cut takes all $a_1$ leading zeros and $k$ of
 the next run, with $b_1=a_1+k$ and multiplier
 $(-1)^k\binom{b_1}{k}$. Repeat with the shortened next run.
@@ -335,11 +365,13 @@ is therefore 1 modulo $p$.
 This proves the basis claim for (4) in (1), then in the total
 unipotent quotient by summing over $r$. To recover the missing
 Tate direction note that
+
 $$
- I_{\alpha\to\xi}(\omega_0)
-    = \left(\frac{\arg(\xi/\alpha)}{2\pi}+\text{an integer}\right)\tau
-       \ne0.
+I_{\alpha\to\xi}(\omega_0)
+= \left(\frac{\arg(\xi/\alpha)}{2\pi}+\text{an integer}\right)\tau
+\ne0.
 $$
+
 The multiplier is a nonzero rational because the endpoints are
 distinct roots of unity. This is a motivic identity on the
 multiplicative group: take a power that closes the path. In each
@@ -359,10 +391,12 @@ with at most $r$ nonzero letters also on the new path. Indeed on
 the full comodule any iterated unipotent cut requires one nonzero
 letter each time. The filtered dimension at weight $w$ is therefore
 at most
+
 $$
-      1+\sum_{j=1}^r q^j\sum_{v=j}^w\binom{v-1}{j-1}
-        =\sum_{j=0}^r\binom wj q^j.
+1+\sum_{j=1}^r q^j\sum_{v=j}^w\binom{v-1}{j-1}
+=\sum_{j=0}^r\binom wj q^j.
 $$
+
 Here indices beyond $w$ contribute zero. This uses the cofree
 presentation tensored with $\mathbb Q[\tau]$ and the filtration
 by the number of unipotent letters. The same number of independent

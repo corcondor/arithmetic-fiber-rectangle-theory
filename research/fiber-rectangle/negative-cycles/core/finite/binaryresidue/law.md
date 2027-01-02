@@ -17,14 +17,16 @@ All of this also holds separately in either parity. In particular
 both exceptional events $S_m=0$ and $B_m=0$ have density zero.
 
 There is an effectively approximable constant $C$ such that
+
 $$
 \begin{aligned}
- 0&\le C-\Pr(E\ne0) \le 2^{-39},\\
- 0&\le C2^{-h}-\Pr(E\le-h)\le 2^{1-h-5\cdot2^{h+3}}
-                              &&(h\ge1),                       \tag{1}\\
- \Pr(E\ge h)&\le 2^{-c h/(1+\log^* h)} &&(h\text{ large}).
+0&\le C-\Pr(E\ne0) \le 2^{-39},\\
+0&\le C2^{-h}-\Pr(E\le-h)\le 2^{1-h-5\cdot2^{h+3}}
+&&(h\ge1),                       \tag{1}\\
+\Pr(E\ge h)&\le 2^{-c h/(1+\log^* h)} &&(h\text{ large}).
 \end{aligned}
 $$
+
 Here $c>0$ is absolute and $\log^*$ counts iterations of
 $\log_2$ down to 1. In particular the law has finite absolute
 moments of all orders. This last assertion concerns the limiting
@@ -37,12 +39,13 @@ bound for integer zeros.
 
 Fix $Q=2^a$, $a\ge1$, and $\delta=0,-1$. Use the progression
 $m=Qk+\delta$, $k$ odd. From [the one-end formula](left.md) put
+
 $$
- b=2m-\Lambda(m),\quad i_0=2Q+2\delta,\qquad
- w=\frac{b-i_0}{4Q}=\frac{F_\delta(k)-1}{2}.
+b=2m-\Lambda(m),\quad i_0=2Q+2\delta,\qquad
+w=\frac{b-i_0}{4Q}=\frac{F_\delta(k)-1}{2}.
 $$
-Thus $w$ is an isometric coordinate on the parameter $(k-1)/2\in
-\mathbb Z_2$. Every fixed binary class of $w$ has its usual
+
+Thus $w$ is an isometric coordinate on the parameter $(k-1)/2\in \mathbb Z_2$. Every fixed binary class of $w$ has its usual
 frequency among positive odd $k$, even in a fixed odd-modulus
 progression. Conversely $m=m(w)$ takes values throughout the
 chosen chart and $\nu(m(w)-m(w'))=a+2+\nu(w-w')$.
@@ -52,10 +55,12 @@ fractions. On the chart use the constant $(-1)^{m+1}$, the
 analytic removals at the lower end proved there and the same
 upper terms. The upper denominators that have a zero on the
 chart are precisely
+
 $$
-                i=i_n=i_0+4Qn,\quad n=0,1,\ldots,
-       \qquad b-i_n=4Q(w-n).                                 \tag{2}
+i=i_n=i_0+4Qn,\quad n=0,1,\ldots,
+\qquad b-i_n=4Q(w-n).                                 \tag{2}
 $$
+
 Remove these finitely many points for now. The remaining
 truncation is continuous, so a test of its valuation against
 a fixed integer has the Haar frequency. Indeed outside arbitrarily
@@ -75,11 +80,13 @@ $p_i=i\binom{m-1}i$ still vanishes outside the removed quotient.
 The same is true for the upper terms with $i\ge m$ away from
 the removed points.
 
-For the upper terms with $I<i<m$, an exceptional denominator
+For the upper terms with $I< i< m$, an exceptional denominator
 for this test would require
+
 $$
-                 \nu(2m-i-\Lambda(m))\ge \lceil 11i/16\rceil-h.  \tag{3}
+\nu(2m-i-\Lambda(m))\ge \lceil 11i/16\rceil-h.  \tag{3}
 $$
+
 We used (6) in the one-end proof, weakening the necessary bound by
 a digit if needed. At large $i$ this costs one class of relative
 density at most $2^{a+2+h-\lceil11i/16\rceil}$ by (2). The
@@ -89,10 +96,12 @@ estimate is useful.
 
 **Four points.** For $m\le X$ set $P=\lceil6\log_2 X+8\rceil$.
 There are $O(X^{2/3})$ integral pairs
+
 $$
- 1\le m\le X,\quad 0\le u\le2X,\quad
-                        \nu(u-\Lambda(m))\ge P.              \tag{4}
+1\le m\le X,\quad 0\le u\le2X,\quad
+\nu(u-\Lambda(m))\ge P.              \tag{4}
 $$
+
 At most one $u$ occurs for each $m$. In fact every third divided
 difference of $\Lambda$ at distinct binary integers has valuation
 exactly three. The coefficient of $m^3$ is $2(r_0+r_1)$ of
@@ -138,15 +147,19 @@ in every individual chart.
 ## 3. A sum of simple fractions and an odd term
 
 In (7) of the one-end proof let
+
 $$
- A_n(w)=(-1)^{i_n}p_{i_n}B_{i_n}^+(m(w))/(4Q),\quad
- c_n=A_n(n),\qquad v_n=\nu(c_n).
+A_n(w)=(-1)^{i_n}p_{i_n}B_{i_n}^+(m(w))/(4Q),\quad
+c_n=A_n(n),\qquad v_n=\nu(c_n).
 $$
+
 We use $2^{-\infty}=0$ and put
+
 $$
- C_{Q,\delta}=\sum_{n\ge0}2^{-v_n},
- \qquad C=\sum_{a\ge1}\sum_{\delta=0,-1}2^{-a-1} C_{2^a,\delta}.
+C_{Q,\delta}=\sum_{n\ge0}2^{-v_n},
+\qquad C=\sum_{a\ge1}\sum_{\delta=0,-1}2^{-a-1} C_{2^a,\delta}.
 $$
+
 These are counts of binary balls with multiplicities. A residue here
 is the residue in the **$w$ coordinate**. For $n=0$, the evaluations
 at the first pole in [the even note](count.md) and
@@ -154,10 +167,12 @@ at the first pole in [the even note](count.md) and
 from $F-1=2w$. The valuations extend to that point by continuity,
 using the values for arbitrarily close positive integer parameters.
 For $n\ge1$ we have
+
 $$
- v_n\ge \nu(i_n)+\lceil11 i_n/16\rceil-a-2
-      \ge 5n,\qquad v_n\ge5n+1\quad(n\ge8).                  \tag{5}
+v_n\ge \nu(i_n)+\lceil11 i_n/16\rceil-a-2
+\ge 5n,\qquad v_n\ge5n+1\quad(n\ge8).                  \tag{5}
 $$
+
 The weakest lower bound is at $Q=2,\delta=-1$, where it is
 $\lceil 11n/2-5/8\rceil$.
 
@@ -171,13 +186,15 @@ $i\ge2$. Changing from $m$ to $w$ pays for $4Q$.
 Thus after subtracting $c_n/(w-n)$ the summand is even. Every
 nonpole upper term is also even, by (10) in the one-end proof.
 This follows at general binary inputs too, since the bound
-forcing (2) precedes the integer constraint $i<m$.
+forcing (2) precedes the integer constraint $i< m$.
 All lower terms are even by their removal. Almost everywhere
 the sum therefore has the form
+
 $$
-                   U(w)+\sum_{n\ge0}\frac{c_n}{w-n},
-                 \qquad U(w)\in\mathbb Z_2^\times .           \tag{6}
+U(w)+\sum_{n\ge0}\frac{c_n}{w-n},
+\qquad U(w)\in\mathbb Z_2^\times .           \tag{6}
 $$
+
 There is no need for an assumption that all $c_n$ are nonzero.
 
 For $h\ge0$ give index $n$ the ball
@@ -199,11 +216,13 @@ also for the mixture. This is a deterministic error estimate.
 
 The sign of the error is almost balanced, but it has a strict
 bias. The first collision of two balls computes it:
+
 $$
- \boxed{\displaystyle
- \left|\Pr(E<0)-\Pr(E>0)-\frac{3}{2^{57}}\right|
-                        \le2^{-85}.}                        \tag{7}
+\boxed{\displaystyle
+\left|\Pr(E<0)-\Pr(E>0)-\frac{3}{2^{57}}\right|
+\le2^{-85}.}                        \tag{7}
 $$
+
 All probabilities here combine both parities. This is a bias
 in the **valuation error**, not the real sign of $L_m$.
 
@@ -211,9 +230,11 @@ Restrict the balls for $h=0,1$ to $0\le n<16$. For $h=1$
 they are all disjoint. For $h=0$ the only possible intersection
 is $n=0,8$ on the chart $Q=2,\delta=-1$, by (5), since only
 there $v_0=3$. On that chart the finite calculation gives
+
 $$
-                         v_8=54.                             \tag{8}
+v_8=54.                             \tag{8}
 $$
+
 In fact the center for this calculation is $F=17$, the
 coefficient index $i_8=66$. It is enough to solve for $k$
 modulo $2^{56}$ and use the Lipschitz bound for $A_8$,

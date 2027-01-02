@@ -7,7 +7,7 @@
 $L_m$ は第III部に由来する単一反復括弧 $\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ の整数評価である。$1\le j\le24$ に対し
 
 $$
- \mathcal E_j=\{p>32000\text{ 素数}: p\nmid L_j,\quad p^{10}\mid L_{12p+j}\}
+\mathcal E_j=\{p>32000\text{ 素数}: p\nmid L_j,\quad p^{10}\mid L_{12p+j}\}
 $$
 
 とおく。これは四つの係数差が同時に消える素数の集合である。$L_m=0$ と仮定し、$r\in\{1,\ldots,12\}$ を $m\equiv r\bmod12$ で選ぶ。すると次が必要である。
@@ -44,10 +44,10 @@ $Q\subset F$ に対し $\chi_Q(x)=\prod_{q\in Q}(x/q)$ とする。$I=\{r,r+12\}
 
 $$
 \begin{aligned}
- &q>j+1,\quad q\notin S_j,\quad ((s-j)/q)=(-j/q)
- &&(j\in I,\ q\in Q,\ s\in R_{q,j\bmod2}),\\
- &\chi_Q(-j)=-1 &&(j\in I),\\
- &\chi_Q(\ell)=1 &&(\ell\in\bigcup_{j\in I} S_j).
+&q>j+1,\quad q\notin S_j,\quad ((s-j)/q)=(-j/q)
+&&(j\in I,\ q\in Q,\ s\in R_{q,j\bmod2}),\\
+&\chi_Q(-j)=-1 &&(j\in I),\\
+&\chi_Q(\ell)=1 &&(\ell\in\bigcup_{j\in I} S_j).
 \end{aligned}
 \tag{1}
 $$
@@ -63,16 +63,18 @@ $L_m=0$ なら両方の $j$ で $\chi_Q(m-j)=-1$。従って惰性素数が奇�
 ## 4　例外素数があっても使える十分条件
 
 二つの $j$ で
+
 $$
- P_j=\prod_{\ell\notin S_j,\ \nu_\ell(m-j)\ \mathrm{odd}}\ell
+P_j=\prod_{\ell\notin S_j,\ \nu_\ell(m-j)\ \mathrm{odd}}\ell
 $$
+
 と置く。積中の素数は全て $\mathcal E_j$ に入る。$T$ を、$q>r+13$、$q\notin S_r\cup S_{r+12}$、$\{r,r+12\}\cap R_{q,e}=\varnothing$ を満たす $q\in F$ の集合とする。ここでは (1) の個別指標の一定性は要求しない。$V_q(x)=(1-(x/q))/2$ と置き、$V(x)$ は $q\in T$ におけるビット列とする。
 
 $w_q(s)=(V_q(s-r),V_q(s-r-12))$、$b=(w_q(0))_{q\in T}$ とする。各 $q$ の座標だけに $w_q(s)-w_q(0)$、残りに零を入れたベクトル全てが張る空間を $A$ とする。ここで $s\in R_{q,e}$ は両行で同一である。$A$ に $(V(\ell),0)$、$\ell\in S_r$ と $(0,V(\ell))$、$\ell\in S_{r+12}$ を加えて張る空間を $H$ とする。各組の座標順は行ごとにまとめてもよい。平方因子は符号に寄与しないので
 
 $$
- \boxed{(V(P_r),V(P_{r+12}))\in b+H,\quad b\notin H.}
- \tag{2}
+\boxed{(V(P_r),V(P_{r+12}))\in b+H,\quad b\notin H.}
+\tag{2}
 $$
 
 | $r$ | 第3節の次元 $D$ | $\#T$ | $\dim A$ | $\dim H$ | $2\#T-\dim H$ |
@@ -95,8 +97,8 @@ $$
 **系。** 行 $j$ の四差例外素数の $V(p)$ が張る空間を $B_j$ とする。全ての $r=1,\ldots,12$ で
 
 $$
- \boxed{b\notin H+(B_r\oplus B_{r+12})}
- \tag{3}
+\boxed{b\notin H+(B_r\oplus B_{r+12})}
+\tag{3}
 $$
 
 なら元の非消滅予想が従う。実際、(2) の左辺は $B_r\oplus B_{r+12}$ に属する。双対的には、(3) は $H$ と両方の例外素数の像を消し、$b$ に1を与える線形汎関数の存在である。指標で言えば、両方の行の許容例外素数の符号がそれぞれ常に正となり、共通添字の剰余から取った符号の積が常に負となる二つの指標を見つければよい。いずれか一方が自明でもよい。二行で共有する $s$ があるため、各座標では符号が一定でない場合も利用できる。
@@ -112,8 +114,8 @@ Python 3.10 以上で python3 -B check.py を実行する。標準ライブラ�
 式 (2) より強い必要条件を導ける。$W_q=\{w_q(s):s\in R_{q,e}\}$ と置き、$\mathcal D=\prod_{q\in T} W_q$、小素数由来のベクトルだけの張る部分空間を $E$ とする。すなわち $H=A+E$。すると
 
 $$
- \boxed{(V(P_r),V(P_{r+12}))\in \mathcal D+E,\qquad
- \frac{|\mathcal D+E|}{4^{|T|}}\le 2^{-916}.}
+\boxed{(V(P_r),V(P_{r+12}))\in \mathcal D+E,\qquad
+\frac{|\mathcal D+E|}{4^{|T|}}\le 2^{-916}.}
 $$
 
 実際、両行で同一の $m$ を使うので、各座標で同じ $s=m\bmod q$ を代入する。平方を除去した後に残る小素数からの寄与は $E$ に入る。$|W_q|=3$ の座標では、アフィン包を取る際に増える第4の組をここでは許していない。
@@ -121,8 +123,8 @@ $$
 **個数の証明。** 二元体上の消去で、12通りの全てにおいて $\dim(E\cap A)=1$ を得る。唯一の非零元を $h=(h_q)$ とする。$\mathcal D$ の二元の差は $A$ に属するため、$u,v\in E$ で $\mathcal D+u$ と $\mathcal D+v$ が交わるなら $u-v\in\{0,h\}$。従って $E/\langle h\rangle$ で添字付けられた互いに素な和集合の大きさを計算すればよい。各組の共通部分は座標ごとに数えられるので
 
 $$
- |\mathcal D+E|=2^{\dim E-1}
- \left(2\prod_{q\in T}|W_q|-\prod_{q\in T}|W_q\cap(W_q+h_q)|\right).
+|\mathcal D+E|=2^{\dim E-1}
+\left(2\prod_{q\in T}|W_q|-\prod_{q\in T}|W_q\cap(W_q+h_q)|\right).
 $$
 
 $\lfloor\log_2(4^{|T|}/|\mathcal D+E|)\rfloor$ は $r=1,\ldots,12$ の順に

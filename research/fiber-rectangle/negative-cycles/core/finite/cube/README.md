@@ -15,21 +15,21 @@
 $d=481$ とし、次の曲線を滑らかに完備化したものを $C_d$ とします。右の式が各点に付ける座標です。
 
 $$
- T^2=R^3+3R,\qquad d H^2=R^2+4,\qquad
- B=\frac{(R^2+1)H}{T^2}.
+T^2=R^3+3R,\qquad d H^2=R^2+4,\qquad
+B=\frac{(R^2+1)H}{T^2}.
 $$
 
 **定理**　標数が $6d$ を割らないすべての有限体について、次が成り立ちます。右辺の三つの根は代数閉包で取ります。左辺に極があれば無限遠点も含めます。
 
 $$
- \boxed{\quad B(C_d(\mathbb F_q))=\{b:b^3+b=0\}
-             \quad\Longleftrightarrow\quad q=41 .\quad}
+\boxed{\quad B(C_d(\mathbb F_q))=\{b:b^3+b=0\}
+\quad\Longleftrightarrow\quad q=41 .\quad}
 $$
 
 なぜこの三次式を使うのかは、四次の位相を二つ比べると分かります。$x\ne y$ とし、$u=(x-y)/2,\ b=(x+y)/(x-y)$ とおくと
 
 $$
- x^4-y^4=8u^4(b^3+b).
+x^4-y^4=8u^4(b^3+b).
 $$
 
 同じ位相を与える非対角の組は、共通の非零定数倍を同一視すると三方向です。41 では曲線の 36 点が長さ 12 の三軌道に分かれ、各軌道にこの三方向が一つずつ対応します。楕円曲線 $Y^2=X^3+X$ の単位元以外の 2 等分点とも一致します。
@@ -51,15 +51,15 @@ $$
 第 XVI 稿の三次の行列を中心に移すと
 
 $$
- A=C_3=\begin{pmatrix}5&1/24\\-195/2&1/8\end{pmatrix},\qquad
- D=16A-41I,\qquad D^2=481I.
+A=C_3=\begin{pmatrix}5&1/24\\-195/2&1/8\end{pmatrix},\qquad
+D=16A-41I,\qquad D^2=481I.
 $$
 
 一方、[最初の桁の式](../ternary/ternary.pdf#page=20)を標識付きで標数零に持ち上げると
 
 $$
- x=\frac{n+1}{n-1}=z^3,\qquad z=\frac{v-1}{v+1},\qquad
- n=-\frac{v(v^2+3)}{3v^2+1}.
+x=\frac{n+1}{n-1}=z^3,\qquad z=\frac{v-1}{v+1},\qquad
+n=-\frac{v(v^2+3)}{3v^2+1}.
 $$
 
 分岐する二点と $n(0)=0$ を指定した持ち上げです。元の 5 進解析関数全体をこの有理式で置き換えることはできません。$j=1728$ のモデル $y^2=x^3-x$ をこの写像で引き戻すと、$y=zY$ として $Y^2=z^7-z$ を得ます。$R=z-1/z,\ T=Y/z^2$ とし、$z+1/z=\sqrt{s}\,H$ とおくと $C_s$ になります。
@@ -67,8 +67,8 @@ $$
 三乗の被覆変換を $\rho$ とします。$\rho$ が固定する方向を除いた二つの正則微分で $\rho^*-(\rho^*)^{-1}$ を書くと
 
 $$
- \frac{3}{\sqrt{-3s}}
- \begin{pmatrix}0&1\\s&0\end{pmatrix}
+\frac{3}{\sqrt{-3s}}
+\begin{pmatrix}0&1\\s&0\end{pmatrix}
 $$
 
 です。右の行列を有理数倍し、有理数上で基底を変えて $D$ にできる必要十分条件は、$s$ と $481$ の平方類が同じことです。これで捻りを決め、$s=481$ を採用しました。
@@ -76,8 +76,8 @@ $$
 $\delta=\sqrt{-1443}$ とします。[14 頁の基底](cube.pdf#page=14)で
 
 $$
- V=\frac{D}{\delta},\qquad 3V^2=-I,\qquad
- Z=\rho^*=\frac{-I+3V}{2}=(V-I)(V+I)^{-1}.
+V=\frac{D}{\delta},\qquad 3V^2=-I,\qquad
+Z=\rho^*=\frac{-I+3V}{2}=(V-I)(V+I)^{-1}.
 $$
 
 ここで $3v^2+1=0$ は最初の有理式の有限の極です。二つの極を同時に扱う非定数のアフィン式 $V=aA+bI$ は符号を除きこれに限られます。
@@ -87,15 +87,15 @@ $$
 位数 4 の自己同型 $\tau(z,Y)=(-z,iY)$ と $\rho$ は可換で、合成 $\gamma=\tau\rho$ の位数は 12 です。二つのモードで
 
 $$
- M=-\gamma^*-(\gamma^*)^{-1}=-\frac{3D}{\sqrt{1443}}.
+M=-\gamma^*-(\gamma^*)^{-1}=-\frac{3D}{\sqrt{1443}}.
 $$
 
 $i=9,\ \delta=19\bmod41$ の埋め込みを選ぶと $\delta/i=-7\bmod41$ なので
 
 $$
- \boxed{M\equiv C_3\pmod{41}},\qquad
- Z\equiv\frac{-I+9C_3}{2}\equiv
- \begin{pmatrix}22&13\\2&18\end{pmatrix}\pmod{41}.
+\boxed{M\equiv C_3\pmod{41}},\qquad
+Z\equiv\frac{-I+9C_3}{2}\equiv
+\begin{pmatrix}22&13\\2&18\end{pmatrix}\pmod{41}.
 $$
 
 $M$ のトレースは 0、$C_3$ のトレースは $41/8$ です。したがって、良い還元を持つ 3 より大きな素数でこの一致が起きるのは 41 に限られ、法 $41^2$ では一致しません。一方、平行移動も許した $V$ と $Z$ は 41 進の全精度に持ち上がります。[証明 17–19 頁](cube.pdf#page=17) ｜ [法 $41^{20}$ までの行列](matrix.txt)
@@ -107,18 +107,18 @@ $M$ のトレースは 0、$C_3$ のトレースは $41/8$ です。したがっ
 正則微分の自然な内積を上の基底に移すと、共通定数倍を除いて行列は
 
 $$
- G=\begin{pmatrix}9009&117\\117&2\end{pmatrix},
- \qquad GA=A^\top G,\qquad \det G=4329>0.
+G=\begin{pmatrix}9009&117\\117&2\end{pmatrix},
+\qquad GA=A^\top G,\qquad \det G=4329>0.
 $$
 
 $\mathsf H=D/\sqrt{481}$ はこの内積で自己共役です。正規直交化するとパウリ行列 $X$ になり、
 
 $$
- Z=e^{-2\pi i\mathsf H/3},\qquad
- A=\frac{41}{16}I+\frac{\sqrt{481}}{16}\mathsf H.
+Z=e^{-2\pi i\mathsf H/3},\qquad
+A=\frac{41}{16}I+\frac{\sqrt{481}}{16}\mathsf H.
 $$
 
-基底状態の一方に準備して $Z$ を一度作用させると、同じ状態に残る確率は $1/4$、もう一方に移る確率は $3/4$ です。固定される第三の方向も戻すと $\operatorname{tr}((\rho^*)^\ell)/3=\mathbf1_{3\mid\ell}$。直交性からクロネッカーのデルタが出ます。
+基底状態の一方に準備して $Z$ を一度作用させると、同じ状態に残る確率は $1/4$、もう一方に移る確率は $3/4$ です。固定される第三の方向も戻すと $\operatorname{tr}((\rho^*)^\ell)/3=\mathbf{1}_{3\mid\ell}$。直交性からクロネッカーのデルタが出ます。
 
 同じことを、36 点上で各点を次の点へ動かす置換 $U$ を使って確かめられます。$-U-U^\dagger$ は三つの 12 頂点サイクルで隣の点へ移るハミルトニアンです。各軌道で周波数 $11,9,7$ を選ぶと、正則微分上と同じ回転が現れます。[証明 15–17 頁](cube.pdf#page=15) ｜ [置換による実現 47–48 頁](cube.pdf#page=47)
 
@@ -131,7 +131,7 @@ $$
 $E_a^{(s)}:sY^2=X^3+aX,\ E_a=E_a^{(1)}$ と書きます。$C_d$ のヤコビ多様体 $J$ には
 
 $$
- E_{-1}^{(d)}\times E_3\times E_{27}^{(d)}\ \longrightarrow\ J
+E_{-1}^{(d)}\times E_3\times E_{27}^{(d)}\ \longrightarrow\ J
 $$
 
 という有理数体上の次数 36 の同種写像があります。任意の三つの楕円曲線の積から $J$ への有理数体上の同種写像の次数は 36 の倍数です。[写像と最小性 22–27 頁](cube.pdf#page=22)
@@ -153,22 +153,22 @@ $$
 $K$ の整数環で $\mathfrak p=(41,\delta-19)$ とおきます。法 $41^2$ の平方根が $60$ なので
 
 $$
- (60-\delta)=(3,\delta)\mathfrak p^2,\qquad
- (719-40\delta)=\mathfrak p^4.
+(60-\delta)=(3,\delta)\mathfrak p^2,\qquad
+(719-40\delta)=\mathfrak p^4.
 $$
 
 ノルム 3 の元はありません。したがってイデアル類 $[\mathfrak p]$ の位数は正確に 4 です。類群全体は $C_4\times C_2$ です。さらに、$n=4k+j,\ 0\le j<4$ のとき
 
 $$
- \min_{0\ne\alpha\in\mathfrak p^n} N_{K/\mathbb Q}(\alpha)
-       =41^n c_j,\qquad (c_0,c_1,c_2,c_3)=(1,11,3,11).
+\min_{0\ne\alpha\in\mathfrak p^n} N_{K/\mathbb Q}(\alpha)
+=41^n c_j,\qquad (c_0,c_1,c_2,c_3)=(1,11,3,11).
 $$
 
 最小元は符号を除き一意で、次の四つの元に $(719-40\delta)^k$ を掛けます。
 
 $$
- 1,\qquad \frac{19-\delta}{2},\qquad
- 60-\delta,\qquad \frac{1741-\delta}{2}.
+1,\qquad \frac{19-\delta}{2},\qquad
+60-\delta,\qquad \frac{1741-\delta}{2}.
 $$
 
 [全精度の証明 20–21 頁](cube.pdf#page=20) ｜ [格子から 256 段まで独立計算](minima.txt)
@@ -182,11 +182,11 @@ $$
 $\mathbb F_{41}$ 上で $\#C_1=32,\ \#C_{481}=36$ です。この二つの点数から、二つの読みを復元できます。
 
 $$
- \begin{aligned}
- 41^2 I_1 &=123-(42-\#C_1)\sqrt{41}=123-10\sqrt{41},\\
- 41^2 I_3 &=-41-\left(42-\frac{\#C_1+\#C_{481}}{2}\right)\sqrt{41}
-             =-41-8\sqrt{41}.
- \end{aligned}
+\begin{aligned}
+41^2 I_1 &=123-(42-\#C_1)\sqrt{41}=123-10\sqrt{41},\\
+41^2 I_3 &=-41-\left(42-\frac{\#C_1+\#C_{481}}{2}\right)\sqrt{41}
+=-41-8\sqrt{41}.
+\end{aligned}
 $$
 
 向きを固定すると、係数の組から得るガウス整数は $(10-8i)/2=5-4i$ で、そのノルムは 41 です。[点数と干渉 43–46 頁](cube.pdf#page=43) ｜ [全組の計数](counts.txt)

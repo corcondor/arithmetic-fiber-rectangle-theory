@@ -20,18 +20,18 @@
 
 $$
 \begin{aligned}
- W&=x+W^2 W'-2xW(WW')', &V&=WW',\\
- K&=W^3/x^2,&2\beta&=(2W^2V'-V^2)/x,\\
- f&=2m^2(m+1),&U&=KG,\\
- G&=1-2\{(3m^2+2m)U-(3m+1)\mathcal DU+\mathcal D^2U\},
- &\mathcal D&=D+fU.
+W&=x+W^2 W'-2xW(WW')', &V&=WW',\\
+K&=W^3/x^2,&2\beta&=(2W^2V'-V^2)/x,\\
+f&=2m^2(m+1),&U&=KG,\\
+G&=1-2\{(3m^2+2m)U-(3m+1)\mathcal DU+\mathcal D^2U\},
+&\mathcal D&=D+fU.
 \end{aligned}
 $$
 
 $\mathcal D$ の第2項は乗算である。$S_m=L_m/(4^{m-1}(m-1)!)$ に対し、
 
 $$
- \frac{2S_m}{m+1}=[x^m]2\beta G\exp\int_0^x fU\,dx/x .
+\frac{2S_m}{m+1}=[x^m]2\beta G\exp\int_0^x fU\,dx/x .
 $$
 
 第11稿の後半にある奇素数での補間は使わない。ここでは $2\beta$ としたため分母の2が消えている。
@@ -39,9 +39,9 @@ $$
 $x=z(1-z)=zw$、$w=1-z$、$W=zA$ と置く。$\partial_x=(1-2w)^{-1}\partial_w$ である。$C=(1-2w)A^3G/w^2=\sum_i c_i w^i$ とおくと $U\,dx/x=C\,dw/w$。$n=m+1$ とし、
 
 $$
- E(n)=-1+2(n-1)^2 c_0,\qquad
- D_*=-m+fc_0=1+nE(n),\qquad
- H=\sum_{i\ne0} f c_i (w^i-1)/i .
+E(n)=-1+2(n-1)^2 c_0,\qquad
+D_*=-m+fc_0=1+nE(n),\qquad
+H=\sum_{i\ne0} f c_i (w^i-1)/i .
 $$
 
 $D_*$ は数であり、作用素 $D$ とは区別する。$\eta=E(0)$ とする。次節の評価により $E\in\mathbb Z_2[[n]]$ で奇数値をとる。実際、$m$ を形式変数とした $G$ の反復は各2進精度で $m$ の多項式として安定し、$m=n-1$ を代入できる。
@@ -59,18 +59,22 @@ $\mathcal V_{1/32}(H)\ge a+1-2q-4>1$。
 従って $e^H$ は収束し、重み $1/32$ で評価0、法2で1となる。$w=1-z$ に展開すると、$c_0$ の積分から $(1-z)^{fc_0}$ が出る。これは二項展開であり、原始関数の定数は $z=0$ で0にした。
 
 $$
- \sum_j b_j w^j=2\beta G\frac{1-2z}{w}e^H .
+\sum_j b_j w^j=2\beta G\frac{1-2z}{w}e^H .
 $$
 
 $2\beta=(z/w)A^2(2V'-(W')^2)$ なので $\mathcal V_q(2\beta)\ge-5q$。ヤコビアンの損失は高々 $q$。したがって
+
 $$
- \nu(b_j)\ge |j|/32-6/16,\qquad
- \sum b_jw^j\equiv z/w^2=w^{-2}-w^{-1}\pmod2.
+\nu(b_j)\ge |j|/32-6/16,\qquad
+\sum b_jw^j\equiv z/w^2=w^{-2}-w^{-1}\pmod2.
 $$
+
 特に $b_{-2}$ は単元である。係数抽出で $dx/x=(1-2z)dz/(zw)$ を使うと、
+
 $$
- \frac{2S_m}{m+1}=(-1)^m\sum_{j\in\mathbb Z}b_j\binom{D_*+j}{m}.
+\frac{2S_m}{m+1}=(-1)^m\sum_{j\in\mathbb Z}b_j\binom{D_*+j}{m}.
 $$
+
 各二項係数は2進整数なので、固定次数での無限和と抽出の交換は上の減衰から正当化できる。
 
 ## 3　付値を決める一項
@@ -78,28 +82,32 @@ $$
 $t=2^a$、$R=D_*-2=-1+nE(n)$ と置く。$R-m=n(E(n)-1)$ である。中央の二項係数の付値は
 
 $$
- \lambda=\nu\binom{R}{m}
- =\sum_{i=1}^{n-1}(\nu(nE(n)-i)-\nu(i))
- =\nu\binom{kE(n)-1}{k-1}.
+\lambda=\nu\binom{R}{m}
+=\sum_{i=1}^{n-1}(\nu(nE(n)-i)-\nu(i))
+=\nu\binom{kE(n)-1}{k-1}.
 $$
 
 実際、$t\nmid i$ の項は消え、$i=tj$ の項だけが残る。$k=1$ なら $\lambda=0$。
 
-$\lambda<t/32$ と仮定すると、$0<l<t$ では
-$$
- \nu\left(\frac{\binom{R+l}{m}}{\binom Rm}\right)
- =\nu\prod_{i=1}^l\frac{R+i}{R-m+i}=a-\nu(l)>0.
-$$
-$0<s<t$ では
-$$
- \nu\left(\frac{\binom{R-s}{m}}{\binom Rm}\right)
- =\nu\prod_{i=0}^{s-1}\frac{R-m-i}{R-i}\ge a+1-\nu(s)>0.
-$$
-どちらも $0<i<t$ なら $\nu(i)<a$ を使う。一方 $|j+2|\ge t$ なら $\nu(b_j)\ge (t-2)/32-6/16$ で、整数性により $\nu(b_j)\ge t/32$。よって $j=-2$ が唯一の最小付値であり、次が従う。
+$\lambda< t/32$ と仮定すると、$0< l< t$ では
 
 $$
- \boxed{\lambda<2^{a-5}\quad\Longrightarrow\quad
- \nu(L_m)=2(m-1)+\nu((m-1)!)+a-1+\lambda.}
+\nu\left(\frac{\binom{R+l}{m}}{\binom Rm}\right)
+=\nu\prod_{i=1}^l\frac{R+i}{R-m+i}=a-\nu(l)>0.
+$$
+
+$0< s< t$ では
+
+$$
+\nu\left(\frac{\binom{R-s}{m}}{\binom Rm}\right)
+=\nu\prod_{i=0}^{s-1}\frac{R-m-i}{R-i}\ge a+1-\nu(s)>0.
+$$
+
+どちらも $0< i< t$ なら $\nu(i)< a$ を使う。一方 $|j+2|\ge t$ なら $\nu(b_j)\ge (t-2)/32-6/16$ で、整数性により $\nu(b_j)\ge t/32$。よって $j=-2$ が唯一の最小付値であり、次が従う。
+
+$$
+\boxed{\lambda<2^{a-5}\quad\Longrightarrow\quad
+\nu(L_m)=2(m-1)+\nu((m-1)!)+a-1+\lambda.}
 $$
 
 ## 4　奇数倍を任意に固定する
@@ -107,18 +115,20 @@ $$
 同梱の検算で $E(0)\equiv231$、$E(32)\equiv743\pmod{1024}$。従って $E'(0)\equiv16\pmod{32}$。$E$ の高次係数はすべて2進整数なので、$n,n'\in32\mathbb Z_2$、$n\ne n'$ なら
 
 $$
- \nu(E(n)-E(n'))=4+\nu(n-n').
+\nu(E(n)-E(n'))=4+\nu(n-n').
 $$
 
-$k$ を固定する。$1\le j<k$ の各 $\nu(kE(2^ak)-j)$ は、$k\eta\ne j$ なら十分大きな $a$ で一定、$k\eta=j$ なら $a+4$ である。後者は高々一つ。よって $\lambda=O_k(a+1)$ であり、第3節の条件がやがて成立する。偶数の $k$ は2の因子を $2^a$ に吸収する。
+$k$ を固定する。$1\le j< k$ の各 $\nu(kE(2^ak)-j)$ は、$k\eta\ne j$ なら十分大きな $a$ で一定、$k\eta=j$ なら $a+4$ である。後者は高々一つ。よって $\lambda=O_k(a+1)$ であり、第3節の条件がやがて成立する。偶数の $k$ は2の因子を $2^a$ に吸収する。
 
 ## 5　無限範囲を一つの合同式で調べる
 
-零点があれば、ある $1\le j<k$ について
+零点があれば、ある $1\le j< k$ について
+
 $$
- kE(2^a k)\equiv j\pmod{2^{2^{a-5}}}.
+kE(2^a k)\equiv j\pmod{2^{2^{a-5}}}.
 $$
-実際、各桁 $h\ge1$ で $kE(n)\equiv j\bmod 2^h$ を満たす $1\le j<k$ の個数から $\lfloor(k-1)/2^h\rfloor$ を引いたものは0か1であり、その和が $\lambda$ である。全ての差の付値が $2^{a-5}$ 未満なら $\lambda<2^{a-5}$ になる。
+
+実際、各桁 $h\ge1$ で $kE(n)\equiv j\bmod 2^h$ を満たす $1\le j< k$ の個数から $\lfloor(k-1)/2^h\rfloor$ を引いたものは0か1であり、その和が $\lambda$ である。全ての差の付値が $2^{a-5}$ 未満なら $\lambda<2^{a-5}$ になる。
 
 $a\ge508$ なら $k\eta\equiv j\bmod 2^{512}$ が必要である。次の二数を取る。
 
@@ -127,13 +137,15 @@ q = 2911717177269488709068979612438795350060837653404499868086449394798605227495
 r = 17638070669561763663945543654201480877894649668517343358527847807145204931309
 ~~~
 
-検算で $q\eta\equiv r\pmod{2^{512}}$、$\gcd(q,r)=1$、$10^{76}<q$、$(q+r)10^{76}<2^{512}$。$k\le10^{76}$ のとき $qj-rk$ は $2^{512}$ の倍数で絶対値がそれ未満だから0となる。すると $q\mid k$ となって矛盾する。$1\le a<508$ は $2^{507}10^{76}<10^{1153}$ なので前掲の有限範囲に含まれる。
+検算で $q\eta\equiv r\pmod{2^{512}}$、$\gcd(q,r)=1$、$10^{76}< q$、$(q+r)10^{76}<2^{512}$。$k\le10^{76}$ のとき $qj-rk$ は $2^{512}$ の倍数で絶対値がそれ未満だから0となる。すると $q\mid k$ となって矛盾する。$1\le a<508$ は $2^{507}10^{76}<10^{1153}$ なので前掲の有限範囲に含まれる。
 
 最後に $a'\ge a\ge A_0\ge10$、奇数 $k,k'\le2^{A_0/2+2}$ で異なる二つの零点があったとする。対応する $j/k,j'/k'$ は法 $2^{a+4}$ で一致する。交差積の差の絶対値は $kk'\le2^{a+4}$ より真に小さいため、二つの有理数は等しい。よって
+
 $$
- 2^{a-5}\le\nu(E(2^ak)-E(2^{a'}k'))=4+\nu(2^ak-2^{a'}k')
- \le 4+a+A_0/2+2.
+2^{a-5}\le\nu(E(2^ak)-E(2^{a'}k'))=4+\nu(2^ak-2^{a'}k')
+\le 4+a+A_0/2+2.
 $$
+
 右端は $a\ge10$ で左端より小さい。これで第3の結論も従う。
 
 ## 再現

@@ -36,8 +36,8 @@ $$
 
 $$
 \begin{aligned}
- d\le3 &: \quad \mathcal N_{\rm all}(d)=\mathcal N_0(d),\\
- d\ge24 &: \quad \mathcal N_{\rm all}(d)\subsetneq\mathcal N_0(d).
+d\le3 &: \quad \mathcal N_{\rm all}(d)=\mathcal N_0(d),\\
+d\ge24 &: \quad \mathcal N_{\rm all}(d)\subsetneq\mathcal N_0(d).
 \end{aligned}
 $$
 
@@ -71,7 +71,7 @@ $P_4$ は8頂点の立方体である。実半正定値・半負定値の相互�
 **なぜ追加の一つが必要か。** $e,z,f$ の順に、$e$ と $f$ が対になり $z$ が自分と対になる反対角計量を使う。共変成分 $T_{eez}=T_{fff}=1$ とその対称置換のみを非零とする。このとき
 
 $$
- M^3=0,\qquad Z_{P_k}=0\ (k\ge3),\qquad Z_H=2.
+M^3=0,\qquad Z_{P_k}=0\ (k\ge3),\qquad Z_H=2.
 $$
 
 $H$ の三三角形のそれぞれで、$fff$ を置く位置を選ぶ。中央にも $fff$ が必要で、残りの配置は三角形どうしを結ぶ向きの二択に絞られる。実際に非零項が二つある。角柱を無限に増やしてもこのテンソルを検出できない。

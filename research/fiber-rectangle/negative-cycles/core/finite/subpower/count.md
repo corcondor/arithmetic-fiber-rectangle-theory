@@ -33,9 +33,11 @@ formal verification of the argument below is intended.
 
 **Input DGH.** For a smooth geometrically connected projective curve $Y/K$
 of genus $g\ge2$ over a number field of degree $d$,
+
 $$
-   \#Y(K)\le c(g,d)^{1+\operatorname{rank} J_Y(K)} .
+\#Y(K)\le c(g,d)^{1+\operatorname{rank} J_Y(K)} .
 $$
+
 This is [Dimitrov, Gao and Habegger, Theorem 1.1](https://arxiv.org/pdf/2001.10276#page=2),
 [Annals of Mathematics 194 (2021)](https://annals.math.princeton.edu/2021/194-1/p04).
 We only use this rank-dependent version.
@@ -45,9 +47,11 @@ geometrically irreducible of degree between 1 and $D$. Set
 $H=\max(2,\|F\|_\infty)$. Let $C$ be the smooth projective normalization,
 $g$ its genus, and $s$ the number of **geometric points** over the line at
 infinity. If $2g-2+s>0$, then
+
 $$
- \#\{(u,v)\in\mathbb Z^2:F(u,v)=0\}\ll_{D} H^{o(1)} .
+\#\{(u,v)\in\mathbb Z^2:F(u,v)=0\}\ll_{D} H^{o(1)} .
 $$
+
 The same conclusion holds with $(H R)^{o(1)}$ for points with coordinates
 in $\mathbb Z[1/R]$, $R\ge1$. The constant is uniform over the equation.
 No bound on the heights of the points is needed.
@@ -58,17 +62,21 @@ Let $K\subset\overline{\mathbb Q}$ have degree at most $b$ and let $J/K$
 be an abelian variety of dimension at most $G$. Suppose $K$ is unramified
 and $J$ has good reduction outside the rational primes dividing an even
 integer $M$. Then
+
 $$
-    2^{\operatorname{rank}J(K)}
-         \le |J(K)/2J(K)|\ll_{b,G} M^{o(1)} .
+2^{\operatorname{rank}J(K)}
+\le |J(K)/2J(K)|\ll_{b,G} M^{o(1)} .
 $$
+
 Indeed the first inequality is Mordell–Weil. By the Kummer exact sequence
 the quotient injects into $H^1(K,J[2])$. For $P\in J(K)$ choose $Q$ with
 $2Q=P$. Its class is represented by $\sigma\mapsto\sigma Q-Q$.
 It factors through
+
 $$
-   \operatorname{Gal}(L/K),\qquad L=K(J[2], [2]^{-1}P).
+\operatorname{Gal}(L/K),\qquad L=K(J[2], [2]^{-1}P).
 $$
+
 The action on the fiber is affine on a torsor under a vector space of
 dimension at most $2G$ over $\mathbb F_2$. In particular $L/K$ is Galois of
 degree bounded in terms of $G$. At each finite place over a prime away from
@@ -83,9 +91,11 @@ NF bounds the number of possible $L$ by $O_{b,G}(M^{o(1)})$. For a fixed
 $L$ there are boundedly many functions from its bounded Galois group over
 $K$ to $J[2]$. This proves the displayed rank bound under the hypotheses above.
 Consequently DGH gives
+
 $$
-       \# Y(K)\ll_{b,G} M^{o(1)}
+\# Y(K)\ll_{b,G} M^{o(1)}
 $$
+
 whenever $2\le g(Y)\le G$ and the Jacobian has the stated good reduction.
 In using DGH take the maximum of $c(g,d)$ over the finite ranges, then
 raise the bound on $2^{\operatorname{rank}}$ to a **fixed** power.
@@ -177,9 +187,11 @@ product of the finitely many nonzero integral polynomial evaluations for
 that chart. The defining equalities hold over the localization since they
 hold in $\mathbb Q$. Include 2 and 3 among the inverted primes. Finiteness
 of the list gives
+
 $$
-                       2\le M_0\le C_D H^{C_D}.
+2\le M_0\le C_D H^{C_D}.
 $$
+
 In particular this is a height bound on the primes to invert, with no
 control required on the coordinates of a chosen point or the size of a
 rational parametrization.

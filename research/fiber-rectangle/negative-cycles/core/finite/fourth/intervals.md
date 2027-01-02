@@ -4,7 +4,7 @@ Fix an odd $b\ge3$. In equations (6) and (7) of the third correction take $t=3$.
 
 ## 1. Interval derivations
 
-Use indices $0,\ldots,r,\infty$ in order, with formal coordinates $Y_0,\ldots,Y_r$. The last symbol is a sentinel. Let $U$ be a strictly upper triangular matrix of independent variables and $E$ the matrix with entries one immediately above the diagonal and zero elsewhere. For finite $i<j$ put
+Use indices $0,\ldots,r,\infty$ in order, with formal coordinates $Y_0,\ldots,Y_r$. The last symbol is a sentinel. Let $U$ be a strictly upper triangular matrix of independent variables and $E$ the matrix with entries one immediately above the diagonal and zero elsewhere. For finite $i< j$ put
 
 $$
 A(U)_{ij}=(Y_j-Y_i)^2 U_{ij},\qquad
@@ -37,7 +37,7 @@ $$
 \begin{aligned}
 H_{n+1,p}[0,M]&=H_{n,p+1}[0,M]\\
 &+\sum_{j=0}^p\binom pj\big\{
- H_{n,j}[0,i]G_l[i,M](Q_{iM}-Q_{0M})\\
+H_{n,j}[0,i]G_l[i,M](Q_{iM}-Q_{0M})\\
 &\hspace{39mm}+G_l[0,l]H_{n,j}[l,M](Q_{0M}-Q_{0l})\big\},
 \end{aligned}
 $$
@@ -95,7 +95,7 @@ The integer calculations in `intervals.py` agree with all coefficients through o
 The following proof uses sequences over a prime field $\mathbb F_q$. Write $(Df)_t=f_{t+1}$, $(Xf)_t=t f_t$ and $(f*g)_t=\sum_{j=0}^t\binom tj f_j g_{t-j}$. Consider sequences satisfying $f_{t+q(q-1)}=f_t$ for all $t\ge q$. This space has dimension $q^2$ and is closed under $D,X,*$. The first two assertions about the operators are immediate. For the last, a basis is
 
 $$
-e_{a,j}(qk+i)=\mathbf1_{i=j}a^k,\qquad 0\le i,j<q,\quad a\in\mathbb F_q,\quad 0^0=1.
+e_{a,j}(qk+i)=\mathbf{1}_{i=j}a^k,\qquad 0\le i,j<q,\quad a\in\mathbb F_q,\quad 0^0=1.
 $$
 
 These sequences belong to the space by Fermat's theorem, and for each fixed residue their first $q$ values give an invertible Vandermonde matrix. By expanding $(1+x)^{qk+i}=(1+x^q)^k(1+x)^i$ in the field one gets

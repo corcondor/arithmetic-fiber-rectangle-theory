@@ -11,9 +11,11 @@ orbit theorem nor any conjecture on periods is used in this file.
 
 Write $H_\gamma(p_1,\ldots,p_w)$ for the iterated integral of
 $dt/(t-p_i)$, **latest letter first**, on the two ordinary segments
+
 $$
-              \gamma: 0\longrightarrow(1+i)/2\longrightarrow 1 .
+\gamma: 0\longrightarrow(1+i)/2\longrightarrow 1 .
 $$
+
 All the $p_i$ below are real rationals different from 0 and 1.
 Their heights are the larger of the absolute numerator and denominator
 in lowest terms. Use an empty word of value 1.
@@ -21,10 +23,12 @@ in lowest terms. Use an empty word of value 1.
 **Theorem.** Every (convergent or shuffle-regularized) ordinary multiple
 zeta value of weight $w$ and depth $d$ is a finite rational linear
 combination of $H_\gamma$ of length **exactly** $w$. It suffices to use
+
 $$
-                 \operatorname{ht}(p_i)\le(d+1)(d+3).
+\operatorname{ht}(p_i)\le(d+1)(d+3).
 \tag{1}
 $$
+
 More particularly the alphabet below depends on depth only. There
 are no logarithmic constants to be supplied. One can instead use one
 straight real path on $[0,1]$ and regular rational one-forms over
@@ -47,9 +51,11 @@ take the constant term of the integral from $\epsilon$ to
 $1-\delta$ in the two independent logarithms $\log\epsilon,\log\delta$.
 Write $I(\varnothing)=1$. Pure nonempty zero and pure nonempty one
 words both give zero. For a convergent MZV in decreasing index order,
+
 $$
- \zeta(s_1,\ldots,s_d)=(-1)^d I(0^{s_1-1}1\cdots 0^{s_d-1}1).
+\zeta(s_1,\ldots,s_d)=(-1)^d I(0^{s_1-1}1\cdots 0^{s_d-1}1).
 $$
+
 In formal noncommuting series the tangential normalization means
 that the cutoff transport is
 $\exp(e_1\log\delta)\,I\,\exp(-e_0\log\epsilon)$ up to vanishing
@@ -68,20 +74,24 @@ moving together, distinct ones staying distinct and off $[0,1]$.
 Write $a_0=1,a_{w+1}=0$ and
 $\lambda_j=d\log(a_j-a_{j+1})$, defined to be zero on an identically
 equal pair. Then
+
 $$
- dI(a)=\sum_{j=1}^w(\lambda_{j-1}-\lambda_j) I(a\setminus j).
+dI(a)=\sum_{j=1}^w(\lambda_{j-1}-\lambda_j) I(a\setminus j).
 \tag{2}
 $$
+
 Here deleting a position keeps the others in their old order.
 This is the familiar total differential of iterated integrals.
 For a direct proof, at positive cutoffs differentiate
 $dz/(z-a)$ to get $-da\,d_z(1/(z-a))$. Integration by parts gives
 the two neighbors. At an outer letter $u$ followed by an inner
 letter $v$ their shared face gives
+
 $$
-  \frac{(du-dv)\,dz}{(z-u)(z-v)}
-    =d\log(u-v)\left(\frac{dz}{z-u}-\frac{dz}{z-v}\right).
+\frac{(du-dv)\,dz}{(z-u)(z-v)}
+=d\log(u-v)\left(\frac{dz}{z-u}-\frac{dz}{z-v}\right).
 $$
+
 For identically equal letters the left side is already zero.
 At the outer and inner cutoffs the factors are
 $-da_1/(1-\delta-a_1)$ and $da_w/(\epsilon-a_w)$.
@@ -97,10 +107,12 @@ $a_i(t)=(1-t)A_i+t B_i$ on $\gamma$. Every moving point is nonreal
 on the open path. Collisions of distinct affine motions could only
 be at real parameters and do not occur. Every nonzero $\lambda_j$
 is $dt/(t-p)$ with
+
 $$
-          p=\frac{A_j-A_{j+1}}{A_j-A_{j+1}-(B_j-B_{j+1})}.
+p=\frac{A_j-A_{j+1}}{A_j-A_{j+1}-(B_j-B_{j+1})}.
 \tag{3}
 $$
+
 In particular $p\ne0,1$. There is no choice of a logarithm of a
 difference in this computation.
 
@@ -117,9 +129,11 @@ collision and no limiting path through a pole is involved.
 Place a marker at the fixed value 1. Partition the $d$ nonzero
 positions **and the marker** by equality. This allows the use of the
 same notation even when no position has value 1. Put
+
 $$
- z=w-d,\qquad k=\#\{\text{blocks not containing the marker}\}.
+z=w-d,\qquad k=\#\{\text{blocks not containing the marker}\}.
 $$
+
 Call the $k$ blocks free. The canonical word $A$ for this pattern
 uses $0,1$ unchanged, and $2^2,3^2,\ldots,(k+1)^2$ on the free blocks
 in order of first occurrence. Write $[B]$ for canonicalization.
@@ -131,12 +145,14 @@ pullback is $2\,du/u$. At a nonzero letter $j^2$ the two terms are
 $du/(u-j)$ and $du/(u+j)$. Choose the signs independently at every
 nonzero **occurrence** to obtain words $B$. If $l$ is the initial
 run of ones in $A$, the exact formula is
+
 $$
-  I(A)+\underbrace{\sum_{r=1}^l
-     \frac{(\log 2)^r}{r!} I(A_{r+1},\ldots,A_w)}_{b(A)}
-       =2^z\sum_B I(B).
+I(A)+\underbrace{\sum_{r=1}^l
+\frac{(\log 2)^r}{r!} I(A_{r+1},\ldots,A_w)}_{b(A)}
+=2^z\sum_B I(B).
 \tag{4}
 $$
+
 Indeed the lower cutoff becomes $\epsilon^2$, giving no constant
 shift. At 1 the distance becomes $\delta(2-\delta)$,
 giving $\log 2$ **on the left** of the regularized series. In (4)
@@ -152,14 +168,16 @@ strictly increases $k$, including the case when the entire set of
 occurrences of 1 changes to $-1$. The marker is indispensable here.
 
 Subtract $I([B])$ from each lifted value by (2). The diagonal equation is
+
 $$
- \boxed{
- (2^{z+k}-1)I(A)
-  =b(A)-2^z\sum_B\big(I(B)-I([B])\big)
-       -2^z\sum_{[B]\ne A} I([B]).
- }
+\boxed{
+(2^{z+k}-1)I(A)
+=b(A)-2^z\sum_B\big(I(B)-I([B])\big)
+-2^z\sum_{[B]\ne A} I([B]).
+}
 \tag{5}
 $$
+
 The last sum counts sign choices with multiplicity. At a fixed
 length solve from $k=d$ down to $k=0$. The only zero diagonal has
 $z=k=0$, a pure one word, or the separately supplied empty word.
@@ -185,11 +203,13 @@ also adequate for the numerical evaluation.
 Thus every motion needed in (3) has initial entries from
 $\{0,1,2^2,\ldots,D^2\}$ and final entries in $[-D,D]\cap\mathbb Z$.
 Hence a sufficient alphabet consists of
+
 $$
-  -1,\qquad \frac{m}{m-n},\quad
-   0< m\le D^2,\quad 0<|n|\le2D,\quad m\ne n,
+-1,\qquad \frac{m}{m-n},\quad
+0< m\le D^2,\quad 0<|n|\le2D,\quad m\ne n,
 \tag{6}
 $$
+
 where we can reverse both differences to have $m>0$. This proves
 (1) and gives at most $1+4D^3$ poles. Products at the same path
 become linear combinations by shuffle. Each deletion accounts for
@@ -200,11 +220,13 @@ relations between different lengths are considered.
 The arc $t=s+i u$, $u=s(1-s)$, is homotopic to $\gamma$ with fixed
 endpoints in the upper half-plane with its two ordinary endpoints.
 On it
+
 $$
- \frac{dt}{t-p}=\frac{(s-p)+uu'}{(s-p)^2+u^2}\,ds
- +i\frac{(s-p)u'-u}{(s-p)^2+u^2}\,ds.
+\frac{dt}{t-p}=\frac{(s-p)+uu'}{(s-p)^2+u^2}\,ds
++i\frac{(s-p)u'-u}{(s-p)^2+u^2}\,ds.
 \tag{7}
 $$
+
 The denominator never vanishes for **any** real $s$. The two
 numerators and the denominator have rational coefficients. Taking
 the real part of the expansion by multilinearity proves the
@@ -212,10 +234,12 @@ straight-interval assertion. In particular all the forms are regular
 over $\mathbb Q$ on one affine line with a finite divisor removed.
 
 For the ordered product
+
 $$
- [X^{m-1}Y]\log\prod_{j=\infty,\ldots,1}
-             \exp(X/j^a+Y/j^b)
+[X^{m-1}Y]\log\prod_{j=\infty,\ldots,1}
+\exp(X/j^a+Y/j^b)
 $$
+
 with $a,b\ge2$, the total weight is $(m-1)a+b$ and the total depth
 in each term before shuffling is at most $m$. Expand compositions
 of the word into equal-index runs, and use the finite word expansion
@@ -230,10 +254,12 @@ smaller of depth and weight minus depth.
 For $w=2$ begin at $01$ so $I(01)=-\zeta(2)$. Equation (4) gives
 $I(01)=-2 I(0,-1)$. To remove the remaining endpoint put $J=I(0,4)$
 and $\delta_r=I(0,r)-J$ for $r=-1,2,-2$. Then
+
 $$
-              3J=-2(\delta_2+\delta_{-2}),\qquad
-              \zeta(2)=2(J+\delta_{-1}).
+3J=-2(\delta_2+\delta_{-2}),\qquad
+\zeta(2)=2(J+\delta_{-1}).
 $$
+
 All three differences are ordinary by (2) once the length-one
 values are known. For example $I(4)=\log(3/4)$ is an ordinary integral,
 also obtained by (5). With $w=8$, $d=2$ and word $00001001$, the

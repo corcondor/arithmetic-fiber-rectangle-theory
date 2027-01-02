@@ -27,10 +27,12 @@ the poles change. Keep the zero letter and the marker 1 fixed throughout.
   $j^2\to j$, including $j=0,1$, for labels still present.
   The only nonconstant logarithmic forms in the parameter have
   poles of the form
-  $$
-   \frac{j^2-k^2}{j^2-k^2-j+k}=\frac{j+k}{j+k-1},
-   \qquad 2\le j+k\le 2D-1 .
-  $$
+
+$$
+\frac{j^2-k^2}{j^2-k^2-j+k}=\frac{j+k}{j+k-1},
+\qquad 2\le j+k\le 2D-1 .
+$$
+
   This step also works for every subset left by letter deletion.
 * Permute the available positions
   $-D,\ldots,-1,2,\ldots,D$ by adjacent transpositions, including
@@ -70,18 +72,22 @@ single convergent MZV.
 Let $w\ge1$ and let $P$ be the largest prime $\le w+1$. For all
 nonconstant modes $1\le a\le w$ of the
 [marked partition projector](projectors.md) one has
+
 $$
-       \boxed{\quad\gcd_{\ p\le w+1\ {\rm prime}}(p^a-1)=1.\quad}   \tag{1}
+\boxed{\quad\gcd_{\ p\le w+1\ {\rm prime}}(p^a-1)=1.\quad}   \tag{1}
 $$
+
 In fact primes through $a+1$ suffice for that mode. If a prime $l$
 divided their gcd then $l>a+1$, since it cannot be among the primes
 used. All $1,\ldots,a+1$ factor over the supplied primes. They
 would be distinct roots of $X^a-1$ modulo $l$, impossible.
 Find integer coefficients $b_{a,p}$ by the extended Euclidean algorithm.
 Writing $E_p=(p^zD_p-I)F$ as in [§2](projectors.md) gives
+
 $$
-           F=\sum_j P_j\sum_{p\le w+1} b_{z+j,p} E_p .             \tag{2}
+F=\sum_j P_j\sum_{p\le w+1} b_{z+j,p} E_p .             \tag{2}
 $$
+
 The pure-one pattern when $z=0$ is treated separately, as before.
 Over $\mathbb Z_l$ with $l\le w+1$, $p=l$ is already enough. For
 a larger $l$ one may choose a nonvanishing diagonal separately
@@ -125,10 +131,12 @@ real zeta value.
 Here are construction details. In this section choose the canonical
 free labels to be $2,3,\ldots,k+1$, not their squares.
 Use the same ordinary parameter path for all the calculations,
+
 $$
-        t(s)=s+i\delta s(1-s),\qquad
-        \delta=(4D)^{-w-2},\quad 0\le s\le1.
+t(s)=s+i\delta s(1-s),\qquad
+\delta=(4D)^{-w-2},\quad 0\le s\le1.
 $$
+
 At fixed weight, assume all shorter initial words with labels in
 $\{0,1,\ldots,D\}$ have already been evaluated.
 For a parent pattern and a given prime $p$ in (2), move its canonical
@@ -161,9 +169,11 @@ difference, also nonzero. Include differences with fixed endpoints.
 If $b$ is nonreal, $b-\bar b$ is a nonzero algebraic integer of
 $\mathbb Q(\zeta_p)$, with all conjugates bounded in absolute value
 by $4D$. Taking the norm gives
+
 $$
- |\Im b|\ge\big(2(4D)^{p-2}\big)^{-1}.
+|\Im b|\ge\big(2(4D)^{p-2}\big)^{-1}.
 $$
+
 The correction to the imaginary part $s\Im b$ caused by the bend is
 at most $3D\delta s$, strictly smaller for $s>0$. If $b$ is real,
 the difference either stays constant or has nonzero imaginary part
@@ -173,11 +183,13 @@ it off the original integration interval. All branch comparisons
 are therefore made by integration in a valid domain.
 
 For a lift the possible parameter poles are
+
 $$
-       \frac{a}{a-b},\qquad
-       0<|a|\le D,\qquad b=j\omega-l\omega',
-       \qquad 0\le j,l\le D,\quad\omega^p={\omega'}^p=1 .
+\frac{a}{a-b},\qquad
+0<|a|\le D,\qquad b=j\omega-l\omega',
+\qquad 0\le j,l\le D,\quad\omega^p={\omega'}^p=1 .
 $$
+
 Omit constant differences, and omit zero final differences since
 identically equal labels were not compared. This contributes at most
 $2D(D+1)^2p^2$ candidates per prime. The positive-power motion adds

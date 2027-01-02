@@ -9,17 +9,21 @@ curves of positive genus. We state explicitly the part that needs it.
 
 Let $R,\Lambda=2X^2(X+1)R$ be as in [the annulus calculation](radius.md).
 For any $H=H(Y)$ with $H/\log Y\longrightarrow\infty$ consider
+
 $$
- 1\le m\le Y,\quad |y|\le Y,\quad m,y\in\mathbb Z,\qquad
-             \nu_2(y-\Lambda(m))\ge H.                      \tag{1}
+1\le m\le Y,\quad |y|\le Y,\quad m,y\in\mathbb Z,\qquad
+\nu_2(y-\Lambda(m))\ge H.                      \tag{1}
 $$
+
 **Assuming NF**, for every $\epsilon>0$ there are
 $O_\epsilon(Y^\epsilon)$ such pairs as $Y\to\infty$. Here the starting
 scale can depend on the function $H$. In particular, in the notation
 of [the determinant proof](near.md) this gives
+
 $$
- \boxed{ A(L,2B_L+L+1+400(L+2))=O_\epsilon(2^{\epsilon L}).}   \tag{2}
+\boxed{ A(L,2B_L+L+1+400(L+2))=O_\epsilon(2^{\epsilon L}).}   \tag{2}
 $$
+
 Take $Y=2^{L+2}$ and $H=B_L+400(L+2)$ and repeat §5 there with
 cutoff $4(B_L+H)$. The assumption on $H$ holds because $J(L)$
 tends to infinity, however slowly. In fact $400(L+2)$ can be omitted
@@ -31,28 +35,34 @@ cancellations even in **nonzero** sums. For exact zeros alone see
 
 Fix $\pi^8=2$, put $r_0=R(0)$ and make a triangular polynomial
 change of coordinates over $\overline{\mathbb Q}_2$,
+
 $$
-       M=\pi^7 X,\qquad
-       Z=\pi^{-5}\big(Y'-2X^2(X+1)r_0\big).
+M=\pi^7 X,\qquad
+Z=\pi^{-5}\big(Y'-2X^2(X+1)r_0\big).
 $$
+
 On the formal graph $Y'=\Lambda(X)$ the series in $M$ is integral.
 Indeed the term from $r_j X^j$ for $j>0$ in the coefficient of
 $M^{j+3}$ has $\pi$-order $8\nu_2(r_j)-7j-18$, and the contribution
 in degree $j+2$ has order larger by seven. By [equation (9)](radius.md),
 over $k=\overline{\mathbb F}_2$ the reduction is
+
 $$
- Z_0=M^5(v^{16}+1),\qquad
- v=\sum_{n\ge0,\ n\,\&\,2n=0}M^n,\qquad M v^3+v+1=0.
+Z_0=M^5(v^{16}+1),\qquad
+v=\sum_{n\ge0,\ n\,\&\,2n=0}M^n,\qquad M v^3+v+1=0.
 $$
+
 Here $M$ is still an indeterminate. Reducing at evaluated integral
 points would discard the graph. The extension $k(v)/k(M)$ is
 separable of degree three. Because $v^{16}\in k(M,Z_0)$ it follows
 that $k(M,Z_0)=k(v)$. Equivalently
+
 $$
- M=\frac{v+1}{v^3},\qquad
- Z_0=\frac{(v+1)^{21}}{v^{15}},\qquad
-                    M^6(M^5+Z_0)^3+Z_0=0.                   \tag{3}
+M=\frac{v+1}{v^3},\qquad
+Z_0=\frac{(v+1)^{21}}{v^{15}},\qquad
+M^6(M^5+Z_0)^3+Z_0=0.                   \tag{3}
 $$
+
 In particular the *second* coordinate has poles of orders **15**
 and **6** at $v=0,\infty$. The first coordinate has just one pole.
 The cubic is a reduction only. It supplies no characteristic-zero
@@ -85,9 +95,11 @@ the initial integral minor is $Y^{O_D(1)}$. Thus a primitive integral
 form $Q_Y$ of degree at most $D$ vanishes on all pairs. Its height
 is $Y^{O_D(1)}$ by signed minors. Normalizing at the same coefficient
 as $P$, Cramer's rule using any invertible nonpivot minor gives
+
 $$
-     \nu_2(Q_Y/Q_{Y,\mathrm{piv}}-P)\ge H-O_D(\log Y).
+\nu_2(Q_Y/Q_{Y,\mathrm{piv}}-P)\ge H-O_D(\log Y).
 $$
+
 The valuation of a polynomial denotes the minimum coefficient
 valuation. Degree $D$ and geometric irreducibility persist for all
 large scales. Homogenize to degree $D$ and use closedness of the
@@ -190,10 +202,12 @@ makes it integral. Increasing $D_0$ to a bounded power clears all
 remaining coefficient denominators, uniformly for integral inputs.
 Apply the monic root bound again at those inputs. For some single
 positive $D_1\le Y^{O_{D,C}(1)}$ this gives
+
 $$
- D_1t,\ D_1/t\in\mathcal O_{K'},\qquad
- |\log|\sigma(t)||\ll_{D,C}\log Y\quad(\sigma:K'\to\mathbb C).
+D_1t,\ D_1/t\in\mathcal O_{K'},\qquad
+|\log|\sigma(t)||\ll_{D,C}\log Y\quad(\sigma:K'\to\mathbb C).
 $$
+
 The ideal $(D_1t)$ divides $(D_1^2)$, giving at most
 $\tau(D_1^2)^{[K':\mathbb Q]}=Y^{o(1)}$ ideals by the elementary
 divisor bound. Indeed for a rational prime of exponent $e$ and

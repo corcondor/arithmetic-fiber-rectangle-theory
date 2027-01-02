@@ -5,8 +5,8 @@
 重み $w$、正の深さ $d$ を固定する。対象は一つの文字 $Z$（重み1、深さ1）とその反復微分 $\partial^k Z$（重み $k+1$、深さ1）から通常のリー括弧、Ihara 括弧、有理線形結合で作る斉次なリー元である。ここで $\partial$ は区間の両端の差を掛ける操作である。深さ一の $\sigma_b=\partial^{b-1}Z$（奇数 $b\ge3$）のほか、[第4稿で通常のリー括弧に展開された重み12の例外元 $E$](https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/32ca1fd84d9c3b70e18db039a410bf60a5a60900/research/fiber-rectangle/negative-cycles/core/finite/fourth/seeds.py)も含む。記号の符号は[第4稿の区間導出](https://github.com/corcondor/arithmetic-fiber-rectangle-theory/blob/32ca1fd84d9c3b70e18db039a410bf60a5a60900/research/fiber-rectangle/negative-cycles/core/finite/fourth/intervals.md)に合わせる。$A=\sigma_3$ とする。次の二つの核を区別する。
 
 $$
- K_{w,d}=\{F:L_F=0\},\qquad
- K^\infty_{w,d}=\{F:L_{\operatorname{ad}_A^n F}=0\text{ for all }n\ge0\}.
+K_{w,d}=\{F:L_F=0\},\qquad
+K^\infty_{w,d}=\{F:L_{\operatorname{ad}_A^n F}=0\text{ for all }n\ge0\}.
 $$
 
 後者は無限個の条件を課すが、**三変数の多項式一つが零かどうか**で完全に判定できる。前者は同じ多項式から一つの係数を取る。通常のリー括弧を $[F,G]_0$、Ihara 括弧を $[F,G]$ と書く。
@@ -16,23 +16,25 @@ $$
 $T=y\,d/dy$ とし、補助変数 $s$ で次数を表す。$H=s\,d/ds$。形式級数 $u$ は $y$ の定数項がなく、各係数が $s$ の Laurent 多項式とする。以下の式で各元 $F$ に微分多項式 $\Phi_F(u)$ を割り当てる。
 
 $$
- J(f,g)=\tfrac12\big[(Tf)(H-2)g-((H-2)f)Tg\big],
- \qquad \Phi_{Z}(u)=u,
+J(f,g)=\tfrac12\big[(Tf)(H-2)g-((H-2)f)Tg\big],
+\qquad \Phi_{Z}(u)=u,
 $$
+
 $$
- \Phi_{\partial F}(u)=sT f,\qquad \Phi_{[F,G]_0}(u)=J(f,g),\qquad \Phi_{\sigma_b}(u)=s^{b-1}T^{b-1}u ,
+\Phi_{\partial F}(u)=sT f,\qquad \Phi_{[F,G]_0}(u)=J(f,g),\qquad \Phi_{\sigma_b}(u)=s^{b-1}T^{b-1}u ,
 $$
+
 $$
- \Phi_{[F,G]}(u)=
- D\Phi_G(u)[J(f,u)]-D\Phi_F(u)[J(g,u)]+J(g,f),
- \qquad f=\Phi_F(u),\quad g=\Phi_G(u).
+\Phi_{[F,G]}(u)=
+D\Phi_G(u)[J(f,u)]-D\Phi_F(u)[J(g,u)]+J(g,f),
+\qquad f=\Phi_F(u),\quad g=\Phi_G(u).
 $$
 
 $D\Phi(u)[v]=[\epsilon]\Phi(u+\epsilon v)$。$H$ は代入後に作用するので、方向 $v$ の次数を $u$ の次数と混同してはいけない。$R=w-3d$ と置き、
 
 $$
- X-TX-2XT^3X+(TX)T^2X=0,\qquad X=y+O(y^2),\qquad
- S_F(y)=\left.\Phi_F(s^{-2}X)\right|_{s=1}
+X-TX-2XT^3X+(TX)T^2X=0,\qquad X=y+O(y^2),\qquad
+S_F(y)=\left.\Phi_F(s^{-2}X)\right|_{s=1}
 $$
 
 とする。$X$ の第 $n\ge2$ 係数は $1-n$ で割って順次決まる。代入前の $\Phi_F(s^{-2}X)$ は $s^R S_F$。$V_j=T^jX$ とする。
@@ -40,10 +42,11 @@ $$
 **定理1**　任意の上記 $F$ に対して次が成り立つ。
 
 $$
- \boxed{L_F=4^{d-1}[y^d]S_F,\quad S_{[A,F]}=(P_R-d)S_F,}
+\boxed{L_F=4^{d-1}[y^d]S_F,\quad S_{[A,F]}=(P_R-d)S_F,}
 $$
+
 $$
- P_R=T+2XT^3+(3+R/2)V_1T^2+(R-1)V_2T.
+P_R=T+2XT^3+(3+R/2)V_1T^2+(R-1)V_2T.
 $$
 
 特に $P_R$ は重みと深さの差 $R$ しか見ない。$R=2$ で元の作用素になり、$S_{\sigma_5}=V_4$ である。
@@ -51,16 +54,16 @@ $$
 **証明**　$Y_i-\lambda Y_i^2=i$、$Y_i(0)=i$ とする。区間導出に現れる行列 $M$ を整数 $r$ ごとの成分の和とし、各成分は
 
 $$
- M_{i,i+l}=(1-4i\lambda)^{-(2l+r)/2}
- M_{0,l}\left(\frac{\lambda}{1-4i\lambda}\right),
- \qquad M_{0,l}=(4\lambda)^{l-1}m_l+O(\lambda^l)
+M_{i,i+l}=(1-4i\lambda)^{-(2l+r)/2}
+M_{0,l}\left(\frac{\lambda}{1-4i\lambda}\right),
+\qquad M_{0,l}=(4\lambda)^{l-1}m_l+O(\lambda^l)
 $$
 
 を満たすものとする。成分の記号を $s^r\sum_{l\ge1}m_l y^l$ とする。長さ $l$ までの計算には $l+1$ 行で足りる。二つの行列の積では平行移動の公式がそのまま合成され、次数 $r$ は加算される。二つの順序で $(4\lambda)^{l-2}$ の項は等しい。交換子ではこの項が消え、各項の次の係数で未知の部分も相殺される。長さ $i,j$、次数 $r,t$ の組の残る倍率は
 
 $$
- \frac{i(8j+2t-4)-j(8i+2r-4)}4
- =\frac{i(t-2)-j(r-2)}2.
+\frac{i(8j+2t-4)-j(8i+2r-4)}4
+=\frac{i(t-2)-j(r-2)}2.
 $$
 
 従って交換子の記号が $J$ そのものとなる。行列の各成分に $(Y_{i+l}-Y_i)^{b-1}$ を掛ければ次数は $b-1$ 増え、記号に $s^{b-1}T^{b-1}$ が作用する。
@@ -72,8 +75,8 @@ $$
 $u=s^{-2}X$ では $J(\Phi_A,u)=s^{-2}(TX-X)$ なので $D\Phi_F(u)[J(\Phi_A,u)]=(T-d)\Phi_F(u)$。残る二項は $s=1$ で
 
 $$
- 2T^2(XTS_F)+\tfrac{R-2}2 T^2(S_FV_1)
- -V_2TS_F-\tfrac{R-2}2 S_FV_3.
+2T^2(XTS_F)+\tfrac{R-2}2 T^2(S_FV_1)
+-V_2TS_F-\tfrac{R-2}2 S_FV_3.
 $$
 
 展開すると第二式を得る。□
@@ -83,8 +86,8 @@ $$
 独立な文字 $x,v,z$ に対し Laurent 多項式環 $\mathbb Q[x,x^{-1},v,z]$ の導分を
 
 $$
- \mathcal D x=v,\qquad \mathcal D v=z,\qquad
- \mathcal D z=\frac{x-v+vz}{2x}
+\mathcal D x=v,\qquad \mathcal D v=z,\qquad
+\mathcal D z=\frac{x-v+vz}{2x}
 $$
 
 とする。$S_F$ の微分式で $X$ を $x$、$T$ を $\mathcal D$ に替えたものを $Q_F$ とする。元に戻す代入は $(x,v,z)=(X,V_1,V_2)$ である。
@@ -92,7 +95,7 @@ $$
 **定理2**　$B_F=x^{w-1}Q_F$ は総次数 $\le w+d-1$ の多項式である。しかも
 
 $$
- \boxed{F\in K^\infty_{w,d}\iff B_F=0.}
+\boxed{F\in K^\infty_{w,d}\iff B_F=0.}
 $$
 
 従って、任意の同じ重み・深さの元のリストに対して、各 $B_F$ の単項式係数を並べた行数 $\le\binom{w+d+2}3$ の行列の核を求めればよい。リストに線形関係があれば、それもこの係数ベクトルの核に入る。通常の核 $K_{w,d}$ は $[y^d]X^{1-w}B_F(X,V_1,V_2)=0$ の一行で得られる。
@@ -102,7 +105,7 @@ $$
 $S_F$ が零でなければ先頭項を $a y^q$、$q\ge d$ とする。$P_R$ は対角が $T$ で他の項が次数を上げるため、定理1から
 
 $$
- L_{\operatorname{ad}_A^{q-d} F}=4^{q-1}(q-d)!a\ne0.
+L_{\operatorname{ad}_A^{q-d} F}=4^{q-1}(q-d)!a\ne0.
 $$
 
 一方 $S_F=0$ なら全ての評価が消える。従って残りは $X,V_1,V_2$ の代数的独立性である。
@@ -112,7 +115,7 @@ $W(X)=TX$ とおくと $V_2=(WW')(X)$ であり、$W=x+W^2W'-2xW(WW')'$。非零
 しかし $a_n=[u^n]\big(-W(-u)/u\big)$ は $a_0=1$ で、方程式を $x/W=1-(W^2)'/2+x(W^2)''$ として係数を比べると
 
 $$
- a_n=\sum_{i+j+k=n-1}\frac{(j+k+2)(2j+2k+1)}2 a_i a_j a_k.
+a_n=\sum_{i+j+k=n-1}\frac{(j+k+2)(2j+2k+1)}2 a_i a_j a_k.
 $$
 
 全項は正で、$n\ge2$ で $j=n-1$ または $k=n-1$ の二項から $a_n\ge (n+1)(2n-1)a_{n-1}\ge n^2 a_{n-1}$。$a_1=1$ より $a_n\ge(n!)^2$ となり矛盾。□
@@ -122,7 +125,7 @@ $$
 **証明**　$D=x\partial_x$ とし $P(x,Y,DY)=0$ を後二変数の総次数最小に選ぶ。$P_U,P_V$ の少なくとも一つは代入後も零でない。その二つの位数の最小を $h$ とする。$N>h$ とし $Y=B+x^N Z$、$B$ を $N-1$ 次までの切断とする。$P(x,B,DB)$ は $x^{N+h}$ で割り切れる。Taylor 展開をこの冪で割ると
 
 $$
- (a+bD)Z=C_0(x)+x G(x,Z,DZ)
+(a+bD)Z=C_0(x)+x G(x,Z,DZ)
 $$
 
 となる。$C_0,G$ は多項式で、$b$ と $a-Nb$ はそれぞれ $P_V,P_U$ の第 $h$ 係数なので同時に零でない。十分大きな $n$ で $|a+bn|$ は正定数以上。
@@ -130,23 +133,23 @@ $$
 帰納的に $|Z_i|\le K M^i i!$ を示す。$K\ge1$ を固定して初期の有限個を覆い、$M\ge1$ を大きく取る。積の評価には
 
 $$
- \sum_{i=0}^n (i+1)!(n-i+1)!\le4(n+1)!
+\sum_{i=0}^n (i+1)!(n-i+1)!\le4(n+1)!
 $$
 
-を繰り返し用いる。両端を除いた各積は $2n!$ 以下だからである。従って $k\ge1$ 個の $Z,DZ$ の積の第 $l<n$ 係数は $4^{k-1}K^k M^l(l+1)!$ 以下。右辺の第 $n$ 係数は十分大きな $n$ で $C_1 M^{n-1} n!$ 以下で、$C_1$ は $M,n$ に依らない。$M$ を大きくして帰納が閉じる。□
+を繰り返し用いる。両端を除いた各積は $2n!$ 以下だからである。従って $k\ge1$ 個の $Z,DZ$ の積の第 $l< n$ 係数は $4^{k-1}K^k M^l(l+1)!$ 以下。右辺の第 $n$ 係数は十分大きな $n$ で $C_1 M^{n-1} n!$ 以下で、$C_1$ は $M,n$ に依らない。$M$ を大きくして帰納が閉じる。□
 
 ## 3　元の反復括弧に適用できる結論
 
 任意の奇数 $b\ge5$、任意の $m\ge1$ に対し $F_m=\operatorname{ad}_A^{m-1}\sigma_b$ とする。$Q_{F_m}$ の $x=0$ における極の位数は
 
 $$
- \boxed{h=b-3+2(m-1).}
+\boxed{h=b-3+2(m-1).}
 $$
 
 実際 $\mathcal D^3 x=1/2+v(z-1)/(2x)$。正の $h$ に対し $x^{-h}v^a(z-1)$ の微分の最高極は $(1/2-h)x^{-h-1}v^{a+1}(z-1)$ だから、$Q_{F_1}=\mathcal D^{b-1}x$ で主張が成立する。$P_R-d$ の作用で最高極の係数に掛かる因子は $v^3$ を除いて
 
 $$
- (1/2-h)(-1/2-h)(R/2-2h),\qquad R=b-3 .
+(1/2-h)(-1/2-h)(R/2-2h),\qquad R=b-3 .
 $$
 
 $h\ge R\ge2$ なので消えない。従って定理2より、**各 $b$ でどの深さから先にも非零の評価が存在する**。$b=3$ では $[A,A]=0$ なので全く異なる。
@@ -158,16 +161,18 @@ $h\ge R\ge2$ なので消えない。従って定理2より、**各 $b$ でど�
 深さ2、重み14で $F=[\sigma_3,\sigma_{11}]$、$G=[\sigma_5,\sigma_9]$ とする。$L_F=-4032,\ L_G=-1800$。従って $H=-25F+56G$ について
 
 $$
- L_H=0,\qquad L_{[A,H]}=16\,934\,400,\qquad
- L_{[A,[A,H]]}=-49\,990\,348\,800.
+L_H=0,\qquad L_{[A,H]}=16\,934\,400,\qquad
+L_{[A,[A,H]]}=-49\,990\,348\,800.
 $$
 
 これは $K_{14,2}^\infty\subsetneq K_{14,2}$ を示し、最初の核が $\operatorname{ad}_A$ に関して閉じないことも示す。
 
 一方で $R=2$ の二つの元の**通常の**括弧は、代入時に次数作用素 $s\partial_s-2$ が両方で消えるため必ず $K^\infty$ に入る。例えば $[\sigma_5,[\sigma_3,\sigma_5]]_0$ は零元ではない。内側の Ihara 括弧の二つの間隔 $a,b$ による多項式は
+
 $$
- D(a,b)=(a^2-b^2)\big(2ab(a+b)^2+a^2b^2\big).
+D(a,b)=(a^2-b^2)\big(2ab(a+b)^2+a^2b^2\big).
 $$
+
 外側の通常の括弧では $a^4 D(b,c)-D(a,b)c^4$ となり、$(1,1,2)$ で $-120$ である。この通常の括弧がモチーフ的リー代数の元だとは主張しない。二つの核の違いは最初の例だけで Ihara 括弧の範囲でも確認できる。
 
 ## 再現

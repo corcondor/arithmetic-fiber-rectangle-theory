@@ -17,11 +17,11 @@ In the second case $F(0)=0\bmod p$. If $F(1)-F(0)$ has valuation one, there is a
 
 ## 2. Computing the residues, with no floating point operations
 
-For $B<p$, the degree $B-1$ truncation of $F$ is exact modulo $p^B$ on $\mathbb Z_p$ by the coefficient bound. At $0,\ldots,B-1$ the Vandermonde determinant is a unit. Hence it suffices to compute these $B$ values. With $\Delta$ denoting forward difference, [bounds.py](bounds.py) uses
+For $B< p$, the degree $B-1$ truncation of $F$ is exact modulo $p^B$ on $\mathbb Z_p$ by the coefficient bound. At $0,\ldots,B-1$ the Vandermonde determinant is a unit. Hence it suffices to compute these $B$ values. With $\Delta$ denoting forward difference, [bounds.py](bounds.py) uses
 
 $$
- G(x)=\sum_{j=0}^{B-1}\frac{\Delta^j F(0)}p\binom xj
-             \equiv F(x)/p\pmod{p^{B-1}} .
+G(x)=\sum_{j=0}^{B-1}\frac{\Delta^j F(0)}p\binom xj
+\equiv F(x)/p\pmod{p^{B-1}} .
 $$
 
 The code checks divisibility of $\Delta^jF(0)$ by $p^j$. Starting at $a=0$ modulo 1, the next digit of the root is $-G(a)/p^i$ divided by the unit slope, modulo $p$, when $a$ is the current root modulo $p^i$. Each congruence is checked. The necessary class is $r+pa\bmod p^B$.
@@ -29,18 +29,18 @@ The code checks divisibility of $\Delta^jF(0)$ by $p^j$. Starting at $a=0$ modul
 [digits.cpp](digits.cpp) produces the nodes from the original series. Put $W=xU$, $D=x\partial_x$, $V=W\partial W$. Then
 
 $$
- U=1+xU G_0,\qquad [x^l]G_0=-\frac{(l+2)(2l+1)}2[x^l]U^2,
- \qquad K=xU^3,\qquad \beta=(W^2\partial V-V^2/2)/x .
+U=1+xU G_0,\qquad [x^l]G_0=-\frac{(l+2)(2l+1)}2[x^l]U^2,
+\qquad K=xU^3,\qquad \beta=(W^2\partial V-V^2/2)/x .
 $$
 
 Compute in the ring modulo $p^B$ through index $r+(B-1)p$. Series convolution uses integer multiplication with fixed-size digits. For $n$ stored entries and coefficient representatives in $[0,M)$ with $M=p^B$, every raw coefficient is less than $nM^2$. A digit of the limb length of $nM^2$ therefore suffices. For $U^2$ and $UG_0$, when the larger input index first lies in a completed left half, multiply this half by the known prefix of the other series. Assign ties to the first input. Each ordered pair contributes at the unique recursive split separating its larger input index and its output index. The two products involving a constant term of $U^2$ are handled at its own leaf.
 
-In the reversed path recursion at $m=r+pq$ store $p^{\lfloor d/p\rfloor}z_d$ at distance $d$. A jump $i\to d$ carries a factor $p$ for each multiple of $p$ strictly between $i,d$. At an endpoint divisible by $p$, divide by $d/p$ in place of $d$. This accounts for the remaining factor at the endpoint, with a unit denominator since $m<p^2$. Within each block of length $p$ the convolution is triangular. From a completed block to all future blocks use a single convolution followed by the stated scaling. Finally divide the scaled sum by $p^q z_{pq}$, a unit, obtaining $F(q)$. A [separate program](check_digits.py) uses a different scaling with an extra factorial, computes $\beta$ from $B$ with a guard digit, and evaluates the inner sums directly at every node for $p=179$.
+In the reversed path recursion at $m=r+pq$ store $p^{\lfloor d/p\rfloor}z_d$ at distance $d$. A jump $i\to d$ carries a factor $p$ for each multiple of $p$ strictly between $i,d$. At an endpoint divisible by $p$, divide by $d/p$ in place of $d$. This accounts for the remaining factor at the endpoint, with a unit denominator since $m< p^2$. Within each block of length $p$ the convolution is triangular. From a completed block to all future blocks use a single convolution followed by the stated scaling. Finally divide the scaled sum by $p^q z_{pq}$, a unit, obtaining $F(q)$. A [separate program](check_digits.py) uses a different scaling with an extra factorial, computes $\beta$ from $B$ with a guard digit, and evaluates the inner sums directly at every node for $p=179$.
 
 ## 3. Excluding simultaneous exceptions
 
 Divide the auxiliary primes with a lifted class into eight consecutive groups, with sizes as equal as possible. Suppose that twelve primes in some group all use possibility 2. Their twelve congruences specify exactly one integer in $[0,M')$, where the product $M'$ of their moduli exceeds $T$ since every modulus is at least $10^{35}$ and none is a power of ten. Each subset is tested by [groups.cpp](groups.cpp). A positive representative $y\le T$ must also satisfy $Q\mid y(y+1)$. No subset passes this test.
 
-The recursion stores a class $x\bmod M_0$ at each node, $0\le x<M_0$. For each unused prime it stores the necessary residue $u_i$ of the parameter in $x+M_0 u$ modulo $m_i=p_i^{B_i}$. Selecting index $i$ replaces $x$ by $x+M_0u_i$, $M_0$ by $M_0m_i$, and each later parameter $u_j$ by $(u_j-u_i)/m_i\bmod m_j$. The moduli are pairwise coprime. Increasing index order enumerates each subset exactly once. The caller checks the binomial count of leaves independently.
+The recursion stores a class $x\bmod M_0$ at each node, $0\le x< M_0$. For each unused prime it stores the necessary residue $u_i$ of the parameter in $x+M_0 u$ modulo $m_i=p_i^{B_i}$. Selecting index $i$ replaces $x$ by $x+M_0u_i$, $M_0$ by $M_0m_i$, and each later parameter $u_j$ by $(u_j-u_i)/m_i\bmod m_j$. The moduli are pairwise coprime. Increasing index order enumerates each subset exactly once. The caller checks the binomial count of leaves independently.
 
 There are therefore at most eleven exceptions per block. In each block of size $b$, at least $b-11$ distinct primes divide $m(m+1)$. Their product is at least the product of the $b-11$ smallest block members. Multiply these lower bounds over the disjoint groups and by $Q$. [The resulting integer](bounds.txt) exceeds $T(T+1)$, which is impossible. The proof only excludes positive zeros up to $T$. All multiples of the product of the primes in the table still pass the structural residue tests.

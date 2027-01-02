@@ -8,25 +8,31 @@ as zeros of the original coefficient.
 ## 1. Three possible outcomes
 
 Let $Q=2^a\ge2$, $m=Qk$ with $k\ge3$ odd. Define
+
 $$
- F(k)=k-\Lambda(Qk)/(2Q),\qquad D_1=\nu(F(k)-1),
- \quad T=3Q/2+a+1,\quad \gamma=3Q/2-1/(4Q).
+F(k)=k-\Lambda(Qk)/(2Q),\qquad D_1=\nu(F(k)-1),
+\quad T=3Q/2+a+1,\quad \gamma=3Q/2-1/(4Q).
 $$
+
 Call $j$ a secondary candidate if
+
 $$
- 3\le j<k/2,\quad j\text{ odd},\qquad
-                      \nu(F(k)-j)\ge\lceil\gamma j\rceil .     \tag{1}
+3\le j<k/2,\quad j\text{ odd},\qquad
+\nu(F(k)-j)\ge\lceil\gamma j\rceil .     \tag{1}
 $$
+
 If there is **no secondary candidate**, then
+
 $$
- \begin{array}{c|c|c}
- \text{range}&\text{valuation}&\text{conclusion}\\ \hline
- D_1<T&\nu(S_m)=\nu(B_m)<\infty&L_m\ne0\\
- D_1=T&\nu(S_m)>\nu(B_m),\quad\nu(B_m)<\infty&\text{possible zero}\\
- T<D_1<\infty&\nu(S_m)=\nu(B_m)+T-D_1&L_m\ne0\\
- D_1=\infty&B_m=0,\ S_m\ne0&L_m\ne0 .
- \end{array}                                                   \tag{2}
+\begin{array}{c|c|c}
+\text{range}&\text{valuation}&\text{conclusion}\\ \hline
+D_1<T&\nu(S_m)=\nu(B_m)<\infty&L_m\ne0\\
+D_1=T&\nu(S_m)>\nu(B_m),\quad\nu(B_m)<\infty&\text{possible zero}\\
+T<D_1<\infty&\nu(S_m)=\nu(B_m)+T-D_1&L_m\ne0\\
+D_1=\infty&B_m=0,\ S_m\ne0&L_m\ne0 .
+\end{array}                                                   \tag{2}
 $$
+
 In particular in this range a failure is equivalent to $D_1\ge T$.
 A zero requires the equality $D_1=T$. There are actual integer inputs
 in the last two rows taken together, even at arbitrarily large $a$.
@@ -34,9 +40,11 @@ in the last two rows taken together, even at arbitrarily large $a$.
 ## 2. The leading residue is exactly computable
 
 The decisive assertion is
+
 $$
-                        \nu(B_{2Q}^+(Qk))=3Q/2.                \tag{3}
+\nu(B_{2Q}^+(Qk))=3Q/2.                \tag{3}
 $$
+
 Recall the static factor $a(u)^m T(u)/(v(u)\zeta'(u))$
 from (3) of [the one-end theorem](left.md). In this paragraph
 $T(u)$ means the series in that formula. Scaling by
@@ -45,14 +53,18 @@ write $A=A(X^4)$, so $A=1+X^4 A^9$. Then $a,v$ both reduce to
 $A$ and $T(u)/v(u)$ reduces to $A^2$ by (2) there, since
 $\delta_u A=0$ in characteristic two.
 Change coefficient variable from $\zeta$ to $u$:
+
 $$
- [\zeta^l]\frac{a^m T}{v\zeta'}=[u^l]\frac{a^{m-l-1}T}{v}.
+[\zeta^l]\frac{a^m T}{v\zeta'}=[u^l]\frac{a^{m-l-1}T}{v}.
 $$
+
 For $l=2Q$, $p=m-2Q+1$ and $d=Q/2$, the leading coefficient
 after scaling is
+
 $$
- [z^d]A(z)^p=\frac{p}{9d+p}\binom{9d+p}{d}\equiv1\bmod2.
+[z^d]A(z)^p=\frac{p}{9d+p}\binom{9d+p}{d}\equiv1\bmod2.
 $$
+
 For $Q=2$ the coefficient is just the odd number $p$. For
 $Q\ge4$, $p$ is positive odd, $d$ is even and the single one bit
 of $d$ is absent in $8d+p=m+2Q+1$. The coefficient formula
@@ -70,10 +82,12 @@ one-end theorem is exactly what gives (1), since any possible
 upper witness has $i=2Qj$, $\nu(i)=a+1$.
 
 We have
+
 $$
- \nu\binom{Qk-1}{2Q}=\nu(k-1)-1,\qquad
-                  \nu(F(k)-k)=a+2.
+\nu\binom{Qk-1}{2Q}=\nu(k-1)-1,\qquad
+\nu(F(k)-k)=a+2.
 $$
+
 For the first equality use
 $\binom{Qk-1}{2Q}=\big(\prod_{h=1}^{2Q}(Qk-h)\big)/(2Q)!$. The only atypical factor is $h=Q$.
 For $D_1\le a+2$ the first upper summand ($i=2Q$)
@@ -94,11 +108,13 @@ to the identity modulo two, by the coefficient bound on $\Lambda$.
 Let $d\ge T$ and take the unique odd integer $1\le k_d<2^d$
 such that $F(k_d)\equiv1\bmod 2^d$. It exceeds one since
 $\nu(F(1)-1)=a+2$. No $j$ in (1) can occur: otherwise
+
 $$
- \nu(j-1)\ge\min(d,\lceil\gamma j\rceil)>\log_2(j-1).
+\nu(j-1)\ge\min(d,\lceil\gamma j\rceil)>\log_2(j-1).
 $$
+
 The same exclusion works for any positive solution $k<2^{d+1}$
-of this congruence since $j<k/2$. For each $Q$ take the two
+of this congruence since $j< k/2$. For each $Q$ take the two
 solutions with $d=T$ in this larger interval. Exactly one has
 $D_1=T$, the other $D_1>T$. **Both** exhibit a failure, and the
 latter **cannot** be a zero. The depths thus obtained are distinct
@@ -110,11 +126,13 @@ $k_d$ is always a new integer for fixed $Q$ is needed.
 Among odd $k$ in any fixed progression modulo an odd positive
 integer, the relative lower and upper densities of failures
 are both in
+
 $$
- \boxed{\displaystyle
- \left[2^{1-T}-E,\ 2^{1-T}+E\right],\qquad
- E=\frac{2^{1-3\gamma}}{1-2^{-2\gamma}}.}                       \tag{4}
+\boxed{\displaystyle
+\left[2^{1-T}-E,\ 2^{1-T}+E\right],\qquad
+E=\frac{2^{1-3\gamma}}{1-2^{-2\gamma}}.}                       \tag{4}
 $$
+
 In particular the leading term is asymptotically sharp as $a$
 increases. This statement concerns failures of the binomial
 formula. For actual zeros a much stronger general bound is
@@ -126,7 +144,7 @@ To sum an infinite family of classes a tail argument is needed.
 Here is the determinant argument of [the adjacent-depth note](../adjacent/edges.md)
 in the present normalization. Restrict to $k\le K_0$ and put
 $H=QK_0$. For $\gamma j>3\log_2 H+6$ the pair
-$(m,n)=(Qk,2Q(k-j))$ has $m\le H,\ 0<n\le2H$ and
+$(m,n)=(Qk,2Q(k-j))$ has $m\le H,\ 0< n\le2H$ and
 $\nu(n-\Lambda(m))>3\log_2 H+6$. For fixed $k$ there
 is at most one such $j$. The second divided difference
 of $\Lambda$ at any three distinct multiples of $Q$ has

@@ -6,41 +6,51 @@ Yuta Shibahara (corcondor) and AI, 2 January 2027. Unrefereed. See [the setup an
 
 Let $p=6f+1\ge13$, $p\ne2689$. The labels $h$ above infinite time are the roots of the Hasse polynomial $H$. Write $S$ for the unknown subset on the distinguished component and $b=|S|$. Its function field $K$ is separable of degree $1+pb$ over $k(u)$ where $k=\overline{\mathbb F}_p$. Let $z_1,z_2$ be the roots of $1250z^2-9375z+14553$, $m_i$ the nonzero pole counts with multiplicity over one square root of $z_i$, and $\delta$ the tame count at the scaled equilibrium $(-6,18)$ over zero.
 
-Apply the [residue theorem on the smooth projective normalization](https://mathweb.ucsd.edu/~eizadi/203C/203C-2025/203C-2025-05-20.pdf#page=3) to $u^{2j}\rho\,du$ for $1\le j<p/2$. The distinguished point at infinity gives $-c_j$. Each other point at infinity gives $T_{2j}(h)$. Above $\alpha^2=z_i$ the terms in (1) of the finite pole calculation give $e(9/5-6j)z_i^{j-1}$ at a point of index $e$. Indeed one may take the residue on the base and multiply by $e$. At zero there is no contribution unless $j=1$. Then the differential is $U_*\,du/u$, giving $e\overline U_*$, also valid in wild ramification by writing $u=y^e$ times a unit. Thus wild points at zero do not enter. Summing gives
+Apply the [residue theorem on the smooth projective normalization](https://mathweb.ucsd.edu/~eizadi/203C/203C-2025/203C-2025-05-20.pdf#page=3) to $u^{2j}\rho\,du$ for $1\le j< p/2$. The distinguished point at infinity gives $-c_j$. Each other point at infinity gives $T_{2j}(h)$. Above $\alpha^2=z_i$ the terms in (1) of the finite pole calculation give $e(9/5-6j)z_i^{j-1}$ at a point of index $e$. Indeed one may take the residue on the base and multiply by $e$. At zero there is no contribution unless $j=1$. Then the differential is $U_*\,du/u$, giving $e\overline U_*$, also valid in wild ramification by writing $u=y^e$ times a unit. Thus wild points at zero do not enter. Summing gives
+
 $$
- \begin{aligned}
- 66 b + 42(m_1+m_2)+30\delta&=5,\\
- \sum_{h\in S} T_{2j}(h)
-   &= c_j+(12j-18/5)(m_1z_1^{j-1}+m_2 z_2^{j-1})\quad (j\ge2).
- \end{aligned}
- \tag{1}
+\begin{aligned}
+66 b + 42(m_1+m_2)+30\delta&=5,\\
+\sum_{h\in S} T_{2j}(h)
+&= c_j+(12j-18/5)(m_1z_1^{j-1}+m_2 z_2^{j-1})\quad (j\ge2).
+\end{aligned}
+\tag{1}
 $$
+
 The equalities are in characteristic $p$. Use $c_1=-1$, $c_2=5$ and $T_2=-66/5$. No assumption of tame ramification at infinity has been made.
 
 ## 2. An inexpensive conditional test
 
 If $P_6$ is irreducible over the prime field, Frobenius and time reversal give $m_1=m_2=m$. If also $-S=S$, (4) of the local calculation gives $\sum T_4=123b$. Thus
+
 $$
- 66b+84m+30\delta=5,\qquad 123b-153m=5.
- \tag{2}
+66b+84m+30\delta=5,\qquad 123b-153m=5.
+\tag{2}
 $$
+
 For $\delta=1$ this forces $b=m=f$: the determinant is $-20430=-90\cdot227$, $(f,f)$ satisfies (2), and both unknown counts are in $[0,f]$. For $\delta=0$ it forces
+
 $$
- 1362b\equiv79,\qquad1362m\equiv19\pmod p.
+1362b\equiv79,\qquad1362m\equiv19\pmod p.
 $$
+
 If $b=0$, the first congruence permits only 79. If $m=0$, then $p=19$, where $66b=5$ has no solution $0\le b\le3$. Otherwise $1362b=79+xp,\ 1362m=19+yp$ with $0\le x,y\le226$. Enumeration of the possible invertible classes $p\equiv1\bmod 6$ modulo 1362 gives
+
 $$
- (p\bmod1362,x,y)=(61,155,89),(325,71,155),(565,77,53),(877,149,191).
+(p\bmod1362,x,y)=(61,155,89),(325,71,155),(565,77,53),(877,149,191).
 $$
+
 This is only a necessary condition. For instance if $97$ is nonsquare and $p$ avoids those classes and $79$, the stated irreducibility and sign-stability hypotheses force the full component. In the finite classification below **neither hypothesis is imposed**.
 
 ## 3. Consequences for the third candidate
 
 Assume $r=-1/6$ gives an identically singular determinant on the main component. Let $a_\infty$ count all labels (over the algebraic closure) where $[q^4]R_h=0$. Let $d_i$ be the bounds for $m_i$ from [the finite obstruction](finite.md), taking $f$ when the row 5 test vanishes. Then $b\le a_\infty$, $m_i\le d_i$. If $Z^3-6Z^2-4Z+4$ has no root in the prime field, then $\delta=0$ and
+
 $$
- 66a_\infty+42(d_1+d_2)\ \ge\ p+5 .
- \tag{3}
+66a_\infty+42(d_1+d_2)\ \ge\ p+5 .
+\tag{3}
 $$
+
 Indeed the left side of the first equation of (1) is a nonnegative integer divisible by 6, congruent to 5. It cannot be 5 itself. Any further verified pole obstruction can decrease $a_\infty$ in this argument.
 
 If $d_1=d_2=0$, then $\delta=0$ requires $p\equiv61,37\bmod66$ and $\delta=1$ requires $p\equiv25,13\bmod66$. To see this write $66b=5-30\delta+\ell p$, where $0\le b\le f$. For $\delta=0$ we have $\ell=1,7$ by reduction modulo 6 and the size bound. For $\delta=1$ use $25\le66b+25\le11p+14$ and $\ell\equiv1\bmod6$, again giving $1,7$. These implications require no balance assumption on $S$.

@@ -26,9 +26,9 @@
 [前稿の合同式](../fifth/scalar.md) は $L_{n+p}\equiv\lambda_p(n\bmod p)L_n\pmod p$。素数 $p\ge5$ ごとに $1\le j\le p-2$ の範囲で
 
 $$
- U_p=\{j:L_j\equiv0\pmod p\},\qquad
- W_p=\{j:\lambda_p(j)=0\},\qquad
- E_p=\#(U_p\cup W_p)
+U_p=\{j:L_j\equiv0\pmod p\},\qquad
+W_p=\{j:\lambda_p(j)=0\},\qquad
+E_p=\#(U_p\cup W_p)
 $$
 
 と置く。$0,-1$ は必ず検査を通り抜ける。ほかに残るものは初項か乗数の少なくとも一方が消える剰余類で尽きる。$E_p=0$ のとき良い素数と呼ぶ。
@@ -38,22 +38,22 @@ $$
 - $U_p=\varnothing$ となる素数が無限にある。
 - $U_p\cap U_q=\varnothing$ となる素数の組で $\min(p,q)$ をいくらでも大きくできる。
 
-[共通する添字の数についての評価](collisions.md) では、$(X,2X]$ 内の二素数の共通部分を $Y=X^{2/3-\epsilon}$ まで数えた平均が、整数零点の個数に近づくことを証明した。ここで $0<\epsilon<2/3$。平均そのものが1未満に抑えられるかは残る。
+[共通する添字の数についての評価](collisions.md) では、$(X,2X]$ 内の二素数の共通部分を $Y=X^{2/3-\epsilon}$ まで数えた平均が、整数零点の個数に近づくことを証明した。ここで $0< \epsilon<2/3$。平均そのものが1未満に抑えられるかは残る。
 
 ### 乗数多項式
 
 $D=z\partial_z$, $F=\sum_{l=1}^p g_lz^l/(l-1)!$ とし、$P=D+8FD^3+16(DF)D^2+4(D^2F)D$ とする。$z^p=\eta$, $\eta^2=0$ で
 
 $$
- \det(X-P)=X^p-X+\eta V_p(X),\qquad
- \lambda_p(X)=g_{p+1}X-V_p(X).
+\det(X-P)=X^p-X+\eta V_p(X),\qquad
+\lambda_p(X)=g_{p+1}X-V_p(X).
 $$
 
 トレースから $\deg\lambda_p\le p-\lceil(p-1)/3\rceil$。$z,\dots,z^{p-2}$ の空間で $v=D^4F$ を打ち切り、$K=(v,Pv,\ldots,P^{p-3}v)$ を作ると $\det K=\prod_{j=1}^{p-2}L_j$。よって良い素数の条件は
 
 $$
- \det K\ne0,\qquad
- \gcd\left(\lambda_p(X),\frac{X^p-X}{X(X+1)}\right)=1 .
+\det K\ne0,\qquad
+\gcd\left(\lambda_p(X),\frac{X^p-X}{X(X+1)}\right)=1 .
 $$
 
 [次数上界の証明と最高次係数の式](sixth.pdf#page=3) は全ての $p\ge5$ に通用する。$5\le p<25000$ の全2,760素数で最高次係数が非零だったことは有限の検算。最高次係数だけで良い素数かどうかは判定できない。
@@ -63,7 +63,7 @@ $$
 **予想**　$5\le p\le X$ の素数平均を $\langle \cdot\rangle_X$ とすると、各固定 $j\ge1$ について
 
 $$
- \lim_{X\to\infty}\left\langle\binom{E_p}{j}\right\rangle_X=\frac{2^j}{j!}.
+\lim_{X\to\infty}\left\langle\binom{E_p}{j}\right\rangle_X=\frac{2^j}{j!}.
 $$
 
 二通りの消失原因の平均がそれぞれ1に近いことを動機とする。独立性は仮定していない。全ての式が成り立てば、有限包除の上下界の次数を順に上げて良い素数の相対密度 $e^{-2}$ が従う。最初の五つだけでも下密度 $1/15$ 以上を得る。
@@ -71,7 +71,7 @@ $$
 さらに $f(x)=(x-1)(x-4)^2$ と置く。$f(0)=-16$ で、整数 $x\ge1$ では非負、$1,4$ 以外で2以上。従って
 
 $$
- 16\Pr_X(E_p=0)\ge2\Pr_X(E_p\notin\{0,1,4\})-\langle f(E_p)\rangle_X .
+16\Pr_X(E_p=0)\ge2\Pr_X(E_p\notin\{0,1,4\})-\langle f(E_p)\rangle_X .
 $$
 
 最初の三つの予想から $\langle f(E_p)\rangle_X\to0$。このとき $\{0,1,4\}$ の外に正の上密度で出れば無限性が従う。三つのモーメントだけでは $1,4$ にそれぞれ $2/3,1/3$ の確率が集まる分布を排除できない。
@@ -87,8 +87,8 @@ $$
 $t=v_2(n)\ge3,\ B=2^{2t+2}$ とする。$n<5B$ で
 
 $$
- v_2(L_n)=3n-3-t+d_{\lfloor n/B\rfloor},
- \qquad (d_0,d_1,d_2,d_3,d_4)=(0,2,-1,0,-1).
+v_2(L_n)=3n-3-t+d_{\lfloor n/B\rfloor},
+\qquad (d_0,d_1,d_2,d_3,d_4)=(0,2,-1,0,-1).
 $$
 
 端点 $n=jB$ は $v_2(n)=t$ に反する。$\mathcal U_n=nL_n/8^{n-1}$ と置くと、この補正値がそのまま $v_2(\mathcal U_n)$ になる。
@@ -100,8 +100,8 @@ $$
 [共通の2進極限](unit.md) も得られる。$n=k2^t$、$k$ は正の奇数、$b=\lfloor\log_2 k\rfloor$ とすると、$t\ge7,\ b\le t+1$ で
 
 $$
- v_2(\mathcal U_n-\Lambda)\ge\min(t+1,t+2-b),\qquad
- \Lambda\equiv16575331544787352109\pmod{2^{64}}.
+v_2(\mathcal U_n-\Lambda)\ge\min(t+1,t+2-b),\qquad
+\Lambda\equiv16575331544787352109\pmod{2^{64}}.
 $$
 
 $b\ge2$ のときは等号。さらに [二つの離れた桁を持つ場合](quadratic.md) の極限の存在も証明した。収束のみから極限の非零性は推論しない。
@@ -111,8 +111,8 @@ $b\ge2$ のときは等号。さらに [二つの離れた桁を持つ場合](qu
 $3\nmid k,\ n=k3^a$ とする。$b=\lfloor\log_3 k\rfloor$ とし、$k+3k$ の三進法での繰り上がり回数を $v=v_3\binom{4k}{k}$ とすれば
 
 $$
- a\ge v+3+\max(3,b)\quad\Longrightarrow\quad
- v_3(L_n)=v_3((n-1)!)+2+v .
+a\ge v+3+\max(3,b)\quad\Longrightarrow\quad
+v_3(L_n)=v_3((n-1)!)+2+v .
 $$
 
 [法27の公式](ternary.md) を [任意精度に持ち上げる証明](lift.md) で繰り上がりのある場合まで扱った。例として $8+24=22_3+220_3=1012_3$ では二回。$n=8\cdot3^8=52488$ で $S_n=L_n/(4^{n-1}(n-1)!)\equiv81\bmod243$ を動く分母のまま別計算した。[検算](lift.txt)

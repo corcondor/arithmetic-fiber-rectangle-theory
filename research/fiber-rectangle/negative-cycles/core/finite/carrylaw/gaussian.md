@@ -14,15 +14,17 @@ $L_1=1,L_2=-36,L_3=1728$ for the single Lie word
 $\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$. Keep the
 [previous residue](../binaryresidue/radius.md)
 $\Lambda(m)$ and put
+
 $$
- \begin{aligned}
- r=m-1,\qquad s=m-\Lambda(m),\qquad
- B_m&=\binom{r+s}{r},\qquad
- c_m=L_m/(4^r r!),\\
- C&=\nu(c_m),\quad G=s_2(r\mathbin{\&}s),\quad R=s_2(r),\\
- D&=\nu(L_m)-3r=C-R.
- \end{aligned}
+\begin{aligned}
+r=m-1,\qquad s=m-\Lambda(m),\qquad
+B_m&=\binom{r+s}{r},\qquad
+c_m=L_m/(4^r r!),\\
+C&=\nu(c_m),\quad G=s_2(r\mathbin{\&}s),\quad R=s_2(r),\\
+D&=\nu(L_m)-3r=C-R.
+\end{aligned}
 $$
+
 Here $s\in\mathbb Z_2$. The bitwise AND uses only positions present in
 $r$. The last identity is Legendre's factorial formula. In particular,
 the deterministic trend $3r$ is subtracted from **the original
@@ -31,22 +33,26 @@ integer**, with no binomial in its definition.
 **Theorem.** Fix a positive integer modulus $d$ and any residue class.
 Choose $m$ uniformly in that class among $1,\ldots,X$, where
 $X\to\infty$. Set $L=\lceil\log_2 X\rceil$. Then
+
 $$
- \boxed{
- \frac1{\sqrt L}
- \begin{pmatrix}C-L/2\\G-L/4\\R-L/2\end{pmatrix}
- \ \Longrightarrow\
- \mathcal N\left(0,\frac1{16}
-     \begin{pmatrix}12&4&4\\4&3&2\\4&2&4\end{pmatrix}\right).}  \tag{1}
+\boxed{
+\frac1{\sqrt L}
+\begin{pmatrix}C-L/2\\G-L/4\\R-L/2\end{pmatrix}
+\ \Longrightarrow\
+\mathcal N\left(0,\frac1{16}
+\begin{pmatrix}12&4&4\\4&3&2\\4&2&4\end{pmatrix}\right).}  \tag{1}
 $$
+
 At exceptional zeros one can assign any finite placeholders in
 a weak convergence statement. In particular
+
 $$
- \boxed{\frac{\nu_2(L_m)-3(m-1)}{\sqrt{L/2}}
-           \Longrightarrow \mathcal N(0,1),\qquad
-       \frac{\nu_2(c_m)-G-L/4}{\sqrt{7L/16}}
-           \Longrightarrow \mathcal N(0,1).}                    \tag{2}
+\boxed{\frac{\nu_2(L_m)-3(m-1)}{\sqrt{L/2}}
+\Longrightarrow \mathcal N(0,1),\qquad
+\frac{\nu_2(c_m)-G-L/4}{\sqrt{7L/16}}
+\Longrightarrow \mathcal N(0,1).}                    \tag{2}
 $$
+
 Natural logarithms are not used for the digit lengths. One can
 replace $L$ in (1)–(2) by $\log_2 X$, or by $\log_2 m$ with any
 convention at $m=1$, since $L-\log_2 m=O_{\mathbb P}(1)$.
@@ -72,12 +78,14 @@ the limiting law of $E$.
 
 For $u\in\mathbb Z_2$ denote its least residue modulo $2^j$ by $[u]_j$.
 At each $1\le j\le L$ let
+
 $$
- x_j=[r]_j/2^j,\quad y_j=[s]_j/2^j,\quad
- C_j=\mathbf1_{x_j+y_j\ge1},\quad
- G_j=\mathbf1_{x_j\ge1/2,\ y_j\ge1/2},\quad
- R_j=\mathbf1_{x_j\ge1/2}.
+x_j=[r]_j/2^j,\quad y_j=[s]_j/2^j,\quad
+C_j=\mathbf{1}_{x_j+y_j\ge1},\quad
+G_j=\mathbf{1}_{x_j\ge1/2,\ y_j\ge1/2},\quad
+R_j=\mathbf{1}_{x_j\ge1/2}.
 $$
+
 Then $G=\sum G_j$, $R=\sum R_j$ and $C^*=\sum_{j=1}^L C_j$ counts
 the carries out of the first $L$ positions. There may be further
 carries, and also the shift from $B_m$ to $c_m$. By
@@ -89,10 +97,12 @@ wrong answer at the first position. We prove a comparison for
 any fixed number of positions in the interior of the digit string.
 
 Write
+
 $$
-                 s=m-8f(m),\qquad
- f(x)=x^2(x+1)R_0(x)/4,\quad R_0(x)=\sum_{i\ge0}r_i x^i,
+s=m-8f(m),\qquad
+f(x)=x^2(x+1)R_0(x)/4,\quad R_0(x)=\sum_{i\ge0}r_i x^i,
 $$
+
 where $R_0$ is called $R$ in the [radius proof](../binaryresidue/radius.md).
 That proof gives $\nu(r_0)=2$ and $8\nu(r_i)\ge7i+18$ for $i>0$.
 Hence $f$ is restricted integral (coefficients tend to zero
@@ -106,20 +116,24 @@ residue ring by the strict contraction of the other term.
 
 Use $e(u)=\exp(2\pi i u)$. For a reduced dyadic frequency pair
 $(a,b)/2^n$ (at least one of $a,b$ odd),
+
 $$
- \left|2^{-n}\sum_{m\bmod2^n}
-   e\left(\frac{a r(m)+b s(m)}{2^n}\right)\right|
-                      \ll 2^{-n/4}.                             \tag{3}
+\left|2^{-n}\sum_{m\bmod2^n}
+e\left(\frac{a r(m)+b s(m)}{2^n}\right)\right|
+\ll 2^{-n/4}.                             \tag{3}
 $$
+
 Here and below when a 2-adic quantity enters $e$ take its
 appropriate finite residue. Write $u=\lfloor n/2\rfloor$.
 Group the input in classes modulo $2^{n-u}$. On each class
 the phase polynomial or series is linear modulo $2^n$ in the
 increment, since $2(n-u)\ge n$. Orthogonality kills the class
 unless
+
 $$
-                  a+b-8b f'(m)\equiv0\pmod{2^u}.
+a+b-8b f'(m)\equiv0\pmod{2^u}.
 $$
+
 For $u>3$ this requires $b$ odd and $8\mid a+b$. Then
 $f'(m)-c\equiv0\bmod 2^{u-3}$ for $c=(a+b)/(8b)$. Any second
 divided difference of $f'-c$ at three distinct 2-adic integers
@@ -137,9 +151,11 @@ constant, including the bounded small $n$.
 Let $A,B$ now be dyadic rationals with denominators dividing $2^L$.
 If $B$ has exact denominator $2^n$ with $n\ge1$, then on the
 progression in §1,
+
 $$
-             |\mathbb E e(A r+B s)|\ll_d (1+L)2^{-n/4}.         \tag{4}
+|\mathbb E e(A r+B s)|\ll_d (1+L)2^{-n/4}.         \tag{4}
 $$
+
 Fourier-expand its indicator in the cyclic group modulo $2^L$,
 using representatives $1,\ldots,2^L$. Its normalized transform
 has $\ell^1$ norm $O_d(1+L)$ by the geometric series bound
@@ -161,16 +177,18 @@ We give the details because the carry at a position uses every
 lower digit. Fix a positive integer $p$ and $M>0$. Put
 $D_L=\lceil(\log_2 L)^2\rceil$. For any product of at most $p$
 of the three indicators at arbitrary positions
+
 $$
-                    D_L\le j\le L-D_L,
+D_L\le j\le L-D_L,
 $$
+
 its expectation differs from the independent model by
 $O_{d,p,M}(L^{-M})$. Repetitions of positions are allowed.
 
 On the two-torus convolve each indicator with the product of the
 one-dimensional Fejér kernels of degree $H-1$,
 $H=\lceil L^{2M+8}\rceil$. The result lies between zero and one,
-has frequencies $|a|,|b|<H$ and coefficients of modulus at most one.
+has frequencies $|a|,|b|< H$ and coefficients of modulus at most one.
 Outside a strip of width $2\eta$ about the boundary lines the error
 is $O(1/(H\eta))$, where $\eta=H^{-1/2}$. Indeed the normalized
 kernel is at most $1/(4H\|x\|^2)$ away from zero, so integrate
@@ -212,13 +230,15 @@ With $C_0=0$ the transition matrix has rows $(3/4,1/4)$
 and $(1/4,3/4)$. The limiting mean vector is
 $(1/2,1/4,1/2)$. For a direct moment proof the tilted transition
 matrix with variables $u,v,w$ for $C,G,R$ is
+
 $$
- T=\frac14
- \begin{pmatrix}
-       2+e^w & e^{u+v+w}\\
-       1     & e^u(1+e^w+e^{v+w})
- \end{pmatrix}.                                                \tag{5}
+T=\frac14
+\begin{pmatrix}
+2+e^w & e^{u+v+w}\\
+1     & e^u(1+e^w+e^{v+w})
+\end{pmatrix}.                                                \tag{5}
 $$
+
 The moment generating function is $(1,0)T^L(1,1)^\top$. Near
 zero the two eigenvalues and spectral projectors are analytic
 because the eigenvalues at zero are 1 and $1/2$. The dominant

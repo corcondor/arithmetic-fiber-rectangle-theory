@@ -14,11 +14,13 @@ Let $G=(V,E)$ be finite and loopless, $h=|V|$. Write $P_{uv}$ for
 the swap on sites $u,v$ in $(\mathbb C^N)^{\otimes h}$, $N\ge2$,
 $K_e=P_e-I/N$, and $\tau=N^{-h}\operatorname{Tr}$. For $T\subseteq V$,
 $w\in\{\pm1\}^V$, $X_e=w_uw_v$, introduce the two responses
+
 $$
- R_T^Q(x)=2^{-h}\sum_w \prod_{u\in T}w_u\,
-                \tau\exp\left(\sum_e x_e X_e Q_e\right),
-                   \qquad Q=P,\ K.                           \tag{1}
+R_T^Q(x)=2^{-h}\sum_w \prod_{u\in T}w_u\,
+\tau\exp\left(\sum_e x_e X_e Q_e\right),
+\qquad Q=P,\ K.                           \tag{1}
 $$
+
 One may set $x_e=J_e\beta^{d_e}$ with integer costs $d_e\ge1$.
 Coefficients are polynomials in independent strengths $J_e$.
 Let $t$ be the minimum cost of a $T$-join, an edge subset with
@@ -54,10 +56,12 @@ of indistinguishable copies with the correct exponential factorial.
 For a **fixed** order let $\pi_A$ be the permutation from retaining
 only copies in $A\subseteq E(H)$, and $c(\pi_A)$ its number of cycles
 on all $h$ letters. Then
+
 $$
- N^k\tau\left(\prod K_e\right)
-   =\sum_A(-1)^{k-|A|}N^{|A|-h+c(\pi_A)}.                   \tag{2}
+N^k\tau\left(\prod K_e\right)
+=\sum_A(-1)^{k-|A|}N^{|A|-h+c(\pi_A)}.                   \tag{2}
 $$
+
 This uses the Kronecker constraints on the tensor indices.
 Each transposition either joins two cycles or splits one.
 The exponent is twice the number of splits. It is zero if and
@@ -68,10 +72,12 @@ must split a permutation cycle.
 
 The expression is a polynomial in $N^2$ with integral coefficients.
 For every order its constant term is
+
 $$
-  \sum_{A\text{ forest}}(-1)^{k-|A|}
-    =(-1)^{k+r(H)}\mathcal T_H(0,1),                         \tag{3}
+\sum_{A\text{ forest}}(-1)^{k-|A|}
+=(-1)^{k+r(H)}\mathcal T_H(0,1),                         \tag{3}
 $$
+
 where $r(A)=h-\#\pi_0(V,A)$ and
 $\mathcal T_H(x,y)=\sum_A (x-1)^{r(H)-r(A)}(y-1)^{|A|-r(A)}$.
 This evaluation is positive before the displayed sign exactly for
@@ -101,25 +107,30 @@ a $T$-join. At weight $t$ every minimizing multigraph is an ordinary
 forest since a pair of copies or any cycle can be removed and costs
 are positive. Every such word has normalized trace $N^{-|F|}$.
 Hence
+
 $$
-   [\beta^t]R_T^P=\sum_{F\text{ minimizing}} N^{-|F|}
-                                      \prod_{e\in F}J_e.      \tag{4}
+[\beta^t]R_T^P=\sum_{F\text{ minimizing}} N^{-|F|}
+\prod_{e\in F}J_e.      \tag{4}
 $$
 
 For centered swaps, a bridgeless $H$ with boundary $T$ crosses
 every $T$-odd cut an odd number of times. It must do so at least
 three times. Therefore $z_e=n_e/3$ satisfies
+
 $$
- z_e\ge0,\qquad z(\delta U)\ge1\quad(|U\cap T|\text{ odd}).
+z_e\ge0,\qquad z(\delta U)\ge1\quad(|U\cap T|\text{ odd}).
 $$
+
 By [Edmonds–Johnson, T-join polyhedron, Theorem 2.19 here](https://www.dm.uni-bonn.de/tspbook/book.pdf#page=45),
 the minimum of $d\cdot z$ subject to these inequalities is $t$.
 Apply the result componentwise if needed. Thus $d\cdot n\ge3t$.
 Tripling a minimum join $F$ attains the bound. Its alternating
 forest sum (3) is
+
 $$
-       (-1)^{3s}(1-3)^s=2^s.
+(-1)^{3s}(1-3)^s=2^s.
 $$
+
 In fact a forest uses at most one copy of each edge, independently.
 The coefficient for this multiset is a nonzero rational function
 of $N$. Multiplying it by $N^{3s}(3s)!(3!)^s$ gives an integer
@@ -145,9 +156,11 @@ $3h/2$ the only possible nonzero contributions are from spanning
 cubic multigraphs. Each vertex has positive odd degree and
 degree one creates a bridge. If $M$ is a perfect matching, the
 monomial $\prod_{e\in M}J_e^3$ has coefficient
+
 $$
-        \left(\frac{1-N^2}{3N^3}\right)^{h/2}\ne0             \tag{5}
+\left(\frac{1-N^2}{3N^3}\right)^{h/2}\ne0             \tag{5}
 $$
+
 for every $N\ge2$, by the normalized third moment of a single
 centered swap and disjointness. **For all dimensions** the
 coefficient polynomial at $3h/2$ is nonzero precisely when $G$
@@ -170,17 +183,21 @@ trace out a leaf and commute the resulting scalar past the others.
 Here the matrix on one edge is invariant under joint rotations,
 so the normalized partial trace on a leaf is $\tau e^{zK_e}$ times
 the identity. The whole trace is the product of the scalar functions
+
 $$
-  f_N(z)=e^{-z/N}(\cosh z+N^{-1}\sinh z).
+f_N(z)=e^{-z/N}(\cosh z+N^{-1}\sinh z).
 $$
+
 The $T$-component selects the odd part on its unique join $F$,
 and the even part elsewhere. As $[z]f_N=0$ and
 $[z^3]f_N=(1-N^2)/(3N^3)$, the leading term for nonzero strengths
 always equals
+
 $$
-       \beta^{3t}\left(\frac{1-N^2}{3N^3}\right)^{|F|}
-                       \prod_{e\in F}J_e^3.                 \tag{6}
+\beta^{3t}\left(\frac{1-N^2}{3N^3}\right)^{|F|}
+\prod_{e\in F}J_e^3.                 \tag{6}
 $$
+
 The ordered product is a distinct mathematical observable. The
 difference from the simultaneous exponential is measurable already
 in [the star calculation](star.md). In general the ordered product

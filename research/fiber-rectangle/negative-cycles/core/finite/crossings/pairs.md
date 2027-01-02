@@ -28,9 +28,11 @@ of $X$ by disjoint simple cycles. Conversely any such cover
 using one edge of each $t$ admits exactly $2^{c(D)}$ orientations
 giving pairs, where $c(D)$ counts its cycles. At least one pair
 exists by the cited result. Put
+
 $$
- c=\min_D c(D).
+c=\min_D c(D).
 $$
+
 Count $+1$ on a side with the black face on its left, $-1$
 otherwise. By the disk lemma each counterclockwise cycle has
 sum $-3$, its reverse $3$. In particular every component has
@@ -45,9 +47,11 @@ directs it towards the three roots by putting the tail at $r(t)$.
 Indeed every nonroot has one outgoing arrow and the roots none.
 Consequently the partner is unique. Write $\mathcal S$ for these
 forest states, with signs
+
 $$
-               \epsilon_s=i^{N+J(r,s)}\in\{1,-1\}.
+\epsilon_s=i^{N+J(r,s)}\in\{1,-1\}.
 $$
+
 These are state signs, distinct from assigning signs to edges
 of the original cubic graph.
 
@@ -74,10 +78,12 @@ preserve orientation, and use no root. Write $I_C(a)$ for the
 counterclockwise circulation around the detour of $C$, with
 center-to-vertex weight $a(t,v)$. With brackets for homogeneous
 degree we have the formal identity
+
 $$
- [\deg c]\sum_{s\in\mathcal S}\epsilon_s e^{a(s)}
-   = (-1)^{(N-c)/2}\sum_{D:c(D)=c}\ \prod_{C\subset D}I_C(a). \tag{1}
+[\deg c]\sum_{s\in\mathcal S}\epsilon_s e^{a(s)}
+= (-1)^{(N-c)/2}\sum_{D:c(D)=c}\ \prod_{C\subset D}I_C(a). \tag{1}
 $$
+
 All lower positive degrees and the constant term vanish. Indeed
 sum $i^{N+J} e^{a(s)}$ over pairs first by the second state, then
 by undirected covers. Each cycle gives $-i(e^{L_+}-e^{L_-})$,
@@ -112,10 +118,12 @@ lower-degree expressions work identically. A repeated coordinate
 with different incidences gives zero, and a repeated identical
 incidence reduces to a lower-order marginal after multiplication
 by the appropriate factorial. It follows that
+
 $$
-               |\mathcal S|\ge 2^c,\qquad H(T^*)\ge3\cdot 2^c.
-                                                               \tag{2}
+|\mathcal S|\ge 2^c,\qquad H(T^*)\ge3\cdot 2^c.
+\tag{2}
 $$
+
 Here is the elementary argument. In any nonempty $\pm1$ array
 of distinct words with zero signed margins through order $c-1$,
 choose a varying coordinate. Each nonempty slice has zero margins
@@ -150,9 +158,11 @@ root to every $D$. Let $M$ count minimum covers in which these
 sides lie in distinct components. On the two possible second
 values at each of these $c$ coordinates, **each of the $2^c$
 cells has signed weight of absolute value $M$**. In particular
+
 $$
-               H(T^*)\ge3\cdot 2^c M.                          \tag{3}
+H(T^*)\ge3\cdot 2^c M.                          \tag{3}
 $$
+
 Use one marked incidence per triangle in (1). It can contribute
 only if every detoured cycle gets exactly one mark. Its own local
 coefficient is a sign independent of the rest of the cover.
@@ -180,10 +190,12 @@ Root the decomposition at any piece, choosing an arbitrary facial
 triangle there. At every other piece use the attachment triangle
 towards its parent. For the resulting values $c_i$, and similarly
 using $|\mathcal S_i|$ where available,
+
 $$
-                H(G)\ge3\prod_i|\mathcal S_i|
-                     \ge 3\,2^{\sum_i c_i}.                   \tag{4}
+H(G)\ge3\prod_i|\mathcal S_i|
+\ge 3\,2^{\sum_i c_i}.                   \tag{4}
 $$
+
 At each child the unique monochromatic side is prescribed, and
 the labels of the colors are fixed by the parent. The choices
 multiply injectively. In the fair signing model orthogonality of

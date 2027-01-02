@@ -9,9 +9,11 @@ of periods.
 
 For $m\ge2$ let $\alpha(m)$ be the partition at the minimum $b$ from
 [pairs.md](pairs.md), using $(6,4)$ at depth two. Let
+
 $$
-                  A_m=[N^{-(5m+2)}]R_{\alpha(m)}(N) .
+A_m=[N^{-(5m+2)}]R_{\alpha(m)}(N) .
 $$
+
 These are ordinary asymptotic coefficients of sign-corrected Walsh
 responses of finite spin tables. For example $A_3$ comes from the ten-row
 and four-row matching and the order is $N^{-17}$. It is **not** the
@@ -27,9 +29,11 @@ ordinary level-one motivic MZV algebra.
 
 **Numerical implication.** Taking the Hoffman linear independence input
 in §4, the real numbers $A_m$ are jointly algebraically independent over
+
 $$
-      \overline{\mathbb Q}\big(\pi,\zeta(3),\zeta(5),\ldots\big).
+\overline{\mathbb Q}\big(\pi,\zeta(3),\zeta(5),\ldots\big).
 $$
+
 The assertions are about the whole coefficients **before** taking
 weight components. In particular, no claim that the positive finite
 responses are transcendental at fixed $N$ is involved. They are rational

@@ -12,49 +12,49 @@ $$
 
 Thus among depths $m=k2^A+s$, even when the multiplier $k$ ranges over all positive integers up to $4\cdot2^{17A/4}$, at most 76 depths can be zeros. This allows varying multipliers and does not restrict their Hamming weight. The estimate applies simultaneously to all valuations at least $A$ for each fixed $s$.
 
-For any fixed $0<\theta<17/4$, consider depths $m=k2^a+s$ with $k$ odd, $a\ge1$, and $1\le k\le2^{\theta a}$. The number of zeros in this set up to $X\ge3$ is
+For any fixed $0< \theta<17/4$, consider depths $m=k2^a+s$ with $k$ odd, $a\ge1$, and $1\le k\le2^{\theta a}$. The number of zeros in this set up to $X\ge3$ is
 
 $$
- O_\theta(1+\log\log X).
+O_\theta(1+\log\log X).
 $$
 
-Indeed choose $1<\rho<21/(4(1+\theta))$. In each interval $A\le a\le\lfloor\rho A\rfloor$, the depths satisfy (1). Starting at 80, use the next left endpoint $\lfloor\rho A\rfloor+1$. Only $O_\theta(1+\log\log X)$ such intervals are needed, and the exponents below 80 contribute a constant. These bounds do not rule out all zeros.
+Indeed choose $1< \rho<21/(4(1+\theta))$. In each interval $A\le a\le\lfloor\rho A\rfloor$, the depths satisfy (1). Starting at 80, use the next left endpoint $\lfloor\rho A\rfloor+1$. Only $O_\theta(1+\log\log X)$ such intervals are needed, and the exponents below 80 contribute a constant. These bounds do not rule out all zeros.
 
 ## 1. Reducing a zero to a nearly integral value of one analytic function
 
 Use $v=\nu_2$ and the following notation from the dyadic criterion. All Laurent expansions in $y$ are taken in the 2-adic completion of the Laurent polynomial ring, with polynomial dependence on $m$ at each precision. Write
 
 $$
- x=z(1-z),\quad y=1-z,\quad w=W(x)/z,\quad
- W=x+W^2W'-2xW(WW')',\quad K=zw^3y^{-2}.
+x=z(1-z),\quad y=1-z,\quad w=W(x)/z,\quad
+W=x+W^2W'-2xW(WW')',\quad K=zw^3y^{-2}.
 $$
 
 Here the prime is differentiation in $x$, $W=x+O(x^2)$, and $D=x\partial_x$. Put $f(m)=2m^2(m+1)$, $U=KG$, and
 
 $$
- G=1-2\left((3m^2+2m)U-(3m+1)(DU+fU^2)+D^2U+3fU\,DU+f^2U^3\right).
+G=1-2\left((3m^2+2m)U-(3m+1)(DU+fU^2)+D^2U+3fU\,DU+f^2U^3\right).
 $$
 
 The series we interpolate is
 
 $$
- R(m)=[y^0]\big(-(1-2z)w^3 G y^{-2}\big),\qquad \Lambda(m)=f(m)R(m).
+R(m)=[y^0]\big(-(1-2z)w^3 G y^{-2}\big),\qquad \Lambda(m)=f(m)R(m).
 $$
 
 Both are restricted power series over $\mathbb Z_2$. In particular $\Lambda(0)=\Lambda(-1)=0$. If $m$ satisfies the conditions in (1), the dyadic criterion provides an integer $b$ with
 
 $$
- m<b<2m,\qquad v(b-\Lambda(m))\ge A-2+2^{A-1}/10. \tag{2}
+m<b<2m,\qquad v(b-\Lambda(m))\ge A-2+2^{A-1}/10. \tag{2}
 $$
 
-In detail, set $a=v(m(m+1))\ge A$. Vanishing forces $v\binom{2m-1-\Lambda(m)}{m-1}\ge a-2+2^{a-1}/10$. This valuation is at most the maximum of $v(b-\Lambda(m))$ for $m<b<2m$, by counting multiples of each power of two in the numerator and denominator. The case $m=1$ is excluded by $L_1=1$.
+In detail, set $a=v(m(m+1))\ge A$. Vanishing forces $v\binom{2m-1-\Lambda(m)}{m-1}\ge a-2+2^{a-1}/10$. This valuation is at most the maximum of $v(b-\Lambda(m))$ for $m< b<2m$, by counting multiples of each power of two in the numerator and denominator. The case $m=1$ is excluded by $L_1=1$.
 
 ## 2. The finite Taylor calculation
 
 For $s=0,-1$ define a $78\times78$ integral 2-adic matrix
 
 $$
- T_s=\Big([t^n]\,t^i\Lambda(s+t)^j\Big)_{0\le n<78,\ i,j\ge0,\ i+j\le11}.
+T_s=\Big([t^n]\,t^i\Lambda(s+t)^j\Big)_{0\le n<78,\ i,j\ge0,\ i+j\le11}.
 $$
 
 The certificate below gives
@@ -75,8 +75,8 @@ We need $v([m^j]R)\ge\lceil(3j+2)/5\rceil$. To verify this, use the static estim
 Work in $\mathcal O=\mathbb Z_2[\omega]$ with $\omega^2+\omega+1=0$. Modulo two this is the field of four elements. For $0\le i<140$, form the node $u_i$ by separating the even and odd binary digits of $i$ into the two coordinates of $1,\omega$, starting at digit zero. Thus $u_i\equiv u_j\bmod 2^r$ exactly when $i\equiv j\bmod 4^r$. For a fixed $j$,
 
 $$
- v\left(\prod_{i\ne j}(u_j-u_i)\right)
- \le\sum_{r\ge1}\left\lfloor139/4^r\right\rfloor=44.
+v\left(\prod_{i\ne j}(u_j-u_i)\right)
+\le\sum_{r\ge1}\left\lfloor139/4^r\right\rfloor=44.
 $$
 
 [jet.cpp](jet.cpp) evaluates $R(u_i)$ modulo $2^{128}$ by the Laurent equations above. For $w$ it starts at 1 and uses the fixed point $w=y+wV-2yW\partial_xV$ with $V=W\partial_x W$. The output is checked against the fixed point, which is unique as a series at $z=0$ by the triangular equation for $W$. For $G$ it iterates the displayed equation in the variable $U$ and checks the result. Laurent polynomials are detected faithfully by expansion at $z=0$ since powers of $y=1-z$ can be cleared. In $y$ the derivative $\partial_x=(1-2y)^{-1}\partial_y$ uses a geometric sum that terminates at this precision. Unsigned 128-bit arithmetic implements the coefficient ring exactly.
@@ -92,7 +92,7 @@ If (1) fails, choose 77 distinct zero indices and their integers $b$ from (2). T
 We claim
 
 $$
- V^{-1}P=T_s+E,\qquad E\in 2^{80}M_{78}(\mathbb Z_2).
+V^{-1}P=T_s+E,\qquad E\in 2^{80}M_{78}(\mathbb Z_2).
 $$
 
 First replace each $b_i$ by $\Lambda(s+t_i)$. Then $V^{-1}$ interpolates each column at the $t_i$. The terms of degree at least 78 reduce modulo $\prod_i(t-t_i)$ to polynomials all of whose coefficients are divisible by $2^A$, since this monic divisor is $t^{78}$ modulo $2^A$. The degree below 78 gives $T_s$. Next restore the $b_i$. The error before interpolation has valuation at least $A-2+2^{A-1}/10$ by (2). Each entry of $V^{-1}$ loses at most $77(21A/4+2)$ bits by the Lagrange formula since all $|t_i-t_j|\le 2^{21A/4+2}$. The remaining precision is greater than 80 for $A\ge80$. This proves the claim.
@@ -100,14 +100,14 @@ First replace each $b_i$ by $\Lambda(s+t_i)$. Then $V^{-1}$ interpolates each co
 Since $T_s^{-1}E$ is divisible by two, $\det P$ is a nonzero integer with
 
 $$
- v(\det P)=v(\det V)+v(\det T_s)\ge 3003A+2525.
+v(\det P)=v(\det V)+v(\det T_s)\ge 3003A+2525.
 $$
 
 Indeed $\binom{78}2=3003$ and every pairwise difference is divisible by $2^A$. On the other hand $|t_i|,|b_i|\le 2^{21A/4+3}$, and the sum of the degrees of the monomials is $\sum_{j=0}^{11}j(j+1)=572$. Therefore
 
 $$
- 0<|\det P|\le78!\,2^{572(21A/4+3)}
- < 2^{3003A+2525},
+0<|\det P|\le78!\,2^{572(21A/4+3)}
+< 2^{3003A+2525},
 $$
 
 using $78!<2^{546}$. This contradicts the divisibility and proves (1).

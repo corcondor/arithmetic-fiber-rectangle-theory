@@ -15,10 +15,12 @@ with $X$ and ends with $Y$.
 
 **Interchange theorem.** Let $U$ start with $X$, let $V$ end with
 $Y$, set $w=|U|+|V|+2$ and $i=|U|+1$. Then
+
 $$
- \boxed{h(UXYV)+h(UYXV)=
-             \binom wi\, h(UY)\,h(XV)\quad\bmod2.}             \tag{1}
+\boxed{h(UXYV)+h(UYXV)=
+\binom wi\, h(UY)\,h(XV)\quad\bmod2.}             \tag{1}
 $$
+
 In particular the two pieces on the right are admissible, and
 $w=i+(w-i)$ must be a binary sum with no carry for any change
 to be visible. The two smaller tests must *both* succeed.
@@ -36,27 +38,35 @@ Work over $\mathbb F_2$ in the divided-power variable $t$.
 Coefficients are polynomials in the noncommuting $X,Y$.
 Add a **central** Laurent variable $z$. Use $E,F,A$ of (1)
 in [the word note](unbalanced.md), and introduce
+
 $$
-     P=FXF^{-1},\qquad B=AYA.
+P=FXF^{-1},\qquad B=AYA.
 $$
+
 We have $A^2=1,\ PA=AP$ and
+
 $$
- \begin{aligned}
- F'&=(Y+B)F,& A'&=P A,\\
- P'&=[Y+B,P],& B'&=[P,B].
- \end{aligned}
+\begin{aligned}
+F'&=(Y+B)F,& A'&=P A,\\
+P'&=[Y+B,P],& B'&=[P,B].
+\end{aligned}
 $$
+
 Indeed $Y+B$ commutes with $A$. The equation for $A$ follows
 by differentiating $A=FEF^{-1}$ and using $E'=XE$.
 Define
+
 $$
- L=P+(1+z)B+(1+z^{-1})Y,\quad M=Y+z B,\quad
- L_0=X+(z+z^{-1})Y .
+L=P+(1+z)B+(1+z^{-1})Y,\quad M=Y+z B,\quad
+L_0=X+(z+z^{-1})Y .
 $$
+
 A direct expansion gives a Lax equation
+
 $$
-                 L'=[M,L],\qquad L(0,z)=L_0 .                \tag{2}
+L'=[M,L],\qquad L(0,z)=L_0 .                \tag{2}
 $$
+
 There is no division by any factorial here. Solve the linear
 equation $T'=M T,\ T(0,z)=1$, so $LT=T L_0$ by uniqueness.
 In particular $T(t,1)=F$ and $T(t,0)=\sum_k Y^k t^{[k]}$.
@@ -64,10 +74,12 @@ Every coefficient of $T$ is a polynomial in $z$.
 
 The following factorization is useful because one side has only
 nonpositive powers:
+
 $$
-             A\, T(t,z^{-1}) =
-                   T(t,z)\sum_{m\ge0}L_0^m t^{[m]} .           \tag{3}
+A\, T(t,z^{-1}) =
+T(t,z)\sum_{m\ge0}L_0^m t^{[m]} .           \tag{3}
 $$
+
 In fact both sides have constant value 1 at $t=0$ and derivative
 equal to left multiplication by $P+B+z^{-1}Y=M+L$. On the left
 use $A B=Y A$ and $A Y=B A$.
@@ -88,11 +100,13 @@ $T_i$ be the polynomial multiplying this prefix in divided
 degree $i$ of $T$. Homogeneity follows from the equations.
 The constant-in-$z$ term of $T_i$ vanishes for $i>0$ since
 the prefix starts with $X$. Hence (3) gives
+
 $$
-        T_0=1,\qquad
-        T_i=\left[\sum_{k\prec i} T_k\lambda^{y_i-y_k}
-                                                 \right]_{>0}. \tag{4}
+T_0=1,\qquad
+T_i=\left[\sum_{k\prec i} T_k\lambda^{y_i-y_k}
+\right]_{>0}. \tag{4}
 $$
+
 Here $\prec$ means a strict submask. The allowed indices
 in the sum are exactly the odd binomial coefficients.
 Finally $h(W)=T_w(1)$.
@@ -106,27 +120,32 @@ zero between checkpoints.
 
 For the interchange theorem we need an equivalent directed graph
 with **positive increments only**. Its vertices are
+
 $$
-         (i,j),\qquad i\preceq w,\qquad 0\le j\le y_i.
+(i,j),\qquad i\preceq w,\qquad 0\le j\le y_i.
 $$
+
 Draw an edge from $(k,l)$ to $(i,j)$ precisely when
 $k\prec i$ and $j-l$ is a positive power of two, including 1.
 Then
+
 $$
-         h(W)=\#\{\text{paths }(0,0)\to(w,|W|_Y)\}\pmod2 .      \tag{5}
+h(W)=\#\{\text{paths }(0,0)\to(w,|W|_Y)\}\pmod2 .      \tag{5}
 $$
 
 ## 4. Proof that the graphs give the same bit
 
 For $m\ge1$ one has
+
 $$
- \begin{aligned}
- [\lambda^m]_{>0}&=z\lambda^{m-1}
-          +\sum_{2\le q\le m}\lambda^{m-q},\\
- [z\lambda^m]_{>0}&=z\lambda^m+\lambda^{m-1}
-          +\sum_{2\le q\le m}z\lambda^{m-q},
- \end{aligned}                                                \tag{6}
+\begin{aligned}
+[\lambda^m]_{>0}&=z\lambda^{m-1}
++\sum_{2\le q\le m}\lambda^{m-q},\\
+[z\lambda^m]_{>0}&=z\lambda^m+\lambda^{m-1}
++\sum_{2\le q\le m}z\lambda^{m-q},
+\end{aligned}                                                \tag{6}
 $$
+
 where the sums run over powers of two. The recurrence for the
 first line is multiplication by $\lambda$ and deletion of the
 new constant $[z^1]\lambda^{m-1}$. The constant part of every
@@ -151,9 +170,11 @@ $2^l-2$ for some $l\ge1$. Let $P_j$ project onto the masks
 with $y_i\ge j$. With the extra edges, write $a_j(i)$ for the
 counts to level $j$. At level 0 only the initial vertex occurs.
 For $j>0$,
+
 $$
- a_j=P_j D\!\sum_{q\le j}a_{j-q}+(j\bmod 2)D a_j ,
+a_j=P_j D\!\sum_{q\le j}a_{j-q}+(j\bmod 2)D a_j ,
 $$
+
 again over powers of two. The last $P_j$ can be dropped there
 since $D$ preserves the upper set on which $a_j$ is supported.
 After applying $D$ the extra term disappears. Thus $D a_j$

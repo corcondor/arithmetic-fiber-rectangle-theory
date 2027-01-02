@@ -54,16 +54,20 @@ centered experiment. Give the edge strength the value
 $J_e=\xi_e\exp(\theta_e/3)$ with the independent two-point variables
 of [matching.md](matching.md). Put $c_N=(1-N^2)/(3N^3)$. The
 following normalization removes the common sign:
+
 $$
-  Z(\theta)=(2c_N)^{-l} [\beta^{3l}]\,\mathbb E_\xi R_V
-     =\sum_{M\ {\rm perfect}}\exp\big(\langle\theta,\mathbf1_M\rangle\big).
+Z(\theta)=(2c_N)^{-l} [\beta^{3l}]\,\mathbb E_\xi R_V
+=\sum_{M\ {\rm perfect}}\exp\big(\langle\theta,\mathbf{1}_M\rangle\big).
 $$
+
 Indeed the mean-zero factors eliminate single copies, and at degree
 $3l$ only tripled disjoint edges remain. Thus
+
 $$
-    x=\nabla\log Z=\mathbb E_\theta\mathbf1_M,\qquad
-    \nabla^2\log Z=\operatorname{Cov}_\theta(\mathbf1_M).
+x=\nabla\log Z=\mathbb E_\theta\mathbf{1}_M,\qquad
+\nabla^2\log Z=\operatorname{Cov}_\theta(\mathbf{1}_M).
 $$
+
 Here expectation uses the positive matching weights in the displayed
 sum. This is a response of a high-temperature Taylor coefficient.
 There is no assertion about tempering a bulk Gibbs phase.
@@ -84,10 +88,12 @@ The maximum entropy at the observed marginal is
 $\log Z-\theta\cdot x$ by nonnegativity of relative entropy. Using
 [OpenAI 113, matching entropy](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/113.md)
 gives a way to bound this quantity using only one-edge derivatives:
+
 $$
-   -\sum_e x_e\log x_e+(2-2/l)\sum_e(1-x_e)\log(1-x_e)
-    \ \le\ \log Z-\theta\cdot x\ \le\ -\sum_e x_e\log x_e.
+-\sum_e x_e\log x_e+(2-2/l)\sum_e(1-x_e)\log(1-x_e)
+\ \le\ \log Z-\theta\cdot x\ \le\ -\sum_e x_e\log x_e.
 $$
+
 We use the convention $0\log0=0$. The same bounds on maximum entropy
 hold at boundary marginals by the cited theorem.
 
@@ -178,10 +184,12 @@ arbitrary parity input bits $x_1,\ldots,x_k$, prepare independent
 uniform mask bits $r_1,\ldots,r_{k-1},b$ coherently by Hadamards.
 Keep the mask registers untouched except as controls. With $r_0=r_k=0$,
 make the selected vertex bits
+
 $$
-             y_i=x_i\oplus r_{i-1}\oplus r_i
-                     \oplus {\bf1}_{i=1}b.
+y_i=x_i\oplus r_{i-1}\oplus r_i
+\oplus {\bf1}_{i=1}b.
 $$
+
 The masks $r_{i-1}\oplus r_i$ give every even string exactly once,
 so $y$ is uniform for each $x$ and its parity differs by $b$.
 Produce the edge bits by XOR of endpoints. Fixed signs are compiled

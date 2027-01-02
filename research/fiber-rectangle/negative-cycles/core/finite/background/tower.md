@@ -15,15 +15,15 @@ $$
 以後、[第 III 補正](../third/third.pdf#page=8)のモチーフ版で正の重みの積、低い深さ、$\zeta^{\mathfrak m}(2)$ を除く。$r\ge2,\ q\ge2$ に対し
 
 $$
- G_{r,2q+1}=\operatorname{ad}_{\sigma_3}^{\,r-1}\sigma_{2q+1},\quad
- w=3r+2q-2,\quad h=w+r=4r+2q-2.
+G_{r,2q+1}=\operatorname{ad}_{\sigma_3}^{\,r-1}\sigma_{2q+1},\quad
+w=3r+2q-2,\quad h=w+r=4r+2q-2.
 $$
 
 [選択則](../fourth/README.md)と前稿の式 (1) は次の有理数を与える。
 
 $$
- M_r(q)=\left\langle G_{r,2q+1},[\varepsilon^r]Y_{h,N}^{\mathfrak m}\right\rangle
- =-\frac{h(h-2)r!}{r+1}L_r(q). \tag{1}
+M_r(q)=\left\langle G_{r,2q+1},[\varepsilon^r]Y_{h,N}^{\mathfrak m}\right\rangle
+=-\frac{h(h-2)r!}{r+1}L_r(q). \tag{1}
 $$
 
 $q=2$ が従来の $G_r,L_r$ である。$M_r(q)\ne0$ ならば上記の商で重み $w$、深さ $r$ の成分が非零。この判定は実数周期の独立性を前提としない。$q$ を動かすと行数も変わる。$N$ を固定したときの不等式や実機での測定については、ここから結論を出せない。
@@ -33,9 +33,9 @@ $q=2$ が従来の $G_r,L_r$ である。$M_r(q)\ne0$ ならば上記の商で�
 $A_i+x A_i(r+1-A_i)=i,\ A_i(0)=i$ を満たす形式的冪級数を使う。点列 $v_0,\ldots,v_r$ で $Q_{ij}=(v_j-v_i)^2$ と書く。[巡回削除](../ninth/grid.md)の種を $Q^q$ に替えれば
 
 $$
- \Phi_1^{[q]}=Q_{01}^q,\qquad
- \Phi_r^{[q]}(v)=\sum_{i=0}^r(Q_{i-1,i}-Q_{i,i+1})\Phi_{r-1}^{[q]}(v\setminus v_i),
- \qquad L_r(q)=[x^{r-1}]\Phi_r^{[q]}(A).
+\Phi_1^{[q]}=Q_{01}^q,\qquad
+\Phi_r^{[q]}(v)=\sum_{i=0}^r(Q_{i-1,i}-Q_{i,i+1})\Phi_{r-1}^{[q]}(v\setminus v_i),
+\qquad L_r(q)=[x^{r-1}]\Phi_r^{[q]}(A).
 $$
 
 添字は巡回する。[区間の導出](../fourth/intervals.md)で $B(U)_{ij}=Q_{ij}^q U_{ij}$ としたときも、内部点の削除は $D_A C$、両端の削除は $-A([C,U])+[C,A(U)]$ から同じ二乗差を受け取るので、種以外の変更はない。
@@ -43,35 +43,35 @@ $$
 $m$ 辺の弧の両端を残し、内部だけを削除した重みの総和を $H_m$ とする。最後に削除する点と、それまでの左右の順序を選ぶと
 
 $$
- H_1=1,\qquad H_m(v_0,\ldots,v_m)=
- \sum_{l=1}^{m-1}\binom{m-2}{l-1}
- (Q_{0l}-Q_{lm})H_l(v_0,\ldots,v_l)H_{m-l}(v_l,\ldots,v_m). \tag{2}
+H_1=1,\qquad H_m(v_0,\ldots,v_m)=
+\sum_{l=1}^{m-1}\binom{m-2}{l-1}
+(Q_{0l}-Q_{lm})H_l(v_0,\ldots,v_l)H_{m-l}(v_l,\ldots,v_m). \tag{2}
 $$
 
-最後の三点を $I=(i,j,k)$、$i<j<k$ とする。三つの弧の長さを $d_1=j-i,\ d_2=k-j,\ d_3=r+1+i-k$ とし、それぞれの弧の点列で (2) を評価する。三つの削除順序を混ぜる重みは
+最後の三点を $I=(i,j,k)$、$i< j< k$ とする。三つの弧の長さを $d_1=j-i,\ d_2=k-j,\ d_3=r+1+i-k$ とし、それぞれの弧の点列で (2) を評価する。三つの削除順序を混ぜる重みは
 
 $$
- W_I=(r-2)!\prod_{\nu=1}^3\frac{H_{d_\nu}}{(d_\nu-1)!}.
+W_I=(r-2)!\prod_{\nu=1}^3\frac{H_{d_\nu}}{(d_\nu-1)!}.
 $$
 
 $u=A_j-A_i,\ v=A_k-A_j,\ D_I=u^2+uv+v^2,\ V_I=uv(u+v)$ と書く。曲線 $y^2=\prod_{s\in I}(z-A_s)$ の不変量と、向きに依存する交代式を
 
 $$
- J_I=\frac{256D_I^3}{V_I^2},\qquad \phi_I=V_I(u-v)(2u+v)(u+2v)
+J_I=\frac{256D_I^3}{V_I^2},\qquad \phi_I=V_I(u-v)(2u+v)(u+2v)
 $$
 
 とする。各三点で[前稿の式 (3)](../alternation/elliptic.md)を使うと、全ての深さに対して
 
 $$
- \boxed{\mathcal L_r(t)=\sum_{q\ge2}L_r(q)t^{q-2}
- =[x^{r-1}]\sum_{I}
- \frac{W_I\,\phi_I}{(1-D_I t)^2-256(D_I t)^3/J_I}.} \tag{3}
+\boxed{\mathcal L_r(t)=\sum_{q\ge2}L_r(q)t^{q-2}
+=[x^{r-1}]\sum_{I}
+\frac{W_I\,\phi_I}{(1-D_I t)^2-256(D_I t)^3/J_I}.} \tag{3}
 $$
 
 実際、各分母は $\prod_{\xi=u^2,v^2,(u+v)^2}(1-\xi t)$。これは普遍的な三点の公式であり、$J_I$ のほかに尺度 $D_I$、向き $\phi_I$、残りの点による重み $W_I$ を必要とする。$J_I(0)=1728$ と $d_1=d_2$ は同値である。これは
 
 $$
- 4D_I^3-27V_I^2=(u-v)^2(2u+v)^2(u+2v)^2
+4D_I^3-27V_I^2=(u-v)^2(2u+v)^2(u+2v)^2
 $$
 
 と $u(0),v(0)>0$ による。等間隔の三点では $x=0$ の曲線を複素数体上で $y^2=z^3-z$ に移せる。自己同型 $(z,y)\mapsto(-z,\mathrm i y)$ がある。この区分で使うのは初期値だけであり、変形後の曲線の虚数乗法は仮定しない。
@@ -81,30 +81,30 @@ $$
 (3) の係数を計算して極の相殺を調べる。$d$ 辺の連続区間に与えた重みを、長さ $r$ の全区間の中で動かす手順が鍵となる。以下の数と多項式を定める。
 
 $$
- \begin{aligned}
- \ell_1&=1,\\
- \ell_m&=-2m\sum_{l=1}^{m-1}\binom{m-2}{l-1}\ell_l\ell_{m-l}
- \{l(m-l)+2(2l-m)^2\},\\
- K_q(d,l)&=4d\{2(d+l)^2-l^2+(q-2)l(d+2l)\},\\
- U_{r,r}&=1,\\
- U_{r,d}(q)&=\sum_{l=1}^{r-d}\binom{r-d-1}{l-1}
-   \ell_l K_q(d,l)U_{r,d+l}(q)\qquad (1\le d<r).
- \end{aligned} \tag{4}
+\begin{aligned}
+\ell_1&=1,\\
+\ell_m&=-2m\sum_{l=1}^{m-1}\binom{m-2}{l-1}\ell_l\ell_{m-l}
+\{l(m-l)+2(2l-m)^2\},\\
+K_q(d,l)&=4d\{2(d+l)^2-l^2+(q-2)l(d+2l)\},\\
+U_{r,r}&=1,\\
+U_{r,d}(q)&=\sum_{l=1}^{r-d}\binom{r-d-1}{l-1}
+\ell_l K_q(d,l)U_{r,d+l}(q)\qquad (1\le d<r).
+\end{aligned} \tag{4}
 $$
 
 **補題**　$d$ 辺の区間の座標に関する平行移動不変な斉次多項式 $P$ が次数 $2(d-1)+2q$ を持ち、
 $P(A_0,\ldots,A_d)=c x^{d-1}+O(x^d)$ とする。$i$ から $i+d$ までを $P$ で重み付け、逆側の弧を (2) で削除すると
 
 $$
- \sum_{i=0}^{r-d}P(A_i,\ldots,A_{i+d})
- H_{r+1-d}(A_{i+d},\ldots,A_r,A_0,\ldots,A_i)
- =c\,U_{r,d}(q)x^{r-1}+O(x^r). \tag{5}
+\sum_{i=0}^{r-d}P(A_i,\ldots,A_{i+d})
+H_{r+1-d}(A_{i+d},\ldots,A_r,A_0,\ldots,A_i)
+=c\,U_{r,d}(q)x^{r-1}+O(x^r). \tag{5}
 $$
 
 **証明**　まず座標を $Y_j-yY_j^2=j,\ Y_j(0)=j$ とする。最後に $y=x/(1+(r+1)x)^2,\ A_j=Y_j/(1+(r+1)x)$ に移しても、最初の非零係数は保たれる。$Y_{i+j}-Y_i$ は $Y_j$ において $y$ を $y/(1-4iy)$ に替え、全体を $\sqrt{1-4iy}$ で割ったもの。従って $P$ の区間を $i$ だけ移すと、$y^d$ の係数は $2i(4d+2q-4)c$ だけ増える。これには次係数そのものの値は不要である。同様に $H_l$ の次数は $2(l-1)$ で、[第 IV 補正の第 2 節](../fourth/intervals.md)の通り
 
 $$
- H_l(Y_0,\ldots,Y_l)=\ell_l y^{l-1}+O(y^l).
+H_l(Y_0,\ldots,Y_l)=\ell_l y^{l-1}+O(y^l).
 $$
 
 (2) で確かめるには、長さ $a,b$ の左右を入れ替えた項と平均する。$y^{a+b-2}$ は相殺し、次の次数では $2a^3-2(2a+b)b^2+8a(b-1)(a^2-b^2)$ と $a,b$ を交換した式の平均が $-2(a+b)\{ab+2(a-b)^2\}$ に等しい。これで (4) の初めの二式も従う。
@@ -113,8 +113,8 @@ $$
 次に、逆側の弧が $r$ から $0$ への辺をちょうど一回通ることを使う。行列の各成分を $Q_{ij}$ 倍する作用を $B$、直上対角線だけが 1 の行列を $E$、$(r,0)$ 成分だけが 1 の行列を $E_{r0}$ とする。形式変数 $s,\eta$ について
 
 $$
- Z'=[B(Z),Z],\qquad Z(0)=E+\eta E_{r0},\qquad
- Z=T+\eta R+O(\eta^2)
+Z'=[B(Z),Z],\qquad Z(0)=E+\eta E_{r0},\qquad
+Z=T+\eta R+O(\eta^2)
 $$
 
 を考える。微分は $s$ に関するもの。(2) の二項係数は指数型母関数の積から生じるので
@@ -124,22 +124,22 @@ $R_{i+d,i}$ は (5) の逆側の $H$ に $s^{r-d}/(r-d)!$ を掛けたもの。�
 $P_i=P(Y_i,\ldots,Y_{i+d})$ を $(i,i+d)$ 成分に置いた行列も $P$ と書く。$\eta$ の一次の式とトレースの巡回性から
 
 $$
- \frac{d}{ds}\operatorname{Tr}(PR)=
- \operatorname{Tr}\!\left(\{[P,B(T)]-B([P,T])\}R\right).
+\frac{d}{ds}\operatorname{Tr}(PR)=
+\operatorname{Tr}\!\left(\{[P,B(T)]-B([P,T])\}R\right).
 $$
 
 $B$ は $Q_{ij}=Q_{ji}$ によってトレース対に関して自己共役である。波括弧の $(0,m)$ 成分で $m=d+l$ とし、$s^{l-1}/(l-1)!$ を外すと
 
 $$
- P_0 H_l(Y_d,\ldots,Y_m)(Q_{dm}-Q_{0m})
- +H_l(Y_0,\ldots,Y_l)P_l(Q_{0m}-Q_{0l}).
+P_0 H_l(Y_d,\ldots,Y_m)(Q_{dm}-Q_{0m})
++H_l(Y_0,\ldots,Y_l)P_l(Q_{0m}-Q_{0l}).
 $$
 
 $y^{m-2}$ は消える。$y^{m-1}$ では二乗差の一次項と、二つの区間の移動による項を足せば
 
 $$
- c\ell_l\{4dl^2+[8d(l-1)-2l(4d+2q-4)]\,(l^2-m^2)\}
- =c\ell_l K_q(d,l).
+c\ell_l\{4dl^2+[8d(l-1)-2l(4d+2q-4)]\,(l^2-m^2)\}
+=c\ell_l K_q(d,l).
 $$
 
 新しい多項式の次数は $2(m-1)+2q$ である。$d=r$ で (5) は自明なので $d$ について降順に帰納できる。指数型母関数の係数を比較すると二項係数 $\binom{r-d-1}{l-1}$ を得て、(4) と (5) が従う。$\square$
@@ -149,25 +149,25 @@ $$
 最後の二点を $i,i+d$ に固定すると、二つの弧の削除順序の混ぜ方は $\binom{r-1}{d-1}$ 通りである。(5) に $P=H_d Q_{0d}^q$ を入れれば
 
 $$
- \boxed{L_r(q)=\sum_{d=1}^r d^{2q}P_{r,d}(q),\qquad
- P_{r,d}(q)=\binom{r-1}{d-1}\ell_d U_{r,d}(q).} \tag{6}
+\boxed{L_r(q)=\sum_{d=1}^r d^{2q}P_{r,d}(q),\qquad
+P_{r,d}(q)=\binom{r-1}{d-1}\ell_d U_{r,d}(q).} \tag{6}
 $$
 
 $\ell_d$ は符号 $(-1)^{d-1}$ を持つ非零整数である。これは (4) の各項が同符号になることから帰納的に分かる。$U_{r,d}$ の最高次は $l=1$ を繰り返す場合だけから来るので
 
 $$
- \deg U_{r,d}=r-d,\qquad
- [q^{r-d}]U_{r,d}=4^{r-d}\prod_{j=d}^{r-1}j(j+2)>0.
+\deg U_{r,d}=r-d,\qquad
+[q^{r-d}]U_{r,d}=4^{r-d}\prod_{j=d}^{r-1}j(j+2)>0.
 $$
 
 **定理**　(3) の母関数と (1) の母関数の既約分母を、定数項 1 に規格化すると
 
 $$
- \boxed{
- \operatorname{den}\mathcal L_r=\prod_{d=1}^r(1-d^2t)^{r+1-d},
- \qquad
- \operatorname{den}\sum_{q\ge2}M_r(q)t^{q-2}
- =\prod_{d=1}^r(1-d^2t)^{r+3-d}.} \tag{7}
+\boxed{
+\operatorname{den}\mathcal L_r=\prod_{d=1}^r(1-d^2t)^{r+1-d},
+\qquad
+\operatorname{den}\sum_{q\ge2}M_r(q)t^{q-2}
+=\prod_{d=1}^r(1-d^2t)^{r+3-d}.} \tag{7}
 $$
 
 実際、次数 $n$ の多項式を $\binom{q-2}{k}$ の基底で展開すると、その母関数は $1$ で位数 $n+1$ の極を持つ。$d^{2q}$ 倍でこの極は $1/d^2$ に移り、異なる $d$ の項どうしでは消えない。(1) の倍率は $q$ の二次式であるから位数が 2 増える。
@@ -181,10 +181,10 @@ $L_r(q)=\ell_r r^{2q}+O_r(q(r-1)^{2q})$。
 (3) で $d_1=d_2=s$ だけを足した係数を $L_r^*(q)$ と定める。次の式は等間隔から出る三点の寄与を、あらゆる深さで深さ 2 の答えに帰着する。
 
 $$
- \boxed{
- L_r^*(q)=L_2(q)\sum_{1\le s\le r/2}
- \frac{(r-2)!\,\ell_s^2\,s^{2q+3}}{(s-1)!^2(r-2s)!}\,
- U_{r,2s}(q),\qquad L_2(q)=12q+4-4^{q+1}.} \tag{8}
+\boxed{
+L_r^*(q)=L_2(q)\sum_{1\le s\le r/2}
+\frac{(r-2)!\,\ell_s^2\,s^{2q+3}}{(s-1)!^2(r-2s)!}\,
+U_{r,2s}(q),\qquad L_2(q)=12q+4-4^{q+1}.} \tag{8}
 $$
 
 **証明**　(5) の $P$ を、長さ $s$ の連続する二つの弧の $H_s$ の積に $\Phi_2^{[q]}(Y_0,Y_s,Y_{2s})$ を掛けたものとする。$Y_{js}(y)=sY_j(sy)$ と $\Phi_2^{[q]}$ の斉次性から、三点部分は $s^{2q+3} L_2(q)y+O(y^2)$ となる。$L_2$ は[前稿の式 (5)](../alternation/elliptic.md)の $k=1$。よって $d=2s$ の補題の係数は $c=\ell_s^2 s^{2q+3} L_2(q)$ であり、三つの弧を混ぜる多項係数を掛けて足せばよい。$\square$
@@ -192,12 +192,12 @@ $$
 この分離は最大の指数底 $r^2$ にも効く。$r$ が奇数なら $L_r^*$ の最大の底は $(r-1)^2$ であり、$r$ が偶数なら $s=r/2$ の項だけから $r^2$ が出る。従って
 
 $$
- \boxed{\lim_{q\to\infty}\frac{L_r^*(q)}{L_r(q)}
- =\begin{cases}
- 0 & r\text{ が奇数},\\
- \displaystyle\frac{-4s^3\binom{2s-2}{s-1}\ell_s^2}{\ell_{2s}}&
- r=2s.
- \end{cases}} \tag{9}
+\boxed{\lim_{q\to\infty}\frac{L_r^*(q)}{L_r(q)}
+=\begin{cases}
+0 & r\text{ が奇数},\\
+\displaystyle\frac{-4s^3\binom{2s-2}{s-1}\ell_s^2}{\ell_{2s}}&
+r=2s.
+\end{cases}} \tag{9}
 $$
 
 偶数の場合の分子は $\ell_{2s}$ の漸化式の中央項である。比は深さ 2 で 1、深さ 4 で $1/34$、偶数の深さ 4 以上で厳密に 0 と 1 の間にある。また各 $U_{r,2s}$ の最高次係数は正なので、全ての固定した深さで $q$ が十分大きいとき $L_r^*(q)<0$ となる。
@@ -208,10 +208,10 @@ $$
 深さ 3 なら $z=q-2$ として
 
 $$
- \begin{aligned}
- L_3(q)&=192\cdot9^q-(1088+256z)4^q+3584+2368z+384z^2,\\
- L_3^*(q)&=(136+32z)L_2(q).
- \end{aligned}
+\begin{aligned}
+L_3(q)&=192\cdot9^q-(1088+256z)4^q+3584+2368z+384z^2,\\
+L_3^*(q)&=(136+32z)L_2(q).
+\end{aligned}
 $$
 
 $L_3(2)=1728$ には二つの異なる由来がある。[隣接した二つの曲線の変分](../eleventh/modular.md)は合計を復元する。一方、最後の三点に基づく (3) の分解で $j=1728$ から出発する項だけを集めた答えは $-4896$ で、残りの $6624$ を足して $1728$ を得る。全ての寄与を一つの曲線で置き換えられるとは限らない。
@@ -232,14 +232,14 @@ $q=5$ は三点の重みに $\phi_I(4D_I^3+V_I^2)$ が出る最初の例で、$V
 **証明方法**　$P_{r,d}(q)=\sum_k p_{d,k}(q-2)^k$ とする。各深さで整数 $Q>2$ を取り、以下を整数だけで確かめる。
 
 $$
- \begin{aligned}
- (Q-1)^{r-d}d^2&<(Q-2)^{r-d}r^2\qquad (1\le d<r),\\
- \sum_{d<r}\sum_{k=0}^{r-d}|p_{d,k}|(Q-2)^k d^{2Q}
- &<|\ell_r|r^{2Q}.
- \end{aligned}
+\begin{aligned}
+(Q-1)^{r-d}d^2&<(Q-2)^{r-d}r^2\qquad (1\le d<r),\\
+\sum_{d<r}\sum_{k=0}^{r-d}|p_{d,k}|(Q-2)^k d^{2Q}
+&<|\ell_r|r^{2Q}.
+\end{aligned}
 $$
 
-最初の式によって $(q-2)^k(d/r)^{2q}$ は整数 $q\ge Q$ で減少する。二式目により (6) の $d=r$ がこの範囲を通じて他の項の合計の絶対値を上回る。残る $2\le q<Q$ を全列挙する。(8) については全ての $2\le d\le r$ で $U_{r,d}$ の $q-2$ に関する全係数が正であることを検査する。$L_2(q)<0$ なので結論を得る。$r>64$ における全係数の正値性や全ての $q\ge2$ での非消滅はここでは示していない。
+最初の式によって $(q-2)^k(d/r)^{2q}$ は整数 $q\ge Q$ で減少する。二式目により (6) の $d=r$ がこの範囲を通じて他の項の合計の絶対値を上回る。残る $2\le q< Q$ を全列挙する。(8) については全ての $2\le d\le r$ で $U_{r,d}$ の $q-2$ に関する全係数が正であることを検査する。$L_2(q)<0$ なので結論を得る。$r>64$ における全係数の正値性や全ての $q\ge2$ での非消滅はここでは示していない。
 
 [標準 Python による証明と照合](tower.py) ｜ [深さごとの $Q$ と計算記録](tower.txt)
 

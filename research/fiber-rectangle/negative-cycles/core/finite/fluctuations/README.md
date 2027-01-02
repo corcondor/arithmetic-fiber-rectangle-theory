@@ -20,14 +20,14 @@ $m$ は括弧の深さです。符号表の行数 $4m+2$ で、トンネル分�
 $m\equiv0,-2,-1\bmod5$ のどれか一つを選び、その中で $1\le m\le X$ を一様に選びます。さらに $5$ のべきを法とする一つの剰余類に絞っても、法を固定すれば同じ結果が得られます。
 
 $$
- \frac{1}{\sqrt R}
- \begin{pmatrix}
-     \nu(S_m)-R/2\\
-     \nu(L_m)-m/4
- \end{pmatrix}
- \ \Longrightarrow\
- \mathcal N\left(0,
- \begin{pmatrix}3/8&1/4\\1/4&1/4\end{pmatrix}\right).
+\frac{1}{\sqrt R}
+\begin{pmatrix}
+\nu(S_m)-R/2\\
+\nu(L_m)-m/4
+\end{pmatrix}
+\ \Longrightarrow\
+\mathcal N\left(0,
+\begin{pmatrix}3/8&1/4\\1/4&1/4\end{pmatrix}\right).
 $$
 
 相関係数は $\sqrt{2/3}$ です。零点では左辺に便宜上ゼロベクトルを入れます。零点が占める割合は 0 に近づくため、零点を除いても極限分布は同じです。この共分散は極限分布の値です。個々の大きな付値に強く左右される標本分散については収束を主張していません。
@@ -35,7 +35,7 @@ $$
 [第 XVI 稿の行列式](fluctuations.pdf#page=30)では $\Delta_m=\det(I-C_m)$ と置くと、$m\ge2$ で $\Delta_m\ne0$ のとき
 
 $$
- \nu(\Delta_m)=3\nu(S_m)-2\nu(L_m)-\nu(m)-\nu(m+1).
+\nu(\Delta_m)=3\nu(S_m)-2\nu(L_m)-\nu(m)-\nu(m+1).
 $$
 
 したがって $\big(\nu(\Delta_m)+m/2-3R/2\big)/\sqrt R$ の極限は分散 $11/8$ の中心正規分布です。これは全固有値の $1-\lambda$ の積についての定理です。
@@ -52,9 +52,9 @@ $$
 前稿で取り出した 5 進の指数 $D(m)$ を使い、$m$、$D(m)-m$、$D(m)$ を下の桁から読みます。$j$ 桁分の桁和から平均 $2j$ を引いたものを順に $U,V,W$ とすると、揺らぎの主な部分は
 
 $$
-  \nu(S_m)-j/2 \ \longleftrightarrow\ (U+V-W)/4,
- \qquad
-  \nu(L_m)-m/4 \ \longleftrightarrow\ (V-W)/4
+\nu(S_m)-j/2 \ \longleftrightarrow\ (U+V-W)/4,
+\qquad
+\nu(L_m)-m/4 \ \longleftrightarrow\ (V-W)/4
 $$
 
 です。階乗を戻すと $m$ の桁和だけが消えます。三つの桁和は同じ入力から作るので、有限の桁数では互いに依存します。指数 $D$ の二次項を使ったフーリエ和の評価で、極限では独立な三つの正規変数になることを示しました。[桁和の導出](fluctuations.pdf#page=12) ｜ [フーリエ解析](fluctuations.pdf#page=14)
@@ -68,8 +68,8 @@ $B_m^*=(-1)^m\binom{D(m)}m$ とします。それぞれの剰余類で $M$ を�
 ずれの負の側はさらに詳しく求められます。部分分数を同じ中心 $\alpha$ ごとに合わせた係数を $r_\alpha$ と書くと
 
 $$
- \lim_{h\to\infty} 5^h\Pr\{\nu(\mathcal T)\le-h\}
-   =5\sum_\alpha |r_\alpha|_5=\kappa_\tau,\qquad 0<\kappa_\tau<\infty.
+\lim_{h\to\infty} 5^h\Pr\{\nu(\mathcal T)\le-h\}
+=5\sum_\alpha |r_\alpha|_5=\kappa_\tau,\qquad 0<\kappa_\tau<\infty.
 $$
 
 | $m\bmod5$ | 非零の寄与を確認した点 | 係数から得る下界 |

@@ -11,10 +11,12 @@ vary the *Lie operation* on the target and read more Taylor coefficients.
 The bound must then refer to order **relative to depth**, since each
 probe changes the depth. Throughout, $F$ is a homogeneous target of
 weight $w$, depth $r\ge1$. Let
+
 $$
- b_j(H)=[x^{R-1+2j}]P_H(A_1,\ldots,A_R),
- \qquad A_i+xA_i(R+1-A_i)=i,\qquad R=\operatorname{depth}(H).
+b_j(H)=[x^{R-1+2j}]P_H(A_1,\ldots,A_R),
+\qquad A_i+xA_i(R+1-A_i)=i,\qquad R=\operatorname{depth}(H).
 $$
+
 Thus $b_0(H)=L_H$. The notation $b_j(H)$ here is a Taylor
 coefficient, distinct from counts of negative cycles.
 
@@ -22,11 +24,13 @@ coefficient, distinct from counts of negative cycles.
 
 Let $\mathcal K_j$ be the ideals in [§3 of the order proof](orders.md).
 For $j\ge0$ and $F\in\mathcal K_j$ we have
+
 $$
- F\in\mathcal K_{j+1}\quad\Longleftrightarrow\quad
- b_j(\operatorname{ad}_{G_k}\cdots\operatorname{ad}_{G_1}F)=0
- \text{ for the entire finite list below}.                      \tag{1}
+F\in\mathcal K_{j+1}\quad\Longleftrightarrow\quad
+b_j(\operatorname{ad}_{G_k}\cdots\operatorname{ad}_{G_1}F)=0
+\text{ for the entire finite list below}.                      \tag{1}
 $$
+
 Use $0\le k\le r-1$, and independently at each step use a
 [constructed probe](initial.md) of depth $s=1,\ldots,w+2j$ and
 excess $2,4,\ldots,2(r+2j)$. The forward implication even allows
@@ -34,9 +38,11 @@ excess $2,4,\ldots,2(r+2j)$. The forward implication even allows
 
 Consequently the combined linear observations for $0\le j\le J_r$,
 where
+
 $$
-                 J_r=\left\lfloor\frac{(r-1)(r-2)}4\right\rfloor ,
+J_r=\left\lfloor\frac{(r-1)(r-2)}4\right\rfloor ,
 $$
+
 have zero common kernel. They suffice for exact reconstruction of
 the gap polynomial on the original quadratic grid. Indeed apply
 (1) to the difference of two proposed answers, beginning with
@@ -74,10 +80,12 @@ Here is a careful justification that lower coefficients vanish and
 that the order-$\ell$ test loses no directions from the universal
 symbol. Change coordinate to $u=y(t)$. A mode $a(t)p^n$ becomes
 the normal symbol
+
 $$
- a(t)\exp\!\left(\eta\,\frac{y(t+n\lambda)-y(t)}{\lambda}\right)
- \quad (t=y^{-1}(u)).
+a(t)\exp\!\left(\eta\,\frac{y(t+n\lambda)-y(t)}{\lambda}\right)
+\quad (t=y^{-1}(u)).
 $$
+
 Multiplying two such expressions with the normal product gives
 exactly the mode composition rule by Taylor translation of the
 second factor. The same identity works for any formal amplitude
@@ -89,11 +97,13 @@ coordinate change acts on the output since all lower terms are
 zero. The substitution $(t,\xi)\leftrightarrow(u,\eta)$ with
 $\xi=v(t)\eta$ is invertible and the modes span arbitrary finite
 jets, as in [the leading case](orders.md). Hence
+
 $$
- \mathcal S_{F,j}\equiv0
- \quad\Longleftrightarrow\quad[\lambda^\ell]\Psi_F=0
- \quad\Longleftrightarrow\quad F\in\mathcal K_{j+1}.
+\mathcal S_{F,j}\equiv0
+\quad\Longleftrightarrow\quad[\lambda^\ell]\Psi_F=0
+\quad\Longleftrightarrow\quad F\in\mathcal K_{j+1}.
 $$
+
 For the last equivalence use centered parity.
 
 ### 2. Frequency and offset
@@ -103,11 +113,13 @@ $a_i$ treated independently of $n_i$. Polarize with $r$ labelled
 slots. Set $N=\sum n_i$. The output has frequency $N$ and factor
 $v^{\sum a_i+w-r+2\ell}$. Indeed for a slot starting after frequency
 $h$ use the two series
+
 $$
- v(t+h\lambda)^{a_i}
- =v(t)^{a_i}(1-4h\lambda v(t)^2)^{-a_i/2},\qquad
- \frac{y(t+(h+n_i)\lambda)-y(t+h\lambda)}{\lambda}.
+v(t+h\lambda)^{a_i}
+=v(t)^{a_i}(1-4h\lambda v(t)^2)^{-a_i/2},\qquad
+\frac{y(t+(h+n_i)\lambda)-y(t+h\lambda)}{\lambda}.
 $$
+
 The second series at index $b$ contributes a constant times
 $((h+n_i)^{b+1}-h^{b+1})v(t)^{2b+1}$. The first contributes a
 degree-$b$ polynomial in $a_i$ times $h^b v(t)^{a_i+2b}$.
@@ -136,12 +148,14 @@ at most $r-1$.
 
 For $G$ a depth-$s$ probe the order calculation in
 [(2) of the probe theorem](probes.md) becomes
+
 $$
- \mathcal S_{\{G,F\},j}=
- d\mathcal S_{F,j}[V_G]-
- d\mathcal S_{G,0}[[\mathcal S_{F,j},U]_0]+
-              [\mathcal S_{F,j},\mathcal S_{G,0}]_0 .          \tag{2}
+\mathcal S_{\{G,F\},j}=
+d\mathcal S_{F,j}[V_G]-
+d\mathcal S_{G,0}[[\mathcal S_{F,j},U]_0]+
+[\mathcal S_{F,j},\mathcal S_{G,0}]_0 .          \tag{2}
 $$
+
 In the first term $D_G U$ begins at power $s$, in the second
 $D_F U$ begins at $\ell+1$, and the last commutator costs one
 power. They all use the same $s+\ell$ factors of $2\lambda$.

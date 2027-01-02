@@ -26,8 +26,8 @@ $$
 正方格子と六角格子で、最初の係数はそれぞれ $984=24\cdot41$ と $-744=-24\cdot31$。どの素数 $p$ と整数 $a\ge0$ に対しても
 
 $$
- \nu_p([q^{p^a}]V_{1728})=\nu_p(984),\qquad
- \nu_p([q^{p^a}]V_0)=\nu_p(744).
+\nu_p([q^{p^a}]V_{1728})=\nu_p(984),\qquad
+\nu_p([q^{p^a}]V_0)=\nu_p(744).
 $$
 
 $[q^{41}]V_{1728}\equiv287\pmod{41^2}$、$[q^{31}]V_0\equiv434\pmod{31^2}$。41 で添字を 2 倍すれば分母は単元になる。添字を変えなくても失う精度は 1 桁で、極限は存在する。この最後の点はすでに[第 XIV 稿](../fourteenth/fourier41.md)にある。
@@ -41,8 +41,8 @@ $[q^{41}]V_{1728}\equiv287\pmod{41^2}$、$[q^{31}]V_0\equiv434\pmod{31^2}$。41 
 ## 2　二つの格子から作る正の振動子数
 
 $$
- W=(13V_{1728}+17V_0)/144,\qquad
- w_n=[q^n]W=\sum_{\ell\mid n}\ell c_\ell\quad(n>0).
+W=(13V_{1728}+17V_0)/144,\qquad
+w_n=[q^n]W=\sum_{\ell\mid n}\ell c_\ell\quad(n>0).
 $$
 
 $c_\ell$ はエネルギー $\ell$ の振動子の数で、初めの三つは $1,35362,7790081$。すべて正整数で $w_{p^a}\equiv1\pmod p$ が同時に成立する。この二つの極だけを許すとき、非負整数の振動子数を持ち、全素数で分母が単元になるもののうち、各準位で最小になる唯一の組である。整数性は二つの係数自体に課さず、振動子数に課す。
@@ -50,9 +50,9 @@ $c_\ell$ はエネルギー $\ell$ の振動子の数で、初めの三つは $1
 分配関数とハミルトニアンは
 
 $$
- \mathcal Z(q)=(q(j-1728))^{-13/144}(qj)^{-17/144}
- =\prod_{\ell\ge1}(1-q^\ell)^{-c_\ell},\qquad
- \mathsf H=\sum_\ell \ell K_\ell .
+\mathcal Z(q)=(q(j-1728))^{-13/144}(qj)^{-17/144}
+=\prod_{\ell\ge1}(1-q^\ell)^{-c_\ell},\qquad
+\mathsf H=\sum_\ell \ell K_\ell .
 $$
 
 $K_\ell$ は同じ準位の振動子すべての占有数の和。エネルギーの単位を固定し、化学ポテンシャルと零点エネルギーをゼロに取る。$q=e^{-\beta}$ とすると分配関数が有限になるのは $\beta>2\pi$ である。
@@ -60,10 +60,10 @@ $K_\ell$ は同じ準位の振動子すべての占有数の和。エネルギ�
 [第 XIII 稿の標識を選ぶ多項式](../thirteenth/trace.md)を低次数にも拡張し、$P_r(1728)=L_r$ とする。$\lambda$ を共通の倍率として
 
 $$
- \mathcal H_{r,\lambda}=
- \frac{13V_{1728}P_r(1728+\lambda(j-1728))
- +17V_0 P_r(1728+\lambda j)}{144}
- =L_r W-\Theta U_{r,\lambda}(j)
+\mathcal H_{r,\lambda}=
+\frac{13V_{1728}P_r(1728+\lambda(j-1728))
++17V_0 P_r(1728+\lambda j)}{144}
+=L_r W-\Theta U_{r,\lambda}(j)
 $$
 
 を得る。$h_n=[q^n]\mathcal H_{r,\lambda}$ と書く。整数倍率を証明 17 頁の $\lambda_*$ に取れば、すべての $n\ne0$ で $h_n$ は整数かつ $h_n\equiv L_r w_n\pmod{|n|}$。固定した素数で $h_{p^a}/w_{p^a}$ は $p$ 進的に $L_r$ に収束する。
@@ -71,7 +71,7 @@ $$
 同じ係数で $\mathsf A=\sum_\ell\ell a_\ell K_\ell$、$\ell c_\ell a_\ell=\sum_{d\mid\ell}\mu(d)h_{\ell/d}$ と定めると、
 
 $$
- \lim_{\beta\downarrow2\pi}\frac{\mathbb E_\beta\mathsf A}{\mathbb E_\beta\mathsf H}=L_r.
+\lim_{\beta\downarrow2\pi}\frac{\mathbb E_\beta\mathsf A}{\mathbb E_\beta\mathsf H}=L_r.
 $$
 
 $r=3,\lambda>0$ では全ての $\ell$ で $a_\ell>1728$、しかも狭義単調減少。したがって真空を除くどの占有状態でも $\mathsf A>1728\,\mathsf H$ である。熱平均の比も温度を上げると上から 1728 に近づく。[証明 8–29 頁](cm_modes.pdf#page=8) ｜ [整数検算](cm_modes.txt) ｜ [単調性と熱平均](cm_thermal.txt)
@@ -81,7 +81,7 @@ $r=3,\lambda>0$ では全ての $\ell$ で $a_\ell>1728$、しかも狭義単調
 レベル 1、重さ 2、尖点で正則、上半平面の極は CM 点だけという非零有理型モジュラー形式に広げる。正次数の係数から上の関係で求めた $c_\ell$ が非負整数なら、極はすべて単純で、臨界逆温度は
 
 $$
- \beta_*=\pi\sqrt{\max |D|}=2\pi\sqrt{k},\qquad k=1,2,\ldots .
+\beta_*=\pi\sqrt{\max |D|}=2\pi\sqrt{k},\qquad k=1,2,\ldots .
 $$
 
 全ての $k$ で $c_1=1$ かつ全準位の振動子数が正の例を構成できる。整数性から極の単純性と、定数項 $T$ に対する $24T\in\mathbb Z$ が従う。前者には [Minton の定理の Beukers–Houben–Straub による証明](https://arxiv.org/pdf/1710.00423) を使う。
@@ -95,15 +95,15 @@ $R=e^{-2\pi}$、$\alpha=13/72$ とする。$\beta\downarrow2\pi$ では $\big((\
 $r=3,\lambda=1$ ではこの補正が次の値を持つ。
 
 $$
- \mathbb E B_\infty=
- \frac{32005804656275}{50331648}e^{2\pi}
- +\frac{45518705025}{134217728}e^{4\pi}
- =437767247.083096642\ldots
+\mathbb E B_\infty=
+\frac{32005804656275}{50331648}e^{2\pi}
++\frac{45518705025}{134217728}e^{4\pi}
+=437767247.083096642\ldots
 $$
 
 $$
- d_{61}<\operatorname{med} B_\infty<d_{61}+10^{-155},
- \qquad d_{61}=8.9984717387319566\ldots\times10^{-102}.
+d_{61}<\operatorname{med} B_\infty<d_{61}+10^{-155},
+\qquad d_{61}=8.9984717387319566\ldots\times10^{-102}.
 $$
 
 $d_\ell=\ell(a_\ell-L_r)$ は一量子当たりの補正。第 1 準位は約 $1.32\times10^{11}$ を寄与するが、占有される確率は $e^{-2\pi}$ にすぎない。中央値の評価には、61 準位まで空の事象と、96 準位までに 61 に一量子だけある事象の二つを使った。推定値の外挿を使っていない。
@@ -111,10 +111,10 @@ $d_\ell=\ell(a_\ell-L_r)$ は一量子当たりの補正。第 1 準位は約 $1
 極限分布は $[0,\infty)$ 全体を台に持ち、点質量がなく、ハウスドルフ次元 0 の集合に確率 1 を置く。$G(R)=(432 R E_4(i))^{-13/144}(1728R)^{-17/144}$、オイラー定数を $\gamma_{\mathrm E}$ とすると
 
 $$
- \Pr(B_\infty\le x)\sim
- \frac{\exp(-\alpha\gamma_{\mathrm E})}{G(R)}
- \left(\frac{2\pi}{\log(1/x)}\right)^\alpha
- \quad(x\downarrow0).
+\Pr(B_\infty\le x)\sim
+\frac{\exp(-\alpha\gamma_{\mathrm E})}{G(R)}
+\left(\frac{2\pi}{\log(1/x)}\right)^\alpha
+\quad(x\downarrow0).
 $$
 
 $E_4(i)=3\Gamma(1/4)^8/(64\pi^6)$ によって正方格子の周期が確率に入る。[証明 51–56 頁](cm_modes.pdf#page=51) ｜ [中央値の整数区間](cm_fluctuations.txt)
@@ -124,9 +124,9 @@ $E_4(i)=3\Gamma(1/4)^8/(64\pi^6)$ によって正方格子の周期が確率に�
 臨界点で個々の振動子は比 $R^\ell$ の独立な幾何分布に従うものとする。この無限積の確率空間では全エネルギーはほとんど確実に無限で、補正だけは絶対収束する。$U$ を有理係数の多項式として
 
 $$
- X(U;K)=-\sum_{n\ge1}\frac{K_n}{c_n}
-      \sum_{\ell\mid n}\mu(n/\ell)\ell[q^\ell]U(j),
- \qquad X_a=X(Y^a;K).
+X(U;K)=-\sum_{n\ge1}\frac{K_n}{c_n}
+\sum_{\ell\mid n}\mu(n/\ell)\ell[q^\ell]U(j),
+\qquad X_a=X(Y^a;K).
 $$
 
 $B_\infty=X(U_{r,\lambda};K)$ である。同じ $K$ を使った $X_1,X_2,\ldots$ は確率 1 で有理数体上代数的に独立で、体 $\mathbb Q(X_1,X_2,\ldots)$ の有理数でない元は全てリウヴィル数になる。例えば深さ 3 で異なる二つの非零有理倍率を使った補正は確率 1 で代数的に独立だが、三つの倍率を使うと有理係数の一次関係が生じる。
@@ -134,8 +134,8 @@ $B_\infty=X(U_{r,\lambda};K)$ である。同じ $K$ を使った $X_1,X_2,\ldot
 独立性には、準位が上がると最高次数の座標が支配的になることを使う。近似には、占有された準位 $N$ とその次の占有準位 $N'$ について
 
 $$
- \limsup_{N\ \mathrm{occupied}}\frac{\log(N'/N)}{\log\log N}
- =\frac{72}{13}\quad\text{a.s.}
+\limsup_{N\ \mathrm{occupied}}\frac{\log(N'/N)}{\log\log N}
+=\frac{72}{13}\quad\text{a.s.}
 $$
 
 となることを使う。これは**無限個の占有数から作った確率変数**の主張である。固定整数 $L_r$ や実数としての多重ゼータ値の代数的独立性に関する主張は含まない。[証明 57–63 頁](cm_modes.pdf#page=57) ｜ [リウヴィル数からなる体の先行研究](https://arxiv.org/abs/1312.7151)
@@ -145,8 +145,8 @@ $$
 ここからは確率を使わない。上で分類したスペクトルを一つ固定し、増加が指数未満の、相異なる準位別占有列 $K,K'$ を取る。振動子のない準位は和から除き、その占有数は常に 0 とする。$\Delta X=X(\,\cdot\,;K)-X(\,\cdot\,;K')$ とすると、任意の複素数 $s$ について
 
 $$
- \boxed{\limsup_{a\to\infty}
-   |\Delta X((Y-s)^a)|^{1/a}=\max\{|s|,|1728-s|\}.}
+\boxed{\limsup_{a\to\infty}
+|\Delta X((Y-s)^a)|^{1/a}=\max\{|s|,|1728-s|\}.}
 $$
 
 したがって $Y^a$ なら 1728、$((Y-744)/24)^a$ なら **41**。単なる平行移動で最小にする中心は $864$ だけである。区間 $[0,1728]$ のモニックなチェビシェフ多項式に替えると増加率は 432 になる。両者は異なる基底の主張である。
@@ -160,9 +160,9 @@ $$
 $s\le744$ を実数として、整数 $\ell\ge-1$ に確率 $R^\ell[q^\ell](j-s)/(1728-s)$ を割り当てる。$j(i)=1728$ により総和が 1、$\Theta j(i)=0$ により平均が 0 になる。
 
 $$
- \frac{Y}{1728}=\frac{31}{72}
-       +\frac{41}{72}\frac{Y-744}{984},\qquad
- \frac{41}{72}=-\frac{L'_3(0)}{16L_3(1)}.
+\frac{Y}{1728}=\frac{31}{72}
++\frac{41}{72}\frac{Y-744}{984},\qquad
+\frac{41}{72}=-\frac{L'_3(0)}{16L_3(1)}.
 $$
 
 微分は[第 XV 稿の三次変形](../fifteenth/norm41.md)のもの。$s=0$ の一歩は確率 $31/72$ で動かず、残りの確率 $41/72$ で $s=744$ の一歩を使う。この歩幅に 1 を足した数を子の数とする分枝過程では、子が一人の頂点を縮める操作になる。木の総頂点数の母関数はカスプでの $j$ の逆関数で書ける。
@@ -170,16 +170,16 @@ $$
 $A_a(s)=-X(((Y-s)/(1728-s))^a;K)$ とすると、臨界点での $\mathbb E A_a(s)$ は $a$ 歩後の位置の正の部分の期待値に等しい。$s=0$ で $72m$ 歩、$s=744$ で $41m$ 歩なら分散はどちらも $h^2=36m E_4(i)$。同じ $K$ で
 
 $$
- B_m=\frac{\sqrt{2\pi}}{h}A_{72m}(0),\quad
- C_m=\frac{\sqrt{2\pi}}{h}A_{41m}(744),\quad
- \kappa=\frac{31}{8\cdot72\cdot41}
+B_m=\frac{\sqrt{2\pi}}{h}A_{72m}(0),\quad
+C_m=\frac{\sqrt{2\pi}}{h}A_{41m}(744),\quad
+\kappa=\frac{31}{8\cdot72\cdot41}
 $$
 
 と置く。$B_m-C_m$ は全ての有限次の平均で 0 に近づく。$C_m$ と $m(B_m-C_m)/\kappa$ の組は、強度 $\alpha\,dx/x$ の同じポアソン点過程に対する二つの関数の和に収束する。
 
 $$
- f(x)=x^2 e^{-x^2/2}/\alpha,\qquad
- g(x)=(x^4-6x^2+3) f(x).
+f(x)=x^2 e^{-x^2/2}/\alpha,\qquad
+g(x)=(x^4-6x^2+3) f(x).
 $$
 
 二つの極限の平均は $1,-1$、相関係数は $-3/\sqrt{21}$。各有限次数では特異連続な分布だった $C_m$ が、極限では絶対連続になる。次数を増やしつつ $\beta=2\pi+\tau/h$ とすると、エネルギーと読み取り値には正の共分散が残る。固定エネルギーでの極限にはポアソン・ディリクレ分布が現れる。[証明 71–82 頁](cm_modes.pdf#page=71) ｜ [母関数と畳み込み](cm_powers.txt)

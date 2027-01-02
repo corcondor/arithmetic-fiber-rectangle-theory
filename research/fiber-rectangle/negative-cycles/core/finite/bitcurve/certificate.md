@@ -8,9 +8,11 @@ exhaustive test of every integer up to their largest member.
 
 Use [the notations and criterion](scales.md) and $D=2^b$. For either
 parity
+
 $$
- v(B_m)\le \max_{m<i<2m}v(i-\Lambda(m)) .                         \tag{1}
+v(B_m)\le \max_{m<i<2m}v(i-\Lambda(m)) .                         \tag{1}
 $$
+
 This follows by counting multiples in a block of $m-1$ consecutive
 shifts: at each level the numerator has the floor or the ceiling
 of $(m-1)/2^j$ hits and the denominator has the floor. The empty
@@ -18,16 +20,20 @@ case $m=1$ is immaterial here.
 
 ## 1. No upper cutoff in the spacing argument
 
-For every $b\ge9$ consider **all** odd $r$ with $0<r<4D$, and set
+For every $b\ge9$ consider **all** odd $r$ with $0< r<4D$, and set
 $m=20D^2+rD$. Define a selected pair by
+
 $$
- v(h_m)\ \ge\ \min\{2b-2,b+8190\}.                               \tag{2}
+v(h_m)\ \ge\ \min\{2b-2,b+8190\}.                               \tag{2}
 $$
+
 There are no such pairs for $b\le8192$. At larger scales any two
 selected pairs have
+
 $$
- \boxed{|b-b'|\ge 8185}.
+\boxed{|b-b'|\ge 8185}.
 $$
+
 Every zero in the family satisfies (2). The estimate describes
 the spacing of hypothetical occurrences. It does not assert existence.
 
@@ -39,15 +45,17 @@ $b$ where an excess bound alone would not suffice. The computation uses
 $k^2(p_0+p_1Dk)-5\bmod2^{\min(2b+1,b+20)}$, since the discarded
 terms have valuation at least $2b+3$. Every test is nonzero at that
 precision, and (1) of the two-scale proof determines the valuation.
-A mismatch from both reference words gives $v(h_m)<b+2$.
+A mismatch from both reference words gives $v(h_m)< b+2$.
 
 For two larger scales take $g=8190$ in (6) of the two-scale proof.
 Then $N=8191$. The case of equal scales was excluded there by the
 two-word sum. For $t>0$ and each choice $Q=\pm 2^t$, let $l,h$
 be the **open** bounds in (6). The exact finite test is
+
 $$
- l+1+[(Q-1)U-l-1]_{2^{8191}}\ \ge\ h.
+l+1+[(Q-1)U-l-1]_{2^{8191}}\ \ge\ h.
 $$
+
 The left side is the first integer above $l$ with the required
 residue. [gap.py](gap.py) finds the first gap where this test fails
 for some sign. This is a necessary test only, not a construction
@@ -58,31 +66,39 @@ stronger valuation threshold $2b-2$.
 ## 2. Even depths independent of the swap construction
 
 Let $m=Dk$, $k$ odd positive. Then
+
 $$
- \boxed{10\le b\le8192,\quad m< 2^{\min(3b-4,2b+14)}
-        \quad\Longrightarrow\quad L_m\ne0.}                       \tag{3}
+\boxed{10\le b\le8192,\quad m< 2^{\min(3b-4,2b+14)}
+\quad\Longrightarrow\quad L_m\ne0.}                       \tag{3}
 $$
+
 Write $C_b=\min(2^{14},D/16)$. To violate the binomial criterion
 there must be some $i$ in (1) with $v(i-\Lambda)\ge T_b$.
 As $\Lambda=8D^2 k^2 P(m)$, $k^2 P(m)\equiv5\bmod8$ and
 $T_b>2b+6$, it is necessary that
+
 $$
- i=dD^2,\qquad 0<d<2C_b,\quad d\equiv40\bmod64,\quad
- dD/2<k<\min(C_b,d)D .
+i=dD^2,\qquad 0<d<2C_b,\quad d\equiv40\bmod64,\quad
+dD/2<k<\min(C_b,d)D .
 $$
+
 Write $\ell=d/8$. In (2) of [the two-scale calculation](scales.md),
 replace 5 by $\ell$, so $c_\ell^2=\ell/p_0$, $c_\ell\equiv1\bmod4$
 and $U_\ell=-\ell p_1/p_0^2$. The identical calculation gives
+
 $$
- v(k^2P(m)-\ell)=1+v(k-\epsilon\psi_\ell(\epsilon D)), \qquad
- \epsilon k\equiv1\bmod4 .
+v(k^2P(m)-\ell)=1+v(k-\epsilon\psi_\ell(\epsilon D)), \qquad
+\epsilon k\equiv1\bmod4 .
 $$
+
 Put $n=b+\min(b-3,23)$. For $b\ge10$,
 $T_b\ge2b+3+n+1$ (even $4b+1\le T_b$).
 Thus every possible failure must have
+
 $$
- k\equiv\epsilon c_\ell+U_\ell D/2\bmod2^n.
+k\equiv\epsilon c_\ell+U_\ell D/2\bmod2^n.
 $$
+
 The **upper** bound for $k$ is at most $2^n$ since
 $C_b\le 2^{\min(b-4,14)}$. Each sign therefore leaves at most
 one candidate. No loop over all depths is needed.
@@ -93,7 +109,7 @@ $w=k^2P(m)-\ell$ modulo $2^{\min(2b+3,b+44)}$ with only $p_0,p_1$;
 $v(p_2)=3$ suffices because $b\ge10$. In 11 cases this vanishes to
 the indicated precision. Evaluate $R(m)$ then with the independent
 small jet to 95 bits, which gives $w$ to 93 bits. In **every**
-surviving case the script verifies $2b+3+v(w)<T_b$ by exact integer
+surviving case the script verifies $2b+3+v(w)< T_b$ by exact integer
 comparison. This proves (3). In particular $v(S_m)=v(B_m)$
 throughout (3). In fact the largest observed $v(w)-b$ among the
 4,476 survivors is 37, and for all others $v(w)\le n$. Integers
@@ -103,28 +119,34 @@ Thus $v(S_m)\le3b+40$ throughout (3).
 ## 3. Odd depths and two-dimensional reduction
 
 Let $m=JD-1$, $J$ odd positive. Then
+
 $$
- \boxed{10\le b\le4096,\quad J^2<2^{b+12}
-        \quad\Longrightarrow\quad L_m\ne0.}                       \tag{4}
+\boxed{10\le b\le4096,\quad J^2<2^{b+12}
+\quad\Longrightarrow\quad L_m\ne0.}                       \tag{4}
 $$
+
 For this section write
+
 $$
- P_-(x)=(x-1)^2 R(x-1)/4=A+Bx+\cdots .
+P_-(x)=(x-1)^2 R(x-1)/4=A+Bx+\cdots .
 $$
+
 All its coefficients are 2-adically integral, $A=R(-1)/4$ is odd and
 $v(B)=1$. We have $\Lambda(m)=8DJ P_-(DJ)$. To fail (1) at the
 threshold, one must have
+
 $$
- i=8D\ell,\quad J\le8\ell<2J,\qquad
- v(\ell-JP_-(DJ))\ge T_b-b-3 .
+i=8D\ell,\quad J\le8\ell<2J,\qquad
+v(\ell-JP_-(DJ))\ge T_b-b-3 .
 $$
+
 Indeed the endpoints of the interval for $i$ are $JD-1$ and
 $2JD-2$, and $D>2$. In particular $\ell\equiv AJ\bmod2^{b+1}$.
 We use this necessary linear congruence and keep **all** lifts.
 
 In coordinates $(J,V)=(J,16\ell-3J)$ this is a rank two integer
 lattice with index $16\cdot2^{b+1}$. The cone test is
-$-J\le V<J$. At the initial modulus 1 a basis is $(1,-3),(0,16)$.
+$-J\le V< J$. At the initial modulus 1 a basis is $(1,-3),(0,16)$.
 To add a bit, retain a good vector (adding the two vectors if both
 miss) and double a missing vector. The index doubles, so checking
 membership and the determinant certifies a complete basis. Gauss
@@ -135,9 +157,11 @@ nearest integer rule.
 
 For the resulting basis $p,q$ set $a=p\cdot p$, $d=|\det(p,q)|$,
 $e=p\cdot q$. For any integers $j,k$,
+
 $$
- a\|jp+kq\|^2=(aj+ek)^2+(dk)^2.
+a\|jp+kq\|^2=(aj+ek)^2+(dk)^2.
 $$
+
 Both right-hand terms are therefore at most $2a\cdot 2^{b+12}$
 for every possible candidate. [odd.py](odd.py) uses integer
 square roots and both ends of the interval for $j$; it then tests
@@ -145,8 +169,8 @@ the cone, oddness, positivity and the size of $J$. For each survivor
 take $z=\ell-J(A+BDJ)$ modulo $2^{\min(2b,b+23)}$. The Taylor
 tail is divisible by $2^{2b}$. In case of a tie the program repeats
 the small-jet evaluation, and never assigns a finite valuation to
-a zero residue. The final comparison is $20(v(z)+5)<D$, precisely
-$b+3+v(z)<T_b$. The lattice leaves 280,450 tests. All are decided in the first
+a zero residue. The final comparison is $20(v(z)+5)< D$, precisely
+$b+3+v(z)< T_b$. The lattice leaves 280,450 tests. All are decided in the first
 Taylor step, and the maximum $v(z)-b$ is 20, attained at $b=3973$.
 When the linear condition fails, $v(z)\le b$. This proves (4)
 and $v(S_m)=v(B_m)\le 2b+23$ also in this range.
@@ -160,8 +184,7 @@ and $v(S_m)=v(B_m)\le 2b+23$ also in this range.
   when taking a square root in the class $1\bmod4$.
 * The small Taylor jet uses [the independent Newton interpolation](../binaryresidue/digits.py)
   on [105 nodes](../momenttransfer/dyadic_window/README.md). The
-  loss is at most $\lfloor104/4\rfloor+\lfloor104/16\rfloor+
-  \lfloor104/64\rfloor=33$ bits from 128, and the tail from
+  loss is at most $\lfloor104/4\rfloor+\lfloor104/16\rfloor+ \lfloor104/64\rfloor=33$ bits from 128, and the tail from
   degree 105 has valuation at least 95 by the
   [radius bound](../binaryresidue/radius.md). This proves accuracy
   **at** $-1$, as well as for either derivative used here.
@@ -183,21 +206,25 @@ certificate for the extra part of the assertion.
 For two scales in increasing order put $Q=\pm2^t$ and let $B$ be
 the integer in equations (6)–(7) of [the two-scale proof](scales.md).
 Direct substitution of $m_i=X_iY_i$ gives
+
 $$
- m_2-Qm_1=4^b (Q/2)B.                                              \tag{5}
+m_2-Qm_1=4^b (Q/2)B.                                              \tag{5}
 $$
+
 Let $D_p$ denote the bad classes (including zero) listed in
 [separation.txt](../hamming/escape/separation.txt), computed by
 [separation.py](../hamming/escape/separation.py) using the prime-step
 recurrence. Both indices exceed all these primes. Failure of every
 test requires at every prime
+
 $$
- 4^b (Q/2)B \in \{y-Qx:x,y\in D_p\}\pmod p.
+4^b (Q/2)B \in \{y-Qx:x,y\in D_p\}\pmod p.
 $$
+
 It is safe to allow different hypothetical $x,y$ at different primes.
 For each sign and $1\le t\le8211$, take the first permitted $B_0$
 of §1 and write $B=B_0+2^{8191}j$ with
-$0\le j<1+\lfloor(h-1-B_0)/2^{8191}\rfloor$ if $B_0<h$.
+$0\le j<1+\lfloor(h-1-B_0)/2^{8191}\rfloor$ if $B_0< h$.
 This gives 50 nonempty signed cases with 33,554,432 candidate
 integers before the prime tests.
 
@@ -235,9 +262,9 @@ Thus two points in the original swap region are not required.
 
 Here are details independently of the gap argument in Bit windows.
 By (1) and the binomial criterion a zero requires $v(i-\Lambda)\ge T_b$
-for some $m<i<2m$. As $T_b>2b+6$, we have
+for some $m< i<2m$. As $T_b>2b+6$, we have
 $i/D^2\equiv40\bmod64$, so $i=40D^2$ is the only possibility.
-In particular $20D^2<m<40D^2$. For $10\le b\le8192$ use (3).
+In particular $20D^2< m<40D^2$. For $10\le b\le8192$ use (3).
 When $b=9$, $T_b=32.6$ and $2b+3=21$. We must have
 $k^2(p_0+p_1Dk)\equiv5\bmod2^{12}$ for $k=m/D$.
 Of the 10,240 odd multipliers in this interval exactly ten survive.
@@ -255,10 +282,12 @@ This excludes the other case as well.
 
 For distinct scales replace 48 by 80 in (6) of the two-scale proof.
 With $B,Q$ as there we still have
+
 $$
- B\equiv(Q-1)U\pmod{2^{8191}},\qquad
- \min(40Q,80Q)-80 < B < \max(40Q,80Q)-40.
+B\equiv(Q-1)U\pmod{2^{8191}},\qquad
+\min(40Q,80Q)-80 < B < \max(40Q,80Q)-40.
 $$
+
 Equation (5) of this file is unchanged. [combine.py](combine.py)
 uses the same exact masks for all 56 nonempty signed intervals with
 $t\le8211$. There are 167,772,160 integers in the progressions

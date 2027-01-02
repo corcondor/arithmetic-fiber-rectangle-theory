@@ -9,14 +9,14 @@ Use $R(x)=(x-1)(x-3)(x-4)$ and $S(x)=xR(x)$ from the [four-moment test](../eight
 Writing $\chi$ for the quadratic character with $\chi(0)=0$, the traces are
 
 $$
- a_p=-\sum_{x\in\mathbb F_p}\chi(R(x)),\qquad
- b_p=-1-\sum_{x\in\mathbb F_p}\chi(S(x)).
+a_p=-\sum_{x\in\mathbb F_p}\chi(R(x)),\qquad
+b_p=-1-\sum_{x\in\mathbb F_p}\chi(S(x)).
 $$
 
 The monic quartic has two rational points at infinity. Its substitution $x=4z/(z-3)$, $Y=(z-3)^2y/12$ gives $Y^2=z(z+1)(z+9)$. Both cubics have full rational 2-torsion. The latter also has the point $(3,12)$ whose double is $(0,0)$, since $z(z+1)(z+9)-(4z)^2=z(z-3)^2$. Thus the two group orders are divisible by 4 and 8 respectively, giving
 
 $$
- a_p\equiv p+1\pmod4,\qquad b_p\equiv p+1\pmod8 .
+a_p\equiv p+1\pmod4,\qquad b_p\equiv p+1\pmod8 .
 $$
 
 ## Counterexamples

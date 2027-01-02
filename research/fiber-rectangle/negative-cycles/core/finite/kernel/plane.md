@@ -5,32 +5,39 @@
 [二つの元の核](slopes/README.md) と [一次変分](jet.md) を組み合わせる。同じ深さと重みで $G_m$ だけでなく $H_m=\{E,G_{m-4}\}$ も対象にする。
 
 **定理。** $m\ge5$。$j=6$ を $m\equiv3\bmod7$ のとき、他は $j=4$ を取る。先頭記号とその変分を
+
 $$
- f(F)=f_F(e_1),\qquad d_j(F)=[z]f_F(e_1+ze_j)
+f(F)=f_F(e_1),\qquad d_j(F)=[z]f_F(e_1+ze_j)
 $$
+
 とする。次の写像は有理数上の同型である。
+
 $$
- \operatorname{span}(G_m,H_m)\longrightarrow\mathbb Q^2,\qquad
- F\longmapsto (f(F),d_j(F)).
+\operatorname{span}(G_m,H_m)\longrightarrow\mathbb Q^2,\qquad
+F\longmapsto (f(F),d_j(F)).
 $$
+
 従ってこの平面では、**非零の元が評価で消えれば、この指定した方向で必ず一次の項が残る**。一次変分は記号の入力を変えたときの応答であり、深さを一つ上げた評価でも、元の有限スピン系の実測値でもない。
 
 ## 1　法7の微分式
 
 以下の計算は法7。$g_s=f(G_s),\ u_s=d_j(G_s)$。$s=m-4$。$h_m=f(H_m),\ v_m=d_j(H_m)$ と書く。$f(E)=4$。記号入力での周波数 $i$ の挿入について、通常のオフセット $-4$ からの増分が $0,2$ である場合の $E$ の一次変分をそれぞれ $R(i),T(i)$ とする。$R(j)$ と $T(i)$ の挿入を異なる位置に順序付きで入れる混合変分を $M(j,i)$ とする。記号は [第4稿の式 (5)](../fourth/fourth.pdf#page=5) と同じ。次を置く。
+
 $$
- \begin{aligned}
- \alpha(s)&=4sT(s+1)-2s f(E),\\
- \beta(j)&=-(4j+10)R(j)+(2j-16)f(E),\\
- \epsilon(s,j)&=4s T(s+j)+4s M(j,s+1)-2s R(j).
- \end{aligned}
+\begin{aligned}
+\alpha(s)&=4sT(s+1)-2s f(E),\\
+\beta(j)&=-(4j+10)R(j)+(2j-16)f(E),\\
+\epsilon(s,j)&=4s T(s+j)+4s M(j,s+1)-2s R(j).
+\end{aligned}
 $$
 
 $\beta(j)$ は $D_EU=[E,U]$ の一次変分。$D_EU$ の定数項は $-14 f(E)=0$。さらに $R(4)=R(6)=2$ より $\beta(4)=\beta(6)=0$。従って $D_EG_s$ は定数項も一次項も消える。一方 $D_{G_s}U=[G_s,U]$ は定数項が $-4s g_s$、一次項が $-4(s+j-1)u_s-4s g_s$。これを $-D_{G_s}E$ に入れ、通常の $[G_s,E]$ の寄与を足すと
+
 $$
- h_m=\alpha(s)g_s,\qquad
- v_m=\alpha(s+j-1)u_s+\epsilon(s,j)g_s . \tag{1}
+h_m=\alpha(s)g_s,\qquad
+v_m=\alpha(s+j-1)u_s+\epsilon(s,j)g_s . \tag{1}
 $$
+
 ここで一次項の周波数は $s+j$、$E$ への挿入で増えるオフセットは2である。[verify_plane.py](verify_plane.py) が区間多項式から下表を求める。
 
 | $s\bmod7$ |0|1|2|3|4|5|6|
@@ -42,14 +49,17 @@ $$
 ## 2　7ステップごとの漸化式
 
 [第5稿第2頁](../fifth/fifth.pdf#page=2) の作用素を2で割った $D_0+M_0$ を使う。$(M_0)_{ni}=2i(2n^2-(n-i)^2)X_{n-i}$。$D_0$ は [随伴量の計算](slopes/README.md) と同じである。$Q=(D_0+M_0)^7-D_0^7$ は多項式行列。単位入力で $\gamma=(D_0^7X_1)(e_1)=4$、$\delta_j=\partial_{X_j}(D_0^7X_j)(e_1)$ は $\delta_4=5,\delta_6=3$。周波数 $s$ の成分の次数は $s$ だから、7ステップの式とその一次変分は
+
 $$
- g_{s+7}=\lambda_s g_s,\qquad
- u_{s+7}=(\lambda_{s+j-1}+\delta_j-j\gamma)u_s+C_{s,j}g_s,
+g_{s+7}=\lambda_s g_s,\qquad
+u_{s+7}=(\lambda_{s+j-1}+\delta_j-j\gamma)u_s+C_{s,j}g_s,
 $$
+
 $$
- \lambda_s=s\gamma+Q_{ss}(e_1),\qquad
- C_{s,j}=\partial_{X_j}Q_{s+j-1,s}(e_1).
+\lambda_s=s\gamma+Q_{ss}(e_1),\qquad
+C_{s,j}=\partial_{X_j}Q_{s+j-1,s}(e_1).
 $$
+
 実際、$D_0^7$ は導分で、変分後の次数は $s-1$、周波数は $s+j-1$。したがって $u_s$ への係数は $(s-1)\gamma+\delta_j+Q_{s+j-1,s+j-1}(e_1)$ である。乗数は添字の法7だけで決まる。$\lambda_{2,3,4,5}$ は順に $5,5,6,5$。$\delta_j-j\gamma$ は $j=4,6$ でそれぞれ $3,0$。
 
 ## 3　行列式

@@ -12,8 +12,8 @@ $R(T)=(T-1)(T-3)(T-4)$ and $S(T)=T R(T)$. Write $E_R,E_S$ for the smooth project
 Use [the grid theorem](grid.md) with $r=3$, $k=4$. Its field proof works over $\mathbb Q$ since all coefficients, square classes and sign changes used there are rational. Thus
 
 $$
- u=\frac{(1+4x)^2}{4x},\qquad z_i^2=u-i,\qquad
- \mathbb Q(x,F_3)=\mathbb Q(u,z_0z_1,z_0z_2,z_0z_3,z_0z_4).
+u=\frac{(1+4x)^2}{4x},\qquad z_i^2=u-i,\qquad
+\mathbb Q(x,F_3)=\mathbb Q(u,z_0z_1,z_0z_2,z_0z_3,z_0z_4).
 $$
 
 Write $z_{0134}=z_0z_1z_3z_4$ and likewise for other index sets. The three maps, each of degree eight, are
@@ -34,7 +34,7 @@ $j(E_R)=21952/9$ and $j(E_S)=1556068/81$. Neither is a CM invariant by algebraic
 Suppose the depth-three curve had a nonconstant rational map over $\mathbb Q$ to $E_R$. The character sums in [Section 4 of the grid proof](grid.md) are defined over $\mathbb Q$. At least one quartic quotient
 
 $$
- W^2=\prod_{i\in I}(u-i),\qquad I\subseteq\{0,1,2,3,4\},\quad |I|=4
+W^2=\prod_{i\in I}(u-i),\qquad I\subseteq\{0,1,2,3,4\},\quad |I|=4
 $$
 
 would admit a nonconstant map to $E_R$. Both curves have rational points. Translating the image of the origin gives a $\mathbb Q$-isogeny.
@@ -49,15 +49,15 @@ Over $\mathbb Q(x)$, [the depth-three calculation](grid.txt) has
 $F_3=x^{-4}\sum_I c_I(u)z_I$ with $I$ even in $\{0,1,2,3\}$. The three relevant coefficients are
 
 $$
- c_{12}=0,\quad c_{13}=112+144u-128u^2,\quad
- c_{23}=-112-96u+128u^2 .
+c_{12}=0,\quad c_{13}=112+144u-128u^2,\quad
+c_{23}=-112-96u+128u^2 .
 $$
 
 To separate the characters over $\mathbb Q(u)$, flip $z_4$ alone. This sends $x$ to $1/(16x)$ while keeping all $c_Iz_I$ fixed. The sum and difference projections of the prefactor $x^{-4}$ are
 
 $$
- A_+=\frac{x^{-4}+(16x)^4}{2}\in\mathbb Q(u),\qquad
- A_-=\frac{x^{-4}-(16x)^4}{2}\in z_{04}\mathbb Q(u).
+A_+=\frac{x^{-4}+(16x)^4}{2}\in\mathbb Q(u),\qquad
+A_-=\frac{x^{-4}-(16x)^4}{2}\in z_{04}\mathbb Q(u).
 $$
 
 Thus $A_+c_I z_I$ retains character $I$ and $A_-c_I z_I$ has character $I\triangle\{0,4\}$. The coefficient below is $[x^2]$, taken in the original branch with $\sqrt{D_i}(0)=1$.

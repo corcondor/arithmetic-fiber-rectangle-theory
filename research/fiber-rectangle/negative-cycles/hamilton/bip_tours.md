@@ -9,11 +9,11 @@
 $K_{m,m}$ の辺を自由に正負に塗り、全頂点を通る単純閉路で負になるものの割合を考えます。全体の本数は $m!(m-1)!/2$ です。始点と向きを区別しません。**全ての $m\ge2$** で負の割合の最大値は
 
 $$
- p_m^*=\frac{\lfloor m^2/4\rfloor}{\binom m2}
- =\begin{cases}
- m/(2(m-1)) & m\text{ が偶数},\\
- (m+1)/(2m) & m\text{ が奇数}.
- \end{cases}
+p_m^*=\frac{\lfloor m^2/4\rfloor}{\binom m2}
+=\begin{cases}
+m/(2(m-1)) & m\text{ が偶数},\\
+(m+1)/(2m) & m\text{ が奇数}.
+\end{cases}
 $$
 
 **等号を与える全配置**は、切替、行・列の置換、転置を許すと、1行のうち $\lfloor m/2\rfloor$ 本だけを負にした星形です。$m=4$ のときだけ4行のアダマール行列が加わります。星形で負になるのは、その頂点で通る2辺の一方だけが負の場合です。この2辺は全ての組から一様に選ばれるので、上の数値が実現できます。
@@ -34,8 +34,8 @@ $m\ge3$ なら正のハミルトン閉路も必ずあります。すべて正な
 完全マッチングを置換 $\pi$ と同一視し、辺符号の積を $f(\pi)=\prod_i s_{i,\pi(i)}$ とします。二つのマッチングの和がハミルトン閉路である条件は、相対置換が $m$-巡回置換であることです。座標和が0の標準表現 $V$ の外積 $\bigwedge^j V$ の指標を $\chi_j$ とすると、
 
 $$
- \mathbb E_\pi[\chi_i(\pi)\chi_j(\pi)]=\delta_{ij},\qquad
- \sum_{j=0}^{m-1}(-1)^j\chi_j(\pi)=m\,\mathbf1_{\pi\text{ is an }m\text{-cycle}}
+\mathbb E_\pi[\chi_i(\pi)\chi_j(\pi)]=\delta_{ij},\qquad
+\sum_{j=0}^{m-1}(-1)^j\chi_j(\pi)=m\,\mathbf{1}_{\pi\text{ is an }m\text{-cycle}}
 $$
 
 です。[3〜4頁](bip_tours.pdf#page=3)で母関数から両式を導きました。閉路の符号積を平均して標準基底を得る次元証明に対し、ここでは置換の外積の指標で直交成分を選びます。

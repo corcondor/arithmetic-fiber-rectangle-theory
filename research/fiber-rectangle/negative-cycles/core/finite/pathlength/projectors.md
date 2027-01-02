@@ -14,14 +14,16 @@ is a refinement of $\pi$. Use $k(\pi)=|\pi|-1$ free blocks. For a
 positive integer $N$, the map $x=u^N$ lifts each nonzero occurrence
 independently to $N$ roots, keeping the marker at 1. The transition
 matrix, with rows indexed by parent patterns, is
+
 $$
-    D_N(\pi,\sigma)=
-    \begin{cases}
-     \displaystyle\frac1N\prod_{B\in\pi} (N)_{\underline{b_B}},
-                                      &\pi\le\sigma,\\
-     0,&\text{otherwise}.
-    \end{cases}
+D_N(\pi,\sigma)=
+\begin{cases}
+\displaystyle\frac1N\prod_{B\in\pi} (N)_{\underline{b_B}},
+&\pi\le\sigma,\\
+0,&\text{otherwise}.
+\end{cases}
 $$
+
 Here $b_B$ counts child blocks in $B$ and
 $(X)_{\underline b}=X(X-1)\cdots(X-b+1)$. The division removes
 the choice of the marker's root. Its own block contributes
@@ -31,10 +33,12 @@ The diagonal entry is $N^{k(\pi)}$.
 Let $U_{\pi,\sigma}=\mathbf 1_{\pi\le\sigma}$ be the incidence
 matrix with diagonal ones, in any linear extension of this order.
 Then
+
 $$
- \boxed{\quad D_X U=U\,\operatorname{diag}(X^{k(\sigma)}).\quad}
- \tag{1}
+\boxed{\quad D_X U=U\,\operatorname{diag}(X^{k(\sigma)}).\quad}
+\tag{1}
 $$
+
 Indeed the $(\pi,\sigma)$ entry on the left counts assignments to
 the blocks of $\sigma$ respecting the parent and marker but **allowing**
 blocks from the same parent to have equal labels. If $\pi\le\sigma$
@@ -60,15 +64,19 @@ $E_N$ by the endpoint correction in (4) of [ordinary.md](ordinary.md)
 with $\log N$ in place of $\log2$, **minus** $N^z$ times the sum
 over lifts of their changes from canonical representatives. For
 $N>2$ use the [algebraic-pole version](integral.md). Then
+
 $$
-             E_N=(N^z D_N-I)F .
+E_N=(N^z D_N-I)F .
 $$
+
 The entries of $E_N$ are lower-length values times ordinary
 integrals. For $z>0$ and $N\ge2$ the solution is
+
 $$
- F=\sum_{j=0}^d \frac{P_j E_N}{N^{z+j}-1}.
- \tag{2}
+F=\sum_{j=0}^d \frac{P_j E_N}{N^{z+j}-1}.
+\tag{2}
 $$
+
 When $z=0$ the pattern with no free block is known (a pure 1 word
 for $w>0$). Remove that row and column before solving. Equation
 (1) still holds on the remaining block because all matrices are
@@ -91,10 +99,12 @@ exact description. With $\ell_j=\nu_p(N^{z+j}-1)$ in the retained
 modes, the elementary divisors are $p^{\ell_j}$ with multiplicities
 $\left\{\begin{smallmatrix}d+1\\j+1\end{smallmatrix}\right\}$.
 In particular the kernel modulo $p^s$ has size
+
 $$
- p^{\sum_j \min(s,\ell_j)
-       \left\{\begin{smallmatrix}d+1\\j+1\end{smallmatrix}\right\}}.
+p^{\sum_j \min(s,\ell_j)
+\left\{\begin{smallmatrix}d+1\\j+1\end{smallmatrix}\right\}}.
 $$
+
 This follows directly from the two integral unimodular changes of
 basis. For $p\mid N$ there is no loss at any precision. With $N=2$
 and odd $p$ only $j$ with $\operatorname{ord}_p(2)\mid z+j$
@@ -115,14 +125,18 @@ order 27 for all $s\ge2$. Taking $N=3$ removes that loss.
 Consider the finite positive set of exponents $J=\{z+j\}$ retained
 in (2), and put $M=\operatorname{lcm}_{a\in J}(2^a-1)$.
 If $M=1$ only the square map is needed. Otherwise, for $a=z+j$,
+
 $$
- \frac{M^a}{2^a-1}\,(2^a-1) - (M^a-1)=1.
+\frac{M^a}{2^a-1}\,(2^a-1) - (M^a-1)=1.
 $$
+
 Consequently
+
 $$
- F=\sum_{j}\left(\frac{M^{z+j}}{2^{z+j}-1}P_j E_2-P_j E_M\right).
- \tag{3}
+F=\sum_{j}\left(\frac{M^{z+j}}{2^{z+j}-1}P_j E_2-P_j E_M\right).
+\tag{3}
 $$
+
 All entries of this operator are integers. It is a finite construction,
 not a recommendation for efficient numerical evaluation. One may also
 work separately in each mode, with its own smaller second power.

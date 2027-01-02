@@ -24,19 +24,23 @@ notice that $e_a\ge20$ requires $a=[S]_{20}$. The map $S$ is
 isometric. A single pass checks every possible such pair and
 finds $\max e_a=40$. There is no exact pole on this sample.
 Use
+
 $$
-           q_a=\nu(\rho_a)\ge\max(5,\lceil 7a/8+1/2\rceil)
+q_a=\nu(\rho_a)\ge\max(5,\lceil 7a/8+1/2\rceil)
 $$
+
 from [the fixed-pole proof](../hamming/syndromes/sharp.md).
 Therefore all poles above 64 together have valuation at least
 $58-40=18$. This bound is for their **sum with denominators**,
 not an assumption of equality.
 
 For $a\le16$ compute at the solution $x_a$ of $S(x_a)=a$:
+
 $$
- \rho_a=a\binom{x_a-1}{2a}
-           \sum_{j\ge0}M_{2a+j}(x_a)\binom{x_a+j-1}j .
+\rho_a=a\binom{x_a-1}{2a}
+\sum_{j\ge0}M_{2a+j}(x_a)\binom{x_a+j-1}j .
 $$
+
 The contraction $x\mapsto a+\Lambda(x)/2$ gains at least two
 bits. The code verifies the fixed point modulo $2^{78}$.
 The [analytic bound](../hamming/syndromes/sharp.md) on
@@ -49,15 +53,17 @@ values strictly below 22 are used for exact comparisons.
 ## 2. Certification on a residue class
 
 Use $D_0=H/2$ in
+
 $$
-              F(m)=c_m/B_m=U_{D_0}(m)+
-                     \sum_{a=1}^{D_0}\rho_a/(S-a).
+F(m)=c_m/B_m=U_{D_0}(m)+
+\sum_{a=1}^{D_0}\rho_a/(S-a).
 $$
+
 Here $U_{D_0}$ is a unit with integral coefficients on a
 modulo-four chart. All bounds on classes below are on their
 intersection with the finite sample. For two arguments agreeing
 modulo $2^d$ the regular terms agree modulo $2^{d-2}$.
-For $a\le64$ with $e_a<d$, the denominator valuation is constant
+For $a\le64$ with $e_a< d$, the denominator valuation is constant
 and the difference of fractions has valuation at least
 $d+q_a-2e_a$. Otherwise use $q_a-\max_m e_a(m)$ for that
 specific index. Take the minimum of these bounds, $d-2$ and
@@ -81,17 +87,21 @@ same displayed histograms and covariance numerators.
 At the representative write $N=2S-1$, $b=\nu(B_m)$. Choose a
 large ordinary integer $N'$ congruent to $N$ modulo $2^{62}$.
 For any integral shift $i$, Vandermonde's identity gives
+
 $$
- \nu\left(\binom{N'-i}r-\binom{N-i}r\right)
-                  \ge62-\lfloor\log_2 r\rfloor\quad(r>0).
+\nu\left(\binom{N'-i}r-\binom{N-i}r\right)
+\ge62-\lfloor\log_2 r\rfloor\quad(r>0).
 $$
+
 Indeed $\binom{N'-N}j=\frac{N'-N}j\binom{N'-N-1}{j-1}$.
 The case $r=0$ is exact. With working precision $P\le42$ this
 replacement preserves every shifted coefficient modulo $2^P$ and
 also $b$ (the carry tail gives $b\le20+17=37$). The quotient
+
 $$
-              2^b\frac{\binom{N'-i}r}{\binom{N'}r}
+2^b\frac{\binom{N'-i}r}{\binom{N'}r}
 $$
+
 is integral at 2 and computed by products of only $|i|$
 consecutive integers. The common multiplier
 $2^b/\binom{N'}r$ is a unit. The sum against the full Laurent

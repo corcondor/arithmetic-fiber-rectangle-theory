@@ -10,10 +10,12 @@ of higher integers by a CM isomorphism class is assumed.
 
 Fix $m\ge3$ and $h=4m+2$. In the notation of [weights.md](weights.md)
 take **all** tests $F_{j,a_j}$, where
+
 $$
-        2\le j\le m,\qquad a_j=2m+1-2j,\qquad
-        B_j=2a_j+3=h-4j+3 .
+2\le j\le m,\qquad a_j=2m+1-2j,\qquad
+B_j=2a_j+3=h-4j+3 .
 $$
+
 Thus the final odd generator at the top is $\sigma_5$ and the bottom
 one is $\sigma_{4m-3}$. Write $L_{j,B_j}$ for the corresponding equal
 integer in the convention of [the seed paper](../tenth/seed.md),
@@ -25,17 +27,21 @@ with just $2m+2$ additional columns. The matching at a single reference
 column and all proper row marginals are the same. Both responses are
 positive at every admissible size. For a single positive rational $b$
 independent of $j$ and of the sign,
+
 $$
-     \mathscr D_j R^\pm
-       =\pm b\, h!\,8m\,(-1)^{j+1}j!\,L_{j,B_j}.                 \tag{1}
+\mathscr D_j R^\pm
+=\pm b\, h!\,8m\,(-1)^{j+1}j!\,L_{j,B_j}.                 \tag{1}
 $$
+
 Here $R^\pm$ includes the sign $(-1)^{h/2}$ of the balanced spins. In
 particular, either response gives the exact identity
+
 $$
-  \boxed{\displaystyle
-     \frac{\mathscr D_m R^\pm}{\mathscr D_2 R^\pm}
-      =\frac{(-1)^{m+1}m! L_m}{8(4^{2m-2}-6m+5)} .}             \tag{2}
+\boxed{\displaystyle
+\frac{\mathscr D_m R^\pm}{\mathscr D_2 R^\pm}
+=\frac{(-1)^{m+1}m! L_m}{8(4^{2m-2}-6m+5)} .}             \tag{2}
 $$
+
 The denominator on the left is **always nonzero**. This is a ratio of
 linear measurements on two lifted asymptotic coefficients. It is not
 the ratio of two physical gaps or a limit of the unprocessed numbers.
@@ -46,9 +52,11 @@ $P_{j+1}=(X_1+\cdots+X_{j+1})^h$ at every depth. The largest admissible
 mask bound is $2m$, and there are two additional reference columns. This
 choice does not need the desired integers as input. In (3) of
 [weights.md](weights.md), $2j+a_j-1=2m$, so
+
 $$
-    2^{2j}(2j+a_j-1)j!/4^{j-1}=8m\,j!.
+2^{2j}(2j+a_j-1)j!/4^{j-1}=8m\,j!.
 $$
+
 This proves (1). At depth two the seed formula
 $L_{2,B}=-4\cdot 2^{B-1}+6B-2$ gives
 $L_{2,4m-3}=-4(4^{2m-2}-6m+5)<0$. Substitute in (1). The same proof
@@ -65,25 +73,29 @@ $Y_i=X_i-X_6$, $1\le i\le5$, and the two reference columns of
 [design14.txt](design14.txt) need **nine binomial squares per sign**
 and an unperturbed term. A line $w\mid a\mid t\mid b'$ means to use
 $f=Y^a+tY^{b'}$ with probability $w/T$. Here
+
 $$
-   T=\frac{27953861706187}{119250},\qquad
-   \delta=2^{-8},\qquad b=\frac{\delta^2}{T}
-                         =\frac{59625}{915992140388335616}.
+T=\frac{27953861706187}{119250},\qquad
+\delta=2^{-8},\qquad b=\frac{\delta^2}{T}
+=\frac{59625}{915992140388335616}.
 $$
+
 Use the uniform law for the remaining probability. Use the increasing
 order of the indices in each monomial to assign mask rows. The matching
 can be $(1,2),(3,4),\ldots,(13,14)$ at column $A$.
 
 The lower test has $j=2$, weight 12, and seed $\sigma_9$.
 The upper test has $j=3$, weight 11, and seed $\sigma_5$. The results are
+
 $$
- \begin{array}{c|rr}
-       &\mathscr D_2/(b\,14!) &\mathscr D_3/(b\,14!)\\\hline
- R^+ & 46656& 248832\\
- R^- &-46656&-248832
- \end{array}
- \qquad \frac{\mathscr D_3 R^\pm}{\mathscr D_2 R^\pm}=\frac{16}{3}.
+\begin{array}{c|rr}
+&\mathscr D_2/(b\,14!) &\mathscr D_3/(b\,14!)\\\hline
+R^+ & 46656& 248832\\
+R^- &-46656&-248832
+\end{array}
+\qquad \frac{\mathscr D_3 R^\pm}{\mathscr D_2 R^\pm}=\frac{16}{3}.
 $$
+
 Consequently (2) recovers $L_3=324\cdot16/3=1728$. The identification
 with $j(i)$ uses the specific quadratic normalization in
 [the CM proof](../tenth/bridge.md). The identity here supplies a separate

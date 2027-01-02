@@ -40,8 +40,8 @@ v0 v1 v2 v3 v5 v6
 各成分について $2q_{v,D}=\sum_{u\in D}H_{vu}$ です。有理数上では2で割って列を得られます。二元体でこの列を追加するときの補正を $\rho$ とすると
 
 $$
- \rho=\dim_{\mathbb F_2}\eta(\mathcal K),\qquad
- d=\min\{|R|: R\in\mathcal K,\ \eta(R)\ne0\}.
+\rho=\dim_{\mathbb F_2}\eta(\mathcal K),\qquad
+d=\min\{|R|: R\in\mathcal K,\ \eta(R)\ne0\}.
 $$
 
 該当がないときは $d=\infty$ とします。前稿の[次元の更新式](path_lifts.pdf#page=3)にある補正が $\rho$ です。各辺の符号を独立に等確率で選ぶと、二元アフィン次元が1増えるたびに、全てのハミルトン閉路が同符号となる確率は半分になります。これは[予想6.1の頻度の部分](orbit_signs.md)に現れる量です。
@@ -55,9 +55,9 @@ $\eta(R)$ のある成分が1なら、そこでの組を重複を含めて並べ
 閉路の一様重ね合わせを $|s\rangle$、変えた後の符号を並べた対角演算子を $D_y$、正負の本数の差を $h$ で割った値を $M_y$ とします。
 
 $$
- K_y(\lambda)=I-|s\rangle\langle s|+\lambda D_y,\qquad
- E_y(\lambda)=\frac{1-\sqrt{1-4\lambda M_y+4\lambda^2}}{2}
- \quad (|\lambda|<1/2).
+K_y(\lambda)=I-|s\rangle\langle s|+\lambda D_y,\qquad
+E_y(\lambda)=\frac{1-\sqrt{1-4\lambda M_y+4\lambda^2}}{2}
+\quad (|\lambda|<1/2).
 $$
 
 固定した $y$ での基底エネルギーを辺と全体符号に関して平均し、それを $A_y$ と書きます。全ての制御を切った場合と、各制御を独立等確率で選んだ場合との差を $\Delta=A_0-\mathbb E_y A_y$ とします。
@@ -67,8 +67,8 @@ $$
 $\rho=0$ なら差は恒等的に0です。$\rho>0$ のとき、$N_d^*$ を $\eta(R)\ne0$ を満たす最小の組の数とすると
 
 $$
- [\lambda^d]\Delta=\operatorname{Cat}_{d-1}\frac{d!}{h^d}N_d^*,
- \qquad \operatorname{Cat}_j=\frac{\binom{2j}{j}}{j+1}.
+[\lambda^d]\Delta=\operatorname{Cat}_{d-1}\frac{d!}{h^d}N_d^*,
+\qquad \operatorname{Cat}_j=\frac{\binom{2j}{j}}{j+1}.
 $$
 
 $d$ より低い係数は全て0です。$d$ 本の符号を掛けて平均すると、各辺が偶数回ずつ現れる組だけが残ります。最小の次数では同じ閉路を二度選ぶ余地がないので、順序の数がちょうど $d!$ になります。平方根を展開したときの最高次の $M_y$ の係数がカタラン数です。
@@ -76,9 +76,9 @@ $d$ より低い係数は全て0です。$d$ 本の符号を掛けて平均す�
 さらに $0<|\lambda|<1/2$ を一つ固定するだけでも $\rho>0$ なら $\Delta>0$ です。$A_y=A_0$ となる制御の割合はちょうど $2^{-\rho}$ です。制御の符号を掛けて平均すれば
 
 $$
- \mathbb E_y (-1)^{y\cdot z} A_y(\lambda)>0
- \quad\Longleftrightarrow\quad z\in\eta(\mathcal K)
- \qquad(z\ne0)
+\mathbb E_y (-1)^{y\cdot z} A_y(\lambda)>0
+\quad\Longleftrightarrow\quad z\in\eta(\mathcal K)
+\qquad(z\ne0)
 $$
 
 となり、**クロネッカーのデルタで、どの成分が奇数回現れたかという情報を取り出せます。** [第4〜6節](turn_relations.pdf#page=4)では、補正の次元、最小の本数、全ての本数別・成分別の個数を復元する式も示しました。平均や係数を正確に知るときの結論で、測定回数や実験の誤差への保証は含みません。
@@ -88,14 +88,14 @@ $$
 印が一つで $\rho>0$ とし、$L_v$ の最短奇閉路の長さを $g$ とします。奇閉路を含む成分ごとに少なくとも $g$ 本のハミルトン閉路が必要です。成分の偶奇の和は0なので、そのような成分が少なくとも $\rho+1$ 個あります。従って
 
 $$
- h\ge g(\rho+1),\qquad \deg_G(v)\ge g(\rho+1),\qquad d\ge2g.
+h\ge g(\rho+1),\qquad \deg_G(v)\ge g(\rho+1),\qquad d\ge2g.
 $$
 
 どの奇数 $g\ge3$ と整数 $r\ge2$ に対しても、3頂点連結の単純グラフで、三つの等号を同時に実現できます。
 
 $$
- h=rg,\quad \deg_G(v)=rg,\quad \rho=r-1,\quad
- d=2g,\quad N_{2g}^*=\binom r2.
+h=rg,\quad \deg_G(v)=rg,\quad \rho=r-1,\quad
+d=2g,\quad N_{2g}^*=\binom r2.
 $$
 
 [第7〜10節](turn_relations.pdf#page=7)で証明しました。$L_v$ は $r$ 個の独立な長さ $g$ の閉路です。各組を通るハミルトン閉路が一意に決まり、各成分の $g$ 本のハミルトン閉路を二元体上で足すと、どの成分でも同じ辺集合になります。従って二つの成分を丸ごと選んだ $2g$ 本が最小の組です。逆に、$h$ の等号にはこの形が必要です。
@@ -143,7 +143,7 @@ $$
 [親フォルダ](../README.md)で `python -B check.py --cpp turns` とすると、次の4本の出力を保存済みの記録と照合します。Python 標準ライブラリと GNU C++ 互換の C++17 コンパイラを使います。
 
 1. [二本の道をつなぐ方法](paths_by_pairs.cpp)・[63個の識別番号](paths_by_pairs.txt)。9頂点を二組に分け、各部分を覆う道の端点をあらかじめ調べます。10番目の頂点が道の端か途中かに分けて、可能な隣接先を一括で処理します。
-2. [根付きグラフの判定](marked_paths.py)・[251例と6本の証明書](marked_paths.txt)。識別番号では頂点 $a<b$ を結ぶ辺の位置は $b(b-1)/2+a$ です。証明書は辺位置の昇順に並べた0、1の列を辞書順にしたときの、0から始まる閉路番号です。
+2. [根付きグラフの判定](marked_paths.py)・[251例と6本の証明書](marked_paths.txt)。識別番号では頂点 $a< b$ を結ぶ辺の位置は $b(b-1)/2+a$ です。証明書は辺位置の昇順に並べた0、1の列を辞書順にしたときの、0から始まる閉路番号です。
 3. [奇数長の成分を持つ構成](odd_turns.py)・[検算結果](odd_turns.txt)。`direct 1` は台から全閉路を再列挙。`direct 0` は構成で得た閉路を個別に確認し、網羅性は構成の証明を用います。全例で3頂点連結、印の次数、整数の不変因子を確認します。
 4. [有理数での摂動係数と逆変換](turn_energy.py)・[検算結果](turn_energy.txt)。平方根の式を二次方程式に戻して次数ごとに解き、閉路の部分集合を直接数えた結果と照合します。最小27例では、道の向きだけが違う閉路の符号が等しい場合も全て列挙します。
 

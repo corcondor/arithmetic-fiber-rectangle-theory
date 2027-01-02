@@ -7,7 +7,7 @@
 $m\ge2$ は整数、$a,b\ge3$ は異なる奇数とし、
 
 $$
- r=m-1,\quad d=a-1,\quad e=b-1,\quad s=d+2,\quad T=e-d,\qquad \ell=\lceil\log_2(2m)\rceil
+r=m-1,\quad d=a-1,\quad e=b-1,\quad s=d+2,\quad T=e-d,\qquad \ell=\lceil\log_2(2m)\rceil
 $$
 
 と置く。[本稿](../NCV_rectangles_and_periods_ja.pdf) の等重みの整数評価を $L_m=L_m^{(a,b)}$ とする。
@@ -15,14 +15,14 @@ $$
 1. $T\ge8m\ell$ または $d\ge32m\ell$ なら
 
 $$
- \boxed{\operatorname{sgn} L_m=
- \begin{cases}
- +1&T<0\ \text{または}\ 0<T\le r,\\
- (-1)^r&T>r .
- \end{cases}}
+\boxed{\operatorname{sgn} L_m=
+\begin{cases}
++1&T<0\ \text{または}\ 0<T\le r,\\
+(-1)^r&T>r .
+\end{cases}}
 $$
 
-2. 従ってどの深さでも相殺の候補は $2\le d<32m\ell,\ 2\le e<d+8m\ell$ の中にある。特に $\max(a,b)-1\ge40m\ell$ は非消滅の十分条件である。
+2. 従ってどの深さでも相殺の候補は $2\le d<32m\ell,\ 2\le e< d+8m\ell$ の中にある。特に $\max(a,b)-1\ge40m\ell$ は非消滅の十分条件である。
 3. **深さ $2\le m\le16$ では全ての異なる奇数対について $L_m\ne0$**（残る有限部分だけ計算機援用）。符号の式は第1項の範囲に限る。例えば $(a,b,m)=(3,7,5)$ で符号は負である。
 
 本稿10頁の量 $Q_H(1)=(-1)^{m+1}2(h-2)m!L_m$ により、これらの範囲では混合モーメントで検出された単一の括弧が等重みでも残る。
@@ -33,34 +33,34 @@ $$
 
 $$
 \begin{aligned}
- g_M&=\sum_{i+l=M}2\binom{M-2}{i-1}i^d(2l-si)\,g_i g_l,\\
- H_{1,M-1}&=M^e g_M,\qquad L_m=H_{m,0},\\
- H_{n+1,p}&=H_{n,p+1}
- +\sum_{j=0}^p 2\binom pj
- \{(si+(T-2)l)M^d-(2i+(T-2)l)l^d\}H_{n,j}g_l .
+g_M&=\sum_{i+l=M}2\binom{M-2}{i-1}i^d(2l-si)\,g_i g_l,\\
+H_{1,M-1}&=M^e g_M,\qquad L_m=H_{m,0},\\
+H_{n+1,p}&=H_{n,p+1}
++\sum_{j=0}^p 2\binom pj
+\{(si+(T-2)l)M^d-(2i+(T-2)l)l^d\}H_{n,j}g_l .
 \end{aligned} \tag{1}
 $$
 
 最後の行は $M=n+p+1,\ i=n+j,\ l=M-i$。$g_M$ の式は対称化すると、符号 $(-1)^{M-1}$ を取り出した後、各項の二項係数の隣が
 
 $$
- s(i^{d+1}+l^{d+1})-2(li^d+il^d)
- \ge(s-2)(i^{d+1}+l^{d+1})
+s(i^{d+1}+l^{d+1})-2(li^d+il^d)
+\ge(s-2)(i^{d+1}+l^{d+1})
 $$
 
 となる。これは $(i-l)(i^d-l^d)\ge0$ による。よって帰納的に $\operatorname{sgn}g_M=(-1)^{M-1}$、各 $i+l=M$ に対し
 
 $$
- |g_M|\ge(s-2)\binom{M-2}{i-1} i^{d+1}|g_i g_l| . \tag{2}
+|g_M|\ge(s-2)\binom{M-2}{i-1} i^{d+1}|g_i g_l| . \tag{2}
 $$
 
 ## 2　末尾の重みが大きいとき
 
-$T\ge8m\ell$ とし、行 $n$ の成分を $H_{n,M-n}/(|g_M|M^e)$ で規格化する。最初の行は $(-1)^{M-1}$。次行への作用は同じ $M$ からの係数1と、$i<M$ からの寄与に分かれる。(2) および $\binom pj=\binom p{l-1}\le\binom{M-2}{l-1}$ から、各非対角係数の大きさは高々
+$T\ge8m\ell$ とし、行 $n$ の成分を $H_{n,M-n}/(|g_M|M^e)$ で規格化する。最初の行は $(-1)^{M-1}$。次行への作用は同じ $M$ からの係数1と、$i< M$ からの寄与に分かれる。(2) および $\binom pj=\binom p{l-1}\le\binom{M-2}{l-1}$ から、各非対角係数の大きさは高々
 
 $$
- \frac{2((s+2)i+2(T+2)l)}{(s-2)i}(i/M)^T
- \le 8m(T+1)2^{-T/m}.
+\frac{2((s+2)i+2(T+2)l)}{(s-2)i}(i/M)^T
+\le 8m(T+1)2^{-T/m}.
 $$
 
 非対角成分の絶対値の行和は $\eta=8m^2(T+1)2^{-T/m}\le 1/(4m)$ 以下。実際 $(T+1)2^{-T/m}$ はこの範囲で減少し、左端で $32m^3(8m\ell+1)<(2m)^8$ である。$r$ 回後の同じ $M=m$ からの寄与との差は最大ノルムで $(1+\eta)^r-1<1$。従って符号は $(-1)^r$。
@@ -70,26 +70,26 @@ $$
 以下 $d\ge32m\ell,\ T<8m\ell$ とする。$\alpha=2/s$ とし、
 
 $$
- \gamma_M=\frac{|g_M|}{(2s)^{M-1}(M-1)!((M-1)!)^d},\qquad
- b_M=\prod_{i=1}^{M-1}(1-\alpha/i)
+\gamma_M=\frac{|g_M|}{(2s)^{M-1}(M-1)!((M-1)!)^d},\qquad
+b_M=\prod_{i=1}^{M-1}(1-\alpha/i)
 $$
 
 と置く。(1) により
 
 $$
- \gamma_M=\sum_{i+l=M}\frac{i-2l/s}{M-1}
- \binom{M-1}{l-1}^{-d}\gamma_i\gamma_l.
+\gamma_M=\sum_{i+l=M}\frac{i-2l/s}{M-1}
+\binom{M-1}{l-1}^{-d}\gamma_i\gamma_l.
 $$
 
-$l=1$ は $(1-\alpha/(M-1))\gamma_{M-1}$。残りの係数の絶対値和は $m2^{-d}\le\alpha/(M-1)$。従って $0<\gamma_M\le1,\ |\gamma_M-b_M|\le m^2 2^{-d}$ が $1\le M\le m$ で成り立つ。
+$l=1$ は $(1-\alpha/(M-1))\gamma_{M-1}$。残りの係数の絶対値和は $m2^{-d}\le\alpha/(M-1)$。従って $0< \gamma_M\le1,\ |\gamma_M-b_M|\le m^2 2^{-d}$ が $1\le M\le m$ で成り立つ。
 
 今度は各 $H_{n,M-n}$ を $(2s)^{M-1}(M-1)!(M!)^d$ で割る。初期値は $(-1)^{M-1}M^T\gamma_M$。非対角の係数は
 
 $$
- (-1)^{l-1}\gamma_l
- \frac{\binom{p}{l-1}}{\binom{M-2}{l-1}}
- \binom{M-1}{l-1}^{-d}
- \frac{si+(T-2)l-(2i+(T-2)l)(l/M)^d}{s(M-1)} .
+(-1)^{l-1}\gamma_l
+\frac{\binom{p}{l-1}}{\binom{M-2}{l-1}}
+\binom{M-1}{l-1}^{-d}
+\frac{si+(T-2)l-(2i+(T-2)l)(l/M)^d}{s(M-1)} .
 $$
 
 近似作用は同じ $M$ の係数1を残し、非対角は $l=1$ の $1+(T-2)/(s(M-1))$ だけを残す。$|T-2|/s<1$ なので最後の分数の絶対値は4以下。$l=1$ の捨てた部分は $2\cdot 2^{-d}$ 以下。従って作用の差は最大行和で $8m2^{-d}$ 以下。近似作用はノルム3以下、元の作用は4以下である。
@@ -97,23 +97,23 @@ $$
 $N=m^{\max(T,0)}$ と置く。初期値の $\gamma_j$ を $b_j$ に替える誤差は $Nm^2 2^{-d}$ 以下。積の差を一段ずつ取ると、規格化した最終値と次の $P$ の差は
 
 $$
- \boxed{|\mathrm{error}|\le16m^2 4^m 2^{-d}N.} \tag{3}
+\boxed{|\mathrm{error}|\le16m^2 4^m 2^{-d}N.} \tag{3}
 $$
 
 実際、初期値の差に $4^r$、作用の差に $Nr4^{r-1}$ を掛けた和で足りる。近似では $j$ から出発し $m-j$ 回隣へ移る段の選び方が $\binom r{j-1}$ 通りなので
 
 $$
- P=\sum_{j=1}^m(-1)^{j-1}\binom r{j-1} j^T G_j,\qquad
- G_j=b_j\prod_{i=j}^{m-1}(1+(T-2)/(si)).\tag{4}
+P=\sum_{j=1}^m(-1)^{j-1}\binom r{j-1} j^T G_j,\qquad
+G_j=b_j\prod_{i=j}^{m-1}(1+(T-2)/(si)).\tag{4}
 $$
 
 ## 4　正の差のときの符号
 
-$0<T<8m\ell$ とする。$\delta=T/s\in(0,1/4)$。$G_{j+1}/G_j=(j-\alpha)/(j-\alpha+\delta)$ より、ベータ積分と二項展開で
+$0< T<8m\ell$ とする。$\delta=T/s\in(0,1/4)$。$G_{j+1}/G_j=(j-\alpha)/(j-\alpha+\delta)$ より、ベータ積分と二項展開で
 
 $$
- G_j=\frac{G_1}{\mathrm B(1-\alpha,\delta)}
- \sum_{k\ge0}\frac{(1-\delta)_k}{k!}\frac{1}{j+k-\alpha}.
+G_j=\frac{G_1}{\mathrm B(1-\alpha,\delta)}
+\sum_{k\ge0}\frac{(1-\delta)_k}{k!}\frac{1}{j+k-\alpha}.
 $$
 
 $(x)_k$ は上昇階乗。被積分関数は $t^{j-1-\alpha}(1-t)^{\delta-1}$、各項は非負。$G_1\ge1$ で、積分を $1/2$ で分ければ $\mathrm B(1-\alpha,\delta)\le4/\delta$。従って $k=1$ の係数だけでも $1/(8s)$ 以上になる。
@@ -121,22 +121,22 @@ $(x)_k$ は上昇階乗。被積分関数は $t^{j-1-\alpha}(1-t)^{\delta-1}$、
 $c=k-\alpha$ とし、$f(x)=x^T/(x+c)$ の $r$ 階前進差分を $x=1$ で取る。$r\ge T$ では多項式除算から、式 (4) の符号を含む和は
 
 $$
- (-1)^r\Delta^r f(1)=\frac{r!(-c)^T}{\prod_{j=1}^m(j+c)}>0 .
+(-1)^r\Delta^r f(1)=\frac{r!(-c)^T}{\prod_{j=1}^m(j+c)}>0 .
 $$
 
-ここで $T$ は偶数で $c\ne0$。$r<T$ なら $f^{(r)}(x)>0$ を $x\ge1$ で示す。$c\ge0$ では $f^{(r)}(x)/r!$ は $x^{T-r}/(x+c)$ に
+ここで $T$ は偶数で $c\ne0$。$r< T$ なら $f^{(r)}(x)>0$ を $x\ge1$ で示す。$c\ge0$ では $f^{(r)}(x)/r!$ は $x^{T-r}/(x+c)$ に
 
 $$
- [z^r]\frac{(1+z)^T}{1+xz/(x+c)}
- =\sum_{i=0}^r (c/(x+c))^i\binom{T-i-1}{r-i}\ge1
+[z^r]\frac{(1+z)^T}{1+xz/(x+c)}
+=\sum_{i=0}^r (c/(x+c))^i\binom{T-i-1}{r-i}\ge1
 $$
 
-を掛けたもの。$c=-\alpha$ では $f(x)=\sum_{i=0}^{T-1}\alpha^i x^{T-i-1}+\alpha^T/(x-\alpha)$。多項式の最高次項だけで $r$ 階導関数は $r!$ 以上、末尾の絶対値は微分後 $r!\alpha^T/(1-\alpha)^{r+1}<r!$。従って和の符号は全ての $k$ で一致する。
+を掛けたもの。$c=-\alpha$ では $f(x)=\sum_{i=0}^{T-1}\alpha^i x^{T-i-1}+\alpha^T/(x-\alpha)$。多項式の最高次項だけで $r$ 階導関数は $r!$ 以上、末尾の絶対値は微分後 $r!\alpha^T/(1-\alpha)^{r+1}< r!$。従って和の符号は全ての $k$ で一致する。
 
-$k=1$ の項で $r\ge T$ なら $c\ge1/2$ より $(-1)^r\Delta^r f(1)\ge 2^{-T}/(m+1)^m$。$r<T$ なら $\Delta^r f(1)$ は $[0,1]^r$ 上で $f^{(r)}(1+\sum t_i)$ を積分したものなので、$[1/2,1]^r$ のみに限っても $2^{-r}(m/2)^{T-r}/(m+1)$ 以上である。いずれも
+$k=1$ の項で $r\ge T$ なら $c\ge1/2$ より $(-1)^r\Delta^r f(1)\ge 2^{-T}/(m+1)^m$。$r< T$ なら $\Delta^r f(1)$ は $[0,1]^r$ 上で $f^{(r)}(1+\sum t_i)$ を積分したものなので、$[1/2,1]^r$ のみに限っても $2^{-r}(m/2)^{T-r}/(m+1)$ 以上である。いずれも
 
 $$
- |P|\ge\frac{N}{8s\,2^{T+m}(2m)^{2m}}.\tag{5}
+|P|\ge\frac{N}{8s\,2^{T+m}(2m)^{2m}}.\tag{5}
 $$
 
 ## 5　負の差のとき
@@ -146,7 +146,7 @@ $q=-T\ge2,\ c=(q+2)/s<1$。$D_j=G_j/(j-c)$ の隣接比は $(j-\alpha)/(j+1-c)$�
 $A_v(t)=\sum_{j=1}^m(-1)^{j-1}\binom r{j-1}j^{-v}t^{j-1}$ とすると、独立な一様 $[0,1]$ 変数 $U_i$ により $A_v(t)=\mathbb E(1-t\prod_{i=1}^v U_i)^r$。$v\ge1$ で
 
 $$
- 1\ge A_v(t)\ge\max(1/m,1-r2^{-v}).
+1\ge A_v(t)\ge\max(1/m,1-r2^{-v}).
 $$
 
 一つ目の下界は積を $U_1$ で置き換え、二つ目はベルヌーイの不等式を用いる。式 (4) は $\int(A_{q-1}-cA_q)\,d\mu$ である。$c\le1/(2m)$ なら被積分関数は $1/(2m)$ 以上。そうでなければ $q>s/(2m)-2$ なので $r2^{1-q}<1/s$。実際 $8ms\,2^{-s/(2m)}<1$ は $s=32m\ell$ で成立し以後減少する。このとき $1-c=e/s\ge2/s$ だから被積分関数は $1/s$ 以上。よって $P\ge1/(ms)$。
@@ -155,7 +155,7 @@ $$
 
 ## 6　残った重みの有限検査
 
-$M=16$ なら $\ell=5$。全ての $2\le m\le16$ について $2\le d<2560,\ 2\le e<d+640$ の異なる偶数対だけを検査すればよい。個数は $\sum_{j=1}^{1279}(j+318)=1\,225\,282$。各々の整数 (1) の剰余を計算し、零剰余が一つもないことを確認した。
+$M=16$ なら $\ell=5$。全ての $2\le m\le16$ について $2\le d<2560,\ 2\le e< d+640$ の異なる偶数対だけを検査すればよい。個数は $\sum_{j=1}^{1279}(j+318)=1\,225\,282$。各々の整数 (1) の剰余を計算し、零剰余が一つもないことを確認した。
 
 - [box.cpp](box.cpp) は (1) を法 $1\,000\,000\,007$ で直接評価する。[全出力](box.txt)
 - [flow.cpp](flow.cpp) は別実装で $X,F_n$ の通常冪級数の係数を使い、各逆元を確認してから使う。先と同じ法および法 $998\,244\,353$ の両方で独立に零を検査した。[全出力](flow.txt)

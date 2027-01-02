@@ -38,7 +38,7 @@ $g=0$ で1から始まる固有値を $E_v$ とします。$g$ の次数は移�
 
 $$
 F=\tfrac12[g^n x_1\cdots x_n]E_v
-  =\sum_T\cos(2\pi f(T)),\qquad |F|\le h .
+=\sum_T\cos(2\pi f(T)),\qquad |F|\le h .
 $$
 
 始点に途中で戻る補正項では $x_v$ が重複するので消えます。三角形が3次で効いたのと同じ理由で、ここでは $n$ 次です。$F$ は固有値から切り出した係数です。[導出の詳細](cube_flux.pdf#page=2)と[三角形の計算](../h_supplement/phase_projection.md)もあります。

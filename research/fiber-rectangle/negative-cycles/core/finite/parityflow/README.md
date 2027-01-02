@@ -30,7 +30,7 @@ $m=1,2,4$ では $j_*=4m+2$。$m=3,8$ は表示した上下界だけで一致す
 二進の閉単位円板上で $Y_i=(1-\sqrt{1-4iR(1-R)})/2$、$Q_{ij}=((Y_j-Y_i)/R)^2$ とする。根号は $R=0$ で1。$H(i,j)=Q_{ij}^2$ とし、三点以上では巡回順に
 
 $$
- H(I)=\sum_{i\in I}(Q_{i^-i}-Q_{ii^+})H(I\setminus i),\qquad f_m=H(0,1,\ldots,m).
+H(I)=\sum_{i\in I}(Q_{i^-i}-Q_{ii^+})H(I\setminus i),\qquad f_m=H(0,1,\ldots,m).
 $$
 
 $t=m-1$、$d_m=\operatorname{ord}_{R=0} f_m$ とすると $[R^t]f_m=L_m$、$j_*=3m+3+d_m$。他方、$R=1$ では[交互の枝](../rankflow/alternating.md)になり、$(1-R)^t$ の係数の付値がちょうど $e=3t-\nu_2(m)$ となる。ここで $m\ge2$。
@@ -38,9 +38,9 @@ $t=m-1$、$d_m=\operatorname{ord}_{R=0} f_m$ とすると $[R^t]f_m=L_m$、$j_*=
 移動量を偶数と奇数に分けると、偶数どうしの交換子を4で割ることができる。有限差分がもつ因子 $2^l$ を変数に吸収して、生成式とトレースの勾配を同時に規格化すると、全ての $n$ で
 
 $$
- \nu_2([R^n]f_m)\ \ge\
- \left\lceil\frac n2\right\rceil+q_m,\qquad
- q_m=t+\left\lfloor\frac t2\right\rfloor+\mathbf1_{m\ \mathrm{odd}} .
+\nu_2([R^n]f_m)\ \ge\
+\left\lceil\frac n2\right\rceil+q_m,\qquad
+q_m=t+\left\lfloor\frac t2\right\rfloor+\mathbf{1}_{m\ \mathrm{odd}} .
 $$
 
 この評価は $L_m$ が未知でも成立する。法 $2^{e+1}$ で次数が高々 $2(e-q_m)$ になり、$R^{d_m}(1-R)^t$ で割り切れ、零多項式ではない。これにより $d_m$ を上から抑えられる。
@@ -52,8 +52,8 @@ $$
 $$
 \mathcal R_{4r}=
 \begin{cases}
- \eta^2(\eta+y)/(1+\eta)^3 & r=1,\\
- (1+y)(\eta+y)\eta^{8r-7}/(1+\eta)^{2r+1} & r\ge2,
+\eta^2(\eta+y)/(1+\eta)^3 & r=1,\\
+(1+y)(\eta+y)\eta^{8r-7}/(1+\eta)^{2r+1} & r\ge2,
 \end{cases}
 \qquad
 \mathcal R_{4r+2}=0 .

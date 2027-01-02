@@ -37,10 +37,12 @@ the same linear behavior as $m$ at this scale.
 Use Gauss bounds for the Laurent coefficients $t_l$ of (3) in
 the one-end proof. On any parameter ball of step $2^e$ in $m$,
 $e\ge5$, we have
+
 $$
-        \nu_{\rm G}(t_l)\ge l/2,\qquad
-        \nu_{\rm G}(t_{-l})\ge l/8\quad(l>0).                 \tag{1}
+\nu_{\rm G}(t_l)\ge l/2,\qquad
+\nu_{\rm G}(t_{-l})\ge l/8\quad(l>0).                 \tag{1}
 $$
+
 Here is a justification including the smallest values of $a$.
 The estimates (5) in that proof use only integral coefficients
 and $\nu(f)\ge2$ and remain valid in Gauss norm. Each positive
@@ -83,9 +85,11 @@ $-5$. For $a<5$ the cost is already bounded. The upper denominator
 $b-i$ on a class modulo four in $w$ costs at most
 $\log_2(i+2)+3$, by comparing $i-2\delta$ with $b-2\delta$
 of valuation $a+1$. We obtain
+
 $$
-                v_2\ge-8.                                    \tag{2}
+v_2\ge-8.                                    \tag{2}
 $$
+
 In (2) the subscript on $v$ is the ball depth. For instance the
 lower bound $3i/32-\log_2 i-4$ exceeds $-8$ for all $i\ge1$.
 These estimates also give the uniform lower-end convergence used
@@ -94,9 +98,11 @@ in the law proof.
 ## 2. An initial upper bound on all eight smaller balls
 
 We claim for every $I\ge31Q$ and every center that
+
 $$
-                          v_3\le0.                            \tag{3}
+v_3\le0.                            \tag{3}
 $$
+
 For the ball $w\equiv0\bmod8$ take a positive odd $k<32$ with
 $w\equiv8\bmod16$. Then $\nu(F(k)-1)=4$ and no secondary
 candidate of the even or odd table is possible: its odd index
@@ -126,10 +132,12 @@ $b=i\ge m$. At such a coincidence $p_i$ has a simple zero as
 a polynomial in $m$, with derivative of valuation
 $-\nu\binom{i-1}{m-1}$ from its product formula. Also $b'$
 has valuation one. Hence the removable value has valuation at least
+
 $$
-              \lceil11i/16\rceil-1-\lfloor\log_2(i-1)\rfloor
-              \ge1\qquad (i\ge2\text{ even}).
+\lceil11i/16\rceil-1-\lfloor\log_2(i-1)\rfloor
+\ge1\qquad (i\ge2\text{ even}).
 $$
+
 The binomial bound follows by counting carries or factorial
 valuations. The parity is unchanged. A unit value implies (3)
 if there are no poles elsewhere on the ball. In general an
@@ -140,7 +148,7 @@ For each pole center $n$ in the ball, subtract $c_n/(w-n)$.
 At depth 3 its Gauss valuation is at least one, by (5) in the
 law proof and $T>4$ for the first pole when the ball contains
 that center and we are using unit evaluation. Its value at the
-chosen input is also even: for $i_n<m$ this follows from strict
+chosen input is also even: for $i_n< m$ this follows from strict
 inequality below threshold and the absence of secondary candidates
 in the proofs of the two tables, since the removed analytic part
 is even by §3 of the law proof. For $i_n\ge m$ use $A_n(w)=0$
@@ -156,25 +164,31 @@ For an analytic power series about $\omega$, the Gauss valuation
 is the minimum of the affine functions $\nu(a_j)+jt$. It is
 concave in $t$. Each pole factor $w-n$ in the denominator
 subtracts $\min(t,\nu(\omega-n))$, so
+
 $$
-          v_{t+1}-2v_t+v_{t-1}
-          \le \#\{n:\ i_n\le I,\ \nu(\omega-n)=t\}.
-                                                               \tag{4}
+v_{t+1}-2v_t+v_{t-1}
+\le \#\{n:\ i_n\le I,\ \nu(\omega-n)=t\}.
+\tag{4}
 $$
+
 One can include canceled poles on this right side. The following
 cutoff is essential for uniformity in $I$.
 
 Define $W(t)=8(t-3)+(t-3)(t-2)/2$ for integer $t\ge3$.
 We claim $v_t\le W(t)$, and the right side in (4) can be
 restricted, for $t\ge4$, to
+
 $$
-               3n\le W(t+1)+t+3.                             \tag{5}
+3n\le W(t+1)+t+3.                             \tag{5}
 $$
+
 In fact the $i_n$ summand has Gauss valuation at depth $r\ge2$
 at least
+
 $$
-          \lceil15i_n/32\rceil-a-2-r\ \ge\ 3n-2-r .
+\lceil15i_n/32\rceil-a-2-r\ \ge\ 3n-2-r .
 $$
+
 The first inequality uses (1) and the exact denominator $4Q(w-n)$.
 The second follows at the smallest $Q=2,\delta=-1$ and increases
 with $Q$ and $n$. For the induction remove the entire summands
@@ -208,8 +222,9 @@ steps take $t$ at least to $2^t$, since $2^{t/2}/2\ge t$.
 Up to depth $r$ this allows at most $7+2\log^* r$ increases
 including the small depths. Summing the increment bound gives,
 uniformly in $\omega,I,Q,\delta$,
+
 $$
-                    v_r\le r(16+2\log^* r)\quad(r\ge3).      \tag{6}
+v_r\le r(16+2\log^* r)\quad(r\ge3).      \tag{6}
 $$
 
 ## 4. Counting the small values
@@ -217,9 +232,11 @@ $$
 Fix a large positive integer $h$ and take $I=256(Q+h)$.
 Denote by $J$ the number of $n\ge0$ with $i_n\le I$.
 Then $J\le65+32h$. On a ball of depth 2 the analytic function
+
 $$
-                  P_I(w)=H_I(w)\prod_{n<J}(w-n)
+P_I(w)=H_I(w)\prod_{n<J}(w-n)
 $$
+
 has at most $8+J$ as the **largest** index attaining its Gauss
 minimum on each of the depth-3 subballs. Indeed that index is
 at most the increase of its Gauss valuation from depth 2 to 3,
@@ -239,11 +256,11 @@ proves that at **any** depth $r\ge3$ at most $8(8+J)$ balls
 can have positive index for $P_I$.
 
 At a point away from the finitely many denominators,
-if $\nu(H_I(w))\ge h$ and $r(16+2\log^* r)<h$, its depth-$r$
+if $\nu(H_I(w))\ge h$ and $r(16+2\log^* r)< h$, its depth-$r$
 ball has positive index. Otherwise the numerator has constant
 valuation on that ball, and the denominator valuation at the point
 is at least its Gauss valuation. This would give
-$\nu(H_I(w))\le v_r<h$ by (6).
+$\nu(H_I(w))\le v_r< h$ by (6).
 The Haar measure of the test for $H_I$ is consequently at most
 $8(8+J)2^{-r}$.
 
@@ -254,10 +271,12 @@ proof. The total measure of these balls is at most
 $\sum_{i>I}2^{a+2+h-\lceil11i/16\rceil}<2^{-h}$.
 Choosing $r=\lfloor h/(17+2\log^* h)\rfloor$ for $h$ large
 proves the claimed bound
+
 $$
- \Pr(\nu(H_\infty)\ge h)
- \le 8(73+32h)2^{-\lfloor h/(17+2\log^*h)\rfloor}+2^{-h}.
+\Pr(\nu(H_\infty)\ge h)
+\le 8(73+32h)2^{-\lfloor h/(17+2\log^*h)\rfloor}+2^{-h}.
 $$
+
 In particular $H_\infty$ does not vanish on a set of positive
 Haar measure. The finite truncations were used only on the stated
 balls. No global continuation through a dense set of poles has

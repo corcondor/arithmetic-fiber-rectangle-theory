@@ -32,10 +32,12 @@ A word $\partial^{i_1}U\cdots\partial^{i_r}U$ has gap polynomial
 $\prod g_j^{i_j}$ with $\sum i_j=w-r$. Let $P_F$ be the cumulative
 polynomial, i.e. substitute $g_j=x_j-x_{j-1}$ with $x_0=0$.
 Take
+
 $$
- f(z)=z+\sum_{i=2}^r a_i z^i,\qquad
-            X_j=f(jh)/h .
+f(z)=z+\sum_{i=2}^r a_i z^i,\qquad
+X_j=f(jh)/h .
 $$
+
 These grids are local analytic changes of variable at zero even if
 the coefficients are large. Each $P_F(X_1,\ldots,X_r)$ is
 polynomial in $h$ of degree at most $(r-1)(w-r)$. So knowing its
@@ -55,27 +57,33 @@ gap 1 determines the scalar.
 ## 2. Arbitrary modes and the product
 
 Use normal ordering on formal symbols $a(t,\xi)$ via
+
 $$
-   a\star b=\sum_{j\ge0}\frac{\lambda^j}{j!}
-               (\partial_\xi^j a)(\partial_t^j b).
+a\star b=\sum_{j\ge0}\frac{\lambda^j}{j!}
+(\partial_\xi^j a)(\partial_t^j b).
 $$
+
 Leibniz proves associativity, or check it on formal exponentials and
 compare Taylor coefficients. For $T=t/\lambda$, $[a,T]_\star=\partial_\xi a$
 has no negative powers. For each label put $u_i=\exp(n_i\xi+c_i t)$.
 In particular
+
 $$
- u_i\star u_j=\exp(\lambda n_i c_j)\,u_i u_j,\qquad
-       \partial^b u_i=n_i^b u_i .
+u_i\star u_j=\exp(\lambda n_i c_j)\,u_i u_j,\qquad
+\partial^b u_i=n_i^b u_i .
 $$
+
 Let $F(g_1,\ldots,g_r)$ denote the **gap** polynomial, keeping the
 original order. With $U=\sum z_i u_i$, take the coefficient of
 $z_1\cdots z_r$ in the word evaluation and divide by $\prod u_i$.
 The result is precisely
+
 $$
- \Psi_F=\sum_{\pi\in S_r}
- F(n_{\pi_1},\ldots,n_{\pi_r})
- \exp\!\left(\lambda\sum_{a<b} n_{\pi_a}c_{\pi_b}\right).       \tag{1}
+\Psi_F=\sum_{\pi\in S_r}
+F(n_{\pi_1},\ldots,n_{\pi_r})
+\exp\!\left(\lambda\sum_{a<b} n_{\pi_a}c_{\pi_b}\right).       \tag{1}
 $$
+
 This is one calculation with commuting marks $z_i$. Forgetting the
 exponential factor before taking its coefficients would sum the
 permutations indiscriminately.
@@ -93,9 +101,11 @@ $\lambda$ with no negative powers.
 
 The original analytic grids are included. Set $u=f(t)$ with
 $f(0)=0$ and $f'(0)\ne0$, use $T=u/\lambda$, and take
+
 $$
- U=\exp\bigl(\xi (f(f^{-1}(u)+\lambda)-u)/\lambda\bigr)
+U=\exp\bigl(\xi (f(f^{-1}(u)+\lambda)-u)/\lambda\bigr)
 $$
+
 in the $u$ version of the normal product. Left multiplication by
 $U$ multiplies by that ordinary exponential and replaces $u$ in the
 right operand by $f(f^{-1}(u)+\lambda)$, by Taylor's formula.
@@ -110,10 +120,12 @@ commutator of gap letters costs one $\lambda$. Extracting that
 first possible order is equivalent to using the Poisson bracket
 $a_\xi b_t-a_t b_\xi$ at every ordinary commutator of gap letters.
 In particular
+
 $$
- [\lambda^{r-1}]\Psi_F\equiv0
- \quad\Longleftrightarrow\quad \mathcal S_F\equiv0               \tag{2}
+[\lambda^{r-1}]\Psi_F\equiv0
+\quad\Longleftrightarrow\quad \mathcal S_F\equiv0               \tag{2}
 $$
+
 with exactly the input space of [the probe theorem](probes.md).
 
 Here is a verification of both directions. For the Poisson calculation
@@ -135,10 +147,12 @@ in the flat coordinates. This proves (2).
 Let $\mathcal K_j$ in depth $r$ mean vanishing in (1) through all
 powers **strictly less** than $r-1+2j$. Thus $\mathcal K_0$ is the
 whole Lie space. We have
+
 $$
-              \{\mathcal K_i,\mathcal K_j\}\subseteq\mathcal K_{i+j}.
-                                                               \tag{3}
+\{\mathcal K_i,\mathcal K_j\}\subseteq\mathcal K_{i+j}.
+\tag{3}
 $$
+
 Indeed a value starting at $s-1+2i$ inserted by $D_G U=[G,U]$
 starts at $s+2i$. A differential of the depth-$r$ evaluation in
 this direction costs at least $r-1+2j+s+2i$, using the universal
@@ -148,7 +162,7 @@ the same bound. This proves (3).
 To see why the step is two, divide (1) by
 $\exp((\lambda/2)\sum_{a\ne b}n_a c_b)$. The exponential in each
 term then has exponent
-$(\lambda/2)\sum_{a<b}(n_{\pi_a}c_{\pi_b}-n_{\pi_b}c_{\pi_a})$.
+$(\lambda/2)\sum_{a< b}(n_{\pi_a}c_{\pi_b}-n_{\pi_b}c_{\pi_a})$.
 Reversal negates it and multiplies the word coefficient by
 $(-1)^{r-1}$, by the ordinary Lie antipode. Only powers congruent to
 $r-1$ modulo two remain. This centering is invertible at every
@@ -160,7 +174,7 @@ with an extra physical order in $1/N$ without a separate argument.
 ## 4. An explicit finite selector
 
 Fix positive integer $n_i$. For an ordering $\pi$ let
-$u^\pi_i=\sum_{a<\pi^{-1}(i)} n_{\pi_a}$ be the frequency preceding
+$u^\pi_i=\sum_{a< \pi^{-1}(i)} n_{\pi_a}$ be the frequency preceding
 label $i$. As a polynomial in the variables $c_i$, the coefficient
 of $\lambda^\ell$ in (1) supplies every monomial moment of degree
 $\ell$ of the vectors $u^\pi$, with signed masses
@@ -169,10 +183,12 @@ degree $\ell$, multiply the coefficient of $c^\alpha$ by
 $\prod_i\alpha_i!$ to get that moment.
 
 For a desired ordering $\sigma$ put
+
 $$
- B_\sigma(u)=\prod_{a=1}^{r-1}\ \prod_{b>a}
-       \left(u_{\sigma_b}-\sum_{l<a} n_{\sigma_l}\right).
+B_\sigma(u)=\prod_{a=1}^{r-1}\ \prod_{b>a}
+\left(u_{\sigma_b}-\sum_{l<a} n_{\sigma_l}\right).
 $$
+
 At another ordering $\pi$ take the first mismatch $a$. The next
 label of $\pi$ is a later $\sigma_b$, and its preceding sum is
 exactly the number subtracted in that factor. Therefore

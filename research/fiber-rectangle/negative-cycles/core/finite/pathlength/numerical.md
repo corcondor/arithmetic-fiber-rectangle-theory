@@ -40,16 +40,20 @@ individual shuffle words.
 Subdivide by exact dyadic bisection. On a subsegment $t=c+hs$ put
 $q_p=h/(c-p)$, so $|q_p|\le1/8$, tested in rational arithmetic.
 The equations have the form
+
 $$
- \frac{df_u}{ds}=\sum_{p,v} n_{u,p,v}\frac{q_p f_v(s)}{1+q_p s},
- \qquad |v|=|u|-1,\qquad \sum_{p,v}|n_{u,p,v}|\le 2|u|.
+\frac{df_u}{ds}=\sum_{p,v} n_{u,p,v}\frac{q_p f_v(s)}{1+q_p s},
+\qquad |v|=|u|-1,\qquad \sum_{p,v}|n_{u,p,v}|\le 2|u|.
 $$
+
 The code checks the weight condition and row bound. With subscripts
 on the right denoting Taylor coefficients, put $d_{p,v,-1}=0$ and use
+
 $$
- d_{p,v,n}=q_p(f_{v,n}-d_{p,v,n-1}),\qquad
- f_{u,n+1}=\frac{\sum n_{u,p,v}d_{p,v,n}}{n+1}.
+d_{p,v,n}=q_p(f_{v,n}-d_{p,v,n-1}),\qquad
+f_{u,n+1}=\frac{\sum n_{u,p,v}d_{p,v,n}}{n+1}.
 $$
+
 The same auxiliary series is reused for all occurrences of $(p,v)$.
 
 On the complex disk $|s|\le4$ the kernels have modulus at most $1/4$.
@@ -71,10 +75,12 @@ it checks the radius and a unique integer part after multiplication
 by the indicated power of ten and taking the absolute value. Printed
 digits are **truncated**, not rounded. The following digits therefore
 have a different convention from a nearest-decimal display.
+
 $$
- \zeta(5,3)=0.0377076729848475440113047822\ldots,\qquad
- C^{(3,5)}_{2,\infty}=0.083476731990114945660592\ldots.
+\zeta(5,3)=0.0377076729848475440113047822\ldots,\qquad
+C^{(3,5)}_{2,\infty}=0.083476731990114945660592\ldots.
 $$
+
 Single zetas, the relation $\zeta(2,1)=\zeta(3)$, the harmonic product
 of $\zeta(3)$ and $\zeta(5)$ and the [previous square
 calculation](../weightflow/onepath.txt) provide checks. Only the

@@ -15,30 +15,34 @@ Let $s_2$ count 1 bits, with $s_2(0)=0$.
 
 **Theorem 1.** Some convergent ordinary MZV word of weight $w$
 and depth $d$ has bit 1 if and only if
+
 $$
- \boxed{\begin{gathered}
-       l\le k,\qquad q_i\le B_i\quad(1\le i\le l),\\[2pt]
-       s_2(d-1)\ \le\
-       \begin{cases}
-          s_2(N-1)& w\text{ even},\\
-          s_2(N)-1& w\text{ odd}.
-       \end{cases}
-       \end{gathered}}                                        \tag{1}
+\boxed{\begin{gathered}
+l\le k,\qquad q_i\le B_i\quad(1\le i\le l),\\[2pt]
+s_2(d-1)\ \le\
+\begin{cases}
+s_2(N-1)& w\text{ even},\\
+s_2(N)-1& w\text{ odd}.
+\end{cases}
+\end{gathered}}                                        \tag{1}
 $$
+
 For $w$ a power of two, the bit is the **same for all** admissible
 words with that depth. It is 1 precisely for powers $d\le w/2$
 of two. For $d=1$ the bit is always 1. In all remaining supported
 cases there are adjacent words with different bits.
 
 Here are the full sets at four weights.
+
 $$
- \begin{array}{c|l}
-  14 & 1,2,3,4,5,6,7\\
-  16 & 1,2,4,8\\
-  17 & 1\\
-  18 & 1,2,3,5,9
- \end{array}
+\begin{array}{c|l}
+14 & 1,2,3,4,5,6,7\\
+16 & 1,2,4,8\\
+17 & 1\\
+18 & 1,2,3,5,9
+\end{array}
 $$
+
 A passing test at $(w,d)$ implies that the depth-$d$ lattice
 strictly enlarges the depth-$(d-1)$ lattice at 2. In fact the
 class modulo lower-depth inputs and twice the current lattice
@@ -51,10 +55,12 @@ equality of those lattices.
 Let $D(w)$ be the supported depths and use $D(1)=\varnothing$.
 A sum $w=u+v$ below means $u,v\ge2$ with no binary carry.
 The [interchange identity](walks.md) implies
+
 $$
- D(w)=\{d:T(w,d)\text{ odd}\}
-             \ \cup\ \bigcup_{w=u+v}\left(D(u)+D(v)\right),    \tag{2}
+D(w)=\{d:T(w,d)\text{ odd}\}
+\ \cup\ \bigcup_{w=u+v}\left(D(u)+D(v)\right),    \tag{2}
 $$
+
 where $T(w,d)$ counts partitions without singleton blocks.
 Indeed the height-one word has that bit. Admissible words with
 the same letter counts are connected by interchanging unlike
@@ -71,16 +77,18 @@ masks 0 and $w$, hence exactly the powers $d\le w/2$ give bit 1.
 $w$ not a power of two, the first set on the right of (2) can be
 replaced by $\{1\}$. Suppose $T(w,d)$ is odd, $d\ge2$. Then
 $d\le N$, $d$ is odd if $w$ is odd, and
+
 $$
-                 (N-d)\mathbin{\&}\lfloor(d-1)/2\rfloor=0     \tag{3}
+(N-d)\mathbin{\&}\lfloor(d-1)/2\rfloor=0     \tag{3}
 $$
+
 by the [partition formula](unbalanced.md). Set $P=B_1$ and
 write $N=P+u$, $d=q+t$ with $q$ the largest power **strictly**
 below $d$. Thus $1\le t\le q\le P$. For $q=1$, $d=2$,
 $w$ is even and $u\ge1$, so both desired summands have depth 1.
 
 If $q\ge2$, the second integer in (3) is
-$q/2+\lfloor(t-1)/2\rfloor$. Suppose $u<t$.
+$q/2+\lfloor(t-1)/2\rfloor$. Suppose $u< t$.
 The bottom $\log_2 q$ bits of $N-d$ represent $q+u-t$.
 By disjointness, their sum with $q/2+\lfloor(t-1)/2\rfloor$
 is at most $q-1$. That forces
@@ -105,7 +113,7 @@ These rules are necessary and sufficient by (2).
 
 Equivalently one can choose a nonincreasing list of powers
 $p_1,\ldots,p_s$, with repetitions allowed, summing to $d$,
-with $s\le k$ and $p_i\le B_i$. If $s<k$ or $w$ is odd, the last
+with $s\le k$ and $p_i\le B_i$. If $s< k$ or $w$ is odd, the last
 power must be 1. Necessity follows by sorting the chosen capacities.
 Conversely use $2B_i$ for the $i$th entry, placing any unused
 bits at the last 1.
@@ -152,13 +160,15 @@ domain here is the integer span of convergent motivic MZVs of
 weight $w$ and depth at most $r$.
 
 **Theorem 2.** For every $r\ge2$ we have the exact joint image
+
 $$
- \boxed{\quad\operatorname{im}(v,h)=
-   \begin{cases}
-       \mathbb Z^r\times\mathbb F_2 &\text{if (1) holds},\\
-       \mathbb Z^r\times\{0\}&\text{otherwise}.
-   \end{cases}\quad}                                          \tag{4}
+\boxed{\quad\operatorname{im}(v,h)=
+\begin{cases}
+\mathbb Z^r\times\mathbb F_2 &\text{if (1) holds},\\
+\mathbb Z^r\times\{0\}&\text{otherwise}.
+\end{cases}\quad}                                          \tag{4}
 $$
+
 Thus whenever the bit is supported, every prescribed top
 vector, including **zero**, can be observed with either bit.
 Neither equality nor nonequality of this bit at two inputs
@@ -173,21 +183,25 @@ $Z_j=\zeta(\{3\}^j,5,\{3\}^{n-j})$ in motivic notation.
 The columns of $v$ on $Z_0,\ldots,Z_n$ are $-5$ times the first
 $n$ standard vectors followed by $(6,\ldots,6,1)^t$. If an
 integral observation $W$ has vector $V$ then
+
 $$
-          5W+\sum_{j<n}(V_j-6V_n) Z_j-5V_n Z_n                \tag{5}
+5W+\sum_{j<n}(V_j-6V_n) Z_j-5V_n Z_n                \tag{5}
 $$
+
 has **exactly** zero top vector. At $r\ge4$ all $h(Z_j)$ are
 zero by the [terminal-weight formulas](terminal.md). Therefore
 whenever (1) holds, take $W$ with $h(W)=1$. Formula (5) proves
 the required independence, without dividing by an even number.
 In the two small cases use
+
 $$
- \begin{array}{c|c|c|c|c}
- r&W&V&h(W)&(h(Z_j))_j\\ \hline
- 2&\zeta(7,1)&(-1,-1)&1&(1,1)\\
- 3&\zeta(9,1,1)&(1,1,1)&1&(0,1,1)
- \end{array}
+\begin{array}{c|c|c|c|c}
+r&W&V&h(W)&(h(Z_j))_j\\ \hline
+2&\zeta(7,1)&(-1,-1)&1&(1,1)\\
+3&\zeta(9,1,1)&(1,1,1)&1&(0,1,1)
+\end{array}
 $$
+
 by the ordinary two-boundary cut rule and the height-one formula.
 The output of (5) has bit 1 in both cases. When (1) fails every
 summand at depth $r$ has bit zero, and smaller depths vanish
@@ -195,9 +209,11 @@ automatically. This proves (4). $\square$
 
 For example, at $r=4$ take $W=\zeta(7,2,4,1)$. A witness in
 $\ker v$ with bit 1 is
+
 $$
-      5W+52Z_0+32Z_1+42Z_2+50Z_3 .
+5W+52Z_0+32Z_1+42Z_2+50Z_3 .
 $$
+
 At $r=5$ there is no such witness, even though the cut vector
 itself still has full integral image. The
 [counting theorem](frequency.md) determines how often the two

@@ -20,9 +20,11 @@ two series containing an extra $u$. Hence the static cutoff
 $\lceil4P/3\rceil+2$ is sufficient by [the inverse proof](inverse.md)
 and §2 of [the one-end proof](left.md). Composition uses the residue
 identity
+
 $$
- [\zeta^i]r(u(\zeta))=[u^i]r(u)\zeta'(u)a(u)^{-i-1}.
+[\zeta^i]r(u(\zeta))=[u^i]r(u)\zeta'(u)a(u)^{-i-1}.
 $$
+
 Here $x=u(1-u a(u))$, $\zeta=u a(u)$. The iteration for $G$
 gains at least one digit per replacement. The script stops on
 actual equality.
@@ -33,9 +35,11 @@ indices $l$. For $|l|\le 4P$, $\nu(l)\le P-p$, so the guard
 is sufficient even for a coefficient zero modulo $2^P$.
 For larger $|l|$ the lower bound on $H_l$ from (5) of the
 one-end proof gives
+
 $$
- \nu(fH_l/l)\ \ge\ 1+|l|/2-\log_2|l|\ \ge\ p .
+\nu(fH_l/l)\ \ge\ 1+|l|/2-\log_2|l|\ \ge\ p .
 $$
+
 Thus no hidden high exponent can reappear after integration.
 The constant is fixed by $J(1)=0$.
 
@@ -45,7 +49,7 @@ four before exponentiation loses at most two digits and these
 are restored by the same bound. In the exceptional case remove
 the Artin--Hasse factor of §3 of the one-end proof. The recurrence
 for its integral coefficients through $j=p-1$ loses at most
-$\nu((p-1)!)<p$ digits and starts with $2p$. Substitution of
+$\nu((p-1)!)< p$ digits and starts with $2p$. Substitution of
 an argument divisible by two permits truncation before degree $p$.
 Raising the static factor to the power $m\bmod 2^p$ is valid by
 repeated squaring, since it is congruent to one modulo two.
@@ -64,10 +68,12 @@ Compute $W,C$ by forward recursion in $x$ and substitute
 $x=z-z^2$. By the [static digit bound](../sixth/unit.md) it
 suffices to work through degree $5P+1$ at precision $P$. Put
 $w=W/z$ and $A=(1-2z)C/z$. In this coordinate
+
 $$
- D=\frac{y(1-y)}{1-2y}\partial_y,\quad K=zw^3/y^2,\quad
- H=(1-2y)w^3G/y^2.
+D=\frac{y(1-y)}{1-2y}\partial_y,\quad K=zw^3/y^2,\quad
+H=(1-2y)w^3G/y^2.
 $$
+
 We compute $T^{\rm old}=A(1-2m(m+1)U)e^J$ and take its upper
 residue as in §4 of the one-end proof. By
 [the earlier bounds](../hamming/dyadic.md) the supports of
@@ -79,11 +85,13 @@ use $\nu(f H_l/l)\ge 2+(|l|-2)/5-\log_2 |l|\ge p$.
 For these inputs the integrated exponent has only exponents
 $-2,-4$ at valuation one, verified in the program. Set $s=y^{-2}$.
 Expand
+
 $$
-       D_0(s)=\exp(2s-2s^2)=\sum a_j s^j
-       \quad\text{at }s=0,\qquad
-       ja_j=2a_{j-1}-4a_{j-2}.
+D_0(s)=\exp(2s-2s^2)=\sum a_j s^j
+\quad\text{at }s=0,\qquad
+ja_j=2a_{j-1}-4a_{j-2}.
 $$
+
 It matters that $D_0(1)=-1$ in the binary field. To verify this,
 divide by the Artin--Hasse series $E_*(2s)$. The exponent of the
 quotient is $-4s^2-\sum_{r\ge2}2^{2^r-r}s^{2^r}$. Its weighted
@@ -106,9 +114,11 @@ Here is also why comparison of upper residues is appropriate.
 For either coordinate, writing its second branch variable as
 $y_j$ and writing $J_j$ for the corresponding primitive, the
 integrand for the upper coefficient contains the differential
+
 $$
-  C(1-2m(m+1)U)\,x^{-m}y_j^{2m-i}\exp J_j\,d\log x
+C(1-2m(m+1)U)\,x^{-m}y_j^{2m-i}\exp J_j\,d\log x
 $$
+
 up to the common sign $(-1)^{m+1}$ as in
 [the outer identity](outer.md). The units $y_1/y_2$ are one
 modulo two and equal one at the original $x=0$.

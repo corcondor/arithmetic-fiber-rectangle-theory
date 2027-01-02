@@ -14,10 +14,12 @@ is the coefficient of $N^{-r}$ **after** extracting the leading
 transverse-field power $g^N$ at fixed system size, and normalizing
 the difference by the cycle count difference. Use the prescribed
 motivic lift. Look at the index set
+
 $$
- \mathcal I=\{(h,r): h\text{ even},\ r\ge1,\ h\ge4r\}
-                      \setminus\{(8,2),(12,3)\}.
+\mathcal I=\{(h,r): h\text{ even},\ r\ge1,\ h\ge4r\}
+\setminus\{(8,2),(12,3)\}.
 $$
+
 Use one normalization at each index, with any choice from cell to
 cell. In particular there is no need for independently tunable
 couplings or the directed ordered observable of the rectangle note.
@@ -34,18 +36,20 @@ $r$ from $\mathcal I$ are to be adjoined.
 **Numerical conclusion conditional on [O and D](../pathlength/theorem.md).**
 All the corresponding real expansion coefficients are jointly
 algebraically independent over $\overline{\mathbb Q}(2\pi i)$.
-Given every ordinary MZV of depth $<r$ and $2\pi i$ for free, the
+Given every ordinary MZV of depth $< r$ and $2\pi i$ for free, the
 least maximum lengths of ordinary iterated integrals needed for
 $S_{h,r}$ are
+
 $$
-      \boxed{h-r\ \text{on open paths},\qquad h-r+1\ \text{on loops}.}
+\boxed{h-r\ \text{on open paths},\qquad h-r+1\ \text{on loops}.}
 $$
+
 These lengths concern algebraic recovery from ordinary path data
 in the precise curve model of the field theorem. The upper bounds
 already follow from the explicit constructions, without O or D.
 The numerical lower bounds allow arbitrarily many shorter curves.
 Under the same assumptions, over the field of all loops of length
-at most $n\ge2$ and all lower-depth data of depth $<r$, all the
+at most $n\ge2$ and all lower-depth data of depth $< r$, all the
 cells $(h',r')\in\mathcal I$ with $r'\ge r$ and $h'-r'\ge n$
 remain jointly algebraically independent.
 
@@ -55,9 +59,11 @@ For a cell put $w=h-r$. Then $d=w-3r=h-4r$ is a nonnegative
 even integer. The [raising theorem](operation.md) and
 [initial strip](initial.md) give a motivic $F$ with $L_F\ne0$.
 From [(1) of the transfer proof](../pathlength/transfer.md),
+
 $$
- \partial_F S_{h,r}=-c_h\,\frac{2r!}{r+1}(h-2)L_F\ne0.
+\partial_F S_{h,r}=-c_h\,\frac{2r!}{r+1}(h-2)L_F\ne0.
 $$
+
 This uses only the constant term of $Q_{r+1}$. Every cut of depth
 $r$ and weight **larger** than $w$ gives zero. By the decomposition
 in [the budget proof](../pathlength/budgets.md), $S_{h,r}$ is a
@@ -93,11 +99,13 @@ Use [ordinary endpoints](../pathlength/ordinary.md) or
 
 Given a row bound $H$, put $M=\lfloor H/2\rfloor$ and
 $u=\lfloor H/4\rfloor$. The exact size of the family through $H$ is
+
 $$
-  \sum_{r=1}^u(M-2r+1)-\mathbf1_{H\ge8}-\mathbf1_{H\ge12}
-  =u(M-u)-\mathbf1_{H\ge8}-\mathbf1_{H\ge12}
-  =\frac{H^2}{16}+O(H).
+\sum_{r=1}^u(M-2r+1)-\mathbf{1}_{H\ge8}-\mathbf{1}_{H\ge12}
+=u(M-u)-\mathbf{1}_{H\ge8}-\mathbf{1}_{H\ge12}
+=\frac{H^2}{16}+O(H).
 $$
+
 For example $H=16$ gives 14 independent coordinates in the motivic
 calculation and $H=100$ gives 623. This is a lower bound on what is
 present in *all* orders. We take no position here on the possibility

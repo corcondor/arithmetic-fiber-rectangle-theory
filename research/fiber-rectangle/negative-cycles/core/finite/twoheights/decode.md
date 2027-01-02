@@ -12,9 +12,11 @@ We allow a **specified** rational linear combination of repeated
 pairs at the same $K=(r-1)D+E$ and depth $r$. The coefficients and
 labels of this expression must be known. Put $M=K+2r-2$, $X=(r+1)^2$,
 $f=2^{1-r}L_F$, $Z(x)=W(x-1)$ and $I(n,q)=J_r(n,q)-rf$. Then
+
 $$
- \boxed{ Z(x)=2M(X^x-1)L_F-2^{r+1}x I(2,2x+2). }                \tag{1}
+\boxed{ Z(x)=2M(X^x-1)L_F-2^{r+1}x I(2,2x+2). }                \tag{1}
 $$
+
 Only the samples $x\in\mathbb Z_{\ge1}$ use genuine generators
 $\sigma_{2x+1}$. At the formal boundary we have $Z(0)=0$.
 
@@ -22,19 +24,23 @@ For each summand compute $C_r(n),B_r(n)$ by (5) of the variation
 proof and its preceding formulas. They use just the exponents and
 the integer nodes $n,\ldots,n+r-1$, not the grid value $L_F$.
 The two leading coordinates of $I(n,q)$ for $n\ge2$ are
+
 $$
- a_n=P_r(n) C_r(n),\qquad
- b_n=P_r(n)(B_r(n)-M C_r(n)).                                 \tag{2}
+a_n=P_r(n) C_r(n),\qquad
+b_n=P_r(n)(B_r(n)-M C_r(n)).                                 \tag{2}
 $$
+
 Indeed the numerator of the linearized vector field is
 $(q+M)I(n,q)+M(r+n) f$. Compare the coefficients in powers $r,r-1$
 of $q$. Subtracting $rf$ makes this valid even at $r=2$. Add
 the answers with the supplied weights. The shift products $P_r$
 are formed **before** summation. With
+
 $$
- A=-2^{2r}a_2,\quad B=-2^{2r-1}(b_2+2k a_2),
- \qquad U(x)=Z(x)-Ax^r-Bx^{r-1},
+A=-2^{2r}a_2,\quad B=-2^{2r-1}(b_2+2k a_2),
+\qquad U(x)=Z(x)-Ax^r-Bx^{r-1},
 $$
+
 the sequence $U$ has form $2M L_F X^x$ plus a polynomial of
 degree at most $r-2$. This assertion needs none of the large
 finite checks for [non-simultaneous vanishing](proof.md). The
@@ -44,10 +50,12 @@ corrections are allowed to be zero.
 
 Given **any $r-1$ distinct positive integers** $x_1,\ldots,x_{r-1}$
 and the samples there, set $x_0=0$. Then
+
 $$
- \boxed{ L_F=\frac{[x_0,\ldots,x_{r-1}]U}
-                {2M[x_0,\ldots,x_{r-1}]X^x}. }                 \tag{3}
+\boxed{ L_F=\frac{[x_0,\ldots,x_{r-1}]U}
+{2M[x_0,\ldots,x_{r-1}]X^x}. }                 \tag{3}
 $$
+
 The bracket in (3) is a divided difference. It kills the polynomial
 part, and the denominator is strictly positive by the derivative
 formula for divided differences since $X>1$. For the first $r-1$
@@ -61,10 +69,12 @@ Equation (1) reconstructs the polynomial $J_r(2,q)$ by the affine
 change $q=2x+2$, dividing out $x$ after subtracting the exponential.
 In particular the [one-position moment](../onebracket/readout.md)
 with the marked position doubled is
+
 $$
- Q_F(2)=(-1)^{r+1}\frac{r!M}{r+2}
- \left(Z(-1)+2L_F(2r+M+4-M/X)\right).                          \tag{4}
+Q_F(2)=(-1)^{r+1}\frac{r!M}{r+2}
+\left(Z(-1)+2L_F(2r+M+4-M/X)\right).                          \tag{4}
 $$
+
 The negative label is evaluated on the formula, never measured.
 No assumption that all of these tests are nonzero is needed.
 
@@ -80,19 +90,23 @@ projection on a measured energy alone.
 
 For $F=77\operatorname{ad}_{\sigma_3}^2\sigma_7
 -157\operatorname{ad}_{\sigma_5}^2\sigma_3$ we get $r=3$, $M=14$ and
+
 $$
- (A,B)=(-17832960,205130880),\qquad
- (Z(1),Z(2))=(381841920,1066947840).
+(A,B)=(-17832960,205130880),\qquad
+(Z(1),Z(2))=(381841920,1066947840).
 $$
+
 Equation (3) gives $L_F=0$ from these **two** samples without
 taking the cancellation on trust. If that one bit of information
 is already given, one extra measurement suffices:
+
 $$
- \begin{aligned}
- Z(-1)&=2B-Z(1)=28419840,\\
- Q_F(2)&=(84/5)Z(-1)=477453312 .
- \end{aligned}
+\begin{aligned}
+Z(-1)&=2B-Z(1)=28419840,\\
+Q_F(2)&=(84/5)Z(-1)=477453312 .
+\end{aligned}
 $$
+
 Only the second coefficient $B$ was needed here. It is calculated
 from the input expression by (2), not fitted using $Z(2)$.
 In spin language the latter inversion uses a single extra

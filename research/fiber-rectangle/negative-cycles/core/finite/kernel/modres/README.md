@@ -5,19 +5,22 @@
 [作用素と例外性](../dual/README.md) ｜ [代数解の分類](../dual/resonance.md) ｜ [分母の証明](denominators.md) ｜ [検算](check.py)
 
 この節では、提案された三条件のうちどれを保ったまま超越的な形式解が出現し得るかを調べる。元の作用素は
+
 $$
- D=x\partial_x,\quad T=W\partial_x,\quad
- W=x+W^2W'-2xW(WW')',\quad B=T^3W,\quad
- Q=\partial_x W^3\partial_x,\quad P_\alpha=D+2Q(D+\alpha),\quad P=P_0 .
+D=x\partial_x,\quad T=W\partial_x,\quad
+W=x+W^2W'-2xW(WW')',\quad B=T^3W,\quad
+Q=\partial_x W^3\partial_x,\quad P_\alpha=D+2Q(D+\alpha),\quad P=P_0 .
 $$
+
 添字 $\alpha=(b-5)/4$ は右端の重みに対応する。$V_d=T^d x$ なので $B=V_4$。係数体の標数は零とする。
 
 ## 1　分かっている三条件を保つ近傍の例
 
 **定理1。** 任意の整数 $N\ge1$ で、$s\in\overline{\mathbb Q}\cap(1+7^N\mathbb Z_7)$、$s\ne1$ と正整数 $m$ の対が無限に存在し、次の全てを満たす。代数的数は7進埋め込みを一つ選んで考える。変えるのは作用素の係数だけで、$W,B$ は上記と同じである。
+
 $$
- g_s(\alpha)=1+(s-1)\left(1-\tfrac43\alpha(\alpha-1)\right),
- \qquad P_{s,\alpha}=D+2g_s(\alpha)Q(D+\alpha).
+g_s(\alpha)=1+(s-1)\left(1-\tfrac43\alpha(\alpha-1)\right),
+\qquad P_{s,\alpha}=D+2g_s(\alpha)Q(D+\alpha).
 $$
 
 1. $P_{s,\alpha}V_d=V_d$、$d\ge1$ となるのは $(\alpha,d)=(-1/2,2),(3/2,4)$ だけである。特に $P_{s,3/2}B=B$ が標数零で厳密に成り立つ。
@@ -29,38 +32,48 @@ $$
 ### 1.1　固有関数の例外が増えない理由
 
 $g_s(1-\alpha)=g_s(\alpha)$ と $Q^*=Q$ により
+
 $$
- (D+1-\alpha)P_{s,1-\alpha}=(-P_{s,\alpha}^*-1)(D+1-\alpha).
+(D+1-\alpha)P_{s,1-\alpha}=(-P_{s,\alpha}^*-1)(D+1-\alpha).
 $$
+
 $g_s(\alpha)=1$ の二点は元の分類を適用できる。その他の点では $P_{s,\alpha}=g_s(\alpha)P_\alpha+(1-g_s(\alpha))D$ と書く。
 
 [共鳴の座標](../dual/resonance.md) $x=t^2,\ v=W,\ WW'=1+tr$ で
+
 $$
- T=\frac{v}{2t}\partial_t+(1+tr)\partial_v+\frac{1}{2t}\partial_r,
- \qquad D=\frac{t^2}{v}T.
+T=\frac{v}{2t}\partial_t+(1+tr)\partial_v+\frac{1}{2t}\partial_r,
+\qquad D=\frac{t^2}{v}T.
 $$
+
 $t,v,r$ は代数的に独立である。$V_d$ と $P_\alpha V_d$ は $t$ の負冪だけを許した多項式である。実際 $P_\alpha=T+2xT^3+(4+2\alpha)vT^2+(1+4\alpha)(1+tr)T$。一方、全ての $d\ge1$ で $D V_d=t^2 V_{d+1}/v$ は $v=0$ に極を持つ。
 
 この最後の点を示す。$T$ を時間 $\xi$ の微分とし、初期値 $t=\epsilon,\ v=0,\ r=1$ を選ぶ。$\xi=\epsilon y,\ x=\epsilon^2 X(y)$ と置くと
+
 $$
- X''=1+\epsilon r\sqrt X,\quad r'=1/(2\sqrt X),\qquad
- X(0)=1,\quad X'(0)=0,\quad r(0)=1.
+X''=1+\epsilon r\sqrt X,\quad r'=1/(2\sqrt X),\qquad
+X(0)=1,\quad X'(0)=0,\quad r(0)=1.
 $$
+
 $\epsilon$ の0次で $X_0=1+y^2/2$、一次で
+
 $$
- X_1''=\sqrt{1+y^2/2}\left(1+\tfrac1{\sqrt2}\operatorname{arsinh}(y/\sqrt2)\right).
+X_1''=\sqrt{1+y^2/2}\left(1+\tfrac1{\sqrt2}\operatorname{arsinh}(y/\sqrt2)\right).
 $$
+
 偶数次の係数は二項展開から全て非零。奇数次については $F(z)=\sqrt{1+z^2}\operatorname{arsinh}z$ が $(1+z^2)F'-zF=1+z^2$ を満たす。$[z]F=1,\ [z^3]F=1/3$ で、$n\ge2$ では $(2n+1)[z^{2n+1}]F=-(2n-2)[z^{2n-1}]F$。従って全て非零。ゆえに $V_{d+1}|_{v=0}$ は恒等的な零ではない。これが $P_{s,\alpha}V_d=V_d$ を $g_s(\alpha)\ne1$ の場合に排除する。
 
 
 ### 1.2　正則な形式解の構成
 
 $P_{s,0}=(1-s)D+sP$。第16稿の変形パラメータを $\tau=1/s$ と書き、$W_\tau(x)=W(\tau x)/\tau$ を使う。座標 $z=\tau x$ では
+
 $$
- D_x+2\partial_x W_\tau^3\partial_x D_x
-   =D_z+2\tau^{-1}\partial_z W(z)^3\partial_z D_z,\qquad
- (W_\tau\partial_x)^3 W_\tau=B(z)/\tau .
+D_x+2\partial_x W_\tau^3\partial_x D_x
+=D_z+2\tau^{-1}\partial_z W(z)^3\partial_z D_z,\qquad
+(W_\tau\partial_x)^3 W_\tau=B(z)/\tau .
 $$
+
 従って次数 $m$ の適合条件はちょうど $L_m(\tau)=0$ である。[二変数補間](../roots/README.md) から、$m=13+49k,\ k\in\mathbb Z_{\ge0}$ の $\tau_m$ は $1+7\mathbb Z_7$ 内で相異なり稠密である。各 $\tau_m$ は有理数係数の非零多項式の根なので代数的である。よって $\tau_m\ne1,\ \tau_m\equiv1\bmod7^N$ を満たすものを無限に取れる。$s=\tau_m^{-1}$ が求める係数である。例えば $m=13$ のときは $\tau_{13}\equiv1+7\cdot4\bmod49$ であり、還元の一致だけならこの一例で十分である。
 
 ### 1.3　超越性

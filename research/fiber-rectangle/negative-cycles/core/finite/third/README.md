@@ -34,9 +34,9 @@ $$
 まず各グラフの横磁場イジング模型で $g\downarrow0$ とし、最低二準位の間隔 $(E_1-E_0)/J$ の $g^N$ 係数 $\gamma_N$ を取る。その後に $N$ を大きくする。今回の三次は **$1/N$ の三次**。平均エネルギーを横磁場の三次まで展開する第IV部とは、量も変数も異なる。
 
 $$
- A_N=\frac{N}{2^{N-1}(N-1)!},\qquad
- R_N=\frac{N^h\Delta\gamma_N}{A_N\Delta b_{3a}},\qquad
- \widehat R_N=\frac{N^h\Delta\gamma_N}{\bar\gamma_N\Delta b_{3a}}.
+A_N=\frac{N}{2^{N-1}(N-1)!},\qquad
+R_N=\frac{N^h\Delta\gamma_N}{A_N\Delta b_{3a}},\qquad
+\widehat R_N=\frac{N^h\Delta\gamma_N}{\bar\gamma_N\Delta b_{3a}}.
 $$
 
 ## 一般の符号表を三次まで戻す
@@ -44,8 +44,8 @@ $$
 釣り合った行スピン $s$ を一様に取り、$q_j=s\cdot T_{\cdot j}$、$P_i=\sum_j q_j^i$、$v=P_2/N$ とする。$\mu=\mathbb E_s\bar v$、$V=\mathrm{Var}_s(\bar v)$、$d=\Delta v$ とおく。$d$ は $s$ に依存せず、$h>2$ ではゼロ。$\varepsilon=1/N$、$Z_2=\zeta(2)$ とし、
 
 $$
- c_h=\frac{(-1)^a2h}{(a-1)!},\quad \rho=\frac{h(h+1)(h+2)}6,\quad
- u_a=\frac{\zeta(2a)}a,\quad K_h=4\{\zeta(h)+a\zeta(h+1)-(a+1)\zeta(h+2)\}.
+c_h=\frac{(-1)^a2h}{(a-1)!},\quad \rho=\frac{h(h+1)(h+2)}6,\quad
+u_a=\frac{\zeta(2a)}a,\quad K_h=4\{\zeta(h)+a\zeta(h+1)-(a+1)\zeta(h+2)\}.
 $$
 
 [式 (1)〜(4)](third.pdf#page=7) から、表について一様な剰余を伴う次の式を得る。
@@ -64,17 +64,17 @@ $\beta_a,\theta_a,\phi_a,\ell_h$ は、有限個の積分と係数抽出で厳�
 
 $$
 \begin{aligned}
- (u_a,\beta_a,\theta_a,\phi_a)
- &=\left([\varepsilon^jz^h]\sum_{k=1}^4\frac{(-1)^{k-1}}{k}
- \binom4k L_{k,0}\right)_{j=0}^3,\\
- \ell_h&=[\varepsilon^2z^hw^2]\{3L_{1,1}-(L_{2,1}+L_{1,2})/2\}.
+(u_a,\beta_a,\theta_a,\phi_a)
+&=\left([\varepsilon^jz^h]\sum_{k=1}^4\frac{(-1)^{k-1}}{k}
+\binom4k L_{k,0}\right)_{j=0}^3,\\
+\ell_h&=[\varepsilon^2z^hw^2]\{3L_{1,1}-(L_{2,1}+L_{1,2})/2\}.
 \end{aligned}
 $$
 
 **表の統計量の $N$ 依存に注意する。** 例えば列の符号積が $+1$ の全列と $-1$ の全列をそれぞれ一回ずつ使い、両表に全負列一つと、全正・全負の対を追加する。このとき $\mu=h2^{h-1}/N$、$V=0$、$d=O_h(1/N)$。二次の項から三次に移る部分を含めると
 
 $$
- [N^{-3}]\widehat R_N=c_h(\phi_a+\rho\beta_{a+1}+h2^{h-1}K_h).
+[N^{-3}]\widehat R_N=c_h(\phi_a+\rho\beta_{a+1}+h2^{h-1}K_h).
 $$
 
 4行では $\Delta b_6=48$、三次係数は $251.86107046931554\ldots$。14行では $\Delta b_{21}$ を使い、最小の列数は $8193$ となる。
@@ -95,20 +95,20 @@ $
 [Brown の余作用](https://arxiv.org/abs/1102.1310) による切断を使う。$D_{i,j,k}$ は左から順に切る。重み11で
 
 $$
- \Lambda=D_{3,3,5}-2D_{3,5,3}+D_{5,3,3}
+\Lambda=D_{3,3,5}-2D_{3,5,3}+D_{5,3,3}
 $$
 
 は反復交換子なので、正の重みの積を消す。各切断が深さを一つ以上下げるため、深さ2以下も消す。両端の寄与を足すと、$x=\varepsilon z$ について
 
 $$
- F(x)=1728x^2-20736x^3+O(x^4),\qquad
- F(-x)-F(x)=41472x^3+O(x^5).
+F(x)=1728x^2-20736x^3+O(x^4),\qquad
+F(-x)-F(x)=41472x^3+O(x^5).
 $$
 
 四粒子の補間係数などを掛けて $\Lambda(\phi_7)=-3\cdot41472/2=-62208$。一方 $\Lambda(\zeta^{\mathfrak m}(5,3,3))=-5$。[深さ3の生成に関する結果](https://arxiv.org/abs/1301.3053) の式 (7.10) により、この重みでの該当成分は高々一次元だから、
 
 $$
- c_{14}\frac{-62208}{-5}=-\frac{7}{180}\frac{62208}{5}=-\frac{12096}{25}.
+c_{14}\frac{-62208}{-5}=-\frac{7}{180}\frac{62208}{5}=-\frac{12096}{25}.
 $$
 
 重み11未満で深さ3の新しい成分はなく、重み $w\ge13$ では $h\ge w+1$ が必要になる。重み13の二つの検査でも $x$ の係数はゼロ。[式 (6) と (7)](third.pdf#page=9) ｜ [二進語での照合](words.txt)
@@ -118,8 +118,8 @@ $$
 **上界**　任意の固定次数 $R$ で打ち切ると剰余は $O_{h,R}(N^{-R-1})$。$N^{-r}$ の連結寄与は最大 $r+1$ 粒子。表の有界な有理統計量をパラメータとして保つと、各係数は
 
 $$
- \mathcal D_r=\operatorname{span}_{\mathbb Q[\pi^2]}
- \{1,\ \zeta(s_1,\ldots,s_j)\mid 1\le j\le r,\ s_1\ge2,\ s_i\ge1\}
+\mathcal D_r=\operatorname{span}_{\mathbb Q[\pi^2]}
+\{1,\ \zeta(s_1,\ldots,s_j)\mid 1\le j\le r,\ s_1\ge2,\ s_i\ge1\}
 $$
 
 に属する。$\pi^2$ の因子を外に出して和の深さを数える。表の統計量を任意の実数へ収束させる操作は主張に含めない。
@@ -133,8 +133,8 @@ $$
 証明は [11頁](third.pdf#page=11)。長さ $r$ の区間を最後まで残す寄与は $g_1=1$ と
 
 $$
- g_n=-2n\sum_{i+j=n,\ i,j\ge1}\binom{n-2}{i-1}g_i g_j
- \{ij+2(i-j)^2\}
+g_n=-2n\sum_{i+j=n,\ i,j\ge1}\binom{n-2}{i-1}g_i g_j
+\{ij+2(i-j)^2\}
 $$
 
 で決まり、$(-1)^{n-1}g_n>0$。ほかの区間は長さが最大 $r-1$ なので、$b$ を大きくすると、長さ $r$ の寄与を打ち消せない。この議論には深さ4以上での生成元の完全な分類は必要ない。

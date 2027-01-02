@@ -30,9 +30,9 @@
 辺の向きを逆にすると位相を反転し、角度を一周1として測ります。$S_{uv}=\exp(2\pi i\theta_{uv})$ とし、辺のないところを零にします。頂点ごとの変数を $X=\operatorname{diag}(x_u)$ に入れます。頂点 $v$ にだけエネルギー1を与えた模型で、1から出る固有値を $E_v$ とします。
 
 $$
- H_v=|v\rangle\langle v|+g\sqrt X S\sqrt X,\qquad
- F=\tfrac12[g^n x_1\cdots x_n]E_v
- =\sum_T\cos(2\pi\theta(T)).
+H_v=|v\rangle\langle v|+g\sqrt X S\sqrt X,\qquad
+F=\tfrac12[g^n x_1\cdots x_n]E_v
+=\sum_T\cos(2\pi\theta(T)).
 $$
 
 全頂点の変数が一回ずつ現れる項を取り出すと、頂点を重ねて訪れる歩き方が消えます。反対向きの二通りは複素共役です。符号の場合、$F$ は正の本数から負の本数を引いた値になります。絶対値が閉路数に届く条件は、向きも含めた全ての一周の位相が同一であることです。[第2節](cube_flux.pdf#page=2)に形式的な導出があります。実機実験や計算量の短縮は仮定しません。
@@ -42,8 +42,8 @@ $$
 [第8節](cube_flux.pdf#page=8)で示す全解は、各 $B_i$ に定数 $c_i$ を置き、重なりを加算する配置です。面位相 $y$ と $c_i$ は $\mathbb R/\mathbb Z$ の元を使います。
 
 $$
- y=\sum_i c_i\mathbf1_{B_i},\qquad
- 6\sum_i c_i=0,\qquad \theta(T)=3\sum_i c_i.
+y=\sum_i c_i\mathbf{1}_{B_i},\qquad
+6\sum_i c_i=0,\qquad \theta(T)=3\sum_i c_i.
 $$
 
 最後に付けた立方体では入り方を固定しても通り方が二つあります。この二つの寄与が等しいと新しい二面の位相が等しくなります。入り方を変えると新しい三面が全て一致します。その値を一つの正八面体の六面分から引き、逆順に接合をほどくと、上の表示の必要性と一意性が従います。

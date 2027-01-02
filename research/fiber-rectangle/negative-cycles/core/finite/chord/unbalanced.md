@@ -12,9 +12,11 @@ to [the all-pairs theorem](terminal.md).
 Use the same $H$, $f$, $g$ and later-letter-first convention as in
 [§§3–4 of the lattice proof](optimal.md). Let $w=|W|$ and $d=|W|_Y$.
 The bit
+
 $$
-       h(W)=4^d w!\,[W]H\bmod2
+h(W)=4^d w!\,[W]H\bmod2
 $$
+
 is defined, even for a nonadmissible word. It vanishes for $2d>w$.
 On the middle Hamming layer it agrees with [the balanced bit](balanced.md).
 Off that layer it keeps more information. If the inputs have a common
@@ -32,16 +34,19 @@ Use divided powers over $\mathbb F_2$:
 $t^{[j]}t^{[k]}=\binom{j+k}j t^{[j+k]}$ and
 $(t^{[j+1]})'=t^{[j]}$. The constant differentiates to zero.
 Put
+
 $$
-    F=\sum_W h(W)W t^{[|W|]},\quad E=\sum_{j\ge0}X^j t^{[j]},
-    \qquad A=FEF^{-1}.
+F=\sum_W h(W)W t^{[|W|]},\quad E=\sum_{j\ge0}X^j t^{[j]},
+\qquad A=FEF^{-1}.
 $$
 
 **Theorem 1.** $h$ is independent of the choice of $g$ with
 cyclotomic character 5. It is given by the initial value problem
+
 $$
-               F'=A Y F E+YF,\qquad F(0)=1.                 \tag{1}
+F'=A Y F E+YF,\qquad F(0)=1.                 \tag{1}
 $$
+
 Here $E^2=A^2=1$. Also $[W]F^{-1}$ has the bit of the reversed
 word, by path inversion, or by the antipode for the group-like
 series $H$ (the sign disappears).
@@ -72,10 +77,12 @@ passes to the pro-2 completion by continuity. Equivalently, for
 arbitrary finite approximations use $D-k$ on the right, where the
 total first exponent $D$ tends to zero. Thus the surviving expression
 is
+
 $$
- F\left((E-1)B_0+B_0(E-1)+(E-1)B_0(E-1)\right)
-       = F(EB_0E+B_0),\qquad B_0=F^{-1}YF .
+F\left((E-1)B_0+B_0(E-1)+(E-1)B_0(E-1)\right)
+= F(EB_0E+B_0),\qquad B_0=F^{-1}YF .
 $$
+
 This is (1), and it uniquely determines each next degree. $\square$
 
 For example, if $w-1=2^u$, then in degree $w$ one gets just
@@ -90,13 +97,14 @@ labelled $w$-set into $d$ blocks with at least two elements per block.
 Take $T(0,0)=1$ and the other impossible cases to be zero.
 
 **Theorem 2.** In $\mathbb F_2$,
+
 $$
- \begin{aligned}
- h(X^{w-d}Y^d)&=h(Y^dX^{w-d})=T(w,d),\\
- T(2n,d)&=\binom{n-d+\lceil d/2\rceil-1}{\lceil d/2\rceil-1}
-             \quad(n\ge d),\\
- T(2n+1,d)&=d\,T(2n,d).
- \end{aligned}                                                \tag{2}
+\begin{aligned}
+h(X^{w-d}Y^d)&=h(Y^dX^{w-d})=T(w,d),\\
+T(2n,d)&=\binom{n-d+\lceil d/2\rceil-1}{\lceil d/2\rceil-1}
+\quad(n\ge d),\\
+T(2n+1,d)&=d\,T(2n,d).
+\end{aligned}                                                \tag{2}
 $$
 
 In (1), a nonempty pure $X$ or pure $Y$ word has zero bit.
@@ -111,9 +119,11 @@ label, with $l\ge1$ other labels.
 
 Inserting the last label in a block or pairing it with one older
 label gives
+
 $$
-      T(w,d)=d T(w-1,d)+(w-1)T(w-2,d-1).
+T(w,d)=d T(w-1,d)+(w-1)T(w-2,d-1).
 $$
+
 This proves the third line. For even argument it yields
 $T(2n,d)=d T(2n-2,d)+T(2n-2,d-1)$ modulo 2. Thus
 $\sum_{n\ge d}T(2n,d)t^n=t^d/(1+t)^{\lceil d/2\rceil}$ modulo 2,

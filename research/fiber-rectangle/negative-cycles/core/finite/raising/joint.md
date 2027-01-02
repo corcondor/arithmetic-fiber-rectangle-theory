@@ -12,10 +12,12 @@ conditional on [O and D](../pathlength/theorem.md).
 
 Include at every $r\ge3$ and every ordered pair of distinct odd
 $a,b\ge3$ the value
+
 $$
- C_r^{a,b}=[X^{r-1}Y]\log
-           \prod_{j=\infty,\ldots,1}\exp(X/j^a+Y/j^b)
+C_r^{a,b}=[X^{r-1}Y]\log
+\prod_{j=\infty,\ldots,1}\exp(X/j^a+Y/j^b)
 $$
+
 in the prescribed motivic lift. For each label one may independently
 replace this by $\zeta^{\mathfrak m}(\{a\}^{r-1},b)$.
 Use one representative per label, and **one** normalization at each
@@ -49,20 +51,22 @@ supplied, or a statement about rows below $4r$.
 ## 2. The low-order dependencies, with coefficients
 
 Here $\equiv$ denotes equality up to an element of the
-[lower-depth algebra](../pathlength/budgets.md) $\mathcal P_{<r}$
+[lower-depth algebra](../pathlength/budgets.md) $\mathcal P_{< r}$
 at the order on that line, **without** allowing the new ordered
 values in that error. Set $T=6\zeta^{\mathfrak m}(2)$.
+
 $$
 \begin{aligned}
- S_{12,3}&\equiv0,\\
- S_{14,3}&\equiv-\frac{12096}{25}C_3^{3,5},\\
- S_{16,3}&\equiv\frac{27648}{175}T C_3^{3,5}
-              +\frac{40192}{35}C_3^{3,7}
-              -\frac{1481728}{875}C_3^{5,3},\\
- S_{18,4}+\frac{15}{32}T S_{16,4}
-                &\equiv -\frac{27648}{7}C_4^{3,5}.
+S_{12,3}&\equiv0,\\
+S_{14,3}&\equiv-\frac{12096}{25}C_3^{3,5},\\
+S_{16,3}&\equiv\frac{27648}{175}T C_3^{3,5}
++\frac{40192}{35}C_3^{3,7}
+-\frac{1481728}{875}C_3^{5,3},\\
+S_{18,4}+\frac{15}{32}T S_{16,4}
+&\equiv -\frac{27648}{7}C_4^{3,5}.
 \end{aligned}                                                    \tag{1}
 $$
+
 The last line is a concrete cancellation between observations at
 **different row counts**. Fixed depth with a shift of *row count*
 has a different meaning from varying the weights at fixed depth.
@@ -89,10 +93,12 @@ $1728,144000$ and the factors multiplying $L_H$ in the transfer
 formula are $7/5,24/175$ respectively. At $(13,3)$ the two rows
 $\{A,\{A,\sigma_7\}\}$ and $\{B,\{A,B\}\}$ give the following
 matrix on $(3,7),(5,3)$, spin column, and factor:
+
 $$
- \begin{pmatrix}-14&0\\-30&-25\end{pmatrix},
- \qquad \binom{60288}{-29568},\qquad -4/15 .
+\begin{pmatrix}-14&0\\-30&-25\end{pmatrix},
+\qquad \binom{60288}{-29568},\qquad -4/15 .
 $$
+
 Now solve the linear systems and use the order-two Taylor
 coefficient $(k^2-k)T/6$ of $Q_k$ in
 [the transfer formula](../pathlength/transfer.md), with $k=r+1$,
@@ -135,12 +141,14 @@ In weight $3r+2$, $r\ge5$, there is exactly one ordered pair on
 the list, $(3,5)$. Its ordered cut on the single repeated bracket
 is $-5$ for every such $r$. An uneven direction gives another test
 whose two outputs are 0 and a nonzero number. The determinant
+
 $$
- \det\begin{pmatrix}
- -5& L_{\operatorname{ad}_A^{r-1}B}\\
- 0 & L_{F_b}
- \end{pmatrix}=-5 L_{F_b}
+\det\begin{pmatrix}
+-5& L_{\operatorname{ad}_A^{r-1}B}\\
+0 & L_{F_b}
+\end{pmatrix}=-5 L_{F_b}
 $$
+
 does not depend on the unknown entry. Thus even a proof of the
 stronger joint rank cannot, on its own, decide whether that entry
 ever vanishes. The obstruction is explicit and present at every

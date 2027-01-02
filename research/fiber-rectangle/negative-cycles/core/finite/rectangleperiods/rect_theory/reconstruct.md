@@ -6,11 +6,11 @@
 
 ## 1　四つの三点値の交代和
 
-$x_0<x_1<x_2<x_3$ とする。整数 $q\ge2$ について三点の局所値を
+$x_0< x_1< x_2< x_3$ とする。整数 $q\ge2$ について三点の局所値を
 
 $$
- \phi_q(i,j,k)=\sum_{\mathrm{cyc}(i,j,k)}
- (x_k-x_j)^{2q+1}(x_j+x_k-2x_i)
+\phi_q(i,j,k)=\sum_{\mathrm{cyc}(i,j,k)}
+(x_k-x_j)^{2q+1}(x_j+x_k-2x_i)
 $$
 
 と置く。各項は $Q_{ij}=(x_j-x_i)^2$ に対する $(Q_{ki}-Q_{ij})Q_{jk}^q$ なので、これは巡回削除 $\Phi_2^{[q]}$ である。特に $u=x_j-x_i,\ v=x_k-x_j$ なら $\phi_2=uv(u+v)(u-v)(2u+v)(u+2v)$。
@@ -18,14 +18,14 @@ $$
 **命題 1。** 四点の交代和は
 
 $$
- \delta\phi_q=\phi_q(1,2,3)-\phi_q(0,2,3)
- +\phi_q(0,1,3)-\phi_q(0,1,2)<0 .
+\delta\phi_q=\phi_q(1,2,3)-\phi_q(0,2,3)
++\phi_q(0,1,3)-\phi_q(0,1,2)<0 .
 $$
 
 特に
 
 $$
- \boxed{\delta\phi_2=-20\prod_{i<j}(x_j-x_i).}
+\boxed{\delta\phi_2=-20\prod_{i<j}(x_j-x_i).}
 $$
 
 **証明。** $q=2$ では交代斉次六次式なので、四点の Vandermonde 積の定数倍となる。$(0,1,2,3)$ の値は $-240$、積は $12$ なので係数は $-20$。この恒等式は順序を変えた場合にも成り立つ。
@@ -34,20 +34,20 @@ $$
 $x=(a+2b+c)/2,\ y=(a+c)/2,\ z=(a-c)/2$ とする。向かい合う辺どうしを組にすると
 
 $$
- -\tfrac12\delta\phi_q=f(x,y)-f(x,z)+f(y,z),\quad
- f(s,t)=(s^2-t^2)\big((s+t)^{2q}+(s-t)^{2q}\big).
+-\tfrac12\delta\phi_q=f(x,y)-f(x,z)+f(y,z),\quad
+f(s,t)=(s^2-t^2)\big((s+t)^{2q}+(s-t)^{2q}\big).
 $$
 
 実際に三つの組の長さは $(a+b+c,b),(a+b,b+c),(a,c)$ で、長さ $(d,e)$ の組が符号を除いて $de^{2q+1}+ed^{2q+1}$ を与える。$X=x^2,\ Y=y^2,\ Z=z^2$ とすれば $X>Y>Z\ge0$。二項展開で右辺は
 
 $$
- 2\sum_{1\le j<(q+1)/2}
- \left(\binom{2q}{2j}-\binom{2q}{2j-2}\right)
- \det\begin{pmatrix}
- X^{q+1-j}&X^j&1\\
- Y^{q+1-j}&Y^j&1\\
- Z^{q+1-j}&Z^j&1
- \end{pmatrix}.
+2\sum_{1\le j<(q+1)/2}
+\left(\binom{2q}{2j}-\binom{2q}{2j-2}\right)
+\det\begin{pmatrix}
+X^{q+1-j}&X^j&1\\
+Y^{q+1-j}&Y^j&1\\
+Z^{q+1-j}&Z^j&1
+\end{pmatrix}.
 $$
 
 係数はすべて正で、行列式は $t\mapsto t^{(q+1-j)/j}$ の狭義凸性から正である。よって結論を得る。
@@ -57,8 +57,8 @@ $$
 六つの異なる添字 $i,j,k,l,e,f$ を取り、$\Delta_{ijef}=-\delta\phi_2(i,j,e,f)/20$ とする。添字の順序を保つ。共通点 $e,f$ に対する三点値から
 
 $$
- \boxed{\lambda=\frac{\Delta_{ijef}\Delta_{lkef}}{\Delta_{ikef}\Delta_{ljef}}
- =\frac{(x_j-x_i)(x_l-x_k)}{(x_k-x_i)(x_l-x_j)}}
+\boxed{\lambda=\frac{\Delta_{ijef}\Delta_{lkef}}{\Delta_{ikef}\Delta_{ljef}}
+=\frac{(x_j-x_i)(x_l-x_k)}{(x_k-x_i)(x_l-x_j)}}
 $$
 
 が得られる。実際、$g_s=(x_e-x_s)(x_f-x_s)$ として
@@ -69,10 +69,10 @@ $j=256(1-\lambda+\lambda^2)^3/(\lambda^2(1-\lambda)^2)$。等間隔四点なら 
 
 ## 3　六点の観測だけで二乗距離を復元できる
 
-任意の六点集合 $E$ で $D_{ij}$ を、$E\setminus\{i,j\}$ の四点を昇順に取った $\Delta$ とする。$R_i=\prod_{j\in E\setminus\{i\}}D_{ij}$、$R=\prod_{i<j}D_{ij}$ とすると
+任意の六点集合 $E$ で $D_{ij}$ を、$E\setminus\{i,j\}$ の四点を昇順に取った $\Delta$ とする。$R_i=\prod_{j\in E\setminus\{i\}}D_{ij}$、$R=\prod_{i< j}D_{ij}$ とすると
 
 $$
- \boxed{Q_{ij}^3=\frac{D_{ij}^6R}{(R_iR_j)^2}.}
+\boxed{Q_{ij}^3=\frac{D_{ij}^6R}{(R_iR_j)^2}.}
 $$
 
 実際、各距離は $R$ に六回現れ、$R_i$ には $i$ を避ける辺だけ三回現れる。$D_{ij}$ の寄与と合わせると辺 $ij$ の指数だけが六になる。実数では正の立方根が一意に定まる。

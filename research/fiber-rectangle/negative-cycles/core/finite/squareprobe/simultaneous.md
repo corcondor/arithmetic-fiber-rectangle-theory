@@ -14,9 +14,11 @@ rational homogeneous form $P_k$ of degree $h$ in $k$ variables for each
 selected depth. The value zero is allowed. There are rational laws
 $R^+,R^-$ with **$h$ extra columns** and one positive rational number
 $b$ such that for all selected $m$ at once
+
 $$
-         \mathscr D_m R^\pm=\pm b\,\Lambda_m P_k.                 \tag{1}
+\mathscr D_m R^\pm=\pm b\,\Lambda_m P_k.                 \tag{1}
 $$
+
 The two laws have identical distributions on every proper row subset.
 Their finite sign-corrected responses satisfy $R_N^\pm\ge R^0_N>0$ at
 every admissible size, with the same reference as in the preceding note.
@@ -43,16 +45,20 @@ work simultaneously, by §§2–5 of that note. This proves (1). $\square$
 ## 2. Two fixed positive measurements per row size
 
 Take
+
 $$
- \mathcal I_h=\{(m,a):4m+2a=h,\quad m\ge2,\quad a\ge1
-                       \text{ or }(m\ge4,\ a=0)\},
+\mathcal I_h=\{(m,a):4m+2a=h,\quad m\ge2,\quad a\ge1
+\text{ or }(m\ge4,\ a=0)\},
 $$
+
 where the equation $4m+2a=h$ applies in both cases. Use the tests
 $F_{m,a}$ and, where available, $H_{m,a}$ from [weights.md](weights.md).
 For every pair in $\mathcal I_h$ use a first target $Y^2$. On the subset
+
 $$
-              (m\ge5,\ a\ge1)\quad\text{or}\quad(m\ge9,\ a=0)
+(m\ge5,\ a\ge1)\quad\text{or}\quad(m\ge9,\ a=0)
 $$
+
 also use a second target $YZ$ there. These are rational monomials
 $Y=X_1^{m+a}X_2\cdots X_k$, $Z=X_1^{m+a-1}X_2^2X_3\cdots X_k$,
 which vary with $m$. Applying §1 once to the first list and once to the
@@ -67,9 +73,11 @@ mixture of binomial squares.
 At each selected pair the first test on the first response is nonzero.
 At each pair in the second list the two columns have rank two, by (2)
 of [weights.md](weights.md). Hence the **ordinary coefficients**
+
 $$
-                [N^{-(h+m)}] R_{h,N}^{(i)}, \qquad i=1,2
+[N^{-(h+m)}] R_{h,N}^{(i)}, \qquad i=1,2
 $$
+
 (one coefficient where only the first list applies) are jointly
 algebraically independent in the motivic sense of [periods.md](periods.md),
 also across different $h$. Under the additional Hoffman input there,

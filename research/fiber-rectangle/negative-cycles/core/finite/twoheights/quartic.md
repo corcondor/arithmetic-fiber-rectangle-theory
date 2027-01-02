@@ -5,9 +5,11 @@ Unrefereed. Weight variation and information recovery were proposed
 by Shibahara. AI derived this calculation.
 
 **Theorem.** At all positive integers $k$,
+
 $$
-         A(k)=\frac1{k!}\nabla^k\left(\frac1{x^4+1}\right)(2)\ne0.
+A(k)=\frac1{k!}\nabla^k\left(\frac1{x^4+1}\right)(2)\ne0.
 $$
+
 Consequently for $D=8$ and all positive even $E\ne D$ the top
 coefficient of $J_{k+1}(2,q)$ drops exactly when $D\mid E$ and
 $k>E-D$. Indeed the [short interval proof](short.md) covers
@@ -18,9 +20,11 @@ settled in [the first variation argument](proof.md).
 ## 1. One coordinate of a product
 
 In $\mathbb Q[X]/(X^4+1)$ write
+
 $$
-    V(k)=\prod_{j=2}^{k+2}(j-X)^{-1},\qquad A(k)=[X^3]V(k).
+V(k)=\prod_{j=2}^{k+2}(j-X)^{-1},\qquad A(k)=[X^3]V(k).
 $$
+
 The coefficient refers to the monic remainder. The equality follows
 from the identity $[X^3](x-X)^{-1}=1/(x^4+1)$ and the elementary
 difference formula for the simple inverse. Extend $V$ backwards by
@@ -44,15 +48,19 @@ This also means divisibility in the monomial basis.
 For odd $j$, $j-X$ has valuation $1/4$, and for even $j$ it is a unit.
 
 Take $-3\le a\le60$, $n(k)=\lfloor(k+1)/2\rfloor$. Define
+
 $$
- U(t)=2^{\lceil n(a)/4\rceil+8t}V(a+64t)\in\mathcal O,\qquad
- u(t)=[X^3]U(t),\qquad t\ge0.
+U(t)=2^{\lceil n(a)/4\rceil+8t}V(a+64t)\in\mathcal O,\qquad
+u(t)=[X^3]U(t),\qquad t\ge0.
 $$
+
 Here $n(a)$ counts odd factors with a minus sign for the backwards
 extension. The ratio from one block to the next is
+
 $$
- R(z)=2^8\prod_{j=a+3}^{a+66}(j+64z-X)^{-1}.
+R(z)=2^8\prod_{j=a+3}^{a+66}(j+64z-X)^{-1}.
 $$
+
 The [certificate](quartic.py) gives $R(0)\equiv1\bmod4\mathcal O$
 for all 64 classes. The degree-$i$ coefficient for $i\ge1$ has
 valuation at least $(6-1/4)i\ge4i$ by expanding the factors
@@ -79,13 +87,15 @@ For the other three representatives $a=-3,-2,-1$ the constant is
 zero and $\nu_2(d_1)=7,5,6$, respectively, strictly less than all
 these bounds for $j\ge2$. Since every $\binom tj$ with $j>0$
 has a factor $t$ over the rationals, Newton's formula gives
+
 $$
-  \nu_2 u(t)=
-  \begin{cases}
-   \nu_2 u(0)&a\ge0,\ 4\nmid a,\\
-   \nu_2(d_1)+\nu_2(t)&a<0,\ t\ge1 .
-  \end{cases}
+\nu_2 u(t)=
+\begin{cases}
+\nu_2 u(0)&a\ge0,\ 4\nmid a,\\
+\nu_2(d_1)+\nu_2(t)&a<0,\ t\ge1 .
+\end{cases}
 $$
+
 For the untested tail $j\ge16$ use the bound $j+1$. All these
 valuations are finite. The exact zero at the negative anchor
 exhausts the possible dyadic root on its progression.

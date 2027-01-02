@@ -9,23 +9,23 @@
 柴原が提案した二つの問いは、$L_3=1728$ と楕円曲線の $j$ 不変量・虚数乗法の関係、および当初の標本で $m_{41}=2$ となったことと虚二次体の関係です。今回は、元の反復括弧を計算する補助ハミルトニアンから、別の経路で同じ整数が現れます。
 
 $$
- \dot\rho=v,\quad \dot v=2\rho-2u\rho^2,\quad T=u^{-2},\quad Y=u\rho .
+\dot\rho=v,\quad \dot v=2\rho-2u\rho^2,\quad T=u^{-2},\quad Y=u\rho .
 $$
 
 素数 $p\ge13$ で、時間微分 $D$ を使って $D^p\rho=D^{p+1}\rho=0$ を考えます。静止解 $(0,0)$ を除き、$Y$ への射影の相異なる根を一度ずつ採った局所方程式を $P_p(T,Y)$ とします。係数は $\mathbb F_p[[T]]$ に取り、$P_p(0,Y)=Y-1$ と規格化します。$T=0$ で 1 の単元を掛ける自由度は、以下の位数と先頭係数に影響しません。
 
 $$
- R_p=\operatorname{Res}_Y(P_p,\partial_Y P_p),\qquad
- \Delta_p=\operatorname{disc}_Y(P_p).
+R_p=\operatorname{Res}_Y(P_p,\partial_Y P_p),\qquad
+\Delta_p=\operatorname{disc}_Y(P_p).
 $$
 
 **主結果**　$p\ge13$ の全素数で $\operatorname{ord}_{T=0}R_p=1728$ となるのは $p=41$ に限ります。さらに
 
 $$
- \boxed{\begin{aligned}
- R_{41}&=36\,T^{1728}+O(T^{1729}),\\
- \Delta_{41}&=9\,T^{1722}+O(T^{1723}).
- \end{aligned}}
+\boxed{\begin{aligned}
+R_{41}&=36\,T^{1728}+O(T^{1729}),\\
+\Delta_{41}&=9\,T^{1722}+O(T^{1723}).
+\end{aligned}}
 $$
 
 整数 $L_3=1728$、$L_3\bmod41=6$ なので、$R_{41}$ の最初の項は $L_3^2T^{L_3}$ と書けます。指数は整数、係数は法 41 で読みます。[第16稿](../sixteenth/README.md)の $8\operatorname{tr}C_3=41$ と $L_{1+82n}(1)\equiv36^n$ にもつながります。$L_3^2$ と $L_{1+2p}(1)$ が先頭係数に一致する現象は $p=17$ にもあり、$p=29$ では三つの値が順に $28,16,22$ になります。
@@ -55,15 +55,15 @@ $T=0$ で $Y=\infty$ に集まる 6 本の枝を $y=1/Y$ を使って展開す�
 $q=\lfloor(p-1)/6\rfloor,\ \ell=(p+1)/2$ とします。[極の分類](../branches/branches.pdf#page=12)により、$q$ 個の極のラベルは
 
 $$
- F_h(X)=4X^3-X/3+h,\qquad
- H(h)=[X^{p-1}]F_h(X)^{(p-1)/2}
+F_h(X)=4X^3-X/3+h,\qquad
+H(h)=[X^{p-1}]F_h(X)^{(p-1)/2}
 $$
 
 の $H$ の相異なる根です。各ラベルに
 
 $$
- \lambda_h=\tfrac13[X^{p-2}]F_h(X)^{(p-1)/2},\quad
- c_h=-3\lambda_h^2,\qquad b_h=-2c_h\lambda_h(-3)^\ell
+\lambda_h=\tfrac13[X^{p-2}]F_h(X)^{(p-1)/2},\quad
+c_h=-3\lambda_h^2,\qquad b_h=-2c_h\lambda_h(-3)^\ell
 $$
 
 を対応させます。二枝の差の先頭は三通りです。
@@ -77,7 +77,7 @@ $$
 最後の行では、逆関数の三次係数の差が効きます。極の局所座標 $w$ で
 
 $$
- w=y\,V_h(w),\qquad V_h(w)=-3+w/2-w^2/20+(3h/28)w^3+\cdots
+w=y\,V_h(w),\qquad V_h(w)=-3+w/2-w^2/20+(3h/28)w^3+\cdots
 $$
 
 となるためです。規格化した $T_h(y)/y^p$ を $\ell+3$ 次まで読めば、どの素数でも元の $h$ を復元できます。全ラベルを区別するために必要な最小次数は、41 で 21、43 で 25、73 で 40 です。
@@ -85,7 +85,7 @@ $$
 反対符号の組数を $N_{\pm}$、等しい組数を $N_{=}$ とし、順序を付けずに数えると、
 
 $$
- \boxed{\operatorname{ord}_T R_p=q(pq+\ell)+(p+1)N_{\pm}+(p+7)N_{=} .}
+\boxed{\operatorname{ord}_T R_p=q(pq+\ell)+(p+1)N_{\pm}+(p+7)N_{=} .}
 $$
 
 $p\le31$ では上限 1235、$p\ge43$ では下限 2261 です。$p=37$ では $38i+44j=282$ に非負整数解がなく、$p=41$ では $6(246+21)+3\cdot42=1728$ となります。
@@ -95,7 +95,7 @@ $p\le31$ では上限 1235、$p\ge43$ では下限 2261 です。$p=37$ では $
 $\operatorname{ac}$ は $T$ の最初の非零係数、$\chi$ は法 $p$ の二次指標、$a$ は $H$ の最高次係数です。根ごとの等式 $81\lambda_h=(729h^2-1)H'(h)$ を使うと、交点の先頭係数の積に含まれる交代積と $H'$ の積に含まれる交代積が平方類の計算で相殺します。その結果
 
 $$
- \operatorname{ac} R_p\equiv(-3a)^q\pmod{(\mathbb F_p^\times)^2}.
+\operatorname{ac} R_p\equiv(-3a)^q\pmod{(\mathbb F_p^\times)^2}.
 $$
 
 したがって、指定した規格化のもとで次の三条件が同値です。
@@ -107,12 +107,12 @@ $$
 さらに、判別式の位数は常に偶数で、全 $pq+1$ 枚の枝への局所フロベニウスの作用の符号は
 
 $$
- \boxed{\chi(\operatorname{ac}\Delta_p)=
- \begin{cases}
- 1 & p\equiv1\pmod4,\\
- \chi(2) & p\equiv7\pmod{12},\\
- (-1)^{(h(-p)-1)/2} & p\equiv11\pmod{12}.
- \end{cases}}
+\boxed{\chi(\operatorname{ac}\Delta_p)=
+\begin{cases}
+1 & p\equiv1\pmod4,\\
+\chi(2) & p\equiv7\pmod{12},\\
+(-1)^{(h(-p)-1)/2} & p\equiv11\pmod{12}.
+\end{cases}}
 $$
 
 最後の $h(-p)$ は $\mathbb Q(\sqrt{-p})$ のイデアル類数です。ディリクレの類数公式から導いた式で、符号により類数が法 4 で 1 か 3 かを区別できます。41 では最初の行が適用されます。極のラベル 6 個では 1 組が交換され、全 247 枚では符号が正になる点にも注意が必要です。

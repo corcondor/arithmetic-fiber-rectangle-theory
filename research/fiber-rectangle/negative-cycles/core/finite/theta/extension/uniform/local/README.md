@@ -3,11 +3,13 @@
 2026年12月31日。柴原勇太（corcondor）原案、AI 共同研究。未査読。
 
 [前稿の閉路公式](../../correlations/README.md) で扱った同一の頂点集合の閉路対に加え、ここでは独立な複数の頂点集合の**混合差分**を使う。[局所補間](../../moments/README.md) で $j=5,\ 1\le u\le p-2,\ p\ge17$ とする。$j$ は最初に $\delta_j(p,u)\ne0$ となる番号である。
+
 $$
- m=u+p(5q+b),\quad 0\le b<5,\quad
- F_b(q)=p^q q!s^{-q}\frac{L_m}{4^{m-1}(m-1)!(m+1)},\qquad
- s\equiv 2u^2(u+1)\delta_5(p,u)/5\bmod p .
+m=u+p(5q+b),\quad 0\le b<5,\quad
+F_b(q)=p^q q!s^{-q}\frac{L_m}{4^{m-1}(m-1)!(m+1)},\qquad
+s\equiv 2u^2(u+1)\delta_5(p,u)/5\bmod p .
 $$
+
 この式は $q\ge0$ の整数で定義し、整係数制限冪級数による補間を同じ $F_b$ で表す。$P_b=F_b\bmod p$ とする。
 
 ## 1　全ての精度の値を得る閉路和
@@ -15,50 +17,62 @@ $$
 行頂点を2個、列頂点を3個用意し、行同士は負、列同士は正で結ぶ。列と行を結ぶ辺の符号ベクトルとして、成分積 $\epsilon\in\{1,-1\}$ の全種類を1本ずつと、共通に $(-1,-1)$ を1本使う。3頂点集合 $W$ ごとに $B_\epsilon(W)$ をその上の負三角形数（0または1）とする。
 
 任意の $d\ge1$ について $d$ 個のコピーを用い、
+
 $$
- \mathcal H_d(F)=\sum_{\epsilon_1,\ldots,\epsilon_d=\pm1}
- \left(\prod_i\epsilon_i\right)
- \sum_{W_1,\ldots,W_d} F\left(\sum_i B_{\epsilon_i}(W_i)\right),
- \qquad \mathcal H_0(F)=F(0)
+\mathcal H_d(F)=\sum_{\epsilon_1,\ldots,\epsilon_d=\pm1}
+\left(\prod_i\epsilon_i\right)
+\sum_{W_1,\ldots,W_d} F\left(\sum_i B_{\epsilon_i}(W_i)\right),
+\qquad \mathcal H_0(F)=F(0)
 $$
+
 と定義する。頂点集合は各コピーで独立に選ぶ。すると任意の関数 $F$ で
+
 $$
- \boxed{\mathcal H_d(F)=2^d\Delta^d F(0)},\qquad
- \Delta F(x)=F(x+1)-F(x).
+\boxed{\mathcal H_d(F)=2^d\Delta^d F(0)},\qquad
+\Delta F(x)=F(x+1)-F(x).
 $$
+
 実際、両行を含む三角形が負になるのは残る列の成分積が正のときで、その個数差は2。他の三角形は各行の符号の多重集合が同じだから差が0。全三角形数も等しく、一コピーでの差は $2(F(1)-F(0))$。各コピーで引数を平行移動して繰り返せばよい。
 
 従って $x\in\mathbb Z_p,\ h\ge1$ に対して
+
 $$
- \boxed{F_b(x)\equiv
- \sum_{0\le d<ph}2^{-d}\mathcal H_d(F_b)\binom xd\pmod {p^h}.}
- \tag{1}
+\boxed{F_b(x)\equiv
+\sum_{0\le d<ph}2^{-d}\mathcal H_d(F_b)\binom xd\pmod {p^h}.}
+\tag{1}
 $$
+
 単項式 $X^n$ の第 $d$ 差の原点値は $d!$ と第二種 Stirling 数の積なので、整係数制限冪級数の第 $d$ 差も $d!$ の倍数となる。$d\ge ph$ では付値が $h$ 以上。二項係数は非負整数での値と連続性から $p$ 進整数であり、非負整数での Newton 展開を稠密性で延長すると (1) が従う。$d\ge p$ でも $2^d$ は単元で、同一台の復元行列の対角係数の逆元を使わずに済む。これは $F_b$ の整数標本を使った等式であり、グラフのみからその標本を決める主張ではない。
 
 ## 2　根と奇数付値の両立
 
 $p\nmid L_u$ なら $P_0=T_u\ne0$。$1\le b\le4$ のとき $P_b$ は高々四次であり、特に
+
 $$
- P_1(q)=F_1(0)+T_u\gamma q,\qquad T_u=L_u/(4^{u-1}(u-1)!(u+1)).
+P_1(q)=F_1(0)+T_u\gamma q,\qquad T_u=L_u/(4^{u-1}(u-1)!(u+1)).
 $$
+
 $\gamma$ は[局所補間の定理](../../moments/README.md)の量。従って $\gamma\ne0$ の一次の場合は根が必ず一つある。この場合が指定された惰性素数で実現することは仮定しない。
 
 $z\in\mathbb F_p$ を $P_b$ の単純根とする。$F_b$ の Hensel 持ち上げを $\alpha\in z+p\mathbb Z_p$ とし、
+
 $$
- e(z)=\begin{cases}
- 0 & 5z+b\ne0\bmod p,\\
- \nu_p(F_b(-b/5)) & 5z+b=0\bmod p
- \end{cases}
+e(z)=\begin{cases}
+0 & 5z+b\ne0\bmod p,\\
+\nu_p(F_b(-b/5)) & 5z+b=0\bmod p
+\end{cases}
 $$
+
 とする。有限値なら (1) が任意精度の判定式を与える。$e(z)=\nu_p(\alpha+b/5)$ である。実際、同じ剰余類で $F_b(x)-F_b(\alpha)$ を $x-\alpha$ で割った商は $P_b'(z)$ に還元され、単元である。
 
 * $e(z)=\infty$ なら $\alpha=-b/5$ は非負整数でない。この根からは整数零点が出ない。
 * $e(z)$ が有限奇数なら $\nu_p(m-u)=1+e(z)$ が偶数になるので、惰性素数が奇数乗で現れるという条件に反する。
 * $e(z)$ が有限偶数なら、任意の $h>e(z)$ に対し
+
 $$
- m\equiv u+p(5\alpha+b)\pmod{p^{h+1}},\qquad m\equiv u+pb\pmod5
+m\equiv u+p(5\alpha+b)\pmod{p^{h+1}},\qquad m\equiv u+pb\pmod5
 $$
+
 で $q$ は整数、$m$ を十分大きく取れば非負となり、$F_b(q)\equiv0\bmod p^h$ と $\nu_p(m-u)=1+e(z)$ が同時に成立する。
 
 最後の場合、異なる複数の $p>32000$ について法60の剰余が両立していれば、これらの合同式を中国剰余定理により同時に満たす正整数が無限にある。さらに法60と選んだ各 $p$ に素な補助法での任意の両立する合同条件も加えられる。特に[固定した二次指標](../../classarith/README.md)の導手にある各素数での条件も、法60との共通部分が合う限り加えられる。選んだ素数自身の惰性は体の条件であり、別に照合する。

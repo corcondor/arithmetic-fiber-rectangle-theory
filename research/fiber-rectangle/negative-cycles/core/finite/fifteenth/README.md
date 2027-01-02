@@ -17,16 +17,16 @@
 非線形項を一括して変形する。
 
 $$
- W_t=x+t\{W_t^2W_t'-2xW_t(W_t W_t')'\},\qquad W_t(0)=0.
+W_t=x+t\{W_t^2W_t'-2xW_t(W_t W_t')'\},\qquad W_t(0)=0.
 $$
 
 元の方程式は $t=1$。入力を $W_t$ にした同じ三角作用素で $L_3(t)$ を計算し、$E=\mathbb Q(\sqrt{481})$、$\theta=(41+\sqrt{481})/16$ と置くと
 
 $$
- \boxed{\begin{aligned}
- L_3(t)&=16(192-984t+900t^2)=3072\,N_{E/\mathbb Q}(1-\theta t),\\
- -L'_3(0)/16&=192\operatorname{Tr}_{E/\mathbb Q}\theta=[q]E_4^2/E_6=24\cdot41 .
- \end{aligned}}
+\boxed{\begin{aligned}
+L_3(t)&=16(192-984t+900t^2)=3072\,N_{E/\mathbb Q}(1-\theta t),\\
+-L'_3(0)/16&=192\operatorname{Tr}_{E/\mathbb Q}\theta=[q]E_4^2/E_6=24\cdot41 .
+\end{aligned}}
 $$
 
 従って $L_3(1)=3072\cdot9/16=1728$。41 は 3 より大きい素数のうち、この変形が偶多項式になる唯一の素数である。
@@ -34,8 +34,8 @@ $$
 もう一つの入力は $K=\mathbb Q(\sqrt{-32231})$、$\omega=(1+\sqrt{-32231})/2$ である。元の軌道の $j$ 不変量から得る二つの逆変換の二次係数は $264,-720$。差は $984$ であり、共通の剰余 $18$ は
 
 $$
- (\omega-264,\omega+720):6^\infty=(41,\omega-18)=\mathfrak p,\qquad
- \mathrm{Cl}(K)=\langle[\mathfrak p]\rangle\simeq C_{242}
+(\omega-264,\omega+720):6^\infty=(41,\omega-18)=\mathfrak p,\qquad
+\mathrm{Cl}(K)=\langle[\mathfrak p]\rangle\simeq C_{242}
 $$
 
 を与える。差の $984$ は座標の共通の二次変更で変化しない。根の $18$ は、元の $x$ を $y=x/288$ と規格化したことに依存する。$-32231$ は [明記した二通りの選択条件](selector.md) の下で絶対値最小となる。一方では 41 を選択条件に使っていない。
@@ -43,15 +43,15 @@ $$
 $j_k$ を $\mathfrak p^k$ に対応する特異モジュラスとする。類群の非自明な二次指標を使った交代和とその還元を
 
 $$
- A=\sum_{k=0}^{241}(-1)^k(j_k-1728)=C\sqrt{193},\qquad
- \Omega=\overline A\in\mathbb F_{41^2}
+A=\sum_{k=0}^{241}(-1)^k(j_k-1728)=C\sqrt{193},\qquad
+\Omega=\overline A\in\mathbb F_{41^2}
 $$
 
 と書く。整数区間演算と有限体の計算で別々に $\Omega^2=3$ を得た。$N=N_{K/\mathbb Q}(-2-\omega)=8064$ とすると、次の整数恒等式と法 41 の一致が成り立つ。
 
 $$
- \frac{L_3(t)}{48}=64-Nt^2+41t(204t-8),\qquad
- \boxed{\frac{L_3(t)}{L_3(0)}=1-3t^2=N_{\mathbb F_{41^2}/\mathbb F_{41}}(1+t\Omega)\quad\bmod41.}
+\frac{L_3(t)}{48}=64-Nt^2+41t(204t-8),\qquad
+\boxed{\frac{L_3(t)}{L_3(0)}=1-3t^2=N_{\mathbb F_{41^2}/\mathbb F_{41}}(1+t\Omega)\quad\bmod41.}
 $$
 
 $N/64\equiv\Omega^2\equiv3$ は非平方である。従って $\omega$ の二つの値 $18,24$ に対し $-2-\omega$ の平方剰余の符号が逆になる。$-2-18\equiv12^2$ が正の側である。$256\cdot193C^2-481$ を 41 で割ると法 41 で 29 になるため、平方の一致は法 $41^2$ には伸びない。
@@ -63,20 +63,20 @@ $N/64\equiv\Omega^2\equiv3$ は非平方である。従って $\omega$ の二つ
 $W=W_1$ とし、$D_x=x\partial_x,\ f(r)=2r^2(r+1),\ \phi_r(z)=(f(r-z)-f(r))/z$ を用いる。
 
 $$
- U_r=\frac{W^3}{x^2}\{1+\phi_r(D_x+f(r)U_r)U_r\},\qquad
- u_n(r)=[x^n]U_r,\quad \delta_i(p,r)=u_{ip}(r)-u_i(r)\bmod p.
+U_r=\frac{W^3}{x^2}\{1+\phi_r(D_x+f(r)U_r)U_r\},\qquad
+u_n(r)=[x^n]U_r,\quad \delta_i(p,r)=u_{ip}(r)-u_i(r)\bmod p.
 $$
 
 $\beta=\overline{j_0-1728}=\overline{j_0-744}$ とする。$\operatorname{Tr}(\lambda_r\beta^n)=u_n(r)$ を $0\le n<242$ で課し、$\mathbb F_{41^{242}}$ からのトレースで
 
 $$
- M(r)=-4f(r)\operatorname{Tr}(\lambda_r(\beta^{41}-\beta)),\quad B(m)=1-(m-1)^{20}
+M(r)=-4f(r)\operatorname{Tr}(\lambda_r(\beta^{41}-\beta)),\quad B(m)=1-(m-1)^{20}
 $$
 
 と置く。$M$ の零点は $0,22,38,40$ だけであり、各々から 1 を引くと平方になる。初期値が単元であることと素数幅の漸化式を使うと、全 $m\ge1$ に対して
 
 $$
- \boxed{B(m)M(m)^{40}=B(m)=B(m)L_m^{40}\quad\bmod41.}
+\boxed{B(m)M(m)^{40}=B(m)=B(m)L_m^{40}\quad\bmod41.}
 $$
 
 従って $L_m=0$ なら $(\frac{m-1}{41})=+1$。最初の 242 項のトレース表示は一般の列にも可能である。元の方程式に特有なのは零点集合と初期値の計算である。[恒等式の証明](selector.md) ｜ [全剰余の検査](selector.txt)
@@ -90,8 +90,8 @@ $\chi(p)=(\frac p{167})(\frac p{193})$ とする。41 は $K$ で分解する。
 $T^{ip}-T^i=H Q_i+R_i$ と割り算し、$\ell_r(b^j)=u_j(r)$ を $j<242$ で定めると
 
 $$
- \delta_i(p,r)=\ell_r(b^{ip}-b^i)+
- \sum_k [T^k]Q_i\,\sum_j [T^j]H\,u_{j+k}(r).
+\delta_i(p,r)=\ell_r(b^{ip}-b^i)+
+\sum_k [T^k]Q_i\,\sum_j [T^j]H\,u_{j+k}(r).
 $$
 
 二つのベクトルの独立性は、両方の補正を打ち消す線形写像の集合が次元 240 であることを意味する。実際の $\ell_1$ がそこに入らない証明が必要になる。固定された 242 個の値だけで $r=1$ の全係数を再現する方法は、全ての標数 $p\ge5$ で第 243 項までに破綻する。
@@ -102,7 +102,7 @@ $$
 
 | 対象 | 結果 |
 |---|---|
-| $32000<p\le200000,\ \chi(p)=-1$ | 7198 素数、$r=1,2,3$ の 21594 組全てで $\delta_1\ne0$ |
+| $32000< p\le200000,\ \chi(p)=-1$ | 7198 素数、$r=1,2,3$ の 21594 組全てで $\delta_1\ne0$ |
 | $L_{200007}\bmod100003^2$ | 757326614 |
 | $L_{399999}\bmod199999^2$ | 14672626642 |
 | $11\nmid m(m+1)$ の非消滅保証 | $1\le m\le10^{1003}$ |

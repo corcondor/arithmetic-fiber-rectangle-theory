@@ -7,45 +7,56 @@ Here $m$ denotes an index of the [original unmodified bracket](../fourth/interva
 ## Three neighboring integers
 
 Let $Q$ be the good primes $5\le q\le10000$ at which both 2 and 3 are quadratic residues. A prime is good here if both root sets in the [prime tables](../eighth/method.md) are empty. There are 32 such primes, including 167, 193 and 311. Define
+
 $$
- v(x)_q=\frac{1-(x/q)}{2}\bmod 2\quad(q\in Q),\qquad b=v(-1),
+v(x)_q=\frac{1-(x/q)}{2}\bmod 2\quad(q\in Q),\qquad b=v(-1),
 $$
+
 where $(x/q)$ denotes the Legendre symbol and $x$ is a unit at the chosen primes. If $L_m=0$, then $m>10^{740}$ by the [finite result](../twelfth/parity.md), and $m\bmod q\in\{0,-1\}$ by the [prime-step theorem](../fifth/scalar.md). Since 1 through 4 are all squares at these primes,
+
 $$
-                 v(m-1)=v(m-2)=v(m-3)=b.
+v(m-1)=v(m-2)=v(m-3)=b.
 $$
+
 All three positive integers are units at every $q\in Q$.
 
 For the following statement put $T=32000$ (or the larger bound justified by [the new computation](scan.md)). Define
+
 $$
- \mathcal B_r(T)=\{p>T:\ p\text{ prime},\ p^2\mid L_{2p+r}\},\qquad
- E_1=\{7\},\ E_2=\varnothing,\ E_3=\{5\}.
+\mathcal B_r(T)=\{p>T:\ p\text{ prime},\ p^2\mid L_{2p+r}\},\qquad
+E_1=\{7\},\ E_2=\varnothing,\ E_3=\{5\}.
 $$
 
 **Necessary condition.** If $L_m=0$, then for **each** $r\in\{1,2,3\}$ of the same parity as $m$,
+
 $$
- \boxed{b\in\operatorname{span}_{\mathbb F_2}
-       \{v(p):p\in E_r\cup\mathcal B_r(T)\}.}
- \tag{1}
+\boxed{b\in\operatorname{span}_{\mathbb F_2}
+\{v(p):p\in E_r\cup\mathcal B_r(T)\}.}
+\tag{1}
 $$
+
 In fact the primes used outside $E_r$ may be restricted to those dividing $m-r$ to an odd power.
 
 **Proof.** Suppose $p\ge5$ divides $m-r$. The integer $m-r$ is even, so $2p\mid m-r$. Also $p\nmid L_r$ for $r=1,2,3$. If either of the first two differences is nonzero, [the sampling theorem, (5)](sampling.md) applied with $a=(m-r)/p$ gives a finite valuation of $L_m$, which is impossible. Thus necessarily $p^2\mid L_{2p+r}$ by the same theorem.
 
 For $p\le10000$, the lists with zero first discrepancy in rows $1,2,3$ are respectively
+
 $$
- \{7,9043\},\qquad\{443\},\qquad\{5,43,349,619\}.
+\{7,9043\},\qquad\{443\},\qquad\{5,43,349,619\}.
 $$
-From the [second-discrepancy table](../thirteenth/discrepancies.txt) only the sets $E_r$ survive. For $10000<p\le32000$ the [previous scan](../thirteenth/scan.md) has no first failure in these rows. The [current scan](scan.md) specifies the further range checked on all primes. Since $v(2)=v(3)=0$, additivity of $v$ now proves (1).
+
+From the [second-discrepancy table](../thirteenth/discrepancies.txt) only the sets $E_r$ survive. For $10000< p\le32000$ the [previous scan](../thirteenth/scan.md) has no first failure in these rows. The [current scan](scan.md) specifies the further range checked on all primes. Since $v(2)=v(3)=0$, additivity of $v$ now proves (1).
 
 In particular, for each such $r$, if $m-r=c z^2$ with $c$ positive and $T$-smooth (all primes at most $T$), then $L_m\ne0$. The size and prime factors of $z$ are arbitrary. More generally this conclusion holds if $c$ is $T$-smooth times a norm of an integral ideal of $K=\mathbb Q(\sqrt{-32231})$, since all inert primes occur to even powers in that norm. For this last claim apply the linear functional at coordinates 167 and 193 to (1). The two coordinates sum to 1 on $b$ and to 0 on both $v(5),v(7)$. The ideal norm property follows directly from the residue degree two at an inert prime. The conclusion for $m=r$ follows independently from $L_1,L_2,L_3$.
 
 ## How many fields give the same type of test?
 
 For a subset $I\subset Q$ use the product character $\chi_I(x)=\prod_{q\in I}(x/q)$. If $\chi_I(-1)=-1$ then
+
 $$
-       D_I=\prod_{q\in I}(-1)^{(q-1)/2}q=-\prod_{q\in I}q
+D_I=\prod_{q\in I}(-1)^{(q-1)/2}q=-\prod_{q\in I}q
 $$
+
 is a negative fundamental discriminant. Reciprocity gives $\chi_I(p)=(D_I/p)$, using the Kronecker symbol also at 2. For $p>T$ this is negative precisely for inert primes of $\mathbb Q(\sqrt{D_I})$.
 
 An $I$ with $\chi_I(-1)=-1$ and $\chi_I(p)=1$ for every $p\in E_r$ gives an obstruction. If **no** prime of $\mathcal B_r(T)$ is inert in that field, then (1) is impossible. Conversely if (1) fails there is a linear functional zero on the span and nonzero on $b$, obtained by extending a basis. Every such functional is the sum of coordinates on some subset $I$. Thus allowing the field to vary is exactly the span test.

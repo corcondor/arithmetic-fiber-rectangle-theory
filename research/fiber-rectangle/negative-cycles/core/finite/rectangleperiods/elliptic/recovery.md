@@ -5,20 +5,26 @@
 ## 1　主定理
 
 格子 $f(t)=t+t^2+B t^3+C t^4+\cdots$ を使う。元の格子 $f_0$ は $f_0-f_0^2=t$ で一意に定まり、$B=2,C=5$ である。$Y_i=f(it)/t$ と書き、$0,Y_1,Y_c,\infty$ を分岐点とする曲線の不変量を
+
 $$
- J_c(f)=g\left(\frac{f(ct)}{f(t)}\right),\qquad
- g(x)=256\frac{(1-x+x^2)^3}{x^2(1-x)^2}
+J_c(f)=g\left(\frac{f(ct)}{f(t)}\right),\qquad
+g(x)=256\frac{(1-x+x^2)^3}{x^2(1-x)^2}
 $$
+
 とする。添字 $c$ は点の位置で、係数の添字は $[t^i]$ で書く。$c=-1$ では左右の点を使う。
+
 $$
- \ell_m^{a,b}(f)=[t^{m-1}](\operatorname{ad}_{\sigma_a}^{m-1}\sigma_b)(Y_0,\ldots,Y_m).
+\ell_m^{a,b}(f)=[t^{m-1}](\operatorname{ad}_{\sigma_a}^{m-1}\sigma_b)(Y_0,\ldots,Y_m).
 $$
+
 $\ell_m$ 単独なら $(3,5)$ とする。格子 $f,\tilde f$ の値の差を $\Delta$ で表す。
 
 **定理。** $q\ge1$。二格子の係数は $\mathbb Z_7$ にあり、両者の一次・二次係数は1とする。もし
+
 $$
- J_2(\tilde f)\equiv J_2(f)\pmod{7^q}
+J_2(\tilde f)\equiv J_2(f)\pmod{7^q}
 $$
+
 が全係数で成立すれば、次の四条件は同値。
 1. 全ての深さ $m\ge1$ と全ての異なる奇数 $a,b\ge3$ で $\Delta\ell_m^{a,b}\equiv0\pmod{7^q}$。
 2. $\Delta\ell_5\equiv0\pmod{7^q}$。
@@ -30,34 +36,42 @@ $$
 ## 2　深さ5の恒等式
 
 $U=[t^3]J_2,\ V=[t^4]J_{-1}$ と置く。**標数零の恒等式**
+
 $$
- \boxed{\ell_5=\frac{11}{864}U^2+512U+34947072-1056V} \tag{1}
+\boxed{\ell_5=\frac{11}{864}U^2+512U+34947072-1056V} \tag{1}
 $$
+
 が成り立つ。特に $\ell_5$ は二つの三点配置で決まり、右辺の $V$ の係数は七進単元である。
 
 実際、分数を原点で展開し、深さ5で挿入式を4回用いると
+
 $$
- \begin{aligned}
- U&=31104 B-20736,\qquad V=10368(C-B)+9216,\\
- \ell_5&=12317184B^2+10450944B-10948608C+20072448.
- \end{aligned}
+\begin{aligned}
+U&=31104 B-20736,\qquad V=10368(C-B)+9216,\\
+\ell_5&=12317184B^2+10450944B-10948608C+20072448.
+\end{aligned}
 $$
+
 最後の式は $[t^5]f$ までを独立変数として [整数多項式の検算](recovery.py) で恒等的に確認する。$Y_i$ の必要次数は4までなので打切りによる剰余はない。上二式を代入すれば (1) が従う。原格子では $U=41472,V=40320,\ell_5=35500032$ となる。$31104,10368,1056$ は全て7の倍数でないので、主定理の仮定から $B$ が同じ精度で決まり、条件2–4は同値である。
 
 ## 3　格子に含まれる整数の階乗
 
 以下、素数 $p$ を動かすときは両格子を $\mathbb Z_p[[t]]$ 上に取り、一次・二次係数はいずれも1とする。$R(t)=\tilde f(t)/f(t)=1+\sum_{n\ge2}r_nt^n$ とおく。次の十分条件は $m,a,b$ に依存しない。
+
 $$
- \left(\forall n\ge2,\quad \nu_p(r_n)+\nu_p((n+1)!)\ge q\right)
- \quad\Longrightarrow\quad
- \forall m,a,b,\quad\Delta\ell_m^{a,b}\in p^q\mathbb Z_p .\tag{2}
+\left(\forall n\ge2,\quad \nu_p(r_n)+\nu_p((n+1)!)\ge q\right)
+\quad\Longrightarrow\quad
+\forall m,a,b,\quad\Delta\ell_m^{a,b}\in p^q\mathbb Z_p .\tag{2}
 $$
+
 $R$ の代わりに $\tilde f-f$ の $t^{n+1}$ 係数を使っても左の条件は同値である。$f/t$ とその逆が整で、階乗の付値が単調だからである。
 
 **証明。** $v(x)=f'(f^{-1}(x))$ とする。[記号の導出](../order/audit.md) 第3節に従い $U_0=\exp(\xi v(x))$ とする。初項は $\partial_\xi^{b-1}U_0$、反復側は $A=\partial_\xi^{a-1}U_0$ である。通常のポアソン括弧を $\{F,G\}_0=F_\xi G_x-F_xG_\xi$ とし、$U_0$ を一つずつ $\{A,U_0\}_0$ に置き換える変分を $\mathcal D_A$ とすれば次の段は
+
 $$
- F\longmapsto\mathcal D_A F-\partial_\xi^{a-1}\{F,U_0\}_0+\{F,A\}_0 .
+F\longmapsto\mathcal D_A F-\partial_\xi^{a-1}\{F,U_0\}_0+\{F,A\}_0 .
 $$
+
 最後に $(x,\xi)=(0,0)$ での値を取る。重みで除算する操作はなく、$\partial_\xi^j U_0|_{\xi=0}=v^j$。積の微分則から、評価は $v^{(i)}(0)$ の**整数係数**多項式となる。
 
 $f$ の $t^{n+1}$ 係数だけを $\epsilon$ 変えると、逆級数は次数 $n$ まで不変で、$v$ の次数 $n$ の変化は $(n+1)\epsilon$。従って $v^{(n)}(0)$ の変化は $(n+1)!\epsilon$、それより高い $v^{(i)}(0)$ の変化も $i!\epsilon\mathbb Z_p$ に入る。後者は逆関数が一次係数1のとき整数係数の再帰で得られるからである。低次から一つずつ変え、各深さで必要な有限項で止めれば (2) を得る。
@@ -65,43 +79,56 @@ $f$ の $t^{n+1}$ 係数だけを $\epsilon$ 変えると、逆級数は次数 $
 ## 4　観測する三点を選ぶ
 
 $p\ge5$、$c,c-1$ は $p$ 進単元とする。このとき
+
 $$
- J_c(\tilde f)\equiv J_c(f)\bmod p^q
- \quad\Longleftrightarrow\quad
- (c^n-1)r_n\equiv0\bmod p^q\quad(n\ge2).\tag{3}
+J_c(\tilde f)\equiv J_c(f)\bmod p^q
+\quad\Longleftrightarrow\quad
+(c^n-1)r_n\equiv0\bmod p^q\quad(n\ge2).\tag{3}
 $$
+
 実際、$\lambda=f(ct)/f(t)$ とすると $\lambda=c+c(c-1)t+O(t^2)$、$\tilde\lambda$ も初めの二項が同じである。差商
+
 $$
- \frac{g(\tilde\lambda)-g(\lambda)}{\tilde\lambda-\lambda}
+\frac{g(\tilde\lambda)-g(\lambda)}{\tilde\lambda-\lambda}
 $$
+
 は分子を代数的に割り切った意味で整で、法 $p$ で零級数でない。これを見るには、$g(c+X)-g(c)$ を法 $p$ で展開した最初の非零項を $bX^k$ とする。$k=1,2,3$ のいずれかであり、差商の $t^{k-1}$ 係数は $kb(c(c-1))^{k-1}\ne0$。実際
+
 $$
- g'(x)=256\frac{(x-2)(x+1)(2x-1)(x^2-x+1)^2}{x^3(x-1)^3}
+g'(x)=256\frac{(x-2)(x+1)(2x-1)(x^2-x+1)^2}{x^3(x-1)^3}
 $$
+
 で、列挙した異なる因子の根は $p\ge5$ で重ならない。$\mathbb F_p[[t]]$ が整域なので、零でない級数を掛けても全係数の最小付値は変化しない。従って $\Delta J_c$ と $\Delta\lambda=\lambda(R(ct)-R(t))/R(t)$ は同じ精度で零に合同である。これで (3) が従う。
 
 $p=7,c=2$ のとき、$3\nmid n$ なら $2^n-1$ は単元、$3\mid n$ なら $\nu_7(2^n-1)=1+\nu_7 n$。$n=3$ では $\nu_7(4!)=0$。それ以外の $3\mid n,\ n\ge6$ では
+
 $$
- \nu_7((n+1)!)\ge 1+\nu_7 n .
+\nu_7((n+1)!)\ge 1+\nu_7 n .
 $$
+
 $7\nmid n$ なら $n+1\ge7$、$7\mid n$ なら $n\ge21$ であり、積が $7$ と $n$ の異なる因子を含むからである。従って (2) に足りない可能性があるのは $r_3$ の一桁だけ。$\Delta C=r_3+r_2$ より条件4があれば十分。条件1から2は直ちに従う。これで主定理の証明が完了する。
 
-**有限精度で必要な係数。** $p=7,c=2$ の差商は定数項が厳密に零で一次係数が単元。従って $N$ が $\nu_7((N+1)!)\ge q$ を満たすなら、$n<N$ の (3) には $J_2$ の $N$ 次までで足りる。$q=1$ では $N=6$ で、$J_2$ の6次までと $[t^4]J_{-1}$ から全深さ・全重みの評価が法7で決まる。最少の観測個数を主張するものではない。
+**有限精度で必要な係数。** $p=7,c=2$ の差商は定数項が厳密に零で一次係数が単元。従って $N$ が $\nu_7((N+1)!)\ge q$ を満たすなら、$n< N$ の (3) には $J_2$ の $N$ 次までで足りる。$q=1$ では $N=6$ で、$J_2$ の6次までと $[t^4]J_{-1}$ から全深さ・全重みの評価が法7で決まる。最少の観測個数を主張するものではない。
 
 ## 5　一桁の必要性と、二次逆関数を外した場合の反例
 
 $$
- \tilde f=f_0(1+7^{q-1}u t^3),\qquad u\in\mathbb Z_7^\times.
+\tilde f=f_0(1+7^{q-1}u t^3),\qquad u\in\mathbb Z_7^\times.
 $$
+
 (3) から $J_2(\tilde f)\equiv J_2(f_0)\bmod 7^q$ は全係数で成り立つ。ところが
+
 $$
- \ell_5(\tilde f)-\ell_5(f_0)=-10948608\cdot7^{q-1}u
+\ell_5(\tilde f)-\ell_5(f_0)=-10948608\cdot7^{q-1}u
 $$
+
 の付値はちょうど $q-1$。特に $q=1,\ u=107/33$ で
+
 $$
- \boxed{\ell_5(\tilde f)=0,\qquad
- J_2(\tilde f)\equiv J_2(f_0)\pmod7,\qquad \ell_3(\tilde f)=1728.}
+\boxed{\ell_5(\tilde f)=0,\qquad
+J_2(\tilde f)\equiv J_2(f_0)\pmod7,\qquad \ell_3(\tilde f)=1728.}
 $$
+
 このとき $[t^4]\tilde f^{-1}=-107/33$。元の二次逆関数を持たない。**元の予想への反例ではない。** 格子を自由にしたまま一つの $j$ 級数を法7で与えるだけでは証明できないことを示す。
 
 ## 6　7を固定する必要はあるか

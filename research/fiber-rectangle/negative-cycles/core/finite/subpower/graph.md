@@ -19,9 +19,11 @@ pairs need not be zeros. This is not an improved estimate for $Z(X)$.
 
 **Theorem.** Given the reduction below and the field-counting theorem NF
 in [count.md, §1](count.md), for every $\varepsilon>0$,
+
 $$
-              Z(X)\ll_\varepsilon X^\varepsilon .
+Z(X)\ll_\varepsilon X^\varepsilon .
 $$
+
 In particular $\log(1+Z(X))/\log X\to0$. This neither proves finiteness
 nor supplies an effective upper limit for the first possible zero.
 
@@ -32,17 +34,21 @@ $J=\lceil C_0 H_0\rceil$ with the constant there. Outside $m\equiv -1$
 modulo 5 the number of zeros is $O(H_0)$. The same bound holds for the
 separated zeros on the last disc. Every remaining zero yields
 $n=m+1\in5\mathbb Z$ and $y=r/5\in\mathbb Z$ with
+
 $$
-      0<n\le X+1,\qquad |y|\le 2X,\qquad
-      \nu_5(y-d(n))\ge A-1.                                      \tag{1}
+0<n\le X+1,\qquad |y|\le 2X,\qquad
+\nu_5(y-d(n))\ge A-1.                                      \tag{1}
 $$
+
 Here $5d(n)=D(-1+n)$ and $d\in n\mathbb Z_5[[n]]$. In the **formal series
 ring before substituting** $n=5z$, its reduction is described by
+
 $$
- \bar n=R(v)=\frac{v(v^2-2)}{4-3v^2},\qquad
- \bar d=2(\bar n+2)\frac{\bar n+v}{v}-2,\qquad
- v=3\bar n+O(\bar n^2).                                          \tag{2}
+\bar n=R(v)=\frac{v(v^2-2)}{4-3v^2},\qquad
+\bar d=2(\bar n+2)\frac{\bar n+v}{v}-2,\qquad
+v=3\bar n+O(\bar n^2).                                          \tag{2}
 $$
+
 We write $\bar n$ for the independent variable in characteristic 5.
 Reduction of the evaluated values on $5\mathbb Z_5$ would lose this
 information. The reduction concerns a necessary condition only.
@@ -62,9 +68,11 @@ Set $T=A-1$. There is at most one $y$ per $n$ once $5^T>4X$. Take any fixed
 finite family of monomials $M_i$ such that $M_i(n,d(n))$ are linearly
 independent over $\mathbb Q_5$. For every vector $\lambda$ integral at 5
 with a unit entry, the series
+
 $$
-                 g(z)=\sum_i\lambda_i M_i(5z,d(5z))
+g(z)=\sum_i\lambda_i M_i(5z,d(5z))
 $$
+
 has Gauss valuation bounded above by a constant $B_0$ independent of
 $\lambda$: take the valuation of any nonsingular square coefficient minor,
 using the adjugate. The coefficient of $z^j$ has valuation at least $j$.
@@ -92,7 +100,7 @@ polynomial truncations and then in the limit. The determinant is integral
 of ordinary absolute value at most $s!(2X)^E<5^{aB}$ for large $X$.
 It vanishes. Each class therefore has a relation, including classes with
 fewer than $s$ points. Apply the preceding bound and use
-$E/B=8/(3(k+3))<\varepsilon/2$. This case uses neither NF nor (2).
+$E/B=8/(3(k+3))< \varepsilon/2$. This case uses neither NF nor (2).
 
 ## 3. An algebraic series and a moving equation
 
@@ -119,17 +127,21 @@ ordinary bound is $s!(2X)^{sD}$. Thus for all such large scales there is
 a primitive integral polynomial $Q_X$, unique up to sign, vanishing at
 all the pairs. Taking signed minors of $s-1$ independent rows and dividing
 by their common divisor gives
+
 $$
-          \|Q_X\|_\infty\le X^{O_D(1)}.                         \tag{3}
+\|Q_X\|_\infty\le X^{O_D(1)}.                         \tag{3}
 $$
+
 Choose the rows so the nonpivot minor $U$ is nonsingular. Normalize
 $Q_X$ at the pivot over $\mathbb Q_5$. The difference from $P$ has zero
 pivot and its other coefficients solve a system with matrix $U$ and
 right side divisible by $5^T$. Therefore
+
 $$
-       \nu_5(Q_X/Q_{X,\mathrm{piv}}-P)
-       \ \ge\ T-\nu_5(\det U)\ \ge\ T-O_D(\log X) .             \tag{4}
+\nu_5(Q_X/Q_{X,\mathrm{piv}}-P)
+\ \ge\ T-\nu_5(\det U)\ \ge\ T-O_D(\log X) .             \tag{4}
 $$
+
 Here the valuation on a vector is the minimum. This also shows that
 the pivot of the primitive $Q_X$ is a 5-adic unit for large $X$.
 Consequently $\bar Q_X$ is a nonzero scalar times $\bar P$.
@@ -170,9 +182,11 @@ Suppose the genus is zero. Write the function field as $K(s)$ and
 $n=N(s)=c\prod_i(s-a_i)^{e_i}$, with the $a_i$ distinct finite zeros
 or poles and nonzero signed exponents. Choose $a$ among them maximizing
 $\lambda=\nu(s-a)$. Then
+
 $$
-       \nu(s-a_i)=\min(\lambda,\nu(a-a_i)).
+\nu(s-a_i)=\min(\lambda,\nu(a-a_i)).
 $$
+
 For equal valuations this follows by maximality. The valuation group on
 $K$ is divisible, but the whole valuation need not have rank one.
 If $\lambda$ is outside the subgroup $\nu(K^\times)$, write
@@ -197,10 +211,12 @@ can merge distinct linear factors, and cancelling common factors can
 remove poles. Neither can increase their number.
 
 On the other hand the second relation of (2) gives
+
 $$
-                 v=\frac{2\bar n(\bar n+2)}{\bar y-2\bar n-2}
-                     \ \in k(\bar u).
+v=\frac{2\bar n(\bar n+2)}{\bar y-2\bar n-2}
+\ \in k(\bar u).
 $$
+
 This is nonconstant, because $\bar n=R(v)$ is transcendental.
 $R$ has two simple finite poles (the denominator has distinct roots
 and is coprime to the numerator) and one simple pole at infinity.

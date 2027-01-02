@@ -30,17 +30,21 @@ value $2\pi i$.
 
 **Lemma.** Let $P$ be an integer linear combination of products of
 such path integrals, of total word length $w$. Suppose
+
 $$
-              P=c\tau^w\quad\text{motivically},\qquad c\in\mathbb Q .
+P=c\tau^w\quad\text{motivically},\qquad c\in\mathbb Q .
 $$
+
 Then
+
 $$
- \boxed{D_w c\in\mathbb Z,\qquad
- D_w= 2^{2w+\nu_2(w!)}
-       \prod_{\substack{3\le p\le w+1\\p\ \mathrm{prime}}}
-          p^{r_p+\nu_p(r_p!)},\qquad
-              r_p=\lfloor w/(p-1)\rfloor.}                    \tag{1}
+\boxed{D_w c\in\mathbb Z,\qquad
+D_w= 2^{2w+\nu_2(w!)}
+\prod_{\substack{3\le p\le w+1\\p\ \mathrm{prime}}}
+p^{r_p+\nu_p(r_p!)},\qquad
+r_p=\lfloor w/(p-1)\rfloor.}                    \tag{1}
 $$
+
 Powers of $\tau$ in the input can be counted as length-one
 loop integrals. Integer coefficients and a motivic identity are
 important. In particular (1) is not a test that infers a motivic
@@ -97,10 +101,12 @@ Choose $g$ with $u=\chi_p(g)$, a primitive root modulo $p^2$
 for odd $p$ or 5 for $p=2$. These characters are available:
 $\mathbb Q(i)$ is disjoint from the odd prime-power cyclotomic
 tower and corresponds to $1+4\mathbb Z_2$ at 2. Now
+
 $$
-             \prod_{j=0}^{w-1}(g-u^j)\colon F^0\longrightarrow F^w
-                                                                  \tag{2}
+\prod_{j=0}^{w-1}(g-u^j)\colon F^0\longrightarrow F^w
+\tag{2}
 $$
+
 **over the integers at $p$**, one filtration step at a time.
 Each element of $F^w$ evaluated on its length-$w$ word gives
 a $\mathbb Z_p$ multiple of $\tau^w$. Indeed, on a product of
@@ -113,9 +119,11 @@ each factor must receive exactly its full length. There is
 **no factorial from symmetrization**.
 
 Applying (2) to the identity therefore gives
+
 $$
-                  c\prod_{j=0}^{w-1}(u^w-u^j)\in\mathbb Z_p .
+c\prod_{j=0}^{w-1}(u^w-u^j)\in\mathbb Z_p .
 $$
+
 This comparison can be made inside the rational motivic period
 space tensored with $\mathbb Q_p$, since $\tau^w$ is nonzero.
 For odd $p$, $\nu_p(u^k-1)$ is zero unless $p-1$ divides $k$,
@@ -143,13 +151,15 @@ Two useful variants follow from the proof.
 
 ## 2. A formula for every even weight double zeta
 
-Let $w$ be even, $2\le s<w$, and normalize
+Let $w$ be even, $2\le s< w$, and normalize
 $Z=\zeta^{\mathfrak m}(s,w-s)/\tau^w$. For $j,k\ge1,\ j+k\le w$ set
+
 $$
-  P_{jk}=I_{-1\to i}(0^{j-1}1\,0^{k-1}1),\qquad
-  H_{jk}=\frac12\left(\frac{P_{jk}}{\tau^{j+k}}+
-       \frac{\overline P_{jk}}{(-\tau)^{j+k}}\right).
+P_{jk}=I_{-1\to i}(0^{j-1}1\,0^{k-1}1),\qquad
+H_{jk}=\frac12\left(\frac{P_{jk}}{\tau^{j+k}}+
+\frac{\overline P_{jk}}{(-\tau)^{j+k}}\right).
 $$
+
 Words are written with latest letter first, with forms $dz/z$
 and $dz/(z-1)$ on the straight chord. The bar reflects the path
 and conjugates the data. On taking complex periods, $H_{jk}$
@@ -157,9 +167,11 @@ is the real part **after** division. The positive sign in $Z$
 as a word on $0\to1$ results from the two occurrences of $dz/(z-1)$.
 
 There are unique rational $f_{jk}$ and $c$ with
+
 $$
-            Z=\sum_{j+k\le w} f_{jk} H_{jk}+c.                \tag{3}
+Z=\sum_{j+k\le w} f_{jk} H_{jk}+c.                \tag{3}
 $$
+
 All coefficients are effectively computable, including $c$.
 For a statement at ordinary word length exactly $w$, multiply
 (3) by $\tau^w$, replace each $\tau$ on the first chord by
@@ -194,10 +206,12 @@ and proves uniqueness. In particular the argument determining
 that it is rational precedes any numerics.
 
 Take
+
 $$
-         A=2\operatorname{lcm}_{j,k}\operatorname{den}(f_{jk}),
-             \qquad L=A D_w
+A=2\operatorname{lcm}_{j,k}\operatorname{den}(f_{jk}),
+\qquad L=A D_w
 $$
+
 with an empty lcm equal to one. Then $Lc$ is an integer by (1).
 Evaluate $L$ times the difference in (3) in a real interval of
 width less than one and read its unique integer. Such a precision
@@ -220,14 +234,16 @@ are the following. All others vanish.
 | $(6,2)$ | $-5324800/33201$ | $(7,1)$ | $-120012800/365211$ |
 
 The integer test gives
+
 $$
 \begin{aligned}
- D_8 &=356725555200,\qquad A=23790574962,\\
- L&=8486706061846668902400,\\
- Lc&=-42956534054117376,\\
- c&=\boxed{-2522230657/498304406476800}.
+D_8 &=356725555200,\qquad A=23790574962,\\
+L&=8486706061846668902400,\\
+Lc&=-42956534054117376,\\
+c&=\boxed{-2522230657/498304406476800}.
 \end{aligned}
 $$
+
 Multiplying by $\tau^8$ gives a concrete real formula for the
 double sum occurring in the second-order spin calculation.
 For example its coefficient there is $-64$ in the selected
@@ -262,8 +278,7 @@ are the tail estimates used with outward-rounded ball arithmetic.
   ends in 1 and a nonempty prefix begins in 0. At depth $r$,
   bounding every denominator by 1 gives a tail after outer
   index $H$ at most
-  $(2/3)^{H+1}\sum_{j\ge1}\binom{j-1}{r-1}(3/4)^j
-   =3^r(2/3)^{H+1}$.
+  $(2/3)^{H+1}\sum_{j\ge1}\binom{j-1}{r-1}(3/4)^j =3^r(2/3)^{H+1}$.
 * Each interval after scaling must have radius less than $1/8$
   and contain a unique integer. Empty or ambiguous intervals
   fail the test. This last step would not be justified by a

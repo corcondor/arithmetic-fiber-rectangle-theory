@@ -14,19 +14,23 @@ Use the [exchange notation](exchange.md), $Q_e=P_e$ or
 $K_e=P_e-I/N$, $N\ge2$, $\tau=N^{-h}\operatorname{Tr}$.
 Write $c$ for the number of components including isolated vertices,
 $r=h-c$, $M=2^r$. We take $r\ge1$. Let
+
 $$
- \mathcal X=\{x=(w_uw_v)_{uv\in E}: w\in\{\pm1\}^h\}
-                   \cong(\mathbb Z/2)^r .
+\mathcal X=\{x=(w_uw_v)_{uv\in E}: w\in\{\pm1\}^h\}
+\cong(\mathbb Z/2)^r .
 $$
+
 Its characters are indexed by $T$ meeting each component in an
 even number of sites, by $\chi_T(x)=\prod_{u\in T}w_u$. For any
 $F$ with $\partial F=T$, one has $\chi_T(x)=\prod_{e\in F}x_e$.
 Fix the positive strengths $J_e$. Consider either
+
 $$
-  f_x(\beta)=\tau\exp\!\left(\beta\sum_e x_eJ_e Q_e\right)
-  \quad\text{or}\quad
-  f_x(\beta)=\tau\prod_{e\text{ in fixed order}}\exp(\beta x_eJ_e Q_e).
+f_x(\beta)=\tau\exp\!\left(\beta\sum_e x_eJ_e Q_e\right)
+\quad\text{or}\quad
+f_x(\beta)=\tau\prod_{e\text{ in fixed order}}\exp(\beta x_eJ_e Q_e).
 $$
+
 We normalize the trace, **not** the vector by a partition function.
 
 **Span theorem.** For each of these four experiments, outside a proper
@@ -42,11 +46,13 @@ Distinct real exponentials are independent on an interval, by
 differentiating a putative relation and using Vandermonde.
 Consequently it suffices to exhibit $M$ independent coefficient
 vectors. Use the rates
+
 $$
-                  \lambda_y=\gamma\sum_e y_e J_e,\qquad
-         y\in\mathcal X,\qquad
-         \gamma=1\ (P),\quad\gamma=1-1/N\ (K).
+\lambda_y=\gamma\sum_e y_e J_e,\qquad
+y\in\mathcal X,\qquad
+\gamma=1\ (P),\quad\gamma=1-1/N\ (K).
 $$
+
 They are distinct off finitely many proper hyperplanes.
 
 ## 2. Simultaneous exponential
@@ -76,9 +82,11 @@ generate the symmetric group on each connected component, and
 all transpositions there are conjugate. Hence the prescribed signs
 must be constant on its edges. The two possible common spaces
 on a component of order $h_i\ge2$ have dimensions
+
 $$
-      A_i=\binom{N+h_i-1}{h_i},\qquad B_i=\binom{N}{h_i}.
+A_i=\binom{N+h_i-1}{h_i},\qquad B_i=\binom{N}{h_i}.
 $$
+
 They are the symmetric and alternating tensors. The second is zero
 if $h_i>N$. These common spaces persist at the prescribed rate for
 all strengths. The same minor argument makes their multiplicities
@@ -101,14 +109,18 @@ product of positive projectors is positive: expand the product,
 whose terms are permutations with positive trace.
 
 For $P$, the coefficient matrix has entries $a(xy)$ with
+
 $$
-             a(z)=2^{-|E|}\tau\prod_e(I+z_eP_e)
+a(z)=2^{-|E|}\tau\prod_e(I+z_eP_e)
 $$
+
 in the chosen order. Its eigenvalue at character $T$ is
+
 $$
-  \sum_{z\in\mathcal X}\chi_T(z)a(z)=
-    M\,2^{-|E|}\sum_{\partial F=T}\tau\prod_{e\in F}P_e>0 .
+\sum_{z\in\mathcal X}\chi_T(z)a(z)=
+M\,2^{-|E|}\sum_{\partial F=T}\tau\prod_{e\in F}P_e>0 .
 $$
+
 This is exactly the T-join orthogonality identity. At least one
 such $F$ exists, and each ordered permutation has positive trace.
 This finishes the proof.

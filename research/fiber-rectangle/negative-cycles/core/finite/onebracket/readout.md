@@ -17,12 +17,14 @@ $h=w+r$, $K=w-r$, $M=h-2$, $\delta=w-3r$.
 Write $Q_F(t)$ for the one-position polynomial of the
 [mixed moment theorem](../rectangleperiods/rect_phys/weighted.md),
 with the $1/h!$ included. Then
+
 $$
- \boxed{\qquad
- Q_F(t)=(-1)^{r+1}2^r r!M\,
-          \frac{t}{t+r}\big(t f_F+J_F(t,0)\big).
- \qquad}                                                       \tag{1}
+\boxed{\qquad
+Q_F(t)=(-1)^{r+1}2^r r!M\,
+\frac{t}{t+r}\big(t f_F+J_F(t,0)\big).
+\qquad}                                                       \tag{1}
 $$
+
 In the argument $(t,0)$ the second coordinate is the absolute
 exponent. With the alternative convention this is
 $j_F(t-1,4-4t)$. Thus for $t>1$ it is outside the usual range
@@ -38,9 +40,11 @@ weights. By (3)–(4) of the variation proof $J_F(-r,0)=r f_F$,
 so the numerator is divisible by $t+r$. Also $J_F(0,0)=0$.
 The result is a polynomial of degree at most $K$ divisible by $t^2$.
 For a single iterated pair its coefficient of $t^K$ is
+
 $$
- (-1)^{r+1}2^r r! M\prod_{i=0}^{r-2}(b-a+i(a+1)).
+(-1)^{r+1}2^r r! M\prod_{i=0}^{r-2}(b-a+i(a+1)).
 $$
+
 Taking $t=1$ gives $(-1)^{r+1}2 r!M L_F$. In particular the
 leading coefficient need not tell us the value at 1.
 
@@ -58,29 +62,37 @@ uses $\partial K_F=[F,U]$, closed under the same brackets.
 For any such $F$ set $W(j)=L_{\{\sigma_{3+2j},F\}}$,
 $X=(r+1)^2$ and $W(-1)=0$. By equation (1) of
 [the variation proof](variation.md),
+
 $$
- W(j)=2M X^{j+1} L_F
-      +2^r\big((r(2j-2)+2-\delta) f_F-(2j+2)j_F(1,2j)\big).       \tag{2}
+W(j)=2M X^{j+1} L_F
++2^r\big((r(2j-2)+2-\delta) f_F-(2j+2)j_F(1,2j)\big).       \tag{2}
 $$
+
 The polynomial part has degree at most $r$, so the $r+1$
 values $W(0),\ldots,W(r)$ suffice to recover
+
 $$
- L_F=\frac{\Delta^{r+1}W(-1)}{2M(X-1)^{r+1}} .                 \tag{3}
+L_F=\frac{\Delta^{r+1}W(-1)}{2M(X-1)^{r+1}} .                 \tag{3}
 $$
+
 Subtract the exponential from (2), interpolate the polynomial
 at $-2$ and restore $2M L_F/X$. This defines $W(-2)$ without
 introducing a negative-weight Lie generator. By (1) and (2),
+
 $$
- \boxed{\quad Q_F(2)=
- (-1)^{r+1}\frac{r!M}{r+2}
- \left(W(-2)+2L_F\left(6r+2+\delta-\frac M X\right)\right).
- \quad}                                                       \tag{4}
+\boxed{\quad Q_F(2)=
+(-1)^{r+1}\frac{r!M}{r+2}
+\left(W(-2)+2L_F\left(6r+2+\delta-\frac M X\right)\right).
+\quad}                                                       \tag{4}
 $$
+
 If $L_F$ is already known, only $W(0),\ldots,W(r-1)$ are needed.
 In particular for $L_F=0$,
+
 $$
- W(-2)=\sum_{j=0}^{r-1}(-1)^{j+1}\binom{r+1}{j+2} W(j).       \tag{5}
+W(-2)=\sum_{j=0}^{r-1}(-1)^{j+1}\binom{r+1}{j+2} W(j).       \tag{5}
 $$
+
 This is the vanishing of the $(r+1)$-st forward difference
 starting at $-2$.
 
@@ -97,19 +109,23 @@ Take $F=77\,\operatorname{ad}_{\sigma_3}^2\sigma_7
  -157\,\operatorname{ad}_{\sigma_5}^2\sigma_3$, so
 $r=3$, $h=16$, $M=14$. Its scalar is $77(60288)-157(29568)=0$.
 Direct insertion on the grid gives
+
 $$
- \begin{array}{c|rrr}
-  3+2j&3&5&7\\ \hline
-  W(j)&381841920&1066947840&1948320000
- \end{array}
+\begin{array}{c|rrr}
+3+2j&3&5&7\\ \hline
+W(j)&381841920&1066947840&1948320000
+\end{array}
 $$
+
 Equations (4)–(5) recover
+
 $$
- \begin{aligned}
- W(-2)&=-6W(0)+4W(1)-W(2)=28419840,\\
- Q_F(2)&=\frac{84}5\,W(-2)=477453312.
- \end{aligned}
+\begin{aligned}
+W(-2)&=-6W(0)+4W(1)-W(2)=28419840,\\
+Q_F(2)&=\frac{84}5\,W(-2)=477453312.
+\end{aligned}
 $$
+
 The earlier mixed calculation used a doubled position.
 Here only equal-weight bracket inputs are used to obtain its answer.
 The **weights and depths of the tests have changed**. In the
@@ -126,10 +142,12 @@ excesses $d$ and $f_G\ne0$. They may be obtained from
 brackets with sufficiently large terminal weight.
 For $m=4s+d-2$ the measured scalar $R_G=2^{1-r-s}L_{\{G,F\}}$
 yields
+
 $$
- J_F(s+1,4s+d)=
- \frac{M f_F j_G(r,\delta)+(rm-sM) f_F f_G-R_G}{m f_G}.
+J_F(s+1,4s+d)=
+\frac{M f_F j_G(r,\delta)+(rm-sM) f_F f_G-R_G}{m f_G}.
 $$
+
 The coefficients depending only on the **chosen tests** are
 computed once from their words. Interpolate each polynomial of
 degree at most $r-1$ in $q=4s+d$ to $q=0$.
@@ -148,12 +166,14 @@ moments separate all Lie elements.
 Let $S_{H,u}$ have the two normalizations and the meaning specified
 in the [motivic transfer theorem](../pathlength/transfer.md).
 For $H$ even and $H\ge h+4+2j$, that theorem gives
+
 $$
- \partial_{\{\sigma_{3+2j},F\}} S_{H,r+1}=
- -c_H\frac{2(r+1)!}{r+2}(h+2+2j)
- W(j)\,[z^{H-h-4-2j}]\frac{\mathcal M((r+2)z)}{\mathcal M(z)^{r+2}},
- \quad\mathcal M(z)=\frac{\pi z}{\sin(\pi z)}.
+\partial_{\{\sigma_{3+2j},F\}} S_{H,r+1}=
+-c_H\frac{2(r+1)!}{r+2}(h+2+2j)
+W(j)\,[z^{H-h-4-2j}]\frac{\mathcal M((r+2)z)}{\mathcal M(z)^{r+2}},
+\quad\mathcal M(z)=\frac{\pi z}{\sin(\pi z)}.
 $$
+
 The last factor is a positive rational times a known Tate power:
 in its logarithm all positive even coefficients are positive.
 Here $c_H=(-1)^{H/2}2H/(H/2-1)!$. The scalar is read as

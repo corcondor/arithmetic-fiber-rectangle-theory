@@ -35,23 +35,25 @@ the difference by $Q_4(j)$ and reduction modulo $p$ leaves the
 nonzero signed binomial coefficient at $j$.
 
 For $D=6$ use $Q=Q_3$. The proper fraction is
+
 $$
-             \frac{u(x)}{Q(x)Q(x-1)},\qquad
- u(x)=\begin{cases}
- 1&E\equiv2\pmod6,\\
- x^2+1&E\equiv4\pmod6 .
- \end{cases}
+\frac{u(x)}{Q(x)Q(x-1)},\qquad
+u(x)=\begin{cases}
+1&E\equiv2\pmod6,\\
+x^2+1&E\equiv4\pmod6 .
+\end{cases}
 $$
+
 The other root $-1-j$ is absent on $1,\ldots,N$. Multiplication by
 $Q(j)$ and reduction modulo $p$ leaves just the terms at $j$ and,
-if $j<N$, at $j+1$. Neither numerator vanishes at a surviving node.
+if $j< N$, at $j+1$. Neither numerator vanishes at a surviving node.
 If $j=N$ we are done. Otherwise the consecutive signed binomial
 weights have ratio $-(N-j)/(j-1)$. The respective partner
 denominators are $Q(j-1)=-2j$ and $Q(j+1)=2(j+1)$ modulo $p$.
 
 * If $u=1$, cancellation would require $jN-1=0\bmod p$,
   so $N\equiv j^{-1}\equiv-1-j\bmod p$. This contradicts
-  $0<N+1+j<p$.
+  $0< N+1+j< p$.
 * If $u=x^2+1$, then $u(j)=-j$ and $u(j+1)=j+1$ modulo $p$.
   Both fractions left after removing $Q(j)$ are $1/2$.
   Cancellation would require $2j=N+1$, which we excluded.
@@ -81,8 +83,9 @@ the hits on the second root to the first. The two sets of positions
 are disjoint and lie in an interval of endpoint distance $\le x$.
 There are at most $\lfloor x/q\rfloor+1$ hits.
 It follows that
+
 $$
- \nu_p U\le\nu_p(x!)+\lfloor\log_p((N+1)^2)\rfloor.
+\nu_p U\le\nu_p(x!)+\lfloor\log_p((N+1)^2)\rfloor.
 $$
 
 Write $\theta_2(y)=\sum_{p\le y}\log_2 p$. The elementary bound
@@ -92,17 +95,21 @@ For an even integer $>2$ no prime is added. The number of split
 primes $\le y$ is at most $y/l$. Thus the total possible excess
 of split primes $\le x$ over the factorial on the logarithmic scale
 is at most
+
 $$
- 2\sum_{p\le x,\ {\rm split}}\log_2 x
- \le 2\theta_2(x)+\frac{2x}{l\ln2}<5x.
+2\sum_{p\le x,\ {\rm split}}\log_2 x
+\le 2\theta_2(x)+\frac{2x}{l\ln2}<5x.
 $$
+
 For the integral here, sum $\int_p^x dt/t$ over split primes.
 For the saving just use inert primes up to $2^{16}$. Rounding each
 summand down to a multiple of $2^{-24}$, the certificate gives
+
 $$
- \sum_{p\le2^{16},\ {\rm inert}}\frac{\lfloor\log_2p\rfloor}{p}
- \ \ge\ \frac{108822576}{2^{24}}\ >\ 6.4 .
+\sum_{p\le2^{16},\ {\rm inert}}\frac{\lfloor\log_2p\rfloor}{p}
+\ \ge\ \frac{108822576}{2^{24}}\ >\ 6.4 .
 $$
+
 For $l=3$ the numerator is $114295175$. Using only
 $\lfloor x/p\rfloor$ from the factorial saves more than
 $6.4x-2^{17}$.
@@ -110,9 +117,11 @@ $6.4x-2^{17}$.
 Finally $U>(N!)^2$ and $x!\le x4^N(N!)^2$.
 Consequently the log of the part of $U$ supported on primes
 $>x$ is greater than
+
 $$
-       0.4x-2^{17}-\log_2 x>2\log_2 x\qquad (x\ge2^{19}+1).
+0.4x-2^{17}-\log_2 x>2\log_2 x\qquad (x\ge2^{19}+1).
 $$
+
 The last inequality holds at the endpoint and the gap increases.
 One term has logarithm less than $2\log_2 x$. Thus one can even
 exclude a specified term, in particular the possible middle term.

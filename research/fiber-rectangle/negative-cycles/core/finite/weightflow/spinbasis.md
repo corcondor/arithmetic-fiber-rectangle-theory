@@ -13,39 +13,49 @@ is needed here.
 
 Let $m\ge3$ be arbitrary, $r=m-1$, $k=\lfloor m/2\rfloor$.
 Choose any $n\ge1$. Set
+
 $$
- S=4\cdot 2^{\nu_2(k)},\quad P=S(n-1)+2,\quad
- p_j=P+4j\quad(0\le j<n),\quad u=\lceil m/2\rceil.
+S=4\cdot 2^{\nu_2(k)},\quad P=S(n-1)+2,\quad
+p_j=P+4j\quad(0\le j<n),\quad u=\lceil m/2\rceil.
 $$
+
 Take any $D>mp_{n-1}$ satisfying
+
 $$
- 2^{\max(2,\lfloor\log_2m\rfloor)}\ \mid\ D+2r.
+2^{\max(2,\lfloor\log_2m\rfloor)}\ \mid\ D+2r.
 $$
+
 Put $h=D+2m$, $w=D+m$, $q_j=D-rp_j$,
 $H_j=\operatorname{ad}_{\sigma_{p_j+1}}^r\sigma_{q_j+1}$.
 Thus all $H_j$ have the **same** weight $w$ and depth $m$. They
 are linearly independent by [the binary ordering](ordered.md).
 Let $N_m=2^{2m-1}(h-2)m!$. For the given projection put
+
 $$
- Q_j(t)=\frac1{h!}\Pi_{H_j}\mathbb E
-       (t X_1+X_2+\cdots+X_{m+1})^h.
+Q_j(t)=\frac1{h!}\Pi_{H_j}\mathbb E
+(t X_1+X_2+\cdots+X_{m+1})^h.
 $$
+
 We give an exact test of an unknown rational linear combination of
 these brackets. In the following matrix each row corresponds to a
 bracket. The first column measures equal weights, and the others
 are coefficients of the polynomial in one marked variable:
+
 $$
-  A_{j0}=Q_j(1)/N_m,\qquad
-  A_{ji}=[t^{u+Si}]Q_j(t)/N_m\quad(1\le i<n).
+A_{j0}=Q_j(1)/N_m,\qquad
+A_{ji}=[t^{u+Si}]Q_j(t)/N_m\quad(1\le i<n).
 $$
+
 In particular, the $i$th new measurement uses the moment with powers
 $u+Si$ on $X_1$ and $h-u-Si$ on the **sum** of the remaining variables,
 divided by the corresponding two factorials.
 
 **Theorem.** $A$ is integral and
+
 $$
- \boxed{\nu_2(\det A)=r-\nu_2(m).}                         \tag{1}
+\boxed{\nu_2(\det A)=r-\nu_2(m).}                         \tag{1}
 $$
+
 The loss at equal weights is exactly $n-1$ rational dimensions.
 Exactly $n-1$ further scalar linear observations suffice, the least
 possible number. In particular a nonzero element of this kernel
@@ -61,30 +71,36 @@ by that power of two. It reduces to all ones.
 
 Now work in $\mathbb F_2[[t]]$ and suppress $j$ in $p,q$.
 We have $p\equiv2,\ q\equiv0\bmod4$, $q>p\ge P$. Set
+
 $$
- E=(t^p+t)((1+t)^p+1+t)+t(t+1),\qquad
- J=(t^p+t)(1+t)^q+t^{q+1}+t^p .
+E=(t^p+t)((1+t)^p+1+t)+t(t+1),\qquad
+J=(t^p+t)(1+t)^q+t^{q+1}+t^p .
 $$
+
 Then $E/t\equiv(1+t)^p$ and $J/t\equiv(1+t)^q$ modulo $t^P$.
 For example the extra term of $E/t$ is
 $t^{p-1}((1+t)^p+1+t)$, with zero constant in the second factor.
 The marked formula gives
+
 $$
- t^{-u}Q_j(t)/N_m=
- \begin{cases}
- (E/t)^k(1+t^q)/(1+t),&m=2k+1,\\
- (E/t)^{k-1}(J/t),&m=2k.
- \end{cases}
+t^{-u}Q_j(t)/N_m=
+\begin{cases}
+(E/t)^k(1+t^q)/(1+t),&m=2k+1,\\
+(E/t)^{k-1}(J/t),&m=2k.
+\end{cases}
 $$
+
 Thus up to and including degree $S(n-1)$ these rows are
 $B(t)U(t)^j$ with $B(0)=1$, where
+
 $$
- \begin{array}{c|cc}
-       &B(t)&U(t)\\\hline
- 2k+1 &(1+t)^{kP-1}&(1+t)^{4k}\\
- 2k   &(1+t)^{D-kP}&(1+t)^{-4k}.
- \end{array}
+\begin{array}{c|cc}
+&B(t)&U(t)\\\hline
+2k+1 &(1+t)^{kP-1}&(1+t)^{4k}\\
+2k   &(1+t)^{D-kP}&(1+t)^{-4k}.
+\end{array}
 $$
+
 The missing constant column is precisely the reduced first column.
 Replace row $j$ by its $j$th forward difference at zero, using rows
 $0,\ldots,j$. This lower unitriangular operation replaces $U^j$
@@ -110,9 +126,11 @@ does not prescribe the determinant valuation in (1).
 
 Choose any additional $\ell\ge0$ distinct even numbers $d$
 satisfying
+
 $$
- d\equiv2\pmod4,\qquad r(d-p_{n-1})\ge d,\qquad md<D .
+d\equiv2\pmod4,\qquad r(d-p_{n-1})\ge d,\qquad md<D .
 $$
+
 One may choose these first and then increase $D$ in the specified
 progression. Add the corresponding rows $H_d$ and one column
 $-C_d$ for each such $d$, with the notation of
@@ -133,9 +151,11 @@ first two pairs.
 take the **full** $[N^{-m}]$ coefficient of the corresponding
 normalized moment, before applying the motivic Lie functional. For
 example the first is
+
 $$
- [N^{-m}]\frac{\mathbb E(X_1+\cdots+X_{m+1})^h}{N_m h!}.
+[N^{-m}]\frac{\mathbb E(X_1+\cdots+X_{m+1})^h}{N_m h!}.
 $$
+
 The $n+\ell$ numbers, lifted as prescribed, are jointly algebraically
 independent over the field of single motivic zetas with algebraic
 coefficients. One can take the union of one such choice for each

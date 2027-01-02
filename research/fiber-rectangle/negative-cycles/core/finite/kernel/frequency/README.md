@@ -5,8 +5,8 @@
 記号の入力を $y+\varepsilon y^{1+t}$ とし、$\varepsilon^2=0$ とする。$t$ は周波数のずれである。$T=y\partial_y$、$u_i=T^iu$ と置くと、[塔の公式](../tower/README.md) から元の $G_m$ の微分多項式は
 
 $$
- F_1(u)=u_4,\qquad F_{m+1}(u)=DF_m(u)[u_1u_2-2uu_3]+
- (2uT^3+4u_1T^2+u_2T)F_m(u).
+F_1(u)=u_4,\qquad F_{m+1}(u)=DF_m(u)[u_1u_2-2uu_3]+
+(2uT^3+4u_1T^2+u_2T)F_m(u).
 $$
 
 $F_m(y+\varepsilon y^{1+t})=a_m y^m+\varepsilon d_m(t)y^{m+t}$ とする。従って $a_m=L_m/4^{m-1}$、$d_m(t)$ は整数係数多項式で、[最初の一次変分](../jet.md) の $2^{1-m}$ 倍である。$v=\nu_7$ と置く。
@@ -14,32 +14,32 @@ $F_m(y+\varepsilon y^{1+t})=a_m y^m+\varepsilon d_m(t)y^{m+t}$ とする。従�
 **定理。** 次の多項式によって、元の整数の零点は $R_m(0)=0$ と同値になる。
 
 $$
- R_m(t)=\frac{d_m(t)-m a_m}{t(m+1+t)}\in\mathbb Z[t],\qquad
- R_m(0)=\frac{(3m+1)a_m}{m+1}.
+R_m(t)=\frac{d_m(t)-m a_m}{t(m+1+t)}\in\mathbb Z[t],\qquad
+R_m(0)=\frac{(3m+1)a_m}{m+1}.
 $$
 
 $m=7q$ または $m=7q-1$、$q\ge1$ なら
 
 $$
- \boxed{\operatorname{ord}_t(R_m\bmod 7)=q-1,\qquad
- 7^{1-q}R_m(7z)\in\mathbb Z_7[z],\qquad
- \deg\big(7^{1-q}R_m(7z)\bmod7\big)=q-1.}
+\boxed{\operatorname{ord}_t(R_m\bmod 7)=q-1,\qquad
+7^{1-q}R_m(7z)\in\mathbb Z_7[z],\qquad
+\deg\big(7^{1-q}R_m(7z)\bmod7\big)=q-1.}
 $$
 
 従って $\overline{\mathbb Q}_7$ で $v(t)>0$ の根は重複込みでちょうど $q-1$ 個あり、全て $v(t)\ge1$。それらを $7\alpha_i$ とすると、[平面の傾き](../slopes/README.md) は
 
 $$
- v(c_m)=q-1+\sum_{i=1}^{q-1}v(\alpha_i).
+v(c_m)=q-1+\sum_{i=1}^{q-1}v(\alpha_i).
 $$
 
-特に $0<v(t)<1$ の環域には一つも根がない。$v(0)=+\infty$ とし、$\alpha_i=0$ はまだ排除していない。この和は実際に深さ $m$ の一つの変分から作るもので、深さを動かす補間の根 $\kappa_r$ とは異なる。
+特に $0< v(t)<1$ の環域には一つも根がない。$v(0)=+\infty$ とし、$\alpha_i=0$ はまだ排除していない。この和は実際に深さ $m$ の一つの変分から作るもので、深さを動かす補間の根 $\kappa_r$ とは異なる。
 
 ## 1　動く座標での一次変分
 
 $X=y+O(y^2)$ を塔の解とする。$E=\varepsilon\partial_\varepsilon$ とし、新しい座標 $x=X+\varepsilon Y$ を
 
 $$
- x-(T-tE)x-2xT^3x+(Tx)T^2x=0,\qquad Y=y^{1+t}(1+O(y))
+x-(T-tE)x-2xT^3x+(Tx)T^2x=0,\qquad Y=y^{1+t}(1+O(y))
 $$
 
 で定める。周波数 $n+t$ の一次項で対角は $1-n$ だから解は一意。形式記号 $y^t$ の微分は $Ty^t=t y^t$ で、先頭係数1の単元の $t$ 乗には二項展開を使う。以後 $E_x$ は $x$ を固定する $\varepsilon\partial_\varepsilon$ とする。$\mathcal W=Tx$、$D=x\partial_x$ とすると $T=\mathcal W\partial_x$。$W$ は $\mathcal W$ の定数部である。
@@ -48,7 +48,7 @@ $F_m$ は全次数 $m$ であるから $F_{m+1}(x)$ を得る作用素は
 $T-tE+2xT^3+4(Tx)T^2+(T^2x)T-m$ となる。$E=E_x+\varepsilon Y\partial_x$ を使うと、これは正確に
 
 $$
- D-tE_x+2(D+1)\mathcal K D^2-m,\qquad \mathcal K=\mathcal W^3/x^2 .
+D-tE_x+2(D+1)\mathcal K D^2-m,\qquad \mathcal K=\mathcal W^3/x^2 .
 $$
 
 実際 $T+2xT^3+4(Tx)T^2+(T^2x)T=(1-T^2x)T+2T^2(xT)$ であり、
@@ -59,9 +59,9 @@ $\beta=(\mathcal W^2\partial_x\mathcal V-\mathcal V^2/2)/x$ と置く。
 $(D+1)\beta=T^4 x$ は積の微分で分かる。$f(i)=2i^2(i+1)$ として
 
 $$
- F_m(x)=(D+1)\prod_{s=1}^{m-1}(Q-s)\beta,
- \qquad Q=D-tE_x+\mathcal K f(D).
- \tag{1}
+F_m(x)=(D+1)\prod_{s=1}^{m-1}(Q-s)\beta,
+\qquad Q=D-tE_x+\mathcal K f(D).
+\tag{1}
 $$
 
 逆変換 $y=X^{-1}(x)-\varepsilon Y y/W+O(\varepsilon^2)$ の一次項を入れると、左辺の $\varepsilon x^{m+t}$ 係数は $d_m(t)-ma_m$。右辺には $m+1+t$ の因子が掛かる。$t=0$ では $d_m(0)=ma_m$、また $F_m$ の各単項式の微分指数和が $3m+1$ なので $d'_m(0)=(3m+1)a_m$。モニックな多項式による割り算で冒頭の公式を得る。
@@ -73,15 +73,15 @@ $\omega=W\partial_x h/h$ とすると、座標を固定した変分は
 $\mathcal W=W(1+\varepsilon h\omega)$。$V=W W'$ とし $\mathcal V=V+\varepsilon h U$ とすれば
 
 $$
- U=2V\omega+W^2\omega'+W\omega^2,\qquad
- \omega=t+(V-2DV)\omega+U-2DU-2(x/W)\omega U.
+U=2V\omega+W^2\omega'+W\omega^2,\qquad
+\omega=t+(V-2DV)\omega+U-2DU-2(x/W)\omega U.
 $$
 
 後式は $\mathcal W=x+\mathcal W(\mathcal V-2D\mathcal V)+t\varepsilon Y$ の一次項である。$t$ 以外の右辺は次数を上げる。従って $\omega\in t\mathbb Z_7[t][[x]]$、定数項は $t$。
 $t=7z$ とすると $D\log H=(x/W)\omega-t\in 7x\mathbb Z_7[z][[x]]$、$H(0)=1$ なので
 
 $$
- v([x^l]H)\ge-v(\lfloor l/7\rfloor!).
+v([x^l]H)\ge-v(\lfloor l/7\rfloor!).
 $$
 
 ここでは $z$ の全係数の付値の最小を取る。実際、指数関数の中で次数が7の倍数でない項は指数化後も整である。次数 $7u$ の項を $b$ 回使う分母 $u^b b!$ は $(ub)!$ を割る。これは $ub$ 文字を長さ $u$ の巡回置換 $b$ 個に分けた置換数から分かる。積を取れば主張となる。
@@ -90,7 +90,7 @@ $\mathcal K$ と $\beta$ の定数部は $x\mathbb Z_7[[x]]$ にあり、$\varep
 
 ## 3　経路上での7の数え方
 
-(1) の $Q$ は $x^i$ と $\varepsilon x^{i+t}$ の二列でともに対角 $i$ を持ち、他の項は添字を上げる。$m$ で切断すると $\prod_{s<m}(Q-s)$ の最終行は $(m-1)!$ 倍の左固有行である。実際、最終ブロックを単位行列に規格化して左固有行を後退代入で解けばよい。従って添字 $i$ から出る各跳躍では行列の非対角成分を $m-i$ で割り、出発点に $\beta$、最後に $(m-1)!$ を掛けて全経路を足す。
+(1) の $Q$ は $x^i$ と $\varepsilon x^{i+t}$ の二列でともに対角 $i$ を持ち、他の項は添字を上げる。$m$ で切断すると $\prod_{s< m}(Q-s)$ の最終行は $(m-1)!$ 倍の左固有行である。実際、最終ブロックを単位行列に規格化して左固有行を後退代入で解けばよい。従って添字 $i$ から出る各跳躍では行列の非対角成分を $m-i$ で割り、出発点に $\beta$、最後に $(m-1)!$ を掛けて全経路を足す。
 
 一次項には $\beta$ または一つの跳躍にちょうど一度だけ $7H$ の因子がある。$7\mid m-i$ なら $f(i)$ または $f(i+7z)$ が7の倍数なので、この出発点での損失は高々 $v((m-i)/7)$。それ以外の分母は単元である。
 
@@ -125,23 +125,31 @@ $(d_m(7z)-ma_m)/(m+1+7z)\in 7^q\mathbb Z_7[z]$。$7z$ を除くと定理の整�
 $7\mid m$ または $49\mid m+1$ とし、$s=v(2m^2(m+1))\ge2$、$N_j=\lfloor (m-1)/7^j\rfloor$ と置く。上記 $q-1=N_1$ 個の根を $\rho_i=7\alpha_i$ と書く。
 
 **定理。** $1\le h\le s$ の全てで
+
 $$
- \boxed{\sum_i\min(h,v(\rho_i))\ \ge\ \sum_{j=1}^h N_j.}
+\boxed{\sum_i\min(h,v(\rho_i))\ \ge\ \sum_{j=1}^h N_j.}
 $$
+
 また [指数因子の整性](../layers/README.md) を使うと、$T_m=L_m/(4^{m-1}(m-1)!(m+1))$ に対し
+
 $$
- \sum_i v(\rho_i)=v(c_m)=\sum_{j\ge1}N_j+v(T_m).
+\sum_i v(\rho_i)=v(c_m)=\sum_{j\ge1}N_j+v(T_m).
 $$
+
 従って $T_m$ が単元で $m-1<7^{h+1}$ なら、全ての根は $v(\rho_i)\le h$ を満たす。特に $m=7^b(1+7^d)$、$b>d\ge1$ では $s=2b$ と取れて
+
 $$
- 1\le v(\rho_i)\le b+d .
+1\le v(\rho_i)\le b+d .
 $$
+
 ここで根は正の付値を持つものに限る。
 
 **証明。** 第2、3節を $t=7^h z$ として繰り返す。$D\log H$ は係数ごとに $7^h$ の倍数であり、次数が $7^h$ の倍数でない対数項は指数化後も整。従って $v([x^l]H)\ge-v(\lfloor l/7^h\rfloor!)$。一次入力には $7^hH$ が掛かる。また $i,i+t$ はいずれも $m$ と $7^{\min(h,v(m-i))}$ を法として一致する。ゆえに両方の $f$ はその冪で割れ、出発点での損失は高々 $\max(v(m-i)-h,0)$。飛び越した区間で $7^h\mid m-i$ を数えれば $H$ の損失も含めて総損失は $v(N_h!)$ 以下である。最後に $7^h z$ を除くと
+
 $$
- v(R_m(7^h z))\ge v((m-1)!)-v(N_h!)=\sum_{j=1}^h N_j .
+v(R_m(7^h z))\ge v((m-1)!)-v(N_h!)=\sum_{j=1}^h N_j .
 $$
+
 左辺は係数の最小付値である。$R_m$ の最小付値が0なので、分解体で各一次因子について置換前後の最小付値の差を足すと、左辺は $\sum_i\min(h,v(\rho_i))$ に等しい。積の最小付値が和になることは、最小付値を0に揃えてから剰余体の多項式の積を取れば分かる。次の等式は $R_m(0)$ の公式と $v(L_{H_m})=v(m+1)$ を使えば得られる。単元かつ $N_{h+1}=0$ のとき二式を比較すれば結論が従う。
 
 一方、$v(T_m)>0$ のときこの二式は根がちょうど零になる場合も許す。一様な下界だけで非消滅を結論できない。

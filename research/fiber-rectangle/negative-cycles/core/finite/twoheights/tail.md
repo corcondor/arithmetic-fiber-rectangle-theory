@@ -6,7 +6,7 @@ following interpolation and sign distributions.
 
 Let $k=r-1\ge1$, $D=a-1,E=b-1$ be unequal positive even integers
 as in [the variation theorem](proof.md). Take $D\nmid E$ and
-$s=E\bmod D$, $0<s<D$. Here $s$ is an exponent residue.
+$s=E\bmod D$, $0< s< D$. Here $s$ is an exponent residue.
 We consider the leading coefficient $[q^k]J_{k+1}(2,q)$, not $L_{k+1}$.
 
 **Theorem.** For each fixed outer exponent $D$ there is a finite
@@ -28,12 +28,14 @@ provide an eventual sign.
 
 By (3) in the [coefficient proof](proof.md) divide by the positive
 number $P_{k+1}(2)k!$. For $k>E-D$ the result is
+
 $$
- H_s(k)=\frac1{k!}\nabla^k\frac{x^s-1}{x^D-1}\bigg|_{x=2}
-       =\sum_{\rho^D=1,\ \rho^s\ne1}
-        \frac{\rho(\rho^s-1)}{D}
-        \frac1{\prod_{j=2}^{k+2}(j-\rho)}.                     \tag{1}
+H_s(k)=\frac1{k!}\nabla^k\frac{x^s-1}{x^D-1}\bigg|_{x=2}
+=\sum_{\rho^D=1,\ \rho^s\ne1}
+\frac{\rho(\rho^s-1)}{D}
+\frac1{\prod_{j=2}^{k+2}(j-\rho)}.                     \tag{1}
 $$
+
 Indeed the polynomial part has degree at most $E-D$, and the
 residues of the proper part give exactly these terms. At
 $k\le E-D$ the polynomial part dominates by §5 there.
@@ -43,13 +45,15 @@ inner letter is unbounded.
 For exact computations one can avoid choosing any roots. Work in
 the quotient by $C_D=(X^D-1)/(X^2-1)$ and take ordinary monic
 remainders. Then
+
 $$
- H_s(k)=[X^{D-s-1}]\prod_{j=2}^{k+2}(j-X)^{-1}\pmod{C_D}.      \tag{2}
+H_s(k)=[X^{D-s-1}]\prod_{j=2}^{k+2}(j-X)^{-1}\pmod{C_D}.      \tag{2}
 $$
+
 The notation means a coefficient of the reduced polynomial,
 not a reduction of a number. To prove (2), apply the functional
 $\sum_{\rho^D=1}\rho(\rho^s-1)g(\rho)/D$ to each monomial $X^i$
-with $0\le i<D-2$. It gives exactly $\mathbf1_{i=D-s-1}$ by
+with $0\le i< D-2$. It gives exactly $\mathbf{1}_{i=D-s-1}$ by
 orthogonality. This is the same extraction by a Kronecker delta
 that motivates the rectangle construction. The formula holds
 even though $s$ need not be relatively prime to $D$.
@@ -61,10 +65,12 @@ $\xi,\bar\xi$ has strictly greatest real part among the poles.
 Neither residue is zero. The standard
 [gamma ratio estimate](https://dlmf.nist.gov/5.11#iii) applied to (1)
 gives, with $b=\xi(\xi^s-1)\Gamma(2-\xi)/D\ne0$,
+
 $$
-   \frac{\Gamma(k+3)}{k^c} H_s(k)
-   =2|b|\cos(\omega\log k+\arg b)+O_D(k^{-\eta})                \tag{3}
+\frac{\Gamma(k+3)}{k^c} H_s(k)
+=2|b|\cos(\omega\log k+\arg b)+O_D(k^{-\eta})                \tag{3}
 $$
+
 for some $\eta>0$ (take the smaller of one and the real-part gap,
 or just one in the absence of other poles). Each fixed open phase
 interval recurs on real intervals of lengths tending to infinity.
@@ -99,9 +105,11 @@ method of [B. Poonen, *p-adic interpolation of iterates*](https://arxiv.org/abs/
 applied to a block of factors. Take $M=2p(p-1)$ if $p\ge5$, and
 $M=36$ if $p=3$. For $a_0=0,\ldots,M-1$, the evolution from index
 $a_0+pz$ to index $a_0+pz+M$ in a single product of (1) has multiplier
+
 $$
-        R_\rho(z)=\prod_{j=3}^{M+2}(j+a_0+pz-\rho)^{-1}.
+R_\rho(z)=\prod_{j=3}^{M+2}(j+a_0+pz-\rho)^{-1}.
 $$
+
 It is a restricted power series in $z$, with degree-$i$
 coefficient divisible by $p^i$. Its constant term is 1 modulo $p$:
 a block of $p$ consecutive denominator factors reduces to
@@ -123,14 +131,18 @@ restricted power series.
 
 Let $d_n$ be the $n$-th forward difference at $t=0$ of
 $H_s(a_0+Mt)$. Applying the result to (1),
+
 $$
- \nu_p(d_n)\ge
- \begin{cases}\lceil n/2\rceil&p\ge5,\\ n&p=3.\end{cases}
+\nu_p(d_n)\ge
+\begin{cases}\lceil n/2\rceil&p\ge5,\\ n&p=3.\end{cases}
 $$
+
 Consequently
+
 $$
-       G_{a_0}(t)=\sum_{n\ge0}d_n\binom tn                     \tag{4}
+G_{a_0}(t)=\sum_{n\ge0}d_n\binom tn                     \tag{4}
 $$
+
 is a restricted power series on the closed unit disk.
 Every ordinary monomial of degree $i$ has coefficient of valuation
 at least $c_p i$, with $c_p=1/2-1/(p-1)$ for $p\ge5$ and

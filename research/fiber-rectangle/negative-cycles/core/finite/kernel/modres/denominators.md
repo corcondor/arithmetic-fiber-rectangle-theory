@@ -3,56 +3,72 @@
 2026年12月31日。柴原勇太（corcondor）原案・研究課題、AI 共同研究。未査読。
 
 元の $P=P_0,\ B=T^3W$ に対して
+
 $$
- (P-m)Y=B,\qquad m\ge1 \tag{1}
+(P-m)Y=B,\qquad m\ge1 \tag{1}
 $$
+
 を考える。[固有基底の公式](../dual/README.md)から、原点で正則な形式解の存在と $L_m=L_{G_m}=0$ が同値である。明示的に選んだ $p$ で全ての解の係数に分母が増える必要があること、別の $p$ では有界な解がただ一つ存在し得ることを示す。
 
 ## 1　曲率が指定する間隔内に分母の記録が更新される
 
-$p\ge5$、$1\le r\le p-2,\ m\equiv r\bmod p,\ m>r$、$p\nmid L_r$ とする。$v=\nu_p$。$k$ を [曲率の最初の非零差](../../thirteenth/curvature.md) とし、$k<\infty$ を仮定する。従って $\operatorname{ord}_s\det\Psi_r=(2k+1)p$。
+$p\ge5$、$1\le r\le p-2,\ m\equiv r\bmod p,\ m>r$、$p\nmid L_r$ とする。$v=\nu_p$。$k$ を [曲率の最初の非零差](../../thirteenth/curvature.md) とし、$k< \infty$ を仮定する。従って $\operatorname{ord}_s\det\Psi_r=(2k+1)p$。
 
 **定理2。** 仮に (1) に正則な形式解があれば、自由係数の取り方によらず、その全ての解 $Y=\sum Y_n x^n$ に対し
+
 $$
- 0=b_0<b_1<\cdots,\qquad 1\le b_{j+1}-b_j\le k,
- \qquad v(Y_{r+pb_j})\le-v(m-r)-j
- \tag{2}
+0=b_0<b_1<\cdots,\qquad 1\le b_{j+1}-b_j\le k,
+\qquad v(Y_{r+pb_j})\le-v(m-r)-j
+\tag{2}
 $$
+
 となる整数列が存在する。係数体は $\mathbb Q_p$ を含む完備付値体でよい。特に
+
 $$
- \liminf_{n\to\infty}\frac{v(Y_n)}n\le-\frac1{pk},
- \qquad \operatorname{rad}_p(Y)\le p^{-1/(pk)}<1 .
+\liminf_{n\to\infty}\frac{v(Y_n)}n\le-\frac1{pk},
+\qquad \operatorname{rad}_p(Y)\le p^{-1/(pk)}<1 .
 $$
+
 従って、分母が劣指数的にしか増えない形式解まで全て排除できる。
 
 **証明。** $D=x\partial_x,\ K=W^3/x^2,\ f(i)=2i^2(i+1),\ V=WW',\ \beta=(W^2V'-V^2/2)/x$ とする。$B=(D+1)\beta$ だから $Y=(D+1)y$ で
+
 $$
- (D+Kf(D)-m)y=\beta.
+(D+Kf(D)-m)y=\beta.
 $$
+
 $A=f(m),\ \Theta=D+AU,\ U=KG,\ G=1-(6m^2+4m)U+(6m+2)\Theta U-2\Theta^2U$ と置く。$K,G,U,\beta$ は $p$ 進整。$D-m$ を右から作用させる記法で
+
 $$
- \widehat y=y+\big((6m+2)U-2\Theta U\big)(D-m)y+2U(D-m)^2y,
- \qquad (D-m+AU)\widehat y=G\beta .
+\widehat y=y+\big((6m+2)U-2\Theta U\big)(D-m)y+2U(D-m)^2y,
+\qquad (D-m+AU)\widehat y=G\beta .
 $$
+
 これは [第18稿の恒等式](../../eighteenth/affine.md) の標数零での形で、積の微分からも検算できる。変換 $y\mapsto\widehat y$ は対角が1の整な下三角行列で、逆も同じ性質を持つ。
 
 $N_i=[x^i]AU$ とし、$p\nmid i$ のとき $N_{i/p}=0$ と約束する。一般に整数 $h\ge1$ で
+
 $$
- v(N_i-N_{i/p})\ \ge\ \min(v(i),h-1) \qquad(i\ge1)
- \tag{3}
+v(N_i-N_{i/p})\ \ge\ \min(v(i),h-1) \qquad(i\ge1)
+\tag{3}
 $$
+
 を仮定する。今の定理では $h=1$ で自動的に成り立つ。$L=p^h$、$\mathcal A(z)=\exp(\sum_{j\ge0} z^{p^j}/p^j)$ とし
+
 $$
- C=\prod_{L\nmid i}\mathcal A(x^i)^{(N_i-N_{i/p})/i},
- \quad Z=C\widehat y,\quad F=CG\beta.
+C=\prod_{L\nmid i}\mathcal A(x^i)^{(N_i-N_{i/p})/i},
+\quad Z=C\widehat y,\quad F=CG\beta.
 $$
+
 [Artin–Hasse の積表示](../../fourteenth/sampling.md) より $C$ とその逆は整。積の対数微分で
+
 $$
- \left(D-m+p^{h-1}\sum_{j\ge1}c_j x^{Lj}\right) Z=F,
- \quad c_j=\frac{N_{Lj}-N_{p^{h-1}j^\circ}}{p^{h-1}}\in\mathbb Z_p,
- \qquad j^\circ=j/p^{v(j)}.
- \tag{4}
+\left(D-m+p^{h-1}\sum_{j\ge1}c_j x^{Lj}\right) Z=F,
+\quad c_j=\frac{N_{Lj}-N_{p^{h-1}j^\circ}}{p^{h-1}}\in\mathbb Z_p,
+\qquad j^\circ=j/p^{v(j)}.
+\tag{4}
 $$
+
 実際 $L\nmid i$ の次数では全ての差が望遠和となる。$i=Lj$ の次数では $DC/C$ に残る最後の添字が $p^{h-1} j^\circ$ となり、残りの差は (3) により全て $p^{h-1}$ で割れる。
 
 $h=1$ に戻る。$p\nmid j$ なら $c_j\equiv A\delta_j\bmod p$。一般には $c_j\equiv A\sum_{a=0}^{v(j)}\delta_{j^\circ p^a}\bmod p$。従って $c_1,\ldots,c_{k-1}$ は $p$ の倍数で $c_k$ は単元である。次数 $r$ では $F_r\equiv L_r/(4^{r-1}(r-1)!(r+1))\bmod p$ が単元で、$v(Z_r)=-v(m-r)<0$。他の剰余類は (4) の対角が単元なので全て整である。
@@ -61,32 +77,40 @@ $r+p b$ 次の $Z$ の係数がそれ以前の全係数より真に低い負の�
 
 
 **任意の反例への適用。** [第14稿の指標計算](../../fourteenth/characters.md)による $m\equiv0,-1\bmod167,193$ を使い、奇数 $m$ では $r=1$、偶数では $r=2$ とする。$m=1,2$ は直接排除される。
+
 $$
- \chi(n)=(n/167)(n/193)
+\chi(n)=(n/167)(n/193)
 $$
-とすると $\chi(m-r)=-1$ であり、$\chi(2),\chi(3),\chi(5),\chi(7),\chi(13)$ は全て $1$。従って $m-r$ に奇数乗で現れて $\chi(p)=-1$ となる $p\ge11,\ p\ne13$ がある。$L_1=1,\ L_2=-36$ は単元で、$r(r+1)(6r+1)\not\equiv0\bmod p$。[定数根の制限](../../cusp/cusp.pdf#page=45)から $k<\infty$ が従う。従って元の予想に対する任意の反例で上記の素数が選べる。これは既稿の一般定理を使うものであり、大きな添字までの検査を仮定しない。
+
+とすると $\chi(m-r)=-1$ であり、$\chi(2),\chi(3),\chi(5),\chi(7),\chi(13)$ は全て $1$。従って $m-r$ に奇数乗で現れて $\chi(p)=-1$ となる $p\ge11,\ p\ne13$ がある。$L_1=1,\ L_2=-36$ は単元で、$r(r+1)(6r+1)\not\equiv0\bmod p$。[定数根の制限](../../cusp/cusp.pdf#page=45)から $k< \infty$ が従う。従って元の予想に対する任意の反例で上記の素数が選べる。これは既稿の一般定理を使うものであり、大きな添字までの検査を仮定しない。
 
 ## 2　先頭の係数が単元のときの解の完全な分離
 
 (3) と (4) が成り立ち、$c_1$ が単元とする。この節では $r$ への条件を外し、$m$ は正整数とする。
 
 **定理3。** $L_m=0$ なら、(1) の解のうち $p$ 進収束半径が1以上のものはただ一つである。その解は $p^{h-1}Y\in\mathbb Z_p[[x]]$ を満たす。他の全ての解の収束半径は厳密に
+
 $$
- p^{-1/(p^{h-1}(p-1))}
+p^{-1/(p^{h-1}(p-1))}
 $$
+
 である。
 
-**証明。** $L$ を法として (4) を分ける。$n\not\equiv m\bmod L$ の列では $v(n-m)\le h-1$ なので、$p^{h-1}Z$ は次数順に整となる。$m=r_0+aL,\ 0\le r_0<L$ とし、残る列の $p^{h-1}Z_{r_0+jL}$ を $z_j$ と書くと
+**証明。** $L$ を法として (4) を分ける。$n\not\equiv m\bmod L$ の列では $v(n-m)\le h-1$ なので、$p^{h-1}Z$ は次数順に整となる。$m=r_0+aL,\ 0\le r_0< L$ とし、残る列の $p^{h-1}Z_{r_0+jL}$ を $z_j$ と書くと
+
 $$
- p(j-a)z_j+\sum_{l=1}^j c_l z_{j-l}=F_{r_0+jL},\qquad j\ge0 .\tag{5}
+p(j-a)z_j+\sum_{l=1}^j c_l z_{j-l}=F_{r_0+jL},\qquad j\ge0 .\tag{5}
 $$
+
 まず $j\ge1$ の式だけを解く。$\prod_{i\ge0}\mathbb Z_p$ の上で左辺は法 $p$ で対角 $c_1$ の下三角写像になる。任意の右辺を法 $p$ で順に解き、残差を $p$ で割って繰り返すことで一意な整解がある。
 
 $j=0$ の残差を $d$ とする。(5) の左辺に対応する作用素は $p(z\partial_z-a)+\sum c_l z^l$。$J=\exp(\sum c_l z^l/(pl))$ とすれば、任意の左辺に $J$ を掛けた $a$ 次係数は零。仮定により形式解が存在するので右辺にも同じ条件が成立する。従って $d[z^a]J=0$ である。各 $j$ で
+
 $$
- v([z^j]J^{\pm1})=-j-v(j!)
+v([z^j]J^{\pm1})=-j-v(j!)
 $$
-となる。実際、$l=1$ の指数因子だけを使う項はちょうどこの付値を持つ。他の項に対応する分割 $\sum l b_l=j$ では $\prod l^{b_l} b_l!$ が $j!$ を割り、$\sum b_l<j$ なので厳密に付値が高い。従って $d=0$。この整解を逆変換して所望の $Y$ が得られる。
+
+となる。実際、$l=1$ の指数因子だけを使う項はちょうどこの付値を持つ。他の項に対応する分割 $\sum l b_l=j$ では $\prod l^{b_l} b_l!$ が $j!$ を割り、$\sum b_l< j$ なので厳密に付値が高い。従って $d=0$。この整解を逆変換して所望の $Y$ が得られる。
 
 二解の差に対応する $Z$ は定数倍を除き $x^m J(x^L)^{-1}$。上の付値公式から収束半径は主張の値となる。対角1の整な変換とその逆は、半径1未満の各円板での収束を保存する。$D+1$ の作用と逆も $v(n+1)=O(\log(n+2))$ から半径を変えない。これで一意性も示された。□
 

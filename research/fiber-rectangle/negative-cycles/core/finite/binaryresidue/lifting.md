@@ -9,35 +9,43 @@ not with the sign or magnitude of a real number.
 ## 1. The theorem
 
 Use
+
 $$
- S_m=\frac{L_m}{4^{m-1}(m-1)!},\qquad
- B_m=\binom{2m-1-\Lambda(m)}{m-1}.
+S_m=\frac{L_m}{4^{m-1}(m-1)!},\qquad
+B_m=\binom{2m-1-\Lambda(m)}{m-1}.
 $$
+
 Write $E(m)=\nu(S_m)-\nu(B_m)$ only when both numbers are nonzero.
 
 **Theorem.** For every integer $h$, for each choice of parity,
 there are infinitely many $m$ of that parity with
+
 $$
-                 S_m B_m\ne0,\qquad E(m)=h.                    \tag{1}
+S_m B_m\ne0,\qquad E(m)=h.                    \tag{1}
 $$
+
 In fact the set in each parity has **positive lower natural
 density**. The assertion persists in every prescribed residue
 class modulo a fixed odd positive integer.
 
 More precisely, let $Q=2^a\ge16$, $m=Qk+\delta$ with positive
 odd $k$, and
+
 $$
- \begin{array}{c|cc}
-    &\delta=0 &\delta=-1\\ \hline
- T &3Q/2+a+1 &3Q/2+2
- \end{array}
- \qquad F(k)=k-\Lambda(m)/(2Q).
+\begin{array}{c|cc}
+&\delta=0 &\delta=-1\\ \hline
+T &3Q/2+a+1 &3Q/2+2
+\end{array}
+\qquad F(k)=k-\Lambda(m)/(2Q).
 $$
-For $0<h\le2^T$ and for every negative integer $h$ we produce
+
+For $0< h\le2^T$ and for every negative integer $h$ we produce
 an example with
+
 $$
-                  1<k<2^{T+|h|+2}.                             \tag{2}
+1<k<2^{T+|h|+2}.                             \tag{2}
 $$
+
 An explicit rule for choosing its bits is given in §4.
 For $h=0$ one can simply take $k=3$. For any fixed $h$ the
 condition on $T$ holds for all sufficiently large $a$.
@@ -54,25 +62,32 @@ Use $i_0=2Q+2\delta$, $s=m-\Lambda(m)$ and $b=m+s$.
 On odd $k\in\mathbb Z_2$ the map $F$ is a bijective isometry
 onto the odd elements, by [the radius estimate](radius.md).
 On the ball $\nu(F(k)-1)\ge T$, parametrize by
+
 $$
- x=(F(k)-1)/2^T\in\mathbb Z_2,\qquad b=i_0+2Q\,2^T x .
+x=(F(k)-1)/2^T\in\mathbb Z_2,\qquad b=i_0+2Q\,2^T x .
 $$
+
 Hence $\nu(k-k')=T+\nu(x-x')$. In (7) of
 [the one-end proof](left.md), write $p_i=i\binom{m-1}{i}$ and
 extend the lower summands to all $i\ge1$ by their removable
 values. Put
+
 $$
- M=i_0+2Q\,2^T .
+M=i_0+2Q\,2^T .
 $$
+
 Define $R_*(x)$ as the constant $T_m(1)$ plus **all** lower
-summands and the upper summands with $1\le i<M$, $i\ne i_0$.
+summands and the upper summands with $1\le i< M$, $i\ne i_0$.
 Define
+
 $$
- A_*(x)=\frac{(-1)^{i_0}p_{i_0} B_{i_0}^+(m)}{2Q\,2^T}.
+A_*(x)=\frac{(-1)^{i_0}p_{i_0} B_{i_0}^+(m)}{2Q\,2^T}.
 $$
+
 We claim both functions are odd units and that for each of them
+
 $$
-               \nu(g(x)-g(x'))\ge1+\nu(x-x').                 \tag{3}
+\nu(g(x)-g(x'))\ge1+\nu(x-x').                 \tag{3}
 $$
 
 ### The lower terms
@@ -85,10 +100,12 @@ $v+\nu(z-z')$. Here $m=Q+\delta+2Qz$.
 
 In this norm, the Laurent coefficients in (3) of the one-end proof
 satisfy
+
 $$
-       \nu_{\rm G}(t_j)\ge j/2,\qquad
-       \nu_{\rm G}(t_{-j})\ge j/4\quad(j>0).                  \tag{4}
+\nu_{\rm G}(t_j)\ge j/2,\qquad
+\nu_{\rm G}(t_{-j})\ge j/4\quad(j>0).                  \tag{4}
 $$
+
 Indeed $f(m)$ has Gauss valuation at least $a+1\ge5$.
 The iteration for $G$ converges in ordinary Gauss valuation
 on coefficients and gives (5) of that proof in Gauss valuation.
@@ -108,18 +125,22 @@ converges in the parameter and the stated weights. This proves
 for $U$.
 
 For any ordinary integer $l$,
+
 $$
-        \nu_{\rm G}\binom{m+l}{i}\ge-i/(2Q).
+\nu_{\rm G}\binom{m+l}{i}\ge-i/(2Q).
 $$
+
 In the numerator each block of $2^j$ consecutive factors contributes
 at least one multiple of $2^j$ for $1\le j\le a+1$; count
 divisibility level by level. The omitted factorial contributions
 are at most $\sum_{j>a+1}i/2^j=i/(2Q)$. Consequently
+
 $$
- \nu_{\rm G}(B_i^-)\ge i/4,\qquad
- \nu_{\rm G}(B_i^+)\ge i/2,\qquad
- \nu_{\rm G}(p_i)\ge-i/(2Q).
+\nu_{\rm G}(B_i^-)\ge i/4,\qquad
+\nu_{\rm G}(B_i^+)\ge i/2,\qquad
+\nu_{\rm G}(p_i)\ge-i/(2Q).
 $$
+
 The sums defining $B_i^\pm$ converge in this parameter norm.
 
 Either $s+i$ has constant term of valuation less than $a+1$
@@ -132,10 +153,12 @@ for $z_0$ by contraction and divide the difference by $z-z_0$.
 The lower numerator $B_i^-$ vanishes there by (8) of the
 one-end theorem. Division by this linear factor preserves the
 Gauss bound by expanding differences of powers. In both cases
+
 $$
-       \nu_{\rm G}\frac{p_i B_i^-}{s+i}
-                    \ge i(1/4-1/(2Q))-a-1 .
+\nu_{\rm G}\frac{p_i B_i^-}{s+i}
+\ge i(1/4-1/(2Q))-a-1 .
 $$
+
 The series over $i$ converges. Since
 $\nu(z-z')=T-1+\nu(x-x')$, its differences satisfy (3).
 At integer $m$ terms beyond $m-1$ vanish even after removal of
@@ -144,14 +167,16 @@ The terms are even by the original argument and continuity.
 
 ### The other upper terms
 
-For $i\ne i_0$ below $M$, put $d_i=\nu(i_0-i)<a+1+T$.
+For $i\ne i_0$ below $M$, put $d_i=\nu(i_0-i)< a+1+T$.
 Then $\nu(b-i)=d_i$ is constant. Write $\eta=1/2-1/(2Q)$.
 In taking differences of $p_i B_i^+/(b-i)$ the numerator
 and denominator changes respectively gain at least
+
 $$
-            T-1+\eta i-d_i,\qquad
-            T+a+1+\eta i-2d_i
+T-1+\eta i-d_i,\qquad
+T+a+1+\eta i-2d_i
 $$
+
 in addition to $\nu(x-x')$. Both are at least one:
 if $i\le i_0$ use $d_i\le a+1$; if $i>i_0$ use
 $\eta i\ge 2\log_2 i$ for $i\ge30$.
@@ -169,13 +194,15 @@ $R_*$ is an odd unit satisfying (3).
 
 By the evaluations in [the even](count.md) and [the odd](odd.md)
 notes the three valuations on this ball are
+
 $$
- \begin{array}{c|ccc}
- \delta & \nu(i_0)&\nu\binom{m-1}{i_0}&\nu(B_{i_0}^+)\\ \hline
- 0 & a+1 & a+1 &3Q/2\\
- -1& 1 & 2 &3Q/2+a.
- \end{array}
+\begin{array}{c|ccc}
+\delta & \nu(i_0)&\nu\binom{m-1}{i_0}&\nu(B_{i_0}^+)\\ \hline
+0 & a+1 & a+1 &3Q/2\\
+-1& 1 & 2 &3Q/2+a.
+\end{array}
 $$
+
 For the odd row the error in the outer formula has valuation
 at least $a+T$. The computations extend by continuity from positive
 odd integers. Each row sums to $a+1+T$, proving the unit assertion
@@ -192,22 +219,28 @@ Applying these two estimates separately to the numerator proves
 ## 3. Lifting one digit at a time
 
 It follows that
+
 $$
-                      \Psi(x)=x R_*(x)+A_*(x)
+\Psi(x)=x R_*(x)+A_*(x)
 $$
+
 is a bijective isometry of $\mathbb Z_2$ with $\Psi(x)\equiv x+1\bmod2$.
 Indeed in the difference the term $(x-x')R_*(x)$ strictly dominates
 the others; each finite quotient is therefore permuted.
 There is precisely one root $\xi$ of **this truncated function**,
 and it is odd. For a positive integer input on the indicated ball
 with $x\ne0$, if
+
 $$
-        \nu(b-i)<i/2\qquad(M\le i\le m-1),                    \tag{5}
+\nu(b-i)<i/2\qquad(M\le i\le m-1),                    \tag{5}
 $$
+
 then $B_m\ne0$ and
+
 $$
-         S_m/B_m=\Psi(x)/x+\text{a term of valuation }>2^T.   \tag{6}
+S_m/B_m=\Psi(x)/x+\text{a term of valuation }>2^T.   \tag{6}
 $$
+
 Indeed for $i\ge M$ the bounds on the upper coefficients give
 strictly more than $(\tau-1/2)i\ge3i/16>2^T$ for each remaining
 summand. The lower terms have all been included. Therefore for a
@@ -217,26 +250,28 @@ interferes, so $\xi$ is not asserted to be a zero of the bracket.
 
 ## 4. Realizing the specified errors
 
-For $0<h\le2^T$ specify $\nu(\Psi(x))=h$. Modulo $2^{h+1}$
+For $0< h\le2^T$ specify $\nu(\Psi(x))=h$. Modulo $2^{h+1}$
 this determines exactly one class of $x$, and it is odd. Put
 $L=T+h+2$. The condition prescribes $F(k)$ modulo $2^{L-1}$.
 Choose its next bit to be one and take the representative
-$0<k<2^L$ of the unique corresponding class under the isometry
+$0< k<2^L$ of the unique corresponding class under the isometry
 $F$. It is odd and exceeds one because
-$\nu(F(1)-1)<T$. For $i\ge M$, a violation of (5) would
-require $i=2Qj+2\delta$, $j<k/2$, and
+$\nu(F(1)-1)< T$. For $i\ge M$, a violation of (5) would
+require $i=2Qj+2\delta$, $j< k/2$, and
+
 $$
-              \nu(F(k)-j)\ge i/2-a-1>L .
+\nu(F(k)-j)\ge i/2-a-1>L .
 $$
+
 But $j<2^{L-1}$ and $F(k)$ has its top bit one modulo $2^L$.
 This is impossible. Now (6) gives (1).
 
 For $h=-n<0$ take $L=T+n+1$, prescribe
 $F(k)\equiv1+2^{T+n}\bmod 2^L$ and use the representative
-$0<k<2^L$. Then $\nu(x)=n$. To apply the first-residue tables
+$0< k<2^L$. Then $\nu(x)=n$. To apply the first-residue tables
 directly, any secondary candidate would have
 $\nu(F(k)-j)>\log_2(j-1)$ and therefore $j-1$ divisible by
-$2^{T+n}$. This contradicts $j<k/2<2^{T+n}$.
+$2^{T+n}$. This contradicts $j< k/2<2^{T+n}$.
 Thus $E(m)=-n$ without any restriction on $n$.
 
 ## 5. Positive density, including in progressions
@@ -245,10 +280,12 @@ For positive $h$ the specified class before the top-bit choice
 has relative density $2^{-T-h}$ among odd $k$, also in any fixed
 progression modulo an odd number. The union violating (5) has
 upper relative density bounded by
+
 $$
-    \sum_{i\ge M}2^{a+2-\lceil i/2\rceil}
-             \le 2^{a+4-M/2} <2^{-T-h}.
+\sum_{i\ge M}2^{a+2-\lceil i/2\rceil}
+\le 2^{a+4-M/2} <2^{-T-h}.
 $$
+
 An integer denominator imposes at most one class because $F$ is
 an isometry. To justify the infinite sum use the determinant
 tail argument below. For $h=-n<0$ the class of $k$ given by

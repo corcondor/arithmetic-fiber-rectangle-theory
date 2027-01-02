@@ -5,15 +5,15 @@ Use the normalization of [the ordinary path recursion](../sixth/ternary.md), wit
 **Theorem.** Write $n=k5^a$, $5\nmid k$, $b=\lfloor\log_5 k\rfloor$, $v=\nu\binom{3k}k$. A single 5-adic unit $\Lambda_5\equiv73\pmod{125}$ satisfies, for $M\ge1$,
 
 $$
- a\ge M+v-1+\max(4,2b)
- \quad\Longrightarrow\quad
- \frac{5 S_n}{n\binom{3n}n}\equiv\Lambda_5\pmod{5^M}.
+a\ge M+v-1+\max(4,2b)
+\quad\Longrightarrow\quad
+\frac{5 S_n}{n\binom{3n}n}\equiv\Lambda_5\pmod{5^M}.
 $$
 
 In particular, every fixed $k$ gives the same limit when $a\to\infty$. For $a\ge v+\max(4,2b)$ the original integer is nonzero and
 
 $$
- \boxed{\nu(L_n)=\nu((n-1)!)+a-1+v.}
+\boxed{\nu(L_n)=\nu((n-1)!)+a-1+v.}
 $$
 
 The correction $v$ counts the carries when adding $k$ and $2k$ in base five. The additional factor $5/n$ is essential here. The division by $\binom{3n}n$ alone gives limit zero.
@@ -23,22 +23,23 @@ The correction $v$ counts the carries when adding $k$ and $2k$ in base five. The
 Set $\partial=d/dx$ and define ordinary series
 
 $$
- W=x+W^2\partial W-2xW\partial(W\partial W),\qquad
- B=(W\partial)^3 W,\qquad U_j=[x^j]W^3.
+W=x+W^2\partial W-2xW\partial(W\partial W),\qquad
+B=(W\partial)^3 W,\qquad U_j=[x^j]W^3.
 $$
 
 The path recursion is
+
 $$
- c_j=[x^j]B+2(j+1)\sum_{1\le i<j}\frac{i^2}{n-i} U_{j-i+2} c_i,
- \qquad S_n=c_n .
+c_j=[x^j]B+2(j+1)\sum_{1\le i<j}\frac{i^2}{n-i} U_{j-i+2} c_i,
+\qquad S_n=c_n .
 $$
 
 For positive-degree series put
 
 $$
- K T=T+2\partial(W^3\partial T),\qquad
- J T=2\partial(W^3 T/x),\qquad
- C=K^{-1}B,\qquad F=-K^{-1}J C.
+K T=T+2\partial(W^3\partial T),\qquad
+J T=2\partial(W^3 T/x),\qquad
+C=K^{-1}B,\qquad F=-K^{-1}J C.
 $$
 
 The operators $J$ and $K-I$ increase degree and are integral, so $K^{-1}$ exists and is integral. Write $C_i=[x^i]C$, $F_i=[x^i]F$. The main tasks are a uniform estimate for both $C_i,F_i$ and a first-order asymptotic for $C_n$. The auxiliary series $F$ is needed because replacing $i^2/(n-i)$ by $-i$ without further control could lose the leading term.
@@ -48,13 +49,13 @@ The operators $J$ and $K-I$ increase degree and are integral, so $K^{-1}$ exists
 Use $z=W\partial W=x+O(x^2)$ as a coordinate. Write $x=X(z)$, $w=W(X)$, $h=(W\partial z)(X)$, $s=1-z$ and $u=1-3z$. Primes denote $d/dz$. Then $W\partial=h\,d/dz$ and
 
 $$
- hX'=w,\qquad hw'=z,\qquad 2h=1-s w/X .
+hX'=w,\qquad hw'=z,\qquad 2h=1-s w/X .
 $$
 
 The third relation is the equation for $W$ divided by $W$ and rearranged. Modulo five the solution has a particularly short form
 
 $$
- X_0=zs^2,\quad w_0=zu,\quad h_0=z/s .
+X_0=zs^2,\quad w_0=zu,\quad h_0=z/s .
 $$
 
 Indeed $X_0'=su$ and $w_0'\equiv s$. The equations hold and recover the original triangular equation for $W$ by inversion of $X_0$.
@@ -62,14 +63,14 @@ Indeed $X_0'=su$ and $w_0'\equiv s$. The equations hold and recover the original
 For $T=C$ or $F$ write $A_T=wT(X)$. Differentiating $A_T/w$ and using $hw'=z$ gives
 
 $$
- X(KT)(X)=sA_T+2Xh(hA_T')'=:\mathcal M A_T .
+X(KT)(X)=sA_T+2Xh(hA_T')'=:\mathcal M A_T .
 $$
 
 In particular
 
 $$
- \mathcal M A_C=Xhh',\qquad
- \mathcal M A_F=-4z A_C-2h w A_C'+2w^2 A_C/X .
+\mathcal M A_C=Xhh',\qquad
+\mathcal M A_F=-4z A_C-2h w A_C'+2w^2 A_C/X .
 $$
 
 For the second identity use $X(JC)(X)=2Xh(w^2 A_C/X)'/w$. The new equations remove the apparent pole at $u=0$.
@@ -91,19 +92,21 @@ The following bounds can be imposed simultaneously.
 ### Inverse operators in characteristic five
 
 Use the basis $1,z,\ldots,z^4$ over the rational function field in $y=z^5$. Differentiate treating $y$ as constant. Linearize the two polynomial equations
+
 $$
- (X-sw)X'-2Xw=0,\qquad (X-sw)w'-2zX=0
+(X-sw)X'-2Xw=0,\qquad (X-sw)w'-2zX=0
 $$
+
 at $(X_0,w_0)$. The resulting operator on $(\xi,\omega)$ and the operator $s\mathcal M$ reduced modulo five are
 
 $$
- \mathcal D(\xi,\omega)=
- \begin{pmatrix}
- 2z^2s\,\xi'+u^2\xi-s^3\omega\\
- 2z^2s\,\omega'+u\xi-s^2\omega
- \end{pmatrix},
- \qquad
- \mathcal N A=s^2 A+2z^3s A''+2z^2 A' .
+\mathcal D(\xi,\omega)=
+\begin{pmatrix}
+2z^2s\,\xi'+u^2\xi-s^3\omega\\
+2z^2s\,\omega'+u\xi-s^2\omega
+\end{pmatrix},
+\qquad
+\mathcal N A=s^2 A+2z^3s A''+2z^2 A' .
 $$
 
 Their determinants in this basis are $-2y(y-1)^3$ and $(y-1)^2$, respectively. The short polynomial checks are in [five.py](five.py). The same inverses act on Laurent expansions at zero by the analogous basis over $\mathbb F_5((y))$. Consequently whenever an actual formal solution regular at zero exists it is that rational solution. In particular an apparent denominator $y$ in the first inverse introduces no pole at zero. For input pole bound $d\ge0$ at $z=1$, first multiply by $s^{5\lceil d/5\rceil}$ to clear the pole. This factor commutes with the operators. The adjugates have polynomial entries in $y$, so the inverse operators increase the pole bound by at most $19,14$ respectively.
@@ -111,7 +114,7 @@ Their determinants in this basis are $-2y(y-1)^3$ and $(y-1)^2$, respectively. T
 At infinity, for $m=\max(\deg_\infty\xi-1,\deg_\infty\omega)$ the leading coefficients at degrees $m+1,m$ map to those at $m+3,m+2$ by
 
 $$
- \begin{pmatrix} 7-2m&1\\-3&-2m-1\end{pmatrix}.
+\begin{pmatrix} 7-2m&1\\-3&-2m-1\end{pmatrix}.
 $$
 
 Its determinant is $4(m^2-3m-1)$ with quadratic discriminant $13\equiv3$ nonsquare modulo five. Likewise $\mathcal N$ sends degree $j$ to $j+2$ with coefficient $1-2j(j-1)$, always nonzero. These rules apply also when a leading degree is negative.
@@ -127,78 +130,102 @@ For $A_C$ multiply the equation by $s$ and use $\mathcal N^{-1}$ at each digit, 
 ## 4. Coefficient extraction and the vanished constant term
 
 For $T=C,F$ put
+
 $$
- P_T(z)=T(X)\frac{zX'}{X}=\frac{A_T}{zs}E^{-1}D^{-1}.
+P_T(z)=T(X)\frac{zX'}{X}=\frac{A_T}{zs}E^{-1}D^{-1}.
 $$
+
 Each digit has degree at infinity at most $-2$, vanishes at zero and has pole bound $H_i=64i+41$ at digit $i$. The same statements hold for $P_T D^{-n}$ for every positive integer $n$ by multiplication of the digit expansions. Consequently the digit at $i$ is of the form
+
 $$
- \sum_{\ell=2}^{H_i} c_{i,\ell}(n)s^{-\ell},
- \qquad \sum_{\ell=2}^{H_i} c_{i,\ell}(n)=0 ,
+\sum_{\ell=2}^{H_i} c_{i,\ell}(n)s^{-\ell},
+\qquad \sum_{\ell=2}^{H_i} c_{i,\ell}(n)=0 ,
 $$
+
 with integral coefficients. These expansions can be formed with exact zero sums at each digit by retaining the lifted rational products, without reducing each product separately. Write $c_{i,\ell}(0)$ for the corresponding coefficients of $P_T$.
 
 The formal change of variable gives
+
 $$
- [x^n]T=[z^n]P_T D^{-n}s^{-2n}.
+[x^n]T=[z^n]P_T D^{-n}s^{-2n}.
 $$
+
 Thus $s^{-\ell}$ contributes $\binom{3n+\ell-1}{n}$. Write $G_n^*=\binom{3n}n$. If $a>J_i=\lfloor\log_5 H_i\rfloor$, then
+
 $$
- \frac{\binom{3n+\ell-1}{n}}{G_n^*}
- =\prod_{j=1}^{\ell-1}\left(1+\frac{n}{2n+j}\right)
- \equiv1+n\,\mathsf H_{\ell-1}\pmod{5^{2(a-J_i)}},
- \qquad \mathsf H_d=\sum_{j=1}^d\frac1j.
+\frac{\binom{3n+\ell-1}{n}}{G_n^*}
+=\prod_{j=1}^{\ell-1}\left(1+\frac{n}{2n+j}\right)
+\equiv1+n\,\mathsf H_{\ell-1}\pmod{5^{2(a-J_i)}},
+\qquad \mathsf H_d=\sum_{j=1}^d\frac1j.
 $$
+
 This uses $\nu(j)\le J_i$ and the expansion of each factor to first order. The constant term cancels because the coefficients at that digit sum to zero. In particular
+
 $$
- \nu([x^n]T)\ge a-2 .
- \tag{1}
+\nu([x^n]T)\ge a-2 .
+\tag{1}
 $$
+
 Indeed $J_i-i\le2$ and $2J_i-i\le4$, since $64i+41<5^{\lfloor i/2\rfloor+3}$ by checking $i=0,1$ and increasing $i$ by two. The digit contributes valuation at least $i+a-J_i$ when $a>J_i$. If $a\le J_i$ the integral binomials give at least $i\ge a-2$. This proves (1) uniformly in the cofactor $k$.
 
 ## 5. First-order term of the static coefficient
 
 Use $T=C$ and define the convergent sum
+
 $$
- \Lambda_5=5\sum_{i\ge0}5^i\sum_{\ell=2}^{H_i}
- c_{i,\ell}(0)\,\mathsf H_{\ell-1}.
+\Lambda_5=5\sum_{i\ge0}5^i\sum_{\ell=2}^{H_i}
+c_{i,\ell}(0)\,\mathsf H_{\ell-1}.
 $$
+
 Convergence follows from $i-J_i\to\infty$. Equivalently expand $P_C$ in powers of $s^{-1}$ at each precision and collect the coefficients. The linear independence of these powers modulo $5^m$ follows by clearing denominators and using the coordinate $s=1-z$.
 
 We claim, for $a\ge4$,
+
 $$
- \nu\left(C_n-\frac{nG_n^*}{5}\Lambda_5\right)\ge2a-4 .
- \tag{2}
+\nu\left(C_n-\frac{nG_n^*}{5}\Lambda_5\right)\ge2a-4 .
+\tag{2}
 $$
+
 For the digits with $a>J_i$ the omitted quadratic terms have valuation at least $i+2(a-J_i)\ge2a-4$. For $a\le J_i$ the actual binomial sum has valuation at least $i\ge2a-4$, while the linear approximation has valuation at least $i+a-J_i\ge2a-4$. For the remaining difference between the harmonic sums of $P_C D^{-n}$ and $P_C$, expand $D^{-n}-1$ in powers of $D-1$. A term from $j\ge1$ copies of $D-1$ of total digit index $i$ including $P_C$ has $1\le j\le i$ and valuation at least $i+a-\nu(j)$ by $\binom{-n}j=(-n/j)\binom{-n-1}{j-1}$. The harmonic sum loses at most $J_i$. After the factor $nG_n^*$ this gives at least $2a+i-\nu(j)-J_i\ge2a-4$, using $\nu(j)\le i/2$ and $J_i\le i/2+2$. This proves (2).
 
 ## 6. Restoring all moving denominators
 
-Assume $a\ge\max(4,2b)$. For $1\le i<n$ let $t_i=n/(n-i)$, so $\nu(t_i)\ge-b$ since $n<5^{a+b+1}$. Write $f=\sum_{j=1}^n c_j x^j$, using the actual path recursion. The identity
+Assume $a\ge\max(4,2b)$. For $1\le i< n$ let $t_i=n/(n-i)$, so $\nu(t_i)\ge-b$ since $n<5^{a+b+1}$. Write $f=\sum_{j=1}^n c_j x^j$, using the actual path recursion. The identity
+
 $$
- \frac{i^2}{n-i}=-i+n(t_i-1)
+\frac{i^2}{n-i}=-i+n(t_i-1)
 $$
+
 gives, through degree $n$,
+
 $$
- f=C+n K^{-1}J\left(\sum_{i=1}^{n-1}(t_i-1)c_i x^i\right).
+f=C+n K^{-1}J\left(\sum_{i=1}^{n-1}(t_i-1)c_i x^i\right).
 $$
+
 The operator $K^{-1}J$ is integral and strictly increases degree. Induction gives $f\equiv C\bmod 5^{a-b}$, so the $c_i$ are integral. Subtracting the first-order term $nF$ gives
+
 $$
- f-C-nF=n K^{-1}J\left(
- \sum_{i=1}^{n-1}\big[t_i C_i+(t_i-1)(c_i-C_i)\big]x^i\right)
- \quad\bmod x^{n+1}.
+f-C-nF=n K^{-1}J\left(
+\sum_{i=1}^{n-1}\big[t_i C_i+(t_i-1)(c_i-C_i)\big]x^i\right)
+\quad\bmod x^{n+1}.
 $$
-The second summand in brackets has valuation at least $a-2b$. For the first, if $\nu(i)<a$, then $\nu(t_i)=a-\nu(i)$ and (1) gives $\nu(t_i C_i)\ge a-2$. If $\nu(i)\ge a$, then $\nu(t_i C_i)\ge a-b-2$. Applying (1) also to $F_n$ now gives
+
+The second summand in brackets has valuation at least $a-2b$. For the first, if $\nu(i)< a$, then $\nu(t_i)=a-\nu(i)$ and (1) gives $\nu(t_i C_i)\ge a-2$. If $\nu(i)\ge a$, then $\nu(t_i C_i)\ge a-b-2$. Applying (1) also to $F_n$ now gives
+
 $$
- \nu(S_n-C_n)\ge 2a-\max(2+b,2b) .
- \tag{3}
+\nu(S_n-C_n)\ge 2a-\max(2+b,2b) .
+\tag{3}
 $$
+
 This bound accounts for all moving denominators, including those at indices arbitrarily close to $n$ in the 5-adic metric.
 
 Combine (2) and (3). Since $\nu(G_n^*)=v$ by shifting base-five digits, we obtain
+
 $$
- \nu\left(\frac{5S_n}{nG_n^*}-\Lambda_5\right)
- \ge a+1-v-\max(4,2b).
+\nu\left(\frac{5S_n}{nG_n^*}-\Lambda_5\right)
+\ge a+1-v-\max(4,2b).
 $$
+
 This is the asserted estimate. The valuation formula follows using the unit calculation below.
 
 ## 7. Determining the unit and checking the paths

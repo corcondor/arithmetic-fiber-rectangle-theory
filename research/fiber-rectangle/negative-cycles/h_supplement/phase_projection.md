@@ -9,20 +9,20 @@
 頂点 $v$ のエネルギーを 1、他の頂点のエネルギーを 0 とする単位を使います。隣接する頂点間の行列要素を $gS_{uw}$ とし、$S$ は対角が零のエルミート行列、辺上では $|S_{uw}|=1$、他では零とします。
 
 $$
- H_v(g)=|v\rangle\langle v|+gS,\qquad E_v(0)=1.
+H_v(g)=|v\rangle\langle v|+gS,\qquad E_v(0)=1.
 $$
 
 $E_v$ は 1 から出る孤立した固有値です。小さな実数 $g$ に対して一意に展開できます。二次の往復では $S_{uw}S_{wu}=1$ です。三次で初めて三角形を一周できます。二つの方向の寄与は互いに複素共役です。三角形ごとの一周の位相を $\phi_T$ と書きます。
 
 $$
- E_v(g)=1+\deg(v)g^2+2g^3\sum_{T\ni v}\cos\phi_T+O(g^4).
+E_v(g)=1+\deg(v)g^2+2g^3\sum_{T\ni v}\cos\phi_T+O(g^4).
 $$
 
 三角形一つなら、頂点ごとに基底の位相を選び直して二辺を正にできます。残った一辺に $e^{i\phi}$ と逆向きの $e^{-i\phi}$ を置くと、
 
 $$
- H_v=\begin{pmatrix}1&g&g\\g&0&ge^{i\phi}\\g&ge^{-i\phi}&0\end{pmatrix},
- \qquad (E-1)(E^2-g^2)=2g^2(E+g\cos\phi).
+H_v=\begin{pmatrix}1&g&g\\g&0&ge^{i\phi}\\g&ge^{-i\phi}&0\end{pmatrix},
+\qquad (E-1)(E^2-g^2)=2g^2(E+g\cos\phi).
 $$
 
 特性方程式の係数を比べても $2g^3\cos\phi$ が出ます。結合 $g$ については三次、位相 $\phi$ についてはフーリエ級数の基本波です。$\phi=\pi$ では両方向とも $-1$ を与えます。相殺が起きるのは $\pi/2$ や $3\pi/2$ です。磁場中の格子模型では相対位相を磁束で制御できます。[パイエルス置換の講義](https://boulderschool.yale.edu/sites/default/files/files/Lecture_slides_II.pdf#page=2)と[定常摂動論の講義](https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/a0889c5ca8a479c3e56c544d646fb770_MIT8_06S18ch1.pdf)を参照してください。グラフの切替は頂点の基底に $\pm1$ を掛けるゲージ変換に対応します。
@@ -36,14 +36,14 @@ $$
 各辺の符号を独立に等確率で選び、$\chi_D=\prod_{e\in D}\sigma_e$ とします。[有限フーリエ解析](https://www.cs.cmu.edu/~odonnell/papers/Analysis-of-Boolean-Functions-by-Ryan-ODonnell.pdf#page=24)では全ての辺集合の指標が一様平均に対して初めから正規直交基底です。閉路 $C$ の長さを $\ell$、負閉路数ベクトルを $\boldsymbol b$ として、
 
 $$
- \mathbb E_\sigma[\chi_C\chi_D]=\delta_{C,D},
- \qquad -2\mathbb E_\sigma[\chi_C \boldsymbol b]=\boldsymbol e_\ell .
+\mathbb E_\sigma[\chi_C\chi_D]=\delta_{C,D},
+\qquad -2\mathbb E_\sigma[\chi_C \boldsymbol b]=\boldsymbol e_\ell .
 $$
 
 初めは辺集合を、次は長さを選びます。辺ごとに量子ビットを置くと、$|C\rangle_X$ は符号配置を指標 $\chi_C$ で重み付けした正規化重ね合わせです。負の $j$ 閉路数を対角に置くと
 
 $$
- {}_X\langle C|\widehat B_j|\varnothing\rangle_X=-\delta_{\ell j}/2.
+{}_X\langle C|\widehat B_j|\varnothing\rangle_X=-\delta_{\ell j}/2.
 $$
 
 ここまでに摂動は必要ありません。無摂動行列に $-\sum_e X_e$、摂動に $g\widehat B_j$ を選ぶと、エネルギー差 $2\ell$ で割って混合の一次振幅 $g\delta_{\ell j}/(4\ell)$ を得ます。
@@ -55,17 +55,17 @@ $$
 一頂点の模型で $E_{v,\sigma}$ を符号付けの関数と見ます。長さ $\ell\ge3$ の無向単純閉路 $C$ を固定し、$d$ を $v$ から $V(C)$ への距離、$p$ をその最短経路の本数とします。$v\in V(C)$ では $d=0,\ p=1$ です。同じ連結成分なら
 
 $$
- \boxed{\mathbb E_\sigma[\chi_C E_{v,\sigma}(g)]
-       =2p\,g^{\ell+2d}+O(g^{\ell+2d+2}).}
+\boxed{\mathbb E_\sigma[\chi_C E_{v,\sigma}(g)]
+=2p\,g^{\ell+2d}+O(g^{\ell+2d+2}).}
 $$
 
-別の成分なら左辺は恒等的に零です。特に $[g^\ell]$ での値は $2\mathbf1_{\{v\in V(C)\}}$ です。$v$ が閉路の外にあっても、距離と最短経路数を初出項から読み取れます。
+別の成分なら左辺は恒等的に零です。特に $[g^\ell]$ での値は $2\mathbf{1}_{\{v\in V(C)\}}$ です。$v$ が閉路の外にあっても、距離と最短経路数を初出項から読み取れます。
 
 **証明。** $v$ 以外の主部分行列を $R$、$v$ 列から対角成分を除いたものを $s$ とします。$v$ 成分を 1 とした固有ベクトルの残りを消すと、$E=E_{v,\sigma}(g)$ について
 
 $$
- E-1=g^2s^*(EI-gR)^{-1}s
-     =\sum_{r\ge2}g^r E^{1-r}s^*R^{r-2}s .
+E-1=g^2s^*(EI-gR)^{-1}s
+=\sum_{r\ge2}g^r E^{1-r}s^*R^{r-2}s .
 $$
 
 各行列積は $v$ から初めて $v$ に戻る長さ $r$ の歩道の重みの和です。$E^{1-r}$ を $E-1$ で展開して再帰的に代入します。各次数の項は初回帰の歩道を $v$ で連結した閉歩道に対応し、全長は次数に等しくなります。各因子の長さが 2 以上なので有限回でその次数が決まります。
@@ -77,8 +77,8 @@ $$
 **連続位相版。** 各辺に基準の向きを一つ決め、正方向に $e^{i\theta_e}$、逆方向に $e^{-i\theta_e}$ を割り当てます。行列積の添字順を経路の向きとします。一方の向きを選んだ $C$ の有向流を $z_C\in\{0,\pm1\}^m$ とします。独立一様に $0\le\theta_e<2\pi$ を動かしてフーリエ係数を取ると
 
 $$
- \mathbb E_\theta[e^{-i z_C\cdot\theta}E_{v,\theta}(g)]
-       =p\,g^{\ell+2d}+O(g^{\ell+2d+2}).
+\mathbb E_\theta[e^{-i z_C\cdot\theta}E_{v,\theta}(g)]
+=p\,g^{\ell+2d}+O(g^{\ell+2d+2}).
 $$
 
 先ほどの証明で各辺の正味の通過回数を指定すれば、最短の往復は同じで、一方向だけが残ります。$0,\pi$ の二点に制限すると逆方向と区別が付かず、係数が倍になります。これは[向きによらない辺ラベルの和](../hamilton/tour_groups.md)とは位相の規約が異なります。

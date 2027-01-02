@@ -20,9 +20,11 @@ Take distinct ordinary endpoints $a,b$ and a path from $a$ to $b$
 on the curve $C$. We work over a number field large enough for all
 algebraic data. On $X=C^j$ consider the $j+1$ divisors $D_i$ given by
 successive equalities in
+
 $$
-                a,\quad t_1,\ldots,t_j,\quad b.
+a,\quad t_1,\ldots,t_j,\quad b.
 $$
+
 Any proper subset of these equalities cuts out a copy of
 $C^{j-|S|}$, connected and smooth. In coordinates along each string
 of equal points the differences give independent differentials:
@@ -40,9 +42,11 @@ this period realization, not an identification of the full path torsor.
 Use the augmented alternating complex with $X$ in column zero,
 and in column $s\ge1$ the disjoint sum of all $s$-fold intersections
 of $D_i$. The spectral sequence for $H^*(X,D)$ has first page
+
 $$
- E_1^{s,t}=\bigoplus_{|S|=s}H^t(C^{j-s}), \qquad 0\le s\le j .
+E_1^{s,t}=\bigoplus_{|S|=s}H^t(C^{j-s}), \qquad 0\le s\le j .
 $$
+
 The row $t=0$ is the augmented cochain complex of the boundary of
 the $j$-simplex with the augmentation in column zero. Its only
 cohomology is a line at $(j,0)$. All other rows have positive
@@ -94,10 +98,12 @@ coordinate per divisor** when passing to line bundles.
 
 Write $s_i$ for the canonical section of $\mathcal O_X(D_i)$. In the
 total space of the sum of the trivial lines and these bundles impose
+
 $$
-    u_i v_i=s_i(x),\qquad u_i\in\mathbb A^1,\quad
-        v_i\in\mathcal O_X(D_i)_x \qquad(0\le i\le j).
+u_i v_i=s_i(x),\qquad u_i\in\mathbb A^1,\quad
+v_i\in\mathcal O_X(D_i)_x \qquad(0\le i\le j).
 $$
+
 Call the result $Y$, put $d=j+1$, $Y_D=Y\times_X D$, and use the
 open $Y^\circ$ where all $u_i\ne0$. The base is affine, hence $Y$
 is affine. The Jacobian has full rank in local trivializations:
@@ -106,11 +112,12 @@ base derivatives, and those are independent by normal crossings.
 The commuting retractions $e_i:(u_i,v_i)\mapsto(1,s_i(x))$ are
 global algebraic maps. Write $\epsilon=\prod_i(1-e_i^*)$.
 Then
+
 $$
- \epsilon H^{j+d}(Y)
-   \ \simeq\ \epsilon H^{j+d}(Y,Y_D)
-   \ \simeq\ \epsilon H^{j+d}(Y^\circ,Y^\circ\cap Y_D)
-   \ \simeq\ H^j(X,D)(-d).
+\epsilon H^{j+d}(Y)
+\ \simeq\ \epsilon H^{j+d}(Y,Y_D)
+\ \simeq\ \epsilon H^{j+d}(Y^\circ,Y^\circ\cap Y_D)
+\ \simeq\ H^j(X,D)(-d).
 $$
 
 For the first arrow the preimage of each nonempty intersection

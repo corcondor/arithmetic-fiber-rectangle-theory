@@ -17,19 +17,21 @@ $g$ the dimensionless transverse field, first extract the coefficient
 $\gamma_N$ of $g^N$ in the gap divided by $J$, at fixed graph. Only
 then expand at fixed $h$ in $\varepsilon=1/N$. Denote by $S_{h,r}$
 the motivic coefficient of $\varepsilon^r$ in **either**
+
 $$
- \frac{N^h\Delta\gamma_N}{A_N\Delta b_{3a}},
- \qquad
- \frac{N^h\Delta\gamma_N}{\bar\gamma_N\Delta b_{3a}},\qquad
- A_N=\frac{N}{2^{N-1}(N-1)!},\qquad c_h=\frac{(-1)^a\,2h}{(a-1)!}.
+\frac{N^h\Delta\gamma_N}{A_N\Delta b_{3a}},
+\qquad
+\frac{N^h\Delta\gamma_N}{\bar\gamma_N\Delta b_{3a}},\qquad
+A_N=\frac{N}{2^{N-1}(N-1)!},\qquad c_h=\frac{(-1)^a\,2h}{(a-1)!}.
 $$
+
 Differences are in the order positive parity minus negative parity.
 The bars are arithmetic means. These are expansion coefficients
 in a specific spin model, not measured gaps.
 
 The previous selection rule killed **all** positive-weight products.
 For example that would discard $\pi^2\zeta(5,3)$. We instead allow
-all values of depths $<r$ and their products as known data. A
+all values of depths $< r$ and their products as known data. A
 Tate factor times a new depth-$r$ generator can then still be
 detected. We use the derivation and notation of
 [simultaneous budgets](budgets.md), with $T=6\zeta^{\mathfrak m}(2)$
@@ -37,10 +39,12 @@ standing for $\pi^2$. Keep the convention for $F$ of the fourth
 paper, so that applying $\partial_F$ to a depth-$r$ word with
 no explicit Tate factor takes its primitive coefficient in weight
 $w$. Write
+
 $$
- k=r+1,\quad M(z)=\frac{\pi z}{\sin\pi z},\qquad
- Q_k(z)=\frac{M(kz)}{M(z)^k}.
+k=r+1,\quad M(z)=\frac{\pi z}{\sin\pi z},\qquad
+Q_k(z)=\frac{M(kz)}{M(z)^k}.
 $$
+
 A formal even power of $\pi$ in these series means the corresponding
 power of $T$ in the motivic formulas.
 
@@ -49,12 +53,14 @@ power of $T$ in the motivic formulas.
 For every $r\ge1$ and weight-$w$ depth-$r$ dual Lie element $F$, take
 $A_i+xA_i(k-A_i)=i$, $A_i(0)=i$ and put
 $L_F=[x^{r-1}]P_F(A_1,\ldots,A_r)$. Then
+
 $$
- \boxed{\quad
- \partial_F S_{h,r}
- =-c_h\,\frac{2r!}{r+1}(w+r-2)L_F
-       [z^{\,h-w-r}]Q_{r+1}(z).\quad}                       \tag{1}
+\boxed{\quad
+\partial_F S_{h,r}
+=-c_h\,\frac{2r!}{r+1}(w+r-2)L_F
+[z^{\,h-w-r}]Q_{r+1}(z).\quad}                       \tag{1}
 $$
+
 Negative exponents give zero. The same equality holds for the
 single-power coefficient $[\varepsilon^r z^h]C_N$ after deleting
 $c_h$. The arithmetic factor $L_F$ is exactly the old equal-weight
@@ -82,7 +88,7 @@ the treatment of collision faces.
    two. Extra positive order in the mean has the same effect since a
    nonconstant unchanged monomial costs at least one. Thus away from
    the single $P_h$ the transforms in a term of order $r$ need
-   orders at most $r-1$, and belong to $\mathcal P_{<r}$. Rational
+   orders at most $r-1$, and belong to $\mathcal P_{< r}$. Rational
    table statistics here have expansions with rational coefficients.
    This proves agreement of the two normalizations after the cut.
 2. At order $r$ the log transform on equal marks is polynomial
@@ -90,12 +96,12 @@ the treatment of collision faces.
    coefficient uses $(-1)^r/k$ at $k$ marks. Lower label counts have
    fewer than $r$ gaps. Dividing the $k$-label moment by its order-zero
    term contributes **$M(z)^{-k}$**. In its logarithm all products of
-   two or more positive orders have individual orders $<r$.
+   two or more positive orders have individual orders $< r$.
    The $k!$ chambers contribute equally.
 3. Contacts and zero or tied indices reduce the number of nested
    summation indices. The interior translation pivots give products
    of two strictly shorter chains, possibly with Tate factors.
-   These terms all belong to $\mathcal P_{<r}$. When $r=1$ there is
+   These terms all belong to $\mathcal P_{< r}$. When $r=1$ there is
    no interior pivot. Changing the harmonic to the shuffle prescription
    for the surviving strict chains is harmless: the correction removes
    at least two initial ones and contributes single values and their
@@ -112,23 +118,27 @@ the treatment of collision faces.
 
 For clarity the scalar $B_r$ of [equation (7)](../third/third.tex)
 before translation is, through order $r$,
+
 $$
- (1-\varepsilon^2 k^2 z^2)
- \sum_{l=0}^{r}\frac{(-\varepsilon)^l}
-          {l!\prod_{j=1}^l(1+j\varepsilon)}
- \sum_{L\in([k]^2)^l}
- \prod_{i=1}^k d_i^{\overline{a_i}}d_i^{\underline{b_i}}(d_i+\sigma_i).
+(1-\varepsilon^2 k^2 z^2)
+\sum_{l=0}^{r}\frac{(-\varepsilon)^l}
+{l!\prod_{j=1}^l(1+j\varepsilon)}
+\sum_{L\in([k]^2)^l}
+\prod_{i=1}^k d_i^{\overline{a_i}}d_i^{\underline{b_i}}(d_i+\sigma_i).
 $$
+
 Here $d_i=z(A_i-A_{i-1})$ with $A_0=0,A_k=k$,
 $a_i,b_i$ are outdegree and indegree and $\sigma_i$ is the
 integer shift of the $i$th exponential from the directed edges.
 Only $B_r(0,z)=z^k$ will enter. Combining the preceding four steps,
 the result before multiplication by $c_h$ is
+
 $$
- \frac{(-1)^r r!}{k}
- [\varepsilon^r z^h]\ z^{w-r-1}B_r(\varepsilon,z)\,Q_k(z)
- \big(F_*(-x)+(-1)^r F_*(x)\big).                           \tag{2}
+\frac{(-1)^r r!}{k}
+[\varepsilon^r z^h]\ z^{w-r-1}B_r(\varepsilon,z)\,Q_k(z)
+\big(F_*(-x)+(-1)^r F_*(x)\big).                           \tag{2}
 $$
+
 The $k!$ from the chambers, $(-1)^r/k$ from interpolation and $1/k$
 from the translation pole give the prefactor. In the fourth paper
 the factor $Q_k$ was replaced by 1, correctly for that quotient.
@@ -136,9 +146,11 @@ the factor $Q_k$ was replaced by 1, correctly for that quotient.
 For a nonzero direction use depth parity $w-r$ even. The grid
 calculation in [the fourth paper](../fourth/fourth.tex), pp. 3–4,
 gives
+
 $$
- F_*(x)=L_F x^{r-1}-(w+r-2)L_F x^r+O(x^{r+1}).
+F_*(x)=L_F x^{r-1}-(w+r-2)L_F x^r+O(x^{r+1}).
 $$
+
 The same equation for $r=1$ follows from $A_1=1-x+O(x^2)$.
 The parentheses in (2) cancel the term of degree $r-1$ and use
 *all* $r$ powers of $\varepsilon$. Thus only $z^k$ from $B_r$
@@ -149,21 +161,25 @@ independence of numerical periods is used in this calculation.
 
 Take zero for missing rows below 4. The triangular inverse at fixed
 $r$ is a finite sum at each output row,
+
 $$
- S^\circ_{h,r}
-   =\sum_{j\ge0}([z^{2j}]Q_k^{-1})
-                   \frac{S_{h-2j,r}}{c_{h-2j}}\quad(h-2j\ge4).
+S^\circ_{h,r}
+=\sum_{j\ge0}([z^{2j}]Q_k^{-1})
+\frac{S_{h-2j,r}}{c_{h-2j}}\quad(h-2j\ge4).
 $$
+
 By (1) and the constant term 1 of $Q_k$, the only surviving cut is
 at $w=h-r$. Terms outside $\mathcal D_r$ in the original graph
-calculation have already been accounted for in $\mathcal P_{<r}$.
-Thus over the fraction field of $\mathcal P_{<r}$, the transcendence
+calculation have already been accounted for in $\mathcal P_{< r}$.
+Thus over the fraction field of $\mathcal P_{< r}$, the transcendence
 degree of all the rows $4\le h\le H$ (even) at this fixed order is
 **exactly**
+
 $$
- \#\{w\le H-r:\text{ some depth-}r\text{ direction }F
-                      \text{ of weight }w\text{ has } L_F\ne0\}.
+\#\{w\le H-r:\text{ some depth-}r\text{ direction }F
+\text{ of weight }w\text{ has } L_F\ne0\}.
 $$
+
 Indeed, at each such weight we have one nonzero *linear form* in a
 disjoint set of polynomial generators. All other inverse rows lie in
 the base field. Either choice of normalization can be made separately
@@ -178,7 +194,7 @@ increasing order, since every earlier row belongs to the lower-depth
 algebra of the next order. For a numerical version assume O and D of
 [the field theorem](theorem.md). At fixed $r$ one can even adjoin
 all loops of lengths $\le n$ and all lower-depth values to the
-numerical base field, deleting weights $<n$ in the count for the full
+numerical base field, deleting weights $< n$ in the count for the full
 initial segment ($n\ge2$). See [the proof](budgets.md).
 These lower bounds concern exact period expressions. They give no
 numerical conditioning or approximation guarantee.

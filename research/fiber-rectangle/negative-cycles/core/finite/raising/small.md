@@ -19,9 +19,11 @@ It suffices to find some rows on which the new column is not in the
 span of the old columns. An Ihara bracket is expanded as a commutator of
 ordered cuts. With at least two letters left, the cut $u$ replaces
 the leading exponent $E$ by $E+j-u$ and multiplies by
+
 $$
-           \binom uj-\binom uE+\mathbf1_{u=E}.                \tag{1}
+\binom uj-\binom uE+\mathbf{1}_{u=E}.                \tag{1}
 $$
+
 A binomial outside its range is zero. An update to a nonpositive
 exponent vanishes (at equality the binomials cancel). The last
 cut of matching size on a singleton gives one. This is
@@ -37,13 +39,15 @@ At $d\ge32$ we use:
   $[2,[2,d+2]]$ followed, in order $p=4,6$, by
   $[p,[2,q]]$, $[q,[2,p]]$, where $q=d+4-p$.
   Only columns
-  $$
-         j=2,4,6,\quad j_*=2\lfloor(d+4)/4\rfloor
-  $$
+
+$$
+j=2,4,6,\quad j_*=2\lfloor(d+4)/4\rfloor
+$$
+
   can survive. To see this for $j>6$, the final cut must be 2.
   The suffix $(p,2)$ is impossible since the exponent just before
   it would be $p+2-j\le0$. In the remaining sequence $(p,q,2)$,
-  the first cut needs $e<p$. Only the smallest allowed $e$, 2 or
+  the first cut needs $e< p$. Only the smallest allowed $e$, 2 or
   4 according to $d\bmod4$, can contribute. This is $j_*$.
 
 Keep the columns in the order indicated and the spin column last.
@@ -66,9 +70,11 @@ of (1), and the indicator there, are constant choices on each
 progression.
 
 At depth three multiply the last **ordered** column by
+
 $$
-      \frac{d(d-1)(d-j_*+1)(d-j_*+2)}{\binom d{j_*}}>0 .
+\frac{d(d-1)(d-j_*+1)(d-j_*+2)}{\binom d{j_*}}>0 .
 $$
+
 It becomes polynomial of degree at most 4. Indeed after the small
 cut $p$ on the only possible sequence, the large multiplier is
 $\binom q{j_*}-\binom q{j_*-2}$. This follows from the complementary
@@ -92,9 +98,11 @@ without that division is checked against the ordinary unfiltered
 calculation.
 
 By linearity in the last column our scaled determinant has the form
+
 $$
-              \sum_{b=1}^r b^d P_b(d)
+\sum_{b=1}^r b^d P_b(d)
 $$
+
 where the degrees are bounded by $k=3\cdot8+4+2=30$ at depth
 three and by $k=2+3=5$ at depth four. Interpolate each polynomial
 by rational forward differences at $k+1$ consecutive points on
@@ -108,11 +116,13 @@ Let $\delta$ be the progression step and $\epsilon$ the sign in
 the last column of the table. At the displayed cutoff $a$, check
 all coefficients of $\epsilon P_r(a+x)$ are nonnegative, its
 constant term is positive, and
+
 $$
- \sum_{b<r}b^a \sum_i |[d^i]P_b|a^i
-     < r^a |P_r(a)|,\qquad
- (a+\delta)^k(r-1)^\delta\le a^k r^\delta .
+\sum_{b<r}b^a \sum_i |[d^i]P_b|a^i
+< r^a |P_r(a)|,\qquad
+(a+\delta)^k(r-1)^\delta\le a^k r^\delta .
 $$
+
 These inequalities give strict dominance forever, as the polynomial
 majorant grows by at most $(1+\delta/a)^k$ per step, while the main
 polynomial does not decrease in absolute value. The remaining

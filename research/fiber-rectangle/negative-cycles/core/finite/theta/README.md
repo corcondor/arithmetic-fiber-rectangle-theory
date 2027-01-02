@@ -7,17 +7,21 @@
 ## 主な関係
 
 $M_a$ は同じ $2a+1$ 頂点を使う負のハミルトン閉路を $a$ 本選ぶ方法の総数。$2a$ 行の交換のとき
+
 $$
- \Delta b_{3a}=\frac{2^{2a-2}((a-1)!)^2}{((2a-2)!)^a}\Delta M_a
- =4(2a-1)!(a-1)!\log_2R_*(i).
+\Delta b_{3a}=\frac{2^{2a-2}((a-1)!)^2}{((2a-2)!)^a}\Delta M_a
+=4(2a-1)!(a-1)!\log_2R_*(i).
 $$
+
 $R_*$ は電荷のテータ積の比。特に4行のとき、三角形対のテータ級数 $\Theta^\triangle$、辺のテータ級数 $\Theta^{\rm edge}$、虚数乗法の整数 $\mathcal M$、反転経路の有理関数 $F$ と組み合わせて
+
 $$
- \boxed{\Delta M_2=\Delta b_6=[q^{11}]\Delta\Theta^\triangle
- =-\frac{[Q^6]\Delta\Theta^{\rm edge}}{128}
- =2\nu_{29}(\mathcal M_+/\mathcal M_-)
- =\frac{[z^4]F(z)}{8\beta_{4,N}}.}
+\boxed{\Delta M_2=\Delta b_6=[q^{11}]\Delta\Theta^\triangle
+=-\frac{[Q^6]\Delta\Theta^{\rm edge}}{128}
+=2\nu_{29}(\mathcal M_+/\mathcal M_-)
+=\frac{[z^4]F(z)}{8\beta_{4,N}}.}
 $$
+
 最後の式に限り弱磁場の設定を仮定する。$q=e^{2\pi i\tau}, Q=e^{\pi i\tau}$。13スピンでは全て48に等しい。$F(1)=\Delta\gamma_N/A_N$ では高次の効果も含む。$\gamma_N$ は弱磁場の分裂の先頭係数である。
 
 | ファイル | 内容 |

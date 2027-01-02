@@ -15,18 +15,18 @@ Use the conventions and exact computations of [the two prime tests](../eighth/me
 Suppose $p\mid Q$ and $p\nmid m(m+1)$. If $p\mid L_m$, then $r=m\bmod p$ belongs to $U_p$ by [the prime-step formula](../fifth/scalar.md). Write $m=r+pq$. For each of the 445 pairs $(p,r)$ we verify that the local function $F$ of the interpolation theorem has $(F(1)-F(0))/p$ a unit. Consequently there exists a unique $\alpha_{p,r}\in\mathbb Z_p$ such that
 
 $$
- \nu_p(L_{r+pq})=1+\nu_p(q-\alpha_{p,r}).
+\nu_p(L_{r+pq})=1+\nu_p(q-\alpha_{p,r}).
 $$
 
-Here $\nu_p(0)=+\infty$. In particular **at most one integer zero in the entire progression** is possible. To locate it modulo $p^{B_p}$ we compute $a_{p,r}=r+p(\alpha_{p,r}\bmod p^{B_p-1})$. At the 182 branches already covered in [digits.txt](../eighth/digits.txt), keep the previous precision. For the 263 added branches use $B_p=7$ for $p<1800$ and $B_p=5$ otherwise. If $U_p$ is empty put $B_p=1$. The [extra nodes](nodes.txt) give $p,r,B_p$ and $F(0),\ldots,F(B_p-1)$ modulo $p^{B_p}$. The verifier uses [Newton interpolation and successive lifting](../eighth/bounds.py), checks $B_p<p$ on every branch, and rejects a missing branch or singular slope.
+Here $\nu_p(0)=+\infty$. In particular **at most one integer zero in the entire progression** is possible. To locate it modulo $p^{B_p}$ we compute $a_{p,r}=r+p(\alpha_{p,r}\bmod p^{B_p-1})$. At the 182 branches already covered in [digits.txt](../eighth/digits.txt), keep the previous precision. For the 263 added branches use $B_p=7$ for $p<1800$ and $B_p=5$ otherwise. If $U_p$ is empty put $B_p=1$. The [extra nodes](nodes.txt) give $p,r,B_p$ and $F(0),\ldots,F(B_p-1)$ modulo $p^{B_p}$. The verifier uses [Newton interpolation and successive lifting](../eighth/bounds.py), checks $B_p< p$ on every branch, and rejects a missing branch or singular slope.
 
 ## 2. One polynomial instead of subsets of exceptional primes
 
-Let $K=20$, $T=10^{581}$, and let $D(X)=\sum_{i=0}^{14} c_i X^i$ have [these fifteen integer coefficients](witness.txt), constant term first. Its defining tests are the following linear congruences for each branch $a=a_{p,r}$ and every $j\ge0$ with $j B_p<K$:
+Let $K=20$, $T=10^{581}$, and let $D(X)=\sum_{i=0}^{14} c_i X^i$ have [these fifteen integer coefficients](witness.txt), constant term first. Its defining tests are the following linear congruences for each branch $a=a_{p,r}$ and every $j\ge0$ with $j B_p< K$:
 
 $$
- [X^j]D(a+X)=\sum_{i\ge j}\binom ij c_i a^{i-j}
-       \equiv 0 \pmod{p^{K-jB_p}}.
+[X^j]D(a+X)=\sum_{i\ge j}\binom ij c_i a^{i-j}
+\equiv 0 \pmod{p^{K-jB_p}}.
 $$
 
 We sought coefficients small after weighting column $i$ by $10^{580i}$, imposing one digit of a congruence at a time by integer linear combinations. The explicit coefficients are a certificate. No success estimate or rounding assumption from the search enters the proof.
@@ -34,7 +34,7 @@ We sought coefficients small after weighting column $i$ by $10^{580i}$, imposing
 **Divisibility lemma.** Put $e_p=\min(B_p,\nu_p(L_m))$, $R=\gcd(Q,m(m+1))$. For every positive $m$ we have
 
 $$
- \prod_{p\mid Q}p^{\lceil K e_p/B_p\rceil}\mid R^K D(m).
+\prod_{p\mid Q}p^{\lceil K e_p/B_p\rceil}\mid R^K D(m).
 $$
 
 Indeed primes dividing $R$ contribute through $R^K$. For other primes with $e_p>0$, the valuation formula gives $m\equiv a\pmod{p^{e_p}}$. Each term in the Taylor expansion at $a$ has valuation at least $\max(0,K-jB_p)+j e_p\ge K e_p/B_p$, which proves the lemma.
@@ -42,18 +42,18 @@ Indeed primes dividing $R$ contribute through $R^K$. For other primes with $e_p>
 The [exact check](sieve.txt) finds no root of $D$ modulo 2, so $D(m)$ never vanishes on the integers. For $1\le m\le T$ it checks
 
 $$
- 0< |R^K D(m)|\le (T(T+1))^K\sum_i |c_i|T^i < Q^K.
+0< |R^K D(m)|\le (T(T+1))^K\sum_i |c_i|T^i < Q^K.
 $$
 
 If $L_m=0$, every $e_p=B_p$, impossible by the lemma. In fact even simultaneous divisibility of $L_m$ by all $p^{B_p}$ is impossible in this range.
 
 ## 3. Any interval, with no bound on its location
 
-**Theorem.** Suppose $m_1<\cdots<m_s$ are positive zeros. Then
+**Theorem.** Suppose $m_1< \cdots< m_s$ are positive zeros. Then
 
 $$
- (m_s-m_1)^{\binom{s}{2}}\ \ge\ \prod_{i<j}(m_j-m_i)
- \ \ge\ \prod_{p\mid Q}p^{\lfloor\max(0,s-|U_p|-1)^2/4\rfloor}.
+(m_s-m_1)^{\binom{s}{2}}\ \ge\ \prod_{i<j}(m_j-m_i)
+\ \ge\ \prod_{p\mid Q}p^{\lfloor\max(0,s-|U_p|-1)^2/4\rfloor}.
 $$
 
 For each $p$, at most $|U_p|$ zeros lie outside the two classes $0,-1$ modulo $p$ by the global uniqueness on each simple branch. If $b,c$ count the zeros in those two classes, at least $\binom b2+\binom c2$ differences are multiples of $p$. For fixed $b+c$ this is minimized at the most even split. With $b+c\ge s-|U_p|$ this gives the stated exponent. Multiply the divisibilities for distinct primes. This argument applies to **any** finite collection of empty-multiplier primes with verified simple branches.

@@ -13,8 +13,8 @@ $K_{2m}$ または $K_{m,m}$ の完全マッチング $M$ を基底状態とし�
 $P_\lambda$ を、各閉路が負になる組の数とすると、$d=\sum_i\lambda_i,\ \ell=\#\lambda$ に対し
 
 $$
- \langle\psi,D_\lambda\psi\rangle
- = 2^\ell \frac{a_{m-d}}{a_m}P_\lambda .
+\langle\psi,D_\lambda\psi\rangle
+= 2^\ell \frac{a_{m-d}}{a_m}P_\lambda .
 $$
 
 [4頁の基底変換](packing_spectrum.pdf#page=4)は三角行列で、対角項は $(-1/2)^\ell$ です。8頂点なら負の8閉路1個と、互いに素な負の4閉路2個に別の座標を与えます。$K_{m,n}$、$n\ge m$ では選んだ列集合を保つ交換に限り、係数は $2^\ell/(n)_d$ になります。
@@ -24,7 +24,7 @@ $$
 空の型も含めると、型の数は分割数 $p(m)$ です。一つの閉路に沿った交換だけで
 
 $$
- T_b=\sum_{j=2}^m b^{j-2}A_{(j)},\qquad H(g)=I-\psi\psi^\ast+gT_b
+T_b=\sum_{j=2}^m b^{j-2}A_{(j)},\qquad H(g)=I-\psi\psi^\ast+gT_b
 $$
 
 を作ります。整数 $b$ は符号配置に依存せず、[5頁](packing_spectrum.pdf#page=5)の有限の範囲から選べます。$E(0)=0$ の固有値の **一次から $p(m)-1$ 次まで** が全ての $P_\lambda$ を決めます。逆にこれらの個数から $E$ の全次数が決まります。
@@ -49,8 +49,8 @@ $K_{4,n}$ では通常の交換和 $Q$ は固有値 $0,2,3,4,6$ を持ち、最�
 辺符号を独立公平に選ぶ場合は、$J$ の辺と頂点の接続行列 $C$、マッチングと元の辺の接続行列 $R$ を $\mathbb F_2$ 上で作ります。片方の符号しか出ない確率は
 
 $$
- 2^{-\operatorname{rank}(CR)}
- \bigl(1+\mathbf 1_{\mathbf 1\in\operatorname{im}(CR)}\bigr)
+2^{-\operatorname{rank}(CR)}
+\bigl(1+\mathbf 1_{\mathbf 1\in\operatorname{im}(CR)}\bigr)
 $$
 
 です。従って固定した台グラフの列で両符号が出る確率が1に近づく必要十分条件は $\operatorname{rank}(CR)\to\infty$ です。分布を指定しない「ほとんど」の一律な結論は置いていません。

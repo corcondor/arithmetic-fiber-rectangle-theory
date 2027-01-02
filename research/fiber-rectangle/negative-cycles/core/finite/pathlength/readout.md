@@ -19,12 +19,14 @@ of fields. Let $\iota$ interchange 0 and 1, preserving order.
 
 For an admissible word $v=0^r s$ of length $w$ ($r\ge1$, $s$ begins and
 ends with 1) with index sequence $\mathbf n$ and depth $d$, one has
+
 $$
- \boxed{\quad
- (-1)^d\tau\,\zeta(\mathbf n)
-  \equiv\sum_{j=0}^{r}M_{0^{r-j}s0^{j+1}}-M_{\iota(v)0}
-  \pmod{Q_w}.\quad}
+\boxed{\quad
+(-1)^d\tau\,\zeta(\mathbf n)
+\equiv\sum_{j=0}^{r}M_{0^{r-j}s0^{j+1}}-M_{\iota(v)0}
+\pmod{Q_w}.\quad}
 $$
+
 Consequently a single sum of $r+2$ signed coordinates of length $w+1$
 is enough in addition to the shorter entries. Its other terms can be
 computed explicitly. No period conjecture is needed.
@@ -32,9 +34,11 @@ computed explicitly. No period conjecture is needed.
 **Proof.** Write $D=(\log M)/\tau$ and solve $Dg=g e_0$ with $g$ of
 constant term 1, all pure nonconstant zero-letter coefficients zero.
 At a word $u$ containing a 1 the recursion is
+
 $$
- g_u={\bf1}_{u=0p}g_{p0}+\sum_{ab=u0,\ |a|\ge2}D_a g_b .
+g_u={\bf1}_{u=0p}g_{p0}+\sum_{ab=u0,\ |a|\ge2}D_a g_b .
 $$
+
 At $|u|=w$ all the terms with $b$ nonempty belong to $Q_w$ since $g_b$
 uses only lengths through $|b|+1$. Further, $\tau D_{u0}\equiv M_{u0}$
 by the logarithm expansion. Move the initial zeros of $v$ successively
@@ -45,10 +49,12 @@ $dz/(z-1)$. The outer exponential factors in the gauge normalization
 have exactly zero contribution at such a word. This proves the formula.
 
 For example put $v=00001001$ for $(5,3)$. The new measurement is
+
 $$
- M_{000010010}+M_{000100100}+M_{001001000}
- +M_{010010000}+M_{100100000}-M_{111101100}.
+M_{000010010}+M_{000100100}+M_{001001000}
++M_{010010000}+M_{100100000}-M_{111101100}.
 $$
+
 Its value divided by $\tau$ still needs the explicitly computable
 lower-level correction. It is not the value of $\zeta(5,3)$ by itself.
 
@@ -57,9 +63,11 @@ lower-level correction. It is not the value of $\zeta(5,3)$ by itself.
 Let $d_w$ denote the number of weight-$w$ indecomposable motivic
 generators after removing the weight-two Tate generator. A convenient
 recursion for the integers follows by taking logarithms of
+
 $$
- \prod_{w\ge3}(1-t^w)^{d_w}=1-t^3/(1-t^2).
+\prod_{w\ge3}(1-t^w)^{d_w}=1-t^3/(1-t^2).
 $$
+
 For $w\ge3$ one can read **all** ordinary MZVs through weight $w$
 using the shorter square entries and $d_w$ scalar linear combinations
 at length $w+1$. Choose a basis of convergent motivic words modulo
@@ -87,7 +95,7 @@ projection has its own integer multiplier.
 
 ## 3. The same scalar count for ordinary inputs
 
-Permit all ordinary coordinates of lengths $<w$. At length $w$
+Permit all ordinary coordinates of lengths $< w$. At length $w$
 take one scalar combination per basis element used above, this time
 by [partition descent](ordinary.md). Products at the last length can
 be expanded by shuffle on the common arc. Only the common path and

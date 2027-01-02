@@ -6,68 +6,86 @@
 [双対積の稿](../pairnew/README.md) の $P_\alpha=D+2(D+1)KD(D+\alpha)$ と $T_m(\alpha)$ を用いる。$D=x\partial_x,\ K=W^3/x^2$。$W=x+W^2W'-2xW(WW')',\ W=x+O(x^2)$ も $B=(W\partial_x)^3W$ も固定する。[第16稿の変形についての計算](../roots/README.md)と同様の補間を、今回は $D+\alpha$ の定数項に対して行う。
 
 $$
- \mathcal L_m(\alpha)=4^{m-1}(m-1)!(m+1)T_m(\alpha),\qquad
- \mathcal L_m(0)=L_{G_m}.
+\mathcal L_m(\alpha)=4^{m-1}(m-1)!(m+1)T_m(\alpha),\qquad
+\mathcal L_m(0)=L_{G_m}.
 $$
+
 $v=\nu_7,\ v(0)=+\infty,\ r\in\{13,29\},\ e_{13}=1,\ e_{29}=2,\ m=r+49k,\ k\ge0$、
 $q=\lfloor(m-1)/7\rfloor,\ w=v(m+1)$ とする。
 
 **定理1。** $\mathbb Z_7$ から自身への解析的な等距離全単射 $u_r$ が存在し、$7^{e_r}\mathbb Z_7$ 内の $\mathcal L_m$ の根は単純根 $\alpha_r(k)=7^{e_r}u_r(k)$ 一つだけである。この円板内で
+
 $$
- \boxed{v(\mathcal L_m(\alpha))=q+w+1-e_r+v(\alpha-\alpha_r(k)),\quad
- v(\mathcal L_m'(0))=q+w+1-e_r.}\tag{1}
+\boxed{v(\mathcal L_m(\alpha))=q+w+1-e_r+v(\alpha-\alpha_r(k)),\quad
+v(\mathcal L_m'(0))=q+w+1-e_r.}\tag{1}
 $$
+
 特に元の候補が消えるとしても $\alpha$ の一次項は消えない。
 
 ## 1　補間
 
 $f_\alpha(t)=2t(t+1)(t+\alpha),\ A=f_\alpha(m),\ \phi(y)=(f_\alpha(m-y)-A)/y$、
 $U=KG,\ G=1+\phi(D+AU)U,\ N_i(m,\alpha)=[x^i]AU$ とする。$\beta=(D+1)^{-1}B$ とすれば
+
 $$
- T_m(\alpha)=[x^m]\beta G\exp\sum_{i\ge1}N_i(m,\alpha)x^i/i.
+T_m(\alpha)=[x^m]\beta G\exp\sum_{i\ge1}N_i(m,\alpha)x^i/i.
 $$
+
 $\alpha=7^{e_r}Z,\ n_i=N_i(r,0)$ と書く。全ての $i$ に対し $N_i(m,\alpha)-n_i\in49\mathbb Z_7[k,Z]$。実際 $m-r$ は49の倍数で、$r=13$ の場合には $A$ とその $\alpha$ 微分がともに7の倍数である。$s=(N_{49}-N_7)/7$ と置く。$s$ は法7で順に4,6である。
 
 $$
- D_i=[x^i]\beta G\exp\left(\sum_{j\ge1}N_jx^j/j-sx^{49}/7\right),\qquad
- F_r(k,Z)=\sum_{l\ge0}7^l k_{\underline l}s^{-l}D_{r+49l}.
+D_i=[x^i]\beta G\exp\left(\sum_{j\ge1}N_jx^j/j-sx^{49}/7\right),\qquad
+F_r(k,Z)=\sum_{l\ge0}7^l k_{\underline l}s^{-l}D_{r+49l}.
 $$
+
 $k_{\underline l}$ は下降階乗。$k$ が非負整数なら
+
 $$
- F_r(k,Z)=7^k k!s^{-k}T_m(7^{e_r}Z). \tag{2}
+F_r(k,Z)=7^k k!s^{-k}T_m(7^{e_r}Z). \tag{2}
 $$
+
 [先行する補間の第1節](../roots/README.md)の評価を適用するため、仮定を確認する。固定値 $n_i$ は同一で、$7\nmid d,\ d\le28$ について $n_{7d}\equiv n_d\bmod7$、$i=98,147$ で $n_i\equiv n_{i/7}\bmod7$ を満たす。[検算](check.py)でこの有限個の条件を再確認した。固定した Artin–Hasse 積を取り出すと、可変部分の次数49の対数係数は $(N_7-n_7)/49$、次数98,147では付値が $-1$ 以上。次数当たり最大の損失は階乗を含めて $(1+1/6)/98=1/84$ のままで、
+
 $$
- v(D_i)\ge-\lfloor(i-1)/84\rfloor
+v(D_i)\ge-\lfloor(i-1)/84\rfloor
 $$
+
 を係数ごとに得る。従って制限冪級数が得られる。
 
 $D_r$ は法7で零、法49で高々一次である。実際、次数 $r$ までの対数係数の変動は7の倍数で、二次以上では49の倍数となる。$r=13$ の $\alpha^2$ 項でも $A$ の因子 $m+1$ がもう一つ7を与える。$\beta G$ も同じ条件を満たす。$D_{r+49}$ は法7で定数である。唯一の可変候補の次数49には $D_r$ が掛かるためである。$D_{r+98}$ の損失候補も $D_r$ を伴い整となる。$D_{r+147}$ の付値は $-1$ 以上で、次数98,147を合わせて二度使うことはできない。$l\ge4$ では上の一般評価から $l+v(D_{r+49l})\ge2$ である。
 
 従って $F_r/7$ は整で法7で高々一次。$(k,Z)=(0,0),(1,0),(0,1)$ で (2) の値を7で割ると順に $(1,2,3),(4,1,6)$ であり、
+
 $$
- F_{13}/7\equiv1+k+2Z,\qquad F_{29}/7\equiv4+4k+2Z\pmod7 .\tag{3}
+F_{13}/7\equiv1+k+2Z,\qquad F_{29}/7\equiv4+4k+2Z\pmod7 .\tag{3}
 $$
+
 どちらの変数でも一次係数が単元である。一次式を解き、残りの7の倍数を右辺に置いて反復すれば、制限冪級数の環で縮小写像となる。$Z=u_r(k)$ とその逆が整係数で得られ、両方が距離を増やさないので等距離全単射である。差商も単元。$\partial_Zs\equiv0\bmod7$ と $v((m-1)!)=q+k+v(k!)$ を (2) に用いれば (1) が従う。□
 
 ## 2　29 の系列を一段大きい円板で見る
 
 **定理2。** $m=29+49k,\ k\ge0$ に対し $\mathbb F_7[Z]$ で
+
 $$
- \boxed{7^k k! T_m(7Z)\equiv
- -2Z(Z+2)(Z^2+2Z+3)(6-3Z+2Z^7)^k\pmod7.} \tag{4}
+\boxed{7^k k! T_m(7Z)\equiv
+-2Z(Z+2)(Z^2+2Z+3)(6-3Z+2Z^7)^k\pmod7.} \tag{4}
 $$
+
 特にこの円板の中には $\mathbb Q_7$ 上の単純根が少なくとも二つある。
 
 実際 $n_i^*=N_i(m,7Z)$ として $\varphi Z=Z^7$ を使う。[先行する補間の第3節](../roots/README.md)と同じく各単項式 $cZ^j$ に対して $\mathcal A(x^dZ^j)^c$ を用い、次数 $d,7d$ の対数を順次取り出す。$n_i^*\equiv n_i\bmod7$ なので必要な初期合同は保たれる。今回は
+
 $$
- S=(n_{49}^*-\varphi n_7^*)/7
+S=(n_{49}^*-\varphi n_7^*)/7
 $$
+
 として $\exp(Sx^{49}/7)$ を外したものの係数を $D_i^*$ とする。同じ損失上界を満たし、$S$ で割らずに
+
 $$
- 7^k k! T_m(7Z)=\sum_{l=0}^k7^l k_{\underline l}S^{k-l}D_{29+49l}^*
- \equiv S^k T_{29}(7Z)\pmod7.
+7^k k! T_m(7Z)=\sum_{l=0}^k7^l k_{\underline l}S^{k-l}D_{29+49l}^*
+\equiv S^k T_{29}(7Z)\pmod7.
 $$
+
 最後の合同は $l\ge1$ の損失が $l$ より小さく、次数29までなら $m$ を29に戻せることによる。
 
 法49で $(n_7^*,n_{49}^*)=(32-14Z,25-21Z)$。双方が一次以下なので両端 $Z=0,1$ で検算できる。特に $n_7^*$ の一次係数を7で割ったものは、[双対積の式 (1),(4)](../pairnew/README.md) から求めても $\partial_\alpha N_7(1,0)=5\bmod7$ と一致する。従って $S\equiv6-3Z+2Z^7$。また $T_{29}(7Z)$ は上の積から整で、$v(28!\cdot30)=4$ と $\mathcal L_{29}$ の整係数性より還元の次数は4以下。$Z=0,\ldots,6$ での値 $0,6,6,6,6,0,4$ から (4) を得る。

@@ -5,33 +5,41 @@
 [研究索引](../../../README.md) ｜ [核の分類](README.md) ｜ [既稿の残る二系列と二根](residual.md) ｜ [一括検算](run.py)
 
 **全次数非消滅は未証明である。** この稿で扱う量は、元の一語 $G_m=\operatorname{ad}_{\sigma_3}^{m-1}\sigma_5$ の整数評価 $L_m=L_{G_m}$ である。$W=x+W^2W'-2xW(WW')',\ W=x+O(x^2)$ とし、
+
 $$
- V=WW',\quad D=x\partial_x,\quad Q=\partial_x W^3\partial_x,\quad
- P_\alpha=D+2Q(D+\alpha),\quad B=(W\partial_x)^3W .
+V=WW',\quad D=x\partial_x,\quad Q=\partial_x W^3\partial_x,\quad
+P_\alpha=D+2Q(D+\alpha),\quad B=(W\partial_x)^3W .
 $$
+
 $\alpha=(b-5)/4$ を使うため元の作用素は $P=P_0$。微分の反復 $V_d=(W\partial_x)^d x$ の中で、[既稿の分類](dual/README.md)は重みを許した固有値1の解を自明な $V_2=V$ と非自明な $V_4=B$ に絞る。この分類は一般の固有関数の一意性を主張しない。
 
 ## 1　無限個の正整数で形式解を排除する
 
 [11進の初期値と曲率差](eleven/README.md)は $11\mid m+1$ の側を全ての付値で扱う。$h=\nu_{11}(m+1)\ge1$ に対して
+
 $$
- h\bmod20\in\{2,3,4,8,11,13,18,19\}
- \quad\Longrightarrow\quad L_m\ne0.
+h\bmod20\in\{2,3,4,8,11,13,18,19\}
+\quad\Longrightarrow\quad L_m\ne0.
 $$
+
 さらにどの連続20層の合計でも、整数零点は高々33個。従って長さ $X$ の任意の整数区間でこの側の零点は $O(\log(2X))$。証明では $B=(P+1)((V-1)^2/(2x))$ を使い、作用素を係数抽出の反対側に移す。残る初期値は $U(-1)-V/2$ になる。二つの有限体上の代数的冪級数の Cartier 作用と、11進補間の一次・二次係数を組み合わせる。
 
 [11 が m を割る側](eleven/multiple.md)では、$P_{3/2}B=B$ から
+
 $$
- 5(1+2Q)^{-1} B=(2D+3)B=(3D+1)\left(\frac{V^2}{2x}\right)-D(V/x)
+5(1+2Q)^{-1} B=(2D+3)B=(3D+1)\left(\frac{V^2}{2x}\right)-D(V/x)
 $$
+
 を得る。$h\ge2,\ d=1,2$ で $m=d\,11^h+11^{2h+1}n$ とすると、$5\nmid h$ では全ての $n\ge0$ で非消滅。$5\mid h$ では偶数 $n$ で非消滅、奇数 $n$ に整数零点があれば各 $h,d$ につき高々一つ。$11\mid m$ 側全体の解決までは残る。
 
 ## 2　残る正整数で解があるとすれば何が必要か
 
 [固有基底での係数](dual/README.md)を $S_m=L_m/(4^{m-1}(m-1)!)$、$P e_m=m e_m,\ e_m=x^m+O(x^{m+1})$ とする。元の枝で $(P-m)Y=B$ は
+
 $$
- Y=Y_0+S_m e_m\log x,\qquad Y_0\in\mathbb C[[x]]
+Y=Y_0+S_m e_m\log x,\qquad Y_0\in\mathbb C[[x]]
 $$
+
 という特解を持つ。従って $S_m=0$ が正則な形式解を持つ必要十分条件である。ここで正則は負冪・対数を含まないという意味であり、複素解析的な収束を要求しない。
 
 | 観点 | 証明できること |
@@ -46,11 +54,13 @@ $$
 ## 3　例外性と曲率が同時に効く部分
 
 [双対な二列の積](symbolp/README.md)では $X=x^p$ とし、曲率行列式を $p-1$ 次の行列式で表す。$r=1,\ p\ge13$ で $V,B$ による二つの方向を除くと、残りは $\alpha$ について次数 $p-5$ のモニック多項式である。$r=1,2$ の双方で
+
 $$
- \delta_1=v_p,\qquad
- \delta_1=0\Longrightarrow
- \delta_2=-[x^{2p+1}] (x/W)^3 V_0 W_0 .
+\delta_1=v_p,\qquad
+\delta_1=0\Longrightarrow
+\delta_2=-[x^{2p+1}] (x/W)^3 V_0 W_0 .
 $$
+
 この式の $v_p$ は漸化式の末尾の値であり付値ではない。$V_0,W_0$ は双対な二列の多項式。二つの例外から得た先頭差の二式は従属する。したがって二式があるだけでは第二差までの同時消滅を排除できない。
 
 [比較用の変形](modres/README.md)では $W,B$ を固定し、$\alpha$ への依存性だけを変えて、例外の一意性、随伴双対性、7曲率の全項を保つ。任意の指定精度 $7^N$ で元の係数に一致するようにでき、しかも正整数で超越的な形式解が存在する。原予想の反例ではない。元の $\alpha$ 依存性や他の素数での情報を使う必要を示す比較である。

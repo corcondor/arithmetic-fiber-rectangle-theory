@@ -10,30 +10,38 @@ All logarithms below are to base two.
 
 Keep $S_m=c_m=L_m/(4^{m-1}(m-1)!)$ and $\nu=\nu_2$ with
 $\nu(0)=+\infty$. For $L\ge4$ an integer define
+
 $$
- u_1=4,\quad u_{j+1}=\lfloor 2^{u_j/2}\rfloor+1,\quad
- J(L)=\#\{j:u_j<L\},\quad B_L=(L-4)J(L).
+u_1=4,\quad u_{j+1}=\lfloor 2^{u_j/2}\rfloor+1,\quad
+J(L)=\#\{j:u_j<L\},\quad B_L=(L-4)J(L).
 $$
+
 Write $A(L,H)=\#\{1\le m\le2^L:\nu(c_m)>H\}$.
 
 * With exactly the explicit threshold in that analysis,
+
 $$
- \boxed{A(L,B_L+L+1+400(L+2))=O(2^{8L/45}).}               \tag{1}
+\boxed{A(L,B_L+L+1+400(L+2))=O(2^{8L/45}).}               \tag{1}
 $$
+
 * More generally for **every** $\epsilon>0$, there is $K_\epsilon$
 such that
+
 $$
- \boxed{A(L,B_L+L+1+K_\epsilon(L+2))
-          =O_\epsilon(2^{(1/13+\epsilon)L}).}              \tag{2}
+\boxed{A(L,B_L+L+1+K_\epsilon(L+2))
+=O_\epsilon(2^{(1/13+\epsilon)L}).}              \tag{2}
 $$
+
 One can also take the same threshold $2B_L+L+1$ for all
 $\epsilon$ in (2), with the implied constant still depending
 on $\epsilon$, since $J(L)\to\infty$. In particular there is
 an absolute $C$ such that
+
 $$
- \#\{m\le X:\nu(c_m)\ge C\log(2X)(1+\log^* X)\}
-           = O_\epsilon(X^{1/13+\epsilon})\qquad(X\ge2).
+\#\{m\le X:\nu(c_m)\ge C\log(2X)(1+\log^* X)\}
+= O_\epsilon(X^{1/13+\epsilon})\qquad(X\ge2).
 $$
+
 Here $\log^* X$ counts iterations to reach a value at most one.
 Use $L=\lceil\log X\rceil$ and enlarge the constant for small $X$.
 The growth estimate for $J$ follows from $u_{j+2}\ge2^{u_j}$
@@ -45,9 +53,11 @@ is stronger. None of the bounds excludes one integer zero.
 
 For the actual function $\Lambda(X)=2X^2(X+1)R(X)$ in [the radius
 calculation](radius.md) the 91 series
+
 $$
-             X^i\Lambda(X)^j,\qquad i+j\le12,
+X^i\Lambda(X)^j,\qquad i+j\le12,
 $$
+
 are linearly independent over $\mathbb Q_2$. For a primitive integral
 combination (a coefficient is odd), the Gauss valuation is at most
 84. This is a restriction on the **total degree** of any algebraic
@@ -108,14 +118,17 @@ series are restricted and the set is finite, proving the second.
 
 Set $\theta=D/\binom{k}{2}$. We count distinct positive integers
 $m\le Y_0$, $Y_0\ge2$, with an integer $|y|\le Y_0$ such that
+
 $$
-              \nu(y-\Lambda(m))\ge H .
+\nu(y-\Lambda(m))\ge H .
 $$
+
 Choose one $y$ for each $m$. Take
 $A=\lceil\theta\log Y_0\rceil+a$, with fixed positive $a$ such that
 $2^{a\binom{k}{2}}>k!$. We claim the count is $O( Y_0^\theta)$ if
+
 $$
-            H\ge(k-1)A,\qquad H>h_*\log Y_0+v_* .             \tag{3}
+H\ge(k-1)A,\qquad H>h_*\log Y_0+v_* .             \tag{3}
 $$
 
 In one class modulo $2^A$ every $k$-row evaluation determinant is an
@@ -164,11 +177,13 @@ In case of zero kernel use an arbitrary degree-13 monomial.
 For $n\ge12$ take all monomials of degree at most $n$ not divisible
 by the fixed monomial. Their restrictions are independent. There
 are exactly $\min(j+1,13)$ in degree $j$. Consequently
+
 $$
- k_n=\sum_{j=0}^n\min(j+1,13)=13n+O(1),\qquad
- D_n=\sum_{j=0}^n j\min(j+1,13)=13n^2/2+O(n),
- \qquad\frac{D_n}{\binom{k_n}2}\longrightarrow\frac1{13}.
+k_n=\sum_{j=0}^n\min(j+1,13)=13n+O(1),\qquad
+D_n=\sum_{j=0}^n j\min(j+1,13)=13n^2/2+O(n),
+\qquad\frac{D_n}{\binom{k_n}2}\longrightarrow\frac1{13}.
 $$
+
 Choose $n$ first for the desired $\epsilon$, then use §3. All
 constants are independent of $Y_0$. One need not guess the leading
 monomial for effectiveness at a **fixed** $n$. There are only
@@ -185,7 +200,7 @@ Use [the disk proof, §§1–6](../hamming/syndromes/disks.md) with
 $Y_0=2^{L+2}$ and $H=K(L+2)$ for any fixed $K\ge400$.
 Outside the graph-approximation exceptions of §3 take $y=2m-2a$
 for $1\le a\le 2^{L-1}$. Thus
-$\nu(m-\Lambda(m)/2-a)+1<H$. In §6 of that proof increase the
+$\nu(m-\Lambda(m)/2-a)+1< H$. In §6 of that proof increase the
 cutoff to $4(B_L+K(L+2))$ (round upwards). Its marked classes
 still contribute only $O(B_L+K(L+2))$ integers. For a larger index
 the residue valuation exceeds $H+B_L$, so the extra term cannot

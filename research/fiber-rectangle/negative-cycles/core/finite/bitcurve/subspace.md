@@ -4,8 +4,7 @@
 Use $c,U,b,X,Y$ and (1)–(7) of [the two-scale calculation](scales.md).
 A *strong occurrence* is a pair $(b,r)$ on the upper swap family with
 $v(h_m)\ge 2b-2$. A zero of the original scalar on this family is
-automatically such a point. Put $N(B)=\#\{(b,r):9\le b\le B,\ (b,r)
-\text{ strong}\}$.
+automatically such a point. Put $N(B)=\#\{(b,r):9\le b\le B,\ (b,r) \text{ strong}\}$.
 
 The last implication for zeros was also obtained, in a wider region,
 in [Bit windows](../hamming/words/README.md). Here we include strong
@@ -59,9 +58,11 @@ strictly less than $(4d+2|a|)2^{b+t}$, which proves the first claim.
 Suppose $c$ algebraic irrational and $t\le Cb$ infinitely often for
 some fixed $C$. On $(1,Q,A)$ take the real coordinate forms, and at 2
 the first two coordinates and $A-(1-Q)c$. The product is bounded by
+
 $$
- 2^t\cdot4\,2^{b+t}\cdot 2^{-t}\cdot2^{-2b-t+3}=32\,2^{-b}.
+2^t\cdot4\,2^{b+t}\cdot 2^{-t}\cdot2^{-2b-t+3}=32\,2^{-b}.
 $$
+
 Since the height is $O(2^{(1+C)b})$, the theorem applies. Infinitely
 many of the triples must obey one fixed nontrivial rational linear
 relation. But their 2-adic limit is $(1,0,c)$, so both the first and
@@ -80,9 +81,11 @@ ratios arbitrarily close to 2 gives the claim on the limsup.
 
 Finally if both $c,U$ are algebraic, use $(1,X,Y)$ and the form
 $Y-c-UX/2$ at 2. The product is at most
+
 $$
- 24\,2^{2b}2^{-b}2^{-2b+3}=192\,2^{-b}.
+24\,2^{2b}2^{-b}2^{-2b+3}=192\,2^{-b}.
 $$
+
 A fixed rational relation on infinitely many such triples would
 pass to the limit $(1,0,c)$. For $c$ irrational this is impossible
 as before. The rational case has already been disposed of.
@@ -93,11 +96,13 @@ the explicit expressions and $p_0\ne0$.
 
 Even without algebraicity, close pairs require special rational
 approximations. For a nonrational $z$ define
+
 $$
- \mu_{\pm}(z)=\limsup_{t\to\infty}
- \ \max_{\substack{\sigma=\pm1,\ n\in\mathbb Z\\ |n|\le96\cdot2^t}}
- \frac{v((\sigma2^t-1)z-n)}{t}.
+\mu_{\pm}(z)=\limsup_{t\to\infty}
+\ \max_{\substack{\sigma=\pm1,\ n\in\mathbb Z\\ |n|\le96\cdot2^t}}
+\frac{v((\sigma2^t-1)z-n)}{t}.
 $$
+
 If infinitely many pairs have $b_{i+1}\le(1+\theta)b_i$, and $U$
 is irrational, then (7) gives $\mu_{\pm}(U)\ge1/\theta$.
 The argument for $U$ shows $\mu_{\pm}(U)\le1$ for algebraic irrational
@@ -106,7 +111,7 @@ residue modulo $2^t$ gives the reverse inequality. This restricted
 exponent is not the usual irrationality measure with all denominators.
 
 If $c$ is irrational and we ask only for $v(h_{m_i})\ge(1+\eta)b_i$
-at two scales, $0<\eta<1$, the error in the first approximation of
+at two scales, $0< \eta<1$, the error in the first approximation of
 (7) still has valuation at least $(1+\eta)b+t$ for large $b$.
 The same proof for $c$ works when $t\to\infty$. For bounded $t$ one
 can pass to fixed $Q$ and use the two-dimensional theorem on $(1,A)$

@@ -9,17 +9,21 @@ bracket. It is independent of any equidistribution conjecture.
 Let $m\ge2$, $k=m+1$, and let $d_m$ be the order of the principal
 series $\Phi_m$ from [detection.md](detection.md). Define
 $r=\lfloor m/3\rfloor$, with $(-1)!!=1$, and set
+
 $$
- e_m=\begin{cases}
-  r-1+\nu_3((2r-1)!!),&m=3r,\ 3r+1,\\
-  r+\nu_3((2r-1)!!)+\nu_3(r+1),&m=3r+2 .
- \end{cases}
+e_m=\begin{cases}
+r-1+\nu_3((2r-1)!!),&m=3r,\ 3r+1,\\
+r+\nu_3((2r-1)!!)+\nu_3(r+1),&m=3r+2 .
+\end{cases}
 $$
+
 Write $\beta_m=m+{\bf1}_{3\nmid m}$. Then
+
 $$
- \boxed{\quad m-1\le d_m\le 2k+12 e_m-\beta_m
-                        \le 7m+2+18\log_3 m .\quad}             \tag{1}
+\boxed{\quad m-1\le d_m\le 2k+12 e_m-\beta_m
+\le 7m+2+18\log_3 m .\quad}             \tag{1}
 $$
+
 The old bound was $2^m(m-1)-m-1$ for $m\ge3$. Even the
 [cyclic count on all branches](detection.md) has exponential size.
 The idea here is to keep **four** branches and pay for repeated
@@ -28,9 +32,11 @@ The lower bound is [the interval cancellation](../fourth/intervals.md).
 
 By [the empirical detection identity](detection.md), for each $m$
 there exists an even $j$ with
+
 $$
-  4m+2\le j\le 3m+3+2k+12e_m-\beta_m\le 10m+5+18\log_3 m
+4m+2\le j\le 3m+3+2k+12e_m-\beta_m\le 10m+5+18\log_3 m
 $$
+
 at which the **same** primitive bracket applied to the series for
 $[z^j]\mathbb E U(z)^{m+1}$ is nonzero. This observation is positive
 at every finite size $N>1$. In particular all orders of $1/N$ for
@@ -46,11 +52,13 @@ term 1. Choose signs per residue class modulo 3, with the class of
 using $q_{ij}=(s_iR_i-s_jR_j)^2/4$. All four series belong to
 $\mathbb Z_{(3)}[[\tau]]$, since 2 is a unit. Write $+$ for the
 constant positive choice. By homogeneity,
+
 $$
-   P_+(\tau)= (4u)^{-k} J_m(u),\qquad
-   \tau=1/(2u),\qquad
-   \operatorname{ord}_0 P_+=2k+d_m .                           \tag{2}
+P_+(\tau)= (4u)^{-k} J_m(u),\qquad
+\tau=1/(2u),\qquad
+\operatorname{ord}_0 P_+=2k+d_m .                           \tag{2}
 $$
+
 The last equality uses the relation between $J_m$ and $\Phi_m$
 in [the grid note](../eighteenth/moment.md).
 The other three series have order at least $c_s/2$ by cyclic
@@ -68,11 +76,13 @@ nonvanishing input needed in the proof.
 
 Put $e=e_m$, $D_a=1-2a\tau$ for $a=0,1,2$, and work modulo
 $3^{e+1}$. For $i\equiv a\bmod3$ use the single substitution
+
 $$
- R_i=R_a\sum_{\ell=0}^{e}\binom{1/2}{\ell}
-                 \left(\frac{-2(i-a)\tau}{D_a}\right)^\ell
-                \pmod{3^{e+1}} .                               \tag{3}
+R_i=R_a\sum_{\ell=0}^{e}\binom{1/2}{\ell}
+\left(\frac{-2(i-a)\tau}{D_a}\right)^\ell
+\pmod{3^{e+1}} .                               \tag{3}
 $$
+
 The binomial coefficients have denominators that are powers of
 two, as also follows by solving the square-root equation. Terms
 with total $\ell$ exceeding $e$ in any product can be discarded.
@@ -80,10 +90,12 @@ This is a statement about all formal coefficients, including
 those well after degree $e$.
 
 Use the algebra
+
 $$
- \mathcal A=\mathbb Z_{(3)}[\tau,Y_1,Y_2]/
-                   (Y_1^2-D_1,Y_2^2-D_2)
+\mathcal A=\mathbb Z_{(3)}[\tau,Y_1,Y_2]/
+(Y_1^2-D_1,Y_2^2-D_2)
 $$
+
 and substitute $Y_a$ for $R_a$ in (3), with $Y_0=1$.
 After multiplying by $D_1^e D_2^e$, the truncated formula for
 the entire expression gives **one** polynomial $P\in\mathcal A$.

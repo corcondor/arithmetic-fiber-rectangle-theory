@@ -42,10 +42,12 @@ positive rational number $b$ such that:
    $R^\pm_N$ are both strictly positive. They use the same $N$ and the
    same matching on $h$ rows.
 3. Simultaneously on all the specified coordinates,
-   $$
-       \boxed{\mathscr D R^+_N=b\,\Lambda P,\qquad
-              \mathscr D R^-_N=-b\,\Lambda P.}                    \tag{1}
-   $$
+
+$$
+\boxed{\mathscr D R^+_N=b\,\Lambda P,\qquad
+\mathscr D R^-_N=-b\,\Lambda P.}                    \tag{1}
+$$
+
    Thus the cone of positive finite responses, after applying these
    tests and allowing positive rational rescaling and addition, is the
    **whole linear image** of the degree-$h$ moments. We do not claim it
@@ -53,10 +55,12 @@ positive rational number $b$ such that:
 
 For example take $P=(X_1+\cdots+X_k)^h$ and the single test $G_m$.
 In (1) the value $\Lambda P$ is
+
 $$
-         h!\,(-1)^{m+1}D_m\,L_m/4^{m-1},
-           \qquad D_m=2^{2m+1}m^2(m-1)! .
+h!\,(-1)^{m+1}D_m\,L_m/4^{m-1},
+\qquad D_m=2^{2m+1}m^2(m-1)! .
 $$
+
 The two responses reverse this coordinate even if other tests are
 recorded simultaneously. If $L_m=0$, both of these coordinates are zero.
 For $P=X_1^{2m+2}X_2^2\cdots X_k^2$ the coordinate is provably nonzero
@@ -73,21 +77,25 @@ of the couplings is used.
 ## 2. Exactly two invisible labels for the common reference
 
 Use extra columns $A,B$ and $1,\ldots,n$. For row $i$ insert
+
 $$
-                (\omega_i,-\omega_i,\omega_i r_i),
-   \qquad r_i\in\mathcal S_n=\{r\in\{\pm1\}^n:\ \textstyle\sum r_j=0\}.
+(\omega_i,-\omega_i,\omega_i r_i),
+\qquad r_i\in\mathcal S_n=\{r\in\{\pm1\}^n:\ \textstyle\sum r_j=0\}.
 $$
+
 The $\omega_i$ are independent uniform signs, independent of the masks.
 At column $A$ the product of the matched characters is $\prod\omega_i$.
 We multiply this observable by $(-1)^d$. Let $D=X_A-X_B$,
-$Y_i=X_i-X_n$ for $i<n$. Here $X$ in $r\cdot X$ refers only to the
+$Y_i=X_i-X_n$ for $i< n$. Here $X$ in $r\cdot X$ refers only to the
 $n$ mask columns. Split the rows into two blocks of $d$.
 
 For any monomial $M(Y)=\prod_{\ell=1}^d Y_{i_\ell}$ put
+
 $$
-        H_M(r_1,\ldots,r_d)=
-          \prod_{\ell=1}^d \frac{n-1}{n}(r_{\ell,i_\ell}-r_{\ell,n}).
+H_M(r_1,\ldots,r_d)=
+\prod_{\ell=1}^d \frac{n-1}{n}(r_{\ell,i_\ell}-r_{\ell,n}).
 $$
+
 Under the product uniform law, each factor has mean zero and contracts
 $r_\ell\cdot X$ to $Y_{i_\ell}$ in expectation. Indeed distinct
 coordinates of a balanced sign vector have covariance $-1/(n-1)$,
@@ -99,21 +107,25 @@ Choose a shared uniform sign $s=\pm1$. Given $s$, draw the two blocks
 independently with the **same** density $1+s\delta H_f$ relative to the
 uniform mask law. This is nonnegative of mean one. The unconditional
 density of the two blocks together is
+
 $$
-                1+\delta^2 H_f(r_1,\ldots,r_d)
-                             H_f(r_{d+1},\ldots,r_{2d}).          \tag{2}
+1+\delta^2 H_f(r_1,\ldots,r_d)
+H_f(r_{d+1},\ldots,r_{2d}).          \tag{2}
 $$
+
 Summing out any one row gives density one. This property is preserved
 by all convex mixtures used below. After multiplication by the
 independent signs the assertion about row deletion follows too.
 
 As in [spin.md, §3](spin.md), average the row signs first. The block
 expectation at fixed positions and $s$ is
+
 $$
-  \Phi_s(X)=\mathbb E_r\left[(1+s\delta H_f)
-       \prod_{\ell=1}^d\sinh\big(\varepsilon(D+r_\ell\cdot X)\big)\right],
-                    \qquad\varepsilon=1/N ,
+\Phi_s(X)=\mathbb E_r\left[(1+s\delta H_f)
+\prod_{\ell=1}^d\sinh\big(\varepsilon(D+r_\ell\cdot X)\big)\right],
+\qquad\varepsilon=1/N ,
 $$
+
 with uniform masks in this display. The sign-corrected expectation
 is $\mathbb E[e^{B_0}(\Phi_+^2+\Phi_-^2)/2]$, where $B_0$ is independent
 of the row signs and masks. At equal mask positions and $D\ne0$,
@@ -125,10 +137,12 @@ In degree $d$ the block gives $D^d+s\delta f(Y)$. Thus in degree $h$
 we get $D^{2d}+\delta^2 f(Y)^2$ after averaging $s$. Higher degrees
 are invisible to the test by the same depth estimate as in
 [spin.md, §4](spin.md). Since $D^{2d}$ uses only two labels and $k>2$,
+
 $$
-        \mathscr D R^0_N=0,\qquad
-        \mathscr D R_N(f)=\delta^2\Lambda(f(Y)^2).                \tag{3}
+\mathscr D R^0_N=0,\qquad
+\mathscr D R_N(f)=\delta^2\Lambda(f(Y)^2).                \tag{3}
 $$
+
 This is the reason for the two reference columns. Without the sign
 shared by the two blocks a mixed term may not cancel.
 
@@ -142,25 +156,31 @@ of the vectors $\Lambda(f^2)$ from (3).
 First treat the negative of a monomial square by induction on the number
 of distinct variables in the monomial. One variable is immediate because
 the vector is zero. Select two variables with positive exponents. Write
-the monomial as $M_j=Z Y_a^jY_b^{s-j}$ with $0<j<s$, where $Z$ uses
+the monomial as $M_j=Z Y_a^jY_b^{s-j}$ with $0< j< s$, where $Z$ uses
 neither selected variable. Along $0\le i\le s$ we have the exact identity
+
 $$
- M_{i+1}^2-2M_i^2+M_{i-1}^2=(M_{i+1}-M_{i-1})^2\quad(0<i<s).
+M_{i+1}^2-2M_i^2+M_{i-1}^2=(M_{i+1}-M_{i-1})^2\quad(0<i<s).
 $$
+
 Solving this second-difference equation gives
+
 $$
- -M_j^2=-\frac{s-j}{s}M_0^2-\frac{j}{s}M_s^2+
-  \sum_{i=1}^{s-1}\frac{\min(i,j)(s-\max(i,j))}{s}
-                                  (M_{i+1}-M_{i-1})^2 .         \tag{4}
+-M_j^2=-\frac{s-j}{s}M_0^2-\frac{j}{s}M_s^2+
+\sum_{i=1}^{s-1}\frac{\min(i,j)(s-\max(i,j))}{s}
+(M_{i+1}-M_{i-1})^2 .         \tag{4}
 $$
+
 For example the displayed kernel has zero boundary and negative second
 difference equal to a unit mass at $i=j$. The boundary terms now use fewer
 variables, proving the induction after applying $\Lambda$.
 
 Factor $Q=UV$ in any way into degree-$d$ monomials. Then
+
 $$
-            \pm 2UV=(U\pm V)^2-U^2-V^2 .
+\pm 2UV=(U\pm V)^2-U^2-V^2 .
 $$
+
 Use (4) for the two negative squares. This proves the claim for $Q$ and
 by taking each coefficient with its own sign for any rational homogeneous
 form in the differences. There is no closure or limiting cone in this
@@ -171,25 +191,31 @@ argument.
 The last point is essential. A difference of two labels need not act
 like a single label on the cut. We give an explicit right inverse using
 at most $k+u=h-k$ labels. Work over $\mathbb Q$ and write
+
 $$
-   \Lambda\left(\sum_{i=1}^k c_i X_i\right)^h
-              =\left(\prod_{i=1}^k c_i^2\right) B(c).
+\Lambda\left(\sum_{i=1}^k c_i X_i\right)^h
+=\left(\prod_{i=1}^k c_i^2\right) B(c).
 $$
+
 The vector polynomial $B$ has degree $u$, by the no-singleton property.
-Fix positive rational $c_1,\ldots,c_{k-1}$ and put $S=\sum_{i<k}c_i$.
+Fix positive rational $c_1,\ldots,c_{k-1}$ and put $S=\sum_{i< k}c_i$.
 Introduce $u$ extra parameters $y_1,\ldots,y_u$ with $y_i^2=0$, and
 write $s=\sum y_i$. Consider
+
 $$
-                Z=\sum_{i<k}c_i(X_i-X_k)
-                       +\sum_{j=1}^u y_j(X_{k+j}-X_k).
+Z=\sum_{i<k}c_i(X_i-X_k)
++\sum_{j=1}^u y_j(X_{k+j}-X_k).
 $$
+
 Terms using $X_{k+j}$ are zero after projection: higher powers have
 $y_j^2=0$, and the singleton cannot survive. Consequently in this
 finite polynomial ring
+
 $$
-   \frac{\Lambda Z^h}{\prod_{i<k}c_i^2(S+s)^2}
-                    =B(c_1,\ldots,c_{k-1},-S-s).                \tag{5}
+\frac{\Lambda Z^h}{\prod_{i<k}c_i^2(S+s)^2}
+=B(c_1,\ldots,c_{k-1},-S-s).                \tag{5}
 $$
+
 The denominator is a unit. The coefficient of $y_1\cdots y_j$ on the
 right is $(-1)^j$ times the $j$-th derivative in the last argument at
 $-S$ (also for $j=0$). Recover $B$ at any last argument by Taylor's
@@ -215,11 +241,13 @@ The full-support argument uses $N>n+2$, satisfied here. This proves the
 theorem. $\square$
 
 In fact for each term the exact response from (2) equals
+
 $$
- R_N(f)=R_N^0+\delta^2\,\mathbb E\left[e^{B_0}
- \left(\mathbb E_r H_f\prod_{\ell=1}^d
-                 \sinh(\varepsilon(D+r_\ell\cdot X))\right)^2\right].
+R_N(f)=R_N^0+\delta^2\,\mathbb E\left[e^{B_0}
+\left(\mathbb E_r H_f\prod_{\ell=1}^d
+\sinh(\varepsilon(D+r_\ell\cdot X))\right)^2\right].
 $$
+
 Both sign choices satisfy $R_N^\pm\ge R_N^0>0$ for **every** admissible
 finite size. The inequality is strict for a mixture containing a nonzero
 $f$. To see this, at fixed $\varepsilon>0$ scale the positions near the

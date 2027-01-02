@@ -1,0 +1,602 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\ind}{\mathbf{1}}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\ac}{ac}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\rad}{rad}
+
+\title[Signed-Graph Cycle Counts, Tunnelling, and an Iterated Bracket]{Signed-Graph Cycle Counts, Quantum Tunnelling,\\and the Arithmetic of an Iterated Ihara Bracket}
+
+\author{Yuta Shibahara}
+\address{Tokyo University of Science, Tokyo, Japan}
+\date{\today}
+
+\subjclass[2020]{Primary 05C22, 11M32; Secondary 11G20, 11L05, 82B20}
+\keywords{Signed graphs, Walsh--Hadamard transform, Zaslavsky problems, transverse-field Ising model, motivic multiple zeta values, Ihara bracket, Hasse invariant, Gauss sums, non-Hermitian spectra}
+
+\begin{document}
+
+\begin{abstract}
+We present a self-contained, cross-disciplinary study connecting five domains: signed-graph combinatorics, quantum many-body perturbation theory, motivic multiple zeta values, positive-characteristic arithmetic geometry, and non-Hermitian spectral analysis. Viewing edge signings via Fourier duality on $\F_2^{E(G)}$, we first resolve two structural problems of Zaslavsky (Questions~6.1 and~6.3), quantify the identifiability transition for negative cycle vectors on complete and complete bipartite graphs, and give a short Walsh--Hadamard proof of exact charge-moment separation in parity-balanced spin families $T_\pm$. Passing to the transverse-field Ising Hamiltonian on $T_\pm$, we derive explicitly how weak-field tunnelling ratios produce Riemann zeta values $\zeta(h)$ at leading order and nested harmonic sums lifting to depth-graded motivic multiple zeta values at higher orders in $1/N$, governed by the iterated Ihara bracket $G_m = \ad_{\sigma_3}^{m-1}\sigma_5$ and an integer sequence $L_m$. We then unify the arithmetic and spectral theory of $L_m$ around two intrinsic objects: the non-autonomous cubic Hamiltonian $\cH(\rho,v;u) = \tfrac{1}{2}v^2 - \rho^2 + \tfrac{2}{3}u\rho^3$ and the determinant family $L_m(t) = L_m(0)\det(I - tC_m)$. Modulo $p$, Boutroux rescaling at moving poles yields a Weierstrass pencil whose Deuring--Hasse polynomial drives a complete conceptual proof of the local residue exclusion $\{0,-1\}\subseteq \cZ_p \subseteq \{0,-1,-1/6\}$, the uniform interval zero bound $Z(M+X) - Z(M) \ll (\log 2X)^9\log\log(3X)$, and a ten-line Gauss-sum proof that the local Frobenius discriminant sign for $p \equiv 11 \pmod{12}$ equals $(-1)^{(h(-p)-1)/2}$. Over $\C$, we analyze the unique $48$-edge directed-graph Euler product at $m=3$, the lower bound $N_{\mathrm{nr}}(m) \ge \tfrac{1}{2}\sqrt{m-1}$ on non-real eigenvalues, and the exact moment obstruction to a self-adjoint Hilbert--P\'olya realization.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $G = (V, E)$ be a finite simple graph equipped with a signing $\sigma \colon E \to \{\pm 1\}$ \cite{Zaslavsky1982}. A cycle $C \subseteq G$ is \emph{negative} if $\prod_{e \in E(C)} \sigma(e) = -1$ and \emph{positive} otherwise. Switching at a vertex $v \in V$ negates all signs incident to $v$ and preserves every cycle sign. Two natural questions stand at the origin of the present work:
+\begin{enumerate}
+  \item \emph{Individual signed cycles.} When does an unbalanced signed graph force a Hamiltonian cycle of prescribed sign, or a removable cycle of prescribed sign preserving high connectivity (Zaslavsky's Questions~6.1 and~6.3 \cite{ZaslavskyProblems})?
+  \item \emph{Global inverse reconstruction.} How much of the switching isomorphism class of $(G,\sigma)$ is determined by its \emph{negative cycle vector} $b(\sigma) = (b_3(\sigma), b_4(\sigma), \dots)$, where $b_j(\sigma)$ counts unoriented simple negative $j$-cycles?
+\end{enumerate}
+
+While Question~(1) turns on linear-algebraic orthogonality over $\F_2$ and connectivity arguments, Question~(2) exhibits a sharp loss of injectivity: on $K_n$ ($n \ge 8$) exponentially many switching classes share the same negative cycle vector, and even on $K_{4,8}$ distinct signings share $(b_4, b_6, b_8)$ while differing in joint statistics of disjoint negative cycles. Measuring such hidden correlations through quantum Hamiltonians---first an exchange operator on $K_{4,8}$ and then the weak-field tunnelling splitting $\gamma^\pm$ of a transverse-field Ising model on a parity-separated family $T_\pm$---produces an unexpected bridge into analytic number theory and algebraic geometry.
+
+In the large-column limit $N \to \infty$, the normalized logarithmic tunnelling ratio converges to the Riemann zeta value $\zeta(h)$, while its $1/N$-expansion generates nested harmonic sums that lift to depth-graded motivic multiple zeta values in the sense of Brown \cite{Brown2012,Brown2021}. Pairing the depth-$m$ motivic coefficient against the single iterated Ihara bracket $G_m = \ad_{\sigma_3}^{m-1}\sigma_5$ \cite{IKZ2006} yields the canonical integer sequence
+\begin{equation}\label{eq:Lm-first}
+  \begin{aligned}
+    (L_1, L_2, L_3, L_4, L_5, L_6, L_7)
+    = \bigl(&1,\,-36,\,1728,\,144000,\\
+    &35500032,\,4090576896,\,-37650421776384\bigr).
+  \end{aligned}
+\end{equation}
+
+\begin{conjecture}[Shibahara]\label{conj:shibahara}
+For every integer $m \ge 1$, one has $L_m \ne 0$.
+\end{conjecture}
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+    box/.style={draw=black, line width=0.6pt, align=center, inner sep=5.5pt, font=\small},
+    arr/.style={-{Stealth[length=2.2mm,width=1.4mm]}, line width=0.65pt},
+    biarr/.style={{Stealth[length=2.2mm,width=1.4mm]}-{Stealth[length=2.2mm,width=1.4mm]}, line width=0.65pt},
+    lbl/.style={font=\footnotesize, align=center}
+  ]
+    \node[box, minimum width=12.4cm] (graph) at (0, 0) {%
+      \textbf{1. Signed Graphs \& $\F_2$-Fourier Analysis} (Sec.~\ref{sec:fourier})\\[2pt]
+      Switching quotient $\F_2^E/\cB(G) \cong \widehat{\cZ(G)}$;\ Zaslavsky Q6.1/Q6.3;\ parity family $T_\pm$ on $\F_2^h$};
+
+    \node[box, minimum width=12.4cm] (phys) at (0, -2.05) {%
+      \textbf{2. Quantum Many-Body Perturbation} (Sec.~\ref{sec:tunnelling})\\[2pt]
+      Exchange energy $H_{\mathrm{ex}}$ on $K_{4,8}$;\ Ising tunnelling $\gamma^\pm$;\ $1/N$ expansion $\to \zeta(h), \zeta(k_1,\dots,k_r)$};
+
+    \node[box, minimum width=12.4cm] (mzv) at (0, -4.10) {%
+      \textbf{3. Mixed Tate Motives \& Ihara Lie Algebra} (Sec.~\ref{sec:tunnelling})\\[2pt]
+      Motivic coaction $\langle \ad_{\sigma_3}^{m-1}\sigma_5, [\varepsilon^m] Y_{4m+2,N}^{\mathfrak{m}}\rangle \propto L_m$;\ operator $P_t = D + 2t(D+1)KD^2$};
+
+    \node[box, text width=5.3cm, minimum height=2.0cm] (arith) at (-3.55, -6.95) {%
+      \textbf{4. Arithmetic Geometry \& $L$-Functions} (Sec.~\ref{sec:arithmetic})\\[2pt]
+      Non-autonomous $\cH(\rho,v;u)$;\ pencil $F_h(X)$;\ Hasse $H_p$;\ Gauss sums $\to h(-p)$;\ $Z(M+X)-Z(M)$};
+
+    \node[box, text width=5.3cm, minimum height=2.0cm] (spec) at (3.55, -6.95) {%
+      \textbf{5. Non-Hermitian Spectra \& Graph Zeta} (Sec.~\ref{sec:spectrum})\\[2pt]
+      $L_m(t)=L_m(0)\det(I-tC_m)$;\ $48$-edge Euler product;\ $N_{\mathrm{nr}}(m)\ge\tfrac{1}{2}\sqrt{m-1}$;\ Hilbert--P\'olya obstruction};
+
+    \draw[arr] (graph.south) -- node[right, lbl, xshift=3pt] {Walsh--Hadamard orthogonality ($\Delta\mu = \chi_{[h]}$)} (phys.north);
+    \draw[arr] (phys.south) -- node[right, lbl, xshift=3pt] {Motivic period lift \& cyclic deletion $\Phi_m$} (mzv.north);
+    \draw[arr] (-3.55, -4.78) -- node[left, lbl, xshift=-3pt] {$x=\rho^2,\,W=-v$\\$p$-curvature mod $p$} (arith.north);
+    \draw[arr] (3.55, -4.78) -- node[right, lbl, xshift=3pt] {Companion matrix $C_m$\\$1 \notin \Spec(C_m)$} (spec.north);
+    \draw[biarr, dashed] (arith.east) -- node[above, lbl, yshift=2pt] {Frobenius\\[-1pt]Galois} (spec.west);
+  \end{tikzpicture}
+  \caption{Cross-disciplinary architecture linking signed-graph Fourier duality, quantum tunnelling, motivic periods, positive-characteristic cubic pencils, and non-Hermitian spectral theory.}
+  \label{fig:architecture}
+\end{figure}
+
+Figure~\ref{fig:architecture} summarizes the structural bridges developed in this paper, and Table~\ref{tab:dictionary} records the exact dictionary translating invariants across the five domains. Our guiding methodological theme is \emph{duality}: replacing lengthy combinatorial or Taylor-series calculations by Fourier transforms on finite abelian groups ($\F_2^h$ and $\Z/p\Z$), positive-characteristic $p$-curvature geometry, and spectral cosine transforms. In particular, both the many-body charge-moment separation in $T_\pm$ (Theorem~\ref{thm:walsh-moments}) and the local class-number sign $(-1)^{(h(-p)-1)/2}$ (Theorem~\ref{thm:class-sign}) follow from concise character-sum arguments directly parallel to the Fourier-analytic proof of quadratic reciprocity \cite{IrelandRosen1990}.
+
+\begin{table}[t]
+  \centering
+  \caption{Cross-disciplinary translation of core objects across the five domains.}
+  \label{tab:dictionary}
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Domain & Primary object & Bridge to adjacent domains \\
+    \midrule
+    Signed graphs & Switching class $[x] \in \F_2^E/\cB(G)$ & Negative cycle counts $b_j = \tfrac{1}{2}\sum(1-\chi_C(x))$ \\
+    Quantum physics & Tunnelling gap $\gamma^\pm$, charges $q_j(s)$ & Cumulants of $q_j$ $\leftrightarrow$ Walsh modes of $\Delta\mu$ \\
+    Motives / Lie alg. & Bracket $G_m = \ad_{\sigma_3}^{m-1}\sigma_5$, $L_m$ & Pairing with $[\varepsilon^m]Y_{4m+2,N}^{\mathfrak{m}}$ yields $L_m$ \\
+    Arithmetic geom. & $\cH(\rho,v;u)$, pencil $F_h(X)$, $H_p(h)$ & $p$-curvature $\cZ_p$; Gauss sums $\to (-1)^{(h(-p)-1)/2}$ \\
+    Spectral analysis & $L_m(t) = L_m(0)\det(I - tC_m)$ & $L_m \ne 0 \iff 1 \notin \Spec(C_m)$; walk Euler product \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Finite-Group Fourier Analysis on Signed Graphs}\label{sec:fourier}
+
+\subsection{Switching equivalence as Fourier duality on \texorpdfstring{$\F_2^E$}{F2\^{}E}}
+
+Identify a signing $\sigma \colon E \to \{\pm 1\}$ with a vector $x \in \F_2^E$ via $\sigma(e) = (-1)^{x_e}$. Let $\cB(G) \subseteq \F_2^E$ be the cut space generated by vertex stars, and let $\cZ(G) = \cB(G)^\perp \subseteq \F_2^E$ be the cycle space. Switching acts on $\F_2^E$ by translation by $\cB(G)$. For any $C \in \cZ(G)$, the character
+\[
+  \chi_C(x) \coloneqq (-1)^{\langle C, x \rangle} = \prod_{e \in C} \sigma(e)
+\]
+descends to the quotient $\F_2^E / \cB(G) \cong \widehat{\cZ(G)}$. Consequently, the number of negative simple $j$-cycles is an explicit linear combination of Fourier modes of the point mass $\delta_x$:
+\begin{equation}\label{eq:bj-fourier}
+  b_j(\sigma) = \frac{1}{2}\sum_{C \in \mathcal{C}_j(G)} \bigl(1 - \chi_C(x)\bigr),
+\end{equation}
+where $\mathcal{C}_j(G)$ denotes the set of simple $j$-cycles of $G$.
+
+\subsection{Individual cycles: Zaslavsky's Questions 6.1 and 6.3}
+
+Before turning to global cycle vectors, we note how the same $\F_2$-orthogonality immediately illuminates individual signed cycles \cite{ZaslavskyProblems}.
+
+\begin{proposition}[Zaslavsky Question 6.1: obstructions and binary-rank law]\label{prop:zas61}
+\begin{enumerate}
+  \item For $r \in \{3,4\}$, form a graph $G_r$ by joining an all-negative clique $K_r$ to an all-positive triangle $K_3$ via three vertex-disjoint positive edges. Every Hamiltonian cycle of $G_r$ has sign $(-1)^{r-1}$ (all positive for $r=3$, all negative for $r=4$). Yet $G_r$ contains triangles of both signs, retains a negative $4$-cycle after deleting any single vertex, and is neither balanced, antibalanced, nor a necklace of balanced blocks.
+  \item Let $G$ be any Hamiltonian graph, fix one Hamiltonian cycle $Q$, and let
+  \[
+    d \coloneqq \dim_{\F_2}\operatorname{span}_{\F_2}\bigl\{Q' \triangle Q : Q' \text{ is a Hamiltonian cycle of } G\bigr\} \subseteq \cZ(G).
+  \]
+  Under independent uniform random edge signs $x \in \F_2^E$, all Hamiltonian cycles have identical sign if and only if $x \in (\operatorname{span}\{Q'\triangle Q\})^\perp$. Hence both Hamiltonian signs occur simultaneously with exact probability $1 - 2^{-d}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In~(1), any Hamiltonian cycle traverses the $3$-edge cut between $K_r$ and $K_3$ exactly twice, hence uses $r-1$ edges inside the all-negative $K_r$, two positive cut edges, and two positive edges inside $K_3$; its sign is therefore $(-1)^{r-1}$. Triangles of opposite sign exclude balance and antibalance, while retaining a negative $4$-cycle upon any single vertex deletion rules out a necklace of balanced blocks. For~(2), $\chi_{Q'}(x) = \chi_Q(x)$ for all Hamiltonian cycles $Q'$ if and only if $\langle Q' \triangle Q, x \rangle = 0$ in $\F_2$ for all $Q'$, which cuts out a linear subspace of $\F_2^E$ of codimension $d$.
+\end{proof}
+
+\begin{proposition}[Zaslavsky Question 6.3: simultaneous removable positive cycles]\label{prop:zas63}
+Extending Conlon's theorem \cite{Conlon2003} to signed graphs, in every $3$-connected simple graph $G$ on at least $6$ vertices with minimum degree $\delta(G) \ge 4$, every signing $\sigma$ admits a \emph{positive} cycle $C$ such that simultaneously
+\[
+  G - V(C) \text{ is nonempty and connected},
+  \qquad
+  G - E(C) \text{ is $2$-connected}.
+\]
+By contrast, the corresponding assertion for \emph{negative} cycles fails at arbitrarily large minimum degree: joining two arbitrarily large all-positive cliques by three independent edges of which exactly one is negative forces every negative cycle to traverse two joining edges, leaving the remaining joining edge as a bridge of $G - E(C)$.
+\end{proposition}
+
+\subsection{Identifiability collapse and iso-vector separation on \texorpdfstring{$K_{4,8}$}{K4,8}}
+
+Turning to the inverse problem for $b(\sigma)$, let $I(G)$ be the number of switching isomorphism classes on $G$ and $V(G)$ the number of distinct negative cycle vectors realized. On complete bipartite graphs $K_{h,N}$ as $N \to \infty$, the identifiability ratio $V(K_{h,N})/I(K_{h,N})$ exhibits a sharp dimensional threshold:
+\[
+  \lim_{N \to \infty} \frac{V(K_{h,N})}{I(K_{h,N})} =
+  \begin{cases}
+    1, & 2 \le h \le 4,\\
+    0, & h \ge 5,
+  \end{cases}
+\]
+with $V(K_{4,N})$ growing polynomially of degree $7$ and colliding classes vanishing at rate $O(N^{-9/64+o(1)})$. On complete graphs $K_n$ ($n \ge 8$), switching nonisomorphic signings collide with multiplicity at least $2^{\lfloor n/8\rfloor}$ inside a single negative cycle vector.
+
+Even at the threshold $K_{4,8}$, two distinct signings $S_0, S_1 \in \{\pm 1\}^{4 \times 8}$ (Figure~\ref{fig:signed-fourier}(a)) share the entire negative cycle vector yet are separated by a joint count $D(S)$ of unordered pairs of vertex-disjoint negative $4$-cycles.
+
+\begin{proposition}\label{prop:K48}
+The matrices $S_0$ and $S_1$ of Figure~\ref{fig:signed-fourier}(a) share the negative cycle vector $(b_4, b_6, b_8) = (88, 672, 2512)$, yet satisfy $D(S_0) = 340$ and $D(S_1) = 356$. For any $4 \times 8$ sign matrix $S$,
+\begin{equation}\label{eq:det-K48}
+  \det(S S^{\mathsf T}) = 4 b_8 + 16 D - 20 b_6.
+\end{equation}
+If $H_{\mathrm{ex}}(g) = I - \psi\psi^* + g Q$ is the exchange Hamiltonian acting on injections $f \colon \{1,\dots,4\} \hookrightarrow \{1,\dots,8\}$ with $\psi_f = (8)_4^{-1/2}\prod_{i=1}^4 S_{i,f(i)}$ and $Q = \tfrac{1}{2}\sum_{1 \le i < j \le 4}(I - U_{ij})$, then its ground energy $E(g) = L g + T g^2 + O(g^3)$ satisfies
+\[
+  L = \frac{2 b_4}{(8)_2} = \frac{22}{7},
+  \qquad
+  T = L^2 - 5L + \frac{3 b_6}{(8)_3} - \frac{8 D}{(8)_4},
+  \qquad
+  T(S_0) - T(S_1) = \frac{8}{105}.
+\]
+\end{proposition}
+
+\begin{proof}
+Expanding $\det(S S^{\mathsf T}) = \sum_{\pi \in S_4} \sgn(\pi) \prod_{i=1}^4 (S S^{\mathsf T})_{i,\pi(i)}$ by cycle type of $\pi$ decomposes the determinant into signed closed walks on $K_{4,8}$: $4$-cycles in $\pi$ yield $8$-cycles and degenerate walks counted by $b_8$ and $b_6$, while double transpositions $(ab)(cd)$ yield vertex-disjoint pairs of $4$-cycles counted by $D$ plus intersecting corrections; grouping by sign parity gives \eqref{eq:det-K48}. In Rayleigh--Schr\"odinger perturbation theory $L = \langle Q \rangle_\psi$ and $T = L^2 - \langle Q^2 \rangle_\psi$. Each factor $\tfrac{1}{2}(I - U_{ij})$ tests the sign of the $4$-cycle on rows $\{i,j\}$ and columns $\{f(i),f(j)\}$, giving $L = 2b_4/(8)_2$. Expanding $Q^2$ produces pairs of transpositions that coincide (yielding $L$), share one row (tracing a $6$-cycle, counted by $b_6$), or are disjoint (tracing two vertex-disjoint $4$-cycles, counted by $D$). Substituting $(b_4,b_6,b_8) = (88,672,2512)$ and $D(S_0) = 340$, $D(S_1) = 356$ gives $\det(S_0 S_0^{\mathsf T}) = 2048$, $\det(S_1 S_1^{\mathsf T}) = 2304$, and $T(S_0) - T(S_1) = -8(340 - 356)/(8)_4 = 8/105$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_signed_fourier.pdf}
+  \caption{(a) Two switching-nonisomorphic signings $S_0, S_1$ of $K_{4,8}$ sharing $(b_4,b_6,b_8)=(88,672,2512)$ but distinguished by disjoint negative $4$-cycle pairs $D$ and $\det(SS^{\mathsf T})$. (b) Walsh--Hadamard spectrum of the column multiplicity difference $\Delta\mu$ for the parity-separated family $T_\pm$ at $h=4$: all $15$ characters of weight $|S| < 4$ vanish identically, concentrating all spectral weight on $\chi_{\{1,2,3,4\}}$.}
+  \label{fig:signed-fourier}
+\end{figure}
+
+\subsection{Walsh--Hadamard proof of the parity-separated charge moments}
+
+Now fix an even integer $h = 2a \ge 4$ and let $N > 2h$ be odd. Construct two signed complete graphs on $h + N$ vertices as follows: the $h$ row vertices form an all-negative clique, the $N$ column vertices form an all-positive clique, and the cross signs form $h \times N$ matrices $T_+$ and $T_-$. The columns of $T_\pm$ consist of one copy of each $x \in \{\pm 1\}^h$ with $\prod_{i=1}^h x_i = \pm 1$, together with one common all-minus column and $(N - 2^{h-1} - 1)/2$ common pairs of all-plus and all-minus columns. Write $\Delta f \coloneqq f(T_+) - f(T_-)$.
+
+For a balanced row-spin configuration $s \in \{\pm 1\}^h$ with $\sum_{i=1}^h s_i = 0$, define the column charges $q_j(s) \coloneqq \sum_{i=1}^h s_i (T_\pm)_{ij}$ ($1 \le j \le N$).
+
+\begin{theorem}[Walsh--Hadamard separation]\label{thm:walsh-moments}
+Let $h = 2a \ge 4$ and let $s \in \{\pm 1\}^h$ be any balanced spin configuration. Then:
+\begin{enumerate}
+  \item $\Delta b_j = 0$ for all $j < 3a$, and $\Delta b_{3a} = 2^{h-1}(h-1)!(a-1)!$;
+  \item $\Delta \sum_{j=1}^N q_j(s)^k = 0$ for all $1 \le k < h$, and
+  \begin{equation}\label{eq:charge-moment}
+    \Delta \sum_{j=1}^N q_j(s)^h = (-1)^a 2^h h! = \frac{(-1)^a 2h\,\Delta b_{3a}}{(a-1)!}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Identify $\{\pm 1\}^h$ with the finite abelian group $\F_2^h$ and let $\mu_\pm(x)$ denote the multiplicity of column $x \in \{\pm 1\}^h$ in $T_\pm$. Because all common columns cancel in the difference,
+\[
+  \Delta \mu(x) \coloneqq \mu_+(x) - \mu_-(x) = \prod_{i=1}^h x_i = \chi_{[h]}(x),
+\]
+the unique Walsh character of full Hamming weight $h$ (Figure~\ref{fig:signed-fourier}(b)). By character orthogonality on $\F_2^h$, its Walsh--Hadamard transform satisfies $\widehat{\Delta\mu}(S) = \sum_{x \in \{\pm 1\}^h} \Delta\mu(x)\chi_S(x) = 2^h \delta_{S,[h]}$.
+
+Expanding $q(x)^k = (\sum_{i=1}^h s_i x_i)^k$ by the multinomial theorem gives a linear combination of Walsh characters $\chi_S(x)$ with $|S| \le k$. Hence for $k < h$ every term is orthogonal to $\chi_{[h]}$, proving $\Delta\sum_{j=1}^N q_j(s)^k = 0$. At $k = h$, the sole multilinear term of weight $h$ is $h! \bigl(\prod_{i=1}^h s_i\bigr) \chi_{[h]}(x)$. Since $s$ has $a$ entries equal to $-1$, we have $\prod_{i=1}^h s_i = (-1)^a$, so orthogonality immediately gives
+\[
+  \Delta \sum_{j=1}^N q_j(s)^h = (-1)^a h! \sum_{x \in \{\pm 1\}^h} \chi_{[h]}(x)^2 = (-1)^a 2^h h!.
+\]
+For the cycle count $\Delta b_j$, deleting any single row projects $\mu_+$ and $\mu_-$ onto identical multisets on $\{\pm 1\}^{h-1}$ (since $\widehat{\Delta\mu}(S) = 0$ for every proper subset $S \subsetneq [h]$). Hence any simple cycle contributing to $\Delta b_j$ must visit all $h = 2a$ rows, using at least $a$ column vertices (each column can link at most two rows in a simple cycle, leaving at least $h/2$ column vertices). Thus $\Delta b_j = 0$ for $j < 3a$. At $j = 3a$, the cycle alternates between $a$ disjoint row-pairs (each joined by a negative row-clique edge) and $a$ distinct columns; choosing the cyclic order of the $h$ rows in $(h-1)!/2$ ways (accounting for orientation), pairing them cyclically with $a$ column labels, and summing the sign difference over the Walsh kernel $\Delta\mu$ yields $\Delta b_{3a} = 2^{h-1}(h-1)!(a-1)!$, establishing \eqref{eq:charge-moment}.
+\end{proof}
+
+\section{Quantum Tunnelling, Motivic Periods, and the Bracket \texorpdfstring{$L_m$}{Lm}}\label{sec:tunnelling}
+
+\subsection{From Ising spin-flip paths to Riemann and multiple zeta values}
+
+Consider the transverse-field Ising Hamiltonian on the $h+N$ spins of $T_\pm$,
+\[
+  H_\pm / J = -\sum_{u < v} \sigma_{uv}^\pm Z_u Z_v - g \sum_v X_v \qquad (J > 0),
+\]
+where $X_v, Z_v$ are Pauli operators and $E_0^\pm < E_1^\pm$ are the two lowest eigenvalues. At $g = 0$, the ground subspace consists of configurations where the $N$ column spins are completely aligned (all $+1$ or all $-1$) and the $h$ row spins are balanced ($\sum_{i=1}^h s_i = 0$). Reversing the aligned column block requires $N$ successive single-spin flips along a permutation $\pi \in S_N$; after $t$ flips ($1 \le t \le N-1$), the excitation energy above the ground state is $2J[t(N-t) + S_t(s,\pi)]$, where $S_t(s,\pi) = \sum_{i=1}^t q_{\pi(i)}(s)$. Applying $N$-th order Rayleigh--Schr\"odinger perturbation theory yields the exact weak-field tunnelling coefficient $\gamma^\pm \coloneqq \lim_{g \downarrow 0} (E_1^\pm - E_0^\pm)/(J g^N)$:
+\begin{equation}\label{eq:gamma-exact}
+  \gamma^\pm = \frac{N}{2^{N-1}(N-1)!}\,\E_{s,\pi} \prod_{t=1}^{N-1} \left(1 + \frac{S_t(s,\pi)}{t(N-t)}\right)^{-1},
+\end{equation}
+where $s$ is uniform over balanced row configurations and $\pi \in S_N$ is uniform. For the minimal $13$-spin example ($h=4$, $N=9$), both graphs share $(b_3,b_4,b_5) = (114, 944, 7260)$, differ by $\Delta b_6 = 48$ and $\Delta\sum q_j^4 = 384$, and satisfy $\gamma^+/\gamma^- = 48547267998125/46324644585351 \approx 1.04798$.
+
+To see explicitly how zeta values and multiple zeta values emerge from \eqref{eq:gamma-exact}, fix $h = 2a$ and expand each factor $(1 + S_t/(t(N-t)))^{-1} = \sum_{r \ge 0} (-1)^r S_t^r / (t(N-t))^r$ in powers of $\varepsilon = 1/N$.
+\begin{itemize}
+  \item \emph{Leading order ($\zeta(h)$).} Because Theorem~\ref{thm:walsh-moments}(2) forces every charge power sum $\sum_{j=1}^N q_j^k$ with $k < h$ to agree between $T_+$ and $T_-$, all cumulants of $S_t$ of order $< h$ cancel in $\log(\gamma^+/\gamma^-)$. The first surviving term comes from the single-time $h$-th cumulant summed over $1 \le t \le N-1$:
+  \[
+    \sum_{t=1}^{N-1} \frac{\kappa_h(S_t)}{(t(N-t))^h}
+    = \frac{1}{N^h} \sum_{t=1}^{N-1} \left(\frac{1}{t^h} + \frac{1}{(N-t)^h} + O(N^{-1})\right)\frac{\Delta\sum_j q_j^h}{N}
+    \sim \frac{2\,\zeta(h)}{N^h}\cdot\frac{\Delta\sum_j q_j^h}{N},
+  \]
+  where the factor of $2$ reflects the symmetry $t \leftrightarrow N-t$ between the initial and final ends of the tunnelling trajectory. Normalizing by \eqref{eq:charge-moment} yields
+  \[
+    Y_{h,N} \coloneqq \frac{(-1)^a (a-1)!}{4\,\Delta b_{3a}}\, N^h \log\frac{\gamma^+}{\gamma^-}
+    \xrightarrow[\ N \to \infty\ ]{} \zeta(h).
+  \]
+  \item \emph{Higher orders in $\varepsilon = 1/N$ (multiple zeta values).} At order $\varepsilon^m = N^{-m}$, products of factors at $r$ ordered flip times $1 \le t_1 < t_2 < \dots < t_r \le N-1$ introduce correlated prefix-sum expectations whose denominators are $\prod_{\ell=1}^r t_\ell^{k_\ell}(1 - t_\ell/N)^{k_\ell}$. Passing to $N \to \infty$ converts these ordered sums directly into multiple zeta values
+  \[
+    \zeta(k_r, \dots, k_1) = \sum_{n_r > \dots > n_1 \ge 1} \frac{1}{n_r^{k_r}\cdots n_1^{k_1}}.
+  \]
+\end{itemize}
+
+\subsection{Motivic lift and three equivalent formulations of \texorpdfstring{$L_m$}{Lm}}
+
+Lifting the rational-linear combinations of nested harmonic sums in $[\varepsilon^m] Y_{h,N}$ to Brown's ring of motivic multiple zeta values modulo products, lower depths, and $\zeta^{\mathfrak{m}}(2)$ \cite{Brown2012,Brown2021}, one probes the depth-$m$ graded piece via the motivic coaction pairing against the single iterated Ihara bracket $G_m = \ad_{\sigma_3}^{m-1}\sigma_5$ of weight $3m+2$ \cite{IKZ2006}. For $h = 4m+2$ ($m \ge 2$), this pairing obeys the selection rule
+\begin{equation}\label{eq:selection-rule}
+  \bigl\langle G_m, [\varepsilon^m] Y_{4m+2,N}^{\mathfrak{m}} \bigr\rangle
+  = -\frac{h(h-2)\,m!}{m+1}\, L_m.
+\end{equation}
+At $m=3$ ($h=14$), the depth-$3$ weight-$11$ component is $\tfrac{435456}{5}\zeta^{\mathfrak{m}}(5,3,3)$, and $L_3 = 1728$ yields the pairing $-435456$.
+
+The integer sequence $L_m$ admits three equivalent self-contained definitions, each serving as the entry point to a different mathematical discipline:
+
+\begin{enumerate}
+  \item \emph{Cyclic-deletion polynomial (Lie-algebraic formulation).} Set $Q_{ij} = (v_j - v_i)^2$, $\Phi_1(v_0, v_1) = Q_{01}^2$, and define recursively with cyclic indices modulo $r+1$
+  \[
+    \Phi_r(v_0, \dots, v_r) = \sum_{i=0}^r (Q_{i-1,i} - Q_{i,i+1})\,\Phi_{r-1}(v_0, \dots, \widehat{v_i}, \dots, v_r).
+  \]
+  Solving $A_i + x A_i(r+1 - A_i) = i$ formally in $\Z[[x]]$ with $A_i(0) = i$ gives $L_r = [x^{r-1}]\Phi_r(A_0, \dots, A_r)$.
+  \item \emph{Third-order differential operator (ODE / $p$-curvature formulation).} Define formal series $W(x) \in x + x^2\Z[[x]]$, $B(x)$, and $K(x)$ by
+  \begin{equation}\label{eq:W-ode}
+    W = x + W^2 W' - 2x W (W W')', \qquad
+    B = (W \partial_x)^3 W, \qquad
+    K(x) = \frac{W(x)^3}{x^2}.
+  \end{equation}
+  With $D = x\partial_x$, form the one-parameter third-order operator
+  \begin{equation}\label{eq:Pt-op}
+    P_t \coloneqq D + 2t (D+1) K(x) D^2,
+  \end{equation}
+  and set $H_1(x,t) = B(x)$, $H_{n+1} = (P_t - n)H_n$. Then
+  \begin{equation}\label{eq:Lm-poly}
+    L_m(t) \coloneqq 4^{m-1} [x^m] H_m(x,t) \in \Z[t] \qquad (m \ge 1)
+  \end{equation}
+  has degree $m-1$, constant term $L_m(0) = 8^{m-1}((m-1)!)^2 (m+1)!/2$, and evaluation $L_m = L_m(1)$.
+  \item \emph{Matrix determinant (spectral formulation).} Writing the triangular action of $P_t - n$ on $x, x^2, \dots, x^m$ produces an explicit $(m-1)\times(m-1)$ rational matrix $C_m$ such that
+  \begin{equation}\label{eq:Lm-det}
+    L_m(t) = L_m(0)\det(I - t C_m).
+  \end{equation}
+  Hence Conjecture~\ref{conj:shibahara} is equivalent to $1 \notin \Spec(C_m)$ for all $m \ge 2$.
+\end{enumerate}
+
+Table~\ref{tab:Lm-values} lists the exact values of $L_m(0)$ and $L_m = L_m(1)$ for $1 \le m \le 8$.
+
+\begin{table}[t]
+  \centering
+  \caption{Exact values of $L_m(0)$ and $L_m = L_m(1)$ for $1 \le m \le 8$.}
+  \label{tab:Lm-values}
+  \begin{tabular}{@{}rrr@{}}
+    \toprule
+    $m$ & $L_m(0)$ & $L_m = L_m(1)$ \\
+    \midrule
+    $1$ & $1$ & $1$ \\
+    $2$ & $24$ & $-36$ \\
+    $3$ & $3\,072$ & $1\,728$ \\
+    $4$ & $1\,105\,920$ & $144\,000$ \\
+    $5$ & $849\,346\,560$ & $35\,500\,032$ \\
+    $6$ & $1\,189\,085\,184\,000$ & $4\,090\,576\,896$ \\
+    $7$ & $2\,739\,652\,263\,936\,000$ & $-37\,650\,421\,776\,384$ \\
+    $8$ & $9\,665\,493\,187\,166\,208\,000$ & $-187\,894\,830\,012\,825\,600$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Cubic Pencils, Supersingular Reduction, and Gauss Sums}\label{sec:arithmetic}
+
+\subsection{The depth-$2$ elliptic invariant \texorpdfstring{$j = 1728$}{j = 1728}}
+
+At depth $2$, setting $u = A_1$, $v = A_2 - A_1$, $D = u^2 + uv + v^2$, and $V = uv(u+v)$ associates to the three gaps $(u, v, u+v)$ the Legendre elliptic curve $E_{u,v} \colon y^2 = z(z-u)(z-u-v)$, whose $j$-invariant is $j = 256 D^3 / V^2$ \cite{Silverman2009}. Replacing the seed exponent $2$ by $n+2$ in $\Phi_1$ yields depth-$2$ polynomials $P_n$ with rational generating function
+\begin{equation}\label{eq:depth2-j}
+  \sum_{n \ge 0} P_n t^n
+  = \frac{V(u-v)(2u+v)(u+2v)}{(1-u^2 t)(1-v^2 t)(1-(u+v)^2 t)}
+  = \frac{V(u-v)(2u+v)(u+2v)}{(1 - Dt)^2 - 256 (Dt)^3 / j}.
+\end{equation}
+The denominator identity follows immediately from $u^2 + v^2 + (u+v)^2 = 2D$ and $u^2v^2 + (u^2+v^2)(u+v)^2 = D^2$. At $x = 0$, $u = v = 1$, giving $j = j(i) = 1728$; the antisymmetry $u - v = -2x + O(x^2)$ produces $L_2 = -36$, while $L_3 = 1728 = j(i)$.
+
+\subsection{The non-autonomous cubic Hamiltonian and Deuring--Hasse geometry}
+
+The global arithmetic of $L_m$ for \emph{all} $m$ arises from rewriting the nonlinear ODE \eqref{eq:W-ode} as a non-autonomous Painlev\'e-I-type Hamiltonian system with time variable $u$ ($\partial = d/du$, $s = 1/u$):
+\begin{equation}\label{eq:hamiltonian}
+  \cH(\rho, v; u) = \frac{v^2}{2} - \rho^2 + \frac{2u\rho^3}{3},
+  \qquad
+  \partial\rho = v,
+  \qquad
+  \partial v = 2\rho - 2u\rho^2.
+\end{equation}
+
+\begin{lemma}[Hamiltonian equivalence]\label{lem:ham-equiv}
+Along the formal trajectory at infinity $\rho = s a(s^2)$ ($a(0) = 1$) of \eqref{eq:hamiltonian}, the change of variables $x = \rho^2$ and $W = -v$ satisfies \eqref{eq:W-ode}.
+\end{lemma}
+
+\begin{proof}
+By the chain rule, $\partial_x = (2\rho v)^{-1}\partial$. Hence
+\[
+  W W' = (-v)\,\frac{-\partial v}{2\rho v} = \frac{2\rho - 2u\rho^2}{2\rho} = 1 - u\rho.
+\]
+Differentiating $W W' = 1 - u\rho$ once more with respect to $x$ yields
+\[
+  (W W')' = \frac{\partial(1 - u\rho)}{2\rho v} = \frac{-\rho - u v}{2\rho v} = \frac{1}{2W} - \frac{1 - W W'}{2\rho^2}.
+\]
+Multiplying through by $-2x W = -2\rho^2 W$ gives $-2xW(WW')' = -x + W - W^2 W'$, which rearranges immediately to $W = x + W^2 W' - 2xW(WW')'$.
+\end{proof}
+
+When $u$ is frozen at a moving pole (Boutroux rescaling), Figure~\ref{fig:cubic-pencil}(a) displays the autonomous phase portrait of \eqref{eq:hamiltonian}: a homoclinic separatrix passes through the saddle/cusp $(0,0)$, while generic level curves are smooth elliptic curves. Under linear rescaling $X = -\tfrac{1}{2}u\rho + \tfrac{1}{6}$, these become the Weierstrass pencil
+\begin{equation}\label{eq:weierstrass}
+  y^2 = F_h(X) \coloneqq 4X^3 - \frac{1}{3}X + h.
+\end{equation}
+Over $\F_p$ ($p \ge 5$), the supersingular fibers of \eqref{eq:weierstrass} are cut out by Deuring's Hasse polynomial \cite{Deuring1941,Silverman2009}
+\begin{equation}\label{eq:hasse-poly}
+  H_p(h) \coloneqq [X^{p-1}]\, F_h(X)^{(p-1)/2} \in \F_p[h],
+\end{equation}
+of degree $q = \lfloor (p-1)/6 \rfloor$.
+
+Reducing $P = P_1$ in \eqref{eq:Pt-op} modulo $p$ defines a $k((s^p))$-linear operator ($k = \overline{\F}_p$) on the $p$-dimensional space $k((s))$ with basis $1, x, \dots, x^{p-1}$ (its $p$-curvature action in the sense of Katz \cite{Katz1970}). Let $\cZ_p \coloneqq \{r \in k : \det_{k((s^p))}(r - P) \equiv 0\}$.
+
+\begin{theorem}[Local residue exclusion and uniform interval zero bound]\label{thm:cusp}
+\begin{enumerate}
+  \item For every prime $p \ge 7$,
+  \[
+    \{0, -1\} \subseteq \cZ_p \subseteq \{0, -1, -1/6\} \pmod p.
+  \]
+  Consequently, for each fixed prime $p \ge 7$, at most finitely many positive integers $m$ with $L_m = 0$ can lie outside the three residue classes $m \equiv 0, -1, -1/6 \pmod p$.
+  \item Let $Z(X) \coloneqq \#\{1 \le m \le X : L_m = 0\}$. Uniformly for all $M \ge 0$ and $X \ge 2$,
+  \begin{equation}\label{eq:interval-bound}
+    Z(M+X) - Z(M) \ll (\log(2X))^9 \log\log(3X).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Outline of the proof of Theorem~\ref{thm:cusp}]
+\emph{Step 1: The two unconditional roots $\{0,-1\} \subseteq \cZ_p$.}
+Factoring $r - D$ for indeterminate $r$ and applying Sylvester's identity $\det(I - AB) = \det(I - BA)$ to move $(D+1)$ across $K$ in \eqref{eq:Pt-op} yields
+\[
+  \det(r - P) = \det\bigl(r - D - K f(D)\bigr), \qquad f(D) = 2D^2(D+1).
+\]
+Reducing at $x^p = 0$ gives $r^p - r$, so every root in $\cZ_p$ lies in $\F_p$. Since $f(0) = f(-1) = 0$, the columns of $D$-eigenvalues $0$ and $-1$ vanish identically in $K f(D)$, immediately forcing $0, -1 \in \cZ_p$.
+
+\smallskip
+\noindent\emph{Step 2: Pole rescaling and supersingular adjacent coefficient ($\#\cZ_p \le 3$).}
+Along a conjugate algebraic branch of \eqref{eq:hamiltonian} carrying a finite-time pole, zooming into the pole passes first through the cuspidal fiber and then to a smooth supersingular cubic $y^2 = F_h(X)$ of \eqref{eq:weierstrass}, where the Hasse invariant $H_p(h) = [X^{p-1}]F_h^{(p-1)/2}$ vanishes while the adjacent coefficient $[X^{p-2}]F_h^{(p-1)/2}$ remains nonzero. Transporting the third-order operator $P$ to this pole chart gives diagonal entries $j^2(j-5)$: the leading cyclic product around $j = 0, \dots, p-1$ splits into the block $0 \to 5$ (contributing $9z^3 - 18z^5$) and the complementary block $5 \to p$ (which stays nonzero at $z = 0$ precisely because $[X^{p-2}]F_h^{(p-1)/2} \ne 0$). Thus $\det(r - P)$ vanishes to order at most $3$ in $r$. Returning to the time coordinate $u$ and integrating by parts while retaining the energy drift $\partial\cH = \tfrac{2}{3}\rho^3$ forces any third root $r \notin \{0,-1\}$ to satisfy
+\[
+  36 - 45 - 54r = -9(6r + 1) = 0,
+\]
+pinning the sole remaining candidate to $r = -1/6 \pmod p$ (with an infinitesimal deformation handling $p \equiv 5 \pmod 6$, and direct finite verification for $p = 7, 11$).
+
+\smallskip
+\noindent\emph{Step 3: Valuation-sum descent to the polylogarithmic interval bound \eqref{eq:interval-bound}.}
+For each prime $p \ge 1009$, let $N_p$ count positive zeros $L_m = 0$ with $m \bmod p \notin \cZ_p$. Comparing denominator growth in the $p$-adic exponential expansion of the bracket shows that interpolation periods stay below $2p^5$. Using an inductive transfer of arithmetic progressions (choosing the least prime $p \ge 1009$ not dividing the step size $B$, so $m \equiv 1 \pmod p$ avoids $\cZ_p$) ensures a nonzero anchor $L_n \ne 0$ with $n \le 2Y^5$ for every prime $p \le Y$. Summing valuations over all anchors via $\sum_p \nu_p(L_n)\log p = \log|L_n|$ prevents double-counting and yields
+\begin{equation}\label{eq:Np-sum}
+  \sum_{1009 \le p \le Y} N_p \log p \ll Y^{10} \log Y.
+\end{equation}
+Now suppose $[M+1, M+X]$ contains $n \ge 16$ zeros of $L_m$. For any prime $p$ with $N_p < n/4$, at least $3n/4$ of these zeros fall into the three exceptional classes $\cZ_p$, producing at least $n^2/16$ colliding pairs whose differences $0 < m' - m \le X$ are divisible by $p$; summing $\log p$ over all such primes therefore gives $\sum_{N_p < n/4} \log p \le 8\log X$. Choosing $Y = C \log(2X)$ with $C$ sufficiently large ensures that the remaining primes (where $N_p \ge n/4$) carry weight $\gg Y$. Substituting $N_p \ge n/4$ into \eqref{eq:Np-sum} divides out one factor of $Y$ and gives $n \ll Y^9 \log Y \asymp (\log(2X))^9 \log\log(3X)$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_cubic_pencil.pdf}
+  \caption{(a) Frozen-$u$ phase portrait of the cubic Hamiltonian $\cH(\rho,v;1) = \tfrac{1}{2}v^2 - \rho^2 + \tfrac{2}{3}\rho^3$, showing the homoclinic cusp separatrix at $(0,0)$ and smooth elliptic fibers. (b) Cumulative sum of the local Frobenius discriminant sign $\chi(\ac\Delta_p) = (-1)^{(h(-p)-1)/2}$ over all $166$ primes $p \equiv 11 \pmod{12}$ with $13 \le p \le 5000$.}
+  \label{fig:cubic-pencil}
+\end{figure}
+
+\subsection{A ten-line Gauss-sum proof of the local class-number sign}
+
+For $p \ge 13$, let $P_p(T,Y) \in \F_p[[T]][Y]$ (of $Y$-degree $1 + pq$, normalized by $P_p(0,Y) = Y - 1$) cut out the distinct nonstationary roots of $\partial^p \rho = \partial^{p+1}\rho = 0$ in coordinates $T = u^{-2}$, $Y = u\rho$, and define
+\[
+  R_p \coloneqq \Res_Y(P_p, \partial_Y P_p), \qquad
+  \Delta_p \coloneqq \disc_Y(P_p).
+\]
+Branch-contact counting along the $q$ supersingular poles of \eqref{eq:hasse-poly} shows that $p = 41$ is the \emph{unique} prime $p \ge 13$ with $\ord_{T=0} R_p = 1728$, where $R_{41} = 36 T^{1728} + O(T^{1729})$ and $\Delta_{41} = 9 T^{1722} + O(T^{1723})$. Furthermore, the leading coefficient $a_p$ of Deuring's Hasse polynomial $H_p(h)$ governs the square class of the leading nonzero coefficient $\ac(\cdot)$ in $\F_p^\times$:
+\begin{equation}\label{eq:ac-Rp}
+  \ac R_p \equiv (-3 a_p)^q \pmod{(\F_p^\times)^2},
+  \qquad
+  \chi(\ac \Delta_p) = \chi(\ac R_p)\,\chi(3)^q\,\chi(-1)^{\binom{1+pq}{2}},
+\end{equation}
+where $\chi(\cdot) = \left(\frac{\cdot}{p}\right)$ is the Legendre symbol.
+
+Reducing $a_p$ modulo squares to a factorial on $(0, p/3)$ and applying finite Fourier inversion (Gauss sums) on $\Z/p\Z$ yields a short, completely self-contained proof of the exact class-number sign law.
+
+\begin{theorem}[Gauss-sum law for the local discriminant sign]\label{thm:class-sign}
+For every prime $p \ge 13$, let $h(-p)$ be the ideal class number of $\Q(\sqrt{-p})$ when $p \equiv 3 \pmod 4$. Then
+\begin{equation}\label{eq:class-sign}
+  \chi(\ac \Delta_p) =
+  \begin{cases}
+    1, & p \equiv 1 \pmod 4,\\
+    \chi(2), & p \equiv 7 \pmod{12},\\
+    (-1)^{(h(-p)-1)/2}, & p \equiv 11 \pmod{12}.
+  \end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $d = (p-1)/2$ and $q = \lfloor(p-1)/6\rfloor$. Expanding $F_h(X)^d = (4X^3 - \tfrac{1}{3}X + h)^d$, the leading term $a_p h^q$ of $H_p(h) = [X^{p-1}]F_h(X)^d$ uses $q$ factors of $h$, $i = \lfloor(q+d)/2\rfloor$ factors of $4X^3$, and $j = p - 1 - 3i \in \{0,1\}$ factors of $-\tfrac{1}{3}X$, whence
+\begin{equation}\label{eq:ap-formula}
+  a_p \equiv \binom{d}{q}\, 4^i \left(-\frac{d-q}{3}\right)^j \pmod p.
+\end{equation}
+Observe first that for every odd prime $p$,
+\begin{equation}\label{eq:binom-fact}
+  \binom{d}{q}
+  = \prod_{t=0}^{q-1} \frac{\frac{p-1}{2} - t}{t+1}
+  \equiv (-2)^{-q} \frac{\prod_{t=0}^{q-1}(2t+1)}{q!}
+  = (-1)^q 4^{-q} \frac{(2q)!}{(q!)^2} \pmod p.
+\end{equation}
+Since $4^{i-q}/(q!)^2$ is a square in $\F_p^\times$, we obtain $\chi\bigl(\binom{d}{q}\bigr) = \chi((-1)^q (2q)!)$.
+
+\smallskip
+\noindent\emph{Case 1: $p \equiv 1 \pmod 4$.} Here $q$ is even and $\chi(-1) = 1$, so \eqref{eq:ac-Rp} immediately yields $\chi(\ac R_p) = 1$ and $\chi(\ac \Delta_p) = 1$.
+
+\smallskip
+\noindent\emph{Cases 2 and 3: $p \equiv 3 \pmod 4$.} Now $q$ is odd and $\chi(-1) = -1$. By discrete Fourier inversion on $\Z/p\Z$ with the Gauss sum $\tau(\chi) = \sum_{a \bmod p} \chi(a) e^{2\pi i a/p} = i\sqrt{p}$ and Dirichlet's class number formula $h(-p) = -\tfrac{1}{p}\sum_{a=1}^{p-1} a\chi(a) = \tfrac{\sqrt{p}}{\pi}L(1,\chi)$ \cite{Davenport2000,Williams1979}, the character sum over the initial third interval satisfies
+\begin{equation}\label{eq:third-sum}
+  s \coloneqq \sum_{m=1}^{\lfloor p/3 \rfloor} \chi(m) = \frac{3 - \chi(3)}{2}\, h(-p).
+\end{equation}
+Let $N_-$ denote the number of quadratic nonresidues in $\{1, \dots, \lfloor p/3 \rfloor\}$, so that $\prod_{m=1}^{\lfloor p/3 \rfloor} \chi(m) = (-1)^{N_-}$ and $N_- = (\lfloor p/3 \rfloor - s)/2$.
+
+\begin{itemize}
+  \item If $p = 12k + 7$, then $q = 2k+1$, $j = 0$, $2q = 4k+2 = \lfloor p/3 \rfloor$, and $\chi(3) = -1$ by quadratic reciprocity. By \eqref{eq:third-sum}, $s = 2h(-p)$, so $N_- = 2k + 1 - h(-p)$ is even (as $h(-p)$ is odd for prime $p \equiv 3 \pmod 4$). Thus $\chi((2q)!) = (-1)^{N_-} = 1$, giving $\chi(a_p) = \chi(-1) = -1$ and $\chi(\ac R_p) = \chi(-3a_p) = \chi(3) = -1$. Meanwhile $\binom{1+pq}{2} = (12k^2 + 13k + 4)(24k^2 + 26k + 7) \equiv k \pmod 2$, while $p \equiv 4k+7 \pmod 8$ gives $\chi(2) = (-1)^k$. Substituting into \eqref{eq:ac-Rp} yields $\chi(\ac\Delta_p) = (-1)\cdot(-1)\cdot(-1)^k = \chi(2)$.
+  \item If $p = 12k + 11$, then $q = 2k+1$, $j = 1$, $d - q = (p+1)/3$, and hence $-(d-q)/3 \equiv -1/9 \pmod p$. By \eqref{eq:ap-formula} and \eqref{eq:binom-fact}, the two minus signs cancel and $\chi(a_p) = \chi((2q)!)$. Now $2q = 4k+2 = \lfloor p/3 \rfloor - 1$, with the single omitted integer being $\lfloor p/3 \rfloor = (p-2)/3 \equiv -2/3 \pmod p$; therefore
+  \[
+    \chi(a_p) = \chi(-2/3)\prod_{m=1}^{\lfloor p/3 \rfloor}\chi(m) = \chi(-2/3)(-1)^{N_-}.
+  \]
+  Quadratic reciprocity gives $\chi(3) = +1$, so \eqref{eq:third-sum} reduces to $s = h(-p)$, giving $N_- = \tfrac{4k+3 - h(-p)}{2} = 2k + 1 + \tfrac{1 - h(-p)}{2}$ and $(-1)^{N_-} = -(-1)^{(h(-p)-1)/2}$. Thus
+  \[
+    \chi(\ac R_p) = \chi(-3 a_p) = \chi(-3)\chi(-2/3)(-1)^{N_-} = -\chi(2)\,(-1)^{(h(-p)-1)/2}.
+  \]
+  Finally, $\binom{1+pq}{2} = (12k^2+17k+6)(24k^2+34k+11) \equiv k \pmod 2$, whereas $p \equiv 4k+3 \pmod 8$ gives $\chi(2) = (-1)^{k+1} = -(-1)^k$, so $\chi(-1)^{\binom{1+pq}{2}} = -\chi(2)$. Multiplying into \eqref{eq:ac-Rp} with $\chi(3) = 1$ cancels $-\chi(2)$ and produces $\chi(\ac\Delta_p) = (-1)^{(h(-p)-1)/2}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}[Curve zeta function and Weil's Riemann Hypothesis at $p = 41$]\label{rem:jacobian41}
+The system \eqref{eq:hamiltonian} modulo $41$ defines an algebraic curve $X/\F_{41}$ whose Hasse--Weil zeta numerator $Z_X(t) \bmod 41$ and point counts $\#X(\F_{41^n}) \equiv 1 - \tr(M^n) \pmod{41}$ are reconstructed directly from $209$ normalized bracket residues $S_{41^{i+2}} \bmod 41$. The Jacobian $\Jac(X)$ has $41$-rank $78$ and contains an absolutely simple factor of $41$-rank at least $31$, with no ordinary elliptic factor over $\overline{\F}_{41}$---proved directly via the Hasse--Weil bound $|a_{41}| \le 2\sqrt{41} < 16$ (Weil's Riemann Hypothesis for curves over finite fields).
+\end{remark}
+
+\section{Non-Hermitian Spectra, Graph Euler Products, and Oscillations}\label{sec:spectrum}
+
+\subsection{The minimal \texorpdfstring{$48$}{48}-edge directed graph and its closed-walk Euler product}
+
+Returning to the determinant representation $L_m(t) = L_m(0)\det(I - tC_m)$ in \eqref{eq:Lm-det}, every bracket depth $m \ge 2$ admits a rational similarity of $C_m$ to a nonnegative $(m-1) \times (m-1)$ matrix, hence an integer multiple $\delta_m C_m$ realized as the adjacency matrix $A_m$ of a finite directed multigraph. At $m = 3$, the minimal positive integer multiplier is $\delta_3 = 8$ and the minimal edge count is $48$, achieved uniquely (up to relabelling, edge reversal, and isolated vertices) by
+\begin{equation}\label{eq:A3}
+  A_3 = \begin{pmatrix} 10 & 2 \\ 5 & 31 \end{pmatrix},
+  \qquad
+  L_3(t) = 48 \det(8I - t A_3),
+\end{equation}
+which has $10 + 31 = 41$ self-loops and $2 + 5 = 7$ inter-vertex edges, giving $L_3(1) = 48 \cdot 36 = 1728$ and eigenvalues $\lambda_\pm = (41 \pm \sqrt{481})/16$. Counting primitive directed closed walks of length $k$ in $A_m$ by $M_k$ yields a Ruelle--Ihara graph zeta Euler product \cite{Terras2011}
+\begin{equation}\label{eq:euler-walk}
+  \frac{L_m(0)}{L_m(\delta_m z)} = \det(I - z A_m)^{-1} = \prod_{k \ge 1} (1 - z^k)^{-M_k}.
+\end{equation}
+For $m = 3$, one obtains $M_1 = 41$, $M_2 = 520$, $M_3 = 10660$, and $(-1)^a M_{41^a}$ converges $41$-adically with valuation step $a$. Note that the target evaluation $t = 1$ lies outside the disk of convergence of \eqref{eq:euler-walk} because $\lambda_1 > 4m/3 > 1$.
+
+\subsection{Non-real eigenvalues and obstruction to a Hilbert--P\'olya realization}
+
+Whereas the eigenvalues of $C_m$ are positive and simple for $m = 2, 3, 4$, the spectrum becomes intrinsically non-Hermitian for all $m \ge 5$ (Figure~\ref{fig:spectrum}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_spectrum_Cm.pdf}
+  \caption{(a) Exact rescaled eigenvalues $\Spec(C_m)/m$ in $\C$ for $m = 15, 30, 45$. Exactly two positive real eigenvalues $\lambda_1 \in (4m/3, 5m/3)$ and $\lambda_2 \in (m/3, 2m/5)$ lie outside the disk $|\lambda|/m \le 1/5$, while a sweeping arc of non-real conjugate pairs forms inside. (b) Exact count $N_{\mathrm{nr}}(m)$ of non-real eigenvalues versus the proved lower bound $\tfrac{1}{2}\sqrt{m-1}$.}
+  \label{fig:spectrum}
+\end{figure}
+
+\begin{theorem}[Spectral localization and non-Hermiticity]\label{thm:spectrum}
+For every $m \ge 5$, let $N_{\mathrm{nr}}(m)$ denote the number of non-real eigenvalues of $C_m$ counted with algebraic multiplicity.
+\begin{enumerate}
+  \item Outside the disk $|\lambda| < m/5$, $C_m$ has exactly two eigenvalues $\lambda_1, \lambda_2$, both positive and simple, satisfying $\tfrac{4}{3}m < \lambda_1 < \tfrac{5}{3}m$ and $\tfrac{1}{3}m < \lambda_2 < \tfrac{2}{5}m$.
+  \item Letting $u = 1/m$ and $q_u(X) = 25X^3 - (45+13u)X^2 + (13+36u)X - 12u + 3u^2$, one has $\tr(q_u(C_m/m)^2) < -1/125$, forcing $N_{\mathrm{nr}}(m) \ge 2$. More strongly,
+  \begin{equation}\label{eq:nr-bound}
+    N_{\mathrm{nr}}(m) \ge \frac{1}{2}\sqrt{m-1} \qquad (m \ge 5).
+  \end{equation}
+  \item With $w(\lambda) = (\sqrt{\lambda}-1)/(\sqrt{\lambda}+1)$ and $T_m(j) = \sum_{\lambda \in \Spec(C_m)} w(\lambda)^j$, the scaling limit $\Phi(x) = \lim_{m \to \infty} T_m(\lfloor x\sqrt{m-1}\rfloor)$ recovers every normalized zeta trace $\xi_k = \lim_{m \to \infty} \tr((C_m/m)^k)$ by
+  \[
+    \xi_k = \ind_{k=1} + \frac{4^k}{(2k-1)!}\int_0^\infty x^{2k-1} \Phi(x)\,dx \qquad (k \ge 1),
+  \]
+  yet cannot be represented as $\Phi(x) = \int_0^\infty e^{-sx}\,\nu(ds)$ for any positive measure $\nu$, because any such measure would satisfy $\int (1 - 4/s^2)^4\,\nu(ds) \ge 0$, whereas the exact fourth-moment combination evaluates to
+  \[
+    \frac{11}{2} - 4\xi_1 + 6\xi_2 - 4\xi_3 + \xi_4 \in (-0.037, -0.035).
+  \]
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:spectrum}(2)--(3) explains both the spectral complexity of $C_m$ (characteristic of nonnormal Hessenberg/Toeplitz operators \cite{TrefethenEmbree2005}) and why the graph Euler product \eqref{eq:euler-walk} is fundamentally unlike a Ramanujan graph or a self-adjoint Hilbert--P\'olya operator: the limiting entire function $F(z) = \lim_{m \to \infty}\det(I + z C_m/m)$ possesses infinitely many non-real zeros, and $\Phi(x)$ cannot arise as the imaginary-time autocorrelation $\langle \psi, e^{-xH}\psi \rangle$ of any nonnegative self-adjoint Hamiltonian. Moreover, arithmetic rigidity complements this analytic complexity: the joint splitting field $K_4 \cdots K_{257}$ of the polynomials $L_m(t)$ ($4 \le m \le 257$) has maximal Galois group $\prod_{n=3}^{256} S_n$, which remains $\prod A_n$ even after adjoining all singular moduli of imaginary quadratic fields, preventing algebraic extraction of individual eigenvalues for $m \ge 4$ from singular moduli alone.
+
+\subsection{Asymptotic growth and sign oscillations of \texorpdfstring{$L_m$}{Lm}}
+
+The determinant factorization \eqref{eq:Lm-det} expresses $L_m(t)$ as a product over $\lambda \in \Spec(C_m)$,
+\[
+  L_m(t) = L_m(0)\prod_{\lambda \in \Spec(C_m)} (1 - t\lambda).
+\]
+It combines two large positive eigenvalues $\lambda_1, \lambda_2 > 1$ with an expanding cluster of real and complex eigenvalues straddling the unit circle. Consequently, $L_m = L_m(1)$ exhibits super-exponential growth modulated by frequent sign changes. Figure~\ref{fig:oscillations} displays the exact normalized magnitude $\log_{10}|L_m / L_m(0)|$ and sign sequence $\sgn(L_m)$ across $1 \le m \le 56$, computed directly from the integer recurrence \eqref{eq:W-ode}--\eqref{eq:Lm-poly}. Across this range $L_m$ never vanishes and changes sign six times, mirroring the complex saddle-point phase oscillation of the Cauchy integral representation of $L_m$ \cite{FlajoletSedgewick2009}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig4_asymptotics_Lm.pdf}
+  \caption{Exact normalized magnitude $\log_{10}|L_m / L_m(0)|$ (top) and sign sequence $\sgn(L_m)$ (bottom) for $1 \le m \le 56$. Filled circles indicate $L_m > 0$; open circles indicate $L_m < 0$.}
+  \label{fig:oscillations}
+\end{figure}
+
+\section{Concluding Remarks and Open Problems}\label{sec:open}
+
+The cross-disciplinary synthesis above clarifies the precise relationship between Conjecture~\ref{conj:shibahara} and classical Riemann hypotheses across three distinct levels:
+\begin{enumerate}
+  \item \emph{Weil's Riemann Hypothesis over finite fields} is already active in the arithmetic of $L_m$, governing both the supersingular loci of the Weierstrass pencil \eqref{eq:weierstrass} and the Jacobian factorization at $p = 41$ (Remark~\ref{rem:jacobian41}).
+  \item \emph{The Generalized Riemann Hypothesis (GRH)} for Dirichlet and Artin $L$-functions governs effective finite-$X$ error terms in Chebotarev density laws for the splitting fields of $L_m(t)$ and in class-number statistics for Theorem~\ref{thm:class-sign}. However, GRH alone does not eliminate sparse isolated integer zeros $L_m = 0$.
+  \item \emph{The classical Riemann Hypothesis for $\zeta(s)$} has no direct equivalence with Conjecture~\ref{conj:shibahara}: the Ising tunnelling expansion invokes special values $\zeta(h)$ and motivic multiple zeta values at positive integers, while Theorem~\ref{thm:spectrum}(3) rules out a self-adjoint spectral realization of $C_m$.
+\end{enumerate}
+
+Two natural conceptual directions remain open for shortening the remaining gaps toward Conjecture~\ref{conj:shibahara}:
+\begin{itemize}
+  \item \emph{Global $p$-curvature obstruction}: strengthening Theorem~\ref{thm:cusp} by proving $-1/6 \notin \cZ_p$ for every prime $p \ge 11$ (verified for $11 \le p \le 103$) and deriving a uniform $p$-adic valuation lower bound along the resonant classes $m \equiv 0, -1 \pmod p$.
+  \item \emph{Archimedean saddle-point non-cancellation}: converting the complex-analytic Mellin--Hankel asymptotics of $L_m$ into a quantitative phase-avoidance bound proving that real saddle contributions cannot cancel to zero for large $m$.
+\end{itemize}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

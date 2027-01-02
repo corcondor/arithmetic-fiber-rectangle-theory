@@ -31,32 +31,36 @@ of the rows, each matched edge read at one specified column. The **product
 of the triangle characters** (each is $+1$ on a negative triangle) times
 the known sign $(-1)^d$ is denoted by $J$. For any
 $c\in[-1,1]^k$ the same matching gives
+
 $$
- \begin{split}
- \mathcal R_N(c)&=\mathbb E[J\Gamma_N(T)]>0,\\
- \boxed{\mathscr D_m\mathcal R_N(c)
-   = 4^k \sigma D_m(2m)!\,\mathcal P_m(c).}                     \tag{1}
- \end{split}
+\begin{split}
+\mathcal R_N(c)&=\mathbb E[J\Gamma_N(T)]>0,\\
+\boxed{\mathscr D_m\mathcal R_N(c)
+= 4^k \sigma D_m(2m)!\,\mathcal P_m(c).}                     \tag{1}
+\end{split}
 $$
+
 The expectation is over **tables**, not an average of their Hamiltonians.
 For each realization of the auxiliary signs this is a Walsh contrast
 over $2^h$ graphs. Some of the coefficients of individual $\Gamma_N(T)$
 are negative. The positivity claim is for the resulting correlation.
 
 The endpoints are particularly simple:
+
 $$
- \boxed{\displaystyle
-   \mathscr D_m\mathcal R_N(\mathbf1)
-       =16\sigma D_m(2m)!\,L_m, \qquad
-   \mathscr D_m\mathcal R_N(e_1)
-       =4^k \sigma D_m(2m)!(2m-3)!! .}                          \tag{2}
+\boxed{\displaystyle
+\mathscr D_m\mathcal R_N(\mathbf{1})
+=16\sigma D_m(2m)!\,L_m, \qquad
+\mathscr D_m\mathcal R_N(e_1)
+=4^k \sigma D_m(2m)!(2m-3)!! .}                          \tag{2}
 $$
+
 The second one never vanishes. For the **same matching**, $\mathcal R_N(0)$
 is strictly positive and its cut is exactly zero. The cut at $e_1+e_2$
 is nonzero and opposite in sign to the one at $e_1$, by
 [kernel.md, (4)](kernel.md). Perturbation gives both signs and an exact
 zero at unequal, strictly positive marks as well. Thus positivity of this
-class of experiments alone cannot exclude a zero at $\mathbf1$.
+class of experiments alone cannot exclude a zero at $\mathbf{1}$.
 
 ## 2. Signed columns and the probability law
 
@@ -87,13 +91,15 @@ $2(1-t_j)$ on $[0,1]$ and put $u_j=c_jt_j$ **once for all extra rows**.
 In particular the masks in a coordinate are generally correlated after
 mixing. The continuum is optional. For each specific column of $2m$
 mask signs $r_1,\ldots,r_{2m}$ its probability is
+
 $$
- \begin{aligned}
-  2^{-2m}\int_0^1 2(1-t)\prod_i(1+r_i c_j t)\,dt
-     &=2^{-2m}\sum_{S\subset[2m]}
-          \frac{2c_j^{|S|}\prod_{i\in S} r_i}{(|S|+1)(|S|+2)}.
- \end{aligned}                                                   \tag{3}
+\begin{aligned}
+2^{-2m}\int_0^1 2(1-t)\prod_i(1+r_i c_j t)\,dt
+&=2^{-2m}\sum_{S\subset[2m]}
+\frac{2c_j^{|S|}\prod_{i\in S} r_i}{(|S|+1)(|S|+2)}.
+\end{aligned}                                                   \tag{3}
 $$
+
 These are nonnegative and sum to one. At rational marks this is an exact
 finite rational rule.
 
@@ -101,14 +107,16 @@ finite rational rule.
 
 Put $\varepsilon=1/N$ and use the centered positions from
 [kernel.md](kernel.md). The spin path formula is
+
 $$
-    \Gamma_N(T)=\mathbb E_{s,X}\exp(-\varepsilon\sum_\ell
-                                  (s\cdot T_\ell)X_\ell)
+\Gamma_N(T)=\mathbb E_{s,X}\exp(-\varepsilon\sum_\ell
+(s\cdot T_\ell)X_\ell)
 $$
+
 where $s$ is uniform among balanced row spins. Indeed the exponential
 gap of rank $j$ has mean $N/(j(N-j))$ in these coordinates, and the
 total charge is zero. Integrating the gaps gives the path denominators.
-The bound $|S_j|\le h\min(j,N-j)<j(N-j)$ ensures integrability. The
+The bound $|S_j|\le h\min(j,N-j)< j(N-j)$ ensures integrability. The
 opposite sign of the exponent gives the same expectation by reflection.
 
 Write $D_j=X_{P_j}-X_{Q_j}$, $D_*=X_A-X_B$ and
@@ -117,12 +125,14 @@ independent of the random signs is denoted by $B_0$.
 Averaging $\omega_i$ with the Walsh factor gives one hyperbolic sine per
 row and extracts $\prod_i(-s_i)=(-1)^d$. Conditional independence of
 the masks with the same law on the extra rows therefore gives
+
 $$
- R_N(u)=\mathbb E_{s,X}\left[e^{B_0}\prod_{j=1}^k\sinh^2(\varepsilon D_j)
-       \left(\mathbb E_\rho\sinh\left(
-           \varepsilon(D_*+\sum_j\rho_j M_j)\right)\right)^{2m}\right].
-                                                                    \tag{4}
+R_N(u)=\mathbb E_{s,X}\left[e^{B_0}\prod_{j=1}^k\sinh^2(\varepsilon D_j)
+\left(\mathbb E_\rho\sinh\left(
+\varepsilon(D_*+\sum_j\rho_j M_j)\right)\right)^{2m}\right].
+\tag{4}
 $$
+
 Here the inner expectation uses **one** mask row. The new coordinates
 have full support. Setting each $M_j=0$ with $D_j,D_*$ nonzero gives
 a strictly positive value continuing to a nonempty open set. This proves
@@ -136,12 +146,12 @@ We spell out the physical input also for the modified parity experiments
 in [complement.md](complement.md). Suppose the $h$ row spins are coupled
 with signs $-1$, the $N$ column spins with $+1$, and the cross-table
 has row sums $-1$. Use
-$H/J=-\sum_{i<j}\sigma_{ij} Z_iZ_j-g\sum_i X_i^{\rm Pauli}$.
+$H/J=-\sum_{i< j}\sigma_{ij} Z_iZ_j-g\sum_i X_i^{\rm Pauli}$.
 Here $h$ is even, $N>2h$, and $g\downarrow0$ at fixed finite size.
 
 For fixed row spins and $l$ minority column spins, the penalty from
 column edges is $2l(N-l)$, strictly greater than the possible cross
-gain $2hl$ for $0<l\le N/2$. Thus every classical minimum has uniform
+gain $2hl$ for $0< l\le N/2$. Thus every classical minimum has uniform
 columns. With all columns $+$ the row energy up to constants is
 $u^2/2+u$, $u=\sum s_i$. Its minimizing layers are $u=0,-2$.
 With all columns $-$ they are $0,2$. Within either valley the first-order
@@ -173,8 +183,7 @@ Schur correction has energy derivative $O(g^2)$. Thus taking the
 difference of the two lowest roots doubles the displayed coupling
 averaged against the limiting valley eigenvectors, with error
 $O(g^{N+1})$ in the splitting. The factor two cancels the balanced
-mass $1/2$. Finally $N!/\prod_{t=1}^{N-1}(2t(N-t))=
-N/(2^{N-1}(N-1)!)=A_N$. This proves the normalized path formula
+mass $1/2$. Finally $N!/\prod_{t=1}^{N-1}(2t(N-t))= N/(2^{N-1}(N-1)!)=A_N$. This proves the normalized path formula
 above for all these experiments. No equality of higher perturbation
 coefficients is needed.
 
@@ -182,10 +191,12 @@ coefficients is needed.
 
 All factors in (4) together start at degree $h$ in the explicit
 $\varepsilon$. The coefficient at that degree is the moment of
+
 $$
-              \prod_j D_j^2 \left(D_*+\sum_j u_j M_j\right)^{2m}.
-                                                                    \tag{5}
+\prod_j D_j^2 \left(D_*+\sum_j u_j M_j\right)^{2m}.
+\tag{5}
 $$
+
 Higher Taylor degrees leave less than order $m$ available in the
 internal-position expansion and give zero upon pairing. The same applies
 to every nonconstant term of $e^{B_0}$. This is legitimate at fixed $m$
@@ -217,10 +228,12 @@ The term of $M_j$ on it also has coefficient 1, regardless of the choice.
 All $2^k$ choices agree by exchangeability. In particular this step would
 fail with a *difference* instead of a sum in $M_j$: odd powers could
 cancel. We conclude
+
 $$
-   \boxed{\mathscr D_m R_N(u)=2^k \Lambda\left(
-                          \prod_j X_j^2\,(u\cdot X)^{2m}\right).}   \tag{6}
+\boxed{\mathscr D_m R_N(u)=2^k \Lambda\left(
+\prod_j X_j^2\,(u\cdot X)^{2m}\right).}   \tag{6}
 $$
+
 The same conclusion uses only rule 1, since the surviving terms already
 satisfy rule 2. Finally average (6) against the $k$ beta densities and
 use [kernel.md, (3)](kernel.md). The $2^k$ from densities and $2^k$

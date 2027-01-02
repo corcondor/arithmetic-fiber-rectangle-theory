@@ -25,8 +25,8 @@ Ihara 括弧で $G_n=\operatorname{ad}_{\sigma_3}^{n-1}\sigma_5$ とし、[第4�
 素数 $p\ge5$ について、必ず残る $0,-1$ を除いた余分な剰余類を数える。
 
 $$
- E_p=\#\{1\le j\le p-2:p\mid L_{p+j}\},\qquad
- M_i(X)=\frac1{\pi(X)-2}\sum_{5\le p\le X}\binom{E_p}{i}.
+E_p=\#\{1\le j\le p-2:p\mid L_{p+j}\},\qquad
+M_i(X)=\frac1{\pi(X)-2}\sum_{5\le p\le X}\binom{E_p}{i}.
 $$
 
 和は素数に限る。$E_p=0$ のとき $p$ を良い素数と呼び、その相対頻度を $g(X)$ とする。[素数ごとの合同式](../fifth/scalar.md) により、$L_n=0$ なら全ての良い素数が $n(n+1)$ を割る。従って良い素数が無限にあれば全次数で非消滅である。
@@ -34,23 +34,23 @@ $$
 非負整数 $x$ で次の不等式が成り立つ。
 
 $$
- \frac{(1-x)(x-3)^2(x-6)^2}{324}
- \le\mathbf 1_{\{0\}}(x)
- \le\frac{(x-2)^2(x-5)^2}{100}.
+\frac{(1-x)(x-3)^2(x-6)^2}{324}
+\le\mathbf 1_{\{0\}}(x)
+\le\frac{(x-2)^2(x-5)^2}{100}.
 $$
 
 左側を二項係数の基底で展開して平均すると、**無条件で** 次の下界を得る。
 
 $$
- g(X)\ \ge\ D(X):=1-M_1+\frac{77}{81}M_2-\frac{23}{27}M_3
-                +\frac23 M_4-\frac{10}{27}M_5 .
+g(X)\ \ge\ D(X):=1-M_1+\frac{77}{81}M_2-\frac{23}{27}M_3
++\frac23 M_4-\frac{10}{27}M_5 .
 $$
 
 五つの予想値を代入すると $1/9$ を得る。従来の包除による $1/15$ を改善した。五つ全ての収束を使わずとも $\limsup D(X)>0$ だけで無限性が従う。この正値性が次の課題になる。[証明](sharp.md) では四つの極限が一致しても $E_p=0$ が一度も現れない抽象的な整数列も構成した。
 
 ### 第五モーメントの収束を要しない条件
 
-$x=E_p$ として、$u=1-x/4,\ v=x(2x-9)/4$ と置く。$(x-1)$ に $u^2,uv,v^2$ をそれぞれ掛けた素数平均を $A,B,C$ と書く。任意の実数 $t$ について $(1-x)(u+tv)^2\le \mathbf1_{\{0\}}(x)$ だから、平均して二次式の判別式を取ると $(g+A)C\ge B^2$ を得る。$t=1/9$ が上の固定多項式に対応する。
+$x=E_p$ として、$u=1-x/4,\ v=x(2x-9)/4$ と置く。$(x-1)$ に $u^2,uv,v^2$ をそれぞれ掛けた素数平均を $A,B,C$ と書く。任意の実数 $t$ について $(1-x)(u+tv)^2\le \mathbf{1}_{\{0\}}(x)$ だから、平均して二次式の判別式を取ると $(g+A)C\ge B^2$ を得る。$t=1/9$ が上の固定多項式に対応する。
 
 **最初の四つの極限だけを仮定**すると $A\to0,\ B\to-1,\ C=1+30M_5+o(1)$。従って
 
@@ -66,8 +66,8 @@ $
 [変形の証明](deformation.md) の出発点は、微分 $\partial=d/dx$ と $D=x\partial$ を使う表示
 
 $$
- B=(W\partial)^3 W,\qquad P=D+2\partial(W^3\partial D),\qquad
- W=x+W^2\partial W-2xW\partial(W\partial W)
+B=(W\partial)^3 W,\qquad P=D+2\partial(W^3\partial D),\qquad
+W=x+W^2\partial W-2xW\partial(W\partial W)
 $$
 
 である。最後の式が元の $W$ を一意に定める。元の列にも成り立つ乗数の公式から、高次係数が乗数をどう動かすかを計算した。
@@ -91,16 +91,16 @@ $5\le p\le5000$ の全667素数で $E_p=0$ は **82個**。前稿から37個増�
 ## 3　素数によって変わる収束の形
 
 $$
- S_n=\frac{L_n}{4^{n-1}(n-1)!}.
+S_n=\frac{L_n}{4^{n-1}(n-1)!}.
 $$
 
 **全素数について**　各素数 $p$ に対して $k$ に依存しない正整数 $b_p,d_p$ が存在し、$k,m\ge1$ で
 
 $$
- a,a'\ge\max(\lfloor\log_p k\rfloor+m,1+m b_p),\qquad
- a'\equiv a\pmod{d_p p^{m-1}}
- \ \Longrightarrow\
- S_{kp^{a'}}\equiv S_{kp^a}\pmod{p^m}.
+a,a'\ge\max(\lfloor\log_p k\rfloor+m,1+m b_p),\qquad
+a'\equiv a\pmod{d_p p^{m-1}}
+\ \Longrightarrow\
+S_{kp^{a'}}\equiv S_{kp^a}\pmod{p^m}.
 $$
 
 従って、任意の固定整数 $s$ について $\lim_{j\to\infty}S_{k p^{j!+s}}$ が $\mathbb Z_p$ に存在する。共通なのは指数列の選び方である。極限値は $p,k,s$ に依存し得て、零も許す。[証明](cartier.md) は経路の分母を固定し、形式級数の係数を取り出す Cartier 作用素の可逆部分を有限階数に絞る。
@@ -108,8 +108,8 @@ $$
 **5進の共通極限**　$n=k5^a,\ 5\nmid k$ とすると
 
 $$
- \frac{5S_n}{n\binom{3n}n}\longrightarrow\Lambda_5,\qquad
- \Lambda_5\equiv73\pmod{125}.
+\frac{5S_n}{n\binom{3n}n}\longrightarrow\Lambda_5,\qquad
+\Lambda_5\equiv73\pmod{125}.
 $$
 
 $v=\nu_5\binom{3k}k$ と置くと、$a\ge v+\max(4,2\lfloor\log_5 k\rfloor)$ で $\nu_5(L_n)=\nu_5((n-1)!)+a-1+v$。[誤差評価](five.md) と [9例の照合](five.txt) を参照。
@@ -119,11 +119,11 @@ $v=\nu_5\binom{3k}k$ と置くと、$a\ge v+\max(4,2\lfloor\log_5 k\rfloor)$ で
 **11進での障害**　全ての $a\ge2$ で
 
 $$
- (S_{11^a},S_{2\cdot11^a})\equiv
- \begin{cases}
- (10,1)& a\text{ が偶数},\\
- (5,1)& a\text{ が奇数}
- \end{cases}\pmod{11}.
+(S_{11^a},S_{2\cdot11^a})\equiv
+\begin{cases}
+(10,1)& a\text{ が偶数},\\
+(5,1)& a\text{ が奇数}
+\end{cases}\pmod{11}.
 $$
 
 両方とも非零だが比が収束しない。従って二つの正規化因子の比が非零値に収束する方法では、両方を非零極限に収束させられない。偶奇ごとに異なる補正は排除していない。[代数方程式からの証明](eleven.md) ｜ [多項式の証明データ](eleven.cert) ｜ [恒等式の検査記録](eleven.txt)

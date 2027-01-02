@@ -14,137 +14,174 @@
 ## 2　定理
 
 $m\ge2$、$a,b\ge3$ は相異なる奇数とし
+
 $$
 r=m-1,\quad d=a-1,\quad s=d+2,\quad T=b-a,\quad \lambda=\log m.
 $$
+
 対数は自然対数とする。$d\ge96m/\lambda$ と仮定する。このとき $L_m^{(a,b)}$ は次の各場合に非零であり、符号も決まる。
 
 | 条件 | 符号 |
 |---|---|
 | $T<0$ | $+1$ |
 | $T>0,\ T-\lceil T/s\rceil\ge r$ | $(-1)^r$ |
-| $T>0,\ T-\lceil T/s\rceil<r,\ T/s\notin\mathbb Z$ | $(-1)^{\lfloor T/s\rfloor}$ |
+| $T>0,\ T-\lceil T/s\rceil< r,\ T/s\notin\mathbb Z$ | $(-1)^{\lfloor T/s\rfloor}$ |
 
-この仮定の下で残るのは $T=Ls,\ L\ge1,\ L(s-1)<r$ の直線だけである。代入すると、これらは $b=(L+1)a+L$ に当たる。$d\ge12m$ なら前稿から直ちに表の全てが従う。実際 $T\le r$ かつ $T>0$ では $T/s<1$、$T>r$ では $T-\lceil T/s\rceil\ge r$。以下では $d<12m$ とし、従って $\lambda>8$、
+この仮定の下で残るのは $T=Ls,\ L\ge1,\ L(s-1)< r$ の直線だけである。代入すると、これらは $b=(L+1)a+L$ に当たる。$d\ge12m$ なら前稿から直ちに表の全てが従う。実際 $T\le r$ かつ $T>0$ では $T/s<1$、$T>r$ では $T-\lceil T/s\rceil\ge r$。以下では $d<12m$ とし、従って $\lambda>8$、
+
 $$
- 96\lambda^2\le 96m/\lambda\le d,\qquad s\le13m
+96\lambda^2\le 96m/\lambda\le d,\qquad s\le13m
 $$
+
 を使う。最初の不等式は $e^\lambda\ge\lambda^3$ による。
 
 ## 3　最後に近似から外れた位置で誤差を分解する
 
 前稿第2節の $\alpha,\gamma_j,b_j,B_j,P$ を用い、$N_M=M^{\max(T,0)}/B_M$、$N=N_m$ とする。$N_M$ は非減少である。$Z$ は前稿 (1) の絶対値内の第1項、すなわち規格化した真の値を表す。ここでの近似は $D_mP$ とし、$D_j=\gamma_j/b_j$ と置く。
 
-$\alpha=2/s$ より  $b_j\ge1-\alpha(1+\lambda)\ge1/2$（$j\le m+1$）。また $m^2s2^{-d}<1/8$ なので前稿第2節と同様 $0<\gamma_j\le1$。$D_2=D_1=1$ であり、$j\ge3$ なら $l=1$ の項が比の差から消えて
+$\alpha=2/s$ より  $b_j\ge1-\alpha(1+\lambda)\ge1/2$（$j\le m+1$）。また $m^2s2^{-d}<1/8$ なので前稿第2節と同様 $0< \gamma_j\le1$。$D_2=D_1=1$ であり、$j\ge3$ なら $l=1$ の項が比の差から消えて
+
 $$
- |D_j-D_{j-1}|\le2m(j-1)^{-d}.
+|D_j-D_{j-1}|\le2m(j-1)^{-d}.
 $$
+
 従って $D_m\ge1/2$、$|\gamma_j-D_m b_j|\le 2m^2\max(j,2)^{-d}$。ここで共通因子 $D_m$ を取り出すことが重要である。
 
 規格化した第 $n$ 行から第 $n+1$ 行への真の作用を $U_n$、同じ $M$ と隣の位置から来る項だけを前稿の通り残した作用を $V_n$ とする。出力位置 $M$ における $U_n-V_n$ の絶対行和は
+
 $$
- \le 2m^2 M^{-d/2}.
+\le 2m^2 M^{-d/2}.
 $$
+
 実際、$l=1$ の誤差は $2M^{-d}$ 以下、$l\ge2$ は各 $2m(M-1)^{-d}$ 以下であり、この項があれば $M\ge3$ なので $(M-1)^2\ge M$。また、どちらの作用も $M$ 以下の位置に限って最大行和は3以下である。真の第 $n$ 行はこの範囲で $3^{n-1}N_M$ 以下となる。
 
 積の差を展開し、各項で $U_n-V_n$ より後は全て $V$、前は全て $U$ を用いる。第 $n+1$ 行の位置 $M$ から最後までの係数 $K_{n,M}$ は
+
 $$
- |K_{n,M}|\le\binom{m-n-1}{m-M}\le\min(m^M,2^m).
+|K_{n,M}|\le\binom{m-n-1}{m-M}\le\min(m^M,2^m).
 $$
+
 これは近似作用で各経路の重みが1以下であり、位置を一つ上げる段を選べば経路が決まるためである。初期値の差にも $n=0$ として同じ評価を用いる。$n+1\le M$ であり、初期位置1の誤差を位置2にまとめると
+
 $$
- |Z-D_mP|\le4m^4\sum_{M=2}^m \min((3m)^M,6^m) M^{-d/2}N_M. \tag{1}
+|Z-D_mP|\le4m^4\sum_{M=2}^m \min((3m)^M,6^m) M^{-d/2}N_M. \tag{1}
 $$
 
 $M\ge\sqrt m$ では $4m^5 6^m e^{-d\lambda/4}\le e^{-21m}$。残りでは
+
 $$
- 4m^5 (3m)^{\sqrt m}2^{-d/2}\le e^{-d/4}.
+4m^5 (3m)^{\sqrt m}2^{-d/2}\le e^{-d/4}.
 $$
+
 後者では $\log(4m^5)\le d/100$、$\sqrt m\log(3m)\le d/50$ を使った。これは $\lambda(\lambda+\log 3)e^{-\lambda/2}$ が $\lambda\ge8$ で減少することから従う。よって
+
 $$
- |Z-D_mP|\le e^{-21m}N+e^{-d/4}N_*,
- \qquad N_*=N_{\lfloor\sqrt m\rfloor}. \tag{2}
+|Z-D_mP|\le e^{-21m}N+e^{-d/4}N_*,
+\qquad N_*=N_{\lfloor\sqrt m\rfloor}. \tag{2}
 $$
 
 ## 4　負の差と大きな正の差
 
-$T=-q<0$ では前稿第5節の一様分布の積による $A_v(t)$ を用いる。連続延長を含めて $A_1(t)=(1-(1-t)^m)/(mt)$ から、$0<u\le1$ で $A_1(tu)\le\min(1,A_1(t)/u)$。$u$ に関する積分で
+$T=-q<0$ では前稿第5節の一様分布の積による $A_v(t)$ を用いる。連続延長を含めて $A_1(t)=(1-(1-t)^m)/(mt)$ から、$0< u\le1$ で $A_1(tu)\le\min(1,A_1(t)/u)$。$u$ に関する積分で
+
 $$
- A_2(t)\le A_1(t)(1-\log A_1(t))\le(1+\lambda) A_1(t).
+A_2(t)\le A_1(t)(1-\log A_1(t))\le(1+\lambda) A_1(t).
 $$
+
 さらに一様変数の積で平均すれば $A_q\le(1+\lambda)A_{q-1}$。$\ell=\lceil\log_2(2m)\rceil$ として $q\le4\ell$ なら $(q+2)(1+\lambda)/s\le1/2$ なので
 $A_{q-1}-((q+2)/s)A_q\ge1/(2m)$。$q>4\ell$ なら $r2^{1-q}<1/s$ が $s\le13m$ から従い、$1-(q+2)/s\ge2/s$ により同じ被積分関数は $1/s$ 以上。前稿と同じ正測度は質量 $1/(m-1)$ 以上であり、$P\ge1/(13m^2)$。ここでは $N=N_*=1$ なので (2) は $D_mP$ より小さい。
 
 $T>0,\ T-\lceil T/s\rceil\ge r$ では $T\ge m$。$T-\lceil T/s\rceil\ge T/2$ および $\alpha/(1-\alpha)\le1/3$ も満たすので、前稿第4節の差分の証明がそのまま使え、$(-1)^rP\ge N/(2\cdot144^r)$。また
+
 $$
- N_*/N\le m^{-T/2}\exp(T(1+\lambda)/s)\le e^{-0.49\lambda T}.
+N_*/N\le m^{-T/2}\exp(T(1+\lambda)/s)\le e^{-0.49\lambda T}.
 $$
+
 $0.49\lambda+24/\lambda\ge 2\sqrt{0.49\cdot24}>6$ なので (2) は $N(e^{-21m}+e^{-6m})$ 以下、従って $D_m|P|$ 未満である。
 
 ## 5　残りの正の差で整数比を除く場合
 
-$\delta=T/s\notin\mathbb Z$、$D=\lfloor\delta\rfloor$、$T-\lceil\delta\rceil<r$ とする。すると $T\le r+D\le r+T/s$ から $T<2m$、$D\le\lambda/48$ となる。ベータ積分の二項展開で前稿 (2) の $G_j$ は
+$\delta=T/s\notin\mathbb Z$、$D=\lfloor\delta\rfloor$、$T-\lceil\delta\rceil< r$ とする。すると $T\le r+D\le r+T/s$ から $T<2m$、$D\le\lambda/48$ となる。ベータ積分の二項展開で前稿 (2) の $G_j$ は
+
 $$
- G_j=\frac{1}{\mathrm B(1-\alpha,\delta)}
- \sum_{k\ge0}\frac{h_k}{j+k-\alpha},
- \qquad h_k=\prod_{i=1}^k(1-\delta/i).
+G_j=\frac{1}{\mathrm B(1-\alpha,\delta)}
+\sum_{k\ge0}\frac{h_k}{j+k-\alpha},
+\qquad h_k=\prod_{i=1}^k(1-\delta/i).
 $$
+
 $k\ge D$ では符号は一定で $(-1)^D$。尾部で $|h_k|=O_\delta(k^{-\delta})$ は積の対数から従う。したがって $0\le v\le D-1$ で
+
 $$
- \sum_{k\ge0}h_k(k-\alpha)^v=0.
+\sum_{k\ge0}h_k(k-\alpha)^v=0.
 $$
+
 実際、$(t\partial_t-\alpha)^v(1-t)^{\delta-1}$ の $t\uparrow1$ での極限が零であり、級数はそこで絶対収束する。$D=0$ ならこの条件は空である。
 
 $j^T/(j+k-\alpha)$ を $j$ について除算する。商のうち $r$ 階差分で残る各項は $(\alpha-k)^v j^{T-1-v}$、$v\le T-1-r\le D-1$ である。よってこの部分は $k$ の和で消える。剰余に前稿第3節の単純分数の差分を用いると、$T$ は偶数なので
+
 $$
- \mathrm B(1-\alpha,\delta) P=\sum_{k\ge0}h_k R_k,
- \qquad R_k=\frac{r!(k-\alpha)^T}{\prod_{j=1}^m(j+k-\alpha)}>0. \tag{3}
+\mathrm B(1-\alpha,\delta) P=\sum_{k\ge0}h_k R_k,
+\qquad R_k=\frac{r!(k-\alpha)^T}{\prod_{j=1}^m(j+k-\alpha)}>0. \tag{3}
 $$
+
 差分を先に取ってから和を分ける。剰余の和も $T-m\le D-1$ から絶対収束する。
 
 $k=T$ の項を選ぶ。最初の $D+1$ 因子は絶対値で各 $1/(s(D+1))$ 以上、残りの積は $\binom{T}{D+1}^{-1}$ 以上である。$D+1\le\lambda/4$、$s\le13m$、$T\le2m$ から
+
 $$
- |h_T|\ge(s(D+1)T)^{-D-1}\ge e^{-\lambda^2},\qquad
- R_T\ge\frac{(T/2)^T}{m\binom{m+T}T}\ge\frac1m\left(\frac{T^2}{18m}\right)^T.
+|h_T|\ge(s(D+1)T)^{-D-1}\ge e^{-\lambda^2},\qquad
+R_T\ge\frac{(T/2)^T}{m\binom{m+T}T}\ge\frac1m\left(\frac{T^2}{18m}\right)^T.
 $$
-最後は $T!\ge(T/3)^T$ による。$D\ge1$ なら $k<D$ で $|h_k|\le\binom Dk$、$R_k\le2D^T/m$。従って逆符号になり得る部分の絶対値和と $|h_T|R_T$ の比は
+
+最後は $T!\ge(T/3)^T$ による。$D\ge1$ なら $k< D$ で $|h_k|\le\binom Dk$、$R_k\le2D^T/m$。従って逆符号になり得る部分の絶対値和と $|h_T|R_T$ の比は
+
 $$
- \le2^{D+1} e^{\lambda^2}\left(\frac{18mD}{T^2}\right)^T<\tfrac12.
+\le2^{D+1} e^{\lambda^2}\left(\frac{18mD}{T^2}\right)^T<\tfrac12.
 $$
-実際 $T\ge Ds$、$s^2/(18m)\ge512m/\lambda^2>e$、$T\ge96\lambda^2$。$D=0$ なら逆符号の項はない。$\mathrm B(1-\alpha,\delta)\le4s$ は $\delta\ge1$ では $t^{-\alpha}$ の積分、$0<\delta<1$ では前稿第3節から従う。以上より
+
+実際 $T\ge Ds$、$s^2/(18m)\ge512m/\lambda^2>e$、$T\ge96\lambda^2$。$D=0$ なら逆符号の項はない。$\mathrm B(1-\alpha,\delta)\le4s$ は $\delta\ge1$ では $t^{-\alpha}$ の積分、$0< \delta<1$ では前稿第3節から従う。以上より
+
 $$
- (-1)^D P\ge e^{-2\lambda^2}\left(\frac{T^2}{18m}\right)^T. \tag{4}
+(-1)^D P\ge e^{-2\lambda^2}\left(\frac{T^2}{18m}\right)^T. \tag{4}
 $$
 
 最後に $N\le m^T,\ N_*\le m^{T/2}$ を使う。正の $X$ について $T\log(X/T^2)\le 2\sqrt X/e$ なので、(2) を (4) で割ると
+
 $$
- \frac{|Z-D_mP|}{|P|}
- \le e^{-21m+2\lambda^2+4m}
-     +e^{-d/4+2\lambda^2+4m^{3/4}}<\tfrac12.
+\frac{|Z-D_mP|}{|P|}
+\le e^{-21m+2\lambda^2+4m}
++e^{-d/4+2\lambda^2+4m^{3/4}}<\tfrac12.
 $$
+
 ここでは $d/4\ge24\lambda^2$ と $d/4\ge24 m^{3/4} e^{\lambda/4}/\lambda\ge 20m^{3/4}$ を用いた。これで表の主張を得た。
 
 ## 6　残る問題
 
-$\delta=L$ が正整数で $L(s-1)<r$ のとき、展開は $h_k=0$（$k\ge L$）で打ち切られ、(4) に使った $k=T$ が失われる。特に $T=s$ では (3) に対応する和は $k=0$ の一項だけで、分子には $\alpha^T$ が掛かる。その符号だけでは (2) の誤差を排除できない。また、元の固定対 $(3,5)$ は外側の重みの仮定を満たさない。両予想の完全証明は得ていない。
+$\delta=L$ が正整数で $L(s-1)< r$ のとき、展開は $h_k=0$（$k\ge L$）で打ち切られ、(4) に使った $k=T$ が失われる。特に $T=s$ では (3) に対応する和は $k=0$ の一項だけで、分子には $\alpha^T$ が掛かる。その符号だけでは (2) の誤差を排除できない。また、元の固定対 $(3,5)$ は外側の重みの仮定を満たさない。両予想の完全証明は得ていない。
 
 ## 7　補足　外側の重みに下限を置かない別の改善
 
 任意の $d=a-1\ge2$ について
+
 $$
- T\ge m\left(\lambda+2+\log\left(1+\frac{\lambda+2}{d}\right)\right)
- \quad\Longrightarrow\quad\operatorname{sgn} L_m^{(a,b)}=(-1)^r. \tag{5}
+T\ge m\left(\lambda+2+\log\left(1+\frac{\lambda+2}{d}\right)\right)
+\quad\Longrightarrow\quad\operatorname{sgn} L_m^{(a,b)}=(-1)^r. \tag{5}
 $$
+
 実際、前稿第1節の $u=l/M$ に対する上界を $d$ 依存の形で残すと
+
 $$
- (1+2/d+Tu/d)e^{-(T-1)u}
+(1+2/d+Tu/d)e^{-(T-1)u}
 $$
+
 が得られる。これは条件 (5) の範囲で $u$ と $T$ の各々について減少する。$u=l/m$ と $T$ の下端を代入し、$y=(\lambda+2)/d$、
 $z=e^{1/m-2}/(m(1+y))<1/(4m(1+y))\le1/8$ と置く。非対角の絶対行和は
+
 $$
- \le\frac{(1+2/d+y+\log(1+y)/d)z}{(1-z)^2}
- \le\frac{2(1+y)z}{(1-z)^2}<\frac{32}{49m}<\frac{\log 2}{m}.
+\le\frac{(1+2/d+y+\log(1+y)/d)z}{(1-z)^2}
+\le\frac{2(1+y)z}{(1-z)^2}<\frac{32}{49m}<\frac{\log 2}{m}.
 $$
+
 従って $r$ 回後に同じ位置に留まる項以外の寄与の絶対値は $(1+\log(2)/m)^r-1<1$。これで (5) が従う。
 
 ## 8　恒等式の検算

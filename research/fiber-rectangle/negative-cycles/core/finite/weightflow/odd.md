@@ -10,24 +10,30 @@ scalar is evaluated at equal spin weights throughout.
 
 Let $a,b\ge3$ be odd, $m\ge2$. Put $a=2A+1,\ b=2B+1$,
 $C=A+1$, $n=m-1$ and
+
 $$
- \rho=Cn+B=(h-2)/2,\qquad c_m=\frac{L_m^{(a,b)}}{4^n n!}.
+\rho=Cn+B=(h-2)/2,\qquad c_m=\frac{L_m^{(a,b)}}{4^n n!}.
 $$
+
 Here $h=(a+1)m+b-a$. Suppose $p$ is odd prime and
 $2A=k(p-1)$. Make the two Euclidean divisions
+
 $$
-               m=pM+j,\qquad 2B-1=q(p-1)+r,
-        \quad 0\le j<p,\quad 0\le r<p-1.
+m=pM+j,\qquad 2B-1=q(p-1)+r,
+\quad 0\le j<p,\quad 0\le r<p-1.
 $$
+
 In particular $r$ is odd. With $u=\nu_p(\rho)$ we have
+
 $$
- \boxed{\quad
- m\le p^{u+1}\quad\Longrightarrow\quad
- c_m\in\mathbb Z_{(p)},\qquad
- c_m\equiv(-A)^n
- \left\{\begin{matrix}j+r\\j\end{matrix}\right\}
- \binom{kn+M+q}{M}\pmod p .\quad}                           \tag{1}
+\boxed{\quad
+m\le p^{u+1}\quad\Longrightarrow\quad
+c_m\in\mathbb Z_{(p)},\qquad
+c_m\equiv(-A)^n
+\left\{\begin{matrix}j+r\\j\end{matrix}\right\}
+\binom{kn+M+q}{M}\pmod p .\quad}                           \tag{1}
 $$
+
 The braces are Stirling numbers of the second kind. At $j=0$
 the residue is zero. For $j>0$, the nonzero test is exact for
 $\nu_p(L_m^{(a,b)})=\nu_p(n!)$. It needs $p\nmid A$, a small
@@ -52,13 +58,15 @@ $j=0$ where the positive-index Stirling number gives zero.
 
 Let $D=x\partial_x,\ V=W\partial_x,\ d=2A,\ e=2B$ and use
 the generalized operator
+
 $$
 \begin{aligned}
- W&=x+W V^{d-1} W-Cx V^d W,\\
- \mathcal A g&= V^d(Wg)-(V^d W)g,\quad T=I+C\mathcal A,\quad
- K=T^{-1}\mathcal A,\quad P=D+\mathcal A(CD+B-C).
+W&=x+W V^{d-1} W-Cx V^d W,\\
+\mathcal A g&= V^d(Wg)-(V^d W)g,\quad T=I+C\mathcal A,\quad
+K=T^{-1}\mathcal A,\quad P=D+\mathcal A(CD+B-C).
 \end{aligned}
 $$
+
 $W$ is determined integrally by increasing degree.
 $\mathcal A$ strictly raises order. In degrees 1 through $m$,
 $P$ has diagonal $1,\ldots,m$. The operator formula in
@@ -66,22 +74,28 @@ $P$ has diagonal $1,\ldots,m$. The operator formula in
 gives $c_m$ by the last row of the projector
 $\prod_{i=1}^{m-1}(P-i)/n!$ applied to $V^e x$. Write that row
 as $\beta$ and put $\gamma=\beta T$. Thus
+
 $$
- \gamma_m=1,\qquad
- (m-i)\gamma_i=\rho\sum_{l>i}\gamma_l K_{li},\qquad
- c_m=\gamma T^{-1} V^e x .                                  \tag{2}
+\gamma_m=1,\qquad
+(m-i)\gamma_i=\rho\sum_{l>i}\gamma_l K_{li},\qquad
+c_m=\gamma T^{-1} V^e x .                                  \tag{2}
 $$
+
 This uses $P-m=T(D-m)+\rho\mathcal A$.
 
 In characteristic $p$ put
+
 $$
- U=1-AxU^{pk+1},\quad R=AU^{pk},\quad U=(1+Rx)^{-1}.
+U=1-AxU^{pk+1},\quad R=AU^{pk},\quad U=(1+Rx)^{-1}.
 $$
+
 The earlier characteristic-$p$ calculation gives
+
 $$
- W=xU,\qquad K=\mathcal A=-U^{pk}[x\,\cdot\,]_0,\qquad
- T^{-1}=I-C\mathcal A,                                      \tag{3}
+W=xU,\qquad K=\mathcal A=-U^{pk}[x\,\cdot\,]_0,\qquad
+T^{-1}=I-C\mathcal A,                                      \tag{3}
 $$
+
 where $[\,]_0$ retains the terms in $x^p$. For clarity, on
 $\mathbb F_p((x))$ over $\mathbb F_p((x^p))$, $UD$ has
 characteristic polynomial $\lambda^p-U^p\lambda$. Multiply by
@@ -95,11 +109,11 @@ $\mathcal A^2=0$ and (3).
 
 Now $K_{li}$ can be nonzero modulo $p$ **only** from residue
 $-1$ to residue zero. If $u\ge1$, descending induction in (2)
-gives $\gamma_i\in p\mathbb Z_{(p)}$ for all $i<m$. Indeed
+gives $\gamma_i\in p\mathbb Z_{(p)}$ for all $i< m$. Indeed
 $\nu_p(m-i)\le u$. If equality holds, $m\equiv i\pmod p$ and
 the last entry $K_{mi}$ vanishes modulo $p$, while all other
 terms have the earlier factor $\gamma_l$. This is where the
-extra digit is saved. If $u=0$ and $m<p$, the denominators are
+extra digit is saved. If $u=0$ and $m< p$, the denominators are
 units and the last row of $K$ vanishes modulo $p$, with the
 same conclusion. For $u=0,m=p$ the only possible off-diagonal
 term of $\gamma$ modulo $p$ is at $i=p-1$ by (3). Its input
@@ -109,20 +123,24 @@ will be zero there.
 
 In characteristic $p$ one has $DR=0$. Repeatedly applying
 $V=(1+Rx)^{-1}D$, treating $R$ as constant under $D$, gives
+
 $$
- V^e x=x\sum_{t\ge0} S_e(t)(-Rx)^t,\qquad
- S_e(t)=\left\{\begin{matrix}t+e\\t+1\end{matrix}\right\}
-       =[z^{e-1}]\prod_{i=1}^{t+1}(1-iz)^{-1}.              \tag{4}
+V^e x=x\sum_{t\ge0} S_e(t)(-Rx)^t,\qquad
+S_e(t)=\left\{\begin{matrix}t+e\\t+1\end{matrix}\right\}
+=[z^{e-1}]\prod_{i=1}^{t+1}(1-iz)^{-1}.              \tag{4}
 $$
+
 Indeed $S_1(t)=1$, and each iteration takes a prefix sum with
 multiplier $t+1$ on the term at $t$. This gives the complete
 homogeneous polynomial in $1,\ldots,t+1$ and the Stirling
 recurrence. If $t=pl+j-1$ with $1\le j\le p$, the product in (4)
 reduces to
+
 $$
- (1-z^{p-1})^{-l-1}
-     \prod_{i=j+1}^{p-1}(1-iz).
+(1-z^{p-1})^{-l-1}
+\prod_{i=j+1}^{p-1}(1-iz).
 $$
+
 The last product has degree less than $p-1$, with its $r$th
 coefficient equal to $\left\{\begin{smallmatrix}j+r\\j\end{smallmatrix}\right\}$
 modulo $p$. For both $j=p-1$ and $p$ it is 1, so the coefficient
@@ -133,9 +151,11 @@ $m=p$ above contributes nothing. The desired residue is simply
 $[x^m]V^e x$.
 
 For $t\le n$ the substitution $Z=-Rx=-Ax(1-Z)^{-pk}$ gives
+
 $$
- [x^n] Z^t=(-A)^n [y^{n-t}](1-y)^{-pkn}\quad\pmod p.          \tag{5}
+[x^n] Z^t=(-A)^n [y^{n-t}](1-y)^{-pkn}\quad\pmod p.          \tag{5}
 $$
+
 Indeed lift the equation integrally and use the formal residue
 substitution $x=y(1-y)^{pk}/(-A)$. Its log-Jacobian
 $1-pk\,y/(1-y)$ reduces to 1. Alternatively first do this with
@@ -143,10 +163,12 @@ an indeterminate for $-A$, so the case $p\mid A$ follows by
 specialization. This avoids division even if $p\mid n$.
 For $j>0$ take $t=pl+j-1$. Then $n-t=p(M-l)$. The two factors
 apart from the common scalar in (1) give
+
 $$
- \sum_{l=0}^M \binom{l+q}q\binom{kn+M-l-1}{M-l}
-       =[y^M](1-y)^{-q-1-kn}.
+\sum_{l=0}^M \binom{l+q}q\binom{kn+M-l-1}{M-l}
+=[y^M](1-y)^{-q-1-kn}.
 $$
+
 This proves (1), including the case $j=0$ by the earlier
 vanishing.
 
@@ -160,24 +182,32 @@ not counterexamples to nonvanishing.
 ## 2. A family at 11 with a complete digit classification
 
 Let $v\ge0$ be integral, and put
+
 $$
- a=31+80v,\qquad b=5+10v,\qquad A=15+40v,\quad B=2+5v .
+a=31+80v,\qquad b=5+10v,\qquad A=15+40v,\quad B=2+5v .
 $$
+
 Take $D=2s+\epsilon\ge1$ with $\epsilon=0$ or 1,
 $P=11^D$, $R=1+2\epsilon$, and $0\le l\le10$. Set
+
 $$
-         n=(RP-1)/8+lP,\qquad m=n+1.
+n=(RP-1)/8+lP,\qquad m=n+1.
 $$
+
 Then
+
 $$
- c_m\equiv (-A)^n 5\cdot2^s4^{s+\epsilon-1}
-                  \binom{4R+l}l\pmod {11}.                 \tag{6}
+c_m\equiv (-A)^n 5\cdot2^s4^{s+\epsilon-1}
+\binom{4R+l}l\pmod {11}.                 \tag{6}
 $$
+
 In particular
+
 $$
- \boxed{\quad \nu_{11}L_m^{(a,b)}=\nu_{11}((m-1)!)
-       \iff v\not\equiv1\pmod {11},\quad l\le6+3\epsilon .\quad}
+\boxed{\quad \nu_{11}L_m^{(a,b)}=\nu_{11}((m-1)!)
+\iff v\not\equiv1\pmod {11},\quad l\le6+3\epsilon .\quad}
 $$
+
 The complementary cases have higher valuation. With $v=l=0$
 the depths begin $5,16,500,1831,60395,\ldots$.
 For even $D=2s\ge2$ these special residues are $3^{s-1}$.
@@ -187,12 +217,14 @@ We have $k=3+8v$, $q=v$, $j=5$, $r=3$ and the Stirling
 number is $1050\equiv5$. Let $n_0=(RP-1)/8$. Its $D$ digits
 from the bottom alternate $4,1,4,1,\ldots$, ending in 4
 when $D$ is odd. Then
+
 $$
 \begin{aligned}
- 11 M &= n_0-4+lP,\\
- 11(kn+M+q)&=2(n_0-4)+((4+11v)R+(34+88v)l)P .
+11 M &= n_0-4+lP,\\
+11(kn+M+q)&=2(n_0-4)+((4+11v)R+(34+88v)l)P .
 \end{aligned}
 $$
+
 The lower $D$ digits contribute $2^s 4^{s+\epsilon-1}$ in
 Lucas's formula, because $\binom21=2$ and
 $\binom84\equiv4\bmod11$. The next digit contributes the
@@ -225,14 +257,16 @@ Write $L=(1+(C-1)P)/C$. Then $m\equiv L-h_0\bmod P$.
 With $\lambda=\lfloor(2h_0-1)/(p-1)\rfloor$ we have
 $q=k(h_0+1)+\lambda$. The lower $t$ digits of the bottom and
 top in the binomial, **both multiplied by $p$**, are given by
+
 $$
 \begin{aligned}
- pM&\equiv L-h_0-j,\\
- p(kn+M+q)&\equiv 2+(k-1)L-h_0-j+p\lambda\pmod P.
+pM&\equiv L-h_0-j,\\
+p(kn+M+q)&\equiv 2+(k-1)L-h_0-j+p\lambda\pmod P.
 \end{aligned}
 $$
+
 Here we used $pk+1=2C+k-1$. For $k\ge3$ we have
-$1<k-1<C$. The residue of $(k-1)L$ is
+$1< k-1< C$. The residue of $(k-1)L$ is
 $((k-1)+(C-k+1)P)/C$, smaller than $L$ by a quantity
 tending to infinity. For $P$ sufficiently large all the
 fixed shifts leave the top residue strictly below the bottom.

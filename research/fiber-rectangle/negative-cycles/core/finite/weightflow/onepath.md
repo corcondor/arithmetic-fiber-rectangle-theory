@@ -13,9 +13,11 @@ independence. The latter uses separate inputs.
 Let $S$ be a finite alphabet of algebraic complex numbers containing
 $0,1$ and avoiding $(0,1)$. Enlarge it by $s\mapsto1-s$. On the
 affine line with $S$ removed, put
+
 $$
- dG=\left(\sum_{s\in S}e_s\,\frac{dz}{z-s}\right)G ,
+dG=\left(\sum_{s\in S}e_s\,\frac{dz}{z-s}\right)G ,
 $$
+
 with noncommuting letters, truncating the tensor algebra at weight
 $w+1$. For a convergent word of length at most $w$ between $0$ and
 $1$ (first letter different from $1$, last different from $0$),
@@ -36,10 +38,12 @@ equal to one at the endpoint times $z^{e_0}$ or $(1-z)^{e_1}$ on
 the right. This follows degree by degree by integration, or by the
 power series recursion with invertible $n-\operatorname{ad}e_i$
 for $n>0$ in the truncated algebra. Monodromy gives
+
 $$
- M=g_0\exp(2\pi i e_0)g_0^{-1},\quad
- D=(\log M)/M_{e_0}=g_0 e_0 g_0^{-1}.
+M=g_0\exp(2\pi i e_0)g_0^{-1},\quad
+D=(\log M)/M_{e_0}=g_0 e_0 g_0^{-1}.
 $$
+
 The logarithm here is a finite sum in the augmentation ideal.
 The pullback under $1-z$ permutes the forms by $s\mapsto1-s$.
 Write $\iota$ for this permutation of letters, preserving their
@@ -51,15 +55,19 @@ $e_0$ coefficients. Existence follows from $g=g_0(1/2)^{-e_0}$,
 since killing every other letter gives the pure factor.
 For uniqueness and computation, put $c=e_0$. For a word $v$ with
 another letter compare coefficients at $vc$:
+
 $$
-  g_v=\mathbf 1_{v=cu}\,g_{uc}+
-                \sum_{ab=vc,\ |a|\ge2}D_a g_b .
+g_v=\mathbf 1_{v=cu}\,g_{uc}+
+\sum_{ab=vc,\ |a|\ge2}D_a g_b .
 $$
+
 Moving the first $c$ to the end decreases the length of its initial
 run. The remaining words $b$ are shorter. Now
+
 $$
- \iota(g)^{-1}g=(1/2)^{e_1}\,(g_1^{-1}g_0)\,(1/2)^{-e_0}.
+\iota(g)^{-1}g=(1/2)^{e_1}\,(g_1^{-1}g_0)\,(1/2)^{-e_0}.
 $$
+
 The two outside factors do not contribute to any admissible word.
 On those words the middle series gives the convergent integral by
 the endpoint normalization. This proves the claim. The construction
@@ -70,11 +78,13 @@ and [Brown, §2](https://www.imj-prg.fr/wp-content/uploads/2020/prix/brown2014.p
 
 For example the word $0^{n_1-1}s_1\cdots 0^{n_r-1}s_r$, with
 $n_1>1$, all $|s_i|=1$ algebraic, gives
+
 $$
- (-1)^r\sum_{j_1>\cdots>j_r\ge1}
- \frac{s_1^{-j_1}(s_1/s_2)^{j_2}\cdots(s_{r-1}/s_r)^{j_r}}
-      {j_1^{n_1}\cdots j_r^{n_r}} .
+(-1)^r\sum_{j_1>\cdots>j_r\ge1}
+\frac{s_1^{-j_1}(s_1/s_2)^{j_2}\cdots(s_{r-1}/s_r)^{j_r}}
+{j_1^{n_1}\cdots j_r^{n_r}} .
 $$
+
 Expand the nonzero-letter forms radially inside the unit disk,
 integrate from the right and use absolute convergence at the limit.
 This handles arbitrary fixed cyclotomic twists as well. The ordinary
@@ -93,9 +103,11 @@ remainder theorem. Work on the component of the path. Add the marked
 letter $* = df/f$, remove the zero set of $f$, and take the loop
 $\delta$ from $b$ back towards $a$, once positively around $a$,
 then back to $b$. Then, with later integration on the left,
+
 $$
-             \boxed{\ I_\gamma(w)= I_\delta(w*)/I_\delta(*)\ } .
+\boxed{\ I_\gamma(w)= I_\delta(w*)/I_\delta(*)\ } .
 $$
+
 One may perturb the stem to avoid the other zeros, without changing
 the old integrals on the unpunctured curve. Indeed the connections
 are flat since these are holomorphic differentials on a curve.

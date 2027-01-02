@@ -9,10 +9,12 @@ assumption on the independence of real zeta values enters.
 ## 1. A finite matrix product
 
 Take $b$ fixed labels among $N>b$ particles. Put $\epsilon=1/N$ and
+
 $$
- X_{\pi(i)}=\sum_{t=i}^{N-1}U_t/t-\sum_{t=1}^{i-1}U_t/(N-t),
- \qquad M_N=\mathbb E\exp(z\sum_{i=1}^b c_iX_i).
+X_{\pi(i)}=\sum_{t=i}^{N-1}U_t/t-\sum_{t=1}^{i-1}U_t/(N-t),
+\qquad M_N=\mathbb E\exp(z\sum_{i=1}^b c_iX_i).
 $$
+
 Here $\pi$ is a uniform ordering and the $U_t$ are independent
 mean-one exponentials, independent of the ordering. The sign of all
 $X_i$ is immaterial by reversal. Truncate in $z$ at any fixed degree.
@@ -23,18 +25,21 @@ Use **commuting** variables $x_i$ with $x_i^2=0$. Write $x_I=\prod_{i\in I}x_i$,
 $D=\sum x_i\partial_{x_i}$, $D_c=\sum c_i x_i\partial_{x_i}$,
 $G=\sum c_i x_i$, $S=\sum c_i$ and use multiplication for scalar
 polynomials. Let
+
 $$
- A=z(D_c-\epsilon G D),\qquad C=z(G-S),\qquad B=A+C,\qquad
- \ell x_I=\frac{N^{|I|}}{(N)_{\underline{|I|}}}.
+A=z(D_c-\epsilon G D),\qquad C=z(G-S),\qquad B=A+C,\qquad
+\ell x_I=\frac{N^{|I|}}{(N)_{\underline{|I|}}}.
 $$
+
 An underline denotes a falling factorial. In particular $A1=0$ and
 $\ell B=0$. For the second identity put $c_I=\sum_{i\in I}c_i$ and
 use $(1-|I|\epsilon)\ell x_{I+i}=\ell x_I$ for $i\notin I$.
 
 **Finite identity.** Starting at $f_0=1$ compute in increasing $t$
+
 $$
- f_t=(1-A/t-B/(N-t))^{-1} f_{t-1}\quad (1\le t<N).
- \qquad M_N=\ell f_{N-1}.                                      \tag{1}
+f_t=(1-A/t-B/(N-t))^{-1} f_{t-1}\quad (1\le t<N).
+\qquad M_N=\ell f_{N-1}.                                      \tag{1}
 $$
 
 To prove (1), let $S_t$ be the set of labels in the first $t$ places.
@@ -44,9 +49,11 @@ This interpretation is linear, not multiplicative. Conditional on $S_t$,
 the previous set is uniform among its $(t-1)$-subsets. Thus conditioning
 from time $t-1$ to time $t$ keeps every old basis coefficient.
 The multiplier of $U_t$ in the exponent is
+
 $$
- z\left(\frac{N c_{S_t\cap[b]}}{t(N-t)}-\frac{S}{N-t}\right).
+z\left(\frac{N c_{S_t\cap[b]}}{t(N-t)}-\frac{S}{N-t}\right).
 $$
+
 Multiplying the function for $I$ by this quantity gives diagonal
 coefficient $z(Nc_I/[t(N-t)]-S/(N-t))$ and raising coefficient
 $zc_i(t-|I|)/[t(N-t)]$ for $i\notin I$. These are exactly the entries
@@ -57,31 +64,39 @@ Finally the unconditional mean of the basis function is $\ell x_I$.
 ## 2. A formal solution with a genuine asymptotic expansion
 
 Let $u=\epsilon t$ and
+
 $$
- H(u)=A/u+B/(1-u)=A/[u(1-u)]+C/(1-u).
+H(u)=A/u+B/(1-u)=A/[u(1-u)]+C/(1-u).
 $$
+
 For fixed $z$-degree, work formally in $\epsilon$ and seek column $f$
 and row $g$ satisfying
+
 $$
- f(u-\epsilon)=(1-\epsilon H(u))f(u),\quad f(0)=1,\qquad
- g(u+\epsilon)=g(u)(1-\epsilon H(u)),\quad g(1)=\ell.             \tag{2}
+f(u-\epsilon)=(1-\epsilon H(u))f(u),\quad f(0)=1,\qquad
+g(u+\epsilon)=g(u)(1-\epsilon H(u)),\quad g(1)=\ell.             \tag{2}
 $$
+
 Only the column is required regular at zero and only the row at one.
 After Taylor expansion and division by $\epsilon$ the first equation
 reads
+
 $$
- f'=Hf+\sum_{r\ge2}\frac{(-1)^r\epsilon^{r-1}}{r!} f^{(r)}.
+f'=Hf+\sum_{r\ge2}\frac{(-1)^r\epsilon^{r-1}}{r!} f^{(r)}.
 $$
+
 In increasing $\epsilon$-degree, and then increasing $z$-degree, a
 single integration now gives each coefficient. $A f(0)=0$ removes
 the apparent pole at zero. The row works from the other side using
 $g(1)B=0$. All endpoint Taylor coefficients belong to $\mathbb Q[c]$,
 up to the rational scalar coefficients in $\ell$. These solutions
-exist coefficientwise on $0<u<1$, with their indicated regular endpoints.
+exist coefficientwise on $0< u<1$, with their indicated regular endpoints.
 The formal series
+
 $$
-                       g(u+\epsilon)f(u)                        \tag{3}
+g(u+\epsilon)f(u)                        \tag{3}
 $$
+
 is independent of $u$. Its backward difference vanishes by (2).
 The first nonconstant coefficient would have zero derivative.
 
@@ -110,10 +125,12 @@ No limit with a growing Taylor degree is used.
 
 There is a rational matrix series $K$ such that $f'=K f$ and
 $h'= -hK$ for $h(u)=g(u+\epsilon)$. Determine it universally by
+
 $$
- K=H+\sum_{r\ge2}\frac{(-1)^r\epsilon^{r-1}}{r!}K_r,\qquad
- K_1=K,\qquad K_{r+1}=K_r'+K_r K.                               \tag{4}
+K=H+\sum_{r\ge2}\frac{(-1)^r\epsilon^{r-1}}{r!}K_r,\qquad
+K_1=K,\qquad K_{r+1}=K_r'+K_r K.                               \tag{4}
 $$
+
 The recursion is triangular in $\epsilon$. Every fundamental
 solution of this differential system satisfies the column difference
 equation. Multiplication by such an invertible fundamental matrix
@@ -125,10 +142,12 @@ there, by induction.
 
 Choose $U=1+O(\epsilon)$ rational coefficientwise with $U(\infty)=1$,
 and a constant operator $\bar A=A+O(\epsilon)$ such that
+
 $$
- K U=U'+U\left(\frac{\bar A}u+\frac{\bar A+C}{1-u}\right).
-                                                                    \tag{5}
+K U=U'+U\left(\frac{\bar A}u+\frac{\bar A+C}{1-u}\right).
+\tag{5}
 $$
+
 For completeness the construction is unique with these conditions.
 At order $n>0$ in $\epsilon$, then degree $j$ in $z$, all terms
 involving the unknown $U_{n,j}$ apart from its derivative have
@@ -151,9 +170,11 @@ limiting column and row be $r$ and $l$. Thus $\bar A r=0$ and
 $l(\bar A+C)=0$. At $z=0$ they are $1,\ell$.
 
 Consequently (3) equals
+
 $$
-                  l\,\Phi(\bar A,\bar A+C)\,r.                  \tag{6}
+l\,\Phi(\bar A,\bar A+C)\,r.                  \tag{6}
 $$
+
 Here $\Phi(P,Q)$ is transport for $P\,du/u+Q\,du/(1-u)$ from zero to
 one, acting on columns with the latest letter on the left. Tangential
 regularization is harmless after pairing with these boundary data.
@@ -175,11 +196,13 @@ There are two useful bounds.
 
 * A term of mark degree $j$ has order at most $j$, and its part of
 order $j$ uses no $C$. The order-$j$ symbol of $\bar A$ is
+
 $$
-   \operatorname{top}\bar A=
-       \frac{1-\sqrt{1-4\epsilon p}}{2\epsilon},\qquad
-           p=\operatorname{symb} A .                          \tag{7}
+\operatorname{top}\bar A=
+\frac{1-\sqrt{1-4\epsilon p}}{2\epsilon},\qquad
+p=\operatorname{symb} A .                          \tag{7}
 $$
+
 Here the degree-$j$ part of the right side gives the corresponding
 symbol, keeping the $\epsilon$ already inside $A$.
 * At $\epsilon$-degree $n$, $\bar A$ has order at most $n+1$.
@@ -189,10 +212,12 @@ commutative connection only by a logarithmic derivative of a formal
 rational series starting with 1. Its residue vanishes coefficientwise.
 For commutative $K$ the logarithm of (2) for a fundamental solution
 gives
+
 $$
- \epsilon^{-1}\int_{u-\epsilon}^u K(s)\,ds
-         =-\epsilon^{-1}\log(1-\epsilon H(u)).
+\epsilon^{-1}\int_{u-\epsilon}^u K(s)\,ds
+=-\epsilon^{-1}\log(1-\epsilon H(u)).
 $$
+
 Terms beyond the first on the left are derivatives, with zero
 residue. Now $H$ in the top symbol is $p/[u(1-u)]$, whose $j$th
 power has residue $\binom{2j-2}{j-1}p^j$. Division by $j$ gives (7).

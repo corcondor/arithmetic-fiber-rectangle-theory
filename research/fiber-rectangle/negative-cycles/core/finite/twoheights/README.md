@@ -7,14 +7,16 @@
 ## 16 行の例では追加一回で足りる
 
 [元の混合モーメント](../rectangleperiods/rect_phys/weighted.md)の例で
+
 $$
- F=77\operatorname{ad}_{\sigma_3}^2\sigma_7-157\operatorname{ad}_{\sigma_5}^2\sigma_3,\qquad
- Z(x)=L_{\{\sigma_{2x+1},F\}}
+F=77\operatorname{ad}_{\sigma_3}^2\sigma_7-157\operatorname{ad}_{\sigma_5}^2\sigma_3,\qquad
+Z(x)=L_{\{\sigma_{2x+1},F\}}
 $$
+
 とする。$L_F=0$ は既知とする。位置の重みは全て 1 に保つ。重みと係数から計算した二次係数 $B=205130880$ と、20 行の $Z(1)=381841920$ により、一か所だけ 2 倍にしたときの値を復元できる。
 
 $$
- Q_F(2)=\frac{84}5\left(2B-Z(1)\right)=477453312.
+Q_F(2)=\frac{84}5\left(2B-Z(1)\right)=477453312.
 $$
 
 [前稿の方法](../onebracket/readout.md)はこの $B$ を使わず、20、22、24 行の三つの値を使った。$L_F$ を未知に戻す場合でも、今回の方法なら 20、22 行の二つでよい。追加の観測数を減らすために、先に重みの有限和を計算している。

@@ -4,21 +4,27 @@
 [検算](check.py) ｜ [出力](check.txt) ｜ [双対積](../pairnew/README.md) ｜ [11進の層](../eleven/README.md)
 
 $D=x\partial_x,\ V=WW',\ W=x+W^2W'-2xW(WW')',\ W=x+O(x^2)$ とし、$K=W^3/x^2,\ B=(W\partial_x)^3W$ とする。$W,B$ を固定し
+
 $$
- P_\alpha=D+2(D+1)KD(D+\alpha),\qquad
- S_m(\alpha)=\frac{[x^m]\prod_{j=1}^{m-1}(P_\alpha-j)B}{(m-1)!},
- \qquad s_m=\operatorname{ord}_{\alpha=0}S_m(\alpha)
+P_\alpha=D+2(D+1)KD(D+\alpha),\qquad
+S_m(\alpha)=\frac{[x^m]\prod_{j=1}^{m-1}(P_\alpha-j)B}{(m-1)!},
+\qquad s_m=\operatorname{ord}_{\alpha=0}S_m(\alpha)
 $$
+
 と置く。$S_m(0)=L_{G_m}/(4^{m-1}(m-1)!)$ である。
 
 **定理。** 正整数 $m$ について
+
 $$
- \boxed{11\nmid m\ \Longrightarrow\ s_m\le2.}
+\boxed{11\nmid m\ \Longrightarrow\ s_m\le2.}
 $$
+
 さらに $11\nmid m$ で $s_m\ge2$ なら
+
 $$
- h=\nu_{11}(m+1)\equiv6\pmod{20},\qquad (m+1)/11^h\equiv1\pmod{11}.
+h=\nu_{11}(m+1)\equiv6\pmod{20},\qquad (m+1)/11^h\equiv1\pmod{11}.
 $$
+
 従って $11\nmid m$ なら $(P_\alpha-m)Y=B$ は $\mathbb Q[\alpha]/(\alpha^3)$ 上の形式冪級数解を持たない。上の例外条件以外では $\alpha^2=0$ の環上ですでに解を持たない。実際、任意のこれらの係数環で固有基底への三角変換ができ、解の存在条件は $S_m$ の像が零となることである。$s_m=0$ が元の予想であり、定理は $s_m=1,2$ の可能性を全ては除いていない。
 
 $11\nmid m(m+1)$ なら [双対積の第5節](../pairnew/README.md) で $s_m\le1$ が証明された。以下 $p=11,\ h=\nu_p(m+1)\ge1$ とする。
@@ -26,79 +32,100 @@ $11\nmid m(m+1)$ なら [双対積の第5節](../pairnew/README.md) で $s_m\le1
 ## 1　逆向きの式と双対性
 
 [双対積の第2、3節](../pairnew/README.md)の記号を使う。
+
 $$
- f_\alpha(t)=2t(t+1)(t+\alpha),\quad A=f_\alpha(t),\quad
- \phi(y)=(f_\alpha(t-y)-A)/y,\qquad U=KG,\quad G=1+\phi(D+AU)U,
+f_\alpha(t)=2t(t+1)(t+\alpha),\quad A=f_\alpha(t),\quad
+\phi(y)=(f_\alpha(t-y)-A)/y,\qquad U=KG,\quad G=1+\phi(D+AU)U,
 $$
+
 $$
- N_i(t,\alpha)=[x^i]AU,\quad \beta=(W^2V'-V^2/2)/x,\qquad
- T_m(\alpha)=\frac{S_m(\alpha)}{m+1}
- =[x^{m+1}]\,x\beta G(m,\alpha)\exp\sum_{i\ge1}\frac{N_i(m,\alpha)}i x^i .
+N_i(t,\alpha)=[x^i]AU,\quad \beta=(W^2V'-V^2/2)/x,\qquad
+T_m(\alpha)=\frac{S_m(\alpha)}{m+1}
+=[x^{m+1}]\,x\beta G(m,\alpha)\exp\sum_{i\ge1}\frac{N_i(m,\alpha)}i x^i .
 $$
+
 $G,U$ の各係数は整数多項式。$t=-1$ で $G=1-2(D+1)^2U+2\alpha(D+1)U$ となる。$F=(V-1)^2/(2x)$、$Y=2xDF=(V-1)x/W=(D-1)(V-1)^2$ とする。元の $B$ の恒等式 $B=(P_0+1)F$ より $\beta=(1+2KD^2)F-1/(2x)$ である。
 
 **双対公式。** $p\mid n,\ n>0$ とすると法 $p$ で
+
 $$
- [x^n]x\beta G(-1,\alpha)
- =[x^n]\big(xF+(1-\alpha)U(-1,\alpha)-\alpha Y U(-1,\alpha)\big). \tag{1}
+[x^n]x\beta G(-1,\alpha)
+=[x^n]\big(xF+(1-\alpha)U(-1,\alpha)-\alpha Y U(-1,\alpha)\big). \tag{1}
 $$
+
 実際、$[x^{n-1}]$ の積では $D$ の随伴が $-1-D$ なので $FG$ の $-2(D+1)^2$ 項は $2D^2F\cdot U$ と消し合い、$2\alpha(D+1)$ 項から $-2\alpha DF\cdot U$ が残る。$-G/2$ の寄与は $(1-\alpha)U$ である。また $DW=V+(D-1)V^2$ から $[x^n]xF=-[x^n]V/2$ である。
 
 $U_i=[\alpha^i]U(-1,\alpha)$ とし、$U_{-1}=0$。以下の級数はすべて法 $p$ で使う。
+
 $$
- U_i=K\{\mathbf1_{i=0}-2(D+1)^2 U_i+2(D+1)U_{i-1}\},\quad
- A_i=U_i-U_{i-1},\quad F_0=U_0-V/2,\quad F_i=A_i-YU_{i-1}\ (i=1,2).
+U_i=K\{\mathbf{1}_{i=0}-2(D+1)^2 U_i+2(D+1)U_{i-1}\},\quad
+A_i=U_i-U_{i-1},\quad F_0=U_0-V/2,\quad F_i=A_i-YU_{i-1}\ (i=1,2).
 $$
+
 $H=p^h,\ M=pH$ とし、$a_i(h,j)=[x^{jH}]A_i,\ f_i(h,j)=[x^{jH}]F_i$ と書く。
 
 ## 2　指数因子を二次まで同時に取り出す
 
 $k=2$ は $h\equiv16\bmod20$ のとき、他は $k=1$。一意に
+
 $$
- m+1=dH+(b+kq)M,\quad 1\le d\le10,\quad 0\le b<k,\quad q\ge0,\quad r=dH+bM-1
+m+1=dH+(b+kq)M,\quad 1\le d\le10,\quad 0\le b<k,\quad q\ge0,\quad r=dH+bM-1
 $$
+
 と書く。$j^\circ=j/p^{\nu_p(j)}$ とする。[前稿第3節](../eleven/README.md)と同じ整な Artin–Hasse 積 $C_0$ を $(r,0)$ で固定する。すなわち $\mathcal A(z)=\exp\sum_{i\ge0}z^{p^i}/p^i$ として
+
 $$
- C_0=\prod_{M\nmid i}\mathcal A(x^i)^{(N_i(r,0)-N_{i/p}(r,0))/i},\quad
- R=x\beta G(m,\alpha) C_0
- \exp\sum_{M\nmid i}\frac{N_i(m,\alpha)-N_i(r,0)}{i}x^i .
+C_0=\prod_{M\nmid i}\mathcal A(x^i)^{(N_i(r,0)-N_{i/p}(r,0))/i},\quad
+R=x\beta G(m,\alpha) C_0
+\exp\sum_{M\nmid i}\frac{N_i(m,\alpha)-N_i(r,0)}{i}x^i .
 $$
+
 $p\nmid i$ では $N_{i/p}=0$ とする。$R_i=[x^{dH+iM}]R$ として
+
 $$
- \sigma_j=\frac{N_{Mj}(m,\alpha)-N_{Hj^\circ}(r,0)}H,\qquad
- \tau=\sigma_k/k,\qquad
- T_m=[z^{b+kq}]\left(\sum_{i\ge0}R_i z^i\right)
- \exp\sum_{j\ge1}\frac{\sigma_j}{pj}z^j .\tag{2}
+\sigma_j=\frac{N_{Mj}(m,\alpha)-N_{Hj^\circ}(r,0)}H,\qquad
+\tau=\sigma_k/k,\qquad
+T_m=[z^{b+kq}]\left(\sum_{i\ge0}R_i z^i\right)
+\exp\sum_{j\ge1}\frac{\sigma_j}{pj}z^j .\tag{2}
 $$
+
 これは対数の係数の望遠和である。
 
 $k=1$ の場合 $\alpha^3=0$ とする。$H\mid N_i$、$M\mid N_i(m,0)-N_i(r,0)$ より $R$ の最後の指数の中は整で定数部分は $p$ の倍数。正の $\alpha$ 次数については指数化に必要な分母は2までなので $R$ は整である。$\tau$ の定数項は $2d(a_0(h+1,1)-a_0(h,1))\bmod p$ で単元。$k=2$ では $\alpha=pZ$ とし、$\sigma_1$ は $p$ の倍数、$\tau$ は単元となる。いずれの主張も第3節で確認する。
 
 $\exp(\tau z^k/p)$ を外した (2) の被抽出級数を $J(z)$ とすると
+
 $$
- p^q q!\tau^{-q} T_m=\sum_{l=0}^q p^l q_{\underline l}\tau^{-l}[z^{b+kl}]J(z).
+p^q q!\tau^{-q} T_m=\sum_{l=0}^q p^l q_{\underline l}\tau^{-l}[z^{b+kl}]J(z).
 $$
-$J$ の次数 $n$ の係数の付値は $-11n/(10(k+1))$ 以上である。実際、$j>k$ は $(1+\nu_p(j)+1/10)/j\le11/(10(k+1))$、$j<k$ は階乗による損失だけで足りる。よって $k=1$ では $l\ge1$ の全項が法 $p$ で消え、左辺は $R_0$ に等しい。$d<p$ かつ $dH<M$ なので $R_0$ の指数部分には次数 $jH$ だけが寄与する。実際、次数 $dH$ までの対数で $H\nmid i$ の係数は $p$ の倍数で、その指数関数は法 $p$ で1になる。$f_\alpha(m)/H\equiv2d(1-\alpha)$ と (1) より
+
+$J$ の次数 $n$ の係数の付値は $-11n/(10(k+1))$ 以上である。実際、$j>k$ は $(1+\nu_p(j)+1/10)/j\le11/(10(k+1))$、$j< k$ は階乗による損失だけで足りる。よって $k=1$ では $l\ge1$ の全項が法 $p$ で消え、左辺は $R_0$ に等しい。$d< p$ かつ $dH< M$ なので $R_0$ の指数部分には次数 $jH$ だけが寄与する。実際、次数 $dH$ までの対数で $H\nmid i$ の係数は $p$ の倍数で、その指数関数は法 $p$ で1になる。$f_\alpha(m)/H\equiv2d(1-\alpha)$ と (1) より
+
 $$
- \boxed{\displaystyle R_0\equiv[z^d]
- \left(\sum_{i=0}^2\sum_{j=1}^d f_i(h,j)\alpha^i z^j\right)
- \exp\left(2d\sum_{i=0}^2\sum_{j=1}^d a_i(h,j)\alpha^i z^j/j\right)
- \pmod{p,\alpha^3}.} \tag{3}
+\boxed{\displaystyle R_0\equiv[z^d]
+\left(\sum_{i=0}^2\sum_{j=1}^d f_i(h,j)\alpha^i z^j\right)
+\exp\left(2d\sum_{i=0}^2\sum_{j=1}^d a_i(h,j)\alpha^i z^j/j\right)
+\pmod{p,\alpha^3}.} \tag{3}
 $$
+
 この式が零でなければ $s_m\le2$ である。正規化因子は $\mathbb Q_p$ 上で定数項が零でない。
 
 $k=2$ の場合、$b=0$ なら左辺は法 $p$ で $R_0$ に等しく、これは (3) の $\alpha=0$ での値で単元。$b=1$ なら $l=0,1$ が残り、法 $p$ で
+
 $$
- R_1+(\sigma_1/p)R_0+q\frac{\sigma_3}{3\tau}R_0 .
+R_1+(\sigma_1/p)R_0+q\frac{\sigma_3}{3\tau}R_0 .
 $$
+
 $R_i,\sigma_3,\tau$ は法 $p$ で $Z$ に依存しない。$\sigma_1/p$ の $Z$ 係数は $2d\,a_1(h+1,1)=16d\bmod p$。$C_0$ は動かしていないため、ここで下の層の微分を引かない。二次以上の $Z$ 係数は消えるので $s_m\le1$ となる。
 
 ## 3　全ての h を扱う有限体の証明書
 
 以下の二ファイルでは空白区切りの各行内ブロックが $X^0,X^1,\ldots$ に対応し、ブロック内の桁が第二変数の昇冪係数、A が10。元の [第7稿の証明書](../../seventh/eleven.cert) によると $X=x^{11}$ とし、二次数 $(5,12)$ 以下の $P(X,y)=0,\ y(0)=0$ で定まる枝について
+
 $$
- W=\sum_{l=0}^{10}x^l R_l(X,y)/Q(X,y).
+W=\sum_{l=0}^{10}x^l R_l(X,y)/Q(X,y).
 $$
+
 各分子と分母の二次数は $(4,11)$ 以下、$Q(0,0)\ne0$。この $y$ は $C=(2D+3)B/5$ の11の倍数次を抜いたものである。
 
 検算で使う原理を明記する。二次数 $(a,b)$ 以下の多項式 $E$ なら、$E(X,y(X))$ は恒等的に零であるか、その位数が $12a+5b$ 以下である。実際、枝を消す $P$ の既約因子と $E$ の終結式は、後者が枝上で非零なら非零で次数が上記以下。Bézout 表現に枝を代入すれば位数の上界が従う。
@@ -109,9 +136,11 @@ $$
 これらの検算には元の微分方程式から [第6稿の畳み込み](../../sixth/lift.py) で得た $B,K$ を用いる。$W/x$ は $(K/x)^{-1/3}$ の Newton 反復から復元する。次数の上限は終結式の次数から決まる証明用の境界である。
 
 射影の多項式を $P_1(X,Y)$ とし、先頭係数 $c$ を使って $Y=X(c+Z)$ とする。共通の $X$ 冪を取り除いた $P_2(X,Z)$ は原点で零、$Z$ 微分は非零である。$D_*=P_2(XZ,Z)/Z$ と置けば
+
 $$
- \frac{XZ\{Z(\partial_2 P_2)(XZ,Z)+cD_*\}}{D_*}
+\frac{XZ\{Z(\partial_2 P_2)(XZ,Z)+cD_*\}}{D_*}
 $$
+
 の対角が求める射影である。これは [前稿第2節](../eleven/README.md) と同じ定数項計算による。$U_0,V$ は既稿の式を用いる。分子に $D_*^{10}$ を掛け、両指数が11の倍数である項を取り出して指数を11で割れば次の層になる。**六つの分子全てで層2と22が多項式として一致する。** よって $h=1,\ldots,21$ を扱えば十分である。
 
 [結果](check.txt) では $k=1$ で (3) の定数項が零となる全ての組に対して、最初の非零項の次数と係数を表示した。$h=1,21$ ではこの判定が一致する。二次が必要な行は $(h\bmod20,d)=(6,1)$ だけで、その二次係数は7である。$k=2$ では $a_0(h+1,2)-a_0(h,2)=8$、$a_1(h+1,1)=8$、全桁で (3) の定数項が単元である。以上で定理が従う。別経路で $m=21,87$ の元の作用素を直接掛けても、$T_m$ の定数項から二次までが法11で $(0,3,2),(0,8,9)$ と一致する。□

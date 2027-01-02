@@ -11,11 +11,13 @@ conjecture for $\operatorname{ad}_A^{r-1}B$.
 
 Let $U_i=\partial^i U$ and use **ordinary** commutators for
 $\operatorname{ad}$ inside the following word:
+
 $$
- F_n=\sum_{\pi\in S_{\{0,\ldots,n-1\}}}\operatorname{sgn}(\pi)
- \operatorname{ad}_{U_{\pi(0)}}\cdots
- \operatorname{ad}_{U_{\pi(n-1)}}U_n .
+F_n=\sum_{\pi\in S_{\{0,\ldots,n-1\}}}\operatorname{sgn}(\pi)
+\operatorname{ad}_{U_{\pi(0)}}\cdots
+\operatorname{ad}_{U_{\pi(n-1)}}U_n .
 $$
+
 The depth is $n+1$ and the weight $(n+1)(n+2)/2$.
 For $n\ge7$, $F_n\in\mathcal K_1$ in the terminology of
 [the order theorem](orders.md). In particular every number of
@@ -44,12 +46,14 @@ returns after deformation.
 
 For odd $n=2m+1$, expansion of the ordinary brackets in **gap**
 variables gives
+
 $$
- F_n(g)=\sum_{j=0}^n c_j g_{j+1}^n
-      \prod_{\substack{k<l\\k,l\ne j+1}}(g_l-g_k),
- \qquad
- c_j=(-1)^{(n-j)(n-j+1)/2}\binom m{\lfloor j/2\rfloor}.        \tag{1}
+F_n(g)=\sum_{j=0}^n c_j g_{j+1}^n
+\prod_{\substack{k<l\\k,l\ne j+1}}(g_l-g_k),
+\qquad
+c_j=(-1)^{(n-j)(n-j+1)/2}\binom m{\lfloor j/2\rfloor}.        \tag{1}
 $$
+
 To see this, place $j$ outer letters on the left and $n-j$ on the
 right. Each on the right contributes a minus and their order is
 reversed. Alternation of the exponents yields the Vandermonde factor.
@@ -67,23 +71,29 @@ $g_i=1+(2i-1-(n+2))x+O(x^2)$. Each difference in (1) costs one
 power. Deleting the $(j+1)$-st of $n+1$ consecutive integer points
 changes the Vandermonde of the first $n$ by $\binom n j$.
 Consequently all powers below $C$ vanish, and
+
 $$
- [x^C]P_{F_n}=2^C\left(\prod_{i=1}^{n-1}i!\right) S_m,\qquad
- S_m=\sum_{j=0}^n c_j\binom n j .
+[x^C]P_{F_n}=2^C\left(\prod_{i=1}^{n-1}i!\right) S_m,\qquad
+S_m=\sum_{j=0}^n c_j\binom n j .
 $$
+
 Since $\sum c_j z^j=(1-z)(1-z^2)^m$, the integer $S_m$ is the
 central coefficient of $(1+z)^{3m+1}(1-z)^{m+1}$. Integrating
 around the unit circle with $z=e^{2it}$ gives
+
 $$
- S_m=(-1)^{(m+1)/2}\frac{2^{4m+2}}\pi
- \int_0^\pi\cos^{3m+1}t\sin^{m+1}t\,dt\ne0 .
+S_m=(-1)^{(m+1)/2}\frac{2^{4m+2}}\pi
+\int_0^\pi\cos^{3m+1}t\sin^{m+1}t\,dt\ne0 .
 $$
+
 Both exponents are even. Thus the first unmarked readout in this
 family occurs at relative level $n(n-3)/4$.
 For $n=7$ one has $S_3=72$, and
+
 $$
- [x^{21}]P_{F_7}=3757237390540800 .
+[x^{21}]P_{F_7}=3757237390540800 .
 $$
+
 The contraction at leading order and the survival on one grid are
 compatible.
 
@@ -112,11 +122,13 @@ For reproducibility the second integer is the following short finite
 sum. Choose each of the $8\cdot7\cdot6$ arrangements of the three
 distinct modes and five copies of $p$. For frequency and offset
 $(h,q)$ following total frequency $k$, use
+
 $$
- g=\sum_{l=0}^9\frac{\binom{2l}l}{l+1}
-       ((k+h)^{l+1}-k^{l+1})\lambda^l,\qquad
- \text{amplitude }(1-4k\lambda)^{-(4h-4+q)/2}.
+g=\sum_{l=0}^9\frac{\binom{2l}l}{l+1}
+((k+h)^{l+1}-k^{l+1})\lambda^l,\qquad
+\text{amplitude }(1-4k\lambda)^{-(4h-4+q)/2}.
 $$
+
 Multiply (1) at those eight gaps by the product of all amplitudes.
 Add and read $[\lambda^9]$.
 [Program](marks.py) · [result](marks.txt). This also proves the
@@ -127,10 +139,12 @@ for $i=1,2,3$ with the Ihara bracket.
 The three leading scalar directions are $-4,144,-5184$ times the
 chosen modes, by $L_{G_i}=1,-36,1728$. For
 $H=\{G_3,\{G_2,\{G_1,F_7\}\}\}$ we obtain depth 14 and
+
 $$
- [x^{15}]P_H=2^6(-4)(144)(-5184)(115221547450368)
-            =22019180617090537095168 .
+[x^{15}]P_H=2^6(-4)(144)(-5184)(115221547450368)
+=22019180617090537095168 .
 $$
+
 The multiplier $2^6$ restores the additional six powers removed
 in normalization. Any ordering of the three probes gives this value.
 This is a test at **relative shift two** after increasing the depth.
