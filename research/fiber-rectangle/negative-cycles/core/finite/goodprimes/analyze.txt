@@ -1,0 +1,58 @@
+complete table: 1752 primes 5..14983; leading coefficients agree with sixth/lead.txt
+
+[1] cumulative counts (twin pairs need both members <= cutoff)
+cutoff primes good twins both_good
+2500 365 45 71 2
+5000 667 82 125 2
+7000 898 111 161 3
+9000 1115 134 188 3
+10000 1227 151 204 3
+11000 1333 165 220 3
+12000 1436 179 234 3
+13000 1545 197 245 4
+14000 1650 212 260 5
+15000 1752 228 271 5
+good primes in 10,001..15,000 (77): 10007 10039 10091 10271 10333 10337 10459 10601 10613 10627 10657 10709 10729 10937 11047 11159 11243 11251 11261 11279 11369 11383 11393 11657 11699 11801 11867 11897 12101 12109 12149 12239 12251 12253 12281 12413 12497 12553 12611 12647 12653 12743 12821 12889 12919 12953 13001 13103 13163 13219 13229 13309 13327 13553 13591 13693 13711 13859 13907 13997 13999 14033 14083 14153 14321 14347 14407 14411 14437 14543 14561 14813 14831 14887 14939 14951 14969
+twin pairs with both members good: [(311, 313), (1289, 1291), (5279, 5281), (12251, 12253), (13997, 13999)]
+
+[2] histogram of E_p = 0,1,...: [228, 498, 470, 317, 154, 66, 13, 5, 1]
+U_p and W_p meet at: [(19, [8])]
+E: empty 228/1752=0.130137; M1=3456/1752=1.972603 (Poisson 2.000000), M2=3333/1752=1.902397 (Poisson 2.000000), M3=2084/1752=1.189498 (Poisson 1.333333), M4=924/1752=0.527397 (Poisson 0.666667), M5=305/1752=0.174087 (Poisson 0.266667)
+U: empty 635/1752=0.362443; M1=1720/1752=0.981735 (Poisson 1.000000), M2=794/1752=0.453196 (Poisson 0.500000), M3=232/1752=0.132420 (Poisson 0.166667), M4=48/1752=0.027397 (Poisson 0.041667), M5=8/1752=0.004566 (Poisson 0.008333)
+W: empty 645/1752=0.368151; M1=1737/1752=0.991438 (Poisson 1.000000), M2=872/1752=0.497717 (Poisson 0.500000), M3=308/1752=0.175799 (Poisson 0.166667), M4=77/1752=0.043950 (Poisson 0.041667), M5=12/1752=0.006849 (Poisson 0.008333)
+E: m^(1/5) d_m (four moments) = 0.640580   threshold 0.202314
+U: m^(1/3) d_m (two moments) = 0.564232   threshold (3/4)^(2/3) = 0.825482
+W: m^(1/3) d_m (two moments) = 0.103213   threshold (3/4)^(2/3) = 0.825482
+
+[3] residue classes modulo 6
+p <= 11000
+  p==1 mod 6: n=661, good=70 (0.1059), U empty 0.3495, W empty 0.3555, mean|U|=0.9909, mean|W|=1.0545
+  p==5 mod 6: n=672, good=95 (0.1414), U empty 0.3646, W empty 0.3735, mean|U|=0.9881, mean|W|=0.9315
+  Fisher two-sided p (good): 0.0556;  Fisher p (W empty): 0.5313;  Welch z (mean|W|): 2.263, two-sided normal p 0.0237
+11000 < p <= 15000
+  p==1 mod 6: n=204, good=20 (0.0980), U empty 0.3676, W empty 0.3186, mean|U|=0.9608, mean|W|=1.0833
+  p==5 mod 6: n=215, good=43 (0.2000), U empty 0.3907, W empty 0.4372, mean|U|=0.9535, mean|W|=0.8977
+  Fisher two-sided p (good): 0.0040;  Fisher p (W empty): 0.0155;  Welch z (mean|W|): 1.846, two-sided normal p 0.0649
+all
+  p==1 mod 6: n=865, good=90 (0.1040), U empty 0.3538, W empty 0.3468, mean|U|=0.9838, mean|W|=1.0613
+  p==5 mod 6: n=887, good=138 (0.1556), U empty 0.3709, W empty 0.3890, mean|U|=0.9797, mean|W|=0.9233
+  Fisher two-sided p (good): 0.0014;  Fisher p (W empty): 0.0745;  Welch z (mean|W|): 2.885, two-sided normal p 0.0039
+shape over all primes: histogram of sizes 0,1,..., mean, variance (Poisson: variance = mean)
+  random: each of the p-2 points is a zero with probability 1/p, mean = average of (p-2)/p; z uses the sample variance
+  |W_p|, p==1 mod 6: [300, 314, 170, 62, 18, 0, 1], mean 1.0613, variance 1.0437, even sizes 0.5653, random mean 0.9982, z +1.82
+  |W_p|, p==5 mod 6: [345, 349, 135, 38, 14, 6], mean 0.9233, variance 0.9580, even sizes 0.5569, random mean 0.9979, z -2.27
+  |U_p|, p==1 mod 6: [306, 348, 145, 54, 10, 1, 1], mean 0.9838, variance 0.9233, even sizes 0.5341, random mean 0.9982, z -0.44
+  |U_p|, p==5 mod 6: [329, 322, 176, 46, 13, 1], mean 0.9797, variance 0.9274, even sizes 0.5840, random mean 0.9979, z -0.56
+  positions j/(p-1) in six equal bins (exploratory), chi-square with 5 d.f. for 100<=p<7500, 7500<p<15000, all
+  W_p, p==1 mod 6: 5.98; 20.15; 18.69; all bins [158, 116, 181, 133, 146, 168]
+  W_p, p==5 mod 6: 4.97; 5.38; 5.64; all bins [146, 129, 133, 149, 115, 137]
+  U_p, p==1 mod 6: 4.53; 11.27; 8.96; all bins [124, 146, 165, 122, 144, 141]
+  U_p, p==5 mod 6: 6.40; 4.72; 8.51; all bins [141, 141, 174, 131, 138, 134]
+
+[4] finite consequences without distributional hypotheses
+product of the 228 good primes: 845 digits; a zero n needs Q | n(n+1)
+upper natural density of admissible classes: prod (E_p+2)/p = 10^-5442.33
+
+[5] twin pairs in 14984..30000: 195 pairs; both members good: 2 [(22571, 22573), (22859, 22861)]
+    leading coefficients of 2 of these pairs checked against sixth/lead.txt (p < 25,000)
+    independent ends with the good fraction 0.1301 of p <= 14983: expected 3.30 pairs; Poisson P(X <= 2) = 0.359, P(X >= 2) = 0.842

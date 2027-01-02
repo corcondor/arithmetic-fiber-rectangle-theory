@@ -14,6 +14,8 @@
 
 [長方形と反復括弧、等重みへの特殊化](core/finite/rectangleperiods/README.md)（2027年1月1日）　[日本語改訂稿・17頁](core/finite/rectangleperiods/NCV_rectangles_and_periods_ja.pdf) ｜ [全深さで有効な重みの範囲](core/finite/rectangleperiods/specialization/region.md) ｜ [行数と二進付値](core/finite/rectangleperiods/rows/carry.md) ｜ [復元時の相殺](core/finite/rectangleperiods/specialization/return.md)。深さ2〜16では異なる全奇数対で非零。固定した $(3,5)$ の全次数非消滅は未解決。
 
+[良い素数の表を 15,000 まで　双子素数と法 6 の偏り](core/finite/goodprimes/README.md)（2027 年 1 月 2 日）　[$U_p$ だけの条件付き定理](core/finite/goodprimes/moments.md) ｜ [グラフ・物理・算術による言語化](core/finite/goodprimes/meaning.md) ｜ [表](core/finite/goodprimes/primes.txt)。全 1,752 素数で $U_p$、$W_p$ を求め、良い素数は 228 個（13.0%）。両端が良い双子素数は 15,000 以下で 5 組、15,001〜30,000 で 2 組。計算前に分けた区間で、良い素数の割合が $p\bmod6$ で異なることを確かめた（両側 $p=0.004$）。$U_p=\varnothing$ の素数の無限性に十分な三つ・二つのモーメント条件を証明した。
+
 [二つの共鳴と有限時刻の極](core/finite/forcing/README.md)（2027 年 1 月 2 日）　[日本語稿](core/finite/forcing/Force.pdf) ｜ [極の分類](core/finite/forcing/scale.md) ｜ [留数の復元](core/finite/forcing/recovery.md) ｜ [全素数の上限](core/finite/forcing/bound.md)。二つの二次式で極を分類し、$p\ge13$ の整数上限を旧稿から計 $3\lfloor p/6\rfloor$ 段下げる。前稿と合わせ $13\le p\le257$ の 50 素数で主枝の次数を決定した。
 
 [留数で選ぶ微分方程式の枝](core/finite/orbittrace/README.md)（2027 年 1 月 2 日）　[日本語稿](core/finite/orbittrace/Orbit.pdf) ｜ [最初の非零差の上限](core/finite/orbittrace/height.md) ｜ [有限の極](core/finite/orbittrace/finite.md) ｜ [ガロア群](core/finite/orbittrace/groups.md)。無限遠にある各枝の寄与から従来の整数上限を $\lfloor p/6\rfloor$ 段下げる。24 素数で主枝の次数を分類し、22 例で対称群を決定した。

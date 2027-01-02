@@ -4,6 +4,8 @@
 
 [長方形と反復括弧](core/finite/rectangleperiods/README.md)は `bash core/finite/rectangleperiods/verify.sh` で16本の出力を照合します。Python 3.10 以上、SymPy 1.14.0、mpmath 1.3.0、Bash と g++（C++17）を使用します。[有限領域を検査すれば十分な理由](core/finite/rectangleperiods/specialization/region.md) と [二進係数の周期の証明](core/finite/rectangleperiods/rows/README.md) を併記しています。
 
+[良い素数の表](core/finite/goodprimes/README.md)は `python -B -X utf8 check.py --goodprimes` で、15,000 までの表の完全性、最高次係数の照合、双子素数、法 6 の集計、特別な点での零点の数え上げとモーメント定理の検算を照合する。Python 3.10 以上の標準ライブラリのみ。表そのものの再計算は同じディレクトリの README の手順（C++17、OpenMP、AVX2）による。
+
 [二つの共鳴](core/finite/forcing/README.md)は `python -B -X utf8 check.py --forcing` で座標変換、法 227、追加の 26 素数の全ラベルと群を検証する。前稿 `--orbittrace` と同じ依存関係を使う。日本語稿の再生成は `forcing` 内で `xelatex -no-shell-escape Force.tex` を 2 回実行する。
 
 [留数と曲率](core/finite/orbittrace/README.md)は `python -B -X utf8 check.py --orbittrace` で記号計算、全ラベル、有限の極、複数の留数、階数低下、判別式を照合する。`sympy`、`python-flint` と C++17 のコンパイラが必要。日本語稿の再生成は `orbittrace` 内で `xelatex -no-shell-escape Orbit.tex` を 2 回実行する。

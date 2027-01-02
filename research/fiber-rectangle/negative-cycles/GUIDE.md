@@ -6,6 +6,8 @@
 
 [Rectangles and equal-weight specialization](core/finite/rectangleperiods/README.md) · [Revised Japanese note](core/finite/rectangleperiods/NCV_rectangles_and_periods_ja.pdf) · [2-adic row criterion](core/finite/rectangleperiods/rows/README.md) · [Extension by binary carries](core/finite/rectangleperiods/rows/carry.md). A uniform large-weight estimate reduces each depth to finitely many pairs. The remaining region is certified through depth 16. All depths at the fixed pair $(3,5)$ remain open as a whole.
 
+[Good primes to 15,000, twin pairs and a bias modulo 6](core/finite/goodprimes/README.md) · [Conditional theorems from U_p alone](core/finite/goodprimes/moments.md) · [Graphs, physics and arithmetic in words](core/finite/goodprimes/meaning.md) · [Table](core/finite/goodprimes/primes.txt).
+
 [Two finite resonances in characteristic p](core/finite/forcing/README.md) · [Forced equation](core/finite/forcing/normalize.md) · [Exceptional branches](core/finite/forcing/scale.md) · [Recovering all labels](core/finite/forcing/recovery.md) · [Symmetric groups](core/finite/forcing/groups.md) · [Sharper cutoff](core/finite/forcing/bound.md).
 
 [Recovering a component by global residues](core/finite/orbittrace/README.md) · [Bounds on discrepancies](core/finite/orbittrace/height.md) · [Residue profiles](core/finite/orbittrace/global.md) · [Proving full symmetric groups](core/finite/orbittrace/groups.md).
