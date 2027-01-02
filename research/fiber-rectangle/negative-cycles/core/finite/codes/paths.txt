@@ -1,0 +1,31 @@
+even-weight code, h = 4 (parity family); s = ++--
+  d = 4, Delta P_d = 384 (dual-code formula agrees); least even degree k = 4, Delta P_k = 384
+  logistic prediction  lim N^4 log(F_C/F_C+v) = 2 zeta(4)/4 * Delta P_4 = 207.8061
+    N =   40   N^4 log = +217.4663
+    N =   80   N^4 log = +212.1138
+    N =  160   N^4 log = +209.8398
+extended Hamming [8,4,4]; s = ++++----
+  d = 4, Delta P_d = 5376 (dual-code formula agrees); least even degree k = 4, Delta P_k = 5376
+  logistic prediction  lim N^4 log(F_C/F_C+v) = 2 zeta(4)/4 * Delta P_4 = 2909.2849
+    N =   40   N^4 log = +3124.4345
+    N =   80   N^4 log = +2987.8731
+    N =  160   N^4 log = +2942.1652
+extended Hamming [8,4,4]; s = +++-+---
+  d = 4, Delta P_d = -768 (dual-code formula agrees); least even degree k = 4, Delta P_k = -768
+  logistic prediction  lim N^4 log(F_C/F_C+v) = 2 zeta(4)/4 * Delta P_4 = -415.6121
+    N =   40   N^4 log = -446.1508
+    N =   80   N^4 log = -426.8286
+    N =  160   N^4 log = -420.3087
+dual <111000, 001110>, h = 6 (odd first weight); s = ++-+--
+  d = 3, Delta P_d = -192 (dual-code formula agrees); least even degree k = 4, Delta P_k = -768
+  logistic prediction  lim N^4 log(F_C/F_C+v) = 2 zeta(4)/4 * Delta P_4 = -415.6121
+    N =   40   N^4 log = -441.0949   N^3 log = -11.0274
+    N =   80   N^4 log = -425.5932   N^3 log = -5.3199
+    N =  160   N^4 log = -420.0021   N^3 log = -2.6250
+dual <111000, 001110>, h = 6 (odd first weight); s = +-+-+-
+  d = 3, Delta P_d = -192 (dual-code formula agrees); least even degree k = 4, Delta P_k = 768
+  logistic prediction  lim N^4 log(F_C/F_C+v) = 2 zeta(4)/4 * Delta P_4 = 415.6121
+    N =   40   N^4 log = +441.0949   N^3 log = +11.0274
+    N =   80   N^4 log = +425.5932   N^3 log = +5.3199
+    N =  160   N^4 log = +420.0021   N^3 log = +2.6250
+OK
